@@ -18,7 +18,15 @@
       "frozenInn": "at the inn once your debt is repaid",
       "anyInnMeal": "at an inn in town",
       "cityInn": "at the inn in this town",
-      "anyInn": "at an inn in town or at home"
+      "anyInn": "at an inn in town or at home",
+      "inventory": "in your inventory",
+      "recipeKnown": "to cook, recipe known",
+      "recipeKnownWithoutFurnace": "recipe known, but you need a house with a stove to cook it",
+      "recipeUnknown": "recipe not yet known",
+      "recipeAtCookingLevel": "recipe learned at cooking level {{cookingLevel}}",
+      "sleep": "by sleeping",
+      "cityArrival": "by arriving in town",
+      "guildBonus": "with luck, from your guild's daily bonus"
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Health potion**: −{{minutes}} min per health point listed on the potion, even at full health.",
@@ -90,7 +98,10 @@
       "hotSoup": "$t(models:potions.100)",
       "healingBalm": "$t(models:potions.102)",
       "bed": "Bed",
-      "meal": "Meal"
+      "meal": "Meal",
+      "sleep": "Sleep",
+      "cityArrival": "Arriving in town",
+      "guildBonus": "Guild care"
     },
     "ended": {
       "caught": {
@@ -99,11 +110,106 @@
       },
       "titles": {
         "soaked": "{{pseudo}}, you are no longer soaked!",
-        "wellFed": "{{pseudo}}, you have finished digesting!"
+        "wellFed": "{{pseudo}}, you have finished digesting!",
+        "sleeping": "{{pseudo}}, you wake up!",
+        "jailed": "{{pseudo}}, you are free!",
+        "drunk": "{{pseudo}}, you are no longer drunk!",
+        "freezing": "{{pseudo}}, you are no longer frozen!",
+        "hurt": "{{pseudo}}, you are no longer injured!",
+        "sick": "{{pseudo}}, you are no longer sick!",
+        "injured": "{{pseudo}}, you are no longer seriously injured!",
+        "starving": "{{pseudo}}, you are no longer hungry!",
+        "confounded": "{{pseudo}}, you are no longer dazed!",
+        "scared": "{{pseudo}}, you are no longer scared!",
+        "lost": "{{pseudo}}, you are no longer lost!",
+        "burning": "{{pseudo}}, you are no longer burned!",
+        "tired": "{{pseudo}}, you are no longer tired!",
+        "slow": "{{pseudo}}, you are no longer slow!",
+        "famished": "{{pseudo}}, you are no longer famished!",
+        "hypothermia": "{{pseudo}}, you are no longer suffering from hypothermia!",
+        "terrified": "{{pseudo}}, you are no longer terrified!",
+        "deadDrunk": "{{pseudo}}, you are no longer dead drunk!",
+        "infectedWound": "{{pseudo}}, your wound is no longer infected!",
+        "feverish": "{{pseudo}}, you are no longer feverish!",
+        "weakened": "{{pseudo}}, you are no longer weakened!",
+        "astray": "{{pseudo}}, you are no longer disoriented!"
       },
       "descriptions": {
         "soaked": "{emote:effects.soaked} Your clothes have finally dried.",
-        "wellFed": "{emote:effects.wellFed} That good meal has given you strength."
+        "wellFed": "{emote:effects.wellFed} That good meal has given you strength.",
+        "sleeping": "{emote:effects.sleeping} You open your eyes, rested, and can get back on the road.",
+        "jailed": "{emote:effects.jailed} The jailer opens your cell door: you can get back on the road.",
+        "drunk": "{emote:effects.drunk} The fumes of the alcohol have cleared.",
+        "freezing": "{emote:effects.freezing} Your limbs have warmed up.",
+        "hurt": "{emote:effects.hurt} Your wounds have closed.",
+        "sick": "{emote:effects.sick} The illness has left you.",
+        "injured": "{emote:effects.injured} Your gashes have closed.",
+        "starving": "{emote:effects.starving} Your stomach is no longer crying out for food.",
+        "confounded": "{emote:effects.confounded} You have come to your senses.",
+        "scared": "{emote:effects.scared} Your fear has vanished.",
+        "lost": "{emote:effects.lost} You have found your way again.",
+        "burning": "{emote:effects.burning} Your burns no longer hurt.",
+        "tired": "{emote:effects.tired} Your tiredness has lifted.",
+        "slow": "{emote:effects.slow} Your feet no longer hurt and you are back to your usual pace.",
+        "famished": "{emote:effects.famished} Your strength is back and your stomach is no longer crying out for food.",
+        "hypothermia": "{emote:effects.hypothermia} Warmth has returned to the tips of your fingers.",
+        "terrified": "{emote:effects.terrified} Your terror has vanished.",
+        "deadDrunk": "{emote:effects.deadDrunk} You have slept off your wine.",
+        "infectedWound": "{emote:effects.infectedWound} The infection has left your wound.",
+        "feverish": "{emote:effects.feverish} Your fever has broken.",
+        "weakened": "{emote:effects.weakened} You have got your strength back.",
+        "astray": "{emote:effects.astray} Your disorientation is over."
+      },
+      "causes": {
+        "bed": "A night in a real bed got the better of it.",
+        "meal": "A good meal got the better of it.",
+        "sleep": "Sleep got the better of it.",
+        "cityArrival": "Arriving in town got the better of it.",
+        "guildBonus": "Your guild's care got the better of it.",
+        "cookedRemedy": "Your remedy has done its work."
+      },
+      "healthRecovered": "{emote:unitValues.health} Health recovered: **{{health, number}}**",
+      "remainingAffection": "You still have an affliction: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**.",
+      "causeDescriptions": {
+        "forcedWake": "{emote:effects.sleeping} You force your eyes open before the end of your sleep."
+      }
+    },
+    "spreadHealthLoss": {
+      "title": "{{pseudo}}, your condition is taking a toll on your health",
+      "description": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** | {emote:unitValues.lostHealth} Health lost: **{{health, number}}**"
+    },
+    "exits": {
+      "tokens": "Move forward with tokens",
+      "forcedWake": "Wake up",
+      "setOff": "Set out"
+    },
+    "maskedChoices": [
+      "Your thoughts grow muddled.",
+      "The words get mixed up.",
+      "You cannot focus your attention.",
+      "Everything is spinning a bit too much.",
+      "Your mind gets confused."
+    ],
+    "fight": {
+      "line": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: {{effects}}",
+      "fighter": {
+        "startingStateSet": "starts the fight $t(models:fight_actions.{{alterationId}}.name)",
+        "startingStateAvoided": "their $t(items:enchantments.{{enchantmentId}}) protects them from it",
+        "startingStateAvoidedByWeapon": "their weapon protects them from it",
+        "softened": "their $t(items:enchantments.{{enchantmentId}}) softens it"
+      },
+      "self": {
+        "startingStateSet": "you will start the fight $t(models:fight_actions.{{alterationId}}.name)",
+        "startingStateAvoided": "your $t(items:enchantments.{{enchantmentId}}) protects you from it",
+        "startingStateAvoidedByWeapon": "your weapon protects you from it",
+        "softened": "your $t(items:enchantments.{{enchantmentId}}) softens it"
+      },
+      "backgroundEffects": {
+        "damageTaken": "damage taken {{operator}}{{amount, number}}%",
+        "healing": "healing received {{operator}}{{amount, number}}%",
+        "attack": "attack {{operator}}{{amount, number}}%",
+        "defense": "defense {{operator}}{{amount, number}}%",
+        "speed": "speed {{operator}}{{amount, number}}%"
       }
     }
   },
@@ -307,16 +413,16 @@
   },
   "fight_actions": {
     "breathingHoleAmbush": {
-      "success": "He is aided by **{{petNickname}}**, who has remained on the lookout and pounces as soon as his opponent catches his breath, delivering a powerful swipe."
+      "success": "is helped by **{{petNickname}}** which, from its hiding place, springs out as soon as the opponent catches their breath and lands a formidable swipe of the paw."
     },
     "scentOfBlood": {
       "generalEffect": "He is joined by **{{petNickname}}**, who has caught the scent of blood: the shark bites the wounded opponent and opens a wound that bleeds profusely.",
-      "success": "sees **{{petNickname}}** go into a frenzy, driven mad by the blood still flowing: the shark lunges at its opponent and bites it savagely.",
+      "success": "sees **{{petNickname}}** go into a frenzy because of the blood still flowing: the shark lunges at the opponent and bites savagely.",
       "failure": "sees **{{petNickname}}** lose track of its prey: the opponent has stopped bleeding, and the shark swims away."
     },
     "unstoppable": {
       "generalEffect": "gains momentum alongside **{{petNickname}}**, whose heavy-hitting run is picking up speed: his close-range attacks are landing with increasing force.",
-      "success": "is swept away by **{{petNickname}}**, racing at full speed: nothing seems able to stop it now.",
+      "success": "is swept along by the mad charge of **{{petNickname}}**: nothing seems able to stop the animal any more.",
       "failure": "is stuck, and **{{petNickname}}** loses all its momentum—we'll have to start over from the beginning."
     },
     "woundedPrey": {
@@ -486,7 +592,7 @@
       "name_other": "Radiant Explosive Attacks"
     },
     "chargeUltimateAttack": {
-      "description": "Requires one turn to charge the attack. If the attacker has less than 45% of their energy, this attack cannot miss. This attack can only be used once per player per battle.",
+      "description": "Requires one turn to charge the attack. If the attacker has less than 45% of their energy, this attack cannot miss. This attack can only be used once per player per fight.",
       "article": "an",
       "name_one": "Ultimate attack",
       "name_other": "Ultimate attacks"
@@ -670,7 +776,7 @@
       "name_other": "Fireballs"
     },
     "fishProtectAgainstFire": {
-      "afraid": "asks **{{petNickname}}** to help him not to burn but **{{petNickname}}** is too scared to help.",
+      "afraid": "asks **{{petNickname}}** to help them not to burn but **{{petNickname}}** is far too scared to help.",
       "success": "is cured of his burns by **{{petNickname}}**."
     },
     "frozen": {
@@ -910,7 +1016,7 @@
       "failure": "calls **{{petNickname}}** who tries to bite his opponent, but his target seems impervious to this type of attack."
     },
     "petPetrified": {
-      "success": "is helped by **{{petNickname}}** who looks at his opponent and petrifies him.",
+      "success": "is helped by **{{petNickname}}** who looks the opponent in the eyes and petrifies them.",
       "failure": "is assisted by **{{petNickname}}** who looks at his opponent, but this has no effect against that opponent."
     },
     "petPoison": {
@@ -1056,7 +1162,7 @@
       "generalEffect": "is assisted by **{{petNickname}}** which scares the fish away."
     },
     "shieldAttack": {
-      "description": "Use the attacker's defense to attack, weakening the opponent, reducing their attack by 70% for 2 rounds.",
+      "description": "Uses the attacker's defense to attack, weakening the opponent, which reduces their attack by 70% for 2 turns.",
       "article": "a",
       "name_one": "Shield attack",
       "name_other": "Shield attacks"
@@ -1360,7 +1466,7 @@
     },
     "11": {
       "description": "The last true road that still allows you to bypass Mount Celestrum to the north; the Great Road is still widely used today, primarily by brigands.",
-      "name": "Great Axe",
+      "name": "Great Highway",
       "particle": "towards the",
       "atParticle": "to"
     },
@@ -1371,37 +1477,37 @@
       "atParticle": "to"
     },
     "1101": {
-      "description": "A frozen land where the climate is merciless. Only the strongest adventurers dare to brave its glacial expanses.",
+      "description": "A stretch of frozen land where the climate is merciless. A permanent snowstorm makes it hard to move forward and to map the place. All kinds of arctic animals can be met there.",
       "name": "Tundra",
       "particle": "towards the",
       "atParticle": "at"
     },
     "1102": {
-      "description": "A cave burrowed into the mountain, teeming with magnificent gemstones. The crystals multiply on the walls, and their reflections light up every step of the way.",
+      "description": "A large cave in which the slightest ray of sunlight that gets in is multiplied by the crystals, making it very bright. Pointed stalactites and sharp stalagmites, which mean serious or even deadly wounds if one of them falls on us or if we take a wrong step, make up the scenery of the cave. If you dare to venture further, you will have to choose between going out towards the summit of the snowy peak or going even deeper.",
       "name": "Crystal cave",
       "particle": "of the",
       "atParticle": "at"
     },
     "1103": {
-      "description": "A path carved into the mountainside, featuring a long flight of steps leading to a monumental gate guarded by a mysterious figure.",
+      "description": "Two majestic doors stand at the top of a long flight of steps. Climbing them will be no easy task. It is said that they were built by an ancient civilisation in honor of a deity.",
       "name": "Sacred Doors",
       "particle": "of the",
       "atParticle": "to"
     },
     "1104": {
-      "description": "In the mountain chain, this peak is marked by the violence of its snowstorms and the speed of its winds. It is so high that oxygen is rare and the risk of dying of cold is high if you have not already succumbed to wild animals…",
+      "description": "In the mountain range, this peak stands out for the violence of its snowstorms and the speed of its winds. It is so high that oxygen is scarce there and the risk of freezing to death is high if you have not already fallen to the wild animals…",
       "name": "Snowy peak",
       "particle": "of",
       "atParticle": "to"
     },
     "1105": {
-      "description": "A large lake in the heart of the mountain whose crossing is not without risk. As the temperature is cold, the fact that it is not frozen remains a mystery. No one knows its depth or its wildlife.",
+      "description": "A large lake in the heart of the mountain, whose crossing is not without risk. As the temperature is freezing, the fact that it is not frozen remains a mystery. Nobody knows its depth or its wildlife.",
       "name": "Underground Lake",
       "particle": "of",
       "atParticle": "to"
     },
     "1106": {
-      "description": "A once-thriving village, now reduced to ruins and desolation. Only the cries of suffering of lost souls remind us that life once existed here.",
+      "description": "A wealthy abandoned village of which only ruins and desolation remain. You can see the roof of a manor that has given way under the weight of the bell from the collapsed church. A heavy silence reigns there, sometimes broken by the cries of suffering of lost souls.",
       "name": "Village devastated",
       "particle": "towards the",
       "atParticle": "to"
@@ -1491,7 +1597,7 @@
       "atParticle": "at"
     },
     "19": {
-      "description": "A beach formed by the strong winds of the Valley of the Kings. The dune protects the surrounding land from the heat and channels water from the Vacarme River.",
+      "description": "A beach formed by the strong winds of the Kings' Valley. The Dune protects the Contre Bois plains from the heat and carries the water of the Vacarme River to the sea.",
       "name": "The Dune",
       "particle": "towards",
       "atParticle": "in"
@@ -1594,9 +1700,9 @@
     },
     "41": {
       "description": "A cobblestone esplanade connecting Boug-Coton to the gates of the royal castle. Messengers cross paths here before entering the king’s apartments. Beneath the cobblestones run secret passages carved into the rock, extending all the way to the castle’s foundations.",
-      "name": "Court of Chapel",
-      "particle": "of the",
-      "atParticle": "at",
+      "name": "Castle Courtyard",
+      "particle": "towards the",
+      "atParticle": "at the",
       "inParticle": "in the"
     },
     "4": {
@@ -1631,7 +1737,7 @@
       "atParticle": "to"
     },
     "9": {
-      "description": "Formerly important trade route connecting the Cradle and Ville Forte, only old chipped pavement remains of the Main Road.",
+      "description": "The Main Road was once a vital artery of trade, allowing merchants, travelers and caravans to quickly link The Cradle to Ville Forte. This road has seen generations of traders, soldiers and adventurers pass by. But today, it is only a shadow of its former self: wars, time and neglect have left it a relic. All that remains are a few old chipped paving stones, silent witnesses of a prosperous past.",
       "name": "Main Road",
       "particle": "towards the",
       "atParticle": "at"
@@ -1914,8 +2020,8 @@
     "sleepInInn": "Staying at a hostel",
     "spendGems": "Spend gems {emote:unitValues.gem} in the mission store",
     "spendMoney": "Spend {{count, number}} {emote:unitValues.money}",
-    "spendTokens_one": "Spend {{count}} token {emote:unitValues.token}",
-    "spendTokens_other": "Spend {{count}} tokens {emote:unitValues.token}",
+    "spendTokens_one": "Spend {{count}} token {emote:unitValues.token} in {command:report}",
+    "spendTokens_other": "Spend {{count}} tokens {emote:unitValues.token} in {command:report}",
     "tamedPet": "Have a tamed or trained pet",
     "trainedPet": "Have a trained pet",
     "travelHours_one": "Take {{count}} trip that lasts at least {{variantText}}",
@@ -1931,7 +2037,8 @@
     "winAnyBossWithDifferentClasses_one": "Defeat {{count}} boss",
     "winAnyBossWithDifferentClasses_other": "Defeat bosses using {{count}} different classes",
     "winBossWithDifferentClasses_one": "Defeat a final island boss (only the last boss on each island counts)",
-    "winBossWithDifferentClasses_other": "Defeat final island bosses using {{count}} different classes (only the last boss on each island counts)"
+    "winBossWithDifferentClasses_other": "Defeat final island bosses using {{count}} different classes (only the last boss on each island counts)",
+    "commandHelp": "Use the command {command:help}"
   },
   "missionVariants": {
     "default": "{{variant}}",
@@ -1961,7 +2068,8 @@
     "5": "$t(commands:report.city.shops.herbalist.label)",
     "6": "$t(commands:report.city.shops.lumberjack.label)",
     "7": "$t(commands:report.city.shops.veterinarian.label)",
-    "8": "$t(commands:report.city.shops.materialMerchant.label)"
+    "8": "$t(commands:report.city.shops.materialMerchant.label)",
+    "9": "$t(commands:report.city.shops.apothecary.label)"
   },
   "monsters": {
     "forestTroll": {
@@ -2043,6 +2151,30 @@
     "sorren": {
       "name": "Sorren",
       "description": "A cold, quick duelist who took the title of arena champion from Brann. He watches his opponent for a long time, then strikes where they are already hurt."
+    },
+    "giantFish": {
+      "name": "Giant fish",
+      "description": "A fish so enormous that no line can hold it. Out of the water, it does not flounder: it rears up on its tail, bites everything that comes within reach and spits lake water in the fishers' faces."
+    },
+    "boar": {
+      "name": "Boar",
+      "description": "A massive boar with sharp tusks. It flees as long as it can, but once cornered, it charges head down and does not let go."
+    },
+    "mercenary": {
+      "name": "Mercenary",
+      "description": "A sword for hire, seasoned in every kind of fight. He fights fast and clean, takes the time to size up his opponent, and never hits harder than he is paid to."
+    },
+    "blackKnight": {
+      "name": "Knight without a Crest",
+      "description": "A knight in black armor, with a shield without a crest, who gallops along all the roads of the land. He fights with the precision of a master-at-arms, takes blows without flinching behind his shield and only crosses swords with those he respects."
+    },
+    "corruptGuard": {
+      "name": "Corrupt guard",
+      "description": "A guard who uses the city's uniform to extort passers-by. Well armed and protected by his shield, he hits hard and counts on his position so that nobody ever reports him."
+    },
+    "bandit": {
+      "name": "Bandit",
+      "description": "A highway robber who lies in wait for lone travelers. Fast and unscrupulous, he prefers to strike by surprise and flee with the purse than to fight fair."
     }
   },
   "objects": {

@@ -53,7 +53,8 @@
     "altarSmallEvent": "contribuição para o altar do Oráculo",
     "arenaVeteranSmallEvent": "resposta ao duelo proposto por Brann",
     "badPetSmallEvent": "reação à anã hostil Moltiar",
-    "limogesSmallEvent": "respostas às perguntas do viajante encapuzado"
+    "limogesSmallEvent": "respostas às perguntas do viajante encapuzado",
+    "respawn": "escolha do momento do teu regresso"
   },
   "commandDoesntExist": "ERRO: Comando desconhecido",
   "interactionNotForYou": "Esta interação não é para si!",
@@ -146,8 +147,8 @@
       "other": "{{pseudo}} está atualmente a passar fome!"
     },
     "confounded": {
-      "self": "Estás confuso!",
-      "other": "{{pseudo}} está atualmente confuso!"
+      "self": "Estás a ver estrelas neste momento!",
+      "other": "{{pseudo}} está a ver estrelas neste momento!"
     },
     "scared": {
       "self": "Estás mesmo assustado!",
@@ -176,6 +177,54 @@
     "wellFed": {
       "self": "Você está saciado!",
       "other": "{{pseudo}} está saciado!"
+    },
+    "working": {
+      "self": "Estás a trabalhar neste momento!",
+      "other": "{{pseudo}} está a trabalhar neste momento!"
+    },
+    "burning": {
+      "self": "Tens queimaduras neste momento!",
+      "other": "{{pseudo}} tem queimaduras neste momento!"
+    },
+    "tired": {
+      "self": "Sentes um grande cansaço neste momento!",
+      "other": "{{pseudo}} sente um grande cansaço neste momento!"
+    },
+    "slow": {
+      "self": "Estás com lentidão neste momento!",
+      "other": "{{pseudo}} está com lentidão neste momento!"
+    },
+    "famished": {
+      "self": "Estás com uma fome extrema neste momento!",
+      "other": "{{pseudo}} está com uma fome extrema neste momento!"
+    },
+    "hypothermia": {
+      "self": "Estás em hipotermia neste momento!",
+      "other": "{{pseudo}} está em hipotermia neste momento!"
+    },
+    "terrified": {
+      "self": "Estás em pânico neste momento!",
+      "other": "{{pseudo}} está em pânico neste momento!"
+    },
+    "deadDrunk": {
+      "self": "Estás com uma bebedeira de caixão à cova neste momento!",
+      "other": "{{pseudo}} está com uma bebedeira de caixão à cova neste momento!"
+    },
+    "infectedWound": {
+      "self": "A tua ferida está infetada neste momento!",
+      "other": "A ferida de {{pseudo}} está infetada neste momento!"
+    },
+    "feverish": {
+      "self": "Tens febre neste momento!",
+      "other": "{{pseudo}} tem febre neste momento!"
+    },
+    "weakened": {
+      "self": "Estás sem forças neste momento!",
+      "other": "{{pseudo}} está sem forças neste momento!"
+    },
+    "astray": {
+      "self": "Andas sem rumo neste momento!",
+      "other": "{{pseudo}} anda sem rumo neste momento!"
     }
   },
   "errorOccurredTitle": "Ocorreu um erro",
@@ -190,5 +239,7 @@
   "guildFoodStorageFull": "Recebeste **{{quantity, number}}x {{food}}**, mas o stock de comida da tua guilda está cheio. A comida foi deitada fora.",
   "fightBugged": "O combate foi cancelado devido a um problema técnico. Isto deve-se normalmente à eliminação de uma mensagem necessária para o combate ou a um problema com as permissões.",
   "resetIsNow": "{emote:announcements.trophy} As classificações desta semana estão a ser repostas! O vencedor será anunciado em breve no servidor bot! O jogo será retomado em menos de 5 minutos!",
-  "seasonEndIsNow": "{emote:unitValues.glory} A época de combates está a ser reiniciada! O vencedor será anunciado em breve no servidor bot! O jogo será retomado em menos de 20 minutos!"
+  "seasonEndIsNow": "{emote:unitValues.glory} A época de combates está a ser reiniciada! O vencedor será anunciado em breve no servidor bot! O jogo será retomado em menos de 20 minutos!",
+  "effectDescription": "{emote:effects.{{effectId}}} {{description}}",
+  "moneyFrozenByDebt": "{emote:city.apartmentNotary.menu} O teu dinheiro está bloqueado: ainda deves **{{debt, number}}** {emote:unitValues.money} ao notário desde o teu último K.O. Paga a tua dívida no notário de qualquer cidade para voltares a gastar."
 }

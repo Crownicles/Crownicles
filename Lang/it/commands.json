@@ -617,7 +617,8 @@
     "usageFieldTitle": "Utilizzo",
     "utilCommands": "{emote:collectors.question} Utili :",
     "needHelp": "Hai bisogno di aiuto?",
-    "needHelpDescription": "{emote:fightCommand.crossedSwords} Salve! Questo messaggio è stato inviato in risposta a una richiesta di aiuto.\n\nSe hai bisogno di aiuto nell'utilizzo del gioco, puoi unirti al server bot ufficiale!\n\nPotrai partecipare allo sviluppo del gioco e ottenere tutte le informazioni di cui hai bisogno!\n\nVi consigliamo inoltre di consultare la guida dettagliata del bot: https://guide.draftbot.com/."
+    "needHelpDescription": "{emote:fightCommand.crossedSwords} Salve! Questo messaggio è stato inviato in risposta a una richiesta di aiuto.\n\nSe hai bisogno di aiuto nell'utilizzo del gioco, puoi unirti al server bot ufficiale!\n\nPotrai partecipare allo sviluppo del gioco e ottenere tutte le informazioni di cui hai bisogno!\n\nVi consigliamo inoltre di consultare la guida dettagliata del bot: https://guide.draftbot.com/.",
+    "guideButton": "Guida del giocatore"
   },
   "idea": {
     "description": "Potete fare proposte e votare per le vostre idee preferite a questo link:\nhttps://feedback.draftbot.com/",
@@ -810,7 +811,15 @@
       "fieldName": "Tempo restante :",
       "fieldValue": "{emote:effects.{{effectId}}} {{timeLeft}}"
     },
-    "title": "{{pseudo}} | Livello {{level, number}}"
+    "title": "{{pseudo}} | Livello {{level, number}}",
+    "affection": {
+      "fieldName": "Afflizione:",
+      "fieldValue": "{{affection}}"
+    },
+    "debt": {
+      "fieldName": "Debito dal notaio:",
+      "fieldValue": "{emote:unitValues.lostMoney} {{debt, number}} {emote:unitValues.money}, denaro bloccato fino al rimborso"
+    }
   },
   "rarity": {
     "earlyAvailable": "Posseduto all'inizio della partita",
@@ -834,7 +843,17 @@
     "affectionUntilEvent": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** fino alla fine del prossimo evento",
     "affectionUntilDestination": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** fino alla scelta della prossima destinazione",
     "healthAlert": {
-      "lowHealthTitle": "{emote:unitValues.lostHealth} Ti restano pochi punti vita"
+      "lowHealthTitle": "{emote:unitValues.lostHealth} Ti restano pochi punti vita",
+      "lowHealthWithHeals": "Un brutto colpo potrebbe mandarvi K.O. Curatevi prima di andare oltre:\n{{heals}}",
+      "lowHealthWithoutHeals": "Un brutto colpo potrebbe mandarvi K.O. Nessuna cura è alla vostra portata: bevete una pozione di cura appena ne trovate una, oppure dormite alla locanda della prossima città.",
+      "lowHealthWithoutHealsInDebt": "Un brutto colpo potrebbe mandarvi K.O. Nessuna cura è alla vostra portata, e la locanda non accetta il denaro bloccato dal vostro debito: bevete una pozione di cura appena ne trovate una.",
+      "heals": {
+        "potion": "{emote:itemCategories.2} una pozione di cura del vostro inventario",
+        "inn": "{emote:city.inn} una camera alla locanda $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)",
+        "homeBed": "{emote:city.homeUpgrades.bed} il vostro letto $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+      },
+      "oneHitTitle": "Prudenza",
+      "oneHit": "{emote:unitValues.lostHealth} Un solo colpo violento potrebbe mandarvi K.O."
     },
     "debt": {
       "title": "Debito con il notaio",
@@ -1274,7 +1293,12 @@
           "description": "Pagamento: **{{amount, number}}** {emote:unitValues.money} su **{{money, number}}** {emote:unitValues.money} in tasca.\nDebito: **{{debt, number}} → {{remaining, number}}** {emote:unitValues.money}.\nIl tuo denaro resta bloccato fino al saldo del debito.",
           "noMoney": "Non hai monete. Devi ancora pagare **{{remaining, number}}** {emote:unitValues.money} per sbloccare il tuo denaro.",
           "repayButtonLabel": "Rimborsa",
-          "settleButtonLabel": "Salda"
+          "settleButtonLabel": "Salda",
+          "repaidTitle": "{{pseudo}}, debito saldato!",
+          "repaidDescription": "{emote:city.apartmentNotary.repayDebt} Il notaio incassa **{{repaid, number}}** {emote:unitValues.money} e cancella il vostro nome dal registro dei debiti. Il vostro denaro è di nuovo vostro.",
+          "partlyRepaidTitle": "{{pseudo}}, debito saldato in parte",
+          "partlyRepaidDescription": "{emote:city.apartmentNotary.repayDebt} Il notaio incassa **{{repaid, number}}** {emote:unitValues.money} e annota il resto del vostro debito: **{{debt, number}}** {emote:unitValues.money}. Il vostro denaro resta bloccato fino al rimborso completo.",
+          "nothingRepaid": "Il notaio non incassa niente: non avete monete con voi. Il vostro debito resta di **{{debt, number}}** {emote:unitValues.money}."
         },
         "goToOwnedHome": "Vai a casa tua",
         "goToOwnedHomeDescription": "Tornare a casa, al livello {{level}}.",
@@ -1689,21 +1713,45 @@
       "charityAlreadyUsedTitle": "{{pseudo}}, più carità",
       "charityAlreadyUsedDescription": "{emote:collectors.warning} Il mercante vi riconosce: vi ha già fatto l'elemosina questa settimana e non può permettersi di essere più generoso. Tornate la settimana prossima."
     },
-    "buyHealButton": "Trattamento",
-    "notEnoughMoneyHealButton": "Non c'è abbastanza denaro",
-    "buyHealLoading": "Caricamento...",
-    "buyHealConfirmTitle": "{{pseudo}}conferma",
-    "buyHealConfirmDescription": "Vuoi spendere **{{price, number}}** {emote:unitValues.money} per curare il tuo stato di alterazione e tornare subito in strada?\n\nAttualmente avete **{{playerMoney, number}}** {emote:unitValues.money}.",
-    "healSuccessTitle": "{{pseudo}}Cura completata!",
-    "healSuccessDescription": "{emote:shopItems.healAlteration} Avete speso **{{price, number}}** {emote:unitValues.money} per concedervi un trattamento.\n\n{\\A6}{nextStep}{\\A6}~",
-    "healNextStepArrived": "{emote:messages.info} Siete arrivati a destinazione! Utilizzate {command:report} per vedere cosa vi aspetta.",
-    "healNextStepSmallEvent": "{emote:messages.info} Un evento vi aspetta in viaggio. Utilizzate {command:report} per scoprirlo.",
-    "healRefusedTitle": "{{pseudo}}, annullamento",
-    "healRefusedDescription": "{emote:messages.refuse} Hai deciso di non curarti.",
-    "healNoAlteration": "{emote:effects.none} Non siete vittime di un cambiamento di condizione.",
-    "healCannotHealOccupied": "{emote:effects.occupied} Siete attualmente occupati. Questa alterazione non può essere curata.",
     "affectionDetails": "Vedi l'effetto",
-    "affectionDetailsTitle": "{{pseudo}}, il tuo stato"
+    "affectionDetailsTitle": "{{pseudo}}, il tuo stato",
+    "onboardingAdvices": {
+      "commandMission": "Il re vi ha affidato le prime missioni: aprite {command:missions} per scoprirle e guadagnare i primi gettoni.",
+      "spendTokens": "Premete **In avanti**: un gettone vi farà arrivare prima a destinazione.",
+      "commandHelp": "{command:help} elenca tutti i comandi del gioco, e il suo pulsante porta alla guida del giocatore, che spiega tutto passo dopo passo."
+    },
+    "affectionTitle": "Afflizione:",
+    "randomChoice": {
+      "drunk": "{emote:effects.drunk} L'alcol vi dà alla testa: fate tutt'altra cosa rispetto a quella che avevate deciso."
+    },
+    "fledFight": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: la paura ha la meglio, e fuggite senza combattere.",
+    "randomMap_one": "{emote:effects.{{affectionId}}} Non riuscite a ritrovare la strada e partite a caso in direzione {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Questo tragitto durerà circa **{{time}} ora**.",
+    "randomMap_other": "{emote:effects.{{affectionId}}} Non riuscite a ritrovare la strada e partite a caso in direzione {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Questo tragitto durerà circa **{{time}} ore**.",
+    "randomMapMinutes_one": "{emote:effects.{{affectionId}}} Non riuscite a ritrovare la strada e partite a caso in direzione {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Questo tragitto durerà circa **{{timeDisplay}}**.",
+    "randomMapMinutes_other": "{emote:effects.{{affectionId}}} Non riuscite a ritrovare la strada e partite a caso in direzione {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Questo tragitto durerà circa **{{timeDisplay}}**.",
+    "healTitle": "{{pseudo}}, curarsi",
+    "activityExitsTitle": "Rimettersi in cammino:",
+    "wakeUpButton": "Svegliarsi",
+    "wakeUpHint": "{emote:effects.tired} Potete svegliarvi fin da ora, ma avrete l'afflizione **$t(models:alterations.names.tired)** per almeno {{time}}.",
+    "wakeUpHintProlonging": "{emote:effects.tired} Potete svegliarvi fin da ora, ma la vostra afflizione **$t(models:alterations.names.{{affectionId}})** durerà {{time}} in più.",
+    "wakeUpTitle": "{{pseudo}}, vi alzate",
+    "wakeUpDescription": "{emote:effects.tired} Vi sforzate di alzarvi e riprendete la strada, con le palpebre pesanti.",
+    "wakeUpRefused": "Non state più dormendo: potete già rimettervi in cammino.",
+    "setOffButtonTooWeak": "Ripartire: troppo poca vita",
+    "setOffHint": "{emote:effects.slow} Potete ripartire fin da ora: camminare fino a destinazione sui vostri piedi doloranti vi costerà **{{health, number}}** {emote:unitValues.health}, e avrete l'afflizione **$t(models:alterations.names.slow)** finché durerà il dolore.",
+    "setOffHintProlonging": "{emote:effects.slow} Potete ripartire fin da ora: camminare fino a destinazione sui vostri piedi doloranti vi costerà **{{health, number}}** {emote:unitValues.health}, e la vostra afflizione **$t(models:alterations.names.{{affectionId}})** durerà {{time}} in più.",
+    "setOffHintTooWeak": "{emote:effects.slow} Camminare fino a destinazione sui vostri piedi doloranti vi costerebbe **{{health, number}}** {emote:unitValues.health}: non avete abbastanza vita per ripartire adesso.",
+    "setOffTitle": "{{pseudo}}, ripartite",
+    "setOffDescription": "{emote:effects.slow} Stringete i denti e riprendete la strada zoppicando. {emote:unitValues.lostHealth} Vita persa: **{{health, number}}**",
+    "setOffRefused": {
+      "notSoreFeet": "I piedi non vi fanno più male: potete già rimettervi in cammino.",
+      "notEnoughHealth": "Non avete più abbastanza vita per camminare fino a destinazione sui vostri piedi doloranti: ve ne servirebbe più di **{{health, number}}** {emote:unitValues.health}."
+    },
+    "catchUpSleepTitle": "{{pseudo}}, recuperate il sonno",
+    "catchUpSleepDescription": "{emote:effects.sleeping} Vi rimettete a letto per recuperare il sonno che avevate saltato: dormirete **{{time}}**.",
+    "catchUpSleepPrice": "Avete speso **{{price}}** {emote:unitValues.lostMoney} per la camera.",
+    "affectionInherited": "Mantiene anche gli effetti di {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+    "scoreLostByDeath": "** | {emote:unitValues.score} Punti persi con il K.O.: **{{score, number}}"
   },
   "update": {
     "description": "La versione attuale di l'essenziale del bot è la **{{coreVersion}}**. Quella del modulo Discord è la **{{discordModuleVersion}}**.\n\nTutte le informazione degli aggiornamenti sono disponibile qui :\nhttps://guide.draftbot.com/lore/historique-des-mises-a-jour",
@@ -1729,7 +1777,8 @@
       "noHome": "Non avete ancora una casa, quindi non avete un giardino da curare. Trovatevi una casa in una delle città del mondo prima di pensare di coltivare qualcosa.",
       "noGarden": "La vostra casa attuale non ha ancora un pezzo di terra coltivabile. Miglioratela in modo che un giorno possiate coltivare le vostre piante.",
       "noTalisman": "Siete lontani dal vostro giardino e senza il Coeur Sylvestre non potete accedervi a distanza. Questo talismano è in vendita presso l'Erboristeria di Coco Village."
-    }
+    },
+    "viewOnly": "Nel vostro stato potete solo guardare il vostro giardino."
   },
   "petFree": {
     "title": "{{pseudo}}, liberare un animale di compagnia",
@@ -1757,10 +1806,7 @@
   "shop": {
     "closeShop": "Avete chiuso il negozio.",
     "closeShopTitle": "{{pseudo}}, chiusura del negozio",
-    "noAlterationToHeal": "Non sei vittima di un'alterazione delle condizioni {emote:effects.none}",
-    "cannotHealOccupied": "Siete attualmente occupati. Questa alterazione non può essere curata in negozio. {emote:effects.occupied}",
     "success": "{{pseudo}}, una transazione di successo!",
-    "healAlteration": "{emote:shopItems.healAlteration} Le tue modifiche di stato sono state rimosse.",
     "fullRegen": "{emote:shopItems.regen} Sei stato completamente accudito.",
     "alreadyHaveBadge": "Avete già questo distintivo.",
     "badgeBought": "Hai ricevuto un nuovo badge: {emote:badges.{{badgeName}}} !",
@@ -1820,7 +1866,11 @@
       "utilitaries": "Utilità",
       "prestige": "Prestigio",
       "services": "Servizi",
-      "remoteHarvestTalisman": "Talismano del Cuore di Sylvester"
+      "remoteHarvestTalisman": "Talismano del Cuore di Sylvester",
+      "remedies": "Rimedi, tariffa per $t(commands:shop.apothecaryRanks.{{rank}}) (senza limiti)",
+      "remedies_zero": "Rimedi, tariffa per $t(commands:shop.apothecaryRanks.{{rank}}) (nessuno fino alla prossima settimana)",
+      "remedies_one": "Rimedio, tariffa per $t(commands:shop.apothecaryRanks.{{rank}}) ({{count}} disponibile questa settimana)",
+      "remedies_other": "Rimedi, tariffa per $t(commands:shop.apothecaryRanks.{{rank}}) ({{count}} disponibili questa settimana)"
     },
     "chooseSlotTitle": "{{pseudo}}, nuova posizione dell'inventario",
     "chooseSlotIndication": "Scegliere una nuova posizione dell'inventario o annullare :",
@@ -1836,11 +1886,6 @@
       "randomItem": {
         "name": "{emote:shopItems.randomItem} Attrezzatura casuale",
         "info": "Riceverete un pezzo di equipaggiamento casuale (Arma / Armatura / Oggetto o Pozione) tra tutti quelli presenti nel gioco."
-      },
-      "alterationHeal": {
-        "name": "{emote:shopItems.healAlteration} Cura degli stati di alterazione",
-        "info": "Le modifiche al vostro stato verranno rimosse e tornerete immediatamente sulla strada.",
-        "give": "{emote:shopItems.healAlteration} Le modifiche al tuo stato sono state rimosse."
       },
       "fullRegen": {
         "name": "{emote:shopItems.regen} Regolazione completa della vita",
@@ -2243,7 +2288,7 @@
             "Le osservazioni di laboratorio indicano che viene prodotto un inchiostro ad alta viscosità, che serve efficacemente a disorientare gli avversari durante gli scontri."
           ],
           "stealWeapon": [
-            "I test comportamentali suggeriscono che questo animale ha una notevole capacità di identificare e afferrare oggetti metallici appartenenti al suo avversario.",
+            "I test comportamentali suggeriscono che questo famiglio abbia una notevole capacità di individuare e afferrare gli oggetti metallici dell'avversario.",
             "Il suo comportamento nel recupero delle armi dimostra una grande agilità, consentendogli di estrarre l'arma del nemico in tempi record.",
             "L'analisi comportamentale dimostra che i suoi riflessi altamente sviluppati gli consentono di neutralizzare efficacemente l'attrezzatura offensiva dell'avversario."
           ],
@@ -2273,17 +2318,17 @@
             "Questo esemplare produce una polvere incantata con notevoli proprietà curative. Mentre combattete, vi avvolgerà con le sue particelle dorate per lenire i vostri dolori."
           ],
           "smallBite": [
-            "I suoi piccoli denti sono discreti ma formidabili. Mordendo, rischia di provocare un'infezione subdola nel suo avversario.",
-            "Questo animale ha denti sottili ma penetranti. I suoi morsi, sebbene modesti, possono peggiorare nel tempo.",
+            "I suoi dentini sono discreti ma temibili. Mordendo, rischia di provocare un'infezione subdola nell'avversario.",
+            "Questo famiglio ha una dentatura sottile ma penetrante. I suoi morsi, per quanto modesti, possono aggravarsi col tempo.",
             "Non sottovalutate le sue piccole zanne! Un semplice morso può portare a una lenta ma temibile infezione."
           ],
           "crush": [
-            "Il suo potere fisico è schiacciante! Se il vostro avversario esita, sarà schiacciato sotto il suo peso.",
+            "La sua potenza fisica è schiacciante! Se l'avversario esita, finirà stritolato sotto il suo peso.",
             "Questo famiglio aspetta il momento giusto per colpire. Schiaccerà i nemici troppo lenti per fuggire, immobilizzandoli definitivamente.",
             "Il suo attacco è semplice ma spietato: approfitta del minimo errore per schiacciare l'avversario senza pietà."
           ],
           "healOwnerInEnergyRange": [
-            "Non appena avverte un calo di energia, questo animale trasferisce parte della sua forza vitale per sostenere il padrone.",
+            "Appena avverte un calo di energia, questo famiglio trasferisce parte della sua forza vitale per sostenere il padrone.",
             "La sua sensibilità allo stato di energia è notevole. Interviene non appena il livello di energia scende pericolosamente.",
             "Questo compagno veglia su di voi tutto il giorno. Quando le forze vacillano, vi rivitalizza immediatamente."
           ],
@@ -2378,7 +2423,14 @@
         "name": "{emote:potions.102} $t(models:potions.102)"
       }
     },
-    "remedyInfo": "{emote:itemNatures.8} Effetto di una dose: {{affections}}"
+    "remedyInfo": "{emote:itemNatures.8} Effetto di una dose: {{affections}}",
+    "boughtTooMuchRemedies": "Lo speziale non vi venderà più rimedi questa settimana.",
+    "apothecaryRanks": {
+      "newcomer": "nuovi arrivati",
+      "adventurer": "avventurieri",
+      "veteran": "veterani",
+      "renowned": "avventurieri rinomati"
+    }
   },
   "classesInfo": {
     "title": {
@@ -2449,7 +2501,8 @@
       "dailyBonus": "Bonus giornaliero",
       "petExpedition": "Spedizione di animali domestici completata",
       "gardenPlantReady": "Pianta da giardino pronta per essere raccolta",
-      "gardenAllPlantsReady": "Tutte le piante del giardino pronte per essere raccolte"
+      "gardenAllPlantsReady": "Tutte le piante del giardino pronte per essere raccolte",
+      "royalLetter": "Lettera del re"
     },
     "enableAll": "Abilita tutte",
     "disableAll": "Disabilita tutte",
@@ -2709,6 +2762,37 @@
               "hint": "*La Luna e il Sole si nascondono solo di rado. L'astronomo vi avviserà.*"
             }
           }
+        },
+        "sealedLetter": {
+          "name": "Il plico sigillato",
+          "icon": "{emote:other.sealedLetter}",
+          "description": "Sir Rowan, vecchio compagno d'armi di re Aubéric, prende sotto la sua ala i candidati del Concorso che gli vengono mandati. Le sue lezioni portano più lontano di quanto sembri, e non sempre si allena senza compagnia.",
+          "steps": {
+            "meetRowan": {
+              "label": "Incontrare Sir Rowan",
+              "hint": "*Il re manda i nuovi candidati da Sir Rowan, a Boug-Coton. Il vecchio cavaliere percorre anche le strade del continente e si ferma volentieri accanto agli avventurieri.*"
+            },
+            "threeLessons": {
+              "label": "Ricevere tre lezioni da Sir Rowan",
+              "hint": "*Sir Rowan regala un consiglio di combattimento agli avventurieri che incrocia per le strade. Ne ha tanti da dare.*"
+            },
+            "winPvp": {
+              "label": "Vincere un combattimento contro un altro candidato",
+              "hint": "• Livello minimo {{level}}\n• Avviare un combattimento con {command:fight}"
+            },
+            "joinGuild": {
+              "label": "Unirsi a una gilda",
+              "hint": "• Livello minimo {{level}}\n• Accettare un invito ({command:guildinvite}) o fondare una propria gilda con {command:guildcreate}"
+            },
+            "fightIslandMonster": {
+              "label": "Affrontare un mostro dell'isola",
+              "hint": "• Livello minimo {{level}}\n• *Per le strade, un capitano propone a volte di imbarcarsi per un'isola infestata dai mostri.*"
+            },
+            "meetGuide": {
+              "label": "Scoprire l'allieva di Sir Rowan",
+              "hint": "*Sir Rowan si allena a volte lontano dalle strade, con un'allieva incappucciata di cui non dice niente.*"
+            }
+          }
         }
       }
     },
@@ -2722,7 +2806,10 @@
     "dailyFinished": "Hai completato la missione di oggi! Tornate {{time}}.",
     "noCurrentMissions": "Occasionalmente, è possibile trovare ulteriori compiti da completare richiedendo un rapporto.",
     "missionDisplay_campaign": "{{mission}}\n{{progressionBar}} {{current, number}}/{{objective, number}}",
-    "missionDisplay_other": "{{mission}} (scadere {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}"
+    "missionDisplay_other": "{{mission}} (scadere {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}",
+    "onboardingAdvices": {
+      "spendTokens": "{emote:other.advice} In {command:report}, il pulsante **In avanti** spende un gettone per farvi arrivare prima. In fondo alla strada vi aspetta un nuovo incontro."
+    }
   },
   "guildDaily": {
     "rewardTitle": "Ricompensa della gilda {{guildName}}:",
@@ -2847,7 +2934,8 @@
       },
       "attacker": "{emote:unitValues.attack} **Attaccante : {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Difensore: {{pseudo}}**\n",
-      "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}"
+      "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}",
+      "affectedStat": " {emote:effects.{{affectionId}}}"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} e {{player2}} terminano il loro incontro in parità !**\n\n",
@@ -2899,7 +2987,7 @@
         "{{pet}} mantiene la compostezza, come un compagno perfettamente formato.",
         "{{pet}} mostra una serenità controllata, frutto di un eccellente addestramento.",
         "{{pet}} mantiene la sua compostezza, segno di una disciplina impeccabile.",
-        "{{pet}} rimane in equilibrio, come ogni animale superbamente addestrato."
+        "{{pet}} mantiene la calma, come ogni animale superbamente addestrato."
       ]
     },
     "fightActionChoose": {
@@ -2987,8 +3075,33 @@
       "aiChoose": "{emote:fightCommand.aiThinking} L'avversario sceglie un attacco...",
       "affectionStartingState": {
         "set": {
-          "soaked": "{emote:effects.soaked} | Appesantito dai vestiti fradici, **{{fighter}}** inizia il combattimento a rilento."
+          "soaked": "{emote:effects.soaked} | Appesantito dai vestiti fradici, **{{fighter}}** inizia il combattimento a rilento.",
+          "injured": "{emote:effects.injured} | La ferita di **{{fighter}}** si riapre al primo scambio.",
+          "starving": "{emote:effects.starving} | A pancia vuota, **{{fighter}}** non ha forza nei primi colpi.",
+          "burning": "{emote:effects.burning} | L'ustione di **{{fighter}}** si riaccende.",
+          "freezing": "{emote:effects.freezing} | Le membra di **{{fighter}}** sono ancora intorpidite dal freddo.",
+          "confounded": "{emote:effects.confounded} | **{{fighter}}** entra nel combattimento con la testa ancora intontita.",
+          "scared": "{emote:effects.scared} | La paura paralizza **{{fighter}}**, che fatica a reagire.",
+          "tired": "{emote:effects.tired} | Con le gambe pesanti, **{{fighter}}** entra nel combattimento al rallentatore.",
+          "slow": "{emote:effects.slow} | **{{fighter}}** zoppica al primo scambio.",
+          "famished": "{emote:effects.famished} | Allo stremo delle forze, **{{fighter}}** non ha vigore nei primi colpi.",
+          "hypothermia": "{emote:effects.hypothermia} | Nella morsa del freddo, **{{fighter}}** ha le membra gelate.",
+          "terrified": "{emote:effects.terrified} | Nella morsa del terrore, **{{fighter}}** non reagisce.",
+          "deadDrunk": "{emote:effects.deadDrunk} | Tra i fumi dell'alcol, **{{fighter}}** dorme ancora per metà.",
+          "infectedWound": "{emote:effects.infectedWound} | La ferita infetta di **{{fighter}}** indebolisce fin dal primo scambio.",
+          "feverish": "{emote:effects.feverish} | In preda alla febbre, **{{fighter}}** delira e colpisce a caso.",
+          "weakened": "{emote:effects.weakened} | Con la malattia e la pancia vuota, **{{fighter}}** non ha forza nei primi colpi.",
+          "astray": "{emote:effects.astray} | Con la testa ancora intontita, **{{fighter}}** cerca i suoi punti di riferimento."
+        },
+        "avoided": {
+          "burning": "{emote:effects.burning} | L'$t(items:enchantments.{{enchantmentId}}) di **{{fighter}}** lenisce la sua ustione.",
+          "freezing": "{emote:effects.freezing} | L'$t(items:enchantments.{{enchantmentId}}) di **{{fighter}}** riscalda le sue membra intorpidite.",
+          "infectedWound": "{emote:effects.infectedWound} | L'$t(items:enchantments.{{enchantmentId}}) di **{{fighter}}** contiene l'infezione della sua ferita."
         }
+      },
+      "affectionShares": {
+        "damages": " (di cui {{operator}}{{amount, number}} % {emote:effects.{{affectionId}}})",
+        "energy": " (cura {{operator}}{{amount, number}} % {emote:effects.{{affectionId}}})"
       }
     },
     "fightReward": {
@@ -3057,7 +3170,9 @@
         "draw_female": "Non essendoci avversari disponibili, {{player}} ha affrontato {{guard}}, guardia del re, senza riuscire a spuntarla. In questo scontro non era in palio alcuna gloria.",
         "loss": "Non c'era nessun avversario disponibile: {{player}} ha affrontato {{guard}}, guardia del re, ed è stato sconfitto. In questo combattimento non c'era in palio alcuna gloria."
       }
-    }
+    },
+    "affectionWarning": "{emote:collectors.warning} **La vostra afflizione peserà su questo combattimento:**\n{{affection}}",
+    "affectionOf": "\n\n**Afflizione di {{pseudo}}:**\n{{affection}}"
   },
   "friendlyFight": {
     "errors": {
@@ -3322,7 +3437,16 @@
     "feedDescription": "Scegliere un alimento per **{{pet}}** :",
     "feedFoodBullet": "- **{{food}}** ({{amount, number}} / {{maxAmount, number}})",
     "cancelButton": "Annullamento",
-    "feedWithoutGuildDesc": "Vuole comprare un dolcetto per {{pet}}?\n\n{{food}} | `{{price, number}}{emote:unitValues.money}`"
+    "feedWithoutGuildDesc": "Vuole comprare un dolcetto per {{pet}}?\n\n{{food}} | `{{price, number}}{emote:unitValues.money}`",
+    "rationEatenTitle": "{{pseudo}}, il vostro famiglio aspetta ancora la sua razione",
+    "rationEaten": {
+      "sick_carnivorousFood": "Al momento di porgere la carne a **{{pet}}**, il vostro stomaco brontola. La addentate e la divorate cruda, sotto lo sguardo del famiglio. Poco dopo, lo stomaco si contorce.",
+      "sick_herbivorousFood": "Tirate fuori l'insalata destinata a **{{pet}}**, ma il vostro stomaco brontola: la mandate giù foglia dopo foglia, terra compresa. Poco dopo, lo stomaco si contorce.",
+      "hungerCured": "Assaggiate la zuppa destinata a **{{pet}}**, poi non riuscite più a fermarvi e vuotate la ciotola fino all'ultima goccia. Un dolce tepore si diffonde nella pancia.",
+      "stillHungry": "Assaggiate la zuppa destinata a **{{pet}}**, poi non riuscite più a fermarvi e vuotate la ciotola fino all'ultima goccia. La pancia ne chiede ancora.",
+      "spatOut": "Addentate il bocconcino destinato a **{{pet}}** e lo sputate subito. Il famiglio annusa le briciole cadute per terra."
+    },
+    "rationEatenAffection": "Ora avete l'afflizione {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**."
   },
   "leagueReward": {
     "errors": {
@@ -3365,7 +3489,8 @@
         "confirmation": {
           "text": "{emote:guild.isOnBoat} Sei sicuro di volerti unire alla tua gilda sulla nave?\nIl capitano vi dice che il viaggio **{{priceText}}**.\n\nVuoi andare sull'isola? Hai {emote:unitValues.energy} **{{currentEnergy, number}}/{{maxEnergy, number}}**.",
           "priceText_zero": "è gratuito",
-          "priceText_other": "costerà {{gemsCost}} {emote:unitValues.gem}"
+          "priceText_other": "costerà {{gemsCost}} {emote:unitValues.gem}",
+          "affectionWarning": "{emote:collectors.warning} **La vostra afflizione peserà sui vostri combattimenti dell'isola:**\n{{affection}}"
         },
         "confirmed": "{{gainScore}} Raggiungi la tua gilda sulla nave.",
         "confirmedScore": "**{emote:unitValues.score} Punti vinti :** {{score, number}}\n"
@@ -3423,6 +3548,11 @@
       "leaderboardTitle": "{emote:other.crown} **Albo d'onore della guardia**",
       "leaderboardEntry": "{{badge}} {{rank, number}}. **{{name}}** : {{guard}} {emote:classes.{{classId}}}, liv. {{level}}",
       "you": "Voi"
+    },
+    "affections": "\n**Stati:**\n{{states}}",
+    "affectionOf": {
+      "me": "Voi — {{affection}}",
+      "opponent": "Avversario — {{affection}}"
     }
   },
   "deletecode": {

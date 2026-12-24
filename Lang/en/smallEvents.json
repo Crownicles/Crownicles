@@ -67,7 +67,7 @@
     "stories": [
       "you see someone who looks strangely like Pérotin. You run towards him, but he also accelerates, probably out of fear. You manage to catch up with him, and then realize you've got the wrong person. You promptly apologize. You have, however, gained **{{timeDisplay}} {emote:unitValues.timeGain}** on your way.",
       "you hear a cart behind you. The man in the vehicle offers to drop you off wherever you wish. You accept and tell him your destination. After driving a few kilometers, the man tells you he has to go in another direction than yours, so he drops you off and you thank him. You earn **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey.",
-      "you see a carriage in the distance. The princess may be on board! You decide to go and talk to her, and run as fast as you can. Once you're close enough, you discover to your chagrin that you can't approach her as the vehicle is protected by a cavalcade. You have, however, gained **{{timeDisplay}} {emote:unitValues.timeGain}** on your destination.",
+      "you see the king's carriage in the distance. You decide to go and ask him when he finally intends to give up the Crown, and run as fast as you can. Once you're close enough, you discover to your chagrin that you can't approach him: a cavalcade protects the vehicle. You have, however, gained **{{timeDisplay}} {emote:unitValues.timeGain}** on your destination.",
       "you're having a snack, when suddenly a shadow rushes in and snatches it away. You give chase, but are unable to catch up and give up. This mishap has nevertheless saved you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey.",
       "you see someone who looks strangely like Gruffo. You run towards him, but he also accelerates, probably out of fear. Once you've caught up with him, you realize that he's not at all the person you thought he was. You have, however, gained **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey.",
       "a bright spot catches your eye. Your curiosity prompts you to run to the source of the light. It's just a copper coin, but it's saved you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey.",
@@ -144,7 +144,7 @@
     "stories": [
       "you notice a boat stopped on the roadside. The captain calls out to you and offers you an exciting adventure on a monster-infested island. He also tells you that {{priceText}}.",
       "a man approaches you and asks if you'd be interested in his services. He explains that he is the captain of a ship sailing between the main continent and a mysterious island full of monsters. He says he can take you there if you're looking for a rollicking adventure, and adds that {{priceText}}.",
-      "you are approached by a man in sailor's clothing, bearing the king's emblem. He tells you he's trying to send some of the adventurers competing for the princess's hand to an island full of monsters, which would be useful for the kingdom to get rid of. He also says that a ship is ready to leave for this island, and asks you if you're up for it, pointing out that {{priceText}}.",
+      "you are approached by a man in sailor's clothing, bearing the king's emblem. He tells you he's trying to send some of the Contest candidates to an island full of monsters, which would be useful for the kingdom to get rid of. He also says that a ship is ready to leave for this island, and asks you if you're up for it, pointing out that {{priceText}}.",
       "you're accosted by a tall, bearded man, introducing himself as the leader of a mercenary group renowned in the region. He tells you that he can make you an incredible offer. The offer is for you to travel to a mysterious new island, where opportunity and danger coexist, as a monster hunter. He also adds that {{priceText}}."
     ],
     "priceFree": "the trip **is free**",
@@ -154,10 +154,11 @@
     "endStoryAcceptWithMember": "{{gainScore}} You accept, and just as you're about to embark, you notice that a member of your guild is already on the boat, so you join him and head for the island.",
     "endStoryRefuse": "You politely decline the offer and continue on your way.",
     "notEnoughGems": "You accept, but when it's time to pay, you realize you don't have enough to pay. You leave disappointed.",
-    "confirmedScore": "**{emote:unitValues.score} Points earned:** {{score, number}}\n"
+    "confirmedScore": "**{emote:unitValues.score} Points earned:** {{score, number}}\n",
+    "fearful": "{emote:effects.{{affectionId}}} Just watching the boat pitch ties your stomach in knots: you do not dare go aboard."
   },
   "lottery": {
-    "intro": "You cross paths with a man who calls out to you. Curious, you stop. He suggests you take part in a game of chance he's created. You can choose between several levels of reward.\n\n{emote:collectors.lottery.easy} Small reward\n{emote:collectors.lottery.medium} Medium reward\n{emote:collectors.lottery.hard} Large reward\n",
+    "intro": "You cross paths with a man who calls out to you. Curious, you stop. He suggests you take part in a game of chance he's created. You can choose between several levels of reward.",
     "easy": {
       "success": "You take part and win a prize, which the man hands over to you before leaving.",
       "fail": "You lose at the man's game. However, participation was free. So you decide to continue on your way."
@@ -178,6 +179,11 @@
       "money": " You won **{{reward, number}} {emote:unitValues.money}**!",
       "guildXp": " Your guild wins **{{reward, number}} {emote:unitValues.xp}**.",
       "points": " You have won **{{reward, number}} {emote:unitValues.score}**."
+    },
+    "choices": {
+      "easy": "Small reward",
+      "medium": "Medium reward",
+      "hard": "Large reward"
     }
   },
   "limoges": {
@@ -223,7 +229,12 @@
       "money": "Vexed by your lack of wonder, he demands an offering \"for the upkeep of the sacred kilns and the glory of the craftsmen\". To get rid of this nuisance, you reluctantly hand him **{{amount, number}} {emote:unitValues.lostMoney}**.",
       "time": "The stranger stubbornly refuses to let you leave without reliving every marvel of the city in detail. His interminable ranting delays you by **{{amountDisplay}} :clock2:**."
     },
-    "failureFallback": "The stranger bows with disappointed stiffness before walking away without a word, leaving you to meditate bitterly on your lack of enthusiasm."
+    "failureFallback": "The stranger bows with disappointed stiffness before walking away without a word, leaving you to meditate bitterly on your lack of enthusiasm.",
+    "maskedQuestions": [
+      "He ends with a question, but the words get mixed up in your head and you cannot make sense of it.",
+      "He asks you a question. However hard you listen, his words slip away from you one after another.",
+      "He is waiting for your answer to a question you did not understand: your thoughts grow muddled as soon as he speaks."
+    ]
   },
   "interactOtherPlayers": {
     "playerDisplayRanked": "**{{pseudo}}** ({{rank, number}} {emote:top.congrats})",
@@ -242,7 +253,7 @@
     "top10": [
       "On your way, you meet someone important. Indeed, {{playerDisplay}} is in the top 10!",
       "Incredible! Walking along a path you meet one of the heroes of the moment! You probably know him - {{playerDisplay}} - you've seen him in the top 10! This event brightens up your day.",
-      "You speak with a famous figure among the princess's competing adventurers. It's {{playerDisplay}}, who's in the top 10!"
+      "You speak with a well-known figure among the Contest candidates. It's {{playerDisplay}}, who's in the top 10!"
     ],
     "top50": [
       "You meet someone whose name sounds familiar... Indeed, {{playerDisplay}} made it into the top 50!",
@@ -260,7 +271,7 @@
       "Rumor has it that a member of a powerful guild is making his way along the same path as yours. Indeed, you can see {{playerDisplay}} passing in the distance!"
     ],
     "beginner": [
-      "There's a beginning to everything! You meet {{playerDisplay}} as they begin their adventure dedicated to the princess.",
+      "There's a beginning to everything! You meet {{playerDisplay}}, who is just starting out in the Contest.",
       "A passer-by walks alongside you, and you quickly recognize them: it's {{playerDisplay}}. A newcomer, but a nice, friendly one!",
       "You take a 5-minute break to clear your head. To do so, you train {{playerDisplay}}, who has just started the game."
     ],
@@ -341,13 +352,13 @@
     ],
     "pet_on_expedition": [
       "You pass {{playerDisplay}} on your way. His pet **{{petEmote}}** **{{petName}}** isn't with him today, he's sent him on an expedition! This trainer really knows how to optimize his relationship with his companion.",
-      "{{playerDisplay}} walks alone, without his trusty **{{petEmote}}** **{{petName}}**. As we talk, you learn that he's sent his pet off to explore faraway lands. A true master trainer!",
-      "{{playerDisplay}} doesn't have his pet with him today. He proudly explains that his **{{petEmote}}** **{{petName}}** has gone on an expedition. What mutual trust!"
+      "{{playerDisplay}} walks alone, without their trusty pet **{{petEmote}}** **{{petName}}**. As you talk, you learn that they've sent their animal off to explore faraway lands. A true master trainer!",
+      "Well, {{playerDisplay}} doesn't have their animal with them today. They proudly explain that their pet **{{petEmote}}** **{{petName}}** has gone on an expedition. What mutual trust!"
     ],
     "pet_clone": [
       "{{playerDisplay}} passes by you with... a strange translucent creature? It's **{{petEmote}}** **{{petName}}**, but something's not right. The animal seems almost ghostly, as if it's not really there...",
-      "You watch {{playerDisplay}} with a puzzled expression. His **{{petEmote}}** **{{petName}}** looks... odd. Translucent, almost ethereal. He explains that an ancient talisman allows him to keep a clone of his companion while the real one explores the world.",
-      "Is it a ghost? No, it's the **{{petEmote}}** **{{petName}}** of {{playerDisplay}}, but his silhouette is strangely transparent. The magic of a $t(models:talisman.clone), he tells you, while his real companion is on an expedition!"
+      "You watch {{playerDisplay}} with a puzzled expression. Their pet **{{petEmote}}** **{{petName}}** looks... odd. Translucent, almost ethereal. They explain that an ancient talisman allows them to keep a clone of their companion while the real one explores the world.",
+      "Is it a ghost? No, it's **{{petEmote}}** **{{petName}}**, the pet of {{playerDisplay}}, but its silhouette is strangely transparent. The magic of a $t(models:talisman.clone), they tell you, while their real companion is on an expedition!"
     ],
     "guild_chief": [
       "Don't panic! You pass by {{playerDisplay}}, the leader of the **{{guildName}}** guild.",
@@ -440,19 +451,19 @@
       "The clone talisman worn by {{playerDisplay}} emits a supernatural aura. Thanks to it, he is never really separated from his companion, even during expeditions."
     ],
     "same_pet": [
-      "Oh! {{playerDisplay}} has the same type of pet as you! His **{{petEmote}}** **{{petName}}** and yours seem to get on very well.",
-      "What a coincidence! {{playerDisplay}} is also walking around with a **{{petEmote}}** **{{petName}}**! Your two companions look at each other curiously.",
-      "You come across {{playerDisplay}} accompanied by a **{{petEmote}}** **{{petName}}**, just like you! The two pets sniff each other."
+      "Oh! {{playerDisplay}} has the same type of pet as you! Their pet **{{petEmote}}** **{{petName}}** and yours seem to get on very well.",
+      "What a coincidence! {{playerDisplay}} is also walking around with a pet of the same species as yours: **{{petEmote}}** **{{petName}}**! Your two companions look at each other curiously.",
+      "You come across {{playerDisplay}} accompanied by **{{petEmote}}** **{{petName}}**, a pet of the same species as yours! The two pets give each other a friendly sniff."
     ],
     "flying_pet": [
-      "You look up and see {{playerDisplay}} 's pet: a magnificent **{{petEmote}}** **{{petName}}** hovering majestically in the air!",
-      "The **{{petEmote}}** **{{petName}}** of {{playerDisplay}} flies over the path, gracefully flapping its wings. What a sight!",
-      "{{playerDisplay}} passes by you as his **{{petEmote}}** **{{petName}}** twirls in the sky above his head. You marvel at this winged creature."
+      "You look up and see **{{petEmote}}** **{{petName}}**, the pet of {{playerDisplay}}, soaring majestically through the air!",
+      "**{{petEmote}}** **{{petName}}**, the pet of {{playerDisplay}}, flies over the path, gracefully flapping its wings. What a sight!",
+      "{{playerDisplay}} passes by you while their pet **{{petEmote}}** **{{petName}}** twirls in the sky above their head. You marvel at this winged creature."
     ],
     "aquatic_pet": [
-      "{{playerDisplay}} transports his **{{petEmote}}** **{{petName}}** in a portable aquarium! This aquatic creature seems happy in his little habitat.",
-      "You watch with curiosity the **{{petEmote}}** **{{petName}}** of {{playerDisplay}}, an aquatic creature swimming happily in its magical water bubble.",
-      "{{playerDisplay}}'s aquatic companion, a **{{petEmote}}** **{{petName}}**, floats in an enchanted sphere of water alongside him. Fascinating!"
+      "{{playerDisplay}} carries their pet **{{petEmote}}** **{{petName}}** in a portable aquarium! This aquatic creature seems happy in its little habitat.",
+      "You watch with curiosity **{{petEmote}}** **{{petName}}**, the pet of {{playerDisplay}}: an aquatic creature swimming happily in its magical water bubble.",
+      "The aquatic companion of {{playerDisplay}}, **{{petEmote}}** **{{petName}}**, floats in an enchanted sphere of water beside them. Fascinating!"
     ],
     "beaten_magma_titan": [
       "{{playerDisplay}} proudly tells you that he has defeated the Magma Titan at level **{{bossLevel, number}}**! He's no longer afraid of flames.",
@@ -581,6 +592,41 @@
         "You come across {{playerDisplay}}, his cheeks hollow and his eyes fixed on your bag. You have nothing to offer him and quicken your pace.",
         "{{playerDisplay}} is searching the roadside for something to eat. He is so thin that his clothes flap around him.",
         "You find {{playerDisplay}} sitting on a stone, too weak to stand up. His stomach is rumbling so loudly that you can hear it from afar."
+      ],
+      "working": [
+        "You come across {{playerDisplay}} busy at work. They give you a brief greeting before going back to their tasks.",
+        "{{playerDisplay}} is absorbed by their responsibilities and cannot linger. You go on your way without disturbing them.",
+        "{{playerDisplay}} is hard at work, sleeves rolled up and sweating with effort. They wave to you but cannot stop, clearly taken up by an urgent task."
+      ],
+      "burning": [
+        "You come across {{playerDisplay}}, surrounded by flames! They are running in all directions, shouting, trying to put out the fire consuming them.",
+        "{{playerDisplay}} passes near you, screaming in pain, with flames dancing around their body. You cautiously step back to avoid being touched by the fire.",
+        "You notice {{playerDisplay}} rolling on the ground, desperately trying to put out the flames around them. The situation looks critical!"
+      ],
+      "burned": [
+        "You come across {{playerDisplay}}, who bears visible burn marks on their clothes and skin. They move forward carefully, clearly still affected by a recent accident with fire.",
+        "{{playerDisplay}} passes near you, grimacing in pain. Their clothes are blackened and smoking; they seem to have had a run-in with flames recently.",
+        "You notice {{playerDisplay}} moving slowly, their singed hair and reddened skin showing a recent exposure to intense heat. They greet you weakly before going on their way."
+      ],
+      "slow": [
+        "You catch up with {{playerDisplay}}, who is limping along. They wince at every step but refuse to stop.",
+        "{{playerDisplay}} walks so slowly that you overtake them without quickening your pace. Their feet seem to be hurting.",
+        "You come across {{playerDisplay}}, leaning on a stick to ease their feet. They wave you on ahead."
+      ],
+      "hypothermia": [
+        "You come across {{playerDisplay}}, lips blue and body shaking with shivers. They clutch their cape around them without managing to get warm.",
+        "{{playerDisplay}} walks along stiffly, covered in frost. Their teeth chatter so loudly that you hear them coming.",
+        "You find {{playerDisplay}} huddled by the ashes of a dead fire. You leave them a little dry wood before setting off again."
+      ],
+      "infectedWound": [
+        "You come across {{playerDisplay}}, a dirty bandage around their arm. The wound underneath is red and swollen, and they wince at every step.",
+        "{{playerDisplay}} is sitting by the wayside, cleaning an oozing wound. Their forehead is burning and their face is gray.",
+        "An unpleasant smell reaches you even before you catch sight of {{playerDisplay}}: their wound has become infected, and they are looking for a healer."
+      ],
+      "astray": [
+        "You come across {{playerDisplay}} for the third time today, each time heading in a different direction. They do not seem to notice.",
+        "{{playerDisplay}} gazes at a signpost, scratching their head, then sets off the opposite way to the one it points.",
+        "You find {{playerDisplay}} sitting at a crossroads with a lost look. They no longer know where they came from or where they are going."
       ]
     },
     "good_karma": [
@@ -637,7 +683,7 @@
       "Nothing significant has happened since the previous report.",
       "No notable events since last time.",
       "The dogs bark and the caravan passes by. You continue quietly on your way.",
-      "The princess is closing in on you! At least that's the impression you get... You continue on your way."
+      "The Crown is closing in on you! At least that's the impression you get... You continue on your way."
     ]
   },
   "winEnergyOnIsland": {
@@ -684,23 +730,23 @@
       "On your way, a rider gallops up and stops in front of you, saying he's looking for **{{pseudo}}**. To your inquisitive look, he adds: \"{{sentence}}\"."
     ],
     "members": {
-      "Nysvaa": "a suitor for the hand of the princess who doesn't intend to win her by fighting, but by proving his thoughtfulness during his adventures (and by his luck a little... a lot)",
-      "Thero1st": "one of the first competitors for the hand of the princess and a great chef specializing in octopus skewers, this fighter nevertheless takes the competition lightly, preferring to spend time in his stands with his animals",
+      "Nysvaa": "a Contest candidate who doesn't intend to win it by fighting, but by proving their thoughtfulness during their adventures (and by their luck a little... a lot)",
+      "Thero1st": "one of the first candidates of the Contest and a great chef specializing in octopus skewers, this fighter nevertheless takes the contest lightly, preferring to spend time in his stands with his animals",
       "Oscar": "a mediocre warrior who, in his heyday, a bygone era, dominated the rankings on points and knowledge",
       "QQtin": "a faithful knight who overcame many enemies thanks to the gift of heaven and helped make the world a better place",
       "LePourfendeur": "an experienced adventurer, adept at saving money, perhaps a little too much so. Previously very active, he is now more discreet, but remains among the best",
-      "Ines": "a fighter from the beginning of this world, who unfortunately fights less and less for him due to lack of time, but remains in the race for the princess, or rather the prince. Loyal supporter of Kyutism",
+      "Ines": "a fighter from the early days of this world, who unfortunately fights less and less for it due to lack of time, but remains in the race for the Crown. Loyal supporter of Kyutism",
       "romain22222": "a great thinker, seeking as much to resolve situations optimally as to create them. He talks too much, far too much, with the minstrels and his worshippers, and avoids the tents in the forests",
       "Asemerald": "a luck-driven adventurer known for his unimaginable firepower",
-      "Izuku": "a rich inventor who created a love potion for the beautiful princess, only to have it stolen by a merchant",
+      "Izuku": "a rich inventor who created a potion meant to win him the Crown, only to have it stolen by a merchant",
       "Draft": "an ancient god who created the world in which they all live. Amazed by his people's abilities, he wanders among them as he works to improve their experience",
-      "Royal": "a seasoned entrepreneur who favors money over morality. Fond of tournaments, he won't hesitate to fight for the princess",
+      "Royal": "a seasoned entrepreneur who favors money over morality. Fond of tournaments, he won't hesitate to fight for the Crown",
       "Max": "a mad inventor who loves to travel. He is the only person ever to have traveled the land of dragons. Legend has it that almost all his projects have brought mankind to the brink of extinction",
       "Eagle": "a dragon breeder, who led the kingdom's first coups",
       "DeadAngelV6": "an ordinary human who loves life, eating is one of his passions. Feed him when you see him",
       "Kyusaki": "the first High Priest of Kyutism, he leads an incognito path of meditation among the adventurers of the world, often giving advice to those who ask for it",
       "Greninja_san": "a batrachian with an extraordinary intellect, he used his extensive knowledge to integrate into human life and learn the precepts of their magic",
-      "nwcubeok": "a famous magician who travels the country promoting his magical talents. He hopes the princess will appreciate them",
+      "nwcubeok": "a famous magician who travels the land promoting his magical talents. He hopes the king will appreciate them",
       "SuperBananeNinja": "a discreet mage who roams the lands, usually solitary, often self-sufficient, with his motley ways and disconcerting tricks, but always steadfast",
       "Hitori": "a completely incoherent artist with an uncommon dynamism. She asks anyone who will listen if they know where the gods are hiding, and is infamous for her exceptional bad luck, which has led to the destruction of numerous buildings",
       "Pietagorh": "the director of an association that helps young adventurers improve their skills. Rumor has it that he can determine the limits of this world",
@@ -945,7 +991,7 @@
   },
   "botFacts": {
     "stories": [
-      "you receive a letter from the king. The latter is writing to you about the contest for the hand of the princess in which you participate. Whilst reading the letter, you find out that {{botFact}} you get back on your way.",
+      "you receive a letter from the king. He is writing to you about the Contest in which you participate. Whilst reading the letter, you find out that {{botFact}} you get back on your way.",
       "you meet a farmer in a cart, seemingly cheerful. Intrigued by his attitude, you ask him about his good mood. He tells you that {{botFact}} you get back on your way.",
       "you notice the camp of an adventurer by a trail. You stop for a moment and ask them for advice on the road and they point you in the right direction by adding that {{botFact}} you are back on the road.",
       "you see an information panel. On it, multiple posters are hanging and evoke feasts and other events in the vicinity. One of them is about the King's recent speech, which told {{botFact}} you are continuing your way.",
@@ -1337,7 +1383,12 @@
       "You count your pieces, but you still miss some amount for the journey. The rogue shakes his head and moves away with his cart.",
       "You check your purse, but unfortunately you don't have enough money. The stranger nods and leaves with his cart."
     ],
-    "confirmedScore": "\n\n**{emote:unitValues.score} Points earned :** {{score, number}}"
+    "confirmedScore": "\n\n**{emote:unitValues.score} Points earned :** {{score, number}}",
+    "destinationHiddenByAffection": [
+      "a man with a ramshackle cart offers to take you along for **{{price}}** {emote:unitValues.money}. He names his destination, but you are unable to say where this place is.",
+      "a rogue with a shaggy beard offers you a seat in his cart for **{{price}}** {emote:unitValues.money}. He tells you where he is going, but the name escapes you at once.",
+      "a cart stops beside you, and its driver offers you a ride for **{{price}}** {emote:unitValues.money}. He explains where he is headed, but you cannot work out where that place is."
+    ]
   },
   "findMission": {
     "intrigue": [

@@ -32,7 +32,7 @@
     "defaultPetName": "your pet",
     "petPhrases": [
       "{emote:petCommand.pet} Your hand caresses **{{petName}}** which rubs against you with the utmost affection.",
-      "{emote:petCommand.pet} Under your benevolent touch, **{{petName}}** seems filled with contentment.",
+      "{emote:petCommand.pet} Under your benevolent touch, **{{petName}}** seems to be brimming with contentment.",
       "{emote:petCommand.pet} Your caresses soothe **{{petName}}** who purrs like a gentle whisper.",
       "{emote:petCommand.pet} With great fervor, **{{petName}}** licks your hand in devotion.",
       "{emote:petCommand.pet} The tail of **{{petName}}** is wagging with pure joy at your attentions.",
@@ -147,7 +147,7 @@
     "recallButton": "Call back",
     "closeButton": "Continue exploring",
     "chooseExpeditionTitle": "{{pseudo}}, new expeditions available",
-    "chooseExpedition": "The $t(models:talisman.anchor) vibrates gently in your bag. Several destinations come to mind, revealed by the artifact’s magic. {{petDisplay}} is bursting with impatience, ready to set out and explore one of these lands:",
+    "chooseExpedition": "The $t(models:talisman.anchor) vibrates gently in your bag. Several destinations come to mind, revealed by the artifact’s magic. {{petDisplay}} is bursting with impatience at the idea of exploring one of these lands:",
     "selectPlaceholder": "Choose a destination...",
     "distantExpeditionPrefix": "Long-distance expedition: {{location}}",
     "expeditionOption": {
@@ -617,7 +617,8 @@
     "usageFieldTitle": "Usage",
     "utilCommands": "{emote:collectors.question} Utility:",
     "needHelp": "Need help?",
-    "needHelpDescription": "{emote:fightCommand.crossedSwords} Hello! This message has been sent in response to a request for help.\n\nIf you need any help with the game, you can join the bot's official server!\n\nYou'll be able to take part in the game's development and get all the information you need!\n\nWe also recommend that you consult the detailed bot guide: https://guide.crownicles.com/"
+    "needHelpDescription": "{emote:fightCommand.crossedSwords} Hello! This message has been sent in response to a request for help.\n\nIf you need any help with the game, you can join the bot's official server!\n\nYou'll be able to take part in the game's development and get all the information you need!\n\nWe also recommend that you consult the detailed bot guide: https://guide.crownicles.com/",
+    "guideButton": "Player guide"
   },
   "idea": {
     "description": "You can submit suggestions and vote for your favorites via this link:\nhttps://feedback.draftbot.com/",
@@ -810,7 +811,15 @@
       "fieldName": "Time left:",
       "fieldValue": "{emote:effects.{{effectId}}} {{timeLeft}}"
     },
-    "title": "{{pseudo}} | Level {{level, number}}"
+    "title": "{{pseudo}} | Level {{level, number}}",
+    "affection": {
+      "fieldName": "Affliction:",
+      "fieldValue": "{{affection}}"
+    },
+    "debt": {
+      "fieldName": "Debt at the notary's office:",
+      "fieldValue": "{emote:unitValues.lostMoney} {{debt, number}} {emote:unitValues.money}, money frozen until repaid"
+    }
   },
   "rarity": {
     "earlyAvailable": "Owned at the start of the game",
@@ -834,7 +843,17 @@
     "affectionUntilEvent": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** until the next event ends",
     "affectionUntilDestination": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** until the next destination is chosen",
     "healthAlert": {
-      "lowHealthTitle": "{emote:unitValues.lostHealth} Your health is low"
+      "lowHealthTitle": "{emote:unitValues.lostHealth} Your health is low",
+      "lowHealthWithHeals": "One bad blow could knock you out. Heal yourself before going further:\n{{heals}}",
+      "lowHealthWithoutHeals": "One bad blow could knock you out. No healing is within your reach: drink a healing potion as soon as you find one, or sleep at the inn in the next town.",
+      "lowHealthWithoutHealsInDebt": "One bad blow could knock you out. No healing is within your reach, and the inn does not accept money frozen by your debt: drink a healing potion as soon as you find one.",
+      "heals": {
+        "potion": "{emote:itemCategories.2} a healing potion from your inventory",
+        "inn": "{emote:city.inn} an inn room $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)",
+        "homeBed": "{emote:city.homeUpgrades.bed} your bed $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+      },
+      "oneHitTitle": "Caution",
+      "oneHit": "{emote:unitValues.lostHealth} A single violent blow could knock you out."
     },
     "debt": {
       "title": "Debt at the notary's office",
@@ -1017,7 +1036,7 @@
           "description": "Buy a mystery bundle."
         },
         "missionManager": {
-          "label": "Queen's Mayor",
+          "label": "Quest Master",
           "description": "A scholar with a piercing gaze leafing through heavy leather-bound ledgers. He knows every quest in progress in the realm and can offer to trade one that eludes you for another more to your taste."
         },
         "apothecary": {
@@ -1027,19 +1046,19 @@
       },
       "inns": {
         "names": {
-          "lordInn": "Lord Inn",
+          "lordInn": "The Lord's Inn",
           "bravesStop": "La Halte des Braves",
-          "hotSwallow": "Brutal Gorges",
-          "fireside": "At the corner of fire",
+          "hotSwallow": "The Burning Sip",
+          "fireside": "The Fireside",
           "bloodyTankard": "The Bloody Mug",
           "royalPavilion": "Royal Pavilion"
         },
         "stories": {
           "lordInn": "{emote:city.inn} You enter the Lord's Inn. Here, everything is luxurious, from the furniture to the drinks. You can find renowned adventurers and nobles seeking thrills here. You have even heard that the King stayed there during his travels.",
           "bravesStop": "{emote:city.inn} Who hasn't heard of the Halte des Braves? It's the oldest and most famous inn in the region. You walk into a crowded room, filled with laughter and singing. The walls are covered with hunting trophies and antique weapons. It’s the perfect place to meet other adventurers.",
-          "hotSwallow": "{emote:city.inn} You enter the Bruce Gorge, a small village inn where you can refresh yourself, contrary to what its name suggests. Its name comes from the star drink of the establishment, a spicy beer that warms the heart and soul. The walls are covered with memories of past travelers, and the atmosphere is warm.",
-          "fireside": "{emote:city.inn} You enter the Inn At Fire Corner, a place where adventurers gather to share stories about a burning fire. The smell of grilled fish floats in the air, in conjunction with the laughter and songs of customers. The decoration is simple but reminiscent of the life of sailors and fishermen.",
-          "bloodyTankard": "{emote:city.inn} You enter Sanglante Hope, a popular inn for its strong drinks and dark atmosphere. Here you will find many trophies of monsters hunted by customers, and an air loaded with the smell of bee and tobacco. The food is not very good and the beds are not very good either.",
+          "hotSwallow": "{emote:city.inn} You enter The Burning Sip, a small village inn where you can refresh yourself, contrary to what its name suggests. Its name comes from the star drink of the establishment, a spicy beer that warms the heart and soul. The walls are covered with memories of past travelers, and the atmosphere is warm.",
+          "fireside": "{emote:city.inn} You enter The Fireside, a place where adventurers gather to share stories about a burning fire. The smell of grilled fish floats in the air, in conjunction with the laughter and songs of customers. The decoration is simple but reminiscent of the life of sailors and fishermen.",
+          "bloodyTankard": "{emote:city.inn} You enter The Bloody Mug, a popular inn for its strong drinks and dark atmosphere. Here you will find many trophies of monsters hunted by customers, and an air loaded with the smell of bee and tobacco. The food is not very good and the beds are not very good either.",
           "royalPavilion": "{emote:city.inn} You cross the doors of the Royal Pavilion, a lounge deprived of the whole reserved for the brand guests. The dishes are served on engraved silverware and the servants ensure that your desire is fulfilled. Silence is felt there, as if the walls themselves respected the label."
         },
         "storiesEnergyAndHealth": "You currently have **{{currentEnergy}}** / **{{maxEnergy}}** {emote:unitValues.energy} and **{{currentHealth}}** / **{{maxHealth}}** {emote:unitValues.health}.",
@@ -1274,7 +1293,12 @@
           "description": "Payment: **{{amount, number}}** {emote:unitValues.money} out of **{{money, number}}** {emote:unitValues.money} on hand.\nDebt: **{{debt, number}} → {{remaining, number}}** {emote:unitValues.money}.\nYour money stays frozen until you repay in full.",
           "noMoney": "You have no coins. You still owe **{{remaining, number}}** {emote:unitValues.money} before your money is unfrozen.",
           "repayButtonLabel": "Repay",
-          "settleButtonLabel": "Settle"
+          "settleButtonLabel": "Settle",
+          "repaidTitle": "{{pseudo}}, debt repaid!",
+          "repaidDescription": "{emote:city.apartmentNotary.repayDebt} The notary takes **{{repaid, number}}** {emote:unitValues.money} and strikes your name from the debt ledger. Your money is yours again.",
+          "partlyRepaidTitle": "{{pseudo}}, debt partly repaid",
+          "partlyRepaidDescription": "{emote:city.apartmentNotary.repayDebt} The notary takes **{{repaid, number}}** {emote:unitValues.money} and notes the rest of your debt: **{{debt, number}}** {emote:unitValues.money}. Your money stays frozen until it is fully repaid.",
+          "nothingRepaid": "The notary takes nothing: you are not carrying a single coin. Your debt remains **{{debt, number}}** {emote:unitValues.money}."
         },
         "goToOwnedHome": "Go to your home",
         "goToOwnedHomeDescription": "Return to your level {{level}} home.",
@@ -1554,7 +1578,7 @@
           "trainingGround": "{emote:city.guildDomain.trainingGround} Lv.{{level}} ({{cost}} {emote:unitValues.money})"
         },
         "upgradeConfirmDescription": "{emote:collectors.warning} This validation will improve **{{building}}** to **level {{level}}** for **{{cost}} {emote:unitValues.money}** from the Treasury.\n\nCurrent Treasury: **{{treasury}} {emote:unitValues.money}**",
-        "upgradeSuccess": "{emote:messages.info} The workers finished the work! **{{building}}** was upgraded to **level {{level}}**.\n{emote:unitValues.xp} Guild wins **{{xpGained, number}}** expedition points.",
+        "upgradeSuccess": "{emote:messages.info} The workers have finished the work! The **{{building}}** building has been upgraded to **level {{level}}**.\n{emote:unitValues.xp} The guild gains **{{xpGained, number}}** experience points.",
         "upgradeError": "Improvement failed: Perhaps another member will be running a guild hope. Relaunch {command:report} to see the current state.",
         "buildings": {
           "shop": "Shop",
@@ -1689,21 +1713,45 @@
       "charityAlreadyUsedTitle": "{{pseudo}}, no more charity",
       "charityAlreadyUsedDescription": "{emote:collectors.warning} The merchant recognizes you: he already gave you alms this week and cannot afford to be more generous. Come back next week."
     },
-    "buyHealButton": "Heal",
-    "notEnoughMoneyHealButton": "Not enough money",
-    "buyHealLoading": "Loading...",
-    "buyHealConfirmTitle": "{{pseudo}}, confirmation",
-    "buyHealConfirmDescription": "Do you want to spend **{{price, number}}** {emote:unitValues.money} to heal your altered state and get back on the road immediately?\n\nYou currently have **{{playerMoney, number}}** {emote:unitValues.money}.",
-    "healSuccessTitle": "{{pseudo}}, Care completed!",
-    "healSuccessDescription": "{emote:shopItems.healAlteration} You have spent **{{price, number}}** {emote:unitValues.money} to treat yourself.\n\n{{nextStep}}",
-    "healNextStepArrived": "{emote:messages.info} You've arrived at your destination! Use {command:report} to see what's waiting for you.",
-    "healNextStepSmallEvent": "{emote:messages.info} An event is waiting for you on the road. Use {command:report} to find out.",
-    "healRefusedTitle": "{{pseudo}}, cancellation",
-    "healRefusedDescription": "{emote:messages.refuse} You have decided not to treat yourself.",
-    "healNoAlteration": "{emote:effects.none} You are not a victim of any status condition.",
-    "healCannotHealOccupied": "{emote:effects.occupied} You are currently busy. This status condition cannot be cured.",
     "affectionDetails": "View the effect",
-    "affectionDetailsTitle": "{{pseudo}}, your condition"
+    "affectionDetailsTitle": "{{pseudo}}, your condition",
+    "onboardingAdvices": {
+      "commandMission": "The king has entrusted you with your first missions: open {command:missions} to discover them and earn your first tokens.",
+      "spendTokens": "Press **Forward**: a token will get you to your destination faster.",
+      "commandHelp": "{command:help} lists all the game's commands, and its button leads to the player guide, which explains everything step by step."
+    },
+    "affectionTitle": "Affliction:",
+    "randomChoice": {
+      "drunk": "{emote:effects.drunk} The alcohol goes to your head: you do something completely different from what you had decided."
+    },
+    "fledFight": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: fear wins, and you flee without fighting.",
+    "randomMap_one": "{emote:effects.{{affectionId}}} Unable to find your way, you set off at random towards {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This trip will take about **{{time}} hour**.",
+    "randomMap_other": "{emote:effects.{{affectionId}}} Unable to find your way, you set off at random towards {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This trip will take about **{{time}} hours**.",
+    "randomMapMinutes_one": "{emote:effects.{{affectionId}}} Unable to find your way, you set off at random towards {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This trip will take about **{{timeDisplay}}**.",
+    "randomMapMinutes_other": "{emote:effects.{{affectionId}}} Unable to find your way, you set off at random towards {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This trip will take about **{{timeDisplay}}**.",
+    "healTitle": "{{pseudo}}, heal yourself",
+    "activityExitsTitle": "Back on the road:",
+    "wakeUpButton": "Wake up",
+    "wakeUpHint": "{emote:effects.tired} You can wake up right now, but you will be **$t(models:alterations.names.tired)** for at least {{time}}.",
+    "wakeUpHintProlonging": "{emote:effects.tired} You can wake up right now, but your **$t(models:alterations.names.{{affectionId}})** affliction will last {{time}} longer.",
+    "wakeUpTitle": "{{pseudo}}, you get up",
+    "wakeUpDescription": "{emote:effects.tired} You force yourself to get up and take to the road again, your eyelids heavy.",
+    "wakeUpRefused": "You are not sleeping any more: you can already get back on the road.",
+    "setOffButtonTooWeak": "Set out: not enough health",
+    "setOffHint": "{emote:effects.slow} You can set out right now: walking to your destination on your sore feet will cost you **{{health, number}}** {emote:unitValues.health}, and you will be **$t(models:alterations.names.slow)** as long as the pain lasts.",
+    "setOffHintProlonging": "{emote:effects.slow} You can set out right now: walking to your destination on your sore feet will cost you **{{health, number}}** {emote:unitValues.health}, and your **$t(models:alterations.names.{{affectionId}})** affliction will last {{time}} longer.",
+    "setOffHintTooWeak": "{emote:effects.slow} Walking to your destination on your sore feet would cost you **{{health, number}}** {emote:unitValues.health}: you do not have enough health to set out now.",
+    "setOffTitle": "{{pseudo}}, you set out again",
+    "setOffDescription": "{emote:effects.slow} You grit your teeth and limp back onto the road. {emote:unitValues.lostHealth} Health lost: **{{health, number}}**",
+    "setOffRefused": {
+      "notSoreFeet": "Your feet no longer hurt: you can already get back on the road.",
+      "notEnoughHealth": "You no longer have enough health to walk to your destination on your sore feet: you would need more than **{{health, number}}** {emote:unitValues.health}."
+    },
+    "catchUpSleepTitle": "{{pseudo}}, you catch up on your sleep",
+    "catchUpSleepDescription": "{emote:effects.sleeping} You go back to bed to catch up on the sleep you skipped: you will sleep for **{{time}}**.",
+    "catchUpSleepPrice": "You spent **{{price}}** {emote:unitValues.lostMoney} on the room.",
+    "affectionInherited": "Also keeps the effects of {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+    "scoreLostByDeath": "** | {emote:unitValues.score} Points lost with the KO: **{{score, number}}"
   },
   "update": {
     "description": "The latest version of the bot's core is **{{coreVersion}}**. The Discord module's version is **{{discordModuleVersion}}**.\n\nInformation about the changelog can be found here:\nhttps://guide.crownicles.com/v/en/lore/change-logs",
@@ -1729,7 +1777,8 @@
       "noHome": "You don't have a home yet, so no garden to maintain. Find a home in one of the world's cities before you think about cultivating anything.",
       "noGarden": "Your current home does not yet have a corner of cultivable soil. Same it so you can grow your own plants there.",
       "noTalisman": "You are far away from your garden, and without the Sylvestre Heart you cannot access it remotely. This talisman is on sale at the Herbalist in Coco Village."
-    }
+    },
+    "viewOnly": "In your condition, you can only look at your garden."
   },
   "petFree": {
     "title": "{{pseudo}}, pet release",
@@ -1757,10 +1806,7 @@
   "shop": {
     "closeShop": "You closed the shop.",
     "closeShopTitle": "{{pseudo}}, closing shop",
-    "noAlterationToHeal": "You have not been affected by any state alteration. {emote:effects.none}",
-    "cannotHealOccupied": "You are currently busy. This status condition cannot be cured in the store. {emote:effects.occupied}",
     "success": "{{pseudo}}, transaction successful!",
-    "healAlteration": "{emote:shopItems.healAlteration} Your status effects have been removed.",
     "fullRegen": "{emote:shopItems.regen} You are fully healed.",
     "alreadyHaveBadge": "You already have this badge.",
     "badgeBought": "You have received a new badge: {emote:badges.{{badgeName}}}!",
@@ -1820,7 +1866,11 @@
       "utilitaries": "Utilities",
       "prestige": "Prestige",
       "services": "Services",
-      "remoteHarvestTalisman": "Heart Talisman Sylvester"
+      "remoteHarvestTalisman": "Heart Talisman Sylvester",
+      "remedies": "Remedies, $t(commands:shop.apothecaryRanks.{{rank}}) rate (no limit)",
+      "remedies_zero": "Remedies, $t(commands:shop.apothecaryRanks.{{rank}}) rate (no more until next week)",
+      "remedies_one": "Remedy, $t(commands:shop.apothecaryRanks.{{rank}}) rate ({{count}} available this week)",
+      "remedies_other": "Remedies, $t(commands:shop.apothecaryRanks.{{rank}}) rate ({{count}} available this week)"
     },
     "chooseSlotTitle": "{{pseudo}}, new inventory slot",
     "chooseSlotIndication": "Choose a new inventory slot or cancel:",
@@ -1836,11 +1886,6 @@
       "randomItem": {
         "name": "{emote:shopItems.randomItem} Random equipment",
         "info": "You will receive a piece of random equipment (Weapon / Armour / Item or Potion) among all those available in-game."
-      },
-      "alterationHeal": {
-        "name": "{emote:shopItems.healAlteration} Status removal",
-        "info": "Your status effects will be removed and you will resume your route immediately.",
-        "give": "{emote:shopItems.healAlteration} Your status effects have been cleared."
       },
       "fullRegen": {
         "name": "{emote:shopItems.regen} Full Life Regen",
@@ -2280,7 +2325,7 @@
           "crush": [
             "Its physical power is overwhelming! If the opponent hesitates, they'll find themselves crushed under its weight.",
             "This pet waits for the right moment to strike. It will crush enemies too slow to flee, immobilizing them for good.",
-            "His attack is simple but merciless: he takes advantage of the slightest mistake to crush his opponent without mercy."
+            "Its attack is simple but merciless: it takes advantage of the slightest mistake to crush the opponent without mercy."
           ],
           "healOwnerInEnergyRange": [
             "As soon as it senses a drop in energy, this pet transfers part of its life force to support its master.",
@@ -2335,30 +2380,30 @@
           ]
         },
         "dwarf": [
-          "{emote:smallEvents.dwarfPetFan} By the way, Talvar has been writing to me about a {{pet}} lately... I'm not sure what's wrong with him at the moment, but he seems completely obsessed! Anyway, according to my notes, he still has {{numberOfPetsNotSeen}} creatures to discover, if that's of any interest to you.",
-          "{emote:smallEvents.dwarfPetFan} You know, I received another letter from dear Talvar yesterday. He tells me he saw a {{pet}} and ever since, it's been impossible to get him to talk about anything else! That dwarf really is getting strange in his old age... Ah, and by the way, {{numberOfPetsNotSeen}} species still elude him according to my register.",
-          "{emote:smallEvents.dwarfPetFan} Tell me, do you know Talvar of the mountains? This brave dwarf sends me glowing letters about a {{pet}} he came across! Frankly, I've never seen him in such a state... If you ask me, there are {{numberOfPetsNotSeen}} other creatures that could put him in the same state!",
-          "{emote:smallEvents.dwarfPetFan} Ah, that reminds me... My friend Talvar des cimes has been going absolutely crazy about a {{pet}} lately. He's writing me whole poems about it, can you believe it? Anyway, if you ever want to do business with him, my archives show {{numberOfPetsNotSeen}} species he's never seen!",
-          "{emote:smallEvents.dwarfPetFan} I don't know if you've ever met Talvar, but this dwarf collector is becoming increasingly eccentric! His latest whim? A {{pet}} he spotted and can't stop describing to me in minute detail... Between us, {{numberOfPetsNotSeen}} other creatures are still waiting to be discovered.",
-          "{emote:smallEvents.dwarfPetFan} Speaking of strange things... Talvar of the Heights has sent me three letters this week, all about the same {{pet}} ! I'm beginning to worry about his sanity... That said, if you want to please him, he's still unaware of the existence of {{numberOfPetsNotSeen}} species in our country.",
-          "{emote:smallEvents.dwarfPetFan} Oh, I have a funny anecdote! Old Talvar wrote me that he'd dreamt of a {{pet}} three nights in a row after meeting him. Frankly, I don't know what to think of him anymore! Anyway, if it's any help, my calculations show that he still has {{numberOfPetsNotSeen}} discoveries to make.",
-          "{emote:smallEvents.dwarfPetFan} You'll never guess... Talvar of the Mountains sent me a detailed sketch of a {{pet}} with a fifteen-page letter to go with it! That dwarf really has too much time on his hands... By the way, according to my inventory, {{numberOfPetsNotSeen}} creatures have never received such artistic treatment from him!",
-          "{emote:smallEvents.dwarfPetFan} I've been getting some very curious news from Talvar lately. I hear he's started imitating the cries of a {{pet}} he met! The other mountain dwarves are starting to look at him strangely... If you want to change his mind, {{numberOfPetsNotSeen}} other species could occupy his mind!",
-          "{emote:smallEvents.dwarfPetFan} Ah, before I forget... My correspondent Talvar is going through a rather... peculiar phase. He has named a {{pet}} he has seen and is writing him letters! I really don't know what to say to him... Well, if you're ever in the area, {{numberOfPetsNotSeen}} creatures remain unexplored in his personal little world!",
-          "{emote:smallEvents.dwarfPetFan} A few days ago, I received a letter from my friend Talvar. This dwarf has passed on to me his passion for animals, but sometimes he's a bit careless... so he often asks me for advice on certain species. This time, he's asking me the best way to approach a {{pet}} : I wonder what he's got up his sleeve. By compiling all our correspondence, I've come up with a list of animals he'd like to observe, and there are many: {{numberOfPetsNotSeen}} creatures yet to be discovered!",
-          "{emote:smallEvents.dwarfPetFan} Oh, funny story! Talvar tried to train a wild {{pet}} last week... He ended up with three bumps on his head and a smug grin! This dwarf is incorrigible. I'm worried about him because he told me about at least {{numberOfPetsNotSeen}} other species he hopes to tame!",
-          "{emote:smallEvents.dwarfPetFan} You know what a merchant told me on his way back from the mountains? He saw Talvar building a little house for one {{pet}} ! Apparently, he even knitted him a scarf... I don't know what to think of this dwarf anymore. According to my records, {{numberOfPetsNotSeen}} creatures could benefit from the same preferential treatment!",
-          "{emote:smallEvents.dwarfPetFan} I've learned that Talvar has recently taken up cooking... to prepare special dishes for a {{pet}} he's met! His cave mushroom soup is said to be all the rage with this species. Between you and me, {{numberOfPetsNotSeen}} other animals might deserve a personalized menu!",
-          "{emote:smallEvents.dwarfPetFan} My cousin, the blacksmith, tells me that Talvar commissioned a miniature suit of armor... to protect a {{pet}} from the elements! His love of creatures truly knows no bounds. If this keeps up, we'll have to equip the {{numberOfPetsNotSeen}} species he hasn't met yet!",
-          "{emote:smallEvents.dwarfPetFan} Incredible news from the heights! Talvar has organized a birthday party for a {{pet}} with berry cake and all. The other dwarves think he's lost his marbles, but I find it touching. Imagine if he discovered the {{numberOfPetsNotSeen}} other creatures hanging around here!",
-          "{emote:smallEvents.dwarfPetFan} You're not going to believe this... Talvar writes ballads about a {{pet}} he met! Some weep with emotion, others with laughter... Perhaps {{numberOfPetsNotSeen}} more creatures would inspire his artistic genius!",
-          "{emote:smallEvents.dwarfPetFan} The news from Talvar's clan is... peculiar. It seems he's painted a giant portrait of a {{pet}} on the wall of his house! His wife isn't too happy about it, but he's beaming with pride because it's his favorite animal at the moment. If you ask me, maybe having {{numberOfPetsNotSeen}} other animal models would help him perfect his technique!",
-          "{emote:smallEvents.dwarfPetFan} I've heard that Talvar has taken to meditating with a {{pet}} on the mountaintop... They sit together for hours, it seems! The village elders speak of an extraordinary spiritual connection. Who knows, {{numberOfPetsNotSeen}} other spiritual guides may be waiting for him!",
-          "{emote:smallEvents.dwarfPetFan} The latest rumour: Talvar has learned the language of a {{pet}} and is holding long conversations with it! The other dwarves hear him talking to himself in his forge... well, not alone, apparently! {{numberOfPetsNotSeen}} potential interlocutors could enrich his animal vocabulary!",
-          "{emote:smallEvents.dwarfPetFan} According to my latest calculations, {{numberOfPetsNotSeen}} species remain to be discovered for Talvar... This dwarf is becoming increasingly obsessed with a {{pet}} he came across! He's been writing me flaming letters about it for weeks now.",
-          "{emote:smallEvents.dwarfPetFan} My archives show that {{numberOfPetsNotSeen}} creatures still elude Talvar... and guess what? He's just fallen under the spell of a {{pet}} ! Since then, it's been impossible to get him to talk about anything else in his letters.",
-          "{emote:smallEvents.dwarfPetFan} According to my records, {{numberOfPetsNotSeen}} animals are still waiting to be discovered by Talvar... But in the meantime, he's completely fascinated by a {{pet}} he's met! This dwarf will never cease to amaze me.",
-          "{emote:smallEvents.dwarfPetFan} If you want to know everything, {{numberOfPetsNotSeen}} species remain unknown to Talvar according to my notes... Yet he can't stop telling me about a {{pet}} he's spotted! His enthusiasm is truly contagious."
+          "{emote:smallEvents.dwarfPetFan} By the way, Talvar has been writing to me nonstop about a pet ({{pet}}) lately... I'm not sure what's wrong with him at the moment, but he seems completely obsessed! Anyway, according to my notes, he still has {{numberOfPetsNotSeen}} creatures to discover, if that's of any interest to you.",
+          "{emote:smallEvents.dwarfPetFan} You know, I received another letter from dear Talvar yesterday. He tells me he saw a pet ({{pet}}) and ever since, it's been impossible to get him to talk about anything else! That dwarf really is getting strange in his old age... Ah, and by the way, {{numberOfPetsNotSeen}} species still elude him according to my register.",
+          "{emote:smallEvents.dwarfPetFan} Tell me, do you know Talvar of the mountains? This brave dwarf sends me glowing letters about a pet ({{pet}}) he came across! Frankly, I've never seen him in such a state... If you ask me, there are {{numberOfPetsNotSeen}} other creatures that could put him in the same state!",
+          "{emote:smallEvents.dwarfPetFan} Ah, that reminds me... My friend Talvar of the Peaks has been going absolutely crazy about a pet ({{pet}}) lately. He's writing me whole poems about it, can you believe it? Anyway, if you ever want to do business with him, my archives show {{numberOfPetsNotSeen}} species he's never seen!",
+          "{emote:smallEvents.dwarfPetFan} I don't know if you've ever met Talvar, but this dwarf collector is becoming increasingly eccentric! His latest whim? A pet ({{pet}}) he spotted and can't stop describing to me in minute detail... Between us, {{numberOfPetsNotSeen}} other creatures are still waiting to be discovered.",
+          "{emote:smallEvents.dwarfPetFan} Speaking of strange things... Talvar of the Heights has sent me three letters this week, all about the same pet ({{pet}})! I'm beginning to worry about his sanity... That said, if you want to please him, he's still unaware of the existence of {{numberOfPetsNotSeen}} species in our lands.",
+          "{emote:smallEvents.dwarfPetFan} Oh, I have a funny anecdote! Old Talvar wrote me that he'd dreamt of a pet ({{pet}}) three nights in a row after coming across it. Frankly, I don't know what to think of him anymore! Anyway, if it's any help, my calculations show that he still has {{numberOfPetsNotSeen}} discoveries to make.",
+          "{emote:smallEvents.dwarfPetFan} You'll never guess... Talvar of the Mountains sent me a detailed sketch of a pet ({{pet}}) with a fifteen-page letter to go with it! That dwarf really has too much time on his hands... By the way, according to my inventory, {{numberOfPetsNotSeen}} creatures have never received such artistic treatment from him!",
+          "{emote:smallEvents.dwarfPetFan} I've been getting some very curious news from Talvar lately. I hear he's started imitating the cries of a pet ({{pet}}) he met! The other mountain dwarves are starting to look at him strangely... If you want to take his mind off it, {{numberOfPetsNotSeen}} other species could occupy it!",
+          "{emote:smallEvents.dwarfPetFan} Ah, before I forget... My correspondent Talvar is going through a rather... peculiar phase. He has given a name to a pet ({{pet}}) he saw and is writing it letters! I really don't know what to say to him... Well, if you're ever in the area, {{numberOfPetsNotSeen}} creatures remain unexplored in his personal little world!",
+          "{emote:smallEvents.dwarfPetFan} A few days ago, I received a letter from my friend Talvar. This dwarf has passed on to me his passion for animals, but sometimes he's a bit careless... so he often asks me for advice on certain species. This time, he's asking me the best way to approach a pet ({{pet}}): I wonder what he's got up his sleeve. By compiling all our correspondence, I've come up with a list of animals he'd like to observe, and there are many: {{numberOfPetsNotSeen}} creatures yet to be discovered!",
+          "{emote:smallEvents.dwarfPetFan} Oh, funny story! Talvar tried to train a wild pet ({{pet}}) last week... He ended up with three bumps on his head and a blissful smile! This dwarf is incorrigible. I'm worried about him because he told me about at least {{numberOfPetsNotSeen}} other species he hopes to tame!",
+          "{emote:smallEvents.dwarfPetFan} You know what a merchant told me on his way back from the mountains? He saw Talvar building a little house for a pet ({{pet}})! Apparently, he even knitted it a scarf... I don't know what to think of this dwarf anymore. According to my records, {{numberOfPetsNotSeen}} creatures could benefit from the same preferential treatment!",
+          "{emote:smallEvents.dwarfPetFan} I've learned that Talvar has recently taken up cooking... to prepare special dishes for a pet ({{pet}}) he's met! His cave mushroom soup is said to be all the rage with this species. Between you and me, {{numberOfPetsNotSeen}} other animals might deserve a personalized menu!",
+          "{emote:smallEvents.dwarfPetFan} My cousin, the blacksmith, tells me that Talvar commissioned a miniature suit of armor from him... to protect a pet ({{pet}}) from the elements! His love of creatures truly knows no bounds. If this keeps up, we'll have to equip the {{numberOfPetsNotSeen}} species he hasn't met yet!",
+          "{emote:smallEvents.dwarfPetFan} Incredible news from the heights! Talvar is said to have organized a birthday party for a pet ({{pet}}) with berry cake and all. The other dwarves think he's lost his marbles, but I find it touching. Imagine if he discovered the {{numberOfPetsNotSeen}} other creatures hanging around here!",
+          "{emote:smallEvents.dwarfPetFan} You're not going to believe this... Talvar writes ballads about a pet ({{pet}}) he met! Some weep with emotion, others with laughter... Perhaps {{numberOfPetsNotSeen}} more creatures would inspire his artistic genius!",
+          "{emote:smallEvents.dwarfPetFan} The news from Talvar's clan is... peculiar. It seems he's painted a giant portrait of a pet ({{pet}}) on the wall of his house! His wife isn't too happy about it, but he's beaming with pride because it's his favorite animal at the moment. If you ask me, maybe having {{numberOfPetsNotSeen}} other animal models would help him perfect his technique!",
+          "{emote:smallEvents.dwarfPetFan} I've heard that Talvar has taken to meditating with a pet ({{pet}}) on the mountaintop... They sit together for hours, it seems! The village elders speak of an extraordinary spiritual connection. Who knows, {{numberOfPetsNotSeen}} other spiritual guides may be waiting for him!",
+          "{emote:smallEvents.dwarfPetFan} The latest rumor: Talvar is said to have learned the language of a pet ({{pet}}) and to hold long conversations with it! The other dwarves hear him talking to himself in his forge... well, not alone, apparently! {{numberOfPetsNotSeen}} potential conversation partners could enrich his animal vocabulary!",
+          "{emote:smallEvents.dwarfPetFan} According to my latest calculations, {{numberOfPetsNotSeen}} species remain to be discovered for Talvar... This dwarf is becoming increasingly obsessed with a pet ({{pet}}) he came across! He's been writing me passionate letters about it for weeks now.",
+          "{emote:smallEvents.dwarfPetFan} My archives show that {{numberOfPetsNotSeen}} creatures still elude Talvar... and guess what? He's just fallen under the spell of a pet ({{pet}})! Since then, it's been impossible to get him to talk about anything else in his letters.",
+          "{emote:smallEvents.dwarfPetFan} According to my records, {{numberOfPetsNotSeen}} animals are still waiting to be discovered by Talvar... But in the meantime, he's completely fascinated by a pet ({{pet}}) he's met! This dwarf will never cease to amaze me.",
+          "{emote:smallEvents.dwarfPetFan} If you want to know everything, {{numberOfPetsNotSeen}} species remain unknown to Talvar according to my notes... Yet he can't stop telling me about a pet ({{pet}}) he's spotted! His enthusiasm is truly contagious."
         ]
       },
       "questMasterBadge": {
@@ -2378,7 +2423,14 @@
         "name": "{emote:potions.102} $t(models:potions.102)"
       }
     },
-    "remedyInfo": "{emote:itemNatures.8} Effect of one dose: {{affections}}"
+    "remedyInfo": "{emote:itemNatures.8} Effect of one dose: {{affections}}",
+    "boughtTooMuchRemedies": "The apothecary will not sell you any more remedies this week.",
+    "apothecaryRanks": {
+      "newcomer": "newcomers'",
+      "adventurer": "adventurers'",
+      "veteran": "veterans'",
+      "renowned": "renowned adventurers'"
+    }
   },
   "classesInfo": {
     "title": {
@@ -2449,7 +2501,8 @@
       "dailyBonus": "Daily bonus",
       "petExpedition": "Pet expedition completed",
       "gardenPlantReady": "Garden plant ready to be harvested",
-      "gardenAllPlantsReady": "All the plants in the garden that are ready to be harvested"
+      "gardenAllPlantsReady": "All the plants in the garden that are ready to be harvested",
+      "royalLetter": "Letter from the king"
     },
     "enableAll": "Enable all",
     "disableAll": "Disable all",
@@ -2709,6 +2762,37 @@
               "hint": "*The Moon and the Sun only rarely hide. The astronomer will warn you.*"
             }
           }
+        },
+        "sealedLetter": {
+          "name": "The sealed letter",
+          "icon": "{emote:other.sealedLetter}",
+          "description": "Sir Rowan, an old companion-in-arms of King Aubéric, takes under his wing the Contest candidates who are sent to him. His lessons lead further than it seems, and he does not always train alone.",
+          "steps": {
+            "meetRowan": {
+              "label": "Meet Sir Rowan",
+              "hint": "*The king sends his new candidates to Sir Rowan, in Boug-Coton. The old knight also travels the roads of the continent and is glad to stop beside adventurers.*"
+            },
+            "threeLessons": {
+              "label": "Receive three lessons from Sir Rowan",
+              "hint": "*Sir Rowan slips a combat tip to the adventurers he meets on the roads. He has many to give.*"
+            },
+            "winPvp": {
+              "label": "Win a fight against another candidate",
+              "hint": "• Minimum level {{level}}\n• Start a fight with {command:fight}"
+            },
+            "joinGuild": {
+              "label": "Join a guild",
+              "hint": "• Minimum level {{level}}\n• Accept an invitation ({command:guildinvite}) or found your own guild with {command:guildcreate}"
+            },
+            "fightIslandMonster": {
+              "label": "Face a monster of the island",
+              "hint": "• Minimum level {{level}}\n• *On the roads, a captain sometimes offers to take you aboard for an island infested with monsters.*"
+            },
+            "meetGuide": {
+              "label": "Discover Sir Rowan's pupil",
+              "hint": "*Sir Rowan sometimes trains away from the roads, with a hooded pupil he says nothing about.*"
+            }
+          }
         }
       }
     },
@@ -2722,7 +2806,10 @@
     "dailyFinished": "You've completed today's mission! Check back {{time}}.",
     "noCurrentMissions": "You can occasionally find additional missions to perform by requesting a report.",
     "missionDisplay_campaign": "{{mission}}\n{{progressionBar}} {{current, number}}/{{objective, number}}",
-    "missionDisplay_other": "{{mission}} (expire {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}"
+    "missionDisplay_other": "{{mission}} (expire {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}",
+    "onboardingAdvices": {
+      "spendTokens": "{emote:other.advice} In {command:report}, the **Forward** button spends a token to get you there faster. At the end of the road, a new encounter awaits you."
+    }
   },
   "guildDaily": {
     "rewardTitle": "{{guildName}} guild's reward:",
@@ -2847,7 +2934,8 @@
       },
       "attacker": "{emote:unitValues.attack} | **Attacker: {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Defender: {{pseudo}}**\n",
-      "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}"
+      "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}",
+      "affectedStat": " {emote:effects.{{affectionId}}}"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} and {{player2}} end their fight on a tie!**\n\n",
@@ -2889,17 +2977,17 @@
         "{{pet}} remains stoic, like a perfectly disciplined companion.",
         "{{pet}} displays a measured pride, the hallmark of excellent training.",
         "{{pet}} maintains his poised demeanor, the sign of an impeccable upbringing.",
-        "{{pet}} remains serene, like any beautifully trained pet.",
+        "{{pet}} keeps all its composure, like any admirably trained pet.",
         "{{pet}} retains his customary poise, the result of rigorous training.",
         "{{pet}} remains unperturbed, proof of its perfect conditioning.",
         "{{pet}} displays a quiet dignity, characteristic of quality training.",
         "{{pet}} maintains his poise, testifying to his exemplary training.",
         "{{pet}} remains impassive, a sign of accomplished training.",
         "{{pet}} retains his disciplined attitude, proof of a successful upbringing.",
-        "{{pet}} remains composed, like a perfectly trained companion.",
+        "{{pet}} keeps its countenance, just like a perfectly trained companion.",
         "{{pet}} displays a controlled serenity, the fruit of excellent training.",
         "{{pet}} maintains his composure, a sign of impeccable discipline.",
-        "{{pet}} remains poised, like any superbly trained animal."
+        "{{pet}} stays calm, like any superbly trained animal."
       ]
     },
     "fightActionChoose": {
@@ -2987,8 +3075,33 @@
       "aiChoose": "{emote:fightCommand.aiThinking} The opponent chooses an attack...",
       "affectionStartingState": {
         "set": {
-          "soaked": "{emote:effects.soaked} | Weighed down by soaked clothes, **{{fighter}}** starts the fight slowly."
+          "soaked": "{emote:effects.soaked} | Weighed down by soaked clothes, **{{fighter}}** starts the fight slowly.",
+          "injured": "{emote:effects.injured} | The wound of **{{fighter}}** reopens at the first exchange.",
+          "starving": "{emote:effects.starving} | On an empty stomach, **{{fighter}}** lacks strength for the first blows.",
+          "burning": "{emote:effects.burning} | The burn of **{{fighter}}** flares up again.",
+          "freezing": "{emote:effects.freezing} | The limbs of **{{fighter}}** are still numb with cold.",
+          "confounded": "{emote:effects.confounded} | **{{fighter}}** enters the fight still dazed.",
+          "scared": "{emote:effects.scared} | Frozen with fear, **{{fighter}}** struggles to react.",
+          "tired": "{emote:effects.tired} | Legs heavy, **{{fighter}}** enters the fight sluggishly.",
+          "slow": "{emote:effects.slow} | **{{fighter}}** limps through the first exchange.",
+          "famished": "{emote:effects.famished} | Drained, **{{fighter}}** lacks vigor for the first blows.",
+          "hypothermia": "{emote:effects.hypothermia} | Chilled to the bone, **{{fighter}}** has frozen limbs.",
+          "terrified": "{emote:effects.terrified} | Paralysed with terror, **{{fighter}}** does not react.",
+          "deadDrunk": "{emote:effects.deadDrunk} | Knocked out by drink, **{{fighter}}** is still half asleep.",
+          "infectedWound": "{emote:effects.infectedWound} | The infected wound of **{{fighter}}** is weakening from the very first exchange.",
+          "feverish": "{emote:effects.feverish} | Gripped by fever, **{{fighter}}** is delirious and strikes at random.",
+          "weakened": "{emote:effects.weakened} | Sick and on an empty stomach, **{{fighter}}** lacks strength for the first blows.",
+          "astray": "{emote:effects.astray} | Still dazed, **{{fighter}}** is trying to get their bearings."
+        },
+        "avoided": {
+          "burning": "{emote:effects.burning} | The $t(items:enchantments.{{enchantmentId}}) of **{{fighter}}** soothes the burn.",
+          "freezing": "{emote:effects.freezing} | The $t(items:enchantments.{{enchantmentId}}) of **{{fighter}}** warms the numb limbs.",
+          "infectedWound": "{emote:effects.infectedWound} | The $t(items:enchantments.{{enchantmentId}}) of **{{fighter}}** keeps the infection of the wound in check."
         }
+      },
+      "affectionShares": {
+        "damages": " (of which {{operator}}{{amount, number}}% {emote:effects.{{affectionId}}})",
+        "energy": " (healing {{operator}}{{amount, number}}% {emote:effects.{{affectionId}}})"
       }
     },
     "fightReward": {
@@ -3057,7 +3170,9 @@
         "draw_female": "No opponent was available: {{player}} faced off against {{guard}}, the king's guard, but the match ended in a draw. No glory was at stake in this battle.",
         "loss": "No opponent was available: {{player}} faced off against {{guard}}, the king's guard, and was defeated. No glory was at stake in this fight."
       }
-    }
+    },
+    "affectionWarning": "{emote:collectors.warning} **Your affliction will weigh on this fight:**\n{{affection}}",
+    "affectionOf": "\n\n**{{pseudo}}'s affliction:**\n{{affection}}"
   },
   "friendlyFight": {
     "errors": {
@@ -3269,7 +3384,7 @@
     "soldMessage": "You sold {{item}} for **{{value, number}}** {emote:unitValues.money}!",
     "soldMessageTitle": "{{pseudo}}, you sold an item.",
     "potionDestroyedTitle": "You have destroyed a potion.",
-    "potionDestroyedMessage": "**{{item}}** has been thrown away into a sink.",
+    "potionDestroyedMessage": "You poured **{{item}}** down a sink.",
     "soldMessageAlreadyOwnTitle": "{{pseudo}}, you have received a piece of equipment that you already have.",
     "titleChoiceEmbed": "{{pseudo}}, selling an item",
     "sellField": "{{name}} | {{value, number}} {emote:unitValues.money}",
@@ -3288,7 +3403,7 @@
     "noPet": "You don't have any pets to transfer and your guild's shelter is empty.",
     "confirmTransferTitle": "{{pseudo}}, the transfer has been completed.",
     "confirmSwitch": "**{{oldPet}}** now stays in the shelter and **{{newPet}}** follows you!",
-    "confirmDeposit": "**{{oldPet}}** has been moved to your guild's shelter!",
+    "confirmDeposit": "You have left **{{oldPet}}** in your guild's shelter!",
     "confirmWithdraw": "**{{newPet}}** now follows you!",
     "chooseActionTitle": "Pet transfer",
     "chooseActionDesc": "Choose an action to perform:",
@@ -3322,7 +3437,16 @@
     "feedDescription": "Choose food for **{{pet}}**:",
     "feedFoodBullet": "- **{{food}}** ({{amount, number}} / {{maxAmount, number}})",
     "cancelButton": "Cancel",
-    "feedWithoutGuildDesc": "Would you like to buy a treat for {{pet}} ?\n\n{{food}} | `{{price, number}}{emote:unitValues.money}`"
+    "feedWithoutGuildDesc": "Would you like to buy a treat for {{pet}} ?\n\n{{food}} | `{{price, number}}{emote:unitValues.money}`",
+    "rationEatenTitle": "{{pseudo}}, your pet is still waiting for its ration",
+    "rationEaten": {
+      "sick_carnivorousFood": "As you are about to hand the meat to **{{pet}}**, your stomach rumbles. You bite into it and gulp it down raw, under your pet's eyes. Soon after, your stomach turns.",
+      "sick_herbivorousFood": "You take out the salad meant for **{{pet}}**, but your stomach rumbles: you swallow it leaf by leaf, soil and all. Soon after, your stomach turns.",
+      "hungerCured": "You taste the soup meant for **{{pet}}**, then you cannot stop and empty the bowl to the last drop. A gentle warmth spreads through your belly.",
+      "stillHungry": "You taste the soup meant for **{{pet}}**, then you cannot stop and empty the bowl to the last drop. Your stomach is still asking for more.",
+      "spatOut": "You bite into the treat meant for **{{pet}}** and spit it out at once. Your pet sniffs the crumbs on the ground."
+    },
+    "rationEatenAffection": "You are now {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**."
   },
   "leagueReward": {
     "errors": {
@@ -3365,7 +3489,8 @@
         "confirmation": {
           "text": "{emote:guild.isOnBoat} Are you sure you want to join your guild on the boat?\nThe captain tells you that the journey **{{priceText}}**.\n\nDo you want to go to the island? You have {emote:unitValues.energy} **{{currentEnergy, number}}/{{maxEnergy, number}}**.",
           "priceText_zero": "is free of charge",
-          "priceText_other": "will cost {{gemsCost}} {emote:unitValues.gem}"
+          "priceText_other": "will cost {{gemsCost}} {emote:unitValues.gem}",
+          "affectionWarning": "{emote:collectors.warning} **Your affliction will weigh on your fights on the island:**\n{{affection}}"
         },
         "confirmed": "{{gainScore}} You join your guild on the boat.",
         "confirmedScore": "**{emote:unitValues.score} Points earned :** {{score, number}}\n"
@@ -3423,6 +3548,11 @@
       "leaderboardTitle": "{emote:other.crown} **Guard Hall of Fame**",
       "leaderboardEntry": "{{badge}} {{rank, number}}. **{{name}}**: {{guard}} {emote:classes.{{classId}}}, level {{level}}",
       "you": "You"
+    },
+    "affections": "\n**Conditions:**\n{{states}}",
+    "affectionOf": {
+      "me": "You — {{affection}}",
+      "opponent": "Opponent — {{affection}}"
     }
   },
   "deletecode": {

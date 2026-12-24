@@ -67,7 +67,7 @@
     "stories": [
       "sehen Sie eine Person, die Perotin verblüffend ähnlich sieht. Sie rennen auf ihn zu, aber er beschleunigt ebenfalls, wahrscheinlich aus Angst. Sie schaffen es, ihn einzuholen und merken, dass Sie sich in der Person geirrt haben. Sie entschuldigen sich schnell. Sie haben jedoch auf Ihrem Weg **{{timeDisplay}} {emote:unitValues.timeGain}** gewonnen.",
       "hören Sie einen Karren hinter sich. Der Mann in dem Wagen bietet Ihnen an, Sie an einem beliebigen Ort abzusetzen. Sie nehmen das Angebot an und nennen ihm Ihr Ziel. Nachdem Sie einige Kilometer gefahren sind, sagt Ihnen der Mann, dass er in eine andere Richtung als Sie fahren muss, also setzt er Sie ab und Sie bedanken sich. Sie verdienen **{{timeDisplay}} {emote:unitValues.timeGain}** auf Ihrer Fahrt.",
-      "erblicken Sie in der Ferne eine Kutsche. Vielleicht ist die Prinzessin an Bord! Du beschließt, mit ihr zu sprechen und rennst so schnell du kannst. Als Sie nahe genug herangekommen sind, müssen Sie enttäuscht feststellen, dass Sie sich ihr nicht nähern können, da die Kutsche von einem Reiterzug beschützt wird. Sie haben jedoch **{{timeDisplay}} {emote:unitValues.timeGain}** über Ihr Ziel gewonnen.",
+      "erblicken Sie in der Ferne die Kutsche des Königs. Sie beschließen, ihn zu fragen, wann er endlich die Krone abzugeben gedenkt, und laufen so schnell Sie können. Als Sie nahe genug sind, müssen Sie enttäuscht feststellen, dass Sie nicht herankommen: Ein Reiterzug schützt das Gefährt. Dennoch sind Sie Ihrem Ziel um **{{timeDisplay}} {emote:unitValues.timeGain}** näher gekommen.",
       "Sie nehmen einen kleinen Snack zu sich, als plötzlich ein Schatten auf Sie zukommt und ihn entwendet. Du verfolgst ihn sofort, aber du kannst ihn nicht einholen und gibst auf. Dieses Missgeschick hat Ihnen jedoch **{{timeDisplay}} {emote:unitValues.timeGain}** auf Ihrer Reise erspart.",
       "sehen Sie eine Person, die Gruffo verblüffend ähnlich sieht. Sie rennen auf ihn zu, aber er beschleunigt ebenfalls, wahrscheinlich aus Angst. Nachdem Sie ihn eingeholt haben, stellen Sie fest, dass es sich gar nicht um die Person handelt, die Sie erwartet hatten. Sie haben jedoch auf Ihrem Weg **{{timeDisplay}} {emote:unitValues.timeGain}** gewonnen.",
       "ein heller Punkt zieht Ihre Aufmerksamkeit auf sich. Ihre Neugier treibt Sie dazu, zur Lichtquelle zu laufen. Es ist zwar nur eine gewöhnliche Kupfermünze, aber sie hat Ihnen **{{timeDisplay}} {emote:unitValues.timeGain}** auf Ihrem Weg gespart.",
@@ -144,7 +144,7 @@
     "stories": [
       "bemerken Sie ein Boot, das am Straßenrand steht. Der Kapitän spricht Sie an und bietet Ihnen ein aufregendes Abenteuer auf einer monsterverseuchten Insel an. Er weist Sie auch darauf hin, dass {{priceText}}.",
       "ein Mann nähert sich Ihnen und fragt Sie, ob Sie an seinen Diensten interessiert wären. Er sagt, er sei Kapitän eines Schiffes, das zwischen dem Festland und einer geheimnisvollen Insel voller Monster verkehrt. Er sagt, er könne Sie dorthin bringen, wenn Sie ein ereignisreiches Abenteuer suchen, und fügt hinzu, dass {{priceText}}.",
-      "Sie werden von einem Mann in Seemannskleidung und mit dem Wappen des Königs angesprochen. Er erklärt Ihnen, dass er einige der Abenteurer, die um die Hand der Prinzessin kämpfen, auf eine Insel voller Monster schicken will, die das Königreich gerne loswerden möchte. Er sagt auch, dass ein Schiff bereit ist, zu dieser Insel zu fahren, und fragt Sie, ob Sie dabei mitmachen wollen. {{priceText}}.",
+      "werden Sie von einem Mann in Seemannskleidung angesprochen, der das Wappen des Königs trägt. Er erklärt Ihnen, dass er versucht, einige Kandidaten des Wettstreits auf eine Insel voller Monster zu schicken, die das Königreich gern loswäre. Er sagt auch, dass ein Schiff bereitliegt, um zu dieser Insel zu fahren, und fragt, ob Sie dabei sind. Er fügt hinzu: {{priceText}}.",
       "werden Sie von einem großen, bärtigen Mann angesprochen, der sich als Anführer einer in der Region bekannten Söldnergruppe vorstellt. Er sagt Ihnen, dass er Ihnen ein unglaubliches Angebot machen kann. Sie sollen als Monsterjäger auf eine neue, mysteriöse Insel reisen, auf der es viele Möglichkeiten und Gefahren gibt. Er fügt auch hinzu, dass {{priceText}}."
     ],
     "priceFree": "die Reise **ist kostenlos**",
@@ -154,10 +154,11 @@
     "endStoryAcceptWithMember": "{{gainScore}} Sie stimmen zu und als Sie an Bord gehen, bemerken Sie, dass sich bereits ein Mitglied Ihrer Gilde auf dem Schiff befindet. Sie schließen sich ihm an und machen sich auf den Weg zur Insel.",
     "endStoryRefuse": "Sie lehnen das Angebot höflich ab und setzen Ihren Weg fort.",
     "notEnoughGems": "Sie stimmen zu, aber als Sie bezahlen wollen, stellen Sie fest, dass Sie nicht genug Geld haben, um zu bezahlen. Sie gehen also enttäuscht weg.",
-    "confirmedScore": "**{emote:unitValues.score} Gewonnene Punkte:** {{score, number}}\n"
+    "confirmedScore": "**{emote:unitValues.score} Gewonnene Punkte:** {{score, number}}\n",
+    "fearful": "{emote:effects.{{affectionId}}} Schon beim Anblick des schaukelnden Schiffes krampft sich Ihr Magen zusammen: Sie trauen sich nicht an Bord."
   },
   "lottery": {
-    "intro": "Sie kreuzen den Weg eines Mannes, der Sie anspricht. Sie sind neugierig und bleiben stehen. Dieser bietet Ihnen an, an einem von ihm entwickelten Glücksspiel teilzunehmen. Sie können zwischen verschiedenen Belohnungsstufen wählen.\n\n{emote:collectors.lottery.easy} Kleine Belohnung\n{emote:collectors.lottery.medium} Mittlere Belohnung\n{emote:collectors.lottery.hard} Große Belohnung\n",
+    "intro": "Sie begegnen einem Mann, der Sie anspricht. Neugierig bleiben Sie stehen. Er lädt Sie zu einem Glücksspiel ein, das er selbst erfunden hat. Sie können zwischen mehreren Gewinnstufen wählen.",
     "easy": {
       "success": "Sie nehmen teil und schaffen es, einen Preis zu gewinnen, den der Mann Ihnen überreicht, bevor er geht.",
       "fail": "Sie verlieren beim Mensch-ärgere-dich-nicht-Spiel. Die Teilnahme war jedoch kostenlos. Sie beschließen daher, Ihre Reise fortzusetzen."
@@ -178,6 +179,11 @@
       "money": " Sie haben gewonnen **{{reward, number}}{emote:unitValues.money}**!",
       "guildXp": " Ihre Gilde gewinnt **{{reward, number}} {emote:unitValues.xp}**.",
       "points": " Sie haben **{{reward, number}} {emote:unitValues.score}** gewonnen."
+    },
+    "choices": {
+      "easy": "Kleiner Gewinn",
+      "medium": "Mittlerer Gewinn",
+      "hard": "Großer Gewinn"
     }
   },
   "limoges": {
@@ -223,7 +229,12 @@
       "money": "Verärgert über Ihr mangelndes Staunen verlangt er von Ihnen einen Obolus \"für den Unterhalt der heiligen Öfen und den Ruhm der Handwerker\". Um den lästigen Mann loszuwerden, geben Sie ihm schließlich widerwillig **{{amount, number}} {emote:unitValues.lostMoney}**.",
       "time": "Der Fremde weigert sich hartnäckig, Sie gehen zu lassen, ohne Ihnen jedes Wunder der Stadt im Detail vor Augen geführt zu haben. Seine endlose Schwärmerei hält Sie **{{amountDisplay}} :clock2:** auf."
     },
-    "failureFallback": "Der Fremde verbeugt sich mit einer enttäuschten Steifheit, bevor er sich wortlos entfernt und Sie bitter über Ihren mangelnden Enthusiasmus nachdenken lässt."
+    "failureFallback": "Der Fremde verbeugt sich mit einer enttäuschten Steifheit, bevor er sich wortlos entfernt und Sie bitter über Ihren mangelnden Enthusiasmus nachdenken lässt.",
+    "maskedQuestions": [
+      "Er endet mit einer Frage, doch die Wörter geraten in Ihrem Kopf durcheinander, und Sie erfassen ihren Sinn nicht.",
+      "Er stellt Ihnen eine Frage. So sehr Sie auch die Ohren spitzen, seine Worte entgleiten Ihnen eines nach dem anderen.",
+      "Er wartet auf Ihre Antwort auf eine Frage, die Sie nicht verstanden haben: Ihre Gedanken verschwimmen, sobald er spricht."
+    ]
   },
   "interactOtherPlayers": {
     "playerDisplayRanked": "**{{pseudo}}** ({{rank, number}} {emote:top.congrats})",
@@ -242,7 +253,7 @@
     "top10": [
       "Auf deinem Weg triffst du eine wichtige Person. Tatsächlich ist {{playerDisplay}} in den Top 10!",
       "Das ist unglaublich! Wenn Sie einen Weg entlanggehen, treffen Sie einen der aktuellen Helden! Sie kennen ihn bestimmt ist {{playerDisplay}} Sie haben ihn in den Top 10 gesehen! Dieses Ereignis hellt Ihren Tag auf.",
-      "Sie sprechen mit einer bekannten Figur unter den Abenteurern, die um die Hand der Prinzessin konkurrieren. Es ist {{playerDisplay}}, der zu den Top 10 gehört!"
+      "Sie sprechen mit einer bekannten Gestalt unter den Kandidaten des Wettstreits. Es ist {{playerDisplay}}, unter den besten 10!"
     ],
     "top50": [
       "Sie treffen eine Person, deren Name Ihnen bekannt vorkommt? Tatsächlich hat sich {{playerDisplay}} einen Platz in den Top 50 gesichert!",
@@ -260,7 +271,7 @@
       "Es wird gemunkelt, dass ein Mitglied einer mächtigen Gilde seinen Weg auf demselben Weg wie du zurücklegt. Tatsächlich sehen Sie {{playerDisplay}} in der Ferne vorbeiziehen!"
     ],
     "beginner": [
-      "Es gibt für alles einen Anfang! Sie lernen {{playerDisplay}} kennen, der am Anfang seines Abenteuers steht, das der Prinzessin gewidmet ist.",
+      "Aller Anfang muss sein! Sie lernen {{playerDisplay}} kennen, gerade erst in den Wettstreit eingestiegen.",
       "Ein Passant geht an Ihnen vorbei und Sie erkennen ihn schnell: Es ist {{playerDisplay}}. Ein kleiner Neuling, aber angenehm und sympathisch!",
       "Sie machen eine fünfminütige Pause, um auf andere Gedanken zu kommen. Dazu trainieren Sie {{playerDisplay}}, die das Spiel gerade erst begonnen hat."
     ],
@@ -581,6 +592,41 @@
         "Sie begegnen {{playerDisplay}}, dessen Wangen eingefallen sind und dessen Blick an Ihrer Tasche klebt. Sie haben ihm nichts anzubieten und gehen etwas schneller.",
         "{{playerDisplay}} sucht am Wegesrand nach etwas Essbarem. Er ist so mager, dass ihm die Kleider um den Leib schlottern.",
         "Sie finden {{playerDisplay}}, der auf einem Stein sitzt und zu schwach zum Aufstehen ist. Sein Magen knurrt so laut, dass Sie ihn schon von Weitem hören."
+      ],
+      "working": [
+        "Sie begegnen {{playerDisplay}} bei der Arbeit. Ein kurzer Gruß, dann geht es zurück an die Aufgaben.",
+        "{{playerDisplay}} ist ganz von den Pflichten in Anspruch genommen und kann nicht verweilen. Sie setzen Ihren Weg fort, ohne zu stören.",
+        "{{playerDisplay}} steckt mitten in der Arbeit, mit hochgekrempelten Ärmeln und schweißgebadet. Ein Winken gibt es, doch zum Stehenbleiben ist keine Zeit, offenbar drängt eine Aufgabe."
+      ],
+      "burning": [
+        "Sie begegnen {{playerDisplay}}, von Flammen umgeben! Schreiend und in alle Richtungen rennend versucht die Gestalt, das Feuer zu löschen.",
+        "{{playerDisplay}} läuft schreiend vor Schmerz an Ihnen vorbei, während Flammen um den Körper tanzen. Vorsichtig weichen Sie zurück, um nicht vom Feuer erfasst zu werden.",
+        "Sie bemerken {{playerDisplay}}, wie sich die Gestalt am Boden wälzt und verzweifelt versucht, die Flammen zu ersticken. Die Lage scheint ernst!"
+      ],
+      "burned": [
+        "Sie begegnen {{playerDisplay}} mit sichtbaren Brandspuren an Kleidern und Haut. Mit vorsichtigen Schritten geht es voran, offensichtlich noch von einem Unfall mit Feuer mitgenommen.",
+        "{{playerDisplay}} geht mit schmerzverzerrtem Gesicht an Ihnen vorbei. Die Kleider sind geschwärzt und rauchen, offenbar gab es vor Kurzem Ärger mit Flammen.",
+        "Sie bemerken {{playerDisplay}}, langsam unterwegs, mit angesengtem Haar und geröteter Haut, Zeichen großer Hitze vor Kurzem. Nach einem schwachen Gruß geht es weiter."
+      ],
+      "slow": [
+        "Sie holen {{playerDisplay}} ein, humpelnd unterwegs. Jeder Schritt tut weh, doch stehen bleiben will die Gestalt nicht.",
+        "{{playerDisplay}} geht so langsam, dass Sie vorbeiziehen, ohne sich zu beeilen. Die Füße scheinen zu schmerzen.",
+        "Sie begegnen {{playerDisplay}}, auf einen Stock gestützt, um die Füße zu entlasten. Mit einem Wink werden Sie vorbeigelassen."
+      ],
+      "hypothermia": [
+        "Sie begegnen {{playerDisplay}} mit blauen Lippen und am ganzen Leib zitternd. Der fest zusammengezogene Umhang wärmt nicht.",
+        "{{playerDisplay}} geht ganz steif und von Raureif bedeckt daher. Die Zähne klappern so laut, dass Sie die Gestalt kommen hören.",
+        "Sie finden {{playerDisplay}} zusammengekauert neben der Asche eines erloschenen Feuers. Sie lassen etwas trockenes Holz da, bevor Sie weiterziehen."
+      ],
+      "infectedWound": [
+        "Sie begegnen {{playerDisplay}} mit einem schmutzigen Verband um den Arm. Die Wunde darunter ist rot und geschwollen, und jeder Schritt schmerzt.",
+        "{{playerDisplay}} sitzt am Wegrand und reinigt eine nässende Wunde. Die Stirn glüht, und das Gesicht ist grau.",
+        "Ein unangenehmer Geruch erreicht Sie, noch bevor Sie {{playerDisplay}} sehen: Die Wunde hat sich entzündet, und nun wird ein Heiler gesucht."
+      ],
+      "astray": [
+        "Sie begegnen {{playerDisplay}} zum dritten Mal an diesem Tag, jedes Mal in eine andere Richtung unterwegs. Das scheint gar nicht aufzufallen.",
+        "{{playerDisplay}} betrachtet ein Schild, kratzt sich am Kopf und geht dann genau in die entgegengesetzte Richtung.",
+        "Sie finden {{playerDisplay}} mit verlorenem Blick an einer Kreuzung sitzend. Weder das Woher noch das Wohin ist noch bekannt."
       ]
     },
     "good_karma": [
@@ -637,7 +683,7 @@
       "Seit dem letzten Bericht ist nichts Wichtiges passiert.",
       "Keine nennenswerten Ereignisse seit dem letzten Mal.",
       "Die Hunde bellen und die Karawane zieht vorbei. Sie setzen Ihren Weg ruhig fort.",
-      "Die Prinzessin kommt Ihnen näher! Zumindest ist das Ihr Eindruck... Sie setzen Ihren Weg fort."
+      "Die Krone rückt näher! Zumindest kommt es Ihnen so vor... Sie setzen Ihren Weg fort."
     ]
   },
   "winEnergyOnIsland": {
@@ -684,23 +730,23 @@
       "Auf Ihrem Weg kommt ein Reiter angaloppiert und hält vor Ihnen an. Er sagt, er suche **{{pseudo}}**. Auf Ihren forschenden Blick hin fügt er hinzu: \"{{sentence}}\"."
     ],
     "members": {
-      "Nysvaa": "ein Anwärter auf die Hand der Prinzessin, der sie nicht durch einen Kampf gewinnen will, sondern indem er auf seinen Abenteuern seine Überlegung unter Beweis stellt (und durch sein Glück ein wenig... sehr viel)",
-      "Thero1st": "Er ist einer der ersten Teilnehmer am Wettbewerb um die Hand der Prinzessin und ein Spitzenkoch, der sich auf Oktopus-Spieße spezialisiert hat. Er nimmt den Wettbewerb jedoch auf die leichte Schulter und verbringt lieber Zeit in seinen Ständen mit seinen Tieren.",
+      "Nysvaa": "ein Kandidat des Wettstreits, der ihn nicht durch Kampf gewinnen will, sondern indem er bei seinen Erlebnissen seinen Verstand beweist (und durch sein ein wenig... sehr großes Glück)",
+      "Thero1st": "einer der ersten Kandidaten des Wettstreits und großer Chefkoch, spezialisiert auf Krakenspieße; dieser Kämpfer nimmt den Wettstreit allerdings auf die leichte Schulter und verbringt lieber Zeit mit seinen Tieren an seinen Ständen",
       "Oscar": "ein armseliger Krieger, der zu seiner Blütezeit aus einer alten, längst vergangenen Zeit die Rangliste mit seinen Punkten und seinem Wissen dominierte",
       "QQtin": "ein treuer Ritter, der dank des Geschenks des Himmels viele Feinde besiegt und dazu beigetragen hat, dass diese Welt besser geworden ist",
       "LePourfendeur": "ein erfahrener Abenteurer, der gerne spart, vielleicht ein bisschen zu viel. Früher war er sehr aktiv, jetzt ist er etwas ruhiger geworden, gehört aber immer noch zu den Besten.",
-      "Ines": "eine Kämpferin aus den Anfängen dieser Welt, die leider aus Zeitmangel immer weniger für sie kämpft, aber immer noch im Rennen um die Prinzessin, na ja, eher um den Prinzen, ist. Treue Anhängerin des Kyutismus",
+      "Ines": "eine Kämpferin aus den Anfängen dieser Welt, die leider aus Zeitmangel immer seltener für sie kämpft, aber im Rennen um die Krone bleibt. Treue Anhängerin des Kyutismus",
       "romain22222": "ein großer Intellekt, der sowohl versucht, Situationen optimal zu lösen, als auch sie zu erschaffen. Dieser diskutiert zu viel, viel zu viel, mit den Minnesängern und seinen Anhängern und meidet Zelte im Wald.",
       "Asemerald": "ein Abenteurer, der sich vom Glück treiben lässt und für seine unvorstellbare Feuerkraft bekannt ist",
-      "Izuku": "ein reicher Erfinder, der für die schöne Prinzessin einen Liebestrank herstellte, der jedoch von einem Händler gestohlen wurde",
+      "Izuku": "ein reicher Erfinder, der einen Trank schuf, mit dem er sich die Krone sichern wollte, ihn sich aber von einem Händler stehlen ließ",
       "Draft": "ein alter Gott, der die Welt, in der alle leben, erschaffen hat. Er ist erstaunt über die Fähigkeiten seines Volkes und wandert unter ihnen umher, während er daran arbeitet, ihre Erfahrungen zu perfektionieren.",
-      "Royal": "ein kampferprobter Unternehmer, der Geld über Moral stellt. Er liebt Turniere und zögert nicht, für die Prinzessin zu kämpfen.",
+      "Royal": "ein erfahrener Unternehmer, dem Geld mehr gilt als Moral. Er liebt Turniere und wird nicht zögern, um die Krone zu kämpfen",
       "Max": "ein verrückter Erfinder, der das Reisen liebt. Er ist der einzige, der eines Tages das Land der Drachen durchwandert hat. Der Legende nach haben seine Projekte die Menschheit fast alle an den Rand des Aussterbens gebracht",
       "Eagle": "ein Drachenzüchter, der die ersten Staatsstreiche des Königreichs angeführt hat",
       "DeadAngelV6": "ein gewöhnlicher Mensch, der das Leben liebt. Essen ist eine seiner Leidenschaften. Füttern Sie ihn, wenn Sie ihm begegnen",
       "Kyusaki": "der erste Hohepriester des Kyutismus, er führt eine inkognito Meditationsroute unter den Abenteurern der Welt und gibt oft Ratschläge an diejenigen, die ihn darum bitten.",
       "Greninja_san": "Er nutzte seine vielfältigen Kenntnisse, um sich in das Leben der Menschen zu integrieren und die Regeln ihrer Magie zu erlernen.",
-      "nwcubeok": "ein berühmter Zauberer, der durch das Land reist, um für seine Zauberkünste zu werben. Er hofft, dass die Prinzessin sie zu schätzen weiß",
+      "nwcubeok": "ein berühmter Zauberer, der durch das Land zieht, um für seine Zauberkünste zu werben. Er hofft, dass der König sie zu schätzen weiß",
       "SuperBananeNinja": "ein unauffälliger Magier, der durch die Lande zieht, meist einsam, oft heilsam, mit bunt zusammengewürfelten Manieren und verwirrenden Tricks, aber immer stramm in den Stiefeln",
       "Hitori": "eine völlig inkohärente Künstlerin, die sich durch ihre ungewöhnliche Dynamik auszeichnet. Sie fragt jeden, der ihr zuhört, ob er weiß, wo sich die Götter verstecken, und ist berüchtigt für ihr außergewöhnliches Pech, das zur Zerstörung vieler Gebäude geführt hat.",
       "Pietagorh": "der Leiter einer Vereinigung, die jungen Abenteurern hilft, sich zu verbessern. Gerüchten zufolge ist er in der Lage, die Grenzen dieser Welt zu bestimmen.",
@@ -882,7 +928,7 @@
       "house": "so groß wie ein Haus",
       "tower": "so hoch wie ein Schlossturm",
       "village": "so breit wie Coco Village",
-      "city": "so groß wie die ganze Stadt Forte",
+      "city": "so groß wie ganz Ville Forte",
       "mountain": "so groß wie ein Berg"
     },
     "agendaTitle": "Das erwartet er in den nächsten zwei Tagen:",
@@ -945,7 +991,7 @@
   },
   "botFacts": {
     "stories": [
-      "erhalten Sie einen Brief vom König. Der König schreibt Ihnen einen Brief über den Wettbewerb um die Hand der Prinzessin, an dem Sie teilnehmen. Als Sie den Brief lesen, stellen Sie fest, dass {{botFact}} Sie sich wieder auf den Weg machen.",
+      "erhalten Sie ein Schreiben des Königs. Er schreibt Ihnen über den Wettstreit, an dem Sie teilnehmen. Beim Lesen des Briefes erfahren Sie, dass {{botFact}} Sie setzen Ihren Weg fort.",
       "Sie begegnen einem Bauern auf einem Karren, der fröhlich zu sein scheint. Sie sind fasziniert von seiner Haltung und fragen ihn nach seiner guten Laune. Er erklärt Ihnen, dass {{botFact}} Sie sich wieder auf den Weg machen.",
       "Sie sehen das Lager eines Abenteurers am Rande eines Pfades. Sie bleiben kurz stehen, um ihn um Rat zu fragen, wie Sie weitergehen sollen. Er weist Ihnen den richtigen Weg zurück und fügt hinzu, dass {{botFact}} Sie den Weg fortsetzen werden.",
       "sehen Sie eine Informationstafel. Auf dieser hängen mehrere Plakate, die von Festen und anderen Ereignissen in der Umgebung berichten. Eines davon handelt von der jüngsten Rede des Königs, der erzählte, dass {{botFact}} Sie Ihren Weg fortsetzen.",
@@ -1337,7 +1383,12 @@
       "Sie zählen Ihre Münzen, aber es fehlen Ihnen noch welche für die Reise. Der Rochadeur schüttelt den Kopf und zieht mit seinem Karren davon.",
       "Sie überprüfen Ihren Geldbeutel, aber leider haben Sie nicht genug Geld. Der Fremde nickt und geht mit seinem Karren weg."
     ],
-    "confirmedScore": "\n\n**{emote:unitValues.score} Gewonnene Punkte:** {{score, number}}"
+    "confirmedScore": "\n\n**{emote:unitValues.score} Gewonnene Punkte:** {{score, number}}",
+    "destinationHiddenByAffection": [
+      "bietet Ihnen ein Mann mit einem klapprigen Karren an, Sie für **{{price}}** {emote:unitValues.money} mitzunehmen. Er nennt sein Ziel, aber Sie können beim besten Willen nicht sagen, wo dieser Ort liegt.",
+      "bietet Ihnen ein Schlitzohr mit struppigem Bart für **{{price}}** {emote:unitValues.money} einen Platz in seinem Karren an. Er sagt Ihnen, wohin er fährt, doch der Name entfällt Ihnen sofort.",
+      "hält ein Karren neben Ihnen, und der Fuhrmann bietet Ihnen an, für **{{price}}** {emote:unitValues.money} aufzusteigen. Er erklärt Ihnen, wohin er fährt, aber Sie können den Ort nicht einordnen."
+    ]
   },
   "findMission": {
     "intrigue": [
@@ -1965,7 +2016,7 @@
       "Der weise Zwerg beobachtet **{{pet}}** mit ungewöhnlichem Misstrauen. Er gesteht, dass er schon einmal das Vergnügen hatte, ein solches Wesen zu bewundern, aber dieses hier bereitet ihm Unbehagen. Er flüstert, dass diese Kreatur scheinbar da ist, ohne wirklich da zu sein, wie ein Echo oder ein lebender Schatten. Er entfernt sich kopfschüttelnd und lässt durchblicken, dass er über dieses Mysterium nachdenken muss."
     ],
     "badge": [
-      "Talvars Blick ist ernst und wird dann von einem stolzen Leuchten erhellt. Jede Geste, jeder Ausdruck verrät aufrichtige Bewunderung. Er erkennt den Wert Ihrer Taten an und lobt Ihren Mut, Ihr Urteilsvermögen und den Respekt, den Sie den Geschöpfen entgegengebracht haben. Als Zeichen der Anerkennung überreicht er Ihnen das Abzeichen {emote:badges.animal_lover}, ein bedeutungsvolles Geschenk. Dieses Zeichen der Wertschätzung besiegelt Ihre Verbindung. Sie trennen sich in respektvollem Schweigen, vereint durch ein unausgesprochenes Verständnis, das nur diejenigen teilen, die sich für eine Sache eingesetzt haben, die größer ist als sie selbst."
+      "Talvars Blick wird ernst und leuchtet dann vor Stolz. Jede Geste, jede Miene verrät aufrichtige Bewunderung. Er erkennt den Wert Ihrer Taten voll an und lobt Ihren Mut, Ihr Urteilsvermögen und den Respekt, den Sie den Geschöpfen entgegengebracht haben. Als Zeichen der Anerkennung überreicht er Ihnen das Abzeichen {emote:badges.animal_lover}, ein bedeutungsvolles Geschenk. Dieses Zeichen der Wertschätzung besiegelt Ihr Band. Sie trennen sich in respektvollem Schweigen, vereint durch ein stilles Einverständnis, das nur jene teilen, die sich für eine Sache eingesetzt haben, die größer ist als sie selbst."
     ]
   },
   "infoFight": {

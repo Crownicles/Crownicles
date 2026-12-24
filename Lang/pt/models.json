@@ -18,7 +18,15 @@
       "frozenInn": "na estalagem depois de pagares a dívida",
       "anyInnMeal": "na estalagem de uma cidade",
       "cityInn": "na estalagem desta cidade",
-      "anyInn": "na estalagem de uma cidade ou em casa"
+      "anyInn": "na estalagem de uma cidade ou em casa",
+      "inventory": "no teu inventário",
+      "recipeKnown": "para cozinhar, receita conhecida",
+      "recipeKnownWithoutFurnace": "receita conhecida, mas é preciso uma casa com um fogão para a cozinhar",
+      "recipeUnknown": "receita ainda desconhecida",
+      "recipeAtCookingLevel": "receita aprendida no nível {{cookingLevel}} de cozinha",
+      "sleep": "a dormir",
+      "cityArrival": "ao chegar à cidade",
+      "guildBonus": "com sorte, no bónus diário da tua guilda"
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Poção de cura**: −{{minutes}} min por cada ponto de vida indicado na poção, mesmo com a vida no máximo.",
@@ -90,7 +98,10 @@
       "hotSoup": "$t(models:potions.100)",
       "healingBalm": "$t(models:potions.102)",
       "bed": "Cama",
-      "meal": "Refeição"
+      "meal": "Refeição",
+      "sleep": "Sono",
+      "cityArrival": "Chegada à cidade",
+      "guildBonus": "Cuidados da guilda"
     },
     "ended": {
       "caught": {
@@ -99,11 +110,106 @@
       },
       "titles": {
         "soaked": "{{pseudo}}, você não está mais encharcado!",
-        "wellFed": "{{pseudo}}, você terminou a digestão!"
+        "wellFed": "{{pseudo}}, você terminou a digestão!",
+        "sleeping": "{{pseudo}}, acordas!",
+        "jailed": "{{pseudo}}, recuperas a liberdade!",
+        "drunk": "{{pseudo}}, a bebedeira passou!",
+        "freezing": "{{pseudo}}, o teu corpo já não está gelado!",
+        "hurt": "{{pseudo}}, o ferimento sarou!",
+        "sick": "{{pseudo}}, a doença passou!",
+        "injured": "{{pseudo}}, o ferimento grave sarou!",
+        "starving": "{{pseudo}}, já não tens fome!",
+        "confounded": "{{pseudo}}, já não vês estrelas!",
+        "scared": "{{pseudo}}, o susto passou!",
+        "lost": "{{pseudo}}, já não andas sem saber onde estás!",
+        "burning": "{{pseudo}}, a queimadura passou!",
+        "tired": "{{pseudo}}, o cansaço passou!",
+        "slow": "{{pseudo}}, a lentidão passou!",
+        "famished": "{{pseudo}}, a fome extrema passou!",
+        "hypothermia": "{{pseudo}}, a hipotermia passou!",
+        "terrified": "{{pseudo}}, o terror passou!",
+        "deadDrunk": "{{pseudo}}, a bebedeira de caixão à cova passou!",
+        "infectedWound": "{{pseudo}}, a tua ferida já não está infetada!",
+        "feverish": "{{pseudo}}, já não tens febre!",
+        "weakened": "{{pseudo}}, recuperaste as forças!",
+        "astray": "{{pseudo}}, reencontraste o rumo!"
       },
       "descriptions": {
         "soaked": "{emote:effects.soaked} Suas roupas finalmente secaram.",
-        "wellFed": "{emote:effects.wellFed} Essa boa refeição devolveu suas forças."
+        "wellFed": "{emote:effects.wellFed} Essa boa refeição devolveu suas forças.",
+        "sleeping": "{emote:effects.sleeping} Abres os olhos, com as forças restauradas, e podes retomar a estrada.",
+        "jailed": "{emote:effects.jailed} O carcereiro abre a porta da tua cela: podes retomar a estrada.",
+        "drunk": "{emote:effects.drunk} Os vapores do álcool dissiparam-se.",
+        "freezing": "{emote:effects.freezing} Os teus membros aqueceram.",
+        "hurt": "{emote:effects.hurt} Os teus ferimentos fecharam.",
+        "sick": "{emote:effects.sick} A doença deixou-te.",
+        "injured": "{emote:effects.injured} As tuas chagas fecharam.",
+        "starving": "{emote:effects.starving} A tua barriga já não grita de fome.",
+        "confounded": "{emote:effects.confounded} Recuperaste os sentidos.",
+        "scared": "{emote:effects.scared} O teu medo desapareceu.",
+        "lost": "{emote:effects.lost} Reencontraste o teu caminho.",
+        "burning": "{emote:effects.burning} As queimaduras já não te doem.",
+        "tired": "{emote:effects.tired} O teu cansaço dissipou-se.",
+        "slow": "{emote:effects.slow} Os teus pés já não te doem e recuperaste o teu andamento.",
+        "famished": "{emote:effects.famished} As tuas forças voltaram e a tua barriga já não grita de fome.",
+        "hypothermia": "{emote:effects.hypothermia} O calor voltou até à ponta dos teus dedos.",
+        "terrified": "{emote:effects.terrified} O teu terror desapareceu.",
+        "deadDrunk": "{emote:effects.deadDrunk} Já curtiste a bebedeira.",
+        "infectedWound": "{emote:effects.infectedWound} A infeção deixou a tua ferida.",
+        "feverish": "{emote:effects.feverish} A tua febre baixou.",
+        "weakened": "{emote:effects.weakened} Recuperaste as tuas forças.",
+        "astray": "{emote:effects.astray} A tua desorientação chegou ao fim."
+      },
+      "causes": {
+        "bed": "Uma noite numa cama a sério deu cabo disso.",
+        "meal": "Uma boa refeição deu cabo disso.",
+        "sleep": "O sono deu cabo disso.",
+        "cityArrival": "A chegada à cidade deu cabo disso.",
+        "guildBonus": "Os cuidados da tua guilda deram cabo disso.",
+        "cookedRemedy": "O teu remédio fez efeito."
+      },
+      "healthRecovered": "{emote:unitValues.health} Vida recuperada: **{{health, number}}**",
+      "remainingAffection": "Ainda te resta uma afeção: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**.",
+      "causeDescriptions": {
+        "forcedWake": "{emote:effects.sleeping} Obrigas-te a abrir os olhos antes do fim do sono."
+      }
+    },
+    "spreadHealthLoss": {
+      "title": "{{pseudo}}, o teu estado pesa na tua saúde",
+      "description": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** | {emote:unitValues.lostHealth} Vida perdida: **{{health, number}}**"
+    },
+    "exits": {
+      "tokens": "Avançar com fichas",
+      "forcedWake": "Acordar",
+      "setOff": "Voltar a partir"
+    },
+    "maskedChoices": [
+      "As tuas ideias baralham-se.",
+      "As palavras misturam-se.",
+      "Não consegues fixar a atenção.",
+      "Tudo anda um pouco à roda demais.",
+      "A tua mente confunde-se."
+    ],
+    "fight": {
+      "line": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: {{effects}}",
+      "fighter": {
+        "startingStateSet": "começa o combate $t(models:fight_actions.{{alterationId}}.name)",
+        "startingStateAvoided": "o seu encantamento $t(items:enchantments.{{enchantmentId}}) dá proteção contra isso",
+        "startingStateAvoidedByWeapon": "a sua arma dá proteção contra isso",
+        "softened": "o seu encantamento $t(items:enchantments.{{enchantmentId}}) atenua o efeito"
+      },
+      "self": {
+        "startingStateSet": "vais começar o combate $t(models:fight_actions.{{alterationId}}.name)",
+        "startingStateAvoided": "o teu encantamento $t(items:enchantments.{{enchantmentId}}) protege-te disso",
+        "startingStateAvoidedByWeapon": "a tua arma protege-te disso",
+        "softened": "o teu encantamento $t(items:enchantments.{{enchantmentId}}) atenua o efeito"
+      },
+      "backgroundEffects": {
+        "damageTaken": "danos sofridos {{operator}}{{amount, number}} %",
+        "healing": "cura recebida {{operator}}{{amount, number}} %",
+        "attack": "ataque {{operator}}{{amount, number}} %",
+        "defense": "defesa {{operator}}{{amount, number}} %",
+        "speed": "velocidade {{operator}}{{amount, number}} %"
       }
     }
   },
@@ -216,7 +322,7 @@
     "93": "Caravana",
     "94": "Armadura electrificada",
     "95": "Exosqueleto",
-    "96": "O traje do Mago Supremo",
+    "96": "Traje do Arquimago",
     "97": "Armadura de diamante",
     "98": "Escudo Beskar",
     "99": "Armadura Beskar"
@@ -307,7 +413,7 @@
   },
   "fight_actions": {
     "breathingHoleAmbush": {
-      "success": "é ajudado por **{{petNickname}}**, que se manteve à espreita e surge assim que o adversário recupera o fôlego, desferindo-lhe uma formidável patada."
+      "success": "é ajudado por **{{petNickname}}** que, do seu posto de espreita, surge assim que o adversário recupera o fôlego e lhe assenta uma formidável patada."
     },
     "scentOfBlood": {
       "generalEffect": "é acompanhado por **{{petNickname}}**, que sentiu o cheiro a sangue: o tubarão morde o adversário ferido e abre uma ferida que sangra abundantemente.",
@@ -409,7 +515,7 @@
       "name_other": "Ataques com pedras"
     },
     "breakArmor": {
-      "failure": "chama **{{petNickname}}** que ataca o seu adversário. Infelizmente, falha completamente o alvo.",
+      "failure": "chama **{{petNickname}}**, que investe contra o adversário. Infelizmente, o animal falha por completo o alvo.",
       "success": "pede ajuda ao seu familiar, que ataca o seu adversário. Este último protege-se do ataque, mas o seu equipamento é levado por **{{petNickname}}** !"
     },
     "breathTakingAttack": {
@@ -486,7 +592,7 @@
       "name_other": "Ataques explosivos de raios radiantes"
     },
     "chargeUltimateAttack": {
-      "description": "Requer um turno para carregar o ataque. Se o atacante tiver menos de 45% da sua energia, este ataque não pode falhar. Este ataque só pode ser usado uma vez por jogador e por batalha.",
+      "description": "Requer um turno para carregar o ataque. Se o atacante tiver menos de 45% da sua energia, este ataque não pode falhar. Este ataque só pode ser usado uma vez por jogador e por combate.",
       "article": "um",
       "name_one": "Ataque final",
       "name_other": "Ataques finais"
@@ -910,7 +1016,7 @@
       "failure": "chama **{{petNickname}}** que tenta morder o seu adversário, mas o seu alvo parece ser imune a este tipo de ataque."
     },
     "petPetrified": {
-      "success": "é ajudado por **{{petNickname}}** que olha para o seu adversário e o petrifica.",
+      "success": "pede ajuda a **{{petNickname}}**, que olha o adversário nos olhos e o petrifica.",
       "failure": "é assistido por **{{petNickname}}** que olha para o seu adversário, mas isto não tem qualquer efeito contra esse adversário."
     },
     "petPoison": {
@@ -983,7 +1089,7 @@
       "stop": "já não está protegido."
     },
     "protection": {
-      "description": "Falha se usares esta ação enquanto tiveres uma alteração de estado. A alteração \"protegida\" dura 3 turnos e impede-te de seres vítima de outra alteração, dando-te um aumento de 30% na tua defesa.",
+      "description": "Falha se usares esta ação enquanto tiveres uma alteração de estado. A alteração \"protegido\" dura 3 turnos e impede-te de sofrer outra alteração, dando-te um reforço de 30% na tua defesa.",
       "customMessage": "protege-se a si próprio.",
       "article": "uma",
       "name_one": "Proteção",
@@ -1017,7 +1123,7 @@
       "name_other": "Ataques de rams"
     },
     "resting": {
-      "description": "Aplicado como uma cura para o lançador. A quantidade de energia recuperada é dividida por 4 após 4 utilizações.",
+      "description": "Aplica-se ao lançador sob a forma de cura. A quantidade de energia recuperada é dividida por 4 ao fim de 4 utilizações.",
       "customMessage": "está a descansar...",
       "article": "um",
       "name_one": "Descanso",
@@ -1056,7 +1162,7 @@
       "generalEffect": "é assistido por **{{petNickname}}** que afugenta os peixes."
     },
     "shieldAttack": {
-      "description": "Usa a defesa do atacante para atacar, enfraquecendo o adversário e reduzindo o seu ataque em 70% durante 2 turnos.",
+      "description": "Usa a defesa do atacante para atacar, enfraquecendo o adversário, o que reduz o ataque deste em 70% durante 2 turnos.",
       "article": "um",
       "name_one": "Ataque com escudo",
       "name_other": "Ataques com escudo"
@@ -1360,9 +1466,9 @@
     },
     "11": {
       "description": "Esta foi a última estrada real a contornar o Monte Celestrum a partir do norte, e ainda hoje é muito utilizada, sobretudo por salteadores.",
-      "name": "Grande Machado",
+      "name": "Grande Eixo",
       "particle": "para o",
-      "atParticle": "em"
+      "atParticle": "no"
     },
     "1100": {
       "description": "Esta margem é a primeira coisa que se vê quando se chega à ilha de gelo. O seu nome deve-se ao barulho que os marinheiros fizeram quando desembarcaram. Obviamente, eles estavam a regressar da ilha vulcânica onde a temperatura é muito mais quente.",
@@ -1371,37 +1477,37 @@
       "atParticle": "em"
     },
     "1101": {
-      "description": "Uma extensão de terra gelada onde o clima é impiedoso. Uma tempestade de neve permanente dificulta o progresso e a cartografia da zona. Todos os tipos de animais do Ártico podem ser vistos aqui.",
+      "description": "Uma extensão de terra gelada onde o clima é impiedoso. Uma tempestade de neve permanente dificulta o avanço e a cartografia do local. Podem encontrar-se ali todo o tipo de animais árticos.",
       "name": "Tundra",
       "particle": "para o",
       "atParticle": "para o"
     },
     "1102": {
-      "description": "Uma grande caverna em que o mais pequeno raio de sol que entra é multiplicado pelos cristais, tornando-a muito luminosa. Estalactites e estalagmites pontiagudas, sinónimo de ferimentos graves ou mesmo mortais se uma delas cair em cima de nós ou se dermos um passo em falso, formam o pano de fundo da caverna. Se se atrever a aventurar-se mais, terá de escolher entre subir ao topo do pico coberto de neve ou ir ainda mais fundo.",
+      "description": "Uma grande caverna onde o mais pequeno raio de sol que entra é multiplicado pelos cristais, o que a torna muito luminosa. Estalactites pontiagudas e estalagmites cortantes, sinónimo de ferimentos graves ou mesmo mortais se uma delas nos cair em cima ou se dermos um passo em falso, formam o cenário da caverna. Se te atreveres a avançar mais, terás de escolher entre sair rumo ao cimo do Pico nevado ou mergulhar ainda mais fundo.",
       "name": "Gruta de cristal",
       "particle": "para o",
       "atParticle": "para o"
     },
     "1103": {
-      "description": "Duas portas majestosas encontram-se no topo de uma longa série de degraus. Subi-las não será fácil. Diz-se que foram construídas por uma antiga civilização em honra de uma divindade.",
+      "description": "Duas portas majestosas erguem-se no cimo de uma longa série de degraus. Subi-los não vai ser um passeio. Conta-se que foram construídas por uma antiga civilização em honra de uma divindade.",
       "name": "Portas sagradas",
       "particle": "para o",
       "atParticle": "em"
     },
     "1104": {
-      "description": "Este pico da cordilheira destaca-se pela violência das suas tempestades de neve e pela velocidade dos seus ventos. A altitude é tão elevada que o oxigénio é escasso e o risco de morrer congelado é elevado, se ainda não tiver sucumbido aos animais selvagens…",
+      "description": "Na cadeia de montanhas, este pico distingue-se pela violência das suas tempestades de neve e pela velocidade dos seus ventos. É tão alto que o oxigénio é escasso e o risco de morrer de frio é elevado, se ainda não tiveres sucumbido aos animais selvagens…",
       "name": "Pico nevado",
       "particle": "para o",
       "atParticle": "em"
     },
     "1105": {
-      "description": "Um grande lago no coração das montanhas, a sua travessia não é isenta de riscos. Como a temperatura é muito baixa, o facto de não estar congelado permanece um mistério. Ninguém conhece a sua profundidade nem a sua fauna.",
+      "description": "Um grande lago no coração da montanha, cuja travessia não está isenta de riscos. Como a temperatura é glacial, o facto de não estar gelado continua a ser um mistério. Ninguém conhece a sua profundidade nem a sua fauna.",
       "name": "Lago subterrâneo",
       "particle": "para o",
       "atParticle": "em"
     },
     "1106": {
-      "description": "Uma aldeia rica e abandonada da qual só restam ruínas e desolação. O telhado de uma casa senhorial pode ser visto a dobrar-se sob o peso do sino da igreja que ruiu. Um silêncio pesado reina aqui, ocasionalmente interrompido pelos gritos de sofrimento das almas perdidas.",
+      "description": "Uma aldeia rica abandonada, da qual só restam ruínas e desolação. Vê-se o telhado de um solar que vergou sob o peso do sino da igreja desabada. Reina ali um silêncio pesado, por vezes interrompido pelos gritos de sofrimento das almas perdidas.",
       "name": "Aldeia devastada",
       "particle": "para o",
       "atParticle": "em"
@@ -1491,7 +1597,7 @@
       "atParticle": "para o"
     },
     "19": {
-      "description": "Praia formada pelos ventos fortes do Vale dos Reis. A duna protege as terras vizinhas do calor e conduz a água do rio Vacarme.",
+      "description": "Praia criada pelos ventos fortes do Vale dos Reis. A Duna protege as Planícies do Contra Bosque do calor e conduz a água do rio Vacarme até ao mar.",
       "name": "A Duna",
       "particle": "para",
       "atParticle": "à"
@@ -1510,15 +1616,15 @@
     },
     "21": {
       "description": "Uma estrada muito frequentada pelos habitantes da aldeia. Muitos pequenos vendedores ambulantes instalam-se ali durante o dia, acabando por criar um imenso mercado. Mais adiante, antigas barracas abandonadas há muito tempo estão a ruir sob a areia.",
-      "name": "Rota das Merveiras",
-      "particle": "para o",
-      "atParticle": "para o"
+      "name": "Rota das Maravilhas",
+      "particle": "para a",
+      "atParticle": "na"
     },
     "22": {
       "description": "Floresta de má fama nas margens de Claire de Ville, o Bois Hurlant tem uma reputação muito má. Refúgio de bandidos e fora-da-lei de todo o tipo, deve o seu nome sobretudo às práticas duvidosas que ali se praticavam há centenas de anos. Os bandidos ainda se escondem nas grutas que se estendem pelas suas colinas.",
-      "name": "Madeira Uivante",
+      "name": "Bosque Uivante",
       "particle": "para o",
-      "atParticle": "em"
+      "atParticle": "no"
     },
     "23": {
       "description": "Grande cidade comercial e centro económico, Claire de Ville nem sempre foi tão acolhedora. Inicialmente muito pobre, conseguiu desenvolver-se rapidamente graças aos seus inúmeros comércios e hotéis, que oferecem uma vasta escolha aos viajantes da região. Claire de Ville é também conhecida pela sua tranquilidade e pelo respeito pela ordem. Sob as suas ruas, os túneis escavados na época da sua miséria ainda serpenteiam pela rocha.",
@@ -1566,7 +1672,7 @@
     },
     "3": {
       "description": "Grande planície no oeste do país, delimitada por uma grande floresta e atravessada por uma estrada principal.",
-      "name": "O Berceau",
+      "name": "O Berço",
       "particle": "para",
       "atParticle": "em"
     },
@@ -1613,9 +1719,9 @@
     },
     "6": {
       "description": "Uma aldeia tranquila, conhecida pela sua pousada acolhedora. Por baixo da pousada estendem-se vastas caves secretas escavadas diretamente na rocha.",
-      "name": "Boug-Cotton",
+      "name": "Boug-Coton",
       "particle": "para",
-      "atParticle": "à",
+      "atParticle": "em",
       "inParticle": "em"
     },
     "7": {
@@ -1631,10 +1737,10 @@
       "atParticle": "em"
     },
     "9": {
-      "description": "Outrora uma importante via comercial que ligava o Berceau e a Ville Forte, tudo o que resta da Grande Rue são algumas pedras velhas e lascadas.",
-      "name": "Grande Rue",
-      "particle": "para o",
-      "atParticle": "para o"
+      "description": "A Rua Principal era outrora uma artéria vital do comércio, que permitia a mercadores, viajantes e caravanas ligar rapidamente o Berço à Cidade forte. Esta estrada viu passar gerações de negociantes, soldados e aventureiros. Mas hoje não é mais do que a sombra de si mesma: as guerras, o tempo e o abandono deixaram-na em ruína. Restam apenas algumas velhas pedras lascadas, testemunhas silenciosas de um passado próspero.",
+      "name": "Rua Principal",
+      "particle": "para a",
+      "atParticle": "na"
     }
   },
   "map_types": {
@@ -1914,8 +2020,8 @@
     "sleepInInn": "Dormir numa pousada",
     "spendGems": "Gastar gemas {emote:unitValues.gem}",
     "spendMoney": "Gastar {{count, number}} {emote:unitValues.money}",
-    "spendTokens_one": "Gastar {{count}} token {emote:unitValues.token}",
-    "spendTokens_other": "Gastar {{count}} {emote:unitValues.token}",
+    "spendTokens_one": "Gastar {{count}} ficha {emote:unitValues.token} em {command:report}",
+    "spendTokens_other": "Gastar {{count}} fichas {emote:unitValues.token} em {command:report}",
     "tamedPet": "Ter um animal de estimação domesticado ou treinado",
     "trainedPet": "Ter um animal de estimação treinado",
     "travelHours_one": "Fazer {{count}} uma viagem de, pelo menos, {{variantText}}",
@@ -1931,7 +2037,8 @@
     "winAnyBossWithDifferentClasses_one": "Derrotar o chefe {{count}}",
     "winAnyBossWithDifferentClasses_other": "Derrote os chefes usando {{count}} classes diferentes",
     "winBossWithDifferentClasses_one": "Derrotar um boss da ilha final (apenas o último boss de cada ilha conta)",
-    "winBossWithDifferentClasses_other": "Derrotar os chefes das ilhas finais usando {{count}} classes diferentes (apenas o último chefe de cada ilha conta)"
+    "winBossWithDifferentClasses_other": "Derrotar os chefes das ilhas finais usando {{count}} classes diferentes (apenas o último chefe de cada ilha conta)",
+    "commandHelp": "Usar o comando {command:help}"
   },
   "missionVariants": {
     "default": "{{variant}}",
@@ -1961,7 +2068,8 @@
     "5": "$t(commands:report.city.shops.herbalist.label)",
     "6": "$t(commands:report.city.shops.lumberjack.label)",
     "7": "$t(commands:report.city.shops.veterinarian.label)",
-    "8": "$t(commands:report.city.shops.materialMerchant.label)"
+    "8": "$t(commands:report.city.shops.materialMerchant.label)",
+    "9": "$t(commands:report.city.shops.apothecary.label)"
   },
   "monsters": {
     "forestTroll": {
@@ -2043,6 +2151,30 @@
     "sorren": {
       "name": "Sorren",
       "description": "Um duelista frio e rápido, que tirou a Brann o título de campeão da arena. Observa longamente o adversário e ataca onde ele já está ferido."
+    },
+    "giantFish": {
+      "name": "Peixe gigante",
+      "description": "Um peixe tão enorme que nenhuma linha o segura. Fora de água, não se debate: ergue-se sobre a cauda, morde tudo o que passa ao seu alcance e cospe a água do lago na cara dos pescadores."
+    },
+    "boar": {
+      "name": "Javali",
+      "description": "Um javali maciço de presas afiadas. Foge enquanto pode, mas, uma vez encurralado, investe de cabeça baixa e já não larga."
+    },
+    "mercenary": {
+      "name": "Mercenário",
+      "description": "Uma espada de aluguer, calejada em todos os combates. Luta depressa e com limpeza, dá-se tempo para avaliar o adversário e nunca bate com mais força do que lhe pagam."
+    },
+    "blackKnight": {
+      "name": "Cavaleiro sem Brasão",
+      "description": "Um cavaleiro de armadura negra, com um escudo sem brasão, que galopa por todas as estradas da região. Luta com a precisão de um mestre de armas, aguenta sem pestanejar atrás do escudo e só cruza o ferro com quem considera digno."
+    },
+    "corruptGuard": {
+      "name": "Guarda corrupto",
+      "description": "Um guarda que se serve da farda da cidade para extorquir quem passa. Bem armado e protegido pelo escudo, bate com força e conta com o posto para que nunca o denunciem."
+    },
+    "bandit": {
+      "name": "Bandido",
+      "description": "Um salteador de estrada que espreita os viajantes isolados. Rápido e sem escrúpulos, prefere atacar de surpresa e fugir com a bolsa a travar um combate leal."
     }
   },
   "objects": {
@@ -2844,7 +2976,7 @@
       "slimyMutant": "Quanto mais se entra na Floresta do Crepúsculo, mais opressiva se torna a atmosfera. As cinzas vulcânicas parecem absorver todos os sons, criando um silêncio quase sobrenatural. Depois, reparas numa coisa estranha: a tua própria sombra parece mover-se independentemente dos teus movimentos. Vira-se bruscamente e descobre, para seu horror, uma massa gelatinosa e esverdeada que ondula lentamente na sua direção. Mas o mais perturbador é que ela começa a assumir a tua aparência, copiando as tuas feições, as tuas roupas e até as tuas armas. O Mutante de Lodo observa-te com os teus próprios olhos, um sorriso malévolo distorcendo o que deveria ser o teu rosto. Este mimetismo perfeito torna a batalha que se aproxima ainda mais desestabilizadora..."
     },
     "1002": {
-      "skeleton": "Ao longo do caminho, as ruínas de uma antiga aldeia surgem no horizonte. À primeira vista, o local parece pacífico, apesar dos telhados caídos. Caminha cautelosamente por entre as casas em ruínas, examinando todos os cantos e recantos na esperança de encontrar um sinal de vida. De repente, na curva de um beco, fica paralisado. Um estalido agudo ecoa nos paralelepípedos. Diante de si está um esqueleto com um olhar vazio, armado até aos dentes e pronto para a batalha..."
+      "skeleton": "Enquanto avanças pelo trilho, as ruínas de uma antiga aldeia surgem no horizonte. À primeira vista, o local parece pacífico, apesar dos telhados desabados. Avanças com cuidado entre as casas em ruínas, a perscrutar cada recanto na esperança de encontrar um sinal de vida. De repente, na curva de uma viela, estacas. Um estalido seco ecoa na calçada. À tua frente ergue-se um esqueleto de olhar vazio, armado até aos dentes, que parece pronto para a luta..."
     },
     "1003": {
       "spider": "Chegas à entrada de uma mina abandonada, a estrutura de madeira envelhecida impede que as paredes se desmoronem. Entra, limpando as muitas teias à medida que avança, e explora as galerias. Quanto mais avanças, mais pequenas aranhas se aglomeram à volta dos teus pés. Forçado a pisá-las, os gritos assustados destas pequenas criaturas ecoam pela caverna. Sentes o chão vibrar quando algo grande se aproxima a grande velocidade, nada mais nada menos do que uma aranha abominável de tamanho imenso. Ao ver os cadáveres dos seus filhos a teus pés, ela grita de raiva e ataca-te."
@@ -2853,7 +2985,7 @@
       "rockGolem": "Enquanto percorres o caminho íngreme, decides fazer uma pausa. Sem fôlego, deixas-te cair sobre uma rocha, pensando que podes finalmente descansar depois de teres lutado contra todos aqueles monstros. É então que ouves um barulho semelhante ao de um deslizamento de terras distante. Levantas-te e, perante os teus olhos espantados, um enorme golem de pedra emerge da encosta da montanha. Parece lento, mas sabendo que nunca deves subestimar o teu adversário, sacas da tua arma, pronto para enfrentar esta nova ameaça..."
     },
     "1005": {
-      "magmaTitan": "Reunindo as tuas forças mais profundas, sobes corajosamente o vulcão. O calor do solo perfura-te, mas a tua coragem mantém-te de pé. O ar sufocante, carregado de magma ascendente, faz-te girar a cabeça. Cada vez que inspiras, sentes náuseas. As feridas do passado são reavivadas, cada passo é mais pesado do que o anterior, mas continuas a andar, custe o que custar. Quando pensas que chegaste ao fim da tua corda, o chão treme. O magma congela, a lava flui e juntos tomam forma. Uma entidade ergue-se. Um colosso está diante de ti. O sangue, ardente como o vulcão, pulsa dentro de ti. Preparas-te para a derradeira batalha."
+      "magmaTitan": "Reunindo as tuas forças mais profundas, escalas o vulcão com coragem. O calor do solo trespassa-te, mas a tua valentia mantém-te de pé. O ar sufocante, carregado das subidas de magma, põe-te a cabeça à roda. A cada inspiração, a náusea apodera-se de ti. As tuas feridas antigas despertam, cada passo é mais pesado do que o anterior, mas avanças custe o que custar. Quando julgas chegar ao fim das tuas penas, o chão treme. O magma solidifica, a lava escorre e juntos ganham forma. Uma entidade eleva-se. Um colosso ergue-se diante de ti. O sangue, ardente como este vulcão, pulsa dentro de ti. Preparas-te para a derradeira batalha."
     },
     "1101": {
       "whiteWolf": "Nesta tundra implacável, cada passo que damos afunda-se profundamente na neve fresca. O vento gelado açoita-nos o rosto, enquanto a tempestade perpétua reduz a nossa visibilidade a alguns metros. Os seus membros ficam gradualmente dormentes, apesar dos seus esforços para manter a circulação. De repente, vê uma forma escura a mover-se silenciosamente por entre a cortina de neve. Fica paralisado, com todos os seus sentidos alerta. Um rugido surdo atravessa o vento uivante. Dois olhos azuis gelados emergem da tempestade, brilhando com uma inteligência selvagem. Um lobo branco, majestoso e imponente, surge diante de ti. O seu pelo imaculado mistura-se perfeitamente com o ambiente, e as suas presas afiadas brilham à meia-luz. Este predador do Ártico está a julgar-te, a avaliar se és uma presa ou uma ameaça. O seu olhar penetrante parece ler a tua alma enquanto se prepara para atacar..."

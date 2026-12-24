@@ -66,12 +66,36 @@
   },
   "fightChallenge": {
     "description": "{emote:fightCommand.crossedSwords} Você foi atacado por **{{attackerPseudo}}** ! Descubra o resultado desta luta usando o comando `/historyfight`.",
-    "veilHint": "\nCom um Talismã do Véu, esta afeção não teria mudado nada na sua defesa."
+    "veilHint": "\nCom um Talismã do Véu, esta afeção não teria mudado nada na sua defesa.",
+    "affection": "\n\nA tua afeção pesou neste combate:\n{{affection}}"
   },
   "gdprExport": {
     "title": "Exportação do RGPD concluída",
     "success": "A exportação do RGPD foi gerada com sucesso.\n\n**ID do jogador anonimizado:** `{{anonymizedId}}`\n**Arquivos gerados:** {{fileCount}}\n\nO arquivo ZIP está disponível como anexo.",
     "error": "Ocorreu um erro durante a exportação do RGPD: {{error}}",
     "fileName": "export_rgpd_{{anonymizedId}}.zip"
+  },
+  "royalMail": {
+    "title": "{{pseudo}}, tens uma carta do rei à tua espera",
+    "progress": "{emote:other.royalLetter} Carta {{letter}} de {{letters}}",
+    "letters": {
+      "1": "Um mensageiro com as cores do reino estende-te uma carta selada. O rei Aubéric dá-te as boas-vindas entre os candidatos do Concurso e lembra-te que há uma missão diária à espera de cada aventureiro: cumpri-la todos os dias faz-te progredir mais depressa.",
+      "2": "O rei escreve-te a propósito da classificação do Concurso: cada ponto ganho na estrada faz-te subir, e uma folha da Grande Crónica saúda todas as semanas os melhores candidatos.",
+      "3": "O rei ouviu falar dos teus primeiros passos. Aconselha-te a visitar as lojas e os ferreiros das cidades: um bom equipamento faz a diferença nas estradas do reino.",
+      "4": "Na quarta carta, o rei fala da arena: a partir do nível {{fightLevel}}, os candidatos podem lá defrontar-se para ganhar glória.",
+      "5": "O rei escreve-te a propósito das guildas: a partir do nível {{guildLevel}}, entrar numa guilda ou fundar uma permite enfrentar desafios diários com outros aventureiros.",
+      "6": "A sexta carta do rei fala dos companheiros de viagem: um animal encontrado pelo caminho pode partilhar a tua aventura, lutar a teu lado e partir em expedição.",
+      "7": "A última carta da semana traz o grande selo real. O rei saúda a tua perseverança e anuncia, uma vez mais, que entregará a Coroa a quem for campeão no fim da época."
+    },
+    "gifts": "O rei junta:",
+    "gift": {
+      "tokens_one": "{{count}} ficha {emote:unitValues.token}",
+      "tokens_other": "{{count}} fichas {emote:unitValues.token}",
+      "money_one": "{{count}} moeda {emote:unitValues.money}",
+      "money_other": "{{count}} moedas {emote:unitValues.money}",
+      "gems_one": "{{count}} gema {emote:unitValues.gem}",
+      "gems_other": "{{count}} gemas {emote:unitValues.gem}"
+    },
+    "rank": "{emote:unitValues.score} O teu lugar na classificação do Concurso: {{rank}} de {{rankedPlayers}}"
   }
 }

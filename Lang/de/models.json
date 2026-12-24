@@ -18,7 +18,15 @@
       "frozenInn": "im Gasthaus nach Begleichung deiner Schulden",
       "anyInnMeal": "in einem Gasthaus in der Stadt",
       "cityInn": "im Gasthaus dieser Stadt",
-      "anyInn": "im Gasthaus einer Stadt oder zu Hause"
+      "anyInn": "im Gasthaus einer Stadt oder zu Hause",
+      "inventory": "in Ihrem Inventar",
+      "recipeKnown": "zum Kochen, Rezept bekannt",
+      "recipeKnownWithoutFurnace": "Rezept bekannt, aber zum Kochen braucht man ein Haus mit einem Herd",
+      "recipeUnknown": "Rezept noch unbekannt",
+      "recipeAtCookingLevel": "Rezept ab Kochstufe {{cookingLevel}}",
+      "sleep": "durch Schlafen",
+      "cityArrival": "bei der Ankunft in einer Stadt",
+      "guildBonus": "mit etwas Glück beim Tagesbonus Ihrer Gilde"
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Heiltrank**: −{{minutes}} Min. pro angegebenem Lebenspunkt, auch bei voller Gesundheit.",
@@ -90,7 +98,10 @@
       "hotSoup": "$t(models:potions.100)",
       "healingBalm": "$t(models:potions.102)",
       "bed": "Bett",
-      "meal": "Mahlzeit"
+      "meal": "Mahlzeit",
+      "sleep": "Schlaf",
+      "cityArrival": "Ankunft in der Stadt",
+      "guildBonus": "Pflege der Gilde"
     },
     "ended": {
       "caught": {
@@ -99,11 +110,106 @@
       },
       "titles": {
         "soaked": "{{pseudo}}, du bist nicht mehr durchnässt!",
-        "wellFed": "{{pseudo}}, du hast fertig verdaut!"
+        "wellFed": "{{pseudo}}, du hast fertig verdaut!",
+        "sleeping": "{{pseudo}}, Sie wachen auf!",
+        "jailed": "{{pseudo}}, Sie sind frei!",
+        "drunk": "{{pseudo}}, Sie sind nicht mehr betrunken!",
+        "freezing": "{{pseudo}}, Sie sind nicht mehr durchgefroren!",
+        "hurt": "{{pseudo}}, Sie sind nicht mehr verletzt!",
+        "sick": "{{pseudo}}, Sie sind nicht mehr krank!",
+        "injured": "{{pseudo}}, Sie sind nicht mehr schwer verletzt!",
+        "starving": "{{pseudo}}, Sie sind nicht mehr hungrig!",
+        "confounded": "{{pseudo}}, Sie sind nicht mehr benommen!",
+        "scared": "{{pseudo}}, Sie sind nicht mehr verängstigt!",
+        "lost": "{{pseudo}}, Sie sind nicht mehr verirrt!",
+        "burning": "{{pseudo}}, Sie sind nicht mehr verbrannt!",
+        "tired": "{{pseudo}}, Sie sind nicht mehr müde!",
+        "slow": "{{pseudo}}, Sie sind nicht mehr langsam!",
+        "famished": "{{pseudo}}, Sie sind nicht mehr ausgehungert!",
+        "hypothermia": "{{pseudo}}, Sie sind nicht mehr unterkühlt!",
+        "terrified": "{{pseudo}}, Sie sind nicht mehr in Panik!",
+        "deadDrunk": "{{pseudo}}, Sie sind nicht mehr sturzbetrunken!",
+        "infectedWound": "{{pseudo}}, Ihre Wunde ist nicht mehr entzündet!",
+        "feverish": "{{pseudo}}, Sie haben kein Fieber mehr!",
+        "weakened": "{{pseudo}}, Sie sind nicht mehr geschwächt!",
+        "astray": "{{pseudo}}, Sie sind nicht mehr orientierungslos!"
       },
       "descriptions": {
         "soaked": "{emote:effects.soaked} Deine Kleidung ist endlich trocken.",
-        "wellFed": "{emote:effects.wellFed} Die gute Mahlzeit hat dir neue Kraft gegeben."
+        "wellFed": "{emote:effects.wellFed} Die gute Mahlzeit hat dir neue Kraft gegeben.",
+        "sleeping": "{emote:effects.sleeping} Sie schlagen ausgeruht die Augen auf und können Ihren Weg fortsetzen.",
+        "jailed": "{emote:effects.jailed} Der Kerkermeister öffnet die Tür Ihrer Zelle: Sie können Ihren Weg fortsetzen.",
+        "drunk": "{emote:effects.drunk} Der Alkoholdunst hat sich verzogen.",
+        "freezing": "{emote:effects.freezing} Ihre Glieder sind wieder warm.",
+        "hurt": "{emote:effects.hurt} Ihre Verletzungen sind verheilt.",
+        "sick": "{emote:effects.sick} Die Krankheit ist von Ihnen gewichen.",
+        "injured": "{emote:effects.injured} Ihre Wunden haben sich geschlossen.",
+        "starving": "{emote:effects.starving} Ihr Magen knurrt nicht mehr vor Hunger.",
+        "confounded": "{emote:effects.confounded} Sie sind wieder ganz bei sich.",
+        "scared": "{emote:effects.scared} Ihre Angst ist verflogen.",
+        "lost": "{emote:effects.lost} Sie haben Ihren Weg wiedergefunden.",
+        "burning": "{emote:effects.burning} Ihre Verbrennungen schmerzen nicht mehr.",
+        "tired": "{emote:effects.tired} Ihre Müdigkeit ist verflogen.",
+        "slow": "{emote:effects.slow} Ihre Füße schmerzen nicht mehr, und Sie haben Ihr Tempo wieder.",
+        "famished": "{emote:effects.famished} Ihre Kräfte sind zurück, und Ihr Magen knurrt nicht mehr vor Hunger.",
+        "hypothermia": "{emote:effects.hypothermia} Die Wärme ist bis in Ihre Fingerspitzen zurückgekehrt.",
+        "terrified": "{emote:effects.terrified} Ihr Entsetzen ist verflogen.",
+        "deadDrunk": "{emote:effects.deadDrunk} Sie haben Ihren Rausch ausgeschlafen.",
+        "infectedWound": "{emote:effects.infectedWound} Die Infektion ist aus Ihrer Wunde gewichen.",
+        "feverish": "{emote:effects.feverish} Ihr Fieber ist gesunken.",
+        "weakened": "{emote:effects.weakened} Sie sind wieder bei Kräften.",
+        "astray": "{emote:effects.astray} Ihre Orientierungslosigkeit ist vorbei."
+      },
+      "causes": {
+        "bed": "Eine Nacht in einem richtigen Bett hat dem ein Ende gesetzt.",
+        "meal": "Eine gute Mahlzeit hat dem ein Ende gesetzt.",
+        "sleep": "Der Schlaf hat dem ein Ende gesetzt.",
+        "cityArrival": "Die Ankunft in der Stadt hat dem ein Ende gesetzt.",
+        "guildBonus": "Die Pflege Ihrer Gilde hat dem ein Ende gesetzt.",
+        "cookedRemedy": "Ihr Heilmittel hat gewirkt."
+      },
+      "healthRecovered": "{emote:unitValues.health} Zurückgewonnenes Leben: **{{health, number}}**",
+      "remainingAffection": "Es bleibt Ihnen ein Leiden: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**.",
+      "causeDescriptions": {
+        "forcedWake": "{emote:effects.sleeping} Sie zwingen sich, die Augen vor dem Ende Ihres Schlafs zu öffnen."
+      }
+    },
+    "spreadHealthLoss": {
+      "title": "{{pseudo}}, Ihr Zustand zehrt an Ihrer Gesundheit",
+      "description": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** | {emote:unitValues.lostHealth} Verlorenes Leben: **{{health, number}}**"
+    },
+    "exits": {
+      "tokens": "Mit Token weitergehen",
+      "forcedWake": "Aufwachen",
+      "setOff": "Wieder aufbrechen"
+    },
+    "maskedChoices": [
+      "Ihre Gedanken verschwimmen.",
+      "Die Wörter geraten durcheinander.",
+      "Sie können sich einfach nicht konzentrieren.",
+      "Alles dreht sich ein wenig zu sehr.",
+      "Ihr Kopf ist ganz wirr."
+    ],
+    "fight": {
+      "line": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: {{effects}}",
+      "fighter": {
+        "startingStateSet": "beginnt den Kampf $t(models:fight_actions.{{alterationId}}.name)",
+        "startingStateAvoided": "die Verzauberung $t(items:enchantments.{{enchantmentId}}) schützt davor",
+        "startingStateAvoidedByWeapon": "die Waffe schützt davor",
+        "softened": "die Verzauberung $t(items:enchantments.{{enchantmentId}}) mildert es"
+      },
+      "self": {
+        "startingStateSet": "Sie beginnen den Kampf $t(models:fight_actions.{{alterationId}}.name)",
+        "startingStateAvoided": "Ihre Verzauberung $t(items:enchantments.{{enchantmentId}}) schützt Sie davor",
+        "startingStateAvoidedByWeapon": "Ihre Waffe schützt Sie davor",
+        "softened": "Ihre Verzauberung $t(items:enchantments.{{enchantmentId}}) mildert es"
+      },
+      "backgroundEffects": {
+        "damageTaken": "erlittener Schaden {{operator}}{{amount, number}} %",
+        "healing": "erhaltene Heilung {{operator}}{{amount, number}} %",
+        "attack": "Angriff {{operator}}{{amount, number}} %",
+        "defense": "Verteidigung {{operator}}{{amount, number}} %",
+        "speed": "Geschwindigkeit {{operator}}{{amount, number}} %"
       }
     }
   },
@@ -216,7 +322,7 @@
     "93": "Wohnwagen",
     "94": "Elektrisierte Rüstung",
     "95": "Exoskelett",
-    "96": "Kleidung des Erzmagiers",
+    "96": "Gewand des Erzmagiers",
     "97": "Diamantrüstung",
     "98": "Schild aus Beskar",
     "99": "Rüstung aus Beskar"
@@ -307,11 +413,11 @@
   },
   "fight_actions": {
     "breathingHoleAmbush": {
-      "success": "Er wird von **{{petNickname}}** unterstützt, der in Lauerstellung geblieben ist und sofort zuschlägt, sobald der Gegner wieder zu Atem gekommen ist, und ihm einen gewaltigen Prankenhieb versetzt."
+      "success": "bekommt Hilfe von **{{petNickname}}**: Aus dem Hinterhalt schnellt das Tier hervor, sobald der Gegner Atem holt, und versetzt ihm einen gewaltigen Prankenhieb."
     },
     "scentOfBlood": {
       "generalEffect": "Zu ihm gesellt sich **{{petNickname}}**, der den Geruch von Blut gewittert hat: Der Hai beißt den verwundeten Gegner und reißt ihm eine Wunde auf, aus der es stark blutet.",
-      "success": "sieht, wie **{{petNickname}}** in Raserei verfällt, in den Wahnsinn getrieben durch das noch immer fließende Blut: Der Hai stürzt sich auf seinen Gegner und beißt ihn wild.",
+      "success": "sieht, wie **{{petNickname}}** wegen des noch immer fließenden Blutes in Raserei gerät: Der Hai stürzt sich auf den Gegner und beißt wild zu.",
       "failure": "sieht, wie **{{petNickname}}** die Spur seiner Beute verliert: Die Blutung des Gegners hat aufgehört, und der Hai schwimmt davon."
     },
     "unstoppable": {
@@ -486,7 +592,7 @@
       "name_other": "Explosive Strahlenangriffe"
     },
     "chargeUltimateAttack": {
-      "description": "Benötigt eine Runde, um den Angriff aufzuladen. Wenn der Angreifer weniger als 45% seiner Energie verfügt, kann dieser Angriff nicht fehlschlagen. Dieser Angriff kann nur einmal pro Spieler und Kampf eingesetzt werden.",
+      "description": "Benötigt eine Runde, um den Angriff aufzuladen. Wenn der Angreifer weniger als 45% seiner Energie hat, kann dieser Angriff nicht fehlschlagen. Dieser Angriff kann nur einmal pro Spieler und Kampf eingesetzt werden.",
       "article": "die Attacke",
       "name_one": "Ultimativer Angriff",
       "name_other": "Letzter Attacken"
@@ -670,7 +776,7 @@
       "name_other": "Feuerbälle"
     },
     "fishProtectAgainstFire": {
-      "afraid": "bittet **{{petNickname}}**, ihm zu helfen, nicht zu verbrennen, aber **{{petNickname}}** ist zu ängstlich, um zu helfen.",
+      "afraid": "bittet **{{petNickname}}** um Hilfe, um nicht zu verbrennen, aber **{{petNickname}}** hat viel zu viel Angst, um zu helfen.",
       "success": "wird von **{{petNickname}}** von seinen Verbrennungen geheilt."
     },
     "frozen": {
@@ -910,7 +1016,7 @@
       "failure": "ruft **{{petNickname}}** auf, der versucht, seinen Gegner zu beißen, aber sein Ziel scheint gegen diese Art von Angriff unempfindlich zu sein."
     },
     "petPetrified": {
-      "success": "bekommt Hilfe von **{{petNickname}}**, der seinen Gegner anschaut und ihn versteinern lässt.",
+      "success": "bekommt Hilfe von **{{petNickname}}**: Ein einziger Blick in die Augen des Gegners, und er ist versteinert.",
       "failure": "wird von **{{petNickname}}** unterstützt, der seinen Gegner anschaut, aber das hat keine Wirkung gegen diesen Gegner."
     },
     "petPoison": {
@@ -983,7 +1089,7 @@
       "stop": "nicht mehr geschützt ist."
     },
     "protection": {
-      "description": "Scheitert, wenn du diese Aktion anwendest, während du eine Zustandsveränderung hast. Die Alteration \"Geschützt\" hält 3 Runden lang an und verhindert, dass du Opfer einer anderen Alteration wirst, während sie dir einen 30%igen Verteidigungsschub verleiht.",
+      "description": "Schlägt fehl, wenn Sie diese Aktion mit einer Zustandsveränderung einsetzen. Die Veränderung \"geschützt\" hält 3 Runden an und verhindert, dass Sie von einer anderen Veränderung betroffen werden, während sie Ihre Verteidigung um 30% steigert.",
       "customMessage": "schützt sich selbst.",
       "article": "die Attacke",
       "name_one": "Schutz",
@@ -1017,7 +1123,7 @@
       "name_other": "Hubschrauber-Attacken"
     },
     "resting": {
-      "description": "Wird als Heilung auf den Werfer angewendet. Die Menge der zurückgewonnenen Energie wird nach viermaliger Anwendung durch vier geteilt.",
+      "description": "Wirkt als Heilung auf den Anwender. Die zurückgewonnene Energie wird nach 4 Anwendungen durch 4 geteilt.",
       "customMessage": "ruht sich aus",
       "article": "die Attacke",
       "name_one": "Ruhezeit",
@@ -1056,7 +1162,7 @@
       "generalEffect": "wird von **{{petNickname}}** unterstützt, der die Fische verscheucht."
     },
     "shieldAttack": {
-      "description": "Nutzt die Verteidigung des Angreifers für einen Angriff, schwächt den Gegner, wodurch dessen Angriff 2 Runden lang um 70% reduziert wird.",
+      "description": "Nutzt die Verteidigung des Angreifers zum Angriff und schwächt den Gegner, sodass dessen Angriff 2 Runden lang um 70% sinkt.",
       "article": "die Attacke",
       "name_one": "Schutzschild",
       "name_other": "Schutzschilder"
@@ -1311,16 +1417,16 @@
   "map_locations": {
     "1": {
       "description": "Ein großer Sandstrand, der am Rande der Stadt endet.",
-      "name": "Bereich Sentinelle",
+      "name": "Sentinel-Strand",
       "particle": "in Richtung",
-      "atParticle": "an die"
+      "atParticle": "am"
     },
     "10": {
       "description": "Ville Forte, einst eine große Festungsstadt, ist heute nur noch ein Schatten ihrer selbst. Durch den vergangenen Krieg verwüstet, sind nur noch etwa zehn Häuser und Bauern übrig geblieben. Der Rest der ehemaligen Befestigungsanlagen liegt in Trümmern, und unter den eingestürzten Stadtmauern führen alte unterirdische Gänge tief in den Fels hinein.",
-      "name": "Stadt Forte",
+      "name": "Ville Forte",
       "particle": "in Richtung",
-      "atParticle": "an die",
-      "inParticle": "in der"
+      "atParticle": "in",
+      "inParticle": "in"
     },
     "1000": {
       "description": "Ein großer, schwarzer Vulkan-Sand-Strand. Sie hat ihren Namen in ihrer ganz besonderen Farbe. Die ersten Männer, die den Fuß auf den dunklen Strand gelegt hatten, hatten einen großen Fluch. Das ist natürlich nicht der Bericht. Seien Sie vorsichtig, der schwarze Sand tackt auf die Füße und die Kleider.",
@@ -1371,37 +1477,37 @@
       "atParticle": "unter"
     },
     "1101": {
-      "description": "Eine gefrorene Landfläche, auf der das Klima erbarmungslos ist. Ein ständiger Schneesturm erschwert das Vorankommen und die Kartierung des Ortes. Hier kann man allen Arten von arktischen Tieren begegnen.",
+      "description": "Eine gefrorene Weite, deren Klima gnadenlos ist. Ein dauerhafter Schneesturm erschwert das Vorankommen und die Kartierung des Ortes. Man kann dort allerlei arktischen Tieren begegnen.",
       "name": "Tundra",
       "particle": "in Richtung",
       "atParticle": "an die"
     },
     "1102": {
-      "description": "Eine große Höhle, in der jeder einfallende Sonnenstrahl durch die Kristalle vervielfacht wird, wodurch die Höhle sehr hell ist. Die Höhle ist mit spitzen Stalaktiten und scharfkantigen Stalagmiten ausgestattet, die schwere oder tödliche Verletzungen verursachen können, wenn sie auf dich fallen oder du einen falschen Schritt machst. Wenn Sie sich weiter vorwagen, müssen Sie sich entscheiden, ob Sie zum Gipfel des schneebedeckten Gipfels hinausgehen oder noch tiefer in die Höhle eindringen wollen.",
+      "description": "Eine große Höhle, in der jeder einfallende Sonnenstrahl von den Kristallen vervielfacht wird, sodass sie sehr hell ist. Spitze Stalaktiten und scharfe Stalagmiten bilden die Kulisse der Höhle, und sie bedeuten schwere oder gar tödliche Verletzungen, wenn einer auf einen fällt oder man einen falschen Schritt macht. Wagen Sie sich weiter vor, müssen Sie wählen: hinauf zum Gipfel des verschneiten Berges oder noch tiefer hinein.",
       "name": "Kristallkerker",
       "particle": "in Richtung",
       "atParticle": "an die"
     },
     "1103": {
-      "description": "Zwei majestätische Türen stehen am Ende einer langen Reihe von Stufen. Sie zu besteigen ist nicht einfach. Es wird erzählt, dass sie von einer alten Zivilisation zu Ehren einer Gottheit errichtet wurden.",
+      "description": "Zwei majestätische Tore erheben sich am Ende einer langen Treppe. Der Aufstieg wird kein Spaziergang. Man erzählt, dass sie von einer alten Zivilisation zu Ehren einer Gottheit erbaut wurden.",
       "name": "Heilige Tore",
       "particle": "in die",
       "atParticle": "an"
     },
     "1104": {
-      "description": "In der Bergkette sticht dieser Gipfel durch die Heftigkeit seiner Schneestürme und die Geschwindigkeit seiner Winde hervor. Er ist so hoch, dass der Sauerstoff knapp ist und die Gefahr zu erfrieren groß ist, wenn Sie nicht schon den wilden Tieren erlegen sind…",
+      "description": "In der Gebirgskette sticht dieser Gipfel durch die Wucht seiner Schneestürme und die Geschwindigkeit seiner Winde hervor. Er ist so hoch, dass die Luft dünn wird und die Gefahr zu erfrieren groß ist, falls Sie nicht schon den wilden Tieren erlegen sind…",
       "name": "Pic Lenneiß",
       "particle": "in Richtung",
       "atParticle": "unter"
     },
     "1105": {
-      "description": "Ein großer See im Herzen der Berge, dessen Überquerung nicht ganz ungefährlich ist. Da die Temperatur eisig ist, bleibt es ein Rätsel, warum er nicht gefroren ist. Niemand weiß, wie tief er ist und welche Tiere es dort gibt.",
+      "description": "Ein großer See im Herzen des Berges, dessen Überquerung nicht ungefährlich ist. Bei dieser eisigen Temperatur ist es ein Rätsel, warum er nicht zugefroren ist. Niemand kennt seine Tiefe oder seine Tierwelt.",
       "name": "Unterirdischer See",
       "particle": "in Richtung",
       "atParticle": "unter"
     },
     "1106": {
-      "description": "Ein reiches, verlassenes Dorf, von dem nur noch Ruinen und Trostlosigkeit übrig sind. Man kann dort das Dach eines Herrenhauses sehen, das sich unter dem Gewicht der eingestürzten Kirchenglocke gebogen hat. Es herrscht eine bedrückende Stille, die manchmal von den Schmerzensschreien der verirrten Seelen unterbrochen wird.",
+      "description": "Ein verlassenes reiches Dorf, von dem nur Ruinen und Trostlosigkeit übrig sind. Man sieht das Dach eines Herrenhauses, das unter dem Gewicht der eingestürzten Kirchenglocke nachgegeben hat. Dort herrscht eine drückende Stille, manchmal unterbrochen von den Leidensschreien verirrter Seelen.",
       "name": "Verwüstetes Dorf",
       "particle": "in Richtung",
       "atParticle": "unter"
@@ -1449,21 +1555,21 @@
     },
     "12": {
       "description": "Ein großes, leeres, nordisches Plädot ohne großes Interesse.",
-      "name": "Bereich",
-      "particle": "in",
-      "atParticle": "à"
+      "name": "Die Weite",
+      "particle": "in Richtung",
+      "atParticle": "in"
     },
     "13": {
       "description": "Ein schwieriges, feuer und feuchter Weg. Die Marécageuse-Route verbindet die angespannte Rivière-Rivière-Route mit den Krabben.",
-      "name": "Route Marécageuse",
+      "name": "Sumpfstraße",
       "particle": "in Richtung",
-      "atParticle": "an die"
+      "atParticle": "an der"
     },
     "14": {
       "description": "Ein großer See, an dem sich Familien gerne treffen. Der Fluss Vacarme mündet dort, und seine am weitesten entfernten Ufer gehen in mit Schilf bewachsene Sümpfe über.",
-      "name": "Lac Mirage",
+      "name": "Mirage-See",
       "particle": "in Richtung",
-      "atParticle": "unter"
+      "atParticle": "am"
     },
     "15": {
       "description": "Der Mont Celestrum ist der markanteste Berg der Region. Mit einer Höhe von mehreren Kilometern ist der Celestrum für alle sichtbar. Man sagt, er sei nach der antiken Göttin benannt. Übrigens hat es bisher nur eine einzige Person geschafft, den Gipfel zu erklimmen. Von ihr sind nur ihre Initialen bekannt: M-B. Seine Hänge sind von Höhlen durchzogen, deren Grund noch niemand gefunden hat.",
@@ -1472,29 +1578,29 @@
       "atParticle": "unter"
     },
     "16": {
-      "description": "Ein kleiner gefährlicher Weg, der den Fluss Vacwaffe umgeht. Seien Sie vorsichtig, nicht zu fallen.",
-      "name": "Pfad zu den Wölfen",
+      "description": "Ein kleiner gefährlicher Weg, der den Vacarme-Fluss umgeht. Passen Sie auf, dass Sie nicht fallen.",
+      "name": "Wolfspfad",
       "particle": "in Richtung",
-      "atParticle": "unter"
+      "atParticle": "am"
     },
     "17": {
       "description": "Ein Oasendorf, das bei den Adligen aus dem Tal der Könige auf der Suche nach Abkühlung sehr beliebt ist. Die dort geernteten Kokosnüsse sind im ganzen Land bekannt und werden auf den Märkten des Königreichs zu hohen Preisen gehandelt. Die Knappheit an Bauland rund um die Quelle macht diesen Ort zu einem der begehrtesten.",
-      "name": "Coco Village",
+      "name": "Kokosdorf",
       "particle": "in Richtung",
-      "atParticle": "unter",
-      "inParticle": "in der"
+      "atParticle": "im",
+      "inParticle": "im"
     },
     "18": {
       "description": "Dieser Fluss muss seinen Namen für das Geräusch machen, das durch seine starke Strömung erzeugt wurde, die vielen Dorfbewohnern das Leben gekostet hat.",
-      "name": "Rivière Vacwaffe",
+      "name": "Vacarme-Fluss",
       "particle": "in Richtung",
-      "atParticle": "an die"
+      "atParticle": "am"
     },
     "19": {
-      "description": "Diese Düne entstand durch die starken Winde im Tal der Könige. Sie schützt die umliegenden Gebiete vor der Hitze und leitet das Wasser des Flusses Vacarme weiter.",
-      "name": "La Dune",
-      "particle": "in",
-      "atParticle": "à"
+      "description": "Ein Strand, geschaffen von den starken Winden des Tals der Könige. Die Düne schützt die Ebenen des Contre Bois vor der Hitze und führt das Wasser des Flusses Vacarme bis zum Meer.",
+      "name": "Die Düne",
+      "particle": "in Richtung",
+      "atParticle": "an"
     },
     "1999": {
       "description": "Ein altes Holzschiff, es hat die Luft, durch die Reparaturen der Arbeiter zu halten. Er ist bereit zu gehen und wartet nur noch auf Ihre Ankunft.",
@@ -1510,15 +1616,15 @@
     },
     "21": {
       "description": "Eine Straße, die von den Dorfbewohnern sehr stark frequentiert wird. Viele kleine Straßenhändler lassen sich dort für einen Tag nieder und schaffen so letztendlich einen riesigen Markt. Etwas weiter verfallen alte, längst verlassene Verkaufsstände unter dem Sand.",
-      "name": "Route der Merwachles",
+      "name": "Straße der Wunder",
       "particle": "in Richtung",
-      "atParticle": "an die"
+      "atParticle": "an der"
     },
     "22": {
-      "description": "Der berüchtigte Wald am Rande von Claire de Ville, „Bois Hurlant“, hat einen sehr schlechten Ruf. Als Zufluchtsort für Banditen und Gesetzlose aller Art verdankt er seinen Namen vor allem den zweifelhaften Machenschaften, die dort vor Hunderten von Jahren stattfanden. Noch immer verstecken sich Räuber in den Höhlen, die sich in die Hügel des Waldes graben.",
-      "name": "Bois Hurlant",
+      "description": "Der berüchtigte Wald am Rande von Claire de Ville, der Heulende Wald, hat einen sehr schlechten Ruf. Als Zufluchtsort für Banditen und Gesetzlose aller Art verdankt er seinen Namen vor allem den zweifelhaften Machenschaften, die dort vor Hunderten von Jahren stattfanden. Noch immer verstecken sich Räuber in den Höhlen, die sich in die Hügel des Waldes graben.",
+      "name": "Heulender Wald",
       "particle": "in Richtung",
-      "atParticle": "unter"
+      "atParticle": "im"
     },
     "23": {
       "description": "Claire de Ville, eine große Handelsstadt und wirtschaftliche Drehscheibe, war nicht immer so einladend. Ursprünglich sehr arm, gelang es ihr, sich dank ihrer zahlreichen Geschäfte und Hotels, die Reisenden aus der Region eine große Auswahl bieten, rasch zu entwickeln. Claire de Ville ist zudem für seine Ruhe und seine Ordnungsliebe bekannt. Unter den Straßen schlängeln sich noch immer die in Zeiten der Armut gegrabenen unterirdischen Gänge durch den Fels.",
@@ -1529,15 +1635,15 @@
     },
     "24": {
       "description": "Eine sehr steigere Straße, die nach Claire de Ville führt. Alles hängt davon ab, in welche Richtung Sie sich einschlagen.",
-      "name": "Straße Grimpante",
+      "name": "Kletterstraße",
       "particle": "in Richtung",
-      "atParticle": "an die"
+      "atParticle": "an der"
     },
     "25": {
       "description": "Der Name sagt schon alles. Ein Fluss, der bei den Fischhändlern von Claire de Ville sehr beliebt ist. Stromabwärts gehen seine Ufer in schlammige Wattgebiete über, in denen es von Krabben nur so wimmelt.",
-      "name": "Rivière in Crabes",
+      "name": "Krabbenfluss",
       "particle": "in Richtung",
-      "atParticle": "an die"
+      "atParticle": "am"
     },
     "26": {
       "description": "Eine ruhige Stadt am Rande des Sentinellen-Bereichs.",
@@ -1548,14 +1654,14 @@
     },
     "27": {
       "description": "Ein Wald am Fuße des Mont Célestrum. Seine Waldränder erstrecken sich bis zu den steilen Hängen des Berges.",
-      "name": "Wälder Célestrum",
+      "name": "Célestrum-Wald",
       "particle": "in Richtung",
-      "atParticle": "an die"
+      "atParticle": "im"
     },
     "28": {
       "description": "Eingang zum Schloss des Königs. Umgeben von einer dicken Mauer scheint es jedem erdenklichen Angriff standhalten zu können.",
-      "name": "Burg-Portes",
-      "particle": "in die",
+      "name": "Burgtore",
+      "particle": "in Richtung",
       "atParticle": "an"
     },
     "29": {
@@ -1607,9 +1713,9 @@
     },
     "5": {
       "description": "Ein Weg, der seinen Namen der Tatsache verdankt, dass er sich durch die üppige Natur im südlichen Teil des „Forêt du Vieillard“ schlängelt. Unter der Vegetation lassen sich noch die kleinen Mauern eines längst vergessenen Labyrinths erahnen.",
-      "name": "Pfad für Dedale",
+      "name": "Labyrinthpfad",
       "particle": "in Richtung",
-      "atParticle": "unter"
+      "atParticle": "am"
     },
     "6": {
       "description": "Ein beschauliches Dorf, das für sein gastfreundliches Gasthaus bekannt ist. Unter dem Gasthaus erstrecken sich weitläufige, geheime Keller, die direkt in den Fels gehauen wurden.",
@@ -1620,18 +1726,18 @@
     },
     "7": {
       "description": "Eine heiße Sandwüste, benannt nach den früheren Königen der Region. Ihre halb verschütteten Gräber sind noch immer über die Dünen verstreut.",
-      "name": "Vallée de Rois",
+      "name": "Tal der Könige",
       "particle": "in Richtung",
-      "atParticle": "an die"
+      "atParticle": "im"
     },
     "8": {
       "description": "Eine sehr große Kreuzung, die die wichtigsten Pfade im Westen von Mont Célestrum verbindet.",
-      "name": "Aufforstung der Destins",
+      "name": "Kreuzung der Schicksale",
       "particle": "in Richtung",
-      "atParticle": "unter"
+      "atParticle": "an der"
     },
     "9": {
-      "description": "Die größte Handelsroute zwischen der Wiege und dem Starken Ville ist nur noch von der Großen Straße übrig, die von Altmoränen gepflasterten Mooren übrig ist.",
+      "description": "Die Große Straße war einst eine Lebensader des Handels, auf der Händler, Reisende und Karawanen rasch von der Wiege nach Ville Forte gelangten. Diese Straße hat Generationen von Kaufleuten, Soldaten und Abenteurern gesehen. Doch heute ist sie nur noch ein Schatten ihrer selbst: Kriege, Zeit und Vernachlässigung haben sie zu einem Überrest gemacht. Geblieben sind nur ein paar alte, abgesplitterte Pflastersteine, stumme Zeugen einer blühenden Vergangenheit.",
       "name": "Große Straße",
       "particle": "in Richtung",
       "atParticle": "an die"
@@ -1914,8 +2020,8 @@
     "sleepInInn": "In einer Herberge übernachten",
     "spendGems": "{emote:unitValues.gem} Edelsteine ausgeben",
     "spendMoney": "Ausgeben {{count, number}} {emote:unitValues.money}",
-    "spendTokens_one": "Geben Sie {{count}} Token aus {emote:unitValues.token}",
-    "spendTokens_other": "Geben Sie {{count}} Tokens aus {emote:unitValues.token}",
+    "spendTokens_one": "{{count}} Token {emote:unitValues.token} in {command:report} ausgeben",
+    "spendTokens_other": "{{count}} Token {emote:unitValues.token} in {command:report} ausgeben",
     "tamedPet": "Ein vertrauter oder aufrichtigeter Begleiter",
     "trainedPet": "Ein aufrechter Begleiter",
     "travelHours_one": "Eine Reise über {{count}} von mindestens {{variantText}}",
@@ -1931,7 +2037,8 @@
     "winAnyBossWithDifferentClasses_one": "Bezwinge {{count}} boss",
     "winAnyBossWithDifferentClasses_other": "Besiege Bosse mithilfe von {{count}} verschiedenen Klassen.",
     "winBossWithDifferentClasses_one": "Besiege den Endboss einer Insel (nur der letzte Endboss jeder Insel zählt)",
-    "winBossWithDifferentClasses_other": "Besiege Endbosse auf Inseln mit {{count}} verschiedenen Klassen (nur der letzte Boss auf jeder Insel zählt)."
+    "winBossWithDifferentClasses_other": "Besiege Endbosse auf Inseln mit {{count}} verschiedenen Klassen (nur der letzte Boss auf jeder Insel zählt).",
+    "commandHelp": "Den Befehl {command:help} ausführen"
   },
   "missionVariants": {
     "default": "{{variant}}",
@@ -1961,7 +2068,8 @@
     "5": "$t(commands:report.city.shops.herbalist.label)",
     "6": "$t(commands:report.city.shops.lumberjack.label)",
     "7": "$t(commands:report.city.shops.veterinarian.label)",
-    "8": "$t(commands:report.city.shops.materialMerchant.label)"
+    "8": "$t(commands:report.city.shops.materialMerchant.label)",
+    "9": "$t(commands:report.city.shops.apothecary.label)"
   },
   "monsters": {
     "forestTroll": {
@@ -2043,6 +2151,30 @@
     "sorren": {
       "name": "Sorren",
       "description": "Ein kalter und schneller Duellant, der Brann den Titel des Arenameisters abgenommen hat. Er beobachtet seinen Gegner lange und schlägt dort zu, wo dieser schon verletzt ist."
+    },
+    "giantFish": {
+      "name": "Riesenfisch",
+      "description": "Ein Fisch, so riesig, dass keine Leine ihn hält. Außerhalb des Wassers zappelt er nicht: Er richtet sich auf seinem Schwanz auf, beißt alles, was in Reichweite kommt, und spuckt den Anglern das Seewasser ins Gesicht."
+    },
+    "boar": {
+      "name": "Wildschwein",
+      "description": "Ein massiges Wildschwein mit scharfen Hauern. Es flieht, solange es kann, doch in die Enge getrieben, greift es mit gesenktem Kopf an und lässt nicht mehr los."
+    },
+    "mercenary": {
+      "name": "Söldner",
+      "description": "Ein Schwert zum Mieten, in allen Kämpfen erprobt. Er kämpft schnell und sauber, nimmt sich Zeit, seinen Gegner einzuschätzen, und schlägt nie härter zu, als man ihn bezahlt."
+    },
+    "blackKnight": {
+      "name": "Ritter ohne Wappen",
+      "description": "Ein Ritter in schwarzer Rüstung mit einem Schild ohne Wappen, der auf allen Straßen des Landes galoppiert. Er kämpft mit der Präzision eines Waffenmeisters, steckt hinter seinem Schild ungerührt Schläge ein und kreuzt die Klinge nur mit denen, die er achtet."
+    },
+    "corruptGuard": {
+      "name": "Korrupter Wachmann",
+      "description": "Ein Wachmann, der die Uniform der Stadt nutzt, um Vorbeigehende zu erpressen. Gut bewaffnet und von seinem Schild geschützt, schlägt er hart zu und zählt auf seine Stellung, damit ihn niemand je anzeigt."
+    },
+    "bandit": {
+      "name": "Bandit",
+      "description": "Ein Wegelagerer, der einsamen Reisenden auflauert. Schnell und skrupellos schlägt er lieber aus dem Hinterhalt zu und flieht mit dem Beutel, als sich einem fairen Kampf zu stellen."
     }
   },
   "objects": {
@@ -2844,7 +2976,7 @@
       "slimyMutant": "Je weiter Sie in den Düsterwald vordringen, desto beklemmender wird die Atmosphäre. Die Vulkanasche scheint alle Geräusche zu absorbieren und eine fast übernatürliche Stille zu erzeugen. Dann bemerken Sie etwas Seltsames: Ihr eigener Schatten scheint sich unabhängig von Ihren Bewegungen zu bewegen. Sie drehen sich abrupt um und entdecken zu Ihrem Entsetzen eine grünliche, gallertartige Masse, die langsam auf Sie zu wabert. Doch das Beunruhigendste ist, dass sie beginnt, Ihr Aussehen anzunehmen, indem sie Ihre Gesichtszüge, Ihre Kleidung und sogar Ihre Waffen kopiert. Der Schlickmutant beobachtet Sie mit Ihren eigenen Augen, wobei ein bösartiges Lächeln das verzerrt, was eigentlich Ihr Gesicht sein sollte. Diese perfekte Nachahmung macht den bevorstehenden Kampf umso verwirrender..."
     },
     "1002": {
-      "skeleton": "Während Sie auf dem Pfad weitergehen, tauchen am Horizont die Ruinen eines alten Dorfes auf. Auf den ersten Blick wirkt der Ort trotz der eingestürzten Dächer friedlich. Sie gehen vorsichtig zwischen den verfallenen Häusern hindurch und suchen jeden Winkel ab, in der Hoffnung, ein Lebenszeichen zu finden. Plötzlich, als Sie um eine Gasse biegen, erstarren Sie. Ein lautes Knacken hallt über die Pflastersteine. Vor Ihnen steht ein Skelett mit leerem Blick, bis an die Zähne bewaffnet und scheinbar bereit für den Kampf..."
+      "skeleton": "Während Sie auf dem Pfad vorankommen, tauchen am Horizont die Ruinen eines alten Dorfes auf. Auf den ersten Blick wirkt der Ort trotz der eingestürzten Dächer friedlich. Vorsichtig gehen Sie zwischen den verfallenen Häusern hindurch und spähen in jeden Winkel, in der Hoffnung auf ein Lebenszeichen. Plötzlich, an der Ecke einer Gasse, erstarren Sie. Ein lautes Knacken hallt über das Pflaster. Vor Ihnen ragt ein Skelett mit leerem Blick auf, bis an die Zähne bewaffnet und offenbar auf Streit aus..."
     },
     "1003": {
       "spider": "Sie erreichen den Eingang zu einer verlassenen Mine. Der Rahmen aus altem Holz verhindert, dass die Wände einstürzen. Sie gehen hinein, säubern die vielen Netze im Vorbeigehen und erforschen die Stollen. Je weiter Sie voranschreiten, desto mehr winzige Spinnen tummeln sich um Ihre Füße. Sie sind gezwungen, auf ihnen herumzutrampeln, und die Schreie dieser kleinen Kreaturen hallen in der Höhle wider. Als Sie die Leichen ihrer Kinder zu Ihren Füßen sehen, schreit die Spinne vor Wut und stürzt sich auf Sie."
@@ -2853,7 +2985,7 @@
       "rockGolem": "Während Sie sich mühsam auf dem steilen Pfad vorwärts bewegen, beschließen Sie, eine Pause zu machen. Sie lassen sich auf einen Felsen fallen und denken, dass Sie sich nach dem Kampf gegen all die Monster endlich ausruhen können. Da hören Sie ein Geräusch, das wie ein Erdrutsch in der Ferne klingt. Sie stehen hastig auf und vor Ihren erstaunten Augen taucht ein riesiger Felsgolem aus dem Berghang auf. Er scheint langsam zu sein, aber Sie wissen, dass man seinen Gegner nie unterschätzen sollte... und ziehen Ihre Waffe, um sich der neuen Bedrohung zu stellen."
     },
     "1005": {
-      "magmaTitan": "Sie nehmen Ihre tiefsten Kräfte zusammen und klettern mutig den Vulkan hinauf. Die Hitze des Bodens durchdringt Sie, aber Ihre Tapferkeit hält Sie aufrecht. Die schwüle, von aufsteigendem Magma geschwängerte Luft macht Sie schwindelig. Mit jedem Atemzug steigt die Übelkeit in Ihnen auf. Vergangene Wunden brechen auf, jeder Schritt ist schwerer als der vorherige, aber Sie gehen weiter, koste es, was es wolle. Als Sie glauben, das Ende Ihrer Mühen erreicht zu haben, bebt der Boden. Das Magma erstarrt, die Lava fließt und gemeinsam nehmen sie Gestalt an. Ein Wesen erhebt sich. Ein Koloss erhebt sich vor Ihnen. Das Blut, heiß wie dieser Vulkan, pulsiert in Ihnen. Sie bereiten sich auf die letzte Schlacht vor."
+      "magmaTitan": "Sie nehmen Ihre letzten Kräfte zusammen und klettern mutig den Vulkan hinauf. Die Hitze des Bodens durchdringt Sie, doch Ihre Tapferkeit hält Sie aufrecht. Die stickige, mit aufsteigendem Magma geschwängerte Luft lässt Ihnen den Kopf schwirren. Mit jedem Atemzug steigt Übelkeit in Ihnen auf. Alte Wunden melden sich, jeder Schritt ist schwerer als der vorige, aber Sie gehen weiter, koste es, was es wolle. Gerade als Sie glauben, am Ende Ihrer Mühen zu sein, bebt der Boden. Das Magma erstarrt, die Lava fließt, und gemeinsam nehmen sie Gestalt an. Ein Wesen erhebt sich. Ein Koloss richtet sich vor Ihnen auf. Ihr Blut, heiß wie dieser Vulkan, pocht in Ihnen. Sie machen sich bereit für die letzte Schlacht."
     },
     "1101": {
       "whiteWolf": "In dieser unbarmherzigen Tundra sinkt jeder Schritt, den Sie machen, tief in den Neuschnee ein. Der eisige Wind peitscht Ihnen ins Gesicht, während der ständige Sturm Ihre Sicht auf wenige Meter reduziert. Ihre Gliedmaßen werden langsam taub, obwohl Sie sich bemühen, Ihren Kreislauf in Schwung zu halten. Plötzlich erkennen Sie eine dunkle Gestalt, die sich lautlos durch den Schneevorhang bewegt. Sie erstarren, alle Ihre Sinne sind wachsam. Ein dumpfes Grollen durchdringt das Heulen des Windes. Aus dem Sturm tauchen zwei eisblaue Augen auf, die mit wilder Intelligenz glänzen. Ein weißer Wolf, majestätisch und imposant, erhebt sich vor Ihnen. Sein makelloses Fell verschmilzt perfekt mit seiner Umgebung und seine scharfen Zähne blitzen in der Dunkelheit. Dieses arktische Raubtier beurteilt Sie, ob Sie eine Beute oder eine Bedrohung sind. Sein scharfer Blick scheint Ihre Seele zu durchschauen, während er sich auf seinen Sprung vorbereitet..."
