@@ -30,7 +30,9 @@ import {
 } from "../database/game/models/DailyMission";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import type { Player } from "../database/game/models/Player";
+import {
+	Player, Players
+} from "../database/game/models/Player";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { SkyAsteroid } from "../../../../Lib/src/types/SkyEvent";
@@ -63,11 +65,11 @@ type Offering = PoolShare & {
 };
 
 /**
- * Who triggered a blessing, and when
+ * Who triggered a blessing, and whether they had completed their daily mission by then
  */
 type BlessingTrigger = {
 	keycloakId: string;
-	date: Date;
+	hadCompletedMission: boolean;
 };
 
 /** Total amount given by each player (keycloakId -> amount) */
@@ -447,7 +449,7 @@ export class BlessingManager {
 
 		// Apply one-time effects
 		if (blessingType === BlessingType.DAILY_MISSION) {
-			this.scheduleRetroactiveDailyMission(triggeredByKeycloakId);
+			await this.scheduleRetroactiveDailyMission(triggeredByKeycloakId);
 		}
 	}
 
@@ -583,12 +585,14 @@ export class BlessingManager {
 	 * Pay the retroactive daily mission bonus once the blessing is committed, hence visible to everyone: from then on, a
 	 * player completing their mission gets the doubled reward by themself. Each player is paid in their own transaction,
 	 * instead of locking all of them in the one of the offering
-	 * @param triggeredByKeycloakId - Their own transaction already sees the blessing before the commit
+	 * @param triggeredByKeycloakId - Their own transaction already sees the blessing: a mission they complete later in it
+	 * is doubled right away, so what they did before is read now
 	 */
-	private scheduleRetroactiveDailyMission(triggeredByKeycloakId: string): void {
-		// The dates of the database keep whole seconds
+	private async scheduleRetroactiveDailyMission(triggeredByKeycloakId: string): Promise<void> {
+		const player = await Players.getByKeycloakId(triggeredByKeycloakId);
+		const missionInfo = player && await PlayerMissionsInfos.getOfPlayer(player.id);
 		const trigger: BlessingTrigger = {
-			keycloakId: triggeredByKeycloakId, date: new Date(Math.floor(Date.now() / 1000) * 1000)
+			keycloakId: triggeredByKeycloakId, hadCompletedMission: Boolean(missionInfo?.hasCompletedDailyMission())
 		};
 		scheduleAfterCommit(
 			() => this.applyRetroactiveDailyMission(new Date(), trigger),
@@ -627,13 +631,11 @@ export class BlessingManager {
 	}
 
 	private async payDailyMissionAgainUnderLock(player: Locked<Player>, dailyMission: DailyMission, trigger: BlessingTrigger): Promise<void> {
-		const discardedResponse: CrowniclesPacket[] = [];
-		const missionInfo = await PlayerMissionsInfos.getOfPlayer(player.id);
-
-		// Completed along with the offering, after it triggered the blessing: already doubled
-		if (player.keycloakId === trigger.keycloakId && missionInfo.lastDailyMissionCompleted >= trigger.date) {
+		if (player.keycloakId === trigger.keycloakId && !trigger.hadCompletedMission) {
 			return;
 		}
+		const discardedResponse: CrowniclesPacket[] = [];
+		const missionInfo = await PlayerMissionsInfos.getOfPlayer(player.id);
 
 		await missionInfo.addGems(dailyMission.gemsToWin, player.keycloakId, NumberChangeReason.BLESSING);
 		await player.addExperience({
@@ -783,7 +785,7 @@ export class BlessingManager {
 
 		// Apply one-time effects
 		if (type === BlessingType.DAILY_MISSION) {
-			this.scheduleRetroactiveDailyMission(keycloakId);
+			await this.scheduleRetroactiveDailyMission(keycloakId);
 		}
 	}
 
