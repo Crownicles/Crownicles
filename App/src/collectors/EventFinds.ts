@@ -1,7 +1,12 @@
+import { useEffect } from "react";
 import {
 	GameNotice, GAME_NOTICES, RECEIVED_PET_PLACES
 } from "ws-packets/src/fromServer/common/GameNoticeRes";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
+import {
+	soundOfFoundItem, soundOfNotice
+} from "@/src/audio/FoundSounds";
+import { Sounds } from "@/src/audio/Sounds";
 import { itemDisplayName } from "@/src/collectors/CollectorLabels";
 import {
 	inventoryItemDetails, itemEmoji
@@ -58,6 +63,14 @@ export function useEventFinds(): {
 } {
 	const pets = useGameNotices().filter(isPetNotice);
 	const items = useFoundItems();
+
+	// The toast this replaces played the tune of the find: it is heard as the find shows up in the story.
+	const [heard] = [...pets.map(soundOfNotice), ...items.map(item => soundOfFoundItem(item.rarity))];
+	useEffect(() => {
+		if (heard) {
+			Sounds.play(heard);
+		}
+	}, [heard]);
 	return {
 		finds: [...pets.map(petEffect), ...items.map(itemFindEffect)],
 		settle: (): void => {

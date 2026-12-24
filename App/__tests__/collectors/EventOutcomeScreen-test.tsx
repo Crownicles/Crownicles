@@ -4,6 +4,8 @@ import {
 import {
 	GAME_NOTICES, GameNoticeRes, RECEIVED_PET_PLACES
 } from "ws-packets/src/fromServer/common/GameNoticeRes";
+import { ItemRarity } from "ws-packets/src/objects/ItemRarity";
+import { Sounds } from "@/src/audio/Sounds";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import { gameNoticeStore } from "@/src/store/GameNoticeStore";
 import { EventOutcomeScreen } from "@/src/collectors/EventOutcomeScreen";
@@ -44,13 +46,15 @@ describe("the end of an event", () => {
 	});
 
 	it("names the pet the event brought, then leaves nothing to announce", async () => {
+		const play = jest.spyOn(Sounds, "play").mockImplementation(() => undefined);
 		await showOutcome("Bois");
 		await act(async () => Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry").dispatch(GameNoticeRes.wireName, {
 			notice: {
-				type: GAME_NOTICES.PET_RECEIVED, petTypeId: 11, petSex: "m", place: RECEIVED_PET_PLACES.PLAYER
+				type: GAME_NOTICES.PET_RECEIVED, petTypeId: 11, petSex: "m", petRarity: ItemRarity.LEGENDARY, place: RECEIVED_PET_PLACES.PLAYER
 			}
 		}));
 		expect(screen.getAllByTestId("event-effect")).toHaveLength(2);
+		expect(play).toHaveBeenCalledWith("foundLegendary");
 		expect(gameNoticeStore.getSnapshot()).not.toBeNull();
 		await fireEvent.press(screen.getByRole("button", { name: /Continuer/ }));
 		expect(gameNoticeStore.getSnapshot()).toBeNull();
