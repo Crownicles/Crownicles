@@ -30,6 +30,9 @@ const useStyles = createStyles(colors => ({
 	title: {
 		marginBottom: Theme.spacing.xs, fontFamily: Theme.fonts.extraBold, fontSize: Theme.fontSize.hero, lineHeight: Theme.lineHeight.hero, letterSpacing: Theme.letterSpacing.hero, color: colors.ink
 	},
+	short: {
+		fontSize: Theme.fontSize.shortStory, lineHeight: Theme.lineHeight.shortStory
+	},
 	strong: { fontFamily: Theme.fonts.bold },
 	emphasis: { fontStyle: "italic" },
 	link: {
@@ -75,14 +78,18 @@ export function Story({ children }: { children: string }): ReactNode {
 	return <StoryText style={styles.text}>{children}</StoryText>;
 }
 
+/** Up to this many characters a story leaves most of the page empty: it is written larger. */
+const SHORT_STORY_LENGTH = 400;
+
 /** A story that has the page to itself: its opening as a title, then paragraphs to breathe between. */
 export function ReadingStory({ children }: { children: string }): ReactNode {
 	const styles = useStyles();
 	const {
 		title, paragraphs
 	} = readingText(children);
+	const text = children.length <= SHORT_STORY_LENGTH ? [styles.text, styles.short] : styles.text;
 	return <View style={styles.reading}>
 		{title ? <View accessible accessibilityRole="header"><StoryText style={styles.title}>{title}</StoryText></View> : null}
-		{paragraphs.map((paragraph, order) => <Story key={`${order}-${paragraph}`}>{paragraph}</Story>)}
+		{paragraphs.map((paragraph, order) => <StoryText key={`${order}-${paragraph}`} style={text}>{paragraph}</StoryText>)}
 	</View>;
 }

@@ -1,6 +1,8 @@
 import { ReactNode } from "react";
 import { Sound } from "@/src/audio/Sounds";
-import { Screen } from "@/src/design/Primitives";
+import {
+	Footer, Screen
+} from "@/src/design/Primitives";
 import {
 	ActionBanner, Effect, JournalEntry
 } from "@/src/design/Sections";
@@ -72,6 +74,6 @@ export function EventOutcomeScreen({
 	return <Screen reading>
 		<EventJournal reading emoji={emoji} {...title ? { title } : {}} story={story} effects={effects} />
 		{children}
-		<ActionBanner icon={BookOpen} label={continueLabel} onPress={onContinue} pending={pending} />
+		<Footer><ActionBanner icon={BookOpen} label={continueLabel} onPress={onContinue} pending={pending} /></Footer>
 	</Screen>;
 }

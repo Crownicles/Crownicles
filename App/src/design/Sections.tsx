@@ -267,6 +267,22 @@ const effectStylesOf = styleGroup(colors => ({
 	effectValue: {
 		flexShrink: 1, fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, fontVariant: ["tabular-nums"]
 	},
+	effectRows: { gap: Theme.spacing.sm },
+	effectRow: {
+		minHeight: Theme.dimensions.choiceMinHeight, flexDirection: "row", alignItems: "center", gap: Theme.spacing.md, paddingVertical: Theme.spacing.sm, paddingHorizontal: Theme.spacing.md, borderRadius: Theme.radius
+	},
+	effectDisc: {
+		width: Theme.dimensions.choiceEmblem, height: Theme.dimensions.choiceEmblem, flexShrink: 0, alignItems: "center", justifyContent: "center", borderRadius: Theme.pillRadius, backgroundColor: colors.paper
+	},
+	effectRowName: {
+		flexGrow: 1, flexShrink: 1
+	},
+	effectRowLabel: {
+		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, lineHeight: Theme.lineHeight.body, color: colors.ink
+	},
+	effectRowValue: {
+		flexShrink: 1, textAlign: "right", fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.sectionHeader, lineHeight: Theme.lineHeight.body, fontVariant: ["tabular-nums"]
+	},
 	effectGain: { color: colors.greenInk },
 	effectLoss: { color: colors.redInk },
 	effectNeutral: { color: colors.ink },
@@ -399,6 +415,7 @@ export type Effect = {
 };
 
 const EFFECT_EMBLEM_SIZE = 15;
+const EFFECT_ROW_EMBLEM_SIZE = 20;
 const EFFECT_TONE_STYLES = {
 	[EFFECT_TONES.GAIN]: {
 		value: "effectGain", chip: "effectGainChip"
@@ -411,11 +428,15 @@ const EFFECT_TONE_STYLES = {
 	}
 } as const;
 
-function EffectEmblem({ effect }: { effect: Effect }): ReactNode {
+function EffectEmblem({
+	effect, size
+}: {
+	effect: Effect; size: number;
+}): ReactNode {
 	if (effect.unit) {
-		return <UnitIcon unit={effect.unit} size={EFFECT_EMBLEM_SIZE} />;
+		return <UnitIcon unit={effect.unit} size={size} />;
 	}
-	return effect.emoji ? <TwemojiIcon emoji={effect.emoji} size={EFFECT_EMBLEM_SIZE} /> : null;
+	return effect.emoji ? <TwemojiIcon emoji={effect.emoji} size={size} /> : null;
 }
 
 /** Chips pop in one after the other, so a list of gains is read one gain at a time. */
@@ -423,10 +444,11 @@ const EFFECT_MOTION = {
 	staggerMs: 90, popMs: 320, fromScale: 0.6, overshoot: 1.8
 } as const;
 
-function EffectChip({
-	effect, order, still
+/** One change popping in at its turn, on the tint of what it does to the player. */
+function EffectPop({
+	tone, order, still, style, children
 }: {
-	effect: Effect; order: number; still: boolean;
+	tone: EffectTone; order: number; still: boolean; style: object; children: ReactNode;
 }): ReactNode {
 	const styles = useStyles();
 	const [pop] = useState(() => new Animated.Value(still ? 1 : 0));
@@ -444,8 +466,8 @@ function EffectChip({
 	]);
 	return <Animated.View
 		style={[
-			styles.effect,
-			styles[EFFECT_TONE_STYLES[effect.tone].chip],
+			style,
+			styles[EFFECT_TONE_STYLES[tone].chip],
 			{
 				opacity: pop,
 				transform: [
@@ -457,10 +479,51 @@ function EffectChip({
 		]}
 		testID="event-effect"
 	>
-		<EffectEmblem effect={effect} />
+		{children}
+	</Animated.View>;
+}
+
+function EffectChip({
+	effect, order, still
+}: {
+	effect: Effect; order: number; still: boolean;
+}): ReactNode {
+	const styles = useStyles();
+	return <EffectPop tone={effect.tone} order={order} still={still} style={styles.effect}>
+		<EffectEmblem effect={effect} size={EFFECT_EMBLEM_SIZE} />
 		<Text style={styles.effectLabel}>{effect.label}</Text>
 		<Text style={[styles.effectValue, styles[EFFECT_TONE_STYLES[effect.tone].value]]}>{effect.value}</Text>
-	</Animated.View>;
+	</EffectPop>;
+}
+
+function EffectRow({
+	effect, order, still
+}: {
+	effect: Effect; order: number; still: boolean;
+}): ReactNode {
+	const styles = useStyles();
+
+	// An item brings its own emoji at the head of its name.
+	const {
+		emoji: nameEmoji, text
+	} = splitLeadingEmoji(effect.label);
+	const drawn = effect.unit || effect.emoji || !nameEmoji
+		? effect
+		: {
+			...effect, emoji: nameEmoji
+		};
+	return <EffectPop tone={effect.tone} order={order} still={still} style={styles.effectRow}>
+		{drawn.unit || drawn.emoji ? <View style={styles.effectDisc}><EffectEmblem effect={drawn} size={EFFECT_ROW_EMBLEM_SIZE} /></View> : null}
+		<TwemojiText containerStyle={styles.effectRowName} textStyle={styles.effectRowLabel}>{text}</TwemojiText>
+		<Text style={[styles.effectRowValue, styles[EFFECT_TONE_STYLES[effect.tone].value]]}>{effect.value}</Text>
+	</EffectPop>;
+}
+
+/** What an event brought, once its story is told: a row of its own per change, large enough to be the reward. */
+function EffectRows({ items }: { items: Effect[] }): ReactNode {
+	const styles = useStyles();
+	const still = useReducedMotion();
+	return <View style={styles.effectRows}>{items.map((effect, order) => <EffectRow key={effect.label} effect={effect} order={order} still={still} />)}</View>;
 }
 
 /** What an event did to the player, one tinted chip per change: green when it helps, red when it hurts. */
@@ -487,7 +550,7 @@ export function JournalEntry({
 	/** Inside a bottom sheet, which is already the white page the card would draw. */
 	plain?: boolean;
 
-	/** On a page of its own: no card, and whose journal it is steps back behind the story. */
+	/** On a page of its own: no card, whose journal it is steps back, and the story comes before what it changed. */
 	reading?: boolean;
 	children: ReactNode;
 }): ReactNode {
@@ -504,8 +567,9 @@ export function JournalEntry({
 			{emblem ? <View style={reading ? undefined : styles.journalEmblem}>{emblem}</View> : null}
 			<Text style={[styles.journalTitle, reading && styles.journalBylineTitle]}>{title}</Text>
 		</View>
-		{effects.length > 0 ? <Effects items={effects} /> : null}
+		{effects.length > 0 && !reading ? <Effects items={effects} /> : null}
 		<SurfaceProvider surface={SURFACES.SHEET}>{children}</SurfaceProvider>
+		{effects.length > 0 && reading ? <EffectRows items={effects} /> : null}
 	</View>;
 }
 

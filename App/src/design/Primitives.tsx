@@ -65,6 +65,9 @@ const screenStylesOf = styleGroup(colors => StyleSheet.create({
 }));
 
 const sectionStylesOf = styleGroup(colors => StyleSheet.create({
+	footer: {
+		flexGrow: 1, justifyContent: "flex-end"
+	},
 	readingPage: { backgroundColor: colors.paper },
 	sectionHead: {
 		flexDirection: "row",
@@ -359,6 +362,12 @@ export function Screen({
 	>
 		<KeyboardRevealProvider reveal={reveal}><SurfaceProvider surface={SURFACES.PAGE}>{children}</SurfaceProvider></KeyboardRevealProvider>
 	</ScrollView>;
+}
+
+/** The way on, at the bottom of the screen however short the page, so it is always under the thumb. */
+export function Footer({ children }: { children: ReactNode }): ReactNode {
+	const styles = useStyles();
+	return <View style={styles.footer}>{children}</View>;
 }
 
 export function SectionHeader({

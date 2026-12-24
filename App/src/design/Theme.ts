@@ -194,6 +194,9 @@ export const Theme = {
 
 		/** The one long-form text of the app: the game's own prose, which needs more room than a label. */
 		story: 14.5,
+
+		/** The same prose when a few lines of it have the page to themselves. */
+		shortStory: 16.5,
 		caption: 12,
 		sectionHeader: 15.5,
 		title: 18,
@@ -210,6 +213,7 @@ export const Theme = {
 		body: 20,
 		bodySmall: 18,
 		story: 22,
+		shortStory: 25,
 		hero: 29,
 		heroSubtitle: 20,
 		rowSubtitle: 17,
