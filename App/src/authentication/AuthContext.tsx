@@ -51,6 +51,11 @@ function navigatorListing(state: NavigationState, screen: RootScreen): Navigatio
 	return undefined;
 }
 
+/** The game is what a player with a session first sees: it is already on screen, by itself, once the session is confirmed. */
+function standsAlone(stack: NavigationState, screen: RootScreen): boolean {
+	return stack.routes.length === 1 && stack.routes[0].name === screen;
+}
+
 /** States that send the player back to the login screen */
 const LOGIN_STATES: ReadonlySet<AuthStateEnum> = new Set([
 	AuthStateEnum.NO_TOKEN,
@@ -170,6 +175,11 @@ export function AuthProvider({ children }: PropsWithChildren): React.ReactElemen
 				return;
 			}
 			initialNavigationTimer.current = null;
+
+			// Already there: mounting the same screen again would drop what its navigators just asked for.
+			if (standsAlone(stack, screen)) {
+				return;
+			}
 
 			// Expo Router only takes a complete state: the stack keeps its key, route names and key sequence.
 			navigationRef.dispatch({

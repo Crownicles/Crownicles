@@ -62,7 +62,7 @@ const ROOT_STATE = {
 const mockDispatch = jest.fn();
 const mockReplace = jest.fn();
 const mockNavigationRef = {
-	isReady: jest.fn((): boolean => true), getRootState: (): typeof ROOT_STATE => ROOT_STATE, dispatch: mockDispatch
+	isReady: jest.fn((): boolean => true), getRootState: jest.fn((): object => ROOT_STATE), dispatch: mockDispatch
 };
 
 /** The app's root stack left with the given screen alone, its key, route names and key sequence kept as Expo Router requires. */
@@ -128,6 +128,7 @@ describe("account session ownership", () => {
 	beforeEach(() => {
 		jest.useFakeTimers();
 		jest.clearAllMocks();
+		mockNavigationRef.getRootState.mockReturnValue(ROOT_STATE);
 		reportSocket = undefined;
 		jest.mocked(readFullStoredToken).mockResolvedValue("");
 		jest.mocked(readStoredToken).mockResolvedValue(null);
@@ -182,6 +183,21 @@ describe("account session ownership", () => {
 		expect(screen.getByText(String(endedState))).toBeTruthy();
 		expect(collectorsStore.getSnapshot()).toEqual([]);
 		expect(fightStore.getSnapshot().visible).toBe(false);
+	});
+
+	it("keeps the game mounted when it is already the only screen", async () => {
+		mockNavigationRef.getRootState.mockReturnValue({
+			...ROOT_STATE, routes: [
+				{
+					...ROOT_STATE.routes[0], state: {
+						...APP_STACK, index: 0, routes: [APP_STACK.routes[1]]
+					}
+				}
+			]
+		});
+		await mountSession();
+		await act(() => jest.advanceTimersByTime(1_000));
+		expect(mockDispatch).not.toHaveBeenCalled();
 	});
 
 	it("leaves the game alone in the root stack once signed in, so going back cannot reach the login screen", async () => {
