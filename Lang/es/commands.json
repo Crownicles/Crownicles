@@ -1701,7 +1701,9 @@
     "healRefusedTitle": "{{pseudo}}cancelación",
     "healRefusedDescription": "{emote:messages.refuse} Has decidido no tratarte.",
     "healNoAlteration": "{emote:effects.none} No eres víctima de ningún cambio de condición.",
-    "healCannotHealOccupied": "{emote:effects.occupied} Actualmente está ocupado. Esta alteración no se puede curar."
+    "healCannotHealOccupied": "{emote:effects.occupied} Actualmente está ocupado. Esta alteración no se puede curar.",
+    "affectionDetails": "Ver el efecto",
+    "affectionDetailsTitle": "{{pseudo}}, tu estado"
   },
   "update": {
     "description": "La versión actual del núcleo bot es **{{coreVersion}}**. El módulo Discord es **{{discordModuleVersion}}**.\n\nToda la información sobre las actualizaciones está disponible aquí:\nhttps://guide.draftbot.com/lore/historique-des-mises-a-jour",
@@ -2982,7 +2984,12 @@
           "summoning": " `Invocación de {{amount, number}} aliados`"
         }
       },
-      "aiChoose": "{emote:fightCommand.aiThinking} El oponente elige un ataque..."
+      "aiChoose": "{emote:fightCommand.aiThinking} El oponente elige un ataque...",
+      "affectionStartingState": {
+        "set": {
+          "soaked": "{emote:effects.soaked} | Con la ropa empapada, **{{fighter}}** empieza el combate con lentitud."
+        }
+      }
     },
     "fightReward": {
       "title": "{emote:fightCommand.gloryChange} Recompensas de combate",

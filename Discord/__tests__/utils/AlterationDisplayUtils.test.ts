@@ -46,6 +46,16 @@ describe("The sheet of an affection on Discord", () => {
 		expect(formatAffectionSheet(hurt, lng, hurt.endTime)).not.toContain("Potion de soin");
 	});
 
+	it("tells what a full stomach does, without any remedy", () => {
+		const text = plain(formatAffectionSheet(sheet({
+			affectionId: "wellFed", effects: ["preventsHunger", "naturalEndHealthRatio"]
+		}), lng, NOW));
+
+		expect(text).toContain("La faim ne peut pas vous atteindre.");
+		expect(text).toContain("**5 %** de votre vie maximale");
+		expect(text).not.toContain("Remèdes");
+	});
+
 	it("tells when a remedy can be taken again", () => {
 		const text = plain(formatAffectionSheet(sheet({
 			remedies: [

@@ -37,6 +37,9 @@ type EffectDefinition = {
 	// Affections only: what the affection does outside the fights
 	effects?: AffectionEffects;
 
+	// Affections only: the affection does the player good. Nothing cures it, and any harmful affection takes its place
+	beneficial?: boolean;
+
 	// Affections only: what cures the affection besides its natural end
 	remedies?: readonly AlterationRemedy[];
 
@@ -353,6 +356,23 @@ export class Effect {
 		yieldsToCurrentAffection: true
 	});
 
+	public static readonly SOAKED = new Effect("soaked", ":droplet:", 45, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: { fight: { startingAlteration: FIGHT_ALTERATIONS.SOAKED } },
+		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.HOT_SOUP]
+	});
+
+	public static readonly WELL_FED = new Effect("wellFed", ":poultry_leg:", 240, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		beneficial: true,
+		effects: {
+			preventsHunger: true,
+			naturalEndHealthRatio: AlterationConstants.WELL_FED_HEALTH_RATIO
+		}
+	});
+
 	public static readonly FAMISHED = new Effect("famished", ":bone:", fusionMinutes(Effect.STARVING.timeMinutes, Effect.STARVING.timeMinutes), {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
@@ -587,6 +607,13 @@ export class Effect {
 	}
 
 	/**
+	 * Whether the affection does the player good: nothing cures it, and any harmful affection takes its place
+	 */
+	get isBeneficial(): boolean {
+		return this.definition.beneficial ?? false;
+	}
+
+	/**
 	 * Whether the affection is a fusion of two affections: another affection falling on it never adds a third floor
 	 */
 	get isFusion(): boolean {
@@ -669,7 +696,7 @@ export class Effect {
 	 * Whether the remedy cures this affection
 	 */
 	isCuredBy(remedy: AlterationRemedy): boolean {
-		return this.isAffection() && (this.remedies.includes(remedy) || AlterationConstants.REMEDIES_CURING_EVERY_AFFECTION.includes(remedy));
+		return this.isAffection() && !this.isBeneficial && (this.remedies.includes(remedy) || AlterationConstants.REMEDIES_CURING_EVERY_AFFECTION.includes(remedy));
 	}
 
 	/**

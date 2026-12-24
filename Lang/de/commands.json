@@ -1701,7 +1701,9 @@
     "healRefusedTitle": "{{pseudo}}, Annullierung",
     "healRefusedDescription": "{emote:messages.refuse} Sie haben sich entschieden, sich nicht behandeln zu lassen.",
     "healNoAlteration": "{emote:effects.none} Sie sind nicht Opfer einer Zustandsveränderung.",
-    "healCannotHealOccupied": "{emote:effects.occupied} Sie sind derzeit beschäftigt. Diese Alteration kann nicht geheilt werden."
+    "healCannotHealOccupied": "{emote:effects.occupied} Sie sind derzeit beschäftigt. Diese Alteration kann nicht geheilt werden.",
+    "affectionDetails": "Wirkung ansehen",
+    "affectionDetailsTitle": "{{pseudo}}, dein Zustand"
   },
   "update": {
     "description": "Die aktuelle Version des Bot-Kernels lautet **{{coreVersion}}**. Das Paket für das Discord-Modul lautet **{{discordModuleVersion}}**.\n\nAlle Informationen zu den Aktualisierungen sind hier verfügbar:\nhttps://guide.draftbot.com/lore/historique-des-mises-a-jour",
@@ -2982,7 +2984,12 @@
           "summoning": " `Berufung von {{amount, number}} Verbündeten`."
         }
       },
-      "aiChoose": "{emote:fightCommand.aiThinking} Der Gegner wählt einen Angriff..."
+      "aiChoose": "{emote:fightCommand.aiThinking} Der Gegner wählt einen Angriff...",
+      "affectionStartingState": {
+        "set": {
+          "soaked": "{emote:effects.soaked} | Von nasser Kleidung beschwert, beginnt **{{fighter}}** den Kampf nur langsam."
+        }
+      }
     },
     "fightReward": {
       "title": "{emote:fightCommand.gloryChange} Kampfbelohnungen",

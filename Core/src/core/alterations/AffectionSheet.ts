@@ -145,7 +145,7 @@ function isAtCityInn(player: Player): boolean {
 function remediesOf(player: Player, affection: Effect): AlterationRemedy[] {
 	return [
 		...affection.remedies,
-		...player.guildId ? AlterationConstants.REMEDIES_CURING_EVERY_AFFECTION : []
+		...player.guildId && !affection.isBeneficial ? AlterationConstants.REMEDIES_CURING_EVERY_AFFECTION : []
 	];
 }
 

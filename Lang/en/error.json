@@ -168,6 +168,14 @@
     "deadHint": {
       "self": "You can revive by using the {command:respawn} command to continue playing.",
       "other": "Unable to perform this action."
+    },
+    "soaked": {
+      "self": "You are currently soaked!",
+      "other": "{{pseudo}} is currently soaked!"
+    },
+    "wellFed": {
+      "self": "You are currently well fed!",
+      "other": "{{pseudo}} is currently well fed!"
     }
   },
   "errorOccurredTitle": "An error occurred",

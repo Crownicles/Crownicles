@@ -58,10 +58,12 @@ describe("Effect slots", () => {
 			"scared",
 			"sick",
 			"slow",
+			"soaked",
 			"starving",
 			"terrified",
 			"tired",
-			"weakened"
+			"weakened",
+			"wellFed"
 		]);
 		expect(Effect.getAllOfSlot(ALTERATION_SLOTS.STATE)).toEqual([Effect.NOT_STARTED, Effect.DEAD, Effect.NO_EFFECT]);
 	});
@@ -103,8 +105,22 @@ describe("Effect remedies", () => {
 		expect(Effect.SICK.isCuredBy(COOKED_REMEDIES.HOT_SOUP)).toBe(false);
 	});
 
-	it("cures every affection with the guild bonus, and no activity with a remedy", () => {
-		for (const affection of Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION)) {
+	it("cures nothing of a beneficial affection, and only the full stomach is one", () => {
+		const beneficial = Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION).filter(affection => affection.isBeneficial);
+
+		expect(beneficial).toEqual([Effect.WELL_FED]);
+		for (const remedy of [...Object.values(ALTERATION_REMEDIES), ...Object.values(COOKED_REMEDIES)]) {
+			expect(Effect.WELL_FED.isCuredBy(remedy), remedy).toBe(false);
+		}
+	});
+
+	it("dries a soaked character with a bed or a hot soup", () => {
+		expect(Effect.SOAKED.remedies).toEqual([ALTERATION_REMEDIES.BED, COOKED_REMEDIES.HOT_SOUP]);
+		expect(Effect.SOAKED.effects.fight?.startingAlteration).toBe(FightConstants.FIGHT_ACTIONS.ALTERATION.SOAKED);
+	});
+
+	it("cures every harmful affection with the guild bonus, and no activity with a remedy", () => {
+		for (const affection of Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION).filter(effect => !effect.isBeneficial)) {
 			expect(affection.isCuredBy(ALTERATION_REMEDIES.GUILD_BONUS)).toBe(true);
 		}
 		expect(Effect.SLEEPING.isCuredBy(ALTERATION_REMEDIES.GUILD_BONUS)).toBe(false);
@@ -187,6 +203,7 @@ describe("Effect fights", () => {
 			injured: "bleeding",
 			scared: "stunned",
 			slow: "slowed",
+			soaked: "soaked",
 			starving: "weak",
 			terrified: "paralyzed",
 			tired: "slowed",

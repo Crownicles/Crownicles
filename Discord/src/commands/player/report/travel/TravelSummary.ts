@@ -438,7 +438,7 @@ function buildTravelActionRow(packet: CommandReportTravelSummaryRes, lng: Langua
 	}
 	row.addComponents(...createActivityExitButtons(packet, lng));
 	if (packet.affectionSheet) {
-		row.addComponents(createRemediesButton(lng));
+		row.addComponents(createRemediesButton(packet.affectionSheet, lng));
 	}
 	return row.components.length > 0 ? row : null;
 }

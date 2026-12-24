@@ -6,6 +6,7 @@ import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { Language } from "../../../Lib/src/Language";
 import { CrowniclesLogger } from "../../../Lib/src/logs/CrowniclesLogger";
 import { AffectionSheet } from "../../../Lib/src/types/AffectionSheet";
+import { Effect } from "../../../Lib/src/types/Effect";
 import { CrowniclesEmbed } from "../messages/CrowniclesEmbed";
 import type {
 	CrowniclesInteraction, CrowniclesResponseOptions
@@ -17,11 +18,19 @@ import { escapeUsername } from "./StringUtils";
 
 export const REMEDIES_BUTTON_ID = "heal";
 
-export function createRemediesButton(lng: Language): ButtonBuilder {
+/**
+ * Whether the affection does the player good: its sheet tells what it does, there is nothing to heal
+ */
+function isBeneficialSheet(sheet: AffectionSheet): boolean {
+	return Effect.getById(sheet.affectionId)?.isBeneficial ?? false;
+}
+
+export function createRemediesButton(sheet: AffectionSheet, lng: Language): ButtonBuilder {
+	const isBeneficial = isBeneficialSheet(sheet);
 	return new ButtonBuilder()
 		.setCustomId(REMEDIES_BUTTON_ID)
-		.setLabel(i18n.t("commands:report.city.heal.button", { lng }))
-		.setEmoji(CrowniclesIcons.affectionSheet.heal)
+		.setLabel(i18n.t(isBeneficial ? "commands:report.affectionDetails" : "commands:report.city.heal.button", { lng }))
+		.setEmoji(isBeneficial ? CrowniclesIcons.effects[sheet.affectionId] : CrowniclesIcons.affectionSheet.heal)
 		.setStyle(ButtonStyle.Secondary);
 }
 
@@ -29,7 +38,7 @@ export async function showRemedies(click: ButtonInteraction, sheet: AffectionShe
 	await click.reply({
 		embeds: [
 			new CrowniclesEmbed()
-				.formatAuthor(i18n.t("commands:report.healTitle", {
+				.formatAuthor(i18n.t(isBeneficialSheet(sheet) ? "commands:report.affectionDetailsTitle" : "commands:report.healTitle", {
 					lng, pseudo: escapeUsername(click.user.displayName)
 				}), click.user)
 				.setDescription(formatAffectionSheet(sheet, lng))
@@ -38,8 +47,8 @@ export async function showRemedies(click: ButtonInteraction, sheet: AffectionShe
 	});
 }
 
-export function remediesRow(lng: Language): ActionRowBuilder<ButtonBuilder> {
-	return new ActionRowBuilder<ButtonBuilder>().addComponents(createRemediesButton(lng));
+export function remediesRow(sheet: AffectionSheet, lng: Language): ActionRowBuilder<ButtonBuilder> {
+	return new ActionRowBuilder<ButtonBuilder>().addComponents(createRemediesButton(sheet, lng));
 }
 
 type AffectionMessage = Pick<CrowniclesResponseOptions, "content" | "embeds" | "components">;
@@ -53,7 +62,7 @@ export async function sendWithRemedies(
 	const lng = interaction.userLanguage;
 	const message = await send({
 		...options,
-		...sheet ? { components: [remediesRow(lng)] } : {}
+		...sheet ? { components: [remediesRow(sheet, lng)] } : {}
 	});
 	if (message && sheet) {
 		collectRemedies(message, sheet, interaction.user.id, lng);

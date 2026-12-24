@@ -288,7 +288,8 @@ function formatEffects(ids: AffectionSheet["effects"], lng: Language): string {
 	const effects = ids.map(effect => i18n.t(`models:alterations.effects.${effect}`, {
 		lng,
 		healthCap: AlterationConstants.INJURED_MAX_HEALTH_RATIO * 100,
-		minHealth: AlterationConstants.SPREAD_HEALTH_LOSS_MIN_HEALTH
+		minHealth: AlterationConstants.SPREAD_HEALTH_LOSS_MIN_HEALTH,
+		endHealth: AlterationConstants.WELL_FED_HEALTH_RATIO * 100
 	}));
 	return effects.length > 1 ? unorderedList(effects) : effects[0] ?? "";
 }

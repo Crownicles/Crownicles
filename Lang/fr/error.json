@@ -202,6 +202,14 @@
     "deadHint": {
       "self": "Vous pouvez revivre en utilisant la commande {command:respawn} pour pouvoir continuer à jouer.",
       "other": "Impossible d'effectuer cette action."
+    },
+    "soaked": {
+      "self": "Vous êtes actuellement trempé !",
+      "other": "{{pseudo}} est actuellement trempé !"
+    },
+    "wellFed": {
+      "self": "Vous êtes actuellement repu !",
+      "other": "{{pseudo}} est actuellement repu !"
     }
   },
   "effectDescription": "{emote:effects.{{effectId}}} {{description}}",

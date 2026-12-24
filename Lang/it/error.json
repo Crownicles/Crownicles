@@ -168,6 +168,14 @@
     "deadHint": {
       "self": "Potete resuscitare utilizzando il comando {command:respawn} per continuare a giocare.",
       "other": "Impossibile eseguire questa azione."
+    },
+    "soaked": {
+      "self": "Sei fradicio!",
+      "other": "{{pseudo}} è fradicio!"
+    },
+    "wellFed": {
+      "self": "Sei sazio!",
+      "other": "{{pseudo}} è sazio!"
     }
   },
   "errorOccurredTitle": "Si è verificato un errore",

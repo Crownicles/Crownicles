@@ -61,7 +61,9 @@
       "infectedWound": "Infected wound",
       "feverish": "Feverish",
       "weakened": "Weakened",
-      "astray": "Disoriented"
+      "astray": "Disoriented",
+      "soaked": "Soaked",
+      "wellFed": "Well fed"
     },
     "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
     "effects": {
@@ -76,7 +78,9 @@
       "disoriented": "You cannot join your guild's boat.",
       "hungry": "You will eat the next ration meant for your pet.",
       "sluggish": "Your speed counts as **0** in events.",
-      "impairedJudgement": "You cannot change class, create a guild, buy or sell a pet, or make purchases at the notary's office."
+      "impairedJudgement": "You cannot change class, create a guild, buy or sell a pet, or make purchases at the notary's office.",
+      "preventsHunger": "Hunger cannot affect you.",
+      "naturalEndHealthRatio": "When you finish digesting, you recover **{{endHealth, number}}%** of your maximum health. Another affliction ends it early."
     },
     "remedies": {
       "herbalTea": "$t(models:potions.98)",
@@ -85,6 +89,16 @@
       "healingBalm": "$t(models:potions.102)",
       "bed": "Bed",
       "meal": "Meal"
+    },
+    "ended": {
+      "titles": {
+        "soaked": "{{pseudo}}, you are no longer soaked!",
+        "wellFed": "{{pseudo}}, you have finished digesting!"
+      },
+      "descriptions": {
+        "soaked": "{emote:effects.soaked} Your clothes have finally dried.",
+        "wellFed": "{emote:effects.wellFed} That good meal has given you strength."
+      }
     }
   },
   "armors": {

@@ -1701,7 +1701,9 @@
     "healRefusedTitle": "{{pseudo}}anulação",
     "healRefusedDescription": "{Decidiu não se tratar.",
     "healNoAlteration": "{emote:effects.none} Não é vítima de uma mudança de estado.",
-    "healCannotHealOccupied": "{emote:effects.occupied} Está atualmente ocupado. Esta alteração não pode ser curada."
+    "healCannotHealOccupied": "{emote:effects.occupied} Está atualmente ocupado. Esta alteração não pode ser curada.",
+    "affectionDetails": "Ver o efeito",
+    "affectionDetailsTitle": "{{pseudo}}, seu estado"
   },
   "update": {
     "description": "A versão atual do núcleo do bot é a **{{coreVersion}}**. A do módulo Discord é a **{{discordModuleVersion}}**.\n\nTodas as informações sobre atualizações estão disponíveis aqui:\nhttps://guide.crownicles.com/lore/historique-des-mises-a-jour",
@@ -2982,7 +2984,12 @@
           "summoning": " `Invocação de {{amount, number}} aliados`"
         }
       },
-      "aiChoose": "{emote:fightCommand.aiThinking} O adversário escolhe um ataque..."
+      "aiChoose": "{emote:fightCommand.aiThinking} O adversário escolhe um ataque...",
+      "affectionStartingState": {
+        "set": {
+          "soaked": "{emote:effects.soaked} | Com o peso das roupas encharcadas, **{{fighter}}** começa o combate devagar."
+        }
+      }
     },
     "fightReward": {
       "title": "{emote:fightCommand.gloryChange} Recompensas de combate",

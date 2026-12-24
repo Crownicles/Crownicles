@@ -95,12 +95,13 @@ function activityHealth(player: Player, activity: Effect, date: Date): number {
 }
 
 /**
- * Credit the health of the activity that just ended
+ * Credit the health of the alteration that just ended
  */
-async function creditActivityHealthUnderLock(
+async function creditEndHealthUnderLock(
 	player: Locked<Player>,
 	request: AlterationEndRequest,
-	recovered: number
+	recovered: number,
+	reason: NumberChangeReason
 ): Promise<Pick<EndedAlteration, "healthRecovered" | "healthAffectionShare">> {
 	if (recovered <= 0) {
 		return {};
@@ -110,7 +111,7 @@ async function creditActivityHealthUnderLock(
 		amount: recovered,
 		response: request.response,
 		inlineAffectionShare: true,
-		reason: NumberChangeReason.SLEEP
+		reason
 	});
 	return {
 		healthRecovered: change.applied,
@@ -139,7 +140,7 @@ async function clearActivityUnderLock(player: Locked<Player>, request: Alteratio
 		// IGNORE: without a reason from the caller, the skipped time is not logged
 		await TravelTime.removeEffect(player, request.reason ?? NumberChangeReason.IGNORE);
 	}
-	const health = await creditActivityHealthUnderLock(player, request, recovered);
+	const health = await creditEndHealthUnderLock(player, request, recovered, NumberChangeReason.SLEEP);
 	const followingPackets: CrowniclesPacket[] = [];
 	if (isNatural && activity.naturalEndRemedy) {
 		await cureAffectionUnderLock(player, activity.naturalEndRemedy, {
@@ -221,8 +222,12 @@ async function clearAffectionUnderLock(player: Locked<Player>, request: Alterati
 		emptyAffectionSlot(player);
 	}
 	await player.save();
+	const recovered = request.cause === ALTERATION_END_CAUSES.NATURAL && !player.isDead()
+		? Math.round(player.getMaxHealth() * (affection.effects.naturalEndHealthRatio ?? 0))
+		: 0;
 	return {
 		alteration: affection,
+		...await creditEndHealthUnderLock(player, request, recovered, NumberChangeReason.AFFECTION),
 		followingPackets: []
 	};
 }
@@ -287,7 +292,7 @@ export async function endAlterationUnderLock(player: Locked<Player>, request: Al
 		following: request.remainingAffection,
 		date
 	});
-	if (request.cause !== ALTERATION_END_CAUSES.REPLACED) {
+	if (request.cause !== ALTERATION_END_CAUSES.REPLACED && !ended.alteration.isBeneficial) {
 		await MissionsController.update(player, request.response, { missionId: "recoverAlteration" });
 	}
 	pushEndPacket(player, ended, request, date);
@@ -586,6 +591,13 @@ export function getAffectionProlongation(player: Player, incoming: Effect, durat
 }
 
 /**
+ * Whether the arriving affection changes nothing: a full stomach on a harmful affection, a hunger on a full stomach
+ */
+function changesNothing(player: Player, arrival: AffectionArrival, date: Date): boolean {
+	return arrival.keepsCurrent && arrival.duration === player.affectionRemainingTime(date);
+}
+
+/**
  * Put an affection in the affection slot. A player already having one goes through the resolution of the fusions. An
  * affection putting the character to sleep (dead drunk) starts the sleep
  * @param player
@@ -608,6 +620,9 @@ export async function applyAffectionUnderLock(player: Locked<Player>, affection:
 		inheritedFrom: []
 	};
 	const arrival = resolveArrival(player, incoming, date);
+	if (changesNothing(player, arrival, date)) {
+		return arrival.affection;
+	}
 
 	// A fusion or a longer affection takes the place of the current one: it ends, replaced
 	const replaced = !arrival.keepsCurrent && player.getAffection(date) ? snapshotAlteration(player, ALTERATION_SLOTS.AFFECTION) : null;

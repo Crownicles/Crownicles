@@ -399,6 +399,8 @@ export const CrowniclesIcons: {
 		burning: "🥵",
 		tired: "🥱",
 		slow: "🐌",
+		soaked: "💧",
+		wellFed: "🍗",
 		famished: "🦴",
 		hypothermia: "🧊",
 		terrified: "😨",
