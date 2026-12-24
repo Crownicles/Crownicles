@@ -1,4 +1,48 @@
 {
+  "gear": {
+    "draw": {
+      "bareHands": "Sie heben die Fäuste",
+      "blade": "Sie ziehen Ihre Klinge",
+      "blunt": "Sie schwingen Ihre Waffe",
+      "ranged": "Sie legen mit Ihrer Waffe an",
+      "odd": "Sie schwingen, was Ihnen als Waffe dient"
+    },
+    "threaten": {
+      "bareHands": "mit den Fäusten",
+      "blade": "mit Ihrer Klinge",
+      "blunt": "mit Ihrer Waffe",
+      "ranged": "mit Ihrer Waffe",
+      "odd": "mit dem, was Ihnen als Waffe dient,"
+    },
+    "grip": {
+      "bareHands": "Sie ballen die Fäuste",
+      "blade": "Sie umfassen den Griff Ihrer Klinge fester",
+      "blunt": "Sie umfassen Ihre Waffe fester",
+      "ranged": "Sie umfassen Ihre Waffe fester",
+      "odd": "Sie umfassen fester, was Ihnen als Waffe dient,"
+    },
+    "guard": {
+      "shield": "Sie heben Ihren Schild hoch vor sich",
+      "heavyArmor": "Sie ziehen den Kopf in Ihre Rüstung ein",
+      "clothes": "Sie verschränken die Arme vor sich",
+      "none": "Sie verschränken die Arme vor sich",
+      "odd": "Sie gehen hinter dem in Deckung, was Ihnen als Schutz dient"
+    },
+    "hide": {
+      "shield": "hinter Ihrem Schild",
+      "heavyArmor": "hinter Ihrem Rücken, im Schutz Ihrer Rüstung,",
+      "clothes": "unter Ihrer Kleidung",
+      "none": "in Ihrer Tasche",
+      "odd": "in Ihrer Tasche"
+    },
+    "emblem": {
+      "shield": "auf Ihrem Schild",
+      "heavyArmor": "auf Ihrer Rüstung",
+      "clothes": "auf Ihrer Kleidung",
+      "none": "auf Ihrer Tasche",
+      "odd": "auf Ihrer Tasche"
+    }
+  },
   "intro": [
     "Während Sie gemütlich reisen ",
     "Während Sie ruhig auf Ihrem Weg voranschreiten, ",
@@ -36,7 +80,7 @@
     "lifeLoss": [
       "hören Sie ein schrilles Geräusch aus dem Himmel. Du blickst auf, doch es ist zu spät: Ein Vogel mit scharfen Krallen fliegt auf dich zu. In dem Moment, in dem er dich kratzt, merkt er, dass du nicht seine übliche Beute bist und fliegt sofort weiter. Du betrachtest deine Wunde, sie scheint tief zu sein. Sie verlieren **{{lifeLoss, number}} {emote:unitValues.lostHealth}**.",
       "stolpern Sie und knicken mit dem rechten Knöchel um. Sie verlieren **{{lifeLoss, number}} {emote:unitValues.lostHealth}**.",
-      "Sie sehen eine Fliege um sich herumschwirren. Sie ziehen Ihre Waffe in der Hoffnung, sie zu töten, aber es gelingt Ihnen nur, Ihr Handgelenk ein wenig aufzuschlitzen und dabei **{{lifeLoss, number}} {emote:unitValues.lostHealth}** zu verlieren."
+      "Sie sehen eine Fliege um sich herumschwirren. $t(smallEvents:gear.draw.{{weaponLook}}), in der Hoffnung, sie zu töten, aber es gelingt Ihnen nur, sich leicht am Handgelenk zu verletzen und dabei **{{lifeLoss, number}} {emote:unitValues.lostHealth}** zu verlieren."
     ],
     "moneyLoss": [
       "stellen Sie fest, dass Ihre Tasche zerrissen ist. Nach einer Überprüfung stellen Sie fest, dass Ihr Geldbeutel verschwunden ist. Sie haben **{{moneyLost, number}} {emote:unitValues.lostMoney}** verloren.",
@@ -52,7 +96,7 @@
       "unexpectedRider": "werden Sie von einem Reiter überrascht, der ohne Vorwarnung hinter Ihnen auftaucht. Er wirft Sie um und setzt seinen Weg fort, ohne Sie zu beachten. Sie sind wie betäubt und können sich nur mit Mühe wieder aufrichten.",
       "fallingBranch": "streckt Sie ein Schlag auf den Schädel nieder. Als Sie wieder zu sich kommen, sehen Sie einen großen Vogel über sich kreisen, auf der Suche nach der Schildkröte, die er gerade fallen gelassen hat. Sie sind verletzt und brauchen eine Weile, um sich wieder auf den Weg zu machen.",
       "precipiceFall": "bricht der Boden unter Ihren Füßen ein. Trotz aller Bemühungen, sich abzufangen, gelingt es Ihnen nicht, den Sturz zu vermeiden.",
-      "ambushedByGroup": "eine Gruppe hält Sie an und ihre Mitglieder verlangen, dass Sie ihnen Ihre Besitztümer übergeben. Sie lassen sich nicht einschüchtern und drohen mit Ihrer Waffe, um sie in die Flucht zu schlagen. Einer der Männer nutzt die Panik jedoch aus, um Sie niederzuschlagen und dann zu fliehen.",
+      "ambushedByGroup": "eine Gruppe hält Sie an und ihre Mitglieder verlangen, dass Sie ihnen Ihre Besitztümer übergeben. Sie lassen sich nicht einschüchtern. $t(smallEvents:gear.draw.{{weaponLook}}), um sie in die Flucht zu schlagen. Einer der Männer nutzt die Panik jedoch aus, um Sie niederzuschlagen und dann zu fliehen.",
       "cowStampede": "stürmt plötzlich eine aufgescheuchte Herde auf den Weg. Sie haben Angst vor der Masse an Tieren, die Sie gerade gestreift hat, und brauchen eine Weile, um sich von Ihren Gefühlen zu erholen.",
       "trippedOverRoot": "Sie stolpern über einen Stein und fallen mit dem Kopf voran auf den Boden. Verletzt müssen Sie sich heilen.",
       "encounterWithBearCub": "sehen Sie ein paar Meter weiter einen Wurf kleiner Raubtiere. Aus Angst, von ihrer Mutter überrascht zu werden, rennen Sie so schnell Sie können weg.",
@@ -621,7 +665,7 @@
   "winPersonalXP": {
     "stories": [
       "Mit einer List, die den besten Rittern würdig ist, gelingt es Ihnen, ein seltsames Tier, das Sie schon eine Weile angegriffen hat, zu besiegen, woraufhin Sie munter weiterziehen.",
-      "Auf Ihrem Weg begegnen Sie einem seltsamen Tier. Als Sie an ihm vorbeigehen, springt es auf Sie zu! Sie ziehen Ihr Schwert und zerschmettern es sofort. Sie setzen Ihren Weg fort, immer auf der Hut.",
+      "Auf Ihrem Weg begegnen Sie einem seltsamen Tier. Als Sie an ihm vorbeigehen, springt es auf Sie zu! $t(smallEvents:gear.draw.{{weaponLook}}) und werden sofort mit ihm fertig. Sie setzen Ihren Weg fort, immer auf der Hut.",
       "Als Sie von Räubern überfallen werden, nutzen Sie einen Moment der Unachtsamkeit, um ihnen zu entkommen. Sie eilen ein paar Stunden lang, bevor Sie sich wieder sicher fühlen.",
       "Als Sie um eine Kurve biegen, stürzt sich ein Schatten auf Sie! Nach einem schrecklichen Kampf zerschmettern Sie Ihren Gegner unter einem Felsen. Stolz auf Ihren Erfolg setzen Sie Ihren Weg fort.",
       "Sie laufen gemütlich umher und beobachten die Landschaft. Plötzlich macht eine wütende Bestie einen gewaltigen Sprung und drückt Sie mit voller Wucht zu Boden. Es gelingt Ihnen, die Bestie mit einem Stock zu erwürgen.",
@@ -1188,7 +1232,7 @@
     "basic": {
       "winItem": [
         "sprechen Dorfbewohner Sie an und reichen Ihnen einen Gegenstand als Dank für eine Ihrer jüngsten Heldentaten. Sie bedanken sich kurz und setzen Ihre Reise fort.",
-        "Ein Fuhrwerk hindert Sie am Weiterfahren. Neugierig geworden und mit dem Wunsch, Ihren Weg fortzusetzen, nähern Sie sich dem Besitzer, der Sie zunächst unfreundlich auffordert, den Weg zu verlassen und eine andere Straße zu nehmen, woraufhin Sie ihn wütend mit der Waffe bedrohen. Daraufhin beruhigt er sich sofort. Er bietet Ihnen einen Gegenstand an und bittet Sie, so lange zu warten, bis er seine Ladung verlegt hat.",
+        "Ein Fuhrwerk hindert Sie am Weiterfahren. Neugierig geworden und mit dem Wunsch, Ihren Weg fortzusetzen, nähern Sie sich dem Besitzer, der Sie zunächst unfreundlich auffordert, den Weg zu verlassen und eine andere Straße zu nehmen, woraufhin Sie ihn wütend $t(smallEvents:gear.threaten.{{weaponLook}}) bedrohen. Daraufhin beruhigt er sich sofort. Er bietet Ihnen einen Gegenstand an und bittet Sie, so lange zu warten, bis er seine Ladung verlegt hat.",
         "erleichtert ein überladener Reisender seine Tasche und reicht Ihnen einen Gegenstand, den er nicht mehr braucht. Sie bedanken sich und setzen Ihre Reise fort."
       ],
       "winMoney": [
@@ -1435,7 +1479,7 @@
       "Abgelenkt von den beiden roten Augen des Tieres, die Sie eindringlich anstarren, versuchen Sie, sich auf einen Handlungsplan zu konzentrieren.",
       "Der faulig riechende Atem des Tieres lässt Sie den Kopf drehen. Sie versuchen, sich zu konzentrieren...",
       "Sie fragen sich, ob Sie nicht weglaufen sollten, aber Sie denken sich, dass Sie es vielleicht schaffen können, wenn Sie sich einen Aktionsplan überlegen.",
-      "Sie festigen Ihren Griff um den Griff Ihres Schwertes und denken, etwas beruhigt, darüber nach, was Sie tun sollen.",
+      "$t(smallEvents:gear.grip.{{weaponLook}}) und denken, etwas beruhigt, darüber nach, was Sie tun sollen.",
       "Versteinert vor Angst beobachten Sie, wie das Tier auf Sie zukommt, und versuchen, Ihr tetanisiertes Gehirn dazu zu zwingen, eine Lösung zu finden.",
       "In Panik suchen Sie verzweifelt nach einer Lösung, die Sie am Leben erhält."
     ],
@@ -1568,8 +1612,8 @@
       },
       "protect": {
         "name": "Sich schützen",
-        "success": "Sie heben Ihren Schild hoch vor sich, bereit, den Schlag der Bestie einzustecken. Das Tier stürmt auf Sie zu, Sie halten Ihre Füße so gut es geht auf dem Boden und wehren den Angriff schließlich ab. Das Tier flüchtet, nachdem es eine Niederlage erlitten hat.",
-        "failure": "Sie halten Ihren Schild vor sich, bereit, den Schlag der Bestie zu verkraften, doch der Angriff erweist sich als brutal. Ihre Verteidigung hält nicht und Sie taumeln einige Meter weit. Das Tier ist überzeugt, dass es Sie ausgeschaltet hat, und zieht sich zurück."
+        "success": "$t(smallEvents:gear.guard.{{armorLook}}), bereit, den Schlag der Bestie einzustecken. Das Tier stürmt auf Sie zu, Sie halten Ihre Füße so gut es geht auf dem Boden und wehren den Angriff schließlich ab. Das Tier flüchtet, nachdem es eine Niederlage erlitten hat.",
+        "failure": "$t(smallEvents:gear.guard.{{armorLook}}), bereit, den Schlag der Bestie zu verkraften, doch der Angriff erweist sich als brutal. Ihre Verteidigung hält nicht und Sie taumeln einige Meter weit. Das Tier ist überzeugt, dass es Sie ausgeschaltet hat, und zieht sich zurück."
       },
       "playDead": {
         "name": "Sich tot stellen",
@@ -2349,11 +2393,11 @@
       "hide": {
         "success_male": [
           "Sie schieben **{{pet}}** hinter sich, bevor der Zwerg näher kommt, und setzen Ihre unschuldigste Miene auf. Als er das Tier nicht mehr sehen kann, verliert er das Interesse und geht fluchend davon. Ihr Begleiter weiß Ihre Diskretion zu schätzen.",
-          "Sie finden einen idealen Ort, um **{{pet}}** unter Ihrem Umhang zu verstecken. Der Zwerg, der das Objekt seines Hasses nicht mehr sehen kann, beruhigt sich schließlich und setzt seinen Weg fort. Ihr Begleiter scheint durch Ihren Schutz beruhigt zu sein."
+          "Sie finden einen idealen Ort, um **{{pet}}** $t(smallEvents:gear.hide.{{armorLook}}) zu verstecken. Der Zwerg, der das Objekt seines Hasses nicht mehr sehen kann, beruhigt sich schließlich und setzt seinen Weg fort. Ihr Begleiter scheint durch Ihren Schutz beruhigt zu sein."
         ],
         "success_female": [
           "Sie schieben **{{pet}}** hinter sich, bevor der Zwerg näher kommt, und setzen Ihre unschuldigste Miene auf. Als er das Tier nicht mehr sehen kann, verliert er das Interesse und geht fluchend davon. Ihre Freundin weiß Ihre Diskretion zu schätzen.",
-          "Sie finden einen idealen Ort, um **{{pet}}** unter Ihrem Umhang zu verstecken. Der Zwerg, der das Objekt seines Hasses nicht mehr sehen kann, beruhigt sich schließlich und setzt seinen Weg fort. Ihre Freundin scheint durch Ihren Schutz beruhigt zu sein."
+          "Sie finden einen idealen Ort, um **{{pet}}** $t(smallEvents:gear.hide.{{armorLook}}) zu verstecken. Der Zwerg, der das Objekt seines Hasses nicht mehr sehen kann, beruhigt sich schließlich und setzt seinen Weg fort. Ihre Freundin scheint durch Ihren Schutz beruhigt zu sein."
         ],
         "fail_male": [
           "Sie versuchen, **{{pet}}** in einer Ecke zu verstecken, aber Moltiar überrascht Sie dabei. Er brüllt vor Wut und misshandelt Ihren Begleiter. Dieser wirft Ihnen einen vorwurfsvollen Blick zu.",

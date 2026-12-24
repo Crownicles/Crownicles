@@ -2,5 +2,8 @@
   "rarity": 2,
   "rawAttack": 5,
   "type": "wood",
-  "materialCategory": 3
+  "materialCategory": 3,
+  "tags": [
+    "blade"
+  ]
 }

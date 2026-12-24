@@ -5,7 +5,8 @@
   "speed": 15,
   "type": "metal",
   "tags": [
-    "metallic"
+    "metallic",
+    "shield"
   ],
   "materialCategory": 6
 }

@@ -2,5 +2,8 @@
   "rarity": 1,
   "rawDefense": 2,
   "type": "wood",
-  "materialCategory": 5
+  "materialCategory": 5,
+  "tags": [
+    "shield"
+  ]
 }

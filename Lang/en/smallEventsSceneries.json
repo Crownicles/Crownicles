@@ -333,7 +333,7 @@
         "You help some fishermen pull their boat ashore. They rename it **{{guild}}** in your honor."
       ],
       "settlement": [
-        "As you enter an inn, the innkeeper recognizes the emblem on your shield, the symbol of the **{{guild}}**. He decides to offer a round of drinks in your honor, to great effect with the other customers."
+        "As you enter an inn, the innkeeper recognizes the emblem $t(smallEvents:gear.emblem.{{armorLook}}), the symbol of the **{{guild}}**. He decides to offer a round of drinks in your honor, to great effect with the other customers."
       ]
     }
   },
@@ -417,7 +417,7 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "At the bend in a grove, a man dressed entirely in black attacks you, probably to rob you of your money. You draw your weapon and manage to neutralize him.",
+        "At the bend in a grove, a man dressed entirely in black attacks you, probably to rob you of your money. $t(smallEvents:gear.draw.{{weaponLook}}) and manage to neutralize him.",
         "As you walk along a small stream, a stray dog jumps out at you. After a few minutes' struggle, you manage to get rid of it."
       ],
       "mountain": [
@@ -434,7 +434,7 @@
         "a looter jumps at you from the top of an old wall. You step aside, and the ground takes care of the rest."
       ],
       "plains": [
-        "At the bend in a grove, a man dressed entirely in black attacks you, probably to rob you of your money. You draw your weapon and manage to neutralize him."
+        "At the bend in a grove, a man dressed entirely in black attacks you, probably to rob you of your money. $t(smallEvents:gear.draw.{{weaponLook}}) and manage to neutralize him."
       ],
       "coast": [
         "As you walk along a small stream, a stray dog jumps out at you. After a few minutes' struggle, you manage to get rid of it."

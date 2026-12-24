@@ -333,7 +333,7 @@
         "Aiutate dei pescatori a tirare in secco la loro barca. La ribattezzano **{{guild}}** in vostro onore."
       ],
       "settlement": [
-        "Entrando in una locanda, l'oste riconosce l'emblema sul vostro scudo, il simbolo della gilda **{{guild}}**. Decide di offrire un giro generale di bevande in vostro onore, con grande effetto sugli altri clienti."
+        "Entrando in una locanda, l'oste riconosce l'emblema $t(smallEvents:gear.emblem.{{armorLook}}), il simbolo della gilda **{{guild}}**. Decide di offrire un giro generale di bevande in vostro onore, con grande effetto sugli altri clienti."
       ]
     }
   },
@@ -417,7 +417,7 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "Alla curva di un boschetto, un uomo vestito completamente di nero vi attacca, probabilmente per derubarvi dei vostri soldi. Estraete la pistola e riuscite a neutralizzarlo.",
+        "Alla curva di un boschetto, un uomo vestito completamente di nero vi attacca, probabilmente per derubarvi dei vostri soldi. $t(smallEvents:gear.draw.{{weaponLook}}) e riuscite a neutralizzarlo.",
         "Mentre camminate lungo un piccolo ruscello, un cane randagio vi salta addosso. Riuscite a liberarvene dopo qualche minuto di lotta."
       ],
       "mountain": [
@@ -434,7 +434,7 @@
         "un predone vi salta addosso dall'alto di un vecchio muro. Fate un passo di lato, e al resto ci pensa il suolo."
       ],
       "plains": [
-        "Alla curva di un boschetto, un uomo vestito completamente di nero vi attacca, probabilmente per derubarvi dei vostri soldi. Estraete la pistola e riuscite a neutralizzarlo."
+        "Alla curva di un boschetto, un uomo vestito completamente di nero vi attacca, probabilmente per derubarvi dei vostri soldi. $t(smallEvents:gear.draw.{{weaponLook}}) e riuscite a neutralizzarlo."
       ],
       "coast": [
         "Mentre camminate lungo un piccolo ruscello, un cane randagio vi salta addosso. Riuscite a liberarvene dopo qualche minuto di lotta."

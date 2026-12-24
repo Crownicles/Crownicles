@@ -128,6 +128,11 @@ export abstract class ItemConstants {
 	 */
 	static readonly BARE_HANDS_ID = 0;
 
+	/**
+	 * Item in the armor slot of a player without protection
+	 */
+	static readonly NO_ARMOR_ID = 0;
+
 	static readonly TAGS = {
 		HOLY: "holy",
 		RANGED: "ranged",
@@ -141,7 +146,12 @@ export abstract class ItemConstants {
 		HEAVY_ARMOR: "heavyArmor",
 
 		// Clothes worn instead of an armor: nobody in them is told to wear a heavy armor
-		LIGHT_CLOTHING: "lightClothing"
+		LIGHT_CLOTHING: "lightClothing",
+
+		// What the texts of the small events tell of the equipment (see ShownGear)
+		SHIELD: "shield",
+		BLADE: "blade",
+		FIST: "fist"
 	};
 
 	static readonly NATURE_ID_TO_NAME = [

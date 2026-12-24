@@ -2,8 +2,7 @@ import Player from "../../core/database/game/models/Player";
 import {
 	EquippedMainItem, PlayerActiveObjects
 } from "../../core/database/game/models/PlayerActiveObjects";
-import { ClassDataController } from "../Class";
-import { ClassConstants } from "../../../../Lib/src/constants/ClassConstants";
+import { looksHeavilyArmored } from "../../core/utils/ShownGearUtils";
 import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
 import {
 	isRangeValid, OutcomeRange
@@ -34,19 +33,6 @@ export type OutcomeEnchantmentRequirement = {
 	kinds?: string[];
 	level?: OutcomeRange;
 };
-
-/**
- * Whether the player is pictured in a heavy armor: they wear one, or their class does and they did not swap it for clothes.
- * The armor slot also holds shields and odd objects, which an armored class carries over its armor
- */
-function looksHeavilyArmored(player: Player, playerActiveObjects: PlayerActiveObjects): boolean {
-	const tags = playerActiveObjects.armor?.item.tags ?? [];
-	if (tags.includes(ItemConstants.TAGS.HEAVY_ARMOR)) {
-		return true;
-	}
-	return !tags.includes(ItemConstants.TAGS.LIGHT_CLOTHING)
-		&& (ClassDataController.instance.getById(player.class)?.tags ?? []).includes(ClassConstants.TAGS.ARMORED);
-}
 
 const EQUIPMENT_CHECKS: Record<OutcomeEquipment, (player: Player, playerActiveObjects: PlayerActiveObjects) => boolean> = {
 	[OUTCOME_EQUIPMENT.WEAPON]: (_player, { weapon }) => (weapon?.item.id ?? ItemConstants.BARE_HANDS_ID) !== ItemConstants.BARE_HANDS_ID,

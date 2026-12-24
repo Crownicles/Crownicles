@@ -4,7 +4,8 @@
   "attack": 60,
   "type": "metal",
   "tags": [
-    "metallic"
+    "metallic",
+    "shield"
   ],
   "materialCategory": 14
 }

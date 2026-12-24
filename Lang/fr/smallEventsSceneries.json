@@ -333,7 +333,7 @@
         "Vous aidez des pêcheurs à tirer leur barque au sec. Ils la rebaptisent **{{guild}}** en votre honneur."
       ],
       "settlement": [
-        "Alors que vous entrez dans une auberge, le tenancier reconnaît l'emblème sur votre bouclier, symbole de la guilde **{{guild}}**. Il décide d'offrir une tournée générale en votre honneur, du meilleur effet auprès des autres clients."
+        "Alors que vous entrez dans une auberge, le tenancier reconnaît l'emblème $t(smallEvents:gear.emblem.{{armorLook}}), symbole de la guilde **{{guild}}**. Il décide d'offrir une tournée générale en votre honneur, du meilleur effet auprès des autres clients."
       ]
     }
   },
@@ -417,7 +417,7 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "Au détour d'un bosquet, un homme vêtu entièrement de noir vous attaque, sûrement pour vous dérober votre argent. Vous sortez votre arme, et réussissez à le neutraliser.",
+        "Au détour d'un bosquet, un homme vêtu entièrement de noir vous attaque, sûrement pour vous dérober votre argent. $t(smallEvents:gear.draw.{{weaponLook}}), et réussissez à le neutraliser.",
         "Tout en longeant un petit cours d'eau, un chien errant vous saute dessus. Vous réussissez à vous en défaire après quelques minutes de lutte."
       ],
       "mountain": [
@@ -434,7 +434,7 @@
         "un pillard vous saute dessus depuis le haut d'un vieux mur. Vous faites un pas de côté, et le sol se charge du reste."
       ],
       "plains": [
-        "Au détour d'un bosquet, un homme vêtu entièrement de noir vous attaque, sûrement pour vous dérober votre argent. Vous sortez votre arme, et réussissez à le neutraliser."
+        "Au détour d'un bosquet, un homme vêtu entièrement de noir vous attaque, sûrement pour vous dérober votre argent. $t(smallEvents:gear.draw.{{weaponLook}}), et réussissez à le neutraliser."
       ],
       "coast": [
         "Tout en longeant un petit cours d'eau, un chien errant vous saute dessus. Vous réussissez à vous en défaire après quelques minutes de lutte."

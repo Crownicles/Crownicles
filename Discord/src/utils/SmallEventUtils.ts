@@ -1,5 +1,8 @@
 import { Language } from "../../../Lib/src/Language";
 import { Scenery } from "../../../Lib/src/types/Biome";
+import {
+	ARMOR_LOOKS, ArmorLook, ShownGear, WEAPON_LOOKS, WeaponLook
+} from "../../../Lib/src/types/ShownGear";
 import i18n from "../translations/i18n";
 import { StringUtils } from "./StringUtils";
 
@@ -60,6 +63,20 @@ export function getRandomSmallEventText(
 	return StringUtils.pickRandom(keys.flatMap(textKey => i18n.tTexts(textKey, {
 		lng, ...replacements
 	})));
+}
+
+/**
+ * Replacements of the texts telling the equipment of the player, which name it through `smallEvents:gear`:
+ * `$t(smallEvents:gear.draw.{{weaponLook}})` is a drawn blade or raised fists
+ * @param gear - The gear of the packet or collector of the small event
+ */
+export function getGearReplacements(gear: ShownGear | undefined): {
+	weaponLook: WeaponLook; armorLook: ArmorLook;
+} {
+	return {
+		weaponLook: gear?.weapon ?? WEAPON_LOOKS.ODD,
+		armorLook: gear?.armor ?? ARMOR_LOOKS.ODD
+	};
 }
 
 /**

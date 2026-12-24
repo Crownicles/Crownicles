@@ -1,4 +1,48 @@
 {
+  "gear": {
+    "draw": {
+      "bareHands": "You raise your fists",
+      "blade": "You draw your blade",
+      "blunt": "You brandish your weapon",
+      "ranged": "You point your weapon",
+      "odd": "You brandish what passes for your weapon"
+    },
+    "threaten": {
+      "bareHands": "with your fists",
+      "blade": "with your blade",
+      "blunt": "with your weapon",
+      "ranged": "with your weapon",
+      "odd": "with what passes for your weapon"
+    },
+    "grip": {
+      "bareHands": "You clench your fists",
+      "blade": "You tighten your grip on the hilt of your blade",
+      "blunt": "You tighten your grip on your weapon",
+      "ranged": "You tighten your grip on your weapon",
+      "odd": "You tighten your grip on what passes for your weapon"
+    },
+    "guard": {
+      "shield": "You raise your shield high in front of you",
+      "heavyArmor": "You tuck your head into your armor",
+      "clothes": "You cross your arms in front of you",
+      "none": "You cross your arms in front of you",
+      "odd": "You take cover behind what passes for your protection"
+    },
+    "hide": {
+      "shield": "behind your shield",
+      "heavyArmor": "behind your back, sheltered by your armor",
+      "clothes": "under your clothes",
+      "none": "in your bag",
+      "odd": "in your bag"
+    },
+    "emblem": {
+      "shield": "on your shield",
+      "heavyArmor": "on your armor",
+      "clothes": "on your clothes",
+      "none": "on your bag",
+      "odd": "on your bag"
+    }
+  },
   "intro": [
     "While you are travelling peacefully, ",
     "As you quietly make your way along the road, ",
@@ -36,7 +80,7 @@
     "lifeLoss": [
       "you hear a shrill noise coming from the sky. You look up, but too late: a bird with sharp claws is swooping down on you. As it scratches you, it realizes that you're not its usual prey and immediately leaves. You contemplate your wound; it looks deep. You lose **{{lifeLoss, number}} {emote:unitValues.lostHealth}**.",
       "you stumble and twist your right ankle. You lose **{{lifeLoss, number}} {emote:unitValues.lostHealth}**.",
-      "you see a fly circling around you. You draw your weapon in the hope of killing it, but you only manage to nick your wrist slightly, losing **{{lifeLoss, number}} {emote:unitValues.lostHealth}** in the process."
+      "you see a fly circling around you. $t(smallEvents:gear.draw.{{weaponLook}}) in the hope of killing it, but you only manage to hurt your wrist slightly, losing **{{lifeLoss, number}} {emote:unitValues.lostHealth}** in the process."
     ],
     "moneyLoss": [
       "you realize that your bag is torn. After checking, you notice that your purse has disappeared, you have lost **{{moneyLost, number}} {emote:unitValues.lostMoney}**.",
@@ -52,7 +96,7 @@
       "unexpectedRider": "you are surprised by a rider who appears behind you without warning. He knocks you down and continues on his way without paying any attention to you. Stunned, you struggle to get back up.",
       "fallingBranch": "a blow to the head lays you out on the ground. As you come to your senses, you see a large bird circling above you, looking for the tortoise it has just dropped. Wounded, you'll need some time before you can set off again.",
       "precipiceFall": "the ground collapses under your feet. Despite your best efforts to catch yourself, you can't avoid the fall.",
-      "ambushedByGroup": "you are stopped by a group who demands that you hand over your possessions. You're not intimidated, and brandish your weapon to scare them off. However, one of them takes advantage of the general panic to knock you out, before fleeing.",
+      "ambushedByGroup": "you are stopped by a group who demands that you hand over your possessions. You're not intimidated. $t(smallEvents:gear.draw.{{weaponLook}}) to scare them off. However, one of them takes advantage of the general panic to knock you out, before fleeing.",
       "cowStampede": "a stampeding herd suddenly bursts onto the path. Frightened by the mass of animals that has just brushed past you, it takes you a while to recover from your emotions.",
       "trippedOverRoot": "you trip over a stone and fall headfirst. Wounded, you'll need to heal.",
       "encounterWithBearCub": "you spot a litter of wild cubs a few metres away. Afraid of being caught by their mother, you flee as fast as you can.",
@@ -621,7 +665,7 @@
   "winPersonalXP": {
     "stories": [
       "Thanks to a subterfuge worthy of the best knights, you manage to get rid of a strange animal that's been attacking you for some time, after which you're off again.",
-      "On your way, you come across a strange animal. As you pass close to it, it jumps at you! You draw your sword and slay it instantly. You continue on your way, on your guard.",
+      "On your way, you come across a strange animal. As you pass close to it, it jumps at you! $t(smallEvents:gear.draw.{{weaponLook}}) and finish it off instantly. You continue on your way, on your guard.",
       "As you are attacked by bandits, you take advantage of a moment's inattention to escape. You hurry along for a few hours before you feel safe again.",
       "At the bend in the road, a shadow throws itself at you! After a terrible battle, you crush your opponent under a boulder. Proud of your achievement, you set off again.",
       "You walk quietly, observing the landscape. Suddenly, an enraged beast makes a prodigious leap, forcefully tackling you to the ground. You manage to regain the upper hand by strangling the beast with a stick.",
@@ -1188,7 +1232,7 @@
     "basic": {
       "winItem": [
         "villagers approach you and give you an item in recognition of a recent prowess, you thank them very briefly and continue your search.",
-        "a cart stops you from continuing. Intrigued and eager to resume your path, you approach the owner who, odious at first, tells you to try and take another road. Angered, you threaten him with your weapon. This calms him instantly. He gives you an item and asks you to wait while he moves his load.",
+        "a cart stops you from continuing. Intrigued and eager to resume your path, you approach the owner who, odious at first, tells you to try and take another road. Angered, you threaten him $t(smallEvents:gear.threaten.{{weaponLook}}). This calms him instantly. He gives you an item and asks you to wait while he moves his load.",
         "an overloaded traveler is lightening his bag and hands you an item he no longer needs. You thank him and continue your journey."
       ],
       "winMoney": [
@@ -1435,7 +1479,7 @@
       "Distracted by the two red eyes of the animal that look at you with insistence, you try to focus on a plan.",
       "The foul breath of the animal makes your head spin. You are trying to concentrate...",
       "You wonder if you should not run away, but you think you could get out of it if you think of a plan.",
-      "You tighten your grip on the guard of your sword and, a little reassured, think about what you need to do.",
+      "$t(smallEvents:gear.grip.{{weaponLook}}) and, a little reassured, think about what you need to do.",
       "Petrified, you look at the animal rushing towards you, trying to force your paralyzed brain to find a solution.",
       "Panicked, you are looking for a solution that will keep you alive."
     ],
@@ -1568,8 +1612,8 @@
       },
       "protect": {
         "name": "Protect yourself",
-        "success": "You raise your shield high in front of you, ready to take the beast's hit. It rushes towards you, you hardly keep your feet on the ground and you end up repelling the assault. The animal then flees following this failure.",
-        "failure": "You put your shield in front of you, ready to take the beast's hit, but the assault seems brutal. Your defense does not hold up, and you tumble a few meters. Convinced that it knocked you out, the animal goes away."
+        "success": "$t(smallEvents:gear.guard.{{armorLook}}), ready to take the beast's hit. It rushes towards you, you hardly keep your feet on the ground and you end up repelling the assault. The animal then flees following this failure.",
+        "failure": "$t(smallEvents:gear.guard.{{armorLook}}), ready to take the beast's hit, but the assault seems brutal. Your defense does not hold up, and you tumble a few meters. Convinced that it knocked you out, the animal goes away."
       },
       "playDead": {
         "name": "Play possum",
@@ -2349,11 +2393,11 @@
       "hide": {
         "success_male": [
           "You push **{{pet}}** behind you before the dwarf comes near and look as innocent as you can. The dwarf, no longer seeing the beast, loses interest and grumbles away. Your companion appreciates your discretion.",
-          "You find an ideal place to hide **{{pet}}** under your cape. The dwarf, no longer seeing the object of his hatred, finally calms down and continues on his way. Your companion seems reassured by your protection."
+          "You find an ideal place to hide **{{pet}}** $t(smallEvents:gear.hide.{{armorLook}}). The dwarf, no longer seeing the object of his hatred, finally calms down and continues on his way. Your companion seems reassured by your protection."
         ],
         "success_female": [
           "You push **{{pet}}** behind you before the dwarf comes near and look as innocent as you can. The dwarf, no longer seeing the beast, loses interest and grumbles away. Your friend appreciates your discretion.",
-          "You find an ideal place to hide **{{pet}}** under your cape. The dwarf, no longer seeing the object of his hatred, finally calms down and continues on his way. Your friend seems reassured by your protection."
+          "You find an ideal place to hide **{{pet}}** $t(smallEvents:gear.hide.{{armorLook}}). The dwarf, no longer seeing the object of his hatred, finally calms down and continues on his way. Your friend seems reassured by your protection."
         ],
         "fail_male": [
           "You try to hide **{{pet}}** in a corner, but Moltiar catches you in the act. He roars with anger and manhandles your companion. He gives you a reproachful look.",
