@@ -448,7 +448,10 @@ export async function handleCommandMissionsPacketRes(packet: CommandMissionsPack
 
 	const msg = await interaction.replyWithMessage({
 		components: [buildPageContainer(MISSIONS_PAGE_IDS.MISSIONS, pages.missions, quests, lng)],
-		flags: MessageFlags.IsComponentsV2
+		flags: MessageFlags.IsComponentsV2,
+
+		// Unlike an embed, a text component notifies the mentions it holds, and the title holds the name of a player
+		allowedMentions: { parse: [] }
 	});
 	if (msg) {
 		setupMissionsPagesCollector(msg, interaction, pages, quests);
