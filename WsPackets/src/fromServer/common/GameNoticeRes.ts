@@ -22,6 +22,9 @@ export type ReceivedPetPlace = typeof RECEIVED_PET_PLACES[keyof typeof RECEIVED_
 export type GameNotice =
 	| {
 		type: typeof GAME_NOTICES.PET_RECEIVED; petTypeId: number; petSex: PetSex; place: ReceivedPetPlace; iridescent?: boolean;
+
+		/** Absent from a server older than the app. */
+		petRarity?: number;
 	}
 	| {
 		type: typeof GAME_NOTICES.GUILD_LEVEL_UP; guildName: string; level: number;

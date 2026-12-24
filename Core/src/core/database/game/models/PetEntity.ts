@@ -160,6 +160,7 @@ export class PetEntity extends Model {
 			noRoomInGuild: false,
 			petTypeId: this.typeId,
 			petSex: this.sex,
+			petRarity: this.asOwnedPet().rarity,
 			...this.iridescent ? { iridescent: true } : {}
 		});
 

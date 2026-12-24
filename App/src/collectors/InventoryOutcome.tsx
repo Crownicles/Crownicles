@@ -8,6 +8,7 @@ import {
 	isPotionCategory, itemDisplayName, itemIconPath
 } from "@/src/collectors/CollectorLabels";
 import { AppIcons } from "@/src/AppIcons";
+import { soundOfFoundItem } from "@/src/audio/FoundSounds";
 import { Sound } from "@/src/audio/Sounds";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { usePlayerPseudo } from "@/src/collectors/EventOutcomeScreen";
@@ -122,7 +123,7 @@ function foundToast({ item }: OutcomeOf<"found">["packet"]): OutcomeToast {
 	return {
 		unit: NO_GAIN_UNIT,
 		title: i18n.t("app:inventoryActions.found"),
-		sound: "unlocked",
+		sound: soundOfFoundItem(item.rarity),
 		subtitle: i18n.t("app:inventoryActions.foundDetails", {
 			item: itemDisplayName(item), details: inventoryItemDetails(item)
 		}),

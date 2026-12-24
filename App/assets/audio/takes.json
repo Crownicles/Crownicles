@@ -459,6 +459,24 @@
 			"end": 1.6345
 		}
 	],
+	"foundEpic": [
+		{
+			"start": 0.0,
+			"end": 3.7874
+		}
+	],
+	"foundLegendary": [
+		{
+			"start": 0.0,
+			"end": 5.2944
+		}
+	],
+	"foundMythical": [
+		{
+			"start": 0.0,
+			"end": 7.2597
+		}
+	],
 	"dashEarth": [
 		{
 			"start": 0.0,
