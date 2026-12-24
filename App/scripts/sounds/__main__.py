@@ -14,7 +14,7 @@ from scipy.io import wavfile
 from scipy.signal import lfilter
 
 from bag import BAG
-from matter import RATE, fade_out, highpass
+from matter import DICE, RATE, fade_out, highpass
 
 OUTPUT = Path(__file__).resolve().parents[2] / "assets" / "audio"
 SILENCE = .25
@@ -42,16 +42,16 @@ def trimmed(signal):
     return fade_out(signal[start:min(heard[-1] + int(.03 * RATE), len(signal))], .03)
 
 
-def seed(name, take):
-    return np.random.default_rng([*name.encode(), take])
+def throw(name, take):
+    DICE.bit_generator.state = np.random.default_rng([*name.encode(), take]).bit_generator.state
 
 
 def record(name):
     make, count, level = BAG[name]
     takes = []
     for index in range(count):
-        dice = seed(name, index)
-        raw = make(dice, index) if len(inspect.signature(make).parameters) > 1 else make(dice)
+        throw(name, index)
+        raw = make(index) if inspect.signature(make).parameters else make()
         take = trimmed(highpass(raw, 70, 2))
         take *= 10 ** ((level - loudness(take)) / 20)
         peak = np.max(np.abs(take))

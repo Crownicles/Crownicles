@@ -34,6 +34,10 @@ function isFightDecided(fight: FightSnapshot): boolean {
 	return fight.result !== null && (fight.logs.at(-1)?.sequence ?? 0) <= fight.playedSequence;
 }
 
+function isFightGoingOn(fight: FightSnapshot): boolean {
+	return fight.visible && !fight.error && !isFightDecided(fight);
+}
+
 /** The blow being shown is the last one: the music dies away under its slow motion, and the result is announced in the silence. */
 function isLastBlowFalling(fight: FightSnapshot): boolean {
 	const shown = fight.logs.find(({ sequence }) => sequence > fight.playedSequence);
@@ -64,7 +68,7 @@ function useMusicPiece(): MusicPiece | null {
 	if (!musicOn || inBackground) {
 		return null;
 	}
-	if (!fight.visible || fight.error || isFightDecided(fight)) {
+	if (!isFightGoingOn(fight)) {
 		return place;
 	}
 	return isLastBlowFalling(fight) ? null : pieceOfFight(fight.introduction?.opponent.monsterId);

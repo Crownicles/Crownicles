@@ -181,6 +181,13 @@ function categoryOptions(categories: EquipCategoryData[]): Segment<string>[] {
 	});
 }
 
+/** The strap is only buckled on an item which moved. */
+function soundOfEquipping(refusal: string | null): void {
+	if (!refusal) {
+		Sounds.play("buckle");
+	}
+}
+
 /**
  * Equipment, one category at a time.
  *
@@ -211,11 +218,7 @@ export function EquipCollector({
 		}
 		unfolding.collapse();
 		submit(selection.request)
-			.then(refusal => {
-				if (!refusal) {
-					Sounds.play("buckle");
-				}
-			})
+			.then(soundOfEquipping)
 			.catch(console.error);
 	};
 	return <Sheet
