@@ -2,7 +2,7 @@
   "expo": {
     "name": "Crownicles",
     "slug": "Crownicles",
-    "version": "6.2.0",
+    "version": "7.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "crownicles",
@@ -15,7 +15,7 @@
       },
       "bundleIdentifier": "com.crownicles.app",
       "appleTeamId": "WJS86RD78F",
-      "buildNumber": "7",
+      "buildNumber": "8",
       "entitlements": {
         "com.apple.developer.game-center": true
       }
@@ -26,7 +26,7 @@
         "backgroundColor": "#B95E4B"
       },
       "package": "com.crownicles.app",
-      "versionCode": 12
+      "versionCode": 13
     },
     "web": {
       "bundler": "metro",
