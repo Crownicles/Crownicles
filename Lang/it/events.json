@@ -3851,7 +3851,7 @@
     }
   },
   "61": {
-    "text": "**Ciao e benvenuto su Crownicles!** {emote:other.crown} Il Re sta cercando un nobile cavaliere per dare in sposa sua figlia, e tu hai scelto di partecipare al concorso di selezione! Appena arrivati all'ingresso del castello dopo un lungo viaggio, segnalate la vostra presenza alle guardie all'ingresso. Siete invitati a entrare e subito incontrate una giovane donna che sembra volervi dare il benvenuto.",
+    "text": "**Benvenuti su Crownicles!** {emote:other.crown} Conducete una vita semplice nel vostro villaggio, fino al giorno in cui una lettera con il sigillo reale sconvolge la vostra quotidianità. Il re in persona vi convoca al suo castello, senza precisarne il motivo. Dopo tre giorni di viaggio, scorgete finalmente le imponenti mura del castello. Vi presentate davanti alla guardia e le annunciate la vostra convocazione. Ma quando le porgete la lettera, aggrotta la fronte. Il viaggio ha maltrattato la pergamena, che si è sgualcita con il passare dei giorni, e il vostro nome è quasi illeggibile. Una giovane donna con un registro vi viene incontro.",
     "possibilities": {
       "giveName": {
         "text": "Dare il vostro nome.",

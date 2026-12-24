@@ -3851,7 +3851,7 @@
     }
   },
   "61": {
-    "text": "**Hello and welcome to Crownicles!** {emote:other.crown} The king is looking for a noble knight to marry off his daughter, and you've chosen to take part in the selection competition! Having just arrived at the castle entrance after a long journey, you signal your presence to the guards at the entrance. You're invited to enter, and soon meet a young woman who seems eager to welcome you.",
+    "text": "**Welcome to Crownicles!** {emote:other.crown} You are just an ordinary inhabitant of your village, until the day a letter bearing the royal seal turns your daily life upside down. The king himself summons you to his castle, without giving the reason. After three days of travel, you finally catch sight of the castle's imposing walls. You go up to the guard and tell him you have been summoned. But when you hand him the letter, he frowns. The journey has been hard on the parchment, which has crumpled over the days, leaving your name almost illegible. A young woman carrying a register comes to meet you.",
     "possibilities": {
       "giveName": {
         "text": "Give your name.",

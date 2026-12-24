@@ -2284,7 +2284,7 @@
     "102_male": "Fairy",
     "102_female": "Fairy",
     "103_male": "Sea urchin",
-    "103_female": "Sea Urchin",
+    "103_female": "Sea urchin",
     "10_female": "Hen",
     "10_male": "Rooster",
     "11_female": "Bird",
@@ -2406,7 +2406,7 @@
     "64_female": "Dragon",
     "64_male": "Dragon",
     "65_female": "T. Rex",
-    "65_male": "T -Rex",
+    "65_male": "T. Rex",
     "66_female": "Angel",
     "66_male": "Stitch",
     "67_female": "Snowwoman",
@@ -2482,7 +2482,7 @@
     "99_male": "Jack-o'-lantern",
     "99_female": "Jack-o'-lantern",
     "9_female": "Sow",
-    "9_male": "Boar"
+    "9_male": "Pig"
   },
   "petNameGenders": {
     "0_female": "female",

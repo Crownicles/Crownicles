@@ -3851,7 +3851,7 @@
     }
   },
   "61": {
-    "text": "**Olá e bem-vindo ao Crownicles!** {emote:other.crown} O Rei está à procura de um nobre cavaleiro para casar com a sua filha e tu foste escolhido para participar no concurso de seleção! Acabado de chegar à entrada do castelo depois de uma longa viagem, fazes sinal de presença aos guardas que se encontram à entrada. És convidado a entrar e logo encontras uma jovem que parece querer dar-te as boas-vindas.",
+    "text": "**Damos-te as boas-vindas ao Crownicles!** {emote:other.crown} Levas uma vida simples na tua aldeia, até ao dia em que uma carta com o selo real vem virar o teu quotidiano do avesso. O rei em pessoa convoca-te ao seu castelo, sem dizer o motivo. Depois de três dias de viagem, avistas finalmente as imponentes muralhas do castelo. Apresentas-te ao guarda e anuncias-lhe a tua convocatória. Mas quando lhe estendes a carta, ele franze o sobrolho. A viagem maltratou o pergaminho, que se amarrotou com os dias, e o teu nome está quase ilegível. Uma jovem com um registo vem ao teu encontro.",
     "possibilities": {
       "giveName": {
         "text": "Dar o teu nome.",
