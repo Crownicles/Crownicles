@@ -238,7 +238,7 @@
           ],
           "requirements": {
             "speed": {
-              "max": 349
+              "max": 350
             }
           }
         },
@@ -367,6 +367,19 @@
           "money": 200,
           "karma": -10,
           "forceLeaveCity": true
+        },
+        "12": {
+          "requirements": {
+            "speed": {
+              "min": 351
+            }
+          },
+          "money": -250,
+          "karma": -6,
+          "forceLeaveCity": true,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     },
