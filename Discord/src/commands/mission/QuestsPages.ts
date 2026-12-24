@@ -1,11 +1,10 @@
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonStyle
+	ButtonBuilder, ButtonStyle, SectionBuilder, TextDisplayBuilder
 } from "discord.js";
 import { Language } from "../../../../Lib/src/Language";
 import { QuestId } from "../../../../Lib/src/constants/QuestConstants";
 import { QuestProgress } from "../../../../Lib/src/types/QuestProgress";
 import i18n from "../../translations/i18n";
-import { DiscordConstants } from "../../DiscordConstants";
 import { QuestUtils } from "../../utils/QuestUtils";
 import { StringUtils } from "../../utils/StringUtils";
 
@@ -19,18 +18,12 @@ export function getQuestDetailsPageId(questId: QuestId): QuestDetailsPageId {
 }
 
 /**
- * Description of the quests page: a summary of each ongoing quest, whose details are on their own page.
- * The details of every quest together would end up exceeding the size of an embed
+ * Introduction of the quests page, shown above the summary of each ongoing quest
  */
 export function getQuestsDescription(ongoingQuests: readonly QuestProgress[], lng: Language): string {
 	return StringUtils.joinParagraphs([
 		i18n.t("commands:missions.quests.description", { lng }),
-		...ongoingQuests.length > 0
-			? [
-				...ongoingQuests.map(quest => QuestUtils.formatQuestSummary(quest, lng)),
-				i18n.t("commands:missions.quests.detailsTip", { lng })
-			]
-			: [i18n.t("commands:missions.quests.noOngoingQuest", { lng })]
+		ongoingQuests.length === 0 && i18n.t("commands:missions.quests.noOngoingQuest", { lng })
 	]);
 }
 
@@ -45,16 +38,14 @@ export function getQuestDetailsDescription(quest: QuestProgress, lng: Language):
 }
 
 /**
- * Buttons opening the details of each ongoing quest, showing the icon of the quest
+ * Summary of each ongoing quest, facing the button opening its details page.
+ * The details of every quest together would end up exceeding the size of a message
  */
-export function buildQuestDetailsRows(ongoingQuests: readonly QuestProgress[], customIdPrefix: string, lng: Language): ActionRowBuilder<ButtonBuilder>[] {
-	const buttons = ongoingQuests.map(quest => new ButtonBuilder()
-		.setCustomId(`${customIdPrefix}${getQuestDetailsPageId(quest.questId)}`)
-		.setEmoji(QuestUtils.getIconAndName(quest, lng).icon)
-		.setStyle(ButtonStyle.Secondary));
-	const rows: ActionRowBuilder<ButtonBuilder>[] = [];
-	for (let i = 0; i < buttons.length; i += DiscordConstants.MAX_BUTTONS_PER_ROW) {
-		rows.push(new ActionRowBuilder<ButtonBuilder>().addComponents(buttons.slice(i, i + DiscordConstants.MAX_BUTTONS_PER_ROW)));
-	}
-	return rows;
+export function buildQuestSections(ongoingQuests: readonly QuestProgress[], customIdPrefix: string, lng: Language): SectionBuilder[] {
+	return ongoingQuests.map(quest => new SectionBuilder()
+		.addTextDisplayComponents(new TextDisplayBuilder().setContent(QuestUtils.formatQuestSummary(quest, lng)))
+		.setButtonAccessory(new ButtonBuilder()
+			.setCustomId(`${customIdPrefix}${getQuestDetailsPageId(quest.questId)}`)
+			.setLabel(i18n.t("commands:missions.quests.openDetails", { lng }))
+			.setStyle(ButtonStyle.Secondary)));
 }

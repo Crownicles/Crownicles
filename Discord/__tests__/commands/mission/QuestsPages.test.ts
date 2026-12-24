@@ -2,10 +2,12 @@ import {
 	describe, expect, it
 } from "vitest";
 import {
-	buildQuestDetailsRows, getQuestDetailsDescription, getQuestsDescription
+	buildQuestSections, getQuestDetailsDescription, getQuestsDescription
 } from "../../../src/commands/mission/QuestsPages";
 import { DiscordConstants } from "../../../src/DiscordConstants";
-import { LANGUAGE } from "../../../../Lib/src/Language";
+import {
+	LANGUAGE, Language
+} from "../../../../Lib/src/Language";
 import {
 	COLLECTION_QUEST_IDS, QUEST_IDS, QuestConstants, StepQuestId
 } from "../../../../Lib/src/constants/QuestConstants";
@@ -13,12 +15,20 @@ import {
 	QuestProgress, StepQuestProgress
 } from "../../../../Lib/src/types/QuestProgress";
 
-const EMBED_DESCRIPTION_MAX_LENGTH = 4096;
+/**
+ * Characters a message made of components can hold
+ */
+const MESSAGE_MAX_LENGTH = 4000;
 
 /**
- * Rows a message can hold besides the tabs and the button of the completed quests
+ * Components of the quests page besides its quests: the container, its title and introduction, the tabs and the button of the completed quests
  */
-const MAX_DETAILS_ROWS = 3;
+const OTHER_COMPONENTS_COUNT = 9;
+
+/**
+ * Components each quest takes: its section, its text and its button
+ */
+const COMPONENTS_PER_QUEST = 3;
 
 const seedsQuest: StepQuestProgress = {
 	questId: QUEST_IDS.SEEDS,
@@ -39,17 +49,37 @@ const everyQuest: QuestProgress[] = [
 	}))
 ];
 
+function getSections(quests: QuestProgress[], lng: Language): {
+	text: string;
+	customId: string;
+}[] {
+	return buildQuestSections(quests, "prefix_", lng).map(section => {
+		const {
+			components, accessory
+		} = section.toJSON();
+		return {
+			text: components[0].content,
+			customId: "custom_id" in accessory ? accessory.custom_id : ""
+		};
+	});
+}
+
 describe("Quests page", () => {
 	it("sums up a quest made of steps with its progression and its current step, without the hint", () => {
-		const description = getQuestsDescription([seedsQuest], LANGUAGE.FRENCH);
-		expect(description).toContain("**Les graines du jardinier** [■■■■■□□□□□] 5/10\n⏳ **Étape 6** : Planter");
-		expect(description).not.toContain("familier herbivore");
+		const [{ text }] = getSections([seedsQuest], LANGUAGE.FRENCH);
+		expect(text).toContain("**Les graines du jardinier** [■■■■■□□□□□] 5/10\n⏳ **Étape 6** : Planter");
+		expect(text).not.toContain("familier herbivore");
+	});
+
+	it("faces each quest with the button opening its details", () => {
+		expect(getSections(everyQuest, LANGUAGE.FRENCH).map(section => section.customId))
+			.toEqual(everyQuest.map(quest => `prefix_questDetails_${quest.questId}`));
 	});
 
 	it("tells the player without any ongoing quest that quests are to be discovered", () => {
-		const description = getQuestsDescription([], LANGUAGE.FRENCH);
-		expect(description).toContain("Vous n'avez aucune quête en cours");
-		expect(description).not.toContain("boutons");
+		const noQuest = "Vous n'avez aucune quête en cours";
+		expect(getQuestsDescription([], LANGUAGE.FRENCH)).toContain(noQuest);
+		expect(getQuestsDescription([seedsQuest], LANGUAGE.FRENCH)).not.toContain(noQuest);
 	});
 
 	it("gives the story and the hint of a quest on its details page", () => {
@@ -58,25 +88,15 @@ describe("Quests page", () => {
 		expect(description).toContain("familier herbivore");
 	});
 
-	it.each(LANGUAGE.LANGUAGES)("fits every page in an embed with every quest ongoing in %s", lng => {
-		const summary = getQuestsDescription(everyQuest, lng);
-		for (const description of [summary, ...everyQuest.map(quest => getQuestDetailsDescription(quest, lng))]) {
-			expect(description).not.toMatch(/\{\{|\$t\(|undefined|missions\.quests/);
-			expect(description.length).toBeLessThan(EMBED_DESCRIPTION_MAX_LENGTH);
+	it.each(LANGUAGE.LANGUAGES)("fits every page in a message with every quest ongoing in %s", lng => {
+		const summary = [getQuestsDescription(everyQuest, lng), ...getSections(everyQuest, lng).map(section => section.text)].join("");
+		for (const text of [summary, ...everyQuest.map(quest => getQuestDetailsDescription(quest, lng))]) {
+			expect(text).not.toMatch(/\{\{|\$t\(|undefined|missions\.quests/);
+			expect(text.length).toBeLessThan(MESSAGE_MAX_LENGTH);
 		}
 	});
-});
 
-describe("Buttons of the details of the quests", () => {
-	it("opens each quest with its own icon, in the order of the summary", () => {
-		const buttons = buildQuestDetailsRows(everyQuest, "prefix_", LANGUAGE.FRENCH).flatMap(row => row.toJSON().components);
-		expect(buttons.map(button => "custom_id" in button && button.custom_id)).toEqual(everyQuest.map(quest => `prefix_questDetails_${quest.questId}`));
-		expect(new Set(buttons.map(button => "emoji" in button && JSON.stringify(button.emoji))).size).toBe(everyQuest.length);
-	});
-
-	it("leaves room for the tabs and the completed quests with every quest ongoing", () => {
-		const rows = buildQuestDetailsRows(everyQuest, "prefix_", LANGUAGE.FRENCH);
-		expect(rows.length).toBeLessThanOrEqual(MAX_DETAILS_ROWS);
-		expect(rows.every(row => row.components.length <= DiscordConstants.MAX_BUTTONS_PER_ROW)).toBe(true);
+	it("does not exceed the components of a message with every quest ongoing", () => {
+		expect(OTHER_COMPONENTS_COUNT + everyQuest.length * COMPONENTS_PER_QUEST).toBeLessThanOrEqual(DiscordConstants.MAX_MESSAGE_COMPONENTS);
 	});
 });

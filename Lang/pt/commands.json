@@ -2543,7 +2543,7 @@
     "quests": {
       "title": "Missões de {{pseudo}}",
       "description": "As missões retratam as grandes descobertas que aguardam os aventureiros do reino. Por si só, não oferecem qualquer recompensa: cada uma das suas etapas já é recompensada ao longo do percurso.",
-      "detailsTip": "*Os botões abaixo abrem os detalhes de cada missão.*",
+      "openDetails": "Ver",
       "questHeader": "{{icon}} **{{name}}**",
       "questSummary": "{{icon}} **{{name}}** {{progressionBar}} {{count}}/{{max}}",
       "progression_one": "{{progressionBar}} {{count}} etapa concluída em {{max}}",
