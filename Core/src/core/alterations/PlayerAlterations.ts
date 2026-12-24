@@ -164,7 +164,7 @@ async function clearActivityUnderLock(player: Locked<Player>, request: Alteratio
  * lasts the same stretch of the trip whatever the tokens, the time potions and the gains of time, so it touches a
  * predictable number of events
  * @param player
- * @param time - The time skipped
+ * @param time - The time skipped, negative for a time the affection did not live (the player was down)
  */
 export function advanceAffection(player: Player, time: Millisecond): void {
 	if (!player.affectionStartDate || !player.affectionEndDate) {

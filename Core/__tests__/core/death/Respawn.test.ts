@@ -221,6 +221,26 @@ describe("respawnUnderLock", () => {
 		});
 	});
 
+	it("freezes the affection of the player while they are down", async () => {
+		const timeDown = 14 * HOUR_MS;
+		const now = Date.now();
+		vi.useFakeTimers({
+			now, toFake: ["Date"]
+		});
+		const player = Object.assign(deadPlayer({}, timeDown), {
+			affectionId: Effect.FAMISHED.id,
+			affectionStartDate: new Date(now - timeDown - HOUR_MS),
+			affectionEndDate: new Date(now - timeDown + 5 * HOUR_MS),
+			affectionLastsUntilTrigger: false
+		});
+
+		await respawn(player);
+
+		expect(player.affectionStartDate).toEqual(new Date(now - HOUR_MS));
+		expect(player.affectionEndDate).toEqual(new Date(now + 5 * HOUR_MS));
+		vi.useRealTimers();
+	});
+
 	it("tells the affection the player really has when the one given back merged with the one kept through the death", async () => {
 		vi.spyOn(AffectionSheet, "tellFallenAffection").mockResolvedValue(undefined);
 		const player = deadPlayer({ deathEffectId: Effect.HURT.id });
