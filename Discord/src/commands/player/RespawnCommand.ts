@@ -248,6 +248,39 @@ async function explainRepairBill(click: ButtonInteraction, lng: Language): Promi
 }
 
 /**
+ * Answer the clicks on the confirmation: explain the bill as often as asked, but send a single choice to Core
+ */
+function createRespawnClickHandler(
+	interaction: CrowniclesInteraction,
+	sendChoice: (click: ButtonInteraction, reactionIndex: number) => void,
+	{ reactions }: ReactionCollectorRespawnPacket
+): (click: ButtonInteraction) => Promise<void> {
+	const lng = interaction.userLanguage;
+	let answered = false;
+	return async click => {
+		if (click.user.id !== interaction.user.id) {
+			await sendInteractionNotForYou(click.user, click, lng);
+			return;
+		}
+		if (click.customId === RESPAWN_ACTIONS.EXPLAIN) {
+			await explainRepairBill(click, lng);
+			return;
+		}
+		if (answered) {
+			await DiscordCollectorUtils.deferUpdate(click);
+			return;
+		}
+		answered = true;
+		if (!await DiscordCollectorUtils.deferUpdate(click)) {
+			answered = false;
+			return;
+		}
+		const reaction = click.customId === RESPAWN_ACTIONS.ACCEPT ? ReactionCollectorAcceptReaction : ReactionCollectorRefuseReaction;
+		sendChoice(click, reactions.findIndex(entry => entry.type === reaction.name));
+	};
+}
+
+/**
  * Keep the quote private and let the player inspect the cost without confirming it.
  * @param context
  * @param packet
@@ -276,28 +309,9 @@ export async function createRespawnCollector(context: PacketContext, packet: Rea
 		componentType: ComponentType.Button,
 		time: DiscordCollectorUtils.getRemainingCollectorTime(packet)
 	});
-	let answered = false;
-	collector.on("collect", async click => {
-		if (click.user.id !== interaction.user.id) {
-			await sendInteractionNotForYou(click.user, click, lng);
-			return;
-		}
-		if (click.customId === RESPAWN_ACTIONS.EXPLAIN) {
-			await explainRepairBill(click, lng);
-			return;
-		}
-		if (answered) {
-			await DiscordCollectorUtils.deferUpdate(click);
-			return;
-		}
-		answered = true;
-		if (!await DiscordCollectorUtils.deferUpdate(click)) {
-			answered = false;
-			return;
-		}
-		const reaction = click.customId === RESPAWN_ACTIONS.ACCEPT ? ReactionCollectorAcceptReaction : ReactionCollectorRefuseReaction;
-		DiscordCollectorUtils.sendReaction(packet, context, keycloakId, click, packet.reactions.findIndex(entry => entry.type === reaction.name));
-	});
+	collector.on("collect", createRespawnClickHandler(interaction, (click, reactionIndex) => {
+		DiscordCollectorUtils.sendReaction(packet, context, keycloakId, click, reactionIndex);
+	}, packet));
 	collector.on("end", async () => {
 		await interaction.editReply({ components: [] });
 	});
