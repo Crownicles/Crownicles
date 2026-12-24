@@ -24,6 +24,7 @@ import { getDeathRepairBill } from "./RepairBill";
 import {
 	LethalAlteration, reapplyLethalAlterationUnderLock
 } from "./LethalAlteration";
+import { advanceAffection } from "../alterations/PlayerAlterations";
 import { Maps } from "../maps/Maps";
 import { MapLinkDataController } from "../../data/MapLink";
 import { TravelTime } from "../maps/TravelTime";
@@ -159,6 +160,17 @@ async function payRespawnCostUnderLock(player: Locked<Player>, cost: RespawnCost
 }
 
 /**
+ * The affection kept through the death did not run while the player was down: it resumes where it stood, without the
+ * health loss nor the end the rest would have brought
+ * @param player - The player, still down
+ * @param date
+ */
+async function resumeAffectionUnderLock(player: Locked<Player>, date: Date): Promise<void> {
+	advanceAffection(player, asMilliseconds(-timeDownOf(player, date)));
+	await player.save();
+}
+
+/**
  * The trip of the player starts again from its beginning
  */
 async function restartTravelUnderLock(player: Locked<Player>): Promise<void> {
@@ -232,7 +244,8 @@ export async function respawnUnderLock(player: Locked<Player>, response: Crownic
 		response.push(makePacket(CommandRespawnErrorAlreadyAlive, {}));
 		return;
 	}
-	const cost = await getRespawnCost(player, new Date());
+	const date = new Date();
+	const cost = await getRespawnCost(player, date);
 	if (preview && !matchesPreview(player, cost, preview)) {
 		response.push(makePacket(CommandRespawnWaitPacketRes, {
 			fullRecoveryAt: preview.fullRecoveryAt, quoteChanged: true
@@ -240,6 +253,7 @@ export async function respawnUnderLock(player: Locked<Player>, response: Crownic
 		return;
 	}
 	await bufferUntilCommit(response, async packets => {
+		await resumeAffectionUnderLock(player, date);
 		await payRespawnCostUnderLock(player, cost, packets);
 		await restartTravelUnderLock(player);
 		const alteration = await reapplyLethalAlterationUnderLock(player, packets);
