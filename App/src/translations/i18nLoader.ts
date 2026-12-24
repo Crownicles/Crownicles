@@ -43,3 +43,8 @@ export function applyServerBundle(bundle: AssetsBundle): void {
 export function currentLanguage(): string {
 	return i18next.language;
 }
+
+/** The suffix i18next gives the variant of a text for a count in the current language, such as "_one". */
+export function pluralSuffix(count: number): string {
+	return i18next.services.pluralResolver.getSuffix(i18next.language, count);
+}

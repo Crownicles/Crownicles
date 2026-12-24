@@ -9,7 +9,9 @@ import {
 import { PetUtils } from "../../../utils/PetUtils";
 import { withKarmaTrend } from "../../../utils/KarmaDisplayUtils";
 import { SmallEventBadPetPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventBadPetPacket";
-import { getRandomSmallEventText } from "../../../utils/SmallEventUtils";
+import {
+	getGearReplacements, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 
 export default class BadPetSmallEventHandler {
 	@packetHandler(SmallEventBadPetPacket)
@@ -33,7 +35,7 @@ export default class BadPetSmallEventHandler {
 			lng,
 			packet.sceneries,
 			{
-				pet: petDisplay, context: sexContext
+				pet: petDisplay, context: sexContext, ...getGearReplacements(packet.gear)
 			}
 		);
 

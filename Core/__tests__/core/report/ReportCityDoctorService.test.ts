@@ -36,6 +36,7 @@ function patient() {
 		getDestinationId: () => 10,
 		getActivity: () => Effect.NO_EFFECT,
 		getAffection: () => null,
+		getTreatableAffection: (): Effect | null => (player.getAffection()?.isBeneficial ? null : player.getAffection()),
 		affectionRemainingTime: () => 0,
 		effectRemainingTime: () => 1,
 		isDead: () => false,
@@ -80,6 +81,20 @@ describe("city doctor", () => {
 		expect(endAlterationUnderLock).not.toHaveBeenCalled();
 		expect(response[0]).toBeInstanceOf(CommandReportDoctorRes);
 		expect(response[0]).toMatchObject({ health: 100, moneySpent: 700 });
+		expect(response[1]).toBeInstanceOf(CommandReportCityOfferChangedRes);
+	});
+
+	it("heals a well-fed patient without ending their digestion, and has nothing to sell them at full health", async () => {
+		locked.getAffection = () => Effect.WELL_FED;
+		await handleDoctorReaction(patient(), city, offer, response);
+
+		expect(endAlterationUnderLock).not.toHaveBeenCalled();
+		expect(response[0]).toMatchObject({ health: 100, moneySpent: 700 });
+
+		await handleDoctorReaction(patient(), city, {
+			...offer, health: { current: 100, max: 100 }
+		}, response);
+
 		expect(response[1]).toBeInstanceOf(CommandReportCityOfferChangedRes);
 	});
 

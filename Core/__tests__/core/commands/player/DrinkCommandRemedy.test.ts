@@ -3,9 +3,7 @@ import {
 } from "vitest";
 import DrinkCommand from "../../../../src/commands/player/DrinkCommand";
 import { InventorySlots } from "../../../../src/core/database/game/models/InventorySlot";
-import {
-	consumePotion, drinkHealthPotion
-} from "../../../../src/core/utils/ItemUtils";
+import { consumePotion } from "../../../../src/core/utils/ItemUtils";
 import { runUnderAlterationsLock } from "../../../../src/core/alterations/PlayerAlterations";
 import { drinkRemedyUnderLock } from "../../../../src/core/alterations/CookedRemedies";
 import {
@@ -67,7 +65,6 @@ describe("DrinkCommand, once a potion is chosen", () => {
 		insideCity: false,
 		affectionId: Effect.SICK.id,
 		getAffection: vi.fn(() => Effect.SICK),
-		drinkPotion: vi.fn(),
 		save: vi.fn()
 	};
 
@@ -121,7 +118,6 @@ describe("DrinkCommand, once a potion is chosen", () => {
 			response, notify: true
 		});
 		expect(consumePotion).not.toHaveBeenCalled();
-		expect(player.drinkPotion).not.toHaveBeenCalled();
 	});
 
 	it("uses the two displayed slots when the full treatment is selected", async () => {
@@ -140,13 +136,12 @@ describe("DrinkCommand, once a potion is chosen", () => {
 		}, expect.objectContaining({ notify: true }));
 	});
 
-	it("passes the selected slot to the atomic health potion flow, not the full cure", async () => {
+	it("passes the selected slot to the atomic potion flow, not the full cure", async () => {
 		const healthPotion = PotionDataController.instance.getById(1) as Potion;
 
 		await chooseTheOnlyPotion(healthPotion);
 
-		expect(drinkHealthPotion).toHaveBeenCalledWith(expect.any(Array), healthPotion, player, POTION_SLOT);
-		expect(player.drinkPotion).not.toHaveBeenCalled();
+		expect(consumePotion).toHaveBeenCalledWith(expect.any(Array), healthPotion, player, POTION_SLOT);
 		expect(drinkRemedyUnderLock).not.toHaveBeenCalled();
 	});
 });

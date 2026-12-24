@@ -1,0 +1,445 @@
+{
+  "badges": {
+    "description": "Tampilkan informasi tentang lencana dan cara kerjanya.",
+    "name": "lencana"
+  },
+  "help": {
+    "description": "Tampilkan daftar perintah yang tersedia atau informasi rinci tentang sebuah perintah.",
+    "name": "bantuan",
+    "options": {
+      "commandName": {
+        "description": "Perintah yang informasinya ingin ditampilkan.",
+        "name": "perintah"
+      }
+    }
+  },
+  "idea": {
+    "description": "Kirim saran untuk memperbaiki game.",
+    "name": "saran"
+  },
+  "inventory": {
+    "description": "Tampilkan inventaris pemain.",
+    "name": "inventaris",
+    "options": {
+      "rank": {
+        "description": "Peringkat pemain yang inventarisnya ingin ditampilkan.",
+        "name": "peringkat"
+      },
+      "user": {
+        "description": "Pengguna yang inventarisnya ingin ditampilkan.",
+        "name": "pengguna"
+      }
+    }
+  },
+  "invite": {
+    "description": "Tambahkan bot ke servermu.",
+    "name": "undangcrownicles"
+  },
+  "language": {
+    "description": "Ganti bahasa bot untuk interaksimu berikutnya.",
+    "name": "bahasa"
+  },
+  "ping": {
+    "description": "Tampilkan latensi bot dan periksa apakah bot sedang online.",
+    "name": "ping"
+  },
+  "pet": {
+    "description": "Tampilkan informasi peliharaan seorang pemain.",
+    "name": "peliharaan",
+    "options": {
+      "rank": {
+        "description": "Peringkat pemain yang peliharaannya ingin ditampilkan.",
+        "name": "peringkat"
+      },
+      "user": {
+        "description": "Pengguna yang peliharaannya ingin ditampilkan.",
+        "name": "pengguna"
+      }
+    }
+  },
+  "petFree": {
+    "description": "Lepaskan peliharaan.",
+    "name": "lepaspeliharaan"
+  },
+  "petNick": {
+    "description": "Beri nama untuk peliharaanmu.",
+    "name": "namapeliharaan",
+    "options": {
+      "nickname": {
+        "description": "Nama panggilan baru untuk peliharaanmu. (Kosongkan untuk menghapus nama panggilan)",
+        "name": "namapanggilan"
+      }
+    }
+  },
+  "guildCreate": {
+    "description": "Buat guild baru.",
+    "name": "buatguild",
+    "options": {
+      "guildName": {
+        "description": "Nama guild.",
+        "name": "nama"
+      }
+    }
+  },
+  "guildDescription": {
+    "description": "Ubah deskripsi guild.",
+    "name": "deskripsiguild",
+    "options": {
+      "description": {
+        "description": "Deskripsinya.",
+        "name": "deskripsi"
+      }
+    }
+  },
+  "guildRecruitment": {
+    "description": "Buka atau tutup perekrutan guild dan pilih skor minimum yang disyaratkan.",
+    "name": "perekrutanguild",
+    "options": {
+      "status": {
+        "description": "Buka atau tutup perekrutan.",
+        "name": "status"
+      },
+      "minimum": {
+        "description": "Skor minimum untuk bergabung dengan guild.",
+        "name": "minimum"
+      }
+    },
+    "statuses": {
+      "open": "Dibuka",
+      "closed": "Ditutup"
+    },
+    "minimumChoice": "{{score, number}} poin"
+  },
+  "guildJoin": {
+    "description": "Bergabung dengan guild yang merekrut.",
+    "name": "gabungguild",
+    "options": {
+      "name": {
+        "description": "Cari guild berdasarkan namanya.",
+        "name": "nama"
+      }
+    }
+  },
+  "guildInvite": {
+    "description": "Rekrut anggota baru ke guild-mu.",
+    "name": "undangguild",
+    "options": {
+      "user": {
+        "description": "Pengguna yang ingin direkrut.",
+        "name": "pengguna"
+      }
+    }
+  },
+  "guild": {
+    "description": "Tampilkan informasi tentang sebuah guild.",
+    "name": "guild",
+    "options": {
+      "rank": {
+        "description": "Peringkat pemain yang guild-nya ingin ditampilkan.",
+        "name": "peringkat"
+      },
+      "user": {
+        "description": "Pengguna yang guild-nya ingin ditampilkan.",
+        "name": "pengguna"
+      },
+      "guildName": {
+        "description": "Nama guild yang informasinya ingin ditampilkan.",
+        "name": "guild"
+      }
+    }
+  },
+  "profile": {
+    "description": "Tampilkan profil seorang pemain.",
+    "name": "profil",
+    "options": {
+      "rank": {
+        "description": "Peringkat pemain yang profilnya ingin ditampilkan.",
+        "name": "peringkat"
+      },
+      "user": {
+        "description": "Pengguna yang profilnya ingin ditampilkan.",
+        "name": "pengguna"
+      }
+    }
+  },
+  "rarity": {
+    "description": "Tampilkan berbagai kelangkaan perlengkapan.",
+    "name": "kelangkaan"
+  },
+  "report": {
+    "description": "Dapatkan laporan tentang situasi karaktermu.",
+    "name": "laporan"
+  },
+  "test": {
+    "description": "Perintah curang untuk para penguji (HANYA MODE TES).",
+    "name": "tes",
+    "options": {
+      "commandName": {
+        "description": "Perintah tes yang ingin dijalankan.",
+        "name": "perintah"
+      }
+    }
+  },
+  "update": {
+    "description": "Tampilkan versi bot saat ini.",
+    "name": "pembaruan"
+  },
+  "vote": {
+    "description": "Tampilkan tautan untuk memberi suara untuk bot.",
+    "name": "vote"
+  },
+  "map": {
+    "description": "Tampilkan peta untuk melihat ke mana kamu pergi.",
+    "name": "peta"
+  },
+  "garden": {
+    "description": "Buka kebunmu, bahkan dari jauh jika kamu memiliki Jantung Rimba.",
+    "name": "kebun"
+  },
+  "classesInfo": {
+    "description": "Tampilkan informasi tentang kelas yang bisa dipilih untuk karaktermu.",
+    "name": "infokelas"
+  },
+  "respawn": {
+    "description": "Lanjutkan petualangan setelah... \"sebuah kecelakaan\".",
+    "name": "hiduplagi"
+  },
+  "notifications": {
+    "description": "Atur notifikasi bot.",
+    "name": "notifikasi",
+    "options": {
+      "toggle": {
+        "description": "Aktifkan atau nonaktifkan jenis notifikasi tertentu.",
+        "name": "ubah"
+      }
+    }
+  },
+  "maintenance": {
+    "description": "Jadikan bot dalam mode pemeliharaan.",
+    "name": "maintenance",
+    "options": {
+      "enable": {
+        "description": "Aktifkan atau nonaktifkan mode pemeliharaan.",
+        "name": "aktifkan"
+      },
+      "save": {
+        "description": "Simpan mode pemeliharaan di file konfigurasi.",
+        "name": "simpan"
+      }
+    }
+  },
+  "missions": {
+    "description": "Tampilkan daftar misi seorang pemain.",
+    "name": "misi",
+    "options": {
+      "rank": {
+        "description": "Peringkat pemain yang misinya ingin ditampilkan.",
+        "name": "peringkat"
+      },
+      "user": {
+        "description": "Pengguna yang misinya ingin ditampilkan.",
+        "name": "pengguna"
+      }
+    }
+  },
+  "guildKick": {
+    "description": "Keluarkan anggota dari guild.",
+    "name": "tendangguild",
+    "options": {
+      "rank": {
+        "description": "Peringkat pemain yang ingin dikeluarkan dari guild.",
+        "name": "peringkat"
+      },
+      "user": {
+        "description": "Pengguna yang ingin dikeluarkan dari guild.",
+        "name": "pengguna"
+      }
+    }
+  },
+  "guildDaily": {
+    "description": "Ambil hadiah harian guild.",
+    "name": "bonusharianguild"
+  },
+  "guildElder": {
+    "description": "Promosikan anggota guild menjadi tetua.",
+    "name": "tetuaguild",
+    "options": {
+      "user": {
+        "description": "Pengguna yang akan dipromosikan menjadi tetua.",
+        "name": "pengguna"
+      }
+    }
+  },
+  "guildElderRemove": {
+    "description": "Copot tetua guild dari jabatannya.",
+    "name": "copottetuaguild"
+  },
+  "guildLeave": {
+    "description": "Tinggalkan guild.",
+    "name": "keluarguild"
+  },
+  "daily": {
+    "description": "Gunakan objek yang kamu pakai untuk mendapatkan bonus harian.",
+    "name": "bonusharian"
+  },
+  "unlock": {
+    "description": "Bebaskan pemain lain dari penjara.",
+    "name": "bebaskan",
+    "options": {
+      "rank": {
+        "description": "Peringkat pemain yang ingin dibebaskan.",
+        "name": "peringkat"
+      },
+      "user": {
+        "description": "Pengguna yang ingin dibebaskan.",
+        "name": "pengguna"
+      }
+    }
+  },
+  "top": {
+    "description": "Tampilkan papan peringkat game.",
+    "name": "peringkat",
+    "subcommands": {
+      "score": {
+        "description": "Tampilkan peringkat pemain berdasarkan skor mereka.",
+        "name": "skor"
+      },
+      "glory": {
+        "description": "Tampilkan peringkat pemain berdasarkan kejayaan mereka.",
+        "name": "kejayaan"
+      },
+      "guild": {
+        "description": "Tampilkan peringkat guild berdasarkan poin mereka.",
+        "name": "guild"
+      }
+    },
+    "options": {
+      "timing": {
+        "description": "Rentang waktu peringkat yang ditampilkan (sepanjang masa secara default).",
+        "name": "durasi"
+      },
+      "page": {
+        "description": "Halaman peringkat yang ingin ditampilkan.",
+        "name": "halaman"
+      }
+    },
+    "timings": {
+      "allTime": "{emote:top.allTime} Sepanjang masa.",
+      "weekly": "{emote:top.weekly} Minggu ini."
+    }
+  },
+  "fight": {
+    "description": "Mulai pertarungan.",
+    "name": "bertarung"
+  },
+  "friendlyFight": {
+    "description": "Mulai pertarungan persahabatan tanpa konsekuensi melawan pemain lain yang dikendalikan AI.",
+    "name": "tarungpersahabatan",
+    "options": {
+      "rank": {
+        "description": "Peringkat pemain yang ingin dilawan.",
+        "name": "peringkat"
+      },
+      "user": {
+        "description": "Pengguna yang ingin dilawan.",
+        "name": "pengguna"
+      }
+    }
+  },
+  "equip": {
+    "name": "perlengkapan",
+    "description": "Atur perlengkapanmu: pasang, simpan, atau tukar item-itemmu."
+  },
+  "drink": {
+    "name": "minum",
+    "description": "Minum ramuan."
+  },
+  "petSell": {
+    "name": "jualpeliharaan",
+    "description": "Jual peliharaan kepada pemain lain.",
+    "options": {
+      "price": {
+        "name": "harga",
+        "description": "Harga jual peliharaan."
+      },
+      "user": {
+        "name": "pengguna",
+        "description": "Pemain yang akan membeli peliharaan."
+      }
+    }
+  },
+  "defense": {
+    "name": "pertahanan",
+    "description": "Pilih gaya bertahan karaktermu."
+  },
+  "classes": {
+    "name": "kelas",
+    "description": "Ganti kelas."
+  },
+  "sell": {
+    "name": "jual",
+    "description": "Jual perlengkapan."
+  },
+  "petTransfer": {
+    "name": "pindahpeliharaan",
+    "description": "Pindahkan peliharaan dari atau ke penampungan guild."
+  },
+  "petFeed": {
+    "name": "beripakan",
+    "description": "Beri makan peliharaanmu."
+  },
+  "guildShelter": {
+    "name": "penampunganguild",
+    "description": "Tampilkan informasi tentang penampungan guild."
+  },
+  "leagueReward": {
+    "name": "bonusliga",
+    "description": "Ambil hadiah dari ligamu."
+  },
+  "guildStorage": {
+    "name": "gudangguild",
+    "description": "Tampilkan isi gudang guild."
+  },
+  "joinBoat": {
+    "name": "naikkapal",
+    "description": "Naik ke kapal jika ada anggota guild-mu di dalamnya."
+  },
+  "giveBadge": {
+    "name": "berilencana",
+    "description": "Beri lencana kepada pemain.",
+    "options": {
+      "user": {
+        "name": "pengguna",
+        "description": "Pemain yang akan diberi lencana."
+      }
+    }
+  },
+  "fightHistory": {
+    "name": "riwayatpertarungan",
+    "description": "Tampilkan riwayat pertarungan."
+  },
+  "deletecode": {
+    "name": "deletecode",
+    "description": "Buat kode penghapusan akun untuk seorang pengguna.",
+    "options": {
+      "discordid": {
+        "name": "discordid",
+        "description": "ID Discord pengguna."
+      }
+    }
+  },
+  "exportgdpr": {
+    "name": "exportgdpr",
+    "description": "Ekspor semua data pribadi seorang pemain (GDPR Pasal 15).",
+    "options": {
+      "discordid": {
+        "name": "discordid",
+        "description": "ID Discord pemain."
+      }
+    }
+  },
+  "blessing": {
+    "name": "berkah",
+    "description": "Lihat status berkah global saat ini."
+  }
+}

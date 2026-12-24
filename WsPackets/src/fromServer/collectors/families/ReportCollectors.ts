@@ -2,6 +2,7 @@ import {
 	ReactionCollectorDataKind, ReactionCollectorReactionKind
 } from "../ReactionCollectorProtocol";
 import { MonsterStats } from "../../../objects/Fight";
+import { MaterialQuantity } from "../../../objects/MaterialQuantity";
 import { ExpeditionLocationType } from "../../pet/PetRes";
 
 declare module "../ReactionCollectorProtocol" {
@@ -16,6 +17,12 @@ declare module "../ReactionCollectorProtocol" {
 			playerMoney: number;
 			playerTokens: number;
 			amounts: number[];
+		};
+		reportReinforceSail: {
+
+			/** What slows the boat down: each damage has its own story. */
+			damage: string;
+			materials: MaterialQuantity[];
 		};
 		reportPveFight: {
 			monster: MonsterStats;
@@ -44,6 +51,7 @@ export const REPORT_COLLECTOR_DATA_KINDS = {
 	DESTINATION: "reportDestination",
 	USE_TOKENS: "reportUseTokens",
 	TOKEN_MERCHANT: "reportTokenMerchant",
+	REINFORCE_SAIL: "reportReinforceSail",
 	PVE_FIGHT: "reportPveFight"
 } as const satisfies Record<string, ReactionCollectorDataKind>;
 

@@ -25,7 +25,7 @@ export class ReactionCollectorBadPetSmallEventData extends ReactionCollectorMask
 /**
  * The pet of the player the bad pet small event threatens
  */
-export type BadPetSmallEventPet = Pick<ReactionCollectorBadPetSmallEventData, "petId" | "sex" | "petNickname">;
+type BadPetSmallEventPet = Pick<ReactionCollectorBadPetSmallEventData, "petId" | "sex" | "petNickname">;
 
 export type ReactionCollectorBadPetSmallEventPacket = ReactionCollectorCreationPacket<
 	ReactionCollectorBadPetSmallEventData,

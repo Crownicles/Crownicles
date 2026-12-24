@@ -68,20 +68,20 @@ describe("AFFECTION_FUSIONS", () => {
 		}
 	});
 
-	it("gives a fixed duration to the liquid courage and to the dead drunk sleep only", () => {
+	it("gives a fixed duration to the liquid courage, to the dead drunk sleep and to the water on a burn only", () => {
 		const fixedDurations = AFFECTION_FUSIONS
 			.filter(fusion => fusion.duration === FUSION_DURATIONS.RESULT)
 			.map(({ parts }) => pairKey(parts[0], parts[1]))
 			.sort();
 
-		expect(fixedDurations).toEqual(["drunk+drunk", "drunk+scared", "drunk+terrified"]);
+		expect(fixedDurations).toEqual(["burning+soaked", "drunk+drunk", "drunk+scared", "drunk+terrified"]);
 	});
 
-	it("relieves the player on purpose with the liquid courage only", () => {
+	it("relieves the player on purpose with the liquid courage and the water on a burn only", () => {
 		const reliefs = AFFECTION_FUSIONS.filter(fusion => fusion.relief);
 
-		expect(reliefs.map(({ parts }) => pairKey(parts[0], parts[1])).sort()).toEqual(["drunk+scared", "drunk+terrified"]);
-		expect(reliefs.every(({ result }) => result === Effect.DRUNK)).toBe(true);
+		expect(reliefs.map(({ parts }) => pairKey(parts[0], parts[1])).sort()).toEqual(["burning+soaked", "drunk+scared", "drunk+terrified"]);
+		expect(reliefs.every(({ parts, result }) => parts.includes(result))).toBe(true);
 	});
 });
 

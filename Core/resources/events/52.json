@@ -49,7 +49,8 @@
             }
           },
           "effect": "occupied",
-          "lostTime": 10
+          "lostTime": 10,
+          "petLove": 1
         },
         "8": {
           "requirements": {
@@ -181,7 +182,7 @@
           },
           "effect": "occupied",
           "lostTime": 60,
-          "health": 15,
+          "health": 30,
           "karma": 2
         },
         "9": {
@@ -331,6 +332,19 @@
           "effect": "occupied",
           "lostTime": 20,
           "karma": 1
+        },
+        "12": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "speed": {
+              "max": 559
+            }
+          },
+          "health": -28,
+          "effect": "confounded",
+          "karma": 2
         }
       }
     },
@@ -369,7 +383,10 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "occupied",
           "lostTime": 15,
@@ -378,7 +395,7 @@
         "5": {
           "requirements": {
             "level": {
-              "max": 55
+              "max": 30
             }
           },
           "karma": 1
@@ -448,7 +465,7 @@
           },
           "effect": "occupied",
           "lostTime": 90,
-          "health": 15,
+          "health": 30,
           "karma": 3,
           "forceStayInCity": true
         },
@@ -462,6 +479,16 @@
           "lostTime": 20,
           "petLove": 1,
           "karma": 1
+        },
+        "13": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": 2
         }
       }
     }

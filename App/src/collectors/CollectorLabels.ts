@@ -34,7 +34,7 @@ import {
 } from "@/src/display/ItemEffects";
 import { randomTranslation } from "@/src/translations/RandomTranslation";
 import {
-	promptText, SmallEventPrompt
+	gearParams, promptText, SmallEventPrompt
 } from "@/src/display/SmallEventTexts";
 import { KarmaPriceReaction } from "ws-packets/src/objects/KarmaPriceReaction";
 import { AppIcons } from "@/src/AppIcons";
@@ -146,7 +146,9 @@ function fightPetPrompt(collector: ReactionCollectorDataOf<typeof SMALL_EVENT_DA
 	});
 	return `${promptText("intro", prompt)}${randomTranslation("smallEvents:fightPet.intro", {
 		context, feralPet
-	})} ${randomTranslation("smallEvents:fightPet.situation", { petId })}`;
+	})} ${randomTranslation("smallEvents:fightPet.situation", {
+		petId, ...gearParams(prompt.gear)
+	})}`;
 }
 
 export function itemCategoryLabel(category: number): string {
@@ -357,6 +359,7 @@ const COLLECTOR_TITLE_HANDLERS: Record<ReactionCollectorData["type"], () => stri
 	[REPORT_COLLECTOR_DATA_KINDS.DESTINATION]: () => i18n.t("app:collector.titles.destination"),
 	[REPORT_COLLECTOR_DATA_KINDS.USE_TOKENS]: () => i18n.t("app:adventure.tokens.use.title"),
 	[REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT]: () => i18n.t("app:adventure.tokens.merchant.title"),
+	[REPORT_COLLECTOR_DATA_KINDS.REINFORCE_SAIL]: () => i18n.t("commands:report.reinforceSail.button"),
 	[REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT]: () => smallEventTitle("app:adventure.pveFight.title", "pveFights.startFight"),
 	[CITY_DATA_KINDS.CITY]: () => i18n.t("app:collector.titles.city"),
 	[SHOP_DATA_KINDS.COLLECTOR]: () => i18n.t("app:city.shop.title"),
@@ -467,6 +470,7 @@ const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], Data
 	[REPORT_COLLECTOR_DATA_KINDS.DESTINATION]: () => i18n.t("app:collector.descriptions.destinationBiomes"),
 	[REPORT_COLLECTOR_DATA_KINDS.USE_TOKENS]: () => i18n.t("app:adventure.tokens.use.description"),
 	[REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT]: () => i18n.t("app:adventure.tokens.merchant.description"),
+	[REPORT_COLLECTOR_DATA_KINDS.REINFORCE_SAIL]: makeDataHandler(REPORT_COLLECTOR_DATA_KINDS.REINFORCE_SAIL, data => i18n.t(`commands:report.reinforceSail.damages.${data.data.damage}`)),
 	[REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT]: makeDataHandler(REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT, data => i18n.t(`models:pveMapsStory.${data.data.mapId}.${data.data.monster.id}`)),
 	[CITY_DATA_KINDS.CITY]: () => undefined,
 	[SHOP_DATA_KINDS.COLLECTOR]: () => i18n.t("app:city.shop.description"),

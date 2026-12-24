@@ -52,6 +52,17 @@ describe("NewsToast", () => {
 		expect(screen.getByText("-5")).toBeTruthy();
 	});
 
+	it("tells what wet clothes gave the player who left them on", async () => {
+		await render(<NewsToast />);
+		await push(AffectionNewsRes.wireName, {
+			self: true,
+			news: {
+				type: "ended", alterationId: "soaked", cause: "time", caughtAffectionId: "sick"
+			}
+		});
+		expect(screen.getByText("models:alterations.ended.caught.sick")).toBeTruthy();
+	});
+
 	it("tells a player whose affection chose the road where it leads, and nothing of a road they chose", async () => {
 		await render(<NewsToast />);
 		await push(ReportDestinationRes.wireName, {});

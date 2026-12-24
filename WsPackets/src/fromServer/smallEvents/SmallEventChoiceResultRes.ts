@@ -3,6 +3,7 @@ import { PetSex } from "../../objects/OwnedPet";
 import { RecipeDisplay } from "../../objects/RecipeDisplay";
 import { ExtraDamage } from "../../objects/Affection";
 import { Scenery } from "../../objects/Scenery";
+import { ShownGear } from "../../objects/ShownGear";
 import type {
 	SmallEventBadPetActionId, SmallEventGobletId, SmallEventRecipeShopSource
 } from "../collectors";
@@ -98,6 +99,9 @@ export class SmallEventChoiceResultRes extends FromServerPacket {
 	result!: SmallEventChoiceResult;
 
 	sceneries?: Scenery[];
+
+	/** The equipment of the player when the small event started, for the stories that tell it. */
+	gear?: ShownGear;
 
 	/** Karma won (positive) or lost (negative) by the choice: only its trend is meant to be shown. */
 	karma?: number;

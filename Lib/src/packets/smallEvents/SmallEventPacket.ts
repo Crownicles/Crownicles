@@ -3,6 +3,7 @@ import {
 } from "../CrowniclesPacket";
 import type { ExtraDamage } from "../../types/AlterationTypes";
 import type { Scenery } from "../../types/Biome";
+import type { ShownGear } from "../../types/ShownGear";
 
 @sendablePacket(PacketDirection.NONE)
 export class SmallEventPacket extends CrowniclesPacket {
@@ -11,6 +12,11 @@ export class SmallEventPacket extends CrowniclesPacket {
 	 * every small event by the report, omitted outside the continent
 	 */
 	sceneries?: readonly Scenery[];
+
+	/**
+	 * Equipment of the player when the small event started, for the texts that tell it. Filled with the sceneries
+	 */
+	gear?: ShownGear;
 }
 
 @sendablePacket(PacketDirection.NONE)

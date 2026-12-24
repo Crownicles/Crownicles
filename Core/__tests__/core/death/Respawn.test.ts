@@ -15,6 +15,7 @@ import { PlayerActiveObjects } from "../../../src/core/database/game/models/Play
 import { PlayerSmallEvents } from "../../../src/core/database/game/models/PlayerSmallEvent";
 import { Maps } from "../../../src/core/maps/Maps";
 import { TravelTime } from "../../../src/core/maps/TravelTime";
+import * as AffectionSheet from "../../../src/core/alterations/AffectionSheet";
 import {
 	MapLink, MapLinkDataController
 } from "../../../src/data/MapLink";
@@ -217,6 +218,20 @@ describe("respawnUnderLock", () => {
 		expect(player.deathEffectLostTime).toBe(0);
 		expect(respawnPacket(response).alteration).toEqual({
 			effectId: Effect.OCCUPIED.id, duration: 90
+		});
+	});
+
+	it("tells the affection the player really has when the one given back merged with the one kept through the death", async () => {
+		vi.spyOn(AffectionSheet, "tellFallenAffection").mockResolvedValue(undefined);
+		const player = deadPlayer({ deathEffectId: Effect.HURT.id });
+		vi.mocked(TravelTime.applyEffect).mockImplementation(target => {
+			target.affectionId = Effect.INJURED.id;
+			target.affectionEndDate = new Date(Date.now() + 10 * HOUR_MS);
+			return Promise.resolve();
+		});
+
+		expect(respawnPacket(await respawn(player)).alteration).toEqual({
+			effectId: Effect.INJURED.id, duration: 600
 		});
 	});
 

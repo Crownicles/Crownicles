@@ -8,7 +8,7 @@
               "min": -29
             }
           },
-          "money": 200,
+          "money": 350,
           "karma": -4
         },
         "1": {
@@ -37,7 +37,7 @@
             }
           },
           "effect": "occupied",
-          "lostTime": 240,
+          "lostTime": 120,
           "karma": -3
         },
         "4": {
@@ -285,7 +285,7 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 210,
+          "lostTime": 30,
           "karma": 1
         },
         "12": {

@@ -643,6 +643,14 @@ export abstract class Fighter {
 	}
 
 	/**
+	 * Weight of an action in the random choice of this fighter: 0 for all of them draws uniformly. It belongs to the
+	 * fighter, as the instances of the actions are shared between the fights
+	 */
+	protected getSelectionWeight(_action: FightAction): number {
+		return 0;
+	}
+
+	/**
 	 * Get a random fight action id from the list of available fight actions for a fighter
 	 */
 	getRandomAvailableFightAction(): FightAction {
@@ -652,11 +660,10 @@ export abstract class Fighter {
 
 		availableAttacks = availableAttacks.length === 0 ? attacks : availableAttacks;
 
-		// Calculate total weight
-		const totalWeight = availableAttacks.reduce((sum, attack) => sum + attack.getWeightForRandomSelection(), 0);
+		const totalWeight = availableAttacks.reduce((sum, attack) => sum + this.getSelectionWeight(attack), 0);
 
-		// If no weights are set (total weight is 0, NaN, or undefined), use uniform random selection
-		if (totalWeight === 0 || isNaN(totalWeight)) {
+		// Without any weight, use uniform random selection
+		if (totalWeight === 0) {
 			const randomIndex = RandomUtils.crowniclesRandom.integer(0, availableAttacks.length - 1);
 			return availableAttacks[randomIndex];
 		}
@@ -666,7 +673,7 @@ export abstract class Fighter {
 		let random = RandomUtils.crowniclesRandom.realZeroToOneInclusive() * totalWeight;
 
 		for (const attack of availableAttacks) {
-			random -= attack.getWeightForRandomSelection();
+			random -= this.getSelectionWeight(attack);
 			if (random <= 0) {
 				selectedAttack = attack;
 				break;

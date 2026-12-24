@@ -11,6 +11,8 @@ import {
 	createBigEventCollector
 } from "../../commands/player/ReportCommand";
 import { handleStartPveFight } from "../../commands/player/report/pveFight/PveFightHandlers";
+import { ReactionCollectorReinforceSailData } from "../../../../Lib/src/packets/interaction/ReactionCollectorReinforceSail";
+import { createReinforceSailCollector } from "../../commands/player/report/reinforceSail/ReinforceSailHandlers";
 import { createUseTokensCollector } from "../../commands/player/report/useTokens/UseTokensHandlers";
 import { createTokenMerchantCollector } from "../../commands/player/report/tokenMerchant/TokenMerchantHandlers";
 import { ReactionCollectorChooseDestinationData } from "../../../../Lib/src/packets/interaction/ReactionCollectorChooseDestination";
@@ -212,6 +214,7 @@ export default class ReactionCollectorHandler {
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorPetExpeditionChoiceData.name, createPetExpeditionChoiceCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorPetExpeditionFinishedData.name, createPetExpeditionFinishedCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorUseTokensData.name, createUseTokensCollector);
+		ReactionCollectorHandler.collectorMap.set(ReactionCollectorReinforceSailData.name, createReinforceSailCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorTokenMerchantData.name, createTokenMerchantCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorAltarData.name, altarCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorEquipData.name, equipCollector);

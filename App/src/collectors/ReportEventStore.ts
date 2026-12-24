@@ -23,6 +23,9 @@ import {
 	ReportUseTokensRefusedRes
 } from "ws-packets/src/fromServer/report/ReportTokenRes";
 import {
+	REINFORCE_SAIL_OUTCOMES, ReinforceSailOutcome, ReportReinforceSailRes
+} from "ws-packets/src/fromServer/report/ReportReinforceSailRes";
+import {
 	ACTIVITY_EXIT_OUTCOMES, ActivityExitRes
 } from "ws-packets/src/fromServer/report/ActivityExitRes";
 import {
@@ -89,6 +92,9 @@ export type TokenOutcome =
 		kind: "charityAlreadyUsed"; packet: ReportTokenMerchantCharityAlreadyUsedRes;
 	};
 
+/** A refused offer is not an event: the sheet just closes. */
+export type SailOutcome = Exclude<ReinforceSailOutcome, { type: typeof REINFORCE_SAIL_OUTCOMES.REFUSED }>;
+
 export type TokenOutcomeRequiringAcknowledgement = Exclude<TokenOutcome,
 	{ kind: "used" | "useRefused" | "merchantRefused" }>;
 
@@ -128,6 +134,8 @@ class ReportEventStore {
 
 	private activityExit: ActivityLeft | null = null;
 
+	private sailOutcome: SailOutcome | null = null;
+
 	private shopResult: ShopResult | null = null;
 
 	private pveFightOutcome: PveFightOutcome | null = null;
@@ -153,6 +161,7 @@ class ReportEventStore {
 		client.registerPushedPacketHandler<SmallEventResultRes>(SmallEventResultRes.wireName, this.setAutomaticOutcome);
 		client.registerPushedPacketHandler<SmallEventWitchResultRes>(SmallEventWitchResultRes.wireName, this.setWitchOutcome);
 		client.registerPushedPacketHandler<SmallEventChoiceResultRes>(SmallEventChoiceResultRes.wireName, this.setChoiceOutcome);
+		client.registerPushedPacketHandler<ReportReinforceSailRes>(ReportReinforceSailRes.wireName, this.receiveSail);
 		client.registerPushedPacketHandler<ReportUseTokensAcceptedRes>(ReportUseTokensAcceptedRes.wireName, packet => this.setTokenOutcome({
 			kind: "used", packet
 		}));
@@ -215,6 +224,8 @@ class ReportEventStore {
 
 	public readonly getActivityExitSnapshot = (): ActivityLeft | null => this.activityExit;
 
+	public readonly getSailSnapshot = (): SailOutcome | null => this.sailOutcome;
+
 	public readonly getShopResultSnapshot = (): ShopResult | null => this.shopResult;
 
 	public readonly getPveFightSnapshot = (): PveFightOutcome | null => this.pveFightOutcome;
@@ -228,6 +239,7 @@ class ReportEventStore {
 		this.automaticOutcome = null;
 		this.tokenOutcome = null;
 		this.activityExit = null;
+		this.sailOutcome = null;
 		this.shopResult = null;
 		this.pveFightOutcome = null;
 		this.notify();
@@ -297,6 +309,14 @@ class ReportEventStore {
 		this.notify();
 	};
 
+	public readonly clearSail = (): void => {
+		if (this.sailOutcome === null) {
+			return;
+		}
+		this.sailOutcome = null;
+		this.notify();
+	};
+
 	public readonly clearShopResult = (): void => {
 		if (this.shopResult === null) {
 			return;
@@ -355,6 +375,14 @@ class ReportEventStore {
 		this.notify();
 	};
 
+	private readonly receiveSail = ({ outcome }: ReportReinforceSailRes): void => {
+		if (outcome.type === REINFORCE_SAIL_OUTCOMES.REFUSED) {
+			return;
+		}
+		this.sailOutcome = outcome;
+		this.notify();
+	};
+
 	private readonly setBigEventFight = (outcome: ReportBigEventFightResultRes): void => {
 		this.bigEventFight = outcome;
 		this.notify();
@@ -409,6 +437,10 @@ export function useTokenOutcome(): TokenOutcome | null {
 
 export function useActivityExitOutcome(): ActivityLeft | null {
 	return useSyncExternalStore(reportEventStore.subscribe, reportEventStore.getActivityExitSnapshot, reportEventStore.getActivityExitSnapshot);
+}
+
+export function useSailOutcome(): SailOutcome | null {
+	return useSyncExternalStore(reportEventStore.subscribe, reportEventStore.getSailSnapshot, reportEventStore.getSailSnapshot);
 }
 
 export function useShopResult(): ShopResult | null {

@@ -3,7 +3,7 @@ import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
 import {
-	getRandomSmallEventIntro, getRandomSmallEventText
+	getGearReplacements, getRandomSmallEventIntro, getRandomSmallEventText
 } from "../../../utils/SmallEventUtils";
 import {
 	formatDamage, withDamageCause
@@ -23,10 +23,12 @@ export default class BigBadSmallEventHandler {
 		let story: string;
 		switch (packet.kind) {
 			case SmallEventBigBadKind.LIFE_LOSS:
-				story = getRandomSmallEventText("smallEvents:bigBad.lifeLoss", lng, packet.sceneries, { lifeLoss: formatDamage(packet.lifeLost, packet.extraDamage, lng) });
+				story = getRandomSmallEventText("smallEvents:bigBad.lifeLoss", lng, packet.sceneries, {
+					lifeLoss: formatDamage(packet.lifeLost, packet.extraDamage, lng), ...getGearReplacements(packet.gear)
+				});
 				break;
 			case SmallEventBigBadKind.ALTERATION:
-				story = `${getRandomSmallEventText(`smallEvents:bigBad.alterationStories.${packet.receivedStory}`, lng, packet.sceneries)} ${CrowniclesIcons.effects[packet.effectId!]}`;
+				story = `${getRandomSmallEventText(`smallEvents:bigBad.alterationStories.${packet.receivedStory}`, lng, packet.sceneries, getGearReplacements(packet.gear))} ${CrowniclesIcons.effects[packet.effectId!]}`;
 				break;
 			case SmallEventBigBadKind.MONEY_LOSS:
 				story = getRandomSmallEventText("smallEvents:bigBad.moneyLoss", lng, packet.sceneries, { moneyLost: packet.moneyLost });

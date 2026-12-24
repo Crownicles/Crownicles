@@ -60,6 +60,7 @@ import { notifyQuestStepCompleted } from "../../core/quests/Quests";
 import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { getFightAffectionWarning } from "../../core/alterations/AffectionFight";
+import { settleFinishedAlterations } from "../../core/alterations/PlayerAlterations";
 import { actsInFight } from "../../../../Lib/src/utils/FightAffectionUtils";
 
 /*
@@ -464,6 +465,7 @@ export default class FightCommand {
 		level: FightConstants.REQUIRED_LEVEL
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandFightPacketReq, context: PacketContext): Promise<void> {
+		await settleFinishedAlterations(player, response);
 		const playerActiveObjects = await InventorySlots.getMainSlotsItems(player.id);
 		if (!player.hasEnoughEnergyToFight(playerActiveObjects)) {
 			response.push(makePacket(CommandFightNotEnoughEnergyPacketRes, {}));

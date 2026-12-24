@@ -30,7 +30,7 @@ async function hasBedInCity(player: Player, city: City): Promise<boolean> {
  * Whether the city has an inn room the player can pay: a room costs money, refused while it is frozen by a debt at the notary
  */
 function canPayInnRoom(player: Player, city: City): boolean {
-	return !player.isMoneyFrozen() && city.inns.some(inn => inn.rooms.length > 0);
+	return !player.isMoneyFrozen() && city.inns.some(inn => inn.rooms.some(room => room.price <= player.money));
 }
 
 /**

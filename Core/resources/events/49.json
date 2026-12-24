@@ -21,7 +21,7 @@
           },
           "effect": "occupied",
           "lostTime": 15,
-          "health": 10
+          "health": 20
         },
         "2": {
           "requirements": {
@@ -52,7 +52,7 @@
           },
           "effect": "occupied",
           "lostTime": 20,
-          "health": 15
+          "health": 45
         },
         "5": {
           "requirements": {
@@ -154,11 +154,14 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           }
         },
         "4": {
-          "money": 500
+          "money": 300
         },
         "5": {
           "effect": "occupied",
@@ -305,6 +308,12 @@
             ]
           },
           "petLove": 1
+        },
+        "9": {
+          "effect": "occupied",
+          "lostTime": 15,
+          "money": 150,
+          "karma": 1
         }
       }
     }

@@ -20,6 +20,9 @@ export type AffectionNews =
 		cause: AlterationEndCause;
 		remainingAffectionId?: string;
 
+		/** The affection caught at the natural end of this one (a cold after wet clothes). */
+		caughtAffectionId?: string;
+
 		/** The affection weakened the heals: they work again. */
 		healingRestored?: true;
 

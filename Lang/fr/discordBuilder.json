@@ -36,11 +36,11 @@
     "name": "invitationcrownicles"
   },
   "language": {
-    "description": "Changer la langue du bot pour vos prochaines intéractions.",
+    "description": "Changer la langue du bot pour vos prochaines interactions.",
     "name": "langage"
   },
   "ping": {
-    "description": "Afficher la latence du bot et permet au joueur de vérifier si le bot est en ligne.",
+    "description": "Afficher la latence du bot et permettre au joueur de vérifier si le bot est en ligne.",
     "name": "ping"
   },
   "pet": {

@@ -60,6 +60,11 @@ export class ReportTravelSummaryRes extends FromServerPacket {
 	/** The player with sore feet can set off again now. */
 	setOff?: SetOffCost;
 
+	/** The boat leaving the island arrives sooner once its sail is reinforced. */
+	sail?: {
+		canReinforce: boolean;
+	};
+
 	isInCity!: boolean;
 
 	healthAlert?: HealthAlert;

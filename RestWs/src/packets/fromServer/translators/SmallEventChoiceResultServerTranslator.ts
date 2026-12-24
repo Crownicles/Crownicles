@@ -47,6 +47,7 @@ function makeResult(packet: SmallEventWithKarma, result: SmallEventChoiceResult)
 	return asyncMakeFromServerPacket(SmallEventChoiceResultRes, {
 		result,
 		...packet.sceneries ? { sceneries: [...packet.sceneries] } : {},
+		...packet.gear ? { gear: { ...packet.gear } } : {},
 		...packet.karma ? { karma: packet.karma } : {}
 	});
 }

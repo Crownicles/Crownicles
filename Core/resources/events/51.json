@@ -202,7 +202,7 @@
               "min": 50
             }
           },
-          "health": 15,
+          "health": 30,
           "karma": 1,
           "goBackToPreviousMap": true,
           "mapTypesDestination": [
@@ -291,7 +291,12 @@
         },
         "5": {
           "health": -30,
-          "effect": "hurt"
+          "effect": "hurt",
+          "requirements": {
+            "speed": {
+              "max": 134
+            }
+          }
         },
         "6": {
           "requirements": {
@@ -329,6 +334,31 @@
           },
           "health": 10,
           "karma": 1
+        },
+        "10": {
+          "requirements": {
+            "speed": {
+              "min": 135
+            }
+          },
+          "giveMaterials": {
+            "ids": [
+              69
+            ],
+            "quantity": 3
+          }
+        },
+        "11": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "speed": {
+              "max": 559
+            }
+          },
+          "health": -35,
+          "effect": "confounded"
         }
       }
     },
@@ -337,7 +367,7 @@
         "0": {
           "randomItem": {},
           "effect": "occupied",
-          "lostTime": 60
+          "lostTime": 40
         },
         "1": {
           "effect": "sleeping",
@@ -383,12 +413,20 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           }
         },
         "7": {
           "health": -12,
-          "effect": "feetHurt"
+          "effect": "feetHurt",
+          "requirements": {
+            "speed": {
+              "max": 134
+            }
+          }
         },
         "8": {
           "consumeMaterials": {

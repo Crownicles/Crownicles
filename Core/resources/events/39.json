@@ -166,6 +166,22 @@
           "lostTime": 90,
           "health": 20,
           "karma": 1
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "min": 96
+            }
+          },
+          "forceStayInCity": true,
+          "effect": "occupied",
+          "lostTime": 60,
+          "money": -300,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ],
+          "health": 30
         }
       }
     },
@@ -174,7 +190,12 @@
         "0": {
           "karma": -5,
           "effect": "confounded",
-          "health": -20
+          "health": -20,
+          "requirements": {
+            "speed": {
+              "max": 350
+            }
+          }
         },
         "1": {
           "requirements": {
@@ -190,7 +211,7 @@
               "min": 560
             }
           },
-          "money": 180,
+          "money": 400,
           "karma": -10
         },
         "3": {
@@ -215,7 +236,10 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "karma": -5,
           "health": -6
@@ -227,7 +251,7 @@
               "max": 559
             }
           },
-          "money": 50,
+          "money": 120,
           "karma": -10
         },
         "7": {
@@ -287,6 +311,18 @@
           "effect": "injured",
           "health": -55,
           "money": -100
+        },
+        "10": {
+          "requirements": {
+            "speed": {
+              "min": 135
+            },
+            "equipment": [
+              "light"
+            ]
+          },
+          "money": 200,
+          "karma": -10
         }
       }
     },
@@ -324,7 +360,29 @@
           },
           "effect": "scared"
         },
-        "4": {}
+        "4": {},
+        "5": {
+          "requirements": {
+            "level": {
+              "min": 96
+            },
+            "speed": {
+              "max": 559
+            }
+          },
+          "money": -400
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "min": 96
+            }
+          },
+          "money": 400,
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": 1
+        }
       }
     },
     "end": {

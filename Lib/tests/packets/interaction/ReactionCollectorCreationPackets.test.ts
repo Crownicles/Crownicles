@@ -210,6 +210,9 @@ import {
 	ReactionCollectorUnlock, ReactionCollectorUnlockData
 } from "../../../src/packets/interaction/ReactionCollectorUnlock";
 import {
+	ReactionCollectorReinforceSail, ReactionCollectorReinforceSailData
+} from "../../../src/packets/interaction/ReactionCollectorReinforceSail";
+import {
 	ReactionCollectorUseTokens, ReactionCollectorUseTokensData
 } from "../../../src/packets/interaction/ReactionCollectorUseTokens";
 import {
@@ -837,6 +840,19 @@ const CASES: CollectorCase[] = [
 		collector: () => new ReactionCollectorWitch([withFields(ReactionCollectorWitchReaction, { id: "mushroom" })]),
 		data: [ReactionCollectorWitchData, {}],
 		reactions: [reaction(ReactionCollectorWitchReaction, { id: "mushroom" })]
+	},
+	{
+		name: "ReinforceSail",
+		collector: () => new ReactionCollectorReinforceSail("seam", [{
+			materialId: 37, quantity: 2
+		}]),
+		data: [ReactionCollectorReinforceSailData, {
+			damage: "seam",
+			materials: [{
+				materialId: 37, quantity: 2
+			}]
+		}],
+		reactions: ACCEPT_REFUSE
 	},
 	{
 		name: "UseTokens",

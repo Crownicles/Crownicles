@@ -65,7 +65,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "burning",
           "health": -5
@@ -237,7 +240,8 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "health": 10
+          "health": 10,
+          "petLove": 1
         },
         "8": {
           "requirements": {

@@ -164,6 +164,27 @@ async function addAffectionColumns(context: QueryInterface): Promise<void> {
 }
 
 /**
+ * The rest of the affection no longer pauses the trip: the player arrives earlier by as much. The notification of the
+ * arrival follows, as this migration does not go through the hook of the model scheduling it
+ */
+async function advanceArrivalNotification(context: QueryInterface, row: AlteredPlayerRow, now: number, transaction: Transaction): Promise<void> {
+	const remaining = row.effectEndDate.valueOf() - now;
+	if (row.startTravelDate.valueOf() === 0 || remaining <= 0) {
+		return;
+	}
+	await context.sequelize.query(`
+		UPDATE scheduled_report_notifications
+		SET scheduledAt = scheduledAt - INTERVAL :remaining * 1000 MICROSECOND
+		WHERE playerId = :id
+	`, {
+		transaction,
+		replacements: {
+			id: row.id, remaining
+		}
+	});
+}
+
+/**
  * Move the affections of the `effectId` column to the new affection slot, with their remaining time
  */
 async function moveAffectionsToTheirSlot(context: QueryInterface, transaction: Transaction): Promise<void> {
@@ -217,6 +238,8 @@ async function moveAffectionsToTheirSlot(context: QueryInterface, transaction: T
 				affectionEndTime: update.affection?.endDate.valueOf() ?? null
 			}
 		});
+
+		await advanceArrivalNotification(context, row, now, transaction);
 	}
 }
 

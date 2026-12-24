@@ -6,8 +6,12 @@ import {
 	creditMoneyUnderLock, MoneyReward
 } from "../../core/blessings/MoneyReward";
 import {
-	applyOutcomeEffectUnderLock, applyOutcomeHealthUnderLock, OutcomeEffectResult, OutcomeHealthResult, OutcomeRandomItem
+	applyOutcomeHealthUnderLock, OutcomeHealthResult, OutcomeRandomItem
 } from "./PossibilityOutcome";
+import { varyOutcomeAmount } from "./OutcomeVariation";
+import {
+	applyOutcomeEffectUnderLock, OutcomeEffectResult
+} from "./OutcomeEffect";
 
 /**
  * Consequences of the fight of an outcome, applied once it is won or lost
@@ -54,7 +58,7 @@ async function applyFightMoneyUnderLock(money: number | undefined, player: Locke
 	}
 	return await creditMoneyUnderLock(player, {
 		response,
-		amount: money,
+		amount: varyOutcomeAmount(money),
 		reason: NumberChangeReason.BIG_EVENT
 	});
 }

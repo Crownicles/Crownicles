@@ -94,7 +94,8 @@
             ],
             "quantity": 1
           },
-          "health": 50
+          "health": 50,
+          "effect": "wellFed"
         },
         "6": {
           "requirements": {
@@ -259,7 +260,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           }
         }
       }

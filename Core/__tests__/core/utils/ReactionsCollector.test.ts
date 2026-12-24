@@ -209,6 +209,47 @@ describe("ReactionCollectorController.resetTimer", () => {
 	});
 });
 
+describe("blocks of a collector whose timer is reset", () => {
+	const PLAYER = "blocked-player";
+	const { CLASS, SELL } = BlockingConstants.REASONS;
+
+	beforeEach(() => {
+		vi.useFakeTimers();
+	});
+
+	afterEach(() => {
+		BlockingUtils.unblockPlayer(PLAYER, CLASS);
+		vi.useRealTimers();
+	});
+
+	it("keeps the player blocked until the new deadline", () => {
+		const { collector } = buildCollector();
+		collector.block(PLAYER, CLASS);
+		vi.advanceTimersByTime(COLLECTOR_TIME / 2);
+
+		collector.resetTimer();
+
+		vi.advanceTimersByTime(COLLECTOR_TIME - 1);
+		expect(BlockingUtils.getPlayerBlockingReason(PLAYER)).toEqual([CLASS]);
+		vi.advanceTimersByTime(2);
+		expect(BlockingUtils.getPlayerBlockingReason(PLAYER)).toEqual([]);
+	});
+
+	it("does not block again a player already freed, nor extend their other blocks", () => {
+		const { collector } = buildCollector();
+		collector.block(PLAYER, CLASS);
+		BlockingUtils.blockPlayer(PLAYER, SELL, COLLECTOR_TIME);
+		BlockingUtils.unblockPlayer(PLAYER, CLASS);
+		vi.advanceTimersByTime(COLLECTOR_TIME / 2);
+
+		collector.resetTimer();
+
+		expect(BlockingUtils.getPlayerBlockingReason(PLAYER)).toEqual([SELL]);
+		vi.advanceTimersByTime(COLLECTOR_TIME / 2 + 1);
+		expect(BlockingUtils.getPlayerBlockingReason(PLAYER)).toEqual([]);
+	});
+});
+
 describe("ReactionCollectorInstance.afterEnd", () => {
 	beforeEach(() => {
 		vi.useFakeTimers();

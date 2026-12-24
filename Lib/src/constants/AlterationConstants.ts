@@ -231,6 +231,21 @@ export abstract class AlterationConstants {
 	static readonly SET_OFF_HEALTH_COST_PER_HOUR = 5;
 
 	/**
+	 * Speed of a soaked character in the events, the same as in the fights
+	 */
+	static readonly SOAKED_EVENT_SPEED_MULTIPLIER = 0.6;
+
+	/**
+	 * Chance that a soaked character left to dry in a cold or damp scenery catches something
+	 */
+	static readonly CATCH_COLD_CHANCE = 0.25;
+
+	/**
+	 * Ratio of the max health a well-fed character recovers at the natural end of their digestion: as much as the hunger takes
+	 */
+	static readonly WELL_FED_HEALTH_RATIO = 0.05;
+
+	/**
 	 * A spread health loss never brings the player below this health
 	 */
 	static readonly SPREAD_HEALTH_LOSS_MIN_HEALTH = 1;

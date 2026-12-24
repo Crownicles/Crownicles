@@ -140,7 +140,8 @@
             ]
           },
           "randomItem": {},
-          "karma": 1
+          "karma": 1,
+          "petLove": 1
         },
         "10": {
           "consumeMaterials": {
@@ -200,7 +201,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "karma": -8
         },
@@ -249,6 +253,27 @@
           "effect": "occupied",
           "lostTime": 25,
           "karma": -8
+        },
+        "10": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "money": 300,
+          "karma": -14
+        },
+        "11": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "effect": "soaked",
+          "karma": -8
         }
       }
     },
@@ -270,7 +295,10 @@
             }
           },
           "effect": "sleeping",
-          "money": -400
+          "money": -400,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "4": {
           "requirements": {
@@ -299,8 +327,8 @@
               86
             ]
           },
-          "health": 15,
-          "effect": "occupied",
+          "health": 35,
+          "effect": "wellFed",
           "lostTime": 30,
           "karma": 2
         },

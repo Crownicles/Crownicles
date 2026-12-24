@@ -37,9 +37,25 @@ export function checkOutcomeTravel(report, path, x, context) {
 	checkCityStay(report, path, x, context.inp);
 	const destinations = get(x, "mapTypesDestination");
 	checkNeighbours(report, path, destinations, context.neighbourTypes);
+	checkLostPlayer(report, path, x);
 	// Only a destination drawn among map types can leave the previous map out: a forced link or a U-turn goes where it says
 	if (Object.hasOwn(x, "avoidPreviousMap") && !canAvoidPreviousMap(x, destinations)) {
 		report.errors.push(`${path}: avoidPreviousMap must be true and go with mapTypesDestination, without goBackToPreviousMap or mapLink`);
+	}
+}
+
+// Fields choosing where the player goes next
+const FORCED_DESTINATION_KEYS = ["mapLink", "goBackToPreviousMap", "mapTypesDestination", "mapTypesExcludeDestination"];
+
+/**
+ * The next destination of a lost player is drawn at random right after the outcome, unless the outcome forces one
+ */
+function checkLostPlayer(report, path, x) {
+	const fight = getOrEmpty(x, "fight");
+	const isLost = [x, getOrEmpty(fight, "won"), getOrEmpty(fight, "lost")].some(result => get(result, "effect") === "lost");
+	const forced = FORCED_DESTINATION_KEYS.filter(key => truthy(get(x, key)));
+	if (isLost && forced.length > 0) {
+		report.errors.push(`${path}: a lost player goes to a random destination, remove ${forced.join(", ")}`);
 	}
 }
 

@@ -1,3 +1,4 @@
+import { OUTCOME_EQUIPMENT } from "../../../src/data/events/OutcomeEquipment";
 import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "fs";
 import { join } from "path";
@@ -63,12 +64,24 @@ describe("Event JSON Validation", () => {
 		"weaponLevel",
 		"armorLevel",
 		"weaponTags",
+		"equipment",
 		"badges",
 		"introVariant",
 		"excludedIntroVariants",
 		"traces",
 		"excludedTraces"
 	];
+
+	// These missions only progress through the tags of the events: without any carrier they cannot be completed
+	it.each(["meetHermit", "meetGruffo", "bigFeast", "drinkAlcohol"])("should keep the %s mission tag on at least one event", missionTag => {
+		const carriers = eventFiles.filter(file => {
+			const event = JSON.parse(readFileSync(join(eventsDir, file), "utf8"));
+			const possibilities: any[] = Object.values(event.possibilities ?? {});
+			const outcomes: any[] = possibilities.flatMap(possibility => Object.values(possibility.outcomes ?? {}));
+			return [event, ...possibilities, ...outcomes].some(({ tags }) => tags?.includes(missionTag));
+		});
+		expect(carriers).not.toEqual([]);
+	});
 
 	eventFiles.forEach(filename => {
 		describe(`Event file: ${filename}`, () => {
@@ -211,6 +224,26 @@ describe("Event JSON Validation", () => {
 				});
 
 				expect(invalidFields).toEqual([]);
+			});
+
+			it("should require the equipment the French texts tell", () => {
+				if (!eventData?.possibilities) return;
+
+				const known = Object.values(OUTCOME_EQUIPMENT) as string[];
+				const problems: string[] = [];
+				for (const [possibilityKey, possibility] of Object.entries<any>(eventData.possibilities)) {
+					for (const [outcomeKey, outcome] of Object.entries<any>(possibility.outcomes ?? {})) {
+						const path = `${possibilityKey}.outcomes.${outcomeKey}`;
+						const equipment: string[] = outcome.requirements?.equipment ?? [];
+						const text: string = frenchEventTexts[filename.replace(/\.json$/u, "")]?.possibilities?.[possibilityKey]?.outcomes?.[outcomeKey] ?? "";
+						equipment.filter(asked => !known.includes(asked)).forEach(asked => problems.push(`${path}: unknown equipment ${asked}`));
+						if (/votre (?:lourde )?armure/iu.test(text) && !equipment.includes(OUTCOME_EQUIPMENT.HEAVY_ARMOR)) {
+							problems.push(`${path}: tells the armor of the player without asking for a heavy armor`);
+						}
+					}
+				}
+
+				expect(problems).toEqual([]);
 			});
 
 			it("should only use the badges allowed in event outcomes", () => {

@@ -26,6 +26,8 @@ import {KARMA_PRICE_REACTIONS} from "../../../WsPackets/src/objects/KarmaPriceRe
 import {SPECIAL_ITEMS as LibSpecialItems} from "../../../Lib/src/types/SpecialItem";
 import {SPECIAL_ITEMS} from "../../../WsPackets/src/objects/SpecialItem";
 import {QUEST_IDS, QUEST_UPDATE_KINDS} from "../../../WsPackets/src/objects/Quest";
+import {ARMOR_LOOKS as LibArmorLooks, WEAPON_LOOKS as LibWeaponLooks} from "../../../Lib/src/types/ShownGear";
+import {ARMOR_LOOKS, WEAPON_LOOKS} from "../../../WsPackets/src/objects/ShownGear";
 import {GARDENER_CONDITION_KEYS} from "../../../WsPackets/src/fromServer/collectors";
 import {
 	describe, expect, it
@@ -106,6 +108,8 @@ describe("wire enums mirror their back-end counterpart", () => {
 
 	it.each([
 		["ReportCityActionResults", REPORT_CITY_ACTION_RESULTS, CoreCityActionResults],
+		["WeaponLooks", WEAPON_LOOKS, LibWeaponLooks],
+		["ArmorLooks", ARMOR_LOOKS, LibArmorLooks],
 		["GardenOperations", GARDEN_OPERATIONS, CoreGardenOperations],
 		["GardenAccess", GARDEN_ACCESS, GardenAccessMode],
 		["GardenNoAccess", GARDEN_NO_ACCESS, GardenNoAccessReason],

@@ -3,8 +3,9 @@
     "corrupt": {
       "outcomes": {
         "0": {
-          "effect": "sleeping",
-          "karma": -1
+          "effect": "occupied",
+          "karma": -1,
+          "lostTime": 30
         },
         "1": {
           "effect": "occupied",
@@ -39,12 +40,13 @@
           ]
         },
         "4": {
-          "effect": "jailed",
+          "effect": "occupied",
           "money": -100,
           "karma": -3,
           "tags": [
             "moneyUsage"
-          ]
+          ],
+          "lostTime": 120
         },
         "5": {
           "requirements": {
@@ -112,6 +114,14 @@
             "quantity": 1
           },
           "karma": -3
+        },
+        "11": {
+          "money": -120,
+          "karma": -2,
+          "forceLeaveCity": true,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     },
@@ -179,8 +189,14 @@
           "forceLeaveCity": true
         },
         "1": {
-          "effect": "jailed",
-          "karma": -1
+          "effect": "occupied",
+          "karma": -1,
+          "requirements": {
+            "speed": {
+              "max": 349
+            }
+          },
+          "lostTime": 210
         },
         "2": {
           "requirements": {
@@ -235,7 +251,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "karma": -3,
           "forceLeaveCity": true
@@ -281,6 +300,15 @@
         "12": {
           "effect": "occupied",
           "lostTime": 40
+        },
+        "13": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            }
+          },
+          "karma": -2,
+          "forceLeaveCity": true
         }
       }
     },
@@ -288,7 +316,7 @@
       "outcomes": {
         "0": {
           "effect": "occupied",
-          "lostTime": 180
+          "lostTime": 100
         },
         "1": {
           "effect": "occupied",

@@ -33,7 +33,7 @@ import { Maps } from "../../../maps/Maps";
 import { RandomUtils } from "../../../../../../Lib/src/utils/RandomUtils";
 import { LogsReadRequests } from "../../logs/LogsReadRequests";
 import { PlayerSmallEvents } from "./PlayerSmallEvent";
-import { Guilds } from "./Guild";
+import { Guild } from "./Guild";
 import {
 	CrowniclesPacket, makePacket
 } from "../../../../../../Lib/src/packets/CrowniclesPacket";
@@ -55,7 +55,7 @@ import {
 	Class, ClassDataController
 } from "../../../../data/Class";
 import {
-	LockKey, withLockedEntities
+	LockKey, withLockedEntities, LockedRowNotFoundError
 } from "../../../../../../Lib/src/locks/withLockedEntities";
 import {
 	getCrowniclesNamespace, runInChildContext
@@ -98,6 +98,7 @@ import {
 import {
 	snapshotAffection, tellFallenAffection
 } from "../../../alterations/AffectionSheet";
+import { runUnderAlterationsLock } from "../../../alterations/PlayerAlterations";
 import {
 	AffectionOfHealthChange, applyAffectionToHealthChange
 } from "../../../alterations/AffectionHealth";
@@ -957,6 +958,15 @@ export class Player extends Model {
 	}
 
 	/**
+	 * The affection of the player a treatment can cure: none when it does them good
+	 * @param date
+	 */
+	public getTreatableAffection(date = new Date()): Effect | null {
+		const affection = this.getAffection(date);
+		return affection?.isBeneficial ? null : affection;
+	}
+
+	/**
 	 * The fusions whose effects the affection kept when it replaced them, the most recent first
 	 */
 	public getAffectionInheritance(): Effect[] {
@@ -1410,12 +1420,14 @@ export class Player extends Model {
 
 	/**
 	 * The speed the events read: none while the affection of the player makes them sluggish (Slow), so that they outrun
-	 * nothing. The fights keep the effect the affection has in them
+	 * nothing, and less while it slows them down (Soaked). A whole number, as the requirements of the outcomes expect. The
+	 * fights keep the effect the affection has in them
 	 * @param playerActiveObjects
 	 * @param date
 	 */
 	public getEventSpeed(playerActiveObjects: PlayerActiveObjects, date = new Date()): number {
-		return this.getAffectionEffects(date)?.sluggish ? 0 : this.getCumulativeSpeed(playerActiveObjects);
+		const effects = this.getAffectionEffects(date);
+		return effects?.sluggish ? 0 : Math.round(this.getCumulativeSpeed(playerActiveObjects) * (effects?.eventSpeedMultiplier ?? 1));
 	}
 
 	/**
@@ -1626,11 +1638,15 @@ export class Player extends Model {
 				Date.now()
 			);
 		}
-		const previous = snapshotAffection(this);
-		await TravelTime.applyEffect(this, Effect.CONFOUNDED, 0, {
-			reason: NumberChangeReason.PVE_ISLAND, response
+
+		// An affection that ran out during the fight ends first, which gives health and counts for the missions: only under the locks
+		await runUnderAlterationsLock(this, async locked => {
+			const previous = snapshotAffection(locked);
+			await TravelTime.applyEffect(locked, Effect.CONFOUNDED, 0, {
+				reason: NumberChangeReason.PVE_ISLAND, response
+			});
+			await tellFallenAffection(locked, Effect.CONFOUNDED, response, previous);
 		});
-		await tellFallenAffection(this, Effect.CONFOUNDED, response, previous);
 		await PlayerSmallEvents.removeSmallEventsOfPlayer(this.id);
 		return true;
 	}
@@ -1812,12 +1828,19 @@ export class Player extends Model {
 	 * @param karmas
 	 * @param reason
 	 * @param _response
+	 * @returns the change really applied, 0 when the karma is already at its bound
 	 */
-	public async addKarma(karmas: number, _response: CrowniclesPacket[], reason: NumberChangeReason): Promise<void> {
+	public async addKarma(karmas: number, _response: CrowniclesPacket[], reason: NumberChangeReason): Promise<number> {
+		let applied = 0;
 		await this.mutateLocked(locked => {
-			locked.karma = clampKarma(locked.karma + karmas);
+			const karma = clampKarma(locked.karma + karmas);
+			applied = karma - locked.karma;
+			locked.karma = karma;
 		});
-		this.logKarmaAfterCommit(reason);
+		if (applied !== 0) {
+			this.logKarmaAfterCommit(reason);
+		}
+		return applied;
 	}
 
 	/**
@@ -1873,26 +1896,42 @@ export class Player extends Model {
 		});
 		await this.save();
 
-		let guildPointsLost = PVEConstants.GUILD_POINTS_LOST_ON_DEATH
+		return {
+			moneyLost,
+			guildPointsLost: await this.loseGuildPointsOnPveFaint(response)
+		};
+	}
+
+	/**
+	 * Take the points a faint costs to the guild of the player, up to those it has. The guild is locked: its other
+	 * members on the island may be winning points at the same time
+	 * @param response
+	 * @returns the points lost
+	 */
+	private async loseGuildPointsOnPveFaint(response: CrowniclesPacket[]): Promise<number> {
+		if (!this.guildId) {
+			return 0;
+		}
+		const malus = PVEConstants.GUILD_POINTS_LOST_ON_DEATH
 			+ RandomUtils.crowniclesRandom.integer(-PVEConstants.RANDOM_RANGE_FOR_GUILD_POINTS_LOST_ON_DEATH, PVEConstants.RANDOM_RANGE_FOR_GUILD_POINTS_LOST_ON_DEATH);
-		if (this.hasAGuild()) {
-			const playerGuild = await Guilds.getById(this.guildId);
-			if (playerGuild) {
-				if (guildPointsLost > playerGuild.score) {
-					guildPointsLost = playerGuild.score;
-				}
-				await playerGuild.addScore({
-					amount: -guildPointsLost,
+		try {
+			return await Guild.withLocked(this.guildId, async guild => {
+				const pointsLost = Math.min(malus, guild.score);
+				await guild.addScore({
+					amount: -pointsLost,
 					response,
 					reason: NumberChangeReason.PVE_ISLAND
 				});
-				await playerGuild.save();
-			}
+				await guild.save();
+				return pointsLost;
+			});
 		}
-		return {
-			moneyLost,
-			guildPointsLost: this.hasAGuild() ? guildPointsLost : 0
-		};
+		catch (error) {
+			if (error instanceof LockedRowNotFoundError) {
+				return 0;
+			}
+			throw error;
+		}
 	}
 
 	/**

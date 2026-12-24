@@ -21,7 +21,7 @@ export const FIGHT_AFFECTION_PERSPECTIVES = {
 	FIGHTER: "fighter"
 } as const;
 
-export type FightAffectionPerspective = typeof FIGHT_AFFECTION_PERSPECTIVES[keyof typeof FIGHT_AFFECTION_PERSPECTIVES];
+type FightAffectionPerspective = typeof FIGHT_AFFECTION_PERSPECTIVES[keyof typeof FIGHT_AFFECTION_PERSPECTIVES];
 
 /**
  * The change of a multiplier as a signed percentage, split in its operator and its amount for the texts

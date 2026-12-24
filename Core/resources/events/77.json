@@ -96,7 +96,7 @@
             }
           },
           "effect": "occupied",
-          "lostTime": 210,
+          "lostTime": 45,
           "karma": 1
         },
         "10": {
@@ -303,7 +303,12 @@
           "health": -9
         },
         "3": {
-          "randomItem": {}
+          "giveMaterials": {
+            "ids": [
+              26
+            ],
+            "quantity": 1
+          }
         },
         "4": {},
         "5": {

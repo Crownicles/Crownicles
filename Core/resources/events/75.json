@@ -4,8 +4,10 @@
       "outcomes": {
         "0": {
           "effect": "drunk",
-          "health": -5,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "1": {
           "effect": "occupied",
@@ -24,7 +26,10 @@
             }
           },
           "money": 150,
-          "karma": -2
+          "karma": -2,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "4": {
           "requirements": {
@@ -97,7 +102,10 @@
             }
           },
           "effect": "drunk",
-          "karma": -1
+          "karma": -1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         }
       }
     },

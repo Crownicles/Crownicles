@@ -3,12 +3,13 @@ import { Mission } from "ws-packets/src/objects/Mission";
 import { PetSex } from "ws-packets/src/objects/OwnedPet";
 import { MaterialQuantity } from "ws-packets/src/objects/MaterialQuantity";
 import { Scenery } from "ws-packets/src/objects/Scenery";
+import { ShownGear } from "ws-packets/src/objects/ShownGear";
 import {
 	SKY_EVENT_TYPES, SkyAsteroid, SkyEventView, SkyReward
 } from "ws-packets/src/objects/Sky";
 import { AppIcons } from "@/src/AppIcons";
 import {
-	anySmallEventText, Sceneries, smallEventIntro
+	anySmallEventText, gearParams, Sceneries, smallEventIntro
 } from "@/src/display/SmallEventTexts";
 import {
 	asteroidParams, craterLoot, roadParams, skyAgenda, skyQuestReward
@@ -73,6 +74,13 @@ function sceneriesOf(data: Data): Sceneries {
 /** A text of the small event, which may be one of those written for the place it happens in. */
 function any(data: Data, key: string, options: Record<string, unknown> = {}): string {
 	return anySmallEventText(key, sceneriesOf(data), options);
+}
+
+/** Any of the texts of a story that tells the equipment of the player. */
+function anyWithGear(data: Data, key: string, options: Record<string, unknown> = {}): string {
+	return any(data, key, {
+		...options, ...gearParams(record(data, "gear") as ShownGear | undefined)
+	});
 }
 
 function intro(data: Data): string {
@@ -147,8 +155,8 @@ function timeUntil(timestamp: number): string {
 }
 
 const BIG_BAD_STORIES: Record<string, StoryBuilder> = {
-	LIFE_LOSS: data => any(data, "bigBad.lifeLoss", { lifeLoss: num(data, "lifeLost") }),
-	ALTERATION: data => `${any(data, `bigBad.alterationStories.${str(data, "receivedStory")}`)} ${icon(`effects.${str(data, "effectId")}`)}`,
+	LIFE_LOSS: data => anyWithGear(data, "bigBad.lifeLoss", { lifeLoss: num(data, "lifeLost") }),
+	ALTERATION: data => `${anyWithGear(data, `bigBad.alterationStories.${str(data, "receivedStory")}`)} ${icon(`effects.${str(data, "effectId")}`)}`,
 	MONEY_LOSS: data => any(data, "bigBad.moneyLoss", { moneyLost: num(data, "moneyLost") })
 };
 
@@ -445,7 +453,7 @@ const STORIES: Record<string, StoryBuilder> = {
 			count: num(data, "infoNumber"), infoNumber: num(data, "infoNumber"), infoComplement: i18n.t("models:classFormat", { id: num(data, "infoComplement") ?? 0 })
 		})
 	})),
-	class: data => intro(data) + any(data, `class.${str(data, "classKind")}.${str(data, "interactionName")}`, { amount: num(data, "amount") }),
+	class: data => intro(data) + anyWithGear(data, `class.${str(data, "classKind")}.${str(data, "interactionName")}`, { amount: num(data, "amount") }),
 	crater: craterStory,
 	doNothing: data => any(data, "doNothing.stories"),
 	dwarfPetFan: dwarfPetFanStory,
@@ -481,9 +489,9 @@ const STORIES: Record<string, StoryBuilder> = {
 		}),
 	winEnergy: withIntro("winEnergy.stories"),
 	winEnergyOnIsland: withIntro("winEnergyOnIsland.stories", data => ({ energy: num(data, "amount") })),
-	winGuildXP: data => any(data, "winGuildXP.stories", { guild: str(data, "guildName") }) + t("winGuildXP.end", { xp: num(data, "amount") }),
+	winGuildXP: data => anyWithGear(data, "winGuildXP.stories", { guild: str(data, "guildName") }) + t("winGuildXP.end", { xp: num(data, "amount") }),
 	winHealth: withIntro("winHealth.stories", data => ({ health: num(data, "amount") })),
-	winPersonalXP: data => intro(data) + any(data, "winPersonalXP.stories") + t("winPersonalXP.end", { xp: num(data, "amount") })
+	winPersonalXP: data => intro(data) + anyWithGear(data, "winPersonalXP.stories") + t("winPersonalXP.end", { xp: num(data, "amount") })
 };
 
 /** Some small events send a packet whose name is not the one their emoji is filed under. */

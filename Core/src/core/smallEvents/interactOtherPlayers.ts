@@ -573,7 +573,7 @@ function buildPoorInteractionResponse(
 			response.push(makePacket(SmallEventInteractOtherPlayersRefuseToGivePoorPacket, {}));
 		}
 
-		BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.REPORT_COMMAND);
+		BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.INTERACT_OTHER_PLAYERS_SMALL_EVENT);
 	};
 
 	return new ReactionCollectorInstance(
@@ -585,7 +585,7 @@ function buildPoorInteractionResponse(
 		},
 		endCallback
 	)
-		.block(player.keycloakId, BlockingConstants.REASONS.REPORT_COMMAND)
+		.block(player.keycloakId, BlockingConstants.REASONS.INTERACT_OTHER_PLAYERS_SMALL_EVENT)
 		.build();
 }
 

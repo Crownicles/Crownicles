@@ -215,7 +215,7 @@
       "success": "est rejoint par **{{petNickname}}** qui tournoyait au-dessus du combat : voyant l'adversaire à bout de forces, le rapace fond sur lui en piqué, serres en avant."
     },
     "drowning": {
-      "customMessage": "saisit son adversaire avec l'une de ses tentacules et le plonge sous l'eau, seuls les adversaires ayant du souffle s'extirpent sans dommage.",
+      "customMessage": "saisit son adversaire avec l'un de ses tentacules et le plonge sous l'eau, seuls les adversaires ayant du souffle s'extirpent sans dommage.",
       "article": "une",
       "name_one": "Noyade",
       "name_other": "Noyades"
@@ -456,7 +456,7 @@
       "stop": "subit les conséquences du maléfice."
     },
     "cursedAttack": {
-      "description": "Maudit l'adversaire, peut être en subira-t-il les conséquences dans le futur... Tant qu'il est maudit, l'adversaire récupère moins d'énergie grâce aux soins et subit l'attaque sombre à pleine puissance. Soigne le lanceur si l'adversaire a plus de 40% de son énergie.",
+      "description": "Maudit l'adversaire, peut-être en subira-t-il les conséquences dans le futur... Tant qu'il est maudit, l'adversaire récupère moins d'énergie grâce aux soins et subit l'attaque sombre à pleine puissance. Soigne le lanceur si l'adversaire a plus de 40% de son énergie.",
       "article": "une",
       "name_one": "Attaque maudite",
       "name_other": "Attaques maudites"
@@ -516,7 +516,7 @@
       "name_other": "Foudres célestes"
     },
     "earthquake": {
-      "customMessage": "fait trembler la terre, seul les adversaires les plus solides parviennent à y résister.",
+      "customMessage": "fait trembler la terre, seuls les adversaires les plus solides parviennent à y résister.",
       "article": "un",
       "name_one": "Séisme",
       "name_other": "Séismes"
@@ -533,7 +533,7 @@
       "name_other": "Attaques énergiques"
     },
     "eruptionAttack": {
-      "customMessage": "fait entrer en éruption le volcan, seul les adversaires les plus rapide parviennent à éviter l'éruption.",
+      "customMessage": "fait entrer en éruption le volcan, seuls les adversaires les plus rapides parviennent à éviter l'éruption.",
       "article": "une",
       "name_one": "Eruption",
       "name_other": "Eruptions"
@@ -623,7 +623,7 @@
       "customMessage": "frappe le sol avec une force titanesque, provoquant un tremblement de terre ! Mais l'ennemi s'élève dans les airs avec son compagnon ailé, échappant aux secousses.",
       "article": "une",
       "name_one": "Attaque marteau sismique",
-      "name_other": "Attaque marteaux sismiques"
+      "name_other": "Attaques marteaux sismiques"
     },
     "hardBiteAttack": {
       "article": "une",
@@ -684,13 +684,13 @@
     "icySeductionAttack": {
       "article": "une",
       "name_one": "Attaque séduction glaciale",
-      "name_other": "Attaque séductions glaciales"
+      "name_other": "Attaques séductions glaciales"
     },
     "inkJet": {
       "customMessage": "lance un puissant jet d'encre sur son adversaire.",
       "article": "un",
       "name_one": "Jet d'encre",
-      "name_other": "Jet d'encre"
+      "name_other": "Jets d'encre"
     },
     "intenseAttack": {
       "description": "La défense permet de se protéger efficacement de cette attaque. N'échoue jamais sur un adversaire plus rapide. Fonctionne mieux sur un adversaire rapide. Force le lanceur à utiliser l'action \"repos\" au tour suivant. Ne peut pas tuer l'adversaire.",
@@ -705,7 +705,7 @@
       "stop": "n'est plus corrodé."
     },
     "isStuckInPolarEmbrace": {
-      "customMessage": "ne parvient pas à maintenir son accroche sur son adversaire qui parvient à se libérer grâce à ses attaques",
+      "customMessage": "ne parvient pas à maintenir son accroche sur son adversaire qui parvient à se libérer grâce à ses attaques.",
       "article": "une",
       "name_one": "Attaque étreinte polaire",
       "name_other": "Attaques étreintes polaires"
@@ -716,7 +716,7 @@
     "lavaWaveAttack": {
       "article": "une",
       "name_one": "Attaque vague de lave",
-      "name_other": "Attaque vagues de lave"
+      "name_other": "Attaques vagues de lave"
     },
     "lightRayAttack": {
       "article": "une",
@@ -933,7 +933,7 @@
       "customMessage": "accumule de la roche pour se défendre...",
       "article": "un",
       "name_one": "Bouclier de roche",
-      "name_other": "Bouclier de roche"
+      "name_other": "Boucliers de roche"
     },
     "sabotageAttack": {
       "description": "Ignore complètement la défense de l'adversaire. Fonctionne mieux sur un adversaire ayant peu d'attaque. Attaque peu couteuse en souffle mais qui peut paralyser le lanceur. Si c'est le cas, les dégâts sont augmentés.",
@@ -1042,7 +1042,7 @@
       "success": "appelle **{{petNickname}}** qui crache de l'encre sur l'adversaire."
     },
     "startPolarEmbraceAttack": {
-      "customMessage": "ne parvient pas à attraper son adversaire qui la tient à distance respectable grâce à ses attaques",
+      "customMessage": "ne parvient pas à attraper son adversaire qui la tient à distance respectable grâce à ses attaques.",
       "article": "une",
       "name_one": "Attaque étreinte polaire",
       "name_other": "Attaques étreintes polaires"
@@ -1221,7 +1221,7 @@
       "atParticle": "à la"
     },
     "1001": {
-      "description": "Une immense forêt qui recouvre pratiquement l'entièreté de l'île. De fines particules de cendres tombent du Volcan Grondant, ce qui rend la visibilité dans cette forêt plutôt difficile. Elle est de ce fait que très peu explorée.",
+      "description": "Une immense forêt qui recouvre pratiquement l'entièreté de l'île. De fines particules de cendres tombent du Volcan Grondant, ce qui rend la visibilité dans cette forêt plutôt difficile. Elle n'est de ce fait que très peu explorée.",
       "name": "Forêt de la pénombre",
       "particle": "vers la",
       "atParticle": "à la"
@@ -1269,7 +1269,7 @@
       "atParticle": "à la"
     },
     "1102": {
-      "description": "Une grande caverne dans laquelle le moindre rayon de soleil qui rentre est démultiplié par les cristaux rendant celle-ci très lumineuse. Des stalactites pointus et des stalagmites tranchantes, synonymes de blessures graves voir mortelles si l'une d'elle nous tombe dessus ou que l'on fait un pas de travers, forment le décor de la caverne. Si vous osez vous aventurez plus loin, vous devrez choisir entre sortir vers le sommet du pic enneigée ou vous enfoncer encore plus profond.",
+      "description": "Une grande caverne dans laquelle le moindre rayon de soleil qui rentre est démultiplié par les cristaux rendant celle-ci très lumineuse. Des stalactites pointues et des stalagmites tranchantes, synonymes de blessures graves voire mortelles si l'une d'elles nous tombe dessus ou que l'on fait un pas de travers, forment le décor de la caverne. Si vous osez vous aventurer plus loin, vous devrez choisir entre sortir vers le sommet du pic enneigé ou vous enfoncer encore plus profond.",
       "name": "Caverne de cristal",
       "particle": "vers la",
       "atParticle": "à la"
@@ -1293,7 +1293,7 @@
       "atParticle": "au"
     },
     "1106": {
-      "description": "Un village riche abandonné dont il ne reste que ruines et désolations. On peut y voir le toit d'un manoir qui a plié sous le poids de la cloche de l'église effondrée. Il y règne un silence pesant parfois interrompu par les cris de souffrance des âmes égarés.",
+      "description": "Un village riche abandonné dont il ne reste que ruines et désolations. On peut y voir le toit d'un manoir qui a plié sous le poids de la cloche de l'église effondrée. Il y règne un silence pesant parfois interrompu par les cris de souffrance des âmes égarées.",
       "name": "Village dévasté",
       "particle": "vers le",
       "atParticle": "au"
@@ -1325,12 +1325,12 @@
       "particle": "vers la"
     },
     "1204": {
-      "description": "Une cathédrale sous-marine sculptée pour amplifier le souffle des marées en un coeur envoûtant. Ce n'est pas le vent, c'est l'appel d'un chant mélodieux qui s'adresse directement à votre âme. Dans cette pénombre sonore, la frontière entre vos propres pensées et les murmures de la roche s'efface doucement, et ceux qui s'y attardent n'en ressortent jamais tout à fait seuls.",
+      "description": "Une cathédrale sous-marine sculptée pour amplifier le souffle des marées en un chœur envoûtant. Ce n'est pas le vent, c'est l'appel d'un chant mélodieux qui s'adresse directement à votre âme. Dans cette pénombre sonore, la frontière entre vos propres pensées et les murmures de la roche s'efface doucement, et ceux qui s'y attardent n'en ressortent jamais tout à fait seuls.",
       "name": "Cave des murmures",
       "particle": "vers la"
     },
     "1205": {
-      "description": "À mesure que l'on s'approche du bord, l'eau vire au noir d'encre, un miroir sombre qui ne reflète que votre propre peur. Parfois, une ondulation démesurée brise la surface, passage fugace d'un tentacule géant qui remonte des tréfonds avant de replonger dans l'oubli. Nul n'a jamais sondé le coeur de cette fosse, car le Gouffre n'accepte aucun témoin.",
+      "description": "À mesure que l'on s'approche du bord, l'eau vire au noir d'encre, un miroir sombre qui ne reflète que votre propre peur. Parfois, une ondulation démesurée brise la surface, passage fugace d'un tentacule géant qui remonte des tréfonds avant de replonger dans l'oubli. Nul n'a jamais sondé le cœur de cette fosse, car le Gouffre n'accepte aucun témoin.",
       "name": "Gouffre des Profondeurs",
       "particle": "vers le"
     },
@@ -1358,7 +1358,7 @@
       "atParticle": "au"
     },
     "15": {
-      "description": "Le Mont Celestrum est la montagne dominante de la région. Haute de plusieurs kilomètres, Celestrum est visible de tous. On raconte qu'elle porte le nom de l'ancienne déesse. Par ailleurs, une seule personne est parvenue à grimper jusqu'au sommet. On ne retient d'elle que ses initiales : M-B. Ses flancs sont percés de grottes dont personne n'a jamais trouvé le fond.",
+      "description": "Le Mont Célestrum est la montagne dominante de la région. Haute de plusieurs kilomètres, Célestrum est visible de tous. On raconte qu'elle porte le nom de l'ancienne déesse. Par ailleurs, une seule personne est parvenue à grimper jusqu'au sommet. On ne retient d'elle que ses initiales : M-B. Ses flancs sont percés de grottes dont personne n'a jamais trouvé le fond.",
       "name": "Mont Célestrum",
       "particle": "vers le",
       "atParticle": "au"
@@ -1451,7 +1451,7 @@
       "atParticle": "aux"
     },
     "29": {
-      "description": "Immense salle ornée de nombreuses oeuvres d'art.",
+      "description": "Immense salle ornée de nombreuses œuvres d'art.",
       "name": "Salle de réception",
       "particle": "vers la",
       "atParticle": "à la"
@@ -1498,7 +1498,7 @@
       "atParticle": "à la"
     },
     "5": {
-      "description": "Chemin tirant son surnom de son sillonement au sein de la nature foisonnant du sud de la forêt du vieillard. Sous la végétation se devinent encore les murets d'un ancien labyrinthe oublié.",
+      "description": "Chemin tirant son surnom de son sillonnement au sein de la nature foisonnante du sud de la forêt du vieillard. Sous la végétation se devinent encore les murets d'un ancien labyrinthe oublié.",
       "name": "Chemin du Dédale",
       "particle": "vers le",
       "atParticle": "au"
@@ -2613,7 +2613,7 @@
     "27": "Sabre",
     "28": "Marteau de combat",
     "29": "Couteau de débutant",
-    "3": "Assomoire",
+    "3": "Assommoir",
     "30": "Gant de boxe",
     "31": "Poing renforcé",
     "32": "Canne à pêche de débutant",
@@ -2719,9 +2719,15 @@
     "veil": "{emote:expedition.veilTalisman} **Talisman du Voile**"
   },
   "ordinals": {
-    "get_feminine_ordinal_one": "1ère",
+    "get_feminine_ordinal_one": "{{count}}ère",
+    "get_feminine_ordinal_two": "{{count}}ème",
+    "get_feminine_ordinal_few": "{{count}}ème",
+    "get_feminine_ordinal_many": "{{count}}ème",
     "get_feminine_ordinal_other": "{{count}}ème",
-    "get_ordinal_one": "1er",
+    "get_ordinal_one": "{{count}}er",
+    "get_ordinal_two": "{{count}}ème",
+    "get_ordinal_few": "{{count}}ème",
+    "get_ordinal_many": "{{count}}ème",
     "get_ordinal_other": "{{count}}ème"
   },
   "guilds": {
@@ -2747,7 +2753,7 @@
         "classUnlocked": "{emote:commands.classes} | Classes débloquées avec les commandes {command:classes} et {command:classesinfo} ! Pour plus d'informations sur les classes, utilisez la commande {command:help}.",
         "classTier": "{emote:commands.classes} | Classes de palier {{tier}} débloquées ! Pour plus d'informations sur les classes, utilisez les commandes {command:classesinfo} et {command:help}.",
         "newMissionSlot": "{emote:missions.sideMission} | Nouvel emplacement de mission débloqué ! Pour plus d'informations sur vos missions, utilisez la commande {command:missions}.",
-        "pveUnlocked": "{emote:other.island} | Accès aux îles lointaines débloquées ! Rendez-vous près d'un point d'eau pour de nouvelles aventures !",
+        "pveUnlocked": "{emote:other.island} | Accès aux îles lointaines débloqué ! Rendez-vous près d'un point d'eau pour de nouvelles aventures !",
         "statsIncreased": "{emote:other.increase} | Statistiques améliorées."
       }
     }
@@ -2769,10 +2775,10 @@
       "skeleton": "Alors que vous progressez sur le sentier, les ruines d'un ancien village apparaissent à l'horizon. À première vue, les lieux semblent paisibles malgré les toits effondrés. Vous avancez prudemment entre les maisons délabrées, scrutant les moindres recoins dans l'espoir de trouver un signe de vie. Soudain, au détour d'une ruelle, vous vous figez. Un craquement sec résonne sur les pavés. Devant vous se dresse un squelette au regard vide, armé jusqu'aux dents, semblant prêt à en découdre..."
     },
     "1003": {
-      "spider": "Vous arrivez à l'entrée d'une mine abandonnée, le cadre en bois vieilli empêche les parois de s'effondrer. Vous entrez, nettoyant les nombreuses toiles au passage, et explorez les galeries. Plus vous avancez, plus de minuscules araignées se massent autour de vos pieds. Obligé de les piétiner, les cris d'effroi de ces petites créatures résonnent dans la caverne. Vous sentez le sol vibré, quelque chose de gros approchez à grande vitesse, ce n'est autre qu'une abominale araignée d'une taille immense, voyant les cadavres de ses enfants à vos pieds, celle-ci crie de rage et vous fonce dessus."
+      "spider": "Vous arrivez à l'entrée d'une mine abandonnée, le cadre en bois vieilli empêche les parois de s'effondrer. Vous entrez, nettoyant les nombreuses toiles au passage, et explorez les galeries. Plus vous avancez, plus de minuscules araignées se massent autour de vos pieds. Obligé de les piétiner, les cris d'effroi de ces petites créatures résonnent dans la caverne. Vous sentez le sol vibrer, quelque chose de gros approcher à grande vitesse, ce n'est autre qu'une abominable araignée d'une taille immense, voyant les cadavres de ses enfants à vos pieds, celle-ci crie de rage et vous fonce dessus."
     },
     "1004": {
-      "rockGolem": "Alors que vous avancez péniblement sur le sentier escarpé, vous décidez de faire une pause. Le souffle court, vous vous laissez tomber sur un rocher pensant enfin pouvoir vous reposer après avoir combattu tous ces monstres. C'est alors que vous entendez un bruit semblable à celui d'un éboulement lointain. Vous vous levez précipitamment et sous vos yeux ébahi un immense golem de roche émerge du flanc de la montagne. Il semble lent mais sachant qu'il ne faut jamais sous-estimer son adversaire vous dégainez votre arme prêt à affronter cette nouvelle menace..."
+      "rockGolem": "Alors que vous avancez péniblement sur le sentier escarpé, vous décidez de faire une pause. Le souffle court, vous vous laissez tomber sur un rocher pensant enfin pouvoir vous reposer après avoir combattu tous ces monstres. C'est alors que vous entendez un bruit semblable à celui d'un éboulement lointain. Vous vous levez précipitamment et sous vos yeux ébahis un immense golem de roche émerge du flanc de la montagne. Il semble lent mais sachant qu'il ne faut jamais sous-estimer son adversaire vous dégainez votre arme prêt à affronter cette nouvelle menace..."
     },
     "1005": {
       "magmaTitan": "Rassemblant vos forces les plus profondes, vous escaladez courageusement le volcan. La chaleur du sol vous transperce, mais votre vaillance vous tient debout. L'air étouffant, chargé des remontées magmatiques, vous fait tourner la tête. À chaque inspiration, la nausée vous gagne. Vos blessures passées se réveillent, chaque pas est plus lourd que le précédent, mais vous avancez coûte que coûte. Alors que vous pensez toucher le bout de vos peines, le sol tremble. Le magma se fige, la lave s'écoule et ensemble ils prennent forme. Une entité s'élève. Un colosse se dresse devant vous. Le sang, brûlant comme ce volcan, pulse en vous. Vous vous préparez pour l'ultime bataille."
@@ -2781,7 +2787,7 @@
       "whiteWolf": "Dans cette toundra impitoyable, chaque pas que vous faites s'enfonce profondément dans la neige fraîche. Le vent glacial fouette votre visage tandis que la tempête perpétuelle réduit votre visibilité à quelques mètres. Vos membres s'engourdissent progressivement malgré vos efforts pour maintenir votre circulation sanguine. Soudain, vous distinguez une forme sombre qui se déplace silencieusement à travers le rideau de neige. Vous vous figez, tous vos sens en alerte. Un grondement sourd perce le hurlement du vent. Émergent alors de la tempête deux yeux d'un bleu glacial, brillant d'une intelligence sauvage. Un loup blanc, majestueux et imposant, se dresse devant vous. Sa fourrure immaculée se confond parfaitement avec son environnement, et ses crocs acérés luisent dans la pénombre. Ce prédateur arctique vous juge, évaluant si vous êtes une proie ou une menace. Son regard perçant semble lire dans votre âme tandis qu'il se prépare à bondir..."
     },
     "1102": {
-      "shinyElementary": "Vous poursuivez votre quête d'aventure dans la caverne de cristal, un chemin dans le flanc de la montagne qui permet d'accéder à d'autres paysages. Vous constatez de par les magnifiques gemmes sortant des murs que l'endroit porte bien son nom. Vos pas retentissent contre les parois vous entourant, leur son revenant vers vous tout comme votre image qui se reflètent contre les milliers de pierres précieuses. Vous jouez avec l'écho tout en admirant le lieu, mais tout d'un coup, un son qui ne semble pas venir de vous arrive jusqu'à vos tympans. Des cristaux semblent se taper entre eux, de plus en plus fort. Soudain, un amas de ces pierres prend une forme humanoïde deux fois plus grande que vous. La lumière qui traverse cette entité se décompose en un magnifique arc-en-ciel, mais au vu de l'agressivité que la créature a envers vous, vous estimez qu'il va être nécessaire de mettre fin à cette belle illumination."
+      "shinyElementary": "Vous poursuivez votre quête d'aventure dans la caverne de cristal, un chemin dans le flanc de la montagne qui permet d'accéder à d'autres paysages. Vous constatez de par les magnifiques gemmes sortant des murs que l'endroit porte bien son nom. Vos pas retentissent contre les parois vous entourant, leur son revenant vers vous tout comme votre image qui se reflète contre les milliers de pierres précieuses. Vous jouez avec l'écho tout en admirant le lieu, mais tout d'un coup, un son qui ne semble pas venir de vous arrive jusqu'à vos tympans. Des cristaux semblent se taper entre eux, de plus en plus fort. Soudain, un amas de ces pierres prend une forme humanoïde deux fois plus grande que vous. La lumière qui traverse cette entité se décompose en un magnifique arc-en-ciel, mais au vu de l'agressivité que la créature a envers vous, vous estimez qu'il va être nécessaire de mettre fin à cette belle illumination."
     },
     "1103": {
       "celestialGuardian": "Vous sortez de la caverne de cristal et vous vous retrouvez ébloui par le soleil qui se reflète sur la neige qui vous entoure. Après plusieurs secondes pour vous habituer à la luminosité, vous apercevez des centaines de marches qui mènent à deux gigantesques portes entourées de deux statues tout aussi grandes. Vous ne comptez pas vous arrêter en si bon chemin, donc vous commencez à gravir difficilement les marches les unes après les autres. Vous faites attention à ne pas déraper sur les pierres rendues glissantes par la glace qui s'est formée dessus. Après plusieurs minutes de marche intense, vous arrivez aux pieds de la construction. Les inscriptions sur les portes ne vous sont pas familières: en effet, elles sont rédigées dans une écriture qui vous est inconnue. En tout cas, les portes sont sur votre chemin, et il vous faut les franchir pour avancer. Vous tentez donc de poser votre paume sur la pierre froide, et soudain, un mécanisme s'active et les portes commencent à grincer. Après plusieurs secondes, les portes sont enfin totalement ouvertes, mais le mécanisme ne s'arrête pourtant pas de faire du bruit. C'est alors qu'en vous retournant sur votre droite, vous remarquez que la statue commence à bouger et attraper un marteau qui est à son échelle..."
@@ -2826,7 +2832,7 @@
     "6": "Ammoniac",
     "7": "Bronze antique",
     "8": "Tige de bambou",
-    "9": "Écorce d'hêtre",
+    "9": "Écorce de hêtre",
     "10": "Belladone",
     "11": "Cuir de bison",
     "12": "Corde de chanvre tressé",
@@ -3075,10 +3081,16 @@
       "infectedWound": "Plaie infectée",
       "feverish": "Fiévreux",
       "weakened": "Affaibli",
-      "astray": "Égaré"
+      "astray": "Égaré",
+      "soaked": "Trempé",
+      "wellFed": "Repu"
     },
     "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
     "ended": {
+      "caught": {
+        "freezing": "{emote:effects.soaked} Vos vêtements ont séché sur vous, mais le froid de la montagne vous a gagné.",
+        "sick": "{emote:effects.soaked} Vos vêtements ont séché sur vous, mais l'humidité vous a rendu malade."
+      },
       "titles": {
         "sleeping": "{{pseudo}}, vous vous réveillez !",
         "jailed": "{{pseudo}}, vous êtes libre !",
@@ -3101,7 +3113,9 @@
         "infectedWound": "{{pseudo}}, votre plaie n'est plus infectée !",
         "feverish": "{{pseudo}}, vous n'êtes plus fiévreux !",
         "weakened": "{{pseudo}}, vous n'êtes plus affaibli !",
-        "astray": "{{pseudo}}, vous n'êtes plus égaré !"
+        "astray": "{{pseudo}}, vous n'êtes plus égaré !",
+        "soaked": "{{pseudo}}, vous n'êtes plus trempé !",
+        "wellFed": "{{pseudo}}, vous avez fini de digérer !"
       },
       "descriptions": {
         "sleeping": "{emote:effects.sleeping} Vous ouvrez les yeux, reposé, et pouvez reprendre votre route.",
@@ -3125,7 +3139,9 @@
         "infectedWound": "{emote:effects.infectedWound} L'infection a quitté votre plaie.",
         "feverish": "{emote:effects.feverish} Votre fièvre est tombée.",
         "weakened": "{emote:effects.weakened} Vous avez retrouvé vos forces.",
-        "astray": "{emote:effects.astray} Votre égarement a pris fin."
+        "astray": "{emote:effects.astray} Votre égarement a pris fin.",
+        "soaked": "{emote:effects.soaked} Vos vêtements ont fini de sécher.",
+        "wellFed": "{emote:effects.wellFed} Ce bon repas vous a redonné des forces."
       },
       "causes": {
         "bed": "Une nuit dans un vrai lit en est venue à bout.",
@@ -3196,7 +3212,11 @@
       "disoriented": "Vous ne pouvez pas rejoindre le bateau de votre guilde.",
       "hungry": "Vous avalerez la prochaine ration destinée à votre familier.",
       "sluggish": "Dans les événements, votre vitesse compte pour **0**.",
-      "impairedJudgement": "Vous ne pouvez pas changer de classe, créer une guilde, acheter ou vendre un familier, ni faire d'achat chez le notaire."
+      "impairedJudgement": "Vous ne pouvez pas changer de classe, créer une guilde, acheter ou vendre un familier, ni faire d'achat chez le notaire.",
+      "eventSpeedMultiplier": "Dans les événements, votre vitesse baisse de **{{speedLoss, number}} %**.",
+      "catchesCold": "Si vos vêtements sèchent sur vous, vous risquez de geler en montagne, et de tomber malade sur la côte ou dans les marais.",
+      "preventsHunger": "La faim ne peut pas vous atteindre.",
+      "naturalEndHealthRatio": "À la fin de votre digestion, vous récupérez **{{endHealth, number}} %** de votre vie maximale. Une autre affection y met fin avant."
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Potion de soin** : −{{minutes}} min par point de vie indiqué sur la potion, même si votre vie est au maximum.",

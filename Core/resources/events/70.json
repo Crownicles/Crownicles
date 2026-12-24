@@ -13,6 +13,9 @@
           "requirements": {
             "karma": {
               "min": -29
+            },
+            "level": {
+              "max": 95
             }
           },
           "effect": "scared"
@@ -102,7 +105,7 @@
               "max": 350
             }
           },
-          "health": -25,
+          "health": -40,
           "effect": "hurt"
         },
         "8": {
@@ -322,6 +325,9 @@
           "requirements": {
             "karma": {
               "min": -29
+            },
+            "level": {
+              "max": 95
             }
           },
           "effect": "scared"
@@ -360,9 +366,23 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "confounded"
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "level": {
+              "min": 96
+            }
+          },
+          "money": 40
         }
       }
     },

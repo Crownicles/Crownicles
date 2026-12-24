@@ -147,7 +147,12 @@
     "enterOpening": {
       "outcomes": {
         "0": {
-          "effect": "scared"
+          "effect": "scared",
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          }
         },
         "1": {
           "money": 150
@@ -244,7 +249,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "occupied",
           "lostTime": 25
@@ -416,6 +424,16 @@
           "lostTime": 45,
           "health": 15,
           "petLove": 1,
+          "karma": 2
+        },
+        "8": {
+          "requirements": {
+            "level": {
+              "min": 96
+            }
+          },
+          "health": -40,
+          "effect": "hurt",
           "karma": 2
         }
       }

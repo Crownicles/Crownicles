@@ -48,16 +48,19 @@ import {
 	BigEventFightOutcome, BigEventOutcome as BigEventOutcomeScreen
 } from "@/src/collectors/BigEventOutcome";
 import {
-	isAdventureScreenCollector, isBigEventCollector, isTokenUseCollector
+	isAdventureScreenCollector, isBigEventCollector, isReportConfirmationCollector
 } from "@/src/collectors/CollectorRouting";
 import {
 	type LotteryOutcome as LotteryOutcomeData,
 	type TokenOutcome as TokenOutcomeData,
 	reportEventStore, TokenOutcomeRequiringAcknowledgement, useActivityExitOutcome, useBigEventFightOutcome, useBigEventOutcome, useShopResult,
-	useAutomaticSmallEventOutcome, useLotteryOutcome, usePveFightOutcome, useSmallEventChoiceOutcome, useTokenOutcome, useWitchOutcome
+	useAutomaticSmallEventOutcome, useLotteryOutcome, usePveFightOutcome, useSailOutcome, useSmallEventChoiceOutcome, useTokenOutcome, useWitchOutcome
 } from "@/src/collectors/ReportEventStore";
 import { PveFightOutcomeScreen } from "@/src/collectors/PveFightCollector";
 import { SmallEventChoiceOutcome as SmallEventChoiceOutcomeScreen } from "@/src/collectors/SmallEventChoiceOutcome";
+import {
+	SailBanner, SailOutcomeScreen
+} from "@/src/components/SailReinforcement";
 import { ShopResultScreen } from "@/src/collectors/ShopResultScreen";
 import { AutomaticSmallEventOutcome as AutomaticSmallEventOutcomeScreen } from "@/src/collectors/AutomaticSmallEventOutcome";
 import {
@@ -457,6 +460,7 @@ type CollectorOutcomeViewProps = {
 	pveFightOutcome: ReturnType<typeof usePveFightOutcome>;
 	tokenOutcome: TokenOutcomeData | null;
 	activityExit: ReturnType<typeof useActivityExitOutcome>;
+	sailOutcome: ReturnType<typeof useSailOutcome>;
 	shopResult: ReturnType<typeof useShopResult>;
 	reactToCollector: (collectorId: string, reactionIndex: number) => void;
 	isAnswerPending: (collectorId: string) => boolean;
@@ -464,6 +468,7 @@ type CollectorOutcomeViewProps = {
 	continueAfterBigEventFight: () => void;
 	continueAfterTokenOutcome: () => void;
 	continueAfterActivityExit: () => void;
+	continueAfterSail: () => void;
 };
 
 export function tokenOutcomeNeedsAcknowledgement(outcome: TokenOutcomeData): outcome is TokenOutcomeRequiringAcknowledgement {
@@ -516,16 +521,19 @@ function storedEventOutcome({
 }
 
 function storedRecoveryOutcome({
-	tokenOutcome, activityExit, shopResult, continueAfterTokenOutcome, continueAfterActivityExit
+	tokenOutcome, activityExit, sailOutcome, shopResult, continueAfterTokenOutcome, continueAfterActivityExit, continueAfterSail
 }: Pick<
 	CollectorOutcomeViewProps,
-	"tokenOutcome" | "activityExit" | "shopResult" | "continueAfterTokenOutcome" | "continueAfterActivityExit"
+	"tokenOutcome" | "activityExit" | "sailOutcome" | "shopResult" | "continueAfterTokenOutcome" | "continueAfterActivityExit" | "continueAfterSail"
 >): ReactNode {
 	if (tokenOutcome && tokenOutcomeNeedsAcknowledgement(tokenOutcome)) {
 		return <TokenOutcomeScreen outcome={tokenOutcome} onContinue={continueAfterTokenOutcome} />;
 	}
 	if (activityExit) {
 		return <ActivityExitOutcomeScreen outcome={activityExit} onContinue={continueAfterActivityExit} />;
+	}
+	if (sailOutcome) {
+		return <SailOutcomeScreen outcome={sailOutcome} onContinue={continueAfterSail} />;
 	}
 	if (shopResult) {
 		return <ShopResultScreen result={shopResult} onContinue={reportEventStore.clearShopResult} />;
@@ -544,6 +552,7 @@ function collectorOutcomeView({
 	automaticOutcome,
 	tokenOutcome,
 	activityExit,
+	sailOutcome,
 	shopResult,
 	pveFightOutcome,
 	reactToCollector,
@@ -551,7 +560,8 @@ function collectorOutcomeView({
 	continueAfterBigEvent,
 	continueAfterBigEventFight,
 	continueAfterTokenOutcome,
-	continueAfterActivityExit
+	continueAfterActivityExit,
+	continueAfterSail
 }: CollectorOutcomeViewProps): ReactNode {
 	if (bigEventCollector) {
 		return collectorScreen(bigEventCollector, reactToCollector, isAnswerPending);
@@ -563,7 +573,7 @@ function collectorOutcomeView({
 		return eventOutcome;
 	}
 	const recoveryOutcome = storedRecoveryOutcome({
-		tokenOutcome, activityExit, shopResult, continueAfterTokenOutcome, continueAfterActivityExit
+		tokenOutcome, activityExit, sailOutcome, shopResult, continueAfterTokenOutcome, continueAfterActivityExit, continueAfterSail
 	});
 	if (recoveryOutcome) {
 		return recoveryOutcome;
@@ -1029,6 +1039,7 @@ function AdventureActions({
 	packet: ReportTravelSummaryRes; actions: SheetActions;
 }): ReactNode {
 	const styles = useStyles();
+	const tokensOffered = tokenOffer(packet, actions.reportReady) !== null;
 	return <View style={styles.actions}>
 		<JourneyAction
 			packet={packet}
@@ -1036,7 +1047,8 @@ function AdventureActions({
 			reportAction={actions.reportAction}
 			advance={actions.advance}
 		/>
-		<ActivityExits packet={packet} quiet={!exitReplacesReport(packet, actions.reportReady) || tokenOffer(packet, actions.reportReady) !== null} />
+		<ActivityExits packet={packet} quiet={!exitReplacesReport(packet, actions.reportReady) || tokensOffered} />
+		{packet.sail && !actions.reportReady ? <SailBanner sail={packet.sail} quiet={tokensOffered} /> : null}
 	</View>;
 }
 
@@ -1080,7 +1092,7 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 		open: openCollectors, react: reactToCollector, isAnswerPending
 	} = useCollectors();
 	const bigEventCollector = openCollectors.find(isBigEventCollector);
-	const tokenUseCollector = openCollectors.find(isTokenUseCollector);
+	const confirmationCollector = openCollectors.find(isReportConfirmationCollector);
 	const adventureCollector = openCollectors.find(isAdventureScreenCollector);
 	const bigEventOutcome = useBigEventOutcome();
 	const bigEventFight = useBigEventFightOutcome();
@@ -1090,6 +1102,7 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 	const automaticOutcome = useAutomaticSmallEventOutcome();
 	const tokenOutcome = useTokenOutcome();
 	const activityExit = useActivityExitOutcome();
+	const sailOutcome = useSailOutcome();
 	const shopResult = useShopResult();
 	const pveFightOutcome = usePveFightOutcome();
 	const moments = useOnboardingMoments();
@@ -1166,6 +1179,11 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 		refreshReport("activity exit");
 	};
 
+	const continueAfterSail = (): void => {
+		reportEventStore.clearSail();
+		refreshReport("sail reinforcement");
+	};
+
 	const collectorOutcome = collectorOutcomeView({
 		bigEventCollector,
 		adventureCollector,
@@ -1177,6 +1195,7 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 		automaticOutcome,
 		tokenOutcome,
 		activityExit,
+		sailOutcome,
 		shopResult,
 		pveFightOutcome,
 		reactToCollector,
@@ -1184,13 +1203,14 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 		continueAfterBigEvent,
 		continueAfterBigEventFight,
 		continueAfterTokenOutcome,
-		continueAfterActivityExit
+		continueAfterActivityExit,
+		continueAfterSail
 	});
 	if (collectorOutcome) {
 		return <Entrance key={bigEventCollector?.id ?? adventureCollector?.id ?? "outcome"}>{collectorOutcome}</Entrance>;
 	}
-	const pendingReportConfirmation = tokenUseCollector ? collectorScreen(tokenUseCollector, reactToCollector, isAnswerPending) : null;
-	if (tokenUseCollector && reportState.status !== "ready") {
+	const pendingReportConfirmation = confirmationCollector ? collectorScreen(confirmationCollector, reactToCollector, isAnswerPending) : null;
+	if (confirmationCollector && reportState.status !== "ready") {
 		return (
 			<>
 				<Centered><ActivityIndicator /></Centered>

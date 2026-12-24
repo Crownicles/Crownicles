@@ -81,10 +81,11 @@ describe("small events telling their outcome inside the question they chain", ()
 	it("tells the outcome in the place the question is asked", async () => {
 		const offer = recipeOffer({source: RecipeShopSource.FARMER, farmer: {interactionName: "salad", amount: 2}});
 		offer.sceneries = ["forest", "settlement"];
+		offer.gear = {weapon: "blade", armor: "none"};
 		const received = await replyFromCore([offer]);
 
-		expect(received[0].packet).toMatchObject({data: {interactionName: "salad", sceneries: ["forest", "settlement"]}});
-		expect(received[1].packet).toMatchObject({id: "recipe-offer", sceneries: ["forest", "settlement"]});
+		expect(received[0].packet).toMatchObject({data: {interactionName: "salad", sceneries: ["forest", "settlement"], gear: {weapon: "blade", armor: "none"}}});
+		expect(received[1].packet).toMatchObject({id: "recipe-offer", sceneries: ["forest", "settlement"], gear: {weapon: "blade", armor: "none"}});
 	});
 
 	it("tells the salads the farmer gave to the guild before he offers a recipe", async () => {

@@ -154,7 +154,7 @@
     "buyExpensive": {
       "outcomes": {
         "0": {
-          "money": -350,
+          "money": -300,
           "randomItem": {
             "rarity": {
               "min": 3
@@ -170,17 +170,18 @@
               "min": -29
             }
           },
-          "money": -350,
+          "money": -300,
           "randomItem": {
             "rarity": {
               "min": 3
             }
           },
           "effect": "occupied",
-          "lostTime": 60,
+          "lostTime": 30,
           "tags": [
             "moneyUsage"
-          ]
+          ],
+          "bonusExperience": 150
         },
         "2": {
           "requirements": {
@@ -362,7 +363,7 @@
         "0": {},
         "1": {},
         "2": {
-          "money": 130
+          "money": 60
         },
         "3": {
           "requirements": {

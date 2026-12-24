@@ -166,10 +166,17 @@ export function formatSleepRecovery(recovery: Pick<PlayerAlterationEndedPacket, 
 		: "";
 }
 
+function endDescriptionKey(packet: PlayerAlterationEndedPacket): string {
+	if (packet.caughtAffectionId) {
+		return `models:alterations.ended.caught.${packet.caughtAffectionId}`;
+	}
+	return END_CAUSES_WITH_OWN_DESCRIPTION.has(packet.cause)
+		? `models:alterations.ended.causeDescriptions.${packet.cause}`
+		: `models:alterations.ended.descriptions.${packet.alterationId}`;
+}
+
 function formatAlterationEnd(packet: PlayerAlterationEndedPacket, lng: Language): string {
-	const description = END_CAUSES_WITH_OWN_DESCRIPTION.has(packet.cause)
-		? i18n.t(`models:alterations.ended.causeDescriptions.${packet.cause}`, { lng })
-		: i18n.t(`models:alterations.ended.descriptions.${packet.alterationId}`, { lng });
+	const description = i18n.t(endDescriptionKey(packet), { lng });
 	const cause = TOLD_END_CAUSES.has(packet.cause) ? i18n.t(`models:alterations.ended.causes.${packet.cause}`, { lng }) : null;
 	const healingRestored = !packet.remainingAffectionId && Effect.getById(packet.alterationId)?.effects.healingMultiplier;
 	return [
@@ -288,7 +295,9 @@ function formatEffects(ids: AffectionSheet["effects"], lng: Language): string {
 	const effects = ids.map(effect => i18n.t(`models:alterations.effects.${effect}`, {
 		lng,
 		healthCap: AlterationConstants.INJURED_MAX_HEALTH_RATIO * 100,
-		minHealth: AlterationConstants.SPREAD_HEALTH_LOSS_MIN_HEALTH
+		minHealth: AlterationConstants.SPREAD_HEALTH_LOSS_MIN_HEALTH,
+		endHealth: AlterationConstants.WELL_FED_HEALTH_RATIO * 100,
+		speedLoss: Math.round((1 - AlterationConstants.SOAKED_EVENT_SPEED_MULTIPLIER) * 100)
 	}));
 	return effects.length > 1 ? unorderedList(effects) : effects[0] ?? "";
 }

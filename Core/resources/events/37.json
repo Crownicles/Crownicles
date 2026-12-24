@@ -3,7 +3,7 @@
     "end": {
       "outcomes": {
         "0": {
-          "effect": "occupied",
+          "effect": "soaked",
           "lostTime": 15
         },
         "1": {
@@ -22,7 +22,10 @@
           "requirements": {
             "petTags": [
               "keenNose"
-            ]
+            ],
+            "karma": {
+              "min": -29
+            }
           },
           "petLove": 1
         },
@@ -41,13 +44,16 @@
     "run": {
       "outcomes": {
         "0": {},
-        "1": {},
+        "1": {
+          "effect": "soaked"
+        },
         "2": {
           "requirements": {
             "speed": {
               "max": 25
             }
-          }
+          },
+          "effect": "soaked"
         },
         "3": {
           "requirements": {
@@ -72,7 +78,9 @@
             "speed": {
               "min": 135
             }
-          }
+          },
+          "money": 60,
+          "karma": 1
         },
         "6": {
           "requirements": {
@@ -80,9 +88,7 @@
               "min": 500
             }
           },
-          "mapTypesDestination": [
-            "ci"
-          ]
+          "money": 100
         },
         "7": {
           "requirements": {
@@ -122,7 +128,10 @@
             },
             "defense": {
               "min": 280
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -6,
           "effect": "confounded"
@@ -135,7 +144,10 @@
             },
             "defense": {
               "min": 510
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -6,
           "effect": "confounded"
@@ -147,7 +159,10 @@
             },
             "defense": {
               "min": 760
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -6,
           "effect": "confounded"
@@ -157,7 +172,8 @@
             "petTags": [
               "mount"
             ]
-          }
+          },
+          "effect": "soaked"
         },
         "14": {
           "requirements": {
@@ -165,6 +181,15 @@
               100
             ]
           }
+        },
+        "15": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            }
+          },
+          "health": -40,
+          "effect": "hurt"
         }
       }
     },
@@ -236,7 +261,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "health": 12,
+          "health": 25,
           "karma": 2
         },
         "8": {
@@ -281,7 +306,9 @@
     },
     "walk": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "effect": "soaked"
+        },
         "1": {},
         "2": {
           "effect": "freezing"

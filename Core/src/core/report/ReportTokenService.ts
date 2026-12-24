@@ -72,15 +72,21 @@ async function acceptUseTokens(
 			});
 		}
 
-		// Recalculate travel data AFTER removing the effect to get the correct next small event time
+		// Recalculate travel data AFTER removing the effect to get the correct next step time
 		const updatedDate = new Date();
 		const updatedTimeData = await TravelTime.getTravelData(lockedPlayer, updatedDate);
-		const timeToNextSmallEvent = Math.max(updatedTimeData.nextSmallEventTime - updatedDate.valueOf(), 0);
 
-		// Make the player time travel to the next small event
+		/*
+		 * The road leaving the PVE island is shorter than the time between two small events: the player only travels to
+		 * its end, as the time travelled is rewarded on arrival
+		 */
+		const nextStepTime = Maps.isLeavingPveIsland(lockedPlayer) ? updatedTimeData.travelEndTime : updatedTimeData.nextSmallEventTime;
+		const timeToNextStep = Math.max(nextStepTime - updatedDate.valueOf(), 0);
+
+		// Make the player time travel to the next step of the trip
 		await TravelTime.timeTravelMilliseconds(
 			lockedPlayer,
-			asMilliseconds(timeToNextSmallEvent),
+			asMilliseconds(timeToNextStep),
 			NumberChangeReason.REPORT_TOKENS
 		);
 

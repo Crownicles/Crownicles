@@ -8,8 +8,7 @@
               "min": -29
             }
           },
-          "health": -2,
-          "karma": -2
+          "karma": -1
         },
         "1": {
           "requirements": {
@@ -160,10 +159,13 @@
               "min": -29
             }
           },
-          "health": 15,
+          "health": 30,
           "effect": "occupied",
           "lostTime": 120,
-          "karma": 2
+          "karma": 2,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "2": {
           "requirements": {
@@ -270,11 +272,15 @@
             "validPetTypeIds": [
               17,
               18
-            ]
+            ],
+            "karma": {
+              "min": -29
+            }
           },
           "effect": "occupied",
-          "lostTime": 30,
-          "petLove": 1
+          "lostTime": 15,
+          "petLove": 1,
+          "money": 100
         },
         "11": {
           "requirements": {
@@ -311,8 +317,16 @@
     "searchVines": {
       "outcomes": {
         "0": {
-          "effect": "scared",
-          "karma": -2
+          "karma": 1,
+          "effect": "occupied",
+          "lostTime": 60,
+          "money": 120,
+          "health": 5,
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          }
         },
         "1": {
           "requirements": {
@@ -331,13 +345,19 @@
           },
           "effect": "drunk",
           "health": 3,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "3": {
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "money": -100,
           "karma": 1,
@@ -379,6 +399,15 @@
           },
           "money": 200,
           "karma": 1
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15
         }
       }
     },
@@ -407,7 +436,10 @@
             }
           },
           "health": 5,
-          "karma": 2
+          "karma": 2,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "3": {
           "requirements": {

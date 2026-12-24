@@ -5,6 +5,7 @@ import {
 	ReactionCollectorReaction,
 	ReactionCollectorRefuseReaction
 } from "./ReactionCollectorPacket";
+import { PacketLike } from "../CrowniclesPacket";
 import { MainItemDetails } from "../../types/MainItemDetails";
 import { MaterialQuantity } from "../../types/MaterialQuantity";
 import {
@@ -637,6 +638,10 @@ export class ReactionCollectorNotaryRepayDebtReaction extends ReactionCollectorR
 
 export class ReactionCollectorDoctorReaction extends ReactionCollectorReaction {}
 
+type ForgeUpgradeReaction = ReactionCollectorBlacksmithUpgradeReaction | ReactionCollectorRoyalBlacksmithUpgradeReaction;
+
+type ForgeItem = Pick<NonNullable<ReactionCollectorCityData["blacksmith"]>["upgradeableItems"][number], "slot" | "category">;
+
 /**
  * Union type for all city reactions
  */
@@ -845,27 +850,26 @@ export class ReactionCollectorCity extends ReactionCollector {
 		return reactions;
 	}
 
+	/**
+	 * Each item upgradeable at a forge can be upgraded with the materials of the player, or by buying the missing ones
+	 */
+	private buildForgeUpgradeReactions(UpgradeReaction: PacketLike<ForgeUpgradeReaction>, items: ForgeItem[]): {
+		type: string; data: ReactionCollectorReaction;
+	}[] {
+		return items.flatMap(item => [false, true].map(buyMaterials =>
+			this.buildReaction(UpgradeReaction, {
+				slot: item.slot,
+				itemCategory: item.category,
+				buyMaterials
+			})));
+	}
+
 	private buildBlacksmithReactions(): {
 		type: string; data: ReactionCollectorReaction;
 	}[] {
 		if (!this.data.blacksmith) {
 			return [];
 		}
-
-		const menuReaction = this.buildReaction(ReactionCollectorBlacksmithMenuReaction, {});
-
-		const upgradeReactions = this.data.blacksmith.upgradeableItems.flatMap(item => [
-			this.buildReaction(ReactionCollectorBlacksmithUpgradeReaction, {
-				slot: item.slot,
-				itemCategory: item.category,
-				buyMaterials: false
-			}),
-			this.buildReaction(ReactionCollectorBlacksmithUpgradeReaction, {
-				slot: item.slot,
-				itemCategory: item.category,
-				buyMaterials: true
-			})
-		]);
 
 		const transferReactions = this.data.blacksmith.enchantmentTransfers.flatMap(source =>
 			source.targets.map(target =>
@@ -876,8 +880,8 @@ export class ReactionCollectorCity extends ReactionCollector {
 				})));
 
 		return [
-			menuReaction,
-			...upgradeReactions,
+			this.buildReaction(ReactionCollectorBlacksmithMenuReaction, {}),
+			...this.buildForgeUpgradeReactions(ReactionCollectorBlacksmithUpgradeReaction, this.data.blacksmith.upgradeableItems),
 			...transferReactions
 		];
 	}
@@ -925,28 +929,13 @@ export class ReactionCollectorCity extends ReactionCollector {
 			return [];
 		}
 
-		const menuReaction = this.buildReaction(ReactionCollectorRoyalBlacksmithMenuReaction, {});
-
-		const upgradeReactions = this.data.royalBlacksmith.upgradeableItems.flatMap(item => [
-			this.buildReaction(ReactionCollectorRoyalBlacksmithUpgradeReaction, {
-				slot: item.slot,
-				itemCategory: item.category,
-				buyMaterials: false
-			}),
-			this.buildReaction(ReactionCollectorRoyalBlacksmithUpgradeReaction, {
-				slot: item.slot,
-				itemCategory: item.category,
-				buyMaterials: true
-			})
-		]);
-
 		const veilSettingReactions = this.data.royalBlacksmith.veilSetting
 			? [this.buildReaction(ReactionCollectorRoyalBlacksmithVeilSettingReaction, {})]
 			: [];
 
 		return [
-			menuReaction,
-			...upgradeReactions,
+			this.buildReaction(ReactionCollectorRoyalBlacksmithMenuReaction, {}),
+			...this.buildForgeUpgradeReactions(ReactionCollectorRoyalBlacksmithUpgradeReaction, this.data.royalBlacksmith.upgradeableItems),
 			...veilSettingReactions
 		];
 	}

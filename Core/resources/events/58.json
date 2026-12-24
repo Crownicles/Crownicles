@@ -350,7 +350,8 @@
             "ri",
             "pl"
           ],
-          "avoidPreviousMap": true
+          "avoidPreviousMap": true,
+          "timeGain": 60
         },
         "1": {
           "money": 100,
@@ -428,7 +429,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "freezing",
           "mapTypesDestination": [
@@ -499,7 +503,8 @@
             "ri",
             "pl"
           ],
-          "avoidPreviousMap": true
+          "avoidPreviousMap": true,
+          "timeGain": 80
         }
       }
     }

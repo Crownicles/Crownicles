@@ -3,6 +3,7 @@ import {
 	ReactionCollectorData, ReactionCollectorReaction
 } from "../collectors";
 import { Scenery } from "../../objects/Scenery";
+import { ShownGear } from "../../objects/ShownGear";
 
 export class ReactionCollectorCreation extends FromServerPacket {
 	public static readonly wireName = "ReactionCollectorCreation";
@@ -20,4 +21,7 @@ export class ReactionCollectorCreation extends FromServerPacket {
 
 	/** What surrounds the player when a small event asks the question, absent outside the continent. */
 	sceneries?: Scenery[];
+
+	/** The equipment of the player when the small event started, for the stories that tell it. */
+	gear?: ShownGear;
 }

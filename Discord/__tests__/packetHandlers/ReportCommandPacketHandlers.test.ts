@@ -105,6 +105,8 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	["CommandReportApartmentAlreadyOwnedRes", APARTMENT, ["déjà un logis dans **Boug-Coton**"]],
 	["CommandReportApartmentRequiresHomeRes", APARTMENT, ["demeure officielle", "**Boug-Coton**"]],
 	["CommandReportUseTokensRefusePacketRes", {}, ["conserver vos jetons"]],
+	["CommandReportReinforceSailRefusePacketRes", {}, ["Hero, à petite allure", "Morgat hausse les épaules"]],
+	["CommandReportReinforceSailUnavailablePacketRes", {}, ["trop tard", "restent dans votre sac"]],
 	["CommandReportWakeUpRes", {
 		affection: {
 			id: "tired", endTime: Date.now() + 4 * 60 * 60_000

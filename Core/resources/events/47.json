@@ -42,9 +42,7 @@
             "karma": {
               "max": -30
             }
-          },
-          "randomItem": {},
-          "karma": -10
+          }
         },
         "3": {
           "money": -150,
@@ -65,7 +63,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "occupied",
           "lostTime": 20,
@@ -312,7 +313,10 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -3,
           "karma": -5,

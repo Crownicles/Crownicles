@@ -50,7 +50,10 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "occupied",
           "lostTime": 15,
@@ -72,15 +75,31 @@
         },
         "7": {
           "karma": 2
+        },
+        "8": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "money": 80,
+          "karma": 3
         }
       }
     },
     "explore": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "bonusExperience": 200
+        },
         "1": {
           "effect": "feetHurt",
-          "health": -33
+          "health": -12,
+          "requirements": {
+            "speed": {
+              "max": 134
+            }
+          }
         },
         "2": {
           "requirements": {
@@ -111,11 +130,25 @@
           "requirements": {
             "health": {
               "max": 45
+            },
+            "level": {
+              "min": 36
             }
           },
           "health": 12,
           "effect": "occupied",
           "lostTime": 15
+        },
+        "6": {
+          "effect": "occupied",
+          "lostTime": 15,
+          "health": 10,
+          "karma": 1
+        },
+        "7": {
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 1
         }
       }
     },

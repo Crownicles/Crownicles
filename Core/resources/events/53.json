@@ -16,7 +16,8 @@
         "1": {
           "randomItem": {},
           "effect": "occupied",
-          "lostTime": 120
+          "lostTime": 120,
+          "karma": 1
         },
         "2": {
           "karma": 2,
@@ -128,7 +129,10 @@
             },
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "money": 200,
           "karma": 3,
@@ -366,7 +370,7 @@
               "max": 30
             }
           },
-          "money": 100,
+          "money": 200,
           "karma": 1,
           "effect": "occupied",
           "lostTime": 30

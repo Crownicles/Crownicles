@@ -1,6 +1,6 @@
 import { GameRules } from "./GameRules";
 
-export type AssetsBundleLanguage = "fr" | "en" | "it" | "es" | "de" | "pt";
+export type AssetsBundleLanguage = "fr" | "en" | "it" | "es" | "de" | "pt" | "id";
 
 export interface AssetsBundle {
 	language: AssetsBundleLanguage;

@@ -55,7 +55,10 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "money": 60,
           "karma": 1
@@ -93,7 +96,10 @@
             ]
           },
           "money": 100,
-          "health": 5
+          "health": 5,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "11": {
           "requirements": {
@@ -109,6 +115,15 @@
           "requirements": {
             "validPetTypeIds": [
               19
+            ]
+          },
+          "money": 50,
+          "karma": 1
+        },
+        "13": {
+          "requirements": {
+            "equipment": [
+              "light"
             ]
           },
           "money": 50,
@@ -163,7 +178,10 @@
           },
           "money": 60,
           "health": 20,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "3": {
           "requirements": {
@@ -196,6 +214,9 @@
             },
             "excludedPetTypeIds": [
               19
+            ],
+            "equipment": [
+              "heavyArmor"
             ]
           },
           "effect": "occupied",
@@ -236,7 +257,9 @@
               19
             ]
           },
-          "health": 15
+          "health": 15,
+          "effect": "occupied",
+          "lostTime": 60
         },
         "9": {
           "requirements": {
@@ -264,7 +287,10 @@
               19
             ]
           },
-          "health": 5
+          "health": 5,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "4": {
           "requirements": {
@@ -273,7 +299,10 @@
             }
           },
           "health": 5,
-          "karma": -3
+          "karma": -3,
+          "tags": [
+            "drinkAlcohol"
+          ]
         }
       }
     }

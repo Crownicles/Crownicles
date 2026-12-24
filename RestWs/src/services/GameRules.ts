@@ -27,6 +27,7 @@ import { KingChallengeConstants } from "../../../Lib/src/constants/KingChallenge
 import { TokensConstants } from "../../../Lib/src/constants/TokensConstants";
 import { EnchantmentConstants } from "../../../Lib/src/constants/EnchantmentConstants";
 import { ItemEnchantment } from "../../../Lib/src/types/ItemEnchantment";
+import { SailConstants } from "../../../Lib/src/constants/SailConstants";
 import { RoyalBlacksmithConstants } from "../../../Lib/src/constants/BlacksmithConstants";
 
 function toWireTextRule(rule: TextRule): WireTextRule {
@@ -129,6 +130,7 @@ export function buildGameRules(): GameRules {
 			tierRewards: KingChallengeConstants.REWARDS.map(reward => ({ ...reward })),
 			tokenCap: TokensConstants.MAX
 		},
+		sailMaterialQuantity: SailConstants.MATERIAL_QUANTITY,
 		respawn: { repairBillMemoryBigEvents: RespawnConstants.REPAIR_BILL_MEMORY_BIG_EVENTS },
 		affections: {
 			healthCapPercent: AlterationConstants.INJURED_MAX_HEALTH_RATIO * PERCENTAGE_SCALE,

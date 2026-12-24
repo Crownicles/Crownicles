@@ -145,7 +145,7 @@ export type additionalShopData = {
 	apothecary?: ApothecaryShopData;
 };
 
-export type ApothecaryShopData = {
+type ApothecaryShopData = {
 
 	// Remedies the apothecary still sells the player this week, absent for the renowned adventurers who buy without limit
 	remainingRemedies?: number;

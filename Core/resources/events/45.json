@@ -10,10 +10,11 @@
           },
           "money": -40,
           "effect": "occupied",
-          "lostTime": 210,
+          "lostTime": 120,
           "tags": [
             "moneyUsage"
-          ]
+          ],
+          "bonusExperience": 200
         },
         "1": {
           "forceStayInCity": true
@@ -206,7 +207,8 @@
           "forceStayInCity": true
         },
         "7": {
-          "effect": "lost"
+          "effect": "lost",
+          "forceLeaveCity": true
         },
         "8": {
           "requirements": {
@@ -273,7 +275,8 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 45
+          "lostTime": 45,
+          "money": 120
         },
         "14": {
           "requirements": {
@@ -312,6 +315,23 @@
           },
           "effect": "occupied",
           "lostTime": 45
+        },
+        "17": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "speed": {
+              "max": 349
+            }
+          },
+          "health": -45,
+          "effect": "hurt",
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          }
         }
       }
     },
@@ -321,7 +341,7 @@
           "forceStayInCity": true
         },
         "1": {
-          "money": -250,
+          "money": -80,
           "effect": "occupied",
           "lostTime": 15
         },

@@ -51,6 +51,23 @@ type ChestCapacityFlags = {
 	onlyRemedyPocketFree: boolean;
 };
 
+type ChestSection = {
+	items: ItemSlotDisplay[];
+	category: ItemCategory;
+	rows: ActionRowBuilder<ButtonBuilder>[];
+	emoteIndex: number;
+	customIdPrefix: string;
+	isDisabled: (item: ItemSlotDisplay) => boolean;
+};
+
+/**
+ * With the chest and the inventory both full, an item can only be exchanged for another one
+ */
+function isSwapNeeded(items: ChestItemLists, capacity: ChestCapacityFlags): boolean {
+	const bothFull = !capacity.hasEmptySlots && capacity.regularSlotsFull;
+	return bothFull && items.chestItems.length > 0 && items.depositableItems.length > 0;
+}
+
 function canWithdraw(item: ItemSlotDisplay, capacity: ChestCapacityFlags): boolean {
 	return !capacity.regularSlotsFull || (capacity.onlyRemedyPocketFree && "remedy" in item.details && item.details.remedy !== undefined);
 }
@@ -500,49 +517,71 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 		capacity: ChestCapacityFlags,
 		rows: ActionRowBuilder<ButtonBuilder>[]
 	): string[] {
-		const {
-			chestItems, depositableItems
-		} = items;
-
-		if (chestItems.length === 0 && depositableItems.length === 0) {
+		if (items.chestItems.length === 0 && items.depositableItems.length === 0) {
 			return [i18n.t("commands:report.city.homes.chest.noStoredItems", { lng: ctx.lng })];
 		}
 
-		const swap = !capacity.hasEmptySlots && capacity.regularSlotsFull && chestItems.length > 0 && depositableItems.length > 0;
-		const sections: string[] = [];
-		let emoteIndex = 0;
-		if (depositableItems.length > 0) {
-			const result = this.addItemSectionWithButtons({
-				items: depositableItems,
-				category: catInfo.category,
-				rows,
-				emoteIndex,
-				customIdPrefix: `${swap ? HomeMenuIds.CHEST_SWAP_SELECT_PREFIX : HomeMenuIds.CHEST_DEPOSIT_PREFIX}${catInfo.category}_`,
-				isDisabled: () => !swap && !capacity.hasEmptySlots,
-				lng: ctx.lng
-			});
-			const title = i18n.t(swap ? "commands:report.city.homes.chest.swapSection" : "commands:report.city.homes.chest.depositSection", { lng: ctx.lng });
-			sections.push(StringUtils.joinLines([title, ...result.lines]));
-			emoteIndex = result.emoteIndex;
-		}
+		const swap = isSwapNeeded(items, capacity);
+		const deposit = this.buildDepositSection(ctx, {
+			items: items.depositableItems,
+			category: catInfo.category,
+			rows,
+			emoteIndex: 0,
+			customIdPrefix: `${swap ? HomeMenuIds.CHEST_SWAP_SELECT_PREFIX : HomeMenuIds.CHEST_DEPOSIT_PREFIX}${catInfo.category}_`,
+			isDisabled: () => !swap && !capacity.hasEmptySlots
+		}, swap);
 
 		// A full reserve still allows a direct withdrawal into a free remedy pocket, alongside swaps.
-		if (swap && !chestItems.some(item => canWithdraw(item, capacity))) {
-			sections.push(this.buildChestContentSection(ctx, catInfo, chestItems));
+		if (swap && !items.chestItems.some(item => canWithdraw(item, capacity))) {
+			return [...deposit.sections, this.buildChestContentSection(ctx, catInfo, items.chestItems)];
 		}
-		else if (chestItems.length > 0) {
-			const result = this.addItemSectionWithButtons({
-				items: chestItems,
+		return [
+			...deposit.sections,
+			...this.buildWithdrawSection(ctx, {
+				items: items.chestItems,
 				category: catInfo.category,
 				rows,
-				emoteIndex,
+				emoteIndex: deposit.emoteIndex,
 				customIdPrefix: `${HomeMenuIds.CHEST_WITHDRAW_PREFIX}${catInfo.category}_`,
-				isDisabled: item => !canWithdraw(item, capacity),
-				lng: ctx.lng
-			});
-			sections.push(StringUtils.joinLines([i18n.t("commands:report.city.homes.chest.withdrawSection", { lng: ctx.lng }), ...result.lines]));
+				isDisabled: item => !canWithdraw(item, capacity)
+			})
+		];
+	}
+
+	/**
+	 * Build the items the player can put in the chest, or swap with a stored one when both sides are full.
+	 */
+	private buildDepositSection(ctx: HomeFeatureHandlerContext, section: ChestSection, swap: boolean): {
+		sections: string[];
+		emoteIndex: number;
+	} {
+		if (section.items.length === 0) {
+			return {
+				sections: [], emoteIndex: section.emoteIndex
+			};
 		}
-		return sections;
+		const {
+			lines, emoteIndex
+		} = this.addItemSectionWithButtons({
+			...section, lng: ctx.lng
+		});
+		const title = i18n.t(swap ? "commands:report.city.homes.chest.swapSection" : "commands:report.city.homes.chest.depositSection", { lng: ctx.lng });
+		return {
+			sections: [StringUtils.joinLines([title, ...lines])], emoteIndex
+		};
+	}
+
+	/**
+	 * Build the stored items the player can take back.
+	 */
+	private buildWithdrawSection(ctx: HomeFeatureHandlerContext, section: ChestSection): string[] {
+		if (section.items.length === 0) {
+			return [];
+		}
+		const { lines } = this.addItemSectionWithButtons({
+			...section, lng: ctx.lng
+		});
+		return [StringUtils.joinLines([i18n.t("commands:report.city.homes.chest.withdrawSection", { lng: ctx.lng }), ...lines])];
 	}
 
 	/**

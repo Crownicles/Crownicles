@@ -73,10 +73,11 @@
     "goDown": {
       "outcomes": {
         "0": {
-          "randomItem": {}
+          "randomItem": {},
+          "effect": "soaked"
         },
         "1": {
-          "effect": "occupied",
+          "effect": "soaked",
           "lostTime": 20
         },
         "2": {
@@ -131,7 +132,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -6,
           "effect": "occupied",
@@ -153,7 +157,10 @@
           },
           "health": 12,
           "karma": 3,
-          "forceStayInCity": true
+          "forceStayInCity": true,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "10": {
           "health": -3,

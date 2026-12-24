@@ -4,7 +4,12 @@
       "outcomes": {
         "0": {
           "health": -8,
-          "effect": "confounded"
+          "effect": "confounded",
+          "requirements": {
+            "defense": {
+              "max": 180
+            }
+          }
         },
         "1": {
           "requirements": {
@@ -56,7 +61,12 @@
       "outcomes": {
         "0": {
           "effect": "scared",
-          "karma": -1
+          "karma": -1,
+          "requirements": {
+            "level": {
+              "max": 95
+            }
+          }
         },
         "1": {
           "requirements": {
@@ -91,7 +101,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -5,
           "karma": -2
@@ -115,6 +128,22 @@
           },
           "health": -15,
           "karma": -2
+        },
+        "7": {
+          "requirements": {
+            "level": {
+              "min": 96
+            }
+          },
+          "karma": -1
+        },
+        "8": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "karma": -1
         }
       }
     },
@@ -239,8 +268,8 @@
               "max": 30
             }
           },
-          "health": -100,
-          "effect": "injured",
+          "health": -12,
+          "effect": "confounded",
           "karma": 3
         },
         "3": {
@@ -249,7 +278,7 @@
               "min": 96
             }
           },
-          "health": 8,
+          "health": 25,
           "randomItem": {},
           "money": -113,
           "tags": [
@@ -273,11 +302,24 @@
               "max": 95
             }
           },
-          "health": -40,
-          "karma": 3,
-          "effect": "hurt"
+          "health": -15,
+          "karma": 3
         },
-        "7": {}
+        "7": {},
+        "8": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "speed": {
+              "max": 559
+            }
+          },
+          "health": -45,
+          "effect": "hurt",
+          "karma": 2,
+          "money": 500
+        }
       }
     },
     "end": {

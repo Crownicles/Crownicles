@@ -88,6 +88,9 @@
           "requirements": {
             "level": {
               "min": 130
+            },
+            "attack": {
+              "min": 700
             }
           },
           "money": 500
@@ -96,8 +99,26 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           }
+        },
+        "9": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "attack": {
+              "max": 699
+            },
+            "excludedPetTypeIds": [
+              28
+            ]
+          },
+          "health": -45,
+          "effect": "hurt"
         }
       }
     },
@@ -136,7 +157,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -6,
           "effect": "occupied",
@@ -210,7 +234,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -15,
           "effect": "confounded",
@@ -228,6 +255,17 @@
         },
         "5": {
           "effect": "freezing"
+        },
+        "6": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "effect": "soaked",
+          "mapTypesDestination": [
+            "la"
+          ]
         }
       }
     },
@@ -312,7 +350,6 @@
             }
           },
           "effect": "starving",
-          "lostTime": 10,
           "bonusPoints": 200
         },
         "4": {
@@ -329,7 +366,12 @@
     "end": {
       "outcomes": {
         "0": {
-          "effect": "scared"
+          "effect": "scared",
+          "requirements": {
+            "level": {
+              "max": 95
+            }
+          }
         },
         "1": {
           "health": -25,

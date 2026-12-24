@@ -130,7 +130,8 @@
           "karma": 1,
           "tags": [
             "moneyUsage"
-          ]
+          ],
+          "effect": "wellFed"
         },
         "11": {
           "requirements": {
@@ -326,6 +327,20 @@
           },
           "removeIntroVariant": true,
           "karma": -1
+        },
+        "12": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          },
+          "money": 150,
+          "karma": -2,
+          "health": -35,
+          "effect": "confounded"
         }
       }
     },
@@ -393,7 +408,12 @@
         },
         "1": {
           "effect": "occupied",
-          "lostTime": 50
+          "lostTime": 50,
+          "requirements": {
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          }
         },
         "2": {
           "requirements": {
@@ -409,6 +429,9 @@
             },
             "excludedIntroVariants": [
               "ballad"
+            ],
+            "equipment": [
+              "heavyArmor"
             ]
           },
           "money": 150,
@@ -444,6 +467,17 @@
           "requirements": {
             "introVariant": "ballad"
           }
+        },
+        "7": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ],
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          },
+          "money": 80
         }
       }
     }

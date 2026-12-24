@@ -28,6 +28,7 @@ import { ReactionCollectorRefuseReaction } from "../../../../Lib/src/packets/int
 import {
 	SmallEventAltarContributedPacket, SmallEventAltarFirstEncounterPacket, SmallEventAltarNoContributionPacket
 } from "../../../../Lib/src/packets/smallEvents/SmallEventAltarPacket";
+import { ErrorMoneyFrozenByDebtPacket } from "../../../../Lib/src/packets/commands/ErrorPacket";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
 	asPlayer, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, react, reactWith, runSmallEvent, SmallEventRun, TEST_NOW, TestPlayer, useSmallEventHarness
@@ -260,6 +261,25 @@ describe("altar small event", () => {
 			expect(player.karma).toBe(0);
 			expect(blessingManager.contribute).not.toHaveBeenCalled();
 			expect(isBlocked(player)).toBe(false);
+		});
+
+		it("refuses the offering of a player whose money is frozen by a debt, and frees them for their next command", async () => {
+			player.isMoneyFrozen.mockReturnValue(true);
+
+			const response = await contribute(run, 1_000);
+
+			expect(packetOf(response, ErrorMoneyFrozenByDebtPacket)).toBeDefined();
+			expect(player.money).toBe(50_000);
+			expect(blessingManager.contribute).not.toHaveBeenCalled();
+			expect(isBlocked(player)).toBe(false);
+		});
+
+		it("does not announce a karma change to a player already at the bound", async () => {
+			player.addKarma.mockResolvedValue(0);
+
+			const response = await contribute(run, 1_000);
+
+			expect(packetOf(response, SmallEventAltarContributedPacket).karma).toBeUndefined();
 		});
 
 		it("adds the contribution of the player to the pool and to their missions", async () => {

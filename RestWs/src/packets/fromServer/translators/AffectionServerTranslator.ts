@@ -39,6 +39,7 @@ export default class AffectionServerTranslator {
 			alterationId: packet.alterationId,
 			cause: packet.cause,
 			...packet.remainingAffectionId ? { remainingAffectionId: packet.remainingAffectionId } : {},
+			...packet.caughtAffectionId ? { caughtAffectionId: packet.caughtAffectionId } : {},
 			...healingRestored(packet) ? { healingRestored: true } : {},
 			...packet.healthRecovered ? { healthRecovered: packet.healthRecovered } : {},
 			...packet.healthAffectionShare ? { healthAffectionShare: packet.healthAffectionShare } : {}

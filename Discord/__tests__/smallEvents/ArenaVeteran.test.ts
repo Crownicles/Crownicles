@@ -118,6 +118,15 @@ describe("Brann, the arena veteran", () => {
 		expect(text).toContain(`**1** ${CrowniclesIcons.unitValues.token}`);
 	});
 
+	it("keeps the task and its reason in the reminders of a scenery", async () => {
+		vi.spyOn(Math, "random").mockReturnValue(0.999);
+		const text = renderedText(await meet({
+			interaction: ARENA_VETERAN_INTERACTIONS.REMINDER, stepId: "crystals", sceneries: ["desert"]
+		}));
+		expect(text).toContain("Brann a tendu une toile entre deux piquets");
+		expect(text).toContain("*Sans ces cristaux, le voile ne cache rien.*");
+	});
+
 	it("lists the materials he asks for with those already owned", async () => {
 		const text = renderedText(await meet({
 			interaction: ARENA_VETERAN_INTERACTIONS.STEP_ENTRUSTED, stepId: "veilWeave", objectives: MATERIAL_OBJECTIVES

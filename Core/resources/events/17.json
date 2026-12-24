@@ -12,7 +12,10 @@
             },
             "defense": {
               "min": 280
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -10,
           "effect": "confounded"
@@ -64,7 +67,10 @@
             },
             "defense": {
               "min": 510
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -10,
           "effect": "confounded"
@@ -76,7 +82,10 @@
             },
             "defense": {
               "min": 760
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -10,
           "effect": "confounded"
@@ -88,6 +97,14 @@
             ]
           },
           "health": 25
+        },
+        "10": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "health": 20
         }
       }
     },
@@ -409,9 +426,21 @@
           "requirements": {
             "attack": {
               "min": 700
-            }
+            },
+            "equipment": [
+              "weapon"
+            ]
           },
           "health": 15
+        },
+        "5": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            }
+          },
+          "health": 15,
+          "money": 80
         }
       }
     },
@@ -466,7 +495,8 @@
             ]
           },
           "health": 40,
-          "petLove": 2
+          "petLove": 2,
+          "effect": "wellFed"
         },
         "3": {
           "requirements": {

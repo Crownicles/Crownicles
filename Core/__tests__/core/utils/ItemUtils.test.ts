@@ -1206,7 +1206,6 @@ describe('ItemUtils - giveItemToPlayer', () => {
 			const callbackResponse = await endCollector({ type: ReactionCollectorItemAcceptDrinkPotionReaction.name });
 
 			expect(mockPlayer.addHealth).toHaveBeenCalledWith(expect.objectContaining({ amount: 40 }));
-			expect(mockPlayer.save).toHaveBeenCalledOnce();
 			expect(MissionsController.update).toHaveBeenCalledWith(mockPlayer, callbackResponse, { missionId: "findOrBuyItem" });
 			expect(MissionsController.update).toHaveBeenCalledWith(mockPlayer, callbackResponse, { missionId: "drinkPotion" });
 			expect(mockPlayer.addMoney).not.toHaveBeenCalled();
@@ -1223,7 +1222,6 @@ describe('ItemUtils - giveItemToPlayer', () => {
 			const callbackResponse = await endCollector({ type: ReactionCollectorItemChoiceDrinkPotionReaction.name });
 
 			expect(mockPlayer.addHealth).toHaveBeenCalledWith(expect.objectContaining({ amount: 40 }));
-			expect(mockPlayer.save).toHaveBeenCalledOnce();
 			expect(MissionsController.update).toHaveBeenCalledWith(mockPlayer, callbackResponse, { missionId: "findOrBuyItem" });
 			expect(MissionsController.update).toHaveBeenCalledWith(mockPlayer, callbackResponse, { missionId: "drinkPotion" });
 			expect(mockPlayer.addMoney).not.toHaveBeenCalled();
@@ -1238,6 +1236,8 @@ describe('ItemUtils - giveItemToPlayer', () => {
 		beforeEach(() => {
 			// Reset mocks
 			mockPlayer.giveItem.mockResolvedValue(false);
+			mockPlayer.insideCity = false;
+			mockPlayer.canShortenActivityWithTimePotion = vi.fn().mockReturnValue(true);
 			mockInventoryInfo.slotLimitForCategory.mockReturnValue(1);
 
 			// Create a TIME_SPEEDUP potion mock
@@ -1348,6 +1348,18 @@ describe('ItemUtils - giveItemToPlayer', () => {
 			await giveItemToPlayer(mockResponse, mockContext, mockPlayer, mockTimePotion);
 
 			expect(drinkReactionOffered()).toBe(true);
+		});
+
+		it.each([
+			['asleep or in jail', false, false],
+			['in a city', true, true]
+		])('should not offer to drink a TIME_SPEEDUP potion right away while %s, like /drink', async (_state, insideCity, canShorten) => {
+			mockPlayer.insideCity = insideCity;
+			mockPlayer.canShortenActivityWithTimePotion.mockReturnValue(canShorten);
+
+			await giveItemToPlayer(mockResponse, mockContext, mockPlayer, mockTimePotion);
+
+			expect(drinkReactionOffered()).toBe(false);
 		});
 
 		it('should allow drinking a potion from the multi-slot choice', async () => {

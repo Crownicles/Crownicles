@@ -14,6 +14,9 @@
             "petIds": [
               44
             ]
+          },
+          "requirements": {
+            "hasPet": false
           }
         },
         "3": {
@@ -21,7 +24,12 @@
         },
         "4": {
           "effect": "sick",
-          "health": -10
+          "health": -10,
+          "requirements": {
+            "speed": {
+              "max": 349
+            }
+          }
         },
         "5": {
           "requirements": {
@@ -62,7 +70,8 @@
               "max": 129
             }
           },
-          "health": -30
+          "health": -12,
+          "effect": "sick"
         },
         "9": {
           "requirements": {
@@ -106,7 +115,10 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           }
         },
         "3": {
@@ -161,7 +173,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "health": 12
+          "health": 25
         },
         "9": {
           "requirements": {
@@ -189,6 +201,13 @@
             ]
           },
           "petLove": 1
+        },
+        "12": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          }
         }
       }
     },
@@ -236,7 +255,8 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 20
+          "lostTime": 20,
+          "money": 80
         },
         "6": {
           "requirements": {

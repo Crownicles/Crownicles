@@ -82,7 +82,8 @@
           "health": 10,
           "money": -300,
           "tags": [
-            "moneyUsage"
+            "moneyUsage",
+            "drinkAlcohol"
           ]
         },
         "7": {
@@ -215,7 +216,10 @@
         },
         "2": {
           "effect": "drunk",
-          "karma": -1
+          "karma": -1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "3": {
           "requirements": {

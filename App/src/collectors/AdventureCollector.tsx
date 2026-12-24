@@ -48,6 +48,7 @@ import {
 	EventJournal, EventOutcomeScreen, usePlayerPseudo
 } from "@/src/collectors/EventOutcomeScreen";
 import { plainStory } from "@/src/display/Markdown";
+import { SailCollector } from "@/src/components/SailReinforcement";
 import { TokenMerchantAway } from "@/src/components/TokenMerchantAway";
 import { DestinationMap } from "@/src/components/WorldMap";
 import {
@@ -247,6 +248,7 @@ type AdventureCollectorProps = {
 const SPECIALIZED_COLLECTORS: Partial<Record<ReactionCollectorData["type"], ComponentType<AdventureCollectorProps>>> = {
 	[REPORT_COLLECTOR_DATA_KINDS.USE_TOKENS]: TokenUseCollector,
 	[REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT]: TokenMerchantCollector,
+	[REPORT_COLLECTOR_DATA_KINDS.REINFORCE_SAIL]: SailCollector,
 	[REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT]: PveFightCollector,
 	[CITY_DATA_KINDS.CITY]: CityCollector,
 	[SHOP_DATA_KINDS.COLLECTOR]: ShopCollector,

@@ -4,7 +4,7 @@
       "outcomes": {
         "0": {
           "effect": "sick",
-          "health": -30,
+          "health": -8,
           "karma": 1
         },
         "1": {
@@ -225,9 +225,21 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "money": 180,
+          "karma": -10
+        },
+        "7": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "randomItem": {},
           "karma": -10
         }
       }
@@ -237,7 +249,8 @@
         "0": {
           "effect": "occupied",
           "lostTime": 20,
-          "karma": 3
+          "karma": 3,
+          "health": 8
         },
         "1": {
           "requirements": {
@@ -293,5 +306,8 @@
     {
       "mapId": 7
     }
+  ],
+  "tags": [
+    "meetHermit"
   ]
 }

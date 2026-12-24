@@ -24,6 +24,7 @@ const OPTIONAL_TRAVEL_FIELDS = [
 	"tokens",
 	"wakeUp",
 	"setOff",
+	"sail",
 	"healthAlert",
 	"debt",
 	"debtShortfall"

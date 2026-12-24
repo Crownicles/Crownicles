@@ -5,6 +5,7 @@ import {
 	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../../../Lib/src/packets/CrowniclesPacket";
 import {
+	CommandReportReinforceSailPacketReq,
 	CommandReportSetOffPacketReq,
 	CommandReportTravelSummaryRes,
 	CommandReportUseTokensPacketReq,
@@ -15,6 +16,7 @@ import {
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
 import { Effect } from "../../../../../../Lib/src/types/Effect";
 import { Constants } from "../../../../../../Lib/src/constants/Constants";
+import { SailConstants } from "../../../../../../Lib/src/constants/SailConstants";
 import { Language } from "../../../../../../Lib/src/Language";
 import { StringUtils } from "../../../../utils/StringUtils";
 import {
@@ -44,6 +46,7 @@ import { addDeathThreatFields } from "./DeathThreatFields";
 
 const TRAVEL_BUTTON_IDS = {
 	USE_TOKENS: "useTokens",
+	REINFORCE_SAIL: "reinforceSail",
 	HEAL: REMEDIES_BUTTON_ID,
 	WAKE_UP: "wakeUp",
 	SET_OFF: "setOff"
@@ -59,6 +62,7 @@ type TravelRequestButtonId = Exclude<TravelButtonId, typeof TRAVEL_BUTTON_IDS.HE
  */
 const TRAVEL_BUTTON_REQUESTS: Record<TravelRequestButtonId, () => CrowniclesPacket> = {
 	[TRAVEL_BUTTON_IDS.USE_TOKENS]: () => makePacket(CommandReportUseTokensPacketReq, {}),
+	[TRAVEL_BUTTON_IDS.REINFORCE_SAIL]: () => makePacket(CommandReportReinforceSailPacketReq, {}),
 	[TRAVEL_BUTTON_IDS.WAKE_UP]: () => makePacket(CommandReportWakeUpPacketReq, {}),
 	[TRAVEL_BUTTON_IDS.SET_OFF]: () => makePacket(CommandReportSetOffPacketReq, {})
 };
@@ -366,6 +370,7 @@ type CurrencyButtonConfig = {
 	customId: string;
 	sufficientLabelKey: string;
 	insufficientLabelKey: string;
+	insufficientLabelParams?: Record<string, unknown>;
 	emoji: string;
 	sufficientStyle: ButtonStyle;
 	enabledWhenInsufficient?: boolean;
@@ -379,7 +384,10 @@ function createCurrencyButtonFromPacket(config: CurrencyButtonConfig, lng: Langu
 		customId: config.customId,
 		hasEnough: config.resource.canAfford,
 		sufficientLabel: i18n.t(config.sufficientLabelKey, { lng }),
-		insufficientLabel: i18n.t(config.insufficientLabelKey, { lng }),
+		insufficientLabel: i18n.t(config.insufficientLabelKey, {
+			lng,
+			...config.insufficientLabelParams
+		}),
 		emoji: config.emoji,
 		sufficientStyle: config.sufficientStyle,
 		enabledWhenInsufficient: config.enabledWhenInsufficient
@@ -397,6 +405,17 @@ const TRAVEL_CURRENCY_BUTTONS: ((packet: CommandReportTravelSummaryRes) => Curre
 		emoji: CrowniclesIcons.unitValues.token,
 		sufficientStyle: ButtonStyle.Primary,
 		enabledWhenInsufficient: true
+	}),
+	(packet): CurrencyButtonConfig => ({
+		resource: packet.sail && {
+			canAfford: packet.sail.canReinforce
+		},
+		customId: TRAVEL_BUTTON_IDS.REINFORCE_SAIL,
+		sufficientLabelKey: "commands:report.reinforceSail.button",
+		insufficientLabelKey: "commands:report.reinforceSail.buttonMissingMaterials",
+		insufficientLabelParams: { quantity: SailConstants.MATERIAL_QUANTITY },
+		emoji: CrowniclesIcons.inventory.materials,
+		sufficientStyle: ButtonStyle.Primary
 	})
 ];
 
@@ -438,7 +457,7 @@ function buildTravelActionRow(packet: CommandReportTravelSummaryRes, lng: Langua
 	}
 	row.addComponents(...createActivityExitButtons(packet, lng));
 	if (packet.affectionSheet) {
-		row.addComponents(createRemediesButton(lng));
+		row.addComponents(createRemediesButton(packet.affectionSheet, lng));
 	}
 	return row.components.length > 0 ? row : null;
 }
@@ -447,6 +466,7 @@ function hasInteractiveButton(packet: CommandReportTravelSummaryRes): boolean {
 	// The token button is always interactive: advance when affordable, otherwise open the merchant
 	return [
 		packet.tokens,
+		packet.sail?.canReinforce,
 		packet.affectionSheet,
 		packet.wakeUp,
 		packet.setOff?.canSetOff

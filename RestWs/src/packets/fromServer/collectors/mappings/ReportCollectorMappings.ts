@@ -4,6 +4,7 @@ import {
 	ReactionCollectorStayInCityReaction
 } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorChooseDestination";
 import { ReactionCollectorUseTokensData } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorUseTokens";
+import { ReactionCollectorReinforceSailData } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorReinforceSail";
 import { ReactionCollectorPveFightData } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorPveFight";
 import {
 	ReactionCollectorTokenMerchantBuyReaction, ReactionCollectorTokenMerchantData
@@ -41,6 +42,10 @@ export const reportCollectorDataMappings: DataMapping[] = [
 		playerMoney: data.playerMoney,
 		playerTokens: data.playerTokens,
 		amounts: data.amounts
+	})),
+	defineDataMapping(ReactionCollectorReinforceSailData, REPORT_COLLECTOR_DATA_KINDS.REINFORCE_SAIL, data => ({
+		damage: data.damage,
+		materials: data.materials.map(material => ({ ...material }))
 	})),
 	defineDataMapping(ReactionCollectorPveFightData, REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT, data => ({
 		monster: { ...data.monster },

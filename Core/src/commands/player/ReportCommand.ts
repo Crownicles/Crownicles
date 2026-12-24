@@ -6,6 +6,7 @@ import {
 	CommandReportPacketReq,
 	CommandReportSetOffPacketReq,
 	CommandReportStayInCity,
+	CommandReportReinforceSailPacketReq,
 	CommandReportUseTokensPacketReq,
 	CommandReportWakeUpPacketReq
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
@@ -92,6 +93,7 @@ import {
 import {
 	buildCityRestData, getAvailableCityServices
 } from "../../core/report/ReportCityServiceAvailability";
+import { offerToReinforceSail } from "../../core/report/ReportSailService";
 import { USE_TOKENS_VALIDATION_REASONS } from "../../core/report/ReportValidationConstants";
 import {
 	cureAffectionUnderLock, endFinishedAlterationsUnderLock, runUnderAlterationsLock
@@ -370,6 +372,24 @@ export default class ReportCommand {
 		}
 
 		createUseTokensCollector(player, validation.tokenCost, context, response);
+	}
+
+	/**
+	 * Reinforce the sail of the boat leaving the PVE island to arrive sooner
+	 */
+	@commandRequires(CommandReportReinforceSailPacketReq, {
+		action: BLOCKABLE_ACTIONS.REPORT,
+		notBlocked: true,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.DEAD,
+		whereAllowed: CommandUtils.WHERE.EVERYWHERE
+	})
+	static async reinforceSail(
+		response: CrowniclesPacket[],
+		player: Player,
+		_packet: CommandReportReinforceSailPacketReq,
+		context: PacketContext
+	): Promise<void> {
+		await offerToReinforceSail(player, context, response);
 	}
 
 	/**

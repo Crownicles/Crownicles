@@ -336,9 +336,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 			},
 			endCallback
 		);
-		const packet = collectorInstance.build();
-		response.push(packet);
-		BlockingUtils.blockPlayer(player.keycloakId, BlockingConstants.REASONS.PET_FOOD_SMALL_EVENT);
+		response.push(collectorInstance.block(player.keycloakId, BlockingConstants.REASONS.PET_FOOD_SMALL_EVENT).build());
 		return Promise.resolve();
 	}
 };

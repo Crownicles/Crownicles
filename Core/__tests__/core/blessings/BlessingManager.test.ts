@@ -15,8 +15,13 @@ import {
 import { PacketUtils } from "../../../src/core/utils/PacketUtils";
 import { crowniclesInstance } from "../../../src/app";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
-import { PlayerMissionsInfo } from "../../../src/core/database/game/models/PlayerMissionsInfo";
+import {
+	PlayerMissionsInfo, PlayerMissionsInfos
+} from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { Players } from "../../../src/core/database/game/models/Player";
+import { withLockedPlayerAndMissions } from "../../../src/core/utils/withLockedPlayerAndMissions";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { runInFakeTransaction } from "../FakeTransaction";
 import { BlessingAnnouncementPacket } from "../../../../Lib/src/packets/announcements/BlessingAnnouncementPacket";
 import { DailyMissions } from "../../../src/core/database/game/models/DailyMission";
 import { Op } from "sequelize";
@@ -62,7 +67,16 @@ vi.mock("../../../../Lib/src/utils/RandomUtils", () => ({
 }));
 
 vi.mock("../../../src/core/database/game/models/PlayerMissionsInfo", () => ({
-	PlayerMissionsInfo: { findAll: vi.fn().mockResolvedValue([]) }
+	PlayerMissionsInfo: { findAll: vi.fn().mockResolvedValue([]) },
+	PlayerMissionsInfos: { getOfPlayer: vi.fn() }
+}));
+
+vi.mock("../../../src/core/database/game/models/Player", () => ({
+	Players: { getByKeycloakId: vi.fn().mockResolvedValue(null) }
+}));
+
+vi.mock("../../../src/core/utils/withLockedPlayerAndMissions", () => ({
+	withLockedPlayerAndMissions: vi.fn()
 }));
 
 vi.mock("../../../src/core/database/game/models/DailyMission", () => ({
@@ -74,10 +88,6 @@ vi.mock("../../../src/core/database/game/models/DailyMission", () => ({
 			pointsToWin: 30
 		})
 	}
-}));
-
-vi.mock("../../../src/core/database/game/models/Player", () => ({
-	Players: { getById: vi.fn() }
 }));
 
 vi.mock("../../../../Lib/src/constants/Constants", () => ({
@@ -990,41 +1000,102 @@ describe("BlessingManager", () => {
 			await manager.forceActivateBlessing(BlessingType.DAILY_MISSION, "kc");
 
 			expect(PlayerMissionsInfo.findAll).toHaveBeenCalledWith({
-				where: { lastDailyMissionCompleted: { [Op.gte]: new Date(2026, 2, 10, 0, 0, 0) } }
+				where: {
+					lastDailyMissionCompleted: {
+						[Op.gte]: new Date(2026, 2, 10, 0, 0, 0), [Op.lt]: NOW
+					}
+				}
 			});
 			expect(DailyMissions.getOrGenerate).not.toHaveBeenCalled();
 		});
 
+		type PaidPlayer = {
+			player: Record<"addExperience" | "addMoney" | "addScore" | "save", ReturnType<typeof vi.fn>>;
+			missionInfo: {
+				addGems: ReturnType<typeof vi.fn>; hasCompletedDailyMission?: () => boolean;
+			};
+		};
+
+		/**
+		 * Players who completed their mission today, each handed by the lock helper
+		 */
+		function completedToday(playerIds: number[]): Map<number, PaidPlayer> {
+			const paid = new Map(playerIds.map(id => [id, {
+				player: {
+					id,
+					keycloakId: `kc${id}`,
+					addExperience: vi.fn().mockResolvedValue(undefined),
+					addMoney: vi.fn().mockResolvedValue(undefined),
+					addScore: vi.fn().mockResolvedValue(undefined),
+					save: vi.fn().mockResolvedValue(undefined)
+				},
+				missionInfo: { addGems: vi.fn().mockResolvedValue(undefined) }
+			}]));
+			vi.mocked(PlayerMissionsInfo.findAll).mockResolvedValue(playerIds.map(playerId => ({ playerId })) as never);
+			vi.mocked(PlayerMissionsInfos.getOfPlayer).mockImplementation(id => Promise.resolve(paid.get(id)?.missionInfo as never));
+			vi.mocked(withLockedPlayerAndMissions).mockImplementation((id, body) => body(paid.get(id)?.player as never));
+			return paid;
+		}
+
 		it("should give the daily mission rewards again to the players who already completed it", async () => {
-			const missionInfo = {
-				playerId: 7,
-				addGems: vi.fn().mockResolvedValue(undefined)
-			};
-			const player = {
-				keycloakId: "kc7",
-				addExperience: vi.fn().mockResolvedValue(undefined),
-				addMoney: vi.fn().mockResolvedValue(undefined),
-				addScore: vi.fn().mockResolvedValue(undefined),
-				save: vi.fn().mockResolvedValue(undefined)
-			};
-			vi.mocked(PlayerMissionsInfo.findAll).mockResolvedValue([missionInfo] as unknown as Awaited<ReturnType<typeof PlayerMissionsInfo.findAll>>); // Partial model fixture
-			vi.mocked(Players.getById).mockResolvedValue(player as unknown as Awaited<ReturnType<typeof Players.getById>>); // Partial model fixture
+			const paid = completedToday([7]).get(7);
+			const manager = createManager(createMockBlessing());
+
+			await manager.forceActivateBlessing(BlessingType.DAILY_MISSION, "kc");
+			await vi.waitFor(() => expect(paid?.player.save).toHaveBeenCalledOnce());
+
+			expect(paid?.missionInfo.addGems).toHaveBeenCalledWith(5, "kc7", "blessing");
+			expect(paid?.player.addExperience).toHaveBeenCalledWith({
+				amount: 100, response: [], reason: "blessing"
+			});
+			expect(paid?.player.addMoney).toHaveBeenCalledWith({
+				amount: 100, response: [], reason: "blessing"
+			});
+			expect(paid?.player.addScore).toHaveBeenCalledWith({
+				amount: 60, response: [], reason: "blessing"
+			});
+		});
+
+		it("should pay nobody before the blessing is committed, hence visible to the players completing their mission", async () => {
+			const paid = completedToday([7]).get(7);
+			const manager = createManager(createMockBlessing());
+
+			await runInFakeTransaction(async () => {
+				await manager.forceActivateBlessing(BlessingType.DAILY_MISSION, "kc");
+				expect(PlayerMissionsInfo.findAll).not.toHaveBeenCalled();
+			});
+
+			await vi.waitFor(() => expect(paid?.player.save).toHaveBeenCalledOnce());
+		});
+
+		it.each([
+			["before their offering triggered the blessing, paid again like the others", true, 1],
+			["after it, in the same transaction, already doubled", false, 0]
+		])("should tell apart the triggering player who completed their mission %s", async (_case, hadCompleted, payments) => {
+			const paid = completedToday([7, 8]);
+			const triggering = paid.get(7);
+			if (triggering) {
+				triggering.missionInfo.hasCompletedDailyMission = (): boolean => hadCompleted;
+			}
+			vi.mocked(Players.getByKeycloakId).mockResolvedValueOnce({ id: 7 } as never);
+			const manager = createManager(createMockBlessing());
+
+			await manager.forceActivateBlessing(BlessingType.DAILY_MISSION, "kc7");
+
+			await vi.waitFor(() => expect(paid.get(8)?.player.save).toHaveBeenCalledOnce());
+			expect(triggering?.missionInfo.addGems).toHaveBeenCalledTimes(payments);
+		});
+
+		it("should still pay the others when a player cannot be paid", async () => {
+			const logError = vi.spyOn(CrowniclesLogger, "errorWithObj").mockImplementation(() => undefined);
+			const paid = completedToday([7, 8]);
+			paid.get(7)?.player.addMoney.mockRejectedValue(new Error("deadlock"));
 			const manager = createManager(createMockBlessing());
 
 			await manager.forceActivateBlessing(BlessingType.DAILY_MISSION, "kc");
 
-			expect(Players.getById).toHaveBeenCalledWith(7);
-			expect(missionInfo.addGems).toHaveBeenCalledWith(5, "kc7", "blessing");
-			expect(player.addExperience).toHaveBeenCalledWith({
-				amount: 100, response: [], reason: "blessing"
-			});
-			expect(player.addMoney).toHaveBeenCalledWith({
-				amount: 100, response: [], reason: "blessing"
-			});
-			expect(player.addScore).toHaveBeenCalledWith({
-				amount: 60, response: [], reason: "blessing"
-			});
-			expect(player.save).toHaveBeenCalledOnce();
+			await vi.waitFor(() => expect(paid.get(8)?.player.save).toHaveBeenCalledOnce());
+			expect(logError).toHaveBeenCalledOnce();
 		});
 	});
 

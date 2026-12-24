@@ -38,7 +38,6 @@ import { CrowniclesSunday } from "./cronJobs/CrowniclesSunday";
 import { CrowniclesMonday } from "./cronJobs/CrowniclesMonday";
 import { CrowniclesEach10Minutes } from "./cronJobs/CrowniclesEach10Minutes";
 import { CrowniclesChristmas } from "./cronJobs/CrowniclesChristmas";
-import { ReleaseGift } from "./ReleaseGift";
 import { getKingChallengeThresholds } from "../kingChallenge/KingChallenge";
 import { insertMissingKingGuards } from "../fights/kingGuards/KingGuardMatchmaking";
 import { syncRecipeEntitlementsIfRulesChanged } from "../cooking/RecipeEntitlements";
@@ -272,9 +271,6 @@ export class Crownicles {
 			asMilliseconds(TimeoutFunctionsConstants.RECOVERY_NOTIFICATIONS),
 			{ startImmediately: true }
 		);
-
-		ReleaseGift.apply()
-			.then();
 
 		startResilientLoop(
 			PERIODIC_LOOPS.ENERGY_REGEN,

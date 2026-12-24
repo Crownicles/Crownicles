@@ -42,7 +42,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "health": 15,
+          "health": 25,
           "karma": 1,
           "randomItem": {
             "rarity": {
@@ -250,6 +250,14 @@
             ],
             "petTags": [
               "keenNose"
+            ],
+            "excludedPetTypeIds": [
+              21,
+              28,
+              42,
+              56,
+              57,
+              60
             ]
           },
           "money": -60,
@@ -437,5 +445,8 @@
     {
       "mapId": 27
     }
+  ],
+  "tags": [
+    "meetHermit"
   ]
 }

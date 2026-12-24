@@ -168,11 +168,12 @@
         "0": {
           "effect": "occupied",
           "lostTime": 30,
-          "money": -50,
+          "money": -20,
           "tags": [
             "drinkAlcohol",
             "moneyUsage"
-          ]
+          ],
+          "health": 5
         },
         "1": {},
         "2": {
@@ -184,7 +185,7 @@
               "min": 50
             }
           },
-          "health": 10
+          "health": 25
         },
         "4": {
           "requirements": {
@@ -225,7 +226,8 @@
       "outcomes": {
         "0": {
           "money": 300,
-          "karma": -8
+          "karma": -8,
+          "forceLeaveCity": true
         },
         "1": {
           "effect": "jailed",
@@ -233,7 +235,12 @@
           "karma": -8,
           "tags": [
             "moneyUsage"
-          ]
+          ],
+          "requirements": {
+            "speed": {
+              "max": 350
+            }
+          }
         },
         "2": {
           "requirements": {
@@ -261,7 +268,8 @@
             }
           },
           "money": 200,
-          "karma": -12
+          "karma": -12,
+          "forceLeaveCity": true
         },
         "5": {
           "requirements": {
@@ -357,7 +365,21 @@
             ]
           },
           "money": 200,
-          "karma": -10
+          "karma": -10,
+          "forceLeaveCity": true
+        },
+        "12": {
+          "requirements": {
+            "speed": {
+              "min": 351
+            }
+          },
+          "money": -250,
+          "karma": -6,
+          "forceLeaveCity": true,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     },
@@ -395,7 +417,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "health": 10,
+          "health": 20,
           "karma": 1
         },
         "5": {

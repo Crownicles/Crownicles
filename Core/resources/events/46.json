@@ -336,10 +336,12 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
-          "effect": "occupied",
-          "lostTime": 120
+          "money": 150
         },
         "8": {
           "consumeMaterials": {

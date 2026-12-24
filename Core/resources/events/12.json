@@ -52,7 +52,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -10,
           "effect": "confounded"
@@ -86,7 +89,7 @@
               "min": 700
             }
           },
-          "health": 5
+          "health": 25
         },
         "3": {
           "requirements": {
@@ -101,7 +104,8 @@
             "petTags": [
               "mount"
             ]
-          }
+          },
+          "effect": "soaked"
         },
         "5": {
           "effect": "freezing"
@@ -110,10 +114,21 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -10,
           "effect": "confounded"
+        },
+        "7": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "effect": "soaked"
         }
       }
     },

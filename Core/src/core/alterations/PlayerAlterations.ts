@@ -38,7 +38,10 @@ import { logAfterCommit } from "../database/logs/logAfterCommit";
 import {
 	logAlterationEnd, snapshotAlteration
 } from "./AlterationEndLogs";
-import { pendingTriggerData } from "./AffectionSheet";
+import {
+	pendingTriggerData, tellFallenAffection
+} from "./AffectionSheet";
+import { drawCaughtAffection } from "./CaughtCold";
 import { TimeConstants } from "../../../../Lib/src/constants/TimeConstants";
 import type { HealthPotionRelief } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 
@@ -95,12 +98,13 @@ function activityHealth(player: Player, activity: Effect, date: Date): number {
 }
 
 /**
- * Credit the health of the activity that just ended
+ * Credit the health of the alteration that just ended
  */
-async function creditActivityHealthUnderLock(
+async function creditEndHealthUnderLock(
 	player: Locked<Player>,
 	request: AlterationEndRequest,
-	recovered: number
+	recovered: number,
+	reason: NumberChangeReason
 ): Promise<Pick<EndedAlteration, "healthRecovered" | "healthAffectionShare">> {
 	if (recovered <= 0) {
 		return {};
@@ -110,7 +114,7 @@ async function creditActivityHealthUnderLock(
 		amount: recovered,
 		response: request.response,
 		inlineAffectionShare: true,
-		reason: NumberChangeReason.SLEEP
+		reason
 	});
 	return {
 		healthRecovered: change.applied,
@@ -139,7 +143,7 @@ async function clearActivityUnderLock(player: Locked<Player>, request: Alteratio
 		// IGNORE: without a reason from the caller, the skipped time is not logged
 		await TravelTime.removeEffect(player, request.reason ?? NumberChangeReason.IGNORE);
 	}
-	const health = await creditActivityHealthUnderLock(player, request, recovered);
+	const health = await creditEndHealthUnderLock(player, request, recovered, NumberChangeReason.SLEEP);
 	const followingPackets: CrowniclesPacket[] = [];
 	if (isNatural && activity.naturalEndRemedy) {
 		await cureAffectionUnderLock(player, activity.naturalEndRemedy, {
@@ -168,6 +172,11 @@ export function advanceAffection(player: Player, time: Millisecond): void {
 	}
 	player.affectionStartDate = new Date(player.affectionStartDate.valueOf() - time);
 	player.affectionEndDate = new Date(player.affectionEndDate.valueOf() - time);
+
+	// Moved along, so that a ration eaten before this affection stays before it (see hasEatenRationDuringAffection)
+	if (player.rationEatenAt) {
+		player.rationEatenAt = new Date(player.rationEatenAt.valueOf() - time);
+	}
 }
 
 /**
@@ -221,8 +230,12 @@ async function clearAffectionUnderLock(player: Locked<Player>, request: Alterati
 		emptyAffectionSlot(player);
 	}
 	await player.save();
+	const recovered = request.cause === ALTERATION_END_CAUSES.NATURAL && !player.isDead()
+		? Math.round(player.getMaxHealth() * (affection.effects.naturalEndHealthRatio ?? 0))
+		: 0;
 	return {
 		alteration: affection,
+		...await creditEndHealthUnderLock(player, request, recovered, NumberChangeReason.AFFECTION),
 		followingPackets: []
 	};
 }
@@ -247,7 +260,12 @@ function isEndPacketOf(packet: CrowniclesPacket, player: Player, alterationId: s
 /**
  * Tell the end, at most once per response, then the ends it caused
  */
-function pushEndPacket(player: Player, ended: EndedAlteration, request: AlterationEndRequest, date: Date): void {
+function pushEndPacket(player: Player, ended: EndedAlteration, request: AlterationEndRequest, end: {
+	date: Date; caught: Effect | null;
+}): void {
+	const {
+		date, caught
+	} = end;
 	const alterationId = ended.alteration.id;
 	const alreadyTold = request.response.some(packet => isEndPacketOf(packet, player, alterationId));
 	if (isToldEnd(ended, request) && !alreadyTold) {
@@ -257,11 +275,24 @@ function pushEndPacket(player: Player, ended: EndedAlteration, request: Alterati
 			alterationId,
 			cause: request.cause,
 			...remainingAffection ? { remainingAffectionId: remainingAffection.id } : {},
+			...caught ? { caughtAffectionId: caught.id } : {},
 			...ended.healthRecovered ? { healthRecovered: ended.healthRecovered } : {},
 			...ended.healthAffectionShare ? { healthAffectionShare: ended.healthAffectionShare } : {}
 		}));
 	}
 	request.response.push(...ended.followingPackets);
+}
+
+/**
+ * Give the player what they caught at the end of an affection, told only in their own response
+ */
+async function catchAffectionUnderLock(player: Locked<Player>, caught: Effect, notice: AlterationNotice, date: Date): Promise<void> {
+	await applyAffectionUnderLock(player, caught, {
+		date, reason: NumberChangeReason.AFFECTION, response: notice.response
+	});
+	if (notice.notify) {
+		await tellFallenAffection(player, caught, notice.response, null);
+	}
 }
 
 /**
@@ -287,10 +318,16 @@ export async function endAlterationUnderLock(player: Locked<Player>, request: Al
 		following: request.remainingAffection,
 		date
 	});
-	if (request.cause !== ALTERATION_END_CAUSES.REPLACED) {
+	if (request.cause !== ALTERATION_END_CAUSES.REPLACED && !ended.alteration.isBeneficial) {
 		await MissionsController.update(player, request.response, { missionId: "recoverAlteration" });
 	}
-	pushEndPacket(player, ended, request, date);
+	const caught = request.cause === ALTERATION_END_CAUSES.NATURAL ? drawCaughtAffection(player, ended.alteration) : null;
+	pushEndPacket(player, ended, request, {
+		date, caught
+	});
+	if (caught) {
+		await catchAffectionUnderLock(player, caught, request, date);
+	}
 	return true;
 }
 
@@ -470,6 +507,19 @@ export async function endFinishedAlterationsUnderLock(player: Locked<Player>, no
 	});
 }
 
+/**
+ * End the finished alterations of a player whose command reads them without going through /report: a sleep already over
+ * must give its health and its cure first
+ * @param player - The player, without pending changes
+ * @param response
+ */
+export async function settleFinishedAlterations(player: Player, response: CrowniclesPacket[]): Promise<void> {
+	await runUnderAlterationsLock(player, lockedPlayer => endFinishedAlterationsUnderLock(lockedPlayer, {
+		response,
+		notify: true
+	}));
+}
+
 export async function endAffectionIfDueUnderLock(player: Locked<Player>, notice: AlterationNotice): Promise<void> {
 	if (!player.isAffectionDue(notice.date ?? new Date())) {
 		return;
@@ -540,8 +590,7 @@ export type AffectionApplication = {
 /**
  * What the affection slot of the player holds once the given affection arrives
  */
-function resolveArrival(player: Player, incoming: TimedAffection, date: Date): AffectionArrival {
-	const current = player.getAffection(date);
+function resolveArrival(player: Player, incoming: TimedAffection, date: Date, current = player.getAffection(date)): AffectionArrival {
 	if (!current) {
 		return {
 			...incoming,
@@ -567,22 +616,28 @@ export type AffectionProlongation = {
  * What an affection arriving now would do to the affection of the player, to tell the cost of an exit before the player
  * chooses it: the current affection it would only prolong, and by how much. Null when it would take the slot
  * @param player
- * @param incoming
- * @param duration - The duration of the arriving affection
+ * @param incoming - The arriving affection and its duration
  * @param date
+ * @param current - The affection it meets, when the exit first changes the one of the player
  */
-export function getAffectionProlongation(player: Player, incoming: Effect, duration: Millisecond, date: Date): AffectionProlongation | null {
+export function getAffectionProlongation(player: Player, incoming: Pick<TimedAffection, "affection" | "duration">, date: Date, current = player.getAffection(date)): AffectionProlongation | null {
 	const arrival = resolveArrival(player, {
-		affection: incoming,
-		duration,
+		...incoming,
 		inheritedFrom: []
-	}, date);
+	}, date, current);
 	return arrival.keepsCurrent
 		? {
 			affection: arrival.affection,
 			extension: asMilliseconds(arrival.duration - player.affectionRemainingTime(date))
 		}
 		: null;
+}
+
+/**
+ * Whether the arriving affection changes nothing: a full stomach on a harmful affection, a hunger on a full stomach
+ */
+function changesNothing(player: Player, arrival: AffectionArrival, date: Date): boolean {
+	return arrival.keepsCurrent && arrival.duration === player.affectionRemainingTime(date);
 }
 
 /**
@@ -608,6 +663,9 @@ export async function applyAffectionUnderLock(player: Locked<Player>, affection:
 		inheritedFrom: []
 	};
 	const arrival = resolveArrival(player, incoming, date);
+	if (changesNothing(player, arrival, date)) {
+		return arrival.affection;
+	}
 
 	// A fusion or a longer affection takes the place of the current one: it ends, replaced
 	const replaced = !arrival.keepsCurrent && player.getAffection(date) ? snapshotAlteration(player, ALTERATION_SLOTS.AFFECTION) : null;

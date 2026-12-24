@@ -15,7 +15,7 @@ import {
 } from "@/src/display/OutcomeEffects";
 import { petShortField } from "@/src/display/PetDisplay";
 import {
-	anySmallEventText, Sceneries, smallEventIntro, withKarmaTrend
+	anySmallEventText, gearParams, Sceneries, smallEventIntro, withKarmaTrend
 } from "@/src/display/SmallEventTexts";
 import type { Effect } from "@/src/design/Sections";
 import { i18n } from "@/src/translations/i18n";
@@ -122,13 +122,17 @@ function altarEffects(result: Result<"altar">): Effect[] {
 	]);
 }
 
-function badPetDetails(result: Result<"badPet">, sceneries: Sceneries): OutcomeDetails {
+/** The equipment of the player, for the two encounters whose stories tell it. */
+type Gear = SmallEventChoiceResultRes["gear"];
+
+function badPetDetails(result: Result<"badPet">, sceneries: Sceneries, gear: Gear): OutcomeDetails {
 	return {
 		story: any(sceneries, `badPet.outcomes.${result.actionId}.${result.loveLost === 0 ? "success" : "fail"}`, {
 			pet: petShortField({
 				typeId: result.petId, sex: result.sex, ...result.petNickname ? { nickname: result.petNickname } : {}
 			}),
-			context: sexContext(result.sex === "f")
+			context: sexContext(result.sex === "f"),
+			...gearParams(gear)
 		}),
 		effects: []
 	};
@@ -156,10 +160,12 @@ function cartDetails(result: Result<"cart">, sceneries: Sceneries): OutcomeDetai
 	};
 }
 
-function fightPetDetails(result: Result<"fightPet">, sceneries: Sceneries): OutcomeDetails {
+function fightPetDetails(result: Result<"fightPet">, sceneries: Sceneries, gear: Gear): OutcomeDetails {
 	const success = result.outcome === "success";
 	return {
-		story: t(`fightPet.fightPetActions.${result.actionId}.${success ? "success" : "failure"}`, { context: sexContext(result.isFemale) })
+		story: t(`fightPet.fightPetActions.${result.actionId}.${success ? "success" : "failure"}`, {
+			context: sexContext(result.isFemale), ...gearParams(gear)
+		})
 			+ (success ? t("fightPet.rageUpFormat", { rageUpDescription: any(sceneries, "fightPet.rageUpDescriptions") }) : ""),
 		effects: []
 	};
@@ -366,7 +372,7 @@ function shopDetails(result: Result<"shop" | "epicShop">, sceneries: Sceneries):
 	};
 }
 
-type DetailsBuilders = { [Event in SmallEventChoiceResult["event"]]: (result: Result<Event>, sceneries: Sceneries) => OutcomeDetails };
+type DetailsBuilders = { [Event in SmallEventChoiceResult["event"]]: (result: Result<Event>, sceneries: Sceneries, gear: Gear) => OutcomeDetails };
 
 const RESULT_DETAILS: DetailsBuilders = {
 	altar: (result, sceneries) => ({
@@ -392,11 +398,11 @@ const RESULT_DETAILS: DetailsBuilders = {
 };
 
 function resultDetails({
-	result, sceneries, karma
+	result, sceneries, gear, karma
 }: SmallEventChoiceResultRes): OutcomeDetails {
 	// TypeScript cannot tie the looked-up builder to the narrowed result of the same event.
-	const build = RESULT_DETAILS[result.event] as (result: SmallEventChoiceResult, sceneries: Sceneries) => OutcomeDetails;
-	const details = build(result, sceneries);
+	const build = RESULT_DETAILS[result.event] as (result: SmallEventChoiceResult, sceneries: Sceneries, gear: Gear) => OutcomeDetails;
+	const details = build(result, sceneries, gear);
 	return {
 		...details, story: withKarmaTrend(details.story, karma)
 	};

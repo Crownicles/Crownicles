@@ -15,5 +15,8 @@
     "heavyAttack",
     "benediction",
     "resting"
+  ],
+  "tags": [
+    "armored"
   ]
 }

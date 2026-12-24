@@ -43,6 +43,16 @@ type RequirementsWithoutBlocked = Omit<Requirements, "notBlocked">;
 type RequirementCheck = () => boolean | Promise<boolean>;
 
 /**
+ * Map links of each location a command can be allowed at, read lazily because the map cache is filled at startup
+ */
+const MAP_LINKS_BY_LOCATION: Record<WhereAllowed, () => number[]> = {
+	[WhereAllowed.CONTINENT]: () => MapCache.continentMapLinks,
+	[WhereAllowed.PVE_BOAT_ENTRY]: () => MapCache.boatEntryMapLinks,
+	[WhereAllowed.PVE_ISLAND]: () => MapCache.pveIslandMapLinks,
+	[WhereAllowed.PVE_BOAT_EXIT]: () => MapCache.boatExitMapLinks
+};
+
+/**
  * Check that the player reached the level required by the command
  * @param player
  * @param response
@@ -213,26 +223,7 @@ export abstract class CommandUtils {
 			return true;
 		}
 
-		let allowed = false;
-
-		for (const allowedLocation of whereAllowed) {
-			switch (allowedLocation) {
-				case WhereAllowed.CONTINENT:
-					allowed = allowed || MapCache.continentMapLinks.includes(mapLinkId);
-					break;
-				case WhereAllowed.PVE_BOAT_ENTRY:
-					allowed = allowed || MapCache.boatEntryMapLinks.includes(mapLinkId);
-					break;
-				case WhereAllowed.PVE_ISLAND:
-					allowed = allowed || MapCache.pveIslandMapLinks.includes(mapLinkId);
-					break;
-				case WhereAllowed.PVE_BOAT_EXIT:
-					allowed = allowed || MapCache.boatExitMapLinks.includes(mapLinkId);
-					break;
-				default:
-					break;
-			}
-		}
+		const allowed = whereAllowed.some(allowedLocation => MAP_LINKS_BY_LOCATION[allowedLocation]().includes(mapLinkId));
 
 		if (!allowed) {
 			response.push(makePacket(RequirementWherePacket, {}));

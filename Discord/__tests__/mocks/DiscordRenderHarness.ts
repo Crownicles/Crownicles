@@ -88,6 +88,11 @@ export type FakeInteraction = {
 	followUp: (payload: unknown) => Promise<Message>;
 	respond: (payload: unknown) => Promise<Message>;
 	replyWithMessage: (payload: unknown) => Promise<Message>;
+
+	/**
+	 * The only way to edit an ephemeral message
+	 */
+	webhook: { editMessage: (message: Message, payload: unknown) => Promise<void> };
 	deferReply: () => Promise<void>;
 	deleteReply: () => Promise<void>;
 	isButton: () => boolean;
@@ -169,6 +174,12 @@ function fakeInteraction(user: FakeUser, lng: Language): FakeInteraction {
 		followUp: record("followUp"),
 		respond: record("respond"),
 		replyWithMessage: record("replyWithMessage"),
+		webhook: {
+			editMessage: (_message, payload): Promise<void> => {
+				recordMessage(messages, "webhook.editMessage", payload);
+				return Promise.resolve();
+			}
+		},
 		deferReply: (): Promise<void> => Promise.resolve(),
 		deleteReply: (): Promise<void> => Promise.resolve(),
 		isButton: (): boolean => false,

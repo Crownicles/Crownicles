@@ -19,6 +19,27 @@ import { HomeMenuIds } from "./HomeMenuConstants";
 
 type BedOffer = Pick<HomeFeatureMenuOption, "disabled"> & { description: string };
 
+function isHealthFull(health: ReactionCollectorCityData["health"]): boolean {
+	return health !== undefined && health.current >= health.max;
+}
+
+/**
+ * Whether sleeping gives nothing back to the player, neither health nor sleep to catch up on
+ */
+function hasNothingToRecover(data: ReactionCollectorCityData): boolean {
+	return data.homeBedHealthGain === 0 && !data.catchUpSleepMinutes;
+}
+
+function formatBedRecovery(data: ReactionCollectorCityData, home: HomeFeatureHandlerContext["homeData"], lng: Language): string {
+	return data.catchUpSleepMinutes
+		? i18n.t("commands:report.city.homes.bed.catchUpMenuDescription", {
+			lng, time: i18n.formatDuration(data.catchUpSleepMinutes, lng)
+		})
+		: i18n.t("commands:report.city.homes.bed.menuDescription", {
+			lng, health: data.homeBedHealthGain ?? home.features.bedHealthRegeneration
+		});
+}
+
 export function homeBedOffer(data: ReactionCollectorCityData, home: HomeFeatureHandlerContext["homeData"], lng: Language): BedOffer {
 	const cure = formatCityRemedy(data.affectionSheet, ALTERATION_REMEDIES.BED, lng);
 	if (data.nextBedAvailableAt) {
@@ -29,23 +50,16 @@ export function homeBedOffer(data: ReactionCollectorCityData, home: HomeFeatureH
 			disabled: true
 		};
 	}
-	if (!cure && data.health && data.health.current >= data.health.max) {
+	if (!cure && isHealthFull(data.health)) {
 		return {
 			description: i18n.t("commands:report.city.homes.bed.alreadyFull", { lng }),
 			disabled: true
 		};
 	}
-	if (cure && data.homeBedHealthGain === 0 && !data.catchUpSleepMinutes) {
+	if (cure && hasNothingToRecover(data)) {
 		return { description: cure };
 	}
-	const recovery = data.catchUpSleepMinutes
-		? i18n.t("commands:report.city.homes.bed.catchUpMenuDescription", {
-			lng, time: i18n.formatDuration(data.catchUpSleepMinutes, lng)
-		})
-		: i18n.t("commands:report.city.homes.bed.menuDescription", {
-			lng, health: data.homeBedHealthGain ?? home.features.bedHealthRegeneration
-		});
-	return { description: StringUtils.joinLines([recovery, cure]) };
+	return { description: StringUtils.joinLines([formatBedRecovery(data, home, lng), cure]) };
 }
 
 export class BedFeatureHandler implements HomeFeatureHandler {

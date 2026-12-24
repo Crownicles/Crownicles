@@ -22,8 +22,9 @@
             }
           },
           "effect": "occupied",
-          "lostTime": 50,
-          "karma": 1
+          "lostTime": 20,
+          "karma": 1,
+          "health": 15
         },
         "2": {
           "requirements": {
@@ -108,6 +109,14 @@
             },
             "petTags": [
               "keenNose"
+            ],
+            "excludedPetTypeIds": [
+              21,
+              28,
+              42,
+              56,
+              57,
+              60
             ]
           }
         },
@@ -187,7 +196,8 @@
           "karma": 1,
           "mapTypesDestination": [
             "ci"
-          ]
+          ],
+          "health": 12
         },
         "1": {
           "mapTypesDestination": [
@@ -396,6 +406,22 @@
           },
           "petLove": 1,
           "karma": 1
+        },
+        "12": {
+          "requirements": {
+            "level": {
+              "min": 96
+            },
+            "karma": {
+              "min": -29
+            },
+            "speed": {
+              "max": 499
+            }
+          },
+          "health": -40,
+          "effect": "hurt",
+          "karma": 2
         }
       }
     },
@@ -433,8 +459,13 @@
           "requirements": {
             "speed": {
               "min": 350
+            },
+            "karma": {
+              "min": -29
             }
-          }
+          },
+          "health": 15,
+          "karma": 1
         },
         "6": {
           "requirements": {

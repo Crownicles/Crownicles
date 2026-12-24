@@ -124,6 +124,8 @@ const WIRE_NAMES = [
 	"DrinkUselessRemedy",
 	"ReportPveFightRefusedRes",
 	"ReportPveNoMonsterRes",
+	"ReportReinforceSailReq",
+	"ReportReinforceSailRes",
 	"ReportReq",
 	"ReportStayInCity",
 	"ReportDestinationRes",

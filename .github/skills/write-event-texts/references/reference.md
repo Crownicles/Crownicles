@@ -7,13 +7,32 @@
 
 ## Altérations (`effect`) et leur durée en minutes
 
-`occupied` (durée = `lostTime`), `sleeping` 180, `drunk` 240, `freezing` 60, `feetHurt` 110, `hurt` 300, `sick` 330, `jailed` 1440, `injured` 660, `starving` 50, `confounded` 40, `scared` 15, `lost` 270, `fished` 5, `working` 75, `burning` 25. Utilise celles de l'original en priorité.
+`occupied` (durée = `lostTime`), `sleeping` 180, `drunk` 240, `freezing` 60, `feetHurt` 110, `hurt` 300, `sick` 330, `jailed` 1440, `injured` 660, `starving` 50, `confounded` 40, `scared` 15, `lost` 270, `fished` 5, `working` 75, `burning` 25, `soaked` 45, `wellFed` 240. Utilise celles de l'original en priorité.
+
+Les **activités** bloquent le joueur et mettent le trajet en pause : `occupied`, `sleeping`, `feetHurt`, `working`, `jailed`, `fished`. Les autres sont des **affections** : le trajet continue, et le joueur en subit l'effet pendant leur durée.
+
+| Affection | Ce qu'elle fait |
+|---|---|
+| `hurt` | perd plus de vie à chaque perte |
+| `injured` | soins plafonnés à la moitié de la vie, commence ses combats en saignant |
+| `sick` | soins réduits de moitié |
+| `drunk` | un choix d'event sur trois part au hasard, combat moins bien |
+| `confounded` | les libellés des choix sont masqués |
+| `scared` | fuit les combats des events |
+| `lost` | sa prochaine destination est tirée au hasard |
+| `freezing`, `burning`, `starving` | perdent un peu de vie au fil du temps |
+| `soaked` | sa vitesse baisse de 40 % dans les events, et il commence ses combats trempé. S'il sèche sans se soigner, il a une chance sur quatre de geler en montagne, ou de tomber malade sur la côte et dans les marais |
+| `wellFed` | **bonus** : ne peut pas avoir faim, et récupère 5 % de sa vie à la fin de la digestion |
+
+`soaked` va au joueur trempé qui reprend sa route sans grelotter ; s'il grelotte, garde `freezing`. `wellFed` va à un vrai festin ou à un repas à volonté, pas à un en-cas ni à un repas ordinaire : il soigne aussi ce qu'un repas soigne, et s'efface devant toute autre affection que la faim.
+
+Une affection peut aller avec du temps perdu : `"effect": "wellFed"` et `"lostTime": 75` donnent un joueur repu qui digère dans l'herbe. Le texte montre alors les deux.
 
 `confounded` veut dire **étourdi**, pas « confus » : c'est l'altération d'une petite blessure (un coup, une chute, une morsure légère). Préfère-la à `hurt`, qui dure 5 heures et doit rester pour une vraie blessure. Une simple égratignure n'a pas d'altération.
 
 ## Conditions (`requirements`)
 
-Plages `{"min": x, "max": y}` (bornes incluses, l'une ou l'autre facultative) : `level`, `karma`, `health` (vie actuelle), `attack`, `defense`, `speed` (statistiques avec l'équipement ; un joueur Lent compte pour une vitesse de 0, il tombe donc dans les issues des joueurs lents). Listes : `validClassIds`, `validPetTypeIds` (le joueur doit avoir un familier de ce type), `excludedPetTypeIds` (le familier du joueur n'est d'aucun de ces types ; sans familier, l'issue reste possible), `petTags` (son familier a au moins un de ces tags, voir « Familiers »). `introVariant` : l'intro de cette visite affiche cette variante, parce que le joueur a eu la dernière fois l'issue qui la laisse ; `excludedIntroVariants` : l'issue est masquée quand l'intro affiche une de ces variantes (voir « Une issue qui laisse une trace » dans `conditions.md`). `traces` : liste de `{"eventId": <id>, "introVariant": "<clé>"}`, le joueur porte chacune de ces traces d'autres events ; `excludedTraces` : l'issue est masquée quand il en porte une (voir « Une issue qui lit la trace d'un autre event » dans `conditions.md`). `petRarity` : plage sur la rareté du familier (il en faut un). `hasPet` : `false` quand le joueur n'a aucun familier, `true` quand il en a un ; un familier parti en expédition compte (voir « Donner un familier »). `campaignCurrentMissionId` : n'y touche pas. Cuisine, matériaux, enchantements et amélioration de l'équipement : voir plus bas.
+Plages `{"min": x, "max": y}` (bornes incluses, l'une ou l'autre facultative) : `level`, `karma`, `health` (vie actuelle), `attack`, `defense`, `speed` (statistiques avec l'équipement ; un joueur Trempé compte pour 60 % de sa vitesse et un joueur Lent pour une vitesse de 0, il tombe donc dans les issues des joueurs lents). Listes : `validClassIds`, `validPetTypeIds` (le joueur doit avoir un familier de ce type), `excludedPetTypeIds` (le familier du joueur n'est d'aucun de ces types ; sans familier, l'issue reste possible), `petTags` (son familier a au moins un de ces tags, voir « Familiers »). `introVariant` : l'intro de cette visite affiche cette variante, parce que le joueur a eu la dernière fois l'issue qui la laisse ; `excludedIntroVariants` : l'issue est masquée quand l'intro affiche une de ces variantes (voir « Une issue qui laisse une trace » dans `conditions.md`). `traces` : liste de `{"eventId": <id>, "introVariant": "<clé>"}`, le joueur porte chacune de ces traces d'autres events ; `excludedTraces` : l'issue est masquée quand il en porte une (voir « Une issue qui lit la trace d'un autre event » dans `conditions.md`). `petRarity` : plage sur la rareté du familier (il en faut un). `hasPet` : `false` quand le joueur n'a aucun familier, `true` quand il en a un ; un familier parti en expédition compte (voir « Donner un familier »). `campaignCurrentMissionId` : n'y touche pas. Cuisine, matériaux, enchantements et amélioration de l'équipement : voir plus bas.
 
 ### Seuils calés sur les joueurs réguliers en production
 
@@ -48,6 +67,7 @@ Ces conditions s'ajoutent aux autres dans `requirements`. Elles ne consomment ri
 | `materials` | `{"type": "rope", "ids": [12, 47], "rarity": {"min": 3}, "quantity": {"min": 5}}`, chaque filtre est facultatif | la quantité totale des matériaux qui passent tous les filtres ; par défaut au moins 1 ; `"quantity": {"max": 0}` veut dire « n'en a aucun » |
 | `enchantment` | `{"slot": "weapon", "types": ["magic"], "kinds": ["burnedDamage"], "level": {"min": 2}}`, chaque filtre est facultatif ; `{}` = n'importe quel enchantement | l'arme ou l'armure équipée (ou seulement `slot`) porte un enchantement qui passe tous les filtres |
 | `weaponLevel`, `armorLevel` | plage | le niveau d'amélioration de l'arme ou de l'armure équipée, de 0 à 4 (forgeron) |
+| `equipment` | liste : `weapon`, `heavyArmor`, `light` | ce que le texte prête au joueur. `weapon` : il ne se bat pas à mains nues. `heavyArmor` : il porte une armure lourde, ou sa classe en a une (Ganté, Casqué, Maillé, Tanks, Chevaliers, Paladins, Fantassin puissant) et il ne l'a pas échangée contre un vêtement. `light` : l'inverse, rien de lourd ne le gêne ; il se faufile, grimpe, nage ou approche sans bruit là où une armure le retiendrait. À ajouter à `defense` (`heavyArmor`) dès que le texte dit *votre armure* : un test le vérifie |
 | `weaponTags` | liste de tags | l'arme équipée porte au moins un de ces tags : `blunt` (arme lourde qui frappe : marteau, pioche, masse, poêle, chaise…), `fire`, `ranged` (arc, pistolet, bombe), `metallic`, `holy` |
 
 Les tags d'arme sont dans `Core/resources/weapons/<id>.json` (champ `tags`) et `ItemConstants.TAGS`. Même règle que pour les familiers : un tag pour une capacité partagée par plusieurs armes et utile à d'autres events (forcer, couper, tirer de loin), pas pour une arme isolée.
@@ -110,6 +130,7 @@ Part des 187 joueurs actifs sur 14 jours (mesurée le 22/11/2026). La plupart on
 - Elle ne sert pas de garde-fou : le jeu ne fait jamais descendre l'argent sous zéro (`addMoney` et `spendMoney` s'arrêtent à 0). Une issue où le joueur **paie** (`money` négatif, tag `moneyUsage`) n'exige donc pas qu'il ait la somme. Une condition d'argent raconte une bourse (presque vide, rebondie), jamais le simple prix d'un achat ; une issue pour le joueur fauché reste bienvenue quand elle raconte quelque chose.
 - Comme pour une stat, un riche n'a pas que des avantages : on lui gonfle les prix, on cherche à le détrousser.
 - **Le tag `moneyUsage` va seulement sur l'argent que le joueur dépense** : un achat, un péage, des frais, une amende, un pari, un pourboire. Le jeu le retire alors avec `spendMoney`, qui compte pour la mission « dépenser de l'argent ». Une bourse volée par un pickpocket ou tombée dans la rivière n'a pas ce tag : le joueur n'a rien dépensé.
+- **Le tag `drinkAlcohol` va sur toute issue où le joueur boit vraiment de l'alcool**, ivre ou non : la mission de campagne demande une seule boisson. Une chope renversée, refusée ou bue par un autre ne compte pas.
 
 ## Combats (`fight`) et énergie (`energyPercent`)
 
@@ -198,7 +219,7 @@ Voir `Core/resources/pets/<id>.json` (rareté) et `Lang/fr/models.json`, clé `p
 
 **Familier en expédition.** Un familier parti en expédition ne compte pas pour les conditions de familier (`validPetTypeIds`, `petTags`, `petRarity`), sauf si le joueur a le talisman de clonage : le joueur est alors traité comme s'il n'avait pas de familier.
 
-**L'amour du familier : le champ `petLove`.** Une issue où le joueur vit un moment avec son familier change ses points d'amour : `"petLove": 2` quand il partage son repas, le réconforte ou le sauve, `"petLove": -2` quand il l'effraie, le délaisse ou le malmène. Le jeu affiche la variation sous le texte. Repères : un familier perd 2 points par jour, un petit event en donne ou en retire 1 à 3, un repas 1 à 5, il est dressé à 100 sur 110. Une issue donne donc +1 ou +2 pour un moment partagé, jusqu'à +5 pour un geste marquant, et retire -1 à -3. L'issue doit porter une condition de familier (`validPetTypeIds`, `petTags` ou `petRarity`), et le texte montre ce qui change entre eux (*vous partagez ce festin avec lui*, *il boude sous une souche*). Un familier qui agit seul, sans lien avec le joueur, ne gagne rien. Comme les autres conditions de familier, un familier en expédition n'est pas concerné, sauf avec le talisman de clonage.
+**L'amour du familier : le champ `petLove`.** Une issue où le joueur vit un moment avec son familier change ses points d'amour : `"petLove": 2` quand il partage son repas, le réconforte ou le sauve, `"petLove": -2` quand il l'effraie, le délaisse ou le malmène. Le jeu affiche la variation sous le texte. Repères : un familier perd 2 points par jour, un petit event en donne ou en retire 1 à 3, un repas 1 à 5, il est dressé à 100 sur 110. Une issue donne donc +1 ou +2 pour un moment partagé, jusqu'à +5 pour un geste marquant, et retire -1 à -3. L'issue doit porter une condition de familier (`validPetTypeIds`, `petTags` ou `petRarity`), et le texte montre ce qui change entre eux (*vous partagez ce festin avec lui*, *il boude sous une souche*). Un familier qui agit seul, sans lien avec le joueur, ne gagne rien. Un familier qu'on admire ou qu'on fête devant le joueur gagne +1 (event 33, la tablée qui trinque à sa santé). Comme les autres conditions de familier, un familier en expédition n'est pas concerné, sauf avec le talisman de clonage.
 
 **Donner un familier : `givePet` et la condition `hasPet`.** Une issue qui donne un familier (`"givePet": {"petIds": [28]}`, ou `randomPet`) le met dans les mains du joueur s'il n'en a pas, sinon dans le refuge de sa guilde s'il y reste une place, et sinon le familier est perdu. Le texte qui raconte que le joueur l'adopte n'est donc vrai que pour un joueur sans familier : l'issue porte `"hasPet": false`. Un familier parti en expédition compte comme un familier (le joueur le retrouvera à son retour), contrairement aux autres conditions de familier. Les anciens events gardent leur garde `"condition": {"canAcceptPet": true}` sur l'issue ou la possibilité. Le validateur et `EventJSONValidation.test.ts` refusent une issue qui donne un familier sans l'une ou l'autre. Premier usage : le louveteau de l'event 94.
 

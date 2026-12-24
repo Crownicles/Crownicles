@@ -283,21 +283,21 @@ type ReportTokenMerchantCharityAlreadyUsedContract = Assert<IsEqual<
 	WireShape<WirePacketFields<ReportTokenMerchantCharityAlreadyUsedRes>>
 >>;
 
-/** No text of the lottery depends on the place: its sceneries stay on the server. */
+/** No text of the lottery depends on the place nor on the equipment of the player: both stay on the server. */
 type SmallEventLotteryNoAnswerContract = Assert<IsEqual<
-	WireShape<Omit<SmallEventLotteryNoAnswerPacket, "sceneries">>,
+	WireShape<Omit<SmallEventLotteryNoAnswerPacket, "sceneries" | "gear">>,
 	WireShape<WirePacketFields<SmallEventLotteryNoAnswerRes>>
 >>;
 type SmallEventLotteryPoorContract = Assert<IsEqual<
-	WireShape<Omit<SmallEventLotteryPoorPacket, "sceneries">>,
+	WireShape<Omit<SmallEventLotteryPoorPacket, "sceneries" | "gear">>,
 	WireShape<WirePacketFields<SmallEventLotteryPoorRes>>
 >>;
 type SmallEventLotteryWinContract = Assert<IsEqual<
-	WireShape<Omit<SmallEventLotteryWinPacket, "sceneries">>,
+	WireShape<Omit<SmallEventLotteryWinPacket, "sceneries" | "gear">>,
 	WireShape<WirePacketFields<SmallEventLotteryWinRes>>
 >>;
 type SmallEventLotteryLoseContract = Assert<IsEqual<
-	WireShape<Omit<SmallEventLotteryLosePacket, "sceneries">>,
+	WireShape<Omit<SmallEventLotteryLosePacket, "sceneries" | "gear">>,
 	WireShape<WirePacketFields<SmallEventLotteryLoseRes>>
 >>;
 type CollectorsResponseKeysContract = Assert<SameKeys<

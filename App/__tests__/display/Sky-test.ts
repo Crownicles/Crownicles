@@ -4,6 +4,7 @@ import { SkyObserveRes } from "ws-packets/src/fromServer/sky/SkyObserveRes";
 import {
 	SkyAsteroid, SkyEventDetails, SkyEventView, SkyObservation
 } from "ws-packets/src/objects/Sky";
+import { Scenery } from "ws-packets/src/objects/Scenery";
 import {
 	skyAgenda, skyRewardEffects, skyStory
 } from "@/src/display/Sky";
@@ -258,6 +259,26 @@ describe("texts written for what surrounds the player", () => {
 			context: "m", pet: "Moka", amountDisplay: "10 min"
 		})).toMatch(/village.*Moka/u);
 		expect(anySmallEventText("findItem.stories", ["desert"])).toBe([smallEventsSceneries.findItem.stories.desert].flat().at(-1));
+	});
+
+	it("completes the variant of a counted text with the texts of the scenery", () => {
+		jest.spyOn(Math, "random").mockReturnValue(0.999);
+		const [scenery] = Object.keys(smallEventsSceneries.arenaVeteran.levelTooLow_one) as Scenery[];
+		for (const count of [1, 3]) {
+			const variant = count === 1 ? smallEventsSceneries.arenaVeteran.levelTooLow_one : smallEventsSceneries.arenaVeteran.levelTooLow_other;
+			const written = [Reflect.get(variant, scenery) as string | string[]].flat().at(-1) ?? "";
+			expect(anySmallEventText("arenaVeteran.levelTooLow", [scenery], { count }).slice(0, 12)).toBe(written.slice(0, 12));
+		}
+	});
+
+	it("draws the weapon the player really holds", () => {
+		const attack = (weapon?: string): string => smallEventStory("bigBad", {
+			kind: "ALTERATION", receivedStory: "ambushedByGroup", effectId: "hurt", ...weapon ? { gear: {
+				weapon, armor: "none"
+			} } : {}
+		}) ?? "";
+		expect(attack("bareHands")).not.toMatch(/\$t\(|\{\{/);
+		expect(attack()).not.toMatch(/\$t\(|\{\{/);
 	});
 
 	it("keeps to the common texts away from the continent or from any written scenery", () => {

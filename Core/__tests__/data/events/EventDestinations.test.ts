@@ -5,6 +5,7 @@ import {
 	readdirSync, readFileSync
 } from "fs";
 import { resolve } from "path";
+import { Effect } from "../../../../Lib/src/types/Effect";
 
 const RESOURCES_DIRECTORY = resolve(__dirname, "../../../resources");
 const FRENCH_EVENTS = resolve(__dirname, "../../../../Lang/fr/events.json");
@@ -16,7 +17,7 @@ type Outcome = {
 	goBackToPreviousMap?: boolean;
 	avoidPreviousMap?: boolean;
 	timeGain?: number;
-	fight?: object;
+	fight?: Partial<Record<"won" | "lost", { effect?: string }>>;
 	forceStayInCity?: boolean;
 	effect?: string;
 	lostTime?: number;
@@ -33,6 +34,21 @@ type BigEvent = {
 function readJsonFiles<T>(directory: string): Map<number, T> {
 	const files = readdirSync(resolve(RESOURCES_DIRECTORY, directory)).filter(file => file.endsWith(".json"));
 	return new Map(files.map(file => [parseInt(file, 10), JSON.parse(readFileSync(resolve(RESOURCES_DIRECTORY, directory, file), "utf8")) as T]));
+}
+
+/**
+ * Whether an outcome, or the end of its fight, gives an alteration drawing the next destination at random (lost)
+ */
+function drawsDestinationAtRandom(outcome: Outcome): boolean {
+	return [outcome.effect, outcome.fight?.won?.effect, outcome.fight?.lost?.effect]
+		.some(effect => effect !== undefined && Effect.getById(effect)?.effects?.randomDestination === true);
+}
+
+/**
+ * Whether an outcome chooses where the player goes next (see getNextMapLink in PossibilityOutcome.ts)
+ */
+function forcesDestination(outcome: Outcome): boolean {
+	return Boolean(outcome.mapLink || outcome.goBackToPreviousMap || outcome.mapTypesDestination || outcome.mapTypesExcludeDestination);
 }
 
 describe("Big event destinations", () => {
@@ -87,6 +103,16 @@ describe("Big event destinations", () => {
 				.map(([outcomeId]) => `${eventId}.${possibilityName}.${outcomeId}`)));
 
 		expect(misplaced).toEqual([]);
+	});
+
+	// A forced destination skips the random draw, which would then only play at the next departure, far from the text
+	it("should not choose the destination of an outcome whose alteration draws it at random", () => {
+		const forcing = [...readJsonFiles<BigEvent>("events")].flatMap(([eventId, event]) => Object.entries(event.possibilities)
+			.flatMap(([possibilityName, possibility]) => Object.entries(possibility.outcomes)
+				.filter(([, outcome]) => drawsDestinationAtRandom(outcome) && forcesDestination(outcome))
+				.map(([outcomeId]) => `${eventId}.${possibilityName}.${outcomeId}`)));
+
+		expect(forcing).toEqual([]);
 	});
 
 	// The time gain is told at the first report of the trip the outcome starts: the trip has to start right after it

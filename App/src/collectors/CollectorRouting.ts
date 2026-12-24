@@ -12,6 +12,7 @@ const ADVENTURE_COLLECTOR_TYPES = new Set<string>([
 	SHOP_DATA_KINDS.BUY_SLOT,
 	REPORT_COLLECTOR_DATA_KINDS.DESTINATION,
 	REPORT_COLLECTOR_DATA_KINDS.USE_TOKENS,
+	REPORT_COLLECTOR_DATA_KINDS.REINFORCE_SAIL,
 	REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT,
 	REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT,
 	ITEM_DATA_KINDS.CHOICE,
@@ -37,8 +38,9 @@ export function isBigEventCollector(collector: ReactionCollectorCreation): boole
 	return collector.data.type === BIG_EVENT_DATA_KINDS.COLLECTOR;
 }
 
-export function isTokenUseCollector(collector: ReactionCollectorCreation): boolean {
-	return collector.data.type === REPORT_COLLECTOR_DATA_KINDS.USE_TOKENS;
+/** What a button of the journey asks to confirm is a sheet over the report, never a screen of its own. */
+export function isReportConfirmationCollector(collector: ReactionCollectorCreation): boolean {
+	return collector.data.type === REPORT_COLLECTOR_DATA_KINDS.USE_TOKENS || collector.data.type === REPORT_COLLECTOR_DATA_KINDS.REINFORCE_SAIL;
 }
 
 /** What coming back to life costs is asked by the death screen, the only thing a dead character sees. */
@@ -52,7 +54,7 @@ export function isFoundItemCollector(collector: ReactionCollectorCreation): bool
 }
 
 export function isAdventureScreenCollector(collector: ReactionCollectorCreation): boolean {
-	return isAdventureCollector(collector) && !isTokenUseCollector(collector) && !isFoundItemCollector(collector);
+	return isAdventureCollector(collector) && !isReportConfirmationCollector(collector) && !isFoundItemCollector(collector);
 }
 
 /** A city is a place to stay, browsed at leisure: unlike an event, it does not hold the player on the adventure tab. */

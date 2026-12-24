@@ -2,7 +2,9 @@
   "possibilities": {
     "end": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "effect": "confounded"
+        },
         "1": {
           "requirements": {
             "karma": {
@@ -13,7 +15,12 @@
           "lostTime": 15
         },
         "2": {
-          "effect": "scared"
+          "effect": "scared",
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          }
         },
         "3": {},
         "4": {
@@ -74,7 +81,7 @@
               "min": 70
             }
           },
-          "health": 10,
+          "health": 20,
           "energy": 50,
           "karma": 2,
           "effect": "occupied",
@@ -178,7 +185,7 @@
               "min": 50
             }
           },
-          "health": 10,
+          "health": 20,
           "energy": 100,
           "karma": 1
         },
@@ -255,7 +262,12 @@
           "effect": "confounded"
         },
         "5": {
-          "effect": "scared"
+          "effect": "scared",
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          }
         },
         "6": {
           "energy": 250
@@ -294,6 +306,18 @@
               "diver"
             ]
           }
+        },
+        "11": {
+          "requirements": {
+            "level": {
+              "min": 96
+            },
+            "speed": {
+              "max": 559
+            }
+          },
+          "health": -40,
+          "effect": "hurt"
         }
       }
     },

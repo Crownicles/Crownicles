@@ -33,10 +33,11 @@ describe("farmer recipes without a guild", () => {
 		if (needsChoice) {
 			expect(openRecipeShopOffer).not.toHaveBeenCalled();
 			expect(execution.response.at(-1)).toBeInstanceOf(SmallEventFarmerPacket);
+			expect(execution.response.at(-1)).toMatchObject({ interactionName: "itemNoGuild" });
 		}
 		else {
 			expect(openRecipeShopOffer).toHaveBeenCalledWith(expect.objectContaining({
-				farmer: expect.objectContaining({ interactionName: "item" }),
+				farmer: expect.objectContaining({ interactionName: "itemNoGuild" }),
 				offer: expect.objectContaining({ recipe: expect.objectContaining({ id: "remedy_hot_soup" }), cost: 15 })
 			}));
 		}

@@ -139,6 +139,9 @@ afterEach(() => {
 	logSmallEvent.mockClear();
 });
 
+// The active objects of the tests are empty
+const GEAR = { weapon: "bareHands", armor: "none" };
+
 describe("executeSmallEvent", () => {
 	it("should run a forced small event under the player lock, recorded before it runs, then count the report", async () => {
 		const lockKeys = [{ model: "homes", id: 1 }] as unknown as LockKey<never>[]; // Opaque keys forwarded to the lock
@@ -206,7 +209,7 @@ describe("executeSmallEvent", () => {
 		});
 	});
 
-	it("should tell the sceneries the small event started in, on its own packets only", async () => {
+	it("should tell the sceneries and the gear the small event started with, on its own packets only", async () => {
 		smallEvents({ cart: { rarity: 1 } });
 		vi.mocked(Maps.getSceneriesAround).mockReturnValueOnce(["desert", "coast"])
 			.mockReturnValue(["forest"]);
@@ -215,7 +218,7 @@ describe("executeSmallEvent", () => {
 			return Promise.resolve();
 		});
 
-		expect(await run("cart")).toEqual([{ sceneries: ["desert", "coast"] }, { id: "other" }]);
+		expect(await run("cart")).toEqual([{ sceneries: ["desert", "coast"], gear: GEAR }, { id: "other" }]);
 		expect(Maps.getSceneriesAround).toHaveBeenCalledWith(lockedPlayer);
 	});
 
@@ -242,6 +245,7 @@ describe("executeSmallEvent", () => {
 
 		expect(offer.sceneries).toEqual(["swamp"]);
 		expect(outcome.sceneries).toEqual(["swamp"]);
+		expect(outcome.gear).toEqual(GEAR);
 	});
 
 	it("should not tell any scenery outside the continent", async () => {
@@ -251,7 +255,7 @@ describe("executeSmallEvent", () => {
 			return Promise.resolve();
 		});
 
-		expect(await run("boatAdvice")).toEqual([makePacket(SmallEventPacket, {})]);
+		expect(await run("boatAdvice")).toEqual([makePacket(SmallEventPacket, { gear: GEAR })]);
 	});
 
 	it("should lock only the player and its missions when the small event needs nothing else", async () => {

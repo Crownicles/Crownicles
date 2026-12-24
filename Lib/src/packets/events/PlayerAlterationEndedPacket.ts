@@ -18,6 +18,9 @@ export class PlayerAlterationEndedPacket extends CrowniclesPacket {
 	// The affection the player still has once this alteration ended
 	remainingAffectionId?: string;
 
+	// The affection the player caught at the natural end of this one (a cold after wet clothes)
+	caughtAffectionId?: string;
+
 	// Health recovered when the alteration ended (the sleep)
 	healthRecovered?: number;
 

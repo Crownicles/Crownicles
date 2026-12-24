@@ -4,6 +4,7 @@ import {
 import {
 	asMinutes, minutesToMilliseconds
 } from "../../../../../../Lib/src/utils/TimeUtils";
+import { advanceAffection } from "../../../../core/alterations/PlayerAlterations";
 
 export const commandInfo: ITestCommand = {
 	name: "advanceaffection",
@@ -17,15 +18,10 @@ export const commandInfo: ITestCommand = {
  * Move the affection of your player in the past
  */
 const advanceAffectionTestCommand: ExecuteTestCommandLike = async (player, args) => {
-	const {
-		affectionStartDate, affectionEndDate
-	} = player;
-	if (!affectionStartDate || !affectionEndDate) {
+	if (!player.affectionStartDate || !player.affectionEndDate) {
 		throw new Error("Erreur advanceaffection : vous n'avez pas d'affection !");
 	}
-	const time = minutesToMilliseconds(asMinutes(parseInt(args[0], 10)));
-	player.affectionStartDate = new Date(affectionStartDate.valueOf() - time);
-	player.affectionEndDate = new Date(affectionEndDate.valueOf() - time);
+	advanceAffection(player, minutesToMilliseconds(asMinutes(parseInt(args[0], 10))));
 	await player.save();
 	return `Vous avez avancé votre affection de ${args[0]} minutes !`;
 };

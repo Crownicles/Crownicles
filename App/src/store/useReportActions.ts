@@ -10,6 +10,8 @@ import {
 import {
 	ReportCityActionRes, ReportViewRes
 } from "ws-packets/src/fromServer/report/ReportViewRes";
+import { ReportReinforceSailReq } from "ws-packets/src/fromClient/ReportReinforceSailReq";
+import { ReportReinforceSailRes } from "ws-packets/src/fromServer/report/ReportReinforceSailRes";
 import { ReportTravelSummaryRes } from "ws-packets/src/fromServer/report/ReportTravelSummaryRes";
 import {
 	SetOffReq, WakeUpReq
@@ -133,6 +135,13 @@ export function useActivityExit(): GameMutation<typeof WakeUpReq | typeof SetOff
 		await refreshReport(queryClient);
 		return activityExitRefusal(answer.packet.outcome);
 	});
+}
+
+/** Asks to reinforce the sail of the boat: the confirmation Core answers with opens over the report. */
+export function useSailReinforcement(): GameMutation<void> {
+	return useGameMutation(async (): Promise<string | null> => answerRefusal(
+		await GameClient.request(makeFromClientPacket(ReportReinforceSailReq, {}), ReactionCollectorCreation, [ReportReinforceSailRes, Blocked])
+	));
 }
 
 export function useReportCityAction(): GameMutation<ReportCityActionReq> {

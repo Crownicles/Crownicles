@@ -45,6 +45,22 @@ export async function replyEphemerally(interaction: CrowniclesInteraction, optio
 }
 
 /**
+ * Change the components of a message already sent
+ */
+export type ComponentsEdit = (options: Pick<CrowniclesResponseOptions, "components">) => Promise<unknown>;
+
+/**
+ * Edit a message sent by {@link replyEphemerally}: only the webhook of its interaction can reach an ephemeral message,
+ * `message.edit` goes through the channel, which does not know it
+ * @param interaction
+ * @param message
+ * @param options
+ */
+export async function editEphemeralReply(interaction: CrowniclesInteraction, message: Message, options: Pick<CrowniclesResponseOptions, "components">): Promise<void> {
+	await interaction.webhook.editMessage(message, options);
+}
+
+/**
  * Sends an error message
  * @param user
  * @param context

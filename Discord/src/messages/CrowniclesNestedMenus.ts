@@ -50,7 +50,7 @@ function disableActionRowButtons(row: ActionRowBuilder): void {
 /**
  * Disable all interactive components in V2 containers (buttons in action rows and section accessories)
  */
-function disableV2Containers(containers: ContainerBuilder[]): void {
+export function disableV2Containers(containers: ContainerBuilder[]): void {
 	for (const container of containers) {
 		for (const component of container.components) {
 			if (component instanceof ActionRowBuilder) {

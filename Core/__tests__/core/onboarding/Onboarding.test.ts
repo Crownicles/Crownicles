@@ -2,6 +2,9 @@ import {
 	describe, expect, it
 } from "vitest";
 import { existsSync } from "fs";
+import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
+import { PotionDataController } from "../../../src/data/Potion";
+import { ItemNature } from "../../../../Lib/src/constants/ItemConstants";
 import { CampaignData } from "../../../src/data/Campaign";
 import {
 	OnboardingConstants, ONBOARDING_MISSIONS
@@ -33,7 +36,7 @@ function atPosition(campaignProgression: number): PlayerMissionsInfo {
 }
 
 function carrying(potionId: number): PlayerActiveObjects {
-	return { potion: { item: { id: potionId } } } as PlayerActiveObjects;
+	return { potion: { item: PotionDataController.instance.getById(potionId) } } as PlayerActiveObjects;
 }
 
 function positionOf(missionId: string): number {
@@ -81,7 +84,16 @@ describe("onboarding", () => {
 	it("hands a potion over only to a newcomer who has none to drink", () => {
 		const drinking = atPosition(positionOf("drinkPotion"));
 		expect(teachingSmallEvent(drinking, carrying(0))).toBe("findPotion");
-		expect(teachingSmallEvent(drinking, carrying(12))).toBeNull();
+		const drinkable = PotionDataController.instance.getAllValues().filter(potion => potion.nature === ItemNature.HEALTH);
+		expect(drinkable.map(({ id }) => teachingSmallEvent(drinking, carrying(id)))).toEqual(drinkable.map(() => null));
+	});
+
+	it("does not leave a newcomer stuck with a potion they cannot drink", () => {
+		const undrinkable = PotionDataController.instance.getAllValues().filter(potion => potion.isFightPotion() || potion.isRemedy());
+		expect(undrinkable.length).toBeGreaterThan(0);
+		for (const { id } of undrinkable) {
+			expect(teachingSmallEvent(atPosition(positionOf("drinkPotion")), carrying(id))).toBe("findPotion");
+		}
 	});
 
 	it("leaves the road to chance on missions no stop teaches", () => {
@@ -105,8 +117,14 @@ describe("onboarding", () => {
 		expect(hiddenSmallEvents({ nextEvent: null } as Player, atPosition(4))).not.toContain(ROWAN_SMALL_EVENT);
 	});
 
+	it("never offers to go elsewhere to a player awaited by an event at their destination", () => {
+		const position = atPosition(OnboardingConstants.CAMPAIGN_LENGTH + 1);
+		expect(hiddenSmallEvents({ nextEvent: 65 } as Player, position)).toEqual(["cart", "goToPVEIsland"]);
+		expect(hiddenSmallEvents({ nextEvent: null } as Player, position)).toEqual([]);
+	});
+
 	it("only names small events that exist", () => {
-		const keys = [...OnboardingConstants.HIDDEN_SMALL_EVENTS, ...Object.values(OnboardingConstants.TEACHING_SMALL_EVENTS)];
+		const keys = [...SmallEventConstants.LEAVING_THE_ROAD, ...OnboardingConstants.HIDDEN_SMALL_EVENTS, ...Object.values(OnboardingConstants.TEACHING_SMALL_EVENTS)];
 		for (const key of keys) {
 			expect(existsSync(`resources/smallEvents/${key}.json`), key).toBe(true);
 		}

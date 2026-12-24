@@ -79,7 +79,10 @@
           "requirements": {
             "attack": {
               "min": 600
-            }
+            },
+            "equipment": [
+              "weapon"
+            ]
           },
           "karma": -2
         },
@@ -102,6 +105,14 @@
         },
         "5": {
           "karma": -2
+        },
+        "6": {
+          "requirements": {
+            "attack": {
+              "min": 600
+            }
+          },
+          "karma": -1
         }
       }
     },
@@ -129,7 +140,10 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -3
         },

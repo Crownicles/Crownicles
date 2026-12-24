@@ -36,7 +36,8 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "karma": 1
+          "karma": 1,
+          "petLove": 1
         },
         "5": {
           "requirements": {
@@ -178,7 +179,7 @@
               "min": 96
             }
           },
-          "effect": "occupied",
+          "effect": "wellFed",
           "health": 40,
           "lostTime": 40,
           "karma": 1

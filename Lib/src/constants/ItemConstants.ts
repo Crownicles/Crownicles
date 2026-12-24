@@ -123,6 +123,16 @@ export abstract class ItemConstants {
 		}
 	};
 
+	/**
+	 * Weapon of a player who fights bare-handed
+	 */
+	static readonly BARE_HANDS_ID = 0;
+
+	/**
+	 * Item in the armor slot of a player without protection
+	 */
+	static readonly NO_ARMOR_ID = 0;
+
 	static readonly TAGS = {
 		HOLY: "holy",
 		RANGED: "ranged",
@@ -130,7 +140,18 @@ export abstract class ItemConstants {
 		METALLIC: "metallic",
 
 		// Heavy striking weapon (hammer, pickaxe, mace…) that can smash a lock or a door, checked by the weaponTags requirement of big events
-		BLUNT: "blunt"
+		BLUNT: "blunt",
+
+		// Armor worn on the whole body, heavy and noisy, read by the equipment requirement of big events
+		HEAVY_ARMOR: "heavyArmor",
+
+		// Clothes worn instead of an armor: nobody in them is told to wear a heavy armor
+		LIGHT_CLOTHING: "lightClothing",
+
+		// What the texts of the small events tell of the equipment (see ShownGear)
+		SHIELD: "shield",
+		BLADE: "blade",
+		FIST: "fist"
 	};
 
 	static readonly NATURE_ID_TO_NAME = [

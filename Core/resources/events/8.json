@@ -210,10 +210,7 @@
               "max": 55
             }
           },
-          "effect": "lost",
-          "mapTypesDestination": [
-            "fo"
-          ]
+          "effect": "lost"
         },
         "16": {
           "requirements": {
@@ -324,7 +321,8 @@
           },
           "mapTypesDestination": [
             "pl"
-          ]
+          ],
+          "petLove": 1
         }
       }
     }

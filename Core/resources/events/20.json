@@ -50,6 +50,9 @@
             },
             "excludedIntroVariants": [
               "newRecruit"
+            ],
+            "equipment": [
+              "weapon"
             ]
           },
           "health": -5,
@@ -234,7 +237,7 @@
             }
           },
           "health": -55,
-          "effect": "hurt",
+          "effect": "injured",
           "karma": 5
         },
         "3": {
@@ -251,7 +254,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "money": 60,
           "karma": 5
@@ -278,7 +284,10 @@
             },
             "energyPercent": {
               "min": 40
-            }
+            },
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
           },
           "karma": 5,
           "fight": {
@@ -301,7 +310,10 @@
             },
             "energyPercent": {
               "min": 40
-            }
+            },
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
           },
           "karma": 5,
           "fight": {

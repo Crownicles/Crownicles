@@ -6,6 +6,7 @@ import { isOutcomeValidForProfile } from "./balance-requirements.mjs";
 export const SCORE = {
 	healthPercent: 1, // per percent of the player's maximum health
 	minutes: -1 / 20, // per minute the player is blocked (1 h = -3, a wound with hurt = -15)
+	timeGain: 1 / 20, // per minute won on the next trip
 	coins: 1 / 25, // per coin (250 coins = 10)
 	item: 10,
 	pet: 10, // a pet given by the event
@@ -17,6 +18,7 @@ export const SCORE = {
 	energy: 1 / 50,
 	scorePoints: 1 / 1000,
 	petLove: 1,
+	wellFed: 5, // the digestion gives 5 % of the health back and keeps the hunger away
 	death: -100,
 	fightEnergy: -3 // a fight uses energy, won or lost
 };
@@ -26,7 +28,8 @@ export const COSTLY = -10;
 export const REWARDING = 5;
 
 /**
- * Minutes the outcome blocks the player: lostTime for occupied (and sleeping when set), the effect's own duration otherwise
+ * Minutes the outcome costs the player: lostTime for occupied (and sleeping when set), the effect's own duration otherwise,
+ * plus the time lost beside an affection. A full stomach costs nothing by itself
  */
 function blockedMinutes(outcome, effects) {
 	if (!outcome.effect || outcome.effect === "none") {
@@ -36,7 +39,8 @@ function blockedMinutes(outcome, effects) {
 	if (outcome.effect === "occupied" || timedSleep) {
 		return outcome.lostTime ?? 0;
 	}
-	return effects[outcome.effect] ?? 0;
+	const duration = outcome.effect === "wellFed" ? 0 : effects[outcome.effect] ?? 0;
+	return outcome.effect === "sleeping" ? duration : duration + (outcome.lostTime ?? 0);
 }
 
 function materialScore(result) {
@@ -55,6 +59,7 @@ function rewardScore(result, profile, effects) {
 	const amount = key => result[key] ?? 0;
 	return SCORE.healthPercent * 100 * amount("health") / profile.maxHealth
 		+ SCORE.minutes * blockedMinutes(result, effects)
+		+ SCORE.timeGain * amount("timeGain")
 		+ SCORE.coins * amount("money")
 		+ (result.randomItem ? SCORE.item : 0)
 		+ (result.givePet || result.randomPet ? SCORE.pet : 0)
@@ -66,6 +71,7 @@ function rewardScore(result, profile, effects) {
 		+ foodScore(result)
 		+ SCORE.energy * amount("energy")
 		+ (profile.pet ? SCORE.petLove * amount("petLove") : 0)
+		+ (result.effect === "wellFed" ? SCORE.wellFed : 0)
 		+ (result.oneshot ? SCORE.death : 0);
 }
 

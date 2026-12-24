@@ -111,6 +111,9 @@ export type GameRules = {
 	/** The level only the royal blacksmith can bring an item to. */
 	royalBlacksmithItemLevel: number;
 
+	/** How many materials reinforcing the sail of the boat takes. */
+	sailMaterialQuantity: number;
+
 	respawn: {
 
 		/** How many big events back the dearest equipment worn counts in the repair bill of a death. */

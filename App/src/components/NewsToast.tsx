@@ -46,12 +46,14 @@ type NewsToastContent = {
 };
 
 function endedStory(news: Extract<AffectionNews, { type: typeof AFFECTION_NEWS.ENDED }>): string {
-	const { remainingAffectionId } = news;
+	const {
+		remainingAffectionId, caughtAffectionId
+	} = news;
 	if (remainingAffectionId && news.cause === ALTERATION_END_CAUSES.COOKED_REMEDY) {
 		return i18n.t("app:affection.partialCure", { affection: affectionName(remainingAffectionId) });
 	}
 	return plainStory(joinLines([
-		i18n.t(`models:alterations.ended.descriptions.${news.alterationId}`),
+		i18n.t(`models:alterations.ended.${caughtAffectionId ? `caught.${caughtAffectionId}` : `descriptions.${news.alterationId}`}`),
 		news.healthAffectionShare && healthShareStory(news.healthAffectionShare),
 		news.healingRestored && i18n.t("commands:report.status.healingRestored"),
 		remainingAffectionId && remainingAffectionId !== news.healthAffectionShare?.affectionId

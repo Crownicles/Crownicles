@@ -172,7 +172,7 @@ Add a new entry at the end of the JSON (before the closing `}`):
 - Use `{{variable}}` for template variables (e.g., `{{pet}}`, `{{health, number}}`)
 - Use `{emote:path}` for emojis (e.g., `{emote:unitValues.token}`, `{emote:unitValues.health}`)
 - Bold important info with `**text**`
-- Write French first, then add the same entry (same number of stories, same placeholders) in `Lang/{de,en,es,it,pt}/smallEvents.json` — the `Translations` CI workflow fails when a locale is missing a key
+- Write French first, then add the same entry (same number of stories, same placeholders) in `Lang/{de,en,es,id,it,pt}/smallEvents.json` — the `Translations` CI workflow fails when a locale is missing a key
 - NEVER use direct speech (no dialogue with quotes)
 - Stories are appended to a random intro phrase, so start with lowercase
 
@@ -188,7 +188,10 @@ Add a new entry at the end of the JSON (before the closing `}`):
 ```
 
 - Sceneries: `forest`, `mountain`, `desert`, `swamp`, `ruins`, `plains`, `coast` (sea, lake and river alike) and `settlement` (near the houses of a city or a village)
+- A text with variants (`stories_m`, `rewards_one`...) keeps its suffix before the scenery: `stories_m.forest`
 - Core fills `packet.sceneries` for every small event, packet or collector: there is nothing to add in the packet
+
+**Texts that tell the equipment of the player:** never write *your sword* or *your shield*, the player may fight with a banana. Core fills `packet.gear` the same way: pass `...getGearReplacements(packet.gear)` in the vars and use a phrase of `smallEvents:gear`, for example `$t(smallEvents:gear.draw.{{weaponLook}})` (raised fists, drawn blade…) or `$t(smallEvents:gear.guard.{{armorLook}})` (raised shield, crossed arms…). The looks come from the tags of the items (`ShownGear.ts`).
 - The scenery texts are added to the common ones in the draw, and a place can have several sceneries (La Dune is `desert` and `coast`)
 
 ## Useful Data Models

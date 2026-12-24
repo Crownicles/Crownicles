@@ -77,8 +77,20 @@ export type AffectionEffects = {
 	// Hunger: the first ration given to the pet during this hunger is eaten by the character
 	hungry?: boolean;
 
+	// A full stomach: no hunger falls on the character
+	preventsHunger?: boolean;
+
+	// Ratio of the max health recovered when the affection ends naturally (a digestion taken to its end)
+	naturalEndHealthRatio?: number;
+
 	// Sluggishness: the events read a speed of 0, the character outruns nothing. The fights keep their own effect
 	sluggish?: boolean;
+
+	// Heavy clothes: the speed the events read is multiplied by this value. The fights keep their own effect
+	eventSpeedMultiplier?: number;
+
+	// Clothes drying on the character: at its natural end, the affection may turn into a cold or a sickness, depending on the scenery
+	catchesCold?: boolean;
 
 	// Impaired judgement: the character signs nothing (class change, pet sale, guild creation, purchase at the notary)
 	impairedJudgement?: boolean;

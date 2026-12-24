@@ -25,7 +25,8 @@
               "max": 134
             }
           },
-          "health": -3
+          "health": -3,
+          "effect": "soaked"
         },
         "5": {
           "requirements": {
@@ -41,7 +42,10 @@
             },
             "defense": {
               "min": 280
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "occupied",
           "lostTime": 30
@@ -54,7 +58,10 @@
             },
             "defense": {
               "min": 510
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "occupied",
           "lostTime": 30
@@ -66,7 +73,10 @@
             },
             "defense": {
               "min": 760
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "occupied",
           "lostTime": 30
@@ -88,6 +98,18 @@
             ]
           },
           "petLove": 1
+        },
+        "11": {
+          "requirements": {
+            "level": {
+              "min": 96
+            },
+            "speed": {
+              "max": 559
+            }
+          },
+          "health": -35,
+          "effect": "confounded"
         }
       }
     },
@@ -153,7 +175,7 @@
           },
           "effect": "occupied",
           "lostTime": 20,
-          "health": 15
+          "health": 25
         },
         "1": {
           "requirements": {
@@ -165,7 +187,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "health": 15
+          "health": 28
         },
         "2": {
           "requirements": {
@@ -192,7 +214,7 @@
           },
           "effect": "occupied",
           "lostTime": 20,
-          "health": 13
+          "health": 22
         },
         "4": {
           "requirements": {
@@ -205,7 +227,7 @@
           },
           "effect": "occupied",
           "lostTime": 20,
-          "health": 18
+          "health": 30
         },
         "5": {
           "requirements": {
@@ -218,15 +240,16 @@
           },
           "effect": "occupied",
           "lostTime": 25,
-          "health": 20
+          "health": 40
         },
         "6": {
+          "effect": "occupied",
+          "lostTime": 10,
           "requirements": {
-            "cookingLevel": {
-              "max": 30
-            }
-          },
-          "effect": "sick"
+            "excludedPetTypeIds": [
+              86
+            ]
+          }
         },
         "7": {
           "requirements": {
@@ -273,7 +296,7 @@
               75
             ]
           },
-          "effect": "occupied",
+          "effect": "wellFed",
           "lostTime": 25,
           "health": 50
         },
@@ -291,7 +314,7 @@
           },
           "effect": "occupied",
           "lostTime": 10,
-          "health": 15
+          "health": 25
         },
         "11": {
           "requirements": {
@@ -315,7 +338,7 @@
           },
           "effect": "occupied",
           "lostTime": 20,
-          "health": 12,
+          "health": 22,
           "karma": 1,
           "petLove": 1
         },
@@ -353,15 +376,17 @@
       "outcomes": {
         "0": {
           "effect": "occupied",
-          "lostTime": 120
+          "lostTime": 120,
+          "health": 25
         },
         "1": {
           "effect": "occupied",
-          "lostTime": 60
+          "lostTime": 40,
+          "health": 15
         },
         "2": {
           "effect": "sleeping",
-          "health": 10
+          "health": 35
         },
         "3": {
           "requirements": {
@@ -393,7 +418,8 @@
             "petTags": [
               "heavy"
             ]
-          }
+          },
+          "effect": "soaked"
         }
       }
     }

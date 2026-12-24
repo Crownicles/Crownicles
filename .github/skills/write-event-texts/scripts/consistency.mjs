@@ -12,7 +12,7 @@ const TAG_LIST_MIN_LENGTH = 4;
 // Minutes an alteration keeps the player busy; occupied lasts lostTime (reference.md)
 const EFFECT_MINUTES = {
 	sleeping: 180, drunk: 240, freezing: 60, feetHurt: 110, hurt: 300, sick: 330, jailed: 1440, injured: 660,
-	starving: 50, confounded: 40, scared: 15, lost: 270, fished: 5, working: 75, burning: 25
+	starving: 50, confounded: 40, scared: 15, lost: 270, fished: 5, working: 75, burning: 25, soaked: 45
 };
 
 /**
@@ -22,35 +22,24 @@ const EFFECT_MINUTES = {
  */
 const busyMinutes = x => Math.max(x.lostTime ?? 0, EFFECT_MINUTES[x.effect] ?? 0);
 
-// A strong attack or defense can only come from real equipment: "fort" on the scale of reference.md
-const ATTACK_WITH_WEAPON = 600;
-const DEFENSE_WITH_ARMOR = 520;
-
-// Top quarter of the regular players of each level band (references/conditions.md, "Relatif au niveau"): strong for one's level, so real equipment
-const STRONG_FOR_LEVEL = [
-	{ maxLevel: 40, attack: 120, defense: 120 },
-	{ maxLevel: 80, attack: 295, defense: 280 },
-	{ maxLevel: 110, attack: 560, defense: 510 }
-];
 const WEAPON_WORDS = /(?:[Vv]otre|[Vv]os) (?:arme|épée|lame|pioche|hache|marteau|masse|arc|dague|couteau)(?!\p{L})/u;
 const ARMOR_WORDS = /(?:[Vv]otre|[Vv]os) (?:armure|bouclier|cotte|casque)(?!\p{L})/u;
 
 /**
- * Whether the requirements guarantee that the player really carries a weapon (or an armor)
+ * Whether the requirements guarantee that the player really carries a weapon, or is pictured in an armor. A high attack or
+ * defense does not: a potion alone may give it
  * @param {object} req requirements
  * @param {"weapon" | "armor"} slot
  * @returns {boolean}
  */
 function isEquipmentGuaranteed(req, slot) {
-	const [stat, threshold, level] = slot === "weapon" ? ["attack", ATTACK_WITH_WEAPON, "weaponLevel"] : ["defense", DEFENSE_WITH_ARMOR, "armorLevel"];
-	const statMin = get(get(req, stat, {}), "min") ?? 0;
-	const levelMax = get(get(req, "level", {}), "max");
-	const band = levelMax === null ? undefined : STRONG_FOR_LEVEL.find(b => levelMax <= b.maxLevel);
-	return (slot === "weapon" && Object.hasOwn(req, "weaponTags"))
-		|| statMin >= threshold
-		|| (band !== undefined && statMin >= band[stat])
-		|| (get(get(req, level, {}), "min") ?? 0) >= 1
-		|| get(get(req, "enchantment", {}), "slot") === slot;
+	if (slot === "armor") {
+		return get(req, "equipment", []).includes("heavyArmor");
+	}
+	return get(req, "equipment", []).includes("weapon")
+		|| Object.hasOwn(req, "weaponTags")
+		|| (get(get(req, "weaponLevel", {}), "min") ?? 0) >= 1
+		|| get(get(req, "enchantment", {}), "slot") === "weapon";
 }
 
 /**
@@ -84,11 +73,11 @@ const OUTCOME_RULES = [
 	},
 	{
 		test: (text, x) => WEAPON_WORDS.test(text) && !isEquipmentGuaranteed(getOrEmpty(x, "requirements"), "weapon"),
-		message: "names the player's weapon without a condition that guarantees one (weaponTags, attack min 600 or strong for the level band, weaponLevel, weapon enchantment): the player may fight bare-handed"
+		message: "names the player's weapon without a condition that guarantees one (equipment weapon, weaponTags, weaponLevel, weapon enchantment): the player may fight bare-handed, whatever their attack"
 	},
 	{
 		test: (text, x) => ARMOR_WORDS.test(text) && !isEquipmentGuaranteed(getOrEmpty(x, "requirements"), "armor"),
-		message: "names the player's armor without a condition that guarantees one (defense min 520 or strong for the level band, armorLevel, armor enchantment)"
+		message: "names the player's armor without a condition that guarantees one (equipment heavyArmor): the armor slot may hold a shield or clothes, and a potion may give the defense"
 	},
 	{
 		test: (_, x) => x.goBackToPreviousMap === true && !Array.isArray(x.mapTypesDestination),

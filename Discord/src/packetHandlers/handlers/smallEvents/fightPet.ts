@@ -4,6 +4,7 @@ import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
 import { StringUtils } from "../../../utils/StringUtils";
 import { withKarmaTrend } from "../../../utils/KarmaDisplayUtils";
+import { getGearReplacements } from "../../../utils/SmallEventUtils";
 import i18n from "../../../translations/i18n";
 import { SmallEventFightPetPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventFightPetPacket";
 import { StringConstants } from "../../../../../Lib/src/constants/StringConstants";
@@ -24,7 +25,7 @@ export default class FightPetSmallEventHandler {
 				new CrowniclesSmallEventEmbed(
 					"fightPet",
 					withKarmaTrend(i18n.t(`smallEvents:fightPet.fightPetActions.${packet.fightPetActionId}.${packet.isSuccess ? "success" : "failure"}`, {
-						lng, context: sexContext
+						lng, context: sexContext, ...getGearReplacements(packet.gear)
 					})
 					+ (packet.isSuccess
 						? i18n.t("smallEvents:fightPet.rageUpFormat", {

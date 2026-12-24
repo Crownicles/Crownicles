@@ -36,6 +36,7 @@
     "report": "rapport",
     "reportCommand": "commande rapport",
     "reportUseTokens": "confirmation d'utilisation de jetons",
+    "reportReinforceSail": "renfort de la voile",
     "reportBuyHeal": "confirmation d'achat de soin",
     "gardenCommand": "consultation du jardin",
     "selectQuantity": "sélection d'une quantité",
@@ -53,6 +54,7 @@
     "witchChoose": "choix d'une action pour la sorcière",
     "altarSmallEvent": "contribution à l'autel de l'Oracle",
     "arenaVeteranSmallEvent": "réponse au duel proposé par Brann",
+    "interactOtherPlayersSmallEvent": "réponse au joueur qui demande une pièce",
     "badPetSmallEvent": "réaction face au nain hostile Moltiar",
     "limogesSmallEvent": "réponse aux questions du voyageur encapuchonné"
   },
@@ -202,6 +204,14 @@
     "deadHint": {
       "self": "Vous pouvez revivre grâce à {command:respawn} pour pouvoir continuer à jouer.",
       "other": "Impossible d'effectuer cette action."
+    },
+    "soaked": {
+      "self": "Vous êtes actuellement trempé !",
+      "other": "{{pseudo}} est actuellement trempé !"
+    },
+    "wellFed": {
+      "self": "Vous êtes actuellement repu !",
+      "other": "{{pseudo}} est actuellement repu !"
     }
   },
   "effectDescription": "{emote:effects.{{effectId}}} {{description}}",

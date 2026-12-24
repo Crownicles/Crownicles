@@ -15,19 +15,19 @@
     "journalValue": "Track the progress of all your quests in the {emote:quests.icon} **Quests** tab of the {command:missions} command."
   },
   "kingChallenge": {
-    "title_one": "{{pseudo}}, you have cleared the level {{tier}}/{{tierCount}} of the King's Challenge!",
-    "title_other": "{{pseudo}}, you've completed {{count}} levels of the King's Challenge, all the way up to level {{tier}}/{{tierCount}}!",
+    "title_one": "{{pseudo}}, you have cleared tier {{tier}}/{{tierCount}} of the King's Challenge!",
+    "title_other": "{{pseudo}}, you've completed {{count}} tiers of the King's Challenge, all the way up to tier {{tier}}/{{tierCount}}!",
     "rewards": "{emote:kingChallenge.icon} The king rewards you ({{rewards}}).",
-    "nextTier": "Next level in **{{points, number}}** {emote:unitValues.score}.",
-    "completed": "You've risen to the king's challenge all the way to the final level!",
+    "nextTier": "Next tier in **{{points, number}}** {emote:unitValues.score}.",
+    "completed": "You've taken on the King's Challenge all the way to the final tier!",
     "useTokens": "You have **{{tokens, number}}** {emote:unitValues.token}: use them with the {command:report} command to reach the next tier faster."
   },
   "missions": {
     "expired": {
       "title_one": "{{pseudo}}, a mission has expired",
       "title_other": "{{pseudo}}, some missions have expired",
-      "description_one": "{emote:missions.expired} **The following mission has expired :**\n{{missionsExpired}}",
-      "description_other": "{emote:missions.expired} **The following missions have expired :**\n{{missionsExpired}}"
+      "description_one": "{emote:missions.expired} **The following mission has expired:**\n{{missionsExpired}}",
+      "description_other": "{emote:missions.expired} **The following missions have expired:**\n{{missionsExpired}}"
     },
     "completed": {
       "title_one": "{{pseudo}}, a mission has been completed.",
@@ -36,8 +36,8 @@
         "campaign_one": "{emote:missions.campaign} **Campaign mission**",
         "campaign_other": "{emote:missions.campaign} **Campaign missions**",
         "daily": "{emote:missions.daily} **Daily mission**",
-        "sideMission_one": "{emote:missions.sideMission} **Secondary mission**",
-        "sideMission_other": "{emote:missions.sideMission} **Secondary missions**"
+        "sideMission_one": "{emote:missions.sideMission} **Side mission**",
+        "sideMission_other": "{emote:missions.sideMission} **Side missions**"
       },
       "totalRewards": "{emote:missions.total} Total rewards",
       "totalDisplay": {
@@ -58,20 +58,44 @@
     }
   },
   "guildFood": {
-    "receivedFoodTitle": "Your guild has received some food.",
+    "receivedFoodTitle": "Your guild has received some food",
     "receivedFoodDescription": "Your guild has received **{{amount}} {{foodName}}** {emote:foods.{{foodId}}}."
   },
   "playerFreedFromJail": {
     "description": "You have been bailed out of prison by **{{freedByPlayer}}**!"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} You have been attacked by **{{attackerPseudo}}**! Find out the result of this fight using the command `/historyfight`.",
-    "veilHint": "\nWith a Veil Talisman, this affliction would have changed nothing about your defense."
+    "description": "{emote:fightCommand.crossedSwords} You have been attacked by **{{attackerPseudo}}**! Find out the result of this fight using the command `/fighthistory`.",
+    "veilHint": "\nWith a Veil Talisman, this affliction would have changed nothing about your defense.",
+    "affection": "\n\nYour affliction weighed on this fight:\n{{affection}}"
   },
   "gdprExport": {
     "title": "GDPR export completed",
     "success": "The GDPR export has been successfully generated.\n\n**Anonymized player ID:** `{{anonymizedId}}`\n**Files generated:** {{fileCount}}\n\nThe ZIP file is available as an attachment.",
-    "error": "An error occurred while exporting GDPR: {{error}}",
+    "error": "An error occurred during the GDPR export: {{error}}",
     "fileName": "gdpr_export_{{anonymizedId}}.zip"
+  },
+  "royalMail": {
+    "title": "{{pseudo}}, a letter from the king awaits you",
+    "progress": "{emote:other.royalLetter} Letter {{letter}} of {{letters}}",
+    "letters": {
+      "1": "A messenger in the colors of the kingdom hands you a sealed letter. King Aubéric welcomes you among the candidates of the Contest and reminds you that a daily mission awaits every adventurer: completing it every day makes you progress faster.",
+      "2": "The king writes to you about the Contest ranking: every point earned on the road moves you up, and every week a sheet of the Great Chronicle salutes the best candidates.",
+      "3": "The king has heard of your first steps. He advises you to visit the shops and blacksmiths of the towns: good equipment makes all the difference on the roads of the kingdom.",
+      "4": "In his fourth letter, the king speaks of the arena: from level {{fightLevel}}, candidates can fight each other there to win glory.",
+      "5": "The king writes to you about guilds: from level {{guildLevel}}, joining or founding a guild lets you take on daily challenges with other adventurers.",
+      "6": "The king's sixth letter speaks of companions on the road: a pet met along the way can share your adventure, fight at your side and set off on expeditions.",
+      "7": "The last letter of the week bears the great royal seal. The king salutes your perseverance and announces, once more, that he will hand the Crown to the champion at the end of the season."
+    },
+    "gifts": "The king encloses:",
+    "gift": {
+      "tokens_one": "{{count}} token {emote:unitValues.token}",
+      "tokens_other": "{{count}} tokens {emote:unitValues.token}",
+      "money_one": "{{count}} coin {emote:unitValues.money}",
+      "money_other": "{{count}} coins {emote:unitValues.money}",
+      "gems_one": "{{count}} gem {emote:unitValues.gem}",
+      "gems_other": "{{count}} gems {emote:unitValues.gem}"
+    },
+    "rank": "{emote:unitValues.score} Your place in the Contest ranking: {{rank}} out of {{rankedPlayers}}"
   }
 }

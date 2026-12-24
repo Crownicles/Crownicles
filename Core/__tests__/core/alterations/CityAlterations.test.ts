@@ -115,6 +115,10 @@ describe("The alterations in the city", () => {
 			expect(await buildCityAlterationData(buildPlayer(), DATE, { home: {} })).toEqual({});
 		});
 
+		it("tells nothing of a beneficial affection: there is nothing to heal", async () => {
+			expect(await buildCityAlterationData(buildPlayer(affection(Effect.WELL_FED)), DATE, { home: {} })).toEqual({});
+		});
+
 		it("gives the sheet of the affection, without refusal when the notary still signs", async () => {
 			const data = await buildCityAlterationData(buildPlayer(affection(Effect.HURT)), DATE, { home: {} });
 

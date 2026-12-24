@@ -3,7 +3,8 @@
   "rawDefense": 6,
   "type": "magic",
   "tags": [
-    "metallic"
+    "metallic",
+    "heavyArmor"
   ],
   "materialCategory": 9
 }

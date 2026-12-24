@@ -110,6 +110,7 @@ const INVENTORY: Row[] = [
 	["CommandReportViewReq", false, false, false],
 	["CommandReportPacketReq", false, false, false],
 	["CommandReportUseTokensPacketReq", false, false, false],
+	["CommandReportReinforceSailPacketReq", false, false, false],
 	["CommandReportWakeUpPacketReq", false, false, false],
 	["CommandReportSetOffPacketReq", false, false, false],
 	["CommandRespawnPacketReq", false, false, false],

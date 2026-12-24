@@ -649,6 +649,28 @@ describe("AdventureCollector", () => {
 		await chooseFirstCollectorChoice(scenario, jest.fn());
 	});
 
+	it("names the materials before reinforcing the sail with them", async () => {
+		const onChoose = jest.fn();
+		const collector = confirmationCollector("reinforce-sail", {
+			type: REPORT_COLLECTOR_DATA_KINDS.REINFORCE_SAIL,
+			data: {
+				damage: "tear", materials: [
+					{
+						materialId: 12, quantity: 2
+					}
+				]
+			}
+		});
+		await render(<AdventureCollector collector={collector} onChoose={onChoose} submitting={false} />);
+		expect(screen.getByText("commands:report.reinforceSail.damages.tear")).toBeTruthy();
+		expect(screen.getByText(/models:materials\.12/)).toBeTruthy();
+
+		await fireEvent.press(screen.getByRole("button", { name: "commands:report.reinforceSail.button" }));
+		expect(onChoose).toHaveBeenLastCalledWith(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.ACCEPT));
+		await fireEvent.press(screen.getByText("app:adventure.tokens.use.cancel"));
+		expect(onChoose).toHaveBeenLastCalledWith(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE));
+	});
+
 	it("confirms a token bundle before buying it", async () => {
 		const onChoose = jest.fn();
 		await render(<AdventureCollector collector={merchantCollector()} onChoose={onChoose} submitting={false} />);

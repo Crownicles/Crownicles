@@ -99,7 +99,7 @@ describe("Effect.getAffectionsCuredBy", () => {
 		expect(curedByMoonInfusion.every(effect => effect.isAffection())).toBe(true);
 	});
 
-	it("gives every affection for a remedy curing them all", () => {
-		expect(Effect.getAffectionsCuredBy(ALTERATION_REMEDIES.GUILD_BONUS)).toEqual(Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION));
+	it("gives every harmful affection for a remedy curing them all", () => {
+		expect(Effect.getAffectionsCuredBy(ALTERATION_REMEDIES.GUILD_BONUS)).toEqual(Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION).filter(affection => !affection.isBeneficial));
 	});
 });

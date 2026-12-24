@@ -40,18 +40,13 @@ import {
 	isOutcomeValidForPlayer, OutcomeRequirements
 } from "./OutcomeRequirements";
 import type { OutcomeFight } from "./OutcomeFight";
+import { varyOutcomeAmount } from "./OutcomeVariation";
 import { EventTraces } from "./EventTraces";
 import { reportExperience } from "../../core/onboarding/OnboardingExperience";
 import { cureAffectionUnderLock } from "../../core/alterations/PlayerAlterations";
 import { extraDamageOf } from "../../core/alterations/AffectionHealth";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
-import {
-	buildAffectionNotice, snapshotAffection
-} from "../../core/alterations/AffectionSheet";
-
-// Tag of the outcomes offering a feast, which cures like a meal
-const BIG_FEAST_TAG = "bigFeast";
-import { memorizeLethalAlterationUnderLock } from "../../core/death/LethalAlteration";
+import { applyOutcomeEffectUnderLock } from "./OutcomeEffect";
 import { isAuroraNightOnRoad } from "../../core/sky/SkyZone";
 
 /**
@@ -98,75 +93,52 @@ async function applyOutcomeScore(outcome: PossibilityOutcome, time: number, play
 	};
 }
 
-async function applyOutcomeExperience(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<number> {
-	let experienceChange = BigEventConstants.EXPERIENCE.BASE
+/**
+ * Experience withdrawn by the effect of an outcome. An effect missing from this table gives no base experience at all
+ */
+const EFFECT_EXPERIENCE_PENALTIES: ReadonlyMap<string, number> = new Map([
+	[Effect.NO_EFFECT.id, 0],
+	[Effect.WELL_FED.id, 0],
+	[Effect.OCCUPIED.id, BigEventConstants.EXPERIENCE.OCCUPIED_PENALTY],
+	[Effect.SLEEPING.id, BigEventConstants.EXPERIENCE.SLEEPING_STARVING_PENALTY],
+	[Effect.STARVING.id, BigEventConstants.EXPERIENCE.SLEEPING_STARVING_PENALTY],
+	[Effect.CONFOUNDED.id, BigEventConstants.EXPERIENCE.CONFOUNDED_PENALTY],
+	[Effect.SOAKED.id, BigEventConstants.EXPERIENCE.CONFOUNDED_PENALTY]
+]);
+
+function getRewardsExperience(outcome: PossibilityOutcome): number {
+	return BigEventConstants.EXPERIENCE.BASE
 		+ ((outcome.health ?? 0) > 0 ? BigEventConstants.EXPERIENCE.HEALTH_BONUS : 0)
 		+ (outcome.randomItem ? BigEventConstants.EXPERIENCE.RANDOM_ITEM_BONUS : 0)
 		+ ((outcome.money ?? 0) > 0 ? BigEventConstants.EXPERIENCE.MONEY_BONUS : 0);
-	switch (outcome.effect ?? Effect.NO_EFFECT.id) {
-		case Effect.OCCUPIED.id:
-			experienceChange -= BigEventConstants.EXPERIENCE.OCCUPIED_PENALTY;
-			break;
-		case Effect.SLEEPING.id:
-		case Effect.STARVING.id:
-			experienceChange -= BigEventConstants.EXPERIENCE.SLEEPING_STARVING_PENALTY;
-			break;
-		case Effect.CONFOUNDED.id:
-			experienceChange -= BigEventConstants.EXPERIENCE.CONFOUNDED_PENALTY;
-			break;
-		case Effect.NO_EFFECT.id:
-			break;
-		default:
-			experienceChange = 0;
+}
+
+/**
+ * Experience of an outcome before its own bonus: none when it hurts the player or gives a harsher effect than the known ones
+ */
+function getBaseExperience(outcome: PossibilityOutcome): number {
+	const effectPenalty = EFFECT_EXPERIENCE_PENALTIES.get(outcome.effect ?? Effect.NO_EFFECT.id);
+	const hurtsPlayer = (outcome.health ?? 0) < 0 || outcome.oneshot === true;
+	if (effectPenalty === undefined || hurtsPlayer) {
+		return 0;
 	}
-	if ((outcome.health ?? 0) < 0 || outcome.oneshot === true || experienceChange < 0) {
-		experienceChange = 0;
-	}
-	experienceChange += outcome.bonusExperience ?? 0;
-	experienceChange = reportExperience(player, experienceChange);
+	return Math.max(0, getRewardsExperience(outcome) - effectPenalty);
+}
+
+async function applyOutcomeExperience(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<number> {
+	const experienceChange = reportExperience(player, getBaseExperience(outcome) + (outcome.bonusExperience ?? 0));
 	if (experienceChange !== 0) {
 		await player.addExperience({
 			amount: experienceChange,
 			reason: NumberChangeReason.BIG_EVENT,
 			response
 		});
-		return experienceChange;
 	}
-	return 0;
-}
-
-export type OutcomeEffectResult = Pick<CommandReportBigEventResultRes, "effect" | "affectionNotice">;
-
-/**
- * Apply the alteration of the outcome and its lost time. The alteration of the outcome that killed the player is kept
- * for /respawn instead: applied over the death, it would erase it
- */
-export async function applyOutcomeEffectUnderLock(outcome: Pick<PossibilityOutcome, "effect" | "lostTime">, player: Locked<Player>, response: CrowniclesPacket[]): Promise<OutcomeEffectResult> {
-	const alteration = {
-		effect: Effect.getById(outcome.effect ?? Effect.NO_EFFECT.id) ?? Effect.NO_EFFECT,
-		lostTime: outcome.lostTime ?? 0
-	};
-	if (player.isDead()) {
-		await memorizeLethalAlterationUnderLock(player, alteration);
-		return {};
-	}
-	const previous = snapshotAffection(player);
-	await player.setLastReportWithEffect(alteration.lostTime, alteration.effect, NumberChangeReason.BIG_EVENT, response);
-	if (!outcome.effect) {
-		return {};
-	}
-	const affectionNotice = await buildAffectionNotice(player, alteration.effect, previous);
-	return {
-		...affectionNotice ? { affectionNotice } : {},
-		effect: {
-			time: alteration.effect.isAffection() ? alteration.effect.timeMinutes : player.effectDuration,
-			name: alteration.effect.id
-		}
-	};
+	return experienceChange;
 }
 
 /**
- * The bed and the feast an outcome offers cure the affections they cure
+ * The bed and the feast an outcome offers, tagged or filling the player, cure the affections they cure
  */
 async function applyOutcomeRemediesUnderLock(outcome: PossibilityOutcome, player: Locked<Player>, response: CrowniclesPacket[]): Promise<void> {
 	const notice = {
@@ -177,20 +149,23 @@ async function applyOutcomeRemediesUnderLock(outcome: PossibilityOutcome, player
 		await player.markBedUsed(new Date());
 		await cureAffectionUnderLock(player, ALTERATION_REMEDIES.BED, notice);
 	}
-	if (outcome.tags?.includes(BIG_FEAST_TAG)) {
+	if (outcome.tags?.includes(BigEventConstants.BIG_FEAST_TAG) || outcome.effect === Effect.WELL_FED.id) {
 		await cureAffectionUnderLock(player, ALTERATION_REMEDIES.MEAL, notice);
 	}
 }
 
 export type OutcomeHealthResult = Pick<CommandReportBigEventResultRes, "health" | "extraDamage">;
 
-/** Capture the impact of the current affection before the outcome can replace it. */
+/**
+ * Apply the health of an outcome, varied before the cap on the losses.
+ * Capture the impact of the current affection before the outcome can replace it.
+ */
 export async function applyOutcomeHealthUnderLock(health: number | undefined, player: Locked<Player>, response: CrowniclesPacket[]): Promise<OutcomeHealthResult> {
 	if (!health) {
 		return { health: 0 };
 	}
 	const change = await player.addHealth({
-		amount: health,
+		amount: varyOutcomeAmount(health),
 		response,
 		reason: NumberChangeReason.BIG_EVENT,
 		inlineAffectionShare: health < 0
@@ -202,16 +177,23 @@ export async function applyOutcomeHealthUnderLock(health: number | undefined, pl
 	};
 }
 
-async function applyOutcomeKarma(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<void> {
-	if (outcome.karma) {
-		await player.addKarma(outcome.karma, response, NumberChangeReason.BIG_EVENT);
-	}
+async function applyOutcomeKarma(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<number> {
+	return outcome.karma ? await player.addKarma(outcome.karma, response, NumberChangeReason.BIG_EVENT) : 0;
+}
+
+/**
+ * Money of an outcome before the bonus of the trip: what the player pays is a price, which does not vary
+ */
+function getOutcomeMoney(outcome: PossibilityOutcome): number {
+	const money = outcome.money ?? 0;
+	return outcome.tags?.includes(BigEventConstants.MONEY_USAGE_TAG) ? money : varyOutcomeAmount(money);
 }
 
 async function applyOutcomeMoneyUnderLock(outcome: PossibilityOutcome, time: number, player: Locked<Player>, response: CrowniclesPacket[]): Promise<MoneyReward> {
-	let moneyChange = (outcome.money ?? 0) + Math.round(time / 10 + RandomUtils.crowniclesRandom.integer(0, time / 10 + player.level / 5 - 1));
-	if (outcome.money && outcome.money < 0 && moneyChange > 0) {
-		moneyChange = Math.floor(outcome.money / 2);
+	const outcomeMoney = getOutcomeMoney(outcome);
+	let moneyChange = outcomeMoney + Math.round(time / 10 + RandomUtils.crowniclesRandom.integer(0, time / 10 + player.level / 5 - 1));
+	if (outcomeMoney < 0 && moneyChange > 0) {
+		moneyChange = Math.floor(outcomeMoney / 2);
 	}
 	if (moneyChange === 0) {
 		return { money: 0 };
@@ -512,7 +494,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	const experience = await applyOutcomeExperience(possibilityOutcome.outcome[1], player, response);
 
 	// Karma
-	await applyOutcomeKarma(possibilityOutcome.outcome[1], player, response);
+	const karma = await applyOutcomeKarma(possibilityOutcome.outcome[1], player, response);
 
 	// Energy
 	const energy = applyOutcomeEnergy(possibilityOutcome.outcome[1], player, playerActiveObjects);
@@ -542,7 +524,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 		...alteration,
 		materials,
 		...petLove !== 0 ? { petLove } : {},
-		...possibilityOutcome.outcome[1].karma ? { karma: possibilityOutcome.outcome[1].karma } : {},
+		...karma !== 0 ? { karma } : {},
 		oneshot: possibilityOutcome.outcome[1].oneshot ?? false,
 		...possibilityOutcome.randomChoiceAffectionId ? { randomChoiceAffectionId: possibilityOutcome.randomChoiceAffectionId } : {}
 	});
@@ -601,7 +583,7 @@ export interface PossibilityOutcome {
 	lostTime?: number;
 
 	/**
-	 * Health lost or won
+	 * Health lost or won, varied when applied (see varyOutcomeAmount)
 	 */
 	health?: number;
 
@@ -621,7 +603,7 @@ export interface PossibilityOutcome {
 	effect?: string;
 
 	/**
-	 * Money lost or won
+	 * Money lost or won, varied when applied unless the player pays it (see varyOutcomeAmount)
 	 */
 	money?: number;
 

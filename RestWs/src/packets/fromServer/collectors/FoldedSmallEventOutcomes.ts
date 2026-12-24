@@ -71,7 +71,7 @@ export function unfoldSmallEventOutcome(corePacket: CorePacket): CorePacket[] {
 		return [corePacket];
 	}
 	const {
-		data, sceneries
+		data, sceneries, gear
 	} = corePacket.packet as ReactionCollectorCreationPacket;
 	const outcome = FOLDED_OUTCOMES.get(data.type)?.(data.data) ?? null;
 	if (!outcome) {
@@ -79,6 +79,6 @@ export function unfoldSmallEventOutcome(corePacket: CorePacket): CorePacket[] {
 	}
 
 	// The outcome happened where the question is asked
-	Object.assign(outcome.packet, sceneries ? { sceneries } : {});
+	Object.assign(outcome.packet, sceneries ? { sceneries } : {}, gear ? { gear } : {});
 	return [outcome, corePacket];
 }

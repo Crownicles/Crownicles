@@ -16,8 +16,6 @@ export class FightAction extends Data<string> {
 
 	public readonly minimumOpponentEnergy?: number;
 
-	private _weightForRandomSelection!: number;
-
 	public capOpponentDamage(result: FightActionResult, receiver: Fighter): void {
 		if (this.minimumOpponentEnergy === undefined || result.damages === undefined) {
 			return;
@@ -72,19 +70,6 @@ export class FightAction extends Data<string> {
 			sender.damage(reflectedDamage);
 			result.reflectedDamages = (result.reflectedDamages ?? 0) + reflectedDamage;
 		}
-	}
-
-	/**
-	 * Set the weight of the action for random selection
-	 * @param weight
-	 */
-	public setWeightForRandomSelection(weight: number): void {
-		this._weightForRandomSelection = weight;
-	}
-
-
-	public getWeightForRandomSelection(): number {
-		return this._weightForRandomSelection;
 	}
 }
 

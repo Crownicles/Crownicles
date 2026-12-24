@@ -5,8 +5,7 @@
         "0": {
           "mapTypesDestination": [
             "vi"
-          ],
-          "karma": -1
+          ]
         },
         "1": {
           "requirements": {
@@ -85,7 +84,10 @@
             }
           },
           "effect": "sleeping",
-          "money": -300
+          "money": -300,
+          "tags": [
+            "drinkAlcohol"
+          ]
         }
       }
     },
@@ -105,12 +107,9 @@
           "randomItem": {}
         },
         "3": {
-          "requirements": {
-            "cookingLevel": {
-              "max": 30
-            }
-          },
-          "effect": "sick"
+          "effect": "occupied",
+          "lostTime": 15,
+          "health": -4
         },
         "4": {
           "requirements": {
@@ -160,7 +159,7 @@
           "karma": -1
         },
         "2": {
-          "health": 12,
+          "health": 25,
           "karma": -3
         },
         "3": {
@@ -259,7 +258,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "confounded",
           "karma": -1

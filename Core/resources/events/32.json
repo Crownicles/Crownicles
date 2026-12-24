@@ -310,7 +310,10 @@
           "requirements": {
             "attack": {
               "min": 700
-            }
+            },
+            "equipment": [
+              "weapon"
+            ]
           },
           "money": 700,
           "randomItem": {
@@ -376,7 +379,10 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "karma": 3,
           "mapTypesDestination": [

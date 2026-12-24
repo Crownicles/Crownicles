@@ -4,6 +4,9 @@ import { join } from "path";
 import { existsSync } from "fs";
 import { LANG_DIR } from "./langDirectory";
 
+const EMOJI_CHARACTER = /[\p{Extended_Pictographic}\p{Regional_Indicator}\p{Emoji_Modifier}\u20E3]/u;
+const EMOJI_SEGMENTER = new Intl.Segmenter("en", { granularity: "grapheme" });
+
 let allEmojis: Set<string>;
 
 /**
@@ -64,9 +67,12 @@ function collectAllStrings(
  */
 function findEmojisInString(text: string): string[] {
 	const found: string[] = [];
+	// Every emoji sequence contains one of these characters: segmenting only the texts that have one keeps the test fast
+	if (!EMOJI_CHARACTER.test(text)) {
+		return found;
+	}
 	// Use the Intl.Segmenter with grapheme granularity to properly segment emojis
-	const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
-	for (const segment of segmenter.segment(text)) {
+	for (const segment of EMOJI_SEGMENTER.segment(text)) {
 		if (allEmojis.has(segment.segment)) {
 			found.push(segment.segment);
 		}
@@ -75,6 +81,10 @@ function findEmojisInString(text: string): string[] {
 }
 
 describe("Translation files should not contain emoji characters", () => {
+	it("should find every known emoji in a text", () => {
+		expect([...allEmojis].filter(emoji => findEmojisInString(emoji).length === 0)).toEqual([]);
+	});
+
 	it("should list available languages", () => {
 		expect(existsSync(LANG_DIR)).toBe(true);
 	});

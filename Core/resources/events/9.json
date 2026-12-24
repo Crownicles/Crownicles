@@ -80,7 +80,10 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "money": 25,
           "karma": 1
@@ -103,6 +106,17 @@
           "effect": "occupied",
           "lostTime": 5,
           "money": 25,
+          "karma": 1
+        },
+        "5": {
+          "karma": -1
+        },
+        "6": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
           "karma": 1
         }
       }
@@ -165,6 +179,11 @@
             }
           },
           "karma": 1
+        },
+        "5": {
+          "effect": "occupied",
+          "lostTime": 25,
+          "karma": 2
         }
       }
     },

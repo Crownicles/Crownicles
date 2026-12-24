@@ -31,14 +31,10 @@
       "outcomes": {
         "0": {
           "health": 5,
-          "mapTypesDestination": [
-            "ro"
-          ]
+          "forceLeaveCity": true
         },
         "1": {
-          "mapTypesDestination": [
-            "ro"
-          ]
+          "forceLeaveCity": true
         },
         "2": {
           "requirements": {
@@ -46,9 +42,7 @@
               "max": -30
             }
           },
-          "mapTypesDestination": [
-            "ro"
-          ]
+          "forceLeaveCity": true
         },
         "3": {
           "requirements": {
@@ -58,9 +52,12 @@
           },
           "health": 10,
           "mapTypesDestination": [
-            "ro"
+            "ro",
+            "ci",
+            "de"
           ],
-          "timeGain": 40
+          "timeGain": 40,
+          "avoidPreviousMap": true
         },
         "4": {
           "requirements": {
@@ -70,9 +67,7 @@
           },
           "effect": "occupied",
           "lostTime": 15,
-          "mapTypesDestination": [
-            "ro"
-          ]
+          "forceLeaveCity": true
         },
         "5": {
           "requirements": {
@@ -84,9 +79,7 @@
             }
           },
           "money": -150,
-          "mapTypesDestination": [
-            "ro"
-          ]
+          "forceLeaveCity": true
         },
         "6": {
           "requirements": {
@@ -97,9 +90,7 @@
               "min": 135
             }
           },
-          "mapTypesDestination": [
-            "ro"
-          ]
+          "forceLeaveCity": true
         }
       }
     },
@@ -114,13 +105,13 @@
         "1": {
           "forceStayInCity": true,
           "effect": "occupied",
-          "health": 10,
+          "health": 20,
           "lostTime": 30,
           "karma": 1
         },
         "2": {
           "forceStayInCity": true,
-          "health": -15
+          "health": -4
         },
         "3": {
           "requirements": {
@@ -179,7 +170,8 @@
           "forceStayInCity": true,
           "effect": "occupied",
           "health": 25,
-          "lostTime": 60
+          "lostTime": 60,
+          "petLove": 2
         }
       }
     },
@@ -187,7 +179,8 @@
       "outcomes": {
         "0": {
           "money": 500,
-          "karma": -10
+          "karma": -10,
+          "forceLeaveCity": true
         },
         "1": {
           "effect": "occupied",
@@ -202,7 +195,8 @@
             }
           },
           "money": 400,
-          "karma": -10
+          "karma": -10,
+          "forceLeaveCity": true
         },
         "3": {
           "requirements": {
@@ -213,7 +207,8 @@
           },
           "effect": "confounded",
           "health": -8,
-          "karma": -5
+          "karma": -5,
+          "forceLeaveCity": true
         },
         "4": {
           "requirements": {
@@ -240,7 +235,8 @@
             }
           },
           "money": 500,
-          "karma": -15
+          "karma": -15,
+          "forceLeaveCity": true
         },
         "7": {
           "requirements": {
@@ -249,7 +245,8 @@
             ]
           },
           "money": 450,
-          "karma": -10
+          "karma": -10,
+          "forceLeaveCity": true
         },
         "8": {
           "requirements": {
@@ -272,7 +269,8 @@
             "lost": {
               "health": -15
             }
-          }
+          },
+          "forceLeaveCity": true
         },
         "9": {
           "requirements": {
@@ -294,7 +292,8 @@
             "lost": {
               "health": -25
             }
-          }
+          },
+          "forceLeaveCity": true
         },
         "10": {
           "requirements": {
@@ -313,7 +312,8 @@
             }
           },
           "health": -5,
-          "karma": -5
+          "karma": -5,
+          "forceLeaveCity": true
         }
       }
     },

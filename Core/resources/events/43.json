@@ -13,14 +13,15 @@
               98
             ]
           },
-          "effect": "occupied",
+          "effect": "sleeping",
           "health": 30,
           "lostTime": 210,
           "money": -200,
           "karma": 1,
           "tags": [
             "moneyUsage"
-          ]
+          ],
+          "useBed": true
         },
         "2": {
           "requirements": {
@@ -28,10 +29,11 @@
               "max": 5000
             }
           },
-          "effect": "occupied",
+          "effect": "sleeping",
           "health": 30,
           "lostTime": 210,
-          "karma": 1
+          "karma": 1,
+          "useBed": true
         },
         "3": {
           "requirements": {
@@ -98,7 +100,12 @@
         "2": {
           "effect": "occupied",
           "health": -5,
-          "lostTime": 10
+          "lostTime": 10,
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          }
         },
         "3": {
           "requirements": {
@@ -141,7 +148,10 @@
           "requirements": {
             "attack": {
               "min": 600
-            }
+            },
+            "equipment": [
+              "weapon"
+            ]
           }
         },
         "3": {
@@ -166,7 +176,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           }
         },
         "6": {
@@ -188,7 +201,7 @@
             ]
           },
           "effect": "occupied",
-          "health": 15,
+          "health": 25,
           "lostTime": 30
         },
         "8": {
@@ -226,8 +239,9 @@
             "monster": "boar",
             "level": 100,
             "won": {
-              "money": 250,
-              "experience": 80
+              "money": 450,
+              "experience": 80,
+              "randomItem": {}
             },
             "lost": {
               "health": -25
@@ -242,6 +256,15 @@
           },
           "effect": "injured",
           "health": -55
+        },
+        "11": {
+          "requirements": {
+            "level": {
+              "min": 96
+            }
+          },
+          "health": -35,
+          "effect": "hurt"
         }
       }
     },
@@ -312,10 +335,11 @@
         "0": {
           "effect": "sleeping",
           "useBed": true,
-          "health": 5
+          "health": 30
         },
         "1": {
-          "effect": "sleeping"
+          "effect": "sleeping",
+          "health": 10
         },
         "2": {
           "effect": "occupied",
@@ -324,7 +348,8 @@
         "3": {
           "effect": "occupied",
           "lostTime": 90,
-          "karma": 1
+          "karma": 1,
+          "bonusExperience": 200
         },
         "4": {
           "requirements": {
@@ -342,7 +367,7 @@
             }
           },
           "effect": "sleeping",
-          "health": 20,
+          "health": 40,
           "useBed": true
         },
         "6": {
@@ -375,7 +400,7 @@
             ]
           },
           "effect": "sleeping",
-          "health": 10,
+          "health": 25,
           "useBed": true
         },
         "9": {
@@ -388,7 +413,7 @@
             }
           },
           "effect": "sleeping",
-          "health": 15,
+          "health": 35,
           "karma": 1,
           "useBed": true
         }

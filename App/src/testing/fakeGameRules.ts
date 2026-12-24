@@ -59,6 +59,7 @@ export const fakeGameRules: GameRules = {
 		tamedLoveThreshold: 20
 	},
 	friendlyFight: { levelCap: 100 },
+	sailMaterialQuantity: 2,
 	cooldownHours: {
 		innMeal: 12, innRoom: 24, gardenWatering: 12
 	},

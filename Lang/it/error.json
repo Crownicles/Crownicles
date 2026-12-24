@@ -1,165 +1,168 @@
 {
-  "anotherPlayerBlocked": "Non è possibile farlo perché {{username}} ha un'azione in corso ({{reasons}}) !",
+  "anotherPlayerBlocked": "Non potete farlo perché {{username}} ha un'azione in sospeso ({{reasons}})!",
   "blockedContext": {
-    "acceptItem": "scelta di conservare o no un oggetto",
-    "cartSmallEvent": "scegliere se salire o no sul carrello",
-    "chiefGuildLeave": "trasferimento del potere",
+    "acceptItem": "scelta se tenere o no un oggetto",
+    "cartSmallEvent": "scelta se salire o no sul carretto",
+    "chiefGuildLeave": "passaggio di potere",
     "chooseDestination": "scelta della destinazione",
     "class": "cambio di classe",
     "confirmBuy": "conferma dell'acquisto",
-    "cooldown": "State inviando gli ordini troppo velocemente !",
+    "cooldown": "State inviando i comandi troppo in fretta!",
     "dailyBonus": "bonus giornaliero",
-    "defensePersonality": "scelta dello stile difensivo",
-    "descriptionEdit": "modificare la descrizione della gilda",
-    "drink": "la scelta di bere o no una pozione",
+    "defensePersonality": "scelta dello stile di difesa",
+    "descriptionEdit": "modifica della descrizione della gilda",
+    "drink": "scelta se bere o no una pozione",
     "fight": "combattimento",
-    "fightConfirmation": "scegliere se iniziare o meno una lotta",
-    "fightPetChoose": "scegliere un'azione di combattimento dell'animale domestico",
-    "gobletChoose": "scegliere una tazza",
-    "guildCreate": "creare una gilda",
-    "guildElder": "scelta del sergente",
-    "guildElderRemove": "cancellazione del figlio maggiore",
-    "guildInvite": "unirsi a una gilda",
-    "guildKick": "espulsione di un membro della gilda",
-    "guildLeave": "partenza di una gilda",
-    "leagueReward": "recupero del premio di lega",
-    "lottery": "lotteria mini-eolico",
+    "fightConfirmation": "scelta se iniziare o no un combattimento",
+    "fightPetChoose": "scelta di un'azione per il combattimento con il famiglio",
+    "gobletChoose": "scelta di un bicchiere",
+    "guildCreate": "creazione di una gilda",
+    "guildElder": "scelta dell'anziano",
+    "guildElderRemove": "rimozione dell'anziano",
+    "guildInvite": "ingresso in una gilda",
+    "guildKick": "espulsione di un membro da una gilda",
+    "guildLeave": "uscita da una gilda",
+    "leagueReward": "ritiro della ricompensa di lega",
+    "lottery": "piccolo evento lotteria",
     "merchant": "scelta dal mercante",
-    "petFeed": "scegliere il cibo da dare all'animale domestico",
-    "petFree": "liberare un animale domestico",
-    "petSell": "vendere un animale domestico",
-    "petSellConfirm": "conferma dell'acquisto di un animale domestico",
-    "petTransfer": "trasferimento di animali",
-    "petExpedition": "Consultazione in corso sul trasporto marittimo",
-    "petExpeditionChoice": "Scegliere una spedizione",
-    "pveIsland": "isola di mini-evento PVE",
+    "petFeed": "scelta del cibo da dare al famiglio",
+    "petFree": "liberazione di un famiglio",
+    "petSell": "vendita di un famiglio",
+    "petSellConfirm": "conferma dell'acquisto di un famiglio",
+    "petTransfer": "trasferimento di un famiglio",
+    "petExpedition": "consultazione della spedizione in corso",
+    "petExpeditionChoice": "scelta di una spedizione",
+    "pveIsland": "piccolo evento isola PvE",
     "report": "rapporto",
-    "reportCommand": "commando rapporto",
-    "reportUseTokens": "conferma dell'utilizzo dei token",
-    "reportBuyHeal": "conferma di acquisto dell'assistenza",
+    "reportCommand": "comando rapporto",
+    "reportUseTokens": "conferma dell'uso dei gettoni",
+    "reportReinforceSail": "rinforzo della vela",
+    "reportBuyHeal": "conferma dell'acquisto di cure",
     "gardenCommand": "consultazione del giardino",
-    "selectQuantity": "selezionare una quantità",
-    "sell": "vendita di un articolo",
-    "sellConfirm": "conferma della vendita di un articolo",
+    "selectQuantity": "selezione di una quantità",
+    "sell": "vendita di un oggetto",
+    "sellConfirm": "conferma della vendita di un oggetto",
     "shop": "scelta nel negozio",
     "shopConfirmation": "conferma della scelta nel negozio",
-    "skipMission": "trasferimento di una missione",
-    "slotExtension": "acquisto di estensioni di inventario",
-    "startBossFight": "inizio di una battaglia contro i boss",
-    "equip": "gestione delle attrezzature",
+    "skipMission": "salto di una missione",
+    "slotExtension": "acquisto di un'estensione dell'inventario",
+    "startBossFight": "inizio di un combattimento contro un boss",
+    "equip": "gestione dell'equipaggiamento",
     "test": "test",
-    "unlock": "liberare qualcuno",
-    "witchChoose": "scegliere un'azione per la strega",
+    "unlock": "liberazione di qualcuno",
+    "witchChoose": "scelta di un'azione per la strega",
     "altarSmallEvent": "contributo all'altare dell'Oracolo",
     "arenaVeteranSmallEvent": "risposta al duello proposto da Brann",
-    "badPetSmallEvent": "reazione alla nana ostile Moltiar",
-    "limogesSmallEvent": "risposte alle domande del viaggiatore incappucciato"
+    "interactOtherPlayersSmallEvent": "risposta al giocatore che chiede una moneta",
+    "badPetSmallEvent": "reazione al nano ostile Moltiar",
+    "limogesSmallEvent": "risposta alle domande del viaggiatore incappucciato",
+    "respawn": "scelta del momento del vostro ritorno"
   },
   "commandDoesntExist": "ERRORE: comando sconosciuto",
-  "interactionNotForYou": "Questa interazione non è per voi !",
-  "playerBlocked": "Non è possibile farlo perché avete un'azione in corso ({{reasons}}) !",
+  "interactionNotForYou": "Questa interazione non è per voi!",
+  "playerBlocked": "Non potete farlo perché avete un'azione in sospeso ({{reasons}})!",
   "playerDoesntExist": "Il giocatore richiesto non ha ancora iniziato a giocare!",
-  "titleBlocked": "{{pseudo}}, questa persona è bloccata !",
-  "titleCanceled": "{{pseudo}}, cancellazione presa in conto !",
-  "titleDidntWork": "{{pseudo}}, hmmm... Questo non ha funzionato !",
-  "guildDoesntExist": "Nessuna gilda corrispondente è stata trovata.",
+  "titleBlocked": "{{pseudo}}, questa persona è bloccata!",
+  "titleCanceled": "{{pseudo}}, annullamento registrato!",
+  "titleDidntWork": "{{pseudo}}, hmmm... Non ha funzionato!",
+  "guildDoesntExist": "Nessuna gilda trovata.",
   "guildAlreadyExist": "Il nome della gilda che avete scelto è già in uso.",
   "guildNameNotValid": "Le regole per dare un nome a una gilda sono le seguenti:\n$t(error:stringRules)",
-  "alreadyInAGuild": "Fai già parte di una gilda.",
-  "petDoesntExist": "Nessuno animale domestico e stato trovato.",
-  "pleaseWaitForHeal": "Prima di continuare a giocare, attendere la guarigione del disturbo: {{time}}.",
-  "pleaseWaitForHisHeal": "Aspettate la fine delle cure della sua alterazione di stato: {{time}}",
-  "notEnoughMoney": "Non avete abbastanza soldi per realizzare questa azione. Vi mancano {{money, number}} {emote:unitValues.money}.",
-  "cooldownPetFree": "È possibile liberare un solo animale domestico all'ora. È possibile liberare un altro {{remainingTime}}.",
+  "alreadyInAGuild": "Fate già parte di una gilda.",
+  "petDoesntExist": "Nessun famiglio trovato.",
+  "pleaseWaitForHeal": "Per continuare a giocare, attendete la fine delle cure della vostra alterazione di stato: {{time}}",
+  "pleaseWaitForHisHeal": "Attendete la fine delle cure della sua alterazione di stato: {{time}}",
+  "notEnoughMoney": "Non avete abbastanza soldi per compiere questa azione. Vi mancano {{money, number}} {emote:unitValues.money}.",
+  "cooldownPetFree": "Potete liberare un solo famiglio all'ora. Potrete liberarne un altro {{remainingTime}}.",
   "unknownPlayer": "Nome utente 404",
-  "petNickNotValid": "Le regole per dare un nome a un animale domestico sono le seguenti:\n$t(error:stringRules)",
-  "guildDescriptionNotValid": "Le regole per descrivere una gilda sono le seguenti:\n$t(error:stringRules)",
+  "petNickNotValid": "Le regole per il nome di un famiglio sono le seguenti:\n$t(error:stringRules)",
+  "guildDescriptionNotValid": "Le regole per la descrizione di una gilda sono le seguenti:\n$t(error:stringRules)",
   "stringRules": "- Utilizzare almeno una lettera\n- Niente due spazi né due segni di punteggiatura di seguito\n- Non più di due lettere accentate di seguito\n- I caratteri speciali non sono ammessi\n- Tra {{min}} e {{max}} caratteri",
-  "notInAGuild": "Dovete essere in una gilda per Effettuare questo comando.",
-  "notAuthorizedError": "Non avete le permissione necessarie per Effettuare questo commando in vostra gilda, chiedete a un dei vostri superiori se bisogno.",
-  "levelTooLow": "È necessario essere di **livello {{level, number}}** per utilizzare questo comando! Tornate più tardi!",
+  "notInAGuild": "Dovete appartenere a una gilda per usare questo comando.",
+  "notAuthorizedError": "Non avete i permessi necessari per usare questo comando nella vostra gilda; se serve, chiedete a uno dei vostri superiori.",
+  "levelTooLow": "Dovete essere di **livello {{level, number}}** per usare questo comando! Tornate più tardi!",
   "targetLevelTooLow": "Questo giocatore deve essere di **livello {{level, number}}** per poter usare questo comando!",
-  "notAuthorizedRight": "Non si dispone delle autorizzazioni necessarie per eseguire questo comando.",
-  "notPossibleWithoutStatus": "Non avete attualmente bisogno dei nostri servizi",
+  "notAuthorizedRight": "Non avete i permessi necessari per usare questo comando.",
+  "notPossibleWithoutStatus": "Al momento non avete bisogno dei nostri servizi",
   "alterationRefusals": {
     "fearful": {
-      "rankedFight": "{emote:effects.{{affectionId}}} La paura ti impedisce di iniziare un combattimento classificato. Puoi ancora accettare un combattimento amichevole.",
-      "joinBoat": "{emote:effects.{{affectionId}}} La paura ti impedisce di salire sulla nave della tua gilda."
+      "rankedFight": "{emote:effects.{{affectionId}}} La paura vi impedisce di lanciare un combattimento classificato. Potete sempre accettare un combattimento amichevole.",
+      "joinBoat": "{emote:effects.{{affectionId}}} La paura vi impedisce di raggiungere la barca della vostra gilda."
     },
     "disoriented": {
-      "joinBoat": "{emote:effects.{{affectionId}}} Hai perso la strada e non puoi salire sulla nave della tua gilda."
+      "joinBoat": "{emote:effects.{{affectionId}}} Avete perso la strada e non potete raggiungere la barca della vostra gilda."
     },
     "impairedJudgement": {
-      "classChange": "{emote:effects.{{affectionId}}} Devi ritrovare la lucidità prima di cambiare classe.",
-      "petSale": "{emote:effects.{{affectionId}}} In questo stato non puoi comprare o vendere animali.",
-      "guildCreation": "{emote:effects.{{affectionId}}} Il funzionario non ti permette di creare una gilda in questo stato.",
-      "notaryPurchase": "{emote:effects.{{affectionId}}} Il notaio non ti vende immobili in questo stato. Puoi comunque saldare un debito."
+      "classChange": "{emote:effects.{{affectionId}}} Dovete ritrovare la lucidità prima di cambiare classe.",
+      "petSale": "{emote:effects.{{affectionId}}} In questo stato non potete né comprare né vendere famigli.",
+      "guildCreation": "{emote:effects.{{affectionId}}} Il cancelliere si rifiuta di lasciarvi creare una gilda in questo stato.",
+      "notaryPurchase": "{emote:effects.{{affectionId}}} Il notaio si rifiuta di vendervi un bene in questo stato. Potete sempre saldare un debito."
     }
   },
   "effects": {
     "notStarted": {
-      "self": "Non hai ancora iniziato!",
-      "other": "{{pseudo}} non è ancora iniziato!"
+      "self": "Non avete ancora iniziato l'avventura!",
+      "other": "{{pseudo}} non ha ancora iniziato l'avventura!"
     },
     "dead": {
-      "self": "Al momento sei al tappeto!",
+      "self": "Al momento siete al tappeto!",
       "other": "{{pseudo}} è attualmente al tappeto!"
     },
     "sleeping": {
-      "self": "Al momento stai dormendo!",
-      "other": "{{pseudo}} è attualmente addormentato!"
+      "self": "Al momento state dormendo!",
+      "other": "{{pseudo}} al momento sta dormendo!"
     },
     "drunk": {
-      "self": "Sei davvero ubriaco!",
-      "other": "{{pseudo}} è attualmente ubriaco!"
+      "self": "Al momento siete in preda all'ebbrezza!",
+      "other": "{{pseudo}} al momento è in preda all'ebbrezza!"
     },
     "freezing": {
-      "self": "Al momento sei congelato!",
-      "other": "{{pseudo}} è attualmente congelato!"
+      "self": "Al momento siete nella morsa del gelo!",
+      "other": "{{pseudo}} al momento è nella morsa del gelo!"
     },
     "feetHurt": {
-      "self": "I piedi fanno davvero male!",
-      "other": "{{pseudo}} attualmente ha i piedi doloranti!"
+      "self": "Al momento avete male ai piedi!",
+      "other": "{{pseudo}} al momento ha male ai piedi!"
     },
     "hurt": {
-      "self": "Sei attualmente ferito!",
-      "other": "{{pseudo}} è attualmente infortunato!"
+      "self": "Al momento avete una ferita!",
+      "other": "{{pseudo}} al momento ha una ferita!"
     },
     "sick": {
-      "self": "Sei davvero malato!",
-      "other": "{{pseudo}} è attualmente malato!"
+      "self": "Al momento avete una malattia!",
+      "other": "{{pseudo}} al momento ha una malattia!"
     },
     "jailed": {
-      "self": "Sei attualmente bloccato!",
-      "other": "{{pseudo}} è attualmente rinchiuso!"
+      "self": "Al momento vi trovate sotto chiave!",
+      "other": "{{pseudo}} al momento si trova sotto chiave!"
     },
     "injured": {
-      "self": "Sei gravemente ferito!",
-      "other": "{{pseudo}} è attualmente gravemente ferito!"
+      "self": "Al momento avete una ferita grave!",
+      "other": "{{pseudo}} al momento ha una ferita grave!"
     },
     "occupied": {
-      "self": "Sei impegnato in questo momento!",
-      "other": "{{pseudo}} è attualmente occupato!"
+      "self": "Al momento avete da fare!",
+      "other": "{{pseudo}} al momento ha da fare!"
     },
     "starving": {
-      "self": "Stai morendo di fame!",
-      "other": "{{pseudo}} sta morendo di fame!"
+      "self": "Al momento avete molta fame!",
+      "other": "{{pseudo}} al momento ha molta fame!"
     },
     "confounded": {
-      "self": "Sei confuso!",
-      "other": "{{pseudo}} è attualmente confuso!"
+      "self": "Al momento avete la testa intontita!",
+      "other": "{{pseudo}} al momento ha la testa intontita!"
     },
     "scared": {
-      "self": "Hai davvero paura!",
-      "other": "{{pseudo}} è attualmente spaventato!"
+      "self": "Al momento avete paura!",
+      "other": "{{pseudo}} al momento ha paura!"
     },
     "lost": {
-      "self": "Al momento ti sei perso!",
-      "other": "{{pseudo}} è ormai perduto!"
+      "self": "Al momento avete smarrito la strada!",
+      "other": "{{pseudo}} al momento ha smarrito la strada!"
     },
     "fished": {
-      "self": "Sei stato avvelenato!",
-      "other": "{{pseudo}} è attualmente avvelenato!"
+      "self": "Al momento siete alle prese con la pesca!",
+      "other": "{{pseudo}} al momento è alle prese con la pesca!"
     },
     "notStartedHint": {
       "self": "Utilizzate {command:report} per iniziare la vostra avventura!",
@@ -168,19 +171,77 @@
     "deadHint": {
       "self": "Potete tornare in vita tramite {command:respawn} per continuare a giocare.",
       "other": "Impossibile eseguire questa azione."
+    },
+    "soaked": {
+      "self": "Al momento avete i vestiti fradici!",
+      "other": "{{pseudo}} al momento ha i vestiti fradici!"
+    },
+    "wellFed": {
+      "self": "Al momento avete la pancia piena!",
+      "other": "{{pseudo}} al momento ha la pancia piena!"
+    },
+    "working": {
+      "self": "Al momento state lavorando!",
+      "other": "{{pseudo}} al momento sta lavorando!"
+    },
+    "burning": {
+      "self": "Al momento avete delle ustioni!",
+      "other": "{{pseudo}} al momento ha delle ustioni!"
+    },
+    "tired": {
+      "self": "Al momento la stanchezza vi opprime!",
+      "other": "{{pseudo}} al momento sente tutta la stanchezza!"
+    },
+    "slow": {
+      "self": "Al momento i vostri movimenti sono rallentati!",
+      "other": "{{pseudo}} al momento ha i movimenti rallentati!"
+    },
+    "famished": {
+      "self": "Al momento avete una fame da lupi!",
+      "other": "{{pseudo}} al momento ha una fame da lupi!"
+    },
+    "hypothermia": {
+      "self": "Al momento siete in ipotermia!",
+      "other": "{{pseudo}} al momento è in ipotermia!"
+    },
+    "terrified": {
+      "self": "Al momento siete in preda al terrore!",
+      "other": "{{pseudo}} al momento è in preda al terrore!"
+    },
+    "deadDrunk": {
+      "self": "Al momento avete una sbornia colossale!",
+      "other": "{{pseudo}} al momento ha una sbornia colossale!"
+    },
+    "infectedWound": {
+      "self": "Al momento la vostra ferita è infetta!",
+      "other": "Al momento la ferita di {{pseudo}} è infetta!"
+    },
+    "feverish": {
+      "self": "Al momento avete la febbre!",
+      "other": "{{pseudo}} al momento ha la febbre!"
+    },
+    "weakened": {
+      "self": "Al momento siete senza forze!",
+      "other": "{{pseudo}} al momento è senza forze!"
+    },
+    "astray": {
+      "self": "Al momento avete perso l'orientamento!",
+      "other": "{{pseudo}} al momento ha perso l'orientamento!"
     }
   },
   "errorOccurredTitle": "Si è verificato un errore",
-  "errorOccurred": "\n\nSi è verificato un errore durante l'esecuzione di questo comando:( Si prega di segnalare il problema a un membro del team, specificando l'ora e il server in cui si è verificato il problema.\n\nNon esitate a contattare il nostro server di supporto per ricevere assistenza: https://discord.gg/5JqrMtZ.",
+  "errorOccurred": "Si è verificato un errore durante l'esecuzione di questo comando :(\n\nSegnalate il problema a un membro del team, indicando l'ora e il server in cui lo avete riscontrato.\n\nNon esitate a unirvi al nostro server di supporto per ricevere aiuto: https://discord.gg/5JqrMtZ",
   "maintenanceTitle": "Manutenzione",
-  "maintenance": "Il gioco è attualmente in manutenzione, si prega di riprovare più tardi.\n\nPer ulteriori informazioni, visita il server Discord ufficiale: https://discord.gg/AP3Wmzb",
-  "banned": "Sei stato bandito dal gioco.",
-  "aDevMessedUp": "Oops! Si è verificato un errore. Non si preoccupi, non è colpa sua. Ti preghiamo di accettare le nostre scuse per gli inconvenienti causati. Per risolvere questo problema, contatta il nostro team di supporto tramite il nostro server Discord: https://discord.gg/5JqrMtZ",
+  "maintenance": "Il gioco è attualmente in manutenzione, riprovate più tardi.\n\nPer maggiori informazioni, visitate il server Discord ufficiale: https://discord.gg/AP3Wmzb",
+  "banned": "Siete stati banditi dal gioco.",
+  "aDevMessedUp": "Ops! Si è verificato un errore. Tranquilli, non è colpa vostra. Vi preghiamo di accettare le nostre scuse per il disagio. Per risolvere il problema, contattate il nostro supporto tramite il nostro server Discord: https://discord.gg/5JqrMtZ",
   "internalError": "$t(error:aDevMessedUp)\n\nFornendoci i seguenti dettagli, ci aiuterete a individuare più rapidamente la causa del problema:\n```\n{{reason}}\n```",
-  "commandNotAvailableHere": "Questo comando non può essere utilizzato in questa posizione.",
-  "oracleNotMet": "Questo comando non è ancora disponibile.",
-  "guildFoodStorageFull": "Hai ricevuto **{{quantity, number}}x {{food}}**, ma le scorte di cibo della tua gilda sono piene. Il cibo è stato gettato via.",
-  "fightBugged": "L'incontro è stato annullato a causa di un problema tecnico. Di solito ciò è dovuto alla cancellazione di un messaggio necessario per l'incontro o a un problema di permessi.",
-  "resetIsNow": "{emote:announcements.trophy} Le classifiche della settimana sono in corso di reimpostazione ! Il vincitore sarà annunciato tra poco sul server del bot ! Il gioco riprenderà tra 5 minuti !",
-  "seasonEndIsNow": "{emote:unitValues.glory} Le classifiche della settimana sono in corso di reimpostazione ! Il vincitore sarà annunciato tra poco sul server del bot ! Il gioco riprenderà tra 5 minuti !"
+  "commandNotAvailableHere": "Questo comando non può essere usato in questo luogo.",
+  "oracleNotMet": "Questo comando non vi è ancora accessibile.",
+  "guildFoodStorageFull": "Avete ricevuto **{{quantity, number}}x {{food}}**, ma la riserva di cibo della vostra gilda è piena. Il cibo è stato buttato via.",
+  "fightBugged": "Il combattimento è stato annullato a causa di un problema tecnico. Di solito ciò è dovuto alla cancellazione di un messaggio necessario al combattimento o a un problema di permessi.",
+  "resetIsNow": "{emote:announcements.trophy} La classifica della settimana si sta azzerando! Il vincitore sarà annunciato a breve sul server del bot! Il gioco riprenderà tra meno di 5 minuti!",
+  "seasonEndIsNow": "{emote:unitValues.glory} La stagione dei combattimenti si sta azzerando! Il vincitore sarà annunciato a breve sul server del bot! Il gioco riprenderà tra meno di 20 minuti!",
+  "effectDescription": "{emote:effects.{{effectId}}} {{description}}",
+  "moneyFrozenByDebt": "{emote:city.apartmentNotary.menu} Il vostro denaro è bloccato: dovete ancora **{{debt, number}}** {emote:unitValues.money} al notaio dal vostro ultimo K.O. Saldate il debito dal notaio di una città qualsiasi per spendere di nuovo."
 }

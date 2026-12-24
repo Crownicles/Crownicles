@@ -20,6 +20,8 @@ import {
 } from "ws-packets/src/fromClient/ReportViewReq";
 import { REPORT_CITY_ACTION_RESULTS } from "ws-packets/src/objects/ReportView";
 import { ReportReq } from "ws-packets/src/fromClient/ReportReq";
+import { ReportReinforceSailReq } from "ws-packets/src/fromClient/ReportReinforceSailReq";
+import { ReportReinforceSailRes } from "ws-packets/src/fromServer/report/ReportReinforceSailRes";
 import { ReportUseTokensReq } from "ws-packets/src/fromClient/ReportUseTokensReq";
 import { WakeUpReq } from "ws-packets/src/fromClient/ActivityExitReq";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
@@ -940,6 +942,48 @@ describe("Adventure screen", () => {
 		expect(screen.getByText("commands:report.wakeUpDescription")).toBeTruthy();
 		expect(screen.getByText("models:alterations.names.tired")).toBeTruthy();
 		await act(async () => reportEventStore.clearActivityExit());
+	});
+
+	it("offers to reinforce the sail on the boat back, then tells the crossing it shortens", async () => {
+		const sailing = report();
+		sailing.sail = { canReinforce: true };
+		mockReport(sailing);
+		const request = jest.spyOn(GameClient, "request").mockResolvedValueOnce({
+			kind: "answer", packet: new ReactionCollectorCreation()
+		});
+
+		await render(<Adventure />);
+		await fireEvent.press(screen.getByText("commands:report.reinforceSail.button"));
+		expect(request.mock.calls[0][0]).toBeInstanceOf(ReportReinforceSailReq);
+
+		await act(async () => pushFromCore(ReportReinforceSailRes.wireName, { outcome: { type: "refused" } }));
+		expect(screen.getByText("commands:report.reinforceSail.button")).toBeTruthy();
+
+		await act(async () => pushFromCore(ReportReinforceSailRes.wireName, { outcome: {
+			type: "reinforced", damage: "tear"
+		} }));
+		expect(screen.getByText("commands:report.reinforceSail.accept.tear")).toBeTruthy();
+
+		await act(async () => pushFromCore(ReportReinforceSailRes.wireName, { outcome: { type: "unavailable" } }));
+		expect(screen.getByText("commands:report.reinforceSail.unavailableDescription")).toBeTruthy();
+		await fireEvent.press(screen.getByText("app:adventure.event.continue"));
+		expect(screen.queryByText("commands:report.reinforceSail.unavailableDescription")).toBeNull();
+	});
+
+	it("says what the sail needs before any press, and nothing about it on land or once the report is ready", async () => {
+		const sailing = report();
+		sailing.sail = { canReinforce: false };
+		mockReport(sailing);
+		const { rerender } = await render(<Adventure />);
+		expect(screen.getByText("commands:report.reinforceSail.buttonMissingMaterials")).toBeTruthy();
+
+		mockReport(sailing, true);
+		await rerender(<Adventure />);
+		expect(screen.queryByText("commands:report.reinforceSail.button")).toBeNull();
+
+		mockReport();
+		await rerender(<Adventure />);
+		expect(screen.queryByText("commands:report.reinforceSail.button")).toBeNull();
 	});
 
 	it("says how much health setting off again would take when the player has too little", async () => {

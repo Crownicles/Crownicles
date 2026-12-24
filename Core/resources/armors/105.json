@@ -5,7 +5,8 @@
   "speed": -20,
   "type": "metal",
   "tags": [
-    "metallic"
+    "metallic",
+    "heavyArmor"
   ],
   "materialCategory": 6
 }

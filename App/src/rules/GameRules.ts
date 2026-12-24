@@ -11,6 +11,7 @@ const GAME_RULES_SECTIONS: Record<keyof GameRules, true> = {
 	breathlessAttack: true,
 	pet: true,
 	friendlyFight: true,
+	sailMaterialQuantity: true,
 	cooldownHours: true,
 	apartment: true,
 	onboardingTrials: true,

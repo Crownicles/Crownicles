@@ -22,9 +22,8 @@ import {
 import { BlockingUtils } from "../../core/utils/BlockingUtils";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { ReactionCollectorRefuseReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
-import {
-	checkDrinkPotionMissions, consumePotion, drinkHealthPotion
-} from "../../core/utils/ItemUtils";
+import { consumePotion } from "../../core/utils/ItemUtils";
+import { canDrinkTimePotion } from "../../core/utils/TimePotionUtils";
 import {
 	ReactionCollectorDrink,
 	ReactionCollectorDrinkReaction
@@ -37,17 +36,7 @@ import { drinkRemedyUnderLock } from "../../core/alterations/CookedRemedies";
 import {
 	buildDrinkChoices, DrinkChoice
 } from "./InventoryPotionUtils";
-import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
-import { withLockedPlayerAndMissionsSafe } from "../../core/utils/withLockedPlayerAndMissionsSafe";
 import { bufferUntilCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
-
-/**
- * A time potion moves the travel on: not in a city, and not during an activity it cannot shorten (no drinking while
- * asleep)
- */
-function canDrinkTimePotion(player: Player): boolean {
-	return !player.insideCity && player.canShortenActivityWithTimePotion();
-}
 
 async function getDrinkablePotions(player: Player): Promise<InventorySlot[]> {
 	return (await InventorySlots.getOfPlayer(player.id, true)).filter(item => {
@@ -59,32 +48,11 @@ async function getDrinkablePotions(player: Player): Promise<InventorySlot[]> {
 	});
 }
 
-/**
- * Several front ends may confirm the same potion from menus opened at different times: what the player may drink is read
- * again under the lock
- */
-async function drinkOrdinaryPotionUnderLock(response: CrowniclesPacket[], player: Locked<Player>, expectedSlot: InventorySlot): Promise<void> {
-	const potionSlot = (await getDrinkablePotions(player)).find(slot => slot.slot === expectedSlot.slot && slot.itemId === expectedSlot.itemId);
-	if (!potionSlot) {
-		response.push(makePacket(CommandDrinkCancelDrink, {}));
-		return;
-	}
-	const potion = potionSlot.getItem() as Potion;
-	await consumePotion(response, potion, player, await InventorySlots.getPlayerActiveObjects(player.id));
-	await player.drinkPotion(potionSlot.slot);
-	await player.save();
-	await checkDrinkPotionMissions(response, player, potion, await InventorySlots.getOfPlayer(player.id, true));
-}
-
 async function drinkPotionOfSlot(response: CrowniclesPacket[], player: Player, choice: DrinkChoice): Promise<void> {
 	const {
 		potionSlot, secondSlot, reaction
 	} = choice;
 	const potion = potionSlot.getItem() as Potion;
-	if (potion.nature === ItemNature.HEALTH) {
-		await drinkHealthPotion(response, potion, player, potionSlot.slot);
-		return;
-	}
 	if (potion.isRemedy()) {
 		await runUnderAlterationsLock(player, locked => bufferUntilCommit(response, packets => drinkRemedyUnderLock(locked, {
 			slot: potionSlot.slot,
@@ -97,7 +65,7 @@ async function drinkPotionOfSlot(response: CrowniclesPacket[], player: Player, c
 		})));
 		return;
 	}
-	await withLockedPlayerAndMissionsSafe(player, "DrinkCommand confirmation", locked => drinkOrdinaryPotionUnderLock(response, locked, potionSlot));
+	await consumePotion(response, potion, player, potionSlot.slot);
 }
 
 function getDrinkEndCallback(player: Player, choices: DrinkChoice[]): EndCallback {

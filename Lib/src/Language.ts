@@ -1,4 +1,4 @@
-export type Language = "fr" | "en" | "it" | "es" | "de" | "pt";
+export type Language = "fr" | "en" | "it" | "es" | "de" | "pt" | "id";
 
 export class LANGUAGE {
 	static readonly FRENCH: Language = "fr";
@@ -12,6 +12,8 @@ export class LANGUAGE {
 	static readonly PORTUGUESE: Language = "pt";
 
 	static readonly GERMAN: Language = "de";
+
+	static readonly INDONESIAN: Language = "id";
 
 	static get LANGUAGES(): Language[] {
 		return Object.values(LANGUAGE);

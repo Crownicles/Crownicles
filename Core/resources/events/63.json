@@ -117,7 +117,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "confounded",
           "health": -10
@@ -132,6 +135,20 @@
           "effect": "occupied",
           "lostTime": 20,
           "karma": 2
+        },
+        "12": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "defense": {
+              "max": 739
+            }
+          },
+          "health": -30,
+          "money": -350,
+          "effect": "confounded",
+          "karma": 1
         }
       }
     },
@@ -143,12 +160,17 @@
         "1": {
           "forceLeaveCity": true,
           "effect": "confounded",
-          "health": -15
+          "health": -15,
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          }
         },
         "2": {
           "forceLeaveCity": true,
           "effect": "occupied",
-          "health": 50,
+          "health": 12,
           "lostTime": 60
         },
         "3": {
@@ -188,7 +210,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "money": 165,
+          "money": 300,
           "karma": -2
         },
         "2": {
@@ -338,7 +360,7 @@
         },
         "3": {
           "effect": "occupied",
-          "lostTime": 120,
+          "lostTime": 45,
           "karma": 1
         },
         "4": {
@@ -360,7 +382,8 @@
           },
           "forceStayInCity": true,
           "health": 60,
-          "karma": 3
+          "karma": 3,
+          "effect": "wellFed"
         },
         "6": {
           "requirements": {
@@ -451,8 +474,8 @@
             }
           },
           "effect": "sleeping",
-          "health": 40,
-          "money": -150,
+          "health": 60,
+          "money": -1500,
           "tags": [
             "moneyUsage"
           ],
