@@ -4,7 +4,9 @@ import {
 
 vi.mock("../../src/bot/CrowniclesShard", async () => (await import("../mocks/DiscordRenderMocks")).shardMock);
 vi.mock("../../../Lib/src/keycloak/KeycloakUtils", () => ({
-	KeycloakUtils: { getKeycloakIdFromDiscordId: vi.fn() }
+	KeycloakUtils: {
+		getKeycloakIdFromDiscordId: vi.fn(), getUserByKeycloakId: vi.fn()
+	}
 }));
 vi.mock("../../../Lib/src/logs/CrowniclesLogger", async () => (await import("../mocks/DiscordRenderMocks")).loggerMock);
 vi.mock("../../src/utils/PacketUtils", () => ({
@@ -23,7 +25,7 @@ import { CrowniclesInteraction } from "../../src/messages/CrowniclesInteraction"
 import { DiscordCollectorUtils } from "../../src/utils/DiscordCollectorUtils";
 import { sendInteractionNotForYou } from "../../src/utils/ErrorUtils";
 import {
-	clickOn, fakeClick, FakeClick, fakeCommand, FakeCommand, fakeUser, latestCollector, renderedText, sentPackets, setupRendering
+	clickOn, componentsOf, fakeClick, FakeClick, fakeCommand, FakeCommand, fakeUser, latestCollector, renderedText, sentPackets, setupRendering
 } from "../mocks/DiscordRenderHarness";
 
 type Options = Parameters<typeof DiscordCollectorUtils.createAcceptRefuseCollector>[4];
@@ -118,6 +120,31 @@ describe("createAcceptRefuseCollector", () => {
 
 		await click(await open({ acceptedUsersId: [] }), "refuse");
 		expect(sentReactions()).toEqual([0]);
+	});
+
+	it("accepts the click of the invited players, skipping the ones who cannot be found", async () => {
+		vi.mocked(KeycloakUtils.getUserByKeycloakId).mockImplementation((_config, keycloakId) => Promise.resolve((keycloakId === "unknown"
+			? { isError: true }
+			: { isError: false, payload: { user: { attributes: { discordId: [fakeUser("Guest").id] } } } }) as never));
+		const command = await open({ acceptedUsersId: ["unknown", "guest"] });
+		await click(command, "accept", fakeUser("Guest"));
+		expect(sentReactions()).toEqual([1]);
+
+		await click(command, "accept");
+		expect(sendInteractionNotForYou).toHaveBeenCalledOnce();
+		expect(sentReactions()).toEqual([1]);
+	});
+
+	it("labels the buttons and greys out the accept one only when asked to", async () => {
+		const plain = await open();
+		expect(componentsOf(plain.interaction.messages[0]).map(({ label, disabled }) => [label, disabled ?? false])).toEqual([[undefined, false], [undefined, false]]);
+
+		const labelled = await open({
+			acceptDisabled: true, labels: {
+				accept: "Yes", refuse: "No"
+			}
+		});
+		expect(componentsOf(labelled.interaction.messages[0]).map(({ label, disabled }) => [label, disabled ?? false])).toEqual([["Yes", true], ["No", false]]);
 	});
 
 	it("tells a player unknown to the game that they have not started", async () => {
