@@ -72,6 +72,7 @@ import {
 	CrowniclesPacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { Effect } from "../../../../Lib/src/types/Effect";
+import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { asPlayer } from "../ModelStubs";
 
 const context = { keycloakId: "traveller" } as PacketContext;
@@ -147,6 +148,7 @@ async function fightAndEnd(won: boolean, pendingFight = pending): Promise<Crowni
 beforeEach(() => {
 	doubles.fights.length = 0;
 	lockedPlayer = lockedPlayerDouble();
+	vi.spyOn(RandomUtils, "variationInt").mockReturnValue(0);
 	vi.spyOn(Players, "getById").mockResolvedValue(asPlayer({ id: 3 }));
 	vi.spyOn(PlayerMissionsInfos, "getOfPlayer").mockResolvedValue({} as PlayerMissionsInfo);
 	vi.mocked(withLockedEntities).mockImplementation((_keys, body) => body([lockedPlayer] as never));

@@ -327,6 +327,7 @@ Aucun profil de joueur ne doit prendre cher trop souvent, et aucune carte ne doi
     | quelques pièces / une bourse / une belle bourse | 20 à 80 / 100 à 250 / 300 à 600 | |
     | un trésor, la récompense d'un profil exceptionnel | 1 000 à 3 000 pièces, un objet rare (`randomItem` `rarity` `min` 5), des gemmes (`gems`), de l'expérience (`bonusExperience` 500 à 2 000) | |
 
+  - Le jeu fait varier `health` et `money` de ±20 % autour du chiffre écrit, combats compris, sauf l'argent que le joueur paie (tag `moneyUsage`). Le chiffre écrit reste la moyenne.
   - Les conditions les plus rares paient le plus. Un badge qu'ont 0 à 3 % des joueurs, un niveau 140 ou une attaque de 780 qui n'est pas le revers d'une force donnent une issue mémorable, pas un objet ordinaire ni un simple détour. Event 21 : Talvar, qui reconnaît le joueur au badge `animal_lover`, ne lui faisait faire qu'un détour de 15 minutes ; il lui offre maintenant l'un des trésors de sa collection (`rarity` `min` 5).
   - Les extrêmes restent rares et portés par la scène : le palier le plus faible d'une épreuve dangereuse, le joueur épuisé, la condition la plus rare. L'équilibre se juge sur l'ensemble du jeu (`references/balance.md`), et un risque élevé est permis quand ce qu'on gagne ailleurs le compense. Le validateur signale un event dont aucune issue ne fait vraiment mal ni ne paie vraiment.
 - **Une trouvaille a une raison d'être là.** Un objet caché sous une planche du pont, sans explication, ne tient pas ; un objet abandonné dans les roseaux de la rive, repéré par un œil exercé, si.

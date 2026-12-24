@@ -4,6 +4,11 @@ export abstract class BigEventConstants {
 	 */
 	static readonly MONEY_USAGE_TAG = "moneyUsage";
 
+	/**
+	 * Largest share of its written amount by which the health or the money of an outcome varies, up or down
+	 */
+	static readonly OUTCOME_VARIATION = 0.2;
+
 	static readonly EXPERIENCE = {
 		/**
 		 * Base XP given for completing a big event

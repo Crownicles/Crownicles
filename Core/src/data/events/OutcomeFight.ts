@@ -8,6 +8,7 @@ import {
 import {
 	applyOutcomeHealthUnderLock, OutcomeHealthResult, OutcomeRandomItem
 } from "./PossibilityOutcome";
+import { varyOutcomeAmount } from "./OutcomeVariation";
 import {
 	applyOutcomeEffectUnderLock, OutcomeEffectResult
 } from "./OutcomeEffect";
@@ -57,7 +58,7 @@ async function applyFightMoneyUnderLock(money: number | undefined, player: Locke
 	}
 	return await creditMoneyUnderLock(player, {
 		response,
-		amount: money,
+		amount: varyOutcomeAmount(money),
 		reason: NumberChangeReason.BIG_EVENT
 	});
 }

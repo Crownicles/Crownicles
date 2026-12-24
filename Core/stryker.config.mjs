@@ -15,6 +15,7 @@ export default {
 	mutate: [
 		"src/core/alterations/*.ts",
 		"src/data/events/OutcomePetRequirements.ts",
+		"src/data/events/OutcomeVariation.ts",
 		"src/core/blessings/BlessingManager.ts",
 		"src/core/blessings/MoneyReward.ts",
 		"src/core/cooking/CookingService.ts",
