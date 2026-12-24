@@ -1,3 +1,4 @@
+import type { CommandProfilePacketRes } from "../../../../Lib/src/packets/commands/CommandProfilePacket";
 import { AFFECTION_BLOCKING_FLAGS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import Player from "../database/game/models/Player";
 import { Effect } from "../../../../Lib/src/types/Effect";
@@ -177,6 +178,23 @@ export function inheritedFromData(player: Player): { inheritedFrom?: string[] } 
 
 export function pendingTriggerData(player: Player, affection: Effect): Pick<AffectionSheet, "pendingTrigger"> {
 	return player.affectionLastsUntilTrigger ? { pendingTrigger: affection.minimumDurationTrigger } : {};
+}
+
+/**
+ * The affection of the player and the time it still has to last. The one of a player down is frozen since their death,
+ * see /respawn
+ * @param player
+ */
+export function buildCurrentAffectionData(player: Player): CommandProfilePacketRes["playerData"]["affection"] {
+	const date = player.getDeathDate() ?? new Date();
+	const affection = player.getAffection(date);
+	return affection
+		? {
+			id: affection.id,
+			timeLeft: player.affectionRemainingTime(date),
+			...pendingTriggerData(player, affection)
+		}
+		: undefined;
 }
 
 /**
