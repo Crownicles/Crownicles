@@ -10,6 +10,7 @@ import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
 import { PlayersConstants } from "../../../../Lib/src/constants/PlayersConstants";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
+import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { CityDataController } from "../../../src/data/City";
 import { applyOutcomeFightConsequencesUnderLock } from "../../../src/data/events/OutcomeFight";
 import {
@@ -62,6 +63,7 @@ describe("damage in a fight outcome", () => {
 		harness.row = {
 			...harness.row, health: 50, affectionId: Effect.HURT.id, affectionEndDate: new Date(Date.now() + HOUR_MS)
 		};
+		vi.spyOn(RandomUtils, "variationInt").mockReturnValue(0);
 		const response: CrowniclesPacket[] = [];
 		const result = await applyOutcomeFightConsequencesUnderLock({ health: -17 }, harness.caller(), response);
 
@@ -69,6 +71,7 @@ describe("damage in a fight outcome", () => {
 		expect(result.extraDamage).toEqual({ affectionId: Effect.HURT.id, amount: 9 });
 		expect(harness.row.health).toBe(24);
 		expect(response).toEqual([]);
+		vi.restoreAllMocks();
 	});
 });
 

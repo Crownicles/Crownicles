@@ -40,6 +40,7 @@ import {
 	isOutcomeValidForPlayer, OutcomeRequirements
 } from "./OutcomeRequirements";
 import type { OutcomeFight } from "./OutcomeFight";
+import { varyOutcomeAmount } from "./OutcomeVariation";
 import { EventTraces } from "./EventTraces";
 import { reportExperience } from "../../core/onboarding/OnboardingExperience";
 import { cureAffectionUnderLock } from "../../core/alterations/PlayerAlterations";
@@ -153,13 +154,16 @@ async function applyOutcomeRemediesUnderLock(outcome: PossibilityOutcome, player
 
 export type OutcomeHealthResult = Pick<CommandReportBigEventResultRes, "health" | "extraDamage">;
 
-/** Capture the impact of the current affection before the outcome can replace it. */
+/**
+ * Apply the health of an outcome, varied before the cap on the losses.
+ * Capture the impact of the current affection before the outcome can replace it.
+ */
 export async function applyOutcomeHealthUnderLock(health: number | undefined, player: Locked<Player>, response: CrowniclesPacket[]): Promise<OutcomeHealthResult> {
 	if (!health) {
 		return { health: 0 };
 	}
 	const change = await player.addHealth({
-		amount: health,
+		amount: varyOutcomeAmount(health),
 		response,
 		reason: NumberChangeReason.BIG_EVENT,
 		inlineAffectionShare: health < 0
@@ -177,10 +181,19 @@ async function applyOutcomeKarma(outcome: PossibilityOutcome, player: Player, re
 	}
 }
 
+/**
+ * Money of an outcome before the bonus of the trip: what the player pays is a price, which does not vary
+ */
+function getOutcomeMoney(outcome: PossibilityOutcome): number {
+	const money = outcome.money ?? 0;
+	return outcome.tags?.includes(BigEventConstants.MONEY_USAGE_TAG) ? money : varyOutcomeAmount(money);
+}
+
 async function applyOutcomeMoneyUnderLock(outcome: PossibilityOutcome, time: number, player: Locked<Player>, response: CrowniclesPacket[]): Promise<MoneyReward> {
-	let moneyChange = (outcome.money ?? 0) + Math.round(time / 10 + RandomUtils.crowniclesRandom.integer(0, time / 10 + player.level / 5 - 1));
-	if (outcome.money && outcome.money < 0 && moneyChange > 0) {
-		moneyChange = Math.floor(outcome.money / 2);
+	const outcomeMoney = getOutcomeMoney(outcome);
+	let moneyChange = outcomeMoney + Math.round(time / 10 + RandomUtils.crowniclesRandom.integer(0, time / 10 + player.level / 5 - 1));
+	if (outcomeMoney < 0 && moneyChange > 0) {
+		moneyChange = Math.floor(outcomeMoney / 2);
 	}
 	if (moneyChange === 0) {
 		return { money: 0 };
@@ -570,7 +583,7 @@ export interface PossibilityOutcome {
 	lostTime?: number;
 
 	/**
-	 * Health lost or won
+	 * Health lost or won, varied when applied (see varyOutcomeAmount)
 	 */
 	health?: number;
 
@@ -590,7 +603,7 @@ export interface PossibilityOutcome {
 	effect?: string;
 
 	/**
-	 * Money lost or won
+	 * Money lost or won, varied when applied unless the player pays it (see varyOutcomeAmount)
 	 */
 	money?: number;
 
