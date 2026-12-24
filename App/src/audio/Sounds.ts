@@ -13,6 +13,7 @@ const EVERYDAY_FILES = {
 	locked: require("../../assets/audio/locked.wav"),
 	depart: require("../../assets/audio/depart.wav"),
 	dash: require("../../assets/audio/dash.wav"),
+	token: require("../../assets/audio/token.wav"),
 	page: require("../../assets/audio/page.wav"),
 	purse: require("../../assets/audio/purse.wav"),
 	counter: require("../../assets/audio/counter.wav"),

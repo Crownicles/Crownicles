@@ -1087,6 +1087,7 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 	const advance = useReportShortcut({
 		request: requestTokenAdvance, confirm: tokenAdvanceConfirmation, outcome: reportEventStore.getTokenSnapshot
 	});
+	const reducedMotion = useReducedMotion();
 	const [dash, setDash] = useState<TravelDash | null>(null);
 	const {
 		open: openCollectors, react: reactToCollector, isAnswerPending
@@ -1130,8 +1131,11 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 				return;
 			}
 
-			// Discord then asks for a report; here the runner dashes to the stop, which then opens.
-			celebrate(nextStop === null ? "success" : "dash");
+			/*
+			 * Discord then asks for a report; here the runner dashes to the stop, which then opens.
+			 * Nobody is heard running when nobody is seen to.
+			 */
+			celebrate(nextStop === null || reducedMotion ? "token" : "dash");
 			const openStop = (): void => {
 				reportAction.submit().catch(console.error)
 					.finally(() => {

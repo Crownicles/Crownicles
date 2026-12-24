@@ -6,8 +6,8 @@ a great one all three, and only a victory, heard after the music has stopped, is
 """
 import numpy as np
 
-from matter import (DICE, air, bandpass, bar, bubble, clock, coin, curve, frequency, glass, grains, highpass, iron, leather, lowpass, mix, parchment, room, skin,
-                    string, strike, thunderous, tine, unit, wood)
+from matter import (DICE, RATE, air, bandpass, bar, bubble, clock, coin, curve, fade_out, frequency, glass, grains, highpass, iron, leather, lowpass, mix,
+                    parchment, room, skin, string, strike, thunderous, tine, unit, wood)
 
 
 def about(value, spread=.06):
@@ -59,25 +59,51 @@ def locked():
 STRIDE = .22
 
 
-def step(heavy):
-    """Heel, then sole, on a gravel path."""
-    length = .17
-    gravel = grains(curve(length, (0, 0), (.012, 1), (.04, .25), (.075, .7), (length, 0)), 4200, (420, 4600), (.0009, 6))
-    return unit(gravel) + .28 * skin(about(heavy), length, .9, .3)
+def step(heel):
+    """A foot is laid, it does not knock: the heel sinks in the earth, and the ground only answers once the sole rolls over it."""
+    length = .23
+    time = clock(length)
+    sinking = np.clip(time / .03, 0, 1) ** 1.5 * np.exp(-np.maximum(time - .03, 0) / .04)
+    earth = bandpass(DICE.normal(0, 1, len(time)), heel * .6, heel * 1.7) * sinking
+    rolling = curve(length, (0, 0), (.03, .4), (.064, .16), (.107, 1), (.171, .45), (length, 0))
+    uneven = (1 + .5 * lowpass(DICE.normal(0, 1, len(time)), 50, 2) / .03).clip(.2, 2)
+    ground = unit(grains(rolling, 15000, (800, 2100), (.0011, 1.2))) + 2.5 * unit(bandpass(DICE.normal(0, 1, len(time)), 800, 1700) * rolling ** 1.5 * uneven)
+    return unit(earth) + .45 * unit(ground)
 
 
-def steps(count, pace):
-    taken = [(k * pace * DICE.uniform(.97, 1.03) + .005, (1 if k % 2 else .82) * (1 - .45 * k / count), step(104 if k % 2 else 92)) for k in range(count)]
-    return room(mix(count * pace + .15, *taken), .08)
+def steps(count, pace, far):
+    """Left, right, never quite the same, the first one stride away; at the last one, `far` is what remains of the first."""
+    return [(STRIDE - .02 + pace * k + DICE.uniform(-.006, .006), far ** (k / (count - 1)) * DICE.uniform(.86, 1), step(about(132 if k % 2 else 114))) for k in range(count)]
 
 
 def depart():
-    return steps(6, STRIDE)
+    """The bag goes up on the shoulder, and off one goes, walking: one foot down for two strides of the screen."""
+    bag = leather(curve(.2, (0, 0), (.06, 1), (.11, .3), (.15, .7), (.2, 0)), .5)
+    return room(mix(1.5, (0, .22, bag), (.13, .1, iron(1480, .06)), *steps(3, 2 * STRIDE, .6)), .1)
+
+
+def spun(note, seconds):
+    """A token sent up by the thumb: it turns faster than one can see, and shows its face, then its edge."""
+    time = clock(seconds)
+    ringing = coin(frequency(note), 1.1)[:len(time)]
+    turning = 1 - .55 * np.sin(np.pi * np.cumsum(30 - 8 * time / seconds) / RATE) ** 2
+    return ringing * turning[:len(ringing)]
+
+
+def tossed():
+    """The thumb, the token in the air, and the hand which closes on it."""
+    caught = about(.3, .04)
+    hand = mix(.12, (0, 1, skin(210, .1, .8, .3)), (.004, .4, leather(curve(.07, (0, 0), (.01, 1), (.07, 0)), .2)))
+    return [(0, .3, wood(980, .15, .05, .1)), (.004, .42, fade_out(spun("A6", caught), .012)), (.03, .22, fade_out(spun("E7", caught - .03), .012)), (caught, .42, hand)]
+
+
+def token():
+    return room(mix(.5, *tossed()), .14)
 
 
 def dash():
-    """The same, for someone who has paid not to be late."""
-    return room(mix(1.25, (0, .8, steps(10, STRIDE / 2)), (.02, .22, air(curve(1, (0, 0), (.35, 1), (.8, .35), (1, 0)), 420, 900))), .05)
+    """The token is paid, and one runs: five strides, lighter and lighter."""
+    return room(mix(1.45, *tossed(), *steps(5, STRIDE, .45), (.2, .12, air(curve(1, (0, 0), (.4, 1), (1, 0)), 380, 800))), .1)
 
 
 # ---------------------------------------------------------------- the story
@@ -288,7 +314,7 @@ def miss():
 # The music plays at about -26. What is heard a hundred times a day stays well under it, what is heard once a week may rise above.
 BAG = {
     "tab": (tab, 4, -34), "press": (press, 4, -32), "notch": (notch, 4, -33), "unfold": (unfold, 4, -34), "locked": (locked, 3, -29),
-    "depart": (depart, 1, -28), "dash": (dash, 2, -28),
+    "depart": (depart, 2, -28), "dash": (dash, 3, -28), "token": (token, 3, -28),
     "page": (page, 4, -31), "purse": (purse, 3, -27), "counter": (counter, 3, -28), "wound": (wound, 3, -25),
     "unlocked": (unlocked, 2, -25), "buckle": (buckle, 3, -28), "flask": (flask, 2, -26), "seal": (seal, 2, -25),
     "success": (success, 3, -26), "notice": (notice, 2, -30), "celebration": (celebration, 2, -21), "victory": (victory, 1, -20), "defeat": (defeat, 1, -22),
