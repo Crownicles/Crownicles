@@ -2,6 +2,7 @@ import {
 	describe, expect, it
 } from "vitest";
 import { existsSync } from "fs";
+import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { PotionDataController } from "../../../src/data/Potion";
 import { ItemNature } from "../../../../Lib/src/constants/ItemConstants";
 import { CampaignData } from "../../../src/data/Campaign";
@@ -116,8 +117,14 @@ describe("onboarding", () => {
 		expect(hiddenSmallEvents({ nextEvent: null } as Player, atPosition(4))).not.toContain(ROWAN_SMALL_EVENT);
 	});
 
+	it("never offers to go elsewhere to a player awaited by an event at their destination", () => {
+		const position = atPosition(OnboardingConstants.CAMPAIGN_LENGTH + 1);
+		expect(hiddenSmallEvents({ nextEvent: 65 } as Player, position)).toEqual(["cart", "goToPVEIsland"]);
+		expect(hiddenSmallEvents({ nextEvent: null } as Player, position)).toEqual([]);
+	});
+
 	it("only names small events that exist", () => {
-		const keys = [...OnboardingConstants.HIDDEN_SMALL_EVENTS, ...Object.values(OnboardingConstants.TEACHING_SMALL_EVENTS)];
+		const keys = [...SmallEventConstants.LEAVING_THE_ROAD, ...OnboardingConstants.HIDDEN_SMALL_EVENTS, ...Object.values(OnboardingConstants.TEACHING_SMALL_EVENTS)];
 		for (const key of keys) {
 			expect(existsSync(`resources/smallEvents/${key}.json`), key).toBe(true);
 		}

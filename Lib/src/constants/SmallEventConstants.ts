@@ -599,6 +599,9 @@ export abstract class SmallEventConstants {
 		MANY_TOKENS_MIN: 15
 	};
 
+	/** Small events which can take the player away from their destination */
+	static readonly LEAVING_THE_ROAD: readonly string[] = ["cart", "goToPVEIsland"];
+
 	static readonly FIND_PET = {
 		// Rations of meat brought back to the guild when the pet found cannot be kept
 		MEAT_AMOUNT: 1
