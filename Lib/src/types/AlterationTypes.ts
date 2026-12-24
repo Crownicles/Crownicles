@@ -86,6 +86,9 @@ export type AffectionEffects = {
 	// Sluggishness: the events read a speed of 0, the character outruns nothing. The fights keep their own effect
 	sluggish?: boolean;
 
+	// Heavy clothes: the speed the events read is multiplied by this value. The fights keep their own effect
+	eventSpeedMultiplier?: number;
+
 	// Impaired judgement: the character signs nothing (class change, pet sale, guild creation, purchase at the notary)
 	impairedJudgement?: boolean;
 

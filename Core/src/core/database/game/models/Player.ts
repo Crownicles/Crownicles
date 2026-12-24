@@ -1400,12 +1400,14 @@ export class Player extends Model {
 
 	/**
 	 * The speed the events read: none while the affection of the player makes them sluggish (Slow), so that they outrun
-	 * nothing. The fights keep the effect the affection has in them
+	 * nothing, and less while it slows them down (Soaked). A whole number, as the requirements of the outcomes expect. The
+	 * fights keep the effect the affection has in them
 	 * @param playerActiveObjects
 	 * @param date
 	 */
 	public getEventSpeed(playerActiveObjects: PlayerActiveObjects, date = new Date()): number {
-		return this.getAffectionEffects(date)?.sluggish ? 0 : this.getCumulativeSpeed(playerActiveObjects);
+		const effects = this.getAffectionEffects(date);
+		return effects?.sluggish ? 0 : Math.round(this.getCumulativeSpeed(playerActiveObjects) * (effects?.eventSpeedMultiplier ?? 1));
 	}
 
 	/**

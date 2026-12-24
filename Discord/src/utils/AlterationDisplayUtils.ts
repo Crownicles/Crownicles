@@ -289,7 +289,8 @@ function formatEffects(ids: AffectionSheet["effects"], lng: Language): string {
 		lng,
 		healthCap: AlterationConstants.INJURED_MAX_HEALTH_RATIO * 100,
 		minHealth: AlterationConstants.SPREAD_HEALTH_LOSS_MIN_HEALTH,
-		endHealth: AlterationConstants.WELL_FED_HEALTH_RATIO * 100
+		endHealth: AlterationConstants.WELL_FED_HEALTH_RATIO * 100,
+		speedLoss: Math.round((1 - AlterationConstants.SOAKED_EVENT_SPEED_MULTIPLIER) * 100)
 	}));
 	return effects.length > 1 ? unorderedList(effects) : effects[0] ?? "";
 }

@@ -3199,6 +3199,7 @@
       "hungry": "Vous avalerez la prochaine ration destinée à votre familier.",
       "sluggish": "Dans les événements, votre vitesse compte pour **0**.",
       "impairedJudgement": "Vous ne pouvez pas changer de classe, créer une guilde, acheter ou vendre un familier, ni faire d'achat chez le notaire.",
+      "eventSpeedMultiplier": "Dans les événements, votre vitesse baisse de **{{speedLoss, number}} %**.",
       "preventsHunger": "La faim ne peut pas vous atteindre.",
       "naturalEndHealthRatio": "À la fin de votre digestion, vous récupérez **{{endHealth, number}} %** de votre vie maximale. Une autre affection y met fin avant."
     },
