@@ -892,7 +892,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 31 | Le Chemin du Dédale serpente entre de vieux murets envahis de buissons, restes d'un labyrinthe oublié. Un bruit de galop monte au loin, derr |
 | 32 | Dans la Forêt Du Vieillard, un cri d'homme vous fait quitter le sentier. Derrière les fourrés, dans une petite clairière, un voyageur gît pr |
 | 33 | Le long de la Voie champêtre, chaque ferme fête à son tour la fin d'une récolte, et la coutume veut qu'on invite à table tous ceux qui passe |
-| 34 | À l'entrée du Village Coco, sous un auvent de palmes, des villageois accueillent les voyageurs. La coutume de l'oasis veut qu'on leur offre |
+| 34 | À l'entrée du Village Coco, sous un abri au toit de palmes, des villageois accueillent les voyageurs. La coutume de l'oasis veut qu'on leur |
 | 35 | À Mergagnan, vous entrez dans l'auberge Au Coin du Feu, pleine de marins et de pêcheurs. Derrière le comptoir, l'aubergiste aligne des chope |
 | 36 | Sur la place de Boug-Coton, face à la luxueuse Auberge du Seigneur, un vieil artisan tient une petite bijouterie. On vient de loin pour ses |
 | 37 | La Route Grimpante monte en lacets serrés à flanc de falaise jusqu'à Claire de Ville. C'est par là que passent les porteurs qui livrent aux |
