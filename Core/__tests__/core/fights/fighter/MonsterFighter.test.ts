@@ -16,13 +16,34 @@ describe("MonsterFighter", () => {
 		vi.restoreAllMocks();
 	});
 
-	it("only knows the attacks of its monster unlocked at its level, weighted as in the monster data", () => {
+	it("only knows the attacks of its monster unlocked at its level", () => {
 		const attacksAt = (level: number): string[] => [...new MonsterFighter(level, CAPTAIN_CROW).availableFightActions.keys()];
 
 		expect(attacksAt(49)).toEqual(["breathTakingAttack", "cursedOfTheSea"]);
 		expect(attacksAt(50)).toEqual(["breathTakingAttack", "cursedOfTheSea", "spectralRevengeAttack"]);
 		expect(attacksAt(100)).toEqual(["breathTakingAttack", "fatalFlight", "cursedOfTheSea", "mutiny", "spectralRevengeAttack"]);
-		expect(new MonsterFighter(100, CAPTAIN_CROW).availableFightActions.get("fatalFlight")?.getWeightForRandomSelection()).toBe(2);
+	});
+
+	it("draws its attacks with the weights of its own data, whatever the monsters fighting elsewhere", () => {
+		const firstOnly = {
+			...CAPTAIN_CROW, attacks: CAPTAIN_CROW.attacks.map((attack, index) => ({
+				...attack, weight: index === 0 ? 1 : 0
+			}))
+		} as unknown as typeof CAPTAIN_CROW;
+		const lastOnly = {
+			...CAPTAIN_CROW, attacks: CAPTAIN_CROW.attacks.map((attack, index, attacks) => ({
+				...attack, weight: index === attacks.length - 1 ? 1 : 0
+			}))
+		} as unknown as typeof CAPTAIN_CROW;
+		const first = new MonsterFighter(100, firstOnly);
+		const last = new MonsterFighter(100, lastOnly);
+		vi.spyOn(RandomUtils.crowniclesRandom, "realZeroToOneInclusive").mockReturnValue(0.5);
+		for (const monster of [first, last]) {
+			monster.setBreath(monster.getMaxBreath());
+		}
+
+		expect(first.getRandomAvailableFightAction().id).toBe(CAPTAIN_CROW.attacks[0].id);
+		expect(last.getRandomAvailableFightAction().id).toBe(CAPTAIN_CROW.attacks[CAPTAIN_CROW.attacks.length - 1].id);
 	});
 
 	it("gets stats growing with its level, shaped by the ratios of its monster", () => {
