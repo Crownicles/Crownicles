@@ -235,6 +235,7 @@ async function runAltarEndCallbackUnderLock(
 	}
 
 	if (refuseSpendingWhileInDebt(player, response)) {
+		BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.ALTAR_SMALL_EVENT);
 		return;
 	}
 

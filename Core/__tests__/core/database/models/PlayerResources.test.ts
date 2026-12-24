@@ -847,7 +847,6 @@ const recipes: RecipeDisplayInfo[] = [{
 			[40, 5, 45],
 			[-20, -10, -30],
 			[KarmaConstants.MAX - 1, 5, KarmaConstants.MAX],
-			[KarmaConstants.MAX, 1, KarmaConstants.MAX],
 			[KarmaConstants.MIN + 3, -20, KarmaConstants.MIN],
 			[KarmaConstants.MAX, -20, KarmaConstants.MAX - 20],
 			[KarmaConstants.MIN, 5, KarmaConstants.MIN + 5]
@@ -855,11 +854,23 @@ const recipes: RecipeDisplayInfo[] = [{
 			harness.row.karma = karma;
 			const player = harness.caller({ karma: 0 });
 
-			await player.addKarma(change, [], REASON);
+			expect(await player.addKarma(change, [], REASON)).toBe(expected - karma);
 
 			expect(player.karma).toBe(expected);
 			expect(harness.row.karma).toBe(expected);
 			expect(harness.logs.logKarmaChange).toHaveBeenCalledWith(KEYCLOAK_ID, expected, REASON);
+		});
+
+		it.each([
+			[KarmaConstants.MAX, 1],
+			[KarmaConstants.MIN, -1]
+		])("applies and logs nothing when the karma is already at its bound of %i", async (karma, change) => {
+			harness.row.karma = karma;
+
+			expect(await harness.caller().addKarma(change, [], REASON)).toBe(0);
+
+			expect(harness.row.karma).toBe(karma);
+			expect(harness.logs.logKarmaChange).not.toHaveBeenCalled();
 		});
 
 		it.each([

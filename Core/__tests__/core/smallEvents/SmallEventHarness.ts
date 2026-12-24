@@ -117,9 +117,9 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 	player.addScore = mutate("score");
 	player.addRage = mutate("rage");
 	player.addTokens = mutate("tokens");
-	player.addKarma = vi.fn((amount: number): Promise<void> => {
+	player.addKarma = vi.fn((amount: number): Promise<number> => {
 		player.karma += amount;
-		return Promise.resolve();
+		return Promise.resolve(amount);
 	});
 	player.spendMoney = vi.fn((parameters: EditValueParameters): Promise<TestPlayer> => {
 		player.money -= Math.abs(parameters.amount);

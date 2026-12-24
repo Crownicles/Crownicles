@@ -1790,12 +1790,19 @@ export class Player extends Model {
 	 * @param karmas
 	 * @param reason
 	 * @param _response
+	 * @returns the change really applied, 0 when the karma is already at its bound
 	 */
-	public async addKarma(karmas: number, _response: CrowniclesPacket[], reason: NumberChangeReason): Promise<void> {
+	public async addKarma(karmas: number, _response: CrowniclesPacket[], reason: NumberChangeReason): Promise<number> {
+		let applied = 0;
 		await this.mutateLocked(locked => {
-			locked.karma = clampKarma(locked.karma + karmas);
+			const karma = clampKarma(locked.karma + karmas);
+			applied = karma - locked.karma;
+			locked.karma = karma;
 		});
-		this.logKarmaAfterCommit(reason);
+		if (applied !== 0) {
+			this.logKarmaAfterCommit(reason);
+		}
+		return applied;
 	}
 
 	/**

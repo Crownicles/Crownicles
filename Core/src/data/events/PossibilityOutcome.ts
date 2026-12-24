@@ -47,9 +47,6 @@ import { cureAffectionUnderLock } from "../../core/alterations/PlayerAlterations
 import { extraDamageOf } from "../../core/alterations/AffectionHealth";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 import { applyOutcomeEffectUnderLock } from "./OutcomeEffect";
-
-// Tag of the outcomes offering a feast, which cures like a meal
-const BIG_FEAST_TAG = "bigFeast";
 import { isAuroraNightOnRoad } from "../../core/sky/SkyZone";
 
 /**
@@ -147,7 +144,7 @@ async function applyOutcomeRemediesUnderLock(outcome: PossibilityOutcome, player
 		await player.markBedUsed(new Date());
 		await cureAffectionUnderLock(player, ALTERATION_REMEDIES.BED, notice);
 	}
-	if (outcome.tags?.includes(BIG_FEAST_TAG) || outcome.effect === Effect.WELL_FED.id) {
+	if (outcome.tags?.includes(BigEventConstants.BIG_FEAST_TAG) || outcome.effect === Effect.WELL_FED.id) {
 		await cureAffectionUnderLock(player, ALTERATION_REMEDIES.MEAL, notice);
 	}
 }
@@ -175,10 +172,8 @@ export async function applyOutcomeHealthUnderLock(health: number | undefined, pl
 	};
 }
 
-async function applyOutcomeKarma(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<void> {
-	if (outcome.karma) {
-		await player.addKarma(outcome.karma, response, NumberChangeReason.BIG_EVENT);
-	}
+async function applyOutcomeKarma(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<number> {
+	return outcome.karma ? await player.addKarma(outcome.karma, response, NumberChangeReason.BIG_EVENT) : 0;
 }
 
 /**
@@ -494,7 +489,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	const experience = await applyOutcomeExperience(possibilityOutcome.outcome[1], player, response);
 
 	// Karma
-	await applyOutcomeKarma(possibilityOutcome.outcome[1], player, response);
+	const karma = await applyOutcomeKarma(possibilityOutcome.outcome[1], player, response);
 
 	// Energy
 	const energy = applyOutcomeEnergy(possibilityOutcome.outcome[1], player, playerActiveObjects);
@@ -524,7 +519,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 		...alteration,
 		materials,
 		...petLove !== 0 ? { petLove } : {},
-		...possibilityOutcome.outcome[1].karma ? { karma: possibilityOutcome.outcome[1].karma } : {},
+		...karma !== 0 ? { karma } : {},
 		oneshot: possibilityOutcome.outcome[1].oneshot ?? false,
 		...possibilityOutcome.randomChoiceAffectionId ? { randomChoiceAffectionId: possibilityOutcome.randomChoiceAffectionId } : {}
 	});

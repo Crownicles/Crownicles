@@ -410,7 +410,7 @@ describe("applyPossibilityOutcome", () => {
 		const resultPacket = (response: CrowniclesPacket[]): CommandReportBigEventResultRes =>
 			response.find(packet => packet instanceof CommandReportBigEventResultRes) as CommandReportBigEventResultRes;
 
-		const applyKarma = async (karma: number | undefined): Promise<{ player: Player; response: CrowniclesPacket[] }> => {
+		const applyKarma = async (karma: number | undefined, applied = karma): Promise<{ player: Player; response: CrowniclesPacket[] }> => {
 			const player = Object.assign(Object.create(Player.prototype) as Player, {
 				id: 1,
 				level: 10,
@@ -419,7 +419,7 @@ describe("applyPossibilityOutcome", () => {
 				addEnergy: vi.fn(),
 				addExperience: vi.fn().mockResolvedValue(undefined),
 				addHealth: vi.fn().mockResolvedValue(undefined),
-				addKarma: vi.fn().mockResolvedValue(undefined),
+				addKarma: vi.fn().mockResolvedValue(applied),
 				addMoney: vi.fn().mockResolvedValue(undefined),
 				addScore: vi.fn().mockResolvedValue(undefined),
 				addTokens: vi.fn().mockResolvedValue(undefined),
@@ -442,6 +442,12 @@ describe("applyPossibilityOutcome", () => {
 			expect(improved.player.addKarma).toHaveBeenCalledWith(2, improved.response, expect.anything());
 			expect(resultPacket(improved.response).karma).toBe(2);
 			expect(resultPacket(worsened.response).karma).toBe(-5);
+		});
+
+		it("sends no karma when the player is already at the bound", async () => {
+			const { response } = await applyKarma(2, 0);
+
+			expect(resultPacket(response).karma).toBeUndefined();
 		});
 
 		it("sends no karma when the outcome does not change it", async () => {
