@@ -131,6 +131,10 @@ function isDrownedOut(sound: Sound): boolean {
 	return false;
 }
 
+function isWelcome(sound: Sound): boolean {
+	return !isEcho(sound) && !isDrownedOut(sound);
+}
+
 function makeRoomFor(sound: Sound): void {
 	const share = MUSIC_SHARES[sound];
 	if (share !== undefined) {
@@ -155,7 +159,7 @@ function prepare(sounds: readonly Sound[]): void {
 /** Every sound of the app goes through here. Like a vibration it is a nicety: when it cannot play, nothing else is held up. */
 export const Sounds = {
 	play: (sound: Sound, volume = 1): void => {
-		if (soundsPreference.isOn() && !isEcho(sound) && !isDrownedOut(sound)) {
+		if (soundsPreference.isOn() && isWelcome(sound)) {
 			playNow(sound, volume).catch(() => undefined);
 		}
 	},
