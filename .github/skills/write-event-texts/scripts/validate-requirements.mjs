@@ -99,7 +99,7 @@ function checkRequirementIds(report, path, req, game) {
 }
 
 // What the text of an outcome can tell the player carries (OUTCOME_EQUIPMENT in Core/src/data/events/OutcomeEquipment.ts)
-const EQUIPMENT = new Set(["weapon", "heavyArmor"]);
+const EQUIPMENT = new Set(["weapon", "heavyArmor", "light"]);
 
 function checkRequirementTags(report, path, req, game) {
 	for (const asked of get(req, "equipment", []).filter(equipment => !EQUIPMENT.has(equipment))) {

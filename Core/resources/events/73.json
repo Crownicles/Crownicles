@@ -396,6 +396,18 @@
         "10": {
           "health": -4,
           "karma": 1
+        },
+        "11": {
+          "requirements": {
+            "speed": {
+              "min": 135
+            },
+            "equipment": [
+              "light"
+            ]
+          },
+          "money": 90,
+          "karma": 1
         }
       }
     }

@@ -479,6 +479,16 @@
           "lostTime": 20,
           "petLove": 1,
           "karma": 1
+        },
+        "13": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": 2
         }
       }
     }

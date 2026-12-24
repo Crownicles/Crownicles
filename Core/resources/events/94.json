@@ -255,6 +255,17 @@
         },
         "5": {
           "effect": "freezing"
+        },
+        "6": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "effect": "soaked",
+          "mapTypesDestination": [
+            "la"
+          ]
         }
       }
     },

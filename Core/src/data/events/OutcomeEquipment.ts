@@ -19,7 +19,10 @@ export const OUTCOME_EQUIPMENT = {
 	WEAPON: "weapon",
 
 	// The player is pictured in a heavy armor
-	HEAVY_ARMOR: "heavyArmor"
+	HEAVY_ARMOR: "heavyArmor",
+
+	// Nothing heavy on the player: they slip, climb and swim where an armor would hold them back
+	LIGHT: "light"
 } as const;
 
 export type OutcomeEquipment = typeof OUTCOME_EQUIPMENT[keyof typeof OUTCOME_EQUIPMENT];
@@ -36,7 +39,8 @@ export type OutcomeEnchantmentRequirement = {
 
 const EQUIPMENT_CHECKS: Record<OutcomeEquipment, (player: Player, playerActiveObjects: PlayerActiveObjects) => boolean> = {
 	[OUTCOME_EQUIPMENT.WEAPON]: (_player, { weapon }) => (weapon?.item.id ?? ItemConstants.BARE_HANDS_ID) !== ItemConstants.BARE_HANDS_ID,
-	[OUTCOME_EQUIPMENT.HEAVY_ARMOR]: looksHeavilyArmored
+	[OUTCOME_EQUIPMENT.HEAVY_ARMOR]: looksHeavilyArmored,
+	[OUTCOME_EQUIPMENT.LIGHT]: (player, playerActiveObjects) => !looksHeavilyArmored(player, playerActiveObjects)
 };
 
 /**

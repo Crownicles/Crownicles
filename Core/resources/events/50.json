@@ -227,6 +227,16 @@
           },
           "effect": "confounded",
           "health": -8
+        },
+        "9": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 60,
+          "health": 25
         }
       }
     },

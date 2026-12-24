@@ -136,6 +136,14 @@
             }
           },
           "karma": -1
+        },
+        "8": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "karma": -1
         }
       }
     },

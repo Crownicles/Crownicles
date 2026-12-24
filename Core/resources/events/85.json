@@ -300,6 +300,13 @@
             ],
             "quantity": 2
           }
+        },
+        "11": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          }
         }
       }
     },
@@ -374,6 +381,23 @@
           "money": -50,
           "effect": "occupied",
           "lostTime": 20,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "7": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ],
+            "karma": {
+              "min": -29
+            },
+            "money": {
+              "max": 99999
+            }
+          },
+          "money": -50,
           "tags": [
             "moneyUsage"
           ]
