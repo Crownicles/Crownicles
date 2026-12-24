@@ -1673,6 +1673,29 @@
     "tokensNextStepSmallEvent": "{emote:messages.info} Un événement vous attend sur la route. Utilisez {command:report} pour le découvrir.",
     "tokensUsedRefusedTitle": "{{pseudo}}, annulation",
     "tokensUsedRefusedDescription": "{emote:messages.refuse} Vous avez décidé de conserver vos jetons.",
+    "reinforceSail": {
+      "button": "Renforcer la voile",
+      "buttonMissingMaterials": "Tissu ou fil insuffisant ({{quantity}} requis)",
+      "offerTitle": "{{pseudo}}, une voile à bout",
+      "offerDescription": "{{damage}}\n\nDonner de quoi la renforcer, pour arriver plus vite ?\n{{materials}}",
+      "damages": {
+        "seam": "La grand-voile n'est hissée qu'à moitié. Morgat vous montre une couture qui lâche : par ce vent, toute la toile y passerait.",
+        "tear": "Une rafale a ouvert la voile sur une main de long. Morgat l'a fait réduire avant que la déchirure ne gagne le reste.",
+        "frayedEdge": "À force de battre contre le mât, le bord de la voile s'est effiloché. Morgat n'ose plus la tendre, et le bateau se traîne.",
+        "oldPatch": "La voile compte plus de pièces que de toile d'origine. L'une d'elles se décolle, et Morgat garde la toile à moitié roulée."
+      },
+      "acceptTitle": "{{pseudo}}, toute la toile dehors",
+      "accept": {
+        "seam": "Un matelot double la couture. Morgat tire dessus deux fois, grogne, et fait hisser toute la toile. Le bateau prend de la gîte et file vers la côte.",
+        "tear": "Un matelot referme la déchirure à grands points. C'est laid, mais ça tient. Morgat fait hisser toute la toile, et le bateau file vers la côte.",
+        "frayedEdge": "Un matelot borde la toile d'un ourlet neuf. Morgat la tend sans la quitter des yeux : rien ne bouge. Le bateau prend de la vitesse, et la côte est vite en vue.",
+        "oldPatch": "Un matelot recoud la pièce, puis en ajoute une autre par-dessus. Morgat a cessé de les compter depuis longtemps. Il fait hisser toute la toile, et le bateau file vers la côte."
+      },
+      "refuseTitle": "{{pseudo}}, à petite allure",
+      "refuseDescription": "Vous gardez vos affaires. Morgat hausse les épaules : la voile tiendra bien comme ça jusqu'à la côte.",
+      "unavailableTitle": "{{pseudo}}, trop tard",
+      "unavailableDescription": "Le temps de vous décider, l'occasion est passée. Vos matériaux restent dans votre sac."
+    },
     "tokenMerchant": {
       "title": "{{pseudo}}, un marchand de jetons",
       "description": "{emote:unitValues.token} Alors que vous fouillez vos poches à la recherche de jetons, un marchand ambulant surgit au détour du chemin. Il étale devant vous une bourse pleine de jetons scintillants, prêts à être échangés contre quelques pièces d'or.\n\n{emote:unitValues.money} **Votre or** : {{playerMoney, number}}\n{emote:unitValues.token} **Vos jetons** : {{playerTokens, number}}\n\nChaque jeton vous coûtera **{{pricePerToken, number}}** {emote:unitValues.money}.\n\n{emote:collectors.warning} Vous pouvez en acheter jusqu'à {{maxDaily, number}} par jour et {{maxWeekly, number}} par semaine.",
@@ -2544,10 +2567,12 @@
     "quests": {
       "title": "Quêtes de {{pseudo}}",
       "description": "Les quêtes retracent les grandes découvertes qui attendent les aventuriers du royaume. Elles ne rapportent rien par elles-mêmes : chacune de leurs étapes est déjà récompensée en chemin.",
+      "openDetails": "Voir",
       "questHeader": "{{icon}} **{{name}}**",
+      "questSummary": "{{icon}} **{{name}}** {{progressionBar}} {{count}}/{{max}}",
       "progression_one": "{{progressionBar}} {{count}} étape accomplie sur {{max}}",
       "progression_other": "{{progressionBar}} {{count}} étapes accomplies sur {{max}}",
-      "currentStep": "{emote:quests.stepCurrent} **Étape {{stepNumber}}** : {{label}}\n{{hint}}",
+      "currentStep": "{emote:quests.stepCurrent} **Étape {{stepNumber}}** : {{label}}",
       "objectives": {
         "count": "• Avancement : **{{done}}/{{required}}**",
         "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}) : **{{done}}/{{required}}**"

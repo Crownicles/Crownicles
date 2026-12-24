@@ -36,6 +36,7 @@
     "report": "laporan",
     "reportCommand": "perintah laporan",
     "reportUseTokens": "konfirmasi pemakaian token",
+    "reportReinforceSail": "memperkuat layar",
     "reportBuyHeal": "konfirmasi pembelian penyembuhan",
     "gardenCommand": "melihat kebun",
     "selectQuantity": "memilih jumlah",

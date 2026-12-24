@@ -55,6 +55,7 @@ describe("The refusal of a command by an alteration", () => {
 		vi.useFakeTimers({ toFake: ["Date"] });
 		vi.setSystemTime(NOW);
 		vi.spyOn(Maps, "isOnContinent").mockReturnValue(true);
+		vi.spyOn(Maps, "isLeavingPveIsland").mockReturnValue(false);
 		vi.spyOn(Maps, "isOnBoat").mockReturnValue(false);
 		vi.spyOn(Maps, "isOnPveIsland").mockReturnValue(false);
 		vi.spyOn(OnboardingZone, "isOnNewcomerCastleWay").mockReturnValue(false);

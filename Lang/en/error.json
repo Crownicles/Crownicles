@@ -36,6 +36,7 @@
     "report": "report",
     "reportCommand": "report command",
     "reportUseTokens": "token use confirmation",
+    "reportReinforceSail": "sail reinforcement",
     "reportBuyHeal": "healing purchase confirmation",
     "gardenCommand": "garden view",
     "selectQuantity": "quantity selection",

@@ -527,6 +527,15 @@ describe("Tokens Usage", () => {
 			vi.spyOn(Maps, "isOnContinent").mockReturnValue(true);
 			vi.spyOn(Maps, "isOnBoat").mockReturnValue(false);
 			vi.spyOn(Maps, "isOnPveIsland").mockReturnValue(false);
+			vi.spyOn(Maps, "isLeavingPveIsland").mockReturnValue(false);
+		});
+
+		it("should allow tokens on the road leaving the PVE island", () => {
+			const player = createMockPlayer({ mapLinkId: 1, level: 10 });
+			vi.spyOn(Maps, "isOnContinent").mockReturnValue(false);
+			vi.spyOn(Maps, "isLeavingPveIsland").mockReturnValue(true);
+
+			expect(canUseTokensAtLocation(player as unknown as Parameters<typeof canUseTokensAtLocation>[0])).toBe(true);
 		});
 
 		it("should allow tokens on the main continent from the starting level", () => {

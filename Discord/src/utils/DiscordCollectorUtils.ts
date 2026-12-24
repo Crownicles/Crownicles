@@ -53,6 +53,35 @@ type SendingValues = {
 	items: string[];
 };
 
+const ACCEPT_REFUSE_IDS = {
+	ACCEPT: "accept",
+	REFUSE: "refuse"
+} as const;
+
+type AcceptRefuseOptions = {
+	canInitiatorRefuse?: boolean;
+	acceptedUsersId?: string[];
+	anyoneCanReact?: boolean;
+	emojis?: {
+		accept?: string;
+		refuse?: string;
+	};
+	notDeferReply?: boolean;
+	indexes?: {
+		accept?: number;
+		refuse?: number;
+	};
+
+	// The accept button is greyed out: Core only offers to refuse
+	acceptDisabled?: boolean;
+
+	// Labels next to the emojis, when the emojis alone do not tell what the buttons do
+	labels?: {
+		accept?: string;
+		refuse?: string;
+	};
+};
+
 /**
  * Ids of the component interaction answering a click, in the context sent to Core
  */
@@ -261,90 +290,97 @@ export abstract class DiscordCollectorUtils {
 		}, responsePacket);
 	}
 
+	/**
+	 * Whether the author of the click is one of the players the collector is meant for
+	 */
+	private static canReact(click: ButtonInteraction, context: PacketContext, userDiscordIds: string[], options: AcceptRefuseOptions): boolean {
+		if (options.anyoneCanReact || userDiscordIds.includes(click.user.id)) {
+			return true;
+		}
+		const isInitiatorRefusing = click.user.id === context.discord?.user && click.customId === ACCEPT_REFUSE_IDS.REFUSE;
+		return Boolean(options.canInitiatorRefuse) && isInitiatorRefusing;
+	}
+
+	/**
+	 * Index of the accept or refuse reaction of the collector, unless the caller imposes it
+	 */
+	private static getAcceptRefuseIndex({ reactions }: ReactionCollectorCreationPacket, accepted: boolean, indexes: AcceptRefuseOptions["indexes"]): number {
+		const [imposedIndex, reactionName] = accepted
+			? [indexes?.accept, ReactionCollectorAcceptReaction.name]
+			: [indexes?.refuse, ReactionCollectorRefuseReaction.name];
+		return imposedIndex ?? reactions.findIndex(reaction => reaction.type === reactionName);
+	}
+
+	/**
+	 * Tell the author of a click that they have not started the adventure yet
+	 */
+	private static async answerNotStarted(context: PacketContext): Promise<void> {
+		const listener = DiscordMQTT.packetListener.getListener(RequirementEffectPacket.name);
+		await listener?.(context, makePacket(RequirementEffectPacket, {
+			remainingTime: -1,
+			currentEffectId: Effect.NOT_STARTED.id
+		}));
+	}
+
+	/**
+	 * Discord ids of the players the collector is meant for: the given ones, or the player of the command by default
+	 */
+	private static async getAcceptedDiscordIds(context: PacketContext, acceptedKeycloakIds?: string[]): Promise<string[]> {
+		if (!acceptedKeycloakIds) {
+			return [context.discord!.user];
+		}
+		const discordIds: string[] = [];
+		for (const keycloakId of acceptedKeycloakIds) {
+			const getUser = await KeycloakUtils.getUserByKeycloakId(keycloakConfig, keycloakId);
+			if (!getUser.isError) {
+				discordIds.push(getUser.payload.user.attributes.discordId![0]);
+			}
+		}
+		return discordIds;
+	}
+
+	private static buildChoiceButton(customId: string, emoji: string, label?: string): ButtonBuilder {
+		const button = new ButtonBuilder()
+			.setEmoji(parseEmoji(emoji)!)
+			.setCustomId(customId)
+			.setStyle(ButtonStyle.Secondary);
+		return label ? button.setLabel(label) : button;
+	}
+
+	private static buildAcceptRefuseRow({
+		emojis, labels, acceptDisabled = false
+	}: AcceptRefuseOptions): ActionRowBuilder<ButtonBuilder> {
+		const {
+			accept, refuse
+		} = {
+			...CrowniclesIcons.collectors, ...emojis
+		};
+		return new ActionRowBuilder<ButtonBuilder>().addComponents(
+			DiscordCollectorUtils.buildChoiceButton(ACCEPT_REFUSE_IDS.ACCEPT, accept, labels?.accept).setDisabled(acceptDisabled),
+			DiscordCollectorUtils.buildChoiceButton(ACCEPT_REFUSE_IDS.REFUSE, refuse, labels?.refuse)
+		);
+	}
+
 	static async createAcceptRefuseCollector(
 		interaction: CrowniclesInteraction,
 		messageContentOrEmbed: CrowniclesEmbed | string,
 		reactionCollectorCreationPacket: ReactionCollectorCreationPacket,
 		context: PacketContext,
-		options?: {
-			canInitiatorRefuse?: boolean;
-			acceptedUsersId?: string[];
-			anyoneCanReact?: boolean;
-			emojis?: {
-				accept?: string;
-				refuse?: string;
-			};
-			notDeferReply?: boolean;
-			indexes?: {
-				accept?: number;
-				refuse?: number;
-			};
-
-			// The accept button is greyed out: Core only offers to refuse
-			acceptDisabled?: boolean;
-
-			// Labels next to the emojis, when the emojis alone do not tell what the buttons do
-			labels?: {
-				accept?: string;
-				refuse?: string;
-			};
-		}
+		options: AcceptRefuseOptions = {}
 	): Promise<ReactionCollectorReturnTypeOrNull> {
-		const emojis = {
-			accept: CrowniclesIcons.collectors.accept,
-			refuse: CrowniclesIcons.collectors.refuse,
-			...options?.emojis
-		};
-		const userDiscordIds: string[] = [context.discord!.user];
-		if (options?.acceptedUsersId) {
-			userDiscordIds.pop();
-			for (const id of options.acceptedUsersId) {
-				const getUser = await KeycloakUtils.getUserByKeycloakId(keycloakConfig, id);
-				if (!getUser.isError) {
-					userDiscordIds.push(getUser.payload.user.attributes.discordId![0]);
-				}
-			}
-		}
-
-		const row = new ActionRowBuilder<ButtonBuilder>();
-
-		// Create buttons
-		const acceptCustomId = "accept";
-		const buttonAccept = new ButtonBuilder()
-			.setEmoji(parseEmoji(emojis.accept)!)
-			.setCustomId(acceptCustomId)
-			.setStyle(ButtonStyle.Secondary)
-			.setDisabled(options?.acceptDisabled ?? false);
-		if (options?.labels?.accept) {
-			buttonAccept.setLabel(options.labels.accept);
-		}
-		row.addComponents(buttonAccept);
-
-		const buttonRefuse = new ButtonBuilder()
-			.setEmoji(parseEmoji(emojis.refuse)!)
-			.setCustomId("refuse")
-			.setStyle(ButtonStyle.Secondary);
-		if (options?.labels?.refuse) {
-			buttonRefuse.setLabel(options.labels.refuse);
-		}
-		row.addComponents(buttonRefuse);
+		const userDiscordIds = await DiscordCollectorUtils.getAcceptedDiscordIds(context, options.acceptedUsersId);
+		const row = DiscordCollectorUtils.buildAcceptRefuseRow(options);
 
 		const sendFunction = reactionCollectorCreationPacket.mainPacket ? interaction.editReply : interaction.channel.send;
 
 		// Edit message
-		let msg: Message;
-		if (messageContentOrEmbed instanceof CrowniclesEmbed) {
-			msg = await sendFunction({
-				embeds: [messageContentOrEmbed],
-				components: [row]
-			}) as Message;
-		}
-		else {
-			msg = await sendFunction({
-				content: messageContentOrEmbed,
-				components: [row]
-			}) as Message;
-		}
+		const content = messageContentOrEmbed instanceof CrowniclesEmbed
+			? { embeds: [messageContentOrEmbed] }
+			: { content: messageContentOrEmbed };
+		const msg = await sendFunction({
+			...content,
+			components: [row]
+		}) as Message;
 
 		// Create a button collector
 		const buttonCollector = msg.createMessageComponentCollector({
@@ -353,49 +389,36 @@ export abstract class DiscordCollectorUtils {
 
 		// Send an error if someone uses the collector that is not intended for them and stop if it's the owner
 		buttonCollector.on("collect", async (buttonInteraction: ButtonInteraction) => {
-			if (!options?.anyoneCanReact && (!options?.canInitiatorRefuse || buttonInteraction.user.id !== context.discord?.user || buttonInteraction.customId !== "refuse")
-				&& !userDiscordIds.find(userDiscordId => userDiscordId === buttonInteraction.user.id)) {
+			if (!DiscordCollectorUtils.canReact(buttonInteraction, context, userDiscordIds, options)) {
 				await sendInteractionNotForYou(buttonInteraction.user, buttonInteraction, interaction.userLanguage);
 				return;
 			}
 
 			const getReactingPlayer = await KeycloakUtils.getKeycloakIdFromDiscordId(keycloakConfig, buttonInteraction.user.id, buttonInteraction.user.displayName);
-			if (!getReactingPlayer.isError && getReactingPlayer.payload.keycloakId) {
-				if (!options?.notDeferReply) {
-					await DiscordCollectorUtils.deferReply(buttonInteraction);
-				}
-				else {
-					disableRows([row]);
+			if (getReactingPlayer.isError || !getReactingPlayer.payload.keycloakId) {
+				await DiscordCollectorUtils.answerNotStarted(context);
+				return;
+			}
 
-					await DiscordCollectorUtils.editWithoutBlocking(msg, {
-						...messageContentOrEmbed instanceof CrowniclesEmbed
-							? { embeds: [messageContentOrEmbed] }
-							: { content: messageContentOrEmbed },
-						components: [row]
-					});
-				}
+			if (options.notDeferReply) {
+				disableRows([row]);
 
-				const reactionIndex = buttonInteraction.customId === acceptCustomId
-					? options?.indexes?.accept ?? reactionCollectorCreationPacket.reactions.findIndex(reaction => reaction.type === ReactionCollectorAcceptReaction.name)
-					: options?.indexes?.refuse ?? reactionCollectorCreationPacket.reactions.findIndex(reaction => reaction.type === ReactionCollectorRefuseReaction.name);
-
-				DiscordCollectorUtils.sendReaction(
-					reactionCollectorCreationPacket,
-					context,
-					getReactingPlayer.payload.keycloakId,
-					buttonInteraction,
-					reactionIndex
-				);
+				await DiscordCollectorUtils.editWithoutBlocking(msg, {
+					...content,
+					components: [row]
+				});
 			}
 			else {
-				const listener = DiscordMQTT.packetListener.getListener(RequirementEffectPacket.name);
-				if (listener) {
-					await listener(context, makePacket(RequirementEffectPacket, {
-						remainingTime: -1,
-						currentEffectId: Effect.NOT_STARTED.id
-					}));
-				}
+				await DiscordCollectorUtils.deferReply(buttonInteraction);
 			}
+
+			DiscordCollectorUtils.sendReaction(
+				reactionCollectorCreationPacket,
+				context,
+				getReactingPlayer.payload.keycloakId,
+				buttonInteraction,
+				DiscordCollectorUtils.getAcceptRefuseIndex(reactionCollectorCreationPacket, buttonInteraction.customId === ACCEPT_REFUSE_IDS.ACCEPT, options.indexes)
+			);
 		});
 
 		buttonCollector.on("end", async () => {

@@ -1691,6 +1691,29 @@
     "tokensNextStepSmallEvent": "{emote:messages.info} Unterwegs wartet ein Ereignis auf Sie. Nutzen Sie {command:report}, um es zu entdecken.",
     "tokensUsedRefusedTitle": "{{pseudo}}, abgebrochen",
     "tokensUsedRefusedDescription": "{emote:messages.refuse} Sie haben sich entschieden, Ihre Token zu behalten.",
+    "reinforceSail": {
+      "button": "Segel verstärken",
+      "buttonMissingMaterials": "Zu wenig Stoff oder Faden ({{quantity}} nötig)",
+      "offerTitle": "{{pseudo}}, ein mürbes Segel",
+      "offerDescription": "{{damage}}\n\nEtwas zum Verstärken hergeben, um schneller anzukommen?\n{{materials}}",
+      "damages": {
+        "seam": "Das Großsegel ist nur halb gehisst. Morgat zeigt Ihnen eine Naht, die nachgibt: Bei diesem Wind würde das ganze Tuch reißen.",
+        "tear": "Eine Böe hat das Segel eine Handbreit aufgerissen. Morgat hat es verkleinern lassen, bevor der Riss sich ausbreiten konnte.",
+        "frayedEdge": "Der Rand des Segels ist vom ständigen Schlagen gegen den Mast ausgefranst. Morgat wagt es nicht mehr, es straff zu ziehen, und das Boot kommt kaum voran.",
+        "oldPatch": "Das Segel besteht aus mehr Flicken als ursprünglichem Tuch. Einer davon löst sich, und Morgat lässt das Tuch halb eingerollt."
+      },
+      "acceptTitle": "{{pseudo}}, volle Segel",
+      "accept": {
+        "seam": "Ein Matrose verdoppelt die Naht. Morgat zieht zweimal daran, brummt und lässt das ganze Tuch hissen. Das Boot legt sich auf die Seite und eilt der Küste entgegen.",
+        "tear": "Ein Matrose schließt den Riss mit groben Stichen. Schön ist es nicht, aber es hält. Morgat lässt das ganze Tuch hissen, und das Boot eilt der Küste entgegen.",
+        "frayedEdge": "Ein Matrose versieht das Tuch mit einem neuen Saum. Morgat zieht es straff, ohne es aus den Augen zu lassen: Nichts rührt sich. Das Boot nimmt Fahrt auf, und bald ist die Küste in Sicht.",
+        "oldPatch": "Ein Matrose näht den Flicken wieder an und setzt noch einen darüber. Morgat zählt sie schon lange nicht mehr. Er lässt das ganze Tuch hissen, und das Boot eilt der Küste entgegen."
+      },
+      "refuseTitle": "{{pseudo}}, in gemächlicher Fahrt",
+      "refuseDescription": "Sie behalten Ihre Sachen. Morgat zuckt mit den Schultern: Bis zur Küste wird das Segel auch so halten.",
+      "unavailableTitle": "{{pseudo}}, zu spät",
+      "unavailableDescription": "Bis Sie sich entschieden haben, ist die Gelegenheit vorbei. Ihre Materialien bleiben in Ihrer Tasche."
+    },
     "tokenMerchant": {
       "title": "{{pseudo}}, ein Token-Händler",
       "description": "{emote:unitValues.token} Während Sie Ihre Taschen nach Token durchsuchen, taucht an der Wegbiegung ein fahrender Händler auf. Er breitet vor Ihnen einen Beutel voller funkelnder Token aus, die nur darauf warten, gegen ein paar Goldmünzen getauscht zu werden.\n\n{emote:unitValues.money} **Ihr Gold**: {{playerMoney, number}}\n{emote:unitValues.token} **Ihre Token**: {{playerTokens, number}}\n\nJeder Token kostet Sie **{{pricePerToken, number}}** {emote:unitValues.money}.\n\n{emote:collectors.warning} Sie können bis zu {{maxDaily, number}} pro Tag und {{maxWeekly, number}} pro Woche kaufen.",
@@ -2544,10 +2567,12 @@
     "quests": {
       "title": "Quests von {{pseudo}}",
       "description": "Die Quests erzählen von den großen Entdeckungen, die auf die Abenteurer des Königreichs warten. Sie bringen an sich keine Belohnung ein: Jeder ihrer Schritte wird bereits unterwegs belohnt.",
+      "openDetails": "Ansehen",
       "questHeader": "{{icon}} **{{name}}**",
+      "questSummary": "{{icon}} **{{name}}** {{progressionBar}} {{count}}/{{max}}",
       "progression_one": "{{progressionBar}} {{count}} Etappe von {{max}} abgeschlossen",
       "progression_other": "{{progressionBar}} {{count}} Etappen von {{max}} abgeschlossen",
-      "currentStep": "{emote:quests.stepCurrent} **Schritt {{stepNumber}}**: {{label}}\n{{hint}}",
+      "currentStep": "{emote:quests.stepCurrent} **Schritt {{stepNumber}}**: {{label}}",
       "objectives": {
         "count": "• Fortschritt: **{{done}}/{{required}}**",
         "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}): **{{done}}/{{required}}**"

@@ -1691,6 +1691,29 @@
     "tokensNextStepSmallEvent": "{emote:messages.info} Um evento espera por você na estrada. Use {command:report} para descobri-lo.",
     "tokensUsedRefusedTitle": "{{pseudo}}, cancelamento",
     "tokensUsedRefusedDescription": "{emote:messages.refuse} Você decidiu guardar suas fichas.",
+    "reinforceSail": {
+      "button": "Reforçar a vela",
+      "buttonMissingMaterials": "Falta tecido ou fio (necessário: {{quantity}})",
+      "offerTitle": "{{pseudo}}, uma vela gasta",
+      "offerDescription": "{{damage}}\n\nDar algo para reforçá-la e chegar mais rápido?\n{{materials}}",
+      "damages": {
+        "seam": "A vela grande está içada só até a metade. Morgat mostra a você uma costura que está cedendo: com este vento, a lona inteira se rasgaria.",
+        "tear": "Uma rajada abriu um palmo da vela. Morgat mandou reduzi-la antes que o rasgo se espalhasse.",
+        "frayedEdge": "De tanto bater contra o mastro, a borda da vela desfiou. Morgat não se atreve mais a esticá-la, e o barco se arrasta.",
+        "oldPatch": "A vela tem mais remendos do que lona original. Um deles está se soltando, e Morgat mantém a lona meio enrolada."
+      },
+      "acceptTitle": "{{pseudo}}, a todo pano",
+      "accept": {
+        "seam": "Um marinheiro reforça a costura. Morgat dá dois puxões nela, resmunga e manda içar a lona inteira. O barco se inclina e corre em direção à costa.",
+        "tear": "Um marinheiro fecha o rasgo com pontos largos. É feio, mas aguenta. Morgat manda içar a lona inteira, e o barco corre em direção à costa.",
+        "frayedEdge": "Um marinheiro faz uma bainha nova na lona. Morgat a estica sem tirar os olhos dela: nada se mexe. O barco ganha velocidade, e logo a costa fica à vista.",
+        "oldPatch": "Um marinheiro costura o remendo de volta e acrescenta outro por cima. Morgat parou de contá-los há muito tempo. Ele manda içar a lona inteira, e o barco corre em direção à costa."
+      },
+      "refuseTitle": "{{pseudo}}, a passo lento",
+      "refuseDescription": "Você fica com as suas coisas. Morgat dá de ombros: a vela vai aguentar assim até a costa.",
+      "unavailableTitle": "{{pseudo}}, tarde demais",
+      "unavailableDescription": "Quando você finalmente se decide, a ocasião já passou. Seus materiais ficam na bolsa."
+    },
     "tokenMerchant": {
       "title": "{{pseudo}}, um mercador de fichas",
       "description": "{emote:unitValues.token} Enquanto você revira os bolsos atrás de fichas, um mercador ambulante surge numa curva do caminho. Ele abre diante de você uma bolsa cheia de fichas cintilantes, prontas para serem trocadas por algumas moedas de ouro.\n\n{emote:unitValues.money} **Seu ouro**: {{playerMoney, number}}\n{emote:unitValues.token} **Suas fichas**: {{playerTokens, number}}\n\nCada ficha custará **{{pricePerToken, number}}** {emote:unitValues.money}.\n\n{emote:collectors.warning} Você pode comprar até {{maxDaily, number}} por dia e {{maxWeekly, number}} por semana.",
@@ -2544,10 +2567,12 @@
     "quests": {
       "title": "Jornadas de {{pseudo}}",
       "description": "As jornadas retratam as grandes descobertas que esperam os aventureiros do reino. Elas não rendem nada por si só: cada uma de suas etapas já é recompensada pelo caminho.",
+      "openDetails": "Ver",
       "questHeader": "{{icon}} **{{name}}**",
+      "questSummary": "{{icon}} **{{name}}** {{progressionBar}} {{count}}/{{max}}",
       "progression_one": "{{progressionBar}} {{count}} etapa concluída de {{max}}",
       "progression_other": "{{progressionBar}} {{count}} etapas concluídas de {{max}}",
-      "currentStep": "{emote:quests.stepCurrent} **Etapa {{stepNumber}}**: {{label}}\n{{hint}}",
+      "currentStep": "{emote:quests.stepCurrent} **Etapa {{stepNumber}}**: {{label}}",
       "objectives": {
         "count": "• Progresso: **{{done}}/{{required}}**",
         "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}): **{{done}}/{{required}}**"

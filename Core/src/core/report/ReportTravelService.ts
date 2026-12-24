@@ -20,6 +20,7 @@ import { hidesTokenOffer } from "../onboarding/OnboardingTokens";
 import { ACTIVITY_EXITS } from "../../../../Lib/src/constants/AlterationConstants";
 import { buildAffectionSheet } from "../alterations/AffectionSheet";
 import { buildActivityExitsData } from "./ReportActivityExitService";
+import { buildSailData } from "./ReportSailService";
 import { buildHealthAlertData } from "../death/HealthAlert";
 import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
 import { currentOnboardingMission } from "../onboarding/OnboardingSmallEvents";
@@ -148,11 +149,15 @@ interface TokenButtonData {
 
 /**
  * Check if the player can use tokens at their current location
- * Tokens can only be used on the main continent (not on boat, not on PVE island, and tutorial completed)
+ * Tokens can only be used on the main continent and on the road leaving the PVE island (not on the boat, not on the PVE island)
  * @param player - The player to check
  */
 export function canUseTokensAtLocation(player: Player): boolean {
-	// Tokens can only be used on the main continent
+	if (Maps.isLeavingPveIsland(player)) {
+		return true;
+	}
+
+	// Otherwise, tokens can only be used on the main continent
 	if (!Maps.isOnContinent(player)) {
 		return false;
 	}
@@ -247,6 +252,7 @@ export async function sendTravelPath(
 		tokens: buildTokenData(tokenCostResult, player),
 		...await affectionSheetField(player, date),
 		...buildActivityExitsData(player, date),
+		...await buildSailData(player, date),
 		isInCity: isStationaryInCity(player),
 		...await buildDeathThreatData(player, date),
 		...onboardingMission ? { onboardingMission } : {}

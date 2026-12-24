@@ -109,22 +109,13 @@ export abstract class QuestUtils {
 	 * Progression bar of the quest followed by its completed steps count, or its items found for a collection quest
 	 */
 	static formatProgression(quest: QuestProgress, lng: Language): string {
-		const progress = QuestProgressUtils.isStepQuest(quest)
-			? {
-				key: "commands:missions.quests.progression",
-				count: quest.stepsDone,
-				max: QuestProgressUtils.getStepCount(quest)
-			}
-			: {
-				key: `commands:missions.quests.list.${quest.questId}.progression`,
-				count: quest.found,
-				max: quest.total
-			};
-		return i18n.t(progress.key, {
+		const progression = QuestProgressUtils.getProgression(quest);
+		return i18n.t(QuestProgressUtils.isStepQuest(quest)
+			? "commands:missions.quests.progression"
+			: `commands:missions.quests.list.${quest.questId}.progression`, {
 			lng,
-			progressionBar: MissionUtils.generateDisplayProgression(progress.count, progress.max),
-			count: progress.count,
-			max: progress.max
+			progressionBar: MissionUtils.generateDisplayProgression(progression.count, progression.max),
+			...progression
 		});
 	}
 
@@ -191,6 +182,32 @@ export abstract class QuestUtils {
 	}
 
 	/**
+	 * Number and label of the step to complete next
+	 */
+	static formatCurrentStep(quest: StepQuestProgress, lng: Language): string {
+		return i18n.t("commands:missions.quests.currentStep", {
+			lng,
+			...QuestUtils.getStep(quest, quest.stepsDone, lng)
+		});
+	}
+
+	/**
+	 * Short display of an ongoing quest among the others: its name and progression, then the step to complete next
+	 */
+	static formatQuestSummary(quest: QuestProgress, lng: Language): string {
+		const progression = QuestProgressUtils.getProgression(quest);
+		return StringUtils.joinLines([
+			i18n.t("commands:missions.quests.questSummary", {
+				lng,
+				...QuestUtils.getIconAndName(quest, lng),
+				progressionBar: MissionUtils.generateDisplayProgression(progression.count, progression.max),
+				...progression
+			}),
+			QuestProgressUtils.isStepQuest(quest) && QuestUtils.formatCurrentStep(quest, lng)
+		]);
+	}
+
+	/**
 	 * Display of a quest: its name, its progression, then the step to complete next with its hint, or the progression of each category
 	 */
 	static formatOngoingQuest(quest: QuestProgress, lng: Language): string {
@@ -199,10 +216,8 @@ export abstract class QuestUtils {
 			QuestUtils.formatProgression(quest, lng),
 			...QuestProgressUtils.isStepQuest(quest)
 				? [
-					i18n.t("commands:missions.quests.currentStep", {
-						lng,
-						...QuestUtils.getStep(quest, quest.stepsDone, lng)
-					}),
+					QuestUtils.formatCurrentStep(quest, lng),
+					QuestUtils.getStep(quest, quest.stepsDone, lng).hint,
 					QuestUtils.formatObjectives(quest.currentStepObjectives, lng)
 				]
 				: quest.categories.map(category => QuestUtils.formatCategory(quest, category, lng))

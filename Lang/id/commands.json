@@ -1673,6 +1673,29 @@
     "tokensNextStepSmallEvent": "{emote:messages.info} Sebuah peristiwa menantimu di jalan. Gunakan {command:report} untuk mengetahuinya.",
     "tokensUsedRefusedTitle": "{{pseudo}}, dibatalkan",
     "tokensUsedRefusedDescription": "{emote:messages.refuse} Kamu memutuskan untuk menyimpan tokenmu.",
+    "reinforceSail": {
+      "button": "Perkuat layar",
+      "buttonMissingMaterials": "Kain atau benang kurang (butuh {{quantity}})",
+      "offerTitle": "{{pseudo}}, layar yang sudah usang",
+      "offerDescription": "{{damage}}\n\nBerikan sesuatu untuk memperkuatnya agar lebih cepat sampai?\n{{materials}}",
+      "damages": {
+        "seam": "Layar utama hanya terpasang setengah. Morgat menunjukkan kepadamu jahitan yang mulai lepas: dengan angin seperti ini, seluruh layar bisa robek.",
+        "tear": "Embusan angin kencang merobek layar selebar satu jengkal. Morgat menyuruh layar diperkecil sebelum robekannya menjalar.",
+        "frayedEdge": "Karena terus-menerus menghantam tiang, tepi layar menjadi berjumbai. Morgat tidak berani lagi membentangkannya kencang-kencang, dan kapal melaju tersendat.",
+        "oldPatch": "Layar ini lebih banyak tambalannya daripada kain aslinya. Salah satunya mulai lepas, dan Morgat membiarkan layar tergulung setengah."
+      },
+      "acceptTitle": "{{pseudo}}, layar terkembang penuh",
+      "accept": {
+        "seam": "Seorang pelaut menjahit ulang jahitan itu dua lapis. Morgat menariknya dua kali, menggerutu, lalu menyuruh seluruh layar dinaikkan. Kapal miring dan melesat menuju pantai.",
+        "tear": "Seorang pelaut menutup robekan dengan jahitan besar-besar. Jelek, tetapi kuat. Morgat menyuruh seluruh layar dinaikkan, dan kapal melesat menuju pantai.",
+        "frayedEdge": "Seorang pelaut membuat kelim baru di tepi layar. Morgat membentangkannya tanpa melepaskan pandangan: tidak ada yang bergeser. Kapal melaju makin cepat, dan pantai segera terlihat.",
+        "oldPatch": "Seorang pelaut menjahit kembali tambalan itu, lalu menambahkan satu lagi di atasnya. Morgat sudah lama berhenti menghitungnya. Ia menyuruh seluruh layar dinaikkan, dan kapal melesat menuju pantai."
+      },
+      "refuseTitle": "{{pseudo}}, perlahan saja",
+      "refuseDescription": "Kamu menyimpan barang-barangmu. Morgat mengangkat bahu: layarnya akan bertahan seperti itu sampai ke pantai.",
+      "unavailableTitle": "{{pseudo}}, sudah terlambat",
+      "unavailableDescription": "Saat kamu akhirnya memutuskan, kesempatannya sudah lewat. Materialmu tetap ada di tasmu."
+    },
     "tokenMerchant": {
       "title": "{{pseudo}}, pedagang token",
       "description": "{emote:unitValues.token} Saat kamu merogoh-rogoh saku mencari token, seorang pedagang keliling muncul dari tikungan jalan. Dia membuka di hadapanmu sebuah pundi penuh token berkilauan, siap ditukar dengan beberapa keping emas.\n\n{emote:unitValues.money} **Emasmu**: {{playerMoney, number}}\n{emote:unitValues.token} **Tokenmu**: {{playerTokens, number}}\n\nSetiap token seharga **{{pricePerToken, number}}** {emote:unitValues.money}.\n\n{emote:collectors.warning} Kamu bisa membeli paling banyak {{maxDaily, number}} per hari dan {{maxWeekly, number}} per minggu.",
@@ -2544,10 +2567,12 @@
     "quests": {
       "title": "Misi besar {{pseudo}}",
       "description": "Misi besar mengisahkan penemuan-penemuan hebat yang menanti para petualang kerajaan. Misi ini tidak memberi apa-apa dengan sendirinya: setiap tahapnya sudah diberi hadiah di sepanjang jalan.",
+      "openDetails": "Lihat",
       "questHeader": "{{icon}} **{{name}}**",
+      "questSummary": "{{icon}} **{{name}}** {{progressionBar}} {{count}}/{{max}}",
       "progression_one": "{{progressionBar}} {{count}} dari {{max}} tahap tercapai",
       "progression_other": "{{progressionBar}} {{count}} dari {{max}} tahap tercapai",
-      "currentStep": "{emote:quests.stepCurrent} **Tahap {{stepNumber}}**: {{label}}\n{{hint}}",
+      "currentStep": "{emote:quests.stepCurrent} **Tahap {{stepNumber}}**: {{label}}",
       "objectives": {
         "count": "• Kemajuan: **{{done}}/{{required}}**",
         "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}) : **{{done}}/{{required}}**"
