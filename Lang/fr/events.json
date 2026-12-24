@@ -1871,7 +1871,7 @@
       "steal": {
         "text": "Faire les poches des clients.",
         "outcomes": {
-          "0": "Vous laissez l'aubergiste à ses mélanges et vous glissez entre les tables. Vous faites les poches de trois clients sans peine, mais le quatrième sent votre main et crie au voleur. Vous filez par la porte avant que la salle ne se lève, et vous ne ralentissez qu'une fois sorti de Mergagnan.",
+          "0": "Vous laissez l'aubergiste à ses mélanges et vous vous glissez entre les tables. Vous faites les poches de trois clients sans peine, mais le quatrième sent votre main et crie au voleur. Vous filez par la porte avant que la salle ne se lève, et vous ne ralentissez qu'une fois sorti de Mergagnan.",
           "1": "Vous vous glissez entre les tables et faites les poches de trois clients. Pour le quatrième, vous n'êtes pas assez vif : il vous attrape le poignet et appelle la garde. Vous passez une journée au cachot, et vous devez rendre ce que vous avez pris, avec un dédommagement.",
           "2": "Vous glissez la main dans la poche d'un pêcheur, mais vos gestes ne sont pas assez vifs : il se retourne et vous saisit le bras. Furieux, il vous envoie au tapis d'un coup de poing, sous les rires de la salle.",
           "3": "Vous passez de table en table d'un pas léger. Une bourse ici, une autre là : vos doigts sont si vifs que personne ne sent rien. Quand vous ressortez de l'auberge, vos poches tintent, et l'aubergiste cherche toujours son cobaye.",
@@ -1882,7 +1882,8 @@
           "8": "Vous repérez la bourse la plus lourde de la salle, à la ceinture d'un homme qui boit seul. Au moment où vous la décrochez, il vous saisit le poignet sans même se retourner. Le bandit vous souffle qu'il vient de la voler à un marchand du port et qu'il n'a pas l'intention de se la faire voler à son tour. Un couteau à la main, il vous désigne la porte. Vous le suivez dans la rue.",
           "9": "Vous glissez la main dans la poche d'un client, mais c'est un bandit, qui vous attrape le poignet. Trop fatigué pour vous dégager, vous le laissez vous traîner dans une ruelle. Il vous roue de coups jusqu'à ce que vous ne bougiez plus, puis repart avec votre bourse. Vous finissez par vous relever en vous tenant au mur, le visage en sang.",
           "10": "Sur un signe de votre part, votre familier s'envole devant la porte ouverte. Les clients près du seuil lèvent la tête pour le suivre des yeux, et vous en profitez pour vider deux bourses. Vous le rappelez et ressortez, les poches lourdes.",
-          "11": "Un client sent votre main dans sa poche et vous attrape le poignet. Mais il aperçoit votre familier, qui le fixe depuis la porte, et vous lâche aussitôt. Personne dans la salle n'ose crier au voleur, et vous ressortez tranquillement avec sa bourse. Vous quittez tout de même Mergagnan avant que la garde ne s'en mêle."
+          "11": "Un client sent votre main dans sa poche et vous attrape le poignet. Mais il aperçoit votre familier, qui le fixe depuis la porte, et vous lâche aussitôt. Personne dans la salle n'ose crier au voleur, et vous ressortez tranquillement avec sa bourse. Vous quittez tout de même Mergagnan avant que la garde ne s'en mêle.",
+          "12": "Vos doigts sont si vifs que vous videz une poche avant d'avoir regardé à qui elle appartient : un sergent de la garde, venu boire une chope après son service. Il vous laisse finir votre tour de salle, vous fait tout rendre, y ajoute une amende, puis vous raccompagne lui-même aux portes de Mergagnan."
         },
         "fights": {
           "7": {
