@@ -59,51 +59,47 @@ def locked():
 STRIDE = .22
 
 
-def step(heel):
-    """A foot is laid, it does not knock: the heel sinks in the earth, and the ground only answers once the sole rolls over it."""
-    length = .23
-    time = clock(length)
-    sinking = np.clip(time / .03, 0, 1) ** 1.5 * np.exp(-np.maximum(time - .03, 0) / .04)
-    earth = bandpass(DICE.normal(0, 1, len(time)), heel * .6, heel * 1.7) * sinking
-    rolling = curve(length, (0, 0), (.03, .4), (.064, .16), (.107, 1), (.171, .45), (length, 0))
-    uneven = (1 + .5 * lowpass(DICE.normal(0, 1, len(time)), 50, 2) / .03).clip(.2, 2)
-    ground = unit(grains(rolling, 15000, (800, 2100), (.0011, 1.2))) + 2.5 * unit(bandpass(DICE.normal(0, 1, len(time)), 800, 1700) * rolling ** 1.5 * uneven)
-    return unit(earth) + .45 * unit(ground)
+def tread(pitch, softness, dying):
+    """A sole on packed earth, round and muffled. No grit, no breath: on a phone they crackle, and nothing else is heard."""
+    modes = [(pitch * ratio * DICE.uniform(.99, 1.01), gain, dying / ratio ** .5) for ratio, gain in ((1, 1), (1.62, .7), (2.45, .45), (3.6, .18))]
+    return unit(highpass(strike(modes, softness, .2), 230, 2))
+
+
+def step(pitch):
+    """The heel, then the sole, lighter and a little higher."""
+    return mix(.3, (0, 1, tread(pitch, .0052, .085)), (about(.074, .05), .42, tread(pitch * 1.5, .0036, .06)))
 
 
 def steps(count, pace, far):
     """Left, right, never quite the same, the first one stride away; at the last one, `far` is what remains of the first."""
-    return [(STRIDE - .02 + pace * k + DICE.uniform(-.006, .006), far ** (k / (count - 1)) * DICE.uniform(.86, 1), step(about(132 if k % 2 else 114))) for k in range(count)]
+    return [(STRIDE - .005 + pace * k + DICE.uniform(-.005, .005), far ** (k / (count - 1)) * DICE.uniform(.88, 1), step(about(330 if k % 2 else 294, .02))) for k in range(count)]
 
 
 def depart():
-    """The bag goes up on the shoulder, and off one goes, walking: one foot down for two strides of the screen."""
-    bag = leather(curve(.2, (0, 0), (.06, 1), (.11, .3), (.15, .7), (.2, 0)), .5)
-    return room(mix(1.5, (0, .22, bag), (.13, .1, iron(1480, .06)), *steps(3, 2 * STRIDE, .6)), .1)
+    """The lid of the bag, and off one goes, walking: one foot down for two strides of the screen."""
+    return room(mix(1.5, (0, .3, wood(294, .9, .14, .6)), *steps(3, 2 * STRIDE, .6)), .1)
 
 
-def spun(note, seconds):
-    """A token sent up by the thumb: it turns faster than one can see, and shows its face, then its edge."""
-    time = clock(seconds)
-    ringing = coin(frequency(note), 1.1)[:len(time)]
-    turning = 1 - .55 * np.sin(np.pi * np.cumsum(30 - 8 * time / seconds) / RATE) ** 2
-    return ringing * turning[:len(ringing)]
+def chime(note, ring):
+    """A coin which rings true: single modes, so that nothing beats nor buzzes."""
+    pitch = frequency(note)
+    return unit(strike([(pitch, 1, ring), (pitch * 2.33, .22, ring * .4), (pitch * 3.9, .07, ring * .18)], .0005, ring))
 
 
 def tossed():
-    """The thumb, the token in the air, and the hand which closes on it."""
-    caught = about(.3, .04)
-    hand = mix(.12, (0, 1, skin(210, .1, .8, .3)), (.004, .4, leather(curve(.07, (0, 0), (.01, 1), (.07, 0)), .2)))
-    return [(0, .3, wood(980, .15, .05, .1)), (.004, .42, fade_out(spun("A6", caught), .012)), (.03, .22, fade_out(spun("E7", caught - .03), .012)), (caught, .42, hand)]
+    """The thumb sends the token up, it rings twice, and the hand closes on it."""
+    caught = about(.31, .04)
+    first, second = (fade_out(chime(note, 1.1)[:int(length * RATE)], .03) for note, length in (("A6", caught), ("E7", caught - .085)))
+    return [(0, .34, first), (.085, .3, second), (caught, .5, tread(330, .0045, .06))]
 
 
 def token():
-    return room(mix(.5, *tossed()), .14)
+    return room(mix(.55, *tossed()), .12)
 
 
 def dash():
     """The token is paid, and one runs: five strides, lighter and lighter."""
-    return room(mix(1.45, *tossed(), *steps(5, STRIDE, .45), (.2, .12, air(curve(1, (0, 0), (.4, 1), (1, 0)), 380, 800))), .1)
+    return room(mix(1.45, *tossed(), *steps(5, STRIDE, .45)), .1)
 
 
 # ---------------------------------------------------------------- the story
@@ -314,7 +310,7 @@ def miss():
 # The music plays at about -26. What is heard a hundred times a day stays well under it, what is heard once a week may rise above.
 BAG = {
     "tab": (tab, 4, -34), "press": (press, 4, -32), "notch": (notch, 4, -33), "unfold": (unfold, 4, -34), "locked": (locked, 3, -29),
-    "depart": (depart, 2, -28), "dash": (dash, 3, -28), "token": (token, 3, -28),
+    "depart": (depart, 2, -29), "dash": (dash, 3, -29), "token": (token, 3, -30),
     "page": (page, 4, -31), "purse": (purse, 3, -27), "counter": (counter, 3, -28), "wound": (wound, 3, -25),
     "unlocked": (unlocked, 2, -25), "buckle": (buckle, 3, -28), "flask": (flask, 2, -26), "seal": (seal, 2, -25),
     "success": (success, 3, -26), "notice": (notice, 2, -30), "celebration": (celebration, 2, -21), "victory": (victory, 1, -20), "defeat": (defeat, 1, -22),
