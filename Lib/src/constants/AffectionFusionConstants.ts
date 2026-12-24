@@ -11,7 +11,7 @@ export const FUSION_DURATIONS = {
 	RESULT: "result"
 } as const;
 
-export type FusionDuration = typeof FUSION_DURATIONS[keyof typeof FUSION_DURATIONS];
+type FusionDuration = typeof FUSION_DURATIONS[keyof typeof FUSION_DURATIONS];
 
 /**
  * What two affections give when the second one falls on the first one, in any order

@@ -130,8 +130,6 @@ export const ASTEROID_SIZES = [
 	}
 ] as const;
 
-export type AsteroidSizeId = typeof ASTEROID_SIZES[number]["id"];
-
 export abstract class SkyConstants {
 	/** Days of the calendar filled ahead */
 	static readonly CALENDAR_DAYS = 7;
