@@ -65,3 +65,11 @@ export type CollectionQuestProgress = {
  * Progress of a player in a quest
  */
 export type QuestProgress = StepQuestProgress | CollectionQuestProgress;
+
+/**
+ * How far a quest is, whatever it counts
+ */
+export type QuestProgression = {
+	count: number;
+	max: number;
+};

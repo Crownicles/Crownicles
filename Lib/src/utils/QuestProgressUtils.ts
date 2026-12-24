@@ -2,7 +2,7 @@ import {
 	COLLECTION_QUEST_IDS, CollectionQuestId, QuestConstants, QuestId
 } from "../constants/QuestConstants";
 import {
-	QuestCategoryProgress, QuestProgress, StepQuestProgress
+	QuestCategoryProgress, QuestProgress, QuestProgression, StepQuestProgress
 } from "../types/QuestProgress";
 
 export abstract class QuestProgressUtils {
@@ -16,6 +16,34 @@ export abstract class QuestProgressUtils {
 
 	static getStepCount(quest: StepQuestProgress): number {
 		return QuestConstants.STEPS[quest.questId].length;
+	}
+
+	/**
+	 * Number of steps completed, or of items found for a collection quest, out of the ones the quest holds
+	 */
+	static getProgression(quest: QuestProgress): QuestProgression {
+		return QuestProgressUtils.isStepQuest(quest)
+			? {
+				count: quest.stepsDone,
+				max: QuestProgressUtils.getStepCount(quest)
+			}
+			: {
+				count: quest.found,
+				max: quest.total
+			};
+	}
+
+	/**
+	 * Sort the quests from the closest to its completion to the furthest
+	 */
+	static sortByCompletion(quests: readonly QuestProgress[]): QuestProgress[] {
+		const getCompletion = (quest: QuestProgress): number => {
+			const {
+				count, max
+			} = QuestProgressUtils.getProgression(quest);
+			return count / max;
+		};
+		return [...quests].sort((a, b) => getCompletion(b) - getCompletion(a));
 	}
 
 	static isCategoryCompleted(category: QuestCategoryProgress): boolean {

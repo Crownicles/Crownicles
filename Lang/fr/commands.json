@@ -2543,10 +2543,12 @@
     "quests": {
       "title": "Quêtes de {{pseudo}}",
       "description": "Les quêtes retracent les grandes découvertes qui attendent les aventuriers du royaume. Elles ne rapportent rien par elles-mêmes : chacune de leurs étapes est déjà récompensée en chemin.",
+      "detailsTip": "*Les boutons ci-dessous ouvrent le détail de chaque quête.*",
       "questHeader": "{{icon}} **{{name}}**",
+      "questSummary": "{{icon}} **{{name}}** {{progressionBar}} {{count}}/{{max}}",
       "progression_one": "{{progressionBar}} {{count}} étape accomplie sur {{max}}",
       "progression_other": "{{progressionBar}} {{count}} étapes accomplies sur {{max}}",
-      "currentStep": "{emote:quests.stepCurrent} **Étape {{stepNumber}}** : {{label}}\n{{hint}}",
+      "currentStep": "{emote:quests.stepCurrent} **Étape {{stepNumber}}** : {{label}}",
       "objectives": {
         "count": "• Avancement : **{{done}}/{{required}}**",
         "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}) : **{{done}}/{{required}}**"

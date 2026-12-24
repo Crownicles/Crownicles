@@ -2543,10 +2543,12 @@
     "quests": {
       "title": "Quests zu {{pseudo}}",
       "description": "Die Quests erzählen von den großen Entdeckungen, die auf die Abenteurer des Königreichs warten. Sie bringen an sich keine Belohnung ein: Jeder ihrer Schritte wird bereits unterwegs belohnt.",
+      "detailsTip": "*Die Schaltflächen unten öffnen die Details jeder Quest.*",
       "questHeader": "{{icon}} **{{name}}**",
+      "questSummary": "{{icon}} **{{name}}** {{progressionBar}} {{count}}/{{max}}",
       "progression_one": "{{progressionBar}} {{count}} Etappe abgeschlossen auf {{max}}",
       "progression_other": "{{progressionBar}} {{count}} abgeschlossene Schritte auf {{max}}",
-      "currentStep": "{emote:quests.stepCurrent} **Schritt {{stepNumber}}** : {{label}}\n{{hint}}",
+      "currentStep": "{emote:quests.stepCurrent} **Schritt {{stepNumber}}** : {{label}}",
       "objectives": {
         "count": "• Fortschritt: **{{done}}/{{required}}**",
         "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}): **{{done}}/{{required}}**"
