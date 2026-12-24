@@ -203,7 +203,8 @@
           "3": "Vous peinez contre le courant quand votre familier plonge à vos côtés. Vous vous agrippez à son aileron, et il vous tire à travers les remous jusqu'à l'autre rive en quelques battements de queue.",
           "4": "Votre familier entre dans l'eau avec vous sans hésiter. Vous vous stabilisez sur son dos pendant qu'il nage contre le courant, et vous prenez pied ensemble sur l'autre rive, trempés mais entiers.",
           "5": "Le courant vous emporte vers un banc de sable au milieu de la rivière. Vous y reprenez votre souffle un long moment avant de vous jeter de nouveau à l'eau. Vous atteignez l'autre rive trempé et grelottant.",
-          "6": "Vous entrez dans l'eau sans retirer votre lourde armure. Elle se gorge d'eau et vous tire vers le fond à chaque brasse. Vous atteignez l'autre rive de justesse, toussant et étourdi."
+          "6": "Vous entrez dans l'eau sans retirer votre lourde armure. Elle se gorge d'eau et vous tire vers le fond à chaque brasse. Vous atteignez l'autre rive de justesse, toussant et étourdi.",
+          "7": "Sans armure pour vous tirer vers le fond, vous ne luttez pas contre le courant : vous nagez en biais et le laissez vous porter d'un rocher à l'autre. Vous prenez pied sur l'autre rive, bien plus bas que prévu, trempé mais entier."
         }
       },
       "otherWay": {
@@ -508,7 +509,8 @@
           "6": "Vous grimpez jusqu'aux fruits, mais un nid de guêpes pend à la branche voisine. Vous cueillez lentement, sans geste brusque, jusqu'à ce qu'une guêpe vous pique la main. Vous redescendez en hâte avec deux fruits à peine, que vous mangez au pied de l'arbre, la main rouge et enflée.",
           "7": "Vous grimpez vers les fruits, mais votre lourde armure pèse sur chaque branche. L'une d'elles craque sous votre poids et cède. Vous tombez au pied de l'arbre, sonné. Vous renoncez à ce repas et reprenez la route d'un pas mal assuré.",
           "8": "Vous grimpez vers les fruits, mais votre lourde armure pèse sur chaque branche. L'une d'elles craque sous votre poids et cède. Vous tombez au pied de l'arbre, sonné. Vous renoncez à ce repas et reprenez la route d'un pas mal assuré.",
-          "9": "Avant même que vous ne touchiez le tronc, votre familier grimpe dans les branches. Arrivé parmi les fruits, il fait tomber les plus mûrs un à un jusqu'à vos pieds. Vous n'avez plus qu'à les ramasser."
+          "9": "Avant même que vous ne touchiez le tronc, votre familier grimpe dans les branches. Arrivé parmi les fruits, il fait tomber les plus mûrs un à un jusqu'à vos pieds. Vous n'avez plus qu'à les ramasser.",
+          "10": "Les plus beaux fruits pendent tout au bout des branches, là où elles casseraient sous une armure. Elles plient sous votre poids, mais tiennent bon. Vous rampez jusqu'aux fruits, les mangez l'un après l'autre et redescendez, les doigts collants de jus."
         }
       },
       "hunt": {
@@ -566,7 +568,8 @@
           "1": "Dans un coin du campement, vous déterrez une caisse de provisions. La viande sent un peu fort, mais la faim l'emporte. Peu après, votre ventre se révolte, et vous reprenez la route pâle et plié en deux.",
           "2": "Des brigands reviennent au campement pendant que vous fouillez. L'un d'eux vous reconnaît, et ils rangent leurs lames. Ils partagent leur repas avec vous, et leur chef vous offre un objet tiré de leur dernier butin.",
           "3": "Des brigands reviennent au campement et vous surprennent en train de fouiller leurs affaires. Ils sont trop nombreux pour vous. Ils vous rouent de coups, puis vous chassent jusqu'à la route. Vous repartez les côtes douloureuses.",
-          "4": "Des brigands reviennent au campement pendant que vous mangez leurs restes. Vous vous levez, la main sur votre arme. Ils échangent un regard, puis reculent et vont s'installer plus loin. Vous finissez tranquillement votre repas."
+          "4": "Des brigands reviennent au campement pendant que vous mangez leurs restes. Vous vous levez, la main sur votre arme. Ils échangent un regard, puis reculent et vont s'installer plus loin. Vous finissez tranquillement votre repas.",
+          "5": "Des brigands reviennent au campement et vous trouvent assis sur une souche, leur pain à la main. Vous vous levez en faisant craquer vos phalanges. Ils se rappellent soudain une affaire urgente, de l'autre côté du mont. Dans sa hâte, l'un d'eux laisse tomber quelques pièces, que vous ramassez entre deux bouchées."
         }
       },
       "skip": {
@@ -735,7 +738,8 @@
           "2": "Vous dégainez votre arme et faites un pas vers lui. Le chien recule, oreilles basses et queue entre les pattes, puis disparaît entre les poutres de la salle commune. Plus rien ne vous retient ici.",
           "3": "Le chien détale sous vos cris, et un mendiant sort des décombres où il s'abritait. Il vous reconnaît, blêmit et vous jette les quelques pièces de sa bourse avant de s'enfuir. Vous les ramassez et reprenez votre route.",
           "4": "Vous haussez le ton, et votre familier vient se placer à vos côtés. Le chien le regarde, recule, puis s'éloigne en hâte vers les vestiges de l'écurie.",
-          "5": "Vous ramassez un bâton et le brandissez d'un air menaçant. Le chien bondit aussitôt, vous l'arrache des mains et file vers les ruines, la queue battante et son nouveau jouet dans la gueule. Le voilà parti, mais pas comme vous l'espériez."
+          "5": "Vous ramassez un bâton et le brandissez d'un air menaçant. Le chien bondit aussitôt, vous l'arrache des mains et file vers les ruines, la queue battante et son nouveau jouet dans la gueule. Le voilà parti, mais pas comme vous l'espériez.",
+          "6": "Vous vous campez face au chien, les épaules carrées, et vous le fixez sans un mot. Il hésite, puis s'assied et penche la tête, comme s'il attendait un ordre. Vous tendez le bras vers l'auberge effondrée, et il y file au petit trot, très fier d'avoir compris."
         }
       },
       "skip": {
@@ -5562,7 +5566,8 @@
           "2": "Vous coupez à travers le champ, et votre pied se pose sur les dents de la fourche, cachée dans l'herbe. Elles ripent sur votre armure. Vous ramassez l'outil et le rendez au paysan, qui vous remercie de quelques pièces.",
           "3": "Le paysan vous reconnaît : on lui a vanté votre bonté. Vous ne vous arrêtez pas, mais il vous lance une pomme de son panier avec un grand signe. Vous la croquez en reprenant votre route.",
           "4": "Votre familier prend son envol au-dessus du champ, puis se met à tourner au-dessus d'un même endroit. Vous allez voir : un manche de bois dépasse des blés, c'est la fourche. Vous la rapportez au paysan, qui vous remercie de quelques pièces.",
-          "5": "Vous passez votre chemin. Quelques pas plus loin, un cri de joie s'élève derrière vous : le paysan brandit sa fourche, qui était sous la paille qu'il venait de fouiller."
+          "5": "Vous passez votre chemin. Quelques pas plus loin, un cri de joie s'élève derrière vous : le paysan brandit sa fourche, qui était sous la paille qu'il venait de fouiller.",
+          "6": "Pour rejoindre la route, vous prenez au plus court, par-dessus une meule. Vous avez beau n'avoir rien de lourd sur vous, la paille cède et vous dévalez l'autre côté sur les fesses. Le paysan éclate de rire et en oublie un instant sa fourche. Vous repartez en semant du foin derrière vous."
         }
       },
       "makeFork": {
@@ -6113,7 +6118,8 @@
           "9": "Vous écartez une fourche d'un revers de bras, mais si fort qu'elle vole par-dessus la haie. Furieux, son propriétaire vous envoie la chercher dans le champ voisin. Quand vous la rapportez, la querelle a repris de plus belle.",
           "10": "Votre familier se poste devant le dindon, menaçant. Les poêles retombent d'un coup, et ceux qui voulaient le rôtir reculent jusqu'au poulailler. Soulagés, ses défenseurs vous offrent une bourse et un pichet de cidre.",
           "11": "Vous avancez vers le dindon, votre renard sur les talons. Gros-Léon l'aperçoit, pousse un cri terrible et file se cacher dans le poulailler. Les deux camps vous reprochent d'avoir amené le pire ennemi des volailles, et vous passez un moment à les calmer.",
-          "12": "Vous vous placez devant Gros-Léon avec votre propre dindon. Ceux qui voulaient le rôtir ne savent plus lequel prendre, se disputent entre eux et finissent par rentrer bouder. Ravis, les défenseurs des dindons vous offrent une poignée de pièces."
+          "12": "Vous vous placez devant Gros-Léon avec votre propre dindon. Ceux qui voulaient le rôtir ne savent plus lequel prendre, se disputent entre eux et finissent par rentrer bouder. Ravis, les défenseurs des dindons vous offrent une poignée de pièces.",
+          "13": "Pendant que les deux camps s'empoignent, vous vous faufilez à quatre pattes entre leurs jambes, là où une armure resterait coincée. Intrigué, le dindon vous suit jusqu'au poulailler, et vous refermez la porte derrière lui. Les poêles le cherchent encore quand ses défenseurs vous glissent une poignée de pièces."
         }
       },
       "feast": {

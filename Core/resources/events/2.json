@@ -105,6 +105,14 @@
         },
         "5": {
           "karma": -2
+        },
+        "6": {
+          "requirements": {
+            "attack": {
+              "min": 600
+            }
+          },
+          "karma": -1
         }
       }
     },

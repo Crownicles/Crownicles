@@ -121,6 +121,14 @@
           },
           "health": -10,
           "effect": "confounded"
+        },
+        "7": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "effect": "soaked"
         }
       }
     },
