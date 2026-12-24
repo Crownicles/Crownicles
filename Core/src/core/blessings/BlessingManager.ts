@@ -62,6 +62,14 @@ type Offering = PoolShare & {
 	weight?: number;
 };
 
+/**
+ * Who triggered a blessing, and when
+ */
+type BlessingTrigger = {
+	keycloakId: string;
+	date: Date;
+};
+
 /** Total amount given by each player (keycloakId -> amount) */
 type Contributions = Map<string, number>;
 
@@ -439,7 +447,7 @@ export class BlessingManager {
 
 		// Apply one-time effects
 		if (blessingType === BlessingType.DAILY_MISSION) {
-			this.scheduleRetroactiveDailyMission();
+			this.scheduleRetroactiveDailyMission(triggeredByKeycloakId);
 		}
 	}
 
@@ -575,10 +583,15 @@ export class BlessingManager {
 	 * Pay the retroactive daily mission bonus once the blessing is committed, hence visible to everyone: from then on, a
 	 * player completing their mission gets the doubled reward by themself. Each player is paid in their own transaction,
 	 * instead of locking all of them in the one of the offering
+	 * @param triggeredByKeycloakId - Their own transaction already sees the blessing before the commit
 	 */
-	private scheduleRetroactiveDailyMission(): void {
+	private scheduleRetroactiveDailyMission(triggeredByKeycloakId: string): void {
+		// The dates of the database keep whole seconds
+		const trigger: BlessingTrigger = {
+			keycloakId: triggeredByKeycloakId, date: new Date(Math.floor(Date.now() / 1000) * 1000)
+		};
 		scheduleAfterCommit(
-			() => this.applyRetroactiveDailyMission(new Date()),
+			() => this.applyRetroactiveDailyMission(new Date(), trigger),
 			error => CrowniclesLogger.errorWithObj("Retroactive daily mission bonus failed", error)
 		);
 	}
@@ -587,8 +600,9 @@ export class BlessingManager {
 	 * Effect #9: Apply retroactive daily mission bonus to players who already completed today.
 	 * Automatically gives the bonus to all eligible players — no manual claim needed.
 	 * @param blessingStart - The players who completed their mission from then on already got the doubled reward
+	 * @param trigger
 	 */
-	private async applyRetroactiveDailyMission(blessingStart: Date): Promise<void> {
+	private async applyRetroactiveDailyMission(blessingStart: Date, trigger: BlessingTrigger): Promise<void> {
 		const completedToday = await PlayerMissionsInfo.findAll({
 			where: {
 				lastDailyMissionCompleted: {
@@ -604,7 +618,7 @@ export class BlessingManager {
 		const dailyMission = await DailyMissions.getOrGenerate();
 		for (const { playerId } of completedToday) {
 			try {
-				await withLockedPlayerAndMissions(playerId, player => this.payDailyMissionAgainUnderLock(player, dailyMission));
+				await withLockedPlayerAndMissions(playerId, player => this.payDailyMissionAgainUnderLock(player, dailyMission, trigger));
 			}
 			catch (error) {
 				CrowniclesLogger.errorWithObj(`Retroactive daily mission bonus of player ${playerId} failed`, error);
@@ -612,9 +626,14 @@ export class BlessingManager {
 		}
 	}
 
-	private async payDailyMissionAgainUnderLock(player: Locked<Player>, dailyMission: DailyMission): Promise<void> {
+	private async payDailyMissionAgainUnderLock(player: Locked<Player>, dailyMission: DailyMission, trigger: BlessingTrigger): Promise<void> {
 		const discardedResponse: CrowniclesPacket[] = [];
 		const missionInfo = await PlayerMissionsInfos.getOfPlayer(player.id);
+
+		// Completed along with the offering, after it triggered the blessing: already doubled
+		if (player.keycloakId === trigger.keycloakId && missionInfo.lastDailyMissionCompleted >= trigger.date) {
+			return;
+		}
 
 		await missionInfo.addGems(dailyMission.gemsToWin, player.keycloakId, NumberChangeReason.BLESSING);
 		await player.addExperience({
@@ -764,7 +783,7 @@ export class BlessingManager {
 
 		// Apply one-time effects
 		if (type === BlessingType.DAILY_MISSION) {
-			this.scheduleRetroactiveDailyMission();
+			this.scheduleRetroactiveDailyMission(keycloakId);
 		}
 	}
 

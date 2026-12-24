@@ -968,7 +968,9 @@ describe("BlessingManager", () => {
 
 		type PaidPlayer = {
 			player: Record<"addExperience" | "addMoney" | "addScore" | "save", ReturnType<typeof vi.fn>>;
-			missionInfo: { addGems: ReturnType<typeof vi.fn> };
+			missionInfo: {
+				addGems: ReturnType<typeof vi.fn>; lastDailyMissionCompleted: Date;
+			};
 		};
 
 		/**
@@ -984,7 +986,9 @@ describe("BlessingManager", () => {
 					addScore: vi.fn().mockResolvedValue(undefined),
 					save: vi.fn().mockResolvedValue(undefined)
 				},
-				missionInfo: { addGems: vi.fn().mockResolvedValue(undefined) }
+				missionInfo: {
+					addGems: vi.fn().mockResolvedValue(undefined), lastDailyMissionCompleted: new Date(Date.now() - HOUR_MS)
+				}
 			}]));
 			vi.mocked(PlayerMissionsInfo.findAll).mockResolvedValue(playerIds.map(playerId => ({ playerId })) as never);
 			vi.mocked(PlayerMissionsInfos.getOfPlayer).mockImplementation(id => Promise.resolve(paid.get(id)?.missionInfo as never));
@@ -1021,6 +1025,19 @@ describe("BlessingManager", () => {
 			});
 
 			await vi.waitFor(() => expect(paid?.player.save).toHaveBeenCalledOnce());
+		});
+
+		it("should not pay again the player whose offering triggered the blessing then completed their mission", async () => {
+			const paid = completedToday([7, 8]);
+			for (const { missionInfo } of paid.values()) {
+				missionInfo.lastDailyMissionCompleted = new Date(Date.now() + 10);
+			}
+			const manager = createManager(createMockBlessing());
+
+			await manager.forceActivateBlessing(BlessingType.DAILY_MISSION, "kc7");
+
+			await vi.waitFor(() => expect(paid.get(8)?.player.save).toHaveBeenCalledOnce());
+			expect(paid.get(7)?.missionInfo.addGems).not.toHaveBeenCalled();
 		});
 
 		it("should still pay the others when a player cannot be paid", async () => {
