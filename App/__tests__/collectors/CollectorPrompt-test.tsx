@@ -38,7 +38,7 @@ function collector(): ReactionCollectorCreation {
 }
 
 describe("CollectorPrompt", () => {
-	it("presents choices as explicit actions with the deadline after them instead of a countdown target", async () => {
+	it("presents choices as explicit actions under the hour to answer by, instead of a countdown target", async () => {
 		await render(<CollectorPrompt collector={collector()} onChoose={jest.fn()} />);
 		expect(screen.getByText("app:collector.yourAction")).toBeTruthy();
 		expect(screen.getByRole("button", { name: "valid choice" })).toBeTruthy();

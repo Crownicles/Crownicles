@@ -4,7 +4,9 @@ import { Screen } from "@/src/design/Primitives";
 import {
 	ActionBanner, Effect, JournalEntry
 } from "@/src/design/Sections";
-import { Story } from "@/src/design/Story";
+import {
+	ReadingStory, Story
+} from "@/src/design/Story";
 import { BookOpen } from "@/src/design/FightIcons";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
@@ -29,22 +31,26 @@ function journalTitle(pseudo: string): string {
  * its own name as the title.
  */
 export function EventJournal({
-	emoji, title, story, effects = [], sound
+	emoji, title, story, effects = [], sound, reading = false
 }: {
 	emoji?: string | undefined;
 	title?: string;
 	story: string;
 	effects?: Effect[];
 	sound?: Sound;
+
+	/** On a reading page of its own, rather than on a card above other content. */
+	reading?: boolean;
 }): ReactNode {
 	const pseudo = usePlayerPseudo();
 	return <JournalEntry
-		{...emoji ? { emblem: <TwemojiIcon emoji={emoji} size={Theme.dimensions.headerIcon} /> } : {}}
+		{...emoji ? { emblem: <TwemojiIcon emoji={emoji} size={reading ? Theme.fontSize.title : Theme.dimensions.headerIcon} /> } : {}}
 		title={title ?? journalTitle(pseudo)}
 		effects={effects}
+		reading={reading}
 		{...sound ? { sound } : {}}
 	>
-		<Story>{story}</Story>
+		{reading ? <ReadingStory>{story}</ReadingStory> : <Story>{story}</Story>}
 	</JournalEntry>;
 }
 
@@ -63,8 +69,8 @@ export function EventOutcomeScreen({
 	/** What came along with the event and has details of its own, an affection for one. */
 	children?: ReactNode;
 }): ReactNode {
-	return <Screen>
-		<EventJournal emoji={emoji} {...title ? { title } : {}} story={story} effects={effects} />
+	return <Screen reading>
+		<EventJournal reading emoji={emoji} {...title ? { title } : {}} story={story} effects={effects} />
 		{children}
 		<ActionBanner icon={BookOpen} label={continueLabel} onPress={onContinue} pending={pending} />
 	</Screen>;

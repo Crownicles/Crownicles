@@ -159,7 +159,10 @@ const listStylesOf = styleGroup(colors => ({
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, lineHeight: Theme.lineHeight.body, color: colors.ink
 	},
 	choiceAction: {
-		minHeight: Theme.dimensions.compactRowMinHeight, flexDirection: "row", alignItems: "center", gap: Theme.spacing.md, paddingVertical: Theme.spacing.md, paddingHorizontal: Theme.spacing.lg, borderWidth: 1, borderColor: colors.line, borderRadius: Theme.radius, backgroundColor: colors.wash
+		minHeight: Theme.dimensions.choiceMinHeight, flexDirection: "row", alignItems: "center", gap: Theme.spacing.md, paddingVertical: Theme.spacing.sm, paddingHorizontal: Theme.spacing.md, borderWidth: 1, borderColor: colors.line, borderRadius: Theme.radius, backgroundColor: colors.paper
+	},
+	choiceEmblem: {
+		width: Theme.dimensions.choiceEmblem, height: Theme.dimensions.choiceEmblem, flexShrink: 0, alignItems: "center", justifyContent: "center", borderRadius: Theme.pillRadius, backgroundColor: colors.goldWash
 	},
 	choiceActionLabel: {
 		flex: 1, minWidth: 0
@@ -293,6 +296,15 @@ const cardStylesOf = styleGroup(colors => ({
 
 	/** The same entry inside a bottom sheet, which is already the white page. */
 	journalPlain: { gap: Theme.spacing.lg },
+	journalReading: {
+		marginBottom: Theme.spacing.xl, gap: Theme.spacing.lg
+	},
+	journalByline: {
+		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm
+	},
+	journalBylineTitle: {
+		fontSize: Theme.fontSize.bodySmall, color: colors.muted
+	},
 	journalTitle: {
 		flex: 1, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, lineHeight: Theme.lineHeight.body, color: colors.ink
 	},
@@ -344,6 +356,7 @@ export function ChoiceAction({
 	onPress: () => void;
 }): ReactNode {
 	const styles = useStyles();
+	const colors = useColors();
 	const {
 		emoji: leadingEmoji, text
 	} = splitLeadingEmoji(label);
@@ -362,9 +375,9 @@ export function ChoiceAction({
 			pressed && styles.pressed
 		].filter(Boolean) as object[]}
 	>
-		{leadingEmoji ? <TwemojiIcon emoji={leadingEmoji} size={Theme.fontSize.rowTitle} /> : null}
+		{leadingEmoji ? <View style={styles.choiceEmblem}><TwemojiIcon emoji={leadingEmoji} size={Theme.fontSize.title} /></View> : null}
 		<TwemojiText containerStyle={styles.choiceActionLabel} textStyle={styles.entryLabel}>{text}</TwemojiText>
-		<ArrowRight size={20} />
+		<ArrowRight size={18} color={colors.goldInk} />
 	</Pressable>;
 }
 
@@ -462,7 +475,7 @@ export function Effects({ items }: { items: Effect[] }): ReactNode {
  * with the event's emoji, what the event changed, then the game's own prose.
  */
 export function JournalEntry({
-	emblem, title, effects, sound, plain = false, children
+	emblem, title, effects, sound, plain = false, reading = false, children
 }: {
 	emblem?: ReactNode;
 	title: string;
@@ -473,6 +486,9 @@ export function JournalEntry({
 
 	/** Inside a bottom sheet, which is already the white page the card would draw. */
 	plain?: boolean;
+
+	/** On a page of its own: no card, and whose journal it is steps back behind the story. */
+	reading?: boolean;
 	children: ReactNode;
 }): ReactNode {
 	const styles = useStyles();
@@ -483,10 +499,10 @@ export function JournalEntry({
 			Sounds.play(heard);
 		}
 	}, [heard, plain]);
-	return <View style={plain ? styles.journalPlain : styles.journal}>
-		<View style={styles.identity}>
-			{emblem ? <View style={styles.journalEmblem}>{emblem}</View> : null}
-			<Text style={styles.journalTitle}>{title}</Text>
+	return <View style={reading ? styles.journalReading : plain ? styles.journalPlain : styles.journal}>
+		<View style={reading ? styles.journalByline : styles.identity}>
+			{emblem ? <View style={reading ? undefined : styles.journalEmblem}>{emblem}</View> : null}
+			<Text style={[styles.journalTitle, reading && styles.journalBylineTitle]}>{title}</Text>
 		</View>
 		{effects.length > 0 ? <Effects items={effects} /> : null}
 		<SurfaceProvider surface={SURFACES.SHEET}>{children}</SurfaceProvider>

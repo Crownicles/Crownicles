@@ -59,8 +59,8 @@ export function PveFightCollector({
 	}
 
 	return (
-		<Screen>
-			<EventJournal emoji={eventPromptIcon(collector.data)} story={collectorDescription(collector) ?? ""} />
+		<Screen reading>
+			<EventJournal reading emoji={eventPromptIcon(collector.data)} story={collectorDescription(collector) ?? ""} />
 			<MonsterCard monster={collector.data.data.monster} />
 			<CollectorChoices collector={collector} onChoose={onChoose} submitting={submitting} />
 		</Screen>

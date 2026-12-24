@@ -40,4 +40,16 @@ describe("game prose", () => {
 		expect(screen.getByText("Small reward")).toBeTruthy();
 		expect(screen.queryByText(label)).toBeNull();
 	});
+
+	it.each([
+		"🖐️",
+		"🕵️",
+		"⛷️",
+		"🏋️",
+		"🗣️"
+	])("draws %s with the game's icons, not with the phone's font", async emoji => {
+		await render(<ChoiceAction label={`${emoji} Choix`} onPress={jest.fn()} />);
+		expect(screen.getByLabelText(emoji)).toBeTruthy();
+		expect(screen.getByText("Choix")).toBeTruthy();
+	});
 });

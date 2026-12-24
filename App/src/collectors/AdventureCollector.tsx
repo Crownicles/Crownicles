@@ -280,8 +280,8 @@ export function AdventureCollector(props: AdventureCollectorProps): ReactNode {
 	const description = collectorDescription(props.collector);
 	if (isEventPrompt(props.collector.data)) {
 		return (
-			<Screen>
-				<EventJournal emoji={eventPromptIcon(props.collector.data)} story={description ?? ""} />
+			<Screen reading>
+				<EventJournal reading emoji={eventPromptIcon(props.collector.data)} story={description ?? ""} />
 				{choiceWarnings(props.collector.data).map(warning => <StoryNote key={warning}>{warning}</StoryNote>)}
 				<CollectorChoices {...props} />
 			</Screen>

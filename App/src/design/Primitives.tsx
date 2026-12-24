@@ -65,6 +65,7 @@ const screenStylesOf = styleGroup(colors => StyleSheet.create({
 }));
 
 const sectionStylesOf = styleGroup(colors => StyleSheet.create({
+	readingPage: { backgroundColor: colors.paper },
 	sectionHead: {
 		flexDirection: "row",
 		alignItems: "center",
@@ -86,6 +87,9 @@ const sectionStylesOf = styleGroup(colors => StyleSheet.create({
 		fontSize: Theme.fontSize.sectionHeader,
 		letterSpacing: Theme.letterSpacing.sectionHeader,
 		flexShrink: 1
+	},
+	sectionHintOut: {
+		color: colors.goldInk, fontSize: Theme.fontSize.note
 	},
 	sectionHint: {
 		color: colors.muted,
@@ -323,9 +327,12 @@ function variantStyle(styles: PrimitiveStyles, key: keyof PrimitiveStyles | unde
  */
 
 export function Screen({
-	children, contentContainerStyle
+	children, contentContainerStyle, reading = false
 }: {
 	children: ReactNode;
+
+	/** A page to read, white from edge to edge, instead of the backdrop cards are laid on. */
+	reading?: boolean;
 	contentContainerStyle?: StyleProp<ViewStyle>;
 }): ReactNode {
 	const styles = useStyles();
@@ -339,6 +346,7 @@ export function Screen({
 		style={{ marginBottom: clearance }}
 		contentContainerStyle={[
 			styles.screenContent,
+			reading && styles.readingPage,
 			contentContainerStyle,
 			tabBarSpace > 0 && { paddingBottom: tabBarSpace + Theme.spacing.lg }
 		]}
@@ -354,7 +362,7 @@ export function Screen({
 }
 
 export function SectionHeader({
-	children, action, icon, first = false
+	children, action, icon, hintStandsOut = false, first = false
 }: {
 	children: string;
 
@@ -363,6 +371,9 @@ export function SectionHeader({
 	action?: {
 		label?: string; hint?: string; onPress?: () => void;
 	};
+
+	/** A hint the player must not miss, such as a deadline. */
+	hintStandsOut?: boolean;
 	first?: boolean;
 }): ReactNode {
 	const styles = useStyles();
@@ -372,7 +383,7 @@ export function SectionHeader({
 				{icon ? <TwemojiIcon emoji={icon} size={Theme.fontSize.note} /> : null}
 				<Text style={styles.sectionHeader}>{children}</Text>
 			</View>
-			{action?.hint ? <Text style={styles.sectionHint}>{action.hint}</Text> : null}
+			{action?.hint ? <Text style={[styles.sectionHint, hintStandsOut && styles.sectionHintOut]}>{action.hint}</Text> : null}
 			{action?.label && action.onPress
 				? (
 					<Pressable accessibilityRole="button" onPress={action.onPress} style={styles.sectionAction}>

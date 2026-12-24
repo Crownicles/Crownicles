@@ -170,6 +170,10 @@ export const Theme = {
 
 		/** A row with a name only, no emblem nor caption: a settings line. */
 		compactRowMinHeight: 52,
+
+		/** An answer to an event, and the disc holding its emoji. */
+		choiceMinHeight: 56,
+		choiceEmblem: 36,
 		actionButtonMinWidth: 60,
 		headerIcon: 24,
 		travelTrackHeight: 5,

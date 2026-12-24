@@ -11,13 +11,32 @@ type EmojiEntity = ReturnType<typeof parse>[number];
 const PARSED_TEXTS_KEPT = 500;
 const parsedTexts = new Map<string, readonly EmojiEntity[]>();
 
+const EMOJI_PRESENTATION = "\uFE0F";
+
+/** The last character of a text, when it is a drawing. */
+const TRAILING_PICTOGRAPH = /\p{Extended_Pictographic}$/u;
+
+/**
+ * The parser misses the hand, the detective, the skier and the weightlifter without a skin tone: it only finds
+ * the mark that follows them, which would leave the drawing to the phone's own font.
+ */
+function completeEntity(text: string, entity: EmojiEntity): EmojiEntity {
+	const [start, end] = entity.indices;
+	const missed = entity.text === EMOJI_PRESENTATION ? TRAILING_PICTOGRAPH.exec(text.slice(0, start))?.[0] : undefined;
+	return missed
+		? {
+			...entity, text: `${missed}${entity.text}`, indices: [start - missed.length, end]
+		}
+		: entity;
+}
+
 /** Where the emojis of a text sit; the regex scan is kept since the same texts are drawn again and again. */
 export function emojiEntities(text: string): readonly EmojiEntity[] {
 	const known = parsedTexts.get(text);
 	if (known) {
 		return known;
 	}
-	const entities = parse(text);
+	const entities = parse(text).map(entity => completeEntity(text, entity));
 	const oldest = parsedTexts.keys().next();
 	if (parsedTexts.size >= PARSED_TEXTS_KEPT && !oldest.done) {
 		parsedTexts.delete(oldest.value);

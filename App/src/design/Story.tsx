@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import {
-	Linking, StyleProp, Text, TextStyle
+	Linking, StyleProp, Text, TextStyle, View
 } from "react-native";
 import {
 	StorySpan, storySpans
@@ -8,6 +8,7 @@ import {
 import {
 	InlineEmoji, inlineEmoji, twemojiParts
 } from "@/src/design/TwemojiText";
+import { readingText } from "@/src/display/ReadingText";
 import { Theme } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 
@@ -24,6 +25,10 @@ const useStyles = createStyles(colors => ({
 		fontSize: Theme.fontSize.story,
 		lineHeight: Theme.lineHeight.story,
 		color: colors.ink
+	},
+	reading: { gap: Theme.spacing.md },
+	title: {
+		marginBottom: Theme.spacing.xs, fontFamily: Theme.fonts.extraBold, fontSize: Theme.fontSize.hero, lineHeight: Theme.lineHeight.hero, letterSpacing: Theme.letterSpacing.hero, color: colors.ink
 	},
 	strong: { fontFamily: Theme.fonts.bold },
 	emphasis: { fontStyle: "italic" },
@@ -68,4 +73,16 @@ export function StoryText({
 export function Story({ children }: { children: string }): ReactNode {
 	const styles = useStyles();
 	return <StoryText style={styles.text}>{children}</StoryText>;
+}
+
+/** A story that has the page to itself: its opening as a title, then paragraphs to breathe between. */
+export function ReadingStory({ children }: { children: string }): ReactNode {
+	const styles = useStyles();
+	const {
+		title, paragraphs
+	} = readingText(children);
+	return <View style={styles.reading}>
+		{title ? <View accessible accessibilityRole="header"><StoryText style={styles.title}>{title}</StoryText></View> : null}
+		{paragraphs.map((paragraph, order) => <Story key={`${order}-${paragraph}`}>{paragraph}</Story>)}
+	</View>;
 }

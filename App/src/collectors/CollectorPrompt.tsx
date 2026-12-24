@@ -170,9 +170,16 @@ export function CollectorChoices({
 	const choices = indexedChoices(collector);
 	const endChoice = choices.find(choice => isEndChoice(collector, choice));
 
+	const answering = submitting || answeredCollectorId === collector.id;
+	const deadline = answering
+		? i18n.t("app:collector.answering")
+		: secondsLeft === 0
+			? i18n.t("app:collector.expired")
+			: i18n.t("app:collector.replyBefore", { time: clockTime(collector.endTime) });
+
 	return (
 		<View style={styles.choices}>
-			<SectionHeader>{i18n.t("app:collector.yourAction")}</SectionHeader>
+			<SectionHeader action={{ hint: deadline }} hintStandsOut>{i18n.t("app:collector.yourAction")}</SectionHeader>
 			<View style={styles.actions}>{choices.filter(choice => choice !== endChoice).map(choice => <CollectorChoiceRow
 				key={choice.key}
 				choice={choice}
@@ -181,11 +188,6 @@ export function CollectorChoices({
 				onChoose={choose}
 			/>)}</View>
 			{endChoice ? <SkipCountdown choice={endChoice} locked={locked} onChoose={choose} /> : null}
-			<Note>{submitting || answeredCollectorId === collector.id
-				? i18n.t("app:collector.answering")
-				: secondsLeft === 0
-					? i18n.t("app:collector.expired")
-					: i18n.t("app:collector.replyBefore", { time: clockTime(collector.endTime) })}</Note>
 		</View>
 	);
 }
