@@ -54,6 +54,7 @@ function FoundItemJournal({ item }: { item: ItemWithDetails }): ReactNode {
 		emoji={itemEmoji(item) ?? undefined}
 		title={plainStory(i18n.t("commands:inventory.randomItemTitle", { pseudo }))}
 		story={`**${itemDisplayName(item)}**\n${inventoryItemDetails(item)}`}
+		sound="unlocked"
 	/>;
 }
 

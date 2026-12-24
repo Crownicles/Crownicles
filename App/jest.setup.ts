@@ -27,7 +27,7 @@ jest.mock("react-native-volume-manager", () => ({ getVolume: jest.fn(() => Promi
 jest.mock("expo-audio", () => ({
 	setAudioModeAsync: jest.fn(() => Promise.resolve()),
 	createAudioPlayer: jest.fn(() => ({
-		volume: 1, play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(() => Promise.resolve()), addListener: jest.fn()
+		volume: 1, play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(() => Promise.resolve()), addListener: jest.fn(), remove: jest.fn()
 	}))
 }));
 

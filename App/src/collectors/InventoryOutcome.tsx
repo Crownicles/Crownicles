@@ -8,6 +8,7 @@ import {
 	isPotionCategory, itemDisplayName, itemIconPath
 } from "@/src/collectors/CollectorLabels";
 import { AppIcons } from "@/src/AppIcons";
+import { Sound } from "@/src/audio/Sounds";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { usePlayerPseudo } from "@/src/collectors/EventOutcomeScreen";
 import { plainStory } from "@/src/display/Markdown";
@@ -35,7 +36,7 @@ const NO_GAIN_UNIT = "none";
 const WAITING_UNIT = "time";
 
 type OutcomeToast = {
-	unit: string; title: string; subtitle: string; value?: ToastValue; icon?: string;
+	unit: string; title: string; subtitle: string; value?: ToastValue; icon?: string; sound?: Sound;
 };
 
 function gain(amount: string, unit: string): ToastValue {
@@ -67,7 +68,7 @@ function refusedToast({
 			unit: NO_GAIN_UNIT, title, subtitle: itemDisplayName(item)
 		}
 		: {
-			unit: "money", title, subtitle: withBlessing(itemDisplayName(item), moneyBlessingBonus), value: gain(formatNumber(soldMoney), "money")
+			unit: "money", title, subtitle: withBlessing(itemDisplayName(item), moneyBlessingBonus), value: gain(formatNumber(soldMoney), "money"), sound: "purse"
 		};
 }
 
@@ -95,6 +96,7 @@ function drinkToast(packet: DrinkRes): OutcomeToast {
 	return {
 		unit: unit ?? NO_GAIN_UNIT,
 		title: i18n.t(itemNature === ItemNature.REMEDY ? "app:inventoryActions.remedyTaken" : "app:inventoryActions.drunk"),
+		sound: "flask",
 		subtitle: drinkDetails(packet),
 		...unit ? { value: gain(effectAmount(itemNature, value), unit) } : {},
 		...remedyIcon ? { icon: remedyIcon } : {}
@@ -108,7 +110,7 @@ function saleToast({
 }: OutcomeOf<"sale">["packet"], pseudo: string): OutcomeToast {
 	return price > 0
 		? {
-			unit: "money", title: plainStory(i18n.t("commands:sell.soldMessageTitle", { pseudo })), subtitle: withBlessing(itemDisplayName(item), moneyBlessingBonus), value: gain(formatNumber(price), "money")
+			unit: "money", title: plainStory(i18n.t("commands:sell.soldMessageTitle", { pseudo })), subtitle: withBlessing(itemDisplayName(item), moneyBlessingBonus), value: gain(formatNumber(price), "money"), sound: "purse"
 		}
 		: {
 			unit: NO_GAIN_UNIT, title: plainStory(i18n.t("commands:sell.potionDestroyedTitle")), subtitle: itemDisplayName(item)
@@ -120,6 +122,7 @@ function foundToast({ item }: OutcomeOf<"found">["packet"]): OutcomeToast {
 	return {
 		unit: NO_GAIN_UNIT,
 		title: i18n.t("app:inventoryActions.found"),
+		sound: "unlocked",
 		subtitle: i18n.t("app:inventoryActions.foundDetails", {
 			item: itemDisplayName(item), details: inventoryItemDetails(item)
 		}),
@@ -145,6 +148,7 @@ function dailyToast({
 	return {
 		unit: unit ?? NO_GAIN_UNIT,
 		title: i18n.t("app:dailyBonus.received"),
+		sound: unit === "money" ? "purse" : "success",
 		subtitle: withBlessing(itemEffect(itemNature, value), moneyBlessingBonus),
 		...unit ? { value: gain(effectAmount(itemNature, value), unit) } : {}
 	};
@@ -176,6 +180,7 @@ export function InventoryOutcome({
 		title={toast.title}
 		subtitle={toast.subtitle}
 		{...toast.value ? { value: toast.value } : {}}
+		{...toast.sound ? { sound: toast.sound } : {}}
 		onDismiss={onContinue}
 	/>;
 }

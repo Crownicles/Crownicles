@@ -219,7 +219,7 @@ function useDeparture(start: () => void, failure: string | null): {
 		}
 		setStarted(true);
 		Haptics.notification(NotificationFeedbackType.Success);
-		Sounds.play("success");
+		Sounds.play(reducedMotion ? "success" : "depart");
 		if (reducedMotion) {
 			start();
 			return;

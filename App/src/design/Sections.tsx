@@ -8,7 +8,10 @@ import {
 import { NativeWindow } from "@/src/design/NativeWindow";
 import { NotificationFeedbackType } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
-import { Sounds } from "@/src/audio/Sounds";
+import {
+	Sound, Sounds
+} from "@/src/audio/Sounds";
+import { soundOfStory } from "@/src/audio/StorySounds";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import { useToastQueue } from "@/src/design/ToastQueue";
@@ -348,7 +351,11 @@ export function ChoiceAction({
 		accessibilityRole="button"
 		accessibilityLabel={label}
 		disabled={disabled}
-		onPress={onPress}
+		onPress={(): void => {
+			Haptics.selection();
+			Sounds.play("press");
+			onPress();
+		}}
 		style={({ pressed }): object[] => [
 			styles.choiceAction,
 			disabled && styles.disabled,
@@ -455,17 +462,27 @@ export function Effects({ items }: { items: Effect[] }): ReactNode {
  * with the event's emoji, what the event changed, then the game's own prose.
  */
 export function JournalEntry({
-	emblem, title, effects, plain = false, children
+	emblem, title, effects, sound, plain = false, children
 }: {
 	emblem?: ReactNode;
 	title: string;
 	effects: Effect[];
+
+	/** What it sounds like, when its effects do not say it. */
+	sound?: Sound;
 
 	/** Inside a bottom sheet, which is already the white page the card would draw. */
 	plain?: boolean;
 	children: ReactNode;
 }): ReactNode {
 	const styles = useStyles();
+	const heard = sound ?? soundOfStory(effects);
+	useEffect(() => {
+		// A sheet has already been heard coming up: only what matters is added to it.
+		if (!plain || heard !== "page") {
+			Sounds.play(heard);
+		}
+	}, [heard, plain]);
 	return <View style={plain ? styles.journalPlain : styles.journal}>
 		<View style={styles.identity}>
 			{emblem ? <View style={styles.journalEmblem}>{emblem}</View> : null}
@@ -526,11 +543,14 @@ type ToastProps = {
 	value?: ToastValue;
 	onDismiss: () => void;
 	onPress?: () => void;
+
+	/** Heard as it comes down; most of them only answer a press, which has been heard. */
+	sound?: Sound;
 };
 
 /** A toast whose turn has come: it slides down, and its countdown starts. */
 function ShownToast({
-	emblem, title, subtitle, value, onDismiss, onPress
+	emblem, title, subtitle, value, onDismiss, onPress, sound
 }: ToastProps): ReactNode {
 	const styles = useStyles();
 	const insets = useSafeAreaInsets();
@@ -539,6 +559,11 @@ function ShownToast({
 	// The emblem lands once the toast is down, with a bounce: a level gained, a mission done.
 	const [emblemPop] = useState(() => new Animated.Value(TOAST_EMBLEM_POP.from));
 	const leave = useEffectEvent(onDismiss);
+	useEffect(() => {
+		if (sound) {
+			Sounds.play(sound);
+		}
+	}, [sound]);
 	useEffect(() => {
 		Animated.sequence([
 			Animated.timing(entrance, {
@@ -837,7 +862,7 @@ function useRefusalShake(): {
 		offset,
 		shake: (): void => {
 			Haptics.notification(NotificationFeedbackType.Warning);
-			Sounds.play("refusal");
+			Sounds.play("locked");
 			if (reducedMotion) {
 				return;
 			}
@@ -1114,7 +1139,13 @@ export function ExpandableEntry({
 			accessibilityState={{
 				selected: expanded, expanded
 			}}
-			onPress={onToggle}
+			onPress={(): void => {
+				// A row which leads somewhere is heard like a tab; the others are heard by what they open or set.
+				if (chevron === ENTRY_CHEVRONS.FORWARD) {
+					Sounds.play("tab");
+				}
+				onToggle();
+			}}
 			style={({ pressed }): object[] => entryHeaderStyle(styles, {
 				expanded, highlighted, dimmed, compact: !emblem && !caption
 			}, pressed)}
@@ -1222,9 +1253,13 @@ export function SwitchRow({
 }): ReactNode {
 	const colors = useColors();
 	const known = value !== undefined;
+	const set = (next: boolean): void => {
+		Sounds.play("notch");
+		onChange(next);
+	};
 	const toggle = (): void => {
 		if (known && !disabled) {
-			onChange(!value);
+			set(!value);
 		}
 	};
 	return <ExpandableEntry
@@ -1237,7 +1272,7 @@ export function SwitchRow({
 				accessibilityLabel={label}
 				value={value}
 				disabled={disabled}
-				onValueChange={onChange}
+				onValueChange={set}
 				trackColor={{
 					false: colors.line, true: colors.green
 				}}

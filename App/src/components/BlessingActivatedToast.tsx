@@ -21,6 +21,7 @@ export function BlessingActivatedToast(): ReactNode {
 		emblem={<TwemojiIcon emoji={AppIcons.getIcon("announcements.blessing")} size={TOAST_EMBLEM_SIZE} />}
 		title={i18n.t("app:reference.blessing.activated", { name: i18n.t(`bot:blessingNames.${blessing.blessingType}`) })}
 		subtitle={i18n.t(`bot:blessingEffects.${blessing.blessingType}`)}
+		sound="notice"
 		onDismiss={blessingAnnouncementStore.announced}
 	/>;
 }

@@ -6,6 +6,7 @@ import {
 	Pressable, ScrollView, ScrollViewInstance, StyleProp, StyleSheet, useWindowDimensions, View, ViewStyle
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Sounds } from "@/src/audio/Sounds";
 import { NativeWindow } from "@/src/design/NativeWindow";
 import { useSuspendSwipeBack } from "@/src/design/SwipeBack";
 import { Theme } from "@/src/design/Theme";
@@ -277,6 +278,7 @@ function useSheetRise(offset: Animated.Value, distance: number, onShown: (() => 
 	return {
 		animationType: settled ? "fade" : "none",
 		rise: (): void => {
+			Sounds.play("unfold");
 			offset.setValue(distance);
 			Animated.spring(offset, {
 				toValue: 0, ...SHEET_SPRING

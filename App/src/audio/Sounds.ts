@@ -1,56 +1,136 @@
-import {
-	AudioPlayer, createAudioPlayer
-} from "expo-audio";
+import takes from "../../assets/audio/takes.json";
 import { prepareAudioSession } from "@/src/audio/AudioSession";
+import { music } from "@/src/audio/Music";
+import { SoundVoice } from "@/src/audio/SoundVoice";
 import { soundsPreference } from "@/src/preferences/AudioPreference";
 
-/** The files are written by `scripts/compose-sounds.py`, each already as loud as it should be next to the others. */
-const SOUND_FILES = {
+/** The files are written by `scripts/sounds`, each already as loud as it should be next to the others. */
+const EVERYDAY_FILES = {
 	tab: require("../../assets/audio/tab.wav"),
 	press: require("../../assets/audio/press.wav"),
-	refusal: require("../../assets/audio/refusal.wav"),
+	notch: require("../../assets/audio/notch.wav"),
+	unfold: require("../../assets/audio/unfold.wav"),
+	locked: require("../../assets/audio/locked.wav"),
+	depart: require("../../assets/audio/depart.wav"),
+	dash: require("../../assets/audio/dash.wav"),
+	page: require("../../assets/audio/page.wav"),
+	purse: require("../../assets/audio/purse.wav"),
+	counter: require("../../assets/audio/counter.wav"),
+	wound: require("../../assets/audio/wound.wav"),
+	unlocked: require("../../assets/audio/unlocked.wav"),
+	buckle: require("../../assets/audio/buckle.wav"),
+	flask: require("../../assets/audio/flask.wav"),
+	seal: require("../../assets/audio/seal.wav"),
 	success: require("../../assets/audio/success.wav"),
+	notice: require("../../assets/audio/notice.wav"),
 	celebration: require("../../assets/audio/celebration.wav"),
+	victory: require("../../assets/audio/victory.wav"),
 	defeat: require("../../assets/audio/defeat.wav"),
-	blow: require("../../assets/audio/blow.wav"),
 	heavyBlow: require("../../assets/audio/heavyBlow.wav")
 } as const;
-type Sound = keyof typeof SOUND_FILES;
 
-const players = new Map<Sound, AudioPlayer>();
+/** Loaded for the time of a fight only: a phone does not keep that many players for nothing. */
+const FIGHT_FILES = {
+	blade: require("../../assets/audio/blade.wav"),
+	flurry: require("../../assets/audio/flurry.wav"),
+	blow: require("../../assets/audio/blow.wav"),
+	jaws: require("../../assets/audio/jaws.wav"),
+	shot: require("../../assets/audio/shot.wav"),
+	flame: require("../../assets/audio/flame.wav"),
+	frost: require("../../assets/audio/frost.wav"),
+	lightning: require("../../assets/audio/lightning.wav"),
+	wave: require("../../assets/audio/wave.wav"),
+	venom: require("../../assets/audio/venom.wav"),
+	curse: require("../../assets/audio/curse.wav"),
+	guard: require("../../assets/audio/guard.wav"),
+	boon: require("../../assets/audio/boon.wav"),
+	rally: require("../../assets/audio/rally.wav"),
+	miss: require("../../assets/audio/miss.wav")
+} as const;
+const SOUND_FILES = {
+	...EVERYDAY_FILES, ...FIGHT_FILES
+} as const;
+export type Sound = keyof typeof SOUND_FILES;
 
-/** One player per sound, kept for the next time: loading it again would make the sound late. */
-function playerOf(sound: Sound): AudioPlayer {
-	const known = players.get(sound);
+/** What the music keeps of its volume under the sounds which tell something; it does not move for the others. */
+const MUSIC_SHARES: Partial<Record<Sound, number>> = {
+	celebration: 0.3,
+	victory: 0.2,
+	defeat: 0.2,
+	unlocked: 0.45,
+	heavyBlow: 0.5,
+	seal: 0.55,
+	success: 0.6,
+	wound: 0.6
+};
+
+/** The music comes back under the end of the sound, not after it. */
+const SHARED_PART = 0.7;
+
+/** Asked for twice at once by two parts of a screen, a sound is only heard once. */
+const ECHO_MS = 60;
+
+const voices = new Map<Sound, SoundVoice>();
+const lastPlayed = new Map<Sound, number>();
+
+/** One voice per sound, kept for the next time: loading it again would make the sound late. */
+function voiceOf(sound: Sound): SoundVoice {
+	const known = voices.get(sound);
 	if (known) {
 		return known;
 	}
-	const player = createAudioPlayer(SOUND_FILES[sound], { keepAudioSessionActive: true });
-	players.set(sound, player);
-	return player;
+	const voice = new SoundVoice(SOUND_FILES[sound], takes[sound]);
+	voices.set(sound, voice);
+	return voice;
 }
 
-async function playFromStart(sound: Sound): Promise<void> {
+function isEcho(sound: Sound): boolean {
+	const now = Date.now();
+	const echo = now - (lastPlayed.get(sound) ?? 0) < ECHO_MS;
+	lastPlayed.set(sound, now);
+	return echo;
+}
+
+function makeRoomFor(sound: Sound): void {
+	const share = MUSIC_SHARES[sound];
+	if (share !== undefined) {
+		const [take] = takes[sound];
+		music.makeRoom(share, (take.end - take.start) * SHARED_PART);
+	}
+}
+
+async function playNow(sound: Sound, volume: number): Promise<void> {
 	await prepareAudioSession();
-	const player = playerOf(sound);
-	await player.seekTo(0);
-	player.play();
+	makeRoomFor(sound);
+	await voiceOf(sound).play(volume);
+}
+
+function prepare(files: Partial<Record<Sound, number>>): void {
+	if (soundsPreference.isOn()) {
+		prepareAudioSession()
+			.then(() => (Object.keys(files) as Sound[]).forEach(voiceOf))
+			.catch(() => undefined);
+	}
 }
 
 /** Every sound of the app goes through here. Like a vibration it is a nicety: when it cannot play, nothing else is held up. */
 export const Sounds = {
-	play: (sound: Sound): void => {
-		if (soundsPreference.isOn()) {
-			playFromStart(sound).catch(() => undefined);
+	play: (sound: Sound, volume = 1): void => {
+		if (soundsPreference.isOn() && !isEcho(sound)) {
+			playNow(sound, volume).catch(() => undefined);
 		}
 	},
 
-	/** Loads them all ahead, so that the first press is heard on time too. */
-	prepare: (): void => {
-		if (soundsPreference.isOn()) {
-			prepareAudioSession()
-				.then(() => (Object.keys(SOUND_FILES) as Sound[]).forEach(playerOf))
-				.catch(() => undefined);
+	/** Loads the everyday ones ahead, so that the first press is heard on time too. */
+	prepare: (): void => prepare(EVERYDAY_FILES),
+
+	prepareFight: (): void => prepare(FIGHT_FILES),
+
+	/** The fight is over: its sounds are put away. */
+	endFight: (): void => {
+		for (const sound of Object.keys(FIGHT_FILES) as Sound[]) {
+			voices.get(sound)?.release();
+			voices.delete(sound);
 		}
 	}
 };

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Animated } from "react-native";
 import { ImpactFeedbackStyle } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
-import { Sounds } from "@/src/audio/Sounds";
 import { FightLogRecord } from "@/src/store/FightStore";
 import {
 	fightEmphasis, fightVictim, isMinorEvent
@@ -41,7 +40,6 @@ export function useStageShake(): {
 		}
 		const force = SHAKE_FORCE[emphasis ?? "major"];
 		Haptics.impact(emphasis ? ImpactFeedbackStyle.Heavy : ImpactFeedbackStyle.Light);
-		Sounds.play(emphasis ? "heavyBlow" : "blow");
 		Animated.sequence(SHAKE_SWINGS.map(swing => Animated.timing(offset, {
 			toValue: swing * force, duration: SHAKE_STEP_MS, useNativeDriver: true
 		}))).start();

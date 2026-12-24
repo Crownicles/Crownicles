@@ -26,6 +26,7 @@ export function CityStayScoreToast(): ReactNode {
 		value={{
 			amount: i18n.t("app:inventoryActions.gain", { amount: formatNumber(departure.cityStayScore) }), unit: SCORE_UNIT
 		}}
+		sound="notice"
 		onDismiss={cityStayScoreStore.announced}
 	/>;
 }

@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { Sound } from "@/src/audio/Sounds";
 import { Screen } from "@/src/design/Primitives";
 import {
 	ActionBanner, Effect, JournalEntry
@@ -28,18 +29,20 @@ function journalTitle(pseudo: string): string {
  * its own name as the title.
  */
 export function EventJournal({
-	emoji, title, story, effects = []
+	emoji, title, story, effects = [], sound
 }: {
 	emoji?: string | undefined;
 	title?: string;
 	story: string;
 	effects?: Effect[];
+	sound?: Sound;
 }): ReactNode {
 	const pseudo = usePlayerPseudo();
 	return <JournalEntry
 		{...emoji ? { emblem: <TwemojiIcon emoji={emoji} size={Theme.dimensions.headerIcon} /> } : {}}
 		title={title ?? journalTitle(pseudo)}
 		effects={effects}
+		{...sound ? { sound } : {}}
 	>
 		<Story>{story}</Story>
 	</JournalEntry>;
