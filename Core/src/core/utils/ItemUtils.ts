@@ -3,6 +3,8 @@ import { MissionsController } from "../missions/MissionsController";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { canDrinkTimePotion } from "./TimePotionUtils";
+import type { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import Player from "../database/game/models/Player";
 import { InventoryInfos } from "../database/game/models/InventoryInfo";
 import {
@@ -56,7 +58,6 @@ import {
 	easeAffectionUnderLock, runUnderAlterationsLock
 } from "../alterations/PlayerAlterations";
 import { TravelTime } from "../maps/TravelTime";
-import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { Homes } from "../database/game/models/Home";
 import { getSlotCountForCategory } from "../../../../Lib/src/types/HomeFeatures";
 import {
@@ -342,8 +343,7 @@ function getMoreThan2ItemsSwitchingEndCallback(
 		BlockingUtils.unblockPlayer(whoIsConcerned.player.keycloakId, BlockingConstants.REASONS.ACCEPT_ITEM);
 
 		if (reaction?.reaction.type === ReactionCollectorItemChoiceDrinkPotionReaction.name) {
-			await consumePotion(response, itemToGive.item as Potion, whoIsConcerned.player, InventorySlots.slotsToActiveObjects(whoIsConcerned.inventorySlots));
-			await whoIsConcerned.player.save();
+			await consumePotion(response, itemToGive.item as Potion, whoIsConcerned.player);
 			await MissionsController.update(whoIsConcerned.player, response, { missionId: "findOrBuyItem" });
 			await checkDrinkPotionMissions(response, whoIsConcerned.player, itemToGive.item as Potion, await InventorySlots.getOfPlayer(whoIsConcerned.player.id, true));
 		}
@@ -440,8 +440,7 @@ function getGiveItemToPlayerEndCallback(
 		BlockingUtils.unblockPlayer(whoIsConcerned.player.keycloakId, BlockingConstants.REASONS.ACCEPT_ITEM);
 
 		if (reaction?.reaction.type === ReactionCollectorItemAcceptDrinkPotionReaction.name) {
-			await consumePotion(response, concernedItems.itemToGive.item as Potion, whoIsConcerned.player, InventorySlots.slotsToActiveObjects(whoIsConcerned.inventorySlots));
-			await whoIsConcerned.player.save();
+			await consumePotion(response, concernedItems.itemToGive.item as Potion, whoIsConcerned.player);
 			await MissionsController.update(whoIsConcerned.player, response, { missionId: "findOrBuyItem" });
 			await checkDrinkPotionMissions(response, whoIsConcerned.player, concernedItems.itemToGive.item as Potion, await InventorySlots.getOfPlayer(whoIsConcerned.player.id, true));
 		}
@@ -948,35 +947,26 @@ export async function drinkHealthPotion(response: CrowniclesPacket[], potion: Po
 			}));
 			if (slot !== undefined) {
 				await checkDrinkPotionMissions(packets, locked, potion, await InventorySlots.getOfPlayer(locked.id, true));
-				scheduleAfterCommit(async () => {
-					await crowniclesInstance.logsDatabase.logItemSell(locked.keycloakId, potion);
-				}, error => CrowniclesLogger.errorWithObj("Failed to log health potion consumption", error));
+				logPotionConsumption(locked, potion);
 			}
 		});
 	});
 }
 
 /**
- * Consumes the given potion
- * @param response
- * @param potion
- * @param player
- * @param playerActiveObjects
+ * Take the stored potion out of its slot, unless it left it or cannot be drunk anymore since the choice was shown
  */
-export async function consumePotion(response: CrowniclesPacket[], potion: Potion, player: Player, playerActiveObjects: PlayerActiveObjects): Promise<void> {
-	if (potion.nature === ItemNature.HEALTH) {
-		await drinkHealthPotion(response, potion, player);
-		return;
+async function takeStoredPotion(player: Locked<Player>, potion: Potion, slot: number): Promise<boolean> {
+	if (potion.nature === ItemNature.TIME_SPEEDUP && !canDrinkTimePotion(player)) {
+		return false;
 	}
-	const packet = makePacket(CommandDrinkPacketRes, {
-		value: potion.power,
-		itemNature: potion.nature
-	});
-	response.push(packet);
+	return await InventorySlots.removePotionIfHeld(player.id, slot, potion.id);
+}
 
+async function applyPotionUnderLock(player: Locked<Player>, potion: Potion): Promise<void> {
 	switch (potion.nature) {
 		case ItemNature.ENERGY:
-			player.addEnergy(potion.power, NumberChangeReason.DRINK, playerActiveObjects);
+			player.addEnergy(potion.power, NumberChangeReason.DRINK, await InventorySlots.getPlayerActiveObjects(player.id));
 			break;
 		case ItemNature.TIME_SPEEDUP:
 			await TravelTime.timeTravel(player, potion.power, NumberChangeReason.DRINK);
@@ -984,4 +974,42 @@ export async function consumePotion(response: CrowniclesPacket[], potion: Potion
 		default:
 			break;
 	}
+	await player.save();
+}
+
+function logPotionConsumption(player: Player, potion: Potion): void {
+	scheduleAfterCommit(async () => {
+		await crowniclesInstance.logsDatabase.logItemSell(player.keycloakId, potion);
+	}, error => CrowniclesLogger.errorWithObj("Failed to log potion consumption", error));
+}
+
+/**
+ * Consumes the given potion, in one transaction on the locked player
+ * @param response
+ * @param potion
+ * @param player
+ * @param slot - Where the potion is stored, undefined for a potion just found, whose missions are left to the caller
+ */
+export async function consumePotion(response: CrowniclesPacket[], potion: Potion, player: Player, slot?: number): Promise<void> {
+	if (potion.nature === ItemNature.HEALTH) {
+		await drinkHealthPotion(response, potion, player, slot);
+		return;
+	}
+	await runUnderAlterationsLock(player, async locked => {
+		if (slot !== undefined && !await takeStoredPotion(locked, potion, slot)) {
+			response.push(makePacket(CommandDrinkCancelDrink, {}));
+			return;
+		}
+		await bufferUntilCommit(response, async packets => {
+			packets.push(makePacket(CommandDrinkPacketRes, {
+				value: potion.power,
+				itemNature: potion.nature
+			}));
+			await applyPotionUnderLock(locked, potion);
+			if (slot !== undefined) {
+				await checkDrinkPotionMissions(packets, locked, potion, await InventorySlots.getOfPlayer(locked.id, true));
+				logPotionConsumption(locked, potion);
+			}
+		});
+	});
 }

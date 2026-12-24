@@ -13,7 +13,9 @@ import type { InventorySlot as InventorySlotType } from "../../src/core/database
 import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";
 import { Effect } from "../../../Lib/src/types/Effect";
 import { COOKED_REMEDIES } from "../../../Lib/src/constants/AlterationConstants";
-import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
+import {
+	ItemCategory, ItemNature
+} from "../../../Lib/src/constants/ItemConstants";
 import { InventoryConstants } from "../../../Lib/src/constants/InventoryConstants";
 
 type PlayerModelModule = typeof import("../../src/core/database/game/models/Player");
@@ -353,6 +355,37 @@ describe("a remedy drunk several times at once", () => {
 		expect(player.affectionEndDate?.valueOf()).toBe(newEnd);
 		expect(player.affectionLastsUntilTrigger).toBe(true);
 		expect(await InventorySlot.count({ where: { playerId: player.id, itemId: potion.id } })).toBe(0);
+	});
+
+	it("advances the trip once for a time potion chosen several times at once", async () => {
+		const { consumePotion } = loadProductionModule<ItemUtilsModule>("core/utils/ItemUtils");
+		const { PotionDataController } = loadProductionModule<PotionModule>("data/Potion");
+		const potion = PotionDataController.instance.getAllValues().find(({ nature }) => nature === ItemNature.TIME_SPEEDUP);
+		if (!potion) {
+			throw new Error("Missing time potion");
+		}
+		const player = await createSickPlayerWithTwoDoses(potion.id);
+		await player.update({
+			mapLinkId: 1, startTravelDate: new Date(Date.now() - HOUR_MS)
+		});
+		await player.reload();
+		const start = player.startTravelDate.valueOf();
+		const affectionEnd = player.affectionEndDate?.valueOf() ?? 0;
+		const callers = await runAllOrThrow(Array.from({ length: N_CONCURRENT }, () =>
+			playerMod.Player.findByPk(player.id, { rejectOnEmpty: true })));
+
+		const responses = await runAllOrThrow(callers.map(async caller => {
+			const response: CrowniclesPacket[] = [];
+			await consumePotion(response, potion, caller, REMEDY_SLOT);
+			return response;
+		}));
+
+		await player.reload();
+		expect(start - player.startTravelDate.valueOf()).toBe(potion.power * 60_000);
+		expect(affectionEnd - (player.affectionEndDate?.valueOf() ?? 0)).toBe(potion.power * 60_000);
+		expect(await InventorySlot.count({ where: { playerId: player.id, itemId: potion.id } })).toBe(1);
+		expect(responses.flat().filter(packet => packet instanceof drinkPacketModule.CommandDrinkPacketRes)).toHaveLength(1);
+		expect(responses.flat().filter(packet => packet instanceof drinkPacketModule.CommandDrinkCancelDrink)).toHaveLength(N_CONCURRENT - 1);
 	});
 
 	it.each([1, 2])("spends exactly %i balm dose(s) even when the same injury treatment races", async doses => {

@@ -33,7 +33,9 @@ import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants"
 import {
 	CrowniclesPacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
-import { CommandDrinkPacketRes } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
+import {
+	CommandDrinkCancelDrink, CommandDrinkPacketRes
+} from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { COOKED_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 
@@ -300,9 +302,12 @@ describe("ItemUtils helpers", () => {
 		beforeEach(() => {
 			// Only the stat mutators the potion effects call
 			player = {
+				id: 7,
 				addHealth: vi.fn().mockResolvedValue({ applied: 25 }),
-				addEnergy: vi.fn()
+				addEnergy: vi.fn(),
+				save: vi.fn()
 			} as unknown as Player;
+			vi.spyOn(InventorySlots, "getPlayerActiveObjects").mockResolvedValue(activeObjects);
 		});
 
 		afterEach(() => {
@@ -321,7 +326,7 @@ describe("ItemUtils helpers", () => {
 		it("should announce the drunk potion", async () => {
 			const response: CrowniclesPacket[] = [];
 
-			await consumePotion(response, potion(ItemNature.HEALTH, 25), player, activeObjects);
+			await consumePotion(response, potion(ItemNature.HEALTH, 25), player);
 
 			expect(response).toHaveLength(1);
 			expect(response[0]).toBeInstanceOf(CommandDrinkPacketRes);
@@ -334,7 +339,7 @@ describe("ItemUtils helpers", () => {
 			vi.spyOn(BlessingManager.getInstance(), "getHealthPotionMultiplier").mockReturnValue(2);
 			const response: CrowniclesPacket[] = [];
 
-			await consumePotion(response, potion(ItemNature.HEALTH, 25), player, activeObjects);
+			await consumePotion(response, potion(ItemNature.HEALTH, 25), player);
 
 			expect(player.addHealth).toHaveBeenCalledWith({
 				amount: 50, response, reason: NumberChangeReason.DRINK, inlineAffectionShare: true
@@ -343,7 +348,7 @@ describe("ItemUtils helpers", () => {
 		});
 
 		it("should give energy for an energy potion", async () => {
-			await consumePotion([], potion(ItemNature.ENERGY, 40), player, activeObjects);
+			await consumePotion([], potion(ItemNature.ENERGY, 40), player);
 
 			expect(player.addEnergy).toHaveBeenCalledWith(40, NumberChangeReason.DRINK, activeObjects);
 			expect(player.addHealth).not.toHaveBeenCalled();
@@ -352,15 +357,33 @@ describe("ItemUtils helpers", () => {
 		it("should advance the travel time for a time speedup potion", async () => {
 			const timeTravel = vi.spyOn(TravelTime, "timeTravel").mockResolvedValue(undefined);
 
-			await consumePotion([], potion(ItemNature.TIME_SPEEDUP, 30), player, activeObjects);
+			await consumePotion([], potion(ItemNature.TIME_SPEEDUP, 30), player);
 
 			expect(timeTravel).toHaveBeenCalledWith(player, 30, NumberChangeReason.DRINK);
+		});
+
+		it.each([
+			["left its slot", false, true],
+			["cannot be drunk anymore", true, false]
+		])("should refuse a stored time potion which %s since the choice", async (_reason, held, canShorten) => {
+			vi.spyOn(InventorySlots, "removePotionIfHeld").mockResolvedValue(held);
+			const timeTravel = vi.spyOn(TravelTime, "timeTravel").mockResolvedValue(undefined);
+			Object.assign(player, {
+				insideCity: false, canShortenActivityWithTimePotion: () => canShorten
+			});
+			const response: CrowniclesPacket[] = [];
+
+			await consumePotion(response, potion(ItemNature.TIME_SPEEDUP, 30), player, 2);
+
+			expect(response).toEqual([expect.any(CommandDrinkCancelDrink)]);
+			expect(timeTravel).not.toHaveBeenCalled();
+			expect(player.save).not.toHaveBeenCalled();
 		});
 
 		it("should have no effect for a potion without effect", async () => {
 			const timeTravel = vi.spyOn(TravelTime, "timeTravel").mockResolvedValue(undefined);
 
-			await consumePotion([], potion(ItemNature.NONE, 30), player, activeObjects);
+			await consumePotion([], potion(ItemNature.NONE, 30), player);
 
 			expect(player.addHealth).not.toHaveBeenCalled();
 			expect(player.addEnergy).not.toHaveBeenCalled();
