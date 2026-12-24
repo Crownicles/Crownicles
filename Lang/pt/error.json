@@ -169,7 +169,7 @@
       "other": "Não é possível fazer esta ação."
     },
     "deadHint": {
-      "self": "Você pode reviver em {command:respawn} para continuar jogando.",
+      "self": "Você pode reviver com {command:respawn} para continuar jogando.",
       "other": "Não é possível fazer esta ação."
     },
     "soaked": {
