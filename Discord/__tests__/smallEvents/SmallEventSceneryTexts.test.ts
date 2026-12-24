@@ -324,7 +324,10 @@ describe("texts of the small events that depend on the place", () => {
 			}
 		}
 
-		const neverTold = [...SCENERIES_BY_KEY].flatMap(([key, sceneries]) => sceneries
+		// A language without a singular form, like Indonesian, never asks for the "_one" texts that the French reference requires
+		const hasSingular = new Intl.PluralRules(lng).resolvedOptions().pluralCategories.includes("one");
+		const usedKeys = [...SCENERIES_BY_KEY].filter(([key]) => hasSingular || !key.endsWith("_one"));
+		const neverTold = usedKeys.flatMap(([key, sceneries]) => sceneries
 			.map(scenery => `smallEventsSceneries:${key}.${scenery}`)
 			.filter(key => !askedKeys.has(key)));
 		expect(neverTold).toEqual([]);

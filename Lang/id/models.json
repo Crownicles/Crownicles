@@ -1,0 +1,3267 @@
+{
+  "armors": {
+    "0": "Tanpa perisai atau zirah",
+    "1": "Perisai deflektor Engi",
+    "10": "Perisai berat",
+    "100": "Plot armor",
+    "101": "Perisai panas",
+    "102": "Zirah mithril",
+    "103": "Pelindung dada",
+    "104": "Pelindung dada protection 4",
+    "105": "Zirah dada",
+    "106": "Perisai 3 in 1",
+    "107": "Zirah Mk IX",
+    "108": "Perihiiisai",
+    "109": "Zirahberi",
+    "11": "Perisai pemula",
+    "110": "Zirah chlorophyte",
+    "111": "Rokadefort",
+    "12": "Perisai master",
+    "13": "Perisai pamungkas",
+    "14": "Perisai kuat",
+    "15": "Perisai berkarat",
+    "16": "Perisai usang",
+    "17": "Perisai surya",
+    "18": "Kimono master",
+    "19": "Rompi keselamatan",
+    "2": "Helm keselamatan",
+    "20": "Perisai manusia",
+    "21": "Lengan mekanis",
+    "22": "Helm robot",
+    "23": "Payung bela diri",
+    "24": "Perisai gladiator",
+    "25": "Perisai pejuang",
+    "26": "Perisai Brennus",
+    "27": "Medan gaya",
+    "28": "Perisai lynel",
+    "29": "Perisai kokoh",
+    "3": "Perisai",
+    "30": "Perisai kecil",
+    "31": "Perisai kesendirian",
+    "32": "Perisai kerajaan",
+    "33": "Scutum",
+    "34": "Perisai rondache",
+    "35": "Perisai vibranium",
+    "36": "Perisai berduri tajam",
+    "37": "Konvensi Jenewa",
+    "38": "Cahaya node",
+    "39": "Lapisan baja sang Mayor",
+    "4": "Perisai kayu",
+    "40": "Tempurung Franklin",
+    "41": "Yurisprudensi",
+    "42": "Helm perang",
+    "43": "Ember logam",
+    "44": "Tembok",
+    "45": "Barisan pion",
+    "46": "Pleksiglas",
+    "47": "Benteng Jepang",
+    "48": "Mantel",
+    "49": "Jaket tebal tempur",
+    "5": "Perisai besi",
+    "50": "Jas pelindung",
+    "51": "Tenda pelindung",
+    "52": "Aegis kuat",
+    "53": "Aegis palsu",
+    "54": "Nam Nam",
+    "55": "Menertawakan diri sendiri",
+    "56": "Rasa malas",
+    "57": "Sayap kanan Ikarus",
+    "58": "Lampu ajaib",
+    "59": "Topi ajaib",
+    "6": "Zirah besi",
+    "60": "Giga Chad",
+    "61": "Raungan UwU",
+    "62": "Perisai beku",
+    "63": "Perisai angin",
+    "64": "Perisai raksasa",
+    "65": "Zirah pisang",
+    "66": "Perisai sang penjaga",
+    "67": "Pelindung gigi",
+    "68": "Protego",
+    "69": "Rhinoshield",
+    "7": "Kimono yang diperkuat",
+    "70": "Firewall",
+    "71": "Topi",
+    "72": "Masker gas",
+    "73": "Rokade",
+    "74": "Rokade panjang",
+    "75": "Vaksin",
+    "76": "Perisai terkutuk",
+    "77": "Perisai penuh duri",
+    "78": "Topi bisbol",
+    "79": "Zirah ringan",
+    "8": "Perisai sederhana",
+    "80": "Perisai ajaib",
+    "81": "Pasukan robot pertahanan",
+    "82": "Perisai bundar",
+    "83": "Perisai biasa",
+    "84": "Targe",
+    "85": "Pavise",
+    "86": "Perisai Norman",
+    "87": "Perisai hoplites",
+    "88": "Perisai Zulu",
+    "89": "Perisai penyok",
+    "9": "Perisai tangguh",
+    "90": "Parma",
+    "91": "Adarga",
+    "92": "Kastel Himeji",
+    "93": "Karavan",
+    "94": "Zirah berlistrik",
+    "95": "Eksoskeleton",
+    "96": "Jubah Penyihir Agung",
+    "97": "Zirah berlian",
+    "98": "Perisai Beskar",
+    "99": "Zirah Beskar"
+  },
+  "classes": {
+    "0": "Rekrut",
+    "1": "Petarung",
+    "10": "Pemanah",
+    "11": "Penembak meriam",
+    "12": "Pengiring ksatria",
+    "13": "Penunggang kuda",
+    "14": "Prajurit tombak",
+    "15": "Ksatria",
+    "16": "Paladin",
+    "17": "Veteran",
+    "18": "Infanteri kuat",
+    "19": "Tank tak tertembus",
+    "2": "Prajurit",
+    "20": "Penembak meriam dahsyat",
+    "21": "Ksatria gagah berani",
+    "22": "Paladin bercahaya",
+    "23": "Veteran kawakan",
+    "24": "Penyihir mistis",
+    "3": "Infanteri",
+    "4": "Petarung bersarung besi",
+    "5": "Petarung berhelm",
+    "6": "Petarung berzirah rantai",
+    "7": "Tank",
+    "8": "Pelempar batu",
+    "9": "Pengumban"
+  },
+  "classes_plural": {
+    "0": "Rekrut",
+    "1": "Petarung",
+    "10": "Pemanah",
+    "11": "Penembak meriam",
+    "12": "Pengiring ksatria",
+    "13": "Penunggang kuda",
+    "14": "Prajurit tombak",
+    "15": "Ksatria",
+    "16": "Paladin",
+    "17": "Veteran",
+    "18": "Infanteri kuat",
+    "19": "Tank tak tertembus",
+    "2": "Prajurit",
+    "20": "Penembak meriam dahsyat",
+    "21": "Ksatria gagah berani",
+    "22": "Paladin bercahaya",
+    "23": "Veteran kawakan",
+    "24": "Penyihir mistis",
+    "3": "Infanteri",
+    "4": "Petarung bersarung besi",
+    "5": "Petarung berhelm",
+    "6": "Petarung berzirah rantai",
+    "7": "Tank",
+    "8": "Pelempar batu",
+    "9": "Pengumban"
+  },
+  "classFormat": "{emote:classes.{{id}}} $t(models:classes.{{id}})",
+  "classPluralFormat": "{emote:classes.{{id}}} $t(models:classes_plural.{{id}})",
+  "classWithStatsFormat": "{emote:classes.{{id}}} $t(models:classes.{{id}}) :\n{emote:unitValues.energy} {{energy, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}} | {emote:unitValues.breath} {{initialBreath, number}} / {{maxBreath, number}} | {emote:unitValues.health} {{health, number}}",
+  "class_descriptions": {
+    "0": "Kelas yang sederhana. Cukup seimbang.",
+    "1": "Kelas yang sederhana. Cukup seimbang.",
+    "10": "Kelas yang berfokus pada kecepatan. Nyawa dan energinya sedikit, tetapi kecepatan dan serangannya tinggi.",
+    "11": "Kelas yang berfokus pada kecepatan. Nyawa dan energinya sedikit, tetapi kecepatan dan serangannya tinggi.",
+    "12": "Kelas yang kuat namun seimbang. Cukup serbabisa.",
+    "13": "Kelas yang kuat namun seimbang. Cukup serbabisa.",
+    "14": "Kelas yang kuat namun seimbang. Cukup serbabisa.",
+    "15": "Kelas yang kuat namun seimbang. Cukup serbabisa.",
+    "16": "Kelas yang berfokus pada pertahanan, tanpa bonus nyawa, tetapi dengan serangan yang lebih besar daripada tank.",
+    "17": "Kelas dengan statistik yang sangat bagus, tetapi dengan penalti nyawa yang besar.",
+    "18": "Kelas yang sederhana. Cukup seimbang.",
+    "19": "Kelas yang berfokus pada pertahanan. Lemah dalam pertarungan, tetapi punya nyawa tambahan untuk petualangan.",
+    "2": "Kelas yang sederhana. Cukup seimbang.",
+    "20": "Kelas yang berfokus pada kecepatan. Nyawa dan energinya sedikit, tetapi kecepatan dan serangannya tinggi.",
+    "21": "Kelas yang kuat namun seimbang. Cukup serbabisa.",
+    "22": "Kelas yang berfokus pada pertahanan, tanpa bonus nyawa, tetapi dengan serangan yang lebih besar daripada tank.",
+    "23": "Kelas dengan statistik yang sangat bagus, tetapi dengan penalti nyawa yang besar.",
+    "24": "Kelas serbabisa yang berfokus pada mekanik pertarungan yang unik.",
+    "3": "Kelas yang sederhana. Cukup seimbang.",
+    "4": "Kelas yang berfokus pada pertahanan. Lemah dalam pertarungan, tetapi punya nyawa tambahan untuk petualangan.",
+    "5": "Kelas yang berfokus pada pertahanan. Lemah dalam pertarungan, tetapi punya nyawa tambahan untuk petualangan.",
+    "6": "Kelas yang berfokus pada pertahanan. Lemah dalam pertarungan, tetapi punya nyawa tambahan untuk petualangan.",
+    "7": "Kelas yang berfokus pada pertahanan. Lemah dalam pertarungan, tetapi punya nyawa tambahan untuk petualangan.",
+    "8": "Kelas yang berfokus pada kecepatan. Nyawa dan energinya sedikit, tetapi kecepatan dan serangannya tinggi.",
+    "9": "Kelas yang berfokus pada kecepatan. Nyawa dan energinya sedikit, tetapi kecepatan dan serangannya tinggi."
+  },
+  "fight_actions": {
+    "breathingHoleAmbush": {
+      "success": "dibantu oleh **{{petNickname}}** yang, dari tempat pengintaiannya, muncul begitu lawan menarik napas lalu menghantamnya dengan pukulan cakar yang dahsyat."
+    },
+    "scentOfBlood": {
+      "generalEffect": "didatangi **{{petNickname}}** yang mencium bau darah: hiu itu menggigit lawan yang terluka dan membuka luka yang mengucurkan banyak darah.",
+      "success": "melihat **{{petNickname}}** mengamuk karena darah yang masih mengalir: hiu itu menerjang lawan dan menggigitnya dengan buas.",
+      "failure": "melihat **{{petNickname}}** kehilangan jejak mangsanya: pendarahan lawan sudah berhenti dan hiu itu pun menjauh."
+    },
+    "unstoppable": {
+      "generalEffect": "mengambil ancang-ancang bersama **{{petNickname}}**, yang lari beratnya makin cepat: serangan jarak dekatnya menghantam makin keras.",
+      "success": "terbawa lari gila **{{petNickname}}**: sepertinya tak ada lagi yang bisa menghentikan hewan itu.",
+      "failure": "terhenti dan **{{petNickname}}** kehilangan seluruh lajunya, semuanya harus dimulai lagi dari awal."
+    },
+    "woundedPrey": {
+      "success": "didatangi **{{petNickname}}** yang berputar-putar di atas pertarungan: melihat lawan kehabisan tenaga, burung pemangsa itu menukik ke arahnya dengan cakar terjulur."
+    },
+    "drowning": {
+      "customMessage": "mencengkeram lawannya dengan salah satu tentakelnya dan membenamkannya ke dalam air, hanya lawan yang masih punya napas yang bisa lolos tanpa luka.",
+      "article": "sebuah",
+      "name_one": "Penenggelaman",
+      "name_other": "Penenggelaman"
+    },
+    "sepulcralHunger": {
+      "customMessage": "mencium kelemahan mangsanya dan menyerang dengan keganasan berlipat ganda, matanya berkilat dengan cahaya pemangsa.",
+      "article": "sebuah",
+      "name_one": "Kelaparan kubur",
+      "name_other": "Kelaparan kubur"
+    },
+    "aerialDiveAttack": {
+      "customMessage": "melesat ke udara untuk menukik ke arah lawannya, tetapi sang lawan berhasil menahannya di kejauhan berkat serangan-serangannya.",
+      "article": "sebuah",
+      "name_one": "Serangan tukikan udara",
+      "name_other": "Serangan tukikan udara"
+    },
+    "abyssalAura": {
+      "customMessage": "memancarkan aura abisal yang menghimpit paru-paru lawannya dan menenggelamkan jiwanya dalam teror yang melumpuhkan, sehingga pemulihan napasnya berkurang.",
+      "article": "sebuah",
+      "name_one": "Aura abisal",
+      "name_other": "Aura abisal"
+    },
+    "alliesArePresent": {
+      "name": "diserang para sekutu lawan",
+      "new": "menjadi korban para sekutu lawannya.",
+      "active": "terkena serangan para sekutu lawannya."
+    },
+    "ambush": {
+      "customMessage": "bersembunyi untuk menyiapkan penyergapan...",
+      "article": "sebuah",
+      "name_one": "Penyergapan",
+      "name_other": "Penyergapan"
+    },
+    "aqueousEvasion": {
+      "customMessage": "meluncur keluar dari jangkauan dalam pusaran air dan memperlambat lawannya.",
+      "article": "sebuah",
+      "name_one": "Elakan air",
+      "name_other": "Elakan air"
+    },
+    "benediction": {
+      "description": "Termasuk kelompok \"aksi para dewa\". Gagal jika 1 aksi para dewa sudah dilakukan dalam pertarungan. Meningkatkan semua statistik penggunanya. Makin akhir berkah ini digunakan dalam pertarungan, makin besar peningkatan statistiknya.",
+      "article": "sebuah",
+      "name_one": "Berkah",
+      "name_other": "Berkah"
+    },
+    "bite": {
+      "success": "dibantu oleh **{{petNickname}}** yang memutuskan untuk menggigit lawannya dengan ganas."
+    },
+    "bleeding": {
+      "name": "berdarah",
+      "new": "berdarah.",
+      "active": "berdarah.",
+      "stop": "tidak berdarah lagi."
+    },
+    "blind": {
+      "name": "buta",
+      "new": "dibutakan.",
+      "active": "dibutakan dan menyerang membabi buta ke segala arah.",
+      "noAction": "dibutakan dan sama sekali meleset dari sasarannya.",
+      "stop": "bisa melihat lagi."
+    },
+    "blizzardRageAttack": {
+      "customMessage": "memanggil amukan badai salju ke arah lawannya, tetapi angin beku sudah mengamuk di arena.",
+      "article": "sebuah",
+      "name_one": "Serangan amukan badai salju",
+      "name_other": "Serangan amukan badai salju"
+    },
+    "boomerangAttack": {
+      "description": "Serangan ini bisa berbalik dan memberikan kerusakan hingga 2 kali lagi.",
+      "article": "sebuah",
+      "name_one": "Serangan bumerang",
+      "name_other": "Serangan bumerang"
+    },
+    "boostDefense": {
+      "success": "berlindung di balik benteng kokoh bernama **{{petNickname}}**, mendapat perlindungan luar biasa dengan mengorbankan kecepatannya."
+    },
+    "boostSpeed": {
+      "success": "naik ke punggung **{{petNickname}}** agar bisa bergerak lebih cepat."
+    },
+    "boulderTossAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan batu besar",
+      "name_other": "Serangan batu besar"
+    },
+    "breakArmor": {
+      "failure": "memanggil **{{petNickname}}** yang menyeruduk lawan. Sayangnya, hewan itu sama sekali meleset dari sasarannya.",
+      "success": "meminta bantuan peliharaannya yang menyeruduk lawan dengan keras. Lawan berhasil menangkis serangan itu, tetapi perlengkapannya terbawa jauh oleh **{{petNickname}}**!"
+    },
+    "breathTakingAttack": {
+      "description": "Memberikan sedikit kerusakan, tetapi bisa mencuri napas lawanmu atau memperlambatnya.",
+      "article": "sebuah",
+      "name_one": "Serangan pencuri napas",
+      "name_other": "Serangan pencuri napas"
+    },
+    "buildBarrage": {
+      "success": "dibantu oleh **{{petNickname}}** yang membangun bendungan untuk melindungi majikannya."
+    },
+    "burned": {
+      "name": "terbakar",
+      "new": "terbakar.",
+      "active": "kesakitan karena luka bakarnya.",
+      "stop": "tidak terbakar lagi."
+    },
+    "callOfTheSea": {
+      "article": "sebuah",
+      "name_one": "Serangan panggilan laut",
+      "name_other": "Serangan panggilan laut"
+    },
+    "callPack": {
+      "customMessage": "memanggil kawanannya dengan lolongan yang melengking.",
+      "article": "sebuah",
+      "name_one": "Panggilan kawanan",
+      "name_other": "Panggilan kawanan"
+    },
+    "canonAttack": {
+      "description": "Akurasi serangan ini menurun terhadap lawan yang cepat. Serangan ini mendapat bonus kerusakan jika lawan sangat lambat. Lawan bisa diperlambat oleh serangan ini. Memberikan kerusakan lebih besar jika digunakan beberapa kali berturut-turut.",
+      "article": "sebuah",
+      "name_one": "Serangan meriam",
+      "name_other": "Serangan meriam"
+    },
+    "chargeChargeMaelstromAttack": {
+      "customMessage": "berhenti bergerak dan bersiap melepaskan bencana.",
+      "article": "sebuah",
+      "name_one": "Maelstrom",
+      "name_other": "Maelstrom"
+    },
+    "chargeChargeRadiantBlastAttack": {
+      "customMessage": "mengumpulkan energinya dan bersiap melancarkan serangan yang kuat.",
+      "article": "sebuah",
+      "name_one": "Serangan sinar ledakan",
+      "name_other": "Serangan sinar ledakan"
+    },
+    "chargeChargingAttack": {
+      "description": "Serangan dalam 2 giliran. Pada giliran pertama, pertahanan penggunanya naik 50 %. Pada giliran kedua, pertahanan penggunanya turun sambil memberikan kerusakan yang besar.",
+      "article": "sebuah",
+      "name_one": "Serangan terjangan",
+      "name_other": "Serangan terjangan"
+    },
+    "chargeClubSmashAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan gada",
+      "name_other": "Serangan gada"
+    },
+    "chargeDeluge": {
+      "customMessage": "memusatkan energi purbanya, langit menjadi gelap dan kilat mulai menyambar-nyambar di angkasa.",
+      "article": "sebuah",
+      "name_one": "Serangan Air Bah",
+      "name_other": "Serangan Air Bah"
+    },
+    "chargeMaelstromAttack": {
+      "customMessage": "terus memusatkan energinya, siap melepaskan kekuatan yang menghancurkan.",
+      "article": "sebuah",
+      "name_one": "Maelstrom",
+      "name_other": "Maelstrom"
+    },
+    "chargeRadiantBlastAttack": {
+      "customMessage": "terus mengumpulkan energinya dan bersiap melancarkan serangan yang kuat.",
+      "article": "sebuah",
+      "name_one": "Serangan sinar ledakan",
+      "name_other": "Serangan sinar ledakan"
+    },
+    "chargeUltimateAttack": {
+      "description": "Butuh satu giliran untuk mengisi tenaga serangan. Jika penyerang memiliki kurang dari 45% energinya, serangan ini tidak bisa gagal. Serangan ini hanya bisa digunakan satu kali per pemain dan per pertarungan.",
+      "article": "sebuah",
+      "name_one": "Serangan pamungkas",
+      "name_other": "Serangan pamungkas"
+    },
+    "chargingAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan terjangan",
+      "name_other": "Serangan terjangan"
+    },
+    "clawAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan cakar",
+      "name_other": "Serangan cakar"
+    },
+    "claws": {
+      "success": "didukung dalam pertarungannya oleh **{{petNickname}}** yang mencakar lawannya dengan keras."
+    },
+    "clubSmashAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan gada",
+      "name_other": "Serangan gada"
+    },
+    "concentrated": {
+      "name": "terkonsentrasi",
+      "new": "memusatkan kekuatannya. `Bonus kerusakan aktif`",
+      "active": "memusatkan kekuatannya.",
+      "stop": "tidak terkonsentrasi lagi."
+    },
+    "concentration": {
+      "description": "Gagal jika kamu menggunakan aksi ini saat sedang terkena efek status. Efek \"terkonsentrasi\" sangat meningkatkan kerusakan yang diberikan petarung yang terkena pada giliran berikutnya.",
+      "customMessage": "berkonsentrasi dan bersiap menyerang lebih keras.",
+      "article": "sebuah",
+      "name_one": "Konsentrasi",
+      "name_other": "Konsentrasi"
+    },
+    "confused": {
+      "name": "bingung",
+      "new": "kebingungan.",
+      "active": "kebingungan.",
+      "randomAction": "kebingungan dan melakukan aksi acak dalam kebingungannya.",
+      "stop": "tidak bingung lagi."
+    },
+    "counterAttack": {
+      "description": "Membalas dengan aksi yang sama seperti yang baru saja dimainkan lawanmu. Memberikan kerusakan lebih besar terhadap monster. Tidak berlaku untuk beberapa serangan tertentu, atau jika lawan tidak menyerang.",
+      "article": "sebuah",
+      "name_one": "Serangan balasan",
+      "customMessage": "gagal membalas serangan.",
+      "name_other": "Serangan balasan"
+    },
+    "createBomb": {
+      "generalEffect": "didukung dalam pertarungannya oleh **{{petNickname}}** yang berpura-pura menghujani lawan dengan patukan yang ganas, tepat, dan menyakitkan.",
+      "failure": "hampir mendapat bantuan dari **{{petNickname}}** yang, demi kehati-hatian, memilih untuk tidak bertindak: campur tangannya lebih berisiko melukai majikannya daripada lawan! Andai merasa kamu dalam bahaya, mungkin keraguannya akan hilang...",
+      "success": "memanfaatkan bakat **{{petNickname}}** yang diam-diam telah menyiapkan bom yang kuat. Setelah menyalakan detonatornya, kamu berlari menjauh sekuat tenaga!"
+    },
+    "crush": {
+      "generalEffect": "memanggil **{{petNickname}}** untuk menolong, hewan itu mulai terhuyung-huyung di tengah arena...",
+      "success": "dibantu oleh **{{petNickname}}** yang menindih lawan dengan bobot tubuhnya.",
+      "failure": "dibantu oleh **{{petNickname}}** yang menjatuhkan diri di medan pertarungan, tetapi sama sekali meleset dari sasarannya yang lolos berkat kecepatannya."
+    },
+    "crystallineArmorAttack": {
+      "customMessage": "membuat zirah kristalnya berkilau dengan harapan melukai lawannya, tetapi duri-duri tajamnya tidak tersentuh.",
+      "article": "sebuah",
+      "name_one": "Serangan zirah kristal",
+      "name_other": "Serangan zirah kristal"
+    },
+    "crystalShardAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan pecahan kristal",
+      "name_other": "Serangan pecahan kristal"
+    },
+    "cursed": {
+      "name": "terkutuk",
+      "new": "terkena kutukan...",
+      "active": "terkena kutukan...",
+      "stop": "menanggung akibat dari kutukan itu."
+    },
+    "cursedAttack": {
+      "description": "Mengutuk lawan, mungkin dia akan menanggung akibatnya kelak... Selama terkutuk, lawan memulihkan lebih sedikit energi dari penyembuhan dan menerima serangan kegelapan dengan kekuatan penuh. Menyembuhkan penggunanya jika lawan memiliki lebih dari 40% energinya.",
+      "article": "sebuah",
+      "name_one": "Serangan terkutuk",
+      "name_other": "Serangan terkutuk"
+    },
+    "skeletonCursedAttack": {
+      "article": "sebuah",
+      "name_one": "Mantra maut",
+      "name_other": "Mantra maut"
+    },
+    "cursedByTheSea": {
+      "name": "dikutuk laut",
+      "new": "dikutuk oleh laut...",
+      "active": "dikutuk oleh laut...",
+      "stop": "dihukum oleh perairan terkutuk."
+    },
+    "cursedOfTheSea": {
+      "customMessage": "menghukum lawannya dengan kutukan laut.",
+      "article": "sebuah",
+      "name_one": "Kutukan laut",
+      "name_other": "Kutukan laut"
+    },
+    "darkAttack": {
+      "description": "Tidak banyak dipengaruhi pertahanan lawan. Lebih efektif terhadap pemain dengan serangan tinggi. Sangat kuat saat pertama kali digunakan, serangan ini melemah setiap kali berhasil digunakan lagi dan pulih kembali jika penggunanya tidak memakainya selama beberapa aksi. Serangan ini selalu menghantam lawan yang terkutuk dengan kekuatan penuh. Kekuatannya saat ini ditampilkan di tombolnya.",
+      "article": "sebuah",
+      "name_one": "Serangan kegelapan",
+      "name_other": "Serangan kegelapan"
+    },
+    "defenseBuff": {
+      "description": "Makin sering aksi ini dilakukan berturut-turut, makin besar bonus pertahanannya.",
+      "customMessage": "bersiap untuk bertahan...",
+      "article": "sebuah",
+      "name_one": "Penguatan pertahanan",
+      "name_other": "Penguatan pertahanan"
+    },
+    "deluge": {
+      "customMessage": "melepaskan badai yang dahsyat, petir dan curahan air menghantammu.",
+      "article": "sebuah",
+      "name_one": "Air bah",
+      "name_other": "Air bah"
+    },
+    "dirty": {
+      "name": "menjijikkan",
+      "new": "benar-benar menjijikkan, serangannya jadi makin kuat.",
+      "active": "menjijikkan.",
+      "stop": "berhasil membersihkan diri."
+    },
+    "divineAttack": {
+      "description": "Akurasi serangan ini meningkat seiring lamanya pertarungan. Termasuk kelompok \"aksi para dewa\". Gagal jika 2 aksi para dewa sudah dilakukan dalam pertarungan.",
+      "article": "sebuah",
+      "name_one": "Serangan ilahi",
+      "name_other": "Serangan ilahi"
+    },
+    "celestialLightning": {
+      "customMessage": "memanggil petir langit yang menyambar lawan.",
+      "article": "sebuah",
+      "name_one": "Petir langit",
+      "name_other": "Petir langit"
+    },
+    "earthquake": {
+      "customMessage": "mengguncang bumi, hanya lawan yang paling kokoh yang mampu bertahan.",
+      "article": "sebuah",
+      "name_one": "Gempa bumi",
+      "name_other": "Gempa bumi"
+    },
+    "elephantRememberLastAction": {
+      "success": "dibantu oleh **{{petNickname}}** yang ingatannya luar biasa tentang kejadian barusan mampu mengembalikan napas majikannya yang hilang.",
+      "failure": "dibantu oleh **{{petNickname}}** yang, meski sangat ingat aksi-aksi sebelumnya, gagal mengembalikan napas yang sudah terpakai.",
+      "afraid": "dibantu oleh **{{petNickname}}** yang, meski ingat betul kejadian barusan, terlalu gemetar ketakutan untuk bisa mengembalikan napas yang hilang."
+    },
+    "energeticAttack": {
+      "description": "Sebagian kerusakan dari serangan ini kembali ke penggunanya sebagai penyembuhan. Mengabaikan sebagian pertahanan lawan. Memberikan kerusakan lebih besar kepada lawan yang baru saja beristirahat. Penyembuhannya berkurang terhadap monster.",
+      "article": "sebuah",
+      "name_one": "Serangan energi",
+      "name_other": "Serangan energi"
+    },
+    "eruptionAttack": {
+      "customMessage": "membuat gunung api meletus, hanya lawan yang paling cepat yang mampu menghindari letusannya.",
+      "article": "sebuah",
+      "name_one": "Letusan",
+      "name_other": "Letusan"
+    },
+    "familyMealAttack": {
+      "article": "sebuah",
+      "name_one": "Makan bersama keluarga",
+      "name_other": "Makan bersama keluarga"
+    },
+    "fatalFlight": {
+      "customMessageFail": "memanggil gagak-gagak gaib, tetapi peliharaanmu memerintahkan mereka kembali ke kehampaan.",
+      "customMessage": "memanggil gagak-gagak gaib yang menukik ke arah lawannya dan mencabik-cabiknya dari segala sisi.",
+      "article": "sebuah",
+      "name_one": "Kawanan gagak maut",
+      "name_other": "Kawanan gagak maut"
+    },
+    "fireAttack": {
+      "description": "Membakar lawan. Efek \"terbakar\" memberikan kerusakan kepada lawanmu dari waktu ke waktu.",
+      "article": "sebuah",
+      "name_one": "Serangan api",
+      "name_other": "Serangan api"
+    },
+    "titanFireAttack": {
+      "article": "sebuah",
+      "name_one": "Bola api",
+      "name_other": "Bola api"
+    },
+    "fishProtectAgainstFire": {
+      "afraid": "meminta **{{petNickname}}** membantunya agar tidak terbakar, tetapi **{{petNickname}}** terlalu takut untuk membantu.",
+      "success": "disembuhkan dari luka bakarnya oleh **{{petNickname}}**."
+    },
+    "frozen": {
+      "name": "beku",
+      "active": "membeku.",
+      "stop": "tidak beku lagi."
+    },
+    "aceratedFangs": {
+      "customMessage": "menggigit dengan ganas memakai taring tajamnya, meninggalkan bekas berdarah.",
+      "article": "sebuah",
+      "name_one": "Taring tajam",
+      "name_other": "Taring tajam"
+    },
+    "frozenKissAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan ciuman beku",
+      "name_other": "Serangan ciuman beku"
+    },
+    "full": {
+      "name": "kenyang dan sembuh dari efek statusmu",
+      "new": "kekenyangan dan harus beristirahat. `Kecepatan: 0`",
+      "active": "kekenyangan dan harus beristirahat.",
+      "stop": "tidak kekenyangan lagi."
+    },
+    "getDirty": {
+      "description": "Terjadi jika penyerang baru saja berada di tempat yang kotor. Petarung akan menjadi menjijikkan atau sakit, tergantung situasinya.",
+      "customMessage": "berhasil lolos dari situasi berbahaya tanpa banyak luka, tetapi dengan mengorbankan harga diri dan kebersihannya.",
+      "article": "sebuah",
+      "name_one": "Noda kotor",
+      "name_other": "Noda kotor"
+    },
+    "glacialBreathAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan napas beku",
+      "name_other": "Serangan napas beku"
+    },
+    "glacialCaveCollapseAttack": {
+      "customMessage": "mengaum begitu keras sampai stalaktit es berjatuhan dari langit-langit! Namun, musuh berada cukup dekat untuk menghindari serangan itu.",
+      "article": "sebuah",
+      "name_one": "Serangan runtuhan es",
+      "name_other": "Serangan runtuhan es"
+    },
+    "goesWild": {
+      "success": "memerintahkan **{{petNickname}}** untuk menyerang. Hewan itu mengamuk dan mulai menghantam apa pun yang ada di dekatnya."
+    },
+    "grabAndThrowAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan bantingan",
+      "name_other": "Serangan bantingan"
+    },
+    "guildAttack": {
+      "description": "Para pemain guild berkumpul untuk melancarkan serangan bersama yang kuat.",
+      "article": "sebuah",
+      "name_one": "Serangan guild",
+      "name_other": "Serangan guild"
+    },
+    "hammerQuakeAttack": {
+      "customMessage": "menghantam tanah dengan kekuatan raksasa hingga memicu gempa bumi! Namun, musuh terbang ke udara bersama rekannya yang bersayap dan lolos dari guncangan.",
+      "article": "sebuah",
+      "name_one": "Serangan palu gempa",
+      "name_other": "Serangan palu gempa"
+    },
+    "hardBiteAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan gigitan kuat",
+      "name_other": "Serangan gigitan kuat"
+    },
+    "healEveryone": {
+      "generalEffect": "memanggil **{{petNickname}}** yang, dengan tatapan penuh kasih, melihat bahwa tidak ada yang terluka lalu pergi beristirahat lagi dengan riang.",
+      "success": "beruntung ditemani **{{petNickname}}** yang, penuh cinta dan ingin mengakhiri pertikaian ini, menyembuhkan para petarung."
+    },
+    "healOwnerInEnergyRange": {
+      "success": "disembuhkan oleh **{{petNickname}}** yang memulihkan energinya."
+    },
+    "heatDrainAttack": {
+      "customMessage": "menyedot panas tubuh lawannya.",
+      "article": "sebuah",
+      "name_one": "Penyedot panas",
+      "name_other": "Penyedot panas"
+    },
+    "heatMudAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan lumpur panas",
+      "name_other": "Serangan lumpur panas"
+    },
+    "heavyAttack": {
+      "description": "Lebih efektif jika penggunanya sudah beristirahat. Pertahanan musuh berkurang pada beberapa penggunaan pertama.",
+      "article": "sebuah",
+      "name_one": "Serangan berat",
+      "name_other": "Serangan berat"
+    },
+    "hellishScream": {
+      "article": "sebuah",
+      "name_one": "Serangan jeritan neraka",
+      "name_other": "Serangan jeritan neraka"
+    },
+    "helpBreathe": {
+      "success": "dibantu oleh **{{petNickname}}** yang, berkat kemampuan menyelamnya, menyalurkan sedikit napas kepada pemiliknya."
+    },
+    "horn": {
+      "success": "tepat sekali memanggil **{{petNickname}}**! Hewan itu baru saja menanduk lawan sampai tertancap di culanya, sungguh bukan pemandangan yang indah.",
+      "generalEffect": "memanggil **{{petNickname}}** untuk menolong, hewan itu mengambil ancang-ancang lalu melesat lurus ke arah lawan..."
+    },
+    "howlAttack": {
+      "customMessage": "melolong ke langit.",
+      "article": "sebuah",
+      "name_one": "Lolongan",
+      "name_other": "Lolongan"
+    },
+    "hydraulicHeal": {
+      "customMessage": "memanggil kekuatan air untuk memulihkan tenaganya.",
+      "article": "sebuah",
+      "name_one": "Penyembuhan air",
+      "name_other": "Penyembuhan air"
+    },
+    "hypnosis": {
+      "success": "dibantu oleh **{{petNickname}}** yang menggunakan kekuatan hipnotisnya untuk membuat musuh kebingungan."
+    },
+    "icySeductionAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan rayuan dingin",
+      "name_other": "Serangan rayuan dingin"
+    },
+    "inkJet": {
+      "customMessage": "menyemburkan tinta dengan kuat ke arah lawannya.",
+      "article": "sebuah",
+      "name_one": "Semburan tinta",
+      "name_other": "Semburan tinta"
+    },
+    "intenseAttack": {
+      "description": "Pertahanan efektif melindungi dari serangan ini. Tidak pernah gagal terhadap lawan yang lebih cepat. Lebih efektif terhadap lawan yang cepat. Memaksa penggunanya memakai aksi \"istirahat\" pada giliran berikutnya. Tidak bisa membunuh lawan.",
+      "article": "sebuah",
+      "name_one": "Serangan intens",
+      "name_other": "Serangan intens"
+    },
+    "blackCorrosion": {
+      "name": "terkorosi",
+      "new": "terkorosi.",
+      "active": "digerogoti korosi hitam.",
+      "stop": "tidak terkorosi lagi."
+    },
+    "isStuckInPolarEmbrace": {
+      "customMessage": "gagal mempertahankan cengkeramannya pada lawan yang berhasil membebaskan diri berkat serangan-serangannya",
+      "article": "sebuah",
+      "name_one": "Serangan dekapan kutub",
+      "name_other": "Serangan dekapan kutub"
+    },
+    "isUseless": {
+      "generalEffect": "meminta bantuan **{{petNickname}}** yang, dengan sikap acuh tak acuh yang luar biasa, menatap lawan dengan pandangan kosong."
+    },
+    "lavaWaveAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan gelombang lava",
+      "name_other": "Serangan gelombang lava"
+    },
+    "lightRayAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan sinar cahaya",
+      "name_other": "Serangan sinar cahaya"
+    },
+    "maelstromAttack": {
+      "customMessage": "melepaskan maelstrom, memadukan angin dan arus dalam pusaran yang menghancurkan.",
+      "article": "sebuah",
+      "name_one": "Maelstrom",
+      "name_other": "Maelstrom"
+    },
+    "magicMimicAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan tiruan ajaib",
+      "name_other": "Serangan tiruan ajaib"
+    },
+    "magmaBathAttack": {
+      "customMessage": "pergi berendam di lava dan memulihkan energi.",
+      "article": "sebuah",
+      "name_one": "Mandi magma",
+      "name_other": "Mandi magma"
+    },
+    "meduseParalyze": {
+      "success": "mendapat bantuan dari **{{petNickname}}** yang membatukan lawannya dengan sekali tatap."
+    },
+    "mudShotAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan tembakan lumpur",
+      "name_other": "Serangan tembakan lumpur"
+    },
+    "mutiny": {
+      "customMessage": "memanggil hantu awak kapal lamanya, pertempuran besar-besaran pun pecah!",
+      "article": "sebuah",
+      "name_one": "Pemberontakan",
+      "name_other": "Pemberontakan"
+    },
+    "none": {
+      "customMessage": "tidak bisa menyerang."
+    },
+    "outOfBreath": {
+      "active": "terlalu kehabisan napas untuk menyerang dan harus menarik napas dulu."
+    },
+    "outrage": {
+      "name": "marah",
+      "new": "sedang marah.",
+      "active": "sedang marah.",
+      "stop": "tidak marah lagi, tetapi menjadi pusing."
+    },
+    "outrageAttack": {
+      "customMessage": "menjadi marah.",
+      "article": "sebuah",
+      "name_one": "Amarah",
+      "name_other": "Amarah"
+    },
+    "packAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan kawanan",
+      "name_other": "Serangan kawanan"
+    },
+    "paralyzed": {
+      "name": "lumpuh",
+      "new": "lumpuh.",
+      "active": "lumpuh.",
+      "noAction": "lumpuh dan tidak mampu menyerang.",
+      "stop": "tidak lumpuh lagi."
+    },
+    "peck": {
+      "success": "didukung dalam pertarungannya oleh **{{petNickname}}** yang menghujani lawan dengan patukan yang ganas, tepat, dan menyakitkan."
+    },
+    "petCharge": {
+      "generalEffect": "memerintahkan **{{petNickname}}** untuk menyerang. Hewan itu menggesekkan kakinya dengan tak sabar, siap menyeruduk.",
+      "success": "dibantu oleh **{{petNickname}}** yang akhirnya memutuskan untuk menyeruduk lawan dengan kekuatan besar."
+    },
+    "petCurse": {
+      "success": "memanggil kekuatan **{{petNickname}}** untuk mengutuk lawannya."
+    },
+    "petHit": {
+      "success": "butuh bantuan **{{petNickname}}** setelah serangan ganas yang baru saja diterimanya. Untuk membalas dendam, **{{petNickname}}** memukul lawan dengan keras."
+    },
+    "petMakeBleed": {
+      "success": "dibantu oleh **{{petNickname}}** yang menggigit leher lawannya.",
+      "failure": "memanggil **{{petNickname}}** yang mencoba menggigit lawannya, tetapi sasarannya tampak kebal terhadap serangan semacam ini."
+    },
+    "petPetrified": {
+      "success": "dibantu oleh **{{petNickname}}** yang menatap mata lawannya dan membatukannya.",
+      "failure": "dibantu oleh **{{petNickname}}** yang menatap lawannya, tetapi itu tidak berpengaruh apa pun terhadap lawan ini."
+    },
+    "petPoison": {
+      "success": "menggunakan **{{petNickname}}** untuk meracuni lawannya."
+    },
+    "petrificationAttack": {
+      "customMessage": "membatukan lawannya.",
+      "article": "sebuah",
+      "name_one": "Pembatuan",
+      "name_other": "Pembatuan"
+    },
+    "petrified": {
+      "name": "membatu",
+      "new": "membatu.",
+      "noAction": "membatu dan tidak mampu menyerang.",
+      "stop": "tidak membatu lagi."
+    },
+    "petSmallCharge": {
+      "generalEffect": "memerintahkan **{{petNickname}}** untuk menyerang. Hewan itu menggesekkan kakinya dengan tak sabar, siap menyeruduk.",
+      "success": "dibantu oleh **{{petNickname}}** yang akhirnya memutuskan untuk menyeruduk lawan dengan kuat."
+    },
+    "piercingAttack": {
+      "description": "Hampir sepenuhnya mengabaikan pertahanan lawan. Penyerang punya peluang untuk sedikit mengurangi pertahanan lawannya.",
+      "article": "sebuah",
+      "name_one": "Serangan penembus",
+      "name_other": "Serangan penembus"
+    },
+    "pinch": {
+      "success": "dibantu oleh **{{petNickname}}** yang mencapit lawan dengan capit kecilnya."
+    },
+    "poisoned": {
+      "name": "keracunan",
+      "new": "keracunan.",
+      "active": "menderita karena keracunan.",
+      "stop": "tidak keracunan lagi."
+    },
+    "poisonousAttack": {
+      "description": "Lebih efektif di awal pertarungan. Meracuni lawan. Efek \"keracunan\" berlangsung setidaknya tiga giliran dan memberikan kerusakan kepada lawanmu dari waktu ke waktu.",
+      "article": "sebuah",
+      "name_one": "Serangan beracun",
+      "name_other": "Serangan beracun"
+    },
+    "spiderPoisonAttack": {
+      "article": "sebuah",
+      "name_one": "Semburan racun",
+      "name_other": "Semburan racun"
+    },
+    "poisonousBite": {
+      "generalEffect": "butuh **{{petNickname}}**, hewan itu perlu waktu untuk bersiap...",
+      "success": "mendapat dukungan dari **{{petNickname}}** yang memutuskan untuk menggigit lawannya... Sang lawan tiba-tiba merasa tidak enak badan."
+    },
+    "powerfulAttack": {
+      "description": "Serangan ini punya peluang 25 % untuk memberikan kerusakan lebih besar, tetapi penyerangnya akan pusing. Mengurangi kecepatan lawan. Setelah 3 kali digunakan, kerusakan serangan ini berkurang 70%.",
+      "article": "sebuah",
+      "name_one": "Serangan kuat",
+      "name_other": "Serangan kuat"
+    },
+    "guardianPowerfulAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan tebasan",
+      "name_other": "Serangan tebasan"
+    },
+    "protectAgainstCold": {
+      "success": "dilindungi dari hawa dingin oleh **{{petNickname}}**."
+    },
+    "protected": {
+      "name": "terlindungi",
+      "new": "terlindungi.",
+      "active": "terlindungi.",
+      "stop": "tidak terlindungi lagi."
+    },
+    "protection": {
+      "description": "Gagal jika kamu menggunakan aksi ini saat sedang terkena efek status. Efek \"terlindungi\" berlangsung selama 3 giliran dan mencegahmu terkena efek status lain sekaligus meningkatkan pertahananmu sebesar 30%.",
+      "customMessage": "melindungi diri.",
+      "article": "sebuah",
+      "name_one": "Perlindungan",
+      "name_other": "Perlindungan"
+    },
+    "quickAttack": {
+      "description": "Tidak pernah gagal terhadap lawan yang lebih lambat. Makin lambat lawanmu, makin besar kerusakan dari serangan ini.",
+      "article": "sebuah",
+      "name_one": "Serangan cepat",
+      "name_other": "Serangan cepat"
+    },
+    "radiantBlastAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan sinar ledakan",
+      "name_other": "Serangan sinar ledakan"
+    },
+    "rageExplosion": {
+      "description": "Meledakkan amarah yang terkumpul selama perjalanan kepada musuh.",
+      "customMessage": "melampiaskan amarahnya kepada musuh!",
+      "article": "sebuah",
+      "name_one": "Ledakan amarah",
+      "name_other": "Ledakan amarah"
+    },
+    "rainbowPower": {
+      "success": "dibantu oleh **{{petNickname}}** yang menyalurkan sihir dari serangan-serangan terakhir untuk menyembuhkan pemiliknya."
+    },
+    "ramAttack": {
+      "description": "Jika penyerang tidak pusing akibat serangan ini, dia menerima sebagian dari kerusakan yang diberikan. Serangan ini juga bisa membuat lawan pusing.",
+      "article": "sebuah",
+      "name_one": "Serangan serudukan",
+      "name_other": "Serangan serudukan"
+    },
+    "resting": {
+      "description": "Berlaku sebagai penyembuhan bagi penggunanya. Jumlah energi yang dipulihkan dibagi 4 setelah 4 kali digunakan.",
+      "customMessage": "beristirahat...",
+      "article": "sebuah",
+      "name_one": "Istirahat",
+      "name_other": "Istirahat"
+    },
+    "retreat": {
+      "customMessage": "berlindung ke dalam tempurungnya.",
+      "article": "sebuah",
+      "name_one": "Masuk tempurung",
+      "name_other": "Masuk tempurung"
+    },
+    "revenge": {
+      "success": "didukung oleh **{{petNickname}}** yang melukai lawannya setelah serangannya."
+    },
+    "roarAttack": {
+      "article": "sebuah",
+      "name_one": "Auman",
+      "name_other": "Auman"
+    },
+    "rockShieldAttack": {
+      "customMessage": "mengumpulkan batu untuk bertahan...",
+      "article": "sebuah",
+      "name_one": "Perisai batu",
+      "name_other": "Perisai batu"
+    },
+    "sabotageAttack": {
+      "description": "Sepenuhnya mengabaikan pertahanan lawan. Lebih efektif terhadap lawan yang serangannya rendah. Serangan ini hanya memakai sedikit napas, tetapi bisa melumpuhkan penggunanya. Jika itu terjadi, kerusakannya meningkat.",
+      "article": "sebuah",
+      "name_one": "Serangan sabotase",
+      "name_other": "Serangan sabotase"
+    },
+    "scareElephant": {
+      "generalEffect": "dibantu oleh **{{petNickname}}** yang membuat gajah-gajah kabur."
+    },
+    "scareFish": {
+      "generalEffect": "dibantu oleh **{{petNickname}}** yang membuat ikan-ikan kabur."
+    },
+    "shieldAttack": {
+      "description": "Menggunakan pertahanan penyerang untuk menyerang dan melemahkan lawan, sehingga serangan lawan berkurang 70% selama 2 giliran.",
+      "article": "sebuah",
+      "name_one": "Serangan perisai",
+      "name_other": "Serangan perisai"
+    },
+    "skeletonShieldAttack": {
+      "article": "sebuah",
+      "name_one": "Zirah tulang",
+      "name_other": "Zirah tulang"
+    },
+    "simpleAttack": {
+      "description": "Serangan sederhana.",
+      "article": "sebuah",
+      "name_one": "Serangan sederhana",
+      "name_other": "Serangan sederhana"
+    },
+    "skeletonSimpleAttack": {
+      "article": "sebuah",
+      "name_one": "Pukulan tulang",
+      "name_other": "Pukulan tulang"
+    },
+    "elementaryPiercingAttack": {
+      "article": "sebuah",
+      "name_one": "Pecahan elemental",
+      "name_other": "Pecahan elemental"
+    },
+    "sing": {
+      "customMessage": "mulai bernyanyi.",
+      "article": "sebuah",
+      "name_one": "Nyanyian laut",
+      "name_other": "Nyanyian laut"
+    },
+    "slamAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan hantaman",
+      "name_other": "Serangan hantaman"
+    },
+    "sleeping": {
+      "name": "tertidur",
+      "new": "tertidur.",
+      "active": "tidur nyenyak.",
+      "stop": "terbangun."
+    },
+    "slipping": {
+      "failure": "memanggil **{{petNickname}}** yang meluncur di atas tanah. Hewan itu bukan yang paling jauh meluncur di atas es, jadi ia hanya menabrak lawan dengan pelan.",
+      "success": "dibantu oleh **{{petNickname}}** yang meluncur di atas tanah sampai menabrak lawan."
+    },
+    "slowed": {
+      "name": "melambat",
+      "new": "melambat.",
+      "active": "melambat.",
+      "stop": "tidak melambat lagi."
+    },
+    "smallBite": {
+      "success": "dibantu oleh **{{petNickname}}** yang memutuskan untuk menggigit lawannya... Gigitannya tidak terlalu dalam, tetapi bisa saja terinfeksi."
+    },
+    "smallClaws": {
+      "success": "didukung dalam pertarungannya oleh **{{petNickname}}** yang memberi lawannya cakaran kecil, menggemaskan sekali..."
+    },
+    "smallRegen": {
+      "success": "belajar dari kemampuan regenerasi **{{petNickname}}** dan memulihkan energi."
+    },
+    "snowBall": {
+      "success": "dibantu oleh **{{petNickname}}** yang melempar bola salju ke arah lawan."
+    },
+    "soaked": {
+      "name": "basah kuyup",
+      "new": "basah kuyup.",
+      "active": "basah kuyup.",
+      "stop": "tidak basah kuyup lagi."
+    },
+    "solidification": {
+      "customMessage": "mengeraskan diri dan memantulkan sebagian kerusakan fisik.",
+      "article": "sebuah",
+      "name_one": "Pengerasan",
+      "name_other": "Pengerasan"
+    },
+    "spectralRevengeAttack": {
+      "customMessage": "gagal membalas dendam kepada lawannya.",
+      "article": "sebuah",
+      "name_one": "Pembalasan arwah",
+      "name_other": "Pembalasan arwah"
+    },
+    "spit": {
+      "failure": "dibantu oleh **{{petNickname}}** yang meludahi lawannya.",
+      "success": "didukung oleh **{{petNickname}}** yang meludahi lawannya. Untungnya, ludah itu mendarat tepat di mata musuh!"
+    },
+    "spitFire": {
+      "success": "dibantu dalam pertarungannya oleh **{{petNickname}}** yang membakar arena dengan api yang berkobar."
+    },
+    "spitInk": {
+      "success": "memanggil **{{petNickname}}** yang menyemburkan tinta ke arah lawan."
+    },
+    "startPolarEmbraceAttack": {
+      "customMessage": "gagal menangkap lawannya yang menahannya di jarak aman berkat serangan-serangannya",
+      "article": "sebuah",
+      "name_one": "Serangan dekapan kutub",
+      "name_other": "Serangan dekapan kutub"
+    },
+    "stealth": {
+      "customMessage": "bersembunyi diam-diam untuk melakukan persiapan yang meningkatkan kerusakan serangan berikutnya...",
+      "article": "sebuah",
+      "name_one": "Gerak senyap",
+      "name_other": "Gerak senyap"
+    },
+    "stealWeapon": {
+      "failure": "meminta sedikit bantuan **{{petNickname}}**, tetapi makhluk itu, yang tidak menemukan harta apa pun yang menarik pada lawan, menolak memasuki wilayah musuh.",
+      "success": "meminta bantuan **{{petNickname}}** yang dengan gagah berani menerjang dan merebut senjata musuh."
+    },
+    "stoneSkinAttack": {
+      "customMessage": "mengeraskan kulitnya dan melindungi diri.",
+      "article": "sebuah",
+      "name_one": "Kulit batu",
+      "name_other": "Kulit batu"
+    },
+    "stunned": {
+      "name": "pusing",
+      "active": "sedang pusing.",
+      "noAction": "sedang pusing dan tidak mampu menyerang.",
+      "stop": "tidak pusing lagi."
+    },
+    "tetanized": {
+      "name": "kaku ketakutan",
+      "new": "kaku ketakutan, gerakannya menjadi canggung dan ragu-ragu.",
+      "active": "masih kaku ketakutan, tubuhnya menolak bergerak seperti biasa.",
+      "stop": "kembali tenang dan tidak kaku ketakutan lagi."
+    },
+    "submerged": {
+      "name": "tenggelam",
+      "new": "tenggelam.",
+      "active": "tenggelam dan sulit bernapas.",
+      "stop": "berhasil keluar dari air, tetapi basah kuyup."
+    },
+    "summonAttack": {
+      "article": "sebuah",
+      "name_one": "Pemanggilan sekutu",
+      "name_other": "Pemanggilan sekutu"
+    },
+    "swallow": {
+      "success": "meminta bantuan **{{petNickname}}** yang, karena tidak tahu harus berbuat apa, memutuskan untuk menelan lawannya bulat-bulat."
+    },
+    "swallowed": {
+      "name": "tertelan",
+      "new": "tertelan.",
+      "noAction": "berada di dalam perut dan tidak bisa menyerang.",
+      "stop": "keluar dari hewan itu dengan selamat."
+    },
+    "tailWhipAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan sabetan ekor",
+      "name_other": "Serangan sabetan ekor"
+    },
+    "targeted": {
+      "name": "diincar bumerang",
+      "new": "melihat bumerang berputar-putar di kejauhan.",
+      "stop": "tidak diincar bumerang lagi.",
+      "active": "terkena bumerang."
+    },
+    "tentacleBlowAttack": {
+      "customMessage": "mengayunkan tentakel ke arah lawannya.",
+      "article": "sebuah",
+      "name_one": "Serangan pukulan tentakel",
+      "name_other": "Serangan pukulan tentakel"
+    },
+    "tentacleShield": {
+      "customMessage": "mengibaskan tentakelnya ke segala arah, memantulkan sebagian proyektil.",
+      "article": "sebuah",
+      "name_one": "Perisai tentakel",
+      "name_other": "Perisai tentakel"
+    },
+    "tidalWave": {
+      "article": "sebuah",
+      "name_one": "Serangan gelombang pasang",
+      "name_other": "Serangan gelombang pasang"
+    },
+    "triesToHelp": {
+      "success": "memanggil **{{petNickname}}** yang, meski bertekad kuat dan berusaha mati-matian, hanya memberikan pengaruh yang tak berarti pada pertarungan."
+    },
+    "ultimateAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan pamungkas",
+      "name_other": "Serangan pamungkas"
+    },
+    "unBlind": {
+      "success": "dibantu oleh **{{petNickname}}** yang, berkat penglihatannya yang tajam, membuatnya bisa kembali melihat sekelilingnya dengan jelas."
+    },
+    "useTool": {
+      "success": "dibantu oleh **{{petNickname}}** yang membuat alat dari barang-barang yang ditemukan di medan pertarungan. Alat ini akan sangat berguna untuk kelanjutan pertarungan!"
+    },
+    "vampirism": {
+      "success": "dibantu oleh **{{petNickname}}** yang mengisap sedikit energi lawan untuk dipersembahkan kepada majikannya."
+    },
+    "fairyHeal": {
+      "success": "diselimuti cahaya keemasan yang lembut saat **{{petNickname}}** menaburkan debu peri di atas luka-lukanya dan memulihkan sedikit energinya."
+    },
+    "waterJet": {
+      "article": "sebuah",
+      "name_one": "Serangan semburan air",
+      "name_other": "Serangan semburan air"
+    },
+    "wateryGust": {
+      "article": "sebuah",
+      "name_one": "Serangan embusan air",
+      "name_other": "Serangan embusan air"
+    },
+    "weak": {
+      "name": "lemah",
+      "new": "melemah.",
+      "active": "melemah.",
+      "stop": "tidak lemah lagi."
+    },
+    "webShotAttack": {
+      "article": "sebuah",
+      "name_one": "Serangan tembakan jaring",
+      "name_other": "Serangan tembakan jaring"
+    },
+    "woundStrike": {
+      "customMessage": "memanfaatkan keadaan lawannya dan menyerang sekuat tenaga.",
+      "article": "sebuah",
+      "name_one": "Hantaman pada luka",
+      "name_other": "Hantaman pada luka"
+    },
+    "rivalSlash": {
+      "article": "sebuah",
+      "name_one": "Sayatan",
+      "name_other": "Sayatan"
+    },
+    "lowBlow": {
+      "article": "sebuah",
+      "name_one": "Pukulan curang",
+      "name_other": "Pukulan curang"
+    },
+    "overconfidence": {
+      "customMessage": "sudah merasa menang: dia menurunkan kewaspadaannya dan menyerang lebih lemah. Lawannya memanfaatkan kesempatan itu untuk memulihkan diri.",
+      "article": "sebuah",
+      "name_one": "Terlalu percaya diri",
+      "name_other": "Terlalu percaya diri"
+    }
+  },
+  "leagues": {
+    "0": "Liga kayu",
+    "1": "Liga batu",
+    "2": "Liga besi",
+    "3": "Liga perunggu",
+    "4": "Liga perak",
+    "5": "Liga emas",
+    "6": "Liga berlian",
+    "7": "Liga elite",
+    "8": "Liga tak terbatas",
+    "9": "Liga legenda",
+    "10": "Liga kerajaan"
+  },
+  "map_locations": {
+    "1": {
+      "description": "Pantai luas berpasir halus di tepi kota.",
+      "name": "Pantai Penjaga",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "10": {
+      "description": "Dulu kota besar berbenteng, Ville Forte kini hanya bayangan dari kejayaannya. Porak-poranda akibat perang lama, yang tersisa hanya belasan rumah dan petani. Sisa benteng lamanya tinggal reruntuhan, dan di bawah temboknya yang ambruk, terowongan-terowongan tua menembus jauh ke dalam batu.",
+      "name": "Ville Forte",
+      "particle": "menuju",
+      "atParticle": "di",
+      "inParticle": "di"
+    },
+    "1000": {
+      "description": "Pantai luas berpasir vulkanik hitam. Namanya berasal dari warnanya yang sangat khas. Orang-orang pertama yang menginjakkan kaki di pantai hitam ini takut akan kutukan besar. Tentu saja itu tidak benar. Namun hati-hati, pasir hitamnya menodai kaki dan pakaian.",
+      "name": "Pantai Hitam",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1001": {
+      "description": "Hutan raksasa yang menutupi hampir seluruh pulau. Partikel abu halus berjatuhan dari Gunung Api Gemuruh, sehingga jarak pandang di hutan ini cukup buruk. Karena itulah hutan ini sangat jarang dijelajahi.",
+      "name": "Hutan Temaram",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1002": {
+      "description": "Desa kecil berisi sekitar dua puluh rumah yang hancur sebagian, terletak di dekat Hutan Temaram. Tidak ada yang tahu pasti mengapa desa ini menjadi reruntuhan. Banyak yang mengira ini desa para penduduk lama yang tewas oleh aliran lava Gunung Api Gemuruh. Namun, ada juga yang mengajukan teori tentang penyakit, wabah pes, dan tikus yang tak terhitung jumlahnya. Tidak ada satu pun penduduk yang tersisa di sini...",
+      "name": "Desa Reruntuhan",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1003": {
+      "description": "Tambang tua yang terbengkalai ini membentang di bawah Jalan Terjal dan pegunungan. Tambang ini begitu besar dan berliku-liku sampai berujung di jantung gunung api. Namun, sulit untuk sampai ke sana. Hati-hati juga jangan sampai terpeleset, konon ada yang menemukan sisa-sisa pisang tua di Tambang Berkabut.",
+      "name": "Tambang Berkabut",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1004": {
+      "description": "Jalan ini adalah satu-satunya jalan sungguhan menuju puncak Gunung Api Gemuruh. Jalannya sangat sulit dilalui dan terutama sangat berbahaya. Banyak orang tewas saat mencoba mendakinya. Tanggung sendiri risikonya.",
+      "name": "Jalan Terjal",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1005": {
+      "description": "Pusat dari pulau vulkanik ini, gunung api ini masih aktif. Setiap tahun gunung ini memuntahkan berton-ton abu ke pulau kecil ini, yang karenanya terus bertambah besar. Lava yang mengalir di pusatnya begitu banyak sampai membentuk kanal bawah tanah bernama Kanal Lava yang mengalir sepanjang beberapa kilometer. Dari kapal di atas air, kanal ini terlihat mendidihkan air di kedalaman. Konon gunung api ini bahkan menciptakan beberapa pulau kecil di sekitarnya, seperti pulau es.",
+      "name": "Gunung Api Gemuruh",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "11": {
+      "description": "Jalan sungguhan terakhir yang masih memungkinkan orang memutari Gunung Célestrum lewat utara, Poros Agung masih sangat sering dilalui hingga kini, terutama oleh para perampok.",
+      "name": "Poros Agung",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1100": {
+      "description": "Pesisir ini adalah hal pertama yang terlihat saat tiba di pulau es. Namanya berasal dari suara yang dikeluarkan para pelaut ketika mereka berlabuh. Tentu saja, mereka baru datang dari pulau vulkanik yang suhunya jauh lebih panas.",
+      "name": "Pesisir Brr-Brr",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1101": {
+      "description": "Hamparan tanah beku dengan iklim yang tak kenal ampun. Badai salju abadi membuat tempat ini sulit dilalui dan dipetakan. Segala jenis hewan arktik bisa ditemui di sini.",
+      "name": "Tundra",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1102": {
+      "description": "Gua besar yang sangat terang karena setiap berkas sinar matahari yang masuk dilipatgandakan oleh kristal-kristalnya. Stalaktit runcing dan stalagmit tajam menghiasi gua ini, dan keduanya bisa menyebabkan luka parah atau bahkan kematian jika jatuh menimpa kita atau jika kita salah melangkah. Jika kamu berani masuk lebih jauh, kamu harus memilih antara keluar menuju puncak gunung bersalju atau masuk makin dalam.",
+      "name": "Gua Kristal",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1103": {
+      "description": "Dua gerbang megah berdiri di puncak deretan anak tangga yang panjang. Menaikinya akan sangat melelahkan. Konon gerbang ini dibangun oleh peradaban kuno untuk menghormati suatu dewa.",
+      "name": "Gerbang Suci",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1104": {
+      "description": "Di pegunungan ini, puncak yang satu ini menonjol karena ganasnya badai salju dan kencangnya angin. Puncaknya begitu tinggi sampai oksigen menjadi langka dan risiko mati kedinginan sangat besar, itu pun kalau kamu belum tewas oleh hewan-hewan liar…",
+      "name": "Puncak Bersalju",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1105": {
+      "description": "Danau besar di jantung gunung yang tidak bisa diseberangi tanpa risiko. Karena suhunya sangat dingin, mengapa danau ini tidak membeku tetap menjadi misteri. Tak seorang pun tahu kedalamannya maupun hewan yang hidup di dalamnya.",
+      "name": "Danau Bawah Tanah",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1106": {
+      "description": "Desa kaya yang ditinggalkan dan kini hanya menyisakan reruntuhan dan kehancuran. Di sana terlihat atap sebuah rumah besar yang melengkung tertimpa lonceng gereja yang ambruk. Kesunyian mencekam menguasai tempat ini, kadang terpecah oleh jeritan pilu jiwa-jiwa yang tersesat.",
+      "name": "Desa Porak-Poranda",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1107": {
+      "description": "Belum ada yang pernah berpetualang sampai ke sini. Di kejauhan, kamu melihat siluet raksasa terpantul di dinding es.",
+      "name": "Sarang Es",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1200": {
+      "description": "Pantai surgawi yang tertutup kerang berwarna-warni. Konon setiap kerang menyimpan gema samudra di dalamnya. Pasirnya yang halus dan putih kontras dengan air biru toska dari laguna di dekatnya. Hati-hati saat melangkah, beberapa kerang setajam pisau.",
+      "name": "Pantai Kerang",
+      "particle": "menuju"
+    },
+    "1201": {
+      "description": "Laguna berair biru jernih yang dilindungi terumbu karang. Di balik beningnya air, arus licik yang lahir dari denyut samudra menanti kecerobohan sekecil apa pun untuk menyeret mereka yang tersesat ke jurang laut. Di surga laut yang rapuh ini, penyu-penyu berusia ribuan tahun mencari ketenangan yang tidak mereka temukan di laut lepas yang bergejolak.",
+      "name": "Ceruk Laguna",
+      "particle": "menuju"
+    },
+    "1202": {
+      "description": "Gua laut yang hanya bisa dimasuki saat air surut, menyingkap mulut batu kapur dengan dinding yang basah berkilau. Di dalamnya, cahaya gaib muncul dari batu dan memantulkan warna biru langit ke langit-langit gua. Di antara ombak dan bayangan, sosok-sosok dari kabut dan buih menarikan balet bisu, seolah jiwa laut itu sendiri berlindung di tempat suci ini.",
+      "name": "Gua Laut",
+      "particle": "menuju"
+    },
+    "1203": {
+      "description": "Teluk terpencil dengan karang yang terhampar seperti bilah-bilah granit hitam, nyaris tak tersembunyi di balik ombak berbuih yang tak pernah reda. Pada malam hari, api hantu berwarna biru gaib melayang di atas ombak seperti jiwa para pelaut yang hilang, membentuk tarian kematian. Aura mengerikan menyelimuti tempat terkutuk ini.",
+      "name": "Teluk Arwah",
+      "particle": "menuju"
+    },
+    "1204": {
+      "description": "Katedral bawah laut yang terpahat untuk memperkuat embusan pasang surut menjadi paduan suara yang memikat. Itu bukan suara angin, melainkan panggilan nyanyian merdu yang berbicara langsung kepada jiwamu. Dalam keremangan penuh suara ini, batas antara pikiranmu sendiri dan bisikan batu perlahan memudar, dan mereka yang berlama-lama di sana tidak pernah keluar benar-benar sendirian.",
+      "name": "Gua Bisikan",
+      "particle": "menuju"
+    },
+    "1205": {
+      "description": "Makin dekat ke tepinya, air berubah menjadi hitam pekat, cermin gelap yang hanya memantulkan ketakutanmu sendiri. Kadang-kadang, riak raksasa memecah permukaannya, sekilas tanda lewatnya tentakel raksasa yang naik dari dasar sebelum tenggelam kembali ke dalam kehampaan. Tak seorang pun pernah menyelami jantung palung ini, karena Palung itu tidak menerima saksi mata.",
+      "name": "Palung Kedalaman",
+      "particle": "menuju"
+    },
+    "1206": {
+      "description": "Titik terdalam di perairan ini, ngarai bawah laut yang menukik ke dalam kegelapan mutlak. Tekanannya begitu besar sampai hanya sedikit makhluk yang bisa bertahan hidup di sana. Konon seekor makhluk purba tertidur di sana sejak awal zaman, penjaga rahasia tertua di dunia ini. Hanya mereka yang paling nekat yang berani mendekatinya.",
+      "name": "Ngarai Abisal",
+      "particle": "menuju"
+    },
+    "12": {
+      "description": "Dataran utara yang luas dan kosong, tanpa sesuatu yang benar-benar menarik.",
+      "name": "Hamparan",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "13": {
+      "description": "Jalan yang sulit dilalui, berlumpur dan lembap. Jalan Berawa menghubungkan Hamparan dengan Sungai Kepiting.",
+      "name": "Jalan Berawa",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "14": {
+      "description": "Danau besar tempat keluarga-keluarga suka berkumpul. Sungai Gaduh bermuara di sini, dan tepiannya yang paling terpencil berubah menjadi rawa yang tertutup gelagah.",
+      "name": "Danau Fatamorgana",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "15": {
+      "description": "Gunung Célestrum adalah gunung terbesar di wilayah ini. Dengan tinggi beberapa kilometer, Célestrum terlihat oleh semua orang. Konon gunung ini memakai nama sang dewi kuno. Selain itu, hanya satu orang yang pernah berhasil mendaki sampai ke puncaknya. Yang diingat orang hanyalah inisialnya: M-B. Lerengnya penuh gua yang dasarnya belum pernah ditemukan siapa pun.",
+      "name": "Gunung Célestrum",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "16": {
+      "description": "Jalan kecil yang berbahaya di tepi Sungai Gaduh. Hati-hati jangan sampai jatuh.",
+      "name": "Jalan Serigala",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "17": {
+      "description": "Desa oasis yang digemari para bangsawan Lembah Para Raja yang mencari kesejukan. Kelapa yang dipanen di sana terkenal di seluruh negeri dan dijual dengan harga selangit di pasar-pasar kerajaan. Langkanya lahan bangunan di sekitar mata air menjadikannya salah satu tempat yang paling diincar.",
+      "name": "Desa Kelapa",
+      "particle": "menuju",
+      "atParticle": "di",
+      "inParticle": "di"
+    },
+    "18": {
+      "description": "Sungai ini mendapat namanya dari suara gaduh arusnya yang deras, yang telah merenggut nyawa banyak penduduk desa.",
+      "name": "Sungai Gaduh",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "19": {
+      "description": "Pantai yang terbentuk oleh angin kencang dari Lembah Para Raja. Bukit Pasir melindungi Dataran Contre Bois dari panas dan mengalirkan air Sungai Gaduh sampai ke laut.",
+      "name": "Bukit Pasir",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "1999": {
+      "description": "Kapal kayu tua yang tampaknya masih kuat berkat perbaikan para pekerja. Kapal ini siap berangkat dan tinggal menunggu kedatanganmu.",
+      "name": "Kapal untuk Meninggalkan Pulau",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "2": {
+      "description": "Jalan kecil yang menghubungkan Mergagnan dengan pedesaan, dan sebaliknya.",
+      "name": "Jalan Pedesaan",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "21": {
+      "description": "Jalan yang sangat sering dilalui penduduk desa. Banyak pedagang keliling kecil membuka lapak di sana selama sehari sampai akhirnya terbentuk pasar yang sangat besar. Lebih jauh lagi, kios-kios lama yang sudah lama ditinggalkan hancur perlahan di bawah pasir.",
+      "name": "Jalan Keajaiban",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "22": {
+      "description": "Hutan rawan di tepi Claire de Ville, Hutan Melolong punya reputasi yang sangat buruk. Sarang bandit dan segala macam penjahat ini terutama mendapat namanya dari praktik-praktik mencurigakan ratusan tahun yang lalu. Para perampok masih bersembunyi di gua-gua yang menembus bukit-bukitnya.",
+      "name": "Hutan Melolong",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "23": {
+      "description": "Kota dagang besar dan pusat ekonomi, Claire de Ville tidak selalu seramah ini. Awalnya sangat miskin, kota ini berhasil berkembang pesat berkat banyaknya toko dan penginapan yang memberi banyak pilihan bagi para pengelana di wilayah ini. Claire de Ville juga dikenal karena ketenangan dan ketertibannya. Di bawah jalan-jalannya, terowongan yang digali pada masa miskinnya masih berkelok-kelok di dalam batu.",
+      "name": "Claire de Ville",
+      "particle": "menuju",
+      "atParticle": "di",
+      "inParticle": "di"
+    },
+    "24": {
+      "description": "Jalan yang sangat curam menuju Claire de Ville. Semuanya tergantung dari arah mana kamu melewatinya.",
+      "name": "Jalan Menanjak",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "25": {
+      "description": "Namanya sudah menjelaskan semuanya. Sungai yang sangat disukai para penjual ikan Claire de Ville. Di hilir, tepiannya berubah menjadi dataran lumpur yang dipenuhi kepiting.",
+      "name": "Sungai Kepiting",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "26": {
+      "description": "Kota yang damai di tepi Pantai Penjaga.",
+      "name": "Mergagnan",
+      "particle": "menuju",
+      "atParticle": "di",
+      "inParticle": "di"
+    },
+    "27": {
+      "description": "Hutan di tepi Gunung Célestrum. Pinggirannya merambat naik ke lereng gunung yang terjal.",
+      "name": "Hutan Célestrum",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "28": {
+      "description": "Pintu masuk kastel raja. Dikelilingi tembok tebal, kastel ini tampaknya mampu menahan segala serangan yang bisa dibayangkan.",
+      "name": "Gerbang Kastel",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "29": {
+      "description": "Aula raksasa yang dihiasi banyak karya seni.",
+      "name": "Balai Resepsi",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "3": {
+      "description": "Dataran luas di barat negeri, berbatasan dengan hutan besar dan dilintasi jalan besar.",
+      "name": "Buaian",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "32": {
+      "description": "Jalan menuju kastel Raja.",
+      "name": "Jalan Menuju Kastel Raja",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "33": {
+      "description": "",
+      "name": "Benua utama",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "39": {
+      "description": "Jalan setapak yang tenggelam dalam kabut tebal, diam tak bergerak dan tak jelas asalnya. Tidak ada penanda atau bentuk apa pun yang bisa menunjukkan letak tempat ini.",
+      "name": "Jalan Setapak Berkabut",
+      "particle": "menuju"
+    },
+    "40": {
+      "description": "Rumah tua bobrok yang berdiri dalam kabut tebal, seolah tergantung di antara dua dunia. Mustahil mengatakan dari mana asalnya, atau apakah rumah ini masih bagian dari dunia kita. Jendela-jendelanya yang retak memperlihatkan bayangan samar yang menari, sementara derit pelan terdengar dari dalam, gema dari sosok yang terlupakan.",
+      "name": "Rumah Hantu",
+      "particle": "menuju"
+    },
+    "41": {
+      "description": "Pelataran berlapis batu yang menghubungkan Boug-Coton dengan gerbang kastel kerajaan. Para utusan berpapasan di sana sebelum masuk ke kediaman raja. Di bawah lapisan batunya, lorong-lorong rahasia yang digali di dalam batu membentang sampai ke fondasi kastel.",
+      "name": "Pelataran Kastel",
+      "particle": "menuju",
+      "atParticle": "di",
+      "inParticle": "di"
+    },
+    "4": {
+      "description": "Hutan raksasa di selatan Buaian. Konon banyak pengelana yang tersesat di sana.",
+      "name": "Hutan Pak Tua",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "5": {
+      "description": "Jalan yang mendapat julukannya karena berkelok-kelok di tengah alam yang lebat di selatan Hutan Pak Tua. Di bawah tumbuhannya, masih tampak samar tembok-tembok rendah dari labirin kuno yang terlupakan.",
+      "name": "Jalan Labirin",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "6": {
+      "description": "Desa damai yang terkenal dengan penginapannya yang ramah. Di bawah penginapan itu terbentang ruang bawah tanah rahasia yang luas, digali langsung di dalam batu.",
+      "name": "Boug-Coton",
+      "particle": "menuju",
+      "atParticle": "di",
+      "inParticle": "di"
+    },
+    "7": {
+      "description": "Gurun pasir panas yang dinamai untuk menghormati raja-raja kuno di wilayah ini. Makam mereka yang setengah terkubur masih tersebar di antara bukit-bukit pasir.",
+      "name": "Lembah Para Raja",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "8": {
+      "description": "Persimpangan yang sangat besar yang menghubungkan jalan-jalan utama di barat Gunung Célestrum.",
+      "name": "Persimpangan Takdir",
+      "particle": "menuju",
+      "atParticle": "di"
+    },
+    "9": {
+      "description": "Jalan Raya dulu adalah urat nadi perdagangan, yang memungkinkan para pedagang, pengelana, dan karavan bepergian dengan cepat antara Buaian dan Ville Forte. Jalan ini telah dilewati bergenerasi-generasi saudagar, prajurit, dan petualang. Namun kini, jalan ini hanya bayangan dari masa lalunya: perang, waktu, dan pengabaian membuatnya tinggal puing. Yang tersisa hanya beberapa batu jalan tua yang gompal, saksi bisu masa lalu yang makmur.",
+      "name": "Jalan Raya",
+      "particle": "menuju",
+      "atParticle": "di"
+    }
+  },
+  "map_types": {
+    "abyss": {
+      "name": "",
+      "prefix": "ke"
+    },
+    "be": {
+      "name": "Pantai",
+      "prefix": "ke"
+    },
+    "castleEntrance": {
+      "name": "",
+      "prefix": "ke"
+    },
+    "castleThrone": {
+      "name": "",
+      "prefix": "ke"
+    },
+    "cavern": {
+      "name": "",
+      "prefix": "ke"
+    },
+    "ci": {
+      "name": "Kota",
+      "prefix": "ke"
+    },
+    "continent": {
+      "name": "",
+      "prefix": "ke"
+    },
+    "creek": {
+      "name": "",
+      "prefix": "ke"
+    },
+    "crystalCavern": {
+      "name": "Gua kristal",
+      "prefix": "ke"
+    },
+    "de": {
+      "name": "Gurun",
+      "prefix": "ke"
+    },
+    "fo": {
+      "name": "Hutan",
+      "prefix": "ke"
+    },
+    "iceBeach": {
+      "name": "Pantai es",
+      "prefix": "ke"
+    },
+    "la": {
+      "name": "Danau",
+      "prefix": "ke"
+    },
+    "mine": {
+      "name": "Tambang",
+      "prefix": "ke"
+    },
+    "mo": {
+      "name": "Gunung",
+      "prefix": "ke"
+    },
+    "pl": {
+      "name": "Dataran",
+      "prefix": "ke"
+    },
+    "pveExit": {
+      "name": "",
+      "prefix": "ke"
+    },
+    "ri": {
+      "name": "Sungai",
+      "prefix": "ke"
+    },
+    "ro": {
+      "name": "Jalan",
+      "prefix": "ke"
+    },
+    "ruins": {
+      "name": "Reruntuhan",
+      "prefix": "ke"
+    },
+    "testZone": {
+      "name": "",
+      "prefix": "ke"
+    },
+    "tundra": {
+      "name": "Tundra",
+      "prefix": "ke"
+    },
+    "vi": {
+      "name": "Desa",
+      "prefix": "ke"
+    },
+    "volcano": {
+      "name": "Gunung api",
+      "prefix": "ke"
+    },
+    "blessedDoors": {
+      "name": "",
+      "prefix": "ke"
+    },
+    "icePeak": {
+      "name": "Puncak",
+      "prefix": "ke"
+    },
+    "undergroundLake": {
+      "name": "Danau",
+      "prefix": "ke"
+    },
+    "dragonsNest": {
+      "name": "",
+      "prefix": "ke"
+    },
+    "hauntedHouse": {
+      "name": "",
+      "prefix": "ke"
+    },
+    "mistyPath": {
+      "name": "",
+      "prefix": "ke"
+    }
+  },
+  "petTags": {
+    "flying": "bisa terbang",
+    "aquatic": "nyaman di air",
+    "nocturnal": "bisa melihat dalam gelap",
+    "fire": "menguasai api",
+    "keenNose": "berpenciuman tajam",
+    "mount": "bisa kamu tunggangi",
+    "heavy": "sangat berat",
+    "intimidating": "mengesankan",
+    "climber": "memanjat pohon",
+    "grazer": "memakan rumput",
+    "diver": "menyelam di air"
+  },
+  "biomes": {
+    "forest": "Hutan",
+    "mountain": "Gunung",
+    "desert": "Gurun",
+    "swamp": "Rawa",
+    "ruins": "Reruntuhan",
+    "cave": "Gua",
+    "plains": "Dataran",
+    "coast": "Pesisir"
+  },
+  "missions": {
+    "anyFight_one": "Lakukan {{count}} pertarungan",
+    "anyFight_other": "Lakukan {{count}} pertarungan",
+    "bigFeast": "Hadiri pesta makan besar",
+    "buyApartment": "Miliki sebuah hunian",
+    "buyHome": "Beli rumah",
+    "buyApartments": "Miliki {{count}} hunian",
+    "buyGuildPetFood_one": "Beli {{count}} makanan peliharaan",
+    "buyGuildPetFood_other": "Beli {{count}} makanan peliharaan",
+    "buyItemFromAlderic": "Beli item dari Aldéric",
+    "buyTokensFromShop_one": "Beli {{count}} token {emote:unitValues.token} di pedagang token",
+    "buyTokensFromShop_other": "Beli {{count}} token {emote:unitValues.token} di pedagang token",
+    "buyUltimateSoups_one": "Beli setidaknya {{count}} sup pamungkas",
+    "buyUltimateSoups_other": "Beli setidaknya {{count}} sup pamungkas",
+    "chooseClass": "Pilih kelas selain {emote:classes.0} Rekrut",
+    "chooseClassTier": "Miliki kelas level {{variantText}} atau lebih",
+    "collectMaterials_one": "Kumpulkan {{count}} material dengan kelangkaan {{variantText}} atau lebih tinggi",
+    "collectMaterials_other": "Kumpulkan {{count}} material dengan kelangkaan {{variantText}} atau lebih tinggi",
+    "collectRent": "Ambil uang sewa sebuah hunian",
+    "commandFightHistory": "Lihat riwayat pertarungan",
+    "commandHelp": "Gunakan perintah {command:help}",
+    "commandMap": "Gunakan perintah {command:map}",
+    "commandMission": "Gunakan perintah {command:missions}",
+    "commandReport": "Gunakan perintah {command:report}",
+    "cookPotionRarity": "Masak ramuan dengan kelangkaan {{variantText}} atau lebih tinggi",
+    "cookRecipes_one": "Buat {{count}} resep",
+    "cookRecipes_other": "Buat {{count}} resep",
+    "cultivatePlants_one": "Panen {{count}} tanaman",
+    "cultivatePlants_other": "Panen {{count}} tanaman",
+    "getAncestralTrees_one": "Panen atau beli {{count}} tunas pohon leluhur",
+    "getAncestralTrees_other": "Panen atau beli {{count}} tunas pohon leluhur",
+    "dailyPotionsStock": "Beli seluruh stok ramuan hari ini",
+    "depositChestItem_one": "Simpan {{count}} item di peti rumahmu",
+    "depositChestItem_other": "Simpan {{count}} item di peti rumahmu",
+    "depositGuildTreasury_one": "Lakukan {{count}} setoran ke perbendaharaan guild-mu",
+    "depositGuildTreasury_other": "Lakukan {{count}} setoran ke perbendaharaan guild-mu",
+    "doReports_one": "Buat {{count}} laporan",
+    "doReports_other": "Buat {{count}} laporan",
+    "drinkAlcohol": "Minum minuman beralkohol",
+    "drinkEnergyPotion_one": "Minum {{count}} ramuan energi",
+    "drinkEnergyPotion_other": "Minum {{count}} ramuan energi",
+    "drinkPotionRarity": "Minum ramuan dengan kelangkaan {{variantText}} atau lebih tinggi",
+    "drinkPotionWithoutEffect_one": "Minum {{count}} ramuan tanpa efek",
+    "drinkPotionWithoutEffect_other": "Minum {{count}} ramuan tanpa efek",
+    "drinkPotion_one": "Minum {{count}} ramuan",
+    "drinkPotion_other": "Minum {{count}} ramuan",
+    "earnLifePoints_one": "Dapatkan {{count}} poin nyawa {emote:unitValues.health}",
+    "earnLifePoints_other": "Dapatkan {{count}} poin nyawa {emote:unitValues.health}",
+    "earnMoney": "Kumpulkan {{count, number}} {emote:unitValues.money}",
+    "earnPoints": "Dapatkan {{count, number}} {emote:unitValues.score}",
+    "earnTokens_one": "Dapatkan {{count}} token {emote:unitValues.token}",
+    "earnTokens_other": "Dapatkan {{count}} token {emote:unitValues.token}",
+    "earnTokensInOneExpedition_one": "Dapatkan {{count}} token {emote:unitValues.token} dalam satu ekspedisi",
+    "earnTokensInOneExpedition_other": "Dapatkan {{count}} token {emote:unitValues.token} dalam satu ekspedisi",
+    "earnXP": "Dapatkan {{count, number}} {emote:unitValues.xp}",
+    "enchantItem": "Mantrai senjata atau perisai",
+    "exploreDifferentPlaces": "Jelajahi {{count}} tempat berbeda",
+    "fightAttacks": "Lakukan {{count}} {{variantText}} dalam pertarungan",
+    "fightHealthPercent_one": "Menangkan {{count}} pertarungan dengan sisa nyawa kurang dari {{variantText}}%",
+    "fightHealthPercent_other": "Menangkan {{count}} pertarungan dengan sisa nyawa kurang dari {{variantText}}%",
+    "fightMinTurns_one": "Menangkan {{count}} pertarungan yang berlangsung setidaknya {{variantText}} giliran",
+    "fightMinTurns_other": "Menangkan {{count}} pertarungan yang berlangsung setidaknya {{variantText}} giliran",
+    "fightStreak": "Lakukan pertarungan selama {{count}} hari berturut-turut",
+    "findOrBuyItem_one": "Temukan atau beli {{count}} item",
+    "findOrBuyItem_other": "Temukan atau beli {{count}} item",
+    "finishWithAttack": "{{count}} kali habisi lawanmu dengan {{variantText}}",
+    "fromPlaceToPlace": "{{variantText}}",
+    "gainRage_one": "Dapatkan {{count}} poin amarah {emote:unitValues.rage} dengan mengalahkan hewan liar",
+    "gainRage_other": "Dapatkan {{count}} poin amarah {emote:unitValues.rage} dengan mengalahkan hewan liar",
+    "goToPlace": "Bepergian ke {{variantText}}",
+    "guildDailyFromSomeoneElse": "Terima hadiah guild tanpa mengklaimnya sendiri",
+    "guildDaily_one": "Terima {{count}} hadiah guild",
+    "guildDaily_other": "Terima {{count}} hadiah guild",
+    "guildHasPoints": "Bantu guild-mu memiliki lebih dari {{count, number}} poin guild {emote:unitValues.guildPoint}",
+    "guildLevel": "Jadilah anggota guild level {{count, number}} atau lebih",
+    "haveItemRarity": "Miliki perlengkapan dengan kelangkaan {{variantText}} atau lebih baik",
+    "havePet": "Bawa peliharaan bersamamu",
+    "haveGardenTalisman": "Miliki $t(models:talisman.remoteHarvest)",
+    "depositPetInShelter": "Titipkan atau lepaskan peliharaanmu",
+    "petCaress": "Belai peliharaanmu",
+    "petAssistedFight": "Dapatkan bantuan peliharaanmu dalam pertarungan",
+    "havePotions": "Miliki {{count}} ramuan sekaligus",
+    "healInBed_one": "Pulihkan dirimu {{count}} kali di tempat tidur",
+    "healInBed_other": "Pulihkan dirimu {{count}} kali di tempat tidur",
+    "innMeal_one": "Makan {{count}} kali di penginapan",
+    "innMeal_other": "Makan {{count}} kali di penginapan",
+    "joinGuild": "Bergabung dengan guild atau buat guild",
+    "joinGuildHouse": "Jadilah bagian dari wilayah guild",
+    "joinMemberOnBoat": "Susul anggota lain ke pulau",
+    "joinPVEIsland": "Pergi ke pulau misterius",
+    "kingsMoneyValue": "Dapatkan kurang dari 6500 {emote:unitValues.money} dari uang raja",
+    "maxTokensReached_one": "Capai jumlah maksimum token {emote:unitValues.token} {{count}} kali",
+    "maxTokensReached_other": "Capai jumlah maksimum token {emote:unitValues.token} {{count}} kali",
+    "meetDifferentPlayers_one": "Temui {{count}} pemain berbeda",
+    "meetDifferentPlayers_other": "Temui {{count}} pemain berbeda",
+    "meetGruffo": "Temui Gruffo",
+    "meetHermit": "Temui seorang pertapa",
+    "meetSirRowan_one": "Terima {{count}} nasihat bertarung dari Sir Rowan",
+    "meetSirRowan_other": "Terima {{count}} nasihat bertarung dari Sir Rowan",
+    "meetTalvar": "Temui Talvar",
+    "meetVelanna": "Temui Velanna",
+    "meetOracle": "Temui sang Peramal atau sang ahli astronomi",
+    "meetAllOracles": "Temui sang Peramal dan sang ahli astronomi",
+    "contributeToBlessing_one": "Sumbangkan {{count, number}} {emote:unitValues.money} untuk berkah",
+    "contributeToBlessing_other": "Sumbangkan {{count, number}} {emote:unitValues.money} untuk berkah",
+    "doExpeditions_one": "Berhasil dalam {{count}} ekspedisi peliharaan",
+    "doExpeditions_other": "Berhasil dalam {{count}} ekspedisi peliharaan",
+    "longExpedition": "Berhasil dalam ekspedisi yang berlangsung setidaknya {{variantText}}",
+    "dangerousExpedition": "Berhasil dalam ekspedisi dengan tingkat bahaya \"{{variantText}}\" atau lebih tinggi",
+    "expeditionStreak_one": "Berhasil dalam {{count}} ekspedisi berturut-turut",
+    "expeditionStreak_other": "Berhasil dalam {{count}} ekspedisi berturut-turut",
+    "dailyStreak_one": "Selesaikan misi harian {{count}} hari berturut-turut",
+    "dailyStreak_other": "Selesaikan misi harian {{count}} hari berturut-turut",
+    "showCloneToTalvar": "Tunjukkan klon kepada Talvar",
+    "petEarnHealth": "Dapatkan nyawa berkat peliharaan",
+    "plantSeed": "Tanam benih di kebunmu",
+    "reachCookingLevel": "Jadilah $t(models:cooking.grades.roaster) dalam memasak",
+    "reachGlory": "Miliki {{count}} poin kejayaan {emote:unitValues.glory} atau lebih",
+    "reachLevel": "Capai level {{count}}",
+    "reachScore": "Miliki skor lebih dari {{count}} {emote:unitValues.score}",
+    "recoverAlteration_one": "Pulih dari {{count}} gangguan",
+    "recoverAlteration_other": "Pulih dari {{count}} gangguan",
+    "replaceMission": "Ganti sebuah misi",
+    "sellItemWithGivenCost_one": "Jual {{count}} perlengkapan dengan harga lebih dari {{variantText}} {emote:unitValues.money}",
+    "sellItemWithGivenCost_other": "Jual {{count}} perlengkapan dengan harga lebih dari {{variantText}} {emote:unitValues.money}",
+    "sellItems_one": "Jual {{count}} item",
+    "sellItems_other": "Jual {{count}} item",
+    "sellOrTradePet": "Jual peliharaan kepada pemain lain",
+    "showPetsToTalvar_one": "Tunjukkan {{count}} hewan kepada Talvar",
+    "showPetsToTalvar_other": "Tunjukkan {{count}} hewan kepada Talvar",
+    "sleepInInn": "Tidur di penginapan",
+    "spendGems": "Belanjakan permata {emote:unitValues.gem}",
+    "spendMoney": "Belanjakan {{count, number}} {emote:unitValues.money}",
+    "spendTokens_one": "Belanjakan {{count}} token {emote:unitValues.token} di {command:report}",
+    "spendTokens_other": "Belanjakan {{count}} token {emote:unitValues.token} di {command:report}",
+    "tamedPet": "Miliki peliharaan yang jinak atau terlatih",
+    "trainedPet": "Miliki peliharaan yang terlatih",
+    "travelHours_one": "Lakukan {{count}} perjalanan setidaknya selama {{variantText}}",
+    "travelHours_other": "Lakukan {{count}} perjalanan setidaknya selama {{variantText}}",
+    "unlock": "Bebaskan seseorang dari penjara",
+    "upgradeHomeLevel": "Tingkatkan rumahmu ke level {{variantText}}",
+    "upgradeItem": "Tingkatkan senjata atau perisai",
+    "upgradeEpicItemLevel5": "Tingkatkan senjata atau perisai dengan kelangkaan epik atau lebih tinggi ke level 5",
+    "visitCityNpc": "Kunjungi toko serba ada di sebuah kota",
+    "wealthyPayForPVEIsland": "Beli perjalanan ke pulau misterius dengan harga maksimum",
+    "winBoss_one": "Kalahkan {{count}} monster",
+    "winBoss_other": "Kalahkan {{count}} monster",
+    "winAnyBossWithDifferentClasses_one": "Kalahkan {{count}} bos",
+    "winAnyBossWithDifferentClasses_other": "Kalahkan bos dengan menggunakan {{count}} kelas berbeda",
+    "winBossWithDifferentClasses_one": "Kalahkan bos terakhir sebuah pulau (hanya bos terakhir di setiap pulau yang dihitung)",
+    "winBossWithDifferentClasses_other": "Kalahkan bos terakhir pulau dengan menggunakan {{count}} kelas berbeda (hanya bos terakhir di setiap pulau yang dihitung)"
+  },
+  "missionVariants": {
+    "default": "{{variant}}",
+    "collectMaterials": "$t(models:materialRarityNames.{{variant}})",
+    "visitCityNpc": "$t(models:cityNpcNames.{{variant}})",
+    "drinkPotionRarity": "$t(items:rarities.{{variant}})",
+    "cookPotionRarity": "$t(items:rarities.{{variant}})",
+    "haveItemRarity": "$t(items:rarities.{{variant}})",
+    "fightMinTurns": "{{variant}}",
+    "fromPlaceToPlace_order": "Pergi dari {{place1}} ke {{place2}} dalam waktu kurang dari {{time}} jam",
+    "fromPlaceToPlace_noOrder": "Pergi dari {{place1}} ke {{place2}} (atau sebaliknya) dalam waktu kurang dari {{time}} jam",
+    "fromPlaceToPlace_secondPart": "Capai {{place}} sebelum {{time}}",
+    "goToPlace": "{emote:mapTypes.{{mapType}}} $t(models:map_locations.{{variant}}.name)",
+    "fightAttacks": "{emote:fightActions.{{variant}}} $t(models:fight_actions.{{variant}}.name, {\"count\": {{count}}})",
+    "finishWithAttack": "{emote:fightActions.{{variant}}} $t(models:fight_actions.{{variant}}.name, {\"count\": {{count}}})"
+  },
+  "materialRarityNames": {
+    "1": "umum",
+    "2": "tak umum",
+    "3": "langka"
+  },
+  "cityNpcNames": {
+    "1": "$t(commands:report.city.shops.royalMarket.label)",
+    "2": "$t(commands:report.city.shops.generalShop.label)",
+    "3": "$t(commands:report.city.shops.stockExchange.label)",
+    "4": "$t(commands:report.city.shops.tanner.label)",
+    "5": "$t(commands:report.city.shops.herbalist.label)",
+    "6": "$t(commands:report.city.shops.lumberjack.label)",
+    "7": "$t(commands:report.city.shops.veterinarian.label)",
+    "8": "$t(commands:report.city.shops.materialMerchant.label)",
+    "9": "$t(commands:report.city.shops.apothecary.label)"
+  },
+  "monsters": {
+    "giantFish": {
+      "name": "Ikan raksasa",
+      "description": "Ikan yang begitu besar sampai tak ada tali pancing yang bisa menahannya. Di luar air, ia tidak menggelepar: ia berdiri di atas ekornya, menggigit apa pun yang ada dalam jangkauan, dan menyemburkan air danau ke wajah para pemancing."
+    },
+    "boar": {
+      "name": "Babi hutan",
+      "description": "Babi hutan yang besar dengan taring tajam. Ia kabur selama masih bisa, tetapi begitu terpojok, ia menyeruduk dengan kepala tertunduk dan tidak mau melepaskan lawannya lagi."
+    },
+    "mercenary": {
+      "name": "Tentara bayaran",
+      "description": "Pendekar pedang sewaan yang terbiasa dengan segala macam pertarungan. Dia bertarung dengan cepat dan rapi, meluangkan waktu untuk menilai lawannya, dan tidak pernah menyerang lebih keras daripada bayarannya."
+    },
+    "blackKnight": {
+      "name": "Ksatria Tanpa Lambang",
+      "description": "Ksatria berzirah hitam dengan perisai tanpa lambang yang berkuda di semua jalan di Negeri ini. Dia bertarung dengan ketepatan seorang ahli senjata, menahan pukulan tanpa gentar di balik perisainya, dan hanya beradu pedang dengan mereka yang dia hormati."
+    },
+    "sorren": {
+      "name": "Sorren",
+      "description": "Duelis yang dingin dan cepat, yang merebut gelar juara arena dari Brann. Dia mengamati lawannya lama-lama dan menyerang tepat di bagian yang sudah terluka."
+    },
+    "corruptGuard": {
+      "name": "Penjaga korup",
+      "description": "Penjaga yang memanfaatkan seragam kotanya untuk memeras orang yang lewat. Bersenjata lengkap dan terlindung perisainya, dia menyerang dengan keras dan mengandalkan jabatannya agar tidak pernah dilaporkan."
+    },
+    "bandit": {
+      "name": "Bandit",
+      "description": "Perampok jalanan yang mengintai pengelana yang sendirian. Cepat dan tak kenal malu, dia lebih suka menyerang tiba-tiba lalu kabur membawa kantong uang daripada bertarung secara jujur."
+    },
+    "forestTroll": {
+      "name": "Troll hutan",
+      "description": "Troll besar yang hidup di hutan. Sangat kuat dan sangat tangguh, ia juga sangat agresif dan menyerang apa pun yang bergerak. Ia sangat berbahaya bagi para petualang yang menjelajahi hutan."
+    },
+    "spider": {
+      "name": "Laba-laba",
+      "description": "Laba-laba besar berbulu. Berasal dari spesies yang tidak dikenal, ia menyerang semua pengelana yang mendekati sarangnya. Selain berbisa, ia juga bisa menembakkan benang sutra untuk melumpuhkan mangsanya."
+    },
+    "magmaTitan": {
+      "name": "Titan magma",
+      "description": "Monster terkuat di pulau ini. Tubuhnya yang membara mampu melelehkan batu yang paling keras. Sangat sedikit petualang yang berhasil mengalahkannya, dan menyerangnya sendirian akan sangat berbahaya."
+    },
+    "rockGolem": {
+      "name": "Golem batu",
+      "description": "Golem batu raksasa yang digerakkan oleh keinginan untuk meremukkan apa pun yang mendekatinya. Ia sangat lambat, tetapi serangannya menghancurkan."
+    },
+    "skeleton": {
+      "name": "Tengkorak",
+      "description": "Tengkorak aneh yang tampaknya dulu seorang pejuang. Ia terlihat lemah, tetapi sebenarnya sangat berbahaya, dan banyak yang sudah lengah dibuatnya."
+    },
+    "slimyMutant": {
+      "name": "Mutan Lumpur",
+      "description": "Mutan Lumpur adalah monster yang bisa meniru monster lain atau langsung meniru lawannya. Ia sangat serbabisa dan mampu menyesuaikan diri dengan segala situasi."
+    },
+    "whiteWolf": {
+      "name": "Serigala putih",
+      "description": "Pemangsa yang ganas dan lincah. Cakarnya yang tajam bisa menentukan akhir hidupmu. Hawa dingin dan jalan yang berliku memberinya keuntungan besar atas para petualang yang ceroboh."
+    },
+    "shinyElementary": {
+      "name": "Elemental berkilau",
+      "description": "Makhluk yang lahir dari kristal-kristal gua. Ia tidak akan ragu memakai kekuatan elementalnya untuk melemparmu ke ujung jalan."
+    },
+    "crocodile": {
+      "name": "Buaya",
+      "description": "Buaya besar yang mengerikan, sedang mencari petualang untuk dijadikan santapan."
+    },
+    "yukiOnna": {
+      "name": "Yuki-Onna",
+      "description": "Roh perempuan salju. Dia sangat cantik, tetapi juga sangat berbahaya. Dia bisa membekukan mangsanya hanya dengan satu tatapan dan melenyapkannya di dalam salju."
+    },
+    "captainCrow": {
+      "name": "Kapten Crow",
+      "description": "Jiwa terkutuk dari bajak laut yang paling ditakuti, Kapten Crow menghantui Teluk Arwah sejak kematiannya yang tragis. Tatapannya yang membara dan tawanya yang mengerikan membekukan darah mereka yang berani memasuki perairan terkutuknya."
+    },
+    "celestialGuardian": {
+      "name": "Penjaga langit",
+      "description": "Penjaga gerbang suci. Menghalangi para petualang untuk lewat adalah tugasnya, dan ia akan memakai palu sucinya agar kamu paham bahwa kamu tidak diterima di sini."
+    },
+    "maleIceDragon": {
+      "name": "Penguasa es",
+      "description": "Naga megah bersisik kristal yang berkuasa dari puncak-puncak es. Bertengger di puncak tertinggi, ia mengawasi wilayahnya dengan waspada. Napas esnya bisa mengubah seorang petualang menjadi patung es dalam beberapa detik, dan cakarnya yang tajam memungkinkannya menukik ke arah mangsa dari ketinggian dengan ketepatan yang mematikan."
+    },
+    "femaleIceDragon": {
+      "name": "Ratu es",
+      "description": "Naga betina menakutkan yang dengan ganas melindungi harta dan anak-anaknya di kedalaman beku sarangnya. Lebih agresif daripada pasangannya, ia tidak ragu melampiaskan murkanya kepada siapa pun yang berani mendekati sarangnya. Sisiknya berkilauan seperti berlian dan ekornya bisa menghancurkan es yang paling tebal dengan sekali hantam."
+    },
+    "turtle": {
+      "name": "Penyu Raksasa",
+      "description": "Penyu raksasa yang beristirahat dengan tenang di lagunanya. Saat terancam, ia berlindung di dalam tempurungnya sebelum menyemburkan air dengan kuat yang mampu merobohkan musuh-musuhnya. Seribu tahun bertahan hidup telah mengubah tempurung ini menjadi benteng dari zat tanduk dan lumut kerak yang seolah tak sanggup lagi dikikis oleh waktu."
+    },
+    "waterSpirit": {
+      "name": "Roh laut",
+      "description": "Makhluk selincah pemangsa yang mampu muncul entah dari mana untuk melakukan penyergapan mematikan. Napas esnya membekukan lawan di tempat, sementara semburan airnya yang kuat dan gelombang pasangnya yang menghancurkan tidak memberi jeda sedikit pun. Ia bahkan bisa menyerap kekuatan ombak untuk menyembuhkan lukanya."
+    },
+    "mermaid": {
+      "name": "Putri duyung",
+      "description": "Setengah perempuan setengah ikan, makhluk menawan ini memikat mangsanya dengan nyanyian yang menyihir sebelum menghabisi mereka dengan ciuman beku. Jeritannya yang melengking bergema seperti panggilan dari kedalaman, dan rayuannya yang dingin melumpuhkan bahkan mereka yang paling berani. Jarang ada yang akhirnya tidak menyerah pada godaannya."
+    },
+    "kraken": {
+      "name": "Kraken",
+      "description": "Titan dari kedalaman laut dengan tentakel besar yang menghantam dengan kekuatan dahsyat. Ia mengorosi mangsanya dengan semburan tinta hitam, mencekiknya dalam dekapan abisalnya, dan bisa memicu maelstrom yang mampu menelan segalanya. Gerakannya lamban, tetapi menyembunyikan kekuatan yang luar biasa."
+    },
+    "leviathan": {
+      "name": "Leviathan",
+      "description": "Penguasa samudra yang tak terbantahkan, mampu memanggil petir langit dan melepaskan air bah bagaikan kiamat. Taringnya yang tajam mencabik apa pun yang dilewatinya, dan kelaparan kuburnya tak pernah terpuaskan. Kadang, saat terbawa amarah buta, ia menciptakan maelstrom yang begitu ganas sampai hanya menyisakan jejak puing dan kesunyian."
+    }
+  },
+  "objects": {
+    "0": "Slot kosong",
+    "1": "Bendera perdamaian",
+    "10": "Sepatu lari",
+    "11": "Berkah langit",
+    "12": "Kepingan obsidian",
+    "13": "Daun kering",
+    "14": "Apel merah",
+    "15": "Apel hijau",
+    "16": "Wadah hati",
+    "17": "Buku mantra jilid 1",
+    "18": "Buku mantra jilid 2",
+    "19": "Buku mantra jilid 3",
+    "2": "Dadu ajaib",
+    "20": "Buku mantra jilid 4",
+    "21": "Rosario mistis",
+    "22": "Bendera kematian",
+    "23": "Bunga kerajaan",
+    "24": "Tong logam",
+    "25": "Lilin tua",
+    "26": "Pot terakota",
+    "27": "Saksofon ajaib",
+    "28": "Gitar mengerikan",
+    "29": "Kartu bank",
+    "3": "Berlian Keraunik",
+    "30": "Kaki mekanis",
+    "31": "Kucing imut bermata laser",
+    "32": "Kyusendok",
+    "33": "Labu",
+    "34": "Boneka beruang",
+    "35": "Magnet",
+    "36": "Plester luka",
+    "37": "Ski licin",
+    "38": "Jimat siklon",
+    "39": "Kekuatan Nayru",
+    "4": "Bunga harapan",
+    "40": "Cincin malaikat tak bernyawa",
+    "41": "Guci berhias minotaur",
+    "42": "Jam si kelinci",
+    "43": "Banananas split",
+    "44": "Apel pohon besar",
+    "45": "Jimat Midas",
+    "46": "Bintang jatuh",
+    "47": "Kyuran",
+    "48": "Akselerator partikel",
+    "49": "Hand sanitizer",
+    "5": "Bulan Mojaro",
+    "50": "Sepatu bot Pegasus",
+    "51": "Nimbus 2000",
+    "52": "Sabun licin",
+    "53": "Medali jasa",
+    "54": "Terompet berburu",
+    "55": "Kantong uang pencuri",
+    "56": "Mesin slot",
+    "57": "Sepatu hak tinggi",
+    "58": "Cincin pertahanan",
+    "59": "Chocobrie",
+    "6": "Bola kaca ajaib",
+    "60": "Perusahaan multinasional",
+    "61": "Voltou",
+    "62": "Mata Fatalis",
+    "63": "Linggis",
+    "64": "Lego",
+    "65": "Harmonika waktu",
+    "66": "Serat optik",
+    "67": "Kars",
+    "68": "Tardis",
+    "69": "Musik",
+    "7": "Rantai ajaib",
+    "70": "Tempat tidur",
+    "71": "Figurin Buzz Lightyear",
+    "72": "Matahari",
+    "73": "Tiket roller coaster",
+    "74": "Cabai",
+    "75": "Defibrilator",
+    "76": "Makanan anjing",
+    "77": "Dokter saku",
+    "78": "Jantung buatan",
+    "79": "Program doping",
+    "8": "Daun angin",
+    "80": "Baterai lemah",
+    "81": "Baterai penuh",
+    "82": "Skrip Easy",
+    "83": "Roket kardus",
+    "84": "Semanggi berdaun 4",
+    "85": "Tisu toilet",
+    "86": "Bintang Takdir",
+    "87": "Gitar listrik",
+    "88": "Kartu SYM",
+    "89": "Ikan mati",
+    "9": "Kunci berkarat",
+    "90": "Jimat Katak",
+    "91": "Sputnik",
+    "92": "Peluit pemikat gagak",
+    "93": "Kartu Kiwi",
+    "94": "911"
+  },
+  "pets": {
+    "0_female": "Tanpa peliharaan",
+    "0_male": "Tanpa peliharaan",
+    "100_male": "Hantu",
+    "100_female": "Hantu",
+    "101_male": "Vampir",
+    "101_female": "Vampir",
+    "102_male": "Peri jantan",
+    "102_female": "Peri",
+    "103_male": "Bulu babi",
+    "103_female": "Bulu babi",
+    "10_female": "Ayam betina",
+    "10_male": "Ayam jago",
+    "11_female": "Burung",
+    "11_male": "Burung",
+    "12_female": "Bebek betina",
+    "12_male": "Bebek",
+    "13_female": "Kuda betina",
+    "13_male": "Kuda jantan",
+    "14_female": "Kura-kura",
+    "14_male": "Kura-kura",
+    "15_female": "Ular",
+    "15_male": "Ular",
+    "16_female": "Kadal betina",
+    "16_male": "Kadal",
+    "17_female": "Domba betina",
+    "17_male": "Domba jantan",
+    "18_female": "Kambing betina",
+    "18_male": "Kambing jantan",
+    "19_female": "Kalkun betina",
+    "19_male": "Kalkun",
+    "1_female": "Anjing betina",
+    "1_male": "Anjing",
+    "20_female": "Rubah betina",
+    "20_male": "Rubah",
+    "21_female": "Beruang betina",
+    "21_male": "Beruang",
+    "22_female": "Koala",
+    "22_male": "Koala",
+    "23_female": "Katak",
+    "23_male": "Kodok",
+    "24_female": "Monyet betina",
+    "24_male": "Monyet",
+    "25_female": "Penguin",
+    "25_male": "Penguin",
+    "26_female": "Burung hantu",
+    "26_male": "Burung hantu bertanduk",
+    "27_female": "Kelelawar",
+    "27_male": "Kelelawar",
+    "28_female": "Serigala betina",
+    "28_male": "Serigala",
+    "29_female": "Babi hutan betina",
+    "29_male": "Babi hutan",
+    "2_female": "Pudel",
+    "2_male": "Pudel",
+    "30_female": "Singa laut",
+    "30_male": "Anjing laut",
+    "31_female": "Kuda nil",
+    "31_male": "Kuda nil",
+    "32_female": "Llama betina",
+    "32_male": "Llama",
+    "33_female": "Angsa putih",
+    "33_male": "Angsa putih",
+    "34_female": "Flamingo",
+    "34_male": "Flamingo",
+    "35_female": "Rakun betina",
+    "35_male": "Rakun",
+    "36_female": "Sigung",
+    "36_male": "Sigung Eropa",
+    "37_female": "Luak betina",
+    "37_male": "Luak",
+    "38_female": "Beaver",
+    "38_male": "Beaver",
+    "39_female": "Kungkang betina",
+    "39_male": "Kungkang",
+    "3_female": "Kucing betina",
+    "3_male": "Kucing",
+    "40_female": "Tupai tanah",
+    "40_male": "Tupai tanah",
+    "41_female": "Landak betina",
+    "41_male": "Landak",
+    "42_female": "Beruang kutub betina",
+    "42_male": "Beruang kutub",
+    "43_female": "Panda",
+    "43_male": "Panda",
+    "44_female": "Kalajengking betina",
+    "44_male": "Kalajengking",
+    "45_female": "Buaya",
+    "45_male": "Buaya",
+    "46_female": "Gajah betina",
+    "46_male": "Gajah",
+    "47_female": "Zebra betina",
+    "47_male": "Zebra",
+    "48_female": "Badak",
+    "48_male": "Badak",
+    "49_female": "Unta Arab betina",
+    "49_male": "Unta Arab",
+    "4_female": "Kucing hitam betina",
+    "4_male": "Kucing hitam",
+    "50_female": "Unta betina",
+    "50_male": "Unta",
+    "51_female": "Jerapah",
+    "51_male": "Jerapah",
+    "52_female": "Kanguru",
+    "52_male": "Kanguru",
+    "53_female": "Merak betina",
+    "53_male": "Merak",
+    "54_female": "Burung beo",
+    "54_male": "Burung beo",
+    "55_female": "Berang-berang",
+    "55_male": "Berang-berang",
+    "56_female": "Harimau betina",
+    "56_male": "Harimau",
+    "57_female": "Singa betina",
+    "57_male": "Singa",
+    "58_female": "Elang",
+    "58_male": "Elang",
+    "59_female": "Dodo",
+    "59_male": "Dodo",
+    "5_female": "Tikus rumah",
+    "5_male": "Hewan pengerat",
+    "60_female": "Macan tutul betina",
+    "60_male": "Macan tutul",
+    "61_female": "Mamut",
+    "61_male": "Mamut",
+    "62_female": "Merpati putih",
+    "62_male": "Merpati putih",
+    "63_female": "Unicorn",
+    "63_male": "Unicorn",
+    "64_female": "Naga betina",
+    "64_male": "Naga",
+    "65_female": "T-Rex",
+    "65_male": "T-Rex",
+    "66_female": "Angel",
+    "66_male": "Stitch",
+    "67_female": "Nyonya salju",
+    "67_male": "Manusia salju",
+    "68_female": "Bebek merah menyala betina",
+    "68_male": "Bebek merah menyala",
+    "69_female": "Nyonya salju",
+    "69_male": "Manusia salju",
+    "6_female": "Hamster",
+    "6_male": "Hamster",
+    "70_female": "Alien betina",
+    "70_male": "Alien",
+    "71_female": "Gurita betina",
+    "71_male": "Gurita",
+    "72_female": "Penguin",
+    "72_male": "Penguin",
+    "73_female": "Ikan",
+    "73_male": "Ikan",
+    "74_female": "Ikan tropis",
+    "74_male": "Ikan tropis",
+    "75_female": "Ikan buntal",
+    "75_male": "Ikan buntal",
+    "76_female": "Ubur-ubur",
+    "76_male": "Ubur-ubur",
+    "77_female": "Hiu",
+    "77_male": "Hiu",
+    "78_female": "Paus",
+    "78_male": "Paus",
+    "79_female": "Paus",
+    "79_male": "Paus",
+    "7_female": "Kelinci betina",
+    "7_male": "Kelinci",
+    "80_female": "Udang",
+    "80_male": "Udang",
+    "81_female": "Lobster",
+    "81_male": "Lobster",
+    "82_female": "Lumba-lumba",
+    "82_male": "Lumba-lumba",
+    "83_female": "Phoenix",
+    "83_male": "Phoenix",
+    "84_female": "Diplodocus",
+    "84_male": "Diplodocus",
+    "85_female": "Siput",
+    "85_male": "Siput",
+    "86_female": "Kepiting",
+    "86_male": "Kepiting",
+    "87_female": "Rusa betina",
+    "87_male": "Rusa jantan",
+    "88_female": "Kerbau",
+    "88_male": "Kerbau",
+    "89_female": "Bison betina",
+    "89_male": "Bison",
+    "8_female": "Sapi perah",
+    "8_male": "Sapi jantan",
+    "90_female": "Orang utan",
+    "90_male": "Orang utan",
+    "91_female": "Gorila",
+    "91_male": "Gorila",
+    "92_female": "Anak ayam",
+    "92_male": "Anak ayam",
+    "93_female": "Tikus betina",
+    "93_male": "Tikus",
+    "94_female": "Burung hitam",
+    "94_male": "Burung hitam",
+    "95_female": "Gagak",
+    "95_male": "Gagak",
+    "96_female": "Keledai betina",
+    "96_male": "Keledai",
+    "97_female": "Angsa",
+    "97_male": "Angsa",
+    "98_female": "Rusa besar",
+    "98_male": "Rusa besar",
+    "99_male": "Jack-o'-lantern",
+    "99_female": "Jack-o'-lantern",
+    "9_female": "Babi betina",
+    "9_male": "Babi"
+  },
+  "petNameGenders": {
+    "0_female": "male",
+    "0_male": "male",
+    "100_male": "male",
+    "100_female": "male",
+    "101_male": "male",
+    "101_female": "female",
+    "102_male": "male",
+    "102_female": "female",
+    "103_male": "male",
+    "103_female": "male",
+    "10_female": "female",
+    "10_male": "male",
+    "11_female": "male",
+    "11_male": "male",
+    "12_female": "female",
+    "12_male": "male",
+    "13_female": "female",
+    "13_male": "male",
+    "14_female": "female",
+    "14_male": "female",
+    "15_female": "male",
+    "15_male": "male",
+    "16_female": "female",
+    "16_male": "male",
+    "17_female": "female",
+    "17_male": "male",
+    "18_female": "female",
+    "18_male": "male",
+    "19_female": "female",
+    "19_male": "male",
+    "1_female": "female",
+    "1_male": "male",
+    "20_female": "female",
+    "20_male": "male",
+    "21_female": "female",
+    "21_male": "male",
+    "22_female": "male",
+    "22_male": "male",
+    "23_female": "female",
+    "23_male": "male",
+    "24_female": "female",
+    "24_male": "male",
+    "25_female": "female",
+    "25_male": "male",
+    "26_female": "female",
+    "26_male": "male",
+    "27_female": "female",
+    "27_male": "female",
+    "28_female": "female",
+    "28_male": "male",
+    "29_female": "female",
+    "29_male": "male",
+    "2_female": "male",
+    "2_male": "male",
+    "30_female": "female",
+    "30_male": "male",
+    "31_female": "male",
+    "31_male": "male",
+    "32_female": "female",
+    "32_male": "male",
+    "33_female": "male",
+    "33_male": "male",
+    "34_female": "male",
+    "34_male": "male",
+    "35_female": "female",
+    "35_male": "male",
+    "36_female": "female",
+    "36_male": "male",
+    "37_female": "female",
+    "37_male": "male",
+    "38_female": "male",
+    "38_male": "male",
+    "39_female": "female",
+    "39_male": "male",
+    "3_female": "female",
+    "3_male": "male",
+    "40_female": "male",
+    "40_male": "male",
+    "41_female": "female",
+    "41_male": "male",
+    "42_female": "female",
+    "42_male": "male",
+    "43_female": "male",
+    "43_male": "male",
+    "44_female": "female",
+    "44_male": "male",
+    "45_female": "male",
+    "45_male": "male",
+    "46_female": "female",
+    "46_male": "male",
+    "47_female": "female",
+    "47_male": "male",
+    "48_female": "male",
+    "48_male": "male",
+    "49_female": "female",
+    "49_male": "male",
+    "4_female": "female",
+    "4_male": "male",
+    "50_female": "female",
+    "50_male": "male",
+    "51_female": "female",
+    "51_male": "female",
+    "52_female": "male",
+    "52_male": "male",
+    "53_female": "female",
+    "53_male": "male",
+    "54_female": "male",
+    "54_male": "male",
+    "55_female": "female",
+    "55_male": "female",
+    "56_female": "female",
+    "56_male": "male",
+    "57_female": "female",
+    "57_male": "male",
+    "58_female": "female",
+    "58_male": "male",
+    "59_female": "male",
+    "59_male": "male",
+    "5_female": "female",
+    "5_male": "male",
+    "60_female": "female",
+    "60_male": "male",
+    "61_female": "male",
+    "61_male": "male",
+    "62_female": "female",
+    "62_male": "female",
+    "63_female": "female",
+    "63_male": "female",
+    "64_female": "female",
+    "64_male": "male",
+    "65_female": "male",
+    "65_male": "male",
+    "66_female": "female",
+    "66_male": "male",
+    "67_female": "female",
+    "67_male": "male",
+    "68_female": "female",
+    "68_male": "male",
+    "69_female": "female",
+    "69_male": "male",
+    "6_female": "male",
+    "6_male": "male",
+    "70_female": "female",
+    "70_male": "male",
+    "71_female": "female",
+    "71_male": "male",
+    "72_female": "female",
+    "72_male": "male",
+    "73_female": "male",
+    "73_male": "male",
+    "74_female": "male",
+    "74_male": "male",
+    "75_female": "male",
+    "75_male": "male",
+    "76_female": "female",
+    "76_male": "female",
+    "77_female": "male",
+    "77_male": "male",
+    "78_female": "female",
+    "78_male": "female",
+    "79_female": "female",
+    "79_male": "female",
+    "7_female": "female",
+    "7_male": "male",
+    "80_female": "female",
+    "80_male": "female",
+    "81_female": "male",
+    "81_male": "male",
+    "82_female": "male",
+    "82_male": "male",
+    "83_female": "male",
+    "83_male": "male",
+    "84_female": "male",
+    "84_male": "male",
+    "85_female": "male",
+    "85_male": "male",
+    "86_female": "male",
+    "86_male": "male",
+    "87_female": "female",
+    "87_male": "male",
+    "88_female": "male",
+    "88_male": "male",
+    "89_female": "female",
+    "89_male": "male",
+    "8_female": "female",
+    "8_male": "male",
+    "90_female": "male",
+    "90_male": "male",
+    "91_female": "male",
+    "91_male": "male",
+    "92_female": "male",
+    "92_male": "male",
+    "93_female": "female",
+    "93_male": "male",
+    "94_female": "male",
+    "94_male": "male",
+    "95_female": "male",
+    "95_male": "male",
+    "96_female": "female",
+    "96_male": "male",
+    "97_female": "female",
+    "97_male": "female",
+    "98_female": "male",
+    "98_male": "male",
+    "99_male": "male",
+    "99_female": "male",
+    "9_female": "female",
+    "9_male": "male"
+  },
+  "potions": {
+    "0": "Tanpa ramuan",
+    "1": "Ramuan merah",
+    "10": "Ramuan ungu",
+    "11": "Ramuan asam",
+    "12": "Ramuan gelap",
+    "13": "Ramuan biru",
+    "14": "Ramuan kedaluwarsa",
+    "15": "Ramuan ajaib",
+    "16": "Ramuan ingus",
+    "17": "Ramuan pamungkas",
+    "18": "Ramuan kocok",
+    "19": "Ramuan kekuatan",
+    "2": "Ramuan sederhana",
+    "20": "Ramuan peledak",
+    "21": "Ramuan kecepatan",
+    "22": "Ramuan penyembuh",
+    "23": "Ramuan penyembuh pamungkas",
+    "24": "Ramuan pemulihan",
+    "25": "Minuman tropis",
+    "26": "Segelas susu",
+    "27": "Botol susu bayi",
+    "28": "Teh",
+    "29": "Kopi",
+    "3": "Ramuan",
+    "30": "Alkohol",
+    "31": "Sup nenek",
+    "32": "Air murni",
+    "33": "Anggur merah",
+    "34": "Esens unggas No. 5",
+    "35": "Kyubensin",
+    "36": "Jus",
+    "37": "Es batu cair",
+    "38": "Sake",
+    "39": "Mate",
+    "4": "Ramuan Besar",
+    "40": "Sampanye yang dibuka dengan pedang",
+    "41": "Kopi rasa kaus kaki",
+    "42": "Kecup'teguk",
+    "43": "Air mata lawan",
+    "44": "Ramuan darah serigala",
+    "45": "Racikan daun koka",
+    "46": "Minyak ghost pepper",
+    "47": "Ramuan maut super mematikan",
+    "48": "Cairan aki",
+    "49": "Minyak kacang",
+    "5": "Ramuan Super",
+    "50": "Minuman keberanian",
+    "51": "Bayam",
+    "52": "Jus kiwi",
+    "53": "Jus pisang",
+    "54": "Friandwill",
+    "55": "Fondue musim dingin",
+    "56": "Selai cokelat",
+    "57": "Ramuan darah naga",
+    "58": "Ramuan kekerasan ekstrem",
+    "59": "Ramuan bergelembung",
+    "6": "Ramuan hijau",
+    "60": "Keringat",
+    "61": "Ramuan tak layak minum",
+    "62": "Ramuan laut",
+    "63": "Ramuan kosong",
+    "64": "Ramuan daur ulang",
+    "65": "Ramuan tumpah",
+    "66": "Bubble tea",
+    "67": "Jus jeruk",
+    "68": "Jus apel",
+    "69": "Madu",
+    "7": "Ramuan mencurigakan",
+    "70": "Sup bawang bombai",
+    "71": "Super Nariwa",
+    "72": "Jus badai petir",
+    "73": "Espresso",
+    "74": "Ramuan yang bikin terjungkal",
+    "75": "Jus kaktus",
+    "76": "Air pancuran",
+    "77": "Bensin RON 95",
+    "78": "Air sabun",
+    "79": "Embun pagi",
+    "8": "Ramuan berasap",
+    "80": "Air stalaktit",
+    "81": "Tinta",
+    "82": "Iler di bantal",
+    "83": "Tetesan hujan",
+    "84": "Esens phoenix",
+    "85": "Zat tak dikenal",
+    "86": "Koktail tonik",
+    "87": "Rum",
+    "88": "Lendir siput",
+    "89": "Air mendidih",
+    "9": "Ramuan busuk",
+    "90": "Jus Kentang",
+    "91": "Air Laut",
+    "92": "Liur Troll",
+    "93": "Air Mata Titan",
+    "94": "Cokelat Batang ChocoChoc",
+    "95": "Ramuan kecepatan mega luar biasa",
+    "96": "Teh herbal suam-suam kuku",
+    "97": "Seduhan cepat",
+    "98": "Teh herbal obat",
+    "99": "Seduhan kejernihan pikiran",
+    "100": "Sup panas",
+    "102": "Balsam penyembuh luka"
+  },
+  "weapons": {
+    "0": "Kepalan tangan",
+    "1": "Petir Zeus",
+    "10": "Pedang kayu",
+    "100": "Vonis sang Malaikat Maut",
+    "11": "Pistol kosong",
+    "12": "Suntikan terinfeksi",
+    "13": "Bom",
+    "14": "Gitar berat",
+    "15": "Sepasang belati",
+    "16": "Beliung",
+    "17": "Godam",
+    "18": "Tongkat",
+    "19": "Pisau Kuno",
+    "2": "Perkakas usang",
+    "20": "Ranting lentur",
+    "21": "Beliung rusak",
+    "22": "Busur",
+    "23": "Wajan",
+    "24": "Gunting",
+    "25": "Belati rapuh",
+    "26": "Tongkat hoki",
+    "27": "Pedang saber",
+    "28": "Palu tempur",
+    "29": "Pisau pemula",
+    "3": "Pentungan",
+    "30": "Sarung tinju",
+    "31": "Kepalan yang diperkuat",
+    "32": "Pancing pemula",
+    "33": "Pisau tua",
+    "34": "Pancing",
+    "35": "Pancing master",
+    "36": "Pedang besi",
+    "37": "Pedang pemula",
+    "38": "Pedang master",
+    "39": "Pedang ganda",
+    "4": "Penembus",
+    "40": "Pedang berlian",
+    "41": "Pedang sharpness 4",
+    "42": "Pistol berisi peluru",
+    "43": "Acar mentimun",
+    "44": "Buket mawar",
+    "45": "Pisang",
+    "46": "Kitab sihir tua",
+    "47": "Bola salju",
+    "48": "Busur ksatria",
+    "49": "Busur prajurit",
+    "5": "Palu",
+    "50": "Busur pemula",
+    "51": "Busur pahlawan",
+    "52": "Pisau cukur",
+    "53": "Kursi",
+    "54": "Bata",
+    "55": "Garpupisau",
+    "56": "Pedang Kokiri",
+    "57": "Alat pemadam api",
+    "58": "Buku tebal",
+    "59": "Suntikan",
+    "6": "Pisau sederhana",
+    "60": "Suntikan terkontaminasi",
+    "61": "Suntikan kotor",
+    "62": "Senjata Biologis",
+    "63": "Bom atom",
+    "64": "Pembakar",
+    "65": "Pew Pew",
+    "66": "Beat Saber",
+    "67": "Pedang kerajaan",
+    "68": "Cakar",
+    "69": "Ines'word",
+    "7": "Belati",
+    "70": "Pistol dor dor QQ",
+    "71": "Pedang Ragnell",
+    "72": "Bola fluxball",
+    "73": "Ashoir",
+    "74": "Jiwa iblis",
+    "75": "Bumerang",
+    "76": "Kapak Volto",
+    "77": "Sabotase oksigen",
+    "78": "Kekuatan persahabatan",
+    "79": "Payung nenek",
+    "8": "Penusuk gas",
+    "80": "Tongkat 100 mantra",
+    "81": "Exagide",
+    "82": "Cakar kucing gila",
+    "83": "Umpatan",
+    "84": "Obeng sonik",
+    "85": "Kekuatan cinta",
+    "86": "Topeng Mojaro",
+    "87": "Plothammer",
+    "88": "Sayap kiri Ikarus",
+    "89": "Pedang Naga",
+    "9": "Kunci pas berkarat",
+    "90": "Tanduk Unicorn",
+    "91": "Tongkat sihir Fibonacci",
+    "92": "Game Over",
+    "93": "Serbet Koki",
+    "94": "Bubuk Tengkorak",
+    "95": "Bilah aura perak",
+    "96": "Electektron",
+    "97": "Bilah Phoenix",
+    "98": "Pedang beku",
+    "99": "Cakar Elang"
+  },
+  "foods": {
+    "herbivorousFood_one": "salad",
+    "herbivorousFood_other": "salad",
+    "herbivorousFood_capitalized": "Salad",
+    "carnivorousFood_one": "daging",
+    "carnivorousFood_other": "daging",
+    "carnivorousFood_capitalized": "Daging",
+    "ultimateFood_one": "sup pamungkas",
+    "ultimateFood_other": "sup pamungkas",
+    "ultimateFood_capitalized": "Sup pamungkas",
+    "commonFood_one": "camilan",
+    "commonFood_other": "camilan",
+    "commonFood_capitalized": "Camilan"
+  },
+  "diet_omnivorous": "{emote:diet.omnivorous} Omnivora",
+  "diet_herbivorous": "{emote:diet.herbivorous} Herbivora",
+  "diet_carnivorous": "{emote:diet.carnivorous} Karnivora",
+  "sex": {
+    "male": "Jantan",
+    "female": "Betina"
+  },
+  "talisman": {
+    "anchor": "{emote:expedition.talisman} **Jimat Jangkar**",
+    "clone": "{emote:expedition.cloneTalisman} **Jimat Kloning**",
+    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Jantung Rimba**",
+    "veil": "{emote:expedition.veilTalisman} **Jimat Selubung**"
+  },
+  "ordinals": {
+    "get_feminine_ordinal_one": "ke-{{count}}",
+    "get_feminine_ordinal_two": "ke-{{count}}",
+    "get_feminine_ordinal_few": "ke-{{count}}",
+    "get_feminine_ordinal_many": "ke-{{count}}",
+    "get_feminine_ordinal_other": "ke-{{count}}",
+    "get_ordinal_one": "ke-{{count}}",
+    "get_ordinal_two": "ke-{{count}}",
+    "get_ordinal_few": "ke-{{count}}",
+    "get_ordinal_many": "ke-{{count}}",
+    "get_ordinal_other": "ke-{{count}}"
+  },
+  "guilds": {
+    "levelUpTitle": "{emote:unitValues.xp} Guild {{guild}} naik level!",
+    "levelUpDesc": "Guild ini sekarang berada di level **{{level, number}}**!"
+  },
+  "players": {
+    "koTitle": "{{pseudo}}, kamu K.O.!",
+    "koDesc": "{emote:effects.dead} Kamu bisa berangkat lagi sekarang juga dengan **{{percent, number}}%** nyawamu berkat {command:respawn}.\nTenagamu pulih sedikit demi sedikit. Seluruh nyawamu akan pulih {{time}}.",
+    "koDmTitle": "Perjalananmu terhenti",
+    "koDmDesc": "{emote:effects.dead} Kamu K.O. Kamu bisa melanjutkan perjalanan sekarang juga dengan **{{percent, number}}%** nyawamu dengan menggunakan {command:respawn}.\n\nJika kamu lebih suka tetap terbaring, tenagamu akan pulih sedikit demi sedikit. Seluruh nyawamu akan pulih {{time}}.",
+    "leavePVEIslandTitle": "{{pseudo}}, pingsan",
+    "leavePVEIslandDescStart": "{emote:effects.confounded} Kamu merasakan tenagamu meninggalkanmu, kamu sudah tidak sanggup lagi. Kamu jatuh pingsan di tanah...\n\n{emote:unitValues.lostMoney} Uang yang hilang: **{{moneyLost, number}}**",
+    "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Poin guild yang hilang: **{{guildPointsLost, number}}**",
+    "leavePVEIslandDescEnd": "\n\nSebuah kapal datang menjemputmu dan membawamu kembali ke pesisir benua utama.",
+    "levelUp": {
+      "title": "{{pseudo}}, kamu naik level!",
+      "description": "{emote:unitValues.xp} Kamu sekarang berada di level **{{level, number}}**!\n\n",
+      "rewards": {
+        "healthRestored": "{emote:unitValues.health} | Nyawamu telah dipulihkan.",
+        "fightUnlocked": "{emote:unitValues.attack} | Pertarungan terbuka dengan perintah {command:fight} dan {command:fighthistory}! Untuk informasi lebih lanjut tentang pertarungan, jalankan perintah {command:help}.",
+        "guildUnlocked": "{emote:other.guild} | Guild terbuka dengan perintah {command:guild}, {command:guildcreate}, {command:guildinvite}, {command:guildleave}, {command:guilddailybonus}, {command:guildkick}, dan masih banyak lagi! Untuk informasi lebih lanjut tentang guild, gunakan perintah {command:help}.",
+        "classUnlocked": "{emote:commands.classes} | Kelas terbuka dengan perintah {command:classes} dan {command:classesinfo}! Untuk informasi lebih lanjut tentang kelas, gunakan perintah {command:help}.",
+        "classTier": "{emote:commands.classes} | Kelas tingkat {{tier}} terbuka! Untuk informasi lebih lanjut tentang kelas, gunakan perintah {command:classesinfo} dan {command:help}.",
+        "newMissionSlot": "{emote:missions.sideMission} | Slot misi baru terbuka! Untuk informasi lebih lanjut tentang misimu, gunakan perintah {command:missions}.",
+        "pveUnlocked": "{emote:other.island} | Akses ke pulau-pulau yang jauh terbuka! Pergilah ke dekat perairan untuk petualangan baru!",
+        "statsIncreased": "{emote:other.increase} | Statistik meningkat."
+      }
+    }
+  },
+  "petReceived": {
+    "genericGiveTitle": "{{pseudo}}, peliharaan baru",
+    "genericGiveNoSlot": "Kamu mendapatkan peliharaan baru: **{{pet}}**. Namun, kamu tidak punya tempat untuk menampungnya.",
+    "genericGiveGuild": "Kamu mendapatkan peliharaan baru: **{{pet}}**. Kamu menempatkannya di penampungan guild.",
+    "genericGivePlayer": "Kamu mendapatkan peliharaan baru: **{{pet}}**. Kamu memutuskan untuk membawanya bersamamu.",
+    "iridescent_m": "{emote:other.iridescentPet} Ia berhias warna-warni fajar: **ia berkilau bak pelangi**!",
+    "iridescent_f": "{emote:other.iridescentPet} Ia berhias warna-warni fajar: **ia berkilau bak pelangi**!"
+  },
+  "pveMapsStory": {
+    "1001": {
+      "forestTroll": "Kamu masuk jauh ke dalam Hutan Temaram, tempat abu vulkanik menari di udara seperti salju kelabu. Jarak pandang yang terbatas memaksamu melangkah dengan hati-hati di antara pohon-pohon berusia ratusan tahun yang batangnya menghitam. Tiba-tiba, bunyi derak berat memecah keheningan yang mencekam. Dahan-dahan melengkung dan patah tertekan bobot yang luar biasa. Dari balik tirai abu, muncul sosok yang besar: troll raksasa dengan kulit kasar yang berlumur jelaga vulkanik. Matanya yang merah menyala menembus kegelapan berdebu saat ia mengeluarkan auman yang menggetarkan pohon-pohon di sekitarnya. Penjaga purba hutan ini jelas tidak senang kamu masuk ke wilayahnya...",
+      "slimyMutant": "Makin jauh kamu masuk ke Hutan Temaram, makin menyesakkan suasananya. Abu vulkanik seolah menyerap semua suara dan menciptakan keheningan yang nyaris tak wajar. Saat itulah kamu menyadari sesuatu yang aneh: bayanganmu sendiri seolah bergerak terlepas dari gerakanmu. Kamu berbalik dengan cepat dan dengan ngeri menemukan gumpalan kehijauan seperti agar-agar yang beringsut perlahan ke arahmu. Namun, yang paling mengganggu, gumpalan itu mulai mengambil wujudmu, meniru raut wajahmu, pakaianmu, bahkan senjatamu. Mutan Lumpur menatapmu dengan matamu sendiri, senyum jahat merusak apa yang seharusnya menjadi wajahmu. Tiruan yang sempurna ini membuat pertarungan yang akan datang makin menggoyahkan..."
+    },
+    "1002": {
+      "skeleton": "Saat kamu menyusuri jalan setapak, reruntuhan sebuah desa kuno muncul di cakrawala. Sekilas, tempat ini tampak damai meski atap-atapnya ambruk. Kamu melangkah hati-hati di antara rumah-rumah bobrok, mengamati setiap sudut dengan harapan menemukan tanda kehidupan. Tiba-tiba, di tikungan sebuah gang, kamu terpaku. Bunyi derak kering bergema di atas batu jalan. Di depanmu berdiri tengkorak bermata kosong, bersenjata lengkap, tampaknya siap bertarung..."
+    },
+    "1003": {
+      "spider": "Kamu tiba di pintu masuk tambang yang terbengkalai, kerangka kayunya yang sudah tua menahan dinding agar tidak runtuh. Kamu masuk sambil membersihkan banyak sarang laba-laba di jalan, lalu menjelajahi lorong-lorongnya. Makin jauh kamu melangkah, makin banyak laba-laba kecil yang berkerumun di sekitar kakimu. Kamu terpaksa menginjak mereka, dan jeritan ngeri makhluk-makhluk kecil itu bergema di dalam gua. Kamu merasakan tanah bergetar, sesuatu yang besar mendekat dengan cepat. Itu tak lain adalah laba-laba mengerikan berukuran raksasa. Melihat mayat anak-anaknya di kakimu, ia menjerit penuh amarah dan menerjangmu."
+    },
+    "1004": {
+      "rockGolem": "Saat kamu tertatih-tatih menyusuri jalan yang terjal, kamu memutuskan untuk beristirahat sejenak. Terengah-engah, kamu menjatuhkan diri di atas sebongkah batu, mengira akhirnya bisa beristirahat setelah melawan semua monster itu. Saat itulah kamu mendengar suara seperti longsoran di kejauhan. Kamu buru-buru bangkit, dan di depan matamu yang terbelalak, golem batu raksasa muncul dari lereng gunung. Ia tampak lambat, tetapi karena tahu bahwa lawan tidak boleh diremehkan, kamu menghunus senjatamu, siap menghadapi ancaman baru ini..."
+    },
+    "1005": {
+      "magmaTitan": "Mengerahkan seluruh tenagamu yang terdalam, kamu mendaki gunung api dengan berani. Panas tanah menembus tubuhmu, tetapi keberanianmu membuatmu tetap tegak. Udara yang menyesakkan, penuh uap magma, membuat kepalamu berputar. Setiap kali menarik napas, kamu makin mual. Luka-luka lamamu terasa lagi, setiap langkah lebih berat daripada sebelumnya, tetapi kamu terus maju apa pun yang terjadi. Saat kamu mengira penderitaanmu akan berakhir, tanah berguncang. Magma mengeras, lava mengalir, dan keduanya bersatu membentuk wujud. Sesosok makhluk bangkit. Raksasa berdiri di hadapanmu. Darah yang sepanas gunung api ini berdenyut di dalam tubuhmu. Kamu bersiap untuk pertempuran terakhir."
+    },
+    "1101": {
+      "whiteWolf": "Di tundra yang tak kenal ampun ini, setiap langkahmu terbenam dalam di salju yang masih segar. Angin beku mencambuk wajahmu sementara badai abadi membatasi penglihatanmu hanya sampai beberapa meter. Anggota tubuhmu perlahan mati rasa meski kamu berusaha menjaga aliran darahmu. Tiba-tiba, kamu melihat sosok gelap bergerak tanpa suara di balik tirai salju. Kamu terpaku, semua indramu waspada. Geraman rendah menembus lolongan angin. Dari tengah badai muncul dua mata biru es yang berkilat dengan kecerdasan liar. Seekor serigala putih, megah dan besar, berdiri di hadapanmu. Bulunya yang putih bersih menyatu sempurna dengan sekitarnya, dan taringnya yang tajam berkilau dalam keremangan. Pemangsa arktik ini menilaimu, menimbang apakah kamu mangsa atau ancaman. Tatapannya yang tajam seolah membaca jiwamu saat ia bersiap menerkam..."
+    },
+    "1102": {
+      "shinyElementary": "Kamu melanjutkan petualanganmu di Gua Kristal, jalan di lereng gunung yang menuju ke pemandangan lain. Dari permata-permata indah yang mencuat di dindingnya, kamu tahu bahwa tempat ini memang pantas menyandang namanya. Langkahmu bergema di dinding-dinding yang mengelilingimu, suaranya kembali kepadamu seperti halnya bayanganmu yang terpantul di ribuan batu mulia. Kamu bermain-main dengan gema sambil mengagumi tempat ini, tetapi tiba-tiba, suara yang sepertinya bukan berasal darimu sampai ke telingamu. Terdengar kristal-kristal yang saling berbenturan, makin lama makin keras. Mendadak, tumpukan batu itu membentuk wujud seperti manusia yang dua kali lebih besar darimu. Cahaya yang menembus makhluk ini terurai menjadi pelangi yang indah, tetapi melihat betapa agresifnya makhluk itu terhadapmu, kamu merasa pertunjukan cahaya yang indah ini harus diakhiri."
+    },
+    "1103": {
+      "celestialGuardian": "Kamu keluar dari Gua Kristal dan silau oleh matahari yang terpantul di salju di sekitarmu. Setelah beberapa detik menyesuaikan diri dengan cahaya, kamu melihat ratusan anak tangga menuju dua gerbang raksasa yang diapit dua patung yang sama besarnya. Kamu tidak berniat berhenti setelah sejauh ini, jadi dengan susah payah kamu mulai menaiki anak tangga satu demi satu. Kamu berhati-hati agar tidak tergelincir di batu yang licin karena lapisan es di atasnya. Setelah beberapa menit berjalan dengan berat, kamu tiba di kaki bangunan itu. Tulisan di gerbang itu asing bagimu: memang, tulisannya memakai aksara yang tidak kamu kenal. Yang jelas, gerbang itu menghalangi jalanmu, dan kamu harus melewatinya untuk maju. Jadi, kamu mencoba menempelkan telapak tanganmu di batu yang dingin, dan tiba-tiba sebuah mekanisme bergerak dan gerbang itu mulai berderit. Setelah beberapa detik, gerbang itu akhirnya terbuka sepenuhnya, tetapi mekanismenya tidak juga berhenti berbunyi. Saat itulah, ketika menoleh ke kanan, kamu menyadari bahwa patung itu mulai bergerak dan meraih palu yang sebanding dengan ukurannya..."
+    },
+    "1104": {
+      "maleIceDragon": "Pendakian ke Puncak Bersalju telah menguras habis tenagamu. Di ketinggian yang memusingkan ini, setiap tarikan napas adalah perjuangan melawan udara tipis yang membakar paru-parumu. Langkahmu berderak di atas salju yang mengeras oleh angin kencang, yang setiap saat bisa membuatmu kehilangan keseimbangan. Saat kamu mengira sudah mencapai puncak, tanah berguncang di bawah kakimu. Auman dahsyat merobek udara beku, begitu kuat sampai memicu longsoran salju di kejauhan. Saat menengadah ke awan yang rendah, kamu melihat bayangan raksasa melayang di atasmu. Tiba-tiba, bayangan itu menukik ke tanah dengan gemuruh yang memekakkan telinga. Seekor naga es berukuran raksasa mendarat di hadapanmu, sisik kristalnya berkilauan seperti seribu berlian. Napasnya seketika mengubah udara menjadi kabut es sementara matanya yang biru arktik menatapmu dengan kecerdasan ribuan tahun. Penguasa puncak ini telah memutuskan bahwa kelancanganmu memasuki wilayahnya pantas mendapat jawaban... yang terakhir."
+    },
+    "1105": {
+      "crocodile": "Kamu mendekati tepi danau bawah tanah dengan hati-hati, penasaran dengan misteri geologis ini. Bagaimana air ini bisa tetap cair di tengah hawa sedingin ini? Suhu di sekitarnya seharusnya mengubah danau ini menjadi bongkahan es padat. Kamu berlutut untuk memeriksa air yang gelap, mencoba menguak rahasia kedalamannya yang tak terhingga. Saat itulah serangkaian gelembung naik perlahan ke permukaan dan mengusik cermin sempurna danau itu. Kamu mundur secara naluriah ketika tiba-tiba air bergolak dengan ganas. Moncong mengerikan bertaring prasejarah muncul dari kedalaman. Seekor buaya raksasa, yang telah menyesuaikan diri dengan dingin ekstrem melalui ribuan tahun evolusi, keluar dari sarang airnya. Kulitnya yang tebal dan bersisik menyimpan bekas pertarungan yang tak terhitung jumlahnya. Matanya yang kuning, sedingin es di sekelilingnya, menatapmu dengan kesabaran tak tergoyahkan seekor pemangsa sempurna. Ia bertahan hidup di perairan misterius ini dengan melahap apa pun yang berani mendekati wilayahnya..."
+    },
+    "1106": {
+      "yukiOnna": "Kamu memasuki reruntuhan Desa Porak-Poranda, tempat kesunyian yang mencekam hanya terpecah oleh siulan pilu angin di antara bangunan-bangunan yang ambruk. Setiap langkah bergema aneh di tengah kehancuran ini, seolah batu-batunya sendiri menyimpan kenangan akan tragedi masa lalu. Kamu menjelajahi puing-puing dengan hati-hati, mencoba membayangkan kemakmuran yang dulu ada di tempat ini. Tiba-tiba, melodi sebening kristal melayang di udara beku, begitu indah sampai menarikmu tanpa daya ke arah sumbernya. Di balik sebuah rumah yang runtuh, kamu melihat sosok gaib dengan kecantikan yang memukau. Seorang perempuan berkimono putih bersih seolah meluncur di atas salju tanpa meninggalkan jejak. Rambut hitamnya yang panjang melayang dalam angin yang tak terlihat sementara kulitnya yang seputih pualam memancarkan cahaya gaib. Namun, saat dia menoleh ke arahmu, kamu sadar dengan ngeri bahwa matanya adalah dua sumur kehampaan yang membeku. Yuki-Onna, roh pendendam dari pegunungan bersalju, memperlihatkan seringai yang menjanjikan kematian yang indah sekaligus mengerikan."
+    },
+    "1107": {
+      "femaleIceDragon": "Kamu melangkah di wilayah yang belum terjamah ini, dituntun rasa penasaran bercampur cemas. Dinding es yang menjulang di hadapanmu memantulkan siluet yang begitu besar sampai sulit dibayangkan. Makin dekat kamu melangkah dalam keremangan beku, makin kamu menyadari besarnya makhluk yang tersembunyi di balik penghalang itu. Tiba-tiba, retakan muncul di es dan menjalar seperti sarang laba-laba. Gemuruh rendah menggetarkan dinding-dinding batu. Dinding es itu meledak dengan suara bagaikan kiamat, melontarkan bongkahan-bongkahan es besar. Dari balik tirai kristal yang pecah itu muncul makhluk yang paling megah: naga es betina yang luar biasa besar. Kehadirannya sungguh menggetarkan, sayapnya yang terlipat nyaris menyentuh langit-langit batu. Ia memiliki kecantikan yang menakutkan, sisiknya yang berkilau warna-warni menangkap cahaya redup menjadi pelangi es. Matanya, sebiru jurang laut yang dalam, berkilat dengan kebijaksanaan kuno dan amarah seorang ibu. Di belakangnya, kamu melihat telur raksasa berkilau mutiara yang berdenyut dengan cahaya misterius. Kamu baru saja memasuki kamar anaknya, dan tak ada penyusup yang akan lolos dari hukuman di tempat suci sang Ratu Es..."
+    },
+    "1201": {
+      "turtle": "Kamu tiba di dekat kolam alami yang dilindungi terumbu karang. Ketenangan tempat ini mengundangmu mendekat untuk mengagumi dasar laut. Lalu kamu melihat batu besar yang tertutup ganggang di tengah kolam. Tiba-tiba, batu itu mulai bergerak. Kepala yang besar muncul darinya, disusul empat kaki raksasa. Seekor Penyu Raksasa berdiri di hadapanmu, ukurannya menyaingi kapal kecil. Matanya yang besar menatapmu dengan kebijaksanaan leluhur. Lalu ia membuka mulutnya dan semburan air yang kuat nyaris mengenaimu, membuatmu paham bahwa laguna yang damai ini adalah wilayahnya..."
+    },
+    "1202": {
+      "waterSpirit": "Kamu memasuki gua laut saat air surut. Gema-gema aneh terdengar di kedalaman dan cahaya kebiruan menari dalam kegelapan, menarikmu makin jauh. Tiba-tiba, air yang tenang mulai berpusar dan ribuan tetes air di dinding berkumpul menuju titik pusat itu. Sosok tembus pandang menjadi hidup di hadapanmu, setengah kabut setengah air. Roh laut menatapmu dengan matanya yang sebiru laut dalam. Sebelum kamu sempat bereaksi, ia menghilang dan muncul kembali di belakangmu. Penjaga yang mudah lenyap ini tidak akan membiarkanmu meninggalkan tempat sucinya semudah itu..."
+    },
+    "1203": {
+      "captainCrow": "Kabut makin tebal seiring kamu mendekati Teluk Arwah. Matahari sudah lama terbenam dan hanya api hantu yang menerangi jalanmu. Kamu melangkah hati-hati di atas kerikil basah sementara matamu menangkap bangkai beberapa kapal yang robek, lambungnya yang lapuk terus dijilat ombak yang datang dan pergi. Tiba-tiba, kabut memadat menjadi sosok seperti manusia beberapa meter di depanmu. Sepasang mata mulai terbentuk, dua bara merah menyala dalam kehampaan. Kapten Crow, arwah bajak laut yang paling ditakuti di lautan, mewujud di hadapanmu, pedangnya berderak oleh energi terkutuk. Dia belum selesai menuntut jiwa."
+    },
+    "1204": {
+      "mermaid": "Kamu menjelajahi gua bawah laut, dan makin jauh kamu melangkah, makin jelas terdengar melodi yang memikat. Kakimu membawamu ke sumbernya di luar kehendakmu. Di tikungan sebuah lorong, kamu menemukan kolam berair biru toska. Dan di sana, duduk di atas batu, dia menunggumu. Setengah perempuan setengah ikan, sang Putri Duyung mengamatimu dengan matanya yang menghipnotis. Kecantikannya memukau, tetapi senyumnya membekukan darahmu. Cakarnya yang tajam mengetuk-ngetuk batu, menandai irama berat yang memantul di dinding-dinding. Nada nyanyiannya berubah: dia tidak lagi berusaha merayumu, tetapi menyelaraskan getarannya dengan struktur gua itu sendiri. Ini jebakan, dan jebakan itu sedang menutup di sekelilingmu..."
+    },
+    "1205": {
+      "kraken": "Kamu berdiri di tepi palung laut, mengamati air yang hitam pekat. Sepertinya tak ada yang bergerak di jurang tak berdasar ini. Lalu gelembung-gelembung mulai naik ke permukaan. Awalnya hanya beberapa, lalu ratusan. Air mulai bergolak dengan ganas. Tiba-tiba, sebuah tentakel besar melesat dari kedalaman, selebar batang pohon. Lalu satu lagi. Dan satu lagi. Kraken keluar dari sarangnya, matanya yang kuning berkilat dengan kecerdasan jahat. Alat pengisapnya menghantam batu dengan kekuatan yang mampu meremukkan tulang, kekuatan purba. Kedalaman laut telah naik ke permukaan, dan ia lapar..."
+    },
+    "1206": {
+      "leviathan": "Kamu turun ke dalam ngarai bawah laut yang tak lagi dijangkau cahaya. Kegelapan menyelimutimu, kesunyiannya menyesakkan. Lalu kamu merasakannya sebelum melihatnya: kehadiran raksasa yang memancarkan getaran rendah hingga semua tulangmu gemetar. Dua pupil terbuka, selebar perisai, berwarna biru listrik yang mendesis di air yang hitam. Leviathan terbangun, ia merentangkan tubuhnya perlahan, ukurannya di luar nalar. Kilat mulai berderak di antara taringnya sementara air berputar membentuk maelstrom yang baru lahir. Kamu baru saja melakukan kesalahan dengan membangunkannya..."
+    }
+  },
+  "materials": {
+    "1": "Kalium klorat",
+    "2": "Papan akasia",
+    "3": "Sel makhluk luar angkasa",
+    "4": "Aluminium",
+    "5": "Kristal kecubung",
+    "6": "Amonia",
+    "7": "Perunggu kuno",
+    "8": "Batang bambu",
+    "9": "Kulit kayu beech",
+    "10": "Belladonna",
+    "11": "Kulit bison",
+    "12": "Tali rami anyam",
+    "13": "Kuningan",
+    "14": "Perunggu",
+    "15": "Kaktus",
+    "16": "Baja karbon",
+    "17": "Biji jarak",
+    "18": "Kayu cedar",
+    "19": "Sulur langit",
+    "20": "Potongan kain",
+    "21": "Bubuk arang",
+    "22": "Logam komposit",
+    "23": "Gas bertekanan",
+    "24": "Tembaga",
+    "25": "Kapas",
+    "26": "Kulit sapi",
+    "27": "Kulit buaya",
+    "28": "Minyak mentah",
+    "29": "Kulit rusa",
+    "30": "Lavender kering",
+    "31": "Kulit kayu eboni",
+    "32": "Buah elderberry",
+    "33": "Air mata elemental",
+    "34": "Rune bermantra",
+    "35": "Api abadi",
+    "36": "Jamur sangat beracun",
+    "37": "Benang linen",
+    "38": "Tetrodotoksin ikan fugu",
+    "39": "Baja galvanis",
+    "40": "Rumput hantu",
+    "41": "Akar jahe",
+    "42": "Kulit kambing",
+    "43": "Kuningan emas",
+    "44": "Bubuk mesiu",
+    "45": "Serat rami",
+    "46": "Hidrogen peroksida",
+    "47": "Tali goni",
+    "48": "Kulit domba muda",
+    "49": "Tali kulit anyam",
+    "50": "Aluminium ringan",
+    "51": "Daun maple",
+    "52": "Rumput padang",
+    "53": "Batu bulan",
+    "54": "Hamparan lumut",
+    "55": "Jamur",
+    "56": "Nitrogliserin",
+    "57": "Benang nilon",
+    "58": "Dahan pohon ek",
+    "59": "Daun pohon ek",
+    "60": "Resin gaharu",
+    "61": "Buku filsafat",
+    "62": "Bulu phoenix",
+    "63": "Kulit babi",
+    "64": "Biji pinus",
+    "65": "Plutonium 239",
+    "66": "Jamur beracun",
+    "67": "Batu mulia",
+    "68": "Air murni",
+    "69": "Kuarsa pelangi",
+    "70": "Besi mentah",
+    "71": "Tembaga merah",
+    "72": "Dupa suci",
+    "73": "Dupa sage",
+    "74": "Kayu cendana",
+    "75": "Jalinan sutra",
+    "76": "Sisik naga perak",
+    "77": "Debu perak",
+    "78": "Kulit ular",
+    "79": "Baja tahan karat",
+    "80": "Debu bintang",
+    "81": "Baja",
+    "82": "Belerang",
+    "83": "Kulit sintetis",
+    "84": "Papan jati",
+    "85": "Baja sepuhan",
+    "86": "Titanium",
+    "87": "Mawar kehampaan",
+    "88": "Dahan pohon kenari",
+    "89": "Lilin putih",
+    "90": "Seng"
+  },
+  "plants": {
+    "1": "Rumput biasa",
+    "2": "Semanggi emas",
+    "3": "Lumut bulan",
+    "4": "Akar besi",
+    "5": "Jamur malam",
+    "6": "Daun berbisa",
+    "7": "Umbi api",
+    "8": "Tanaman daging",
+    "9": "Bunga kristal",
+    "10": "Pohon leluhur"
+  },
+  "cooking": {
+    "recipeDisplay": "{emote:cookingRecipeTypes.{{recipeType}}} $t(models:cooking.recipes.{{recipeId}}) (Lv. {{level}})",
+    "grades": {
+      "kitchenHelper": "Pembantu dapur",
+      "scullion": "Asisten juru masak",
+      "cook": "Juru masak",
+      "roaster": "Juru panggang",
+      "saucier": "Juru saus",
+      "steward": "Kepala pantri",
+      "tableChef": "Koki meja",
+      "stoveChef": "Kepala tungku",
+      "kitchenMaster": "Master dapur",
+      "royalGrandChef": "Koki agung kerajaan"
+    },
+    "stations": {
+      "0": "Perapian",
+      "1": "Kuali",
+      "2": "Tungku peleburan",
+      "3": "Alat penyuling",
+      "4": "Tungku bara",
+      "5": "Spesialisasi koki"
+    },
+    "recipes": {
+      "potion_health_1": "Ramuan penyembuh dasar",
+      "potion_health_2": "Ramuan penyembuh ringan",
+      "potion_health_3": "Ramuan penyembuh",
+      "potion_health_4": "Ramuan penyembuh yang ditingkatkan",
+      "potion_health_5": "Ramuan penyembuh ampuh",
+      "potion_health_6": "Ramuan penyembuh unggul",
+      "potion_health_7": "Eliksir kehidupan",
+      "potion_health_8": "Eliksir kehidupan agung",
+      "potion_energy_1": "Ramuan stamina dasar",
+      "potion_energy_2": "Ramuan stamina ringan",
+      "potion_energy_3": "Ramuan stamina",
+      "potion_energy_4": "Ramuan stamina yang ditingkatkan",
+      "potion_energy_5": "Ramuan stamina ampuh",
+      "potion_energy_6": "Ramuan stamina unggul",
+      "potion_energy_7": "Eliksir energi",
+      "potion_energy_8": "Eliksir energi agung",
+      "potion_time_speedup_1": "Ramuan percepatan dasar",
+      "potion_time_speedup_2": "Ramuan percepatan ringan",
+      "potion_time_speedup_3": "Ramuan percepatan",
+      "potion_time_speedup_4": "Ramuan percepatan yang ditingkatkan",
+      "potion_time_speedup_5": "Ramuan percepatan ampuh",
+      "potion_time_speedup_6": "Ramuan percepatan unggul",
+      "potion_time_speedup_7": "Eliksir waktu",
+      "potion_time_speedup_8": "Eliksir waktu agung",
+      "potion_defense_1": "Ramuan perlindungan dasar",
+      "potion_defense_2": "Ramuan perlindungan ringan",
+      "potion_defense_3": "Ramuan perlindungan",
+      "potion_defense_4": "Ramuan perlindungan yang ditingkatkan",
+      "potion_defense_5": "Ramuan perlindungan ampuh",
+      "potion_defense_6": "Ramuan perlindungan unggul",
+      "potion_defense_7": "Eliksir penjagaan",
+      "potion_defense_8": "Eliksir penjagaan agung",
+      "potion_attack_1": "Ramuan kekuatan dasar",
+      "potion_attack_2": "Ramuan kekuatan ringan",
+      "potion_attack_3": "Ramuan kekuatan",
+      "potion_attack_4": "Ramuan kekuatan yang ditingkatkan",
+      "potion_attack_5": "Ramuan kekuatan ampuh",
+      "potion_attack_6": "Ramuan kekuatan unggul",
+      "potion_attack_7": "Eliksir keperkasaan",
+      "potion_attack_8": "Eliksir keperkasaan agung",
+      "potion_speed_1": "Ramuan kegesitan dasar",
+      "potion_speed_2": "Ramuan kegesitan ringan",
+      "potion_speed_3": "Ramuan kegesitan",
+      "potion_speed_4": "Ramuan kegesitan yang ditingkatkan",
+      "potion_speed_5": "Ramuan kegesitan ampuh",
+      "potion_speed_6": "Ramuan kegesitan unggul",
+      "potion_speed_7": "Eliksir kecepatan",
+      "potion_speed_8": "Eliksir kecepatan agung",
+      "petfood_salad_1": "Salad sederhana",
+      "petfood_salad_2": "Salad campur",
+      "petfood_salad_3": "Salad lezat",
+      "petfood_salad_4": "Salad kerajaan",
+      "petfood_salad_5": "Salad legendaris",
+      "petfood_candy_1": "Permen buatan tangan",
+      "petfood_candy_2": "Permen manis",
+      "petfood_candy_3": "Permen nikmat",
+      "petfood_candy_4": "Permen mewah",
+      "petfood_candy_5": "Permen dewata",
+      "petfood_meat_1": "Daging panggang",
+      "petfood_meat_2": "Daging marinasi",
+      "petfood_meat_3": "Daging berbumbu",
+      "petfood_meat_4": "Daging gastronomi",
+      "petfood_meat_5": "Daging legendaris",
+      "petfood_ultimate_1": "Sup pengelana",
+      "petfood_ultimate_2": "Sup bergizi",
+      "petfood_ultimate_3": "Santapan sang juara",
+      "petfood_ultimate_4": "Jamuan kerajaan",
+      "petfood_ultimate_5": "Santapan para dewa",
+      "material_metal_1": "Leburan logam",
+      "material_metal_2": "Paduan logam yang diperkuat",
+      "material_metal_3": "Batangan logam kuno",
+      "material_alloy_1": "Paduan tempa",
+      "material_alloy_2": "Paduan komposit",
+      "material_alloy_3": "Paduan legendaris",
+      "material_nature_1": "Esens alam pekat",
+      "material_nature_2": "Sulingan alam",
+      "material_nature_3": "Kristal alam murni",
+      "material_spiritual_1": "Eter spiritual padat",
+      "material_spiritual_2": "Pecahan jiwa",
+      "material_spiritual_3": "Esens spiritual tertinggi",
+      "material_magic_1": "Bubuk ajaib terkristal",
+      "material_magic_2": "Kristal arkana",
+      "material_magic_3": "Batu sihir leluhur",
+      "material_leather_1": "Kulit samak yang diperkuat",
+      "material_leather_2": "Kulit elite",
+      "material_leather_3": "Kulit naga",
+      "material_rope_1": "Tali anyam yang diperkuat",
+      "material_rope_2": "Tali bermantra",
+      "material_rope_3": "Tali-temali legendaris",
+      "material_poison_1": "Toksin pekat",
+      "material_poison_2": "Bisa sulingan",
+      "material_poison_3": "Racun bayangan",
+      "material_explosive_1": "Bubuk peledak halus",
+      "material_explosive_2": "Bahan peledak yang ditingkatkan",
+      "material_explosive_3": "Detonator leluhur",
+      "material_wood_1": "Kayu membatu",
+      "material_wood_2": "Kayu bermantra",
+      "material_wood_3": "Kayu pohon dunia",
+      "remedy_herbal_tea": "$t(models:potions.98)",
+      "remedy_moon_infusion": "$t(models:potions.99)",
+      "remedy_hot_soup": "$t(models:potions.100)",
+      "remedy_healing_balm": "$t(models:potions.102)"
+    }
+  },
+  "alterations": {
+    "names": {
+      "sleeping": "Tertidur",
+      "drunk": "Mabuk",
+      "freezing": "Kedinginan",
+      "feetHurt": "Sakit kaki",
+      "hurt": "Terluka",
+      "sick": "Sakit",
+      "jailed": "Dipenjara",
+      "injured": "Luka parah",
+      "occupied": "Sibuk",
+      "starving": "Lapar",
+      "confounded": "Pusing",
+      "scared": "Ketakutan",
+      "lost": "Tersesat",
+      "fished": "Memancing",
+      "working": "Sedang bekerja",
+      "burning": "Terbakar",
+      "tired": "Lelah",
+      "slow": "Lambat",
+      "famished": "Kelaparan",
+      "hypothermia": "Hipotermia",
+      "terrified": "Dicekam teror",
+      "deadDrunk": "Mabuk berat",
+      "infectedWound": "Luka terinfeksi",
+      "feverish": "Demam",
+      "weakened": "Lemah",
+      "astray": "Hilang arah",
+      "soaked": "Basah kuyup",
+      "wellFed": "Kenyang"
+    },
+    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
+    "ended": {
+      "caught": {
+        "freezing": "{emote:effects.soaked} Pakaianmu sudah kering di badan, tetapi hawa dingin gunung telah merasukimu.",
+        "sick": "{emote:effects.soaked} Pakaianmu sudah kering di badan, tetapi kelembapannya membuatmu sakit."
+      },
+      "titles": {
+        "sleeping": "{{pseudo}}, kamu terbangun!",
+        "jailed": "{{pseudo}}, kamu bebas!",
+        "drunk": "{{pseudo}}, kamu tidak mabuk lagi!",
+        "freezing": "{{pseudo}}, kamu tidak kedinginan lagi!",
+        "hurt": "{{pseudo}}, kamu tidak terluka lagi!",
+        "sick": "{{pseudo}}, kamu tidak sakit lagi!",
+        "injured": "{{pseudo}}, kamu tidak terluka parah lagi!",
+        "starving": "{{pseudo}}, kamu tidak lapar lagi!",
+        "confounded": "{{pseudo}}, kamu tidak pusing lagi!",
+        "scared": "{{pseudo}}, kamu tidak ketakutan lagi!",
+        "lost": "{{pseudo}}, kamu tidak tersesat lagi!",
+        "burning": "{{pseudo}}, kamu tidak terbakar lagi!",
+        "tired": "{{pseudo}}, kamu tidak lelah lagi!",
+        "slow": "{{pseudo}}, kamu tidak lambat lagi!",
+        "famished": "{{pseudo}}, kamu tidak kelaparan lagi!",
+        "hypothermia": "{{pseudo}}, kamu tidak hipotermia lagi!",
+        "terrified": "{{pseudo}}, kamu tidak dicekam teror lagi!",
+        "deadDrunk": "{{pseudo}}, kamu tidak mabuk berat lagi!",
+        "infectedWound": "{{pseudo}}, lukamu tidak terinfeksi lagi!",
+        "feverish": "{{pseudo}}, kamu tidak demam lagi!",
+        "weakened": "{{pseudo}}, kamu tidak lemah lagi!",
+        "astray": "{{pseudo}}, kamu tidak hilang arah lagi!",
+        "soaked": "{{pseudo}}, kamu tidak basah kuyup lagi!",
+        "wellFed": "{{pseudo}}, makananmu sudah selesai dicerna!"
+      },
+      "descriptions": {
+        "sleeping": "{emote:effects.sleeping} Kamu membuka mata dengan segar dan bisa melanjutkan perjalananmu.",
+        "jailed": "{emote:effects.jailed} Sipir membuka pintu selmu: kamu bisa melanjutkan perjalananmu.",
+        "drunk": "{emote:effects.drunk} Pengaruh alkohol sudah hilang.",
+        "freezing": "{emote:effects.freezing} Tangan dan kakimu sudah hangat kembali.",
+        "hurt": "{emote:effects.hurt} Lukamu sudah menutup.",
+        "sick": "{emote:effects.sick} Penyakitmu sudah pergi.",
+        "injured": "{emote:effects.injured} Luka-lukamu sudah menutup.",
+        "starving": "{emote:effects.starving} Perutmu tidak keroncongan lagi.",
+        "confounded": "{emote:effects.confounded} Pikiranmu sudah jernih kembali.",
+        "scared": "{emote:effects.scared} Rasa takutmu sudah lenyap.",
+        "lost": "{emote:effects.lost} Kamu sudah menemukan jalanmu lagi.",
+        "burning": "{emote:effects.burning} Luka bakarmu tidak sakit lagi.",
+        "tired": "{emote:effects.tired} Rasa lelahmu sudah hilang.",
+        "slow": "{emote:effects.slow} Kakimu tidak sakit lagi dan langkahmu sudah kembali seperti biasa.",
+        "famished": "{emote:effects.famished} Tenagamu sudah pulih dan perutmu tidak keroncongan lagi.",
+        "hypothermia": "{emote:effects.hypothermia} Kehangatan sudah kembali sampai ke ujung jarimu.",
+        "terrified": "{emote:effects.terrified} Teror yang mencekammu sudah lenyap.",
+        "deadDrunk": "{emote:effects.deadDrunk} Kamu sudah sadar dari mabukmu.",
+        "infectedWound": "{emote:effects.infectedWound} Infeksi sudah hilang dari lukamu.",
+        "feverish": "{emote:effects.feverish} Demammu sudah turun.",
+        "weakened": "{emote:effects.weakened} Tenagamu sudah kembali.",
+        "astray": "{emote:effects.astray} Kamu sudah menemukan arah lagi.",
+        "soaked": "{emote:effects.soaked} Pakaianmu sudah kering sepenuhnya.",
+        "wellFed": "{emote:effects.wellFed} Makanan enak itu sudah memulihkan tenagamu."
+      },
+      "causes": {
+        "bed": "Semalam di tempat tidur sungguhan sudah menyembuhkannya.",
+        "meal": "Makanan yang enak sudah menyembuhkannya.",
+        "sleep": "Tidur sudah menyembuhkannya.",
+        "cityArrival": "Tiba di kota sudah menyembuhkannya.",
+        "guildBonus": "Perawatan dari guild-mu sudah menyembuhkannya.",
+        "cookedRemedy": "Obatmu sudah bekerja."
+      },
+      "healthRecovered": "{emote:unitValues.health} Nyawa yang dipulihkan: **{{health, number}}**",
+      "remainingAffection": "Kamu masih punya satu gangguan: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**.",
+      "causeDescriptions": {
+        "forcedWake": "{emote:effects.sleeping} Kamu memaksa diri membuka mata sebelum tidurmu selesai."
+      }
+    },
+    "healthShare": {
+      "loss": "{emote:unitValues.lostHealth} Nyawa yang hilang: **{{amount, number}}**.",
+      "damageBreakdown": "{{base, number}} + {{extra, number}}",
+      "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** meningkatkan kerusakan yang diterima.",
+      "heal": "{emote:unitValues.health} Nyawa yang didapat: **{{affected, number}}**, bukan **{{nominal, number}}**, {{reason}}.",
+      "reason": "karena kondisimu: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_infectedWound": "karena kondisimu: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_hypothermia": "karena kamu menderita {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "title": "{{pseudo}}, kondisimu membebani kesehatanmu"
+    },
+    "spreadHealthLoss": {
+      "title": "{{pseudo}}, kondisimu membebani kesehatanmu",
+      "description": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** | {emote:unitValues.lostHealth} Nyawa yang hilang: **{{health, number}}**"
+    },
+    "remedies": {
+      "bed": "Tempat tidur",
+      "meal": "Makanan",
+      "sleep": "Tidur",
+      "cityArrival": "Tiba di kota",
+      "guildBonus": "Perawatan guild",
+      "herbalTea": "$t(models:potions.98)",
+      "moonInfusion": "$t(models:potions.99)",
+      "hotSoup": "$t(models:potions.100)",
+      "healingBalm": "$t(models:potions.102)"
+    },
+    "remedySources": {
+      "inventory": "di inventarismu",
+      "recipeKnown": "bisa dimasak, resep sudah diketahui",
+      "recipeKnownWithoutFurnace": "resep sudah diketahui, tetapi perlu rumah dengan tungku untuk memasaknya",
+      "recipeUnknown": "resep belum diketahui",
+      "recipeAtCookingLevel": "resep dipelajari di level memasak {{cookingLevel}}",
+      "cityInn": "di penginapan kota ini",
+      "anyInn": "di penginapan kota atau di rumahmu",
+      "sleep": "dengan tidur",
+      "cityArrival": "saat tiba di kota",
+      "guildBonus": "jika beruntung, dari bonus harian guild-mu",
+      "recipeMerchants": "resep dijual oleh petani dataran atau Gaspard-Jo",
+      "recipeProgression": "resep dipelajari di level karakter {{requiredLevel}} atau setelah {{requiredMissions}} misi kampanye",
+      "homeBed": "gratis di tempat tinggalmu",
+      "homeOrInn": "gratis di tempat tinggalmu atau berbayar di penginapan",
+      "frozenInn": "di penginapan setelah melunasi utangmu",
+      "anyInnMeal": "di penginapan sebuah kota"
+    },
+    "effects": {
+      "fragile": "Kamu menerima kerusakan lebih besar.",
+      "healingMultiplier": "Penyembuhan kurang efektif.",
+      "maxHealthRatio": "Penyembuhan tidak bisa menaikkan nyawamu melebihi **{{healthCap, number}}%** dari nyawa maksimummu.",
+      "spreadHealthLossRatio": "Kamu kehilangan nyawa sedikit demi sedikit. Efek ini tidak bisa menurunkan nyawamu di bawah **{{minHealth, number}}** {emote:unitValues.health}.",
+      "randomDestination": "Tujuanmu berikutnya akan dipilihkan secara acak.",
+      "masksChoices": "Dalam beberapa peristiwa, teks pilihan disembunyikan. Tombolnya tetap bisa digunakan.",
+      "randomBigEventChoiceChance": "Dalam peristiwa besar, aksi lain bisa dipilih secara acak menggantikan pilihanmu.",
+      "fearful": "Kamu tidak bisa memulai pertarungan berperingkat maupun naik kapal ke pulau. Pemain lain tetap bisa menyerangmu.",
+      "disoriented": "Kamu tidak bisa menyusul kapal guild-mu.",
+      "hungry": "Kamu akan melahap jatah makan berikutnya yang disiapkan untuk peliharaanmu.",
+      "sluggish": "Dalam peristiwa, kecepatanmu dihitung **0**.",
+      "impairedJudgement": "Kamu tidak bisa berganti kelas, membuat guild, membeli atau menjual peliharaan, maupun membeli apa pun di notaris.",
+      "eventSpeedMultiplier": "Dalam peristiwa, kecepatanmu turun **{{speedLoss, number}}%**.",
+      "catchesCold": "Jika pakaianmu mengering di badan, kamu berisiko kedinginan di gunung, dan jatuh sakit di pesisir atau di rawa.",
+      "preventsHunger": "Kamu tidak bisa merasa lapar.",
+      "naturalEndHealthRatio": "Setelah makananmu selesai dicerna, kamu memulihkan **{{endHealth, number}}%** dari nyawa maksimummu. Gangguan lain akan mengakhirinya lebih awal."
+    },
+    "sheet": {
+      "healthPotion": "{emote:itemNatures.1} **Ramuan penyembuh**: −{{minutes}} mnt per poin nyawa yang tertera di ramuan, bahkan jika nyawamu sudah maksimum.",
+      "minimum": {
+        "eventEnd": "paling cepat {{time}}, setelah peristiwa berikutnya selesai",
+        "destinationChoice": "paling cepat {{time}}, setelah tujuan berikutnya dipilih"
+      },
+      "fullCure": "gangguan sembuh sepenuhnya",
+      "partialCure": "sembuh sebagian: masih tersisa {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "remediesTitle": "**Obat:**",
+      "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}})",
+      "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}}) · Tersedia {{time}}",
+      "naturalEnd": "{emote:affectionSheet.naturalEnd} **Berakhir sendiri**: {{time}}",
+      "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Berakhir sendiri**: di akhir peristiwa berikutnya",
+      "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Berakhir sendiri**: saat memilih tujuan berikutnya"
+    },
+    "exits": {
+      "tokens": "Maju dengan token",
+      "forcedWake": "Bangun",
+      "setOff": "Berangkat lagi"
+    },
+    "maskedChoices": [
+      "Pikiranmu mulai kabur.",
+      "Kata-katanya bercampur aduk.",
+      "Kamu tak bisa memusatkan perhatian.",
+      "Semuanya berputar terlalu kencang.",
+      "Pikiranmu kacau."
+    ],
+    "fight": {
+      "line": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: {{effects}}",
+      "fighter": {
+        "startingStateSet": "memulai pertarungan dalam keadaan $t(models:fight_actions.{{alterationId}}.name)",
+        "startingStateAvoided": "dilindungi oleh $t(items:enchantments.{{enchantmentId}}) miliknya",
+        "startingStateAvoidedByWeapon": "dilindungi oleh senjatanya",
+        "softened": "diringankan oleh $t(items:enchantments.{{enchantmentId}}) miliknya"
+      },
+      "self": {
+        "startingStateSet": "kamu akan memulai pertarungan dalam keadaan $t(models:fight_actions.{{alterationId}}.name)",
+        "startingStateAvoided": "$t(items:enchantments.{{enchantmentId}}) milikmu melindungimu",
+        "startingStateAvoidedByWeapon": "senjatamu melindungimu",
+        "softened": "$t(items:enchantments.{{enchantmentId}}) milikmu meringankannya"
+      },
+      "backgroundEffects": {
+        "damageTaken": "kerusakan yang diterima {{operator}}{{amount, number}}%",
+        "healing": "penyembuhan yang diterima {{operator}}{{amount, number}}%",
+        "attack": "serangan {{operator}}{{amount, number}}%",
+        "defense": "pertahanan {{operator}}{{amount, number}}%",
+        "speed": "kecepatan {{operator}}{{amount, number}}%"
+      }
+    }
+  }
+}

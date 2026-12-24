@@ -1,6 +1,6 @@
 # lang
 
-Localization and textual resources of Crownicles, one directory per locale (`de`, `en`, `es`, `fr`, `it`, `pt`).
+Localization and textual resources of Crownicles, one directory per locale (`de`, `en`, `es`, `fr`, `id`, `it`, `pt`). `pt` is Brazilian Portuguese, the only Portuguese that Discord offers.
 
 ## Rules
 

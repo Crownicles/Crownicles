@@ -222,7 +222,7 @@ describe("AccountDeletionUtils", () => {
 
 	describe("Confirmation phrases", () => {
 		it("should have confirmation phrases for all supported languages", () => {
-			const expectedLanguages = ["fr", "en", "es", "de", "it", "pt"];
+			const expectedLanguages = LANGUAGE.LANGUAGES;
 
 			for (const lang of expectedLanguages) {
 				expect(DELETION_CONFIRMATION_PHRASES[lang]).toBeDefined();

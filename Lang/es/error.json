@@ -1,5 +1,5 @@
 {
-  "anotherPlayerBlocked": "¡No puede hacerlo porque {{username}} tiene una acción pendiente ({{reasons}}) !",
+  "anotherPlayerBlocked": "¡No puedes hacerlo porque {{username}} tiene una acción pendiente ({{reasons}})!",
   "blockedContext": {
     "acceptItem": "elección de conservar o no un objeto",
     "cartSmallEvent": "elección de montar o no en el carro",
@@ -7,83 +7,83 @@
     "chooseDestination": "elección del destino",
     "class": "cambio de clase",
     "confirmBuy": "confirmación de compra",
-    "cooldown": "¡Envías los pedidos demasiado rápido!",
+    "cooldown": "¡Envías comandos demasiado rápido!",
     "dailyBonus": "bonificación diaria",
     "defensePersonality": "elección del estilo de defensa",
-    "descriptionEdit": "editar la descripción del gremio",
+    "descriptionEdit": "edición de la descripción del gremio",
     "drink": "elección de beber o no una poción",
     "fight": "combate",
-    "fightConfirmation": "elección de iniciar o no una pelea",
-    "fightPetChoose": "elegir una acción de combate con mascota",
-    "gobletChoose": "elegir una taza",
-    "guildCreate": "crear un gremio",
+    "fightConfirmation": "elección de iniciar o no un combate",
+    "fightPetChoose": "elección de una acción para el combate de mascota",
+    "gobletChoose": "elección de un cubilete",
+    "guildCreate": "creación de un gremio",
     "guildElder": "elección del anciano",
-    "guildElderRemove": "supresión del hijo mayor",
-    "guildInvite": "unirse a un gremio",
+    "guildElderRemove": "eliminación del anciano",
+    "guildInvite": "incorporación a un gremio",
     "guildKick": "expulsión de un miembro del gremio",
     "guildLeave": "salida de un gremio",
-    "leagueReward": "recuperación del premio de la liga",
-    "lottery": "lotería minieólica",
-    "merchant": "elección del minorista",
-    "petFeed": "elegir la comida para el animal de compañía",
-    "petFree": "liberar a una mascota",
-    "petSell": "vender un animal de compañía",
-    "petSellConfirm": "confirmación de la compra del animal de compañía",
-    "petTransfer": "traslado de animales",
-    "petExpedition": "consulta marítima en curso",
-    "petExpeditionChoice": "elegir un envío",
-    "pveIsland": "minivento isla PVE",
+    "leagueReward": "cobro de la recompensa de liga",
+    "lottery": "minievento de lotería",
+    "merchant": "elección con el mercader",
+    "petFeed": "elección de una comida para la mascota",
+    "petFree": "liberación de una mascota",
+    "petSell": "venta de una mascota",
+    "petSellConfirm": "confirmación de la compra de una mascota",
+    "petTransfer": "transferencia de animales",
+    "petExpedition": "consulta de la expedición en curso",
+    "petExpeditionChoice": "elección de una expedición",
+    "pveIsland": "minievento de la isla PvE",
     "report": "informe",
-    "reportCommand": "informe de pedido",
+    "reportCommand": "comando de informe",
     "reportUseTokens": "confirmación del uso de las fichas",
     "reportReinforceSail": "refuerzo de la vela",
-    "reportBuyHeal": "confirmación de compra de care",
-    "gardenCommand": "consulta de jardines",
-    "selectQuantity": "seleccione una cantidad",
-    "sell": "venta de un artículo",
-    "sellConfirm": "confirmación de la venta de un artículo",
+    "reportBuyHeal": "confirmación de compra de una cura",
+    "gardenCommand": "consulta del jardín",
+    "selectQuantity": "selección de una cantidad",
+    "sell": "venta de un objeto",
+    "sellConfirm": "confirmación de la venta de un objeto",
     "shop": "elección en la tienda",
-    "shopConfirmation": "confirmación de elección en la tienda",
-    "skipMission": "transferencia de una misión",
+    "shopConfirmation": "confirmación de la elección en la tienda",
+    "skipMission": "omisión de una misión",
     "slotExtension": "compra de ampliaciones de inventario",
     "startBossFight": "inicio de un combate contra un jefe",
-    "equip": "gestión de equipos",
+    "equip": "gestión del equipamiento",
     "test": "prueba",
-    "unlock": "liberar a alguien",
-    "witchChoose": "elige una acción para la bruja",
+    "unlock": "liberación de alguien",
+    "witchChoose": "elección de una acción para la bruja",
     "altarSmallEvent": "contribución al altar del Oráculo",
     "arenaVeteranSmallEvent": "respuesta al duelo propuesto por Brann",
     "interactOtherPlayersSmallEvent": "respuesta al jugador que pide una moneda",
-    "badPetSmallEvent": "reacción al enano hostil Moltiar",
-    "limogesSmallEvent": "respuestas a las preguntas del viajero encapuchado",
+    "badPetSmallEvent": "reacción ante el enano hostil Moltiar",
+    "limogesSmallEvent": "respuesta a las preguntas del viajero encapuchado",
     "respawn": "elección del momento de tu regreso"
   },
   "commandDoesntExist": "ERROR: Comando desconocido",
   "interactionNotForYou": "Esta interacción no es para ti.",
-  "playerBlocked": "¡No puede hacerlo porque tiene una acción pendiente ({{reasons}}) !",
+  "playerBlocked": "¡No puedes hacerlo porque tienes una acción pendiente ({{reasons}})!",
   "playerDoesntExist": "El jugador solicitado aún no ha empezado a jugar.",
   "titleBlocked": "{{pseudo}}, ¡esta persona está bloqueada!",
-  "titleCanceled": "{{pseudo}}, ¡cancelación tenida en cuenta!",
+  "titleCanceled": "{{pseudo}}, ¡cancelación registrada!",
   "titleDidntWork": "{{pseudo}}, hmmm... ¡No funcionó!",
-  "guildDoesntExist": "No se han encontrado gremios.",
+  "guildDoesntExist": "No se ha encontrado ningún gremio.",
   "guildAlreadyExist": "El nombre de gremio que has elegido ya está en uso.",
   "guildNameNotValid": "Las normas para dar nombre a un gremio son las siguientes:\n$t(error:stringRules)",
   "alreadyInAGuild": "Ya perteneces a un gremio.",
-  "petDoesntExist": "No se encontraron mascotas.",
-  "pleaseWaitForHeal": "Por favor, espere hasta que su condición se haya curado antes de continuar jugando: {{time}}",
+  "petDoesntExist": "No se ha encontrado ninguna mascota.",
+  "pleaseWaitForHeal": "Espera a que termine el tratamiento de tu alteración de estado para seguir jugando: {{time}}",
   "pleaseWaitForHisHeal": "Por favor, espera a que termine el tratamiento de su alteración de estado: {{time}}",
   "notEnoughMoney": "No tienes dinero suficiente para llevar a cabo esta acción. Te faltan {{money, number}} {emote:unitValues.money}.",
-  "cooldownPetFree": "Sólo puedes liberar una mascota por hora. Puedes liberar otra {{remainingTime}}.",
+  "cooldownPetFree": "Solo puedes liberar una mascota por hora. Puedes liberar otra {{remainingTime}}.",
   "unknownPlayer": "Nombre de usuario 404",
   "petNickNotValid": "Las normas para poner nombre a una mascota son las siguientes:\n$t(error:stringRules)",
   "guildDescriptionNotValid": "Las normas para describir un gremio son las siguientes:\n$t(error:stringRules)",
-  "stringRules": "- Utilice al menos una letra\n- Sin dos espacios ni dos signos de puntuación seguidos\n- No más de dos letras acentuadas seguidas\n- No se admiten caracteres especiales\n- Entre {{min}} y {{max}} caracteres",
-  "notInAGuild": "Debes pertenecer a un gremio para realizar este pedido.",
-  "notAuthorizedError": "No tienes los permisos necesarios para realizar este pedido dentro de tu gremio, así que pregunta a uno de tus superiores si lo necesitas.",
+  "stringRules": "- Usa al menos una letra\n- Sin dos espacios ni dos signos de puntuación seguidos\n- No más de dos letras acentuadas seguidas\n- No se admiten caracteres especiales\n- Entre {{min}} y {{max}} caracteres",
+  "notInAGuild": "Debes pertenecer a un gremio para usar este comando.",
+  "notAuthorizedError": "No tienes los permisos necesarios para usar este comando dentro de tu gremio, pregunta a uno de tus superiores si lo necesitas.",
   "levelTooLow": "¡Debes ser **nivel {{level, number}}** para usar este comando! Vuelve más tarde.",
   "targetLevelTooLow": "¡Este jugador debe ser **nivel {{level, number}}** para que puedas usar este comando!",
-  "notAuthorizedRight": "No dispone de los permisos necesarios para ejecutar este comando.",
-  "notPossibleWithoutStatus": "Actualmente no necesita nuestros servicios",
+  "notAuthorizedRight": "No tienes los permisos necesarios para usar este comando.",
+  "notPossibleWithoutStatus": "Ahora mismo no necesitas nuestros servicios",
   "alterationRefusals": {
     "fearful": {
       "rankedFight": "{emote:effects.{{affectionId}}} El miedo te impide iniciar un combate clasificatorio. Aún puedes aceptar un combate amistoso.",
@@ -101,40 +101,40 @@
   },
   "effects": {
     "notStarted": {
-      "self": "¡Aún no has empezado!",
-      "other": "{{pseudo}} ¡todavía no ha empezado!"
+      "self": "¡Aún no has empezado la aventura!",
+      "other": "¡{{pseudo}} todavía no ha empezado la aventura!"
     },
     "dead": {
-      "self": "¡Actualmente estás noqueado!",
-      "other": "{{pseudo}} ¡está actualmente noqueado!"
+      "self": "¡Ahora mismo estás K.O.!",
+      "other": "¡{{pseudo}} está K.O. ahora mismo!"
     },
     "sleeping": {
       "self": "¡Estás durmiendo!",
       "other": "{{pseudo}} está durmiendo."
     },
     "drunk": {
-      "self": "¡Estás borracho de verdad!",
-      "other": "{{pseudo}} ¡está borracho!"
+      "self": "¡Ahora mismo estás borracho!",
+      "other": "¡{{pseudo}} está borracho!"
     },
     "freezing": {
       "self": "¡Estás congelado!",
       "other": "{{pseudo}} está congelado."
     },
     "feetHurt": {
-      "self": "¡Realmente te duelen los pies!",
-      "other": "{{pseudo}} ¡actualmente tiene los pies doloridos!"
+      "self": "¡Ahora mismo te duelen los pies!",
+      "other": "¡A {{pseudo}} le duelen los pies ahora mismo!"
     },
     "hurt": {
-      "self": "¡Estás lesionado!",
-      "other": "{{pseudo}} está lesionado."
+      "self": "¡Estás herido!",
+      "other": "{{pseudo}} está herido."
     },
     "sick": {
-      "self": "¡Realmente estás enfermo!",
+      "self": "¡Ahora mismo estás enfermo!",
       "other": "{{pseudo}} está enfermo."
     },
     "jailed": {
-      "self": "Estás encerrado.",
-      "other": "{{pseudo}} ¡está actualmente encerrado!"
+      "self": "¡Estás encarcelado!",
+      "other": "¡{{pseudo}} está encarcelado ahora mismo!"
     },
     "injured": {
       "self": "¡Estás gravemente herido!",
@@ -142,7 +142,7 @@
     },
     "occupied": {
       "self": "¡Estás ocupado en este momento!",
-      "other": "{{pseudo}} ¡está actualmente ocupado!"
+      "other": "¡{{pseudo}} está actualmente ocupado!"
     },
     "starving": {
       "self": "¡Te mueres de hambre!",
@@ -153,16 +153,16 @@
       "other": "¡{{pseudo}} sufre aturdimiento ahora mismo!"
     },
     "scared": {
-      "self": "¡Realmente estás asustado!",
-      "other": "{{pseudo}} ¡está asustado!"
+      "self": "¡Ahora mismo estás asustado!",
+      "other": "¡{{pseudo}} está asustado!"
     },
     "lost": {
       "self": "¡Estás perdido!",
-      "other": "{{pseudo}} ¡ahora está perdido!"
+      "other": "¡{{pseudo}} está perdido ahora mismo!"
     },
     "fished": {
-      "self": "¡Has sido envenenado!",
-      "other": "{{pseudo}} ¡está envenenado!"
+      "self": "¡Ahora mismo estás pescando!",
+      "other": "¡{{pseudo}} está pescando ahora mismo!"
     },
     "notStartedHint": {
       "self": "¡Utiliza el comando {command:report} para comenzar tu aventura!",
@@ -230,18 +230,18 @@
     }
   },
   "errorOccurredTitle": "Se ha producido un error",
-  "errorOccurred": "\n\nSe ha producido un error al ejecutar este comando:( Por favor, informe de este problema a un miembro del equipo, especificando la hora y el servidor en el que ha encontrado este problema.\n\nNo dude en ponerse en contacto con nuestro servidor de asistencia para obtener ayuda: https://discord.gg/5JqrMtZ",
+  "errorOccurred": "Se ha producido un error al ejecutar este comando :(\n\nPor favor, informa de este problema a un miembro del equipo, indicando la hora y el servidor en el que lo has encontrado.\n\nNo dudes en unirte a nuestro servidor de soporte para obtener ayuda: https://discord.gg/5JqrMtZ",
   "maintenanceTitle": "Mantenimiento",
   "maintenance": "El juego está actualmente en mantenimiento, por favor inténtalo más tarde.\n\nPara más información, visita el servidor oficial de Discord: https://discord.gg/AP3Wmzb",
-  "banned": "Has sido expulsado del juego.",
-  "aDevMessedUp": "¡Uy! Se ha producido un error. No se preocupe, no es culpa suya. Le pedimos disculpas por las molestias ocasionadas. Para resolver este problema, ponte en contacto con nuestro equipo de asistencia a través de nuestro servidor Discord: https://discord.gg/5JqrMtZ",
+  "banned": "Se te ha vetado del juego.",
+  "aDevMessedUp": "¡Uy! Se ha producido un error. No te preocupes, no es culpa tuya. Te pedimos disculpas por las molestias ocasionadas. Para resolver este problema, ponte en contacto con nuestro equipo de asistencia a través de nuestro servidor Discord: https://discord.gg/5JqrMtZ",
   "internalError": "$t(error:aDevMessedUp)\n\nSi nos facilitas la siguiente información, nos ayudarás a identificar el origen del problema más rápidamente:\n```\n{{reason}}\n```",
-  "commandNotAvailableHere": "Este comando no se puede utilizar en esta ubicación.",
-  "oracleNotMet": "Este comando aún no está disponible para usted.",
+  "commandNotAvailableHere": "Este comando no se puede utilizar en este lugar.",
+  "oracleNotMet": "Todavía no tienes acceso a este comando.",
   "guildFoodStorageFull": "Has recibido **{{quantity, number}}x {{food}}**, pero las reservas de comida de tu gremio están llenas. La comida se ha tirado.",
   "fightBugged": "El combate se ha cancelado debido a un problema técnico. Normalmente se debe a la eliminación de un mensaje necesario para el combate o a un problema con los permisos.",
-  "resetIsNow": "{emote:announcements.trophy} ¡Se restablecen las clasificaciones de esta semana! El ganador se anunciará en breve en el servidor de bots. El juego se reanudará en menos de 5 minutos.",
-  "seasonEndIsNow": "{emote:unitValues.glory} ¡Se reinicia la temporada de combates! ¡El ganador será anunciado en breve en el servidor bot! ¡El juego se reanudará en menos de 20 minutos!",
+  "resetIsNow": "{emote:announcements.trophy} ¡La clasificación semanal se está reiniciando! ¡El ganador se anunciará en breve en el servidor del bot! ¡El juego se reanudará en menos de 5 minutos!",
+  "seasonEndIsNow": "{emote:unitValues.glory} ¡La temporada de combates se está reiniciando! ¡El ganador se anunciará en breve en el servidor del bot! ¡El juego se reanudará en menos de 20 minutos!",
   "effectDescription": "{emote:effects.{{effectId}}} {{description}}",
   "moneyFrozenByDebt": "{emote:city.apartmentNotary.menu} Tu dinero está congelado: aún debes **{{debt, number}}** {emote:unitValues.money} al notario desde tu último K.O. Salda tu deuda con el notario de cualquier ciudad para volver a gastar."
 }

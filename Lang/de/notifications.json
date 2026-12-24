@@ -1,12 +1,12 @@
 {
   "quests": {
-    "title_obtained": "{{pseudo}}, du erhältst eine neue Quest!",
-    "title_progressed": "{{pseudo}}, deine Quest schreitet voran!",
-    "title_completed": "{{pseudo}}, du hast eine Quest abgeschlossen!",
+    "title_obtained": "{{pseudo}}, Sie erhalten eine neue Quest!",
+    "title_progressed": "{{pseudo}}, Ihre Quest schreitet voran!",
+    "title_completed": "{{pseudo}}, Sie haben eine Quest abgeschlossen!",
     "description": "> {{description}}",
     "stepDone": "{emote:quests.stepDone} Schritt abgeschlossen",
     "nextStep": "{emote:quests.stepCurrent} Nächster Schritt",
-    "nextStepValue": "**Etappe „ {{stepNumber}}“**: {{label}}\n{{hint}}",
+    "nextStepValue": "**Schritt {{stepNumber}}**: {{label}}\n{{hint}}",
     "categoriesCompleted_one": "{emote:quests.stepDone} Quelle abgeschlossen",
     "categoriesCompleted_other": "{emote:quests.stepDone} Quellen abgeschlossen",
     "completed": "{emote:quests.completed} Quest abgeschlossen",
@@ -15,34 +15,34 @@
     "journalValue": "Verfolgen Sie den Fortschritt all Ihrer Quests im Reiter {emote:quests.icon} **Quests** des Befehls {command:missions}."
   },
   "kingChallenge": {
-    "title_one": "{{pseudo}}, ihr habt die Stufe {{tier}}/{{tierCount}} der Herausforderung des Königs gemeistert!",
-    "title_other": "{{pseudo}}, ihr meistert {{count}} Stufen der Herausforderung des Königs, bis hin zur Stufe {{tier}}/{{tierCount}}!",
-    "rewards": "{emote:kingChallenge.icon} Der König belohnt euch ({{rewards}}).",
+    "title_one": "{{pseudo}}, Sie haben die Stufe {{tier}}/{{tierCount}} der Herausforderung des Königs gemeistert!",
+    "title_other": "{{pseudo}}, Sie meistern {{count}} Stufen der Herausforderung des Königs, bis hin zur Stufe {{tier}}/{{tierCount}}!",
+    "rewards": "{emote:kingChallenge.icon} Der König belohnt Sie ({{rewards}}).",
     "nextTier": "Nächste Stufe bei **{{points, number}}** {emote:unitValues.score}.",
-    "completed": "Ihr habt die Herausforderung des Königs bis zur letzten Stufe gemeistert!",
+    "completed": "Sie haben die Herausforderung des Königs bis zur letzten Stufe gemeistert!",
     "useTokens": "Sie haben **{{tokens, number}}** {emote:unitValues.token}: Nutzen Sie diese mit dem Befehl {command:report}, um die nächste Stufe schneller zu erreichen."
   },
   "missions": {
     "expired": {
-      "title_one": "{{pseudo}}, Ein Auftrag ist abgelaufen",
+      "title_one": "{{pseudo}}, eine Mission ist abgelaufen",
       "title_other": "{{pseudo}}, Missionen sind abgelaufen",
-      "description_one": "{emote:missions.expired} **Der folgende Auftrag ist abgelaufen:**\n{{missionsExpired}}",
+      "description_one": "{emote:missions.expired} **Die folgende Mission ist abgelaufen:**\n{{missionsExpired}}",
       "description_other": "{emote:missions.expired} **Die folgenden Missionen sind abgelaufen:**\n{{missionsExpired}}"
     },
     "completed": {
-      "title_one": "{{pseudo}}, Eine Mission wurde abgeschlossen.",
-      "title_other": "{{pseudo}}, In den letzten Jahren wurden einige Missionen ergänzt.",
+      "title_one": "{{pseudo}}, eine Mission wurde abgeschlossen.",
+      "title_other": "{{pseudo}}, mehrere Missionen wurden abgeschlossen.",
       "subcategories": {
-        "campaign_one": "{emote:missions.campaign} **Kampagnenauftrag**",
+        "campaign_one": "{emote:missions.campaign} **Kampagnenmission**",
         "campaign_other": "{emote:missions.campaign} **Kampagnenmissionen**",
-        "daily": "{emote:missions.daily} **Täglicher Auftrag**",
+        "daily": "{emote:missions.daily} **Tagesmission**",
         "sideMission_one": "{emote:missions.sideMission} **Nebenmission**",
         "sideMission_other": "{emote:missions.sideMission} **Nebenmissionen**"
       },
-      "totalRewards": "{emote:missions.total} Summe der Auszeichnungen",
+      "totalRewards": "{emote:missions.total} Gesamte Belohnungen",
       "totalDisplay": {
-        "gems": "Verdiente Edelsteine: {{count, number}} {emote:unitValues.gem}",
-        "points": "Verdiente Punkte: {{count, number}} {emote:unitValues.score}",
+        "gems": "Gewonnene Edelsteine: {{count, number}} {emote:unitValues.gem}",
+        "points": "Gewonnene Punkte: {{count, number}} {emote:unitValues.score}",
         "money": "Verdientes Geld: {{count, number}} {emote:unitValues.money}",
         "xp": "Gewonnene Erfahrung: {{count, number}} {emote:unitValues.xp}",
         "tokens": "Gewonnene Token: {{count, number}} {emote:unitValues.token}"
@@ -59,21 +59,21 @@
   },
   "guildFood": {
     "receivedFoodTitle": "Ihre Gilde hat Nahrung erhalten",
-    "receivedFoodDescription": "Ihre Gilde hat **{{amount}} {{foodName}}** {emote:foods.{{foodId}}}."
+    "receivedFoodDescription": "Ihre Gilde hat **{{amount}} {{foodName}}** {emote:foods.{{foodId}}} erhalten."
   },
   "playerFreedFromJail": {
     "description": "Sie wurden von **{{freedByPlayer}}** aus dem Gefängnis entlassen!"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} Sie wurden von **{{attackerPseudo}}** angegriffen! Finden Sie das Ergebnis dieses Kampfes heraus, indem Sie den Befehl `/historycombat` verwenden.",
+    "description": "{emote:fightCommand.crossedSwords} Sie wurden von **{{attackerPseudo}}** angegriffen! Finden Sie das Ergebnis dieses Kampfes heraus, indem Sie den Befehl `/kampfverlauf` verwenden.",
     "veilHint": "\nMit einem Talisman des Schleiers hätte dieses Leiden nichts an Ihrer Verteidigung geändert.",
     "affection": "\n\nIhr Leiden hat sich auf diesen Kampf ausgewirkt:\n{{affection}}"
   },
   "gdprExport": {
-    "title": "Export RGPD abgeschlossen",
-    "success": "Der RGPD-Export wurde erfolgreich generiert.\n\n**Anonymisierte Spieler-ID:** `{{anonymizedId}}`\n**Generierte Dateien:** {{fileCount}}\n\nDie ZIP-Datei ist im Anhang verfügbar.",
-    "error": "Beim Export von RGPD ist ein Fehler aufgetreten: {{error}}",
-    "fileName": "export_rgpd_{{anonymizedId}}.zip"
+    "title": "DSGVO-Export abgeschlossen",
+    "success": "Der DSGVO-Export wurde erfolgreich generiert.\n\n**Anonymisierte Spieler-ID:** `{{anonymizedId}}`\n**Generierte Dateien:** {{fileCount}}\n\nDie ZIP-Datei ist im Anhang verfügbar.",
+    "error": "Beim DSGVO-Export ist ein Fehler aufgetreten: {{error}}",
+    "fileName": "export_dsgvo_{{anonymizedId}}.zip"
   },
   "royalMail": {
     "title": "{{pseudo}}, ein Brief des Königs erwartet Sie",

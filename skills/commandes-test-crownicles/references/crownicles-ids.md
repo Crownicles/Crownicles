@@ -116,7 +116,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 |---|---|
 | 1 | Foudre de Zeus |
 | 2 | Outils usés |
-| 3 | Assomoire |
+| 3 | Assommoir |
 | 4 | Transperceur |
 | 5 | Marteau |
 | 6 | Couteau simple |
@@ -548,7 +548,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 6 | Ammoniac |
 | 7 | Bronze antique |
 | 8 | Tige de bambou |
-| 9 | Écorce d'hêtre |
+| 9 | Écorce de hêtre |
 | 10 | Belladone |
 | 11 | Cuir de bison |
 | 12 | Corde de chanvre tressé |
