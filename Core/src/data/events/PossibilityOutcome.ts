@@ -93,43 +93,48 @@ async function applyOutcomeScore(outcome: PossibilityOutcome, time: number, play
 	};
 }
 
-async function applyOutcomeExperience(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<number> {
-	let experienceChange = BigEventConstants.EXPERIENCE.BASE
+/**
+ * Experience withdrawn by the effect of an outcome. An effect missing from this table gives no base experience at all
+ */
+const EFFECT_EXPERIENCE_PENALTIES: ReadonlyMap<string, number> = new Map([
+	[Effect.NO_EFFECT.id, 0],
+	[Effect.WELL_FED.id, 0],
+	[Effect.OCCUPIED.id, BigEventConstants.EXPERIENCE.OCCUPIED_PENALTY],
+	[Effect.SLEEPING.id, BigEventConstants.EXPERIENCE.SLEEPING_STARVING_PENALTY],
+	[Effect.STARVING.id, BigEventConstants.EXPERIENCE.SLEEPING_STARVING_PENALTY],
+	[Effect.CONFOUNDED.id, BigEventConstants.EXPERIENCE.CONFOUNDED_PENALTY],
+	[Effect.SOAKED.id, BigEventConstants.EXPERIENCE.CONFOUNDED_PENALTY]
+]);
+
+function getRewardsExperience(outcome: PossibilityOutcome): number {
+	return BigEventConstants.EXPERIENCE.BASE
 		+ ((outcome.health ?? 0) > 0 ? BigEventConstants.EXPERIENCE.HEALTH_BONUS : 0)
 		+ (outcome.randomItem ? BigEventConstants.EXPERIENCE.RANDOM_ITEM_BONUS : 0)
 		+ ((outcome.money ?? 0) > 0 ? BigEventConstants.EXPERIENCE.MONEY_BONUS : 0);
-	switch (outcome.effect ?? Effect.NO_EFFECT.id) {
-		case Effect.OCCUPIED.id:
-			experienceChange -= BigEventConstants.EXPERIENCE.OCCUPIED_PENALTY;
-			break;
-		case Effect.SLEEPING.id:
-		case Effect.STARVING.id:
-			experienceChange -= BigEventConstants.EXPERIENCE.SLEEPING_STARVING_PENALTY;
-			break;
-		case Effect.CONFOUNDED.id:
-		case Effect.SOAKED.id:
-			experienceChange -= BigEventConstants.EXPERIENCE.CONFOUNDED_PENALTY;
-			break;
-		case Effect.NO_EFFECT.id:
-		case Effect.WELL_FED.id:
-			break;
-		default:
-			experienceChange = 0;
+}
+
+/**
+ * Experience of an outcome before its own bonus: none when it hurts the player or gives a harsher effect than the known ones
+ */
+function getBaseExperience(outcome: PossibilityOutcome): number {
+	const effectPenalty = EFFECT_EXPERIENCE_PENALTIES.get(outcome.effect ?? Effect.NO_EFFECT.id);
+	const hurtsPlayer = (outcome.health ?? 0) < 0 || outcome.oneshot === true;
+	if (effectPenalty === undefined || hurtsPlayer) {
+		return 0;
 	}
-	if ((outcome.health ?? 0) < 0 || outcome.oneshot === true || experienceChange < 0) {
-		experienceChange = 0;
-	}
-	experienceChange += outcome.bonusExperience ?? 0;
-	experienceChange = reportExperience(player, experienceChange);
+	return Math.max(0, getRewardsExperience(outcome) - effectPenalty);
+}
+
+async function applyOutcomeExperience(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<number> {
+	const experienceChange = reportExperience(player, getBaseExperience(outcome) + (outcome.bonusExperience ?? 0));
 	if (experienceChange !== 0) {
 		await player.addExperience({
 			amount: experienceChange,
 			reason: NumberChangeReason.BIG_EVENT,
 			response
 		});
-		return experienceChange;
 	}
-	return 0;
+	return experienceChange;
 }
 
 /**

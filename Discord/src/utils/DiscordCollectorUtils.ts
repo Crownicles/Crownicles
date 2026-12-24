@@ -53,6 +53,30 @@ type SendingValues = {
 	items: string[];
 };
 
+type AcceptRefuseOptions = {
+	canInitiatorRefuse?: boolean;
+	acceptedUsersId?: string[];
+	anyoneCanReact?: boolean;
+	emojis?: {
+		accept?: string;
+		refuse?: string;
+	};
+	notDeferReply?: boolean;
+	indexes?: {
+		accept?: number;
+		refuse?: number;
+	};
+
+	// The accept button is greyed out: Core only offers to refuse
+	acceptDisabled?: boolean;
+
+	// Labels next to the emojis, when the emojis alone do not tell what the buttons do
+	labels?: {
+		accept?: string;
+		refuse?: string;
+	};
+};
+
 /**
  * Ids of the component interaction answering a click, in the context sent to Core
  */
@@ -261,34 +285,44 @@ export abstract class DiscordCollectorUtils {
 		}, responsePacket);
 	}
 
+	/**
+	 * Whether the author of the click is one of the players the collector is meant for
+	 */
+	private static canReact(click: ButtonInteraction, context: PacketContext, userDiscordIds: string[], options?: AcceptRefuseOptions): boolean {
+		if (options?.anyoneCanReact || userDiscordIds.includes(click.user.id)) {
+			return true;
+		}
+		const isInitiatorRefusing = click.user.id === context.discord?.user && click.customId === "refuse";
+		return Boolean(options?.canInitiatorRefuse) && isInitiatorRefusing;
+	}
+
+	/**
+	 * Index of the accept or refuse reaction of the collector, unless the caller imposes it
+	 */
+	private static getAcceptRefuseIndex({ reactions }: ReactionCollectorCreationPacket, accepted: boolean, indexes: AcceptRefuseOptions["indexes"]): number {
+		const [imposedIndex, reactionName] = accepted
+			? [indexes?.accept, ReactionCollectorAcceptReaction.name]
+			: [indexes?.refuse, ReactionCollectorRefuseReaction.name];
+		return imposedIndex ?? reactions.findIndex(reaction => reaction.type === reactionName);
+	}
+
+	/**
+	 * Tell the author of a click that they have not started the adventure yet
+	 */
+	private static async answerNotStarted(context: PacketContext): Promise<void> {
+		const listener = DiscordMQTT.packetListener.getListener(RequirementEffectPacket.name);
+		await listener?.(context, makePacket(RequirementEffectPacket, {
+			remainingTime: -1,
+			currentEffectId: Effect.NOT_STARTED.id
+		}));
+	}
+
 	static async createAcceptRefuseCollector(
 		interaction: CrowniclesInteraction,
 		messageContentOrEmbed: CrowniclesEmbed | string,
 		reactionCollectorCreationPacket: ReactionCollectorCreationPacket,
 		context: PacketContext,
-		options?: {
-			canInitiatorRefuse?: boolean;
-			acceptedUsersId?: string[];
-			anyoneCanReact?: boolean;
-			emojis?: {
-				accept?: string;
-				refuse?: string;
-			};
-			notDeferReply?: boolean;
-			indexes?: {
-				accept?: number;
-				refuse?: number;
-			};
-
-			// The accept button is greyed out: Core only offers to refuse
-			acceptDisabled?: boolean;
-
-			// Labels next to the emojis, when the emojis alone do not tell what the buttons do
-			labels?: {
-				accept?: string;
-				refuse?: string;
-			};
-		}
+		options?: AcceptRefuseOptions
 	): Promise<ReactionCollectorReturnTypeOrNull> {
 		const emojis = {
 			accept: CrowniclesIcons.collectors.accept,
@@ -353,49 +387,38 @@ export abstract class DiscordCollectorUtils {
 
 		// Send an error if someone uses the collector that is not intended for them and stop if it's the owner
 		buttonCollector.on("collect", async (buttonInteraction: ButtonInteraction) => {
-			if (!options?.anyoneCanReact && (!options?.canInitiatorRefuse || buttonInteraction.user.id !== context.discord?.user || buttonInteraction.customId !== "refuse")
-				&& !userDiscordIds.find(userDiscordId => userDiscordId === buttonInteraction.user.id)) {
+			if (!DiscordCollectorUtils.canReact(buttonInteraction, context, userDiscordIds, options)) {
 				await sendInteractionNotForYou(buttonInteraction.user, buttonInteraction, interaction.userLanguage);
 				return;
 			}
 
 			const getReactingPlayer = await KeycloakUtils.getKeycloakIdFromDiscordId(keycloakConfig, buttonInteraction.user.id, buttonInteraction.user.displayName);
-			if (!getReactingPlayer.isError && getReactingPlayer.payload.keycloakId) {
-				if (!options?.notDeferReply) {
-					await DiscordCollectorUtils.deferReply(buttonInteraction);
-				}
-				else {
-					disableRows([row]);
+			if (getReactingPlayer.isError || !getReactingPlayer.payload.keycloakId) {
+				await DiscordCollectorUtils.answerNotStarted(context);
+				return;
+			}
 
-					await DiscordCollectorUtils.editWithoutBlocking(msg, {
-						...messageContentOrEmbed instanceof CrowniclesEmbed
-							? { embeds: [messageContentOrEmbed] }
-							: { content: messageContentOrEmbed },
-						components: [row]
-					});
-				}
+			if (options?.notDeferReply) {
+				disableRows([row]);
 
-				const reactionIndex = buttonInteraction.customId === acceptCustomId
-					? options?.indexes?.accept ?? reactionCollectorCreationPacket.reactions.findIndex(reaction => reaction.type === ReactionCollectorAcceptReaction.name)
-					: options?.indexes?.refuse ?? reactionCollectorCreationPacket.reactions.findIndex(reaction => reaction.type === ReactionCollectorRefuseReaction.name);
-
-				DiscordCollectorUtils.sendReaction(
-					reactionCollectorCreationPacket,
-					context,
-					getReactingPlayer.payload.keycloakId,
-					buttonInteraction,
-					reactionIndex
-				);
+				await DiscordCollectorUtils.editWithoutBlocking(msg, {
+					...messageContentOrEmbed instanceof CrowniclesEmbed
+						? { embeds: [messageContentOrEmbed] }
+						: { content: messageContentOrEmbed },
+					components: [row]
+				});
 			}
 			else {
-				const listener = DiscordMQTT.packetListener.getListener(RequirementEffectPacket.name);
-				if (listener) {
-					await listener(context, makePacket(RequirementEffectPacket, {
-						remainingTime: -1,
-						currentEffectId: Effect.NOT_STARTED.id
-					}));
-				}
+				await DiscordCollectorUtils.deferReply(buttonInteraction);
 			}
+
+			DiscordCollectorUtils.sendReaction(
+				reactionCollectorCreationPacket,
+				context,
+				getReactingPlayer.payload.keycloakId,
+				buttonInteraction,
+				DiscordCollectorUtils.getAcceptRefuseIndex(reactionCollectorCreationPacket, buttonInteraction.customId === acceptCustomId, options?.indexes)
+			);
 		});
 
 		buttonCollector.on("end", async () => {
