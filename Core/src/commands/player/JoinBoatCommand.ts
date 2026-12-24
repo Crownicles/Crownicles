@@ -39,7 +39,9 @@ import { withLockedPlayerAndMissionsSafe } from "../../core/utils/withLockedPlay
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { getFightAffectionWarning } from "../../core/alterations/AffectionFight";
-import { endFinishedAlterationsUnderLock } from "../../core/alterations/PlayerAlterations";
+import {
+	endFinishedAlterationsUnderLock, settleFinishedAlterations
+} from "../../core/alterations/PlayerAlterations";
 
 
 /**
@@ -160,6 +162,7 @@ export default class JoinBoatCommand {
 		whereAllowed: [WhereAllowed.CONTINENT]
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandJoinBoatPacketReq, context: PacketContext): Promise<void> {
+		await settleFinishedAlterations(player, response);
 		const playerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
 		if (!await canJoinBoat(player, response, playerActiveObjects)) {
 			return;

@@ -507,6 +507,19 @@ export async function endFinishedAlterationsUnderLock(player: Locked<Player>, no
 	});
 }
 
+/**
+ * End the finished alterations of a player whose command reads them without going through /report: a sleep already over
+ * must give its health and its cure first
+ * @param player - The player, without pending changes
+ * @param response
+ */
+export async function settleFinishedAlterations(player: Player, response: CrowniclesPacket[]): Promise<void> {
+	await runUnderAlterationsLock(player, lockedPlayer => endFinishedAlterationsUnderLock(lockedPlayer, {
+		response,
+		notify: true
+	}));
+}
+
 export async function endAffectionIfDueUnderLock(player: Locked<Player>, notice: AlterationNotice): Promise<void> {
 	if (!player.isAffectionDue(notice.date ?? new Date())) {
 		return;

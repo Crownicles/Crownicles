@@ -16,6 +16,7 @@ import { ClassConstants } from "../../../Lib/src/constants/ClassConstants";
 import { Effect } from "../../../Lib/src/types/Effect";
 
 type JoinBoatModule = typeof import("../../src/commands/player/JoinBoatCommand");
+type FightModule = typeof import("../../src/commands/player/FightCommand");
 type ReactionsCollectorModule = typeof import("../../src/core/utils/ReactionsCollector");
 type LogsReadModule = typeof import("../../src/core/database/logs/LogsReadRequests");
 type MapCacheModule = typeof import("../../src/core/maps/MapCache");
@@ -27,10 +28,10 @@ const BOAT = 1000;
 const HEALTH = 10;
 
 /**
- * Boarding empties the activity slot. A sleep already over when the player types /joinboat, without any /report since,
- * must still give its health and its cure (#5257)
+ * Boarding empties the activity slot and a fight reads the affection. A sleep already over when the player types
+ * /joinboat or /fight, without any /report since, must still give its health and its cure (#5261)
  */
-describe("/joinboat after a finished sleep", () => {
+describe("a command typed after a finished sleep", () => {
 	let env: CoreTestEnvironment;
 	let Player: ModelStatic<PlayerType>;
 	let Guild: ModelStatic<GuildType>;
@@ -63,7 +64,7 @@ describe("/joinboat after a finished sleep", () => {
 		await env?.teardown();
 	});
 
-	async function createMember(keycloakId: string, guildId: number, values: Record<string, unknown>): Promise<PlayerType> {
+	async function createMember(keycloakId: string, guildId: number | null, values: Record<string, unknown>): Promise<PlayerType> {
 		const player = await Player.create({
 			keycloakId, guildId, level: 50, class: ClassConstants.CLASSES_ID.KNIGHT, health: HEALTH, ...values
 		});
@@ -71,6 +72,27 @@ describe("/joinboat after a finished sleep", () => {
 			playerId: player.id, gems: 100
 		});
 		return player;
+	}
+
+	function finishedDrunkSleep(now: number): Record<string, unknown> {
+		return {
+			mapLinkId: ROAD,
+			startTravelDate: new Date(now - 2 * SLEEP_MINUTES * MINUTE_MS),
+			effectId: Effect.SLEEPING.id,
+			effectDuration: SLEEP_MINUTES,
+			effectEndDate: new Date(now - MINUTE_MS),
+			affectionId: Effect.DEAD_DRUNK.id,
+			affectionStartDate: new Date(now - SLEEP_MINUTES * MINUTE_MS),
+			affectionEndDate: new Date(now + 600 * MINUTE_MS)
+		};
+	}
+
+	function collectorIn(response: CrowniclesPacket[]): ReactionCollectorCreationPacket {
+		const collector = response.find(packet => packet.constructor.name === "ReactionCollectorCreationPacket");
+		if (!collector) {
+			throw new Error("No confirmation was asked");
+		}
+		return collector as ReactionCollectorCreationPacket;
 	}
 
 	it("gives the health of the night and sobers up a dead drunk player before boarding", async () => {
@@ -81,23 +103,13 @@ describe("/joinboat after a finished sleep", () => {
 		await createMember("already-aboard", guild.id, {
 			mapLinkId: boatLinks[0], startTravelDate: new Date(now - MINUTE_MS)
 		});
-		const sleeper = await createMember("sleeper", guild.id, {
-			mapLinkId: ROAD,
-			startTravelDate: new Date(now - 2 * SLEEP_MINUTES * MINUTE_MS),
-			effectId: Effect.SLEEPING.id,
-			effectDuration: SLEEP_MINUTES,
-			effectEndDate: new Date(now - MINUTE_MS),
-			affectionId: Effect.DEAD_DRUNK.id,
-			affectionStartDate: new Date(now - SLEEP_MINUTES * MINUTE_MS),
-			affectionEndDate: new Date(now + 600 * MINUTE_MS)
-		});
+		const sleeper = await createMember("sleeper", guild.id, finishedDrunkSleep(now));
 		const { default: JoinBoatCommand } = loadProductionModule<JoinBoatModule>("commands/player/JoinBoatCommand");
 		const { ReactionCollectorController } = loadProductionModule<ReactionsCollectorModule>("core/utils/ReactionsCollector");
 
 		const offer: CrowniclesPacket[] = [];
 		await new JoinBoatCommand().execute(offer, sleeper, {}, {} as PacketContext);
-		const collector = offer.find(packet => packet.constructor.name === "ReactionCollectorCreationPacket") as ReactionCollectorCreationPacket;
-		expect(collector).toBeDefined();
+		const collector = collectorIn(offer);
 		const response: CrowniclesPacket[] = [];
 		await ReactionCollectorController.reactPacket(response, {
 			id: collector.id,
@@ -106,10 +118,23 @@ describe("/joinboat after a finished sleep", () => {
 		} as never);
 
 		const aboard = await Player.findByPk(sleeper.id, { rejectOnEmpty: true });
+		expect(collector.data.data).not.toMatchObject({ affection: { affectionId: Effect.DEAD_DRUNK.id } });
 		expect(response.map(packet => packet.constructor.name)).toContain("CommandJoinBoatAcceptPacketRes");
 		expect(boatLinks).toContain(aboard.mapLinkId);
 		expect(aboard.effectId).toBe(Effect.NO_EFFECT.id);
 		expect(aboard.health).toBeGreaterThan(HEALTH);
 		expect(aboard.affectionId).not.toBe(Effect.DEAD_DRUNK.id);
+	});
+
+	it("does not send a rested player asleep into a ranked fight", async () => {
+		const fighter = await createMember("fighter", null, finishedDrunkSleep(Date.now()));
+		const { default: FightCommand } = loadProductionModule<FightModule>("commands/player/FightCommand");
+
+		const offer: CrowniclesPacket[] = [];
+		await new FightCommand().execute(offer, fighter, {}, {} as PacketContext);
+
+		expect(collectorIn(offer)).toBeDefined();
+		expect(fighter.affectionId).not.toBe(Effect.DEAD_DRUNK.id);
+		expect(fighter.health).toBeGreaterThan(HEALTH);
 	});
 });
