@@ -2543,10 +2543,12 @@
     "quests": {
       "title": "Misiones de {{pseudo}}",
       "description": "Las misiones narran los grandes descubrimientos que esperan a los aventureros del reino. No reportan ninguna recompensa en sí mismas: cada una de sus etapas ya se recompensa a lo largo del camino.",
+      "detailsTip": "*Los botones de abajo abren los detalles de cada misión.*",
       "questHeader": "{{icon}} **{{name}}**",
+      "questSummary": "{{icon}} **{{name}}** {{progressionBar}} {{count}}/{{max}}",
       "progression_one": "{{progressionBar}} {{count}} etapa completada en {{max}}",
       "progression_other": "{{progressionBar}} {{count}} pasos completados en {{max}}",
-      "currentStep": "{emote:quests.stepCurrent} **Paso {{stepNumber}}** : {{label}}\n{{hint}}",
+      "currentStep": "{emote:quests.stepCurrent} **Paso {{stepNumber}}** : {{label}}",
       "objectives": {
         "count": "• Progreso: **{{done}}/{{required}}**",
         "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}): **{{done}}/{{required}}**"

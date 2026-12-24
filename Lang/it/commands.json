@@ -2543,10 +2543,12 @@
     "quests": {
       "title": "Missioni di {{pseudo}}",
       "description": "Le missioni ripercorrono le grandi scoperte che attendono gli avventurieri del regno. Di per sé non offrono alcuna ricompensa: ogni fase viene già ricompensata lungo il percorso.",
+      "detailsTip": "*I pulsanti qui sotto aprono i dettagli di ogni missione.*",
       "questHeader": "{{icon}} **{{name}}**",
+      "questSummary": "{{icon}} **{{name}}** {{progressionBar}} {{count}}/{{max}}",
       "progression_one": "{{progressionBar}} {{count}} tappa completata su {{max}}",
       "progression_other": "{{progressionBar}} {{count}} tappe completate su {{max}}",
-      "currentStep": "{emote:quests.stepCurrent} **Fase {{stepNumber}}** : {{label}}\n{{hint}}",
+      "currentStep": "{emote:quests.stepCurrent} **Fase {{stepNumber}}** : {{label}}",
       "objectives": {
         "count": "• Progresso: **{{done}}/{{required}}**",
         "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}): **{{done}}/{{required}}**"

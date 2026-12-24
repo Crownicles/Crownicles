@@ -76,4 +76,13 @@ describe("QuestProgressUtils", () => {
 		expect(QuestProgressUtils.isCompleted(recipesQuest([10, 10], [4, 5]))).toBe(false);
 		expect(QuestProgressUtils.isCompleted(recipesQuest([10, 10], [5, 5]))).toBe(true);
 	});
+
+	it("sorts the quests from the closest to its completion, without changing the given list", () => {
+		const almostDone = seedsQuest(9);
+		const started = seedsQuest(1);
+		const half = recipesQuest([1, 2]);
+		const quests = [started, half, almostDone];
+		expect(QuestProgressUtils.sortByCompletion(quests)).toEqual([almostDone, half, started]);
+		expect(quests).toEqual([started, half, almostDone]);
+	});
 });
