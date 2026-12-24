@@ -25,6 +25,7 @@ import {
 	LethalAlteration, reapplyLethalAlterationUnderLock
 } from "./LethalAlteration";
 import { advanceAffection } from "../alterations/PlayerAlterations";
+import { buildCurrentAffectionData } from "../alterations/AffectionSheet";
 import { Maps } from "../maps/Maps";
 import { MapLinkDataController } from "../../data/MapLink";
 import { TravelTime } from "../maps/TravelTime";
@@ -114,12 +115,13 @@ function chargesOf(cost: RespawnCost): RespawnCharges {
  */
 export async function getRespawnPreview(player: Player, date: Date): Promise<ReactionCollectorRespawnData> {
 	const cost = await getRespawnCost(player, date);
+	const alterationId = player.deathEffectId ?? buildCurrentAffectionData(player)?.id;
 	return {
 		health: cost.health,
 		maxHealth: player.getMaxHealth(),
 		fullRecoveryAt: getFullRecoveryDate(player)?.valueOf() ?? date.valueOf(),
 		...chargesOf(cost),
-		...player.deathEffectId ? { alterationId: player.deathEffectId } : {}
+		...alterationId ? { alterationId } : {}
 	};
 }
 
@@ -189,17 +191,15 @@ async function restartTravelUnderLock(player: Locked<Player>): Promise<void> {
 }
 
 /**
- * The alteration of the lethal outcome as it runs once given back. An affection can have merged with the one the player
- * kept through the death, or only prolonged it: the slot tells which one the player has, and until when
+ * What the player comes back to life with: the activity of the lethal outcome, or else the affection of their slot. It is
+ * the one kept through the death, resuming now, which the affection of the lethal outcome may have merged with or prolonged
  */
-function givenBackAlterationData(player: Player, {
-	effect, lostTime
-}: LethalAlteration): Pick<CommandRespawnPacketRes, "alteration"> {
-	if (!effect.isAffection()) {
+function givenBackAlterationData(player: Player, lethal: LethalAlteration | null): Pick<CommandRespawnPacketRes, "alteration"> {
+	if (lethal && !lethal.effect.isAffection()) {
 		return {
 			alteration: {
-				effectId: effect.id,
-				duration: TravelTime.getEffectDuration(effect, lostTime)
+				effectId: lethal.effect.id,
+				duration: TravelTime.getEffectDuration(lethal.effect, lethal.lostTime)
 			}
 		};
 	}
@@ -220,7 +220,7 @@ function buildRespawnPacket(player: Locked<Player>, cost: RespawnCost, alteratio
 		health: player.getHealth(),
 		maxHealth: player.getMaxHealth(),
 		restedHealth: cost.restedHealth,
-		...alteration ? givenBackAlterationData(player, alteration) : {}
+		...givenBackAlterationData(player, alteration)
 	});
 }
 
