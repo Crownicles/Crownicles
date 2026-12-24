@@ -9,6 +9,7 @@ import {
 	GENERIC_REACTION_KINDS, ITEM_DATA_KINDS, ITEM_REACTION_KINDS
 } from "ws-packets/src/fromServer/collectors";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
+import { soundOfFoundItem } from "@/src/audio/FoundSounds";
 import {
 	isPotionCategory, itemDisplayName
 } from "@/src/collectors/CollectorLabels";
@@ -54,7 +55,7 @@ function FoundItemJournal({ item }: { item: ItemWithDetails }): ReactNode {
 		emoji={itemEmoji(item) ?? undefined}
 		title={plainStory(i18n.t("commands:inventory.randomItemTitle", { pseudo }))}
 		story={`**${itemDisplayName(item)}**\n${inventoryItemDetails(item)}`}
-		sound="unlocked"
+		sound={soundOfFoundItem(item.rarity)}
 	/>;
 }
 

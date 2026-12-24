@@ -56,8 +56,15 @@ const DASH_FILES = {
 	dashSand: require("../../assets/audio/dashSand.wav"),
 	dashSnow: require("../../assets/audio/dashSnow.wav")
 } as const;
+
+/** Too rare to be kept at hand: each is loaded when it is called for. */
+const RARE_FILES = {
+	foundEpic: require("../../assets/audio/foundEpic.wav"),
+	foundLegendary: require("../../assets/audio/foundLegendary.wav"),
+	foundMythical: require("../../assets/audio/foundMythical.wav")
+} as const;
 const SOUND_FILES = {
-	...EVERYDAY_FILES, ...FIGHT_FILES, ...DASH_FILES
+	...EVERYDAY_FILES, ...FIGHT_FILES, ...DASH_FILES, ...RARE_FILES
 } as const;
 export type Sound = keyof typeof SOUND_FILES;
 
@@ -66,6 +73,9 @@ const MUSIC_SHARES: Partial<Record<Sound, number>> = {
 	celebration: 0.1,
 	victory: 0.1,
 	defeat: 0.1,
+	foundEpic: 0.1,
+	foundLegendary: 0.1,
+	foundMythical: 0.05,
 	unlocked: 0.45,
 	heavyBlow: 0.5,
 	seal: 0.55,
@@ -78,6 +88,10 @@ const SHARED_PART = 0.7;
 
 /** Asked for twice at once by two parts of a screen, a sound is only heard once. */
 const ECHO_MS = 60;
+
+/** The sounds the music all but stops for are tunes: two at once would be a din, the one which began goes to its end. */
+const TUNE_SHARE = 0.1;
+let tuneEndsAt = 0;
 
 const voices = new Map<Sound, SoundVoice>();
 const lastPlayed = new Map<Sound, number>();
@@ -100,11 +114,27 @@ function isEcho(sound: Sound): boolean {
 	return echo;
 }
 
+function lengthOf(sound: Sound): number {
+	const [take] = takes[sound];
+	return take.end - take.start;
+}
+
+function isDrownedOut(sound: Sound): boolean {
+	if ((MUSIC_SHARES[sound] ?? 1) > TUNE_SHARE) {
+		return false;
+	}
+	const now = Date.now();
+	if (now < tuneEndsAt) {
+		return true;
+	}
+	tuneEndsAt = now + lengthOf(sound) * 1000;
+	return false;
+}
+
 function makeRoomFor(sound: Sound): void {
 	const share = MUSIC_SHARES[sound];
 	if (share !== undefined) {
-		const [take] = takes[sound];
-		music.makeRoom(share, (take.end - take.start) * SHARED_PART);
+		music.makeRoom(share, lengthOf(sound) * SHARED_PART);
 	}
 }
 
@@ -125,7 +155,7 @@ function prepare(sounds: readonly Sound[]): void {
 /** Every sound of the app goes through here. Like a vibration it is a nicety: when it cannot play, nothing else is held up. */
 export const Sounds = {
 	play: (sound: Sound, volume = 1): void => {
-		if (soundsPreference.isOn() && !isEcho(sound)) {
+		if (soundsPreference.isOn() && !isEcho(sound) && !isDrownedOut(sound)) {
 			playNow(sound, volume).catch(() => undefined);
 		}
 	},

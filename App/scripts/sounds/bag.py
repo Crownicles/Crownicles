@@ -6,7 +6,7 @@ out of tune wherever it is heard. The great moments are small tunes of their own
 import numpy as np
 
 from ground import GROUNDS, STRIDE, feet
-from guitar import CELEBRATION, DEFEAT, FOUND, SEALED, SUCCESSES, VICTORY, play
+from guitar import CELEBRATION, DEFEAT, EPIC, FOUND, LEGENDARY, MYTHICAL, SEALED, SUCCESSES, VICTORY, play
 from matter import (DICE, RATE, air, bandpass, bar, bubble, clock, coin, curve, fade_out, frequency, glass, grains, highpass, iron, leather, lowpass,
                     mix, parchment, room, skin, string, strike, thunderous, tine, unit, wood)
 
@@ -276,4 +276,7 @@ BAG = {
     "flame": (flame, 2, -25), "frost": (frost, 2, -26), "lightning": (lightning, 2, -23), "wave": (wave, 2, -25), "venom": (venom, 2, -26), "curse": (curse, 2, -25),
     "guard": (guard, 3, -25), "boon": (boon, 2, -27), "rally": (rally, 2, -25), "miss": (miss, 3, -28),
 }
+BAG.update({
+    "foundEpic": (lambda: play(EPIC, 3.9), 1, -22), "foundLegendary": (lambda: play(LEGENDARY, 5.4), 1, -21), "foundMythical": (lambda: play(MYTHICAL, 7.4, .24), 1, -20.5),
+})
 BAG.update({f"dash{ground.capitalize()}": (dash(ground), 3, -28) for ground in GROUNDS})

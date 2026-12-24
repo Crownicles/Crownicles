@@ -49,6 +49,48 @@ SEALED = [(0, 2, "D3", .5), (0, 3, "A3", .4), (.12, 4, "A4", .7), (.24, 5, "D5",
 FOUND = [(0, 2, "D3", .5), (.075, 3, "A3", .5), (.15, 4, "D4", .55), (.225, 4, "A4", .65), (.31, 5, "D5", .75), (.42, 5, "E5", .85), (.58, 5, "A5", .6)]
 
 
+def arpeggio(moment, quaver, chord, loudness, pattern=(0, 1, 2, 3)):
+    """The fingers go up the strings of a chord, one after the other: thumb, index, middle."""
+    return [(moment + k * quaver, *chord[finger], loudness * (1 if k == 0 else .68)) for k, finger in enumerate(pattern)]
+
+
+def tremolo(moment, beat, chord, notes, loudness):
+    """The great secret of the classical guitar: the thumb walks on the chord while three fingers never leave the high string alone."""
+    tune = []
+    for k, note in enumerate(notes):
+        start, strength = moment + k * beat, loudness * (.8 + .2 * k / len(notes))
+        tune.append((start, *chord[k % len(chord)], .8 * strength))
+        tune += [(start + finger * beat / 4, 5, note, strength * (.62 + .06 * finger)) for finger in (1, 2, 3)]
+    return tune
+
+
+# What is rare is told by a tune of its own, a thing or a beast alike, and the rarer, the further it goes from home before it comes back.
+# Three chords climbed two steps at a time, and a star at the top.
+EPIC = [
+    *arpeggio(0, .13, ((2, "D3"), (3, "A3"), (4, "D4"), (5, "A4")), .7), *arpeggio(.52, .13, ((0, "G2"), (3, "B3"), (4, "D4"), (5, "B4")), .75),
+    *arpeggio(1.04, .13, ((1, "A2"), (3, "A3"), (4, "E4"), (5, "C#5")), .85), *roll(1.58, D_MAJOR, .95), (2, 5, "F#5", .8), (2.22, 5, "A5", .7),
+]
+
+# It begins as an old story, in B minor, remembers the theme on the way, and ends in full sun.
+WALKING = (0, 1, 2, 3, 2, 1)
+LEGENDARY = [
+    *arpeggio(0, .14, ((1, "B2"), (2, "F#3"), (3, "B3"), (4, "D4")), .6, WALKING), (0, 5, "F#5", .7), (.56, 5, "E5", .5),
+    *arpeggio(.84, .14, ((0, "G2"), (2, "D3"), (3, "G3"), (4, "B3")), .65, WALKING), (.84, 5, "D5", .75), (1.4, 5, "E5", .55),
+    *arpeggio(1.68, .14, ((1, "A2"), (2, "E3"), (3, "A3"), (4, "C#4")), .7, WALKING), (1.68, 5, "E5", .75), (2.1, 5, "F#5", .65), (2.31, 5, "G5", .75),
+    *roll(2.6, ((1, "A2"), (2, "D3"), (3, "A3"), (4, "D4"), (5, "F#5")), 1, .02),
+    (3.02, 4, "A4", .7), (3.14, 5, "D5", .8), (3.26, 5, "E5", .8), (3.38, 5, "F#5", .9), *roll(3.62, ((1, "A2"), (2, "D3"), (3, "A3"), (4, "F#4"), (5, "A5")), .95, .035),
+]
+
+# Nobody knows where it comes from: a bare fifth, then two chords which do not belong here, each a step nearer, and D as if for the first time.
+MYTHICAL = [
+    (0, 2, "D3", .5), (.18, 3, "A3", .45), (.36, 4, "D4", .45), (.54, 5, "A4", .5),
+    *tremolo(.95, .3, ((1, "Bb2"), (3, "Bb3"), (4, "D4")), ("D5", "D5", "F5"), .6), *tremolo(1.85, .3, ((1, "C3"), (3, "G3"), (4, "E4")), ("E5", "E5", "G5"), .72),
+    *tremolo(2.75, .3, ((2, "D3"), (3, "A3"), (4, "F#4")), ("F#5", "F#5", "A5", "A5"), .88),
+    *roll(3.98, ((1, "A2"), (2, "D3"), (3, "A3"), (4, "D4"), (5, "F#5")), 1, .018), (4.5, 5, "A5", .8), (4.72, 4, "F#4", .5), (4.94, 5, "D5", .7),
+    *roll(5.3, ((1, "A2"), (2, "D3"), (3, "A3"), (4, "F#4"), (5, "D5")), .6, .07),
+]
+
+
 def play(tune, seconds, distance=.16):
     """The same dice as the other sounds: the same bag always gives the same files."""
     orchestra.RANDOM.bit_generator.state = np.random.default_rng(int(DICE.integers(1 << 32))).bit_generator.state
