@@ -594,7 +594,13 @@
             ]
           },
           "money": 250,
-          "karma": -10
+          "karma": -10,
+          "mapTypesDestination": [
+            "ci",
+            "pl"
+          ],
+          "avoidPreviousMap": true,
+          "timeGain": 20
         }
       }
     }

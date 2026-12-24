@@ -1743,6 +1743,9 @@
           "11": "Vous glissez la main dans une des besaces que les danseurs ont laissées sur un banc, quand un chien de la ferme, couché dessous, vous attrape par la manche et ne la lâche plus. Les convives accourent et vous enferment dans la porcherie jusqu'à la fin de la fête. Vous y passez des heures, sous les moqueries des enfants.",
           "12": "Pendant que les convives dansent, votre familier passe en vol au ras d'une table et accroche le bord de la nappe : un objet brillant tombe par terre. Vous le ramassez, le glissez dans votre poche et repartez aussitôt, sous le nez des danseurs.",
           "13": "Vous fouillez une besace quand son propriétaire vous surprend et crie au voleur. Vous attrapez sa bourse et gagnez le portail, où vous attend votre monture. Vous montez sur son dos et filez au galop sur la route, loin devant vos poursuivants."
+        },
+        "timeGains": {
+          "13": "Sur le dos de votre familier, vous n'entendez bientôt plus les cris des convives. Il finit par ralentir, essoufflé, et vous mettez pied à terre pour finir la route à ses côtés."
         }
       }
     }
