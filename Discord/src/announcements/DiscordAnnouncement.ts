@@ -8,8 +8,6 @@ import { LANGUAGE } from "../../../Lib/src/Language";
 import { KeycloakUtils } from "../../../Lib/src/keycloak/KeycloakUtils";
 import { TopWeekFightAnnouncementPacket } from "../../../Lib/src/packets/announcements/TopWeekFightAnnouncementPacket";
 import { ChristmasBonusAnnouncementPacket } from "../../../Lib/src/packets/announcements/ChristmasBonusAnnouncementPacket";
-import { ReleaseGiftAnnouncementPacket } from "../../../Lib/src/packets/announcements/ReleaseGiftAnnouncementPacket";
-import { ReleaseGiftConstants } from "../../../Lib/src/constants/ReleaseGiftConstants";
 import { BlessingAnnouncementPacket } from "../../../Lib/src/packets/announcements/BlessingAnnouncementPacket";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { CrowniclesLogger } from "../../../Lib/src/logs/CrowniclesLogger";
@@ -120,11 +118,6 @@ export abstract class DiscordAnnouncement {
 		CrowniclesLogger.info(`Announcing Christmas bonus (preAnnouncement: ${packet.isPreAnnouncement})...`);
 		const translationKey = packet.isPreAnnouncement ? "bot:christmasBonusPreAnnouncement" : "bot:christmasBonusApplied";
 		await this.sendBilingualMessage(this.buildBilingualMessage(translationKey));
-	}
-
-	static async announceReleaseGift(_packet: ReleaseGiftAnnouncementPacket): Promise<void> {
-		CrowniclesLogger.info("Announcing the 6.0.0 release gift...");
-		await this.sendBilingualMessage(this.buildBilingualMessage("bot:releaseGiftApplied", { money: ReleaseGiftConstants.MONEY }));
 	}
 
 	static async announceBlessing(packet: BlessingAnnouncementPacket): Promise<void> {
