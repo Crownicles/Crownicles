@@ -39,7 +39,7 @@ export const MUSIC_TIMING = {
 
 	/** It dies away for as long as the last blow is shown, leaves the verdict to be heard alone, and the road comes back on tiptoe. */
 	fightOutMs: 4_000,
-	afterFightRestMs: 3_200,
+	afterFightRestMs: 4_200,
 	afterFightInMs: 3_500,
 
 	/** For a sound which matters, the music steps back at once, and returns without being noticed. */

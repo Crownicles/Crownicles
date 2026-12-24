@@ -122,7 +122,8 @@ Rules that make this safe, do not work around them:
   the beginning would play unseen.
 - **Every sound goes through `Sounds.play`** (`src/audio`), next to the vibration it goes with, and only for what the player
   does or what happens to them. The files are never edited: change `App/scripts/sounds` or `App/scripts/music` and run it.
-  Whatever has a pitch is a D, an E or an A, the only notes all the musics share. The shared blocks are already heard (a press, a
+  Whatever has a pitch over the music is a D, an E or an A, the only notes they all share; a tune of its own (celebration, victory,
+  defeat) needs a low share in `MUSIC_SHARES`. The shared blocks are already heard (a press, a
   choice, a sheet, a journal entry, a refusal): a new screen adds nothing, and gives a `Toast` or `JournalEntry` a `sound` only for what matters.
 - **To lead to the adventure, navigate to `ADVENTURE_HOME`**, not `/`: a tool left open over it is put away.
 
