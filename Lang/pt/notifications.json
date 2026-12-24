@@ -1,18 +1,18 @@
 {
   "quests": {
-    "title_obtained": "{{pseudo}}, você recebeu uma nova missão!",
-    "title_progressed": "{{pseudo}}, sua missão avançou!",
-    "title_completed": "{{pseudo}}, você cumpriu uma missão!",
+    "title_obtained": "{{pseudo}}, você recebeu uma nova jornada!",
+    "title_progressed": "{{pseudo}}, sua jornada avançou!",
+    "title_completed": "{{pseudo}}, você concluiu uma jornada!",
     "description": "> {{description}}",
     "stepDone": "{emote:quests.stepDone} Etapa concluída",
     "nextStep": "{emote:quests.stepCurrent} Próxima etapa",
     "nextStepValue": "**Etapa {{stepNumber}}**: {{label}}\n{{hint}}",
     "categoriesCompleted_one": "{emote:quests.stepDone} Fonte concluída",
     "categoriesCompleted_other": "{emote:quests.stepDone} Fontes concluídas",
-    "completed": "{emote:quests.completed} Missão cumprida",
-    "completedValue": "Todas as etapas desta missão foram cumpridas: ela passa para suas missões concluídas.",
-    "journal": "{emote:quests.icon} Diário de missões",
-    "journalValue": "Acompanhe o progresso de todas as suas missões na aba {emote:quests.icon} **Missões** do comando {command:missions}."
+    "completed": "{emote:quests.completed} Jornada concluída",
+    "completedValue": "Todas as etapas desta jornada foram concluídas: ela passa para suas jornadas concluídas.",
+    "journal": "{emote:quests.icon} Diário de jornadas",
+    "journalValue": "Acompanhe o progresso de todas as suas jornadas na aba {emote:quests.icon} **Jornadas** do comando {command:missions}."
   },
   "kingChallenge": {
     "title_one": "{{pseudo}}, você venceu o patamar {{tier}}/{{tierCount}} do desafio do rei!",
@@ -66,8 +66,8 @@
   },
   "fightChallenge": {
     "description": "{emote:fightCommand.crossedSwords} **{{attackerPseudo}}** atacou você! Descubra o resultado deste combate usando o comando `/históricocombates`.",
-    "veilHint": "\nCom um Talismã do Véu, essa afeição não teria mudado nada na sua defesa.",
-    "affection": "\n\nSua afeição pesou neste combate:\n{{affection}}"
+    "veilHint": "\nCom um Talismã do Véu, essa afecção não teria mudado nada na sua defesa.",
+    "affection": "\n\nSua afecção pesou neste combate:\n{{affection}}"
   },
   "gdprExport": {
     "title": "Exportação GDPR concluída",
@@ -84,7 +84,7 @@
       "3": "O rei ouviu falar dos seus primeiros passos. Ele aconselha você a visitar as lojas e os ferreiros das cidades: um bom equipamento faz a diferença nas estradas do reino.",
       "4": "Na quarta carta, o rei fala da arena: a partir do nível {{fightLevel}}, os candidatos podem se enfrentar lá para ganhar glória.",
       "5": "O rei escreve a você sobre as guildas: a partir do nível {{guildLevel}}, entrar em uma guilda ou fundar uma permite encarar desafios diários com outros aventureiros.",
-      "6": "A sexta carta do rei fala dos companheiros de estrada: um mascote encontrado pelo caminho pode dividir a aventura com você, combater ao seu lado e sair em expedição.",
+      "6": "A sexta carta do rei fala dos companheiros de estrada: uma mascote encontrada pelo caminho pode dividir a aventura com você, combater ao seu lado e sair em expedição.",
       "7": "A última carta da semana traz o grande selo real. O rei saúda sua perseverança e anuncia, mais uma vez, que entregará a Coroa ao campeão do fim da temporada."
     },
     "gifts": "O rei envia junto:",

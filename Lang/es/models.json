@@ -21,7 +21,7 @@
       "anyInn": "en la posada de una ciudad o en casa",
       "inventory": "en tu inventario",
       "recipeKnown": "para cocinar, receta conocida",
-      "recipeKnownWithoutFurnace": "receta conocida, pero hace falta una casa con un horno para cocinarla",
+      "recipeKnownWithoutFurnace": "receta conocida, pero hace falta una casa con un fogón para cocinarla",
       "recipeUnknown": "receta todavía desconocida",
       "recipeAtCookingLevel": "receta que se aprende en el nivel {{cookingLevel}} de cocina",
       "sleep": "durmiendo",
@@ -441,7 +441,7 @@
       "name_other": "Hambres sepulcrales"
     },
     "aerialDiveAttack": {
-      "customMessage": "salta en el aire para lanzarse sobre su adversario, pero éste consigue mantenerlo a raya con sus ataques.",
+      "customMessage": "salta en el aire para lanzarse sobre su adversario, pero este consigue mantenerlo a raya con sus ataques.",
       "article": "un",
       "name_one": "Ataque aéreo en picado",
       "name_other": "Ataques aéreos en picado"
@@ -1731,7 +1731,7 @@
       "atParticle": "en el"
     },
     "8": {
-      "description": "Un cruce importante que une las principales carreteras al oeste del monte Celestrum.",
+      "description": "Un cruce importante que une las principales carreteras al oeste del Monte Celestrum.",
       "name": "Encrucijada del destino",
       "particle": "a la",
       "atParticle": "en la"
@@ -1919,10 +1919,10 @@
     "getAncestralTrees_one": "Cosechar o comprar {{count}} brote de árbol ancestral",
     "getAncestralTrees_other": "Cosechar o comprar {{count}} brotes de árbol ancestral",
     "dailyPotionsStock": "Comprar todas las existencias de pociones del día",
-    "depositChestItem_one": "Guardar {{count}} objeto en el baúl de tu casa",
-    "depositChestItem_other": "Guardar {{count}} objetos en el baúl de tu casa",
-    "depositGuildTreasury_one": "Hacer {{count}} ingreso en el tesoro de tu gremio",
-    "depositGuildTreasury_other": "Hacer {{count}} ingresos en el tesoro de tu gremio",
+    "depositChestItem_one": "Guardar {{count}} objeto en el cofre de tu casa",
+    "depositChestItem_other": "Guardar {{count}} objetos en el cofre de tu casa",
+    "depositGuildTreasury_one": "Hacer {{count}} ingreso en la tesorería de tu gremio",
+    "depositGuildTreasury_other": "Hacer {{count}} ingresos en la tesorería de tu gremio",
     "doReports_one": "Hacer {{count}} informe",
     "doReports_other": "Hacer {{count}} informes",
     "drinkAlcohol": "Tomar una bebida alcohólica",

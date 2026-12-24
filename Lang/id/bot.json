@@ -81,5 +81,5 @@
     "userNotFound": "{emote:collectors.refuse} Tidak ada akun yang terhubung dengan ID Discord-mu.",
     "rateLimited": "{emote:collectors.refuse} Terlalu banyak percobaan yang salah. Silakan coba lagi dalam 15 menit."
   },
-  "blessingAnnouncementSky": "{emote:smallEvents.altar} **Berkah aktif: {{blessingName}}!**\n\nSebuah benda langit yang melintas sangat dekat dengan Bumi menggetarkan Batu-Batu Gema, dan pundi sumbangan pun meluap: berkah menyebar ke semua petualang!\n\n{emote:blessingCommand.active} **Efek:** {{blessingEffect}}\n{emote:blessingCommand.timeLeft} **Durasi:** {{durationHours}} jam"
+  "blessingAnnouncementSky": "{emote:smallEvents.altar} **Berkah aktif: {{blessingName}}!**\n\nSebuah benda langit yang melintas sangat dekat dengan Bumi menggetarkan Batu-Batu Gema, dan dana bersama pun meluap: berkah menyebar ke semua petualang!\n\n{emote:blessingCommand.active} **Efek:** {{blessingEffect}}\n{emote:blessingCommand.timeLeft} **Durasi:** {{durationHours}} jam"
 }

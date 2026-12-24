@@ -8,8 +8,8 @@
     "petField": "**Jenis:** {{emote}} {{typeName}}\n**Nama panggilan:** {{nickname}}\n**Kelangkaan:** {{rarity}}\n**Jenis kelamin:** {{sex}}\n**Sikap:** {{loveLevel}}",
     "noNickname": "Tanpa nama panggilan",
     "loveLevels": {
-      "1_male": "{emote:loveLevels.0} Pendendam",
-      "1_female": "{emote:loveLevels.0} Pendendam",
+      "1_male": "{emote:loveLevels.0} Galak",
+      "1_female": "{emote:loveLevels.0} Galak",
       "2_male": "{emote:loveLevels.1} Liar",
       "2_female": "{emote:loveLevels.1} Liar",
       "3_male": "{emote:loveLevels.2} Penakut",
@@ -62,14 +62,14 @@
     "noTalisman_male": [
       "Kamu meletakkan tangan di tas selempangmu, berharap menemukan $t(models:talisman.anchor), tetapi jarimu hanya menyentuh kekosongan. Tanpa artefak leluhur ini, temanmu tidak akan bisa menemukan jalan pulang kepadamu. Para tetua bercerita bahwa benda itu ada di suatu tempat di jalanan kerajaan... Kamu memutuskan menunda ekspedisi ini sampai waktu yang lebih tepat.",
       "Tanpa $t(models:talisman.anchor), peliharaanmu akan mengembara selamanya di negeri yang jauh. Artefak berharga ini menantimu di suatu tempat di jalanan kerajaan. Kamu memutuskan menunda ekspedisi ini sampai waktu yang lebih tepat.",
-      "Peliharaanmu menatapmu dengan mata penuh harap, siap pergi berpetualang. Sayangnya, kamu belum memiliki $t(models:talisman.anchor), artefak berharga yang membuat peliharaan bisa menemukan tuannya kembali melintasi negeri yang paling ganas sekalipun. Kamu memutuskan menunda ekspedisi ini sampai waktu yang lebih tepat.",
-      "Legenda menceritakan sebuah jimat ajaib, ditempa oleh para pelatih pertama, yang mampu menciptakan ikatan tak terputuskan antara peliharaan dan tuannya. Tanpa $t(models:talisman.anchor), mengirim temanmu berekspedisi adalah kegilaan belaka. Kamu memutuskan menunda ekspedisi ini sampai waktu yang lebih tepat."
+      "Peliharaanmu menatapmu dengan mata penuh harap, siap pergi berpetualang. Sayangnya, kamu belum memiliki $t(models:talisman.anchor), artefak berharga yang membuat peliharaan bisa menemukan majikannya kembali melintasi negeri yang paling ganas sekalipun. Kamu memutuskan menunda ekspedisi ini sampai waktu yang lebih tepat.",
+      "Legenda menceritakan sebuah jimat ajaib, ditempa oleh para pelatih pertama, yang mampu menciptakan ikatan tak terputuskan antara peliharaan dan majikannya. Tanpa $t(models:talisman.anchor), mengirim temanmu berekspedisi adalah kegilaan belaka. Kamu memutuskan menunda ekspedisi ini sampai waktu yang lebih tepat."
     ],
     "noTalisman_female": [
       "Kamu meletakkan tangan di tas selempangmu, berharap menemukan $t(models:talisman.anchor), tetapi jarimu hanya menyentuh kekosongan. Tanpa artefak leluhur ini, temanmu tidak akan bisa menemukan jalan pulang kepadamu. Benda berharga ini konon ada di suatu tempat di jalanan kerajaan. Tampaknya bijak untuk menunda ekspedisi ini sampai waktu yang lebih tepat.",
       "Tas selempangmu tidak berisi $t(models:talisman.anchor). Tanpa artefak ini, peliharaanmu akan mengembara selamanya di negeri yang jauh. Benda itu konon ada di suatu tempat di jalanan kerajaan. Sebaiknya ekspedisi ini ditunda.",
-      "Peliharaanmu menatapmu dengan mata penuh harap, siap pergi berpetualang. Sayangnya, $t(models:talisman.anchor) tidak ada di antara barang-barangmu. Tanpa artefak berharga yang membuat peliharaan bisa menemukan tuannya kembali melintasi negeri yang paling ganas ini, ekspedisi harus menunggu.",
-      "$t(models:talisman.anchor), artefak legendaris yang mampu menciptakan ikatan tak terputuskan antara peliharaan dan tuannya, tidak ditemukan di perlengkapanmu. Mengirim temanmu berekspedisi tanpanya adalah kegilaan belaka. Ekspedisi ditunda."
+      "Peliharaanmu menatapmu dengan mata penuh harap, siap pergi berpetualang. Sayangnya, $t(models:talisman.anchor) tidak ada di antara barang-barangmu. Tanpa artefak berharga yang membuat peliharaan bisa menemukan majikannya kembali melintasi negeri yang paling ganas ini, ekspedisi harus menunggu.",
+      "$t(models:talisman.anchor), artefak legendaris yang mampu menciptakan ikatan tak terputuskan antara peliharaan dan majikannya, tidak ditemukan di perlengkapanmu. Mengirim temanmu berekspedisi tanpanya adalah kegilaan belaka. Ekspedisi ditunda."
     ],
     "noPet": [
       "Kamu mengamati sekeliling, tetapi tidak ada peliharaan yang berlari kecil di sisimu. Rute penjelajahan terlalu berbahaya untuk ditempuh sendirian. Ekspedisi harus menunggu datangnya teman yang setia.",
@@ -79,12 +79,12 @@
     "insufficientLove_male": [
       "{{petDisplay}} menatapmu dengan curiga dan mundur selangkah. Ikatan kalian belum cukup kuat baginya untuk berkelana sendirian di alam liar. Rawat dia, beri dia makan, dan mungkin suatu hari nanti dia akan cukup percaya padamu.",
       "Peliharaanmu meringkuk di kakimu, sedikit gemetar. {{petDisplay}} belum siap pergi berekspedisi sendirian. Hatinya butuh lebih banyak waktu untuk percaya sepenuhnya padamu.",
-      "Mata {{petDisplay}} menyiratkan kegelisahan yang mendalam. Pergi berekspedisi menuntut ikatan yang kuat antara peliharaan dan tuannya. Teruslah merawat temanmu untuk mempererat kedekatan kalian."
+      "Mata {{petDisplay}} menyiratkan kegelisahan yang mendalam. Pergi berekspedisi menuntut ikatan yang kuat antara peliharaan dan majikannya. Teruslah merawat temanmu untuk mempererat kedekatan kalian."
     ],
     "insufficientLove_female": [
       "{{petDisplay}} menatapmu dengan curiga dan mundur selangkah. Ikatan kalian belum cukup kuat baginya untuk berkelana sendirian di alam liar. Rawat dia, beri dia makan, dan mungkin suatu hari nanti dia akan cukup percaya padamu.",
       "Peliharaanmu meringkuk di kakimu, sedikit gemetar. {{petDisplay}} belum siap pergi berekspedisi sendirian. Hatinya butuh lebih banyak waktu untuk percaya sepenuhnya padamu.",
-      "Mata {{petDisplay}} menyiratkan kegelisahan yang mendalam. Pergi berekspedisi menuntut ikatan yang kuat antara peliharaan dan tuannya. Teruslah merawat temanmu untuk mempererat kedekatan kalian."
+      "Mata {{petDisplay}} menyiratkan kegelisahan yang mendalam. Pergi berekspedisi menuntut ikatan yang kuat antara peliharaan dan majikannya. Teruslah merawat temanmu untuk mempererat kedekatan kalian."
     ],
     "insufficientLoveAdvice_male": [
       "*Temanmu tampaknya masih terlalu takut untuk berjauhan darimu. Pererat ikatan kalian sebelum mengirimnya berekspedisi.*",
@@ -188,15 +188,15 @@
       "verySlow_female": "\n\n{emote:expedition.slow} *Temanmu bergerak dengan kelambatan yang bikin heran, sering berhenti untuk mengendus sekitar. Ekspedisi akan jauh lebih lama dari perkiraan...*"
     },
     "freeCancelledTitle": "{{pseudo}}, keberangkatan dibatalkan",
-    "freeCancelled_male": "{{petDisplay}} memiringkan kepalanya, agak kecewa tetapi mengerti. Lagi pula, ini cuma ditunda! Dia berlari kecil dengan riang ke arahmu, siap berangkat lagi kapan pun kamu mau.\n\n{emote:collectors.warning} *Perhatian: pembatalan berikutnya minggu ini akan membuat peliharaanmu kehilangan poin kasih sayang.*",
-    "freeCancelled_female": "{{petDisplay}} memiringkan kepalanya, agak kecewa tetapi mengerti. Lagi pula, ini cuma ditunda! Dia berlari kecil dengan riang ke arahmu, siap berangkat lagi kapan pun kamu mau.\n\n{emote:collectors.warning} *Perhatian: pembatalan berikutnya minggu ini akan membuat peliharaanmu kehilangan poin kasih sayang.*",
+    "freeCancelled_male": "{{petDisplay}} memiringkan kepalanya, agak kecewa tetapi mengerti. Lagi pula, ini cuma ditunda! Dia berlari kecil dengan riang ke arahmu, siap berangkat lagi kapan pun kamu mau.\n\n{emote:collectors.warning} *Perhatian: pembatalan berikutnya minggu ini akan membuat peliharaanmu kehilangan poin cinta.*",
+    "freeCancelled_female": "{{petDisplay}} memiringkan kepalanya, agak kecewa tetapi mengerti. Lagi pula, ini cuma ditunda! Dia berlari kecil dengan riang ke arahmu, siap berangkat lagi kapan pun kamu mau.\n\n{emote:collectors.warning} *Perhatian: pembatalan berikutnya minggu ini akan membuat peliharaanmu kehilangan poin cinta.*",
     "cancelledTitle": "{{pseudo}}, keberangkatan dibatalkan",
     "cancelled_male": "Melihat keraguanmu, {{petDisplay}} menundukkan kepala dengan kecewa. Dia kira akan pergi berpetualang... Kamu merasakan kepercayaan di antara kalian sedikit terkikis. Temanmu menatapmu dengan terluka sebelum menjauh dengan ekor terkulai.",
     "cancelled_female": "Melihat keraguanmu, {{petDisplay}} menundukkan kepala dengan kecewa. Dia kira akan pergi berpetualang... Kamu merasakan kepercayaan di antara kalian sedikit terkikis. Temanmu menatapmu dengan terluka sebelum menjauh dengan ekor terkulai.",
     "recalledTitle": "{{pseudo}}, peliharaan dipanggil pulang",
     "recalled_male": "Mendengar panggilanmu, {{petDisplay}} meninggalkan pencariannya dan kembali kepadamu dengan ekor terkulai dan tatapan penuh teguran. Dia tidak membawa apa pun dari perjalanannya yang terputus. Kekecewaan terbaca di matanya — dia akan marah padamu untuk beberapa lama.",
     "recalled_female": "Mendengar panggilanmu, {{petDisplay}} meninggalkan pencariannya dan kembali kepadamu dengan ekor terkulai dan tatapan penuh teguran. Dia tidak membawa apa pun dari perjalanannya yang terputus. Kekecewaan terbaca di matanya — dia akan marah padamu untuk beberapa lama.",
-    "loveLost": "\n\n{emote:expedition.love} Peliharaanmu kehilangan **{{loveLost}}** poin kasih sayang.",
+    "loveLost": "\n\n{emote:expedition.love} Peliharaanmu kehilangan **{{loveLost}}** poin cinta.",
     "finishedTitle": "{{pseudo}}, ekspedisi selesai!",
     "finishedDescription": {
       "talisman": {
@@ -467,19 +467,19 @@
         "description": "Untuk membaca perbandingan singkat statistik dan informasi kelas yang tersedia bagi pengguna yang menjalankan perintah ini."
       },
       "DAILY_BONUS": {
-        "description": "Beberapa item memberimu bonus harian. Gunakan perintah ini untuk mengambil bonus tersebut. Untuk mengetahui apakah sebuah item memberimu bonus harian, jalankan perintah {command:inventory}."
+        "description": "Beberapa objek memberimu bonus harian. Gunakan perintah ini untuk mengambil bonus tersebut. Untuk mengetahui apakah sebuah objek memberimu bonus harian, jalankan perintah {command:inventory}."
       },
       "DRINK": {
         "description": "Perintah ini untuk meminum ramuan yang kamu bawa. Beberapa ramuan tidak bisa diminum dan otomatis terpakai saat pertarungan."
       },
       "EQUIP": {
-        "description": "Untuk mengelola perlengkapanmu di setiap kategori objek: memasang objek dari cadanganmu, menyimpan objek yang terpasang ke cadangan, atau menukar dua objek."
+        "description": "Untuk mengelola perlengkapanmu di setiap kategori item: memasang item dari cadanganmu, menyimpan item yang terpasang ke cadangan, atau menukar dua item."
       },
       "FIGHT": {
         "description": "Gunakan perintah ini untuk menantang pemain lain.\nPertarungan berlangsung bergiliran. Di setiap giliran, kamu bisa memilih aksi yang akan dilakukan.\n\nUntuk informasi lebih lanjut, kamu bisa membuka halaman panduan: https://guide.crownicles.com/notions-principale/combats"
       },
       "FIGHT_HISTORY": {
-        "description": "Menampilkan riwayat pertarungan terakhirmu: lawan yang dihadapi, hasilnya, serta perubahan kejayaan dan liga tiap petarung. Kalau kamu sudah pernah melawan penjaga raja, tombol **Penjaga raja** menampilkan penjaga terbaik yang sudah kamu kalahkan, peringkatmu, dan papan kehormatan kerajaan."
+        "description": "Menampilkan riwayat pertarungan terakhirmu: lawan yang dihadapi, hasilnya, serta perubahan kejayaan dan liga tiap petarung. Kalau kamu sudah pernah melawan garda raja, tombol **Garda raja** menampilkan garda terbaik yang sudah kamu kalahkan, peringkatmu, dan papan kehormatan kerajaan."
       },
       "FRIENDLY_FIGHT": {
         "description": "Untuk melawan pemain lain, yang dipilih dengan menyebutnya atau lewat peringkatnya, dalam pertarungan persahabatan. Pemain yang dilawan dikendalikan oleh AI. Pertarungan ini tidak berdampak apa pun: tanpa kejayaan, tanpa hadiah, tanpa energi yang hilang, dan tanpa kemajuan misi. Level kedua petarung dibatasi hingga {{friendlyFightLevelCap}}: pemain dengan level lebih rendah tetap memakai levelnya sendiri."
@@ -533,7 +533,7 @@
         "description": "Untuk mendapatkan tautan guna menyarankan ide atau memberi suara pada ide yang sudah ada."
       },
       "INVENTORY": {
-        "description": "Menampilkan isi inventarismu yang bisa berisi 4 jenis objek:\n```\n-senjata\n-zirah\n-ramuan\n-item\n```\nPerintah ini juga menampilkan isi cadangan yang menyediakan ruang penyimpanan tambahan."
+        "description": "Menampilkan isi inventarismu yang bisa berisi 4 jenis perlengkapan:\n```\n-senjata\n-zirah\n-ramuan\n-objek\n```\nPerintah ini juga menampilkan isi cadangan yang menyediakan ruang penyimpanan tambahan."
       },
       "JOIN_BOAT": {
         "description": "Untuk bergabung dengan anggota guild di kapal yang menuju pulau misterius."
@@ -587,7 +587,7 @@
         "description": "Untuk mulai bermain lagi setelah K.O."
       },
       "SELL": {
-        "description": "Untuk menjual objek yang ada di cadanganmu; nilai objek ditentukan oleh kekuatannya. Ramuan tidak punya nilai jual, tetapi bisa dibuang dengan perintah ini."
+        "description": "Untuk menjual item yang ada di cadanganmu; nilai item ditentukan oleh kekuatannya. Ramuan tidak punya nilai jual, tetapi bisa dibuang dengan perintah ini."
       },
       "TOP": {
         "description": "Menampilkan peringkat umum permainan per 15 pemain. Pemain yang berada di server yang sama denganmu ditandai dengan bulatan biru."
@@ -640,7 +640,7 @@
     "seeBackupItems": "{emote:inventory.stock} Cadangan",
     "seeEquippedItems": "{emote:commands.inventory} Perlengkapan",
     "seeMaterials": "{emote:inventory.materials} Material",
-    "stockTitle": "Cadangan objek {{pseudo}}",
+    "stockTitle": "Cadangan item {{pseudo}}",
     "title": "Inventaris {{pseudo}}",
     "materialsTitle": "Material {{pseudo}}",
     "materialsField_zero": "Material (0):",
@@ -674,7 +674,7 @@
     "randomItemFooterPotion": "{emote:collectors.accept} Ganti ramuan sekarang · {emote:items.drinkPotion} Minum yang baru · {emote:collectors.refuse} Buang yang baru",
     "randomItemFooterPotionChoice": "Pilih nomor ramuan yang akan diganti · {emote:items.drinkPotion} Minum yang baru · {emote:collectors.refuse} Buang yang baru",
     "acceptedTitle": "{{pseudo}}, kamu menerima perlengkapan!",
-    "chooseItemToReplaceTitle": "Pilih objek yang akan diganti",
+    "chooseItemToReplaceTitle": "Pilih item yang akan diganti",
     "specialItems": {
       "telescope": "{emote:other.telescope} Teropong sang ahli astronomi - Untuk mengamati langit"
     },
@@ -748,7 +748,7 @@
       "animal_lover": "Orang yang sudah menunjukkan semua peliharaan kepada Talvar si kurcaci",
       "expert_expediteur": "Orang yang berhasil menyelesaikan banyak ekspedisi bersama peliharaannya",
       "oracle_patron": "Pelindung sang Peramal, yang telah menyumbang dengan murah hati untuk banyak berkah",
-      "sky_observer": "Pengamat langit, yang telah melengkapi Catatan Langit",
+      "sky_observer": "Pengamat langit, yang telah melengkapi Buku Catatan Langit",
       "sentimental_crafter": "Orang yang bersikeras meminta pandai besi kerajaan menyempurnakan sebuah relik sederhana hingga puncaknya",
       "master_chef": "Juru masak ulung yang mencapai level memasak 100"
     },
@@ -881,7 +881,7 @@
     "rewardEmbedTitle": "{{pseudo}}, hadiah pertarungan",
     "monsterRewardGuildXp": "{emote:unitValues.xp} Pengalaman guild didapat: **{{guildXp, number}}**",
     "monsterRewardsDescription": "{emote:unitValues.money} Uang didapat: **{{money, number}}**\n{emote:unitValues.xp} XP didapat: **{{experience, number}}**",
-    "monsterRewardsGuildPoints": "{emote:unitValues.guildPoint} Poin guild didapat: **{{guildPoints, number}}**. Kas bertambah sebesar jumlah yang sama.",
+    "monsterRewardsGuildPoints": "{emote:unitValues.guildPoint} Poin guild didapat: **{{guildPoints, number}}**. Perbendaharaan bertambah sebesar jumlah yang sama.",
     "monsterRewardsTitle": "{{pseudo}}, hadiah pertarungan",
     "newBigEvent": "{emote:languages.fr} Kamu sudah tiba di **{{destination}}**!",
     "noFight": "{emote:commands.report} **Jurnal {{pseudo}}:** {emote:pveFights.waitABit} | Kamu cepat-cepat kabur dan menemukan tempat persembunyian kecil! Monster itu menunggumu dengan sabar di luar...",
@@ -1136,8 +1136,8 @@
         "notEnoughMoney": "Uangmu tidak cukup untuk membayar mantra itu! Kamu kekurangan **{{missingMoney}}** {emote:unitValues.money}.",
         "notEnoughGems": "Permatamu tidak cukup untuk membayar mantra itu! Kamu kekurangan **{{missingGems}}** {emote:unitValues.gem}.",
         "notEnoughMoneyAndGems": "Uang dan permatamu tidak cukup untuk membayar mantra itu! Kamu kekurangan **{{missingMoney}}** {emote:unitValues.money} dan **{{missingGems}}** {emote:unitValues.gem}.",
-        "cantEnchant": "Mernil melihat perlengkapanmu lalu menggeleng. Katanya, sayang sekali dia tidak bisa memantrai objek ini. Mungkin sebaiknya kamu mencoba dengan perlengkapan lain?",
-        "placeholder": "Pilih objek untuk dimantrai"
+        "cantEnchant": "Mernil melihat perlengkapanmu lalu menggeleng. Katanya, sayang sekali dia tidak bisa memantrai item ini. Mungkin sebaiknya kamu mencoba dengan perlengkapan lain?",
+        "placeholder": "Pilih item untuk dimantrai"
       },
       "blacksmith": {
         "menuLabel": "Pergi ke pandai besi",
@@ -1355,16 +1355,16 @@
         },
         "chest": {
           "menuLabel": "Peti penyimpanan",
-          "menuDescription": "Simpan objek cadanganmu",
+          "menuDescription": "Simpan item cadanganmu",
           "buttonLabel": "Buka",
           "title": "{{pseudo}}, peti penyimpanan",
           "placeholder": "Pilih kategori",
-          "descriptionWithItems": "{emote:city.homeUpgrades.chest} Petimu berisi beberapa objek. Pilih kategori untuk melihat isinya atau menyimpan objek baru.",
-          "descriptionEmpty": "{emote:city.homeUpgrades.chest} Petimu masih kosong. Pilih kategori untuk menyimpan objek dari inventarismu.",
+          "descriptionWithItems": "{emote:city.homeUpgrades.chest} Petimu berisi beberapa item. Pilih kategori untuk melihat isinya atau menyimpan item baru.",
+          "descriptionEmpty": "{emote:city.homeUpgrades.chest} Petimu masih kosong. Pilih kategori untuk menyimpan item dari inventarismu.",
           "categoryHeader_one": "**{{category}}** — {{count}}/{{total}} slot terisi",
           "categoryHeader_other": "**{{category}}** — {{count}}/{{total}} slot terisi",
           "inventoryInfo": "{emote:city.chestActions.inventory} Terpasang: {{equipped}} | Cadangan: {{backupCount}}/{{maxBackup}}",
-          "noStoredItems": "Tidak ada objek tersimpan di kategori ini.",
+          "noStoredItems": "Tidak ada item tersimpan di kategori ini.",
           "depositSection": "{emote:city.chestActions.deposit} **Simpan ke peti:**",
           "withdrawSection": "{emote:city.chestActions.withdraw} **Ambil dari peti:**",
           "chestFull": "{emote:collectors.warning} *Peti penuh untuk kategori ini*",
@@ -1375,7 +1375,7 @@
           "swapHeader": "{emote:city.chestActions.swap} **Tukar** {{item}} **dengan:**",
           "errors": {
             "chestFull": "Petimu penuh untuk kategori ini! Tingkatkan rumahmu untuk mendapat lebih banyak slot.",
-            "inventoryFull": "Inventarismu penuh untuk kategori ini! Kosongkan tempat sebelum mengambil objek dari peti."
+            "inventoryFull": "Inventarismu penuh untuk kategori ini! Kosongkan tempat sebelum mengambil item dari peti."
           },
           "plantTabLabel": "Tanaman",
           "plantHeader": "{emote:city.homeUpgrades.garden} **Tanaman** — Maks {{max}} per jenis",
@@ -1463,7 +1463,7 @@
           "craftUnavailable": "{emote:messages.info} Resep ini sudah tidak tersedia dengan keadaan tungku saat ini. Pilihan resep telah diperbarui.",
           "inventoryFull": "{emote:messages.refuse} Tidak ada tempat lagi di inventaris ramuanmu. Kosongkan satu slot sebelum memasak resep ini.",
           "guildRequired": "{emote:messages.refuse} Makanan peliharaan ini butuh guild untuk disimpan. Bergabunglah dengan guild untuk membuatnya.",
-          "guildStorageFull": "{emote:messages.refuse} Penyimpanan makanan guildmu penuh. Kosongkan tempat sebelum memasak resep ini.",
+          "guildStorageFull": "{emote:messages.refuse} Gudang makanan guild-mu penuh. Kosongkan tempat sebelum memasak resep ini.",
           "xpGained": "{emote:unitValues.xp} +**{{xp}}** XP memasak",
           "levelUp": "Kamu naik ke **level {{level}}** memasak!",
           "levelUpWithGrade": "Kamu naik ke **level {{level}}** memasak! Pangkat baru: **{{grade}}**",
@@ -1471,8 +1471,8 @@
           "masterChefBadgeEarned": "\n{emote:badges.master_chef} Jerih payahmu di depan tungku akhirnya diakui: kamu dianugerahi lencana **Kepala koki**!",
           "materialSaved": "{emote:messages.validate} Berkat keahlianmu, kamu menghemat material ini: **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**!",
           "bonusOutput": "{emote:city.homeUpgrades.cooking} **Sukses besar!** Kemahiranmu menggandakan XP yang didapat dan membuat hasil masakan ini lebih baik!",
-          "petFoodStored_one": "{emote:messages.validate} **{{count}} {{food}}** telah ditambahkan ke penyimpanan guildmu.",
-          "petFoodStored_other": "{emote:messages.validate} **{{count}} {{food}}** telah ditambahkan ke penyimpanan guildmu.",
+          "petFoodStored_one": "{emote:messages.validate} **{{count}} {{food}}** telah ditambahkan ke gudang guild-mu.",
+          "petFoodStored_other": "{emote:messages.validate} **{{count}} {{food}}** telah ditambahkan ke gudang guild-mu.",
           "recipeDiscovered": "{emote:city.homeUpgrades.cooking} Kamu mempelajari resep baru: **{{recipe}}**!",
           "recipesDiscovered": "{emote:city.homeUpgrades.cooking} Kamu mempelajari resep-resep baru: {{recipes}}!",
           "petFedFromSurplus": "{emote:messages.validate} Peliharaanmu memakan satu porsi **{{food}}** langsung dari tungku!",
@@ -1533,7 +1533,7 @@
       },
       "guildDomain": {
         "label": "Wilayah guild",
-        "description": "Temui guildmu **{{guildName}}** di wilayahnya.",
+        "description": "Temui guild-mu **{{guildName}}** di wilayahnya.",
         "notaryLabel": "Notaris guild",
         "notaryDescription": "Seorang juru tulis berjubah gelap melambaikan tangan padamu dari kantornya. Dia mengurus akta kepemilikan wilayah guild.",
         "menuTitle": "{{pseudo}}, wilayah {{guildName}}",
@@ -1559,18 +1559,18 @@
           "pantry": "Gudang",
           "trainingGround": "Menageri"
         },
-        "notaryPurchaseDescription": "{emote:city.guildDomainNotary} Notaris memeriksa catatan guildmu dengan saksama lalu mengangguk puas. Dia memberitahumu bahwa kota sedang menawarkan pendirian wilayah guild secara gratis untuk mendorong perkembangan daerah. Dia memberimu waktu untuk berpikir dan menunggu keputusanmu.",
-        "notaryRelocateDescription": "{emote:city.guildDomainNotary} Notaris memeriksa catatan guildmu dengan saksama dan melihat keuangan perbendaharaan. Setelah menganalisis keadaanmu dengan teliti, dia memberitahumu bahwa memindahkan wilayah guild ke kota ini akan memakan biaya **{{cost}} {emote:unitValues.money}** dari perbendaharaan guild. Dia memberimu waktu untuk memikirkan keputusanmu.\n\nPerbendaharaan saat ini: **{{treasury}} {emote:unitValues.money}**",
+        "notaryPurchaseDescription": "{emote:city.guildDomainNotary} Notaris memeriksa catatan guild-mu dengan saksama lalu mengangguk puas. Dia memberitahumu bahwa kota sedang menawarkan pendirian wilayah guild secara gratis untuk mendorong perkembangan daerah. Dia memberimu waktu untuk berpikir dan menunggu keputusanmu.",
+        "notaryRelocateDescription": "{emote:city.guildDomainNotary} Notaris memeriksa catatan guild-mu dengan saksama dan melihat keuangan perbendaharaan. Setelah menganalisis keadaanmu dengan teliti, dia memberitahumu bahwa memindahkan wilayah guild ke kota ini akan memakan biaya **{{cost}} {emote:unitValues.money}** dari perbendaharaan guild. Dia memberimu waktu untuk memikirkan keputusanmu.\n\nPerbendaharaan saat ini: **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmPurchaseDescription": "{emote:collectors.warning} Konfirmasi ini akan mendirikan wilayah guild di kota ini. Pendirian kali ini gratis.",
         "notaryConfirmRelocateDescription": "{emote:collectors.warning} Konfirmasi ini akan memindahkan wilayah guild ke kota ini dan mengambil **{{cost}} {emote:unitValues.money}** dari perbendaharaan.\n\nPerbendaharaan saat ini: **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmLabel": "Biaya: **{{cost}} {emote:unitValues.money}** dari perbendaharaan",
         "confirmPurchase": "Dirikan wilayah",
         "confirmRelocate": "Pindahkan wilayah",
         "purchaseTitle": "{{pseudo}}, wilayah didirikan!",
-        "purchaseDescription": "{emote:city.guildDomain.menu} Notaris memberimu selamat dengan hangat dan menyerahkan akta resmi bersegel lambang kota. Wilayah guildmu kini berakar di kota ini. Para pekerja pertama sudah mulai menyiapkan lahan.",
+        "purchaseDescription": "{emote:city.guildDomain.menu} Notaris memberimu selamat dengan hangat dan menyerahkan akta resmi bersegel lambang kota. Wilayah guild-mu kini berakar di kota ini. Para pekerja pertama sudah mulai menyiapkan lahan.",
         "relocateTitle": "{{pseudo}}, wilayah dipindahkan!",
-        "relocateDescription": "{emote:city.guildDomain.menu} Notaris merampungkan dokumen pemindahan dan menyerahkannya padamu dengan senyum profesional. Gerobak-gerobak pindahan sudah dalam perjalanan. Wilayah guildmu akan segera berdiri di kota ini, dengan biaya **{{cost}} {emote:unitValues.money}** dari perbendaharaan.",
-        "notEnoughTreasuryDescription": "{emote:city.guildDomainNotary} Setelah memeriksa keuangan guildmu dengan teliti, notaris menggeleng menyesal. Dana di perbendaharaan tidak cukup untuk ini — kamu kekurangan **{{missingTreasury}} {emote:unitValues.money}**. Dia menyarankanmu kembali setelah guild cukup menabung.",
+        "relocateDescription": "{emote:city.guildDomain.menu} Notaris merampungkan dokumen pemindahan dan menyerahkannya padamu dengan senyum profesional. Gerobak-gerobak pindahan sudah dalam perjalanan. Wilayah guild-mu akan segera berdiri di kota ini, dengan biaya **{{cost}} {emote:unitValues.money}** dari perbendaharaan.",
+        "notEnoughTreasuryDescription": "{emote:city.guildDomainNotary} Setelah memeriksa keuangan guild-mu dengan teliti, notaris menggeleng menyesal. Dana di perbendaharaan tidak cukup untuk ini — kamu kekurangan **{{missingTreasury}} {emote:unitValues.money}**. Dia menyarankanmu kembali setelah guild cukup menabung.",
         "levelDisplay": "Lv. {{level}}/{{maxLevel}}",
         "enterBuilding": {
           "shop": "Belanja",
@@ -1646,7 +1646,7 @@
         "label": "Perbekalan guild",
         "description": "Belilah makanan untuk peliharaan **{{guildName}}**.",
         "menuTitle": "{{pseudo}}, perbekalan {{guildName}}",
-        "menuDescription": "{emote:city.guildDomain.shop} Seorang pedagang keliling menawarkan makanan peliharaan, dibayar dari perbendaharaan guildmu.\n\n{emote:unitValues.money} **Uangmu**: {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Perbendaharaan guild**: {{treasury, number}} {emote:unitValues.money}"
+        "menuDescription": "{emote:city.guildDomain.shop} Seorang pedagang keliling menawarkan makanan peliharaan, dibayar dari perbendaharaan guild-mu.\n\n{emote:unitValues.money} **Uangmu**: {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Perbendaharaan guild**: {{treasury, number}} {emote:unitValues.money}"
       },
       "heal": {
         "label": "Berobat",
@@ -1897,7 +1897,7 @@
       },
       "fullRegen": {
         "name": "{emote:shopItems.regen} Pemulihan nyawa penuh",
-        "info": "Kamu akan langsung disembuhkan sepenuhnya, tetapi semua efek statusmu tetap ada.",
+        "info": "Kamu akan langsung disembuhkan sepenuhnya, tetapi semua gangguanmu tetap ada.",
         "give": "{emote:shopItems.regen} Kamu telah disembuhkan sepenuhnya."
       },
       "moneyMouthBadge": {
@@ -2032,11 +2032,11 @@
         "info": "Token membuatmu maju lebih cepat dengan mempercepat tindakan tertentu seperti laporan. Kamu bisa membeli paling banyak 10 per hari dan 30 per minggu."
       },
       "smallGuildXp": {
-        "name": "{emote:shopItems.smallGuildXp} Sedikit XP untuk guildmu",
+        "name": "{emote:shopItems.smallGuildXp} Sedikit XP untuk guild-mu",
         "info": "Kamu akan menerima XP guild dalam jumlah acak, antara 50 dan 450."
       },
       "bigGuildXp": {
-        "name": "{emote:shopItems.bigGuildXp} Banyak XP untuk guildmu",
+        "name": "{emote:shopItems.bigGuildXp} Banyak XP untuk guild-mu",
         "info": "Kamu akan menerima XP guild dalam jumlah acak, antara 750 dan 6750."
       },
       "commonFood": {
@@ -2373,7 +2373,7 @@
             "tampaknya tidak bahagia. Sebaiknya kamu mencoba memberi makan peliharaanmu."
           ],
           "3": [
-            "tampaknya masih agak takut. Rawatlah peliharaanmu agar mendapat kepercayaannya sepenuhnya!",
+            "tampaknya masih agak penakut. Rawatlah peliharaanmu agar mendapat kepercayaannya sepenuhnya!",
             "tampaknya masih curiga kepadamu. Teruslah mengurus peliharaanmu untuk mendapat cintanya!",
             "tampaknya mulai terbiasa denganmu. Cobalah memberi makan peliharaanmu secara teratur."
           ],
@@ -2515,17 +2515,17 @@
     },
     "deliveries": {
       "dm": "Pesan pribadi",
-      "here": "Kanal ini",
-      "elsewhere": "Kanal lain",
+      "here": "Saluran ini",
+      "elsewhere": "Saluran lain",
       "off": "Nonaktif"
     },
     "type": "{{emote}} **{{name}}**",
-    "typeElsewhere": "{{emote}} **{{name}}**\n-# Di kanal {{channel}}"
+    "typeElsewhere": "{{emote}} **{{name}}**\n-# Di saluran {{channel}}"
   },
   "maintenance": {
-    "title": "Maintenance",
-    "on": "Bot berhasil dimasukkan ke mode maintenance.",
-    "off": "Bot berhasil dikeluarkan dari mode maintenance."
+    "title": "Pemeliharaan",
+    "on": "Bot berhasil dimasukkan ke mode pemeliharaan.",
+    "off": "Bot berhasil dikeluarkan dari mode pemeliharaan."
   },
   "missions": {
     "pages": {
@@ -2537,9 +2537,9 @@
       "title": "Tantangan raja untuk {{pseudo}}",
       "description": "Setiap Senin, raja mengeluarkan tantangan baru bagi para petualang kerajaan dan memberi hadiah kepada mereka yang menuntaskannya.",
       "header": "{emote:kingChallenge.icon} **Tantangan raja ({{tier}}/{{tierCount}})**",
-      "nextTier": "Kumpulkan {{objective, number}} {emote:unitValues.score} minggu ini untuk menuntaskan tahap {{nextTier}} (berakhir {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}",
-      "completed": "Kamu telah menuntaskan tantangan raja sampai tahap terakhir! Tantangan baru akan dikeluarkan {{time}}.",
-      "tier": "{emote:kingChallenge.{{status}}} Tahap {{tier}}: {{threshold, number}} {emote:unitValues.score} ({{rewards}})"
+      "nextTier": "Kumpulkan {{objective, number}} {emote:unitValues.score} minggu ini untuk menuntaskan tingkat {{nextTier}} (berakhir {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}",
+      "completed": "Kamu telah menuntaskan tantangan raja sampai tingkat terakhir! Tantangan baru akan dikeluarkan {{time}}.",
+      "tier": "{emote:kingChallenge.{{status}}} Tingkat {{tier}}: {{threshold, number}} {emote:unitValues.score} ({{rewards}})"
     },
     "quests": {
       "title": "Misi besar {{pseudo}}",
@@ -2694,9 +2694,9 @@
               "next": "• Resep berikutnya di **level memasak {{next}}**"
             },
             "WITCH": {
-              "label": "Nenek sihir",
+              "label": "Penyihir",
               "icon": "{emote:smallEvents.witch}",
-              "hint": "• Temui nenek sihir tua di benua\n• Setiap ramuan yang berhasil dia buatkan untukmu mengajarimu resepnya"
+              "hint": "• Temui penyihir tua di benua\n• Setiap ramuan yang berhasil dia buatkan untukmu mengajarimu resepnya"
             },
             "FARMER": {
               "label": "Petani",
@@ -2727,11 +2727,11 @@
               "hint": "*Seorang mantan juara arena menyusuri jalan-jalan benua dengan pincang, dan menoleh setiap kali ada suara sekecil apa pun.*"
             },
             "arenaFights": {
-              "label": "Lakukan pertarungan peringkat",
-              "hint": "• Minimal level {{level}}: saat itulah Brann memberimu tugas ini ketika kamu menemuinya\n• Mulai pertarungan dengan {command:fight}, termasuk melawan garda kerajaan, lalu temui lagi Brann"
+              "label": "Lakukan pertarungan berperingkat",
+              "hint": "• Minimal level {{level}}: saat itulah Brann memberimu tugas ini ketika kamu menemuinya\n• Mulai pertarungan dengan {command:fight}, termasuk melawan garda raja, lalu temui lagi Brann"
             },
             "weakenedFights": {
-              "label": "Lakukan pertarungan peringkat selagi terkena gangguan",
+              "label": "Lakukan pertarungan berperingkat selagi terkena gangguan",
               "hint": "• Semua gangguan dihitung, selama kamu masih bisa bertarung\n• Setelah itu temui lagi Brann di jalan-jalan benua"
             },
             "veilWeave": {
@@ -2819,7 +2819,7 @@
     "rewards": {
       "personalXP": "{emote:unitValues.xp} | Para anggota guild mendapat pengalaman. `+ {{quantity, number}} {emote:unitValues.xp}`.",
       "guildXP": "{emote:unitValues.xp} | Guild mendapat pengalaman. `+ {{quantity, number}} {emote:unitValues.xp}`",
-      "guildPoints": "{emote:unitValues.guildPoint} | Poin guild yang didapat: `+ {{quantity, number}}` {emote:unitValues.guildPoint}. Kas guild bertambah sebesar jumlah yang sama.",
+      "guildPoints": "{emote:unitValues.guildPoint} | Poin guild yang didapat: `+ {{quantity, number}}` {emote:unitValues.guildPoint}. Perbendaharaan guild bertambah sebesar jumlah yang sama.",
       "money": "{emote:unitValues.money} | Para anggota guild menerima `{{quantity, number}} {emote:unitValues.money}`.",
       "item": "{emote:rewards.item} | Para anggota guild menerima item acak.",
       "badge": "{emote:badges.powerful_guild} | Para anggota guild menerima lencana.",
@@ -2829,14 +2829,14 @@
       "partialHeal": "{emote:rewards.partialHeal} | Para anggota guild telah disembuhkan sebagian. `+ {{quantity, number}} {emote:unitValues.health}`",
       "alterationHeal": "{emote:shopItems.healAlteration} | Gangguan yang dialami para anggota guild telah dihilangkan. Anggota yang sehat disembuhkan sebagian. `+ {{quantity, number}} {emote:unitValues.health}`",
       "alterationNoHeal": "{emote:shopItems.healAlteration} | Gangguan yang dialami para anggota guild telah dihilangkan.",
-      "petFood": "{emote:foods.commonFood} {{quantity, number}} camilan telah ditambahkan ke inventaris guildmu.",
+      "petFood": "{emote:foods.commonFood} {{quantity, number}} camilan telah ditambahkan ke inventaris guild-mu.",
       "pet_male": "{emote:pets.{{petId}}.emoteMale} | Seekor peliharaan bergabung ke penampungan guild: **{{pet}}**",
       "pet_female": "{emote:pets.{{petId}}.emoteFemale} | Seekor peliharaan bergabung ke penampungan guild: **{{pet}}**"
     }
   },
   "daily": {
     "errors": {
-      "noAvailableObject": "Sayangnya, tidak ada objek di inventarismu yang bisa dipakai harian! Objek pertarungan tidak bisa digunakan lewat perintah ini.",
+      "noAvailableObject": "Sayangnya, tidak ada objek di inventarismu yang bisa dipakai harian! Objek tempur tidak bisa digunakan lewat perintah ini.",
       "cooldown": "Kamu hanya bisa memakai objek harianmu sekali setiap {{cooldownTime}} jam. Kembalilah {{time}}.",
       "cancel": "Kamu membatalkan pemakaian objek harianmu."
     },
@@ -2891,12 +2891,12 @@
     "yourRankNoneGlory_one": "{emote:top.error} | Sayangnya kamu tidak muncul di papan teratas karena belum cukup banyak melakukan pertarungan berperingkat! Kamu masih harus melakukan {{needFight, number}} pertarungan berperingkat.",
     "yourRankNoneGlory_other": "{emote:top.error} | Sayangnya kamu tidak muncul di papan teratas karena belum cukup banyak melakukan pertarungan berperingkat! Kamu masih harus melakukan {{needFight, number}} pertarungan berperingkat.",
     "titleGuild": "{emote:top.guild} Menampilkan papan guild teratas, peringkat {{minRank, number}} sampai {{maxRank, number}}",
-    "yourRankGuildTitle": "**Peringkat guildmu**",
-    "yourRankGuildFirst_one": "{emote:top.congrats} Selamat **{{pseudo}}**! Saat ini guildmu yang terbaik dari total {{total, number}} guild!",
-    "yourRankGuildFirst_other": "{emote:top.congrats} Selamat **{{pseudo}}**! Saat ini guildmu yang terbaik dari total {{total, number}} guild!",
-    "yourRankGuild_one": "{{badge}} **{{pseudo}}**, saat ini guildmu berada di peringkat **{{rank, number}}** dari total {{total, number}} guild!",
-    "yourRankGuild_other": "{{badge}} **{{pseudo}}**, saat ini guildmu berada di peringkat **{{rank, number}}** dari total {{total, number}} guild!",
-    "yourRankNoneGuild": "{emote:top.error} | Sayangnya guildmu tidak muncul di papan teratas karena tidak punya poin guild!",
+    "yourRankGuildTitle": "**Peringkat guild-mu**",
+    "yourRankGuildFirst_one": "{emote:top.congrats} Selamat **{{pseudo}}**! Saat ini guild-mu yang terbaik dari total {{total, number}} guild!",
+    "yourRankGuildFirst_other": "{emote:top.congrats} Selamat **{{pseudo}}**! Saat ini guild-mu yang terbaik dari total {{total, number}} guild!",
+    "yourRankGuild_one": "{{badge}} **{{pseudo}}**, saat ini guild-mu berada di peringkat **{{rank, number}}** dari total {{total, number}} guild!",
+    "yourRankGuild_other": "{{badge}} **{{pseudo}}**, saat ini guild-mu berada di peringkat **{{rank, number}}** dari total {{total, number}} guild!",
+    "yourRankNoneGuild": "{emote:top.error} | Sayangnya guild-mu tidak muncul di papan teratas karena tidak punya poin guild!",
     "noGuild": "{emote:top.error} | Kamu tidak muncul di peringkat ini karena tidak tergabung dalam guild!",
     "nobodyInTopPlayers": "Saat ini belum ada pemain yang berperingkat!",
     "nobodyInTopGlory": "Saat ini belum ada pemain yang berperingkat! Lakukan {{needFight}} pertarungan berperingkat lagi untuk muncul di peringkat!",
@@ -3206,7 +3206,7 @@
     "reliefTimer": "Durasi berkurang **{{duration}}** · Selesai {{time}}",
     "reliefEnded": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Sembuh total, **{{duration}}** lebih cepat.",
     "errors": {
-      "noAvailablePotions": "Sayangnya, tidak ada ramuan yang bisa diminum di inventarismu! Ramuan pertarungan tidak bisa diminum lewat perintah ini.",
+      "noAvailablePotions": "Sayangnya, tidak ada ramuan yang bisa diminum di inventarismu! Ramuan tempur tidak bisa diminum lewat perintah ini.",
       "cancel": "Kamu tidak minum ramuan.",
       "uselessRemedy": "{emote:itemNatures.8} Tidak satu pun obatmu menyembuhkan keadaanmu saat ini. Obatmu tetap kamu simpan."
     },
@@ -3234,7 +3234,7 @@
   "petSell": {
     "noPet": "Kamu tidak punya peliharaan untuk dijual!",
     "petOnExpedition": "Peliharaanmu sedang dalam ekspedisi dan tidak bisa dijual.",
-    "noGuild": "Kamu tidak bisa menjual peliharaanmu karena tidak tergabung dalam guild. Sebab, hasil penjualan peliharaan masuk ke kas guildmu.",
+    "noGuild": "Kamu tidak bisa menjual peliharaanmu karena tidak tergabung dalam guild. Sebab, hasil penjualan peliharaan masuk ke perbendaharaan guild-mu.",
     "isFeisty": "Kamu tidak bisa menjual peliharaan yang galak.",
     "badPrice": "Harga harus lebih dari `{{minPrice}}{emote:unitValues.money}` dan kurang dari `{{maxPrice}}{emote:unitValues.money}`.",
     "onlyInitiatorCanCancel": "Hanya orang yang memulai penjualan yang bisa membatalkannya!",
@@ -3251,7 +3251,7 @@
     "petFieldName": "Peliharaan yang dijual:",
     "sellFooter": "Untuk informasi lebih lanjut tentang penjualan peliharaan, gunakan perintah help petsell.",
     "successTitle": "{{pseudo}}, transaksi berhasil!",
-    "successDescription": "{{pet}} sekarang mengikutimu. Rawatlah dengan baik!\n\n{emote:unitValues.money} **{{treasury, number}}** telah ditambahkan ke kas guild **{{guildName}}**."
+    "successDescription": "{{pet}} sekarang mengikutimu. Rawatlah dengan baik!\n\n{emote:unitValues.money} **{{treasury, number}}** telah ditambahkan ke perbendaharaan guild **{{guildName}}**."
   },
   "defense": {
     "title": "Gaya bertahan {{pseudo}}",
@@ -3398,13 +3398,13 @@
     "selectMenuDescThrow": "Buang {emote:other.trash}"
   },
   "petTransfer": {
-    "anotherPlayerTransferring": "Anggota guildmu **{{playerName}}** sedang memindahkan peliharaan. Silakan coba lagi nanti.",
+    "anotherPlayerTransferring": "Anggota guild-mu **{{playerName}}** sedang memindahkan peliharaan. Silakan coba lagi nanti.",
     "transferCancelled": "Pemindahan dibatalkan.",
     "situationChanged": "Ada yang tidak beres saat pemindahan. Silakan coba lagi.",
-    "noPet": "Kamu tidak punya peliharaan untuk dipindahkan dan penampungan guildmu kosong.",
+    "noPet": "Kamu tidak punya peliharaan untuk dipindahkan dan penampungan guild-mu kosong.",
     "confirmTransferTitle": "{{pseudo}}, pemindahan sudah dilakukan.",
     "confirmSwitch": "**{{oldPet}}** sekarang tinggal di penampungan dan **{{newPet}}** mengikutimu!",
-    "confirmDeposit": "Kamu menitipkan **{{oldPet}}** di penampungan guildmu!",
+    "confirmDeposit": "Kamu menitipkan **{{oldPet}}** di penampungan guild-mu!",
     "confirmWithdraw": "**{{newPet}}** sekarang mengikutimu!",
     "chooseActionTitle": "Pemindahan peliharaan",
     "chooseActionDesc": "Pilih aksi yang ingin dilakukan:",
@@ -3424,7 +3424,7 @@
     "petOnExpedition": "Peliharaanmu sedang dalam ekspedisi dan tidak bisa diberi makan.",
     "noMoney": "Uangmu tidak cukup untuk membeli ini...",
     "notHungry": "Sepertinya **{{pet}}** tidak lapar...",
-    "guildStorageEmpty": "Gudang makanan guildmu kosong. Isi kembali persediaan guildmu di kota lewat {command:report}.",
+    "guildStorageEmpty": "Gudang makanan guild-mu kosong. Isi kembali persediaan guild-mu di kota lewat {command:report}.",
     "situationChanged": "Peliharaanmu berganti saat kamu sedang memberinya makan. Silakan coba lagi.",
     "cancelled": "Pemberian makan dibatalkan!",
     "resultTitle": "{{pseudo}}, pemberian makan selesai!",
@@ -3475,11 +3475,11 @@
   "joinBoat": {
     "errorMessage": {
       "tooManyBoatThisWeek": "Kamu sudah terlalu sering naik kapal, atau kamu baru bergabung dengan guild minggu ini.",
-      "noMemberOnBoat": "Tidak ada anggota aktif guildmu di kapal.",
+      "noMemberOnBoat": "Tidak ada anggota aktif guild-mu di kapal.",
       "notTravelling": "Kamu tidak bisa menyusul ke kapal dari kota, kamu harus sedang dalam perjalanan.",
       "noGuild": "Kamu tidak tergabung dalam guild mana pun.",
       "notEnoughEnergy": "Energimu tidak cukup untuk naik kapal.",
-      "notEnoughGems": "Kamu ingin menyusul guildmu, tapi saat hendak membayar, ternyata danamu tidak cukup."
+      "notEnoughGems": "Kamu ingin menyusul guild-mu, tapi saat hendak membayar, ternyata danamu tidak cukup."
     },
     "confirmationMessage": {
       "title": {
@@ -3488,16 +3488,16 @@
       },
       "description": {
         "confirmation": {
-          "text": "{emote:guild.isOnBoat} Apakah kamu yakin ingin menyusul guildmu di kapal?\nSang kapten memberitahumu bahwa perjalanan ini **{{priceText}}**.\n\nMau berangkat ke pulau? Kamu punya {emote:unitValues.energy} **{{currentEnergy, number}}/{{maxEnergy, number}}**.",
+          "text": "{emote:guild.isOnBoat} Apakah kamu yakin ingin menyusul guild-mu di kapal?\nSang kapten memberitahumu bahwa perjalanan ini **{{priceText}}**.\n\nMau berangkat ke pulau? Kamu punya {emote:unitValues.energy} **{{currentEnergy, number}}/{{maxEnergy, number}}**.",
           "priceText_zero": "gratis",
           "priceText_other": "akan berbiaya {{gemsCost}} {emote:unitValues.gem}",
           "affectionWarning": "{emote:collectors.warning} **Gangguanmu akan memengaruhi pertarunganmu di pulau:**\n{{affection}}"
         },
-        "confirmed": "{{gainScore}} Kamu menyusul guildmu di kapal.",
+        "confirmed": "{{gainScore}} Kamu menyusul guild-mu di kapal.",
         "confirmedScore": "**{emote:unitValues.score} Poin didapat:** {{score, number}}\n"
       }
     },
-    "refuse": "Akhirnya kamu memutuskan tetap di sini dan tidak menyusul guildmu di kapal."
+    "refuse": "Akhirnya kamu memutuskan tetap di sini dan tidak menyusul guild-mu di kapal."
   },
   "guildShelter": {
     "embedTitle": "Penampungan guild {{guildName}}",
@@ -3563,24 +3563,24 @@
   },
   "exportgdpr": {
     "title": "Ekspor GDPR",
-    "success": "Ekspor GDPR berhasil dibuat.\n\n**ID anonim pemain:** `{{anonymizedId}}`\n**Berkas yang dibuat:** {{fileCount}}",
+    "success": "Ekspor GDPR berhasil dibuat.\n\n**ID anonim pemain:** `{{anonymizedId}}`\n**File yang dibuat:** {{fileCount}}",
     "started": "Ekspor GDPR telah dimulai. Kamu akan menerima hasilnya lewat pesan pribadi setelah ekspor selesai.",
     "userNotFound": "Tidak ada pemain dengan ID Discord ini.",
     "playerNotFound": "Pemain ini tidak ada di basis data.",
     "error": "Terjadi kesalahan saat ekspor: {{error}}",
-    "fileName": "export_rgpd_{{anonymizedId}}.zip"
+    "fileName": "ekspor_gdpr_{{anonymizedId}}.zip"
   },
   "blessing": {
     "titleActive": "Berkah aktif",
-    "titleCollecting": "Dana sedang dikumpulkan",
+    "titleCollecting": "Dana bersama sedang dikumpulkan",
     "active": "{emote:blessingCommand.active} **{{blessingName}}**\n\n{{blessingEffect}}\n\n{emote:blessingCommand.timeLeft} Sisa waktu: {{timeLeft}}\n{emote:blessingCommand.triggeredBy} Dipicu oleh: **{{triggeredBy}}**",
-    "collecting": "Para petualang sedang patungan untuk memanggil sebuah berkah.\n\n{{moneyEmote}} Kemajuan: **{{poolAmount, number}}** / **{{poolThreshold, number}}**\n{emote:blessingCommand.timeLeft} Dana kedaluwarsa: {{poolExpiresAt}}\n\nIkut menyumbang dengan menemui sang Peramal dalam perjalananmu!",
+    "collecting": "Para petualang sedang patungan untuk memanggil sebuah berkah.\n\n{{moneyEmote}} Kemajuan: **{{poolAmount, number}}** / **{{poolThreshold, number}}**\n{emote:blessingCommand.timeLeft} Dana bersama kedaluwarsa: {{poolExpiresAt}}\n\nIkut menyumbang dengan menemui sang Peramal dalam perjalananmu!",
     "contributors_one": "{emote:blessingCommand.topContributor} **Penyumbang terbesar:** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** petualang sudah menyumbang sejauh ini.",
     "contributors_other": "{emote:blessingCommand.topContributor} **Penyumbang terbesar:** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** petualang sudah menyumbang sejauh ini.",
     "skyTrigger": "sebuah benda langit yang melintas sangat dekat dengan Bumi"
   },
   "guildDomain": {
-    "buildingRequired": "Bangunan **{{building}}** harus dibangun untuk memakai fitur ini. Pergilah ke wilayah guildmu untuk membangunnya.",
+    "buildingRequired": "Bangunan **{{building}}** harus dibangun untuk memakai fitur ini. Pergilah ke wilayah guild-mu untuk membangunnya.",
     "buildings": {
       "shop": {
         "name": "Toko Guild",
@@ -3595,8 +3595,8 @@
         "description": "Level {{level, number}}/{{maxLevel, number}}\nMenyimpan makanan peliharaan."
       },
       "trainingGround": {
-        "name": "Menagerie",
-        "description": "Level {{level, number}}/{{maxLevel, number}}\nPeliharaan di penampungan mendapat poin kasih sayang setiap hari."
+        "name": "Menageri",
+        "description": "Level {{level, number}}/{{maxLevel, number}}\nPeliharaan di penampungan mendapat poin cinta setiap hari."
       }
     }
   },

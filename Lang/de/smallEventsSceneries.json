@@ -500,7 +500,7 @@
   "space": {
     "intro": {
       "forest": [
-        "**Elzéar**, der Astronom der Landstraßen, hat seine celestrinischen Karten auf einem Baumstumpf ausgebreitet."
+        "hat **Elzéar**, der Astronom der Landstraßen, seine célestrinischen Karten auf einem Baumstumpf ausgebreitet."
       ]
     },
     "search": {
@@ -533,12 +533,12 @@
   "findPet": {
     "noFood_m": {
       "forest": [
-        "sehen Sie eine alte Frau, die versucht, ein Tier (**{{pet}}**) von einem Baum herunterzuholen. Sie erklären sich bereit, ihr zu helfen, und können es schnell davon überzeugen, herunterzukommen. Sie glauben, dass es sich um ihr Haustier handelt, und halten es ihr hin, müssen aber feststellen, dass es ihr nicht gehört. Da Sie keinen Platz mehr in Ihrem Tierheim haben, können Sie das Tier nicht mitnehmen."
+        "sehen Sie eine alte Frau, die versucht, ein Tier (**{{pet}}**) von einem Baum herunterzuholen. Sie erklären sich bereit, ihr zu helfen, und können es schnell davon überzeugen, herunterzukommen. Sie glauben, dass es sich um ihr Haustier handelt, und halten es ihr hin, müssen aber feststellen, dass es ihr nicht gehört. Da Sie keinen Platz mehr in Ihrer Unterkunft haben, können Sie das Tier nicht mitnehmen."
       ]
     },
     "noFood_f": {
       "forest": [
-        "sehen Sie eine alte Frau, die versucht, ein Tier (**{{pet}}**) von einem Baum herunterzuholen. Sie erklären sich bereit, ihr zu helfen, und können es schnell davon überzeugen, herunterzukommen. Sie glauben, dass es sich um ihr Haustier handelt, und halten es ihr hin, müssen aber feststellen, dass es ihr nicht gehört. Da Sie keinen Platz mehr in Ihrem Tierheim haben, können Sie das Tier nicht mitnehmen."
+        "sehen Sie eine alte Frau, die versucht, ein Tier (**{{pet}}**) von einem Baum herunterzuholen. Sie erklären sich bereit, ihr zu helfen, und können es schnell davon überzeugen, herunterzukommen. Sie glauben, dass es sich um ihr Haustier handelt, und halten es ihr hin, müssen aber feststellen, dass es ihr nicht gehört. Da Sie keinen Platz mehr in Ihrer Unterkunft haben, können Sie das Tier nicht mitnehmen."
       ]
     },
     "givePetPlayer_m": {
@@ -597,19 +597,19 @@
     },
     "givePetGuild_m": {
       "settlement": [
-        "sehen Sie eine Gruppe von Kindern, die im Kreis stehen. Sie gehen näher heran und entdecken, dass sie ein armes, kleines Tier (**{{pet}}**) misshandeln. Sie schicken die Kinder weg, aber das Tier ist in einem zu schlechten Zustand. Sie schaffen es, es wieder aufzupäppeln, und lassen es in Ihrem Unterschlupf ein wenig ausruhen."
+        "sehen Sie eine Gruppe von Kindern, die im Kreis stehen. Sie gehen näher heran und entdecken, dass sie ein armes, kleines Tier (**{{pet}}**) misshandeln. Sie schicken die Kinder weg, aber das Tier ist in einem zu schlechten Zustand. Sie schaffen es, es wieder aufzupäppeln, und lassen es in Ihrer Unterkunft ein wenig ausruhen."
       ]
     },
     "givePetGuild_f": {
       "settlement": [
-        "sehen Sie eine Gruppe von Kindern, die im Kreis stehen. Sie gehen näher heran und entdecken, dass sie ein armes, kleines Tier (**{{pet}}**) misshandeln. Sie schicken die Kinder weg, aber das Tier ist in einem zu schlechten Zustand. Sie schaffen es, es wieder aufzupäppeln, und lassen es in Ihrem Unterschlupf ein wenig ausruhen."
+        "sehen Sie eine Gruppe von Kindern, die im Kreis stehen. Sie gehen näher heran und entdecken, dass sie ein armes, kleines Tier (**{{pet}}**) misshandeln. Sie schicken die Kinder weg, aber das Tier ist in einem zu schlechten Zustand. Sie schaffen es, es wieder aufzupäppeln, und lassen es in Ihrer Unterkunft ein wenig ausruhen."
       ]
     }
   },
   "botFacts": {
     "stories": {
       "forest": [
-        "sehen Sie in der Ferne einen Bettler, der sich gegen einen Baumstamm lehnt. Als Sie sich ihm nähern, um ihm eine Münze zu geben, hören Sie seine seltsamen Worte. Er wiederholt in einer Endlosschleife, dass {{botFact}} entfernen Sie sich so schnell wie möglich von dieser verdächtigen Person."
+        "sehen Sie in der Ferne einen Bettler, der sich gegen einen Baumstamm lehnt. Als Sie sich ihm nähern, um ihm eine Münze zu geben, hören Sie seine seltsamen Worte. In einer Endlosschleife wiederholt er Folgendes: {{botFact}} entfernen Sie sich so schnell wie möglich von dieser verdächtigen Person."
       ]
     }
   },
@@ -1063,7 +1063,7 @@
     "defense": {
       "winPotion": {
         "forest": [
-          "ein schwerer Aufprall ist hinter Ihnen zu hören. Sie drehen sich abrupt um und sehen einen alten Mann, dessen Körper platt auf dem Boden unter einem Baum liegt. Erleichtert stellen Sie fest, dass er noch am Leben ist, da er leise stöhnt. Sie stellen fest, dass mit ihm eine Kiste voller identischer Tränke heruntergefallen ist. Da Sie wissen, dass er mit seinem schwachen Körperbau nicht hätte überleben können, nehmen Sie an, dass es sich um Tränke handelt, die die Abwehrkräfte des menschlichen Körpers stärken. Da Sie sich diese Gelegenheit nicht entgehen lassen wollen, schnappen Sie sich die einzige intakte Phiole und flüchten, ohne sich um die schwächer werdenden Klagen des alten Mannes zu kümmern."
+          "ist hinter Ihnen ein schwerer Aufprall zu hören. Sie drehen sich abrupt um und sehen einen alten Mann, dessen Körper platt auf dem Boden unter einem Baum liegt. Erleichtert stellen Sie fest, dass er noch am Leben ist, da er leise stöhnt. Sie stellen fest, dass mit ihm eine Kiste voller identischer Tränke heruntergefallen ist. Da Sie wissen, dass er mit seinem schwachen Körperbau nicht hätte überleben können, nehmen Sie an, dass es sich um Tränke handelt, die die Abwehrkräfte des menschlichen Körpers stärken. Da Sie sich diese Gelegenheit nicht entgehen lassen wollen, schnappen Sie sich die einzige intakte Phiole und flüchten, ohne sich um die schwächer werdenden Klagen des alten Mannes zu kümmern."
         ]
       },
       "winArmor": {
@@ -1396,12 +1396,12 @@
       },
       "found_by_player_female": {
         "forest": [
-          "Sie nähern sich vorsichtig und nachdem Sie **{{time}}** {emote:effects.occupied} das Geäst beiseite geschoben und die Ecken akribisch durchsucht haben, fällt Ihnen endlich etwas in die Hände: **{{foodName}}**. Sie bieten es Ihrer treuen Freundin an, die es dankbar annimmt und ihr Geschenk mit einem zufriedenen Grunzen verschlingt."
+          "Sie nähern sich vorsichtig und nachdem Sie **{{time}}** {emote:effects.occupied} das Geäst beiseite geschoben und die Ecken akribisch durchsucht haben, finden Sie endlich etwas: **{{foodName}}**. Sie bieten es Ihrer treuen Freundin an, die es dankbar annimmt und ihr Geschenk mit einem zufriedenen Grunzen verschlingt."
         ]
       },
       "found_by_pet_male": {
         "forest": [
-          "Ihr Vertrauter macht einen flinken Sprung und verschwindet für einen Moment im Dickicht. Bald darauf kommt er in einem stolzen, triumphierenden Trab zu Ihnen zurück und hält seinen Fund behutsam zwischen den Zähnen: **{{foodName}}**. Seine Augen glänzen vor Stolz, während er sich mit begeisterten Kaugeräuschen niederlässt und ihn genießt."
+          "Ihr Begleiter macht einen flinken Sprung und verschwindet für einen Moment im Dickicht. Bald darauf kommt er in einem stolzen, triumphierenden Trab zu Ihnen zurück und hält seinen Fund behutsam zwischen den Zähnen: **{{foodName}}**. Seine Augen glänzen vor Stolz, während er sich mit begeisterten Kaugeräuschen niederlässt und ihn genießt."
         ]
       },
       "found_by_pet_female": {
@@ -1411,18 +1411,18 @@
       },
       "found_anyway_male": {
         "forest": [
-          "Gerade als Sie sich wieder auf den Weg machen wollen, ohne sich weiter um diese Ablenkung zu kümmern, springt Ihr treuer Gefährte plötzlich in die umliegenden Büsche. Er kommt siegreich mit seiner Beute wieder heraus: **{{foodName}}**. Er verschlingt sie sofort mit gierigem Appetit und wedelndem Schwanz."
+          "Gerade als Sie sich wieder auf den Weg machen wollen, ohne sich weiter um diese Ablenkung zu kümmern, springt Ihr treuer Gefährte plötzlich in die umliegenden Büsche. Siegreich bringt er seine Beute mit heraus: **{{foodName}}**. Er verschlingt sie sofort mit gierigem Appetit und wedelndem Schwanz."
         ],
         "plains": [
-          "Gerade als Sie sich wieder auf den Weg machen wollen, ohne sich weiter um diese Ablenkung zu kümmern, springt Ihr treuer Gefährte plötzlich in die umliegenden Büsche. Er kommt siegreich mit seiner Beute wieder heraus: **{{foodName}}**. Er verschlingt sie sofort mit gierigem Appetit und wedelndem Schwanz."
+          "Gerade als Sie sich wieder auf den Weg machen wollen, ohne sich weiter um diese Ablenkung zu kümmern, springt Ihr treuer Gefährte plötzlich in die umliegenden Büsche. Siegreich bringt er seine Beute mit heraus: **{{foodName}}**. Er verschlingt sie sofort mit gierigem Appetit und wedelndem Schwanz."
         ]
       },
       "found_anyway_female": {
         "forest": [
-          "Als Sie sich gerade wieder auf den Weg machen wollten, ohne sich weiter um diese Ablenkung zu kümmern, springt Ihre treue Freundin plötzlich in die umliegenden Büsche. Sie kommt siegreich mit ihrer Beute wieder heraus: **{{foodName}}**. Sie verschlingt sie sofort mit gierigem Appetit und wedelndem Schwanz."
+          "Als Sie sich gerade wieder auf den Weg machen wollten, ohne sich weiter um diese Ablenkung zu kümmern, springt Ihre treue Freundin plötzlich in die umliegenden Büsche. Siegreich bringt sie ihre Beute mit heraus: **{{foodName}}**. Sie verschlingt sie sofort mit gierigem Appetit und wedelndem Schwanz."
         ],
         "plains": [
-          "Als Sie sich gerade wieder auf den Weg machen wollten, ohne sich weiter um diese Ablenkung zu kümmern, springt Ihre treue Freundin plötzlich in die umliegenden Büsche. Sie kommt siegreich mit ihrer Beute wieder heraus: **{{foodName}}**. Sie verschlingt sie sofort mit gierigem Appetit und wedelndem Schwanz."
+          "Als Sie sich gerade wieder auf den Weg machen wollten, ohne sich weiter um diese Ablenkung zu kümmern, springt Ihre treue Freundin plötzlich in die umliegenden Büsche. Siegreich bringt sie ihre Beute mit heraus: **{{foodName}}**. Sie verschlingt sie sofort mit gierigem Appetit und wedelndem Schwanz."
         ]
       },
       "player_failed": {
@@ -1444,7 +1444,7 @@
     "foodNames": {
       "badSmell": {
         "swamp": [
-          "ein toter Fisch mit grünlichen Schuppen, der in einem stehenden Teich schwimmt"
+          "einen toten Fisch mit grünlichen Schuppen, der in einem stehenden Teich schwimmt"
         ]
       },
       "goodSmell": {
@@ -1461,8 +1461,8 @@
       "vegetarian": {
         "forest": [
           "eine Handvoll wilde Beeren, die mit süßem Saft gefüllt sind",
-          "ein kupferfarben schimmernder Waldpilz, der unter einer alten Eiche wächst",
-          "ein zinnoberroter Apfel, der von einem einsamen Apfelbaum fiel",
+          "einen kupferfarben schimmernden Waldpilz, der unter einer alten Eiche wächst",
+          "einen zinnoberroten Apfel, der von einem einsamen Apfelbaum fiel",
           "Haselnüsse, die frisch von ihren stacheligen Hüllen gefallen sind",
           "essbare Farnsprossen im Frühling"
         ],
@@ -1481,8 +1481,8 @@
         ],
         "plains": [
           "eine Handvoll wilde Beeren, die mit süßem Saft gefüllt sind",
-          "ein zinnoberroter Apfel, der von einem einsamen Apfelbaum fiel",
-          "ein goldener Maiskolben, der nach der Ernte auf einem Feld vergessen wurde",
+          "einen zinnoberroten Apfel, der von einem einsamen Apfelbaum fiel",
+          "einen goldenen Maiskolben, der nach der Ernte auf einem Feld vergessen wurde",
           "knackige Salatblätter, die von einem Gemüsegarten abgerissen wurden"
         ],
         "coast": [
@@ -1494,20 +1494,20 @@
       },
       "meat": {
         "forest": [
-          "ein silberner Fisch, der noch im klaren Wasser eines Baches zappelt"
+          "einen silbernen Fisch, der noch im klaren Wasser eines Baches zappelt"
         ],
         "desert": [
           "eine Eidechse, die auf einem warmen Stein eingenickt ist"
         ],
         "swamp": [
-          "ein schön fetter Frosch"
+          "einen schön fetten Frosch"
         ],
         "coast": [
-          "ein silberner Fisch, der noch im klaren Wasser eines Baches zappelt",
+          "einen silbernen Fisch, der noch im klaren Wasser eines Baches zappelt",
           "eine Handvoll noch geschlossene Muscheln"
         ],
         "settlement": [
-          "eine Scheibe geräucherter Schinken, die in einem offenen Lagerraum hängt"
+          "eine Scheibe geräucherten Schinken, die in einem offenen Lagerraum hängt"
         ]
       }
     }
@@ -1698,29 +1698,29 @@
   "altar": {
     "intro": {
       "forest": [
-        "Auf einem nebelverhangenen Pfad lenkt ein goldener Schimmer Ihren Blick auf einen Steinaltar, der mit Runen gekrönt ist, die in einem uralten Licht pulsieren. Ein Orakel, dessen Gesicht unter einem dunklen Leinenschleier verborgen ist, steht dort regungslos wie eine Statue. Die Luft knistert vor uralter Energie, während es Ihnen mitteilt, dass sich die Reisekasse der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}}, die für die Beschwörung benötigt werden, beläuft.",
-        "Ein übernatürlicher Lichtschein dringt durch die Baumkronen und führt Sie zu einer vergessenen Lichtung, auf der ein Altar aus goldgeädertem Granit steht. Die Kerzen um den Altar herum brennen ohne zu flackern, als ob selbst der Wind es nicht wagen würde, diesen heiligen Ort zu stören. Das Orakel, das über den Altar wacht, macht eine einladende Geste und teilt Ihnen mit, dass der kollektive Pool **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}}, die benötigt werden, um einen Segen zu erwecken, erreicht hat."
+        "lenkt auf einem nebelverhangenen Pfad ein goldener Schimmer Ihren Blick auf einen Steinaltar, der mit Runen gekrönt ist, die in einem uralten Licht pulsieren. Ein Orakel, dessen Gesicht unter einem dunklen Leinenschleier verborgen ist, steht dort regungslos wie eine Statue. Die Luft knistert vor uralter Energie, während es Ihnen mitteilt, dass sich der Topf der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}}, die für die Beschwörung benötigt werden, beläuft.",
+        "dringt ein übernatürlicher Lichtschein durch die Baumkronen und führt Sie zu einer vergessenen Lichtung, auf der ein Altar aus goldgeädertem Granit steht. Die Kerzen um den Altar herum brennen ohne zu flackern, als ob selbst der Wind es nicht wagen würde, diesen heiligen Ort zu stören. Das Orakel, das über den Altar wacht, macht eine einladende Geste und teilt Ihnen mit, dass der gemeinsame Topf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}}, die benötigt werden, um einen Segen zu erwecken, erreicht hat."
       ],
       "mountain": [
-        "erwartet Sie am Ende eines Anstiegs ein in den Fels gehauener Altar. Das Orakel, das ihn hütet, lässt Sie erst einmal zu Atem kommen und teilt Ihnen dann mit, dass sich die Reisekasse der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}} beläuft, die für die Beschwörung benötigt werden."
+        "erwartet Sie am Ende eines Anstiegs ein in den Fels gehauener Altar. Das Orakel, das ihn hütet, lässt Sie erst einmal zu Atem kommen und teilt Ihnen dann mit, dass sich der Topf der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}} beläuft, die für die Beschwörung benötigt werden."
       ],
       "desert": [
-        "weht der Wind den Sand fort und legt nach und nach einen Steinaltar frei, dessen Runen noch leuchten. Ein verschleiertes Orakel fegt in aller Ruhe die Stufen, denn es ist daran gewöhnt, immer wieder von vorne anzufangen. Es teilt Ihnen mit, dass sich die Reisekasse der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}} beläuft, die für die Beschwörung benötigt werden."
+        "weht der Wind den Sand fort und legt nach und nach einen Steinaltar frei, dessen Runen noch leuchten. Ein verschleiertes Orakel fegt in aller Ruhe die Stufen, denn es ist daran gewöhnt, immer wieder von vorne anzufangen. Es teilt Ihnen mit, dass sich der Topf der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}} beläuft, die für die Beschwörung benötigt werden."
       ],
       "swamp": [
-        "Auf einem nebelverhangenen Pfad lenkt ein goldener Schimmer Ihren Blick auf einen Steinaltar, der mit Runen gekrönt ist, die in einem uralten Licht pulsieren. Ein Orakel, dessen Gesicht unter einem dunklen Leinenschleier verborgen ist, steht dort regungslos wie eine Statue. Die Luft knistert vor uralter Energie, während es Ihnen mitteilt, dass sich die Reisekasse der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}}, die für die Beschwörung benötigt werden, beläuft."
+        "lenkt auf einem nebelverhangenen Pfad ein goldener Schimmer Ihren Blick auf einen Steinaltar, der mit Runen gekrönt ist, die in einem uralten Licht pulsieren. Ein Orakel, dessen Gesicht unter einem dunklen Leinenschleier verborgen ist, steht dort regungslos wie eine Statue. Die Luft knistert vor uralter Energie, während es Ihnen mitteilt, dass sich der Topf der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}}, die für die Beschwörung benötigt werden, beläuft."
       ],
       "ruins": [
-        "uraltes Gemurmel scheint aus dem Stein selbst zu kommen, als Sie einen einsamen Altar entdecken, der mit Efeu und blassen Kristallen umrankt ist. Ein Orakel mit verschleierten Augen steht davor, die Handflächen zum Himmel geöffnet. Ohne auch nur einen Blick zu verschwenden, verkündet es Ihnen, dass bis heute **{{poolAmount, number}}** {{moneyEmote}} von den erforderlichen **{{poolThreshold, number}}** {{moneyEmote}} in die Vertiefung des Altars gelegt worden sind."
+        "scheint uraltes Gemurmel aus dem Stein selbst zu kommen, als Sie einen einsamen Altar entdecken, der mit Efeu und blassen Kristallen umrankt ist. Ein Orakel mit verschleierten Augen steht davor, die Handflächen zum Himmel geöffnet. Ohne auch nur einen Blick zu verschwenden, verkündet es Ihnen, dass bis heute **{{poolAmount, number}}** {{moneyEmote}} von den erforderlichen **{{poolThreshold, number}}** {{moneyEmote}} in die Vertiefung des Altars gelegt worden sind."
       ],
       "plains": [
-        "steht ein Steinaltar ganz allein mitten im Gras, und kein Tier weidet in seiner Nähe. Das Orakel, das ihn hütet, teilt Ihnen mit, dass sich die Reisekasse der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}} beläuft, die für die Beschwörung benötigt werden."
+        "steht ein Steinaltar ganz allein mitten im Gras, und kein Tier weidet in seiner Nähe. Das Orakel, das ihn hütet, teilt Ihnen mit, dass sich der Topf der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}} beläuft, die für die Beschwörung benötigt werden."
       ],
       "coast": [
-        "steht ein Steinaltar am Wasser, in dem sich seine Runen spiegeln. Das verschleierte Orakel, das ihn hütet, teilt Ihnen mit, dass sich die Reisekasse der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}} beläuft, die für die Beschwörung benötigt werden."
+        "steht ein Steinaltar am Wasser, in dem sich seine Runen spiegeln. Das verschleierte Orakel, das ihn hütet, teilt Ihnen mit, dass sich der Topf der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}} beläuft, die für die Beschwörung benötigt werden."
       ],
       "settlement": [
-        "steht abseits der Häuser ein Steinaltar, den die Einwohner mit Blumen bedeckt haben. Das Orakel, das ihn hütet, teilt Ihnen mit, dass sich die Reisekasse der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}} beläuft, die für die Beschwörung benötigt werden."
+        "steht abseits der Häuser ein Steinaltar, den die Einwohner mit Blumen bedeckt haben. Das Orakel, das ihn hütet, teilt Ihnen mit, dass sich der Topf der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}} beläuft, die für die Beschwörung benötigt werden."
       ]
     }
   },
@@ -1843,28 +1843,28 @@
   "arenaVeteran": {
     "levelTooLow_zero": {
       "forest": [
-        "Brann bindet ein Band an einen Ast und bittet Sie, es im Sprung zu fangen. Sie erwischen den Ast, und er setzt Sie in einem Gebüsch ab. Auf Stufe {{playerLevel}} ist der Schwung da, aber der Rest muss noch kommen: Er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+        "Brann bindet ein Band an einen Ast und bittet Sie, es im Sprung zu fangen. Sie erwischen den Ast, und er setzt Sie in einem Gebüsch ab. Auf Stufe {{playerLevel}} ist der Schwung da, aber der Rest muss noch kommen: Er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reise-Token, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
       ],
       "mountain": [
-        "Brann schickt Sie los, einen Felsen ganz oben am Hang zu berühren und zurückzukommen. Bis Sie wieder da sind, hat er ein Nickerchen gemacht. Auf Stufe {{playerLevel}} geht Ihnen noch die Puste aus: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+        "Brann schickt Sie los, einen Felsen ganz oben am Hang zu berühren und zurückzukommen. Bis Sie wieder da sind, hat er ein Nickerchen gemacht. Auf Stufe {{playerLevel}} geht Ihnen noch die Puste aus: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reise-Token, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
       ],
       "desert": [
-        "Brann lässt Sie Ihre Deckung im weichen Sand halten. Sie rühren sich nicht, aber Sie sinken ein, und er muss Sie an den Armen herausziehen. Auf Stufe {{playerLevel}} fehlt Ihnen noch der feste Stand, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+        "Brann lässt Sie Ihre Deckung im weichen Sand halten. Sie rühren sich nicht, aber Sie sinken ein, und er muss Sie an den Armen herausziehen. Auf Stufe {{playerLevel}} fehlt Ihnen noch der feste Stand, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reise-Token, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
       ],
       "swamp": [
-        "Brann lässt Sie einen Tümpel überqueren, von Stein zu Stein. Der dritte ist kein Stein: Es ist eine Schildkröte, und sie taucht ab. Auf Stufe {{playerLevel}} fehlt Ihnen noch der Blick dafür. Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+        "Brann lässt Sie einen Tümpel überqueren, von Stein zu Stein. Der dritte ist kein Stein: Es ist eine Schildkröte, und sie taucht ab. Auf Stufe {{playerLevel}} fehlt Ihnen noch der Blick dafür. Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reise-Token, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
       ],
       "ruins": [
-        "Brann zeichnet eine Zielscheibe auf eine alte Mauer und bittet Sie, sie mit einem Kiesel zu treffen. Sie treffen die Mauer daneben, dann die gegenüber. Auf Stufe {{playerLevel}} zielen Sie mit viel Fantasie, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+        "Brann zeichnet eine Zielscheibe auf eine alte Mauer und bittet Sie, sie mit einem Kiesel zu treffen. Sie treffen die Mauer daneben, dann die gegenüber. Auf Stufe {{playerLevel}} zielen Sie mit viel Fantasie, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reise-Token, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
       ],
       "plains": [
-        "Brann bittet Sie, ein Schaf zu fangen. Nach einer Weile verfolgt das Schaf Sie. Auf Stufe {{playerLevel}} laufen Sie schnell, aber in die falsche Richtung: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+        "Brann bittet Sie, ein Schaf zu fangen. Nach einer Weile verfolgt das Schaf Sie. Auf Stufe {{playerLevel}} laufen Sie schnell, aber in die falsche Richtung: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reise-Token, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
       ],
       "coast": [
-        "Brann bittet Sie, freihändig in einem Boot zu stehen. Er rührt nichts an, eine kleine Welle genügt, und er fischt Sie am Kragen heraus. Auf Stufe {{playerLevel}} stehen Sie auf festem Boden besser. Er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+        "Brann bittet Sie, freihändig in einem Boot zu stehen. Er rührt nichts an, eine kleine Welle genügt, und er fischt Sie am Kragen heraus. Auf Stufe {{playerLevel}} stehen Sie auf festem Boden besser. Er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reise-Token, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
       ],
       "settlement": [
-        "Brann bittet Sie, durch eine Gruppe spielender Kinder zu gehen, ohne sich berühren zu lassen. Sie kommen mit zwei Handabdrücken auf dem Rücken heraus. Auf Stufe {{playerLevel}} sind Sie noch ein leichtes Ziel: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+        "Brann bittet Sie, durch eine Gruppe spielender Kinder zu gehen, ohne sich berühren zu lassen. Sie kommen mit zwei Handabdrücken auf dem Rücken heraus. Auf Stufe {{playerLevel}} sind Sie noch ein leichtes Ziel: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reise-Token, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
       ]
     },
     "levelTooLow_one": {

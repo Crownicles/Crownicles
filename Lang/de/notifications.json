@@ -35,14 +35,14 @@
       "subcategories": {
         "campaign_one": "{emote:missions.campaign} **Kampagnenmission**",
         "campaign_other": "{emote:missions.campaign} **Kampagnenmissionen**",
-        "daily": "{emote:missions.daily} **Tägliche Mission**",
+        "daily": "{emote:missions.daily} **Tagesmission**",
         "sideMission_one": "{emote:missions.sideMission} **Nebenmission**",
         "sideMission_other": "{emote:missions.sideMission} **Nebenmissionen**"
       },
       "totalRewards": "{emote:missions.total} Gesamte Belohnungen",
       "totalDisplay": {
-        "gems": "Verdiente Edelsteine: {{count, number}} {emote:unitValues.gem}",
-        "points": "Verdiente Punkte: {{count, number}} {emote:unitValues.score}",
+        "gems": "Gewonnene Edelsteine: {{count, number}} {emote:unitValues.gem}",
+        "points": "Gewonnene Punkte: {{count, number}} {emote:unitValues.score}",
         "money": "Verdientes Geld: {{count, number}} {emote:unitValues.money}",
         "xp": "Gewonnene Erfahrung: {{count, number}} {emote:unitValues.xp}",
         "tokens": "Gewonnene Token: {{count, number}} {emote:unitValues.token}"

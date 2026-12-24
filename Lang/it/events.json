@@ -1,6 +1,6 @@
 {
   "1": {
-    "text": "Nella penombra della Foresta di Vecchietto, una grande quercia sradicata si è abbattuta di traverso sul sentiero. La sua chioma forma un muro di rami spezzati, troppo alto e troppo fitto per scavalcarlo, e la terra ancora fresca sulle radici mostra che è caduta da poco.",
+    "text": "Nella penombra della Foresta del Vecchio, una grande quercia sradicata si è abbattuta di traverso sul sentiero. La sua chioma forma un muro di rami spezzati, troppo alto e troppo fitto per scavalcarlo, e la terra ancora fresca sulle radici mostra che è caduta da poco.",
     "possibilities": {
       "cutTree": {
         "text": "Liberare il passaggio.",
@@ -16,7 +16,7 @@
         "outcomes": {
           "0": "Inutile accanirsi contro questa quercia. Fate dietrofront, ma il sentiero serpeggia più di quanto ricordavate e vi ci vuole un po' per ritrovare il limitare del bosco. Ripartite da dove siete arrivati.",
           "1": "Fate dietrofront con passo pesante. Tra radici e solchi ogni passo vi costa fatica, e impiegate più del previsto a raggiungere il limitare del bosco. Ripartite da dove siete arrivati.",
-          "2": "Inutile accanirsi contro questa quercia. Con passo svelto rifate la strada al contrario e uscite dalla Foresta di Vecchietto in un lampo, da dove eravate entrati.",
+          "2": "Inutile accanirsi contro questa quercia. Con passo svelto rifate la strada al contrario e uscite dalla Foresta del Vecchio in un lampo, da dove eravate entrati.",
           "3": "Fate dietrofront. Con il naso a terra, il vostro compagno ritrova senza esitare le vostre tracce e vi riporta dritto al limitare del bosco, da dove eravate entrati nella foresta.",
           "4": "Fate dietrofront. A metà strada incrociate un boscaiolo e gli parlate della quercia. Sospira, stabilisce che è troppo lavoro per un uomo solo e ridiscende con voi fino al limitare del bosco. Ripartite da dove siete arrivati."
         }
@@ -1531,7 +1531,7 @@
     }
   },
   "31": {
-    "text": "La Strada di Dedale serpeggia tra vecchi muretti invasi dai cespugli, resti di un labirinto dimenticato. In lontananza, alle vostre spalle, sale un rumore di galoppo. Vi voltate: un cavaliere in armatura nera sbuca dalla curva che avete appena superato, lanciato a tutta velocità. Il suo scudo, nero anch'esso, non porta alcuno stemma.",
+    "text": "La Strada del Dedalo serpeggia tra vecchi muretti invasi dai cespugli, resti di un labirinto dimenticato. In lontananza, alle vostre spalle, sale un rumore di galoppo. Vi voltate: un cavaliere in armatura nera sbuca dalla curva che avete appena superato, lanciato a tutta velocità. Il suo scudo, nero anch'esso, non porta alcuno stemma.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1566,7 +1566,7 @@
           "4": "Riprendete la strada e, con passo svelto, raggiungete il ciglio del sentiero ben prima che il cavaliere vi sia addosso. Passa in un fragore di zoccoli e alza la mano per ringraziarvi di avergli lasciato il passo.",
           "5": "Riprendete la strada. A poche falcate da voi, il cavaliere tira le redini e si infila in un viale tra due vecchi muretti. Il rumore del galoppo si allontana, e non lo rivedete.",
           "6": "Il cavaliere rallenta alla vostra altezza e vi chiede la via per Boug-Coton. Esitate, poi gli indicate un antico viale del labirinto, sulla sinistra. Vi si lancia al galoppo. Presto lo sentite imprecare, poi lo vedete uscirne: il viale era senza sbocco. Allungate il passo prima che vi raggiunga.",
-          "7": "Il cavaliere rallenta alla vostra altezza e vi chiede la via per Boug-Coton. Conoscete il Dedale abbastanza bene da mostrargli una scorciatoia: un antico viale del labirinto che evita diversi tornanti. Vi ringrazia con qualche moneta e vi si lancia al galoppo.",
+          "7": "Il cavaliere rallenta alla vostra altezza e vi chiede la via per Boug-Coton. Conoscete il Dedalo abbastanza bene da mostrargli una scorciatoia: un antico viale del labirinto che evita diversi tornanti. Vi ringrazia con qualche moneta e vi si lancia al galoppo.",
           "8": "Arrivando alla vostra altezza, il cavaliere vi squadra, poi posa la mano sull'elsa della spada: ha sentito parlare dei vostri furti per le strade. Vi supera al passo senza perdervi d'occhio, e riprende il galoppo solo alla curva successiva.",
           "9": "Proseguite in groppa al vostro famiglio. Quando il cavaliere vi supera, la vostra cavalcatura si lancia da sé all'inseguimento del suo cavallo. Ridendo, il cavaliere rallenta perché possa tenergli dietro fino alla curva successiva, dove si ferma, senza fiato. Le date una carezza prima di riprendere la strada al passo."
         }
@@ -1592,7 +1592,7 @@
     }
   },
   "32": {
-    "text": "Nella Foresta di Vecchietto, il grido di un uomo vi fa lasciare il sentiero. Dietro i cespugli, in una piccola radura, un viaggiatore giace accanto a un riparo di rami e a un fuoco spento, con la coscia insanguinata, incapace di rialzarsi. Con un filo di voce vi spiega che si è perso da giorni e che un cinghiale lo ha appena caricato. La sua borsa da viaggio, ben piena, è appoggiata al riparo.",
+    "text": "Nella Foresta del Vecchio, il grido di un uomo vi fa lasciare il sentiero. Dietro i cespugli, in una piccola radura, un viaggiatore giace accanto a un riparo di rami e a un fuoco spento, con la coscia insanguinata, incapace di rialzarsi. Con un filo di voce vi spiega che si è perso da giorni e che un cinghiale lo ha appena caricato. La sua borsa da viaggio, ben piena, è appoggiata al riparo.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1994,14 +1994,14 @@
     }
   },
   "37": {
-    "text": "La Strada Arrampicata sale a tornanti stretti lungo la scogliera fino a Claire de Ville. Di qui passano i portatori che consegnano ai pescivendoli della città i granchi del Fiume dei Granchi. A metà salita, un acquazzone vi piomba addosso di colpo: l'acqua scorre già a fiotti sul selciato. A due passi, un grosso masso sporgente offre riparo.",
+    "text": "La Strada Rampicante sale a tornanti stretti lungo la scogliera fino a Claire de Ville. Di qui passano i portatori che consegnano ai pescivendoli della città i granchi del Fiume dei Granchi. A metà salita, un acquazzone vi piomba addosso di colpo: l'acqua scorre già a fiotti sul selciato. A due passi, un grosso masso sporgente offre riparo.",
     "possibilities": {
       "end": {
         "outcomes": {
           "0": "Restate impalati sotto l'acquazzone a soppesare le strade che partono di qui: Claire de Ville in cima, il Fiume dei Granchi, il Bosco Urlante. Il tempo di decidervi e siete bagnati fino al midollo.",
           "1": "Con la gola secca, seguite un viottolo che dalla strada va verso un rumore d'acqua. Porta a un ruscello di montagna ingrossato dall'acquazzone, dove bevete a lunghi sorsi prima di tornare sulla strada.",
           "2": "Restate immobili sotto la pioggia. Ai vostri piedi, l'acqua che corre giù per la strada trascina via la ghiaia del ciglio e scopre un oggetto mezzo sepolto, perso di sicuro da un viaggiatore. Lo raccogliete prima che scivoli più giù.",
-          "3": "Sotto la pioggia, vi ritrovate a sognare un fuoco nel camino e una zuppa bella calda. Un portatore di fretta vi urta passando, ed eccovi di nuovo sulla Strada Arrampicata, con i capelli incollati alla fronte.",
+          "3": "Sotto la pioggia, vi ritrovate a sognare un fuoco nel camino e una zuppa bella calda. Un portatore di fretta vi urta passando, ed eccovi di nuovo sulla Strada Rampicante, con i capelli incollati alla fronte.",
           "4": "Mentre esitate sotto la pioggia, un portatore posa ai vostri piedi la gerla di granchi per stringere le cinghie. Attirato dall'odore, il vostro famiglio avvicina il muso alla gerla: un granchio gli si attacca alla punta del naso. Lo liberate con delicatezza, tra le risate del portatore.",
           "5": "Con le ali fradicie, il vostro famiglio va a posarsi sotto il masso sporgente. Lo raggiungete lì, e aspettate fianco a fianco la fine dell'acquazzone, al riparo tutti e due."
         }
@@ -2024,7 +2024,7 @@
           "12": "Prendete lo slancio, ma i piedi slittano sul selciato bagnato, e la vostra pesante armatura vi trascina. Scivolate sulla schiena fino in fondo alla curva, dove sbattete la testa contro la scarpata. Vi rialzate con la testa che gira. Se stavate scendendo, è tutto guadagnato.",
           "13": "Salite in groppa al vostro famiglio per andare più veloci, ma su questo selciato bagnato lui posa le zampe con cura. Più lo incitate, più rallenta, e arrivate fradici al tornante successivo, senza una scivolata.",
           "14": "Correte sotto l'acquazzone, con il fiato corto. Accanto a voi, il vostro fantasma fluttua senza fretta: la pioggia lo attraversa senza bagnarlo, e vi guarda ansimare con quello che somiglia a un sorriso.",
-          "15": "Correte così veloci che superate l'acquazzone, poi la curva. La strada gira, voi no. Scendete il pendio sulla schiena fino al tornante di sotto, sotto gli occhi di un portatore che posa la gerla per applaudire. Avete di sicuro firmato la discesa più rapida della Strada Arrampicata. La vostra spalla, invece, non ha retto affatto."
+          "15": "Correte così veloci che superate l'acquazzone, poi la curva. La strada gira, voi no. Scendete il pendio sulla schiena fino al tornante di sotto, sotto gli occhi di un portatore che posa la gerla per applaudire. Avete di sicuro firmato la discesa più rapida della Strada Rampicante. La vostra spalla, invece, non ha retto affatto."
         }
       },
       "shelter": {
@@ -2347,7 +2347,7 @@
           "0": "Porgete qualche moneta al carceriere attraverso la grata. Lui le respinge senza nemmeno guardarle: non vuole perdere il posto per voi. Tornate a sedervi sulla paglia e aspettate il sergente come tutti. Arriva un bel po' più tardi e vi rilascia senza chiedere nulla.",
           "1": "Fate scivolare qualche moneta attraverso la grata. Il carceriere le respinge senza esitare e vi indica il cartello inchiodato sopra il suo tavolo, che fissa la multa per chi tenta di comprare una guardia. Vi fa grazia della multa, ma non della lezione, che vi ripete a lungo, finché il sergente non arriva e vi rilascia.",
           "2": "Slacciate il borsellino, così pieno che il carceriere per un attimo dimentica il dovere. Accetta le monete che gli porgete e vi apre la grata. Mentre la richiude alle vostre spalle, la mano dell'altro prigioniero passa tra le sbarre e gli sfila le vostre monete. Lasciate il posto di guardia senza voltarvi: non è più affar vostro.",
-          "3": "Vedendo il vostro borsellino gonfio, il carceriere vi chiede il doppio della vostra offerta, poi vi tratta da clienti di riguardo: fa portare da La Halte des Braves un piatto di curry fumante, che mangiate sulla panca. Poi vi fa uscire dalla porta sul retro, con l'inchino che un mercante riserva ai clienti migliori.",
+          "3": "Vedendo il vostro borsellino gonfio, il carceriere vi chiede il doppio della vostra offerta, poi vi tratta da clienti di riguardo: fa portare dalla Halte des Braves un piatto di curry fumante, che mangiate sulla panca. Poi vi fa uscire dalla porta sul retro, con l'inchino che un mercante riserva ai clienti migliori.",
           "4": "Il carceriere tende la mano, la richiude sulle vostre monete e chiama i colleghi perché facciano da testimoni. Le monete finiscono nella cassa del posto di guardia, a titolo di multa, e il sergente vi fa trattenere per altre ore per insegnarvi l'onestà.",
           "5": "Il carceriere vi riconosce: i vostri furtarelli hanno fatto il giro dei posti di guardia della città. Intasca le monete con un sorriso, poi torna a sedersi al tavolo senza toccare le chiavi. Aspettate il sergente per ore, con il borsellino alleggerito, prima che vi rilasci per mancanza di prove.",
           "6": "Il carceriere respinge le vostre monete, stupito: gli hanno lodato la vostra onestà, e non vi credeva capaci di comprare una guardia. Va di persona a chiamare il sergente, che vi rilascia dopo avervi fatto la predica.",
@@ -2426,7 +2426,7 @@
           "0": "Vi sedete sulla paglia e aspettate. Il tempo passa lento, e non viene nessuno. Ore dopo, il carceriere vi apre finalmente la grata con le sue scuse: il mercante ha ritirato l'accusa.",
           "1": "Per ammazzare il tempo, il carceriere tira fuori dei dadi e vi propone una partita attraverso la grata. Un lancio dopo l'altro, gli raccontate come vi hanno arrestati. Quando il sergente vi rilascia, il carceriere vi invita a dividere il suo pasto.",
           "2": "Il sergente arriva con il mercante di tessuti, che chiede a voi e all'altro prigioniero di camminare. Nessuno dei due zoppica, mentre il suo ladro trascinava la gamba sinistra. Imbarazzato, il mercante vi offre uno scampolo di cotone come scusa, e il sergente vi rilascia.",
-          "3": "Aspettate al posto di guardia finché una pattuglia non riporta il vero ladro, con il borsellino del mercante ancora alla cintura. Il sergente vi rilascia subito e, per farsi perdonare, vi porta a La Halte des Braves, dove vi offre una Padella dei Coraggiosi.",
+          "3": "Aspettate al posto di guardia finché una pattuglia non riporta il vero ladro, con il borsellino del mercante ancora alla cintura. Il sergente vi rilascia subito e, per farsi perdonare, vi porta alla Halte des Braves, dove vi offre una Padella dei Coraggiosi.",
           "4": "Arriva il sergente, vi dà un'occhiata e vi riconosce: il vostro ritratto è inchiodato al muro del suo ufficio. Il mercante se n'è andato. Il sergente preferisce trattenervi fino al giorno dopo per interrogarlo di nuovo.",
           "5": "Quando il sergente entra nel posto di guardia, vi riconosce subito: una pattuglia gli ha raccontato come l'avete aiutata. Vi fa uscire con le sue scuse e fa una lavata di capo alle guardie davanti a voi. Li lasciate assicurando loro che hanno solo fatto il loro mestiere.",
           "6": "Scende la sera, e il sergente ancora non arriva. Tirate fuori dalla borsa una candela e la porgete al carceriere perché l'accenda. Alla sua luce scorgete un borsellino ricamato nella paglia, sotto la panca dove sonnecchia l'altro prigioniero. Lo consegnate al carceriere. Quando la candela si spegne, il mercante ha riconosciuto il suo borsellino. Il carceriere vi apre la grata, e il mercante vi ringrazia con una manciata di monete.",
@@ -2438,12 +2438,12 @@
     }
   },
   "42": {
-    "text": "Sulla Strada di Dedale, i muretti di un antico labirinto dimenticato spariscono sotto siepi più alte di un uomo. A una svolta del cammino, una giovane donna sbuca da un varco in quel muro di verde. Parla così in fretta che vi ci vuole un po' per capire: dice di voler cercare un tesoro al centro del labirinto, e vi chiede di accompagnarla.",
+    "text": "Sulla Strada del Dedalo, i muretti di un antico labirinto dimenticato spariscono sotto siepi più alte di un uomo. A una svolta del cammino, una giovane donna sbuca da un varco in quel muro di verde. Parla così in fretta che vi ci vuole un po' per capire: dice di voler cercare un tesoro al centro del labirinto, e vi chiede di accompagnarla.",
     "possibilities": {
       "ask": {
         "text": "Chiederle la locanda più vicino.",
         "outcomes": {
-          "0": "La giovane alza le spalle: la locanda più vicina è La locanda del Signore, a Boug-Coton, a qualche ora di cammino. Prendete quella strada mentre lei torna da sola verso il labirinto, un po' delusa.",
+          "0": "La giovane alza le spalle: la locanda più vicina è la Locanda del Signore, a Boug-Coton, a qualche ora di cammino. Prendete quella strada mentre lei torna da sola verso il labirinto, un po' delusa.",
           "1": "La giovane scoppia a ridere: non ci sono locande prima di Boug-Coton, ben lontano da qui. Vi vende comunque un pezzo di pane e formaggio delle sue provviste, che mangiate sul ciglio del sentiero prima di riprendere la strada.",
           "2": "La giovane dice di gestire una locanda nel cuore del labirinto e vi ci conduce. È solo un cortiletto dove una zuppa sobbolle accanto a una fontana asciutta. Alcuni uomini escono dai corridoi e si siedono intorno a voi senza una parola. Con lo stomaco vuoto, assaggiate la zuppa prima di discutere: la testa si fa pesante, e vi addormentate in mezzo alle loro risate. Vi svegliate sul ciglio del sentiero, con le tasche più leggere.",
           "3": "La giovane vi squadra, poi arretra di un passo: per le strade si racconta che svuotate le tasche dei compagni di viaggio. Vi indica con un gesto la strada per Boug-Coton e sparisce nel labirinto senza aspettare. Prendete la direzione che vi ha mostrato.",
@@ -2725,7 +2725,7 @@
     }
   },
   "46": {
-    "text": "A Boug-Coton, davanti a La locanda del Signore, Pérotin, il menestrello più celebre del paese, paga il conto in canzoni. Il suo mandolino, ereditato dal maestro, fa vivere le canzoni a chi le ascolta; quando fa resistenza, un pizzico di polvere fa il resto. Gli serve qualcuno che viva la prossima davanti alla folla: indica voi e vi lascia scegliere il tema.",
+    "text": "A Boug-Coton, davanti alla Locanda del Signore, Pérotin, il menestrello più celebre del paese, paga il conto in canzoni. Il suo mandolino, ereditato dal maestro, fa vivere le canzoni a chi le ascolta; quando fa resistenza, un pizzico di polvere fa il resto. Gli serve qualcuno che viva la prossima davanti alla folla: indica voi e vi lascia scegliere il tema.",
     "possibilities": {
       "singHero": {
         "text": "Cantare le vostre imprese.",
@@ -2784,7 +2784,7 @@
       "singWork": {
         "text": "Cantare il mestiere del menestrello.",
         "outcomes": {
-          "0": "Pérotin canta la vera vita di un menestrello: eccovi per le strade, cacciati da ogni locanda da un padrone a cui dovete un conto. All'ultima strofa giurate a gran voce di ripagare tutto. Sulla soglia, il padrone de La locanda del Signore vi prende in parola davanti a tutta la piazza, e saldate il conto di Pérotin, che vi ringrazia di cuore.",
+          "0": "Pérotin canta la vera vita di un menestrello: eccovi per le strade, cacciati da ogni locanda da un padrone a cui dovete un conto. All'ultima strofa giurate a gran voce di ripagare tutto. Sulla soglia, il padrone della Locanda del Signore vi prende in parola davanti a tutta la piazza, e saldate il conto di Pérotin, che vi ringrazia di cuore.",
           "1": "Pérotin vi cede il suo ruolo: siete voi il menestrello davanti alla locanda, e un viaggiatore vi chiede di cantare il mestiere del menestrello. Cantate, e nella vostra canzone un viaggiatore vi chiede la stessa cosa. Il giro va avanti per ore, finché Pérotin non vi schiocca le dita sotto il naso. Il sole è sceso parecchio.",
           "2": "Con nostalgia, Pérotin canta i suoi inizi. Eccovi allievi del vecchio maestro Périssien, che vi insegna a far vibrare una corda finché la pietra canta con lei. All'ultima lezione, il maestro vi porge il suo mandolino. Pérotin si ferma di botto, cambia il finale, e ripartite invece con un oggetto della sua borsa.",
           "3": "Pérotin canta il suo sogno: state suonando in un vicolo, senza pubblico, quando un gran signore vi chiede una canzone sul suo amore. La improvvisate. Il signore era verissimo, e il suo oro pure. Ne date una parte a Pérotin.",
@@ -2875,7 +2875,7 @@
           "3": "Per non dover rifiutare in faccia, tirate in ballo la stanchezza e chiedete di dormire nel fienile. Appena non c'è più nessuno, filate dalla porta sul fondo. Il borsellino si impiglia in un chiodo passando. In strada scoprite lo strappo: delle monete devono essere cadute nella paglia.",
           "4": "Rifiutate l'offerta. Due strade più in là incrociate due mercenari del signore. Il tintinnio del vostro borsellino non sfugge loro: con la mano sulla spada, pretendono un diritto di passaggio. Pagate per evitare guai.",
           "5": "Per non deludere la famiglia, cercate di svignarvela senza rumore mentre sparecchia. Ma la vostra pesante armatura sferraglia al minimo passo, e si voltano tutti. Vi ci vuole un po' per spiegarvi prima di poter uscire.",
-          "6": "Rifiutate l'offerta e andate a Il boccale insanguinato, lontano da queste storie. Tra i trofei di mostri e l'odore di birra, nessuno viene a parlarvi del signore.",
+          "6": "Rifiutate l'offerta e andate al Boccale insanguinato, lontano da queste storie. Tra i trofei di mostri e l'odore di birra, nessuno viene a parlarvi del signore.",
           "7": "Rifiutate l'offerta. I bambini vi seguono fino alla soglia, dove notano il vostro famiglio. Vogliono sapere tutto di lui, e restate un po' a rispondere alle loro domande.",
           "8": "Rifiutate l'offerta. Il padre non ve ne vuole: i vicini gli hanno parlato della vostra generosità. Vi infila in mano un pezzo di pane per il viaggio. Lo mangiate camminando."
         }
@@ -3239,7 +3239,7 @@
     }
   },
   "52": {
-    "text": "A Boug-Coton, ai piedi della vecchia quercia che si erge sul prato, dietro La locanda del Signore, una banda di bambini si contende una corona di paglia a colpi di spade di legno. La più grande ha in mano un piccolo arco da caccia, e una balla di fieno fa loro da bersaglio. Le madri lavano la biancheria della locanda al lavatoio vicino. Vedendovi passare, i bambini accorrono e vi supplicano di giocare con loro.",
+    "text": "A Boug-Coton, ai piedi della vecchia quercia che si erge sul prato, dietro la Locanda del Signore, una banda di bambini si contende una corona di paglia a colpi di spade di legno. La più grande ha in mano un piccolo arco da caccia, e una balla di fieno fa loro da bersaglio. Le madri lavano la biancheria della locanda al lavatoio vicino. Vedendovi passare, i bambini accorrono e vi supplicano di giocare con loro.",
     "possibilities": {
       "deny": {
         "text": "Rifiutare e tirare dritto.",
@@ -3291,8 +3291,8 @@
           "2": "Con una spada di legno in mano, affrontate tutta la banda insieme. I bambini vi girano intorno senza stancarsi mai e tornano alla carica ogni volta che credete di aver finito. Vi ci vuole un po' per arrendervi, senza fiato.",
           "3": "Vi porgono una spada di legno, e la banda vi si butta addosso da tutti i lati. Parate un colpo, poi due, ed eccovi a terra sotto un mucchio di bambini. Quando gli altri vi lasciano rialzare, la più grande si mette in testa la corona di paglia. Da brava giocatrice, divide con chi ha perso la merenda della banda: una fetta di pane e miele.",
           "4": "Con una spada di legno in mano, duellate di gusto, poi lasciate che il più piccolo vi disarmi con un colpo maldestro. Pazzo di gioia, si mette in testa la corona di paglia e vi fa inginocchiare per concedervi la grazia. Al lavatoio, le madri applaudono.",
-          "5": "Con una spada di legno in mano, disarmate i bambini uno dopo l'altro con un semplice giro di polso, senza mai toccarli. Sbalorditi, vi supplicano di insegnare loro il colpo, e glielo mostrate finché il più piccolo non ci riesce. Da una finestra de La locanda del Signore, un nobile che ha visto tutto vi lancia un borsellino per lo spettacolo.",
-          "6": "Vi porgono una spada di legno, e ci mettete un po' troppo entusiasmo. Al primo mulinello, vicino al muro de La locanda del Signore, la spada vi sfugge e rompe un vetro. Il locandiere esce con il giocattolo in mano. Pagate il vetro tra le risate dei bambini.",
+          "5": "Con una spada di legno in mano, disarmate i bambini uno dopo l'altro con un semplice giro di polso, senza mai toccarli. Sbalorditi, vi supplicano di insegnare loro il colpo, e glielo mostrate finché il più piccolo non ci riesce. Da una finestra della Locanda del Signore, un nobile che ha visto tutto vi lancia un borsellino per lo spettacolo.",
+          "6": "Vi porgono una spada di legno, e ci mettete un po' troppo entusiasmo. Al primo mulinello, vicino al muro della Locanda del Signore, la spada vi sfugge e rompe un vetro. Il locandiere esce con il giocattolo in mano. Pagate il vetro tra le risate dei bambini.",
           "7": "Vi porgono una spada di legno, ma al primo urto quella del più piccolo, già incrinata, si spezza in due, e lui scoppia in lacrime. Tirate fuori dalla borsa un pezzo di legno. Una delle madri vi presta una sega e una lima: vi prendete il tempo di ricavarne una spada. Lui non la molla più, e sua madre vi porta dalle cucine della locanda una scodella di stufato per ringraziarvi.",
           "8": "Vi porgono una spada di legno, ma al lavatoio una delle madri vi riconosce: ha sentito un cliente della locanda giurare che gli avete preso il borsellino. Risale il prato, fa mollare le spade ai bambini e li rimanda al lavatoio. Il più piccolo non trova più la sua biglia. Svuotate la borsa per troncare i sospetti, e vi ci vuole un po' per rimettere tutto dentro.",
           "9": "Una delle madri vi riconosce dal lavatoio e lo grida ai bambini: alla locanda si racconta quanti viaggiatori avete aiutato. Dopo qualche duello, la banda vi incorona con il titolo di campione e vi riporta in corteo fino al lavatoio, dove le madri vi offrono pane e formaggio.",
@@ -3310,7 +3310,7 @@
           "3": "Chiedete alla più grande di aspettare e andate a raccogliere le frecce piantate nella balla di fieno. Troppo impaziente, tira prima che torniate. La freccia vi aggancia i vestiti di lato e vi lascia solo un graffio sulla coscia. Finite la lezione ben lontani dal bersaglio, tra le risate della banda.",
           "4": "Chiedete alla più grande di aspettare e andate a raccogliere le frecce piantate nella balla di fieno. Troppo impaziente, tira prima che torniate, e la freccia rimbalza sulla vostra armatura. Sospendete i tiri e passate un po' a insegnare loro la prima regola: non si tira mai quando qualcuno è vicino al bersaglio.",
           "5": "Per dare l'esempio, tirate la prima freccia. Parte di sbieco e si perde tra i rami della vecchia quercia. I bambini fingono per educazione di non aver visto nulla, poi la più grande si riprende l'arco per mostrarvi come si fa.",
-          "6": "Per dare l'esempio, tirate tre frecce di fila, tutte al centro della balla di fieno. A una finestra de La locanda del Signore, due nobili avevano scommesso forte sui vostri tiri: felicissimo, il vincitore vi lancia un borsellino ben gonfio, preso dalla vincita. I bambini, invece, restano a bocca aperta.",
+          "6": "Per dare l'esempio, tirate tre frecce di fila, tutte al centro della balla di fieno. A una finestra della Locanda del Signore, due nobili avevano scommesso forte sui vostri tiri: felicissimo, il vincitore vi lancia un borsellino ben gonfio, preso dalla vincita. I bambini, invece, restano a bocca aperta.",
           "7": "Per dare l'esempio, tirate troppo forte la corda del piccolo arco da caccia: si spezza di netto e vi frusta l'avambraccio. La più grande fissa il suo arco, sull'orlo delle lacrime. Le lasciate di che far mettere una corda nuova, massaggiandovi il braccio.",
           "8": "Accettate di insegnare loro a tirare, ma la corda del piccolo arco si sfilaccia a ogni freccia: non reggerà la lezione. Tirate fuori dalla borsa di che intrecciarne una nuova e la tendete sull'arco. I bambini tirano finché non finiscono le frecce, e la madre della più grande vi porta dalle cucine della locanda un cesto di provviste per ringraziarvi.",
           "9": "Da arcieri di mestiere, correggete con un gesto la postura di ogni bambino. Aiutate il più piccolo a tendere la corda, e anche lui colpisce la balla di fieno. Le madri salgono dal lavatoio a vedere il prodigio. Quella della più grande, che sogna di vedere un giorno sua figlia entrare nella guardia, corre a casa e torna con un oggetto di famiglia di grande valore: ci tiene a regalarvelo.",
@@ -3386,14 +3386,14 @@
     }
   },
   "54": {
-    "text": "Sulla piazza di Boug-Coton, di fronte alla locanda del Signore, la folla circonda il recinto dove sta per cominciare un duello. Il signore del villaggio e il suo vicino si contendono la locanda: a ogni duello, i loro campioni decidono chi dei due ne incasserà i proventi fino allo scontro successivo. Quello del vicino, un cavaliere straniero pagato a peso d'oro, vince quasi sempre, e Boug-Coton ha da opporgli solo un mugnaio.",
+    "text": "Sulla piazza di Boug-Coton, di fronte alla Locanda del Signore, la folla circonda il recinto dove sta per cominciare un duello. Il signore del villaggio e il suo vicino si contendono la locanda: a ogni duello, i loro campioni decidono chi dei due ne incasserà i proventi fino allo scontro successivo. Quello del vicino, un cavaliere straniero pagato a peso d'oro, vince quasi sempre, e Boug-Coton ha da opporgli solo un mugnaio.",
     "possibilities": {
       "bet": {
         "text": "Organizzare scommesse.",
         "outcomes": {
-          "0": "Piazzate una lavagna davanti alla locanda del Signore per raccogliere le scommesse. Tutti vogliono puntare sul cavaliere, nessuno sul mugnaio, e non avete intenzione di pagare tutta la piazza di tasca vostra. Cancellate la lavagna.",
-          "1": "Davanti alla locanda del Signore, scrivete sulla lavagna una quota molto magra per il cavaliere e una bella quota per il mugnaio. I nobili puntano sul cavaliere per abitudine, e gli abitanti sul loro mugnaio, per orgoglio. Il cavaliere vince in pochi assalti: le puntate perse sul mugnaio pagano i vincitori, e a voi resta un piccolo margine.",
-          "2": "Raccogliete le scommesse davanti alla locanda del Signore, e tutta la piazza punta sul cavaliere. Al primo scambio, lui scivola sulla paglia del recinto e cade di schiena. Secondo l'usanza, il primo a finire a terra ha perso: tutte le puntate restano nella vostra borsa.",
+          "0": "Piazzate una lavagna davanti alla Locanda del Signore per raccogliere le scommesse. Tutti vogliono puntare sul cavaliere, nessuno sul mugnaio, e non avete intenzione di pagare tutta la piazza di tasca vostra. Cancellate la lavagna.",
+          "1": "Davanti alla Locanda del Signore, scrivete sulla lavagna una quota molto magra per il cavaliere e una bella quota per il mugnaio. I nobili puntano sul cavaliere per abitudine, e gli abitanti sul loro mugnaio, per orgoglio. Il cavaliere vince in pochi assalti: le puntate perse sul mugnaio pagano i vincitori, e a voi resta un piccolo margine.",
+          "2": "Raccogliete le scommesse davanti alla Locanda del Signore, e tutta la piazza punta sul cavaliere. Al primo scambio, lui scivola sulla paglia del recinto e cade di schiena. Secondo l'usanza, il primo a finire a terra ha perso: tutte le puntate restano nella vostra borsa.",
           "3": "Per attirare gente, promettete sulla lavagna una quota generosa, qualunque sia il campione. Tutta la piazza si accalca per puntare sul cavaliere. Disarma il mugnaio al primo scambio, e voi pagate ogni scommettitore di tasca vostra, tra le risate.",
           "4": "Avete appena piazzato la lavagna quando un impiegato della Cancelleria, che registra tutto in nome della Corona, vi chiede la licenza per raccogliere scommesse. Non l'avete: ve ne vende una e vi fa compilare tre registri. Quando rialzate la testa, il duello è finito.",
           "5": "La vostra lavagna si riempie di cancellature, ed esitate sulle quote. Divertita, un'anziana del villaggio vi mostra come fissarle perché le puntate sul mugnaio paghino chi punta sul cavaliere. Quando il cavaliere vince, vi restano alcune monete, e gliene offrite la metà.",
@@ -3413,7 +3413,7 @@
           "1": "Delusi dalla sconfitta lampo del mugnaio, scavalcate la barriera, raccogliete il suo bastone e sfidate il cavaliere in persona. Lui accetta, vi disarma e si fa beffe di voi davanti a tutta la piazza. Fuori di voi dalla rabbia, gli saltate addosso. Un colpo di pomello vi stende. Quando riaprite gli occhi, vi gira la testa, e lasciate il recinto barcollando.",
           "2": "Questo duello non vi interessa. Voltate le spalle al recinto e andate a sbrigare le vostre faccende nel villaggio.",
           "3": "Un uomo raccoglie le scommesse davanti alla locanda, e puntate sul cavaliere senza esitare. Il cavaliere vince, ma quando tornate a ritirare la vincita, l'uomo è sparito con tutte le puntate.",
-          "4": "Delusi dalla sconfitta lampo del mugnaio, scavalcate la barriera, raccogliete il suo bastone e sfidate il cavaliere in persona. Divertito, lui accetta, e lo disarmate al terzo scambio. Tutta la piazza vi acclama, e il signore di Boug-Coton vi offre un banchetto alla locanda del Signore. Vi propone anche di diventare il suo campione, ma rifiutate con garbo, a pancia piena.",
+          "4": "Delusi dalla sconfitta lampo del mugnaio, scavalcate la barriera, raccogliete il suo bastone e sfidate il cavaliere in persona. Divertito, lui accetta, e lo disarmate al terzo scambio. Tutta la piazza vi acclama, e il signore di Boug-Coton vi offre un banchetto alla Locanda del Signore. Vi propone anche di diventare il suo campione, ma rifiutate con garbo, a pancia piena.",
           "5": "Mentre esitate, il vostro famiglio si arrampica su un albero vicino al pennone della locanda. Il vento sbatte lo stendardo del signore vicino tra i rami: il famiglio aggancia il tessuto passando e lo strappa. Gli abitanti applaudono, ma il signore vicino pretende un risarcimento, e le guardie vi fanno pagare la stoffa.",
           "6": "Mentre esitate, un venditore di salsicce alla griglia si intrufola tra la folla, e il profumo vi convince. Ne comprate una e la mangiate guardando il mugnaio finire nella paglia."
         }
@@ -3430,7 +3430,7 @@
           "6": "Per aiutare il signore di Boug-Coton, proponete una tregua al suo vicino. Gli hanno lodato la vostra onestà, e vi ascolta. Negoziate una spartizione dei proventi fino al prossimo duello: ci guadagnerà di più che pagando un premio al cavaliere per la vittoria. Il vicino rinuncia al duello di oggi, e il signore di Boug-Coton vi ringrazia con una borsa.",
           "7": "Il signore di Boug-Coton vi riconosce prima che finiate la vostra offerta: gli hanno detto che cambiate bandiera per una borsa più pesante. Preferisce ancora il suo mugnaio, e lo guardate perdere in pochi assalti.",
           "8": "Vi offrite di combattere al posto del mugnaio, e il signore di Boug-Coton accetta subito. Dal palco di fronte, il suo vicino vi riconosce: si parla della vostra gloria in tutte le arene del regno. Piuttosto che rischiare il suo cavaliere, dichiara forfait. Boug-Coton vince senza un colpo, e il suo signore, che finalmente incasserà i proventi della locanda, vi consegna una borsa ben piena.",
-          "9": "Quando raggiungete il palco del signore di Boug-Coton, il mugnaio è già entrato nel recinto. Il signore vi affida piuttosto il secchio e la spugna del campione. Tra un assalto e l'altro, asciugate la fronte al mugnaio e gli sussurrate di tenere duro. Perde lo stesso, ma per ringraziarvi vi offre da bere e da mangiare alla locanda del Signore.",
+          "9": "Quando raggiungete il palco del signore di Boug-Coton, il mugnaio è già entrato nel recinto. Il signore vi affida piuttosto il secchio e la spugna del campione. Tra un assalto e l'altro, asciugate la fronte al mugnaio e gli sussurrate di tenere duro. Perde lo stesso, ma per ringraziarvi vi offre da bere e da mangiare alla Locanda del Signore.",
           "10": "Proprio quando il mugnaio entra nel recinto, una cinghia della sua armatura si rompe. Con il coltello che vi presta, ritagliate una cinghia nuova da un pezzo di cuoio che avevate nella sacca. L'armatura tiene: il mugnaio incassa i colpi finché il cavaliere resta senza fiato, poi lo atterra. Felice, il signore vi ringrazia con una borsa."
         },
         "fights": {
@@ -3461,20 +3461,20 @@
           "7": "Una donna del villaggio vi riconosce: suo fratello le ha raccontato come avete tirato il suo carretto fuori dal fango. Vi fa salire sul palco del signore di Boug-Coton, che vi offre una coppa del miglior vino della locanda. Da lassù vedete il mugnaio perdere in pochi assalti, ma il vino è ottimo.",
           "8": "Nonostante l'avvertimento di una guardia, lasciate che il vostro famiglio si avvicini alla barriera. Nel momento di colpire, il cavaliere lo scorge e arretra di scatto. Il mugnaio ne approfitta per atterrarlo. Il signore vicino grida all'imbroglio, e le guardie della Corona annullano il duello, poi vi fanno pagare una multa.",
           "9": "Presi dal duello, parate colpi a vuoto insieme al mugnaio. Dopo la sconfitta, indispettito, vi invita nel recinto a mostrargli come si fa, bastone contro bastone. Al primo scambio vi disarma e vi manda a rotolare nella paglia, tra le risate di tutta la piazza.",
-          "10": "Presi dal duello, parate colpi a vuoto insieme al mugnaio. Dopo la sconfitta, indispettito, vi invita nel recinto a mostrargli come si fa, bastone contro bastone. Lo disarmate in due assalti. Colpito, il signore di Boug-Coton vi propone di diventare il suo campione, poi, davanti al vostro cortese rifiuto, vi offre un pasto alla locanda del Signore.",
+          "10": "Presi dal duello, parate colpi a vuoto insieme al mugnaio. Dopo la sconfitta, indispettito, vi invita nel recinto a mostrargli come si fa, bastone contro bastone. Lo disarmate in due assalti. Colpito, il signore di Boug-Coton vi propone di diventare il suo campione, poi, davanti al vostro cortese rifiuto, vi offre un pasto alla Locanda del Signore.",
           "11": "Un nobile uscito dalla locanda si pianta davanti a voi, con in testa un enorme cappello piumato. Non vedete niente del duello, e solo i sospiri della folla vi fanno capire che il mugnaio ha perso.",
-          "12": "Il vostro famiglio lascia la folla per riposarsi all'ombra della locanda del Signore. Lo raggiungete e seguite il duello in disparte per non disturbarlo."
+          "12": "Il vostro famiglio lascia la folla per riposarsi all'ombra della Locanda del Signore. Lo raggiungete e seguite il duello in disparte per non disturbarlo."
         }
       },
       "visit": {
         "text": "Visitare Boug-Coton.",
         "outcomes": {
-          "0": "Sono tutti fuori, e per una volta la locanda del Signore è vuota. Una servetta rimasta a sorvegliare la sala vi mostra la camera in cui il re avrebbe dormito durante i suoi viaggi. Nessuno ha il permesso di sedersi sul letto, e la ringraziate senza osare toccarlo.",
+          "0": "Sono tutti fuori, e per una volta la Locanda del Signore è vuota. Una servetta rimasta a sorvegliare la sala vi mostra la camera in cui il re avrebbe dormito durante i suoi viaggi. Nessuno ha il permesso di sedersi sul letto, e la ringraziate senza osare toccarlo.",
           "1": "Gironzolate per i vicoli deserti, ma non c'è niente da vedere: tutto il villaggio è al duello. Finite per andarci anche voi, giusto in tempo per vedere il cavaliere atterrare il mugnaio.",
           "2": "Alla fucina, il fabbro vi chiede di provare l'elmo che ha appena riparato per il mugnaio. Il signore di Boug-Coton vi scambia per il suo campione e vi trascina fino al recinto. Alzate la visiera per chiarire l'equivoco, ma il segnale è già suonato: la lama del cavaliere vi ferisce la caviglia. Tornate alla fucina zoppicando.",
           "3": "All'angolo di un vicolo deserto, un oggetto è appoggiato sul bordo di un pozzo, di certo dimenticato da qualcuno andato a vedere il duello. Nessuno viene a reclamarlo, e alla fine lo infilate nella sacca.",
-          "4": "Il vostro famiglio alza il naso e vi trascina fino alla porta delle cucine della locanda del Signore, da cui esce un profumo di pasticcio. Il cuoco, che prepara il banchetto del vincitore, ride vedendolo mendicare. Vi porge una fetta del Pasticcio del Signore, che dividete con il famiglio.",
-          "5": "Passando dietro la locanda del Signore, sentite il cuoco lamentarsi: i suoi aiutanti sono andati tutti a vedere il duello, e il banchetto del vincitore non è pronto. Gli offrite aiuto. Vi vede salvare un impasto che si sbriciola e vi affida i pasticci. Passate ore a farcirli e cuocerli. Vi paga per il servizio.",
+          "4": "Il vostro famiglio alza il naso e vi trascina fino alla porta delle cucine della Locanda del Signore, da cui esce un profumo di pasticcio. Il cuoco, che prepara il banchetto del vincitore, ride vedendolo mendicare. Vi porge una fetta del Pasticcio del Signore, che dividete con il famiglio.",
+          "5": "Passando dietro la Locanda del Signore, sentite il cuoco lamentarsi: i suoi aiutanti sono andati tutti a vedere il duello, e il banchetto del vincitore non è pronto. Gli offrite aiuto. Vi vede salvare un impasto che si sbriciola e vi affida i pasticci. Passate ore a farcirli e cuocerli. Vi paga per il servizio.",
           "6": "Facendo il giro della piazza, passate dietro il palco del signore vicino, dove il suo intendente custodisce il forziere che paga il cavaliere. Vi riconosce: gli hanno segnalato le vostre ruberie. Si siede sul forziere e non vi toglie più gli occhi di dosso, finché non sparite in un vicolo.",
           "7": "Dietro la locanda vi imbattete nel cavaliere straniero, che aspetta l'ora del duello. Nota le vostre cicatrici e vi parla da uomo del mestiere: se lo pagate meglio del suo signore, perderà lo scontro. Rifiutate, e lui torna al recinto alzando le spalle."
         }
@@ -3506,11 +3506,11 @@
         "text": "Tagliare l'albero.",
         "outcomes": {
           "0": "Frugate nella sacca in cerca di qualcosa con cui intaccare il tronco, senza trovare niente di utile. Vi rassegnate a scavalcarlo brontolando e passate dall'altra parte.",
-          "1": "Un boscaiolo di Villaggio Coco arriva, con una grande sega in spalla, per recuperare il faggio. Incatena il tronco a un albero del pendio, poi tirate la sega con lui sulla grossa radice, ma le braccia vi mollano in fretta. Finisce da solo: l'albero ruota e si adagia lungo la riva, trattenuto dalla catena. Poi si siede a mangiare e divide il suo pane con voi.",
+          "1": "Un boscaiolo del Villaggio Coco arriva, con una grande sega in spalla, per recuperare il faggio. Incatena il tronco a un albero del pendio, poi tirate la sega con lui sulla grossa radice, ma le braccia vi mollano in fretta. Finisce da solo: l'albero ruota e si adagia lungo la riva, trattenuto dalla catena. Poi si siede a mangiare e divide il suo pane con voi.",
           "2": "Mentre cercate da dove cominciare, arriva un boscaiolo con una sega a due manici: recupera i faggi che le piene abbattono. Lega questo con una catena a un albero del pendio. Segate con lui la grossa radice, ma la lama si incastra più volte. Il faggio ruota e si adagia lungo la riva. Il boscaiolo vi lascia un po' di corteccia e qualche moneta per il disturbo.",
-          "3": "Un boscaiolo venuto da Villaggio Coco vuole recuperare il faggio e vi propone di aiutarlo. Incatena il tronco a un albero del pendio prima che attacchiate la grossa radice con la sua sega. Cede in fretta. L'albero ruota e si adagia lungo la riva, trattenuto dalla catena: il sentiero è libero. Felice, il boscaiolo vi paga come un operaio.",
+          "3": "Un boscaiolo venuto dal Villaggio Coco vuole recuperare il faggio e vi propone di aiutarlo. Incatena il tronco a un albero del pendio prima che attacchiate la grossa radice con la sua sega. Cede in fretta. L'albero ruota e si adagia lungo la riva, trattenuto dalla catena: il sentiero è libero. Felice, il boscaiolo vi paga come un operaio.",
           "4": "Un boscaiolo di passaggio incatena il tronco a un albero del pendio, poi vi propone di segare con lui la grossa radice, se può tenersi il legno. La lama si incastra nel taglio. Tirate così forte di traverso per liberarla che si storce. Lui finisce il lavoro con l'ascia imprecando, e vi fa pagare una lama nuova.",
-          "5": "Con la certezza che il legno di un albero così bello valga oro, noleggiate da un carrettiere di passaggio sega e carretto. In due, bloccate il tronco e fate a pezzi la parte che sbarra il sentiero. Caricando i ciocchi, venite a sapere dal carrettiere che il legno si vende a meno del noleggio. Andate comunque a venderlo al Boscaiolo di Villaggio Coco.",
+          "5": "Con la certezza che il legno di un albero così bello valga oro, noleggiate da un carrettiere di passaggio sega e carretto. In due, bloccate il tronco e fate a pezzi la parte che sbarra il sentiero. Caricando i ciocchi, venite a sapere dal carrettiere che il legno si vende a meno del noleggio. Andate comunque a venderlo al Boscaiolo del Villaggio Coco.",
           "6": "Appoggiate la vostra arma contro la grossa radice che trattiene ancora il faggio al pendio. L'arma si arroventa, e il legno della radice annerisce, fuma, poi si consuma a poco a poco. Quando finalmente cede, il peso della chioma trascina l'albero lungo la riva, fin dentro il Fiume Baccano: il passaggio è libero, per voi come per chi verrà dopo.",
           "7": "Premete la vostra arma contro la grossa radice che trattiene ancora il faggio, là dove si è spaccata strappandosi. La brina si insinua nella fessura e la allarga a piccoli scricchiolii, finché la radice si spezza di netto. Trascinato dalla chioma, il faggio scivola lungo la riva fin dentro il Fiume Baccano, e il sentiero è libero per tutti.",
           "8": "Vi prendete il tempo di preparare il necessario per far saltare la grossa radice con la polvere da sparo. La radice esplode con gran fragore, e l'albero, trascinato dalla chioma, scivola nel Fiume Baccano. Gli uccelli si alzano in volo dai faggi, i lupi ululano in lontananza, ma il passaggio è libero, per voi come per chi verrà dopo.",
@@ -3535,7 +3535,7 @@
         "outcomes": {
           "0": "Salite sul pendio e costeggiate il margine della pianura, sopra il sentiero. Superato il faggio, ridiscendete sulla via e riprendete tranquillamente la strada.",
           "1": "Invece di lottare con quel faggio, salite sul pendio e partite attraverso la pianura seguendo il Fiume Baccano verso il Lago Miraggio.",
-          "2": "Rinunciate alla Strada dei Lupi: salite sul pendio e prendete per la pianura in direzione di Villaggio Coco, risalendo il Fiume Baccano.",
+          "2": "Rinunciate alla Strada dei Lupi: salite sul pendio e prendete per la pianura in direzione del Villaggio Coco, risalendo il Fiume Baccano.",
           "3": "Salendo sul pendio, vi imbattete in tane di lupi, scavate tra i faggi, da cui sale un odore di bestia feroce. Fate un largo giro per la pianura, poi un altro, e perdete di vista il Fiume Baccano. Quando volete tornare sulla via, non sapete più da che parte cercarla.",
           "4": "Tagliando per la pianura, inciampate nell'erba alta sui resti di un viaggiatore, che giacciono lì da molto tempo. La sua sacca ha resistito alle bestie e alle piogge: ne prendete un oggetto che a lui non servirà più, poi ridiscendete sulla via, oltre il faggio.",
           "5": "Sul pendio, il vostro famiglio annusa l'aria e si ferma di colpo. Scorgete il lupo solo quando esce da una tana tra i faggi. Aspettate che si allontani prima di fare un giro per la pianura e ridiscendere sulla via ben oltre il faggio.",
@@ -3819,7 +3819,7 @@
     }
   },
   "60": {
-    "text": "Entrate nel Salotto, dalle pareti coperte di quadri. Sul trono, il vecchio re Aubéric riceve gli invitati uno alla volta. Quando tocca a voi, vi spiega finalmente perché vi ha convocati: si sta facendo vecchio e cerca un successore. La sua Corona non andrà alla famiglia, ma al più meritevole. Per aiutarvi a dare prova di voi, vi propone di scegliere un dono.",
+    "text": "Entrate nel Salone dei ricevimenti, dalle pareti coperte di quadri. Sul trono, il vecchio re Aubéric riceve gli invitati uno alla volta. Quando tocca a voi, vi spiega finalmente perché vi ha convocati: si sta facendo vecchio e cerca un successore. La sua Corona non andrà alla famiglia, ma al più meritevole. Per aiutarvi a dare prova di voi, vi propone di scegliere un dono.",
     "possibilities": {
       "takePet": {
         "text": "Scegliere un famiglio.",
@@ -3856,28 +3856,28 @@
       "giveName": {
         "text": "Dare il vostro nome.",
         "outcomes": {
-          "0": "Date il vostro nome alla giovane donna. Lo trova nel suo registro e fa cenno alla guardia di lasciarvi passare. Poi vi consegna una borsa da parte del re, per le spese di viaggio.\n\nVi indica la strada per il Salotto, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}.",
-          "1": "Sillabate il vostro nome mentre la giovane donna scorre il registro col dito. Si ferma sulla riga giusta, e la guardia si scosta. Come a ogni invitato venuto da lontano, vi consegna qualche moneta da parte del re.\n\nVi indica la strada per il Salotto, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}."
+          "0": "Date il vostro nome alla giovane donna. Lo trova nel suo registro e fa cenno alla guardia di lasciarvi passare. Poi vi consegna una borsa da parte del re, per le spese di viaggio.\n\nVi indica la strada per il Salone dei ricevimenti, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}.",
+          "1": "Sillabate il vostro nome mentre la giovane donna scorre il registro col dito. Si ferma sulla riga giusta, e la guardia si scosta. Come a ogni invitato venuto da lontano, vi consegna qualche moneta da parte del re.\n\nVi indica la strada per il Salone dei ricevimenti, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}."
         }
       },
       "insist": {
         "text": "Insistere con la guardia.",
         "outcomes": {
-          "0": "Ripetete alla guardia che il re vi ha convocati. Non si muove: di lettere sgualcite ne vede tutti i giorni. La giovane donna si intromette e trova il vostro nome nel registro. Vi fa entrare e vi porge una pozione, da parte del re.\n\nVi indica la strada per il Salotto, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}.",
-          "1": "Insistete, ma la guardia non vuole sentire ragioni: senza un nome leggibile, non entra nessuno. La giovane donna vi chiede come vi chiamate, poi la guardia si scosta brontolando. Vi porge una pozione per il viaggio, da parte del re.\n\nVi indica la strada per il Salotto, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}."
+          "0": "Ripetete alla guardia che il re vi ha convocati. Non si muove: di lettere sgualcite ne vede tutti i giorni. La giovane donna si intromette e trova il vostro nome nel registro. Vi fa entrare e vi porge una pozione, da parte del re.\n\nVi indica la strada per il Salone dei ricevimenti, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}.",
+          "1": "Insistete, ma la guardia non vuole sentire ragioni: senza un nome leggibile, non entra nessuno. La giovane donna vi chiede come vi chiamate, poi la guardia si scosta brontolando. Vi porge una pozione per il viaggio, da parte del re.\n\nVi indica la strada per il Salone dei ricevimenti, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}."
         }
       },
       "turnBack": {
         "text": "Tornare indietro.",
         "outcomes": {
-          "0": "Con lo scoraggiamento addosso, fate dietrofront. La giovane donna, che ha riconosciuto il sigillo reale sulla lettera, vi raggiunge di corsa e vi chiede il nome: è proprio nel suo registro. Vi riporta alle porte e vi offre un oggetto da parte del re.\n\nVi indica la strada per il Salotto, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}.",
-          "1": "Girate i tacchi, con l'idea di rifare tre giorni di strada. La giovane donna vi raggiunge: ha riconosciuto il sigillo reale sulla lettera. Vi riporta alle mura e vi offre un oggetto da parte del re, per farvi dimenticare l'accoglienza.\n\nVi indica la strada per il Salotto, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}."
+          "0": "Con lo scoraggiamento addosso, fate dietrofront. La giovane donna, che ha riconosciuto il sigillo reale sulla lettera, vi raggiunge di corsa e vi chiede il nome: è proprio nel suo registro. Vi riporta alle porte e vi offre un oggetto da parte del re.\n\nVi indica la strada per il Salone dei ricevimenti, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}.",
+          "1": "Girate i tacchi, con l'idea di rifare tre giorni di strada. La giovane donna vi raggiunge: ha riconosciuto il sigillo reale sulla lettera. Vi riporta alle mura e vi offre un oggetto da parte del re, per farvi dimenticare l'accoglienza.\n\nVi indica la strada per il Salone dei ricevimenti, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Restate impalati davanti alla guardia, con la lettera sgualcita in mano, mentre alle vostre spalle si forma una fila. La giovane donna vi chiede il nome, lo trova nel registro e vi fa entrare.\n\nVi indica la strada per il Salotto, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}.",
-          "1": "Sfiniti da tre giorni di strada, vi sedete ai piedi delle mura. La giovane donna si accovaccia accanto a voi e vi chiede il nome: compare proprio nel suo registro.\n\nVi indica la strada per il Salotto, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}."
+          "0": "Restate impalati davanti alla guardia, con la lettera sgualcita in mano, mentre alle vostre spalle si forma una fila. La giovane donna vi chiede il nome, lo trova nel registro e vi fa entrare.\n\nVi indica la strada per il Salone dei ricevimenti, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}.",
+          "1": "Sfiniti da tre giorni di strada, vi sedete ai piedi delle mura. La giovane donna si accovaccia accanto a voi e vi chiede il nome: compare proprio nel suo registro.\n\nVi indica la strada per il Salone dei ricevimenti, dove il re vi riceverà e vi farà scegliere un dono. Nel frattempo, vi consiglia di dare un'occhiata alle vostre prime missioni con {command:missions}."
         }
       }
     }
@@ -3961,7 +3961,7 @@
     }
   },
   "63": {
-    "text": "A Boug-Coton, a due passi dalla locanda del Signore, gli abitanti parlano a bassa voce: ogni notte, delle figure in tunica nera scendono nella cantina di un vecchio granaio, da cui si levano strane grida. Si dice che vi offrano sacrifici a un demonio, e pochi vicini osano andare a vedere. Anche stasera, sotto la porta del granaio filtra della luce.",
+    "text": "A Boug-Coton, a due passi dalla Locanda del Signore, gli abitanti parlano a bassa voce: ogni notte, delle figure in tunica nera scendono nella cantina di un vecchio granaio, da cui si levano strane grida. Si dice che vi offrano sacrifici a un demonio, e pochi vicini osano andare a vedere. Anche stasera, sotto la porta del granaio filtra della luce.",
     "possibilities": {
       "faceThem": {
         "text": "Affrontare le sagome.",
@@ -4007,8 +4007,8 @@
           "1": "Raggiungete le figure in cantina. Sotto le tuniche nere, degli abitanti scommettono su combattimenti di galli, e nessuno nota chi passa senza scommettere verso una porta in fondo. Puntate sul gallo blu, che vince, e ripartite con la borsa più pesante, senza fare domande.",
           "2": "Le figure in tunica nera accettano di mettervi alla prova. Per ore recitate formule senza capo né coda davanti a un demonio di legno coperto di sangue di maiale. Poi vi mandano via, senza una parola sul seguito. Capite troppo tardi che la prova serve solo a scoraggiare i curiosi.",
           "3": "Vi prestano una tunica nera. State scommettendo con le figure su un combattimento di galli quando nel granaio risuonano degli stivali: la Guardia. Gli altri filano per un tunnel e chiudono la porta prima che la raggiungiate. Le guardie vi trovano senza compagnia, in tunica nera, in mezzo alle piume, e vi portano in cella.",
-          "4": "Vi prestano una tunica nera. State scommettendo con le figure su un combattimento di galli quando nel granaio risuonano degli stivali: la Guardia. I vostri nuovi amici filano per un tunnel, e ci scivolate dentro prima che richiudano la porta. Nelle cantine della locanda del Signore, aspettate che la Guardia si allontani. Vi togliete la tunica e riuscite in piazza come se niente fosse.",
-          "5": "Le figure in tunica nera vi riconoscono: hanno sentito parlare dei vostri colpi bassi. Felici di un simile rinforzo, vi affidano una borsa e una missione: raccontare ai clienti della locanda del Signore di aver sentito urlare il demonio. Fate il giro dei tavoli.",
+          "4": "Vi prestano una tunica nera. State scommettendo con le figure su un combattimento di galli quando nel granaio risuonano degli stivali: la Guardia. I vostri nuovi amici filano per un tunnel, e ci scivolate dentro prima che richiudano la porta. Nelle cantine della Locanda del Signore, aspettate che la Guardia si allontani. Vi togliete la tunica e riuscite in piazza come se niente fosse.",
+          "5": "Le figure in tunica nera vi riconoscono: hanno sentito parlare dei vostri colpi bassi. Felici di un simile rinforzo, vi affidano una borsa e una missione: raccontare ai clienti della Locanda del Signore di aver sentito urlare il demonio. Fate il giro dei tavoli.",
           "6": "Le figure in tunica nera vi riconoscono: per i loro affari, chi vive di avventure come voi è fin troppo onesto. Non credono a una parola della vostra offerta. Due di loro vi riaccompagnano alla porta del granaio e la richiudono alle vostre spalle.",
           "7": "Offrite i vostri servigi farfugliando. Le figure in tunica nera vi affidano una corvée: spargere sangue di maiale in tutta la cantina per spaventare i curiosi. Finito il lavoro, vi pagano qualche moneta e vi mandano via, con l'odore attaccato ai vestiti.",
           "8": "Le figure in tunica nera notano le vostre cicatrici da veterani della strada e vi propongono un lavoro: sorvegliare una porta in fondo alla cantina durante la riunione. Per ore fate la guardia senza sentire niente di quel che si dice dietro. Quando la porta si riapre, vi pagano profumatamente e vi pregano di andarvene.",
@@ -4021,13 +4021,13 @@
       "warnEveryone": {
         "text": "Avvisare il villaggio.",
         "outcomes": {
-          "0": "Senza nemmeno andare a vedere, correte di casa in casa gridando che un demonio sta per colpire. Tutta Boug-Coton esce nella notte, e i nobili della locanda del Signore fuggono senza pagare. Dopo qualche ora, non è successo niente. Furioso, il locandiere vi presenta il loro conto, e gli abitanti si assicurano che lo paghiate.",
+          "0": "Senza nemmeno andare a vedere, correte di casa in casa gridando che un demonio sta per colpire. Tutta Boug-Coton esce nella notte, e i nobili della Locanda del Signore fuggono senza pagare. Dopo qualche ora, non è successo niente. Furioso, il locandiere vi presenta il loro conto, e gli abitanti si assicurano che lo paghiate.",
           "1": "Prima di avvisare chiunque, date un'occhiata dalla finestrella della cantina. Figure in tunica nera minacciano un abitante legato. Correte ad avvertire la Guardia, che lo libera. Il sergente raccoglie a lungo la vostra testimonianza, poi vi consegna una borsa.",
           "2": "Radunate gli abitanti in piazza, con le torce in mano, per marciare sul granaio. All'improvviso, la terra trema sotto i piedi. La folla va nel panico, e aiutate a calmarla. Convinti di essere scampati per un pelo al demonio, gli abitanti fanno una colletta per ringraziarvi.",
           "3": "Fate il giro delle case per mettere in guardia gli abitanti. Ovunque vi rispondono che la diceria gira da anni e che nessuno vuole guai: vi ascoltano educatamente, poi vi chiudono la porta in faccia. Alla decima porta, rinunciate.",
           "4": "Andate di porta in porta per mettere in guardia gli abitanti, ma loro vi riconoscono e sanno il trucco: si fa scappare la gente, poi si svuotano le case. Con diffidenza, chiudono le imposte. Una guardia vi trattiene per interrogarvi, poi vi riaccompagna all'uscita del villaggio.",
-          "5": "Date l'allarme agli abitanti, che vi riconoscono e vi credono sulla parola. Una decina di uomini prendono i forconi e vi seguono fino al granaio. Scendendo in cantina, vedete le ultime figure filare in un tunnel. Per ringraziarvi, il locandiere vi offre un banchetto alla locanda del Signore.",
-          "6": "Per farvi ascoltare, offrite un giro a tutta la locanda del Signore. Si beve alla vostra salute, poi a quella del demonio, poi a quella del re. A fine serata, nessuno è andato a vedere il granaio, e non vi reggete più in piedi.",
+          "5": "Date l'allarme agli abitanti, che vi riconoscono e vi credono sulla parola. Una decina di uomini prendono i forconi e vi seguono fino al granaio. Scendendo in cantina, vedete le ultime figure filare in un tunnel. Per ringraziarvi, il locandiere vi offre un banchetto alla Locanda del Signore.",
+          "6": "Per farvi ascoltare, offrite un giro a tutta la Locanda del Signore. Si beve alla vostra salute, poi a quella del demonio, poi a quella del re. A fine serata, nessuno è andato a vedere il granaio, e non vi reggete più in piedi.",
           "7": "Andate di porta in porta, e il vostro cane abbaia a ogni soglia. Tutto il villaggio si sveglia. In cantina, gli abitanti trovano solo torce ancora accese. Convinti che il vostro cane abbia scacciato il demonio, vi ringraziano con qualche moneta.",
           "8": "Correte ad avvertire gli abitanti, ma una vecchia ride della vostra faccia sconvolta: quella storia serve soprattutto a spaventare i bambini. Vi fa sedere e vi serve una scodella di minestra. Ripartite sazi, ma non del tutto convinti."
         }
@@ -4035,12 +4035,12 @@
       "end": {
         "outcomes": {
           "0": "Vi appoggiate a un albero al margine del villaggio, tenendo d'occhio il granaio. Passano le ore: una luce, dei mormorii, qualche ombra che va e viene, ma nemmeno l'ombra di un demonio. Passata mezzanotte, ve ne andate alzando le spalle.",
-          "1": "Sorvegliate il granaio da una finestra della locanda del Signore, scolando birra su birra. Dopo una caduta dalla sedia, i valletti vi fanno pagare il conto e vi mettono alla porta. Ripartite a zigzag, con un bernoccolo in fronte, sorvegliando due granai.",
-          "2": "Entrate nella locanda del Signore per prendere una camera, ma dalle cantine salgono dei rumori. Scendete a vedere. Figure in tunica nera escono da un passaggio scavato nella roccia. Una di loro vi scorge, e una bastonata vi stende. Al risveglio, la borsa è aperta e più leggera.",
+          "1": "Sorvegliate il granaio da una finestra della Locanda del Signore, scolando birra su birra. Dopo una caduta dalla sedia, i valletti vi fanno pagare il conto e vi mettono alla porta. Ripartite a zigzag, con un bernoccolo in fronte, sorvegliando due granai.",
+          "2": "Entrate nella Locanda del Signore per prendere una camera, ma dalle cantine salgono dei rumori. Scendete a vedere. Figure in tunica nera escono da un passaggio scavato nella roccia. Una di loro vi scorge, e una bastonata vi stende. Al risveglio, la borsa è aperta e più leggera.",
           "3": "Già che siete a Boug-Coton, lasciate i demoni alle loro faccende e fate un salto all'emporio prima che chiuda. Dopo un po' a frugare tra i banchi, ne uscite con un oggetto.",
-          "4": "Il vostro famiglio segue col fiuto delle tracce di sangue dietro la locanda del Signore. Si ferma davanti a un mucchio di paglia che vi prendete il tempo di scostare. Compare una botola. La sollevate, raccogliete un oggetto dimenticato sul primo gradino e richiudete il coperchio.",
+          "4": "Il vostro famiglio segue col fiuto delle tracce di sangue dietro la Locanda del Signore. Si ferma davanti a un mucchio di paglia che vi prendete il tempo di scostare. Compare una botola. La sollevate, raccogliete un oggetto dimenticato sul primo gradino e richiudete il coperchio.",
           "5": "Aspettate il seguito guardando il granaio, e il sonno finisce per vincervi. Vi svegliate di soprassalto: una figura in tunica nera è china su di voi. Scoppia a ridere davanti al vostro spavento e si allontana. Ci vuole un momento perché il cuore si calmi.",
-          "6": "Prendete la camera di lusso della locanda del Signore, chiudete la porta a doppia mandata e dormite come ghiri. Demonio o no, il letto è eccellente."
+          "6": "Prendete la camera di lusso della Locanda del Signore, chiudete la porta a doppia mandata e dormite come ghiri. Demonio o no, il letto è eccellente."
         }
       }
     }
@@ -4095,7 +4095,7 @@
     }
   },
   "65": {
-    "text": "Sotto i quadri del Salotto, state finendo il banchetto d'inverno degli avventurieri del Concorso. Come ogni inverno, il re Aubéric promette di cedere la Corona alla fine della prossima stagione, e gli habitué sorridono. Racconta che stanotte le guardie hanno visto un uomo vestito di rosso sui tetti. All'alba non ce n'è più traccia: sotto un grande abete ci sono pacchi con i nomi degli invitati. I valletti li distribuiscono.",
+    "text": "Sotto i quadri del Salone dei ricevimenti, state finendo il banchetto d'inverno degli avventurieri del Concorso. Come ogni inverno, il re Aubéric promette di cedere la Corona alla fine della prossima stagione, e gli habitué sorridono. Racconta che stanotte le guardie hanno visto un uomo vestito di rosso sui tetti. All'alba non ce n'è più traccia: sotto un grande abete ci sono pacchi con i nomi degli invitati. I valletti li distribuiscono.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4347,10 +4347,10 @@
       "checkDate": {
         "text": "Scegliere un'uscita dal calendario.",
         "outcomes": {
-          "0": "Il calendario annuncia per oggi il torneo di braccio di ferro che La Halte des Braves organizza ogni settimana. Vi iscrivete, ma al primo turno un carrettiere nerboruto finisce per schiacciarvi la mano sul tavolo. Restate un po' a guardare gli altri incontri massaggiandovi il polso.",
-          "1": "Secondo il calendario, La Halte des Braves tiene oggi il suo torneo di braccio di ferro. Vi iscrivete e vincete incontro dopo incontro, per ore, fino alla finale. L'ultimo avversario, un ex mercenario, vi piega lentamente il braccio. Ripartite comunque dalla finale con una bella borsa.",
-          "2": "Il calendario annuncia per oggi il torneo di braccio di ferro che La Halte des Braves tiene ogni settimana. Vi iscrivete, e per ore nessun braccio resiste al vostro. In finale, schiacciate la mano del campione sul tavolo tra le acclamazioni della sala. Il locandiere vi consegna la borsa del vincitore.",
-          "3": "Sul calendario notate il torneo di braccio di ferro che tiene oggi La Halte des Braves, e correte a iscrivervi. Al primo incontro, abbattete il braccio dell'avversario con tale forza che la gamba del tavolo cede. Il locandiere vi fa pagare il tavolo e vi prega di lasciare una possibilità agli altri.",
+          "0": "Il calendario annuncia per oggi il torneo di braccio di ferro che la Halte des Braves organizza ogni settimana. Vi iscrivete, ma al primo turno un carrettiere nerboruto finisce per schiacciarvi la mano sul tavolo. Restate un po' a guardare gli altri incontri massaggiandovi il polso.",
+          "1": "Secondo il calendario, la Halte des Braves tiene oggi il suo torneo di braccio di ferro. Vi iscrivete e vincete incontro dopo incontro, per ore, fino alla finale. L'ultimo avversario, un ex mercenario, vi piega lentamente il braccio. Ripartite comunque dalla finale con una bella borsa.",
+          "2": "Il calendario annuncia per oggi il torneo di braccio di ferro che la Halte des Braves tiene ogni settimana. Vi iscrivete, e per ore nessun braccio resiste al vostro. In finale, schiacciate la mano del campione sul tavolo tra le acclamazioni della sala. Il locandiere vi consegna la borsa del vincitore.",
+          "3": "Sul calendario notate il torneo di braccio di ferro che tiene oggi la Halte des Braves, e correte a iscrivervi. Al primo incontro, abbattete il braccio dell'avversario con tale forza che la gamba del tavolo cede. Il locandiere vi fa pagare il tavolo e vi prega di lasciare una possibilità agli altri.",
           "4": "In fondo al foglio del mese, come negli almanacchi, qualcuno ha ricopiato un rimedio: un infuso di timo e miele contro la stanchezza del viaggio. Alla Halte des Braves pagate l'infuso e aspettate che sia pronto. La bevanda calda vi fa un gran bene.",
           "5": "Il calendario annuncia la caccia al tesoro che i mercanti della via principale organizzano ogni mese per attirare clienti. Seguite gli indizi da una bottega all'altra per ore, senza mai trovare il tesoro. Alla fine rinunciate e tornate in centro, a mani vuote.",
           "6": "Secondo il calendario, i mercanti della via principale organizzano oggi la loro caccia al tesoro. Siete al primo indizio quando il vostro famiglio alza il naso e vi trascina verso un carretto, in fondo alla via. Sotto il telo ha fiutato il tesoro: un cesto di formaggi ben stagionati. Seduti su una panchina, assaggiate il formaggio e vi complimentate col famiglio, rimasto al vostro fianco.",
@@ -4389,7 +4389,7 @@
           "9": "Sfogliate un bestiario delle Isole Spezzate. Secondo l'autore, l'ultimo Colosso delle isole è stato ucciso con un colpo dritto al cuore. Un lettore ha infilato tra le pagine un manifesto della Corona: recluta avventurieri per riaddormentare il Colosso che si sveglia questa settimana. Con aria divertita, lo mostrate alla bibliotecaria, che vi ringrazia e annota l'errore a margine.",
           "10": "Mentre leggete, un topolino trotterella sullo scaffale di fronte e si mette a rosicchiare la rilegatura di un vecchio libro. Il vostro gatto si immobilizza, poi balza e lo acciuffa ai piedi dello scaffale. Felice, la bibliotecaria vi infila in mano qualche moneta e propone di comprare il gatto. Rifiutate grattandolo dietro le orecchie.",
           "11": "Il libro che aprite vi si sfascia tra le mani: il filo della rilegatura ha ceduto. La bibliotecaria vi presta un ago, e ricucite le pagine con del filo della sacca. Per ringraziarvi, vi regala un trattato di filosofia di cui aveva due copie.",
-          "12": "In un vecchio libro di cucina trovate la ricetta originale della Padella dei Coraggiosi, il piatto che ha reso celebre La Halte des Braves. Richiede un'erba il cui nome non si usa più, ma dalla descrizione riconoscete la santoreggia. Correte a dirlo al cuoco della locanda, che ne aggiunge subito una manciata in padella. Per ringraziarvi, vi serve la prima porzione.",
+          "12": "In un vecchio libro di cucina trovate la ricetta originale della Padella dei Coraggiosi, il piatto che ha reso celebre la Halte des Braves. Richiede un'erba il cui nome non si usa più, ma dalla descrizione riconoscete la santoreggia. Correte a dirlo al cuoco della locanda, che ne aggiunge subito una manciata in padella. Per ringraziarvi, vi serve la prima porzione.",
           "13": "Avete appena aperto un libro che la bibliotecaria si siede di fronte a voi. Vi dice di aver visto il vostro ritratto al posto di guardia e non vi toglie più gli occhi di dosso. Con quello sguardo addosso non riuscite a leggere una riga: alla fine posate il libro e uscite.",
           "14": "State leggendo vicino al leggio quando il vostro famiglio, rigirandosi davanti all'ingresso, spinge la porta col fianco. Il battente urta il primo di diversi scaffali allineati vicino all'ingresso: cadono come tessere del domino. Passate un bel po' a rimettere tutto a posto con la bibliotecaria, che non vi rivolge una parola.",
           "15": "La sala si fa buia mentre leggete, e la bibliotecaria annuncia la chiusura. Le chiedete di finire il capitolo. Vi sistema al tavolo davanti al suo leggio e riprende i conti. Accendete una candela della sacca per illuminare la pagina.",
@@ -4417,7 +4417,7 @@
     }
   },
   "69": {
-    "text": "Nella Foresta di Vecchietto, una donna vi corre incontro tra gli alberi. I lunghi capelli hanno il colore della schiuma, la veste d'argento luccica di piccoli zaffiri e in mano tiene un bastone di biancospino. Dice di chiamarsi Donia e di essere una fata, e si offre di benedirvi per la vostra ricerca della Corona. Ci credete solo a metà, ma il bastone sembra robusto: meglio non offenderla.",
+    "text": "Nella Foresta del Vecchio, una donna vi corre incontro tra gli alberi. I lunghi capelli hanno il colore della schiuma, la veste d'argento luccica di piccoli zaffiri e in mano tiene un bastone di biancospino. Dice di chiamarsi Donia e di essere una fata, e si offre di benedirvi per la vostra ricerca della Corona. Ci credete solo a metà, ma il bastone sembra robusto: meglio non offenderla.",
     "possibilities": {
       "accept": {
         "text": "Accettare la sua offerta.",
@@ -4768,7 +4768,7 @@
       "searchFood": {
         "text": "Cercare da mangiare.",
         "outcomes": {
-          "0": "Rinunciate al torneo per cercare da mangiare. Dietro le tribune, una cuoca frigge frittelle su un fornelletto. Si presenta: Lucya, che ha lasciato le cucine della locanda del Signore, a Boug-Coton, perché non riesce a stare ferma. Felice del vostro interesse, vi offre una fiala di idromele speziato, che vi rimette subito in forze.",
+          "0": "Rinunciate al torneo per cercare da mangiare. Dietro le tribune, una cuoca frigge frittelle su un fornelletto. Si presenta: Lucya, che ha lasciato le cucine della Locanda del Signore, a Boug-Coton, perché non riesce a stare ferma. Felice del vostro interesse, vi offre una fiala di idromele speziato, che vi rimette subito in forze.",
           "1": "Lasciate il torneo per cercare un banco di cibo, ma non ne trovate nessuno. Un giullare vi informa ridendo che i mercanti hanno già venduto tutto, e che il banchetto del signore Gauvain è ancora di là da venire. A pancia vuota, varcate le porte della città, dove una locanda ci sarà pure.",
           "2": "Rinunciando al torneo, trovate dietro le tribune una cuoca che fa dorare dei pasticci: Lucya, che sogna di aprire un giorno la sua locanda. Mentre chiacchierate, un uomo viene a reclamare i soldi che lei gli deve per i fornelli. Lei lo paga con un pasticcio, e lui se ne va brontolando che è sempre la stessa storia. Divertita, vi offre un biscotto al miele.",
           "3": "Rinunciate al torneo per cercare da mangiare. Dietro le tribune, una cuoca di nome Lucya vi fa assaggiare i suoi biscotti al miele e vi sfida a indovinare l'ingrediente segreto. Riconoscete la lavanda al primo morso. Felice, vi offre un sacchetto di fiori secchi delle sue scorte, e il resto dell'infornata.",
@@ -5027,7 +5027,7 @@
           "4": "Uscite da dietro il cespuglio e vi piantate tra i due uomini. Sorpresi dalla vostra sicurezza, abbassano il tono, poi si mettono d'accordo. Allora si vantano davanti a voi dei loro colpacci per le strade e vi propongono di unirvi alla banda. Rifiutate: puntate alla Corona, non alle segrete del re.",
           "5": "Uscite da dietro il cespuglio. L'uomo col mantello vi riconosce: delle vostre ruberie si parla su tutte le strade. La lite cessa di colpo. Uno raccoglie il cofanetto. Entrambi si allontanano a ritroso, senza staccarvi gli occhi di dosso.",
           "6": "Uscite da dietro il cespuglio. L'uomo con la giacca di cuoio vi riconosce: per le strade si racconta che nessun forziere vi resiste. Con un solo gesto, i due uomini posano ognuno un piede sul cofanetto e aspettano, senza una parola. Riprendono la lite solo quando siete spariti tra gli alberi.",
-          "7": "Uscite da dietro il cespuglio. L'uomo con la giacca di cuoio vi riconosce: sulla via di Villaggio Coco si loda la vostra onestà. I due uomini vi affidano il cofanetto perché facciate le parti. Trovano giusta la vostra spartizione e vi lasciano una parte, con un oggetto impossibile da tagliare in due.",
+          "7": "Uscite da dietro il cespuglio. L'uomo con la giacca di cuoio vi riconosce: sulla via del Villaggio Coco si loda la vostra onestà. I due uomini vi affidano il cofanetto perché facciate le parti. Trovano giusta la vostra spartizione e vi lasciano una parte, con un oggetto impossibile da tagliare in due.",
           "8": "Uscite da dietro il cespuglio proprio mentre i due uomini vengono alle mani. Li afferrate ognuno per il colletto e li separate a forza. Si calmano, aprono il cofanetto, pieno di monete, e accettano di dividere. Per aver evitato il peggio, ve ne riempiono una borsa ben gonfia.",
           "9": "Uscite da dietro il cespuglio per chiedere cosa succede. I due uomini vi chiedono di decidere chi ha ragione, ma l'uno o l'altro respinge ogni accordo che proponete. Dopo un bel po' passato ad ascoltare le versioni e a cercare un compromesso, rinunciate e riprendete il sentiero.",
           "10": "Uscite da dietro il cespuglio. Vedendo la vostra borsa ben gonfia, i due uomini smettono di botto di litigare. Uno vi prende per le spalle per esporvi la sua versione, l'altro si incolla al vostro fianco per darvi la sua. Poi ripartono a braccetto, e solo riprendendo il sentiero scoprite che la borsa si è alleggerita.",
@@ -5088,7 +5088,7 @@
     }
   },
   "78": {
-    "text": "A una curva della Strada Arrampicata, la vista arriva fino al Fiume dei Granchi, di cui si intravede il ponte di pietra, lontano laggiù. Ma come spesso accade da queste parti, dal fiume sale una fitta nebbia. In pochi istanti ricopre le scarpate, poi la strada: distinguete solo il selciato ai vostri piedi e il muretto che costeggia il pendio.",
+    "text": "A una curva della Strada Rampicante, la vista arriva fino al Fiume dei Granchi, di cui si intravede il ponte di pietra, lontano laggiù. Ma come spesso accade da queste parti, dal fiume sale una fitta nebbia. In pochi istanti ricopre le scarpate, poi la strada: distinguete solo il selciato ai vostri piedi e il muretto che costeggia il pendio.",
     "possibilities": {
       "prudent": {
         "text": "Avanzare con cautela lungo il muretto.",
@@ -5172,7 +5172,7 @@
     }
   },
   "79": {
-    "text": "Sulla Strada Arrampicata, un tintinnio di campanelle si avvicina tra i tornanti. Presto un grande gregge di capre invade la strada intorno a voi, guidato da un pastore con i suoi due cani. Le bestie avanzano con passo tranquillo per tutta la larghezza del cammino, e alcune si arrampicano sulle rocce ai lati della strada a brucare i cespugli, sorde ai richiami del pastore.",
+    "text": "Sulla Strada Rampicante, un tintinnio di campanelle si avvicina tra i tornanti. Presto un grande gregge di capre invade la strada intorno a voi, guidato da un pastore con i suoi due cani. Le bestie avanzano con passo tranquillo per tutta la larghezza del cammino, e alcune si arrampicano sulle rocce ai lati della strada a brucare i cespugli, sorde ai richiami del pastore.",
     "possibilities": {
       "ask": {
         "text": "Parlare con il pastore.",
@@ -5721,7 +5721,7 @@
     }
   },
   "85": {
-    "text": "Per tagliare un tornante della Strada di Dedale, prendete un passaggio tra due pareti di roccia coperta di muschio. I mercanti lo hanno lasciato ai rapinatori. Sotto un alto arco di pietra, una rete di catene arrugginite piomba davanti a voi e vi sbarra la strada. Sopra l'arco, tra due arcieri incappucciati che vi tengono sotto tiro, un uomo in corazza vi chiede un pedaggio.",
+    "text": "Per tagliare un tornante della Strada del Dedalo, prendete un passaggio tra due pareti di roccia coperta di muschio. I mercanti lo hanno lasciato ai rapinatori. Sotto un alto arco di pietra, una rete di catene arrugginite piomba davanti a voi e vi sbarra la strada. Sopra l'arco, tra due arcieri incappucciati che vi tengono sotto tiro, un uomo in corazza vi chiede un pedaggio.",
     "possibilities": {
       "attackArcher": {
         "text": "Caricare l'arciere più vicino.",
@@ -5758,7 +5758,7 @@
       "end": {
         "outcomes": {
           "0": "Restate di sasso sotto l'arco, senza riuscire a decidervi. Una freccia si pianta ai vostri piedi, poi un'altra, ancora più vicina: scappate a gambe levate verso l'ingresso del passaggio, inseguiti dalle risate dei banditi.",
-          "1": "In silenzio, indietreggiate passo dopo passo fino all'ingresso del passaggio, senza perdere di vista gli arcieri. Nessuno tira. Con un senso di frustrazione ma senza un graffio, riprendete la Strada di Dedale per il suo lungo tornante.",
+          "1": "In silenzio, indietreggiate passo dopo passo fino all'ingresso del passaggio, senza perdere di vista gli arcieri. Nessuno tira. Con un senso di frustrazione ma senza un graffio, riprendete la Strada del Dedalo per il suo lungo tornante.",
           "2": "Non vi muovete, e i banditi la prendono per una resa. L'uomo in corazza si cala dalla parete con una corda e si serve dalla vostra borsa mentre gli arcieri vi tengono sotto tiro. Poi risale, la rete si solleva, e passate sotto l'arco.",
           "3": "L'uomo in corazza vi squadra, poi vi riconosce: spogliate gli stessi viaggiatori che spoglia lui. Con un gesto vi ordina di sloggiare, e gli arcieri vi tengono sotto tiro finché non lasciate il passaggio da dove siete venuti.",
           "4": "Mentre esitate, il vostro fantasma attraversa la rete di catene come se non esistesse, poi si volta e sembra aspettare che lo seguiate. Lassù, gli arcieri cacciano un urlo e fuggono, con l'uomo in corazza alle calcagna. Scalate la parete ormai deserta e ridiscendete dall'altra parte, dove il fantasma vi aspetta ancora.",
@@ -5898,7 +5898,7 @@
     }
   },
   "87": {
-    "text": "Qui la Strada Arrampicata non è più che un sentiero aspro che serpeggia tra le rocce, sotto un cielo grigio. Dietro una curva, una vecchia torre di vedetta si erge isolata su una roccia che domina il cammino. Un intero tratto di muro è crollato, ma la porta spalancata lascia vedere una scala di pietra che sale ancora al piano. Un raggio buca le nuvole: lassù, un riflesso vi abbaglia un istante.",
+    "text": "Qui la Strada Rampicante non è più che un sentiero aspro che serpeggia tra le rocce, sotto un cielo grigio. Dietro una curva, una vecchia torre di vedetta si erge isolata su una roccia che domina il cammino. Un intero tratto di muro è crollato, ma la porta spalancata lascia vedere una scala di pietra che sale ancora al piano. Un raggio buca le nuvole: lassù, un riflesso vi abbaglia un istante.",
     "possibilities": {
       "climb": {
         "text": "Salire al piano.",
@@ -6466,7 +6466,7 @@
     }
   },
   "95": {
-    "text": "A Boug-Coton chiedete di Sir Rowan alla locanda del Signore. Vi mandano nel cortile, dove un vecchio cavaliere sta disarmando un giovane nobile già coperto di polvere: è lui. Legge il vostro plico: il re gli manda un nuovo candidato da addestrare. Poi vi porge la spada di legno del nobile, che ne approfitta per svignarsela: vuole vedere il vostro primo riflesso per sapere da dove cominciare.",
+    "text": "A Boug-Coton chiedete di Sir Rowan alla Locanda del Signore. Vi mandano nel cortile, dove un vecchio cavaliere sta disarmando un giovane nobile già coperto di polvere: è lui. Legge il vostro plico: il re gli manda un nuovo candidato da addestrare. Poi vi porge la spada di legno del nobile, che ne approfitta per svignarsela: vuole vedere il vostro primo riflesso per sapere da dove cominciare.",
     "possibilities": {
       "strikeFirst": {
         "text": "Colpire per primi.",

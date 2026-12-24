@@ -425,7 +425,7 @@
         "a goat blocks the path and lowers its horns. You stand up to it for a long while, and it finally lets you through."
       ],
       "desert": [
-        "a figure waves to you in the distance. You walk towards it for a long time before realizing it's a mirage. You learn not to trust your eyes."
+        "a figure waves to you in the distance. You walk toward it for a long time before realizing it's a mirage. You learn not to trust your eyes."
       ],
       "swamp": [
         "a slimy beast comes out of the mud and wraps itself around your leg. You send it back to its pond with a mighty kick of your boot."
@@ -1525,10 +1525,10 @@
         "The ground trembles slightly beneath your feet, announcing the approach of a massive presence. An imposing dwarf, wider than he is tall, emerges from a rockslide. His gaze sweeps along the path, settling on **{{pet}}** with incandescent hatred. His arm muscles twitch as he lifts a heavy blacksmith's mallet."
       ],
       "desert": [
-        "A dune shakes itself in front of you: a dwarf was resting in it, buried up to his beard. Moltiar spits out some sand, discovers **{{pet}}** and immediately loses his good mood. He grabs his shovel and marches straight towards your companion."
+        "A dune shakes itself in front of you: a dwarf was resting in it, buried up to his beard. Moltiar spits out some sand, discovers **{{pet}}** and immediately loses his good mood. He grabs his shovel and marches straight toward your companion."
       ],
       "swamp": [
-        "A dwarf covered in mud up to the waist wades towards you, cursing. Moltiar is already blaming the frogs for all his misfortunes, and the sight of **{{pet}}** doesn't help. He brandishes an oar, but there is no boat in sight."
+        "A dwarf covered in mud up to the waist wades toward you, cursing. Moltiar is already blaming the frogs for all his misfortunes, and the sight of **{{pet}}** doesn't help. He brandishes an oar, but there is no boat in sight."
       ],
       "ruins": [
         "Sitting on an old wall, a dwarf is throwing its stones away one by one. On spotting **{{pet}}**, Moltiar keeps the next one in his hand and weighs it with a nasty smile. Your companion cowers behind you."
@@ -1555,10 +1555,10 @@
         "The ground trembles slightly beneath your feet, announcing the approach of a massive presence. An imposing dwarf, wider than he is tall, emerges from a rockslide. His gaze sweeps along the path, settling on **{{pet}}** with incandescent hatred. His arm muscles twitch as he lifts a heavy blacksmith's mallet."
       ],
       "desert": [
-        "A dune shakes itself in front of you: a dwarf was resting in it, buried up to his beard. Moltiar spits out some sand, discovers **{{pet}}** and immediately loses his good mood. He grabs his shovel and marches straight towards your friend."
+        "A dune shakes itself in front of you: a dwarf was resting in it, buried up to his beard. Moltiar spits out some sand, discovers **{{pet}}** and immediately loses his good mood. He grabs his shovel and marches straight toward your friend."
       ],
       "swamp": [
-        "A dwarf covered in mud up to the waist wades towards you, cursing. Moltiar is already blaming the frogs for all his misfortunes, and the sight of **{{pet}}** doesn't help. He brandishes an oar, but there is no boat in sight."
+        "A dwarf covered in mud up to the waist wades toward you, cursing. Moltiar is already blaming the frogs for all his misfortunes, and the sight of **{{pet}}** doesn't help. He brandishes an oar, but there is no boat in sight."
       ],
       "ruins": [
         "Sitting on an old wall, a dwarf is throwing its stones away one by one. On spotting **{{pet}}**, Moltiar keeps the next one in his hand and weighs it with a nasty smile. Your friend cowers behind you."

@@ -188,15 +188,15 @@
       "verySlow_female": "\n\n{emote:expedition.slow} *Ihre Begleiterin bewegt sich verblüffend langsam und bleibt häufig stehen, um die Umgebung zu beschnuppern. Die Expedition wird viel länger dauern als erwartet...*"
     },
     "freeCancelledTitle": "{{pseudo}}, Abreise abgesagt",
-    "freeCancelled_male": "{{petDisplay}} legt den Kopf schief, etwas enttäuscht, aber verständnisvoll. Aufgeschoben ist ja nicht aufgehoben! Fröhlich trottet er zu Ihnen, bereit, wieder loszuziehen, sobald Sie es wünschen.\n\n{emote:collectors.warning} *Achtung: Bei weiteren Absagen in dieser Woche verliert Ihr Begleiter Zuneigungspunkte.*",
-    "freeCancelled_female": "{{petDisplay}} legt den Kopf schief, etwas enttäuscht, aber verständnisvoll. Aufgeschoben ist ja nicht aufgehoben! Fröhlich trottet sie zu Ihnen, bereit, wieder loszuziehen, sobald Sie es wünschen.\n\n{emote:collectors.warning} *Achtung: Bei weiteren Absagen in dieser Woche verliert Ihr Begleiter Zuneigungspunkte.*",
+    "freeCancelled_male": "{{petDisplay}} legt den Kopf schief, etwas enttäuscht, aber verständnisvoll. Aufgeschoben ist ja nicht aufgehoben! Fröhlich trottet er zu Ihnen, bereit, wieder loszuziehen, sobald Sie es wünschen.\n\n{emote:collectors.warning} *Achtung: Bei weiteren Absagen in dieser Woche verliert Ihr Begleiter Liebespunkte.*",
+    "freeCancelled_female": "{{petDisplay}} legt den Kopf schief, etwas enttäuscht, aber verständnisvoll. Aufgeschoben ist ja nicht aufgehoben! Fröhlich trottet sie zu Ihnen, bereit, wieder loszuziehen, sobald Sie es wünschen.\n\n{emote:collectors.warning} *Achtung: Bei weiteren Absagen in dieser Woche verliert Ihr Begleiter Liebespunkte.*",
     "cancelledTitle": "{{pseudo}}, Abreise abgesagt",
     "cancelled_male": "Als er Ihr Zögern sieht, senkt {{petDisplay}} enttäuscht den Kopf. Er dachte, er würde ein Abenteuer erleben... Sie spüren, dass das Vertrauen zwischen Ihnen leicht schwindet. Ihr Begleiter wirft Ihnen einen verletzten Blick zu, bevor er sich mit gesenktem Schwanz entfernt.",
     "cancelled_female": "Als sie Ihr Zögern sieht, senkt {{petDisplay}} enttäuscht den Kopf. Sie dachte, sie würde ein Abenteuer erleben... Sie spüren, dass das Vertrauen zwischen Ihnen leicht bröckelt. Ihre Begleiterin wirft Ihnen einen verletzten Blick zu, bevor sie sich mit gesenktem Schwanz entfernt.",
     "recalledTitle": "{{pseudo}}, Begleiter zurückgerufen",
     "recalled_male": "Als {{petDisplay}} Ihren Ruf hört, bricht er seine Suche ab und kehrt mit gesenktem Schwanz und vorwurfsvollem Blick zu Ihnen zurück. Er bringt nichts von seiner abgebrochenen Reise mit. Die Enttäuschung ist in seinen Augen zu sehen - er wird Ihnen noch eine Weile böse sein.",
     "recalled_female": "Als {{petDisplay}} Ihren Ruf hört, bricht sie ihre Suche ab und kehrt mit gesenktem Schwanz und vorwurfsvollem Blick zu Ihnen zurück. Sie bringt nichts von ihrer abgebrochenen Reise mit. Die Enttäuschung ist in ihren Augen zu sehen - sie wird Ihnen noch eine Weile böse sein.",
-    "loveLost": "\n\n{emote:expedition.love} Ihr Begleiter hat **{{loveLost}}** Zuneigungspunkte verloren.",
+    "loveLost": "\n\n{emote:expedition.love} Ihr Begleiter hat **{{loveLost}}** Liebespunkte verloren.",
     "finishedTitle": "{{pseudo}}, Expedition beendet!",
     "finishedDescription": {
       "talisman": {
@@ -333,7 +333,7 @@
       "27_forest": "die mystischen Lichtungen des Célestrum-Waldes",
       "27_mountain": "die steilen Hänge des Célestrum-Waldes",
       "28": "die Umgebung der Burgtore",
-      "29": "die Alkoven im Empfangssaal",
+      "29": "die Alkoven im Empfangsraum",
       "32": "die königlichen Pflastersteine auf der Straße zum Schloss des Königs",
       "40": "die Spukgänge des Spukhauses",
       "41_cave": "die geheimen Gänge im Hof des Schlosses",
@@ -349,7 +349,7 @@
       "expeditionInProgress": "Ihr Begleiter erkundet bereits ferne Länder.",
       "generic": "Eine mysteriöse Kraft verhindert Ihre Anfrage. Die Weisen raten, es noch einmal zu versuchen.",
       "notOnContinent": "Der $t(models:talisman.anchor) weigert sich, in diesen fremden Landen aktiv zu werden. Seine uralte Magie scheint nur auf dem Hauptkontinent des Königreichs zu wirken. Kehren Sie auf die vertrauten Wege zurück, um Ihren Begleiter auf Expedition zu schicken.",
-      "cannotRecallOnIsland": "Aus unbekanntem Grund scheinen die Kräfte des $t(models:talisman.anchor) hier nicht zu wirken. Sie können Ihren Begleiter erst zurückrufen, wenn Sie wieder auf dem Kontinent oder auf dem Schiff sind."
+      "cannotRecallOnIsland": "Aus unbekanntem Grund scheint der $t(models:talisman.anchor) hier nicht zu wirken. Sie können Ihren Begleiter erst zurückrufen, wenn Sie wieder auf dem Kontinent oder auf dem Schiff sind."
     }
   },
   "guild": {
@@ -406,22 +406,22 @@
     "title": "{{pseudo}}, bestätigen Sie Ihre Wahl?",
     "confirmDesc": "{emote:collectors.question} {{elderPseudo}} wird der Älteste der Gilde `{{guildName}}` werden.",
     "successElderAddTitle": "{{elderPseudo}} ist der neue Älteste der Gilde {{guildName}}!",
-    "acceptedDesc": "Der Älteste dient dazu, den Anführer bei der Verwaltung der Gilde zu unterstützen. Wählen Sie ihn daher mit Bedacht aus! Aber seien Sie beruhigt: Wenn Sie mit Ihrem Ältesten nicht zufrieden sind, können Sie ihn mit dem Befehl {command:guildelder} ersetzen, oder wenn Sie eine diktatorische Ader haben, können Sie ihn mit {command:guildelderremove} endgültig entfernen.",
+    "acceptedDesc": "Der Älteste dient dazu, den Gildenleiter bei der Verwaltung der Gilde zu unterstützen. Wählen Sie ihn daher mit Bedacht aus! Aber seien Sie beruhigt: Wenn Sie mit Ihrem Ältesten nicht zufrieden sind, können Sie ihn mit dem Befehl {command:guildelder} ersetzen, oder wenn Sie eine diktatorische Ader haben, können Sie ihn mit {command:guildelderremove} endgültig entfernen.",
     "canceledDesc": "Der Spieler wurde nicht zum Ältesten befördert.",
-    "canceledTitle": "Stornierung berücksichtigt."
+    "canceledTitle": "Abbruch bestätigt."
   },
   "guildLeave": {
     "title": "{{pseudo}}, Bestätigung:",
     "confirmDesc": "{emote:collectors.question} Möchten Sie die Gilde `{{guildName}}` wirklich verlassen?",
     "confirmChiefDesc": "{emote:collectors.question} Möchten Sie die Gilde `{{guildName}}` wirklich **endgültig** zerstören?",
-    "confirmChiefDescWithElder": "{emote:collectors.question} Möchten Sie die Gilde `{{guildName}}` wirklich verlassen?\n\n{{newChiefPseudo}} wird ihr Anführer werden.",
+    "confirmChiefDescWithElder": "{emote:collectors.question} Möchten Sie die Gilde `{{guildName}}` wirklich verlassen?\n\n{{newChiefPseudo}} wird ihr neuer Leiter.",
     "canceledDesc": "Ihr Austritt wurde abgebrochen.",
     "successTitle": "{{pseudo}} hat die Gilde {{guildName}} verlassen!",
     "leavingSuccess": "You're a poor lonesome cowboy and a long long way from home...",
     "destroySuccess": "Die Gilde {{guildName}} wurde korrekt aufgelöst.",
-    "leavingSuccessWithNewChief": "{{newChiefPseudo}} ist der neue Anführer der Gilde {{guildName}} !",
+    "leavingSuccessWithNewChief": "{{newChiefPseudo}} ist der neue Leiter der Gilde {{guildName}}!",
     "notInAGuild": "Es scheint, dass Sie bereits nicht mehr in einer Gilde sind.",
-    "canceledTitle": "Stornierung berücksichtigt"
+    "canceledTitle": "Abbruch bestätigt"
   },
   "guildElderRemove": {
     "noElder": "Die Gilde hat keinen Ältesten.",
@@ -434,14 +434,14 @@
     "successElderRemoveTitle": "Die Gilde {{guildName}} verliert ihren Ältesten",
     "acceptedDesc": "Der Älteste hat seinen Rang verloren.",
     "canceledDesc": "Der Älteste wurde nicht degradiert.",
-    "canceledTitle": "Stornierung berücksichtigt."
+    "canceledTitle": "Abbruch bestätigt."
   },
   "guildDescription": {
     "title": "{{pseudo}}, bestätigen Sie Ihre Wahl?",
     "confirmDesc": "{emote:collectors.question}  Möchten Sie die Beschreibung Ihrer Gilde wirklich ändern?\n Neue Beschreibung: {{description}}.",
     "acceptedDesc": "Die Gildenbeschreibung wurde erfolgreich bearbeitet!",
     "canceledDesc": "Sie haben die Gildenbeschreibung nicht bearbeitet!",
-    "canceledTitle": "Stornierung berücksichtigt.",
+    "canceledTitle": "Abbruch bestätigt.",
     "successDescriptionTitle": "{{pseudo}}, Bestätigung:",
     "noGuild": "Es scheint, dass Sie nicht mehr in einer Gilde sind.",
     "notAnElder": "Sie haben nicht mehr die erforderlichen Berechtigungen, um diesen Befehl auszuführen."
@@ -452,10 +452,10 @@
     "commandEmbedTitle": "{{emote}} Detaillierte Informationen:",
     "commands": {
       "BADGES": {
-        "description": "Abzeichen sind schwer zu erlangende Auszeichnungen, die geschaffen wurden, um diejenigen zu belohnen, die die Entwicklung des Bots am stärksten unterstützt haben. Die Liste der Abzeichen finden Sie im Guide des Bots.\n(über diesen Link: https://guide.crownicles.com/notions-avancees/badges)"
+        "description": "Abzeichen sind schwer zu erlangende Auszeichnungen, die geschaffen wurden, um diejenigen zu belohnen, die die Entwicklung des Bots am stärksten unterstützt haben. Die Liste der Abzeichen finden Sie im Leitfaden des Bots.\n(über diesen Link: https://guide.crownicles.com/notions-avancees/badges)"
       },
       "BLESSING": {
-        "description": "Zeigt den Status des allgemeinen Segens an: den Geldtopf, den die Abenteurer auffüllen, wenn sie auf ihren Reisen dem Orakel begegnen, oder den aktiven Segen und dessen verbleibende Dauer. Dieser Befehl ist verfügbar, sobald man dem Orakel mindestens einmal begegnet ist."
+        "description": "Zeigt den Status des allgemeinen Segens an: den Topf, den die Abenteurer auffüllen, wenn sie auf ihren Reisen dem Orakel begegnen, oder den aktiven Segen und dessen verbleibende Dauer. Dieser Befehl ist verfügbar, sobald man dem Orakel mindestens einmal begegnet ist."
       },
       "DEFENSE": {
         "description": "Hier können Sie festlegen, wie sich Ihr Charakter verteidigt, wenn ein anderer Spieler ihn angreift, oder bei jedem Kampf zufällig einen anderen Stil auslosen lassen. Nur bestimmte Klassen verfügen über mehrere Stile."
@@ -467,13 +467,13 @@
         "description": "Ermöglicht einen schnellen Vergleich der Werte und Informationen der Klassen, die dem Benutzer, der den Befehl ausführt, zugänglich sind."
       },
       "DAILY_BONUS": {
-        "description": "Manche Gegenstände geben Ihnen einen täglichen Bonus. Verwenden Sie diesen Befehl, um diese Boni abzuholen. Um herauszufinden, ob ein Gegenstand Ihnen einen täglichen Bonus gibt, führen Sie den Befehl {command:inventory} aus."
+        "description": "Manche Gegenstände geben Ihnen einen Tagesbonus. Verwenden Sie diesen Befehl, um diese Boni abzuholen. Um herauszufinden, ob ein Gegenstand Ihnen einen Tagesbonus gibt, führen Sie den Befehl {command:inventory} aus."
       },
       "DRINK": {
         "description": "Mit diesem Befehl trinken Sie den Trank, den Sie bei sich tragen. Manche Tränke können nicht getrunken werden und werden in einem Kampf automatisch verbraucht."
       },
       "EQUIP": {
-        "description": "Hiermit können Sie Ihre Ausrüstung für jede Objektkategorie verwalten: ein Objekt aus Ihrem Vorrat anlegen, das angelegte Objekt in Ihren Vorrat zurücklegen oder zwei Objekte vertauschen."
+        "description": "Hiermit können Sie Ihre Ausrüstung für jede Gegenstandskategorie verwalten: einen Gegenstand aus Ihrer Reserve ausrüsten, den ausgerüsteten Gegenstand in Ihre Reserve zurücklegen oder zwei Gegenstände vertauschen."
       },
       "FIGHT": {
         "description": "Verwenden Sie diesen Befehl, um andere Spieler herauszufordern.\nDie Kämpfe werden rundenweise ausgetragen. In jeder Runde können Sie eine Aktion auswählen, die Sie ausführen möchten.\n\nFür weitere Informationen können Sie die Seite des Guides besuchen: https://guide.crownicles.com/notions-principale/combats"
@@ -518,7 +518,7 @@
         "description": "Damit verlassen Sie Ihre Gilde."
       },
       "GUILD_SHELTER": {
-        "description": "Zeigt die Tierunterkunft der Gilde an."
+        "description": "Zeigt die Gildenunterkunft an."
       },
       "GUILD_STORAGE": {
         "description": "Zeigt den Inhalt des Gildenlagers an."
@@ -533,7 +533,7 @@
         "description": "Sie können einen Link erhalten, um eine Idee vorzuschlagen oder für bereits vorhandene Ideen zu stimmen."
       },
       "INVENTORY": {
-        "description": "Zeigt den Inhalt Ihres Inventars an, das vier Arten von Gegenständen enthalten kann:\n```\n-Waffen\n-Rüstungen\n-Tränke\n-Gegenstände\n```\nDer Befehl zeigt auch den Inhalt des Vorrats an, der zusätzlichen Lagerplatz bietet."
+        "description": "Zeigt den Inhalt Ihres Inventars an, das vier Arten von Gegenständen enthalten kann:\n```\n-Waffen\n-Rüstungen\n-Tränke\n-Gegenstände\n```\nDer Befehl zeigt auch den Inhalt der Reserve an, die zusätzlichen Lagerplatz bietet."
       },
       "JOIN_BOAT": {
         "description": "Ermöglicht es, sich einem Gildenmitglied auf einem Schiff anzuschließen, das zu einer geheimnisvollen Insel fährt."
@@ -569,13 +569,13 @@
         "description": "Verkauft einen Begleiter. Die folgenden Bedingungen gelten: \n -Der Verkaufspreis muss höher sein als `{{petSellMinPrice}}{emote:unitValues.money}` und kleiner als `{{petSellMaxPrice}}{emote:unitValues.money}`. \n-Der Verkäufer wird bei der Transaktion kein Geld verdienen, sondern Gildenerfahrung. \n-Der Verkäufer und der Käufer können nicht zu derselben Gilde gehören."
       },
       "PET_TRANSFER": {
-        "description": "Überträgt einen Begleiter aus der Gilde oder in die Gilde. Sie können den Begleiter, der Sie begleitet, in der Unterkunft abgeben, ihn gegen einen anderen tauschen oder einen aus der Unterkunft holen."
+        "description": "Verlegt einen Begleiter aus der Gilde oder in die Gilde. Sie können den Begleiter, der Sie begleitet, in der Unterkunft abgeben, ihn gegen einen anderen tauschen oder einen aus der Unterkunft holen."
       },
       "PING": {
         "description": "Zeigt an, ob der Bot online ist.\n\n(Hinweis: Die angezeigte Zeit ist die Antwortzeit des Bots und nicht Ihr Ping: Eine gute Antwortzeit liegt unter 500 ms.) {emote:clocks.1}"
       },
       "PROFILE": {
-        "description": "Zeigt Informationen über Ihren Charakter an:\n\n{emote:effects.none} Gesundheitszustand | Spitzname | Stufe\n\n឵឵឵Informationen :\n{emote:unitValues.health} Leben | {emote:unitValues.xp} XP | {emote:unitValues.money} Geld\n\nStatistiken:\n{emote:unitValues.energy} Energie | {emote:unitValues.attack} Angriff | {emote:unitValues.defense} Verteidigung | {emote:unitValues.speed} Geschwindigkeit | {emote:unitValues.breath} Atem | {emote:unitValues.breathRegen} Erholung\n\nMissionen:\n{emote:unitValues.gem} Edelsteine | {emote:missions.campaign} Kampagnenfortschritt in %\n\nRangliste und Punktzahl :\n{emote:top.congrats} Rangliste | {emote:unitValues.score} Punktestand\n\nKlasse:\nSiehe {command:classes}\n\nRuhm und Liga:\n{emote:unitValues.glory} Ruhm | Siehe {command:top glory}\n\nGilde:\n{emote:other.guild} Gilde\n\nZiel:\nSiehe {command:map}\n\nBegleiter:\nSiehe {command:pet}\n\n{emote:other.advice}-Die Abzeichen werden in Ihrem Profil als Reaktionen angezeigt."
+        "description": "Zeigt Informationen über Ihren Charakter an:\n\n{emote:effects.none} Gesundheitszustand | Spitzname | Stufe\n\n឵឵឵Informationen:\n{emote:unitValues.health} Leben | {emote:unitValues.xp} XP | {emote:unitValues.money} Geld\n\nStatistiken:\n{emote:unitValues.energy} Energie | {emote:unitValues.attack} Angriff | {emote:unitValues.defense} Verteidigung | {emote:unitValues.speed} Geschwindigkeit | {emote:unitValues.breath} Atem | {emote:unitValues.breathRegen} Erholung\n\nMissionen:\n{emote:unitValues.gem} Edelsteine | {emote:missions.campaign} Kampagnenfortschritt in %\n\nRangliste und Punktzahl:\n{emote:top.congrats} Rangliste | {emote:unitValues.score} Punktestand\n\nKlasse:\nSiehe {command:classes}\n\nRuhm und Liga:\n{emote:unitValues.glory} Ruhm | Siehe {command:top glory}\n\nGilde:\n{emote:other.guild} Gilde\n\nZiel:\nSiehe {command:map}\n\nBegleiter:\nSiehe {command:pet}\n\n{emote:other.advice}-Die Abzeichen werden in Ihrem Profil als Reaktionen angezeigt."
       },
       "RARITY": {
         "description": "Zeigt die Wahrscheinlichkeit, einen Gegenstand je nach seiner Seltenheit zu erhalten."
@@ -587,7 +587,7 @@
         "description": "Ermöglicht es, nach einem K.O. wieder weiterzuspielen."
       },
       "SELL": {
-        "description": "Verkauft den Gegenstand in Ihrem Vorrat; sein Wert richtet sich nach seiner Stärke. Tränke haben keinen Wiederverkaufswert, können aber mit diesem Befehl weggeworfen werden."
+        "description": "Verkauft den Gegenstand in Ihrer Reserve; sein Wert richtet sich nach seiner Stärke. Tränke haben keinen Wiederverkaufswert, können aber mit diesem Befehl weggeworfen werden."
       },
       "TOP": {
         "description": "Zeigt die allgemeine Rangliste des Spiels in Abschnitten von 15 Spielern an. Spieler auf demselben Server wie Sie sind mit einem blauen Punkt markiert."
@@ -615,7 +615,7 @@
     "playerCommands": "{emote:userKind.human} Spieler:",
     "serverCommands": "{emote:other.gear} Server:",
     "usageFieldTitle": "Verwendung",
-    "utilCommands": "{emote:collectors.question} Nützliches :",
+    "utilCommands": "{emote:collectors.question} Nützliches:",
     "needHelp": "Brauchen Sie Hilfe?",
     "needHelpDescription": "{emote:fightCommand.crossedSwords} Hallo! Diese Nachricht wurde aufgrund einer Bitte um Hilfe gesendet.\n\nWenn Sie Hilfe bei der Nutzung des Spiels benötigen, können Sie dem offiziellen Bot-Server beitreten!\n\nDort können Sie an der Entwicklung des Spiels teilnehmen und alle notwendigen Informationen erhalten!\n\nEs wird außerdem empfohlen, sich den ausführlichen Leitfaden des Bots anzusehen: https://guide.crownicles.com/",
     "guideButton": "Spielerhandbuch"
@@ -637,25 +637,25 @@
     "objects_other": "Gegenstände ({{count}}/{{max}}):",
     "potions_one": "Trank ({{count}}/{{max}}):",
     "potions_other": "Tränke ({{count}}/{{max}}):",
-    "seeBackupItems": "{emote:inventory.stock} Vorrat",
+    "seeBackupItems": "{emote:inventory.stock} Reserve",
     "seeEquippedItems": "{emote:commands.inventory} Ausrüstung",
     "seeMaterials": "{emote:inventory.materials} Materialien",
-    "stockTitle": "Gegenstandsvorrat von {{pseudo}}",
+    "stockTitle": "Gegenstandsreserve von {{pseudo}}",
     "title": "Inventar von {{pseudo}}",
     "materialsTitle": "Materialien von {{pseudo}}",
-    "materialsField_zero": "Materialien (0) :",
-    "materialsField_one": "Material ({{count}}) :",
-    "materialsField_other": "Materialien ({{count}}) :",
+    "materialsField_zero": "Materialien (0):",
+    "materialsField_one": "Material ({{count}}):",
+    "materialsField_other": "Materialien ({{count}}):",
     "noMaterials": "{emote:inventory.empty} **Kein Material**",
     "seePlants": "{emote:city.homeUpgrades.garden} Pflanzen",
     "plantsTitle": "Pflanzen von {{pseudo}}",
-    "plantsField_zero": "Pflanze (0) :",
-    "plantsField_one": "Pflanze ({{count}}) :",
-    "plantsField_other": "Pflanzen ({{count}}) :",
+    "plantsField_zero": "Pflanze (0):",
+    "plantsField_one": "Pflanze ({{count}}):",
+    "plantsField_other": "Pflanzen ({{count}}):",
     "noPlants": "{emote:inventory.empty} **Keine Pflanzen transportiert**",
-    "seedSlot": "{emote:city.homeUpgrades.garden} Samen :",
-    "plantSlots_one": "{emote:shopItems.plantSlotExtension} Transportierte Pflanze ({{count}}/{{max}}) :",
-    "plantSlots_other": "{emote:shopItems.plantSlotExtension} Transportierte Pflanzen ({{count}}/{{max}}) :",
+    "seedSlot": "{emote:city.homeUpgrades.garden} Samen:",
+    "plantSlots_one": "{emote:shopItems.plantSlotExtension} Transportierte Pflanze ({{count}}/{{max}}):",
+    "plantSlots_other": "{emote:shopItems.plantSlotExtension} Transportierte Pflanzen ({{count}}/{{max}}):",
     "plantsLinkedToHomeStorageTitle": "{emote:city.homeUpgrades.chest} Verbindung mit der Truhe:",
     "plantsLinkedToHomeStorage": "Ihre Pflanzen sind mit der Truhe Ihres Hauses verbunden: Gekaufte oder erhaltene Pflanzen werden direkt dorthin geschickt, während auf Ihren Plätzen nur das verbleibt, was die Truhe nicht mehr aufnehmen kann.",
     "weapons_one": "Waffe ({{count}}/{{max}}):",
@@ -672,9 +672,9 @@
     "randomItemAcceptTitle": "Sie haben bereits eine Ausrüstung, möchten Sie diese verkaufen?",
     "randomItemAcceptTitlePotion": "Sie haben bereits einen Trank. Möchten Sie Ihren aktuellen Trank durch den gefundenen Trank ersetzen?",
     "randomItemFooterPotion": "{emote:collectors.accept} Aktuellen Trank ersetzen · {emote:items.drinkPotion} Neuen Trank trinken · {emote:collectors.refuse} Neuen Trank wegwerfen",
-    "randomItemFooterPotionChoice": "Wähle die Nummer des zu ersetzenden Tranks · {emote:items.drinkPotion} Neuen Trank trinken · {emote:collectors.refuse} Neuen Trank wegwerfen",
+    "randomItemFooterPotionChoice": "Wählen Sie die Nummer des zu ersetzenden Tranks · {emote:items.drinkPotion} Neuen Trank trinken · {emote:collectors.refuse} Neuen Trank wegwerfen",
     "acceptedTitle": "{{pseudo}}, Sie haben eine Ausrüstung erhalten!",
-    "chooseItemToReplaceTitle": "Wählen Sie ein zu ersetzendes Objekt",
+    "chooseItemToReplaceTitle": "Wählen Sie einen zu ersetzenden Gegenstand",
     "specialItems": {
       "telescope": "{emote:other.telescope} Fernrohr des Astronomen - Damit können Sie den Himmel beobachten"
     },
@@ -702,7 +702,7 @@
     "title": "{emote:commands.language} Auswahl der Sprache"
   },
   "materialLoot": {
-    "title": "{emote:inventory.materials} Wiedergefundene Materialien :",
+    "title": "{emote:inventory.materials} Gesammelte Materialien:",
     "line": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}) x**{{quantity}}**"
   },
   "ping": {
@@ -735,7 +735,7 @@
       "bot_owner": "Eigentümer des Bots",
       "mission_completer": "Am Königlichen Markt gekauftes Abzeichen",
       "powerful_guild": "Mitglied einer leistungsfähigen Gilde",
-      "legendary_pet": "Spieler, dem es gelungen ist, einen mächtigen Begleiter abzurichten",
+      "legendary_pet": "Spieler, dem es gelungen ist, einen mächtigen Begleiter zu dressieren",
       "donor": "Spender",
       "early_class_adopter": "Klassennutzer der ersten Stunde",
       "good_bug_reporter": "Person, die einen ausnutzbaren Fehler gemeldet hat, ohne ihn auszunutzen",
@@ -753,11 +753,11 @@
       "master_chef": "Erfahrener Koch, der Stufe 100 im Kochen erreicht hat"
     },
     "fightRanked": {
-      "fieldName": "Ruhm und Liga :",
+      "fieldName": "Ruhm und Liga:",
       "fieldValue": "{emote:announcements.trophy} {{rank, number}} / {{numberOfPlayers, number}} | {emote:unitValues.glory} {{gloryPoints, number}} | {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}})"
     },
     "fightUnranked": {
-      "fieldName": "Ruhm und Liga :",
+      "fieldName": "Ruhm und Liga:",
       "fieldValue": "{emote:announcements.trophy} Nicht platziert | {emote:unitValues.glory} {{gloryPoints, number}} | {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}})"
     },
     "guild": {
@@ -769,7 +769,7 @@
       "fieldValue": "{emote:unitValues.health} {{health, number}} / {{maxHealth, number}} | {emote:unitValues.xp} {{experience, number}} / {{experienceNeededToLevelUp, number}} | {emote:unitValues.money} {{money, number}} | {emote:unitValues.token} {{tokens, number}} / {{tokensMax, number}}"
     },
     "informationNoTokens": {
-      "fieldName": "Informationen :",
+      "fieldName": "Informationen:",
       "fieldValue": "{emote:unitValues.health} {{health, number}} / {{maxHealth, number}} | {emote:unitValues.xp} {{experience, number}} / {{experienceNeededToLevelUp, number}} | {emote:unitValues.money} {{money, number}}"
     },
     "map": {
@@ -789,8 +789,8 @@
       "fieldValue": "$t(commands:pet.shortPetField) | {{rarity}}"
     },
     "cooking": {
-      "fieldName": "Kochen :",
-      "fieldValue": "{emote:city.homeUpgrades.cooking} Niveau {{level}} - {{grade}} | {emote:unitValues.xp} {{experience, number}} / {{experienceNeededToLevelUp, number}}"
+      "fieldName": "Kochen:",
+      "fieldValue": "{emote:city.homeUpgrades.cooking} Stufe {{level}} - {{grade}} | {emote:unitValues.xp} {{experience, number}} / {{experienceNeededToLevelUp, number}}"
     },
     "playerClass": {
       "fieldName": "Klasse:",
@@ -844,7 +844,7 @@
     "affectionUntilEvent": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** bis zum Ende des nächsten Ereignisses",
     "affectionUntilDestination": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** bis zur Wahl des nächsten Reiseziels",
     "healthAlert": {
-      "lowHealthTitle": "{emote:unitValues.lostHealth} Sie haben nur noch wenig Leben",
+      "lowHealthTitle": "{emote:unitValues.lostHealth} Sie haben nur noch wenige Lebenspunkte",
       "lowHealthWithHeals": "Ein unglücklicher Schlag könnte Sie k. o. schlagen. Heilen Sie sich, bevor Sie weitergehen:\n{{heals}}",
       "lowHealthWithoutHeals": "Ein unglücklicher Schlag könnte Sie k. o. schlagen. Keine Heilung ist in Ihrer Reichweite: Trinken Sie einen Heiltrank, sobald Sie einen finden, oder schlafen Sie im Gasthaus der nächsten Stadt.",
       "lowHealthWithoutHealsInDebt": "Ein unglücklicher Schlag könnte Sie k. o. schlagen. Keine Heilung ist in Ihrer Reichweite, und das Gasthaus nimmt das durch Ihre Schulden eingefrorene Geld nicht an: Trinken Sie einen Heiltrank, sobald Sie einen finden.",
@@ -873,39 +873,39 @@
     "goBackMapMinutes_one": "Sie kehren in Richtung {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}** zurück, von wo Sie gekommen sind. Diese Rückfahrt dauert etwa **{{timeDisplay}}**.",
     "goBackMapMinutes_other": "Sie kehren in Richtung {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}** zurück, von wo Sie gekommen sind. Die Rückfahrt dauert etwa **{{timeDisplay}}**.",
     "goBackMap_one": "Sie kehren in Richtung {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}** zurück, von wo Sie gekommen sind. Die Rückfahrt dauert etwa **{{time}} Stunde**.",
-    "goBackMap_other": "Sie kehren in Richtung {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}** um, von wo Sie gekommen sind. Diese Rückfahrt dauert etwa **{{time}} Stunden**.",
+    "goBackMap_other": "Sie kehren in Richtung {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}** zurück, von wo Sie gekommen sind. Diese Rückfahrt dauert etwa **{{time}} Stunden**.",
     "collectedPointsTitle": "Gesammelte Punkte:",
     "commandDescription": "Holen Sie sich einen Bericht über die Situation Ihres Charakters.",
     "commandName": "bericht",
     "destinationChoice": "{{mapTypeIcon}} {{location}} ({{duration}}) | {{biomes}}",
     "destinationTitle": "{{pseudo}}, Reiseziel",
     "doChoice": "{{emoji}} {{choiceText}}\n",
-    "doEvent": "{emote:commands.report} **Tagebuch von {{pseudo}} :** {{event}}\n*- Verwenden Sie die Schaltflächen, um eine Aktion auszuführen. {emote:collectors.warning} Nicht zu antworten wird als eigene Wahl betrachtet.*",
+    "doEvent": "{emote:commands.report} **Tagebuch von {{pseudo}}:** {{event}}\n*- Verwenden Sie die Schaltflächen, um eine Aktion auszuführen. {emote:collectors.warning} Nicht zu antworten wird als eigene Wahl betrachtet.*",
     "doPossibility": "{emote:commands.report} **Tagebuch von {{pseudo}} {{result}}** | {{emoji}} {{event}} {{alte}}",
     "encounterMonster": [
       "Sie kommen an Ihrem Ziel an, als Sie plötzlich ein Geräusch hinter sich hören... Ein Monster greift Sie an!"
     ],
-    "encounterMonsterStats": "> **{{emoji}} {{monsterName}} ** | ** Level {{level, number}}**\n> {{description}}\n\n{emote:unitValues.energy} {{energy, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}}",
+    "encounterMonsterStats": "> **{{emoji}} {{monsterName}} **| **Stufe {{level, number}}**\n> {{description}}\n\n{emote:unitValues.energy} {{energy, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}}",
     "endPoint": "Zielpunkt:",
     "energy": "** | {emote:unitValues.energy} Gewonnene Energie: **{{energy, number}}",
-    "experience": "** | {emote:unitValues.xp} Verdiente Erfahrung : **{{experience, number}}",
+    "experience": "** | {emote:unitValues.xp} Gewonnene Erfahrung: **{{experience, number}}",
     "gems": "** | {emote:unitValues.gem} Gewonnene Edelsteine: **{{gems, number}}",
-    "health": "** | {emote:unitValues.health} Gewonnenes Leben: **{{health, number}}",
-    "healthLoose": "** | {emote:unitValues.lostHealth} Verlorenes Leben: **{{health, number}}",
+    "health": "** | {emote:unitValues.health} Gewonnene Lebenspunkte: **{{health, number}}",
+    "healthLoose": "** | {emote:unitValues.lostHealth} Verlorene Lebenspunkte: **{{health, number}}",
     "journal": "Tagebuch von {{pseudo}}",
-    "money": "** | {emote:unitValues.money} Verdientes Geld : **{{money, number}}",
+    "money": "** | {emote:unitValues.money} Verdientes Geld: **{{money, number}}",
     "moneyLoose": "** | {emote:unitValues.lostMoney} Verlorenes Geld: **{{money, number}}",
     "tokens": "** | {emote:unitValues.token} Gewonnene Token: **{{tokens, number}}",
     "rewardEmbedTitle": "{{pseudo}}, Kampfbelohnungen",
-    "monsterRewardGuildXp": "{emote:unitValues.xp} Verdiente Gildenerfahrung : **{{guildXp, number}}**",
-    "monsterRewardsDescription": "{emote:unitValues.money} Verdientes Geld: **{{money, number}}**\n{emote:unitValues.xp} Verdiente XP: **{{experience, number}}**",
-    "monsterRewardsGuildPoints": "{emote:unitValues.guildPoint} Gildenpunkte verdient: **{{guildPoints, number}}**. Die Gildenkasse erhöht sich um denselben Betrag.",
+    "monsterRewardGuildXp": "{emote:unitValues.xp} Gewonnene Gildenerfahrung: **{{guildXp, number}}**",
+    "monsterRewardsDescription": "{emote:unitValues.money} Verdientes Geld: **{{money, number}}**\n{emote:unitValues.xp} Gewonnene XP: **{{experience, number}}**",
+    "monsterRewardsGuildPoints": "{emote:unitValues.guildPoint} Gewonnene Gildenpunkte: **{{guildPoints, number}}**. Die Gildenkasse erhöht sich um denselben Betrag.",
     "monsterRewardsTitle": "{{pseudo}}, Kampfbelohnungen",
-    "newBigEvent": "{emote:languages.fr} Sie sind in **{{destination}}** angekommen!",
+    "newBigEvent": "{emote:languages.de} Sie sind angekommen: **{{destination}}**!",
     "noFight": "{emote:commands.report} **Journal von {{pseudo}}:** {emote:pveFights.waitABit} | Sie fliehen schnell und finden ein kleines Versteck! Das Monster wartet draußen geduldig auf Sie...",
     "points": ":** {emote:unitValues.score} Gewonnene Punkte: **{{score, number}}",
     "pveEvent": "{emote:commands.report} **Tagebuch von {{pseudo}}:** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Kampf beginnen\n{emote:pveFights.waitABit} Vor dem Kampf kurz warten\n\n*- Verwenden Sie die Schaltflächen, um eine Aktion auszuführen*",
-    "pveFightRefused": "{emote:commands.report} **Tagebuch von {{pseudo}} :** {emote:pveFights.waitABit} | Sie beschließen, sich vorerst nicht auf einen Kampf einzulassen und suchen in einem Versteck in der Nähe Zuflucht. Letztendlich müssen Sie sich der Bestie stellen, da Sie keinen anderen Ausweg finden.",
+    "pveFightRefused": "{emote:commands.report} **Tagebuch von {{pseudo}}:** {emote:pveFights.waitABit} | Sie beschließen, sich vorerst nicht auf einen Kampf einzulassen und suchen in einem Versteck in der Nähe Zuflucht. Letztendlich müssen Sie sich der Bestie stellen, da Sie keinen anderen Ausweg finden.",
     "remainingEnergyTitle": "Verbleibende Energie:",
     "startPoint": "Startpunkt:",
     "timeLost": "** | {emote:clocks.10} Verlorene Zeit: **{{timeLost}}",
@@ -959,7 +959,7 @@
         "transfer": "Übertragen",
         "choose": "Auswählen",
         "goHome": "Zuhause",
-        "goToApartment": "Logis",
+        "goToApartment": "Unterkunft",
         "seeNotary": "Konsultieren",
         "enterForge": "Die Schmiede betreten",
         "meetScrapDealer": "Gorim treffen",
@@ -995,7 +995,7 @@
           "label": "Menü schließen"
         },
         "enchanter": {
-          "label": "Zum Zauberer gehen",
+          "label": "Zum Verzauberer gehen",
           "description": "Ausrüstung verzaubern oder eine Verzauberung kostenlos entfernen."
         },
         "blacksmith": {
@@ -1049,7 +1049,7 @@
         "names": {
           "lordInn": "Das Gasthaus des Herrn",
           "bravesStop": "La Halte des Braves",
-          "hotSwallow": "Der brennende Schluck",
+          "hotSwallow": "Der Brennende Schluck",
           "fireside": "Au Coin du Feu",
           "bloodyTankard": "Der Blutkrug",
           "royalPavilion": "Der Königliche Pavillon"
@@ -1057,10 +1057,10 @@
         "stories": {
           "lordInn": "{emote:city.inn} Sie betreten das Gasthaus des Herrn. Hier ist alles luxuriös, von den Möbeln bis zu den Getränken. Hier finden Sie berühmte Abenteurer und Adlige, die auf der Suche nach dem Nervenkitzel sind. Sie haben sogar schon gehört, dass der König auf seinen Reisen hier übernachtet hat.",
           "bravesStop": "{emote:city.inn} Wer hat noch nie von La Halte des Braves gehört? Es ist das älteste und berühmteste Gasthaus der Region. Sie betreten einen überfüllten Raum voller Gelächter und Gesang. Die Wände sind mit Jagdtrophäen und alten Waffen geschmückt. Es ist der ideale Ort, um andere Abenteurer zu treffen.",
-          "hotSwallow": "{emote:city.inn} Sie betreten Der brennende Schluck, eine kleine Dorfschänke, in der man sich, anders als der Name vermuten lässt, gut erfrischen kann. Ihren Namen verdankt sie dem Hauptgetränk des Hauses, einem würzigen Bier, das Herz und Seele wärmt. Die Wände sind mit Erinnerungsstücken früherer Reisender geschmückt, und die Atmosphäre ist herzlich.",
+          "hotSwallow": "{emote:city.inn} Sie betreten den Brennenden Schluck, eine kleine Dorfschänke, in der man sich, anders als der Name vermuten lässt, gut erfrischen kann. Ihren Namen verdankt sie dem Hauptgetränk des Hauses, einem würzigen Bier, das Herz und Seele wärmt. Die Wände sind mit Erinnerungsstücken früherer Reisender geschmückt, und die Atmosphäre ist herzlich.",
           "fireside": "{emote:city.inn} Sie betreten das Gasthaus Au Coin du Feu, einen Ort, an dem sich Abenteurer versammeln, um Geschichten um ein knisterndes Feuer herum auszutauschen. Der Geruch von gegrilltem Fisch liegt in der Luft, neben dem Lachen und Singen der Gäste. Die Einrichtung ist einfach, erinnert aber an das Leben der Seeleute und Fischer.",
-          "bloodyTankard": "{emote:city.inn} Sie betreten Der Blutkrug, ein Gasthaus, das für seine starken Getränke und seine düstere Atmosphäre bekannt ist. Hier finden Sie viele Trophäen von Monstern, die die Gäste erlegt haben, und eine Luft, die vom Geruch nach Bier und Tabak erfüllt ist. Das Essen ist nicht von hoher Qualität, die Betten übrigens auch nicht.",
-          "royalPavilion": "{emote:city.inn} Sie treten durch die Türen von Der Königliche Pavillon, eines privaten Salons im Schloss, der hochrangigen Gästen vorbehalten ist. Die Speisen werden auf graviertem Silber serviert, und die Bediensteten sorgen dafür, dass Ihnen jeder Wunsch erfüllt wird. Selbst die Stille ist gedämpft, als würden die Wände selbst die Etikette achten."
+          "bloodyTankard": "{emote:city.inn} Sie betreten den Blutkrug, ein Gasthaus, das für seine starken Getränke und seine düstere Atmosphäre bekannt ist. Hier finden Sie viele Trophäen von Monstern, die die Gäste erlegt haben, und eine Luft, die vom Geruch nach Bier und Tabak erfüllt ist. Das Essen ist nicht von hoher Qualität, die Betten übrigens auch nicht.",
+          "royalPavilion": "{emote:city.inn} Sie treten durch die Türen des Königlichen Pavillons, eines privaten Salons im Schloss, der hochrangigen Gästen vorbehalten ist. Die Speisen werden auf graviertem Silber serviert, und die Bediensteten sorgen dafür, dass Ihnen jeder Wunsch erfüllt wird. Selbst die Stille ist gedämpft, als würden die Wände selbst die Etikette achten."
         },
         "storiesEnergyAndHealth": "Sie haben derzeit **{{currentEnergy}}** / **{{maxEnergy}}** {emote:unitValues.energy} und **{{currentHealth}}** / **{{maxHealth}}** {emote:unitValues.health}.",
         "meals": {
@@ -1094,7 +1094,7 @@
           "comfortableRoom": "Komfortables Zimmer",
           "luxuryRoom": "Luxuriöses Zimmer",
           "royalSuite": "Königliche Suite",
-          "imperialSuite": "Kaiserliche Wohnung",
+          "imperialSuite": "Kaiserliche Gemächer",
           "commonRoom": "Gemeinschaftszimmer"
         },
         "roomsStories": {
@@ -1121,7 +1121,7 @@
         }
       },
       "enchanter": {
-        "title": "{{pseudo}}, Sie treffen den Zauberer",
+        "title": "{{pseudo}}, Sie treffen den Verzauberer",
         "emptyInventoryStory": "{emote:city.services.enchanter} Sie begegnen einem wandernden Verzauberer, der sich als Mernil vorstellt. Mit hochmütiger Miene erklärt er Ihnen, dass er der einzige und beste Verzauberer in allen Landen sei und dass er Ihre Ausrüstung mithilfe der Magie der Verzauberungen verbessern könne. Leider haben Sie ihm im Moment anscheinend keine Ausrüstung vorzuweisen, also beschließen Sie, zu gehen und später wiederzukommen.",
         "runeForWeaponOnlyArmorAvailableStory_one": "{emote:city.services.enchanter} Sie begegnen einem wandernden Verzauberer, der sich als Mernil vorstellt. Mit hochmütiger Miene erklärt er Ihnen, dass er der einzige und beste Verzauberer in allen Landen sei. Heute wirkt seine Verzauberung {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** nur auf Waffen. Sie haben ihm nur eine bereits verzauberte Waffe oder Rüstungsteile vorzuweisen: Er mustert Sie verächtlich und seufzt, dass Sie seine Zeit verschwenden. Kommen Sie besser an einem anderen Tag wieder oder mit einer unverzauberten Klinge, die einer Verzauberung würdig ist.",
         "runeForWeaponOnlyArmorAvailableStory_other": "{emote:city.services.enchanter} Sie begegnen einem wandernden Verzauberer, der sich als Mernil vorstellt. Mit hochmütiger Miene erklärt er Ihnen, dass er der einzige und beste Verzauberer in allen Landen sei. Heute wirkt seine Verzauberung {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** nur auf Waffen. Sie haben ihm nur bereits verzauberte Waffen oder Rüstungsteile vorzuweisen: Er mustert Sie verächtlich und seufzt, dass Sie seine Zeit verschwenden. Kommen Sie besser an einem anderen Tag wieder oder mit einer unverzauberten Klinge, die einer Verzauberung würdig ist.",
@@ -1136,15 +1136,15 @@
         "descriptions": {
           "pvpAttack": "Mernil stellt Ihnen diese Verzauberung als entscheidenden Vorteil vor: Sie erhöht direkt den Schaden, der anderen Abenteurern zugefügt wird, ohne die Werte der Waffe zu verändern.",
           "pveAttack": "Mernil erklärt Ihnen, dass diese Verzauberung den Schaden, der Monstern zugefügt wird, direkt erhöht, ohne die Werte der Waffe zu verändern.",
-          "allAttack": "Mernil lobt die Vorzüge dieses Zaubers, der den allen Gegnern zugefügten Schaden direkt erhöht, ohne die Werte der Waffe zu verändern.",
-          "defense": "Mernil beschreibt diesen Zauber als unauffälligen Schutz: Er verringert den im Kampf erlittenen Schaden direkt, ohne die Rüstungswerte zu erhöhen.",
-          "speed": "Laut Mernil beschleunigt dieser Zauber die Bewegungen seines Trägers, der im Kampf schneller handeln kann.",
-          "maxEnergy": "Mernil erklärt, dass dieser Zauber die maximale Energie seines Trägers erhöht und somit dessen Ausdauer stärkt.",
+          "allAttack": "Mernil lobt die Vorzüge dieser Verzauberung, die den allen Gegnern zugefügten Schaden direkt erhöht, ohne die Werte der Waffe zu verändern.",
+          "defense": "Mernil beschreibt diese Verzauberung als unauffälligen Schutz: Sie verringert den im Kampf erlittenen Schaden direkt, ohne die Rüstungswerte zu erhöhen.",
+          "speed": "Laut Mernil beschleunigt diese Verzauberung die Bewegungen ihres Trägers, der im Kampf schneller handeln kann.",
+          "maxEnergy": "Mernil erklärt, dass diese Verzauberung die maximale Energie ihres Trägers erhöht und somit dessen Ausdauer stärkt.",
           "baseBreath": "Diese Verzauberung ermöglicht es ihrem Träger, jeden Kampf mit mehr Atem zu beginnen, erklärt Mernil.",
           "maxBreath": "Diese Verzauberung ermöglicht es ihrem Träger, im Laufe des Kampfes mehr Atem zu sammeln, erklärt Mernil.",
-          "burnedDamage": "Mernil erklärt die Wirkungen dieses Zaubers: Er verstärkt den verursachten Brandschaden und mindert den erlittenen Frostschaden.",
-          "frozenDamage": "Mernil erklärt die Wirkungsweise dieses Zaubers: Er verstärkt den verursachten Frostschaden und mindert den erlittenen Feuerschaden.",
-          "poisonedDamage": "Mernil enthüllt die Eigenschaften dieses Zaubers: Er verstärkt den verursachten Giftschaden und mindert den erlittenen Giftschaden."
+          "burnedDamage": "Mernil erklärt die Wirkungen dieser Verzauberung: Sie verstärkt den verursachten Brandschaden und mindert den erlittenen Frostschaden.",
+          "frozenDamage": "Mernil erklärt die Wirkungsweise dieser Verzauberung: Sie verstärkt den verursachten Frostschaden und mindert den erlittenen Feuerschaden.",
+          "poisonedDamage": "Mernil enthüllt die Eigenschaften dieser Verzauberung: Sie verstärkt den verursachten Giftschaden und mindert den erlittenen Giftschaden."
         },
         "disenchantOffer": "Mernil bemerkt auch Ihre bereits verzauberten Ausrüstungsgegenstände. Für einen Meister seines Ranges ist das Löschen von Runen eine reine Formalität: Er bietet an, sie **kostenlos** zu entfernen, und sei es nur, um die Welt von Verzauberungen zu befreien, die er seiner Kunst für unwürdig hält.",
         "disenchantTitle": "{{pseudo}}, Entzauberung bei Mernil",
@@ -1303,7 +1303,7 @@
         },
         "goToOwnedHome": "Zu Ihrem Haus gehen",
         "goToOwnedHomeDescription": "Zurück ins eigene Haus auf Stufe {{level}}.",
-        "goToOwnedApartment": "Besuchen Sie Ihre Unterkunft",
+        "goToOwnedApartment": "Ihre Unterkunft besuchen",
         "goToOwnedApartmentDescription": "Den Komfort des eigenen Hauses auch hier genießen.",
         "homeTitle": "{{pseudo}}, willkommen zu Hause!",
         "homeIntroduction": "{emote:city.home.1} Sie betreten Ihr Zuhause. Die Ruhe und Gelassenheit, die dieser Ort ausstrahlt, beruhigt Sie.",
@@ -1314,7 +1314,7 @@
         "manageHomeDescriptionNew": "Gehen Sie zum Notar, um ein Haus zu kaufen.",
         "manageHomeDescriptionUpgrade": "Gehen Sie zum Notar, um Ihr Haus zu verbessern.",
         "manageHomeDescriptionMove": "Gehen Sie zum Notar, um in ein neues Haus zu ziehen.",
-        "manageHomeDescriptionLevelRequired": "Niveau {{level}} für die nächste Verbesserung erforderlich.",
+        "manageHomeDescriptionLevelRequired": "Stufe {{level}} für die nächste Verbesserung erforderlich.",
         "manageHomeDescriptionMaxLevel": "Ihr Haus befindet sich bereits auf der höchsten Stufe.",
         "manageHomeDescriptionUnavailable": "Der Notar hat Ihnen derzeit nichts anzubieten.",
         "notaryTitle": "{{pseudo}}, Sie treffen den Notar",
@@ -1329,7 +1329,7 @@
         "notaryMoveHomeEnoughMoney": "Nachdem der Notar Ihre Situation gewissenhaft analysiert hat, teilt er Ihnen mit, dass Sie genug Geld haben, um für **{{cost}} {emote:unitValues.money}** in ein neues Haus in dieser Stadt zu ziehen. Dieses wird den gleichen Standard wie Ihr altes Haus haben. Er informiert Sie genau darüber, dass Sie **nur ein Haus zur gleichen Zeit haben können** und dass Ihr altes Haus automatisch verkauft wird. Er gibt Ihnen Zeit, über Ihre Entscheidung nachzudenken, und wartet auf Ihre Antwort.\n\nMöchten Sie in ein neues Haus umziehen?",
         "notaryConfirmMoveHome": "{emote:collectors.warning} Diese Bestätigung wird Ihr Haus für **{{cost}} {emote:unitValues.money}** in diese Stadt umziehen. Ihr altes Haus wird automatisch verkauft, da immer nur ein Haus zur gleichen Zeit besessen werden kann.",
         "notaryLevelRequired": "Nachdem der Notar Ihre Situation gewissenhaft analysiert hat, teilt er Ihnen mit, dass er im Moment leider nichts für Sie tun kann. Um die nächste Verbesserung an Ihrem Haus vornehmen zu können, müssen Sie nämlich die **Stufe {{level}}** erreichen. Er ermutigt Sie, Ihre Abenteuer fortzusetzen und ihn wieder aufzusuchen, wenn Sie mehr Erfahrung gesammelt haben.",
-        "notaryMaxLevel": "Nachdem der Notar Ihre Situation gewissenhaft analysiert hat, gratuliert er Ihnen herzlich. Ihr Haus sei bereits auf **höchstem Niveau** und könne nicht mehr verbessert werden. Er versichert Ihnen, dass Sie das schönste Haus besitzen, das es gibt, und wünscht Ihnen, dass Sie es in vollen Zügen genießen.",
+        "notaryMaxLevel": "Nachdem der Notar Ihre Situation gewissenhaft analysiert hat, gratuliert er Ihnen herzlich. Ihr Haus sei bereits auf der **höchsten Stufe** und könne nicht mehr verbessert werden. Er versichert Ihnen, dass Sie das schönste Haus besitzen, das es gibt, und wünscht Ihnen, dass Sie es in vollen Zügen genießen.",
         "buyHome": "Ein Haus kaufen",
         "buyHomeTitle": "{{pseudo}}, Hauskauf erfolgreich!",
         "buyHomeDescription": "Herzlichen Glückwunsch! Sie sind nun Eigentümer Ihres eigenen Hauses in dieser Stadt. Sie haben **{{cost}} {emote:unitValues.money}** ausgegeben, um es zu erwerben. Genießen Sie Ihr neues Zuhause!",
@@ -1341,12 +1341,12 @@
         "moveHomeDescription": "Herzlichen Glückwunsch! Sie sind erfolgreich in ein neues Haus in dieser Stadt umgezogen. Sie haben **{{cost}} {emote:unitValues.money}** für diesen Umzug ausgegeben. Genießen Sie Ihr neues Zuhause!",
         "moveHomeDescriptionWithRent": "Herzlichen Glückwunsch! Sie sind erfolgreich in ein neues Haus in dieser Stadt umgezogen. Sie haben **{{cost}} {emote:unitValues.money}** für den Umzug ausgegeben, wovon **{{rentDeducted}} {emote:unitValues.money}** dank der Miete Ihrer früheren Unterkunft abgezogen wurden. Viel Freude an Ihrem neuen Zuhause!",
         "apartmentNotary": {
-          "sectionTitle": "{emote:city.apartmentNotary.menu} Der Notar blättert in seinem großen Wohnungsregister.",
+          "sectionTitle": "{emote:city.apartmentNotary.menu} Der Notar blättert in seinem großen Register der Unterkünfte.",
           "forSaleDescription": "{emote:city.apartmentNotary.buy} In dieser Stadt steht eine Unterkunft für **{{price}} {emote:unitValues.money}** zum Verkauf. Sobald sie Ihnen gehört, dient sie Ihnen als Anlaufstelle, wenn Ihr Haus weit entfernt ist, oder bringt Ihnen Miete ein, wenn Sie bereits ein Haus in der Nähe haben.",
           "buyNotEnoughMoney": "{emote:city.apartmentNotary.buy} In dieser Stadt steht eine Unterkunft für **{{cost}} {emote:unitValues.money}** zum Verkauf, aber Ihrem Geldbeutel fehlen **{{missingMoney}} {emote:unitValues.money}**.",
           "buyConfirmDescription": "{emote:collectors.warning} Mit dieser Bestätigung kaufen Sie diese Unterkunft für **{{price}} {emote:unitValues.money}**. Sie dient Ihnen als Anlaufstelle in dieser Stadt oder bringt Miete ein, wenn Ihr Haus bereits in der Nähe ist.",
           "buyButtonLabel": "Diese Unterkunft erwerben",
-          "ownedHeader": "{emote:city.apartmentNotary.menu} **Ihre Unterkünfte** ({{count}}) :",
+          "ownedHeader": "{emote:city.apartmentNotary.menu} **Ihre Unterkünfte** ({{count}}):",
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** - belegt, **{{rent}} {emote:unitValues.money}** aufgelaufene Miete.",
           "ownedLineEmpty": "**$t(models:map_locations.{{mapLocationId}}.name)** - nicht vermietet, damit Sie dort eine Bleibe haben.",
           "claimButtonLabel": "{emote:unitValues.money} Miete einziehen",
@@ -1367,7 +1367,7 @@
         "notEnoughMoney": "Sie haben nicht genug Geld für diese Transaktion!",
         "refuseAndLeaveNotary": "Ablehnen und das Büro des Notars verlassen",
         "featurePlaceholder": "Wählen Sie eine Funktionalität Ihres Hauses",
-        "backToHome": "Rückkehr nach Hause",
+        "backToHome": "Zurück nach Hause",
         "upgradeStation": {
           "menuLabel": "Werkbank für Ausrüstung",
           "menuDescription": "Verbessern Sie Ihre Waffen und Rüstungen",
@@ -1405,7 +1405,7 @@
           "descriptionEmpty": "{emote:city.homeUpgrades.chest} Ihre Truhe ist im Moment leer. Wählen Sie eine Kategorie, um Gegenstände aus Ihrem Inventar darin zu verstauen.",
           "categoryHeader_one": "**{{category}}** — {{count}}/{{total}} Platz belegt",
           "categoryHeader_other": "**{{category}}** — {{count}}/{{total}} Plätze belegt",
-          "inventoryInfo": "{emote:city.chestActions.inventory} Ausgestattet: {{equipped}} | Reserve: {{backupCount}}/{{maxBackup}}",
+          "inventoryInfo": "{emote:city.chestActions.inventory} Ausgerüstet: {{equipped}} | Reserve: {{backupCount}}/{{maxBackup}}",
           "noStoredItems": "Keine Gegenstände in dieser Kategorie verstaut.",
           "depositSection": "{emote:city.chestActions.deposit} **In die Truhe legen:**",
           "withdrawSection": "{emote:city.chestActions.withdraw} **Aus der Truhe nehmen:**",
@@ -1431,7 +1431,7 @@
           "buttonLabel": "Gartenarbeit",
           "title": "{{pseudo}}, Garten",
           "placeholder": "Ihren Garten verwalten",
-          "description": "{emote:city.homeUpgrades.garden} Hier ist der Zustand Ihres Gartens :",
+          "description": "{emote:city.homeUpgrades.garden} Hier ist der Zustand Ihres Gartens:",
           "emptyPlot": "{emote:city.gardenStatus.empty} Parzelle {{slot}} - *Leer*.",
           "readyPlot": "{emote:city.gardenStatus.ready} Parzelle {{slot}} - {emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})** - Bereit zum Ernten!",
           "growingPlot": "{emote:city.gardenStatus.growing} Parzelle {{slot}} - {emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})** - {{progress}}% (bereit <t:{{readyAtTimestamp}}:R>)",
@@ -1449,7 +1449,7 @@
           "waterSuccess_other": "{emote:city.gardenStatus.water} Sie haben **{{wateredPlots}}** gegossen. **{{slotsBecameReady}}** Pflanzen sind nun bereit, geerntet zu werden!",
           "waterSuccessTitle": "{{pseudo}} hat den Garten gegossen",
           "storageButton": "Vorrat ({{count}})",
-          "storageTitle": "{emote:city.homeUpgrades.garden} Pflanzenvorrat :",
+          "storageTitle": "{emote:city.homeUpgrades.garden} Pflanzenvorrat:",
           "storageEmpty": "Ihr Pflanzenvorrat ist leer. Ernten Sie Ihre Pflanzen, um sie hier zu lagern.",
           "storageEntry": "{emote:plants.{{plantId}}} $t(models:plants.{{plantId}}) - {{quantity}}/{{maxCapacity}}",
           "backToGarden": "Zurück zum Garten",
@@ -1508,7 +1508,7 @@
           "guildStorageFull": "{emote:messages.refuse} Das Nahrungslager Ihrer Gilde ist voll. Machen Sie Platz frei, bevor Sie dieses Rezept kochen.",
           "xpGained": "{emote:unitValues.xp} +**{{xp}}** Koch-XP",
           "levelUp": "Sie sind auf die **Kochstufe {{level}}** aufgestiegen!",
-          "levelUpWithGrade": "Sie sind auf die **Kochstufe {{level}}** aufgestiegen! Neuer Rang : **{{grade}}**",
+          "levelUpWithGrade": "Sie sind auf die **Kochstufe {{level}}** aufgestiegen! Neuer Rang: **{{grade}}**",
           "levelUpTitle": "{emote:city.homeUpgrades.cooking} {{pseudo}}, Kochstufe gestiegen!",
           "masterChefBadgeEarned": "\n{emote:badges.master_chef} Ihre Bemühungen am Herd werden endlich gewürdigt: Sie haben ein Abzeichen erhalten, **Chefkoch**!",
           "materialSaved": "{emote:messages.validate} Dank Ihrer Expertise haben Sie dieses Material eingespart: **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**!",
@@ -1633,11 +1633,11 @@
             "depositBigNameButton": "Goldbeutel ({{cost}} -> +{{treasury}})",
             "depositHugeNameButton": "Truhe ({{cost}} -> +{{treasury}})",
             "noFoodAvailable": "{emote:messages.info} Das Gildenlager ist voll oder die Gildenkasse ist leer.",
-            "quantityPrompt": "Wie viele **{{food}}** möchten Sie kaufen?\n\nAktuelle Vorräte: **{{stock}}/{{cap}}**\nStückpreis: **{{price, number}}** {emote:unitValues.money}\nVerfügbare Gildenkasse: **{{treasury, number}}** {emote:unitValues.money}",
+            "quantityPrompt": "Wie viele **{{food}}** möchten Sie kaufen?\n\nAktuelle Vorräte: **{{stock}}/{{cap}}**\nStückpreis: **{{price, number}}** {emote:unitValues.money}\nVerfügbar in der Gildenkasse: **{{treasury, number}}** {emote:unitValues.money}",
             "quantityButton": "x{{amount}} ({{cost, number}})",
             "quantityCancel": "Zurück",
             "reimburseTitle": "{emote:unitValues.money} Der Gilde das Geld zurückzahlen?",
-            "buyFoodConfirmDescription": "{emote:collectors.warning} Durch diese Bestätigung werden **{{amount}}x {{food}}** {emote:foods.{{foodType}}} für das Gildenlager gekauft. **{{cost}} {emote:unitValues.money}** werden aus der Gildenkasse abgebucht.\n\nAktueller Lagerbestand: **{{stock}}/{{cap}}**\nAktuelle Kasse: **{{treasury}} {emote:unitValues.money}**",
+            "buyFoodConfirmDescription": "{emote:collectors.warning} Durch diese Bestätigung werden **{{amount}}x {{food}}** {emote:foods.{{foodType}}} für das Gildenlager gekauft. **{{cost}} {emote:unitValues.money}** werden aus der Gildenkasse abgebucht.\n\nAktueller Lagerbestand: **{{stock}}/{{cap}}**\nAktueller Kassenbestand: **{{treasury}} {emote:unitValues.money}**",
             "buyFoodSuccess": "{emote:messages.info} Der Verwalter verstaut sorgfältig **{{amount}}x {{food}}** {emote:foods.{{foodType}}} im Gildenlager. **{{totalCost, number}} {emote:unitValues.money}** wurden aus der Kasse abgebucht.",
             "buyFoodError": "Der Kauf ist fehlgeschlagen: Entweder reicht die Gildenkasse nicht aus oder das Lager ist voll. Vielleicht hat ein anderes Mitglied gerade gleichzeitig mit Ihnen Nahrung gekauft. Verwenden Sie {command:report} erneut, um den aktuellen Stand zu sehen.",
             "depositTreasuryConfirmDescription": "{emote:collectors.warning} Diese Bestätigung zahlt **{{cost}} {emote:unitValues.money}** Ihres eigenen Geldes in die Gildenkasse ein. Nach Abzug der Gebühr erhält die Gilde **{{treasury}} {emote:unitValues.money}**.",
@@ -1689,11 +1689,11 @@
     "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Sie haben **{{count}} Token** ausgegeben, um auf Ihrer Reise voranzukommen.",
     "tokensNextStepArrived": "{emote:messages.info} Sie sind am Ziel angekommen! Nutzen Sie {command:report}, um zu sehen, was Sie erwartet.",
     "tokensNextStepSmallEvent": "{emote:messages.info} Unterwegs wartet ein Ereignis auf Sie. Nutzen Sie {command:report}, um es zu entdecken.",
-    "tokensUsedRefusedTitle": "{{pseudo}}, Stornierung",
+    "tokensUsedRefusedTitle": "{{pseudo}}, abgebrochen",
     "tokensUsedRefusedDescription": "{emote:messages.refuse} Sie haben sich entschieden, Ihre Token zu behalten.",
     "tokenMerchant": {
-      "title": "{{pseudo}}, ein Tokenhändler",
-      "description": "{emote:unitValues.token} Während Sie Ihre Taschen nach Token durchsuchen, taucht an der Wegbiegung ein fahrender Händler auf. Er breitet vor Ihnen einen Beutel voller funkelnder Token aus, die nur darauf warten, gegen ein paar Goldmünzen getauscht zu werden.\n\n{emote:unitValues.money} **Ihr Gold**: {{playerMoney, number}}\n{emote:unitValues.token} **Ihre Token**: {{playerTokens, number}}\n\nJedes Token kostet Sie **{{pricePerToken, number}}** {emote:unitValues.money}.\n\n{emote:collectors.warning} Sie können bis zu {{maxDaily, number}} pro Tag und {{maxWeekly, number}} pro Woche kaufen.",
+      "title": "{{pseudo}}, ein Token-Händler",
+      "description": "{emote:unitValues.token} Während Sie Ihre Taschen nach Token durchsuchen, taucht an der Wegbiegung ein fahrender Händler auf. Er breitet vor Ihnen einen Beutel voller funkelnder Token aus, die nur darauf warten, gegen ein paar Goldmünzen getauscht zu werden.\n\n{emote:unitValues.money} **Ihr Gold**: {{playerMoney, number}}\n{emote:unitValues.token} **Ihre Token**: {{playerTokens, number}}\n\nJeder Token kostet Sie **{{pricePerToken, number}}** {emote:unitValues.money}.\n\n{emote:collectors.warning} Sie können bis zu {{maxDaily, number}} pro Tag und {{maxWeekly, number}} pro Woche kaufen.",
       "buyButton_one": "{{count}} Token kaufen — {{price, number}} Gold",
       "buyButton_other": "{{count}} Token kaufen — {{price, number}} Gold",
       "refuseButton": "Nichts kaufen",
@@ -1707,7 +1707,7 @@
       "refuseTitle": "{{pseudo}}, Handel abgelehnt",
       "refuseDescription": "{emote:messages.refuse} Sie lehnen das Angebot des Händlers ab, der daraufhin seine Geldbörse wegsteckt und gemächlich seines Weges geht.",
       "cannotAffordTitle": "{{pseudo}}, leere Geldbörse",
-      "cannotAffordDescription": "{emote:unitValues.money} Sie durchsuchen vergeblich Ihre Taschen: Sie haben nicht genug Gold, um auch nur ein einziges Token zu kaufen. Sammeln Sie erst ein paar Münzen, bevor Sie Ihr Glück erneut versuchen.",
+      "cannotAffordDescription": "{emote:unitValues.money} Sie durchsuchen vergeblich Ihre Taschen: Sie haben nicht genug Gold, um auch nur einen einzigen Token zu kaufen. Sammeln Sie erst ein paar Münzen, bevor Sie Ihr Glück erneut versuchen.",
       "charityTitle": "{{pseudo}}, eine Geste der Großzügigkeit",
       "charityDescription_one": "{emote:unitValues.token} Gerührt von Ihrer Armut steckt Ihnen der Händler heimlich **{{count}} Token** zu, ohne etwas dafür zu verlangen.\n\nVerwenden Sie {command:report}, um Ihre Reise fortzusetzen.",
       "charityDescription_other": "{emote:unitValues.token} Gerührt von Ihrer Armut steckt Ihnen der Händler heimlich **{{count}} Token** zu, ohne etwas dafür zu verlangen.\n\nVerwenden Sie {command:report}, um Ihre Reise fortzusetzen.",
@@ -1738,15 +1738,15 @@
     "wakeUpTitle": "{{pseudo}}, Sie stehen auf",
     "wakeUpDescription": "{emote:effects.tired} Sie zwingen sich aufzustehen und machen sich mit schweren Lidern wieder auf den Weg.",
     "wakeUpRefused": "Sie schlafen nicht mehr: Sie können schon wieder aufbrechen.",
-    "setOffButtonTooWeak": "Aufbrechen: zu wenig Leben",
+    "setOffButtonTooWeak": "Aufbrechen: zu wenig Lebenspunkte",
     "setOffHint": "{emote:effects.slow} Sie können jetzt schon wieder aufbrechen: Der Weg bis zum Ziel auf wunden Füßen kostet Sie **{{health, number}}** {emote:unitValues.health}, und Sie sind **$t(models:alterations.names.slow)**, solange die Schmerzen andauern.",
     "setOffHintProlonging": "{emote:effects.slow} Sie können jetzt schon wieder aufbrechen: Der Weg bis zum Ziel auf wunden Füßen kostet Sie **{{health, number}}** {emote:unitValues.health}, und Ihr Leiden **$t(models:alterations.names.{{affectionId}})** dauert {{time}} länger.",
-    "setOffHintTooWeak": "{emote:effects.slow} Der Weg bis zum Ziel auf wunden Füßen würde Sie **{{health, number}}** {emote:unitValues.health} kosten: Sie haben nicht genug Leben, um jetzt aufzubrechen.",
+    "setOffHintTooWeak": "{emote:effects.slow} Der Weg bis zum Ziel auf wunden Füßen würde Sie **{{health, number}}** {emote:unitValues.health} kosten: Sie haben nicht genug Lebenspunkte, um jetzt aufzubrechen.",
     "setOffTitle": "{{pseudo}}, Sie brechen wieder auf",
-    "setOffDescription": "{emote:effects.slow} Sie beißen die Zähne zusammen und setzen humpelnd Ihren Weg fort. {emote:unitValues.lostHealth} Verlorenes Leben: **{{health, number}}**",
+    "setOffDescription": "{emote:effects.slow} Sie beißen die Zähne zusammen und setzen humpelnd Ihren Weg fort. {emote:unitValues.lostHealth} Verlorene Lebenspunkte: **{{health, number}}**",
     "setOffRefused": {
       "notSoreFeet": "Ihre Füße schmerzen nicht mehr: Sie können schon wieder aufbrechen.",
-      "notEnoughHealth": "Sie haben nicht mehr genug Leben, um auf wunden Füßen bis zum Ziel zu gehen: Sie bräuchten mehr als **{{health, number}}** {emote:unitValues.health}."
+      "notEnoughHealth": "Sie haben nicht mehr genug Lebenspunkte, um auf wunden Füßen bis zum Ziel zu gehen: Sie bräuchten mehr als **{{health, number}}** {emote:unitValues.health}."
     },
     "catchUpSleepTitle": "{{pseudo}}, Sie holen Ihren Schlaf nach",
     "catchUpSleepDescription": "{emote:effects.sleeping} Sie legen sich wieder hin, um den verpassten Schlaf nachzuholen: Sie schlafen **{{time}}**.",
@@ -1826,7 +1826,7 @@
       "noGarden": "Sie haben keinen freien Pflanzenplatz! Ihr Haus hat noch keinen Garten: Verbessern Sie es, um Ihre Pflanzen in seiner Truhe lagern zu können."
     },
     "noGardenForRemoteHarvestTalisman": "Der Kräuterhändler weigert sich, Ihnen das Waldherz zu verkaufen: Dieser Gegenstand nützt Ihnen erst, wenn Sie Ihren Garten freigeschaltet haben.",
-    "boughtTooMuchTokens": "Sie haben im Moment das Limit für den Kauf von Tokens erreicht. Kommen Sie später wieder!",
+    "boughtTooMuchTokens": "Sie haben im Moment das Limit für den Kauf von Token erreicht. Kommen Sie später wieder!",
     "tokensBought_one": "Sie haben **{{count}} Token** {emote:unitValues.token} gekauft.",
     "tokensBought_other": "Sie haben **{{count}} Token** {emote:unitValues.token} gekauft.",
     "tokensFull": "Sie besitzen bereits die höchstmögliche Anzahl an Token!",
@@ -1949,7 +1949,7 @@
         },
         "plantsTitle": "{emote:shopItems.plantSlotExtension} **Pflanzenmarkt:**",
         "plantHeader": "{emote:plants.{{plantId}}} $t(models:plants.{{plantId}})",
-        "plantHeader_bold": "{emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})** :",
+        "plantHeader_bold": "{emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})**:",
         "plants": {
           "tomorrow": {
             "bigDrop": "• **Morgen**: Riesige Mengen werden in die Regale gelangen, die Preise werden einbrechen.",
@@ -2022,7 +2022,7 @@
       },
       "token": {
         "name": "{emote:unitValues.token} Token",
-        "info": "Mit Tokens können Sie schneller vorankommen, indem Sie bestimmte Aktionen wie Berichte beschleunigen. Sie können bis zu 10 pro Tag und 30 pro Woche kaufen."
+        "info": "Mit Token können Sie schneller vorankommen, indem Sie bestimmte Aktionen wie Berichte beschleunigen. Sie können bis zu 10 pro Tag und 30 pro Woche kaufen."
       },
       "smallGuildXp": {
         "name": "{emote:shopItems.smallGuildXp} Ein bisschen XP für Ihre Gilde",
@@ -2408,7 +2408,7 @@
         ]
       },
       "questMasterBadge": {
-        "name": "{emote:badges.mission_completer} Abzeichen \"Meister der Quests\"",
+        "name": "{emote:badges.mission_completer} Abzeichen \"Questmeister\"",
         "info": "Sie erhalten das Abzeichen innerhalb weniger Stunden nach der Zahlung. Weitere Informationen über Abzeichen erhalten Sie mit dem Befehl {command:help}."
       },
       "remedyHerbalTea": {
@@ -2471,7 +2471,7 @@
       "refuse": "Weiter ausruhen",
       "cancel": "Liegen bleiben",
       "why": "Wie kommt der Betrag zustande?",
-      "explanation": "Die Reparaturkosten hängen von Ihrer Waffe, Ihrer Rüstung und Ihrem angelegten Gegenstand ab, einschließlich Verbesserungen und Verzauberungen. Es zählt der höchste Betrag im Vergleich zwischen Ihrer aktuellen Ausrüstung und der Ausrüstung bei den letzten {{count, number}} großen Ereignissen. Ihre Stufe bestimmt die Schuldengrenze.",
+      "explanation": "Die Reparaturkosten hängen von Ihrer Waffe, Ihrer Rüstung und Ihrem Gegenstand ab, einschließlich Verbesserungen und Verzauberungen. Es zählt der höchste Betrag im Vergleich zwischen Ihrer aktuellen Ausrüstung und der Ausrüstung bei den letzten {{count, number}} großen Ereignissen. Ihre Stufe bestimmt die Schuldengrenze.",
       "frozen": "Sie können reisen und Geld verdienen, es aber erst nach Tilgung Ihrer Schulden wieder ausgeben.",
       "changed": "Die Kosten der Rückkehr haben sich geändert. Es wurde nichts abgezogen. Rufen Sie {command:respawn} erneut auf, um die neuen Bedingungen zu sehen."
     },
@@ -2492,14 +2492,14 @@
   "notifications": {
     "types": {
       "report": "Berichte",
-      "alterationsEnded": "Ende von Statuseffekten und Erholung nach einem K. o.",
+      "alterationsEnded": "Ende von Zustandsveränderungen und Erholung nach einem K. o.",
       "guildDaily": "Gildenbelohnungen",
       "playerFreedFromJail": "Entlassung aus dem Gefängnis",
       "fightChallenge": "Von einem anderen Spieler angegriffen",
       "guildKick": "Ausschluss aus der Gilde",
       "guildStatusChange": "Änderung des Status innerhalb der Gilde",
       "energy": "Energie regeneriert",
-      "dailyBonus": "Täglicher Bonus",
+      "dailyBonus": "Tagesbonus",
       "petExpedition": "Expedition des Begleiters beendet",
       "gardenPlantReady": "Erntefertige Gartenpflanze",
       "gardenAllPlantsReady": "Alle Pflanzen im Garten erntereif",
@@ -2601,7 +2601,7 @@
             },
             "lunarMoss": {
               "label": "{emote:plants.3} $t(models:plants.3) pflanzen",
-              "hint": "• Mindeststufe: {{level}}\n• Nach Wahl: ein **fliegender Begleiter**, eine **Übernachtung in der Herberge** von weniger als {{innNightHours}} Stunden oder eine **nächtliche Begegnung** ({{nightStart}} Stunden – {{nightEnd}} Stunden)"
+              "hint": "• Mindeststufe: {{level}}\n• Nach Wahl: ein **fliegender Begleiter**, eine **Übernachtung im Gasthaus** von weniger als {{innNightHours}} Stunden oder eine **nächtliche Begegnung** ({{nightStart}} Uhr – {{nightEnd}} Uhr)"
             },
             "ironRoot": {
               "label": "{emote:plants.4} $t(models:plants.4) pflanzen",
@@ -2609,7 +2609,7 @@
             },
             "nightMushroom": {
               "label": "{emote:plants.5} $t(models:plants.5) pflanzen",
-              "hint": "• Mindeststufe: {{level}}\n• Nach Wahl: ein **nächtlicher Begleiter**, eine **Übernachtung in der Herberge** von weniger als {{innNightHours}} Stunden oder eine **nächtliche Begegnung** ({{nightStart}} Stunden – {{nightEnd}} Stunden)"
+              "hint": "• Mindeststufe: {{level}}\n• Nach Wahl: ein **nächtlicher Begleiter**, eine **Übernachtung im Gasthaus** von weniger als {{innNightHours}} Stunden oder eine **nächtliche Begegnung** ({{nightStart}} Uhr – {{nightEnd}} Uhr)"
             },
             "venomousLeaf": {
               "label": "{emote:plants.6} $t(models:plants.6) pflanzen",
@@ -2801,7 +2801,7 @@
     "subcategories": {
       "campaignCurrent": "{emote:missions.campaign} **Kampagne ({{current}}/{{max}})**",
       "campaignCompleted": "{emote:missions.campaign} **Kampagne beendet**",
-      "daily": "\n{emote:missions.daily} **Tägliche Mission**",
+      "daily": "\n{emote:missions.daily} **Tagesmission**",
       "sideMissions": "\n{emote:missions.sideMission} **Nebenmissionen ({{current}}/{{max}})**"
     },
     "dailyFinished": "Sie haben die heutige Mission abgeschlossen! Kommen Sie {{time}} wieder.",
@@ -2819,7 +2819,7 @@
     "rewards": {
       "personalXP": "{emote:unitValues.xp} | Die Mitglieder der Gilde haben Erfahrung erhalten. `+ {{quantity, number}} {emote:unitValues.xp}`.",
       "guildXP": "{emote:unitValues.xp} | Die Gilde hat Erfahrung erhalten. `+ {{quantity, number}} {emote:unitValues.xp}`",
-      "guildPoints": "{emote:unitValues.guildPoint} | Verdiente Gildenpunkte: `+ {{quantity, number}}` {emote:unitValues.guildPoint}. Die Gildenkasse erhöht sich um denselben Betrag.",
+      "guildPoints": "{emote:unitValues.guildPoint} | Gewonnene Gildenpunkte: `+ {{quantity, number}}` {emote:unitValues.guildPoint}. Die Gildenkasse erhöht sich um denselben Betrag.",
       "money": "{emote:unitValues.money} | Die Mitglieder der Gilde haben `{{quantity, number}} {emote:unitValues.money}` erhalten.",
       "item": "{emote:rewards.item} | Die Mitglieder der Gilde haben einen zufälligen Gegenstand erhalten.",
       "badge": "{emote:badges.powerful_guild} | Die Mitglieder der Gilde haben ein Abzeichen erhalten.",
@@ -2828,7 +2828,7 @@
       "advanceTime": "{emote:unitValues.time} | Die Mitglieder der Gilde sind um {{quantity}}h vorgerückt.",
       "partialHeal": "{emote:rewards.partialHeal} | Die Mitglieder der Gilde wurden teilweise geheilt. `+ {{quantity, number}} {emote:unitValues.health}`",
       "alterationHeal": "{emote:shopItems.healAlteration} | Die Zustandsveränderungen von Gildenmitgliedern wurden entfernt. Gesunde Mitglieder wurden teilweise geheilt. `+ {{quantity, number}} {emote:unitValues.health}`",
-      "alterationNoHeal": "{emote:shopItems.healAlteration} | Die Statusveränderungen von Gildenmitgliedern wurden entfernt.",
+      "alterationNoHeal": "{emote:shopItems.healAlteration} | Die Zustandsveränderungen von Gildenmitgliedern wurden entfernt.",
       "petFood": "{emote:foods.commonFood} {{quantity, number}} Süßigkeiten wurden dem Inventar Ihrer Gilde hinzugefügt.",
       "pet_male": "{emote:pets.{{petId}}.emoteMale} | Ein Begleiter ist in die Gildenunterkunft eingezogen: **{{pet}}**",
       "pet_female": "{emote:pets.{{petId}}.emoteFemale} | Ein Begleiter ist in die Gildenunterkunft eingezogen: **{{pet}}**"
@@ -2843,7 +2843,7 @@
     "title": "{{pseudo}}, Sie haben Ihre tägliche Belohnung erhalten!",
     "description": "{emote:unitValues.{{nature}}} $t(commands:daily.natureText.{{nature}}) **{{value}}**!",
     "natureText": {
-      "health": "Gewonnenes Leben:",
+      "health": "Gewonnene Lebenspunkte:",
       "energy": "Gewonnene Energie:",
       "money": "Verdientes Geld:",
       "time": "Sie sind vorgerückt um"
@@ -2870,7 +2870,7 @@
     "error": {
       "cannotBuy": "Sie haben nicht genug Edelsteine, um diesen Gegenstand zu kaufen! Ihnen fehlen `{missingMoney}{emote:unitValues.gem}`.",
       "canceledPurchase": "Transaktion abgebrochen!",
-      "alreadyHadBadge": "Sie besitzen bereits das Abzeichen \"Meister der Quests\". Sie können nicht mehr Ehrungen erhalten, als Sie bereits besitzen!",
+      "alreadyHadBadge": "Sie besitzen bereits das Abzeichen \"Questmeister\". Sie können nicht mehr Ehrungen erhalten, als Sie bereits besitzen!",
       "leaveShop": "Sie haben den Laden verlassen.",
       "alreadyBoughtPointsThisWeek": "Sie haben diese Woche bereits Punkte gekauft. Kommen Sie nächste Woche wieder, um Punkte zu kaufen!",
       "noMissionToSkip": "Sie haben keine Mission, die Sie überspringen können!",
@@ -2942,8 +2942,8 @@
       "draw": "{emote:commands.report} | **{{player1}} und {{player2}} beenden ihren Kampf mit einem Unentschieden!**\n\n",
       "win": "{emote:commands.report}| **{{winner}} gewinnt den Kampf gegen {{loser}}**\n\n",
       "gameStats": "{emote:fightCommand.gameStats} | Kampfstatistiken\n- **Runden**: {{turn}}/{{maxTurn}}\n- **Kampfzeit**: {{time}}",
-      "gameStatsProlongation": "{emote:fightCommand.gameStats} | Kampfstatistik\n- **Runden**: {{turn}}/{{maxTurn}} (Verlängerungen)\n- **Kampfzeit**: {{time}}",
-      "fighterStats": "\n\n{emote:fightCommand.fighterStats} | Statistiken von {{pseudo}}\n- **Endgültiges Leben**: {{energy, number}}/{{maxEnergy, number}} {emote:unitValues.energy}"
+      "gameStatsProlongation": "{emote:fightCommand.gameStats} | Kampfstatistiken\n- **Runden**: {{turn}}/{{maxTurn}} (Verlängerungen)\n- **Kampfzeit**: {{time}}",
+      "fighterStats": "\n\n{emote:fightCommand.fighterStats} | Statistiken von {{pseudo}}\n- **Lebenspunkte am Ende**: {{energy, number}}/{{maxEnergy, number}} {emote:unitValues.energy}"
     },
     "petReactions": {
       "loveGain": [
@@ -2978,7 +2978,7 @@
         "{{pet}} bleibt stoisch, wie ein perfekt disziplinierter Gefährte.",
         "{{pet}} zeigt einen maßvollen Stolz, der für eine ausgezeichnete Dressur charakteristisch ist.",
         "{{pet}} behält seine gefasste Haltung bei, die ein Zeichen für eine tadellose Erziehung ist.",
-        "{{pet}} bewahrt völlig die Ruhe, wie jeder hervorragend abgerichtete Begleiter.",
+        "{{pet}} bewahrt völlig die Ruhe, wie jeder hervorragend dressierte Begleiter.",
         "{{pet}} behält seine gewohnte Haltung, die das Ergebnis einer strengen Dressur ist.",
         "{{pet}} bleibt unbeeindruckt, was ein Beweis für seine perfekte Konditionierung ist.",
         "{{pet}} zeigt eine ruhige Würde, die für eine gute Dressur charakteristisch ist.",
@@ -2988,7 +2988,7 @@
         "{{pet}} behält die Fassung, wie ein perfekt ausgebildeter Gefährte.",
         "{{pet}} zeigt eine kontrollierte Gelassenheit, die das Ergebnis einer ausgezeichneten Dressur ist.",
         "{{pet}} behält seine Contenance bei, was ein Zeichen für tadellose Disziplin ist.",
-        "{{pet}} bleibt gelassen, wie jedes prächtig abgerichtete Tier."
+        "{{pet}} bleibt gelassen, wie jedes prächtig dressierte Tier."
       ]
     },
     "fightActionChoose": {
@@ -3109,15 +3109,15 @@
       "title": "{emote:fightCommand.gloryChange} Kampfbelohnungen",
       "scoreAndMoneyField": "Belohnungen für den Kampf",
       "petLoveField": "Beziehung zum Begleiter",
-      "noReward": "{{player}} bewies, warum er als einer der Besten gilt, und gewann das Spiel mühelos.",
-      "points": "{emote:unitValues.score} Verdiente Punkte: **{{count, number}}**",
+      "noReward": "{{player}} bewies, warum er als einer der Besten gilt, und gewann den Kampf mühelos.",
+      "points": "{emote:unitValues.score} Gewonnene Punkte: **{{count, number}}**",
       "money": "{emote:unitValues.money} Verdientes Geld: **{{count, number}}**",
       "gloryField": "Ruhmesänderungen",
-      "gloryNegative": "**{{player}} :** - {{count}} {emote:unitValues.glory}\n",
-      "gloryPositive": "**{{player}} :** + {{count}} {emote:unitValues.glory}\n",
+      "gloryNegative": "**{{player}}:** - {{count}} {emote:unitValues.glory}\n",
+      "gloryPositive": "**{{player}}:** + {{count}} {emote:unitValues.glory}\n",
       "leagueField": "Änderungen in den Ligen",
-      "leagueChangeUp": "{emote:other.leagueUp} **{{player}} :** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
-      "leagueChangeDown": "{emote:other.leagueDown} **{{player}} :** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
+      "leagueChangeUp": "{emote:other.leagueUp} **{{player}}:** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
+      "leagueChangeDown": "{emote:other.leagueDown} **{{player}}:** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
       "higherEloWins": [
         "{{winner}} setzt sich mit einer markanten Leistung auf dem Spielfeld durch.",
         "{{loser}} gab alles, aber {{winner}} zeigte eine bessere Kontrolle über sein Spiel.",
@@ -3127,43 +3127,43 @@
         "{{winner}} überrollte {{loser}} mit einer dominanten Leistung.",
         "{{loser}} gab sein Bestes, aber er war deutlich unter dem Niveau von {{winner}}.",
         "Der Talentunterschied zwischen den beiden Spielern war in diesem Kampf ausschlaggebend.",
-        "{{winner}} bewies, warum er als einer der Besten gilt, indem er das Spiel mühelos gewann.",
+        "{{winner}} bewies, warum er als einer der Besten gilt, indem er den Kampf mühelos gewann.",
         "{{loser}} kann diese Niederlage als Gelegenheit nehmen, um zu lernen und sich für künftige Kämpfe zu verbessern."
       ],
       "lowestEloWins": [
         "Das Unerwartete geschah in diesem Kampf, {{winner}} gewann gegen einen erfahreneren Gegner.",
         "{{loser}} hat seinen Gegner vielleicht unterschätzt, denn {{winner}} zeigte eine unerschütterliche Entschlossenheit.",
-        "Trotz des Talentunterschieds gelang es {{winner}}, das Spiel mit einer soliden Strategie zu gewinnen.",
-        "Es war kein einfaches Spiel, aber {{winner}} hat bewiesen, dass er mit den talentiertesten Spielern mithalten kann.",
+        "Trotz des Talentunterschieds gelang es {{winner}}, den Kampf mit einer soliden Strategie zu gewinnen.",
+        "Es war kein einfacher Kampf, aber {{winner}} hat bewiesen, dass er mit den talentiertesten Spielern mithalten kann.",
         "Dieser Kampf war sicherlich ein Wendepunkt in der Karriere von {{winner}}, der seine Entschlossenheit und seine Fähigkeit, die Erfahrensten zu besiegen, unter Beweis gestellt hat.",
-        "{{winner}} übertraf die Erwartungen, indem er das enge Match gegen einen talentierteren Gegner gewann.",
+        "{{winner}} übertraf die Erwartungen, indem er den engen Kampf gegen einen talentierteren Gegner gewann.",
         "{{loser}} hat seinen Gegner vielleicht unterschätzt, denn {{winner}} zeigte eine unerschütterliche Entschlossenheit.",
         "Trotz des Niveauunterschieds konnte {{winner}} den Kampf dank einer klugen Strategie für sich entscheiden.",
-        "Es war kein einfaches Spiel, aber {{winner}} hat bewiesen, dass er mit den talentiertesten Spielern mithalten kann.",
-        "{{winner}} hat sicherlich einen bedeutenden Schritt nach vorne in seiner Karriere gemacht, indem er dieses schwierige Spiel gewonnen hat."
+        "Es war kein einfacher Kampf, aber {{winner}} hat bewiesen, dass er mit den talentiertesten Spielern mithalten kann.",
+        "{{winner}} hat sicherlich einen bedeutenden Schritt nach vorne in seiner Karriere gemacht, indem er diesen schwierigen Kampf gewonnen hat."
       ],
       "draw": [
-        "Das Spiel war ein hart umkämpftes Duell zwischen zwei talentierten Spielern.",
-        "{{player1}} und {{player2}} zeigten während des gesamten Spiels eine unerschütterliche Entschlossenheit.",
+        "Der Kampf war ein hart umkämpftes Duell zwischen zwei talentierten Spielern.",
+        "{{player1}} und {{player2}} zeigten während des gesamten Kampfes eine unerschütterliche Entschlossenheit.",
         "Keiner der beiden Spieler konnte sich den entscheidenden Vorteil verschaffen, was zu einem unerwarteten Unentschieden führte.",
-        "Dieses Spiel wird wahrscheinlich als eines der engsten und spannendsten in der Geschichte angesehen werden.",
+        "Dieser Kampf wird wahrscheinlich als einer der engsten und spannendsten in der Geschichte angesehen werden.",
         "{{player1}} und {{player2}} lieferten sich einen harten Kampf voller Entschlossenheit.",
-        "Trotz des Niveauunterschieds gaben beide Spieler alles, um das Spiel zu gewinnen.",
+        "Trotz des Niveauunterschieds gaben beide Spieler alles, um den Kampf zu gewinnen.",
         "Keiner der beiden konnte sich den entscheidenden Vorteil verschaffen, was zu einem überraschenden Unentschieden führte.",
         "Keiner der beiden Spieler konnte sich den entscheidenden Vorteil verschaffen, was zu einem Unentschieden führte.",
-        "Dieses Spiel wird wahrscheinlich als eines der engsten und spannendsten in der Geschichte angesehen werden.",
-        "{{player1}} und {{player2}} haben beide in diesem epischen Match gezeigt, warum sie als talentierte Wettkämpfer gelten."
+        "Dieser Kampf wird wahrscheinlich als einer der engsten und spannendsten in der Geschichte angesehen werden.",
+        "{{player1}} und {{player2}} haben beide in diesem epischen Kampf gezeigt, warum sie als talentierte Wettkämpfer gelten."
       ],
       "sameElo": [
-        "Das Spiel war ein spannendes Duell zwischen zwei gleichwertigen Spielern.",
+        "Der Kampf war ein spannendes Duell zwischen zwei gleichwertigen Spielern.",
         "{{player1}} und {{player2}} lieferten beide eine solide und ausgeglichene Leistung.",
-        "Es war ein sehr enges Spiel mit klugen Taktiken auf beiden Seiten.",
-        "Die Zuschauer erlebten ein episches Match zwischen zwei talentierten Spielern, die sich auf Augenhöhe begegneten."
+        "Es war ein sehr enger Kampf mit klugen Taktiken auf beiden Seiten.",
+        "Die Zuschauer erlebten einen epischen Kampf zwischen zwei talentierten Spielern, die sich auf Augenhöhe begegneten."
       ]
     },
     "kingGuard": {
       "displayName": "Wache {{name}}",
-      "unnamed": "ein königlicher Wächter",
+      "unnamed": "eine Wache des Königs",
       "outcome": {
         "win": "Es stand kein Gegner zur Verfügung: {{player}} trat gegen {{guard}}, einen Königswächter, an und besiegte ihn. Bei diesem Kampf ging es nicht um Ruhm.",
         "win_female": "Es stand kein Gegner zur Verfügung: {{player}} trat gegen {{guard}}, eine Wächterin des Königs, an und besiegte sie. Bei diesem Kampf ging es nicht um Ruhm.",
@@ -3214,7 +3214,7 @@
     "descriptionNoBonus": "{emote:unitValues.{{nature}}} Sie konsumieren einen Trank... Er scheint nicht sehr wirksam zu sein",
     "description": "{emote:unitValues.{{nature}}} $t(commands:drink.natureText.{{nature}}) **{{value}}**!",
     "natureText": {
-      "health": "Gewonnenes Leben:",
+      "health": "Gewonnene Lebenspunkte:",
       "energy": "Gewonnene Energie:",
       "time": "Vorgerückt in der Zeit um"
     },
@@ -3234,10 +3234,10 @@
   "petSell": {
     "noPet": "Sie haben keinen Begleiter zu verkaufen!",
     "petOnExpedition": "Ihr Begleiter befindet sich derzeit auf einer Expedition und kann nicht verkauft werden.",
-    "noGuild": "Sie können Ihren Begleiter nicht verkaufen, weil Sie in keiner Gilde sind. Der Verkauf eines Begleiters füllt nämlich die Schatzkammer Ihrer Gilde.",
-    "isFeisty": "Sie können einen galligen Begleiter nicht verkaufen.",
+    "noGuild": "Sie können Ihren Begleiter nicht verkaufen, weil Sie in keiner Gilde sind. Der Verkauf eines Begleiters füllt nämlich die Kasse Ihrer Gilde.",
+    "isFeisty": "Sie können einen boshaften Begleiter nicht verkaufen.",
     "badPrice": "Der Preis muss höher als `{{minPrice}}{emote:unitValues.money}` und niedriger als `{{maxPrice}}{emote:unitValues.money}` sein.",
-    "onlyInitiatorCanCancel": "Nur der Initiator eines Verkaufs kann diesen stornieren!",
+    "onlyInitiatorCanCancel": "Nur der Initiator eines Verkaufs kann diesen abbrechen!",
     "canceled": "Der Verkauf wurde abgebrochen!",
     "cantSellToYourself": "Es ist unmöglich, einen Begleiter an sich selbst zu verkaufen!",
     "noOneAvailable": "Leider scheint niemand verfügbar zu sein, der Ihren Begleiter kaufen möchte. Ihr Verkauf wurde abgebrochen.",
@@ -3251,7 +3251,7 @@
     "petFieldName": "Verkaufter Begleiter:",
     "sellFooter": "Weitere Informationen über den Verkauf von Begleitern erhalten Sie mit dem Befehl help petsell.",
     "successTitle": "{{pseudo}}, erfolgreiche Transaktion!",
-    "successDescription": "{{pet}} folgt Ihnen nun. Kümmern Sie sich gut darum!\n\n{emote:unitValues.money} **{{treasury, number}}** wurden der Schatzkammer der Gilde **{{guildName}}** hinzugefügt."
+    "successDescription": "{{pet}} folgt Ihnen nun. Kümmern Sie sich gut darum!\n\n{emote:unitValues.money} **{{treasury, number}}** wurden der Kasse der Gilde **{{guildName}}** hinzugefügt."
   },
   "defense": {
     "title": "Verteidigungsstil von {{pseudo}}",
@@ -3297,7 +3297,7 @@
       },
       "paladinCrusader": {
         "name": "Kreuzritter",
-        "description": "Lädt mitten im Kampf seine ultimative Attacke auf, setzt seine göttlichen Angriffe am Ende des Kampfes ein und trifft einen Gegner, der bereits unter einer Zustandsveränderung leidet, mit dem Schildangriff oder dem Rammangriff."
+        "description": "Lädt mitten im Kampf seinen ultimativen Angriff auf, setzt seine göttlichen Angriffe am Ende des Kampfes ein und trifft einen Gegner, der bereits unter einer Zustandsveränderung leidet, mit dem Schildangriff oder dem Rammangriff."
       },
       "paladinJusticar": {
         "name": "Rächer",
@@ -3398,26 +3398,26 @@
     "selectMenuDescThrow": "Wegwerfen {emote:other.trash}"
   },
   "petTransfer": {
-    "anotherPlayerTransferring": "Das Mitglied Ihrer Gilde **{{playerName}}** ist gerade dabei, einen Begleiter zu übertragen. Bitte versuchen Sie es später noch einmal.",
-    "transferCancelled": "Der Transfer wurde abgebrochen.",
-    "situationChanged": "Bei der Übertragung ist etwas schief gelaufen. Bitte versuchen Sie es noch einmal.",
+    "anotherPlayerTransferring": "Das Mitglied Ihrer Gilde **{{playerName}}** ist gerade dabei, einen Begleiter zu verlegen. Bitte versuchen Sie es später noch einmal.",
+    "transferCancelled": "Die Verlegung wurde abgebrochen.",
+    "situationChanged": "Bei der Verlegung ist etwas schief gelaufen. Bitte versuchen Sie es noch einmal.",
     "noPet": "Sie haben keinen Begleiter, den Sie verlegen können, und die Unterkunft Ihrer Gilde ist leer.",
-    "confirmTransferTitle": "{{pseudo}}, die Übertragung wurde durchgeführt.",
+    "confirmTransferTitle": "{{pseudo}}, die Verlegung wurde durchgeführt.",
     "confirmSwitch": "**{{oldPet}}** bleibt nun in der Unterkunft und **{{newPet}}** folgt Ihnen!",
     "confirmDeposit": "Sie haben **{{oldPet}}** in der Unterkunft Ihrer Gilde abgegeben!",
     "confirmWithdraw": "**{{newPet}}** folgt Ihnen von nun an!",
-    "chooseActionTitle": "Transfer eines Begleiters",
+    "chooseActionTitle": "Verlegung eines Begleiters",
     "chooseActionDesc": "Wählen Sie eine Aktion, die Sie durchführen möchten:",
     "depositButton": "{{pet}} in der Unterkunft abgeben",
     "withdrawButton": "Begleiter aus der Unterkunft holen",
     "switchButton": "{{pet}} gegen einen Begleiter aus der Unterkunft tauschen",
-    "refuseButton": "Übertragung abbrechen",
+    "refuseButton": "Verlegung abbrechen",
     "backButton": "Zurück",
-    "withdrawPlaceholder": "Wählen Sie einen Begleiter zum Entfernen",
+    "withdrawPlaceholder": "Wählen Sie einen Begleiter zum Mitnehmen",
     "switchPlaceholder": "Begleiter wählen, der gegen {{pet}} getauscht wird",
     "selectMenuPetDetails": "{{rarity}} | {{sex}} | {{loveLevel}}",
-    "feistyError": "Sie können einen galligen Begleiter nicht übertragen.",
-    "petOnExpedition": "Ihr Begleiter befindet sich derzeit auf einer Expedition und kann nicht übertragen werden."
+    "feistyError": "Sie können einen boshaften Begleiter nicht verlegen.",
+    "petOnExpedition": "Ihr Begleiter befindet sich derzeit auf einer Expedition und kann nicht verlegt werden."
   },
   "petFeed": {
     "noPet": "Sie haben keinen Begleiter!",
@@ -3457,13 +3457,13 @@
     },
     "title": "{{pseudo}}, Sie haben Ihre Liga-Belohnung erhalten!",
     "description": {
-      "first": "Sie haben die vorherige Liga mit **{{glory, number}} Ruhm beendet. {emote:unitValues.glory}**\n\n**Sie schließen auf dem $t(models:ordinals.get, {\"count\": {{rank}}, \"context\":\"feminine\", \"ordinal\": true}) Platz ab!**\nIhre endgültige Liga ist: **{emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}})**.\n\n{emote:unitValues.money} Verdientes Geld: **{{money, number}}**!\n{emote:unitValues.xp} Gewonnene Erfahrung: **{{xp, number}}**!\n{emote:unitValues.score} Verdiente Punkte: **{{score, number}}**!\n{emote:unitValues.glory} Am Ende der Saison wurde Ihnen ein Abzeichen verliehen.\n{emote:rewards.item} Sie erhalten eine zufällige Ausrüstung!",
-      "other": "Sie haben die vorherige Liga mit **{{glory, number}} Ruhm beendet. {emote:unitValues.glory}**\n\n Sie schließen auf dem $t(models:ordinals.get, {\"count\": {{rank}}, \"ordinal\": true}) Platz ab!\nIhre endgültige Liga ist: **{emote:leagues.{{leagueId}}}$t(models:leagues.{{leagueId}})**.\n\n{emote:unitValues.money} Verdientes Geld: **{{money, number}}**!\n{emote:unitValues.xp} Gewonnene Erfahrung: **{{xp, number}}**!\n{emote:unitValues.score} Verdiente Punkte: **{{score, number}}**!\n{emote:rewards.item} Sie erhalten eine zufällige Ausrüstung!"
+      "first": "Sie haben die vorherige Liga mit **{{glory, number}} Ruhm beendet. {emote:unitValues.glory}**\n\n**Sie schließen auf dem $t(models:ordinals.get, {\"count\": {{rank}}, \"context\":\"feminine\", \"ordinal\": true}) Platz ab!**\nIhre endgültige Liga ist: **{emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}})**.\n\n{emote:unitValues.money} Verdientes Geld: **{{money, number}}**!\n{emote:unitValues.xp} Gewonnene Erfahrung: **{{xp, number}}**!\n{emote:unitValues.score} Gewonnene Punkte: **{{score, number}}**!\n{emote:unitValues.glory} Am Ende der Saison wurde Ihnen ein Abzeichen verliehen.\n{emote:rewards.item} Sie erhalten eine zufällige Ausrüstung!",
+      "other": "Sie haben die vorherige Liga mit **{{glory, number}} Ruhm beendet. {emote:unitValues.glory}**\n\n Sie schließen auf dem $t(models:ordinals.get, {\"count\": {{rank}}, \"ordinal\": true}) Platz ab!\nIhre endgültige Liga ist: **{emote:leagues.{{leagueId}}}$t(models:leagues.{{leagueId}})**.\n\n{emote:unitValues.money} Verdientes Geld: **{{money, number}}**!\n{emote:unitValues.xp} Gewonnene Erfahrung: **{{xp, number}}**!\n{emote:unitValues.score} Gewonnene Punkte: **{{score, number}}**!\n{emote:rewards.item} Sie erhalten eine zufällige Ausrüstung!"
     }
   },
   "guildStorage": {
     "embed": {
-      "title": "Lagerhaus der Gilde {{guildName}}",
+      "title": "Lager der Gilde {{guildName}}",
       "descriptionTitle": "**Nahrung**: ",
       "description": "Nahrung dient dazu, alle Ihre Begleiter zu füttern. Wenn Sie keine mehr haben, können Sie in der Stadt welche kaufen."
     },
@@ -3536,17 +3536,17 @@
       "down": " ({emote:other.leagueDown} {emote:leagues.{{oldLeagueId}}} $t(models:leagues.{{oldLeagueId}}) -> {emote:leagues.{{newLeagueId}}} $t(models:leagues.{{newLeagueId}}))"
     },
     "kingGuardStats": {
-      "openButton": "Königliche Garde",
+      "openButton": "Wachen des Königs",
       "backButton": "Verlauf",
       "title": "{emote:fightCommand.crossedSwords} Gegen die Wachen des Königs",
-      "bestDefeatedGuard": "**Bester besiegter Wächter:** {{guard}} ({emote:classes.{{classId}}} $t(models:classes.{{classId}}), St. {{level}}){{aboveLevel}}",
+      "bestDefeatedGuard": "**Beste besiegte Wache:** {{guard}} ({emote:classes.{{classId}}} $t(models:classes.{{classId}}), Stufe {{level}}){{aboveLevel}}",
       "bestDefeatedGuardHint": "*Die Wachen gewinnen oder verlieren im Laufe ihrer Kämpfe an Ansehen: Ihre beste besiegte Wache ist diejenige, die heute unter den von Ihnen besiegten Wachen am gefürchtetsten ist.*",
       "aboveLevel_one": ", {{count}} Stufe über Ihrer eigenen",
       "aboveLevel_other": ", {{count}} Stufen über Ihrer eigenen",
-      "noDefeatedGuard": "**Bester besiegter Wächter:** Bislang wurde noch kein Wächter besiegt",
-      "ranking": "**Rangliste:** {emote:announcements.trophy} {{rank, number}} / {{challengers, number}}",
+      "noDefeatedGuard": "**Beste besiegte Wache:** Bislang wurde noch keine Wache besiegt",
+      "ranking": "**Platzierung:** {emote:announcements.trophy} {{rank, number}} / {{challengers, number}}",
       "tally": "**Bilanz:** {emote:fightHistory.won} Siege: {{won, number}} · {emote:fightHistory.lost} Niederlagen: {{lost, number}} · {emote:fightHistory.draw} Unentschieden: {{draw, number}}",
-      "leaderboardTitle": "{emote:other.crown} **Ehrenliste der Garde**",
+      "leaderboardTitle": "{emote:other.crown} **Ehrentafel der Garde**",
       "leaderboardEntry": "{{badge}} {{rank, number}}. **{{name}}**: {{guard}} {emote:classes.{{classId}}}, Stufe {{level}}",
       "you": "Sie"
     },
@@ -3580,7 +3580,7 @@
     "skyTrigger": "ein Himmelskörper, der ganz nah an der Erde vorbeigezogen ist"
   },
   "guildDomain": {
-    "buildingRequired": "Das Gebäude **{{building}}** muss gebaut werden, um auf diese Funktion zugreifen zu können. Begeben Sie sich in den Bereich Ihrer Gilde, um es zu bauen.",
+    "buildingRequired": "Das Gebäude **{{building}}** muss gebaut werden, um auf diese Funktion zugreifen zu können. Begeben Sie sich zum Anwesen Ihrer Gilde, um es zu bauen.",
     "buildings": {
       "shop": {
         "name": "Gildenladen",

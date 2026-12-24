@@ -250,7 +250,7 @@
     "name": "gildeverlassen"
   },
   "daily": {
-    "description": "Benutzen Sie Ihren ausgerüsteten Gegenstand, um einen täglichen Bonus zu erhalten.",
+    "description": "Benutzen Sie Ihren ausgerüsteten Gegenstand, um einen Tagesbonus zu erhalten.",
     "name": "tagesbonus"
   },
   "unlock": {
@@ -272,7 +272,7 @@
     "name": "rangliste",
     "subcommands": {
       "score": {
-        "description": "Zeigt die Rangfolge der Spieler nach ihrer Punktzahl an.",
+        "description": "Zeigt die Rangliste der Spieler nach ihrer Punktzahl an.",
         "name": "punktestand"
       },
       "glory": {
@@ -280,7 +280,7 @@
         "name": "ruhmreich"
       },
       "guild": {
-        "description": "Anzeige der Rangfolge der Gilden nach Punkten.",
+        "description": "Anzeige der Rangliste der Gilden nach Punkten.",
         "name": "gilde"
       }
     },

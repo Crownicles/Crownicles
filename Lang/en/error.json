@@ -32,7 +32,7 @@
     "petTransfer": "pet transfer",
     "petExpedition": "ongoing expedition consultation",
     "petExpeditionChoice": "choosing an expedition",
-    "pveIsland": "PVE island small event",
+    "pveIsland": "PvE island small event",
     "report": "report",
     "reportCommand": "report command",
     "reportUseTokens": "token use confirmation",
@@ -69,7 +69,7 @@
   "alreadyInAGuild": "You already belong to a guild.",
   "petDoesntExist": "No pet was found.",
   "pleaseWaitForHeal": "Please wait until your status alteration has been cured before continuing to play: {{time}}",
-  "pleaseWaitForHisHeal": "Please wait until their status alteration recovery is complete: {{time}}",
+  "pleaseWaitForHisHeal": "Please wait until their status alteration has been cured: {{time}}",
   "notEnoughMoney": "You don't have enough money to perform this action. You are missing {{money, number}} {emote:unitValues.money}.",
   "cooldownPetFree": "You can only release one pet per hour. You will be able to release another one {{remainingTime}}.",
   "unknownPlayer": "Nickname 404",
@@ -107,8 +107,8 @@
       "other": "{{pseudo}} is currently K.O!"
     },
     "sleeping": {
-      "self": "You are currently sleeping!",
-      "other": "{{pseudo}} is currently sleeping!"
+      "self": "You are currently asleep!",
+      "other": "{{pseudo}} is currently asleep!"
     },
     "drunk": {
       "self": "You are currently drunk!",
@@ -127,12 +127,12 @@
       "other": "{{pseudo}} is currently injured!"
     },
     "sick": {
-      "self": "You are currently ill!",
-      "other": "{{pseudo}} is currently ill!"
+      "self": "You are currently sick!",
+      "other": "{{pseudo}} is currently sick!"
     },
     "jailed": {
-      "self": "You are currently jailed!",
-      "other": "{{pseudo}} is currently jailed!"
+      "self": "You are currently imprisoned!",
+      "other": "{{pseudo}} is currently imprisoned!"
     },
     "injured": {
       "self": "You are currently seriously injured!",
@@ -151,8 +151,8 @@
       "other": "{{pseudo}} is currently dazed!"
     },
     "scared": {
-      "self": "You are currently frightened!",
-      "other": "{{pseudo}} is currently frightened!"
+      "self": "You are currently scared!",
+      "other": "{{pseudo}} is currently scared!"
     },
     "lost": {
       "self": "You are currently lost!",
@@ -236,7 +236,7 @@
   "internalError": "$t(error:aDevMessedUp)\n\nBy providing the following information, you'll help us identify the source of the problem more quickly:\n```\n{{reason}}\n```",
   "commandNotAvailableHere": "This command cannot be used at this location.",
   "oracleNotMet": "This command is not yet available to you.",
-  "guildFoodStorageFull": "You have received **{{quantity, number}}x {{food}}**, but your guild's food supply is full. The food has been thrown away.",
+  "guildFoodStorageFull": "You have received **{{quantity, number}}x {{food}}**, but your guild's food storage is full. The food has been thrown away.",
   "fightBugged": "The fight was canceled because there was a technical problem. This is usually due to the deletion of a message needed for the fight, or to a permission issue.",
   "resetIsNow": "{emote:announcements.trophy} The weekly ranking is currently being reset. The winner will soon be announced on the bot's server! The game will resume in less than 5 minutes!",
   "seasonEndIsNow": "{emote:unitValues.glory} The fighting season is being reset! The winner will be announced shortly on the bot's server! The game will resume in less than 20 minutes!",

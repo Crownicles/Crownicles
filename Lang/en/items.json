@@ -43,8 +43,8 @@
   "weaponsFieldName": "Weapon:",
   "mainItemsFieldNoUpgradeNoEnchant": "**{{emote}} {{name}}** | {{rarity}} | {{values}}",
   "mainItemsFieldNoUpgradeEnchant": "**{{emote}} {{name}}** | {{rarity}} | {{values}} | {{enchantEmote}} {{enchant}}",
-  "mainItemsFieldUpgrade": "**{{emote}} {{name}} (lvl {{level}})** | {{rarity}} | {{values}}",
-  "mainItemsFieldUpgradeEnchant": "**{{emote}} {{name}} (lvl {{level}})** | {{rarity}} | {{values}} | {{enchantEmote}} {{enchant}}",
+  "mainItemsFieldUpgrade": "**{{emote}} {{name}} (Lv. {{level}})** | {{rarity}} | {{values}}",
+  "mainItemsFieldUpgradeEnchant": "**{{emote}} {{name}} (Lv. {{level}})** | {{rarity}} | {{values}} | {{enchantEmote}} {{enchant}}",
   "supportItemsField": "**{{emote}} {{name}}** | {{rarity}} | {{values}}",
   "enchantments": {
     "pvpAttack1": "PvP Attack I",

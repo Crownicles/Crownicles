@@ -284,10 +284,10 @@
   "leagueReward": {
     "intrigue": {
       "forest": [
-        "descubres una vieja cabaña de madera abandonada, decides explorarla y sólo descubres un viejo grimorio que parece llevar años tirado por ahí..."
+        "descubres una vieja cabaña de madera abandonada, decides explorarla y solo descubres un viejo grimorio que parece llevar años tirado por ahí..."
       ],
       "mountain": [
-        "descubres una vieja cabaña de madera abandonada, decides explorarla y sólo descubres un viejo grimorio que parece llevar años tirado por ahí..."
+        "descubres una vieja cabaña de madera abandonada, decides explorarla y solo descubres un viejo grimorio que parece llevar años tirado por ahí..."
       ],
       "desert": [
         "el viento barre la arena y descubre un viejo pergamino a tus pies..."
@@ -1056,7 +1056,7 @@
       },
       "winWeapon": {
         "ruins": [
-          "encuentras un antiguo fuerte en ruinas. Siempre en busca de equipo, decides registrarlo. Tras un rápido recorrido por las instalaciones, parece que sólo la armería sigue intacta. En la armería, entre los objetos oxidados e inservibles, encuentras un arma que parece estar en buen estado."
+          "encuentras un antiguo fuerte en ruinas. Siempre en busca de equipo, decides registrarlo. Tras un rápido recorrido por las instalaciones, parece que solo la armería sigue intacta. En la armería, entre los objetos oxidados e inservibles, encuentras un arma que parece estar en buen estado."
         ]
       }
     },
@@ -1216,16 +1216,16 @@
   "dwarfPetFan": {
     "intro": {
       "forest": [
-        "El viento sopla suavemente por las mesetas que rodean el monte Celestrum cuando, de repente, una voz áspera te llama. Talvar el Protector emerge de un bosquecillo, con su gastada bolsa de cuero repleta de semillas y remedios para criaturas heridas. Su rostro arrugado se ilumina cuando te acercas.",
-        "En los bosques cercanos al monte Celestrum, una decena de ardillas siguen en fila india a un viejo enano. Talvar el Amigo de las Bestias se detiene a tu altura, y las ardillas también."
+        "El viento sopla suavemente por las mesetas que rodean el Monte Celestrum cuando, de repente, una voz áspera te llama. Talvar el Protector emerge de un bosquecillo, con su gastada bolsa de cuero repleta de semillas y remedios para criaturas heridas. Su rostro arrugado se ilumina cuando te acercas.",
+        "En los bosques cercanos al Monte Celestrum, una decena de ardillas siguen en fila india a un viejo enano. Talvar el Amigo de las Bestias se detiene a tu altura, y las ardillas también."
       ],
       "mountain": [
-        "El aire puro de la montaña llena tus pulmones mientras caminas a la sombra del monte Celestrum. De repente, un melodioso silbido atrae tu atención: Talvar el Sabio emerge de un pequeño valle, acompañado de un enjambre de mariposas multicolores que danzan alrededor de su barba plateada.",
+        "El aire puro de la montaña llena tus pulmones mientras caminas a la sombra del Monte Celestrum. De repente, un melodioso silbido atrae tu atención: Talvar el Sabio emerge de un pequeño valle, acompañado de un enjambre de mariposas multicolores que danzan alrededor de su barba plateada.",
         "Un viejo enano baja la cuesta con un cabrito en brazos y la madre pisándole los talones. Talvar el Protector deja al pequeño en el suelo, lo mira irse corriendo y te saluda con una gran sonrisa."
       ],
       "plains": [
-        "El viento sopla suavemente por las mesetas que rodean el monte Celestrum cuando, de repente, una voz áspera te llama. Talvar el Protector emerge de un bosquecillo, con su gastada bolsa de cuero repleta de semillas y remedios para criaturas heridas. Su rostro arrugado se ilumina cuando te acercas.",
-        "En la ondulada llanura que se extiende al borde del monte Celestrum, distingues una figura encorvada que camina hacia ti, cojeando ligeramente. Talvar el Benévolo, famoso en toda la región por su devoción a los animales, te saluda con un amistoso gesto de su nudosa mano."
+        "El viento sopla suavemente por las mesetas que rodean el Monte Celestrum cuando, de repente, una voz áspera te llama. Talvar el Protector emerge de un bosquecillo, con su gastada bolsa de cuero repleta de semillas y remedios para criaturas heridas. Su rostro arrugado se ilumina cuando te acercas.",
+        "En la ondulada llanura que se extiende al borde del Monte Celestrum, distingues una figura encorvada que camina hacia ti, cojeando ligeramente. Talvar el Benévolo, famoso en toda la región por su devoción a los animales, te saluda con un amistoso gesto de su nudosa mano."
       ]
     }
   },
@@ -1592,10 +1592,10 @@
     "typesStories": {
       "wood": {
         "forest": [
-          "te topas con una arboleda de troncos robustos y ramas flexibles, perfectos para recoger madera. Coges el hacha y empiezas a cortar."
+          "te topas con una arboleda de troncos robustos y ramas flexibles, perfectos para recoger madera. Tomas el hacha y empiezas a cortar."
         ],
         "mountain": [
-          "un árbol torcido por el viento ha caído atravesado en el sendero. Coges el hacha y cortas lo que puedes llevar."
+          "un árbol torcido por el viento ha caído atravesado en el sendero. Tomas el hacha y cortas lo que puedes llevar."
         ],
         "desert": [
           "encuentras los restos de un carro medio enterrado en la arena. Su madera está bien seca, y desmontas las mejores tablas."
@@ -1607,7 +1607,7 @@
           "un viejo tejado se ha derrumbado entre los muros. Rebuscas en los escombros y sacas unas vigas todavía sanas."
         ],
         "plains": [
-          "un rayo ha derribado un árbol en medio de un campo. El campesino te deja coger lo que quieras, y sacas el hacha."
+          "un rayo ha derribado un árbol en medio de un campo. El campesino te deja tomar lo que quieras, y sacas el hacha."
         ],
         "coast": [
           "encuentras madera a la deriva que el agua ha dejado en la orilla, seca y sólida. Eliges los trozos más bonitos."

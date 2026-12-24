@@ -1,25 +1,25 @@
 {
   "quests": {
-    "title_obtained": "{{pseudo}}, kamu mendapat misi baru!",
-    "title_progressed": "{{pseudo}}, misimu maju!",
-    "title_completed": "{{pseudo}}, kamu menyelesaikan sebuah misi!",
+    "title_obtained": "{{pseudo}}, kamu mendapat misi besar baru!",
+    "title_progressed": "{{pseudo}}, misi besarmu maju!",
+    "title_completed": "{{pseudo}}, kamu menyelesaikan sebuah misi besar!",
     "description": "> {{description}}",
     "stepDone": "{emote:quests.stepDone} Tahap selesai",
     "nextStep": "{emote:quests.stepCurrent} Tahap berikutnya",
     "nextStepValue": "**Tahap {{stepNumber}}** : {{label}}\n{{hint}}",
     "categoriesCompleted_one": "{emote:quests.stepDone} Sumber lengkap",
     "categoriesCompleted_other": "{emote:quests.stepDone} Sumber lengkap",
-    "completed": "{emote:quests.completed} Misi selesai",
-    "completedValue": "Semua tahap misi ini sudah selesai: misi ini masuk ke daftar misimu yang sudah tamat.",
-    "journal": "{emote:quests.icon} Jurnal misi",
-    "journalValue": "Pantau kemajuan semua misimu di tab {emote:quests.icon} **Misi** pada perintah {command:missions}."
+    "completed": "{emote:quests.completed} Misi besar selesai",
+    "completedValue": "Semua tahap misi besar ini sudah selesai: misi ini masuk ke daftar misi besarmu yang selesai.",
+    "journal": "{emote:quests.icon} Jurnal misi besar",
+    "journalValue": "Pantau kemajuan semua misi besarmu di tab {emote:quests.icon} **Misi besar** pada perintah {command:missions}."
   },
   "kingChallenge": {
-    "title_one": "{{pseudo}}, kamu menaklukkan tingkat {{tier}}/{{tierCount}} dari tantangan raja!",
-    "title_other": "{{pseudo}}, kamu menaklukkan {{count}} tingkat tantangan raja, sampai tingkat {{tier}}/{{tierCount}}!",
+    "title_one": "{{pseudo}}, kamu menuntaskan tingkat {{tier}}/{{tierCount}} dari tantangan raja!",
+    "title_other": "{{pseudo}}, kamu menuntaskan {{count}} tingkat tantangan raja, sampai tingkat {{tier}}/{{tierCount}}!",
     "rewards": "{emote:kingChallenge.icon} Raja memberimu hadiah ({{rewards}}).",
     "nextTier": "Tingkat berikutnya dalam **{{points, number}}** {emote:unitValues.score}.",
-    "completed": "Kamu sudah menaklukkan tantangan raja sampai tingkat terakhir!",
+    "completed": "Kamu sudah menuntaskan tantangan raja sampai tingkat terakhir!",
     "useTokens": "Kamu punya **{{tokens, number}}** {emote:unitValues.token} : gunakan lewat perintah {command:report} agar lebih cepat mencapai tingkat berikutnya."
   },
   "missions": {

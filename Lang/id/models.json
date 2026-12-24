@@ -311,7 +311,7 @@
       "name_other": "Serangan pencuri napas"
     },
     "buildBarrage": {
-      "success": "dibantu oleh **{{petNickname}}** yang membangun bendungan untuk melindungi tuannya."
+      "success": "dibantu oleh **{{petNickname}}** yang membangun bendungan untuk melindungi majikannya."
     },
     "burned": {
       "name": "terbakar",
@@ -430,7 +430,7 @@
     },
     "createBomb": {
       "generalEffect": "didukung dalam pertarungannya oleh **{{petNickname}}** yang berpura-pura menghujani lawan dengan patukan yang ganas, tepat, dan menyakitkan.",
-      "failure": "hampir mendapat bantuan dari **{{petNickname}}** yang, demi kehati-hatian, memilih untuk tidak bertindak: campur tangannya lebih berisiko melukai tuannya daripada lawan! Andai merasa kamu dalam bahaya, mungkin keraguannya akan hilang...",
+      "failure": "hampir mendapat bantuan dari **{{petNickname}}** yang, demi kehati-hatian, memilih untuk tidak bertindak: campur tangannya lebih berisiko melukai majikannya daripada lawan! Andai merasa kamu dalam bahaya, mungkin keraguannya akan hilang...",
       "success": "memanfaatkan bakat **{{petNickname}}** yang diam-diam telah menyiapkan bom yang kuat. Setelah menyalakan detonatornya, kamu berlari menjauh sekuat tenaga!"
     },
     "crush": {
@@ -522,7 +522,7 @@
       "name_other": "Gempa bumi"
     },
     "elephantRememberLastAction": {
-      "success": "dibantu oleh **{{petNickname}}** yang ingatannya luar biasa tentang kejadian barusan mampu mengembalikan napas tuannya yang hilang.",
+      "success": "dibantu oleh **{{petNickname}}** yang ingatannya luar biasa tentang kejadian barusan mampu mengembalikan napas majikannya yang hilang.",
       "failure": "dibantu oleh **{{petNickname}}** yang, meski sangat ingat aksi-aksi sebelumnya, gagal mengembalikan napas yang sudah terpakai.",
       "afraid": "dibantu oleh **{{petNickname}}** yang, meski ingat betul kejadian barusan, terlalu gemetar ketakutan untuk bisa mengembalikan napas yang hilang."
     },
@@ -1138,7 +1138,7 @@
       "success": "dibantu oleh **{{petNickname}}** yang membuat alat dari barang-barang yang ditemukan di medan pertarungan. Alat ini akan sangat berguna untuk kelanjutan pertarungan!"
     },
     "vampirism": {
-      "success": "dibantu oleh **{{petNickname}}** yang mengisap sedikit energi lawan untuk dipersembahkan kepada tuannya."
+      "success": "dibantu oleh **{{petNickname}}** yang mengisap sedikit energi lawan untuk dipersembahkan kepada majikannya."
     },
     "fairyHeal": {
       "success": "diselimuti cahaya keemasan yang lembut saat **{{petNickname}}** menaburkan debu peri di atas luka-lukanya dan memulihkan sedikit energinya."
@@ -1708,8 +1708,8 @@
     "dailyPotionsStock": "Beli seluruh stok ramuan hari ini",
     "depositChestItem_one": "Simpan {{count}} item di peti rumahmu",
     "depositChestItem_other": "Simpan {{count}} item di peti rumahmu",
-    "depositGuildTreasury_one": "Lakukan {{count}} setoran ke kas guildmu",
-    "depositGuildTreasury_other": "Lakukan {{count}} setoran ke kas guildmu",
+    "depositGuildTreasury_one": "Lakukan {{count}} setoran ke perbendaharaan guild-mu",
+    "depositGuildTreasury_other": "Lakukan {{count}} setoran ke perbendaharaan guild-mu",
     "doReports_one": "Buat {{count}} laporan",
     "doReports_other": "Buat {{count}} laporan",
     "drinkAlcohol": "Minum minuman beralkohol",
@@ -1747,7 +1747,7 @@
     "guildDailyFromSomeoneElse": "Terima hadiah guild tanpa mengklaimnya sendiri",
     "guildDaily_one": "Terima {{count}} hadiah guild",
     "guildDaily_other": "Terima {{count}} hadiah guild",
-    "guildHasPoints": "Bantu guildmu memiliki lebih dari {{count, number}} poin guild {emote:unitValues.guildPoint}",
+    "guildHasPoints": "Bantu guild-mu memiliki lebih dari {{count, number}} poin guild {emote:unitValues.guildPoint}",
     "guildLevel": "Jadilah anggota guild level {{count, number}} atau lebih",
     "haveItemRarity": "Miliki perlengkapan dengan kelangkaan {{variantText}} atau lebih baik",
     "havePet": "Bawa peliharaan bersamamu",
@@ -1794,8 +1794,8 @@
     "reachGlory": "Miliki {{count}} poin kejayaan {emote:unitValues.glory} atau lebih",
     "reachLevel": "Capai level {{count}}",
     "reachScore": "Miliki skor lebih dari {{count}} {emote:unitValues.score}",
-    "recoverAlteration_one": "Pulih dari {{count}} efek status",
-    "recoverAlteration_other": "Pulih dari {{count}} efek status",
+    "recoverAlteration_one": "Pulih dari {{count}} gangguan",
+    "recoverAlteration_other": "Pulih dari {{count}} gangguan",
     "replaceMission": "Ganti sebuah misi",
     "sellItemWithGivenCost_one": "Jual {{count}} perlengkapan dengan harga lebih dari {{variantText}} {emote:unitValues.money}",
     "sellItemWithGivenCost_other": "Jual {{count}} perlengkapan dengan harga lebih dari {{variantText}} {emote:unitValues.money}",
@@ -3144,7 +3144,7 @@
         "meal": "Makanan yang enak sudah menyembuhkannya.",
         "sleep": "Tidur sudah menyembuhkannya.",
         "cityArrival": "Tiba di kota sudah menyembuhkannya.",
-        "guildBonus": "Perawatan dari guildmu sudah menyembuhkannya.",
+        "guildBonus": "Perawatan dari guild-mu sudah menyembuhkannya.",
         "cookedRemedy": "Obatmu sudah bekerja."
       },
       "healthRecovered": "{emote:unitValues.health} Nyawa yang dipulihkan: **{{health, number}}**",
@@ -3188,8 +3188,8 @@
       "anyInn": "di penginapan kota atau di rumahmu",
       "sleep": "dengan tidur",
       "cityArrival": "saat tiba di kota",
-      "guildBonus": "jika beruntung, dari bonus harian guildmu",
-      "recipeMerchants": "resep dijual oleh petani dataran atau Gaspard Jo",
+      "guildBonus": "jika beruntung, dari bonus harian guild-mu",
+      "recipeMerchants": "resep dijual oleh petani dataran atau Gaspard-Jo",
       "recipeProgression": "resep dipelajari di level karakter {{requiredLevel}} atau setelah {{requiredMissions}} misi kampanye",
       "homeBed": "gratis di tempat tinggalmu",
       "homeOrInn": "gratis di tempat tinggalmu atau berbayar di penginapan",
@@ -3199,20 +3199,20 @@
     "effects": {
       "fragile": "Kamu menerima kerusakan lebih besar.",
       "healingMultiplier": "Penyembuhan kurang efektif.",
-      "maxHealthRatio": "Penyembuhan tidak bisa menaikkan nyawamu melebihi **{{healthCap, number}} %** dari nyawa maksimummu.",
+      "maxHealthRatio": "Penyembuhan tidak bisa menaikkan nyawamu melebihi **{{healthCap, number}}%** dari nyawa maksimummu.",
       "spreadHealthLossRatio": "Kamu kehilangan nyawa sedikit demi sedikit. Efek ini tidak bisa menurunkan nyawamu di bawah **{{minHealth, number}}** {emote:unitValues.health}.",
       "randomDestination": "Tujuanmu berikutnya akan dipilihkan secara acak.",
       "masksChoices": "Dalam beberapa peristiwa, teks pilihan disembunyikan. Tombolnya tetap bisa digunakan.",
       "randomBigEventChoiceChance": "Dalam peristiwa besar, aksi lain bisa dipilih secara acak menggantikan pilihanmu.",
-      "fearful": "Kamu tidak bisa memulai pertarungan peringkat maupun naik kapal ke pulau. Pemain lain tetap bisa menyerangmu.",
-      "disoriented": "Kamu tidak bisa menyusul kapal guildmu.",
+      "fearful": "Kamu tidak bisa memulai pertarungan berperingkat maupun naik kapal ke pulau. Pemain lain tetap bisa menyerangmu.",
+      "disoriented": "Kamu tidak bisa menyusul kapal guild-mu.",
       "hungry": "Kamu akan melahap jatah makan berikutnya yang disiapkan untuk peliharaanmu.",
       "sluggish": "Dalam peristiwa, kecepatanmu dihitung **0**.",
       "impairedJudgement": "Kamu tidak bisa berganti kelas, membuat guild, membeli atau menjual peliharaan, maupun membeli apa pun di notaris.",
-      "eventSpeedMultiplier": "Dalam peristiwa, kecepatanmu turun **{{speedLoss, number}} %**.",
+      "eventSpeedMultiplier": "Dalam peristiwa, kecepatanmu turun **{{speedLoss, number}}%**.",
       "catchesCold": "Jika pakaianmu mengering di badan, kamu berisiko kedinginan di gunung, dan jatuh sakit di pesisir atau di rawa.",
       "preventsHunger": "Kamu tidak bisa merasa lapar.",
-      "naturalEndHealthRatio": "Setelah makananmu selesai dicerna, kamu memulihkan **{{endHealth, number}} %** dari nyawa maksimummu. Gangguan lain akan mengakhirinya lebih awal."
+      "naturalEndHealthRatio": "Setelah makananmu selesai dicerna, kamu memulihkan **{{endHealth, number}}%** dari nyawa maksimummu. Gangguan lain akan mengakhirinya lebih awal."
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Ramuan penyembuh**: −{{minutes}} mnt per poin nyawa yang tertera di ramuan, bahkan jika nyawamu sudah maksimum.",
@@ -3256,11 +3256,11 @@
         "softened": "$t(items:enchantments.{{enchantmentId}}) milikmu meringankannya"
       },
       "backgroundEffects": {
-        "damageTaken": "kerusakan yang diterima {{operator}}{{amount, number}} %",
-        "healing": "penyembuhan yang diterima {{operator}}{{amount, number}} %",
-        "attack": "serangan {{operator}}{{amount, number}} %",
-        "defense": "pertahanan {{operator}}{{amount, number}} %",
-        "speed": "kecepatan {{operator}}{{amount, number}} %"
+        "damageTaken": "kerusakan yang diterima {{operator}}{{amount, number}}%",
+        "healing": "penyembuhan yang diterima {{operator}}{{amount, number}}%",
+        "attack": "serangan {{operator}}{{amount, number}}%",
+        "defense": "pertahanan {{operator}}{{amount, number}}%",
+        "speed": "kecepatan {{operator}}{{amount, number}}%"
       }
     }
   }

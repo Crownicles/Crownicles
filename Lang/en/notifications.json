@@ -36,8 +36,8 @@
         "campaign_one": "{emote:missions.campaign} **Campaign mission**",
         "campaign_other": "{emote:missions.campaign} **Campaign missions**",
         "daily": "{emote:missions.daily} **Daily mission**",
-        "sideMission_one": "{emote:missions.sideMission} **Secondary mission**",
-        "sideMission_other": "{emote:missions.sideMission} **Secondary missions**"
+        "sideMission_one": "{emote:missions.sideMission} **Side mission**",
+        "sideMission_other": "{emote:missions.sideMission} **Side missions**"
       },
       "totalRewards": "{emote:missions.total} Total rewards",
       "totalDisplay": {

@@ -1200,10 +1200,10 @@
         "Durante una pausa all'ombra di un grande albero, un uomo distinto si avvicina con un sorriso amichevole. È Aldéric l'antiquario, un commerciante rinomato. Il suo costume evoca un'epoca passata e vi mostra con cura la sua collezione di oggetti antichi esposti nel suo carretto."
       ],
       "mountain": [
-        "Aldéric l'antiquario ha bloccato il suo carro con una pietra, a metà del pendio. Vi chiede di non toccare assolutamente la pietra, poi vi mostra uno dei suoi tesori."
+        "Aldéric l'antiquario ha bloccato il suo carretto con una pietra, a metà del pendio. Vi chiede di non toccare assolutamente la pietra, poi vi mostra uno dei suoi tesori."
       ],
       "desert": [
-        "Un'ombra si allunga sulla sabbia e si ferma davanti a voi. È quella di Aldéric l'antiquario, che spinge il suo carro da ore e sarebbe felice di alleggerirlo."
+        "Un'ombra si allunga sulla sabbia e si ferma davanti a voi. È quella di Aldéric l'antiquario, che spinge il suo carretto da ore e sarebbe felice di alleggerirlo."
       ],
       "ruins": [
         "Aldéric l'antiquario esamina un vecchio muro con la lente d'ingrandimento. Vedendovi, se ne stacca a malincuore, poi vi mostra un pezzo conservato molto meglio."
@@ -1598,7 +1598,7 @@
           "un albero piegato dal vento è caduto di traverso sul sentiero. Prendete l'ascia e tagliate quello che riuscite a portare."
         ],
         "desert": [
-          "trovate i resti di un carro mezzo sepolto sotto la sabbia. Il legno è ben secco, e ne smontate le assi migliori."
+          "trovate i resti di un carretto mezzo sepolto sotto la sabbia. Il legno è ben secco, e ne smontate le assi migliori."
         ],
         "swamp": [
           "un vecchio pontile affonda nella melma. Ne recuperate le assi prima che sparisca del tutto."
@@ -1680,7 +1680,7 @@
       "forest": [
         "Scoprite Velanna seduta su un ceppo, che affila il suo pugnale con movimenti metodici. Il suo sguardo cade su di voi e vi saluta con nonchalance. Si degna di spiegarvi che le spedizioni prolungate portano più ricompense, ma esauriscono più rapidamente le riserve di cibo della vostra gilda. Prova il filo della lama sul pollice, poi scompare tra gli alberi.",
         "Velanna emerge da dietro un albero, spaventandovi. I suoi occhi si fissano intensamente nei vostri mentre vi rivela una verità essenziale: l'affetto di un famiglio determina la sua resistenza al pericolo. Spiega che più forte è il legame tra il padrone e la bestia, maggiori sono le possibilità di successo. Si spolvera la tunica di cuoio e se ne va senza voltarsi, lasciandovi ad assimilare la lezione.",
-        "Velanna appare alla curva del sentiero, con un $t(models:talisman.clone) che brilla debolmente nel palmo della mano. Lo fa roteare tra le dita callose, con lo sguardo perso nel vuoto. Vi dice che alcuni maestri, dopo anni di pratica, sono in grado di creare un doppio spettrale del loro compagno, permettendogli di combattere al loro fianco mentre esplorano terre lontane. Chiude il pugno sul manufatto e scompare nell'ombra degli alberi.",
+        "Velanna appare alla curva del sentiero, con un $t(models:talisman.clone) che brilla debolmente nel palmo della mano. Lo fa roteare tra le dita callose, con lo sguardo perso nel vuoto. Vi dice che alcuni maestri, dopo anni di pratica, sono in grado di creare un doppio spettrale del loro compagno, permettendogli di combattere al loro fianco mentre esplorano terre lontane. Chiude il pugno sull'artefatto e scompare nell'ombra degli alberi.",
         "Scoprite Velanna inginocchiata vicino a un ruscello, mentre traccia simboli ancestrali nel fango umido. Vi guarda, sorpresa dalla vostra intrusione, ma decide di condividere un raro segreto. Vi dice che gli avventurieri più abili hanno scoperto l'arte della clonazione: il loro famiglio può esistere in due luoghi contemporaneamente, esplorando il mondo e proteggendo il loro padrone in battaglia. Cancella i suoi disegni con un gesto rapido e se ne va in silenzio.",
         "Velanna emerge dal boschetto, con il volto serio. Vi si avvicina e vi avverte che i famigli sognano l'avventura non appena viene pianificata una spedizione. Spiega che annullare i preparativi o richiamare la bestia nel bel mezzo di un viaggio infrange questa sacra promessa. Vi punta un dito contro il petto e vi avverte che ogni tradimento lascia una cicatrice nel cuore del vostro compagno, e che la ferita si approfondisce a ogni delusione."
       ],

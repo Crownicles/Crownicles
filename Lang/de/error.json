@@ -23,24 +23,24 @@
     "guildKick": "Ausschluss eines Mitglieds aus einer Gilde",
     "guildLeave": "Verlassen einer Gilde",
     "leagueReward": "Abholung der Liga-Belohnung",
-    "lottery": "Lotterie-Minievent",
+    "lottery": "kleines Ereignis der Lotterie",
     "merchant": "Wahl beim Händler",
     "petFeed": "Auswahl eines Futters für den Begleiter",
     "petFree": "Freilassung eines Begleiters",
     "petSell": "Verkauf eines Begleiters",
     "petSellConfirm": "Bestätigung des Kaufs eines Begleiters",
-    "petTransfer": "Tiertransfer",
+    "petTransfer": "Verlegung eines Begleiters",
     "petExpedition": "Ansicht der laufenden Expedition",
     "petExpeditionChoice": "Wahl einer Expedition",
-    "pveIsland": "PvE-Insel-Minievent",
+    "pveIsland": "kleines Ereignis der PvE-Insel",
     "report": "Bericht",
     "reportCommand": "Berichtsbefehl",
-    "reportUseTokens": "Bestätigung der Nutzung von Tokens",
+    "reportUseTokens": "Bestätigung der Nutzung von Token",
     "reportBuyHeal": "Bestätigung des Kaufs einer Heilung",
     "gardenCommand": "Ansicht des Gartens",
     "selectQuantity": "Auswahl einer Menge",
-    "sell": "Verkauf eines Objekts",
-    "sellConfirm": "Bestätigung des Verkaufs eines Objekts",
+    "sell": "Verkauf eines Gegenstands",
+    "sellConfirm": "Bestätigung des Verkaufs eines Gegenstands",
     "shop": "Auswahl im Geschäft",
     "shopConfirmation": "Bestätigung der Auswahl im Geschäft",
     "skipMission": "Überspringen einer Mission",
@@ -78,8 +78,8 @@
   "stringRules": "- Mindestens einen Buchstaben verwenden\n- Keine zwei Leerzeichen und keine zwei Satzzeichen hintereinander\n- Nicht mehr als zwei Buchstaben mit Akzent hintereinander\n- Sonderzeichen sind nicht erlaubt\n- Zwischen {{min}} und {{max}} Zeichen",
   "notInAGuild": "Sie müssen zu einer Gilde gehören, um diesen Befehl ausführen zu können.",
   "notAuthorizedError": "Sie haben nicht die erforderlichen Berechtigungen, um diesen Befehl innerhalb Ihrer Gilde auszuführen. Fragen Sie gegebenenfalls einen Ihrer Vorgesetzten.",
-  "levelTooLow": "Sie müssen **Level {{level, number}}** sein, um diesen Befehl zu verwenden! Kommen Sie später wieder!",
-  "targetLevelTooLow": "Dieser Spieler muss **Level {{level, number}}** sein, damit Sie diesen Befehl verwenden können!",
+  "levelTooLow": "Sie müssen **Stufe {{level, number}}** erreicht haben, um diesen Befehl zu verwenden! Kommen Sie später wieder!",
+  "targetLevelTooLow": "Dieser Spieler muss **Stufe {{level, number}}** erreicht haben, damit Sie diesen Befehl verwenden können!",
   "notAuthorizedRight": "Sie haben nicht die erforderlichen Berechtigungen, um diesen Befehl auszuführen.",
   "notPossibleWithoutStatus": "Sie benötigen unsere Dienste derzeit nicht",
   "alterationRefusals": {
@@ -115,8 +115,8 @@
       "other": "{{pseudo}} ist derzeit betrunken!"
     },
     "freezing": {
-      "self": "Sie sind derzeit eingefroren!",
-      "other": "{{pseudo}} ist derzeit eingefroren!"
+      "self": "Sie sind derzeit durchgefroren!",
+      "other": "{{pseudo}} ist derzeit durchgefroren!"
     },
     "feetHurt": {
       "self": "Sie haben derzeit Fußschmerzen!",
@@ -211,8 +211,8 @@
       "other": "{{pseudo}} ist derzeit sturzbetrunken!"
     },
     "infectedWound": {
-      "self": "Ihre Wunde ist derzeit entzündet!",
-      "other": "Die Wunde von {{pseudo}} ist derzeit entzündet!"
+      "self": "Ihre Wunde ist derzeit infiziert!",
+      "other": "Die Wunde von {{pseudo}} ist derzeit infiziert!"
     },
     "feverish": {
       "self": "Sie sind derzeit fiebrig!",

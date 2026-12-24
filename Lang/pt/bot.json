@@ -34,7 +34,7 @@
   "notificationGuildStatusChange": {
     "becomeElder": "Você foi promovido a ancião da guilda `{{guildName}}`.",
     "becomeMember": "Você foi rebaixado do posto de ancião da guilda `{{guildName}}`.",
-    "becomeChief": "Você se tornou o chefe da guilda `{{guildName}}`."
+    "becomeChief": "Você agora é líder da guilda `{{guildName}}`."
   },
   "notificationEnergyFull": "Você recuperou toda a sua energia.",
   "notificationDailyBonus": "Seu bônus diário está disponível.",
@@ -53,7 +53,7 @@
     "3": "Regeneração de energia",
     "4": "Bolsa dourada",
     "5": "Glória ampliada",
-    "6": "Amor dos mascotes",
+    "6": "Amor das mascotes",
     "7": "Poções curativas",
     "8": "Ficha de expedição",
     "9": "Missão diária abençoada"
@@ -64,7 +64,7 @@
     "3": "A regeneração de energia de combate é dobrada.",
     "4": "Todos os ganhos de dinheiro aumentam em 10%.",
     "5": "Todos os ganhos de pontuação aumentam em 20%.",
-    "6": "Os pontos de amor ganhos pelos mascotes são dobrados.",
+    "6": "Os pontos de amor ganhos pelas mascotes são dobrados.",
     "7": "A eficácia das poções de cura é dobrada.",
     "8": "As expedições de mascotes rendem uma ficha bônus.",
     "9": "As recompensas das missões diárias são dobradas."

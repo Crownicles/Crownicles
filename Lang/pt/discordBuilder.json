@@ -44,29 +44,29 @@
     "name": "ping"
   },
   "pet": {
-    "description": "Mostrar as informações do animal de estimação de um jogador.",
+    "description": "Mostrar as informações da mascote de um jogador.",
     "name": "mascote",
     "options": {
       "rank": {
-        "description": "A classificação do jogador cujo animal de estimação deve ser mostrado.",
+        "description": "A classificação do jogador cuja mascote deve ser mostrada.",
         "name": "classificação"
       },
       "user": {
-        "description": "O usuário cujo animal de estimação deve ser mostrado.",
+        "description": "O usuário cuja mascote deve ser mostrada.",
         "name": "usuário"
       }
     }
   },
   "petFree": {
-    "description": "Libertar um animal de estimação.",
+    "description": "Libertar uma mascote.",
     "name": "libertarmascote"
   },
   "petNick": {
-    "description": "Dar um nome ao seu animal de estimação.",
+    "description": "Dar um nome à sua mascote.",
     "name": "apelidomascote",
     "options": {
       "nickname": {
-        "description": "O apelido que você quer dar ao seu animal de estimação. (Deixe em branco para remover o apelido)",
+        "description": "O apelido que você quer dar à sua mascote. (Deixe em branco para remover o apelido)",
         "name": "apelido"
       }
     }
@@ -319,7 +319,7 @@
   },
   "equip": {
     "name": "equipar",
-    "description": "Gerenciar o seu equipamento: equipar, guardar ou trocar seus itens."
+    "description": "Gerenciar o seu equipamento: equipar, guardar ou trocar seus objetos."
   },
   "drink": {
     "name": "beber",
@@ -327,15 +327,15 @@
   },
   "petSell": {
     "name": "vendermascote",
-    "description": "Vender um animal de estimação a outro jogador.",
+    "description": "Vender uma mascote a outro jogador.",
     "options": {
       "price": {
         "name": "preço",
-        "description": "O preço de venda do animal de estimação."
+        "description": "O preço de venda da mascote."
       },
       "user": {
         "name": "usuário",
-        "description": "O jogador a quem vender o animal de estimação."
+        "description": "O jogador a quem vender a mascote."
       }
     }
   },
@@ -353,11 +353,11 @@
   },
   "petTransfer": {
     "name": "transferirmascote",
-    "description": "Transferir um animal de estimação de ou para o abrigo da guilda."
+    "description": "Transferir uma mascote de ou para o abrigo da guilda."
   },
   "petFeed": {
     "name": "alimentarmascote",
-    "description": "Alimentar o seu animal de estimação."
+    "description": "Alimentar a sua mascote."
   },
   "guildShelter": {
     "name": "abrigoguilda",

@@ -8,8 +8,8 @@
     "petField": "**Type:** {{emote}} {{typeName}}\n**Nickname:** {{nickname}}\n**Rarity:** {{rarity}}\n**Gender:** {{sex}}\n**Mood:** {{loveLevel}}",
     "noNickname": "No nickname",
     "loveLevels": {
-      "1_male": "{emote:loveLevels.0} Spiteful",
-      "1_female": "{emote:loveLevels.0} Spiteful",
+      "1_male": "{emote:loveLevels.0} Feisty",
+      "1_female": "{emote:loveLevels.0} Feisty",
       "2_male": "{emote:loveLevels.1} Wild",
       "2_female": "{emote:loveLevels.1} Wild",
       "3_male": "{emote:loveLevels.2} Fearful",
@@ -19,7 +19,7 @@
       "5_male": "{emote:loveLevels.4} Trained",
       "5_female": "{emote:loveLevels.4} Trained"
     },
-    "hungry": "{emote:effects.starving} starving",
+    "hungry": "{emote:effects.starving} hungry",
     "diet": {
       "diet_null": "{emote:diet.omnivorous} Omnivore",
       "diet_herbivorous": "{emote:diet.herbivorous} Herbivore",
@@ -94,33 +94,33 @@
     "insufficientLoveAdvice_female": [
       "*Your companion still seems too afraid to leave your side. Strengthen your bond before sending her off.*",
       "*The look on your companion's face betrays a certain anxiety. She still needs time to dare to venture out without you.*",
-      "*Your pet still doesn't trust you enough to explore on its own. Petting and treats will remedy the situation.*"
+      "*Your pet still doesn't trust you enough to explore on her own. Petting and treats will remedy the situation.*"
     ],
     "petHungry_male": [
       "{{petDisplay}}'s belly emits a loud rumbling sound. With pleading eyes, your companion categorically refuses to leave on an empty stomach. Feed him before you send him off on his adventure!",
-      "{{petDisplay}} sniffs your satchel insistently, hoping to find something to sink its teeth into. A hungry pet can't go on an expedition!",
-      "Your pet slumps to the ground, too weak to contemplate any kind of adventure. {{petDisplay}} needs a good meal before it can explore distant lands."
+      "{{petDisplay}} sniffs your satchel insistently, hoping to find something to sink his teeth into. A hungry pet can't go on an expedition!",
+      "Your pet slumps to the ground, too weak to contemplate any kind of adventure. {{petDisplay}} needs a good meal before he can explore distant lands."
     ],
     "petHungry_female": [
       "{{petDisplay}}'s belly emits a loud rumbling sound. With pleading eyes, your companion categorically refuses to leave on an empty stomach. Feed her before you send her off on an adventure!",
-      "{{petDisplay}} sniffs your satchel insistently, hoping to find something to sink its teeth into. A hungry pet can't go on an expedition!",
-      "Your pet slumps to the ground, too weak to contemplate any kind of adventure. {{petDisplay}} needs a good meal before it can explore distant lands."
+      "{{petDisplay}} sniffs your satchel insistently, hoping to find something to sink her teeth into. A hungry pet can't go on an expedition!",
+      "Your pet slumps to the ground, too weak to contemplate any kind of adventure. {{petDisplay}} needs a good meal before she can explore distant lands."
     ],
     "expeditionStatusRP": {
       "header": "{emote:expedition.map} **Expedition in progress**\n**{{location}}**\n{emote:clocks.1} Return: {{returnTime}}",
       "progress": {
         "justStarted_male": "*Your pet has just set off on an adventure, tail wagging with excitement.*",
         "justStarted_female": "*Your pet has just set off on an adventure, tail wagging with excitement.*",
-        "ongoing_male": "*Your pet makes its way through the wilderness, alert to the slightest danger.*",
-        "ongoing_female": "*Your pet makes its way through the wilderness, alert to the slightest danger.*",
+        "ongoing_male": "*Your pet makes his way through the wilderness, alert to the slightest danger.*",
+        "ongoing_female": "*Your pet makes her way through the wilderness, alert to the slightest danger.*",
         "almostDone_male": "*Your pet should be on the horizon soon.*",
         "almostDone_female": "*Your pet should be on the horizon soon.*"
       },
       "situation": {
         "strongPetEasyRisk_male": "*His natural strength makes him confident in the face of the perils of this expedition.*",
         "strongPetEasyRisk_female": "*Her natural strength makes her confident in the face of the perils of this expedition.*",
-        "strongPetHardRisk_male": "*Despite its power, this perilous expedition will not be a walk in the park.*",
-        "strongPetHardRisk_female": "*Despite its power, this perilous expedition will not be a walk in the park.*",
+        "strongPetHardRisk_male": "*Despite his power, this perilous expedition will not be a walk in the park.*",
+        "strongPetHardRisk_female": "*Despite her power, this perilous expedition will not be a walk in the park.*",
         "weakPetEasyRisk_male": "*This peaceful expedition suits his cautious temperament perfectly.*",
         "weakPetEasyRisk_female": "*This peaceful expedition suits her cautious temperament perfectly.*",
         "weakPetHardRisk_male": "*You hope he'll know how to be cunning in the face of the dangers that await him.*",
@@ -147,7 +147,7 @@
     "recallButton": "Recall",
     "closeButton": "Continue exploring",
     "chooseExpeditionTitle": "{{pseudo}}, new expeditions available",
-    "chooseExpedition": "The $t(models:talisman.anchor) vibrates gently in your bag. Several destinations come to mind, revealed by the artifact’s magic. {{petDisplay}} is bursting with impatience at the idea of exploring one of these lands:",
+    "chooseExpedition": "The $t(models:talisman.anchor) vibrates gently in your bag. Several destinations come to mind, revealed by the artifact's magic. {{petDisplay}} is bursting with impatience at the idea of exploring one of these lands:",
     "selectPlaceholder": "Choose a destination...",
     "distantExpeditionPrefix": "Long-distance expedition: {{location}}",
     "expeditionOption": {
@@ -188,8 +188,8 @@
       "verySlow_female": "\n\n{emote:expedition.slow} *Your companion moves with disconcerting slowness, stopping frequently to sniff around. The expedition will take much longer than expected...*"
     },
     "freeCancelledTitle": "{{pseudo}}, departure canceled",
-    "freeCancelled_male": "{{petDisplay}} tilts its head to the side, a little disappointed but understanding. After all, it's just postponed! It trots cheerfully towards you, ready to set off again whenever you wish.\n\n{emote:collectors.warning} *Warning: future cancellations this week will cause your pet to lose love points.*",
-    "freeCancelled_female": "{{petDisplay}} tilts her head to one side, a little disappointed but understanding. After all, it's only postponed! She trots happily towards you, ready to set off again as soon as you wish.\n\n{emote:collectors.warning} *Warning: any further cancellations this week will cause your pet to lose love points.*",
+    "freeCancelled_male": "{{petDisplay}} tilts his head to one side, a little disappointed but understanding. After all, it's only postponed! He trots cheerfully toward you, ready to set off again whenever you wish.\n\n{emote:collectors.warning} *Warning: future cancellations this week will cause your pet to lose love points.*",
+    "freeCancelled_female": "{{petDisplay}} tilts her head to one side, a little disappointed but understanding. After all, it's only postponed! She trots happily toward you, ready to set off again as soon as you wish.\n\n{emote:collectors.warning} *Warning: any further cancellations this week will cause your pet to lose love points.*",
     "cancelledTitle": "{{pseudo}}, departure canceled",
     "cancelled_male": "Seeing your hesitation, {{petDisplay}} bows his head in disappointment. He thought he was going on an adventure... You can feel the trust between you crumbling slightly. Your companion gives you a hurt look before walking away, tail low.",
     "cancelled_female": "Seeing your hesitation, {{petDisplay}} bows her head in disappointment. She thought she was going on an adventure... You can feel the trust between you crumbling slightly. Your companion gives you a hurt look before walking away, tail low.",
@@ -233,19 +233,19 @@
     "totalFailure_male": [
       "{{petDisplay}} comes back from **{{location}}** with his tail between his legs, avoiding your eyes. The adventure was too perilous, and your companion returns empty-handed, his heart heavy with failure.",
       "After a long absence, {{petDisplay}} finally reappears, exhausted and sheepish. The dangers of **{{location}}** got the better of his quest. He cuddles up to you, begging for comfort.",
-      "With trembling paws, {{petDisplay}} emerges from the shadows. The expedition to **{{location}}** was a failure. Your pet needs time to recover."
+      "With trembling paws, {{petDisplay}} emerges from the shadows. The expedition to **{{location}}** was a failure. Your pet needs time to recover from this mishap."
     ],
     "totalFailure_female": [
       "{{petDisplay}} comes back from **{{location}}** with her tail between her legs, avoiding your eyes. The adventure was too perilous, and your companion returns empty-handed, with a heavy heart for having failed.",
       "After a long absence, {{petDisplay}} finally reappears, exhausted and sheepish. The dangers of **{{location}}** got the better of her quest. She cuddles up to you, begging for comfort.",
-      "With trembling paws, {{petDisplay}} emerges from the shadows. The expedition to **{{location}}** was a failure. Your pet needs time to recover."
+      "With trembling paws, {{petDisplay}} emerges from the shadows. The expedition to **{{location}}** was a failure. Your pet needs time to recover from this mishap."
     ],
     "loveChangeFailure": "\n\n{emote:expedition.love} The failure of this expedition has weakened the bond between you. Your companion will need time and attention to regain his confidence.",
     "loveChangePartialNegative": "\n\n{emote:expedition.love} The difficulties you've encountered have somewhat shaken your pet's confidence. A few cuddles and treats will help him to recover.",
     "loveChangePartialPositive": "\n\n{emote:expedition.love} Despite the pitfalls, this adventure has slightly strengthened the bond between you. Your companion appreciates that you trust him.",
     "loveChangeSuccess": "\n\n{emote:expedition.love} This successful expedition has strengthened the bond between you. Your pet looks at you with renewed admiration!",
     "petLikedExpedition_male": "\n\n{emote:expedition.liked} *Your companion loved this expedition! This type of destination is perfectly suited to his tastes, which increased his enthusiasm and efficiency tenfold.*",
-    "petLikedExpedition_female": "\n\n{emote:expedition.liked} *Your pet loved this expedition! This type of destination is perfectly suited to its tastes, which increased his enthusiasm and efficiency tenfold.*",
+    "petLikedExpedition_female": "\n\n{emote:expedition.liked} *Your pet loved this expedition! This type of destination is perfectly suited to her tastes, which increased her enthusiasm and efficiency tenfold.*",
     "duration": {
       "minutes": "{{count}} minute",
       "minutes_other": "{{count}} minutes",
@@ -260,7 +260,7 @@
       "title": "\n\n**Loot brought back:**",
       "dislikedExpedition": {
         "male": "\n{emote:expedition.disliked} *Your companion did not enjoy this destination. His lack of enthusiasm considerably reduced his finds.*",
-        "female": "\n{emote:expedition.disliked} *Your pet did not enjoy this destination. Its lack of enthusiasm has considerably reduced its finds.*"
+        "female": "\n{emote:expedition.disliked} *Your pet did not enjoy this destination. Her lack of enthusiasm considerably reduced her finds.*"
       },
       "money": "{emote:unitValues.money} Money earned: **{{amount, number}}**!",
       "experience": "{emote:unitValues.xp} Experience gained: **{{amount, number}}**!",
@@ -298,7 +298,7 @@
     "mapLocationExpeditions": {
       "1": "the Mysterious Reefs of Sentinel Beach",
       "2": "the Secret Trails of the Rural Path",
-      "3": "the Hidden Meadows of the Cradle",
+      "3": "the Hidden Meadows of The Cradle",
       "4": "the Depths of the Oldster's Forest",
       "5_forest": "the Winding Underbrush of the Daedalus Path",
       "5_ruins": "the Forgotten Labyrinths of the Daedalus Path",
@@ -311,7 +311,7 @@
       "10_cave": "the Lost Catacombs of Ville Forte",
       "10_ruins": "the Collapsed Ramparts of Ville Forte",
       "11": "the Ambushes of the Great Highway",
-      "12": "the Plains of the Expanse",
+      "12": "the Plains of The Expanse",
       "13": "the Cursed Swamps of the Marshy Road",
       "14_coast": "the Peaceful Shores of Mirage Lake",
       "14_swamp": "the Misty Reed Beds of Mirage Lake",
@@ -320,8 +320,8 @@
       "16": "the Dens of the Wolves Path",
       "17": "the Hidden Oases of Coco Village",
       "18": "the Tumultuous Rapids of the Vacarme River",
-      "19_coast": "the Windy Shore of the Dune",
-      "19_desert": "the Quicksands of the Dune",
+      "19_coast": "the Windy Shore of The Dune",
+      "19_desert": "the Quicksands of The Dune",
       "21": "the Abandoned Shops of the Road of Wonders",
       "22": "the Bandit Thickets of the Howling Woods",
       "23": "the Forgotten Undergrounds of Claire de Ville",
@@ -426,7 +426,7 @@
   "guildElderRemove": {
     "noElder": "The guild does not have an elder.",
     "notSameGuild": "This player does not belong to your guild.",
-    "notChiefError": "You must be the leader of the guild to use this command.",
+    "notChiefError": "You must be the leader of the guild to perform this command.",
     "chiefError": "As a guild leader, you cannot be demoted from the elder position.",
     "notElder": "The player is not your guild's elder.",
     "title": "{{pseudo}}, do you confirm your choice?",
@@ -458,7 +458,7 @@
         "description": "Displays the status of the overall blessing: the fund that adventurers contribute to by meeting the Oracle during their travels, or the active blessing and the time remaining. This command becomes available after meeting the Oracle at least once."
       },
       "DEFENSE": {
-        "description": "Allows you to choose how your character defends when another player attacks, or to have a different style randomly selected for each battle. Only certain classes have multiple styles."
+        "description": "Allows you to choose how your character defends when another player attacks, or to have a different style randomly selected for each fight. Only certain classes have multiple styles."
       },
       "CLASSES": {
         "description": "Change your class. More information about classes is available through the player guide: https://guide.crownicles.com/v/en/notions-principale/classes/"
@@ -476,13 +476,13 @@
         "description": "Allows you to manage your equipment for each item category: equip an item from your reserve, put the equipped item away in your reserve, or swap two items."
       },
       "FIGHT": {
-        "description": "Use this command to challenge other players.\nBattles take place on a turn-by-turn basis. Each turn, you can choose an action to perform.\n\nFor more information, please visit the guide page: https://guide.crownicles.com/notions-principale/combats"
+        "description": "Use this command to challenge other players.\nFights take place turn by turn. Each turn, you can choose an action to perform.\n\nFor more information, please visit the guide page: https://guide.crownicles.com/notions-principale/combats"
       },
       "FIGHT_HISTORY": {
-        "description": "Displays a history of your most recent battles: the opponent you faced, the result, and each fighter’s progress in glory and league rank. If you have already fought a King's Guard, the **King's Guards** button shows the best King's Guard you have defeated, your ranking, and the kingdom's Hall of Fame."
+        "description": "Displays a history of your most recent fights: the opponent you faced, the result, and each fighter's progress in glory and league rank. If you have already fought a King's Guard, the **King's Guards** button shows the best King's Guard you have defeated, your ranking, and the kingdom's Hall of Fame."
       },
       "FRIENDLY_FIGHT": {
-        "description": "Allows you to face off against another player—chosen by mentioning them or by their ranking—in a friendly battle. The opponent is controlled by AI. This battle has no consequences: no glory, no rewards, no energy lost, and no mission progress. The level of both combatants is capped at {{friendlyFightLevelCap}}: a player of a lower level retains their current level."
+        "description": "Allows you to face off against another player—chosen by mentioning them or by their ranking—in a friendly fight. The opponent is controlled by AI. This fight has no consequences: no glory, no rewards, no energy lost, and no mission progress. The level of both combatants is capped at {{friendlyFightLevelCap}}: a player of a lower level retains their current level."
       },
       "GARDEN": {
         "description": "Allows you to tend to your home's garden when you are in its town: plant, water, compost, and harvest your plants. With the Sylvan Heart—a talisman sold at the Herbalist's in Coco Village—you can check on your garden and harvest from it remotely."
@@ -864,16 +864,16 @@
     },
     "adviceTitle": "Advice:",
     "chooseDestinationIndications": "Choose a destination for your trip. The areas listed are the ones your pet can explore there on an expedition:",
-    "choseMapMinutes_one": "You have decided to head for {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This journey will take approximately **{{timeDisplay}}**.",
-    "choseMapMinutes_other": "You have decided to head for {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This journey will take approximately **{{timeDisplay}}**.",
+    "choseMapMinutes_one": "You have decided to head for {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This journey will take about **{{timeDisplay}}**.",
+    "choseMapMinutes_other": "You have decided to head for {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This journey will take about **{{timeDisplay}}**.",
     "choseMap_one": "You have decided to head for {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This journey will take about **{{time}} hour**.",
     "choseMap_other": "You have decided to head for {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This journey will take about **{{time}} hours**.",
     "cityStayScore_one": "{emote:unitValues.score} Your stay in the city earned you **{{count, number}}** point.",
     "cityStayScore_other": "{emote:unitValues.score} Your stay in the city earned you **{{count, number}}** points.",
     "goBackMapMinutes_one": "You turn back toward {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**, where you came from. The return trip will take about **{{timeDisplay}}**.",
     "goBackMapMinutes_other": "You turn back toward {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**, where you came from. The return trip will take about **{{timeDisplay}}**.",
-    "goBackMap_one": "You head back toward {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**, where you came from. The return trip will take about **{{time}} hour**.",
-    "goBackMap_other": "You head back toward {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**, where you came from. The return trip will take about **{{time}} hours**.",
+    "goBackMap_one": "You turn back toward {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**, where you came from. The return trip will take about **{{time}} hour**.",
+    "goBackMap_other": "You turn back toward {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**, where you came from. The return trip will take about **{{time}} hours**.",
     "collectedPointsTitle": "Collected points:",
     "commandDescription": "Get a report on your character's situation.",
     "commandName": "report",
@@ -904,7 +904,7 @@
     "newBigEvent": "{emote:languages.fr} You arrived at **{{destination}}**!",
     "noFight": "{emote:commands.report} **{{pseudo}}'s log:** {emote:pveFights.waitABit} | You make a quick getaway and find a little hiding place! The monster is waiting patiently outside...",
     "points": ":** {emote:unitValues.score} Points earned: **{{score, number}}",
-    "pveEvent": "{emote:commands.report} **{{pseudo}}'s log:** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Start the battle\n{emote:pveFights.waitABit} Wait a while before starting the battle\n\n*- Use the buttons to select an action*",
+    "pveEvent": "{emote:commands.report} **{{pseudo}}'s log:** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Start the fight\n{emote:pveFights.waitABit} Wait a while before starting the fight\n\n*- Use the buttons to select an action*",
     "pveFightRefused": "{emote:commands.report} **{{pseudo}}'s log:** {emote:pveFights.waitABit} | You decide not to engage in combat for the time being, and take refuge in a nearby hiding place. You'll have to face the beast eventually, as you can find no other way out.",
     "remainingEnergyTitle": "Remaining energy:",
     "startPoint": "Start point:",
@@ -1056,7 +1056,7 @@
         },
         "stories": {
           "lordInn": "{emote:city.inn} You enter The Lord's Inn. Here, everything is luxurious, from the furniture to the drinks. You can find renowned adventurers and nobles seeking thrills here. You have even heard that the King stayed there during his travels.",
-          "bravesStop": "{emote:city.inn} Who hasn't heard of La Halte des Braves? It's the oldest and most famous inn in the region. You walk into a crowded room, filled with laughter and singing. The walls are covered with hunting trophies and antique weapons. It’s the perfect place to meet other adventurers.",
+          "bravesStop": "{emote:city.inn} Who hasn't heard of La Halte des Braves? It's the oldest and most famous inn in the region. You walk into a crowded room, filled with laughter and singing. The walls are covered with hunting trophies and antique weapons. It's the perfect place to meet other adventurers.",
           "hotSwallow": "{emote:city.inn} You enter The Burning Sip, a small village inn where you can refresh yourself, contrary to what its name suggests. Its name comes from the star drink of the establishment, a spicy beer that warms the heart and soul. The walls are covered with memories of past travelers, and the atmosphere is warm.",
           "fireside": "{emote:city.inn} You enter The Fireside, a place where adventurers gather to share stories around a crackling fire. The smell of grilled fish floats in the air, along with the laughter and songs of the customers. The decoration is simple but reminiscent of the life of sailors and fishermen.",
           "bloodyTankard": "{emote:city.inn} You enter The Bloody Mug, an inn known for its strong drinks and dark atmosphere. Here you will find many trophies of monsters hunted by the customers, and air thick with the smell of beer and tobacco. The food is not of great quality, and neither are the beds, for that matter.",
@@ -1122,15 +1122,15 @@
       },
       "enchanter": {
         "title": "{{pseudo}}, you meet the enchanter",
-        "emptyInventoryStory": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With an air of arrogance, he explains that he is the one and only—and the best—enchanter in all the lands, and that he can enhance your equipment using the magic of enchantments. Unfortunately, it seems you don’t have any gear to show him right now, so you decide to leave and come back later.",
-        "runeForWeaponOnlyArmorAvailableStory_one": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With an air of arrogance, he explains that he is the one and only, and the best enchanter in all the lands. Today, his enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** only works on weapons. Since you only have an already enchanted weapon or pieces of armor to show him, he looks down on you with disdain and sighs that you’re wasting his time. It’s best to come back another day—or bring a blank blade worthy of an enchantment.",
-        "runeForWeaponOnlyArmorAvailableStory_other": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With an air of arrogance, he explains that he is the one and only—and the best—enchanter in all the lands. Today, his enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** only works on weapons. You only have already enchanted weapons or pieces of armor to show him: he looks down on you with disdain and sighs that you’re wasting his time. It’s best to come back another day—or bring a blank blade worthy of being enchanted.",
-        "runeForArmorOnlyWeaponAvailableStory_one": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With an air of arrogance, he explains that he is the one and only, and the best enchanter in all the lands. Today, his enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** only works on pieces of armor. You only have an already enchanted piece of armor or weapons to show him: he purses his lips and grumbles that you’re both wasting your time. Come back with un-enchanted armor to be enchanted, or try again another day when his enchantment is different.",
-        "runeForArmorOnlyWeaponAvailableStory_other": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With an air of arrogance, he explains that he is the one and only, and the best enchanter in all the lands. Today, his enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** only works on pieces of armor. You only have already enchanted armor or weapons to show him: he purses his lips and grumbles that you’re both wasting your time. Come back with un-enchanted armor to be enchanted, or come back another day when his enchantment will be different.",
-        "allEnchantedStory": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With a haughty air, he examines your gear and then shakes his head in annoyance: everything you own is already enchanted, and there’s nothing more he can do. He does, however, agree to remove any enchantments you no longer want—free of charge—so that you can finally present him with a blank piece of equipment worthy of his talent.",
+        "emptyInventoryStory": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With an air of arrogance, he explains that he is the one and only—and the best—enchanter in all the lands, and that he can enhance your equipment using the magic of enchantments. Unfortunately, it seems you don't have any gear to show him right now, so you decide to leave and come back later.",
+        "runeForWeaponOnlyArmorAvailableStory_one": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With an air of arrogance, he explains that he is the one and only, and the best enchanter in all the lands. Today, his enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** only works on weapons. Since you only have an already enchanted weapon or pieces of armor to show him, he looks down on you with disdain and sighs that you're wasting his time. It's best to come back another day—or bring a blank blade worthy of an enchantment.",
+        "runeForWeaponOnlyArmorAvailableStory_other": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With an air of arrogance, he explains that he is the one and only—and the best—enchanter in all the lands. Today, his enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** only works on weapons. You only have already enchanted weapons or pieces of armor to show him: he looks down on you with disdain and sighs that you're wasting his time. It's best to come back another day—or bring a blank blade worthy of being enchanted.",
+        "runeForArmorOnlyWeaponAvailableStory_one": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With an air of arrogance, he explains that he is the one and only, and the best enchanter in all the lands. Today, his enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** only works on pieces of armor. You only have an already enchanted piece of armor or weapons to show him: he purses his lips and grumbles that you're both wasting your time. Come back with un-enchanted armor to be enchanted, or try again another day when his enchantment is different.",
+        "runeForArmorOnlyWeaponAvailableStory_other": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With an air of arrogance, he explains that he is the one and only, and the best enchanter in all the lands. Today, his enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** only works on pieces of armor. You only have already enchanted armor or weapons to show him: he purses his lips and grumbles that you're both wasting your time. Come back with un-enchanted armor to be enchanted, or come back another day when his enchantment will be different.",
+        "allEnchantedStory": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With a haughty air, he examines your gear and then shakes his head in annoyance: everything you own is already enchanted, and there's nothing more he can do. He does, however, agree to remove any enchantments you no longer want—free of charge—so that you can finally present him with a blank piece of equipment worthy of his talent.",
         "story": "{emote:city.services.enchanter} You meet a traveling enchanter who introduces himself as Mernil. With an air of arrogance, he explains that he is the one and only, the best enchanter in all the lands, and that he can enhance your equipment using the magic of enchantments.",
         "tomorrowStory": "You take some time to think about his proposal. Before you leave, Mernil reveals the next stop on his journey: **{{nextCity}}**, where he will offer the enchantment {emote:enchantmentTypes.{{nextEnchantmentType}}} **$t(items:enchantments.{{nextEnchantmentId}})**. You'd be wise to join him before he leaves again.",
-        "tomorrowSameCityStory": "You take some time to think about his proposal. Mernil announces that he’s extending his stay: **{{nextCity}}** will welcome him again tomorrow, with the enchantment {emote:enchantmentTypes.{{nextEnchantmentType}}} **$t(items:enchantments.{{nextEnchantmentId}})**. Take this opportunity to prepare your gear before he hits the road again.",
+        "tomorrowSameCityStory": "You take some time to think about his proposal. Mernil announces that he's extending his stay: **{{nextCity}}** will welcome him again tomorrow, with the enchantment {emote:enchantmentTypes.{{nextEnchantmentType}}} **$t(items:enchantments.{{nextEnchantmentId}})**. Take this opportunity to prepare your gear before he hits the road again.",
         "enchantmentNoReduction": "In fact, it can apply the enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** for **{{price}}**.",
         "enchantmentWithReduction": "In fact, he can cast the enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** for **{{price}}**. He adds that he gave you a discount because he appreciates people who are interested in magic!",
         "descriptions": {
@@ -1140,7 +1140,7 @@
           "defense": "Mernil describes this enchantment as a discreet form of protection: it directly reduces damage taken in combat, without increasing the armor's stats.",
           "speed": "According to Mernil, this enchantment speeds up the wearer's movements, allowing them to act more quickly in combat.",
           "maxEnergy": "Mernil explains that this enchantment increases the wearer's maximum energy and thus boosts their stamina.",
-          "baseBreath": "This enchantment allows its wearer to start every battle with more breath, Mernil explains.",
+          "baseBreath": "This enchantment allows its wearer to start every fight with more breath, Mernil explains.",
           "maxBreath": "This enchantment allows its wearer to accumulate more breath during combat, Mernil explains.",
           "burnedDamage": "Mernil reveals the effects of this enchantment: it increases the burn damage dealt and reduces the frost damage taken.",
           "frozenDamage": "Mernil reveals the effects of this enchantment: it increases the frost damage dealt and reduces the burn damage taken.",
@@ -1155,7 +1155,7 @@
         "disenchantSuccessStory": "{emote:city.services.enchanter} Mernil lightly touches your equipment with his fingertips while murmuring a spell. The glow of the enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** flickers and then fades. He hands the item back to you—now back to its original state—with the satisfied air of someone who has just done you a huge favor without asking for anything in return.",
         "backToEnchanter": "Back to Mernil",
         "confirmDescription": "{emote:collectors.warning} This confirmation will apply the enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** on the following equipment:\n{{item}}\n\nCost: **{{price}}**.\n{{balance}}",
-        "acceptStory": "He immediately takes your equipment and murmurs a few incantations while waving an enchanted crystal over it... After a few moments, he hands the item back to you and tells you it’s done! Your equipment is now enchanted with {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})**. Put it to good use!",
+        "acceptStory": "He immediately takes your equipment and murmurs a few incantations while waving an enchanted crystal over it... After a few moments, he hands the item back to you and tells you it's done! Your equipment is now enchanted with {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})**. Put it to good use!",
         "acceptTitle": "{{pseudo}}, enchantment succeeded!",
         "priceMoneyOnly": "{{money}} {emote:unitValues.money}",
         "priceMoneyAndGems": "{{money}} {emote:unitValues.money} and {{gems}} {emote:unitValues.gem}",
@@ -1177,7 +1177,7 @@
         "enchantmentTransferLabel": "Transfer an Enchantment",
         "enchantmentTransferDescription": "Remove the enchantment from a piece of equipment and apply it to another piece of equipment of the same type.",
         "descriptionBoth": "{emote:city.services.blacksmith} The heat from the forge envelops you as you step inside. The blacksmith, a colossus whose arms bear the marks of years of hard labor, looks up from his anvil and greets you with a nod. He can reinforce your equipment or remove an enchantment to apply it to another piece of equipment.",
-        "descriptionUpgradeOnly": "{emote:city.services.blacksmith} The heat from the forge envelops you as you step inside. The blacksmith, a colossus whose arms bear the marks of years of hard labor, examines your equipment with an expert eye. His services don’t come cheap, but the quality of his work speaks for itself.",
+        "descriptionUpgradeOnly": "{emote:city.services.blacksmith} The heat from the forge envelops you as you step inside. The blacksmith, a colossus whose arms bear the marks of years of hard labor, examines your equipment with an expert eye. His services don't come cheap, but the quality of his work speaks for itself.",
         "descriptionEnchantmentTransferOnly": "{emote:city.services.blacksmith} The heat from the forge envelops you as you step inside. The blacksmith notices the magical glow emanating from your enchanted gear. He knows how to remove an enchantment without breaking it, then seal it onto another piece of gear of the same type.",
         "descriptionNoItems": "{emote:city.services.blacksmith} The heat from the forge envelops you as you step inside. The blacksmith watches you for a moment before shrugging. You don't have anything for him to work on right now.",
         "selectItemPlaceholder": "Select a piece of equipment",
@@ -1194,7 +1194,7 @@
         "enchantmentTransferSourcePreview": "{{item}}\n{emote:enchantmentTypes.{{enchantmentType}}} $t(items:enchantments.{{enchantmentId}})",
         "enchantmentTransferTitle": "{{pseudo}}, enchantment transfer",
         "enchantmentTransferSourceSelectDescription": "{emote:city.blacksmith.enchantmentTransfer} The blacksmith has placed a pair of silver tongs and a transfer crystal on the workbench. He is waiting for you to select the piece of equipment from which the enchantment should be removed.\n\n{emote:unitValues.money} You have **{{money, number}}** {emote:unitValues.money}",
-        "enchantmentTransferTargetSelectDescription": "{emote:city.blacksmith.enchantmentTransfer} The enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** will be removed from the following piece of equipment:\n{{item}}\n\nSelect the piece of equipment that will receive it. Only unenchanted items of the same type can receive this enchantment, and the blacksmith’s fee depends on the rarity of the selected item.",
+        "enchantmentTransferTargetSelectDescription": "{emote:city.blacksmith.enchantmentTransfer} The enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** will be removed from the following piece of equipment:\n{{item}}\n\nSelect the piece of equipment that will receive it. Only unenchanted items of the same type can receive this enchantment, and the blacksmith's fee depends on the rarity of the selected item.",
         "enchantmentTransferTargetPreview": "{{item}}\n**Transfer cost:** {{cost, number}} {emote:unitValues.money}",
         "enchantmentTransferConfirmDescription": "{emote:collectors.warning} The enchantment {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** will be removed from the following equipment:\n{{sourceItem}}\n\nIt will then be sealed onto this equipment:\n{{targetItem}}\n\n**Transfer cost:** {{cost, number}} {emote:unitValues.money}",
         "confirmEnchantmentTransfer": "Transfer ({{cost, number}})",
@@ -1206,10 +1206,10 @@
         "missingMaterialsDescription": "You do not have the materials needed for this upgrade at the blacksmith's. Collect some on your adventures or buy them directly from the blacksmith."
       },
       "scrapDealer": {
-        "menuLabel": "Meet the scrap metal dealer",
+        "menuLabel": "Meet the scrap dealer",
         "menuDescription": "Gorim the Ironbreaker dismantles spare equipment to turn it into raw materials.",
         "title": "{{pseudo}}, you meet the scrap dealer",
-        "description": "{emote:city.services.scrapDealer} Gorim the Ironbreaker's workshop echoes with the clang of hammers. Spare equipment can be dismantled and converted into materials—the more the equipment has been upgraded, the more materials you'll get. A portion of the equipment’s value is also returned in coins.",
+        "description": "{emote:city.services.scrapDealer} Gorim the Ironbreaker's workshop echoes with the clang of hammers. Spare equipment can be dismantled and converted into materials—the more the equipment has been upgraded, the more materials you'll get. A portion of the equipment's value is also returned in coins.",
         "descriptionNoItems": "{emote:city.services.scrapDealer} Gorim the Ironbreaker can't find any equipment to dismantle. Only unenchanted spare weapons and armor can be recycled.",
         "itemPreview": "{{itemDisplay}}\n\n{{materials}}\n{emote:unitValues.money} Coins recovered: **{{money, number}}**",
         "confirmTitle": "{{pseudo}}, dismantling of equipment",
@@ -1224,9 +1224,9 @@
         "menuDescription": "Forge level 5 equipment.",
         "enterButton": "Approach the Royal Blacksmith",
         "title": "{{pseudo}}, facing the royal blacksmith",
-        "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} The royal blacksmith barely glances at you, sizes up your level {{playerLevel}} appearance, and goes back to his work. His craft is reserved only for adventurers who have reached **level 100**: come back when you’re worthy of his forge.",
+        "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} The royal blacksmith barely glances at you, sizes up your level {{playerLevel}} appearance, and goes back to his work. His craft is reserved only for adventurers who have reached **level 100**: come back when you're worthy of his forge.",
         "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} The royal blacksmith glances at your equipment: there is nothing for him to do on it for now. Then he notices Brann's crystals in your hand and waves you over.",
-        "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} The royal blacksmith weighs your gear, raises an eyebrow, and sets it back down. Unless you bring him an item that’s already at **level 4**, there’s nothing he can do for you: come back after you’ve upgraded a piece of gear to its standard maximum level.",
+        "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} The royal blacksmith weighs your gear, raises an eyebrow, and sets it back down. Unless you bring him an item that's already at **level 4**, there's nothing he can do for you: come back after you've upgraded a piece of gear to its standard maximum level.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} The royal blacksmith examines your arsenal and nods respectfully. Each of your items is already at **level 5**: he has nothing more to offer you except his congratulations.",
         "descriptionReady": "{emote:city.services.royalBlacksmith} The royal blacksmith recognizes you as one of his own and unfurls his gold-inlaid tools. He agrees to upgrade your level 4 gear to **level 5** in exchange for gold, materials, **and** gems.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "View eligible equipment",
@@ -1257,7 +1257,7 @@
         "serviceDescription": "View island boss fight records.",
         "visit": "View the archives",
         "title": "{{pseudo}}, island archives",
-        "introduction": "{emote:city.services.bossArchivist} Tall bookshelves hold records of the battles fought against the island bosses. The archivist can look up your greatest feats or compare the champions of each class at the highest tier.",
+        "introduction": "{emote:city.services.bossArchivist} Tall bookshelves hold records of the fights waged against the island bosses. The archivist can look up your greatest feats or compare the champions of each class at the highest tier.",
         "examine": "View",
         "backToBosses": "Back to the Creatures",
         "personal": {
@@ -1372,7 +1372,7 @@
           "menuLabel": "Equipment Bench",
           "menuDescription": "Improve your weapons and armor",
           "buttonLabel": "Forge",
-          "title": "{{pseudo}}, equipment workbench",
+          "title": "{{pseudo}}, equipment bench",
           "itemDetails": "{{itemDisplay}}\n\n**Upgrade:** Level {{currentLevel}} -> Level {{nextLevel}}\n\n**Required materials:**\n{{materials}}",
           "confirmUpgrade": "Upgrade",
           "backToItems": "Back to list",
@@ -1566,31 +1566,31 @@
         "notaryDescription": "A clerk in a dark toga beckons you from his office. He manages the property titles of guild domains.",
         "menuTitle": "{{pseudo}}, {{guildName}} domain",
         "menuIntro": "{emote:city.guildDomain.menu} You pass through the heavy doors of the **{{guildName}}** domain. The fortified enclosure houses the buildings your brotherhood has patiently raised over the seasons. Guild members go about their business between the stone walls, and the emblem of your order keeps watch from the central keep.",
-        "guildLevelAndTreasury": "**Guild Lvl. {{guildLevel}}** | {emote:unitValues.money} **Treasury**: {{treasury, number}}",
-        "buildingUpgrade": "Lvl {{nextLevel}} : **{{cost, number}}** {emote:unitValues.money}",
-        "buildingUpgradeBlocked": " — {emote:collectors.warning} Guild lvl. **{{required}}** required",
+        "guildLevelAndTreasury": "**Guild Lv. {{guildLevel}}** | {emote:unitValues.money} **Treasury**: {{treasury, number}}",
+        "buildingUpgrade": "Lv. {{nextLevel}}: **{{cost, number}}** {emote:unitValues.money}",
+        "buildingUpgradeBlocked": " — {emote:collectors.warning} Guild Lv. **{{required}}** required",
         "buildingUpgradeTreasuryLow": " — {emote:unitValues.money} Insufficient treasury funds",
         "buildingMaxLevel": "{emote:collectors.accept} Max level reached",
         "foodInfo": "{emote:expedition.food} **Food reserves**:\n{emote:foods.commonFood} Common: {{common}}/{{commonCap}}\n{emote:foods.carnivorousFood} Carnivorous: {{carnivorous}}/{{carnivorousCap}}\n{emote:foods.herbivorousFood} Herbivorous: {{herbivorous}}/{{herbivorousCap}}\n{emote:foods.ultimateFood} Ultimate: {{ultimate}}/{{ultimateCap}}",
         "upgradeBuilding": {
-          "shop": "{emote:city.guildDomain.shop} Shop Lv.{{level}} ({{cost}} {emote:unitValues.money})",
-          "shelter": "{emote:city.guildDomain.shelter} Shelter Lv.{{level}} ({{cost}} {emote:unitValues.money})",
-          "pantry": "{emote:city.guildDomain.pantry} Warehouse Lv.{{level}} ({{cost}} {emote:unitValues.money})",
-          "trainingGround": "{emote:city.guildDomain.trainingGround} Menagerie Lv.{{level}} ({{cost}} {emote:unitValues.money})"
+          "shop": "{emote:city.guildDomain.shop} Shop Lv. {{level}} ({{cost}} {emote:unitValues.money})",
+          "shelter": "{emote:city.guildDomain.shelter} Shelter Lv. {{level}} ({{cost}} {emote:unitValues.money})",
+          "pantry": "{emote:city.guildDomain.pantry} Storage Lv. {{level}} ({{cost}} {emote:unitValues.money})",
+          "trainingGround": "{emote:city.guildDomain.trainingGround} Menagerie Lv. {{level}} ({{cost}} {emote:unitValues.money})"
         },
-        "upgradeConfirmDescription": "{emote:collectors.warning} This validation will improve **{{building}}** to **level {{level}}** for **{{cost}} {emote:unitValues.money}** from the Treasury.\n\nCurrent Treasury: **{{treasury}} {emote:unitValues.money}**",
+        "upgradeConfirmDescription": "{emote:collectors.warning} This confirmation will improve **{{building}}** to **level {{level}}** for **{{cost}} {emote:unitValues.money}** from the Treasury.\n\nCurrent Treasury: **{{treasury}} {emote:unitValues.money}**",
         "upgradeSuccess": "{emote:messages.info} The workers have finished the work! The **{{building}}** building has been upgraded to **level {{level}}**.\n{emote:unitValues.xp} The guild gains **{{xpGained, number}}** experience points.",
         "upgradeError": "The upgrade failed: another member may have just performed an operation on the guild. Run {command:report} again to see the current state.",
         "buildings": {
           "shop": "Shop",
           "shelter": "Shelter",
-          "pantry": "Warehouse",
+          "pantry": "Storage",
           "trainingGround": "Menagerie"
         },
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} The notary carefully examines your guild's records and nods with satisfaction. He informs you that the city is currently offering free installation of guild domains to encourage the development of the region. He gives you time to think and awaits your decision.",
         "notaryRelocateDescription": "{emote:city.guildDomainNotary} The notary carefully examines your guild's records and reviews the treasury's finances. After thoroughly analyzing your situation, he informs you that relocating the domain to this city will cost **{{cost}} {emote:unitValues.money}** from the guild treasury. He gives you time to consider your decision.\n\nCurrent Treasury: **{{treasury}} {emote:unitValues.money}**",
-        "notaryConfirmPurchaseDescription": "{emote:collectors.warning} This validation will install the guild domain in this city. The installation is free of charge for this operation.",
-        "notaryConfirmRelocateDescription": "{emote:collectors.warning} This validation will move the guild domain to this city and take **{{cost}} {emote:unitValues.money}** from the treasury.\n\nCurrent Treasury: **{{treasury}} {emote:unitValues.money}**",
+        "notaryConfirmPurchaseDescription": "{emote:collectors.warning} This confirmation will install the guild domain in this city. The installation is free of charge for this operation.",
+        "notaryConfirmRelocateDescription": "{emote:collectors.warning} This confirmation will move the guild domain to this city and take **{{cost}} {emote:unitValues.money}** from the treasury.\n\nCurrent Treasury: **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmLabel": "Cost: **{{cost}} {emote:unitValues.money}** from the treasury",
         "confirmPurchase": "Install domain",
         "confirmRelocate": "Move domain",
@@ -1599,7 +1599,7 @@
         "relocateTitle": "{{pseudo}}, domain moved!",
         "relocateDescription": "{emote:city.guildDomain.menu} The notary finalizes the transfer documents and hands them to you with a professional smile. The moving carts are already on the way. Your guild domain will soon be settled in this city, for **{{cost}} {emote:unitValues.money}** from the treasury.",
         "notEnoughTreasuryDescription": "{emote:city.guildDomainNotary} After having carefully examined your guild's finances, the notary shakes his head with regret. The treasury does not contain enough funds for this operation — you are missing **{{missingTreasury}} {emote:unitValues.money}**. He encourages you to come back when the guild has saved enough.",
-        "levelDisplay": "Lvl {{level}}/{{maxLevel}}",
+        "levelDisplay": "Lv. {{level}}/{{maxLevel}}",
         "enterBuilding": {
           "shop": "Buy",
           "shelter": "Visit",
@@ -1632,15 +1632,15 @@
             "depositSmallNameButton": "Purse ({{cost}} -> +{{treasury}})",
             "depositBigNameButton": "Bag of Gold ({{cost}} -> +{{treasury}})",
             "depositHugeNameButton": "Chest ({{cost}} -> +{{treasury}})",
-            "noFoodAvailable": "{emote:messages.info} The guild warehouse is full, or there are insufficient funds.",
+            "noFoodAvailable": "{emote:messages.info} The guild storage is full, or the treasury is insufficient.",
             "quantityPrompt": "How many **{{food}}** would you like to buy?\n\nCurrent reserves: **{{stock}}/{{cap}}**\nUnit price: **{{price, number}}** {emote:unitValues.money}\nAvailable treasury: **{{treasury, number}}** {emote:unitValues.money}",
             "quantityButton": "x{{amount}} ({{cost, number}})",
             "quantityCancel": "Back",
             "reimburseTitle": "{emote:unitValues.money} Pay the guild back?",
-            "buyFoodConfirmDescription": "{emote:collectors.warning} This transaction will purchase **{{amount}}x {{food}}** {emote:foods.{{foodType}}} for the guild warehouse. **{{cost}} {emote:unitValues.money}** will be deducted from the treasury.\n\nCurrent stock: **{{stock}}/{{cap}}**\nCurrent treasury: **{{treasury}} {emote:unitValues.money}**",
-            "buyFoodSuccess": "{emote:messages.info} The steward carefully puts away **{{amount}}x {{food}}** {emote:foods.{{foodType}}} in the guild warehouse. **{{totalCost, number}} {emote:unitValues.money}** has been deducted from the treasury.",
-            "buyFoodError": "The purchase failed: you don't have enough funds, or the warehouse is full. Another member may have just bought food at the same time as you. Reload {command:report} to see the current status.",
-            "depositTreasuryConfirmDescription": "{emote:collectors.warning} This validation will pay **{{cost}} {emote:unitValues.money}** of your personal money into the guild treasury. After commission, the guild will receive **{{treasury}} {emote:unitValues.money}**.",
+            "buyFoodConfirmDescription": "{emote:collectors.warning} This transaction will purchase **{{amount}}x {{food}}** {emote:foods.{{foodType}}} for the guild storage. **{{cost}} {emote:unitValues.money}** will be deducted from the treasury.\n\nCurrent stock: **{{stock}}/{{cap}}**\nCurrent treasury: **{{treasury}} {emote:unitValues.money}**",
+            "buyFoodSuccess": "{emote:messages.info} The steward carefully puts away **{{amount}}x {{food}}** {emote:foods.{{foodType}}} in the guild storage. **{{totalCost, number}} {emote:unitValues.money}** has been deducted from the treasury.",
+            "buyFoodError": "The purchase failed: the treasury is insufficient, or the storage is full. Another member may have just bought food at the same time as you. Run {command:report} again to see the current status.",
+            "depositTreasuryConfirmDescription": "{emote:collectors.warning} This confirmation will pay **{{cost}} {emote:unitValues.money}** of your personal money into the guild treasury. After commission, the guild will receive **{{treasury}} {emote:unitValues.money}**.",
             "depositTreasurySuccess": "{emote:messages.info} The steward pours your offering into the chest. **+{{treasury, number}} {emote:unitValues.money}** to the guild treasury!",
             "depositTreasuryError": "The payment failed: your balance may have changed in the meantime. Please retry {command:report} to see the current status.",
             "reimbursePrompt": "{emote:messages.info} Do you want to pay the guild back the **{{cost, number}} {emote:unitValues.money}** you just used? The steward waives his usual commission: the full amount will go to the treasury.",
@@ -1657,11 +1657,11 @@
             "petTransferHint": "{emote:messages.info} Use the {command:pettransfer} command to move a pet between your inventory and the guild shelter."
           },
           "pantry": {
-            "title": "{emote:city.guildDomain.pantry} Guild Storehouse",
+            "title": "{emote:city.guildDomain.pantry} Guild Storage",
             "description": "{emote:city.guildDomain.pantry} A vaulted cellar with thick walls keeps the food safe from heat and pests. Solid oak shelves sag under barrels of dried meat, baskets of berries and carefully labeled crates of provisions.",
             "autoFillHeader": "{emote:messages.info} **Daily supplies**: every day at midnight, the steward automatically adds to your reserves (up to their capacity):",
             "autoFillLine": "• **+{{amount}} {{food}}** {emote:foods.{{foodType}}}",
-            "autoFillNone": "{emote:messages.info} Upgrade the warehouse to receive an automatic daily supply of pet food."
+            "autoFillNone": "{emote:messages.info} Upgrade the storage to receive an automatic daily supply of pet food."
           },
           "training": {
             "title": "{emote:city.guildDomain.trainingGround} Menagerie",
@@ -1676,7 +1676,7 @@
         "menuTitle": "{{pseudo}}, {{guildName}} supplies",
         "menuDescription": "{emote:city.guildDomain.shop} A traveling merchant offers pet food, paid from your guild's treasury.\n\n{emote:unitValues.money} **Your money** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Guild Treasury** : {{treasury, number}} {emote:unitValues.money}"
       },
-      "frozen": "Settle your debt at the notary’s office to spend your coins."
+      "frozen": "Settle your debt at the notary's office to spend your coins."
     },
     "tokenMerchantButton": "Buy tokens",
     "useTokensButton": "Advance",
@@ -1726,10 +1726,10 @@
       "drunk": "{emote:effects.drunk} The alcohol goes to your head: you do something completely different from what you had decided."
     },
     "fledFight": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: fear wins, and you flee without fighting.",
-    "randomMap_one": "{emote:effects.{{affectionId}}} Unable to find your way, you set off at random towards {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This trip will take about **{{time}} hour**.",
-    "randomMap_other": "{emote:effects.{{affectionId}}} Unable to find your way, you set off at random towards {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This trip will take about **{{time}} hours**.",
-    "randomMapMinutes_one": "{emote:effects.{{affectionId}}} Unable to find your way, you set off at random towards {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This trip will take about **{{timeDisplay}}**.",
-    "randomMapMinutes_other": "{emote:effects.{{affectionId}}} Unable to find your way, you set off at random towards {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This trip will take about **{{timeDisplay}}**.",
+    "randomMap_one": "{emote:effects.{{affectionId}}} Unable to find your way, you set off at random toward {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This journey will take about **{{time}} hour**.",
+    "randomMap_other": "{emote:effects.{{affectionId}}} Unable to find your way, you set off at random toward {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This journey will take about **{{time}} hours**.",
+    "randomMapMinutes_one": "{emote:effects.{{affectionId}}} Unable to find your way, you set off at random toward {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This journey will take about **{{timeDisplay}}**.",
+    "randomMapMinutes_other": "{emote:effects.{{affectionId}}} Unable to find your way, you set off at random toward {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This journey will take about **{{timeDisplay}}**.",
     "healTitle": "{{pseudo}}, heal yourself",
     "activityExitsTitle": "Back on the road:",
     "wakeUpButton": "Wake up",
@@ -1783,12 +1783,12 @@
   },
   "petFree": {
     "title": "{{pseudo}}, pet release",
-    "acceptedTitle": "{{pseudo}}, pet liberated!",
+    "acceptedTitle": "{{pseudo}}, pet released!",
     "canceledTitle": "{{pseudo}}, cancellation of the release.",
     "canceledDesc": "The pet has not been released.",
     "confirmDesc": "{emote:collectors.warning} Are you sure you want to release **{{pet}}**? This action cannot be undone once it has been completed.",
     "acceptedDesc": "Farewell **{{pet}}**...",
-    "isFeisty": "{emote:collectors.warning} Warning: freeing a feisty pet will cost you {{cost, number}} {emote:unitValues.money}.",
+    "isFeisty": "{emote:collectors.warning} Warning: releasing a feisty pet will cost you {{cost, number}} {emote:unitValues.money}.",
     "petOnExpedition": "Your pet is currently on an expedition and cannot be released.",
     "selectionTitle": "{{pseudo}}, pet release",
     "selectionDesc": "Choose a pet to release:",
@@ -1796,7 +1796,7 @@
     "ownPetOption": "Your personal pet",
     "shelterPetOption": "{{rarity}} | {{sex}} | {{loveLevel}}",
     "cancelButton": "Cancel",
-    "feistyCostPaid": "The liberation cost you {{cost, number}} {emote:unitValues.money}.",
+    "feistyCostPaid": "The release cost you {{cost, number}} {emote:unitValues.money}.",
     "luckyMeat": "The pet left you a piece of meat when it left! {emote:foods.carnivorousFood}"
   },
   "petNick": {
@@ -1890,7 +1890,7 @@
       },
       "fullRegen": {
         "name": "{emote:shopItems.regen} Full Life Regen",
-        "info": "You will be fully healed but your status will stay unchanged.",
+        "info": "You will be fully healed but you will keep all your status alterations.",
         "give": "{emote:shopItems.regen} You are fully healed."
       },
       "moneyMouthBadge": {
@@ -2006,7 +2006,7 @@
       },
       "woodCommonBundle": {
         "name": "{emote:shopItems.woodCommonBundle} Firewood",
-        "info": "Common wood, perfect for feeding your kitchen furnace."
+        "info": "Common wood, perfect for feeding your kitchen stove."
       },
       "woodUncommonBundle": {
         "name": "{emote:shopItems.woodUncommonBundle} Crafted wood",
@@ -2099,14 +2099,14 @@
             "The smell of blood drives it wild. It waits until the opponent is weakened before drawing blood, and it doesn't let go of its prey as long as the wound remains open: the prey had better rest as soon as possible."
           ],
           "unstoppable": [
-            "Its colossal mass takes a while to get moving, but once it’s going, nothing can stop it! With each exchange, it gains a little more momentum, and your melee attacks become more powerful. Warning: if you’re immobilized, it loses all its momentum.",
+            "Its colossal mass takes a while to get moving, but once it's going, nothing can stop it! With each exchange, it gains a little more momentum, and your melee attacks become more powerful. Warning: if you're immobilized, it loses all its momentum.",
             "Muscle tests reveal phenomenal inertia. In combat, it accelerates turn after turn and pulls you along with it, gradually boosting your melee attacks up to a certain limit. However, being stunned, petrified, or paralyzed breaks this momentum.",
             "This pet is slow to get going, but its momentum is unstoppable. The longer the fight goes on, the more powerful your melee attacks become—as long as nothing immobilizes you. Its thick fur, which protects you from the cold, also helps it maintain its pace."
           ],
           "woundedPrey": [
             "Its keen eyesight spots even the slightest weakness. It circles above the fray, and as soon as its opponent is exhausted, it dives down to finish it off. It dives only once per battle.",
             "Analysis reveals a perfectly honed predatory instinct. This pet waits until the enemy is severely weakened before pouncing on it at full speed—once per battle.",
-            "Its dives are lightning-fast: it’s its speed, far more than its strength, that does the damage. It reserves these dives for prey that’s on the verge of collapse, which it finishes off with a single dive per fight."
+            "Its dives are lightning-fast: it's its speed, far more than its strength, that does the damage. It reserves these dives for prey that's on the verge of collapse, which it finishes off with a single dive per fight."
           ],
           "bite": [
             "This pet has impressive fangs! In combat, it won't hesitate to bite your opponents with fearsome precision.",
@@ -2346,7 +2346,7 @@
           "petPetrified": [
             "Psychic tests indicate that this pet emits a terrifying aura at critical moments during combat. From the start of the battle, and again midway through, its petrifying gaze can literally freeze the opponent in place, leaving them completely vulnerable. Warning: This ability is ineffective against mages, whose disciplined minds resist mental petrification.",
             "Behavioral analyses reveal a mental paralysis ability that is activated at the start of combat, and then a second time midway through combat. Your pet then exudes such an intimidating presence that it can petrify the enemy, preventing them from moving or fighting back. However, mages possess a natural resistance to this effect and cannot be petrified.",
-            "Clinical observations confirm a temporary petrification ability that manifests at the start of combat and again midway through the fight. Its supernatural aura can freeze the opponent in a state of total paralysis, leaving them defenseless. Important note: Mages’ mental training makes them immune to this petrification."
+            "Clinical observations confirm a temporary petrification ability that manifests at the start of combat and again midway through the fight. Its supernatural aura can freeze the opponent in a state of total paralysis, leaving them defenseless. Important note: Mages' mental training makes them immune to this petrification."
           ]
         },
         "ageComment_ancestor": "INCREDIBLE! Exclaims the wide-eyed vet. Your pet is an exceptionally rare specimen! It's one of the oldest ever recorded in our archives, with only {{age}} older pets ever found! A true living relic!",
@@ -2387,7 +2387,7 @@
           "{emote:smallEvents.dwarfPetFan} Ah, that reminds me... My friend Talvar of the Peaks has been going absolutely crazy about a pet ({{pet}}) lately. He's writing me whole poems about it, can you believe it? Anyway, if you ever want to do business with him, my archives show {{numberOfPetsNotSeen}} species he's never seen!",
           "{emote:smallEvents.dwarfPetFan} I don't know if you've ever met Talvar, but this dwarf collector is becoming increasingly eccentric! His latest whim? A pet ({{pet}}) he spotted and can't stop describing to me in minute detail... Between us, {{numberOfPetsNotSeen}} other creatures are still waiting to be discovered.",
           "{emote:smallEvents.dwarfPetFan} Speaking of strange things... Talvar of the Heights has sent me three letters this week, all about the same pet ({{pet}})! I'm beginning to worry about his sanity... That said, if you want to please him, he's still unaware of the existence of {{numberOfPetsNotSeen}} species in our lands.",
-          "{emote:smallEvents.dwarfPetFan} Oh, I have a funny anecdote! Old Talvar wrote me that he'd dreamt of a pet ({{pet}}) three nights in a row after coming across it. Frankly, I don't know what to think of him anymore! Anyway, if it's any help, my calculations show that he still has {{numberOfPetsNotSeen}} discoveries to make.",
+          "{emote:smallEvents.dwarfPetFan} Oh, I have a funny anecdote! Old Talvar wrote me that he'd dreamed of a pet ({{pet}}) three nights in a row after coming across it. Frankly, I don't know what to think of him anymore! Anyway, if it's any help, my calculations show that he still has {{numberOfPetsNotSeen}} discoveries to make.",
           "{emote:smallEvents.dwarfPetFan} You'll never guess... Talvar of the Mountains sent me a detailed sketch of a pet ({{pet}}) with a fifteen-page letter to go with it! That dwarf really has too much time on his hands... By the way, according to my inventory, {{numberOfPetsNotSeen}} creatures have never received such artistic treatment from him!",
           "{emote:smallEvents.dwarfPetFan} I've been getting some very curious news from Talvar lately. I hear he's started imitating the cries of a pet ({{pet}}) he met! The other mountain dwarves are starting to look at him strangely... If you want to take his mind off it, {{numberOfPetsNotSeen}} other species could occupy it!",
           "{emote:smallEvents.dwarfPetFan} Ah, before I forget... My correspondent Talvar is going through a rather... peculiar phase. He has given a name to a pet ({{pet}}) he saw and is writing it letters! I really don't know what to say to him... Well, if you're ever in the area, {{numberOfPetsNotSeen}} creatures remain unexplored in his personal little world!",
@@ -2492,7 +2492,7 @@
   "notifications": {
     "types": {
       "report": "Reports",
-      "alterationsEnded": "End of status effects and recovery after a K.O.",
+      "alterationsEnded": "End of status alterations and recovery after a K.O.",
       "guildDaily": "Guild daily rewards",
       "playerFreedFromJail": "Release from prison",
       "fightChallenge": "Attacked by another player",
@@ -2538,7 +2538,7 @@
       "description": "Every Monday, the king issues a new challenge to the kingdom's adventurers and rewards those who rise to it.",
       "header": "{emote:kingChallenge.icon} **King's Challenge ({{tier}}/{{tierCount}})**",
       "nextTier": "Earn {{objective, number}} {emote:unitValues.score} this week to reach tier {{nextTier}} (expires {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}",
-      "completed": "You've risen to the king's challenge all the way to the final tier! A new challenge will be launched {{time}}.",
+      "completed": "You've taken on the King's Challenge all the way to the final tier! A new challenge will be launched {{time}}.",
       "tier": "{emote:kingChallenge.{{status}}} Tier {{tier}}: {{threshold, number}} {emote:unitValues.score} ({{rewards}})"
     },
     "quests": {
@@ -2601,7 +2601,7 @@
             },
             "lunarMoss": {
               "label": "Plant {emote:plants.3} $t(models:plants.3)",
-              "hint": "• Minimum level: {{level}}\n• Choose one: a **flying pet**, one **night at an inn** lasting less than {{innNightHours}} h, or a **nighttime encounter** ({{nightStart}} h – {{nightEnd}} h)"
+              "hint": "• Minimum level: {{level}}\n• Choose one: a **flying pet**, one **night at an inn** lasting less than {{innNightHours}} h, or a **nighttime encounter** ({{nightStart}}:00 to {{nightEnd}}:00)"
             },
             "ironRoot": {
               "label": "Plant {emote:plants.4} $t(models:plants.4)",
@@ -2609,7 +2609,7 @@
             },
             "nightMushroom": {
               "label": "Plant {emote:plants.5} $t(models:plants.5)",
-              "hint": "• Minimum level: {{level}}\n• Choose one: a **nighttime companion**, a **night at an inn** lasting less than {{innNightHours}} h, or a **nighttime encounter** ({{nightStart}} h – {{nightEnd}} h)"
+              "hint": "• Minimum level: {{level}}\n• Choose one: a **nocturnal pet**, a **night at an inn** lasting less than {{innNightHours}} h, or a **nighttime encounter** ({{nightStart}}:00 to {{nightEnd}}:00)"
             },
             "venomousLeaf": {
               "label": "Plant {emote:plants.6} $t(models:plants.6)",
@@ -2670,7 +2670,7 @@
             "FARMER": {
               "label": "Farmer",
               "icon": "{emote:smallEvents.farmer}",
-              "hint": "• Run into Mylène, the farmer, on a road along the plains of the continent\n• She only sells her recipes to members of a guild whose warehouse can still take in salads",
+              "hint": "• Run into Mylène, the farmer, on a road along the plains of the continent\n• She only sells her recipes to members of a guild whose storage can still take in salads",
               "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "GASPARD_JO": {
@@ -2802,7 +2802,7 @@
       "campaignCurrent": "{emote:missions.campaign} **Campaign ({{current}}/{{max}})**",
       "campaignCompleted": "{emote:missions.campaign} **Campaign completed**",
       "daily": "\n{emote:missions.daily} **Daily mission**",
-      "sideMissions": "\n{emote:missions.sideMission} **Secondary missions ({{current}}/{{max}})**"
+      "sideMissions": "\n{emote:missions.sideMission} **Side missions ({{current}}/{{max}})**"
     },
     "dailyFinished": "You've completed today's mission! Check back {{time}}.",
     "noCurrentMissions": "You can occasionally find additional missions to perform by requesting a report.",
@@ -2815,7 +2815,7 @@
   "guildDaily": {
     "rewardTitle": "{{guildName}} guild's reward:",
     "coolDown": "Guild reward is only available once every {{coolDownTime}} hours. Adding a new member to the guild resets the counter. Next reward {{time}}.",
-    "pveIslandError": "The guild reward cannot be obtained because one of the members is currently on a mystery island!",
+    "pveIslandError": "The guild reward cannot be obtained because one of the members is currently on a mysterious island!",
     "rewards": {
       "personalXP": "{emote:unitValues.xp} | Guild members gained experience. `+ {{quantity, number}} {emote:unitValues.xp}`.",
       "guildXP": "{emote:unitValues.xp} | The guild has gained experience. `+ {{quantity, number}} {emote:unitValues.xp}`",
@@ -2827,8 +2827,8 @@
       "fullHeal": "{emote:shopItems.regen} | Guild members have been fully healed.",
       "advanceTime": "{emote:unitValues.time} | Guild members moved forward by {{quantity}}h.",
       "partialHeal": "{emote:rewards.partialHeal} | Guild members have been partially healed. `+ {{quantity, number}} {emote:unitValues.health}`",
-      "alterationHeal": "{emote:shopItems.healAlteration} | Guild members' status conditions have been removed. Healthy members have been partially healed. `+ {{quantity, number}} {emote:unitValues.health}`",
-      "alterationNoHeal": "{emote:shopItems.healAlteration} | Guild members' status conditions have been removed.",
+      "alterationHeal": "{emote:shopItems.healAlteration} | Guild members' status alterations have been removed. Healthy members have been partially healed. `+ {{quantity, number}} {emote:unitValues.health}`",
+      "alterationNoHeal": "{emote:shopItems.healAlteration} | Guild members' status alterations have been removed.",
       "petFood": "{emote:foods.commonFood} {{quantity, number}} treats have been added to your guild's inventory.",
       "pet_male": "{emote:pets.{{petId}}.emoteMale} | A pet has joined the guild's shelter: **{{pet}}**",
       "pet_female": "{emote:pets.{{petId}}.emoteFemale} | A pet has joined the guild's shelter: **{{pet}}**"
@@ -2836,7 +2836,7 @@
   },
   "daily": {
     "errors": {
-      "noAvailableObject": "Unfortunately, you have no daily-use items in your inventory! Battle items cannot be used via this command.",
+      "noAvailableObject": "Unfortunately, you have no daily-use items in your inventory! Combat items cannot be used via this command.",
       "cooldown": "You can only use your daily item every {{cooldownTime}} hours. Check back {{time}}.",
       "cancel": "You've canceled the use of your daily item."
     },
@@ -2844,8 +2844,8 @@
     "description": "{emote:unitValues.{{nature}}} $t(commands:daily.natureText.{{nature}}) **{{value}}** !",
     "natureText": {
       "health": "Health gained:",
-      "energy": "Energy earned:",
-      "money": "Money earned:",
+      "energy": "Energy gained:",
+      "money": "Money gained:",
       "time": "You have moved forward by"
     },
     "collectorTitleOneObject": "{{pseudo}}, confirmation of your daily reward!",
@@ -2866,7 +2866,7 @@
   },
   "missionsshop": {
     "title": "Missions Shop",
-    "success": "{{pseudo}}, transaction completed!",
+    "success": "{{pseudo}}, transaction successful!",
     "error": {
       "cannotBuy": "You don't have enough gems to buy this item! You are missing `{missingMoney}{emote:unitValues.gem}`.",
       "canceledPurchase": "Transaction canceled!",
@@ -2886,17 +2886,17 @@
     "yourRankFirst_other": "{emote:top.congrats} Congratulations **{{pseudo}}**! You are currently the best out of a total of {{total, number}} players!",
     "yourRank_one": "{{badge}} **{{pseudo}}**, you are currently ranked **#{{rank, number}}** out of a total of {{total, number}} player!",
     "yourRank_other": "{{badge}} **{{pseudo}}**, you are currently ranked **#{{rank, number}}** out of a total of {{total, number}} players!",
-    "yourRankNoneScore": "{emote:top.error} | Unfortunately, you don't appear in the top because you have a score of 100 or lower!",
+    "yourRankNoneScore": "{emote:top.error} | Unfortunately, you don't appear in the ranking because you have a score of 100 or lower!",
     "titleGlory": "{emote:unitValues.glory} Displaying the glory top from places {{minRank, number}} to {{maxRank, number}}",
-    "yourRankNoneGlory_one": "{emote:top.error} | Unfortunately, you are not in the top list because you have not yet completed enough ranked fights! You have yet to complete {{needFight, number}} ranked fight.",
-    "yourRankNoneGlory_other": "{emote:top.error} | Unfortunately, you're not in the top because you haven't fought enough ranked fights yet! You still need to complete {{needFight, number}} ranked fights.",
+    "yourRankNoneGlory_one": "{emote:top.error} | Unfortunately, you don't appear in the ranking because you have not yet completed enough ranked fights! You still need to complete {{needFight, number}} ranked fight.",
+    "yourRankNoneGlory_other": "{emote:top.error} | Unfortunately, you don't appear in the ranking because you have not yet completed enough ranked fights! You still need to complete {{needFight, number}} ranked fights.",
     "titleGuild": "{emote:top.guild} Displaying top guilds from places {{minRank, number}} to {{maxRank, number}}",
     "yourRankGuildTitle": "**Your guild's ranking**",
     "yourRankGuildFirst_one": "{emote:top.congrats} Congratulations **{{pseudo}}**! Your guild is currently the best out of a total of {{total, number}} guild!",
     "yourRankGuildFirst_other": "{emote:top.congrats} Congratulations **{{pseudo}}**! Your guild is currently the best out of a total of {{total, number}} guilds!",
     "yourRankGuild_one": "{{badge}} **{{pseudo}}**, your guild is currently ranked **#{{rank, number}}** out of a total of {{total, number}} guild!",
     "yourRankGuild_other": "{{badge}} **{{pseudo}}**, your guild is currently ranked **#{{rank, number}}** out of a total of {{total, number}} guilds!",
-    "yourRankNoneGuild": "{emote:top.error} | Unfortunately, your guild does not appear in the top because it has no guild points!",
+    "yourRankNoneGuild": "{emote:top.error} | Unfortunately, your guild does not appear in the ranking because it has no guild points!",
     "noGuild": "{emote:top.error} | You do not appear in this ranking as you are not part of a guild!",
     "nobodyInTopPlayers": "No players are currently ranked!",
     "nobodyInTopGlory": "No players are currently ranked! Complete {{needFight}} more ranked fight(s) to appear in the ranking!",
@@ -2922,14 +2922,14 @@
     "notEnoughEnergy": "You don't have enough energy to start a fight!",
     "monsterNotFound": "No monster has been found to face you. Please report this incident to our support (discord.gg/AP3Wmzb).",
     "fightIntroTitle": "{emote:fightCommand.crossedSwords} | A fight between {{fightInitiator}} and {{opponent}} has begun!",
-    "friendlyFightIntroTitle": "{emote:fightCommand.crossedSwords} | A friendly battle has begun between {{fightInitiator}} and {{opponent}}! The fighters are brought down to level {{levelCap}} at most, and the battle will have no consequences.",
+    "friendlyFightIntroTitle": "{emote:fightCommand.crossedSwords} | A friendly fight has begun between {{fightInitiator}} and {{opponent}}! The fighters are brought down to level {{levelCap}} at most, and the fight will have no consequences.",
     "actionsOf": "**{{pseudo}}'s attacks:**",
     "petOf": "**{{pseudo}}'s pet:**",
     "fightActionNameDisplay": "{{fightActionEmote}} - {{fightActionName}} | {emote:unitValues.breath} {{breathCost, number}}",
     "summarize": {
       "title": "Fight summary",
       "intro": {
-        "start": "{emote:fightCommand.clipboard} | **Current battle status** {{state}}\n\n",
+        "start": "{emote:fightCommand.clipboard} | **Current fight status** {{state}}\n\n",
         "prolongation": "Overtime",
         "noProlongation": "[{{currentTurn}}/{{maxTurn}}]"
       },
@@ -3165,11 +3165,11 @@
       "displayName": "Guard {{name}}",
       "unnamed": "a royal guard",
       "outcome": {
-        "win": "No opponent was available: {{player}} faced off against {{guard}}, the king's guard, and defeated him. No glory was at stake in this fight.",
-        "win_female": "No opponent was available: {{player}} faced off against {{guard}}, the king's guard, and defeated her. No glory was at stake in this battle.",
-        "draw": "No opponent was available: {{player}} faced off against {{guard}}, the king's guard, but the match ended in a draw. No glory was at stake in this fight.",
-        "draw_female": "No opponent was available: {{player}} faced off against {{guard}}, the king's guard, but the match ended in a draw. No glory was at stake in this battle.",
-        "loss": "No opponent was available: {{player}} faced off against {{guard}}, the king's guard, and was defeated. No glory was at stake in this fight."
+        "win": "No opponent was available: {{player}} faced off against {{guard}}, the King's Guard, and defeated him. No glory was at stake in this fight.",
+        "win_female": "No opponent was available: {{player}} faced off against {{guard}}, the King's Guard, and defeated her. No glory was at stake in this fight.",
+        "draw": "No opponent was available: {{player}} faced off against {{guard}}, the King's Guard, but the match ended in a draw. No glory was at stake in this fight.",
+        "draw_female": "No opponent was available: {{player}} faced off against {{guard}}, the King's Guard, but the match ended in a draw. No glory was at stake in this fight.",
+        "loss": "No opponent was available: {{player}} faced off against {{guard}}, the King's Guard, and was defeated. No glory was at stake in this fight."
       }
     },
     "affectionWarning": "{emote:collectors.warning} **Your affliction will weigh on this fight:**\n{{affection}}",
@@ -3262,7 +3262,7 @@
     "cancel": "Cancel",
     "successTitle": "{{pseudo}}'s defense style",
     "success": "Your character will now defend using the {emote:defensePersonalities.{{personality}}} **{{name}}** style.",
-    "successRandom": "Your character will change their defense style in every battle {emote:defensePersonalities.random}.",
+    "successRandom": "Your character will change their defense style in every fight {emote:defensePersonalities.random}.",
     "noChoice": "Your class ({{className}}) has only one way to defend itself.",
     "recentDefensesTitle_one": "Your defenses over the past 24 hours",
     "recentDefensesTitle_other": "Your defenses over the past {{count}} days",
@@ -3273,7 +3273,7 @@
     "personalities": {
       "random": {
         "name": "Unpredictable",
-        "description": "A different style is randomly selected for each battle."
+        "description": "A different style is randomly selected for each fight."
       },
       "knightStrategist": {
         "name": "Strategist",
@@ -3297,7 +3297,7 @@
       },
       "paladinCrusader": {
         "name": "Crusader",
-        "description": "Charges the ultimate attack mid-fight, saves divine attacks for the end of the fight, and strikes an opponent already suffering from a status condition with the shield or ram."
+        "description": "Charges the ultimate attack mid-fight, saves divine attacks for the end of the fight, and strikes an opponent already suffering from a status alteration with the shield or ram."
       },
       "paladinJusticar": {
         "name": "Justicar",
@@ -3343,22 +3343,22 @@
       "5": "A class focused on defense. Poor combat performance but extra health for adventuring.",
       "6": "A class focused on defense. Poor combat performance but extra health for adventuring.",
       "7": "A class focused on defense. Poor combat performance but extra health for adventuring.",
-      "8": "A class focused on speed. Low hit points and energy but high speed and attack.",
-      "9": "A class focused on speed. Low hit points and energy but high speed and attack.",
-      "10": "A class focused on speed. Low hit points and energy but high speed and attack.",
-      "11": "A class focused on speed. Low hit points and energy but high speed and attack.",
+      "8": "A class focused on speed. Low health and energy but high speed and attack.",
+      "9": "A class focused on speed. Low health and energy but high speed and attack.",
+      "10": "A class focused on speed. Low health and energy but high speed and attack.",
+      "11": "A class focused on speed. Low health and energy but high speed and attack.",
       "12": "A powerful but balanced class. Pretty versatile.",
       "13": "A powerful but balanced class. Pretty versatile.",
       "14": "A powerful but balanced class. Pretty versatile.",
       "15": "A powerful but balanced class. Pretty versatile.",
-      "16": "A class focused on defense with no bonus hit points but with higher attack than a tank.",
-      "17": "A class with very good stats but with a significant hit points penalty.",
+      "16": "A class focused on defense with no bonus health but with higher attack than a tank.",
+      "17": "A class with very good stats but with a significant health penalty.",
       "18": "A simple class. Somewhat balanced.",
       "19": "A class focused on defense. Poor combat performance but extra health for adventuring.",
-      "20": "A class focused on speed. Low hit points and energy but high speed and attack.",
+      "20": "A class focused on speed. Low health and energy but high speed and attack.",
       "21": "A powerful but balanced class. Pretty versatile.",
-      "22": "A class focused on defense with no bonus hit points but with higher attack than a tank.",
-      "23": "A class with very good stats but with a significant hit points penalty.",
+      "22": "A class focused on defense with no bonus health but with higher attack than a tank.",
+      "23": "A class with very good stats but with a significant health penalty.",
       "24": "A versatile class focused on unique combat mechanics."
     },
     "title": "{emote:commands.classes} Change class:",
@@ -3386,7 +3386,7 @@
     "soldMessageTitle": "{{pseudo}}, you sold an item.",
     "potionDestroyedTitle": "You have destroyed a potion.",
     "potionDestroyedMessage": "You poured **{{item}}** down a sink.",
-    "soldMessageAlreadyOwnTitle": "{{pseudo}}, you have received a piece of equipment that you already have.",
+    "soldMessageAlreadyOwnTitle": "{{pseudo}}, you have received a piece of equipment that you already had.",
     "titleChoiceEmbed": "{{pseudo}}, selling an item",
     "sellField": "{{name}} | {{value, number}} {emote:unitValues.money}",
     "throwAwayField": "{{name}} | {emote:other.trash}",
@@ -3518,7 +3518,7 @@
     "playerModifiedDesc": "The player has been successfully modified!\n\nID: **{{keycloakId}}**\nNickname: **{{pseudo}}**"
   },
   "fightHistory": {
-    "noHistory": "You don't have any battles in your history yet.",
+    "noHistory": "You don't have any fights in your history yet.",
     "title": "{{pseudo}}, your fight history",
     "historyLine": "{{date}}\n{{attackSentence}}\n**Result:** {{resultSentence}}\n**Your glory:** {emote:unitValues.glory} {{meInitialGlory, number}} -> {{meFinalGlory, number}}{{meLeagueChange}}\n**Opponent's glory:** {emote:unitValues.glory} {{opponentInitialGlory, number}} -> {{opponentFinalGlory, number}}",
     "kingGuardFightLine": "{{date}}\n{emote:fightCommand.crossedSwords} No opponent was available: you fought **{{guard}}**, level {{guardLevel}} ({emote:classes.{{guardClassId}}} $t(models:classes.{{guardClassId}}))\n**Result:** {{resultSentence}}\n**Glory:** {emote:unitValues.glory} no glory was at stake",
@@ -3538,7 +3538,7 @@
     "kingGuardStats": {
       "openButton": "The King's Guards",
       "backButton": "History",
-      "title": "{emote:fightCommand.crossedSwords} Facing the king's guards",
+      "title": "{emote:fightCommand.crossedSwords} Facing the King's Guards",
       "bestDefeatedGuard": "**Best guard defeated:** {{guard}} ({emote:classes.{{classId}}} $t(models:classes.{{classId}}), level {{level}}){{aboveLevel}}",
       "bestDefeatedGuardHint": "*Guards gain or lose reputation as they fight: your best defeated guard is the one who is currently the most formidable among those you have defeated.*",
       "aboveLevel_one": ", {{count}} level above yours",
@@ -3591,7 +3591,7 @@
         "description": "Level {{level, number}}/{{maxLevel, number}}\nShelters the guild pets."
       },
       "pantry": {
-        "name": "Warehouse",
+        "name": "Storage",
         "description": "Level {{level, number}}/{{maxLevel, number}}\nStores pet food."
       },
       "trainingGround": {
@@ -3610,7 +3610,7 @@
     "eclipse_moon": "The Moon enters the shadow of the Earth and slowly loses its glow.",
     "eclipse_moon_day": "The Moon is being eclipsed, but it is day here: you follow the eclipse through Elzéar's figures, your telescope pointed at the horizon.",
     "eclipse_moon_penumbral": "The Moon grazes the pale edge of the Earth's shadow. It dims so little that only your telescope shows it.",
-    "eclipse_sun": "The Moon passes in front of the Sun. You carefully cover your telescope with a blackened glass and watch its disc being slowly bitten away.",
+    "eclipse_sun": "The Moon passes in front of the Sun. You carefully cover your telescope with a blackened glass and watch its disk being slowly bitten away.",
     "eclipse_sun_night": "The Moon passes in front of the Sun, but it is night here: you follow the eclipse through Elzéar's figures, your telescope pointed at the horizon.",
     "aurora": "Green and pink veils dance above the horizon, and the stones of the road tremble gently.",
     "auroraPet_new_m": "{{pet}} looks up at the lights and their colors soak into him: **now he is iridescent** {emote:other.iridescentPet}",

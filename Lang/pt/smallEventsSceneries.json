@@ -1027,12 +1027,12 @@
       },
       "loseTime_m": {
         "settlement": [
-          "Ao entrar em uma aldeia, você ouve um boato sobre um mascote parecido com **{{pet}}** que estaria atacando os aldeões. Ao ver você, os moradores ficam com medo de você e do seu mascote, e expulsam você imediatamente da aldeia. Esse contratempo fez você perder **{{amountDisplay}}** :clock2: no seu trajeto."
+          "Ao entrar em uma aldeia, você ouve um boato sobre uma mascote parecida com **{{pet}}** que estaria atacando os aldeões. Ao ver você, os moradores ficam com medo de você e da sua mascote, e expulsam você imediatamente da aldeia. Esse contratempo fez você perder **{{amountDisplay}}** :clock2: no seu trajeto."
         ]
       },
       "loseTime_f": {
         "settlement": [
-          "Ao entrar em uma aldeia, você ouve um boato sobre um mascote parecido com **{{pet}}** que estaria atacando os aldeões. Ao ver você, os moradores ficam com medo de você e do seu mascote, e expulsam você imediatamente da aldeia. Esse contratempo fez você perder **{{amountDisplay}}** :clock2: no seu trajeto."
+          "Ao entrar em uma aldeia, você ouve um boato sobre uma mascote parecida com **{{pet}}** que estaria atacando os aldeões. Ao ver você, os moradores ficam com medo de você e da sua mascote, e expulsam você imediatamente da aldeia. Esse contratempo fez você perder **{{amountDisplay}}** :clock2: no seu trajeto."
         ]
       },
       "loseLove_m": {
@@ -1233,28 +1233,28 @@
     "intro": {
       "badSmell_male": {
         "forest": [
-          "Seu fiel companheiro para de repente, com as narinas tremendo. Suas orelhas se levantam enquanto ele capta um cheiro nauseante que escapa de um matagal escuro. Algo fétido apodrece ali, abandonado talvez há dias, e seu mascote parece fascinado por esse fedor que faria muitas criaturas recuarem."
+          "Seu fiel companheiro para de repente, com as narinas tremendo. Suas orelhas se levantam enquanto ele capta um cheiro nauseante que escapa de um matagal escuro. Algo fétido apodrece ali, abandonado talvez há dias, e sua mascote parece fascinada por esse fedor que faria muitas criaturas recuarem."
         ],
         "mountain": [
-          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sai de uma fenda entre duas rochas. Onde você recuaria, seu mascote parece fascinado."
+          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sai de uma fenda entre duas rochas. Onde você recuaria, sua mascote parece fascinada."
         ],
         "desert": [
-          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sobe da areia, onde alguém enterrou alguma coisa, mas não fundo o bastante. Onde você recuaria, seu mascote parece fascinado."
+          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sobe da areia, onde alguém enterrou alguma coisa, mas não fundo o bastante. Onde você recuaria, sua mascote parece fascinada."
         ],
         "swamp": [
-          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sobe de um charco, bem pior que o do próprio charco. Onde você recuaria, seu mascote parece fascinado."
+          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sobe de um charco, bem pior que o do próprio charco. Onde você recuaria, sua mascote parece fascinada."
         ],
         "ruins": [
-          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sai de um velho porão desabado. Onde você recuaria, seu mascote parece fascinado."
+          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sai de um velho porão desabado. Onde você recuaria, sua mascote parece fascinada."
         ],
         "plains": [
-          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sai de um monte de feno. Onde você recuaria, seu mascote parece fascinado."
+          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sai de um monte de feno. Onde você recuaria, sua mascote parece fascinada."
         ],
         "coast": [
-          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sai de uma rede esquecida na beira da água. Onde você recuaria, seu mascote parece fascinado."
+          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sai de uma rede esquecida na beira da água. Onde você recuaria, sua mascote parece fascinada."
         ],
         "settlement": [
-          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sai de um barril, atrás de uma casa. Onde você recuaria, seu mascote parece fascinado."
+          "Seu fiel companheiro para de repente, com as narinas tremendo. Um cheiro pavoroso sai de um barril, atrás de uma casa. Onde você recuaria, sua mascote parece fascinada."
         ]
       },
       "badSmell_female": {
@@ -1285,28 +1285,28 @@
       },
       "vegetarian_male": {
         "forest": [
-          "Seu fiel mascote diminui o passo e inclina a cabeça para o lado, intrigado com um arvoredo denso que margeia a trilha. Entre o mato e as samambaias prateadas, parece que ele enxergou alguma coisa comestível no meio da vegetação."
+          "Sua fiel mascote diminui o passo e inclina a cabeça para o lado, intrigada com um arvoredo denso que margeia a trilha. Entre o mato e as samambaias prateadas, parece que ela enxergou alguma coisa comestível no meio da vegetação."
         ],
         "mountain": [
-          "Seu fiel mascote diminui o passo e inclina a cabeça para o lado, intrigado com algumas plantas agarradas à rocha. Parece que ele avistou ali alguma coisa para comer."
+          "Sua fiel mascote diminui o passo e inclina a cabeça para o lado, intrigada com algumas plantas agarradas à rocha. Parece que ela avistou ali alguma coisa para comer."
         ],
         "desert": [
-          "Seu fiel mascote diminui o passo e inclina a cabeça para o lado, intrigado com um tufo verde que aparece na areia. Parece que ele avistou ali alguma coisa para comer."
+          "Sua fiel mascote diminui o passo e inclina a cabeça para o lado, intrigada com um tufo verde que aparece na areia. Parece que ela avistou ali alguma coisa para comer."
         ],
         "swamp": [
-          "Seu fiel mascote diminui o passo e inclina a cabeça para o lado, intrigado com umas plantas que crescem na beira de um charco. Parece que ele avistou ali alguma coisa para comer."
+          "Sua fiel mascote diminui o passo e inclina a cabeça para o lado, intrigada com umas plantas que crescem na beira de um charco. Parece que ela avistou ali alguma coisa para comer."
         ],
         "ruins": [
-          "Seu fiel mascote diminui o passo e inclina a cabeça para o lado, intrigado com um antigo jardim, entre dois muros desmoronados. Parece que ele avistou ali alguma coisa para comer."
+          "Sua fiel mascote diminui o passo e inclina a cabeça para o lado, intrigada com um antigo jardim, entre dois muros desmoronados. Parece que ela avistou ali alguma coisa para comer."
         ],
         "plains": [
-          "Seu fiel mascote diminui o passo e inclina a cabeça para o lado, intrigado com um canteiro de legumes que ninguém vigia. Parece que ele avistou ali alguma coisa para comer."
+          "Sua fiel mascote diminui o passo e inclina a cabeça para o lado, intrigada com um canteiro de legumes que ninguém vigia. Parece que ela avistou ali alguma coisa para comer."
         ],
         "coast": [
-          "Seu fiel mascote diminui o passo e inclina a cabeça para o lado, intrigado com algumas plantas que crescem na beira da água. Parece que ele avistou ali alguma coisa para comer."
+          "Sua fiel mascote diminui o passo e inclina a cabeça para o lado, intrigada com algumas plantas que crescem na beira da água. Parece que ela avistou ali alguma coisa para comer."
         ],
         "settlement": [
-          "Seu fiel mascote diminui o passo e inclina a cabeça para o lado, intrigado com uma horta, logo atrás de uma cerca. Parece que ele avistou ali alguma coisa para comer."
+          "Sua fiel mascote diminui o passo e inclina a cabeça para o lado, intrigada com uma horta, logo atrás de uma cerca. Parece que ela avistou ali alguma coisa para comer."
         ]
       },
       "vegetarian_female": {
@@ -1401,7 +1401,7 @@
       },
       "found_by_pet_male": {
         "forest": [
-          "Seu mascote se lança em um salto ágil e desaparece por alguns instantes no matagal. Logo ele volta até você em um trote orgulhoso e triunfante, segurando delicadamente entre as presas **{{foodName}}**. Os olhos dele brilham de orgulho enquanto ele se acomoda para saborear o achado com ruídos entusiasmados de mastigação."
+          "Sua mascote se lança em um salto ágil e desaparece por alguns instantes no matagal. Logo ela volta até você em um trote orgulhoso e triunfante, segurando delicadamente entre as presas **{{foodName}}**. Os olhos dela brilham de orgulho enquanto ela se acomoda para saborear o achado com ruídos entusiasmados de mastigação."
         ]
       },
       "found_by_pet_female": {
@@ -1679,19 +1679,19 @@
     "advice": {
       "forest": [
         "Você descobre Velanna sentada em um toco, afiando a adaga com gestos metódicos. O olhar dela pousa em você, e ela cumprimenta com indiferença. Ainda assim, ela se digna a explicar que as expedições longas rendem mais recompensas, mas esgotam as reservas de comida da sua guilda mais depressa. Ela testa o fio da lâmina no polegar e depois desaparece entre as árvores.",
-        "Velanna surge de trás de uma árvore, fazendo você dar um pulo. Os olhos dela encaram os seus com intensidade enquanto ela revela uma verdade essencial: a afeição de um mascote determina a resistência dele diante dos perigos. Ela explica que, quanto mais forte o laço entre dono e animal, maiores as chances de sucesso. Ela sacode a poeira da túnica de couro e vai embora sem olhar para trás, deixando você assimilar a lição.",
+        "Velanna surge de trás de uma árvore, fazendo você dar um pulo. Os olhos dela encaram os seus com intensidade enquanto ela revela uma verdade essencial: a afeição de uma mascote determina a resistência dela diante dos perigos. Ela explica que, quanto mais forte o laço entre dono e animal, maiores as chances de sucesso. Ela sacode a poeira da túnica de couro e vai embora sem olhar para trás, deixando você assimilar a lição.",
         "Velanna aparece em uma curva da trilha, com um $t(models:talisman.clone) brilhando fracamente na palma da mão. Ela o faz girar entre os dedos calejados, com o olhar perdido no vazio. Ela confidencia que alguns donos, depois de anos de prática, conseguem criar um duplo espectral do companheiro, o que permite que ele lute ao lado deles enquanto explora terras distantes. Ela fecha o punho sobre o artefato e desaparece na sombra das árvores.",
-        "Você descobre Velanna ajoelhada perto de um riacho, traçando símbolos ancestrais na lama úmida. Ela levanta os olhos para você, surpresa com a intromissão, mas decide compartilhar um segredo raro. Ela ensina que os aventureiros mais experientes descobriram a arte da clonagem: o mascote deles pode existir em dois lugares ao mesmo tempo, explorando o mundo enquanto protege o dono em combate. Ela apaga os desenhos com um gesto rápido e se afasta a passos silenciosos.",
-        "Velanna surge do matagal, com o rosto sério. Ela se aproxima e avisa que os mascotes sonham com aventura assim que uma expedição se anuncia. Ela explica que cancelar os preparativos ou chamar o animal de volta no meio da jornada quebra essa promessa sagrada. Ela crava o dedo no seu peito e avisa que cada traição deixa uma cicatriz no coração do seu companheiro, e que a ferida se agrava a cada decepção."
+        "Você descobre Velanna ajoelhada perto de um riacho, traçando símbolos ancestrais na lama úmida. Ela levanta os olhos para você, surpresa com a intromissão, mas decide compartilhar um segredo raro. Ela ensina que os aventureiros mais experientes descobriram a arte da clonagem: a mascote deles pode existir em dois lugares ao mesmo tempo, explorando o mundo enquanto protege o dono em combate. Ela apaga os desenhos com um gesto rápido e se afasta a passos silenciosos.",
+        "Velanna surge do matagal, com o rosto sério. Ela se aproxima e avisa que as mascotes sonham com aventura assim que uma expedição se anuncia. Ela explica que cancelar os preparativos ou chamar o animal de volta no meio da jornada quebra essa promessa sagrada. Ela crava o dedo no seu peito e avisa que cada traição deixa uma cicatriz no coração do seu companheiro, e que a ferida se agrava a cada decepção."
       ],
       "mountain": [
         "Na curva de uma trilha pedregosa, você avista Velanna agachada no alto de uma rocha, vasculhando o horizonte. O olhar afiado dela pousa em você, e ela se digna a descer do poleiro. Ela ensina que o terreno influencia as recompensas das expedições: as montanhas escondem riquezas, as florestas forjam a experiência, e explorar os pântanos vai agradar ao rei. Ela se afasta a passos silenciosos, deixando você refletir sobre essas palavras."
       ],
       "swamp": [
-        "Você descobre Velanna ajoelhada perto de um riacho, traçando símbolos ancestrais na lama úmida. Ela levanta os olhos para você, surpresa com a intromissão, mas decide compartilhar um segredo raro. Ela ensina que os aventureiros mais experientes descobriram a arte da clonagem: o mascote deles pode existir em dois lugares ao mesmo tempo, explorando o mundo enquanto protege o dono em combate. Ela apaga os desenhos com um gesto rápido e se afasta a passos silenciosos."
+        "Você descobre Velanna ajoelhada perto de um riacho, traçando símbolos ancestrais na lama úmida. Ela levanta os olhos para você, surpresa com a intromissão, mas decide compartilhar um segredo raro. Ela ensina que os aventureiros mais experientes descobriram a arte da clonagem: a mascote deles pode existir em dois lugares ao mesmo tempo, explorando o mundo enquanto protege o dono em combate. Ela apaga os desenhos com um gesto rápido e se afasta a passos silenciosos."
       ],
       "plains": [
-        "Velanna surge do mato alto, com ar sério, encarando o emblema da sua guilda na sua túnica. Ela lembra a importância da guilda, pois ela dá acesso a um estoque de comida para encher a pança do seu mascote nas expedições. Ele vai mesmo precisar se reabastecer regularmente para cumprir a missão!"
+        "Velanna surge do mato alto, com ar sério, encarando o emblema da sua guilda na sua túnica. Ela lembra a importância da guilda, pois ela dá acesso a um estoque de comida para encher a pança da sua mascote nas expedições. Ela vai mesmo precisar se reabastecer regularmente para cumprir a missão!"
       ]
     }
   },
@@ -1814,7 +1814,7 @@
   "reputation": {
     "legendary": {
       "settlement": [
-        "você passa em frente a uma estalagem. Uma criança reconhece você e corre para avisar todo mundo. Acomodam você na melhor mesa, servem bebida e ninguém quer o seu dinheiro."
+        "você passa em frente a uma pousada. Uma criança reconhece você e corre para avisar todo mundo. Acomodam você na melhor mesa, servem bebida e ninguém quer o seu dinheiro."
       ]
     },
     "beloved": {
@@ -1976,7 +1976,7 @@
       ],
       "plains": [
         "Brann está deitado no capim, de braços abertos, onde qualquer um poderia pegá-lo de surpresa. Uma vaca bufa no ouvido dele. Ele a afasta com a mão, sem abrir os olhos, e agradece a visita.",
-        "Brann ensina um espantalho a manter a guarda. Ele o acha mais talentoso que Sorren e, principalmente, menos tagarela. Antes de deixar você ir, ele lembra que o véu não esconde nada quando é você quem começa a luta."
+        "Brann ensina um espantalho a manter a guarda. Ele o acha mais talentoso que Sorren e, principalmente, menos tagarela. Antes de deixar você ir, ele lembra que o véu não esconde nada quando é você quem começa o combate."
       ],
       "coast": [
         "Brann boia de costas, com as orelhas debaixo d'água, sem ouvir nada do que acontece ao redor. Você acena, ele responde com a mão e segue boiando tranquilamente. Seria bom avisá-lo sobre o barco que está chegando.",

@@ -26,18 +26,18 @@
   "notificationTitle": "Benachrichtigung",
   "notificationAlterationsEnded": "Natürliches Ende: **{{alterations}}**.",
   "notificationRecovered": "Sie sind wieder bei Kräften! Mit {command:respawn} können Sie mit **100 % Ihrer Lebenspunkte** weiterziehen.",
-  "notificationFooter": "Sie erhalten diese Nachricht, weil Benachrichtigungen aktiviert sind. Um diese Einstellung zu ändern, verwenden Sie den Befehl /notifications",
+  "notificationFooter": "Sie erhalten diese Nachricht, weil Benachrichtigungen aktiviert sind. Um diese Einstellung zu ändern, verwenden Sie den Befehl /benachrichtigungen",
   "notificationsNoChannelAccess": "{emote:messages.refuse} Es scheint, dass der Bot nicht mehr auf Ihren Benachrichtigungskanal zugreifen kann. Die Benachrichtigungen erfolgen nun als private Nachrichten. Um den Benachrichtigungsmodus zu ändern, führen Sie bitte den Befehl {command:notifications} aus.",
   "notificationReachDestination": "Sie haben **{{destination}}** erreicht!",
-  "notificationGuildDaily": "**{{pseudo}}** hat den täglichen Bonus Ihrer Gilde abgeholt:\n\n{{rewards}}",
+  "notificationGuildDaily": "**{{pseudo}}** hat den Tagesbonus Ihrer Gilde abgeholt:\n\n{{rewards}}",
   "notificationGuildKick": "**{{pseudo}}** hat Sie aus der Gilde `{{guildName}}` ausgeschlossen.",
   "notificationGuildStatusChange": {
     "becomeElder": "Sie wurden zum Ältesten der Gilde `{{guildName}}` befördert.",
     "becomeMember": "Sie wurden vom Posten des Ältesten der Gilde `{{guildName}}` heruntergestuft.",
-    "becomeChief": "Sie sind zum Anführer der Gilde `{{guildName}}` geworden."
+    "becomeChief": "Sie sind zum Leiter der Gilde `{{guildName}}` geworden."
   },
   "notificationEnergyFull": "Sie haben Ihre gesamte Energie zurückgewonnen.",
-  "notificationDailyBonus": "Ihr täglicher Bonus ist verfügbar.",
+  "notificationDailyBonus": "Ihr Tagesbonus ist verfügbar.",
   "notificationPetExpedition": "{{petDisplay}} ist von einer Expedition zurückgekehrt und hat vielleicht Schätze mitgebracht!",
   "notificationGardenPlantReady_one": "Eine Pflanze aus Ihrem Garten ist erntereif: {{plants}}.",
   "notificationGardenPlantReady_other": "Einige Pflanzen aus Ihrem Garten sind reif für die Ernte: {{plants}}.",
@@ -56,7 +56,7 @@
     "6": "Liebe der Begleiter",
     "7": "Heiltränke",
     "8": "Expeditions-Token",
-    "9": "Gesegnete tägliche Mission"
+    "9": "Gesegnete Tagesmission"
   },
   "blessingEffects": {
     "1": "Die im Kampf gewonnene Wut wird für alle Spieler verdoppelt.",
@@ -67,7 +67,7 @@
     "6": "Die von den Begleitern gewonnenen Liebespunkte werden verdoppelt.",
     "7": "Die Wirksamkeit von Heiltränken wird verdoppelt.",
     "8": "Begleiter-Expeditionen bringen einen Bonus-Token ein.",
-    "9": "Die Belohnungen für tägliche Missionen werden verdoppelt."
+    "9": "Die Belohnungen für Tagesmissionen werden verdoppelt."
   },
   "supportMessage": "{{langFlag}} Wenn Sie Hilfe benötigen, wählen Sie Ihre Sprache mithilfe der Schaltflächen unten aus. Wenn Sie keine Hilfe benötigen, ignorieren Sie diese Nachricht.\n{emote:collectors.warning} **Jede hier gesendete Nachricht kann von einem Menschen gelesen werden!**\n",
   "commandDisabledInDM": "{{langFlag}} Hallo, Befehle sind in privaten Nachrichten deaktiviert. Bitte gehen Sie zum Spielen auf einen Server!\nWenn Sie Hilfe benötigen, klicken Sie unten auf die Schaltfläche für Ihre Sprache.\n",

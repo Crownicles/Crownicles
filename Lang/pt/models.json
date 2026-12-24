@@ -84,9 +84,9 @@
       "randomBigEventChoiceChance": "Em um grande evento, uma ação aleatória pode substituir a que você escolher.",
       "fearful": "Você não pode iniciar um combate ranqueado nem embarcar para a ilha. Outros jogadores ainda podem atacar você.",
       "disoriented": "Você não pode embarcar no barco da sua guilda.",
-      "hungry": "Você comerá a próxima ração destinada ao seu animal de estimação.",
+      "hungry": "Você comerá a próxima ração destinada à sua mascote.",
       "sluggish": "Nos eventos, sua velocidade conta como **0**.",
-      "impairedJudgement": "Você não pode mudar de classe, criar uma guilda, comprar ou vender um animal de estimação nem fazer compras no cartório.",
+      "impairedJudgement": "Você não pode mudar de classe, criar uma guilda, comprar ou vender uma mascote nem fazer compras com o notário.",
       "eventSpeedMultiplier": "Nos eventos, sua velocidade diminui **{{speedLoss, number}}%**.",
       "catchesCold": "Se a roupa secar no corpo, você pode congelar na montanha ou adoecer na costa ou nos pântanos.",
       "preventsHunger": "A fome não pode afetar você.",
@@ -387,29 +387,29 @@
   "class_descriptions": {
     "0": "Uma classe simples. Bem equilibrada.",
     "1": "Uma classe simples. Bem equilibrada.",
-    "10": "Uma classe focada na velocidade. Poucos pontos de vida e de energia, mas velocidade e ataque elevados.",
-    "11": "Uma classe focada na velocidade. Poucos pontos de vida e de energia, mas velocidade e ataque elevados.",
-    "12": "Uma classe poderosa, mas equilibrada. Bastante versátil.",
-    "13": "Uma classe poderosa, mas equilibrada. Bastante versátil.",
-    "14": "Uma classe poderosa, mas equilibrada. Bastante versátil.",
-    "15": "Uma classe poderosa, mas equilibrada. Bastante versátil.",
+    "10": "Uma classe focada na velocidade. Poucos pontos de vida e pouca energia, mas velocidade e ataque altos.",
+    "11": "Uma classe focada na velocidade. Poucos pontos de vida e pouca energia, mas velocidade e ataque altos.",
+    "12": "Uma classe poderosa, mas equilibrada. Bem versátil.",
+    "13": "Uma classe poderosa, mas equilibrada. Bem versátil.",
+    "14": "Uma classe poderosa, mas equilibrada. Bem versátil.",
+    "15": "Uma classe poderosa, mas equilibrada. Bem versátil.",
     "16": "Uma classe focada na defesa, sem bônus de pontos de vida, mas com um ataque maior que o de um tanque.",
-    "17": "Uma classe com atributos muito bons, mas com uma penalidade importante nos pontos de vida.",
+    "17": "Uma classe com atributos muito bons, mas com uma grande penalidade nos pontos de vida.",
     "18": "Uma classe simples. Bem equilibrada.",
     "19": "Uma classe focada na defesa. Desempenho fraco em combate, mas vida extra para a aventura.",
     "2": "Uma classe simples. Bem equilibrada.",
-    "20": "Uma classe focada na velocidade. Poucos pontos de vida e de energia, mas velocidade e ataque elevados.",
-    "21": "Uma classe poderosa, mas equilibrada. Bastante versátil.",
+    "20": "Uma classe focada na velocidade. Poucos pontos de vida e pouca energia, mas velocidade e ataque altos.",
+    "21": "Uma classe poderosa, mas equilibrada. Bem versátil.",
     "22": "Uma classe focada na defesa, sem bônus de pontos de vida, mas com um ataque maior que o de um tanque.",
-    "23": "Uma classe com atributos muito bons, mas com uma penalidade importante nos pontos de vida.",
-    "24": "Uma classe versátil focada em mecânicas de combate únicas.",
+    "23": "Uma classe com atributos muito bons, mas com uma grande penalidade nos pontos de vida.",
+    "24": "Uma classe versátil, focada em mecânicas de combate únicas.",
     "3": "Uma classe simples. Bem equilibrada.",
     "4": "Uma classe focada na defesa. Desempenho fraco em combate, mas vida extra para a aventura.",
     "5": "Uma classe focada na defesa. Desempenho fraco em combate, mas vida extra para a aventura.",
     "6": "Uma classe focada na defesa. Desempenho fraco em combate, mas vida extra para a aventura.",
     "7": "Uma classe focada na defesa. Desempenho fraco em combate, mas vida extra para a aventura.",
-    "8": "Uma classe focada na velocidade. Poucos pontos de vida e de energia, mas velocidade e ataque elevados.",
-    "9": "Uma classe focada na velocidade. Poucos pontos de vida e de energia, mas velocidade e ataque elevados."
+    "8": "Uma classe focada na velocidade. Poucos pontos de vida e pouca energia, mas velocidade e ataque altos.",
+    "9": "Uma classe focada na velocidade. Poucos pontos de vida e pouca energia, mas velocidade e ataque altos."
   },
   "fight_actions": {
     "breathingHoleAmbush": {
@@ -516,7 +516,7 @@
     },
     "breakArmor": {
       "failure": "chama **{{petNickname}}**, que investe contra o adversário. Infelizmente, o animal erra completamente o alvo.",
-      "success": "pede ajuda ao seu animal de estimação, que investe com força contra o adversário. Este se protege do ataque, mas seu equipamento é levado para longe por **{{petNickname}}**!"
+      "success": "pede ajuda à sua mascote, que investe com força contra o adversário. Este se protege do ataque, mas seu equipamento é levado para longe por **{{petNickname}}**!"
     },
     "breathTakingAttack": {
       "description": "Causa pouco dano, mas pode roubar o fôlego do adversário ou deixá-lo mais lento.",
@@ -608,7 +608,7 @@
       "name_other": "Ataques com garras"
     },
     "claws": {
-      "success": "recebe em sua luta o apoio de **{{petNickname}}**, que acerta uma grande patada com as garras no adversário."
+      "success": "recebe em seu combate o apoio de **{{petNickname}}**, que acerta uma grande patada com as garras no adversário."
     },
     "clubSmashAttack": {
       "article": "um",
@@ -643,7 +643,7 @@
       "name_other": "Ataques de contragolpe"
     },
     "createBomb": {
-      "generalEffect": "recebe em sua luta o apoio de **{{petNickname}}**, que finge atormentar ferozmente o adversário com bicadas precisas e dolorosas.",
+      "generalEffect": "recebe em seu combate o apoio de **{{petNickname}}**, que finge atormentar ferozmente o adversário com bicadas precisas e dolorosas.",
       "failure": "quase recebeu a ajuda de **{{petNickname}}**, que, por prudência, preferiu não agir: sua intervenção corria mais risco de ferir seu mestre do que o adversário! Sentir que você está em perigo talvez tivesse acabado com esses escrúpulos...",
       "success": "aproveita o talento de **{{petNickname}}**, que preparou discretamente uma bomba poderosa. Depois de ativar o detonador, você sai de perto correndo com todas as suas forças!"
     },
@@ -758,7 +758,7 @@
       "name_other": "Refeições em família"
     },
     "fatalFlight": {
-      "customMessageFail": "invoca corvos espectrais, mas o seu animal de estimação ordena que eles voltem para o nada.",
+      "customMessageFail": "invoca corvos espectrais, mas a sua mascote ordena que eles voltem para o nada.",
       "customMessage": "invoca corvos espectrais que se lançam sobre o adversário e o dilaceram por todos os lados.",
       "article": "uma",
       "name_one": "Revoada funesta",
@@ -999,7 +999,7 @@
       "stop": "não está mais paralisado."
     },
     "peck": {
-      "success": "recebe em sua luta o apoio de **{{petNickname}}**, que atormenta ferozmente o adversário com bicadas precisas e dolorosas."
+      "success": "recebe em seu combate o apoio de **{{petNickname}}**, que atormenta ferozmente o adversário com bicadas precisas e dolorosas."
     },
     "petCharge": {
       "generalEffect": "ordena que **{{petNickname}}** ataque. O animal esfrega as patas com impaciência, pronto para investir.",
@@ -1219,7 +1219,7 @@
       "success": "recebe a ajuda de **{{petNickname}}**, que decide morder o adversário... A mordida não é muito profunda, mas corre o risco de infeccionar."
     },
     "smallClaws": {
-      "success": "recebe em sua luta o apoio de **{{petNickname}}**, que dá uma arranhadinha no adversário, que fofura..."
+      "success": "recebe em seu combate o apoio de **{{petNickname}}**, que dá uma arranhadinha no adversário, que fofura..."
     },
     "smallRegen": {
       "success": "aprende com a capacidade de regeneração de **{{petNickname}}** e recupera energia."
@@ -1250,7 +1250,7 @@
       "success": "recebe o apoio de **{{petNickname}}**, que cospe no adversário. Por sorte, o cuspe acerta em cheio os olhos do inimigo!"
     },
     "spitFire": {
-      "success": "recebe em sua luta a ajuda de **{{petNickname}}**, que incendeia a arena com suas chamas ardentes."
+      "success": "recebe em seu combate a ajuda de **{{petNickname}}**, que incendeia a arena com suas chamas ardentes."
     },
     "spitInk": {
       "success": "chama **{{petNickname}}**, que cospe tinta no adversário."
@@ -1895,9 +1895,9 @@
     "buyApartment": "Ter um imóvel",
     "buyHome": "Comprar uma casa",
     "buyApartments": "Ter {{count}} imóveis",
-    "buyGuildPetFood_one": "Comprar {{count}} ração para animais de estimação",
-    "buyGuildPetFood_other": "Comprar {{count}} rações para animais de estimação",
-    "buyItemFromAlderic": "Comprar um item de Aldéric",
+    "buyGuildPetFood_one": "Comprar {{count}} ração para mascotes",
+    "buyGuildPetFood_other": "Comprar {{count}} rações para mascotes",
+    "buyItemFromAlderic": "Comprar um objeto de Aldéric",
     "buyTokensFromShop_one": "Comprar {{count}} ficha {emote:unitValues.token} do vendedor de fichas",
     "buyTokensFromShop_other": "Comprar {{count}} fichas {emote:unitValues.token} do vendedor de fichas",
     "buyUltimateSoups_one": "Comprar pelo menos {{count}} sopa suprema",
@@ -1919,10 +1919,10 @@
     "getAncestralTrees_one": "Colher ou comprar {{count}} broto de árvore ancestral",
     "getAncestralTrees_other": "Colher ou comprar {{count}} brotos de árvore ancestral",
     "dailyPotionsStock": "Comprar todo o estoque de poções do dia",
-    "depositChestItem_one": "Guardar {{count}} item no baú da sua casa",
-    "depositChestItem_other": "Guardar {{count}} itens no baú da sua casa",
-    "depositGuildTreasury_one": "Fazer {{count}} depósito no tesouro da sua guilda",
-    "depositGuildTreasury_other": "Fazer {{count}} depósitos no tesouro da sua guilda",
+    "depositChestItem_one": "Guardar {{count}} objeto no baú da sua casa",
+    "depositChestItem_other": "Guardar {{count}} objetos no baú da sua casa",
+    "depositGuildTreasury_one": "Fazer {{count}} depósito na tesouraria da sua guilda",
+    "depositGuildTreasury_other": "Fazer {{count}} depósitos na tesouraria da sua guilda",
     "doReports_one": "Fazer {{count}} relatório",
     "doReports_other": "Fazer {{count}} relatórios",
     "drinkAlcohol": "Beber uma bebida alcoólica",
@@ -1950,8 +1950,8 @@
     "fightMinTurns_one": "Vencer {{count}} combate de pelo menos {{variantText}} turnos",
     "fightMinTurns_other": "Vencer {{count}} combates de pelo menos {{variantText}} turnos",
     "fightStreak": "Fazer um combate por dia durante {{count}} dias seguidos",
-    "findOrBuyItem_one": "Encontrar ou comprar {{count}} item",
-    "findOrBuyItem_other": "Encontrar ou comprar {{count}} itens",
+    "findOrBuyItem_one": "Encontrar ou comprar {{count}} objeto",
+    "findOrBuyItem_other": "Encontrar ou comprar {{count}} objetos",
     "finishWithAttack": "Usar {{count}} vezes {{variantText}} para acabar com o adversário",
     "fromPlaceToPlace": "{{variantText}}",
     "gainRage_one": "Ganhar {{count}} ponto de raiva {emote:unitValues.rage} derrotando animais selvagens",
@@ -1963,11 +1963,11 @@
     "guildHasPoints": "Ajudar sua guilda a ter mais de {{count, number}} pontos de guilda {emote:unitValues.guildPoint}",
     "guildLevel": "Fazer parte de uma guilda de nível {{count, number}} ou superior",
     "haveItemRarity": "Possuir um equipamento de raridade {{variantText}} ou melhor",
-    "havePet": "Ter um animal de estimação com você",
+    "havePet": "Ter uma mascote com você",
     "haveGardenTalisman": "Possuir o $t(models:talisman.remoteHarvest)",
-    "depositPetInShelter": "Deixar no abrigo ou libertar seu animal de estimação",
-    "petCaress": "Fazer carinho no seu animal de estimação",
-    "petAssistedFight": "Receber ajuda do seu animal de estimação em combate",
+    "depositPetInShelter": "Deixar no abrigo ou libertar sua mascote",
+    "petCaress": "Fazer carinho na sua mascote",
+    "petAssistedFight": "Receber ajuda da sua mascote em combate",
     "havePotions": "Possuir {{count}} poções ao mesmo tempo",
     "healInBed_one": "Recuperar sua vida {{count}} vez em uma cama",
     "healInBed_other": "Recuperar sua vida {{count}} vezes em uma cama",
@@ -1992,8 +1992,8 @@
     "meetAllOracles": "Encontrar o Oráculo e o astrônomo",
     "contributeToBlessing_one": "Contribuir com {{count, number}} {emote:unitValues.money} para uma bênção",
     "contributeToBlessing_other": "Contribuir com {{count, number}} {emote:unitValues.money} para as bênçãos",
-    "doExpeditions_one": "Concluir {{count}} expedição de animal de estimação com sucesso",
-    "doExpeditions_other": "Concluir {{count}} expedições de animal de estimação com sucesso",
+    "doExpeditions_one": "Concluir {{count}} expedição de mascote com sucesso",
+    "doExpeditions_other": "Concluir {{count}} expedições de mascote com sucesso",
     "longExpedition": "Concluir com sucesso uma expedição de pelo menos {{variantText}}",
     "dangerousExpedition": "Concluir com sucesso uma expedição de periculosidade \"{{variantText}}\" ou superior",
     "expeditionStreak_one": "Concluir com sucesso {{count}} expedição seguida",
@@ -2001,7 +2001,7 @@
     "dailyStreak_one": "Completar a missão diária por {{count}} dia seguido",
     "dailyStreak_other": "Completar a missão diária por {{count}} dias seguidos",
     "showCloneToTalvar": "Mostrar um clone a Talvar",
-    "petEarnHealth": "Ganhar vida graças a um animal de estimação",
+    "petEarnHealth": "Ganhar vida graças a uma mascote",
     "plantSeed": "Plantar uma semente no seu jardim",
     "reachCookingLevel": "Tornar-se $t(models:cooking.grades.roaster) na cozinha",
     "reachGlory": "Ter {{count}} pontos de glória {emote:unitValues.glory} ou mais",
@@ -2012,9 +2012,9 @@
     "replaceMission": "Substituir uma missão",
     "sellItemWithGivenCost_one": "Vender {{count}} equipamento por mais de {{variantText}} {emote:unitValues.money}",
     "sellItemWithGivenCost_other": "Vender {{count}} equipamentos por mais de {{variantText}} {emote:unitValues.money}",
-    "sellItems_one": "Vender {{count}} item",
-    "sellItems_other": "Vender {{count}} itens",
-    "sellOrTradePet": "Vender um animal de estimação a outro jogador",
+    "sellItems_one": "Vender {{count}} objeto",
+    "sellItems_other": "Vender {{count}} objetos",
+    "sellOrTradePet": "Vender uma mascote a outro jogador",
     "showPetsToTalvar_one": "Ter mostrado {{count}} animal a Talvar",
     "showPetsToTalvar_other": "Ter mostrado {{count}} animais a Talvar",
     "sleepInInn": "Dormir em uma pousada",
@@ -2022,8 +2022,8 @@
     "spendMoney": "Gastar {{count, number}} {emote:unitValues.money}",
     "spendTokens_one": "Gastar {{count}} ficha {emote:unitValues.token} em {command:report}",
     "spendTokens_other": "Gastar {{count}} fichas {emote:unitValues.token} em {command:report}",
-    "tamedPet": "Ter um animal de estimação domado ou adestrado",
-    "trainedPet": "Ter um animal de estimação adestrado",
+    "tamedPet": "Ter uma mascote domesticada ou adestrada",
+    "trainedPet": "Ter uma mascote adestrada",
     "travelHours_one": "Fazer {{count}} viagem de pelo menos {{variantText}}",
     "travelHours_other": "Fazer {{count}} viagens de pelo menos {{variantText}}",
     "unlock": "Libertar alguém da prisão",
@@ -2275,8 +2275,8 @@
     "94": "911"
   },
   "pets": {
-    "0_female": "Nenhum animal de estimação",
-    "0_male": "Nenhum animal de estimação",
+    "0_female": "Nenhuma mascote",
+    "0_male": "Nenhuma mascote",
     "100_male": "Fantasma",
     "100_female": "Fantasma",
     "101_male": "Vampiro",
@@ -2969,10 +2969,10 @@
     }
   },
   "petReceived": {
-    "genericGiveTitle": "{{pseudo}}, novo animal de estimação",
-    "genericGiveNoSlot": "Você ganha um novo animal de estimação: **{{pet}}**. No entanto, não tem espaço para acolhê-lo.",
-    "genericGiveGuild": "Você ganha um novo animal de estimação: **{{pet}}**. Você o deixa no abrigo da guilda.",
-    "genericGivePlayer": "Você ganha um novo animal de estimação: **{{pet}}**. Você decide levá-lo com você.",
+    "genericGiveTitle": "{{pseudo}}, nova mascote",
+    "genericGiveNoSlot": "Você ganha uma nova mascote: **{{pet}}**. No entanto, não tem espaço para acolhê-la.",
+    "genericGiveGuild": "Você ganha uma nova mascote: **{{pet}}**. Você a deixa no abrigo da guilda.",
+    "genericGivePlayer": "Você ganha uma nova mascote: **{{pet}}**. Você decide levá-la com você.",
     "iridescent_m": "{emote:other.iridescentPet} Ele tem as cores da aurora: **ele é iridescente**!",
     "iridescent_f": "{emote:other.iridescentPet} Ela tem as cores da aurora: **ela é iridescente**!"
   },

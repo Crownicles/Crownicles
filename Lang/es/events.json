@@ -56,7 +56,7 @@
           "10": "Tu pulpo se desliza en el lago, rodea con sus brazos al pez gordo y lo iza hasta el pontón. El pescador nunca había visto nada igual. Te paga bien, aunque sin acercarse demasiado a tu mascota.",
           "11": "Tu delfín empuja al pez gordo con el morro hasta el pontón y luego salta fuera del agua. En la orilla, las familias aplauden. Encantado, el pescador te deja parte de su captura y unas monedas.",
           "12": "Entre tú y él sale del agua un pez soberbio. Apenas está en el pontón cuando tu gato salta encima y se lo lleva a los juncos. El pescador se queda boquiabierto. Le compensas con unas monedas mientras tu gato devora la presa.",
-          "13": "Tu mascota se desliza en el lago para ayudarte. En un instante, el agua se vacía: el pez gordo huye mar adentro y las familias recogen gritando. El pescador coge su caña y te ruega educadamente que te vayas con tu bicho.",
+          "13": "Tu mascota se desliza en el lago para ayudarte. En un instante, el agua se vacía: el pez gordo huye mar adentro y las familias recogen gritando. El pescador toma su caña y te ruega educadamente que te vayas con tu bicho.",
           "14": "Tiras junto con él, y de pronto el pez salta fuera del agua. Cae sobre el pontón, enorme. En vez de agitarse, se yergue sobre la cola y se te echa encima con las fauces abiertas.",
           "15": "El sedal se tensa, y un pez más grande que una barca brinca fuera del lago. El pontón se comba bajo su peso cuando cae. Te clava un ojo redondo y furioso y avanza haciendo chasquear las mandíbulas."
         },
@@ -330,7 +330,7 @@
         "text": "Ofrecer ayuda al herrero.",
         "outcomes": {
           "0": "El herrero te propone arrimar el hombro. Pasas un buen rato tirando del fuelle y sujetando la pieza mientras él golpea. Cuando se enfría, te la tiende: es tuya, por las molestias.",
-          "1": "El herrero declina tu ayuda con una sonrisa, pero contesta a tus preguntas sin dejar de golpear. Le ves terminar un hacha. Cuando la hunde en el agua entre una nube de vapor, te despides y reanudas el camino.",
+          "1": "El herrero declina tu ayuda con una sonrisa, pero contesta a tus preguntas sin dejar de golpear. Lo ves terminar un hacha. Cuando la hunde en el agua entre una nube de vapor, te despides y reanudas el camino.",
           "2": "El herrero acepta tu ayuda y te pide que saques del fuego una reja de arado con unas largas tenazas. Pesa mucho más de lo previsto: se escurre de las tenazas y cae, aún al rojo, sobre tu pie. El herrero te hace meterlo en su cubo de agua fría, y luego te marchas cojeando.",
           "3": "El herrero te deja el martillo para acabar una hoja. Golpeas con bastante fuerza, pero no siempre en el sitio justo, y un golpe mal dado te aplasta el pulgar. El herrero te lo venda con un trapo limpio y termina la hoja él mismo.",
           "4": "Con curiosidad por ver lo que vales, el herrero te tiende el martillo. Tus golpes caen pesados y regulares, y la hoja toma forma más rápido de lo que él habría creído. Impresionado, te regala una de sus mejores piezas.",
@@ -401,7 +401,7 @@
           "1": "Tu mano se demora un segundo de más sobre la caja. Cinco hombres de imponente corpulencia te rodean al instante. La paliza es rápida, y sales grogui al callejón.",
           "2": "Aprovechas que los hombres miran a otro lado para meter la mano en la caja entreabierta: está casi vacía. En ese instante, uno de ellos se vuelve. Sin decir nada, los demás te rodean, y comprendes que más vale pagar por las molestias. Sales con la bolsa mucho más ligera.",
           "3": "Esperas a que los hombres se inclinen sobre un puesto. Con un gesto rápido, vacías buena parte de la caja. Ya estás en el callejón cuando uno de ellos levanta la cabeza.",
-          "4": "A una señal tuya, tu mono salta sobre el mostrador. Mete la mano en la caja, coge de paso una fruslería de un puesto y se reúne contigo fuera. Los gritos de los mercaderes llegan demasiado tarde.",
+          "4": "A una señal tuya, tu mono salta sobre el mostrador. Mete la mano en la caja, agarra de paso una fruslería de un puesto y se reúne contigo fuera. Los gritos de los mercaderes llegan demasiado tarde.",
           "5": "Uno de los hombres te agarra la muñeca y te mira a la cara. Le han alabado tu honradez. Con más decepción que enfado, te echa un sermón y te deja marchar sin llamar a la guardia."
         }
       },
@@ -504,7 +504,7 @@
           "1": "Trepas hacia los frutos, pero tu pesada armadura carga cada rama. Una cruje bajo tu peso y cede. Caes al pie del árbol, con la cabeza dando vueltas. Renuncias a la comida y reanudas el camino con paso inseguro.",
           "2": "Apenas en las primeras ramas, muerdes los frutos que tienes a mano sin mirar si están maduros. Algunos aún están verdes, otros picados por los gusanos. Unas horas más tarde, unos fuertes retortijones te doblan en dos.",
           "3": "Trepas deprisa y sin esfuerzo hasta la copa, donde los frutos han tomado más sol. Eliges los más dorados y te das un festín sin prisas, y luego bajas en un santiamén, en plena forma.",
-          "4": "Antes incluso de que toques el tronco, tu mascota salta a las ramas. Coge los frutos más maduros, prueba uno de paso y te va lanzando los demás uno a uno. Solo tienes que atraparlos.",
+          "4": "Antes incluso de que toques el tronco, tu mascota salta a las ramas. Toma los frutos más maduros, prueba uno de paso y te va lanzando los demás uno a uno. Solo tienes que atraparlos.",
           "5": "No hace falta trepar: tu mascota estira el cuello y alcanza sin esfuerzo ramas demasiado altas para ti. Arranca los frutos más jugosos y los deja a tus pies. Comes hasta saciarte sin despegarte del suelo.",
           "6": "Trepas hasta los frutos, pero de la rama vecina cuelga un avispero. Los recoges despacio, sin movimientos bruscos, hasta que una avispa te pica en la mano. Bajas a toda prisa con apenas dos frutos, que te comes al pie del árbol con la mano roja e hinchada.",
           "7": "Trepas hacia los frutos, pero tu pesada armadura carga cada rama. Una cruje bajo tu peso y cede. Caes al pie del árbol, con la cabeza dando vueltas. Renuncias a la comida y reanudas el camino con paso inseguro.",
@@ -597,7 +597,7 @@
       "searchScaffolding": {
         "text": "Trepar a los andamios.",
         "outcomes": {
-          "0": "Saltas la empalizada caída y trepas de tablón en tablón hasta lo alto de los andamios. No hay nada que coger allí arriba, pero la vista abarca los tejados de Mergagnan, el puerto y la Playa Sentinel. Te entretienes contemplándola antes de bajar.",
+          "0": "Saltas la empalizada caída y trepas de tablón en tablón hasta lo alto de los andamios. No hay nada que llevarse allí arriba, pero la vista abarca los tejados de Mergagnan, el puerto y la Playa Sentinel. Te entretienes contemplándola antes de bajar.",
           "1": "Desde lo alto de los andamios, distingues la esquina de un cofrecillo de hierro que asoma de un montón de cascotes, al pie de un muro. Bajas a sacarlo: el óxido ha comido la tapa, pero el objeto que protegía está intacto. Te lo llevas.",
           "2": "A media altura, un peldaño de la escalera se rompe bajo tu pie. Pierdes el equilibrio, te sueltas y no te da tiempo a agarrarte: caes pesadamente entre los cascotes. Con la espalda magullada, vuelves al callejón haciendo muecas.",
           "3": "Un tablón podrido cede bajo tu pie. Te agarras por los pelos a una viga, y la madera áspera te clava astillas en las palmas. Bajas con cuidado, apretando los dientes en cada agarre.",
@@ -638,7 +638,7 @@
       "end": {
         "outcomes": {
           "0": "Te quedas en el callejón escuchando chirriar los andamios, sin decidirte a entrar. Al cabo de un rato, sigues tu camino.",
-          "1": "Tu pájaro echa a volar de pronto y se posa en una viga de la obra. Hurga con el pico en un rincón y vuelve a tu lado con un objetito brillante. Se lo coges con una sonrisa.",
+          "1": "Tu pájaro echa a volar de pronto y se posa en una viga de la obra. Hurga con el pico en un rincón y vuelve a tu lado con un objetito brillante. Se lo quitas con una sonrisa.",
           "2": "Mientras dudas, tu gorila pasa por la empalizada caída, recoge una piedra y la coloca en el muro inacabado. Luego otra, y otra más, con la seriedad de un viejo albañil. Los transeúntes se agolpan en el callejón, y uno pregunta entre risas si se ha reanudado la obra. Te marchas entre aplausos, con unas monedas lanzadas por el espectáculo.",
           "3": "Te apoyas en la empalizada para pensar. Las tablas podridas ceden de golpe y caes de espaldas entre los cascotes, ante las risas de dos chiquillos que pasaban. Cubierto de polvo, abandonas el callejón a toda prisa."
         }
@@ -701,7 +701,7 @@
           "1": "Al pasar por la encrucijada, te paras en el poste a leer las indicaciones. A tus pies, el cuerpo del zorro sufre un violento espasmo. Das un respingo y te golpeas la cabeza contra una de las tablas del poste, tan fuerte que ves las estrellas.",
           "2": "Al pasar por la encrucijada, te paras en el poste a leer las indicaciones. A tus pies, el cuerpo del zorro sufre un espasmo. Das un respingo y te golpeas la frente contra una de las tablas. El golpe es duro, y no tarda en salirte un chichón.",
           "3": "Al pasar por la encrucijada, te paras en el poste a leer las indicaciones. A tus pies, el cuerpo del zorro sufre un espasmo. Das un respingo y chocas contra una de las tablas del poste, pero apenas notas el golpe. La tabla, en cambio, aún tiembla.",
-          "4": "Tu zorro se para en seco ante el cuerpo y lo olfatea largamente. Parece no querer separarse de él. Tras varias llamadas sin efecto, lo coges en brazos para reanudar el camino.",
+          "4": "Tu zorro se para en seco ante el cuerpo y lo olfatea largamente. Parece no querer separarse de él. Tras varias llamadas sin efecto, lo tomas en brazos para reanudar el camino.",
           "5": "Estás dejando atrás el poste cuando llega un campesino con un saco en la mano. Explica que ha sembrado cebos envenenados contra los zorros que saquean su gallinero: este se ha comido uno. Aliviado de que no lo hayas tocado, recoge al animal. Le ayudas a encontrar los demás cebos entre la hierba antes de reanudar el camino.",
           "6": "Una carreta se detiene en la encrucijada justo cuando pasas. El cochero mira al zorro, luego tu cara de hambre, y te tiende una manzana de sus provisiones. La muerdes mientras reanudas el camino."
         }
@@ -840,7 +840,7 @@
           "3": "Propones pagar el impuesto por ella. El guardia pide más, pero haces ademán de guardar el dinero y cambia de idea. Se embolsa tus monedas y devuelve la bolsa a la mujer, que te da las gracias en voz baja.",
           "4": "Mantienes las monedas en la mano y exiges que primero devuelva la bolsa. El guardia duda y se la tiende a la mujer. Entonces le das una pequeña suma, y se aleja con paso apresurado.",
           "5": "El guardia te reconoce y baja la voz para proponerte repartir la bolsa. En vez de eso, le tiendes unas monedas para que la devuelva. Acepta con una sonrisa cómplice, y la mujer recupera lo suyo sin dedicarte una mirada.",
-          "6": "Propones pagar, pero el guardia te reconoce y se pone a balbucear: justamente iba a devolver la bolsa. La mujer la coge antes de que cambie de opinión.",
+          "6": "Propones pagar, pero el guardia te reconoce y se pone a balbucear: justamente iba a devolver la bolsa. La mujer la toma antes de que cambie de opinión.",
           "7": "Rebuscas en tu bolsa, pero no hay con qué pagar un impuesto. El guardia se echa a reír y se aleja con la bolsa de la mujer al cinturón."
         }
       },
@@ -1045,7 +1045,7 @@
           "5": "Tu gato negro cruza el paso justo delante de un feriante. El hombre grita que es mal agüero, se echa un puñado de sal por encima del hombro y retrocede tan bruscamente que te empuja contra un poste. Le amenazas con echarle una maldición si vuelve a hacerlo: desaparece tras su mostrador. Abandonas los muelles con el hombro dolorido.",
           "6": "Tu cuervo se posa en el letrero de un puesto y grazna cada vez que el feriante hace tintinear una moneda. El hombre pierde la cuenta y vuelve a empezar, y el pájaro también. Con grandes risas, lo animas hasta que el feriante te echa a trapazos. Te alejas con tu cuervo al hombro.",
           "7": "Paseas entre los puestos, pero un mercader te reconoce y avisa a sus vecinos de que vigilen sus bolsas. La gente se aparta a tu paso, y miradas recelosas te siguen de puesto en puesto. Aprietas el paso y abandonas la feria.",
-          "8": "Viendo que tu mascota asusta a los juerguistas, anuncias en voz alta que arrasará la feria si nadie te hace un regalo. Una joven vendedora, toda temblorosa, te tiende un objeto de su puesto. Lo coges sin decir nada y abandonas los muelles bajo miradas asesinas.",
+          "8": "Viendo que tu mascota asusta a los juerguistas, anuncias en voz alta que arrasará la feria si nadie te hace un regalo. Una joven vendedora, toda temblorosa, te tiende un objeto de su puesto. Lo tomas sin decir nada y abandonas los muelles bajo miradas asesinas.",
           "9": "Mientras dudas entre dos puestos, un corro de bailarines te toma de la mano y te arrastra por el muelle. Das vueltas hasta quedarte sin aliento, y luego te dejas caer en una caja entre risas, mientras el corro sigue sin ti."
         }
       },
@@ -1314,10 +1314,10 @@
           "9": "El jefe reconoce el amuleto de tu cuello y te acoge como a uno de los suyos. Te hace sentar en primera fila para su anuncio y luego te reclama la cuota de los miembros, que se paga en cada visita. La abonas antes de reanudar el camino.",
           "10": "El jefe te invita a subir. Te describe las islas de alta mar, sus brumas, sus bestias y el Coloso que un día saldrá de ellas para arrasar la costa, con tanta convicción que te echas a temblar. Te quedas un rato en el otero, con los ojos clavados en el horizonte, antes de atreverte a marchar.",
           "11": "El jefe se fija en tus cicatrices y cree que vuelves de las islas. Te pregunta si el Coloso ha despertado de verdad. Le recuerdas que la Corona envía cada semana aventureros a dormirlo de nuevo. El grupo enmudece. El jefe se repone pronto: anuncia a los transeúntes que la catástrofe solo se ha aplazado, y luego te lo agradece con un objeto de la caja de los donativos.",
-          "12": "El jefe te reconoce: ha oído hablar de tu rectitud. Te lleva aparte y te confiesa en voz baja que ya casi no cree en su catástrofe, pero que sus compañeros solo lo tienen a él. Le escuchas largo rato, y vuelve con su grupo algo aliviado, listo para anunciar la próxima fecha.",
+          "12": "El jefe te reconoce: ha oído hablar de tu rectitud. Te lleva aparte y te confiesa en voz baja que ya casi no cree en su catástrofe, pero que sus compañeros solo lo tienen a él. Lo escuchas largo rato, y vuelve con su grupo algo aliviado, listo para anunciar la próxima fecha.",
           "13": "Para celebrar tu llegada, el grupo calienta una sopa de berros recogidos en el pantano. Le falta sabor: añades unas hierbas encontradas junto a las tablas y una pizca de especias de las provisiones. Todos repiten, y el jefe te jura que la catástrofe bien puede esperar al final de la comida.",
           "14": "El jefe ve a tu alien y se queda boquiabierto: he aquí por fin una criatura venida de las islas, la prueba que esperaba. Te hace subir a su lado para mostrar la bestia a los transeúntes. Los viajeros se agolpan, los donativos afluyen, y te deja una parte suplicándote que vuelvas.",
-          "15": "Pasas un rato entre los Anunciadores y reanudas el camino. Más adelante, tu mapache te alcanza con un objeto en la boca: debió de cogerlo de su caja de donativos mientras el jefe te daba la bienvenida. Te quedas el objeto sin mirar atrás.",
+          "15": "Pasas un rato entre los Anunciadores y reanudas el camino. Más adelante, tu mapache te alcanza con un objeto en la boca: debió de sacarlo de su caja de donativos mientras el jefe te daba la bienvenida. Te quedas el objeto sin mirar atrás.",
           "16": "Pasas un rato con el grupo en el otero. Antes de dejarte marchar, el jefe te entrega un manojo de salvia seca: quemada cada noche, su humo mantendría dormido al Coloso. Lo guardas en tu bolsa sin creértelo demasiado."
         }
       },
@@ -1344,7 +1344,7 @@
           "5": "El cansancio te puede: te sientas al borde de las tablas mientras el jefe habla, y su voz monótona acaba durmiéndote. Al despertar, el grupo se ha ido, y su campana suena a lo lejos.",
           "6": "Mientras sigues sin decir nada, tu mascota avanza por las tablas, que se hunden en el barro bajo su peso. Para el jefe, es una señal: la tierra ya cede. Guías a tu mascota hasta el otero y la tranquilizas. Luego tardas un buen rato en recolocar las tablas con los Anunciadores.",
           "7": "Mientras dudas, tu fantasma flota hasta el hombre y lo atraviesa. Él aúlla, y el jefe ve en ello un espíritu venido a avisarles de la catástrofe. El grupo te tiende un puñado de monedas de la caja de donativos para que te lleves a tu fantasma lejos de allí.",
-          "8": "Mientras sigues sin decir nada, el jefe te reconoce y pone a su grupo en guardia contra ti. Sus compañeros se apiñan alrededor de la caja de donativos. Un viajero alza la vista hacia el jefe. Aprovechas para coger un objeto de su saco, dejado al pie del otero, y huyes por las tablas.",
+          "8": "Mientras sigues sin decir nada, el jefe te reconoce y pone a su grupo en guardia contra ti. Sus compañeros se apiñan alrededor de la caja de donativos. Un viajero alza la vista hacia el jefe. Aprovechas para tomar un objeto de su saco, dejado al pie del otero, y huyes por las tablas.",
           "9": "Mientras dudas, el cordón de tu amuleto se rompe, y el guijarro cae entre dos tablas, al barro. El hombre suspira y se ofrece a venderte otro, pero lo rechazas."
         }
       }
@@ -1515,8 +1515,8 @@
           "1": "Te cuelas entre las plataneras mientras los invitados están de fiesta. Llenas tu bolsa y sales sin cruzarte con nadie. Sentado al borde del camino, devoras unos plátanos y te encuentras mucho mejor.",
           "2": "Llenas tu bolsa en un montón de plátanos ya recogidos y muerdes uno antes de fijarte en el cartel clavado delante: esta fruta se ha apartado porque no es apta para la venta. En el camino, las náuseas te doblan en dos.",
           "3": "Un recolector te sorprende y da la alarma, pero ya estás lejos. Saltas la cerca y despistas a los guardias en el camino. Ya a salvo, te comes los pocos plátanos que han sobrevivido a la carrera.",
-          "4": "Un viejo recolector te sorprende con la mano en su cesto y te observa largamente. Ha oído decir que socorres a los viajeros heridos: no te denunciará. Te hace devolver lo cogido y te da unos plátanos bien maduros, que te comes mientras te alejas antes de que pasen los guardias.",
-          "5": "Tu mascota coge los plátanos a manos llenas, sin hacer ruido, y los amontona a tus pies. Te largas con ella antes de que nadie note las plataneras peladas, y luego te das un festín a cubierto, al borde del camino.",
+          "4": "Un viejo recolector te sorprende con la mano en su cesto y te observa largamente. Ha oído decir que socorres a los viajeros heridos: no te denunciará. Te hace devolver lo robado y te da unos plátanos bien maduros, que te comes mientras te alejas antes de que pasen los guardias.",
+          "5": "Tu mascota agarra los plátanos a manos llenas, sin hacer ruido, y los amontona a tus pies. Te largas con ella antes de que nadie note las plataneras peladas, y luego te das un festín a cubierto, al borde del camino.",
           "6": "Un recolector te ve y da la alarma. Sueltas la mitad de los plátanos para correr más deprisa y saltas la cerca justo delante de los guardias. Pasas un buen rato en una zanja antes de atreverte a reanudar el camino."
         }
       },
@@ -1619,7 +1619,7 @@
           "8": "Vendas el muslo del herido como puedes y lo ayudas a montar colocando tu montura al pie de un talud. Te desliza unas monedas por las molestias. Tomas con él el camino de La Cuna, donde no faltan granjas que lo acojan.",
           "9": "Recoges unas hojas para curar la herida y las dejas al lado del herido mientras le limpias el muslo. Cuando te das la vuelta, tu mascota se las ha comido todas. El herido se ríe a pesar del dolor. Vas a por más, esta vez las mantienes fuera de su alcance y terminas la cura.",
           "10": "Mientras vendas la herida, un hombre sale de entre los árboles. Dice que guía a los viajeros por el bosque y que conoce a un curandero muy cerca. Se ofrece a ir a buscarlo a cambio de un adelanto. Le pagas y lo esperas largo rato junto al herido: el guía no vuelve. Al final, sostienes al herido hasta el sendero.",
-          "11": "El herido te reconoce: ha visto tu cara en los carteles de busca y captura. Con mano temblorosa, te tiende su bolsa para asegurarse de que lo ayudarás. La coges, le vendas la herida y lo ayudas a llegar al sendero. No te da las gracias.",
+          "11": "El herido te reconoce: ha visto tu cara en los carteles de busca y captura. Con mano temblorosa, te tiende su bolsa para asegurarse de que lo ayudarás. La tomas, le vendas la herida y lo ayudas a llegar al sendero. No te da las gracias.",
           "12": "Vendas la herida, pero aprietas demasiado. El herido suelta un alarido que espanta a todos los pájaros de alrededor y luego te ruega, con voz apagada, que aflojes un poco. Tienes que tranquilizarlo antes de poder rehacer el vendaje. Te da las gracias con una mueca.",
           "13": "No sabes por dónde empezar, y el herido lo nota. Apretando los dientes, te explica qué hojas recoger y cómo ajustar la venda. Sigues sus consejos y la sangre acaba por cortarse. Te paga con unas monedas, y te marchas sabiendo curar una herida.",
           "14": "Sacas de tu bolsa una capa de musgo seco y la doblas dentro de un paño para hacer una compresa. La sangre no tarda en cortarse. El viajero se levanta apoyándose en ti y lo ayudas a llegar al sendero, donde te paga con unas monedas."
@@ -1721,7 +1721,7 @@
           "0": "Saludas a la mesa con la mano y pasas por delante del portón sin detenerte. A tu espalda, los comensales alzan sus vasos a tu salud.",
           "1": "Sigues tu camino sin prestar atención a la fiesta. Un poco más adelante, unas monedas brillan en la hierba de la cuneta: algún invitado debió de perderlas al llegar. Las recoges y continúas tu ruta.",
           "2": "Por miedo a que te retengan en la mesa, aprietas el paso, y cuando dos comensales te llaman a gritos, echas a correr. No paras hasta mucho más lejos, sin resuello, y te quedas un rato en el talud para recobrar el aliento.",
-          "3": "En el portón, un hombre te coge del hombro e insiste en que te quedes, pegándose mucho a ti. Al final consigues zafarte y retomas el camino. Más adelante, descubres que tu bolsa pesa menos.",
+          "3": "En el portón, un hombre te agarra del hombro e insiste en que te quedes, pegándose mucho a ti. Al final consigues zafarte y retomas el camino. Más adelante, descubres que tu bolsa pesa menos.",
           "4": "Unos niños de la granja tienden una cuerda a través del camino: juegan al peaje y piden unas monedas a quien pasa. En vez de pagar, te pones a cantar, tan mal que bajan la cuerda para que te vayas cuanto antes.",
           "5": "Unos niños de la granja tienden una cuerda a través del camino para jugar al peaje y piden unas monedas. Pagas, y bajan la cuerda con una gran reverencia.",
           "6": "La granjera te reconoce desde el patio: se cuenta que compartes de buena gana tu pan con los viajeros. Te alcanza en el camino con un hatillo de pan y queso, y no consiente que te vayas con el estómago vacío. Comes mientras caminas.",
@@ -1733,9 +1733,9 @@
       "steal": {
         "text": "Robar a los comensales.",
         "outcomes": {
-          "0": "Mientras los comensales bailan, registras las chaquetas y los zurrones que han amontonado en un banco, cerca del granero. Coges todo lo que tintinea sin que nadie te vea y te marchas con los bolsillos pesados.",
+          "0": "Mientras los comensales bailan, registras las chaquetas y los zurrones que han amontonado en un banco, cerca del granero. Te llevas todo lo que tintinea sin que nadie te vea y te marchas con los bolsillos pesados.",
           "1": "El violinista ha dejado su sombrero a sus pies, y quienes bailan le echan monedas. Te agachas para vaciarlo en tu bolsillo. Te ve e interrumpe la pieza para dar la voz de alarma, pero te deslizas entre los que bailan y llegas al portón.",
-          "2": "Te metes bajo la chaqueta un queso entero, cogido del extremo de una mesa, y sales por el portón. En el camino, lo devoras a dentelladas, preguntándote por qué lo has robado si te lo habrían regalado.",
+          "2": "Te metes bajo la chaqueta un queso entero, tomado del extremo de una mesa, y sales por el portón. En el camino, lo devoras a dentelladas, preguntándote por qué lo has robado si te lo habrían regalado.",
           "3": "En el banco donde han dejado sus cosas quienes bailan, localizas el zurrón más hinchado, te lo echas al hombro y te largas sin esperar más. Ya en el camino, por fin lo abres: está lleno de cebollas.",
           "4": "Estás registrando un zurrón cuando su dueño te sorprende y grita que hay un ladrón. Sin la agilidad necesaria para llegar al portón, te alcanzan una decena de comensales encendidos por la sidra. Te muelen a golpes antes de tirarte al camino, con la ceja partida y las costillas doloridas. Te levantas a duras penas y retomas la marcha tambaleándote.",
           "5": "Estás registrando un zurrón cuando su dueño te sorprende y grita que hay un ladrón. Lo sueltas todo para correr hasta el portón. Una piedra lanzada por un mozo te da en la espalda, pero despistas a tus perseguidores en el camino, con las manos vacías.",
@@ -1872,7 +1872,7 @@
         "text": "Vaciar los bolsillos a los clientes.",
         "outcomes": {
           "0": "Dejas al posadero con sus mezclas y te deslizas entre las mesas. Vacías los bolsillos de tres clientes sin problema, pero el cuarto nota tu mano y grita que hay un ladrón. Sales por la puerta antes de que se levante la sala, y no aflojas el paso hasta salir de Mergagnan.",
-          "1": "Te deslizas entre las mesas y vacías los bolsillos de tres clientes. Con el cuarto, no te mueves lo bastante rápido: te atrapa la muñeca y llama a la guardia. Pasas un día en el calabozo y tienes que devolver lo que habías cogido, además de una compensación.",
+          "1": "Te deslizas entre las mesas y vacías los bolsillos de tres clientes. Con el cuarto, no te mueves lo bastante rápido: te atrapa la muñeca y llama a la guardia. Pasas un día en el calabozo y tienes que devolver lo que habías tomado, además de una compensación.",
           "2": "Metes la mano en el bolsillo de un pescador, pero tus gestos no son lo bastante rápidos: se vuelve y te agarra el brazo. Furioso, te tumba de un puñetazo, entre las risas de la sala.",
           "3": "Vas de mesa en mesa con paso ligero. Una bolsa aquí, otra allá: tus dedos son tan ágiles que nadie nota nada. Cuando sales de la posada, tus bolsillos tintinean, y el posadero sigue buscando a su cobaya.",
           "4": "Estás buscando una víctima cuando un marinero te reconoce: ha oído decir que eres de fiar. Sin desconfiar, te confía su bolsa mientras echa un pulso con un pescador. Cuando se vuelve, con la victoria en la mano, ya has cruzado las puertas de Mergagnan.",
@@ -1921,7 +1921,7 @@
           "4": "Una anciana te reconoce: unos mercaderes la han puesto en guardia contra tus hurtos. Pasa el aviso a sus vecinos, que cierran sus puertas. Te quedas en la plaza, con hambre, viendo a los nobles entrar en la posada.",
           "5": "Tu anfitrión te deja ayudarlo en los fogones. Realzas su guiso con unas hierbas del huerto, y toda la familia repite dos veces. Con la tripa llena, duermes una larga siesta en el granero.",
           "6": "Un aldeano se fija en tu bolsa bien llena. Te ofrece cama y comida, y luego te presenta una cuenta bien inflada. Pagas, con las fuerzas recuperadas, pero con cierto enfado.",
-          "7": "El mozo de cuadra de la posada del Señor viene a admirar a tu mascota cuando te bajas de su lomo. Los instala a los dos en el patio de las cuadras. Tu mascota hunde enseguida el hocico en el heno, y tú te adormeces en la paja fresca bajo el alero."
+          "7": "El mozo de cuadra de La posada del Señor viene a admirar a tu mascota cuando te bajas de su lomo. Los instala a los dos en el patio de las cuadras. Tu mascota hunde enseguida el hocico en el heno, y tú te adormeces en la paja fresca bajo el alero."
         }
       },
       "talkJeweler": {
@@ -1964,7 +1964,7 @@
           },
           "9": {
             "won": "El viejo mercenario que vigila la joyería para tus golpes durante largo rato, pero acaba chocando con el banco de trabajo y se desploma. Te llevas la caja ante los ojos del joyero, demasiado asustado para detenerte, y dejas Boug-Coton enseguida.",
-            "lost": "El viejo mercenario que vigila la joyería te manda fuera de un empellón con el hombro. Caes sobre los adoquines, te levantas, con el hombro dolorido, y dejas la aldea entre las risas de los clientes de la posada del Señor."
+            "lost": "El viejo mercenario que vigila la joyería te manda fuera de un empellón con el hombro. Caes sobre los adoquines, te levantas, con el hombro dolorido, y dejas la aldea entre las risas de los clientes de La posada del Señor."
           }
         }
       },
@@ -1973,7 +1973,7 @@
         "outcomes": {
           "0": "Dejas la plaza sin entretenerte. A la salida de la aldea, la panadera te tiende un trozo de pan todavía caliente para el camino, y te lo comes andando.",
           "1": "Ni la posada ni las joyas son para ti. Atraviesas Boug-Coton sin aflojar el paso y retomas el camino.",
-          "2": "En la plaza, las conversaciones se cortan a tu paso: te han reconocido. Delante de la posada del Señor, dos nobles esconden sus bolsas bajo la capa. Dejas Boug-Coton en medio de un silencio incómodo.",
+          "2": "En la plaza, las conversaciones se cortan a tu paso: te han reconocido. Delante de La posada del Señor, dos nobles esconden sus bolsas bajo la capa. Dejas Boug-Coton en medio de un silencio incómodo.",
           "3": "A la salida de la aldea, un carretero te reconoce y te saluda con afecto: unos viajeros le han hablado de la ayuda que les has prestado. Te hace subir a la parte de atrás de su carreta durante un trecho, y descansas las piernas sobre sus sacos de grano.",
           "4": "El aprendiz del herrero suelta el fuelle al verte pasar: tu aspecto curtido lo impresiona. Te sigue hasta la salida de la aldea haciéndote mil preguntas sobre tus combates, y te cuesta un buen rato librarte de él.",
           "5": "Al salir de la aldea, un chiquillo te empuja y se disculpa riendo. Notas su mano en tu bolsa bien llena, pero cuando te das la vuelta, ya está fuera de tu alcance con un puñado de monedas.",
@@ -2010,7 +2010,7 @@
         "text": "Correr para no mojarse tanto.",
         "outcomes": {
           "0": "Con la cabeza gacha, corres bajo el aguacero sin frenar en las curvas. Unas curvas más arriba, los adoquines están secos: has dejado la lluvia atrás y recuperas tu paso, sin apenas mojarte.",
-          "1": "Pones pies en polvorosa. Apenas has cogido velocidad cuando la lluvia cesa en seco: aquí estás, sin resuello para nada, y con la ropa empapada igualmente.",
+          "1": "Pones pies en polvorosa. Apenas has tomado velocidad cuando la lluvia cesa en seco: aquí estás, sin resuello para nada, y con la ropa empapada igualmente.",
           "2": "Echas a correr, o al menos lo intentas. Un porteador doblado bajo su cuévano de cangrejos te adelanta al trote, y llegas a la curva siguiente con la ropa tan empapada como si hubieras caminado.",
           "3": "Sales corriendo, pero el pie te resbala en un adoquín mojado. Sin la agilidad necesaria para recuperar el equilibrio, caes por el borde de la curva y ruedas por la pendiente pedregosa hasta la curva de abajo. Te levantas con el agua calándote hasta los huesos, el cuerpo lleno de arañazos y un hombro tan dolorido que ya no puedes levantar el brazo.",
           "4": "Sales corriendo y el pie te resbala en un adoquín mojado. Te sujetas por los pelos a la pared, raspándote la palma, y sigues más despacio.",
@@ -2056,7 +2056,7 @@
           "6": "Un poco más adelante, un porteador resbala en los adoquines mojados, justo delante de ti. Lo sujetas con una mano y aguantas su cuévano con la otra, sin que caiga ni un solo cangrejo. Aliviado, insiste en darte unas monedas: acabas de salvarle la pesca.",
           "7": "Un poco más adelante, un porteador se cruza contigo y te reconoce: en los muelles del Río de los Cangrejos se cuenta que alivias a los porteadores de sus bolsas. Resbala en los adoquines mojados, justo delante de ti. Alargas la mano para sujetarlo, pero prefiere darse el batacazo a lo largo antes que dejarte acercar a su cuévano.",
           "8": "Caminas bien pegado a tu mascota: el calor que desprende hace humear tu ropa empapada, y llegas a la curva siguiente con menos agua encima. Un porteador que se cruza contigo en medio de esa nube de vapor se frota los ojos.",
-          "9": "Bajo el aguacero, el resplandor de tu Jack-o'-lantern empieza a titubear. Lo coges en brazos y caminas con el cuerpo encorvado sobre él hasta que deja de llover. Su llama revive enseguida con más fuerza.",
+          "9": "Bajo el aguacero, el resplandor de tu Jack-o'-lantern empieza a titubear. Lo tomas en brazos y caminas con el cuerpo encorvado sobre él hasta que deja de llover. Su llama revive enseguida con más fuerza.",
           "10": "Tu vampiro se para en seco ante un hilo de agua que cruza los adoquines y se niega a pasar por encima, como si fuera un río. Insistes un rato y al final lo llevas a cuestas hasta el otro lado."
         }
       }
@@ -2135,12 +2135,12 @@
           "4": "El mercader te pilla con la mano en la cesta y te hunde el puño en el estómago. El golpe te dobla en dos, y te quedas un rato de rodillas sobre los adoquines, sin respiración, mientras él vuelve a subir al pescante.",
           "5": "El mercader te pilla con la mano en la cesta y te hunde el puño en el estómago. Retrocedes tambaleándote, sin aliento, y él vuelve a subir al pescante llamándote chorizo.",
           "6": "El mercader te pilla con la mano en la cesta y te hunde el puño en el estómago. Aguantas sin inmutarte, y es él quien retrocede sacudiendo la mano dolorida. Te echa con un gesto y vuelve a subir al pescante.",
-          "7": "El mercader te reconoce: le han dicho que vigile tus manos. Cuando intentas coger una baratija, te cruza los dedos de un latigazo. Los apartas, surcados de rojo, y te echa de allí.",
+          "7": "El mercader te reconoce: le han dicho que vigile tus manos. Cuando intentas tomar una baratija, te cruza los dedos de un latigazo. Los apartas, surcados de rojo, y te echa de allí.",
           "8": "Das un tirón seco a un objeto atascado en el fondo de la cesta. Pones demasiada fuerza: la cesta se cae de la carreta y se vacía sobre los adoquines con un estrépito de vajilla. Furioso, el mercader te hace pagar todos los desperfectos.",
           "9": "Tu mascota pasa volando justo por encima de la cabeza de la mula, que se pone a cocear. Mientras el mercader corre a calmarla, deslizas una baratija de la cesta en tu bolsa y retomas el camino con paso tranquilo.",
           "10": "Metes la mano en la cesta y, en el pescante, el matón abre un ojo. Tamborilea en su garrote con las puntas de los dedos, sin apartar la mirada de ti. Finges examinar la baratija que tienes en la mano y luego se la pagas al mercader, que no se ha enterado de nada.",
           "11": "Mientras el mercader rebusca en su cofre, de espaldas, deslizas una baratija de la cesta en tu bolsa y te alejas. En el pescante, el matón abre un ojo y salta al suelo. Sin la agilidad necesaria para dejarlo atrás, recibes un garrotazo en la cabeza y luego otros ya en el suelo. Devuelve la baratija a la cesta y se vuelve a dormir, mientras te arrastras lejos de la carreta, con la cabeza ensangrentada.",
-          "12": "Mientras el mercader rebusca en su cofre, de espaldas, coges una baratija de la cesta y te alejas con el objeto en la mano. En el pescante, el matón abre un ojo y salta al suelo. Te alcanza tras una carrera sin resuello, te arranca la baratija y te despide de un empujón, y luego va a dejarla en la cesta sin decir nada al mercader, que no ha visto nada.",
+          "12": "Mientras el mercader rebusca en su cofre, de espaldas, tomas una baratija de la cesta y te alejas con el objeto en la mano. En el pescante, el matón abre un ojo y salta al suelo. Te alcanza tras una carrera sin resuello, te arranca la baratija y te despide de un empujón, y luego va a dejarla en la cesta sin decir nada al mercader, que no ha visto nada.",
           "13": "Mientras el mercader rebusca en su cofre, de espaldas, deslizas una baratija de la cesta en tu bolsa y te alejas. En el pescante, el matón abre un ojo y salta al suelo. Corre tras de ti, pronto se queda sin aliento y desiste. Todavía estás al alcance del oído cuando el guardia confiesa su fracaso y el mercader lo despide a gritos."
         }
       }
@@ -2289,7 +2289,7 @@
           "8": "Le preguntas a Xetrix dónde encontrar algo de comer. Señala un viejo roble, en medio de los abetos: a sus pies crecen trufas, para quien tenga olfato para dar con ellas. Tu mascota olisquea al pie del roble. Excavas entre las raíces, donde se entretiene. El ermitaño te compra enseguida cada trufa que desentierras.",
           "9": "Xetrix se fija en tu abultada bolsa y te cobra cada consejo. Así aprendes por dónde pasa el sendero, qué setas evitar y, para terminar, que nunca hay que enseñar la bolsa a un desconocido.",
           "10": "Llamas a Xetrix, que vuelve a su cabaña rebuscando en los bolsillos. Te explica que, desde que alguien le vació el tarro de monedas, cierra la puerta con candado, pero ha perdido la llave en algún sitio entre el musgo. Le ayudas a saltar el candado a pedradas. Lo tira a las zarzas y por fin responde a tus preguntas.",
-          "11": "Llamas al ermitaño para pedirle consejo. Se limita a levantar la cabeza y luego sigue cogiendo setas. Retomas tu camino."
+          "11": "Llamas al ermitaño para pedirle consejo. Se limita a levantar la cabeza y luego sigue recogiendo setas. Retomas tu camino."
         }
       },
       "breakIn": {
@@ -2300,7 +2300,7 @@
           "2": "Entras y estás levantando la tapa del puchero que hay en el hogar cuando la puerta se abre a tu espalda. Lejos de enfadarse, Xetrix te explica que muchos viajeros con hambre vienen a refugiarse en su casa. Aviva el fuego y te sirve dos cuencos de sopa. Te marchas con la tripa llena y algo de vergüenza.",
           "3": "Con el chirrido del pestillo, Xetrix se vuelve y te reconoce: el herbolario de la Aldea Coco lo ha puesto en guardia contra tus hurtos. Acude blandiendo su cuchillo de setas, y sales corriendo sin haber puesto un pie en su casa.",
           "4": "Estás registrando la cabaña cuando Xetrix vuelve con su cesta. Te cierra el paso, y te falta agilidad para escurrirte bajo su brazo: te muele a golpes con su pesado bastón. Por fin consigues rodearlo y huyes entre los abetos, con las manos vacías y el brazo tan hinchado que ya no puedes doblarlo.",
-          "5": "Estás registrando los estantes cuando Xetrix vuelve. Te agarra del cuello de la camisa y, en el forcejeo, su cuchillo de setas te raja el brazo. Te escapas soltando todo lo que habías cogido y huyes entre los abetos apretándote la herida.",
+          "5": "Estás registrando los estantes cuando Xetrix vuelve. Te agarra del cuello de la camisa y, en el forcejeo, su cuchillo de setas te raja el brazo. Te escapas soltando todo lo que habías tomado y huyes entre los abetos apretándote la herida.",
           "6": "Xetrix vuelve mientras vacías la olla de monedas escondida tras sus tarros. Antes de que dé un paso hacia ti, has saltado por la ventana, con los bolsillos llenos. Sus gritos te persiguen un buen rato entre los abetos.",
           "7": "Xetrix vuelve mientras registras su cabaña. Saltas por la ventana tan rápido que no ves el tonel de agua de lluvia puesto justo debajo. Sales de él tiritando, con la ropa empapada y las manos vacías, mientras el ermitaño, asomado sobre ti, te amenaza con el bastón.",
           "8": "Una vez dentro de la cabaña, te vence el cansancio. Te sientas un momento junto al hogar y te duermes. Al abrir los ojos, ves a Xetrix sentado frente a ti, con el bastón sobre las rodillas. Espera en silencio a que hayas despertado del todo para señalarte la puerta.",
@@ -2319,7 +2319,7 @@
           "2": "Miras al ermitaño recolectar y luego buscas setas a tu vez al borde del sendero. Descartas las que no conoces y te marchas con un buen puñado en la bolsa.",
           "3": "Xetrix acaba viéndote delante de su puerta. Acude y te pregunta si es su hermano Xirtex quien te envía a reclamarle dinero. Sin esperar tu respuesta, te jura que es al revés: Xirtex le debe una suma mucho mayor. Se pone a detallar sus cuentas, y te cuesta un rato escabullirte.",
           "4": "El cansancio te puede, te sientas contra la pared de la cabaña a pensar y te duermes. Te despiertas bajo una manta vieja: Xetrix ha debido de pasar mientras dormías, y su puerta está cerrada.",
-          "5": "Mientras dudas, Xetrix vuelve de recolectar y rebusca en los bolsillos en busca de la llave. Vuelve a registrar el musgo donde ha estado cogiendo setas y regresa con las manos vacías. Furioso, hace saltar su propio candado a pedradas y lo tira a las zarzas.",
+          "5": "Mientras dudas, Xetrix vuelve de recolectar y rebusca en los bolsillos en busca de la llave. Vuelve a registrar el musgo donde ha estado recogiendo setas y regresa con las manos vacías. Furioso, hace saltar su propio candado a pedradas y lo tira a las zarzas.",
           "6": "Xetrix vuelve de recolectar, pero se para en seco al ver a tu mascota junto a la puerta. Escondido tras un abeto, ya no se atreve a acercarse a su propia cabaña y te hace grandes señas para que te vayas. Al final sigues tu camino."
         }
       },
@@ -2411,7 +2411,7 @@
           "0": "Te desplomas en la paja y contienes la respiración. Espantado, el carcelero abre la reja, te sacude y corre a buscar al sargento sin cerrar detrás. Te levantas, sales del puesto con paso tranquilo y dejas la ciudad.",
           "1": "Te dejas caer en la paja sin moverte, con los ojos cerrados. Justo cuando el carcelero se asoma a la reja, la paja te hace cosquillas en la nariz y estornudas. Se ríe hasta llorar y cuenta la historia a cada guardia que pasa por el puesto. El sargento, a quien también se la cuentan, despacha los otros asuntos antes que el tuyo. No te libera hasta horas después.",
           "2": "Te tumbas de espaldas, con los brazos en cruz, y no te mueves más. El carcelero te observa un rato y luego te rocía con el agua de su jarra a través de la reja. Te levantas de un salto escupiendo, con el agua hasta los huesos, y todavía tiritas cuando te liberan.",
-          "3": "Te derrumbas contra la pared, con la cabeza sobre el hombro. El otro preso se inclina sobre ti, te cree sin vida y vacía tu bolsa en la suya. Imposible protestar sin delatar tu treta. Cuando por fin resucitas, jura al carcelero que no ha cogido nada, y el sargento los suelta a los dos sin investigar más.",
+          "3": "Te derrumbas contra la pared, con la cabeza sobre el hombro. El otro preso se inclina sobre ti, te cree sin vida y vacía tu bolsa en la suya. Imposible protestar sin delatar tu treta. Cuando por fin resucitas, jura al carcelero que no se ha llevado nada, y el sargento los suelta a los dos sin investigar más.",
           "4": "Caes cuan largo eres, y el carcelero, con preocupación, manda venir al curandero del barrio. El viejo adivina la treta al primer vistazo, pero al examinarte descubre tus pies llenos de ampollas después de tanto camino. Los cura refunfuñando, y sales del puesto poco después, con los pies aliviados.",
           "5": "Contienes la respiración sin ponerte rígido. El carcelero te sacude, observa tu pecho sin verlo moverse y manda que te lleven en una tabla a casa del curandero del barrio. En el primer cruce, saltas al suelo y desapareces entre la multitud. Dejas la ciudad antes de que te alcancen.",
           "6": "Representas la escena como en una mala función: te desplomas entre estertores, te retuerces en la paja y entregas el alma con un largo suspiro. El carcelero y el otro preso aplauden. Encantado, el carcelero te pasa un trozo de pan a través de la reja y luego te deja salir cuando llega el sargento.",
@@ -2443,7 +2443,7 @@
       "ask": {
         "text": "Preguntarle por la posada más cercana.",
         "outcomes": {
-          "0": "La joven se encoge de hombros: la posada más cercana es la posada del Señor, en Boug-Coton, a unas horas de marcha. Tomas ese camino mientras ella vuelve sin compañía al laberinto, con cierta decepción.",
+          "0": "La joven se encoge de hombros: la posada más cercana es La posada del Señor, en Boug-Coton, a unas horas de marcha. Tomas ese camino mientras ella vuelve sin compañía al laberinto, con cierta decepción.",
           "1": "La joven se echa a reír: no hay ninguna posada antes de Boug-Coton, muy lejos de aquí. Aun así, te vende un trozo de pan y queso de sus provisiones, que comes al borde del camino antes de reanudar la marcha.",
           "2": "La joven asegura que regenta una posada en el corazón del laberinto y te lleva hasta allí. No es más que un patio pequeño donde una sopa hierve a fuego lento junto a una fuente seca. Unos hombres salen de los pasillos y se sientan a tu alrededor sin decir nada. Con un hambre atroz, pruebas la sopa antes de hablar: te pesa la cabeza y te duermes en medio de sus risas. Te despiertas al borde del camino, con los bolsillos más ligeros.",
           "3": "La joven te mira fijamente y luego da un paso atrás: en los caminos se cuenta que vacías los bolsillos de tus compañeros de viaje. Te señala con un gesto el camino de Boug-Coton y desaparece en el laberinto sin esperar. Tomas la dirección que te ha indicado.",
@@ -2458,8 +2458,8 @@
           "0": "Guardas silencio tanto tiempo que ella lo repite todo más despacio y luego por gestos, dibujando un laberinto en el aire. A falta de respuesta, se encoge de hombros y se adentra sin compañía entre los setos.",
           "1": "Te sientas al borde del camino a pensar, y la joven sigue hablándote del tesoro sin tomar aliento. Su torrente de palabras acaba por arrullarte y te duermes. Al despertar, ya se ha ido.",
           "2": "La joven acaba marchándose sin ti, y retomas tu camino. Un poco más adelante, un viejo morral de cuero enmohecido asoma entre las zarzas, al pie de un seto: algún viajero perdido en el laberinto debió de extraviarlo hace mucho. Todavía contiene unas monedas y un objeto.",
-          "3": "Mientras ella habla, coges moras al pie de un seto sin escucharla. Ofendida, se va sola al laberinto. De tanto estirar el brazo hacia la más gorda, caes de cabeza en las zarzas, y te cuesta un buen rato desenredarte.",
-          "4": "Mientras ella habla, descubres al pie de los setos unas setas que sabes comestibles. Coges un buen puñado sin escucharla, y ella se va sola, con enfado. Masticas unas cuantas al retomar el camino y guardas las demás para luego.",
+          "3": "Mientras ella habla, recoges moras al pie de un seto sin escucharla. Ofendida, se va sola al laberinto. De tanto estirar el brazo hacia la más gorda, caes de cabeza en las zarzas, y te cuesta un buen rato desenredarte.",
+          "4": "Mientras ella habla, descubres al pie de los setos unas setas que sabes comestibles. Recoges un buen puñado sin escucharla, y ella se va sola, con enfado. Masticas unas cuantas al retomar el camino y guardas las demás para luego.",
           "5": "La joven te mira fijamente y palidece: le han hablado de tus hurtos en los caminos. Retrocede sin quitarte ojo y desaparece entre los setos.",
           "6": "Mientras dudas, la joven se vuelve hacia tu mascota y le habla largo y tendido del tesoro, como si pudiera acompañarla en tu lugar. Sin respuesta de ninguna de las dos partes, acaba marchándose sola."
         }
@@ -2639,7 +2639,7 @@
           "3": "Te sientas a mirarlo. Se zambulle y no tarda en salir, ve tu abultada bolsa y te invita a compartir su comida junto a la pequeña hoguera que ha encendido en la orilla. Su vino tiene un sabor raro, y te pesan los párpados. Te despiertas junto a las cenizas frías: el buceador ha desaparecido, y tu bolsa pesa mucho menos.",
           "4": "Lo miras arrojar la piedra y desaparecer en la poza, donde tu hipopótamo acaba de meterse para refrescarse. El buceador sale poco después, a horcajadas sobre tu mascota. Cuando esta llega a la roca, el hombre se deja resbalar sobre la piedra. Tu mascota vuelve a chapotear, y te cuesta un buen rato sacarla.",
           "5": "Te sientas a mirarlo, pero te reconoce: en las orillas del Vacarme desaconsejan bañarse cuando andas cerca. Baja de la roca con la piedra en brazos, se sienta sobre su ropa y su bolsa, y te mira sin pestañear hasta que retomas tu camino.",
-          "6": "Te sientas a mirarlo. Se zambulle y sale con una red en la que bullen cangrejos de río, atrapados en el fondo entre dos hallazgos. Te ofreces a cocinarlos y los asas en la pequeña hoguera que mantiene en la orilla, con unas hierbas cogidas al borde del agua. Pide repetir, y comparten el festín antes de que te marches.",
+          "6": "Te sientas a mirarlo. Se zambulle y sale con una red en la que bullen cangrejos de río, atrapados en el fondo entre dos hallazgos. Te ofreces a cocinarlos y los asas en la pequeña hoguera que mantiene en la orilla, con unas hierbas recogidas al borde del agua. Pide repetir, y comparten el festín antes de que te marches.",
           "7": "Lo miras bucear. Sale tiritando: en el fondo de la poza, el agua está helada. Dejas tu arma sobre una piedra a su lado. Se pone al rojo, y él se acerca, con las manos tendidas, suspirando de gusto. Ya en calor y atónito, te regala un hallazgo de su red.",
           "8": "Te sientas en la orilla a mirarlo. Entre dos zambullidas, te habla del gran nudo de la cuerda del vado: los bandidos del Bosque aullador han debido de reanudarla después de que un viajero la rompiera de un solo golpe. Te quedas un rato contándole cómo cruzaste el vado. Divertido con tu relato, te regala un objeto sacado de la poza."
         }
@@ -2725,14 +2725,14 @@
     }
   },
   "46": {
-    "text": "En Boug-Coton, delante de la posada del Señor, Pérotin, el juglar más célebre del país, paga su cuenta en canciones. Su mandolina, heredada de su maestro, hace que quien escucha viva sus canciones; cuando se resiste, una pizca de polvo hace el resto. Necesita a alguien que viva la próxima ante el público: te señala y te deja elegir el tema.",
+    "text": "En Boug-Coton, delante de La posada del Señor, Pérotin, el juglar más célebre del país, paga su cuenta en canciones. Su mandolina, heredada de su maestro, hace que quien escucha viva sus canciones; cuando se resiste, una pizca de polvo hace el resto. Necesita a alguien que viva la próxima ante el público: te señala y te deja elegir el tema.",
     "possibilities": {
       "singHero": {
         "text": "Cantar tus hazañas.",
         "outcomes": {
           "0": "A falta de hazañas que cantar, Pérotin te inventa una a tu medida: un duelo contra un ganso, al borde de una charca. En su canción, el ganso tiene el tamaño de un caballo. Esquivas sus picotazos rodando por los adoquines, y el público llora de risa. Pérotin te deja las pocas monedas del sombrero.",
           "1": "Pérotin canta la hazaña con la que sueña todo aventurero: volver a dormir a un Coloso, una de las bestias gigantes de las islas de mar adentro. En la canción, lo duermes con una nana, y la cantas de verdad, tan bajito que media terraza se pone a roncar. Pérotin se ríe tanto que te deja parte del sombrero.",
-          "2": "Pérotin te hace abatir un dragón ante toda la aldea. Con la última nota, estás en pie sobre una mesa de la terraza, blandiendo una silla por encima de la cabeza, frente a un noble que protege su jarra con las dos manos. El público aplaude, el noble bastante menos: le invitas a otra jarra para que te perdone.",
+          "2": "Pérotin te hace abatir un dragón ante toda la aldea. Con la última nota, estás en pie sobre una mesa de la terraza, blandiendo una silla por encima de la cabeza, frente a un noble que protege su jarra con las dos manos. El público aplaude, el noble bastante menos: lo invitas a otra jarra para que te perdone.",
           "3": "En la canción, cruzas una sala del tesoro plagada de trampas, y el público te ve hacerlo de verdad: saltas por encima de un banco, te deslizas bajo una mesa y atraviesas la plaza sin tirar nada. Llueven las monedas en el sombrero, y Pérotin te deja la mitad, con un objeto de su bolsa.",
           "4": "En la canción, cruzas una sala del tesoro plagada de trampas. Sin la agilidad necesaria para esquivar la primera hoja, te tiras de bruces sobre los adoquines de la plaza. La hoja era imaginaria, pero tu rodilla raspada es bien real.",
           "5": "Le cuentas a Pérotin tus años de camino y las emboscadas que has desbaratado. No tiene nada que inventar: su canción revive tus combates, y los repites golpe por golpe ante el público. Los nobles de la terraza piden más, y Pérotin te deja la mitad de un sombrero bien lleno.",
@@ -2784,12 +2784,12 @@
       "singWork": {
         "text": "Cantar el oficio de juglar.",
         "outcomes": {
-          "0": "Pérotin canta la verdadera vida de un juglar: ahí estás por los caminos, con cada posadero al que debes una cuenta echándote de su posada. En la última estrofa, juras a voz en grito devolverlo todo. En el umbral, el dueño de la posada del Señor te toma la palabra ante toda la plaza, y liquidas la cuenta de Pérotin, que te lo agradece de corazón.",
+          "0": "Pérotin canta la verdadera vida de un juglar: ahí estás por los caminos, con cada posadero al que debes una cuenta echándote de su posada. En la última estrofa, juras a voz en grito devolverlo todo. En el umbral, el dueño de La posada del Señor te toma la palabra ante toda la plaza, y liquidas la cuenta de Pérotin, que te lo agradece de corazón.",
           "1": "Pérotin te da su papel: ahí estás de juglar delante de la posada, y un viajero te pide que cantes el oficio de juglar. Cantas, y en tu canción, un viajero te pide lo mismo. El bucle gira durante horas, hasta que Pérotin chasquea los dedos delante de tus narices. El sol ha bajado mucho.",
           "2": "Con nostalgia, Pérotin canta sus comienzos. Ahí estás aprendiendo con el viejo maestro Périssien, que te enseña a hacer vibrar una cuerda hasta que la piedra canta con ella. En la última lección, el maestro te tiende su mandolina. Pérotin se para en seco, cambia el final, y te marchas con un objeto de su bolsa en su lugar.",
           "3": "Pérotin canta su sueño: estás tocando sin compañía en una callejuela cuando un gran señor te pide una canción sobre su amor. La improvisas. El señor era bien real, y su oro también. Le das una parte a Pérotin.",
           "4": "Pérotin canta su sueño: estás tocando en una callejuela cuando un gran señor te pide una canción sobre su amor. La improvisas. El señor sí que te ha oído cantar delante de la posada, pero le han hablado de tus robos. Da su oro solo a Pérotin, que te deja unas monedas.",
-          "5": "Pérotin canta las miserias del oficio. Tu mascota coge el sombrero y recorre el público, insistiendo con los nobles. Nadie se atreve a negarse. Pérotin te deja una buena parte de la colecta.",
+          "5": "Pérotin canta las miserias del oficio. Tu mascota toma el sombrero y recorre el público, insistiendo con los nobles. Nadie se atreve a negarse. Pérotin te deja una buena parte de la colecta.",
           "6": "Pérotin considera que quien empieza aprende mejor practicando. Te pone una pandereta en las manos y te hace marcar el compás durante toda su actuación, sin polvo ni piedad. Te llevas unas ampollas y unas monedas.",
           "7": "En la canción de Pérotin, tocas de taberna en taberna. Los clientes de la última te lanzan sus jarras, que rebotan en tu armadura. Aun así terminas el estribillo, lo que hace reír hasta al tabernero. Cuando la plaza recupera su forma, el público todavía se ríe, y Pérotin te deja parte del sombrero.",
           "8": "Pérotin canta las miserias del oficio: sus polvos cuestan caros, y su último frasco está casi vacío. Le tiendes el polvo de estrellas de tu bolsa. Lanza una pizca sobre el público, y toda la plaza se pone a bailar hasta la última nota. Te lo paga por mucho más de lo que vale."
@@ -2838,7 +2838,7 @@
           "10": "Llevas a tu mascota hasta la puerta atrancada del torreón. Empuja con todo su peso: la madera vieja cruje y la puerta se desploma hacia dentro. Los aldeanos se lanzan por la brecha, y el señor y sus mercenarios, desbordados, dejan las ruinas sin más. La aldea te entrega la bolsa prometida.",
           "11": "Encabezas el asalto al torreón y te abalanzas sobre el primer mercenario. Intercambian unos golpes, pero acuden sus compañeros y los aldeanos retroceden. Te bates en retirada con ellos, con aturdimiento por un golpe en la barbilla.",
           "12": "Encabezas el asalto al torreón y mandas al primer mercenario rodando por el polvo. Los aldeanos cobran ánimo e invaden las ruinas. El señor huye por las galerías abandonando sus cofres, de donde tu anfitrión elige para ti el objeto más bello. La aldea te entrega además la bolsa prometida.",
-          "13": "Guías a los aldeanos hasta el torreón. Un antiguo artillero coge la pólvora de cañón de tu bolsa. Esperas a cubierto a que termine sus preparativos. La puerta salta en pedazos con un estruendo que retumba en toda la ciudad. Los mercenarios arrojan las armas, el señor huye, y la aldea te entrega la bolsa prometida."
+          "13": "Guías a los aldeanos hasta el torreón. Un antiguo artillero toma la pólvora de cañón de tu bolsa. Esperas a cubierto a que termine sus preparativos. La puerta salta en pedazos con un estruendo que retumba en toda la ciudad. Los mercenarios arrojan las armas, el señor huye, y la aldea te entrega la bolsa prometida."
         },
         "fights": {
           "7": {
@@ -2846,7 +2846,7 @@
             "lost": "El mercenario del señor te manda al suelo, y los aldeanos se dispersan enseguida. Te levantas, con el labio partido, entre las risas de sus compañeros."
           },
           "8": {
-            "won": "El jefe de los mercenarios retrocede y envaina. Nunca prometió morir por ese señor: se lleva a sus hombres, y su amo, al quedarse sin nadie, hace las maletas. Coges la apuesta que dejó sobre la piedra. La aldea te entrega la bolsa prometida, y tu anfitrión le añade un objeto.",
+            "won": "El jefe de los mercenarios retrocede y envaina. Nunca prometió morir por ese señor: se lleva a sus hombres, y su amo, al quedarse sin nadie, hace las maletas. Recoges la apuesta que dejó sobre la piedra. La aldea te entrega la bolsa prometida, y tu anfitrión le añade un objeto.",
             "lost": "El jefe de los mercenarios te derriba de un empellón con el hombro. Al caer, te das contra el muro del torreón. Te deja marchar. Con desánimo, los aldeanos vuelven a sus casas a pagar el impuesto."
           }
         }
@@ -2914,27 +2914,27 @@
         "outcomes": {
           "0": "Te acercas con el pretexto de querer hablar de un arreglo y luego te abalanzas sobre el caballero. Se lo esperaba: de un golpe de escudo, te manda rodando por la arena, con el hombro magullado, y vuelve a su sitio delante de la puerta, sin decir nada.",
           "1": "Acechas el momento en que el caballero se quita el yelmo para secarse la frente y lo dejas sin sentido de una pedrada. Pero la llave no está en su cinto, y la puerta no cede. Rebuscas un rato en la arena alrededor de la torre y solo encuentras una bolsa, perdida por un viajero. Te alejas antes de que el caballero despierte.",
-          "2": "Tu arma cae sobre el yelmo del caballero, y el metal suena como una campana. El caballero se desploma: le coges la llave y bajas a la cripta, donde eliges una estatuilla dorada entre las ofrendas. Sales antes de que vuelva en sí y sigues la pista un buen rato, hasta cruzarte con una caravana. Un mercader te da una buena suma por la estatuilla, convencido de tener el artefacto de la leyenda.",
+          "2": "Tu arma cae sobre el yelmo del caballero, y el metal suena como una campana. El caballero se desploma: le quitas la llave y bajas a la cripta, donde eliges una estatuilla dorada entre las ofrendas. Sales antes de que vuelva en sí y sigues la pista un buen rato, hasta cruzarte con una caravana. Un mercader te da una buena suma por la estatuilla, convencido de tener el artefacto de la leyenda.",
           "3": "El caballero desenvaina y marcha hacia ti. De cerca, parece muy joven, y su armadura se diría hecha para un hombre más grande: los nobles no han debido de pagarle muy caro.",
           "4": "El caballero desenvaina y avanza hacia ti sin prisa, midiéndote con la mirada, como un hombre acostumbrado a este tipo de trabajo.",
           "5": "El caballero desenvaina una espada casi tan grande como tú y avanza sin apresurarse. Te saca una cabeza, y su armadura está llena de muescas: no es el primer saqueador al que se enfrenta.",
           "6": "Te abalanzas sobre el caballero, pero el cansancio te pesa en los brazos. Para sin esfuerzo y luego, de un revés, te hace un corte profundo en la pierna, que cede bajo tu peso. Desde el suelo, lo ves alzar la espada sobre ti; cierras los ojos y oyes tu propio grito. Cuando los vuelves a abrir, ha regresado a su puerta, y te marchas arrastrando la pierna ensangrentada.",
           "7": "Marchas hacia el caballero, con tu mascota a tu lado. Al ver a la bestia, se queda helado, retrocede hasta la puerta y se cuela en la torre. Lo oyes atrancar la puerta por dentro: el tesoro sigue fuera de tu alcance, pero su guardián no saldrá en mucho tiempo.",
-          "8": "Avanzas con los puños cerrados. El caballero te reconoce: una caravana le ha contado que compartiste tu agua con ella. Cree que es una broma y te propone más bien un lance de armas amistoso. Intercambiáis unos golpes en broma, luego reanuda la guardia, y te marchas con algo de vergüenza.",
-          "9": "Dos saqueadores emboscados detrás de una duna te reconocen: entre saqueadores se cuentan tus mejores golpes. Bajan la pendiente a toda prisa para echarte una mano, y entre tres reducís al caballero y le quitáis la llave. En la cripta, tus cómplices se sirven primero y solo te dejan un puñado de monedas antiguas.",
+          "8": "Avanzas con los puños cerrados. El caballero te reconoce: una caravana le ha contado que compartiste tu agua con ella. Cree que es una broma y te propone más bien un lance de armas amistoso. Intercambian unos golpes en broma, luego él reanuda la guardia, y te marchas con algo de vergüenza.",
+          "9": "Dos saqueadores emboscados detrás de una duna te reconocen: entre saqueadores se cuentan tus mejores golpes. Bajan la pendiente a toda prisa para echarte una mano, y entre los tres reducen al caballero y le quitan la llave. En la cripta, tus cómplices se sirven primero y solo te dejan un puñado de monedas antiguas.",
           "10": "Amenazas al caballero con tu arma desde lo alto de una duna. Enseguida se agacha detrás del escudo y ya no se mueve. Esperas un rato a que se descubra, en vano: tiene todo el día por delante. Al final desistes, con algo de enfado.",
           "11": "Tu primer golpe arroja al caballero contra la duna que se apoya en la torre. Se desliza de golpe, y un alud de arena cubre la puerta. El caballero se levanta, contempla el montón y se sienta encima: la tumba está ahora mejor guardada que nunca. Te marchas con las manos vacías.",
           "12": "El caballero hace girar la espada para intimidarte. Dudas si huir y al final atacas de todos modos. Te inclinas demasiado para asestar el primer golpe: una simple parada te hace caer en la arena. En vez de golpearte, se echa a reír: ya estás intentando volver a ponerte en guardia. Para rendir homenaje a tu valor, te tiende un objeto sacado de su alforja y reanuda la guardia.",
-          "13": "Caes sobre el caballero antes de que desenvaine: resbala en la arena al girarse hacia ti, y le quitas la llave. Para cuando se levanta bajo el peso de la armadura, ya has bajado a la cripta, has cogido un objeto entre las ofrendas y has escapado entre las dunas.",
+          "13": "Caes sobre el caballero antes de que desenvaine: resbala en la arena al girarse hacia ti, y le quitas la llave. Para cuando se levanta bajo el peso de la armadura, ya has bajado a la cripta, has tomado un objeto entre las ofrendas y has escapado entre las dunas.",
           "14": "Atacas de frente, y el caballero retrocede. Sigue retrocediendo, rodea la torre, y vas tras él, con la certeza de tenerlo. Una losa suena a hueco bajo tu bota. Él lo sabía y tú no: bascula y te precipita a un foso para saqueadores. Cuando sales del agujero, con la pierna ensangrentada, él ha vuelto a su sitio delante de la puerta."
         },
         "fights": {
           "3": {
-            "won": "El joven caballero se enreda los pies en su armadura demasiado grande y suelta la espada. Le coges la llave y bajas a la cripta, donde recoges un puñado de monedas antiguas a los pies del rey y te largas antes de que se levante.",
+            "won": "El joven caballero se enreda los pies en su armadura demasiado grande y suelta la espada. Le quitas la llave y bajas a la cripta, donde recoges un puñado de monedas antiguas a los pies del rey y te largas antes de que se levante.",
             "lost": "A pesar de su armadura demasiado grande, el joven caballero para todos tus golpes y luego te derriba de un golpe de escudo. Vuelve con orgullo a su puerta, y te levantas con arena por todas partes."
           },
           "4": {
-            "won": "El caballero hinca una rodilla en la arena y suelta la espada. Le coges la llave, bajas a la cripta y te llenas los bolsillos con las monedas antiguas arrojadas como ofrenda a los pies del rey, antes de retomar la pista.",
+            "won": "El caballero hinca una rodilla en la arena y suelta la espada. Le quitas la llave, bajas a la cripta y te llenas los bolsillos con las monedas antiguas arrojadas como ofrenda a los pies del rey, antes de retomar la pista.",
             "lost": "El caballero para tus golpes uno a uno y luego te tumba de un golpe de pomo. No te persigue y vuelve a plantarse ante su puerta, mientras te levantas a duras penas."
           },
           "5": {
@@ -2951,12 +2951,12 @@
           "2": "El caballero te reconoce desde tus primeras palabras: los nobles lo han puesto en guardia contra tus saqueos. Pone la mano en la empuñadura de la espada y te ordena seguir tu camino. No insistes.",
           "3": "Charlas con el caballero, que acaba abriéndote la puerta para enseñarte la cripta. En el umbral, un saqueador surgido de detrás de una duna te empuja para pasar y te manda de cabeza contra el muro. El caballero lo ahuyenta a espadazos y luego te ayuda a levantarte, con aire apenado: tienes un buen chichón en la frente.",
           "4": "Charlas largo rato con el caballero, que acaba abriéndote la puerta para enseñarte la cripta. En el umbral, un saqueador surgido de detrás de una duna te empuja para pasar. Te tambaleas sin caer, pero te ha clavado el codo en las costillas. El caballero lo ahuyenta a espadazos, y te marchas sujetándote el costado.",
-          "5": "Charláis un buen rato delante de la puerta. Cuando el caballero la abre para ir a buscar agua, un saqueador choca de lleno contigo. Aguantas firme y lo retienes hasta que el caballero lo reduce. Te paga de su soldada: es tu parte de la recompensa que cobra por cada captura.",
+          "5": "Charlan un buen rato delante de la puerta. Cuando el caballero la abre para ir a buscar agua, un saqueador choca de lleno contigo. Aguantas firme y lo retienes hasta que el caballero lo reduce. Te paga de su soldada: es tu parte de la recompensa que cobra por cada captura.",
           "6": "Intercambias con el caballero recuerdos de batallas. Al ver tus cicatrices, te juzga digno de recibir su mejor recuerdo de campaña: una estatuilla dorada que guarda en la alforja y que te regala. Un mercader de caravana que pasa por la pista te da una buena suma por ella, convencido de tener el artefacto de la leyenda.",
           "7": "Intercambias con el caballero recuerdos de batallas. Conquistado por tus relatos, te regala una estatuilla dorada sacada de la alforja. Más adelante, un hombre que parece un mercader te pide verla, te la arranca de las manos y huye. Lo persigues, pero una flecha disparada desde detrás de una duna se te clava en la pantorrilla. Renuncias a perseguir al ladrón y regresas a la pista cojeando.",
           "8": "El caballero te reconoce: le han alabado tu honradez. Levanta la visera, enciende una lámpara y te enseña la cripta, donde las ofrendas se amontonan alrededor del rey. Antes de que te marches, rebusca en su alforja y te regala un objeto suyo, como recuerdo de la visita.",
-          "9": "Mientras charláis, el caballero se fija en la escarcha que cubre tu arma. Te pide permiso para apoyarla contra su armadura, que arde bajo el sol, y suelta un largo suspiro de gusto cuando el frío atraviesa la coraza. Le prestas el arma un rato. Por las molestias, comparte contigo la cantimplora y te desliza unas monedas.",
-          "10": "El caballero acaba confesándote que lleva semanas comiendo solo dátiles secos y tortas duras. Te ofreces a cocinar: pones a hervir a fuego lento los dátiles y las tortas desmigadas en el pequeño hogar de la torre. Compartís la comida a la sombra del muro. Se le saltan las lágrimas.",
+          "9": "Mientras charlan, el caballero se fija en la escarcha que cubre tu arma. Te pide permiso para apoyarla contra su armadura, que arde bajo el sol, y suelta un largo suspiro de gusto cuando el frío atraviesa la coraza. Le prestas el arma un rato. Por las molestias, comparte contigo la cantimplora y te desliza unas monedas.",
+          "10": "El caballero acaba confesándote que lleva semanas comiendo solo dátiles secos y tortas duras. Te ofreces a cocinar: pones a hervir a fuego lento los dátiles y las tortas desmigadas en el pequeño hogar de la torre. Comparten la comida a la sombra del muro. Se le saltan las lágrimas.",
           "11": "El caballero apenas responde a tus preguntas hasta que le preguntas cómo se cruzan las dunas cuando hace tanto calor. Te da de beber de su cantimplora y te aconseja caminar al alba y al atardecer, y refugiarte en las horas de más calor.",
           "12": "Para matar el aburrimiento, el caballero acaba sacando unos dados de la alforja y te propone una partida, a la sombra de la torre. La suerte está de tu lado: te llevas su apuesta antes de que guarde los dados refunfuñando.",
           "13": "Por tu porte, el caballero reconoce en ti a alguien de los suyos y levanta la visera para saludarte. Te hace pasar a la sombra, a la estancia de abajo, y comparte su agua mientras se queja de la armadura, que calienta como un horno. Te marchas con el cuerpo refrescado.",
@@ -2978,7 +2978,7 @@
           "1": "Recoges madera traída por el mar, enciendes una pequeña hoguera y asas el cangrejo ermitaño sin sacarlo de la concha. Su carne es tierna y dulce, y este pequeño almuerzo te repone las fuerzas para el camino.",
           "2": "Lo recoges. Saca medio cuerpo de la concha y te pellizca el dedo. Lo sueltas con una mueca: cae sobre sus patas, y tu comida se larga de lado hacia el mar.",
           "3": "Lo asas sobre una pequeña hoguera de madera traída por el mar. Al sacarlo de la concha todavía humeante, te quemas los dedos, para apenas un bocado. Te marchas con el estómago vacío, soplándote los dedos.",
-          "4": "Al pie de las dunas, reconoces salicornia y coges un puñado. Asas el cangrejo ermitaño en su concha, sobre una hoguera de madera de la playa, y lo pones en un lecho de salicornia, cuyo sabor salado realza la carne. Lo saboreas frente al mar: una delicia.",
+          "4": "Al pie de las dunas, reconoces salicornia y recoges un puñado. Asas el cangrejo ermitaño en su concha, sobre una hoguera de madera de la playa, y lo pones en un lecho de salicornia, cuyo sabor salado realza la carne. Lo saboreas frente al mar: una delicia.",
           "5": "Asas el cangrejo ermitaño sobre una pequeña hoguera de madera de la playa. El olor atrae a tu mascota, que viene a sentarse delante de ti y ya no aparta los ojos de tu comida. Le das la mitad, que se traga de golpe antes de reclamar el resto.",
           "6": "Recoges madera de la playa para hacer una hoguera, pero antes de que la enciendas, tu cangrejo se planta delante de ti, con las pinzas en alto, y ya no se mueve. Bajo su mirada, se te quita el hambre. Pones al cangrejo ermitaño sobre sus patas, y tu cangrejo lo acompaña hasta la orilla.",
           "7": "Para sacarlo de la concha, la golpeas con un guijarro. Pones demasiada fuerza: concha y cangrejo ermitaño acaban hechos migas, revueltos con la arena. Ya no queda nada que comer."
@@ -3008,7 +3008,7 @@
           "7": "Para ahorrarle el trayecto, lo llevas hasta la orilla y lo dejas allí. Una ola más grande que las otras se lo lleva, y retrocedes algo tarde: te moja hasta las rodillas. Desde la arena, vacías las botas antes de marcharte.",
           "8": "Para ahorrarle el trayecto, lo llevas hasta la orilla y lo dejas allí. Ves venir una gran ola y retrocedes de un salto: se lleva al cangrejo ermitaño y viene a morir a tus pies, sin mojarte siquiera las botas.",
           "9": "Llevas al cangrejo ermitaño hasta la orilla. Le das la vuelta de un capirotazo, algo demasiado fuerte: despega, gira por los aires y cae en las olas. Allí iba, de todos modos.",
-          "10": "Sin costumbre de los animales de la costa, lo coges por una pata. Se encoge enseguida al fondo de su concha. Lo dejas del derecho y esperas un buen rato a que salga. Por fin asoma una antena y luego corre hacia el mar de un tirón.",
+          "10": "Sin costumbre de los animales de la costa, lo agarras por una pata. Se encoge enseguida al fondo de su concha. Lo dejas del derecho y esperas un buen rato a que salga. Por fin asoma una antena y luego corre hacia el mar de un tirón.",
           "11": "Lo pones sobre sus patas ante los ojos de una mariscadora, que cogía almejas un poco más allá. Te reconoce: en el puerto de Mergagnan dicen que nunca dejas a nadie en apuros. Divertida al ver que eso vale también para los cangrejos ermitaños, te ofrece una torta de su cesta, que comes mientras retomas el camino.",
           "12": "Te inclinas sobre el cangrejo ermitaño, pero tu mascota se te acerca y la arena tiembla bajo su peso: el bicho se da la vuelta solo antes de que lo toques, y huye hacia el mar sin más.",
           "13": "Para ahorrarle el trayecto, lo llevas hacia el mar con tu mascota. Dejas al cangrejo ermitaño en la orilla, luego a tu mascota a su lado, y desaparecen juntos bajo la espuma. Tu mascota no vuelve hasta pasado un buen rato, arrastrando un objeto cubierto de algas, caído sin duda de un pecio de los Arrecifes Misteriosos, mar adentro. La felicitas, con los pies en el agua.",
@@ -3060,7 +3060,7 @@
           "8": "Pasas ante la fuente sin aflojar, pero tu mascota se para en seco al borde del camino, con el hocico entre la hierba. Vuelves a buscarla: al pie del seto ha olfateado un grupo de setas. Recoges un puñado y reanudas la marcha."
         },
         "timeGains": {
-          "5": "Sentado junto al carretero, le escuchas contar todos los baches en los que se han hundido sus ruedas. Pronto se detiene en una granja a entregar sus toneles y, en vez de esperarlo, terminas el camino a pie."
+          "5": "Sentado junto al carretero, lo escuchas contar todos los baches en los que se han hundido sus ruedas. Pronto se detiene en una granja a entregar sus toneles y, en vez de esperarlo, terminas el camino a pie."
         }
       },
       "rest": {
@@ -3096,7 +3096,7 @@
           "1": "Agarrado a su tronco, un recolector te explica que un coco maduro se reconoce por el ruido que hace al sacudirlo. No tiene tiempo de decir más: la cosecha sale esta tarde hacia los mercados del reino. Le das las gracias y vuelves a tu sombra.",
           "2": "Al acercarte, un recolector te reconoce: los mercaderes lo han puesto en guardia contra tus robos. Se coloca delante de los cestos sin decir nada. Vuelves a tu sombra.",
           "3": "El jefe de los recolectores te reconoce: unos viajeros le han contado que compartes de buena gana tu cantimplora por los caminos. Te sienta a la sombra con su cuadrilla y te ofrece un coco fresco, que se niega a cobrarte.",
-          "4": "Preguntas a un recolector cómo se cocina la carne de coco. Intercambiáis recetas a la sombra, y le explicas cómo hacer tortas con ella. Encantado, te cede un coco a mitad de precio y te lo abre él mismo.",
+          "4": "Preguntas a un recolector cómo se cocina la carne de coco. Intercambian recetas a la sombra, y le explicas cómo hacer tortas con ella. Encantado, te cede un coco a mitad de precio y te lo abre él mismo.",
           "5": "Un recolector te vende un coco y te presta su machete para abrirlo. Golpeas con demasiada fuerza: la cáscara vuela en pedazos, y el jugo te salpica hasta las cejas. Los recolectores se echan a reír. Has pagado un coco para nada.",
           "6": "Tu bolsa bien llena tintinea mientras te acercas. Un hombre vestido de recolector te ofrece sus mejores cocos, algo apartado, detrás de las palmeras. Una vez fuera de la vista, saca un cuchillo: es un bandido, y va a por tu bolsa. Te pones en guardia.",
           "7": "Tu bolsa bien llena tintinea mientras te acercas. Un hombre vestido de recolector te arrastra detrás de las palmeras para enseñarte su cosecha. Allí saca una larga hoja y se pone en guardia con la soltura de quien está acostumbrado: es un bandido, y tu bolsa le interesa mucho más que sus cocos.",
@@ -3188,12 +3188,12 @@
         "outcomes": {
           "0": "Echas una última mirada a los peldaños musgosos y te vuelves por donde has venido, sin pena.",
           "1": "Te vuelves por donde has venido. Al borde del sendero, un niño pequeño llora: se ha alejado de la carreta de sus padres para ver la escalera de cerca y ya no la encuentra. Buscas un rato con él antes de divisar la carreta detrás de los bloques. Sus padres, locos de preocupación, te deslizan una bolsa para darte las gracias.",
-          "2": "Te vuelves por donde has venido. Al borde del sendero, un niño pequeño llora: se ha alejado de la carreta de sus padres para ver la escalera de cerca y ya no la encuentra. Buscas un rato con él y acabáis encontrando la carreta detrás de los bloques. Sus padres te reconocen: les han contado que desvalijas a los viajeros. Suben a su hijo y se marchan sin dar las gracias.",
+          "2": "Te vuelves por donde has venido. Al borde del sendero, un niño pequeño llora: se ha alejado de la carreta de sus padres para ver la escalera de cerca y ya no la encuentra. Buscas un rato con él y acaban encontrando la carreta detrás de los bloques. Sus padres te reconocen: les han contado que desvalijas a los viajeros. Suben a su hijo y se marchan sin dar las gracias.",
           "3": "Vuelves sobre tus pasos. Un chiquillo deshecho en lágrimas te suplica que salves a sus padres, atacados detrás de las rocas. Lo sigues fuera del sendero, derecho hacia tres salteadores, y el chiquillo corre a reunirse con ellos: debió de fijarse en tu abultada bolsa. Uno te golpea en las costillas. No te sueltan hasta haberse servido a manos llenas. Con el cuerpo dolorido, regresas al sendero y te vuelves por donde has venido.",
           "4": "Vuelves sobre tus pasos. Un chiquillo deshecho en lágrimas te suplica que salves a sus padres, atacados detrás de las rocas. Lo sigues fuera del sendero, derecho hacia tres salteadores, y el chiquillo corre a reunirse con ellos: debió de fijarse en tu abultada bolsa. Tras unos golpes, les arrojas puñados de monedas y escapas hasta el sendero mientras se las disputan, y luego te vuelves por donde has venido.",
           "5": "Vuelves sobre tus pasos. Un chiquillo deshecho en lágrimas te suplica que salves a sus padres, atacados detrás de las rocas. Lo sigues fuera del sendero, derecho hacia tres salteadores, y el chiquillo corre a reunirse con ellos: debió de fijarse en tu abultada bolsa. De un golpe, mandas al más alto contra los guijarros, y los otros huyen con su pequeño cómplice. Regresas al sendero y te vuelves por donde has venido.",
           "6": "Das media vuelta y regresas por donde has venido. Al borde del sendero, una viajera ha montado su campamento en medio de sus cacerolas y cuece una empanada en su hoguera. Se presenta: Lucya, una cocinera que recorre los caminos en busca de nuevos sabores. Te ofrece una porción y te habla un rato de la posada que sueña con abrir algún día.",
-          "7": "Al volver por donde has venido, te topas con una cocinera ambulante que cuece una empanada en su hoguera, al borde del sendero. Se llama Lucya y te da a probar una porción. Le aconsejas añadirle tomillo silvestre, que crece al pie de la pared. Corre a cogerlo, lo espolvorea sobre la empanada y, encantada con el resultado, te regala una raíz de jengibre de sus reservas.",
+          "7": "Al volver por donde has venido, te topas con una cocinera ambulante que cuece una empanada en su hoguera, al borde del sendero. Se llama Lucya y te da a probar una porción. Le aconsejas añadirle tomillo silvestre, que crece al pie de la pared. Corre a recogerlo, lo espolvorea sobre la empanada y, encantada con el resultado, te regala una raíz de jengibre de sus reservas.",
           "8": "Al volver por donde has venido, te topas con una cocinera ambulante que cuece una empanada en su hoguera, al borde del sendero. Te reconoce: le han dicho que siempre compartes tu último trozo de pan. Encantada, se presenta: Lucya. Te regala la empanada entera, que empiezas a comer mientras retomas el camino.",
           "9": "Al volver por donde has venido, pasas junto a una cocinera que cuece una empanada en su hoguera, en medio de sus cacerolas. Al verte acercar, te reconoce: le han dicho que las provisiones desaparecen a tu paso. Tapa la empanada con un trapo y no te quita ojo mientras sigues a la vista.",
           "10": "Vuelves sobre tus pasos. Al borde del sendero, una empanada se enfría sobre una piedra, junto a un campamento lleno de cacerolas. Tu mascota la olfatea y birla la porción que la cocinera acaba de cortar. Ella se echa a reír. Te disculpas y le compras el resto, que compartes con tu mascota mientras retomas el camino."
@@ -3233,13 +3233,13 @@
           "11": "Al llegar arriba, registras el viejo campamento abandonado a la entrada de la cueva. Tu mascota olisquea con insistencia una caja volcada, de la que sale un olor a cera de abeja. Debajo, encuentras un tarro de miel sellado con cera, que los años no han estropeado. Acaricias a tu mascota para darle las gracias y te tomas tu tiempo para comer un poco de miel antes de bajar.",
           "12": "A la entrada de la cueva, en lo alto de la escalera, un viejo campamento ha quedado abandonado. Pones unas ramitas secas en el hogar, y tu mascota las enciende con una llamita. Te quedas un rato calentándote a su lado y luego apagas las brasas antes de bajar.",
           "13": "Tu mascota te sigue por la escalera, pero en un tramo en zigzag, se queda atascada entre la pared y el vacío, sin poder avanzar ni darse la vuelta. Te cuesta un buen rato hacerla bajar marcha atrás, peldaño a peldaño.",
-          "14": "Al llegar arriba, encuentras un viejo campamento abandonado a la entrada de la cueva. Tu mascota avanza sin dudar hacia donde el suelo se hunde en la oscuridad. La llamas durante mucho rato. Cuando por fin vuelve, le hablas con dulzura y luego bajáis."
+          "14": "Al llegar arriba, encuentras un viejo campamento abandonado a la entrada de la cueva. Tu mascota avanza sin dudar hacia donde el suelo se hunde en la oscuridad. La llamas durante mucho rato. Cuando por fin vuelve, le hablas con dulzura y luego bajas con ella."
         }
       }
     }
   },
   "52": {
-    "text": "En Boug-Coton, al pie del viejo roble que se alza en el prado, detrás de la posada del Señor, una pandilla de niños se disputa una corona de paja a golpes de espada de madera. La mayor sostiene un pequeño arco de caza, y una bala de heno les sirve de diana. Sus madres lavan la ropa de la posada en el lavadero vecino. Al verte pasar, los niños acuden corriendo y te suplican que juegues con ellos.",
+    "text": "En Boug-Coton, al pie del viejo roble que se alza en el prado, detrás de La posada del Señor, una pandilla de niños se disputa una corona de paja a golpes de espada de madera. La mayor sostiene un pequeño arco de caza, y una bala de heno les sirve de diana. Sus madres lavan la ropa de la posada en el lavadero vecino. Al verte pasar, los niños acuden corriendo y te suplican que juegues con ellos.",
     "possibilities": {
       "deny": {
         "text": "Negarte y seguir tu camino.",
@@ -3291,8 +3291,8 @@
           "2": "Con una espada de madera en la mano, te enfrentas a toda la pandilla a la vez. Los niños dan vueltas a tu alrededor sin cansarse nunca y vuelven a la carga cada vez que crees haber acabado. Te cuesta un buen rato rendir las armas, sin resuello.",
           "3": "Te tienden una espada de madera, y la pandilla se te echa encima por todos los lados. Paras un golpe, luego dos, y ahí estás en el suelo bajo un montón de niños. Cuando te dejan levantarte, la mayor se ciñe la corona de paja. Como buena ganadora, comparte contigo la merienda de la pandilla: una rebanada con miel.",
           "4": "Con una espada de madera en la mano, peleas con ganas y luego dejas que el más pequeño te desarme con un golpe torpe. Loco de alegría, se ciñe la corona de paja y te hace arrodillarte para concederte su gracia. En el lavadero, las madres aplauden.",
-          "5": "Con una espada de madera en la mano, desarmas a los niños uno tras otro con un simple giro de muñeca, sin tocarlos nunca. Atónitos, te suplican que les enseñes el truco, y se lo muestras hasta que al más pequeño le sale. Desde una ventana de la posada del Señor, un noble que lo ha visto todo te lanza una bolsa por el espectáculo.",
-          "6": "Te tienden una espada de madera y le pones algo más de entusiasmo de la cuenta. En tu primer molinete, cerca del muro de la posada del Señor, la espada se te escapa y rompe un cristal. El posadero sale con el juguete en la mano. Pagas el cristal entre las risas de los niños.",
+          "5": "Con una espada de madera en la mano, desarmas a los niños uno tras otro con un simple giro de muñeca, sin tocarlos nunca. Atónitos, te suplican que les enseñes el truco, y se lo muestras hasta que al más pequeño le sale. Desde una ventana de La posada del Señor, un noble que lo ha visto todo te lanza una bolsa por el espectáculo.",
+          "6": "Te tienden una espada de madera y le pones algo más de entusiasmo de la cuenta. En tu primer molinete, cerca del muro de La posada del Señor, la espada se te escapa y rompe un cristal. El posadero sale con el juguete en la mano. Pagas el cristal entre las risas de los niños.",
           "7": "Te tienden una espada de madera, pero al primer choque, la del más pequeño, ya rajada, se parte en dos, y él rompe a llorar. Sacas de tu bolsa un trozo de madera. Una de las madres te presta una sierra y una lima: te tomas tu tiempo para hacer con él una espada. El pequeño ya no la suelta, y su madre te trae de las cocinas de la posada un cuenco de guiso para darte las gracias.",
           "8": "Te tienden una espada de madera, pero en el lavadero, una de las madres te reconoce: ha oído a un cliente de la posada jurar que le quitaste la bolsa. Sube por el prado, hace soltar las espadas a los niños y los manda al lavadero. El más pequeño ya no encuentra su canica. Vacías tu bolsa para cortar las sospechas, y te cuesta un buen rato recogerlo todo.",
           "9": "Una de las madres te reconoce desde el lavadero y se lo grita a los niños: en la posada cuentan a cuántos viajeros has ayudado. Tras unos duelos, la pandilla te otorga el título de gran figura del combate y te lleva en cortejo hasta el lavadero, donde las madres te ofrecen pan y queso.",
@@ -3305,12 +3305,12 @@
         "text": "Enseñarles a tirar con arco.",
         "outcomes": {
           "0": "Enseñas a los niños a colocarse, tensar el arco y apuntar a la bala de heno. Aprenden rápido, y pasas horas entrenándolos por turnos. Al acabar la lección, la mayor te regala su tesoro más preciado para darte las gracias, y haces un alto en Boug-Coton.",
-          "1": "Quieres enseñarles a tirar, pero los más pequeños no tienen fuerza suficiente para tensar la cuerda del arco. Les aconsejas que se terminen la sopa para coger fuerzas, y te miran con la mayor desconfianza.",
+          "1": "Quieres enseñarles a tirar, pero los más pequeños no tienen fuerza suficiente para tensar la cuerda del arco. Les aconsejas que se terminen la sopa para tomar fuerzas, y te miran con la mayor desconfianza.",
           "2": "Pides a la mayor que espere y vas a recoger las flechas clavadas en la bala de heno. Con demasiada prisa, dispara antes de que vuelvas: la flecha te pincha en plena nalga y cae en la hierba. Una de las madres acude del lavadero a limpiar la pequeña herida, y terminas la lección de pie.",
           "3": "Pides a la mayor que espere y vas a recoger las flechas clavadas en la bala de heno. Con demasiada prisa, dispara antes de que vuelvas. La flecha te engancha la ropa por un lado y solo te deja un rasguño en el muslo. Terminas la lección a buena distancia de la diana, entre las risas de la pandilla.",
           "4": "Pides a la mayor que espere y vas a recoger las flechas clavadas en la bala de heno. Con demasiada prisa, dispara antes de que vuelvas, y la flecha rebota en tu armadura. Suspendes los tiros y dedicas un rato a enseñarles la primera regla: nunca se dispara cuando hay alguien cerca de la diana.",
           "5": "Para dar ejemplo, disparas la primera flecha. Sale torcida y se pierde entre las ramas del viejo roble. Los niños fingen cortésmente no haber visto nada, y luego la mayor te quita el arco para enseñarte cómo se hace.",
-          "6": "Para dar ejemplo, disparas tres flechas seguidas, todas al centro de la bala de heno. En una ventana de la posada del Señor, dos nobles habían apostado fuerte por tus tiros: encantado, el ganador te lanza una bolsa bien llena, sacada de sus ganancias. Los niños, por su parte, se quedan boquiabiertos.",
+          "6": "Para dar ejemplo, disparas tres flechas seguidas, todas al centro de la bala de heno. En una ventana de La posada del Señor, dos nobles habían apostado fuerte por tus tiros: encantado, el ganador te lanza una bolsa bien llena, sacada de sus ganancias. Los niños, por su parte, se quedan boquiabiertos.",
           "7": "Para dar ejemplo, tiras demasiado fuerte de la cuerda del pequeño arco de caza: se parte en seco y te azota el antebrazo. La mayor mira su arco, al borde de las lágrimas. Le dejas con qué hacer poner una cuerda nueva, frotándote el brazo.",
           "8": "Aceptas enseñarles a tirar, pero la cuerda del pequeño arco se deshilacha con cada flecha: no aguantará la lección. Sacas de tu bolsa con qué trenzar una nueva y la tensas en el arco. Los niños disparan hasta quedarse sin flechas, y la madre de la mayor te trae de las cocinas de la posada una cesta de víveres para darte las gracias.",
           "9": "Con tu oficio en el tiro con arco, corriges de un gesto la postura de cada niño. Ayudas al más pequeño a tensar la cuerda, y también él da en la bala de heno. Las madres suben del lavadero a ver el prodigio. La de la mayor, que sueña con ver a su hija entrar algún día en la guardia, corre a su casa y vuelve con un objeto de familia de gran valor: se empeña en regalártelo.",
@@ -3346,13 +3346,13 @@
         "text": "Rechazar cortésmente.",
         "outcomes": {
           "0": "Rechazas con educación: tienes demasiadas cosas que hacer. Luego vas a tumbarte a la sombra de un sauce, un poco más allá, ante la mirada incrédula del mensajero.",
-          "1": "Rechazas, pero le haces compañía un rato. Comparte su pan contigo y te habla de su ronda: al pie del Monte Celestrum, un viejo enano de barba trenzada le confía cartas para el veterinario de la corte, tan llenas de retratos de animales que pesan más que sus paquetes. Os despedís como buenos amigos.",
-          "2": "Rechazas, pero le haces compañía un rato. Comparte su pan contigo y te habla de su ronda: al pie del Monte Celestrum, Talvar le confía cartas para el veterinario de la corte, tan llenas de retratos de animales que pesan más que sus paquetes. Os despedís como buenos amigos.",
+          "1": "Rechazas, pero le haces compañía un rato. Comparte su pan contigo y te habla de su ronda: al pie del Monte Celestrum, un viejo enano de barba trenzada le confía cartas para el veterinario de la corte, tan llenas de retratos de animales que pesan más que sus paquetes. Se despiden como buenos amigos.",
+          "2": "Rechazas, pero le haces compañía un rato. Comparte su pan contigo y te habla de su ronda: al pie del Monte Celestrum, Talvar le confía cartas para el veterinario de la corte, tan llenas de retratos de animales que pesan más que sus paquetes. Se despiden como buenos amigos.",
           "3": "Rechazas, pero te inclinas para ayudar al mensajero a levantarse. Le falla el pie: al levantar los brazos para recuperar el equilibrio, te golpea la frente con el paquete. Se disculpa por el chichón y te ofrece un objeto que un cliente le había dejado como pago.",
           "4": "Te niegas a dar el rodeo, pero sacas un trozo de tela de tu bolsa y le vendas el tobillo. El mensajero te da las gracias y se queda sentado para no forzar el pie.",
           "5": "Rechazas, pero te tomas el tiempo de elegir una rama de sauce resistente y de la altura adecuada. El mensajero la usa como bastón y se aleja a pasitos hacia el final del lago, con el paquete bajo el brazo.",
           "6": "Rechazas. Un bañista que salía del agua lo ha oído todo: te reconoce y le susurra al mensajero que se ha librado por poco, porque dicen que desvalijas a los viajeros. El bañista se encarga él mismo del paquete y se va hacia el final del lago, volviéndose más de una vez hacia ti.",
-          "7": "Rechazas por puro cansancio: no tienes fuerzas para dar el rodeo. Te sientas un momento junto al mensajero y los dos os quedáis dormidos al sol, al borde del agua."
+          "7": "Rechazas por puro cansancio: no tienes fuerzas para dar el rodeo. Te sientas un momento junto al mensajero y los dos se quedan dormidos al sol, al borde del agua."
         }
       },
       "end": {
@@ -3362,7 +3362,7 @@
           "2": "Sin decir palabra, tomas el paquete, lo sopesas y lo sacudes junto a tu oído. El mensajero, ofendido, te lo arranca de las manos y te pide que sigas tu camino.",
           "3": "Sientes cansancio, así que te sientas en la hierba a pensarlo y el sol te adormece. Al despertar, el mensajero y su paquete han desaparecido.",
           "4": "Mientras dudas, tu mascota pega la nariz al paquete, que huele mucho a queso, e intenta hincarle el diente. El mensajero abraza su paquete y te cuesta un rato apartar a tu mascota.",
-          "5": "Mientras lo piensas, tu mascota se acerca mucho al mensajero. El hombre se sobresalta y se protege la cara con el paquete. Llamas a tu mascota, pero el mensajero te pide que os alejéis.",
+          "5": "Mientras lo piensas, tu mascota se acerca mucho al mensajero. El hombre se sobresalta y se protege la cara con el paquete. Llamas a tu mascota, pero el mensajero te pide que te alejes.",
           "6": "Mientras dudas, dejas que tu mascota disfrute del agua del lago y te quedas un rato a su lado. El mensajero la observa, casi olvidando su paquete, y luego sigues tu camino sin haberle respondido."
         }
       },
@@ -3506,11 +3506,11 @@
         "text": "Cortar el árbol.",
         "outcomes": {
           "0": "Rebuscas en tu bolsa algo con lo que atacar el tronco, sin encontrar nada que sirva. Te resignas a escalarlo refunfuñando y pasas al otro lado.",
-          "1": "Un leñador de Aldea Coco llega con una gran sierra al hombro para llevarse el haya. Encadena el tronco a un árbol del talud y luego sierras con él la gruesa raíz, pero tus brazos se rinden pronto. Él termina sin ayuda: el árbol gira y se tumba a lo largo de la orilla, sujeto por la cadena. Después se sienta a comer y comparte su pan contigo.",
+          "1": "Un leñador de la Aldea Coco llega con una gran sierra al hombro para llevarse el haya. Encadena el tronco a un árbol del talud y luego sierras con él la gruesa raíz, pero tus brazos se rinden pronto. Él termina sin ayuda: el árbol gira y se tumba a lo largo de la orilla, sujeto por la cadena. Después se sienta a comer y comparte su pan contigo.",
           "2": "Mientras buscas por dónde empezar, llega un leñador con una sierra de dos mangos: recoge las hayas que derriban las crecidas. Ata esta con una cadena a un árbol del talud. Sierras con él la gruesa raíz, pero la hoja se atasca varias veces. El haya gira y se tumba a lo largo de la orilla. El leñador te deja corteza y unas monedas por las molestias.",
-          "3": "Un leñador llegado de Aldea Coco quiere llevarse el haya y te propone que le ayudes. Encadena el tronco a un árbol del talud antes de que ataques la gruesa raíz con su sierra. Cede enseguida. El árbol gira y se tumba a lo largo de la orilla, sujeto por la cadena: el sendero queda despejado. Encantado, el leñador te paga como a un jornalero.",
+          "3": "Un leñador llegado de la Aldea Coco quiere llevarse el haya y te propone que le ayudes. Encadena el tronco a un árbol del talud antes de que ataques la gruesa raíz con su sierra. Cede enseguida. El árbol gira y se tumba a lo largo de la orilla, sujeto por la cadena: el sendero queda despejado. Encantado, el leñador te paga como a un jornalero.",
           "4": "Un leñador de paso encadena el tronco a un árbol del talud y luego te propone serrar con él la gruesa raíz, si puede quedarse con la madera. La hoja se atasca en el corte. Tiras tan fuerte de lado para sacarla que se tuerce. Él acaba el trabajo a hachazos echando pestes y te hace pagar una hoja nueva.",
-          "5": "Con la convicción de que la madera de un árbol tan hermoso vale oro, alquilas a un carretero de paso su sierra y su carreta. Entre los dos calzáis el tronco y troceáis la parte que corta el sendero. Mientras cargáis los troncos, te enteras por el carretero de que la madera se vende por menos de lo que cuesta el alquiler. Aun así, vas a venderla al Leñador de Aldea Coco.",
+          "5": "Con la convicción de que la madera de un árbol tan hermoso vale oro, alquilas a un carretero de paso su sierra y su carreta. Entre los dos calzan el tronco y trocean la parte que corta el sendero. Mientras cargan los troncos, te enteras por el carretero de que la madera se vende por menos de lo que cuesta el alquiler. Aun así, vas a venderla al Leñador de la Aldea Coco.",
           "6": "Apoyas tu arma contra la gruesa raíz que aún sujeta el haya al talud. Tu arma se pone al rojo y la madera de la raíz se ennegrece, humea y se va consumiendo poco a poco. Cuando por fin cede, el peso de la copa arrastra el árbol por la orilla hasta el Río Vacarme: el paso está libre, para ti y para quienes vengan después.",
           "7": "Pegas tu arma contra la gruesa raíz que aún sujeta el haya, allí donde se rajó al arrancarse. La escarcha se cuela en la grieta y la ensancha con pequeños crujidos, hasta que la raíz se parte en seco. Arrastrada por la copa, el haya resbala por la orilla hasta el Río Vacarme y el sendero queda despejado para todos.",
           "8": "Te tomas tu tiempo para prepararlo todo y volar la gruesa raíz con tu pólvora. La raíz revienta con gran estruendo y el árbol, arrastrado por la copa, resbala hasta el Río Vacarme. Las aves alzan el vuelo desde las hayas, los lobos aúllan a lo lejos, pero el paso está libre, para ti y para quienes vengan después.",
@@ -3526,7 +3526,7 @@
           "3": "Mientras dudas, se oyen aullidos desde la llanura, encima del talud, muy cerca. Sin pensarlo más, escalas el tronco a toda prisa y aprietas el paso, con el corazón desbocado, hasta que callan.",
           "4": "Mientras dudas, tu lobo levanta el hocico y se pone a aullar. Desde la llanura, encima del talud, le responde toda una manada. Te cuesta mucho convencerlo de que te siga por encima del tronco en vez de irse con sus primos.",
           "5": "Mientras dudas, llega detrás de ti una carreta cargada de plátanos de las plantaciones del duque Benatis. Los carreteros sacan una sierra y cortan la gruesa raíz que sujeta el haya al talud: arrastrado por la copa, el árbol resbala hasta el Río Vacarme. Divertidos de verte ahí plantado, te lanzan un plátano, que te comes mientras retomas el sendero.",
-          "6": "Mientras dudas, tu mascota sube al tronco y avanza hasta la copa, sobre el agua. Una rama se dobla bajo su peso, y ahí se queda, sin poder moverse, aferrándose sobre la corriente. Gateas hasta la horquilla del tronco y la llamas con suavidad. Por fin llega hasta ti, y luego volvéis juntos sobre el sendero para bajar por el otro lado.",
+          "6": "Mientras dudas, tu mascota sube al tronco y avanza hasta la copa, sobre el agua. Una rama se dobla bajo su peso, y ahí se queda, sin poder moverse, aferrándose sobre la corriente. Gateas hasta la horquilla del tronco y la llamas con suavidad. Por fin llega hasta ti, y luego vuelven juntos sobre el sendero para bajar por el otro lado.",
           "7": "Mientras dudas, cuatro hombres armados se incorporan al otro lado del tronco. Uno de ellos te reconoce: ha oído decir que sabes vaciar los bolsillos de los viajeros. Sube al tronco y te tiende la mano para ayudarte a pasar, y luego la banda vuelve a acechar al próximo viajero."
         }
       },
@@ -3535,7 +3535,7 @@
         "outcomes": {
           "0": "Trepas por el talud y bordeas la llanura, por encima del sendero. Pasada el haya, bajas de nuevo al camino y sigues tranquilamente tu ruta.",
           "1": "En lugar de pelearte con esta haya, trepas por el talud y te vas a través de la llanura siguiendo el Río Vacarme hacia el Lago Mirage.",
-          "2": "Renuncias al Camino de los Lobos: trepas por el talud y tomas por la llanura la dirección de Aldea Coco, remontando el Río Vacarme.",
+          "2": "Renuncias al Camino de los Lobos: trepas por el talud y tomas por la llanura la dirección de la Aldea Coco, remontando el Río Vacarme.",
           "3": "Al subir el talud, te topas con guaridas de lobos, excavadas entre las hayas, de donde sale un olor a fiera. Das un amplio rodeo por la llanura, luego otro, y pierdes de vista el Río Vacarme. Cuando quieres volver al camino, ya no sabes por qué lado buscarlo.",
           "4": "Al atajar por la llanura, tropiezas entre las hierbas altas con los restos de un viajero, que llevan mucho tiempo allí. Su bolsa ha resistido a las bestias y a las lluvias: tomas de ella un objeto que ya no va a necesitar y bajas al camino, más allá del haya.",
           "5": "En el talud, tu mascota olfatea el aire y se para en seco. No ves al lobo hasta que sale de una guarida entre las hayas. Esperas a que se aleje antes de dar un rodeo por la llanura y bajar al camino bastante después del haya.",
@@ -3604,7 +3604,7 @@
         "outcomes": {
           "0": "Al final aceptas la oferta de Gruffo. Te pide que esperes mientras prepara el brebaje. Cuando estás examinando un alambique, tu bolsa raspa la arena cerca de la entrada. Te das la vuelta tarde: un merodeador te golpea en la cabeza con un garrote. Al grito de Gruffo, el ladrón suelta la bolsa y huye. Tardas un buen rato en recobrar el sentido.",
           "1": "Ante tu aire ausente, Gruffo se impacienta. Guarda sus frascos refunfuñando y te señala la salida: necesita a alguien con decisión. Buscas otro refugio detrás de la duna. Al cabo de un rato, desistes y sigues tu camino.",
-          "2": "Ante tu incapacidad para decidirte, Gruffo no insiste y te ofrece una taza de té negro. Charláis largos minutos de todo menos de alquimia. Retomas tu camino mientras la luna ilumina tímidamente la playa.",
+          "2": "Ante tu incapacidad para decidirte, Gruffo no insiste y te ofrece una taza de té negro. Charlan largos minutos de todo menos de alquimia. Retomas tu camino mientras la luna ilumina tímidamente la playa.",
           "3": "Gruffo te reconoce: en el puerto le han dicho que se te pueden confiar las cosas con los ojos cerrados. No te obliga a nada. Te presta un rincón de su tienda y una manta. Te duermes enseguida, al son de las olas, y este descanso te sienta de maravilla.",
           "4": "Al final aceptas la oferta de Gruffo. Mientras prepara su brebaje, examinas un alambique. Detrás de ti, tu bolsa raspa la arena. Te das la vuelta a tiempo para esquivar el garrote del ladrón y quitarle la bolsa. Huye por la playa con las manos vacías.",
           "5": "Como no respondes, Gruffo te mira más de cerca y te reconoce: los pescadores le han descrito a quien roba en el puerto. Guarda sus frascos uno a uno sin quitarte ojo y luego te señala la salida. Fuera, con el cuerpo helado por el viento del mar, tiritas un buen rato antes de encontrar un rincón resguardado entre las dunas.",
@@ -3764,7 +3764,7 @@
       "end": {
         "outcomes": {
           "0": "Te concedes un instante más al amor de la lumbre, con la mirada perdida en las llamas. Cuando vuelves en ti, solo quedan cenizas frías: el instante ha durado horas.",
-          "1": "Un petirrojo se acerca a saltitos hasta tus pies para picotear las migas de tu comida. Te quedas sin moverte, con una miga en la palma, hasta que se atreve a venir a cogerla.",
+          "1": "Un petirrojo se acerca a saltitos hasta tus pies para picotear las migas de tu comida. Te quedas sin moverte, con una miga en la palma, hasta que se atreve a venir a tomarla.",
           "2": "Lanzas un grito en la galería para escuchar el eco. Te llega varias veces, cada vez más débil. Luego, cuando vuelve el silencio, un último grito sube de las profundidades, y no es tu voz. Recoges tus cosas a toda prisa y abandonas la cueva.",
           "3": "Tu oso olisquea la cueva con aire de entendido, va al fondo, se hace un ovillo y se duerme. Te acomodas contra su costado caliente y haces lo mismo.",
           "4": "Recoges ajo de oso en el sotobosque cercano y preparas en tu hoguera un caldo aromático. Lo saboreas despacio, con la espalda en la pared, y te marchas como nuevo.",
@@ -3810,7 +3810,7 @@
           "3": "Estás rebuscando al pie de un viejo árbol cuando una rama muerta cruje sobre ti. Sin tiempo para esquivarla, te cae en el pie. Te liberas apretando los dientes y te marchas cojeando.",
           "4": "Una rama muerta cruje sobre ti mientras rebuscas al pie de un viejo árbol. Saltas a un lado, un poco tarde: al caer, te araña el brazo.",
           "5": "Sobre ti cruje una rama muerta. De un salto la esquivas, y se estrella donde estabas rebuscando. De la madera hueca sale una lluvia de avellanas: una ardilla escondía ahí sus provisiones. Te comes un puñado.",
-          "6": "Tu mascota percibe un olor dulce y se detiene, con el hocico en alto, al pie de un viejo roble hueco: unas abejas silvestres han hecho allí su nido. Ahúmas la entrada con una rama sacada de tu hoguera y luego coges un panal de miel, a cambio de dos o tres picaduras. Lo saboreas sentado ante la cueva.",
+          "6": "Tu mascota percibe un olor dulce y se detiene, con el hocico en alto, al pie de un viejo roble hueco: unas abejas silvestres han hecho allí su nido. Ahúmas la entrada con una rama sacada de tu hoguera y luego tomas un panal de miel, a cambio de dos o tres picaduras. Lo saboreas sentado ante la cueva.",
           "7": "Tu mascota trepa al árbol que se cierne sobre la entrada de la cueva. Hace caer de él un saco de víveres que sin duda algún viajero había colgado allí, lejos de las alimañas, y luego olvidó. Te comes los frutos secos que contiene y le das las gracias a tu mascota con una caricia.",
           "8": "En el fondo de una grieta entre dos rocas brilla algo: monedas, seguramente caídas de los bolsillos de otros viajeros. Doblas en forma de gancho una fina tira de metal de tu bolsa y las pescas una a una, hasta que el gancho se queda atascado en el fondo.",
           "9": "Entre dos raíces encuentras un guijarro dorado que brilla. Con la certeza de haber descubierto oro, te lo guardas con mucho cuidado. Ese guijarro no vale nada, pero no hay nadie para decírtelo."
@@ -3824,28 +3824,28 @@
       "takePet": {
         "text": "Elegir una mascota.",
         "outcomes": {
-          "0": "El rey manda traer algunos animales y te los presenta uno por uno. Te hace prometer que cuidarás bien al que elijas. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos candidatos en Boug-Coton, a una hora a pie.",
-          "1": "Un lacayo te lleva a una sala contigua, donde esperan los animales que se ofrecen a los invitados. Eliges el que te gusta, y el lacayo te lo confía. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos candidatos en Boug-Coton, a una hora a pie."
+          "0": "El rey manda traer algunos animales y te los presenta uno por uno. Te hace prometer que cuidarás bien al que elijas. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos aspirantes en Boug-Coton, a una hora a pie.",
+          "1": "Un lacayo te lleva a una sala contigua, donde esperan los animales que se ofrecen a los invitados. Eliges el que te gusta, y el lacayo te lo confía. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos aspirantes en Boug-Coton, a una hora a pie."
         }
       },
       "takeWeapon": {
         "text": "Elegir un arma.",
         "outcomes": {
-          "0": "Un guardia te abre la armería del castillo. Sopesas varias armas y te quedas con la más manejable. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos candidatos en Boug-Coton, a una hora a pie.",
-          "1": "El rey baja de su trono para ayudarte a elegir un arma. Tomas la que te aconseja: la única que aún levanta sin hacer muecas. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos candidatos en Boug-Coton, a una hora a pie."
+          "0": "Un guardia te abre la armería del castillo. Sopesas varias armas y te quedas con la más manejable. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos aspirantes en Boug-Coton, a una hora a pie.",
+          "1": "El rey baja de su trono para ayudarte a elegir un arma. Tomas la que te aconseja: la única que aún levanta sin hacer muecas. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos aspirantes en Boug-Coton, a una hora a pie."
         }
       },
       "takeArmor": {
         "text": "Elegir una armadura.",
         "outcomes": {
-          "0": "El rey manda llamar a su armero, que te mide de un vistazo y vuelve con algo para protegerte. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos candidatos en Boug-Coton, a una hora a pie.",
-          "1": "El rey manda que te den algo para protegerte mientras se frota la nuca: según él, ninguna armadura pesa tanto como su Corona. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos candidatos en Boug-Coton, a una hora a pie."
+          "0": "El rey manda llamar a su armero, que te mide de un vistazo y vuelve con algo para protegerte. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos aspirantes en Boug-Coton, a una hora a pie.",
+          "1": "El rey manda que te den algo para protegerte mientras se frota la nuca: según él, ninguna armadura pesa tanto como su Corona. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos aspirantes en Boug-Coton, a una hora a pie."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Admiras un cuadro durante tanto rato que el rey pasa al siguiente invitado. Un lacayo te tiende una poción como regalo. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos candidatos en Boug-Coton, a una hora a pie.",
-          "1": "Todavía dudas cuando el rey se queda dormido en su trono. Un lacayo te tiende una poción y luego te indica que lo sigas sin hacer ruido. Después, un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos candidatos en Boug-Coton, a una hora a pie."
+          "0": "Admiras un cuadro durante tanto rato que el rey pasa al siguiente invitado. Un lacayo te tiende una poción como regalo. Luego un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos aspirantes en Boug-Coton, a una hora a pie.",
+          "1": "Todavía dudas cuando el rey se queda dormido en su trono. Un lacayo te tiende una poción y luego te indica que lo sigas sin hacer ruido. Después, un secretario te entrega una bolsa, fichas para el camino y un librito de consejos, que puedes abrir con {command:help} en caso de duda. También te confía un sobre para Sir Rowan, un viejo caballero que espera a los nuevos aspirantes en Boug-Coton, a una hora a pie."
         }
       }
     }
@@ -5027,7 +5027,7 @@
           "4": "Sales de detrás de tu arbusto y te plantas entre los dos hombres. Sorprendidos por tu aplomo, bajan el tono y luego se ponen de acuerdo. Entonces se jactan ante ti de sus fechorías en los caminos y te proponen unirte a su banda. Declinas: lo que buscas es la Corona, no las mazmorras del rey.",
           "5": "Sales de detrás de tu arbusto. El hombre de la capa te reconoce: se habla de tus hurtos en todos los caminos. La disputa cesa de golpe. Uno recoge el cofrecillo. Los dos se alejan caminando hacia atrás, sin quitarte ojo.",
           "6": "Sales de detrás de tu arbusto. El hombre de la chaqueta de cuero te reconoce: en los caminos se cuenta que no hay cofre que se te resista. Con el mismo gesto, los dos hombres ponen cada uno un pie sobre el cofrecillo y esperan, sin decir palabra. No retoman la disputa hasta que has desaparecido entre los árboles.",
-          "7": "Sales de detrás de tu arbusto. El hombre de la chaqueta de cuero te reconoce: en el camino de Aldea Coco alaban tu honradez. Los dos hombres te confían el cofrecillo para que hagas las partes. Encuentran justo tu reparto y te dejan una parte, con un objeto imposible de partir en dos.",
+          "7": "Sales de detrás de tu arbusto. El hombre de la chaqueta de cuero te reconoce: en el camino de la Aldea Coco alaban tu honradez. Los dos hombres te confían el cofrecillo para que hagas las partes. Encuentran justo tu reparto y te dejan una parte, con un objeto imposible de partir en dos.",
           "8": "Sales de detrás de tu arbusto justo cuando los dos hombres llegan a las manos. Los agarras a cada uno del cuello y los separas a la fuerza. Se calman, abren el cofrecillo, lleno de monedas, y aceptan repartirlo. Por haber evitado lo peor, te llenan con ellas una bolsa bien repleta.",
           "9": "Sales de detrás de tu arbusto a preguntarles qué ocurre. Los dos hombres te piden que decidas, pero uno u otro rechaza cada acuerdo que propones. Tras un buen rato escuchando sus versiones y buscando un punto medio, desistes y retomas el sendero.",
           "10": "Sales de detrás de tu arbusto. Al ver tu bolsa rebosante, los dos hombres dejan de discutir en seco. Uno te toma del hombro para exponerte su versión, el otro se pega a tu costado para darte la suya. Luego se van del brazo, y solo al retomar tu sendero descubres que tu bolsa pesa menos.",
@@ -5447,7 +5447,7 @@
           "4": "En la planta baja, desde el umbral del salón, ves sobre una mesa una calabaza de sonrisa torcida. Vuelve los ojos hacia ti y salta castañeteando los dientes. Sin una buena armadura, no puedes hacer nada contra sus mordiscos. Vuelcas una silla para frenarla y llegas a la escalinata apoyándote en la pared. Te sangran los brazos y las pantorrillas: tomas la senda del Lago Mirage con heridas para mucho tiempo.",
           "5": "En la planta baja, desde el umbral del salón, ves sobre una mesa una calabaza de sonrisa torcida. Vuelve los ojos hacia ti y salta castañeteando los dientes. Te muerde varias veces en los brazos antes de que la empujes de vuelta al salón y cierres la puerta. La sangre te cala la manga: sales de la casa por la senda del Lago Mirage, y tardarás mucho en curarte.",
           "6": "En la planta baja, desde el umbral del salón, ves sobre una mesa una calabaza de sonrisa torcida. Vuelve los ojos hacia ti y salta castañeteando los dientes. Sus dientes resbalan sobre tu armadura, pero uno se cuela bajo la manga y te hace un corte en la muñeca. Te arrancas la calabaza, la lanzas bajo un mueble y sales de la casa por la senda del Lago Mirage.",
-          "7": "En la planta baja, una calabaza tallada preside una mesa. Tu Jack-o'-lantern salta a su lado y se queda quieto. Ahora tienes delante dos calabazas idénticas, y coges una al azar. Es la tuya: te mordisquea el dedo, como reprochándote la duda."
+          "7": "En la planta baja, una calabaza tallada preside una mesa. Tu Jack-o'-lantern salta a su lado y se queda quieto. Ahora tienes delante dos calabazas idénticas, y tomas una al azar. Es la tuya: te mordisquea el dedo, como reprochándote la duda."
         }
       }
     }
@@ -5660,9 +5660,9 @@
       "cheat": {
         "text": "Hacer trampa con disimulo.",
         "outcomes": {
-          "0": "Te inclinas hacia el cubo de un vecino distraído y le coges el cangrejo más grande. Una mano callosa te agarra la muñeca, y un puñetazo te alcanza en el mentón. Caes de espaldas y te abres la nuca contra los adoquines, mientras el cangrejo escapa al agua. Entre las risas de los curiosos, el pelirrojo te obliga a pagar la captura al vecino y te echa del muelle.",
-          "1": "Te inclinas hacia el cubo de un vecino distraído y le coges el cangrejo más grande. Una mano callosa te agarra la muñeca, y un puñetazo te alcanza en el mentón. Te tambaleas, con la mandíbula dolorida, y el cangrejo se te escapa al agua. El pelirrojo te obliga a pagar la captura al vecino y te echa del muelle.",
-          "2": "Te inclinas hacia el cubo de un vecino distraído y le coges el cangrejo más grande. Una mano callosa te agarra la muñeca, y un puñetazo te alcanza en el mentón. Lo encajas sin inmutarte, y es el vecino quien se sujeta el puño haciendo muecas. Le devuelves el cangrejo entre las risas del muelle, y el pelirrojo te echa del concurso.",
+          "0": "Te inclinas hacia el cubo de un vecino distraído y le quitas el cangrejo más grande. Una mano callosa te agarra la muñeca, y un puñetazo te alcanza en el mentón. Caes de espaldas y te abres la nuca contra los adoquines, mientras el cangrejo escapa al agua. Entre las risas de los curiosos, el pelirrojo te obliga a pagar la captura al vecino y te echa del muelle.",
+          "1": "Te inclinas hacia el cubo de un vecino distraído y le quitas el cangrejo más grande. Una mano callosa te agarra la muñeca, y un puñetazo te alcanza en el mentón. Te tambaleas, con la mandíbula dolorida, y el cangrejo se te escapa al agua. El pelirrojo te obliga a pagar la captura al vecino y te echa del muelle.",
+          "2": "Te inclinas hacia el cubo de un vecino distraído y le quitas el cangrejo más grande. Una mano callosa te agarra la muñeca, y un puñetazo te alcanza en el mentón. Lo encajas sin inmutarte, y es el vecino quien se sujeta el puño haciendo muecas. Le devuelves el cangrejo entre las risas del muelle, y el pelirrojo te echa del concurso.",
           "3": "Un chiquillo descalzo te enseña, bajo una red volcada, un cangrejo enorme. Como es demasiado joven para que le sirvan ron, te lo cede por unas monedas. Lo presentas como tu captura, pero el pelirrojo lo reconoce por la pata que le falta: acaba de vendérselo a un porteador, y el chiquillo se lo sacó del cuévano. Tu vendedor ya ha desaparecido, y el pelirrojo te echa del muelle.",
           "4": "Mientras un porteador está de espaldas, cambias el cangrejito de tu cubo por uno grande de su cuévano. Un viejo pescador sentado en un tonel lo ha visto todo. Susurra unas palabras al oído del pelirrojo, que devuelve el cangrejo grande al porteador y te echa del concurso. Los murmullos te siguen hasta el final del muelle.",
           "5": "Metes la mano con disimulo en el tarro de un viejo pescador, donde se pudren las cabezas de pescado que vuelven locos a los cangrejos. El pescador se gira y cierra la tapa sobre tus dedos antes de que puedas sacarlos. Gritas, y la levanta. Retiras la mano dolorida entre las risas del muelle.",
@@ -5735,7 +5735,7 @@
           "6": "Escalas la pared, pero el hombre de la coraza te espera arriba con el escudo en alto. Reconoces a un antiguo miembro del Hierro Rojo por la insignia medio borrada de su escudo. Esa compañía alquila sus espadas al mejor postor: el combate será duro.",
           "7": "Te lanzas hacia la pared, pero te fallan las fuerzas: a media altura, los brazos te ceden y caes con todo tu peso sobre las piedras del corredor. Un dolor agudo te atraviesa la espalda, y ya no puedes levantarte. El hombre de la coraza baja a servirse de tu bolsa, protegido por sus arqueros, y te deja arrastrarte hasta la entrada.",
           "8": "Tu mascota se lanza contigo. Al verla, los arqueros sueltan los arcos y huyen, y el hombre de la coraza no tarda en imitarlos. Trepas a la roca desierta, donde los bandidos han dejado su cesta del peaje: te guardas las monedas que quedan en el fondo. Luego levantas la red con el torno para tu mascota, antes de reunirte con ella al otro lado y felicitarla.",
-          "9": "Mientras corres hacia la pared, coges una piedra y la lanzas por instinto: le da en los dedos al arquero más cercano, y su arco cae al corredor. Mientras se sujeta la mano, trepas hasta la roca. Los bandidos huyen sin pensárselo dos veces. Bajas al otro lado de la red.",
+          "9": "Mientras corres hacia la pared, agarras una piedra y la lanzas por instinto: le da en los dedos al arquero más cercano, y su arco cae al corredor. Mientras se sujeta la mano, trepas hasta la roca. Los bandidos huyen sin pensárselo dos veces. Bajas al otro lado de la red.",
           "10": "Te lanzas hacia la pared gritando, pero a media altura miras hacia abajo y te quedas de piedra: el vacío bajo tus pies te corta todo el impulso. Al verte con las uñas clavadas en una raíz, los bandidos se ríen sin molestarse en disparar. Bajas muy despacio y vuelves hacia la entrada del corredor, con las mejillas ardiendo.",
           "11": "Trepas a la roca y agarras al arquero más cercano por la capucha. Debajo descubres a un muchacho que tiembla de pies a cabeza. Sus compañeros ya huyen: lo dejas escapar tras ellos y bajas al otro lado de la red.",
           "12": "Conoces a estas bandas: un arquero al que se embiste pierde todos sus recursos. Escalas la pared derecho hacia el más cercano, sin prisa. Él conserva toda la calma. Su flecha te atraviesa el hombro, la de su compañero hace que te sueltes, y vuelves hacia la entrada del corredor revisando tu teoría."
@@ -5750,7 +5750,7 @@
             "lost": "Un golpe de escudo te lanza contra la roca. Bajas como puedes hasta el corredor, con las costillas doloridas. El hombre de la coraza te alcanza allí para servirse de tu bolsa, y luego la red sube para dejarte pasar."
           },
           "6": {
-            "won": "El antiguo mercenario acaba hincando una rodilla y arrojando la espada. Sus arqueros ya se han esfumado, y va tras ellos abandonándote la cesta donde cobran el peaje. Coges las monedas y el objeto que un viajero dejó como pago, y bajas al otro lado de la red.",
+            "won": "El antiguo mercenario acaba hincando una rodilla y arrojando la espada. Sus arqueros ya se han esfumado, y va tras ellos abandonándote la cesta donde cobran el peaje. Recoges las monedas y el objeto que un viajero dejó como pago, y bajas al otro lado de la red.",
             "lost": "El mercenario para todos tus golpes y luego te derriba de un escudazo. Se sirve de tu bolsa y te obliga a bajar al corredor, donde sus hombres levantan la red para dejarte pasar."
           }
         }
@@ -5839,7 +5839,7 @@
           "4": "Sin fuerzas, te sientas en la hierba e intentas contar las tablas del embarcadero a través de la bruma. Te duermes antes de terminar.",
           "5": "Mientras dudas, tu mascota vuela a ras del agua y se lanza sobre su propio reflejo. Roza el agua, se salpica y vuelve a secarse al sol junto a ti, con aire ofendido.",
           "6": "Mientras dudas, tu sapo se pone a croar al borde del agua, y docenas de sapos le responden desde los juncos. Te cuesta un buen rato convencerlo de que te siga.",
-          "7": "Con la costumbre de lanzar piedras, coges un canto plano y lo lanzas a ras del agua. Rebota tantas veces que pierdes la cuenta y desaparece en la bruma. Unos pequeños círculos enturbian los reflejos a su paso."
+          "7": "Con la costumbre de lanzar piedras, tomas un canto plano y lo lanzas a ras del agua. Rebota tantas veces que pierdes la cuenta y desaparece en la bruma. Unos pequeños círculos enturbian los reflejos a su paso."
         }
       },
       "fish": {
@@ -5861,7 +5861,7 @@
       "herbs": {
         "text": "Recoger las hierbas extrañas.",
         "outcomes": {
-          "0": "Ya has cogido unos cuantos tallos cuando descubres un nido lleno de huevos entre las hierbas. Una polla de agua sale de él chillando y te golpea la cara a grandes aletazos. Retrocedes y dejas el nido en paz. Los tallos que te llevas huelen a menta silvestre y lavanda.",
+          "0": "Ya has recogido unos cuantos tallos cuando descubres un nido lleno de huevos entre las hierbas. Una polla de agua sale de él chillando y te golpea la cara a grandes aletazos. Retrocedes y dejas el nido en paz. Los tallos que te llevas huelen a menta silvestre y lavanda.",
           "1": "Sin saber con qué tratas, arrancas los tallos a manos llenas. Una savia blanca te perla los dedos, luego unas manchas rojas te suben hasta las muñecas y te entra fiebre. Te enjuagas largo rato las manos en el lago y te vas sin llevarte nada, con muy mal cuerpo.",
           "2": "Estrujas una hoja entre los dedos. Su aroma se te sube a la cabeza, y sobre el agua el aire se pone a temblar: por un instante crees ver un campo de flores bañado de sol en lugar del lago. Cuando la imagen se deshace, te vas sin haber recogido nada, con los ojos todavía llenos de flores.",
           "3": "Reconoces esas hierbas por la savia blanca que perla un tallo roto: hay que manejarlas con cuidado. Te cubres los dedos con la tela de la manga para recoger los tallos sin tocar la savia. Llenas la bolsa con ellos.",
@@ -5937,7 +5937,7 @@
         "outcomes": {
           "0": "Tu piedra restalla contra el muro, justo debajo del piso. Enseguida, una familia de lirones sale disparada de entre las piedras y corre en todas direcciones. Uno se refugia en tu bolsa, dejada al borde del camino, y te muerde el dedo en cuanto metes la mano. Te cuesta un rato sacarlo de allí.",
           "1": "Tu piedra golpea una viga ennegrecida en lo alto de la torre y desaloja un viejo nido de cuervos. Furiosos, los pájaros se lanzan sobre ti graznando, como si hubieras insultado a su madre. Sin una buena armadura que te proteja, huyes agitando los brazos. En la curva siguiente, tropiezas y te das con la cabeza contra una roca. Los pájaros te dejan ahí, con la cabeza dando vueltas, y se van con tu dignidad.",
-          "2": "Al agacharte a coger una piedra, ves un objeto entre los escombros caídos de la torre. Miras a izquierda y derecha: nadie. Lo metes en la bolsa y te vas a buen paso, con la piedra aún en la mano.",
+          "2": "Al agacharte a recoger una piedra, ves un objeto entre los escombros caídos de la torre. Miras a izquierda y derecha: nadie. Lo metes en la bolsa y te vas a buen paso, con la piedra aún en la mano.",
           "3": "Tu piedra golpea una viga ennegrecida en lo alto de la torre y desaloja un viejo nido de cuervos. Furiosos, los pájaros se lanzan sobre ti graznando. Te proteges la cabeza con los brazos, y todo queda en unos picotazos en las manos antes de que vuelvan a su viga.",
           "4": "Tu piedra golpea una viga ennegrecida en lo alto de la torre y desaloja un viejo nido de cuervos. Furiosos, los pájaros se lanzan sobre ti graznando. Te cubres la cara con los brazos, y sus picos solo encuentran tu armadura. Esperas a que se cansen, y vuelven a su viga con aire ofendido.",
           "5": "Lanzas una piedra al destello con todo el impulso. Golpea el muro muy por debajo del piso y vuelve rodando a tus pies. Arriba no se mueve nada, y esperas que nadie te haya visto.",
@@ -5945,7 +5945,7 @@
           "7": "Con un tiro potente, tu piedra golpea de lleno el objeto que brillaba. Cae por el borde y rueda por los escombros hasta tus pies, cubierto de polvo. Lo recoges.",
           "8": "Lanzas la piedra con todas tus fuerzas. Golpea lo alto del muro, ya tambaleante, y desprende un bloque que baja por la roca directo hacia ti. Lo esquivas de un salto, pero una esquirla te da en la frente y te deja con la cabeza dando vueltas.",
           "9": "Un grito de dolor responde a tu piedra: un viajero que descansaba en el piso se asoma al vacío con una mano en la frente. Te deshaces en disculpas. Acaba riéndose y deja caer tu piedra entre los escombros.",
-          "10": "Un grito de dolor responde a tu piedra: un viajero que descansaba en el piso se asoma al vacío con una mano en la frente. Te reconoce y te acusa de haber querido dejarlo sin sentido para desvalijarlo. Cuando se agacha a coger tu piedra, sales corriendo hacia la curva. Te la devuelve: te alcanza entre los hombros.",
+          "10": "Un grito de dolor responde a tu piedra: un viajero que descansaba en el piso se asoma al vacío con una mano en la frente. Te reconoce y te acusa de haber querido dejarlo sin sentido para desvalijarlo. Cuando se agacha a recoger tu piedra, sales corriendo hacia la curva. Te la devuelve: te alcanza entre los hombros.",
           "11": "Tu piedra golpea una viga ennegrecida en lo alto de la torre y desaloja un viejo nido de cuervos. Los pájaros se lanzan sobre ti graznando, pero tu mascota vuela a su encuentro. Sorprendidos, se apartan y vuelven a su viga sin haberte tocado. Felicitas a tu mascota cuando se posa a tu lado.",
           "12": "Tu piedra golpea una viga ennegrecida en lo alto de la torre y desaloja un viejo nido de cuervos. Tu cuervo se mezcla con los pájaros furiosos, y toda la bandada se calma de golpe. Vuelve a posarse en tu hombro con un objeto precioso en el pico, sin duda el mejor tesoro del nido de sus primos, y solo te lo cede a cambio de una caricia."
         }
@@ -5975,15 +5975,15 @@
         "outcomes": {
           "0": "Vacías tu saco de provisiones y lo pones delante del escorpión, bien abierto. Tras un momento de duda, se mete dentro, al abrigo del sol, y lo cierras enseguida. Unos caravaneros que pasaban por la pista te han visto: te lo compran en el acto, porque por la noche, en el alto, hacen pelear escorpiones y apuestan por los más grandes.",
           "1": "Vacías tu saco de provisiones y lo pones delante del escorpión, bien abierto. Lo rodea, tantea la tela con las pinzas y corre a esconderse bajo otro bloque. Guardas las provisiones y retomas la pista.",
-          "2": "Pones delante del escorpión tu saco de provisiones vacío, y se desliza dentro, a la sombra. Cierras el saco pensando en lo que te darían por él. Pero al notarlo acurrucarse tranquilo en el fondo, le coges cariño al bichito acorazado y decides quedártelo.",
+          "2": "Pones delante del escorpión tu saco de provisiones vacío, y se desliza dentro, a la sombra. Cierras el saco pensando en lo que te darían por él. Pero al notarlo acurrucarse tranquilo en el fondo, le tomas cariño al bichito acorazado y decides quedártelo.",
           "3": "Vacías tu saco de provisiones, y el escorpión se mete en cuanto lo pones delante. Cierras el saco y retomas la pista, pero algo te roza la pantorrilla. La costura del fondo ha cedido y el escorpión ha desaparecido. Sacudes las botas y las mangas antes de atreverte a seguir.",
           "4": "El escorpión se mete en el saco de provisiones que has vaciado para él. Cierras la abertura con una mano y te lo pones bajo el brazo. Al primer paso, se agita en el fondo. Antes de que puedas apartar el saco, su aguijón atraviesa la tela y te pica en el costado. Sueltas el saco, que se abre al caer: el escorpión corre bajo un bloque, y te entra la fiebre.",
           "5": "Vacías tu saco de provisiones y deslizas la escudilla bajo el escorpión para volcarlo dentro. Trepa hasta el borde y te pica en la muñeca antes de que puedas soltarla. En cuanto la escudilla toca el suelo, el escorpión corre bajo un bloque. El escozor te sube por el brazo y la fiebre no tarda.",
           "6": "Vacías tu saco de provisiones y deslizas la escudilla bajo el escorpión para volcarlo dentro. Trepa por la escudilla. La sueltas, pero la punta de su aguijón te pincha la yema del pulgar. La mano se te queda entumecida un rato, mientras el escorpión corre bajo un bloque.",
           "7": "Con un gesto rápido, deslizas la escudilla bajo el escorpión y lo vuelcas en tu saco de provisiones, vaciado a toda prisa. Una herbolaria que llegaba por la pista con su burro lo ha visto todo: el veneno de este escorpión entra en sus remedios. Te ofrece una de sus mejores pociones a cambio del animal.",
           "8": "Has visto suficientes escorpiones para no temerlos ya: empujas a este hacia tu saco de provisiones vacío con el dorso de la mano. Se revuelve más deprisa de lo que esperabas y te pica en la muñeca. El escozor es más fuerte de lo que quieres admitir. El escorpión corre bajo un bloque, y te entra la fiebre antes de volver a dar con la pista.",
-          "9": "Con tu experiencia del desierto, coges el escorpión por la cola y lo sueltas enseguida en tu saco de provisiones. Un noble del Valle, que pasaba por la pista en una silla de manos, la hace parar a tu altura: quiere ese escorpión para asustar a sus invitados, y te lo paga sin discutir.",
-          "10": "Sin mucha costumbre todavía del desierto, atrapas el escorpión con las dos manos, como se coge un cangrejo en la playa. Te pellizca el dedo, y lo sueltas gritando. Corre bajo un bloque."
+          "9": "Con tu experiencia del desierto, agarras el escorpión por la cola y lo sueltas enseguida en tu saco de provisiones. Un noble del Valle, que pasaba por la pista en una silla de manos, la hace parar a tu altura: quiere ese escorpión para asustar a sus invitados, y te lo paga sin discutir.",
+          "10": "Sin mucha costumbre todavía del desierto, atrapas el escorpión con las dos manos, como se agarra un cangrejo en la playa. Te pellizca el dedo, y lo sueltas gritando. Corre bajo un bloque."
         }
       },
       "crush": {
@@ -5992,9 +5992,9 @@
           "0": "Aplastas el escorpión de un taconazo, pero le ha dado tiempo a atacar: su aguijón ha atravesado el cuero de tu bota hasta el tobillo. El veneno te marea. Vuelves a caer de rodillas y retomas la pista tambaleándote.",
           "1": "Aplastas el escorpión de un taconazo, pero le ha dado tiempo a atacar: su aguijón se ha clavado en el cuero grueso de tu bota y apenas te ha arañado el tobillo. La picadura escuece un rato, sin más.",
           "2": "Justo cuando levantas el pie, el escorpión ataca primero, pero su aguijón resbala en tu armadura, y lo aplastas de un taconazo.",
-          "3": "Coges una piedra plana para aplastar el escorpión. Grave error: caliente por el sol, te quema la palma, y la sueltas soltando juramentos. Mientras te vendas la mano con un extremo del pañuelo, el escorpión vuelve bajo su bloque.",
+          "3": "Tomas una piedra plana para aplastar el escorpión. Grave error: caliente por el sol, te quema la palma, y la sueltas soltando juramentos. Mientras te vendas la mano con un extremo del pañuelo, el escorpión vuelve bajo su bloque.",
           "4": "Sin pensarlo, arrojas tu saco de provisiones sobre el escorpión y saltas encima con los dos pies, como un poseso. La papilla verdosa que mancha el saco no deja lugar a dudas. Al pie del bloque, tus saltos han hecho salir de la arena una vieja bolsa de cuero y un objeto brillante, perdidos sin duda por un viajero que paró allí a descansar. Te lo guardas todo, con renovadas fuerzas por la emoción.",
-          "5": "Retrocedes unos pasos, coges un guijarro y lo lanzas con pulso firme, como en el entrenamiento: aplasta el escorpión a la primera.",
+          "5": "Retrocedes unos pasos, tomas un guijarro y lo lanzas con pulso firme, como en el entrenamiento: aplasta el escorpión a la primera.",
           "6": "Descargas tu arma con todas tus fuerzas sobre el escorpión, al pie del bloque. No queda nada de él, pero de paso el golpe engancha una arista del bloque que el viento ya había desmenuzado. Una esquirla te da en la frente y te deja con la cabeza dando vueltas.",
           "7": "Arrancas de la arena el bloque del que salía el escorpión y se lo sueltas encima con todo su peso. Donde descansaba la piedra brillan docenas de antiguas monedas de oro, ofrendas sin duda, desperdigadas cuando se derrumbó la tumba. Llenas tu bolsa con ellas.",
           "8": "Aplastas la cabeza del escorpión con un taconazo certero y le arrancas el aguijón. Al abrigo de los bloques, enciendes un pequeño fuego con una rama de tu bolsa. Esperas a tener brasas para asar el escorpión. Cruje bajo los dientes, y retomas la pista.",
@@ -6072,7 +6072,7 @@
           "3": "Un guardia te reconoce y te hace señas de retroceder. A tu alrededor, la gente aprieta la bolsa contra el cuerpo. Saludas a la columna sin intentar nada y te vas cuando la vía queda libre.",
           "4": "Durante tu reverencia, tu gato se escurre entre las piernas de la gente. Lo recuperas bajo la mirada divertida de los guardias y pasas unos minutos calmándolo antes de irte.",
           "5": "Te estás inclinando junto a un muro cuando una anciana, empujada por la multitud, pierde el equilibrio. La sujetas a tiempo, pero te desuellas el codo contra la piedra. En agradecimiento, te venda el rasguño y te tiende su cantimplora de tisana. Unos tragos te dejan como nuevo.",
-          "6": "Te inclinas al paso de la columna. Un oficial te reconoce: ha oído el relato de tus búsquedas más difíciles. Te devuelve el saludo y manda abrirte paso junto a los muros. Así cruzas la explanada sin esperar a que acabe el cortejo.",
+          "6": "Te inclinas al paso de la columna. Un oficial te reconoce: ha oído el relato de tus gestas más difíciles. Te devuelve el saludo y manda abrirte paso junto a los muros. Así cruzas la explanada sin esperar a que acabe el cortejo.",
           "7": "Te inclinas al paso de la columna. Un guardia de la escolta repara en tu equipo: reconoce en él el trabajo de un herrero muy bueno. Sin salir de la fila, te devuelve el saludo con un gesto de cabeza, como a un hermano de armas. Te incorporas con nuevos ánimos.",
           "8": "Te inclinas al paso de la Guardia. Ningún soldado vuelve la cabeza, pero un caballo baja la suya hasta tu altura. Se diría que te devuelve el saludo."
         }
@@ -6119,7 +6119,7 @@
           "9": "Apartas una horca de un manotazo, pero tan fuerte que vuela por encima del seto. Furioso, su dueño te manda a buscarla al campo vecino. Cuando la traes de vuelta, la pelea ha vuelto con más fuerza.",
           "10": "Tu mascota se planta delante del pavo, amenazante. Las sartenes bajan de golpe, y los que querían asarlo retroceden hasta el gallinero. Aliviados, sus defensores te ofrecen una bolsa y una jarra de sidra.",
           "11": "Avanzas hacia el pavo, con tu zorro pegado a los talones. Gran León lo ve, suelta un grito terrible y corre a esconderse en el gallinero. Los dos bandos te reprochan haber traído al peor enemigo de las aves de corral, y pasas un rato calmándolos.",
-          "12": "Te pones delante de Gran León con tu propio pavo. Los que querían asarlo ya no saben cuál coger, discuten entre ellos y acaban yéndose a casa enfurruñados. Encantados, los defensores de los pavos te ofrecen un puñado de monedas.",
+          "12": "Te pones delante de Gran León con tu propio pavo. Los que querían asarlo ya no saben cuál agarrar, discuten entre ellos y acaban yéndose a casa enfurruñados. Encantados, los defensores de los pavos te ofrecen un puñado de monedas.",
           "13": "Mientras los dos bandos se agarran, te cuelas a gatas entre sus piernas, por donde una armadura se quedaría atascada. Con curiosidad, el pavo te sigue hasta el gallinero, y cierras la puerta tras él. Las sartenes aún lo buscan cuando sus defensores te deslizan un puñado de monedas."
         }
       },
@@ -6181,7 +6181,7 @@
         },
         "fights": {
           "0": {
-            "won": "El bandido acaba en la corriente, que lo arrastra hasta las rocas. Toda la banda acude a sacarlo del agua. Regresas a la piedra plana, que se ha quedado sin vigilancia, coges las monedas del peaje y cruzas.",
+            "won": "El bandido acaba en la corriente, que lo arrastra hasta las rocas. Toda la banda acude a sacarlo del agua. Regresas a la piedra plana, que se ha quedado sin vigilancia, recoges las monedas del peaje y cruzas.",
             "lost": "El bandido te devuelve a la orilla de un empellón con el hombro, y te das con la rodilla en los guijarros. La banda te registra y se queda con tus monedas con el pretexto de curar a su hombre, y luego te deja cruzar cojeando."
           },
           "1": {
@@ -6458,7 +6458,7 @@
       "end": {
         "outcomes": {
           "0": "Te quedas de piedra, sin mover un dedo. Los lobos te olfatean uno tras otro y luego se alejan. Tardan un rato en dejar de temblarte las piernas.",
-          "1": "Coges una piedra y la lanzas al jefe de la manada, que la esquiva sin dificultad y carga. Te muerde a fondo el antebrazo antes de que logres apartarlo, y luego la manada se retira.",
+          "1": "Recoges una piedra y la lanzas al jefe de la manada, que la esquiva sin dificultad y carga. Te muerde a fondo el antebrazo antes de que logres apartarlo, y luego la manada se retira.",
           "2": "Mientras dudas, tu lobo responde a los aullidos de la manada. Los demás callan y se alejan, pero él sigue con las orejas tiesas. Te agachas a su lado, con una mano en su cuello, y esperas un momento antes de retomar el sendero.",
           "3": "Retrocedes despacio sin quitar ojo a la manada. El pie te resbala en la orilla mojada y caes de espaldas al Vacarme. La corriente te lleva lejos de los lobos, y trepas a la orilla mucho más abajo, con la ropa empapada y tiritando."
         }

@@ -58,7 +58,7 @@
     }
   },
   "petFree": {
-    "description": "Free a pet.",
+    "description": "Release a pet.",
     "name": "petfree"
   },
   "petNick": {
@@ -369,7 +369,7 @@
   },
   "guildStorage": {
     "name": "guildstorage",
-    "description": "Display the contents of the guild warehouse."
+    "description": "Display the contents of the guild storage."
   },
   "joinBoat": {
     "name": "joinboat",

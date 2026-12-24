@@ -66,8 +66,8 @@
     "name": "namapeliharaan",
     "options": {
       "nickname": {
-        "description": "Julukan yang ingin kamu berikan kepada peliharaanmu. (Kosongkan untuk menghapus julukan)",
-        "name": "julukan"
+        "description": "Nama panggilan baru untuk peliharaanmu. (Kosongkan untuk menghapus nama panggilan)",
+        "name": "namapanggilan"
       }
     }
   },
@@ -92,7 +92,7 @@
     }
   },
   "guildInvite": {
-    "description": "Rekrut anggota baru ke guildmu.",
+    "description": "Rekrut anggota baru ke guild-mu.",
     "name": "undangguild",
     "options": {
       "user": {
@@ -106,11 +106,11 @@
     "name": "guild",
     "options": {
       "rank": {
-        "description": "Peringkat pemain yang guildnya ingin ditampilkan.",
+        "description": "Peringkat pemain yang guild-nya ingin ditampilkan.",
         "name": "peringkat"
       },
       "user": {
-        "description": "Pengguna yang guildnya ingin ditampilkan.",
+        "description": "Pengguna yang guild-nya ingin ditampilkan.",
         "name": "pengguna"
       },
       "guildName": {
@@ -156,7 +156,7 @@
     "name": "pembaruan"
   },
   "vote": {
-    "description": "Tampilkan tautan untuk memberi vote bagi bot.",
+    "description": "Tampilkan tautan untuk memberi suara untuk bot.",
     "name": "vote"
   },
   "map": {
@@ -373,7 +373,7 @@
   },
   "joinBoat": {
     "name": "naikkapal",
-    "description": "Naik ke kapal jika ada anggota guildmu di dalamnya."
+    "description": "Naik ke kapal jika ada anggota guild-mu di dalamnya."
   },
   "giveBadge": {
     "name": "berilencana",

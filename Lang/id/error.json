@@ -116,8 +116,8 @@
       "other": "{{pseudo}} sedang sakit!"
     },
     "jailed": {
-      "self": "Kamu sedang dikurung!",
-      "other": "{{pseudo}} sedang dikurung!"
+      "self": "Kamu sedang dipenjara!",
+      "other": "{{pseudo}} sedang dipenjara!"
     },
     "injured": {
       "self": "Kamu sedang luka parah!",
@@ -228,7 +228,7 @@
   "seasonEndIsNow": "{emote:unitValues.glory} Musim pertarungan sedang diatur ulang! Pemenangnya akan segera diumumkan di server bot! Permainan akan dilanjutkan dalam waktu kurang dari 20 menit!",
   "alterationRefusals": {
     "fearful": {
-      "rankedFight": "{emote:effects.{{affectionId}}} Rasa takut membuatmu tidak bisa memulai pertarungan peringkat. Kamu masih bisa menerima tarung persahabatan.",
+      "rankedFight": "{emote:effects.{{affectionId}}} Rasa takut membuatmu tidak bisa memulai pertarungan berperingkat. Kamu masih bisa menerima pertarungan persahabatan.",
       "joinBoat": "{emote:effects.{{affectionId}}} Rasa takut membuatmu tidak bisa naik ke kapal guild-mu."
     },
     "disoriented": {

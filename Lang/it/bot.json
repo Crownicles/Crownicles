@@ -5,7 +5,7 @@
   "joinGuild": "**{emote:other.incoming} Server Discord aggiunto:** `{{guild}}` | {emote:userKind.human} : `{{humans, number}}` | {emote:userKind.robot} : `{{robots, number}}` | Rapporto bot/Umani : `{{ratio, number}}` % | Validazione : {{validation}}",
   "leaveGuild": "**{emote:other.outgoing} Server Discord abbandonato:** `{{guild}}` | {emote:userKind.human} : `{{humans, number}}` | {emote:userKind.robot} : `{{robots, number}}` | Rapporto bot/Umani : `{{ratio, number}}` % | Validazione : {{validation}}",
   "maintenance": "Crownicles è attualmente in fase di manutenzione. Per ulteriori informazioni, ecco alcuni link:\n\n{emote:networks.website} https://status.crownicles.com\n{emote:networks.discord} https://discord.gg/5JqrMtZ",
-  "mentionHelp": "{emote:languages.it} Ciao!\n\n{emote:other.right} A seguito di una modifica apportata da Discord, è necessario utilizzare \"comandi slash\" per interagire con Crownicles. Utilizzate il prefisso `/` seguito dal nome del comando che desiderate utilizzare.\n\n{emote:other.why} Non sapete da dove cominciare? Usate {command:help} !\n\n{emote:languages.en} Parlate inglese? Cambiate la lingua con {command:language}\n\nSe avete bisogno di aiuto, non esitate a unirvi al server di supporto: https://discord.gg/5JqrMtZ",
+  "mentionHelp": "{emote:languages.it} Ciao!\n\n{emote:other.right} A seguito di una modifica apportata da Discord, è necessario utilizzare \"comandi slash\" per interagire con Crownicles. Utilizzate il prefisso `/` seguito dal nome del comando che desiderate utilizzare.\n\n{emote:other.why} Non sapete da dove cominciare? Usate {command:help}!\n\n{emote:languages.en} Parlate inglese? Cambiate la lingua con {command:language}\n\nSe avete bisogno di aiuto, non esitate a unirvi al server di supporto: https://discord.gg/5JqrMtZ",
   "noChannelAccess": "{emote:other.look}  | **Ciao! Ricevete questo messaggio perché avete provato a usare uno dei miei comandi in un canale in cui non ho alcun permesso!**\n\nLa vostra richiesta è stata quindi annullata. Per risolvere il problema, inviate un messaggio al proprietario del server su cui avete provato a usarmi. Se non riuscite a risolverlo, vi invito a unirvi al Discord di supporto del bot, disponibile al seguente indirizzo: https://discord.gg/5JqrMtZ !",
   "noEmbedPermission": "{emote:other.paperclip}  | **Ciao! Ricevete questo messaggio perché avete provato a usare uno dei miei comandi in un canale in cui ho il permesso di vedere i messaggi, ma non quello di incorporare link!**\n\nLa vostra richiesta è stata quindi annullata. Il proprietario del server deve attivare il permesso **Incorpora link** per Crownicles nei permessi di questo canale. Questo permesso è necessario per visualizzare correttamente le risposte del bot. Se il problema persiste, unitevi al Discord di supporto del bot: https://discord.gg/5JqrMtZ !",
   "noFilePermission": "{emote:other.folder}  | **Ciao! Ricevete questo messaggio perché avete provato a usare uno dei miei comandi in un canale in cui ho il permesso di vedere i messaggi, ma non quello di allegare file!**\n\nLa vostra richiesta è stata quindi annullata. Per risolvere il problema, inviate un messaggio al proprietario del server su cui avete provato a usarmi. Se non riuscite a risolverlo, vi invito a unirvi al Discord di supporto del bot, disponibile al seguente indirizzo: https://discord.gg/5JqrMtZ !",
@@ -19,7 +19,7 @@
   "seasonEndAnnouncementNoWinner": "{emote:unitValues.glory} **La stagione dei combattimenti è finita! Purtroppo non ci sono partecipanti e quindi non ci sono vincitori per questa stagione.**",
   "seasonEndIsNow": "{emote:unitValues.glory} La stagione dei combattimenti si sta azzerando! Il vincitore sarà annunciato a breve sul server del bot! Il gioco riprenderà tra meno di 20 minuti!",
   "serverList": "**{emote:other.outgoing} Server {{count}} :** `{{guild}}` | {emote:userKind.human} : `{{humans, number}}` | {emote:userKind.robot} : `{{robots, number}}` | Rapporto bot/Umano : `{{ratio, number}}` % | Validazione : {{validation}}",
-  "supportAlert": "{emote:messages.dm} **Nuovo messaggio privato ricevuto!** \n`Autore: {{username}} (id : {{id}})\n\n`",
+  "supportAlert": "{emote:messages.dm} **Nuovo messaggio privato ricevuto!** \n`Autore: {{username}} (id: {{id}})\n\n`",
   "topWeekAnnouncement": "{emote:announcements.trophy} **La classifica della settimana è terminata! Il vincitore è:** {{mention}}",
   "topWeekAnnouncementNoWinner": "{emote:announcements.trophy} **La classifica della settimana è terminata! Purtroppo non ci sono partecipanti e quindi nessun vincitore questa settimana.**",
   "totalUsersCount": "**Numero totale di utenti: `{{count}}`**",
@@ -56,7 +56,7 @@
     "6": "Amore dei famigli",
     "7": "Pozioni curative",
     "8": "Gettone di spedizione",
-    "9": "Missione quotidiana benedetta"
+    "9": "Missione giornaliera benedetta"
   },
   "blessingEffects": {
     "1": "La rabbia guadagnata in combattimento è raddoppiata per tutti i giocatori.",
@@ -80,6 +80,6 @@
     "userNotFound": "{emote:collectors.refuse} Nessun account è associato al vostro ID Discord.",
     "rateLimited": "{emote:collectors.refuse} Troppi tentativi errati. Riprovate tra 15 minuti."
   },
-  "blessingAnnouncementSky": "{emote:smallEvents.altar} **Benedizione attivata: {{blessingName}}!**\n\nUn astro passato vicinissimo alla Terra ha fatto vibrare le Pietre dell'Eco, e la cassa è traboccata: una benedizione si estende su tutti gli avventurieri!\n\n{emote:blessingCommand.active} **Effetto:** {{blessingEffect}}\n{emote:blessingCommand.timeLeft} **Durata:** {{durationHours}} ore",
+  "blessingAnnouncementSky": "{emote:smallEvents.altar} **Benedizione attivata: {{blessingName}}!**\n\nUn astro passato vicinissimo alla Terra ha fatto vibrare le Pietre Eco, e la cassa è traboccata: una benedizione si estende su tutti gli avventurieri!\n\n{emote:blessingCommand.active} **Effetto:** {{blessingEffect}}\n{emote:blessingCommand.timeLeft} **Durata:** {{durationHours}} ore",
   "notificationRoyalLetter": "Una lettera del re vi aspetta: usate {command:report} per leggerla."
 }

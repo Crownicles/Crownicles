@@ -5,7 +5,7 @@
       "damageBreakdown": "{{base, number}} + {{extra, number}}",
       "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** erhöht den Schaden, den Sie erleiden.",
       "title": "{{pseudo}}, Ihr Zustand zehrt an Ihrer Gesundheit",
-      "heal": "{emote:unitValues.health} LP erhalten: **{{affected, number}}** statt **{{nominal, number}}** {{reason}}.",
+      "heal": "{emote:unitValues.health} Gewonnene Lebenspunkte: **{{affected, number}}** statt **{{nominal, number}}** {{reason}}.",
       "reason": "durch den Zustand {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
       "reason_infectedWound": "durch den Zustand {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
       "reason_hypothermia": "durch den Zustand {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
@@ -37,7 +37,7 @@
         "eventEnd": "frühestens {{time}}, wenn das nächste Ereignis beendet ist",
         "destinationChoice": "frühestens {{time}}, wenn das nächste Reiseziel gewählt wurde"
       },
-      "fullCure": "Zustand vollständig geheilt",
+      "fullCure": "Leiden vollständig geheilt",
       "partialCure": "teilweise geheilt: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** bleibt",
       "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}})",
       "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}}) · Verfügbar {{time}}",
@@ -46,7 +46,7 @@
     "names": {
       "sleeping": "Schlafend",
       "drunk": "Betrunken",
-      "freezing": "Frierend",
+      "freezing": "Gefroren",
       "feetHurt": "Schmerzende Füße",
       "hurt": "Verletzt",
       "sick": "Krank",
@@ -168,7 +168,7 @@
         "guildBonus": "Die Pflege Ihrer Gilde hat dem ein Ende gesetzt.",
         "cookedRemedy": "Ihr Heilmittel hat gewirkt."
       },
-      "healthRecovered": "{emote:unitValues.health} Zurückgewonnenes Leben: **{{health, number}}**",
+      "healthRecovered": "{emote:unitValues.health} Zurückgewonnene Lebenspunkte: **{{health, number}}**",
       "remainingAffection": "Es bleibt Ihnen ein Leiden: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**.",
       "causeDescriptions": {
         "forcedWake": "{emote:effects.sleeping} Sie zwingen sich, die Augen vor dem Ende Ihres Schlafs zu öffnen."
@@ -176,7 +176,7 @@
     },
     "spreadHealthLoss": {
       "title": "{{pseudo}}, Ihr Zustand zehrt an Ihrer Gesundheit",
-      "description": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** | {emote:unitValues.lostHealth} Verlorenes Leben: **{{health, number}}**"
+      "description": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** | {emote:unitValues.lostHealth} Verlorene Lebenspunkte: **{{health, number}}**"
     },
     "exits": {
       "tokens": "Mit Token weitergehen",
@@ -383,7 +383,7 @@
   },
   "classFormat": "{emote:classes.{{id}}} $t(models:classes.{{id}})",
   "classPluralFormat": "{emote:classes.{{id}}} $t(models:classes_plural.{{id}})",
-  "classWithStatsFormat": "{emote:classes.{{id}}} $t(models:classes.{{id}}) :\n{emote:unitValues.energy} {{energy, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}} | {emote:unitValues.breath} {{initialBreath, number}} / {{maxBreath, number}} | {emote:unitValues.health} {{health, number}}",
+  "classWithStatsFormat": "{emote:classes.{{id}}} $t(models:classes.{{id}}):\n{emote:unitValues.energy} {{energy, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}} | {emote:unitValues.breath} {{initialBreath, number}} / {{maxBreath, number}} | {emote:unitValues.health} {{health, number}}",
   "class_descriptions": {
     "0": "Eine einfache Klasse. Ziemlich ausgeglichen.",
     "1": "Eine einfache Klasse. Ziemlich ausgeglichen.",
@@ -393,15 +393,15 @@
     "13": "Eine starke, aber ausgeglichene Klasse. Eher vielseitig.",
     "14": "Eine starke, aber ausgeglichene Klasse. Eher vielseitig.",
     "15": "Eine starke, aber ausgeglichene Klasse. Eher vielseitig.",
-    "16": "Eine defensiv ausgerichtete Klasse ohne Lebenspunktebonus, aber mit einem höheren Angriff als dem eines Tanks.",
-    "17": "Eine Klasse mit sehr guten Statistiken, aber mit einem erheblichen Malus auf die Lebenspunkte.",
+    "16": "Eine defensiv ausgerichtete Klasse ohne Lebenspunktebonus, aber mit einem Angriff, der größer ist als der eines Tanks.",
+    "17": "Eine Klasse mit sehr guten Werten, aber mit einem hohen Malus auf die Lebenspunkte.",
     "18": "Eine einfache Klasse. Ziemlich ausgeglichen.",
     "19": "Eine Klasse, die sich auf die Verteidigung konzentriert. Schwache Leistung im Kampf, aber zusätzliches Leben für das Abenteuer.",
     "2": "Eine einfache Klasse. Ziemlich ausgeglichen.",
     "20": "Eine auf Geschwindigkeit ausgerichtete Klasse. Wenig Lebens- und Energiepunkte, aber hohe Geschwindigkeit und Angriffsstärke.",
     "21": "Eine starke, aber ausgeglichene Klasse. Eher vielseitig.",
-    "22": "Eine defensiv ausgerichtete Klasse ohne Lebenspunktebonus, aber mit einem höheren Angriff als dem eines Tanks.",
-    "23": "Eine Klasse mit sehr guten Statistiken, aber mit einem erheblichen Malus auf die Lebenspunkte.",
+    "22": "Eine defensiv ausgerichtete Klasse ohne Lebenspunktebonus, aber mit einem Angriff, der größer ist als der eines Tanks.",
+    "23": "Eine Klasse mit sehr guten Werten, aber mit einem hohen Malus auf die Lebenspunkte.",
     "24": "Eine vielseitige Klasse, die sich auf eine einzigartige Kampfmechanik konzentriert.",
     "3": "Eine einfache Klasse. Ziemlich ausgeglichen.",
     "4": "Eine Klasse, die sich auf die Verteidigung konzentriert. Schwache Leistung im Kampf, aber zusätzliches Leben für das Abenteuer.",
@@ -431,8 +431,8 @@
     "drowning": {
       "customMessage": "packt seinen Gegner mit einem seiner Tentakel und taucht ihn unter Wasser, nur Gegner, die noch Atem haben, kommen unbeschadet wieder heraus.",
       "article": "die Attacke",
-      "name_one": "Ertrinken",
-      "name_other": "Ertrinken"
+      "name_one": "Ertränken",
+      "name_other": "Ertränken"
     },
     "sepulcralHunger": {
       "customMessage": "spürt die Schwäche seiner Beute und greift mit verdoppelter Wildheit an, wobei seine Augen in einem raubtierhaften Glanz erstrahlen.",
@@ -1998,10 +1998,10 @@
     "dangerousExpedition": "Eine Expedition der Gefahrenstufe \"{{variantText}}\" oder höher erfolgreich abschließen",
     "expeditionStreak_one": "{{count}} Expedition in Folge erfolgreich abschließen",
     "expeditionStreak_other": "{{count}} Expeditionen in Folge erfolgreich abschließen",
-    "dailyStreak_one": "Die tägliche Mission {{count}} Tag in Folge erfüllen",
-    "dailyStreak_other": "Die tägliche Mission {{count}} Tage in Folge erfüllen",
+    "dailyStreak_one": "Die Tagesmission {{count}} Tag in Folge erfüllen",
+    "dailyStreak_other": "Die Tagesmission {{count}} Tage in Folge erfüllen",
     "showCloneToTalvar": "Talvar einen Klon zeigen",
-    "petEarnHealth": "Dank eines Begleiters Leben erhalten",
+    "petEarnHealth": "Dank eines Begleiters Lebenspunkte erhalten",
     "plantSeed": "Einen Samen im eigenen Garten einpflanzen",
     "reachCookingLevel": "In der Küche den Rang $t(models:cooking.grades.roaster) erreichen",
     "reachGlory": "{{count}} Ruhmespunkte {emote:unitValues.glory} oder mehr haben",
@@ -2942,7 +2942,7 @@
   },
   "guilds": {
     "levelUpTitle": "{emote:unitValues.xp} Die Gilde {{guild}} steigt auf!",
-    "levelUpDesc": "Die Gilde ist jetzt Level **{{level, number}}**!"
+    "levelUpDesc": "Die Gilde hat jetzt Stufe **{{level, number}}** erreicht!"
   },
   "players": {
     "koTitle": "{{pseudo}}, Sie wurden k. o. geschlagen!",
@@ -2954,8 +2954,8 @@
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Verlorene Gildenpunkte: **{{guildPointsLost, number}}**",
     "leavePVEIslandDescEnd": "\n\nSie werden von einem Boot abgeholt und an eine Küste des Hauptkontinents gebracht.",
     "levelUp": {
-      "title": "{{pseudo}}, Sie sind ein Level aufgestiegen!",
-      "description": "{emote:unitValues.xp} Sie sind jetzt Level **{{level, number}}**!\n\n",
+      "title": "{{pseudo}}, Sie sind eine Stufe aufgestiegen!",
+      "description": "{emote:unitValues.xp} Sie haben jetzt Stufe **{{level, number}}** erreicht!\n\n",
       "rewards": {
         "healthRestored": "{emote:unitValues.health} | Ihr Leben wurde wiederhergestellt.",
         "fightUnlocked": "{emote:unitValues.attack} | Kämpfe mit den Befehlen {command:fight} und {command:fighthistory} freigeschaltet! Weitere Informationen zu den Kämpfen erhalten Sie mit dem Befehl {command:help}.",

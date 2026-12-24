@@ -1,18 +1,18 @@
 {
   "quests": {
-    "title_obtained": "{{pseudo}}, ottenete una nuova missione!",
-    "title_progressed": "{{pseudo}}, la vostra missione va avanti!",
-    "title_completed": "{{pseudo}}, avete compiuto una missione!",
+    "title_obtained": "{{pseudo}}, ottenete una nuova quest!",
+    "title_progressed": "{{pseudo}}, la vostra quest va avanti!",
+    "title_completed": "{{pseudo}}, avete completato una quest!",
     "description": "> {{description}}",
-    "stepDone": "{emote:quests.stepDone} Fase completata",
-    "nextStep": "{emote:quests.stepCurrent} Fase successiva",
-    "nextStepValue": "**Fase {{stepNumber}}**: {{label}}\n{{hint}}",
+    "stepDone": "{emote:quests.stepDone} Tappa completata",
+    "nextStep": "{emote:quests.stepCurrent} Prossima tappa",
+    "nextStepValue": "**Tappa {{stepNumber}}**: {{label}}\n{{hint}}",
     "categoriesCompleted_one": "{emote:quests.stepDone} Fonte completata",
     "categoriesCompleted_other": "{emote:quests.stepDone} Fonti completate",
-    "completed": "{emote:quests.completed} Missione completata",
-    "completedValue": "Tutte le fasi di questa missione sono state compiute: si aggiunge alle vostre missioni concluse.",
-    "journal": "{emote:quests.icon} Diario delle missioni",
-    "journalValue": "Seguite i progressi di tutte le vostre missioni nella scheda {emote:quests.icon} **Missioni** del comando {command:missions}."
+    "completed": "{emote:quests.completed} Quest completata",
+    "completedValue": "Tutte le tappe di questa quest sono completate: si aggiunge alle vostre quest completate.",
+    "journal": "{emote:quests.icon} Diario delle quest",
+    "journalValue": "Seguite i progressi di tutte le vostre quest nella scheda {emote:quests.icon} **Quest** del comando {command:missions}."
   },
   "kingChallenge": {
     "title_one": "{{pseudo}}, superate il livello {{tier}}/{{tierCount}} della sfida del re!",
@@ -44,8 +44,8 @@
         "gems": "Gemme guadagnate: {{count, number}} {emote:unitValues.gem}",
         "points": "Punti guadagnati: {{count, number}} {emote:unitValues.score}",
         "money": "Denaro guadagnato: {{count, number}} {emote:unitValues.money}",
-        "xp": "Esperienza acquisita: {{count, number}} {emote:unitValues.xp}",
-        "tokens": "Gettoni ottenuti: {{count, number}} {emote:unitValues.token}"
+        "xp": "Esperienza guadagnata: {{count, number}} {emote:unitValues.xp}",
+        "tokens": "Gettoni guadagnati: {{count, number}} {emote:unitValues.token}"
       },
       "noRewards": "Nessuna ricompensa.",
       "nextCampaignMission": "{emote:missions.campaign} Prossima missione della campagna",
@@ -66,7 +66,7 @@
   },
   "fightChallenge": {
     "description": "{emote:fightCommand.crossedSwords} **{{attackerPseudo}}** vi ha attaccato! Scoprite l'esito di questo combattimento con il comando `/cronologiacombattimenti`.",
-    "veilHint": "\nCon un Talismano del Velo, questa afflizione non avrebbe cambiato nulla nella tua difesa.",
+    "veilHint": "\nCon un Talismano del Velo, questa afflizione non avrebbe cambiato nulla nella vostra difesa.",
     "affection": "\n\nLa vostra afflizione ha pesato su questo combattimento:\n{{affection}}"
   },
   "gdprExport": {

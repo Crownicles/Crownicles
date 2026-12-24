@@ -1698,29 +1698,29 @@
   "altar": {
     "intro": {
       "forest": [
-        "di tikungan jalan setapak yang tenggelam dalam kabut, sebuah kilau keemasan menarik pandanganmu ke sebuah altar batu bermahkota rune yang berdenyut dengan cahaya kuno. Seorang peramal dengan wajah tersembunyi di balik kerudung linen gelap berdiri di sana, diam bagai patung. Udara berderak oleh energi kuno saat dia memberitahumu bahwa dana kumpulan para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan.",
-        "seberkas cahaya gaib menembus rimbunnya dedaunan dan menuntunmu ke sebuah lahan terbuka yang terlupakan, tempat berdiri altar granit berurat emas. Lilin-lilin di sekelilingnya menyala tanpa goyah, seakan angin pun tak berani mengusik tempat suci ini. Sang peramal yang menjaga altar itu memberi isyarat menyambut dan memberitahumu bahwa dana kumpulan bersama telah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang diperlukan untuk membangkitkan sebuah berkah."
+        "di tikungan jalan setapak yang tenggelam dalam kabut, sebuah kilau keemasan menarik pandanganmu ke sebuah altar batu bermahkota rune yang berdenyut dengan cahaya kuno. Seorang peramal dengan wajah tersembunyi di balik kerudung linen gelap berdiri di sana, diam bagai patung. Udara berderak oleh energi kuno saat dia memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan.",
+        "seberkas cahaya gaib menembus rimbunnya dedaunan dan menuntunmu ke sebuah lahan terbuka yang terlupakan, tempat berdiri altar granit berurat emas. Lilin-lilin di sekelilingnya menyala tanpa goyah, seakan angin pun tak berani mengusik tempat suci ini. Sang peramal yang menjaga altar itu memberi isyarat menyambut dan memberitahumu bahwa dana bersama telah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang diperlukan untuk membangkitkan sebuah berkah."
       ],
       "mountain": [
-        "sebuah altar yang dipahat dari batu menantimu di ujung tanjakan. Peramal penjaganya memberimu waktu untuk mengatur napas, lalu memberitahumu bahwa dana kumpulan para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
+        "sebuah altar yang dipahat dari batu menantimu di ujung tanjakan. Peramal penjaganya memberimu waktu untuk mengatur napas, lalu memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
       ],
       "desert": [
-        "angin menyapu pasir dan perlahan menyingkap sebuah altar batu, yang rune-nya masih berpendar. Seorang peramal berkerudung menyapu anak tangganya tanpa terburu-buru, sudah terbiasa mengulanginya. Dia memberitahumu bahwa dana kumpulan para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
+        "angin menyapu pasir dan perlahan menyingkap sebuah altar batu, yang rune-nya masih berpendar. Seorang peramal berkerudung menyapu anak tangganya tanpa terburu-buru, sudah terbiasa mengulanginya. Dia memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
       ],
       "swamp": [
-        "di tikungan jalan setapak yang tenggelam dalam kabut, sebuah kilau keemasan menarik pandanganmu ke sebuah altar batu bermahkota rune yang berdenyut dengan cahaya kuno. Seorang peramal dengan wajah tersembunyi di balik kerudung linen gelap berdiri di sana, diam bagai patung. Udara berderak oleh energi kuno saat dia memberitahumu bahwa dana kumpulan para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
+        "di tikungan jalan setapak yang tenggelam dalam kabut, sebuah kilau keemasan menarik pandanganmu ke sebuah altar batu bermahkota rune yang berdenyut dengan cahaya kuno. Seorang peramal dengan wajah tersembunyi di balik kerudung linen gelap berdiri di sana, diam bagai patung. Udara berderak oleh energi kuno saat dia memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
       ],
       "ruins": [
         "bisikan-bisikan kuno seakan keluar dari batu itu sendiri ketika kamu menemukan sebuah altar terpencil, dililit tanaman rambat dan dikelilingi kristal pucat. Seorang peramal bermata berselaput berdiri di depannya, dengan telapak tangan menengadah ke langit. Tanpa melirik sedikit pun, dia mengumumkan bahwa hingga hari ini, **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan sudah ditaruh di cekungan altar."
       ],
       "plains": [
-        "sebuah altar batu berdiri sendirian di tengah rerumputan, dan tak ada hewan yang merumput di sekitarnya. Peramal penjaganya memberitahumu bahwa dana kumpulan para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
+        "sebuah altar batu berdiri sendirian di tengah rerumputan, dan tak ada hewan yang merumput di sekitarnya. Peramal penjaganya memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
       ],
       "coast": [
-        "sebuah altar batu berdiri di tepi air, tempat rune-nya terpantul. Peramal berkerudung penjaganya memberitahumu bahwa dana kumpulan para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
+        "sebuah altar batu berdiri di tepi air, tempat rune-nya terpantul. Peramal berkerudung penjaganya memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
       ],
       "settlement": [
-        "sebuah altar batu berdiri agak jauh dari rumah-rumah, dan para penduduk menutupinya dengan bunga. Peramal penjaganya memberitahumu bahwa dana kumpulan para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
+        "sebuah altar batu berdiri agak jauh dari rumah-rumah, dan para penduduk menutupinya dengan bunga. Peramal penjaganya memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
       ]
     }
   },

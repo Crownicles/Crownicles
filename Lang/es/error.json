@@ -13,7 +13,7 @@
     "descriptionEdit": "edición de la descripción del gremio",
     "drink": "elección de beber o no una poción",
     "fight": "combate",
-    "fightConfirmation": "elección de iniciar o no una pelea",
+    "fightConfirmation": "elección de iniciar o no un combate",
     "fightPetChoose": "elección de una acción para el combate de mascota",
     "gobletChoose": "elección de un cubilete",
     "guildCreate": "creación de un gremio",
@@ -29,7 +29,7 @@
     "petFree": "liberación de una mascota",
     "petSell": "venta de una mascota",
     "petSellConfirm": "confirmación de la compra de una mascota",
-    "petTransfer": "traslado de animales",
+    "petTransfer": "transferencia de animales",
     "petExpedition": "consulta de la expedición en curso",
     "petExpeditionChoice": "elección de una expedición",
     "pveIsland": "minievento de la isla PvE",
@@ -71,12 +71,12 @@
   "pleaseWaitForHeal": "Espera a que termine el tratamiento de tu alteración de estado para seguir jugando: {{time}}",
   "pleaseWaitForHisHeal": "Por favor, espera a que termine el tratamiento de su alteración de estado: {{time}}",
   "notEnoughMoney": "No tienes dinero suficiente para llevar a cabo esta acción. Te faltan {{money, number}} {emote:unitValues.money}.",
-  "cooldownPetFree": "Sólo puedes liberar una mascota por hora. Puedes liberar otra {{remainingTime}}.",
+  "cooldownPetFree": "Solo puedes liberar una mascota por hora. Puedes liberar otra {{remainingTime}}.",
   "unknownPlayer": "Nombre de usuario 404",
   "petNickNotValid": "Las normas para poner nombre a una mascota son las siguientes:\n$t(error:stringRules)",
   "guildDescriptionNotValid": "Las normas para describir un gremio son las siguientes:\n$t(error:stringRules)",
   "stringRules": "- Usa al menos una letra\n- Sin dos espacios ni dos signos de puntuación seguidos\n- No más de dos letras acentuadas seguidas\n- No se admiten caracteres especiales\n- Entre {{min}} y {{max}} caracteres",
-  "notInAGuild": "Debes pertenecer a un gremio para realizar este comando.",
+  "notInAGuild": "Debes pertenecer a un gremio para usar este comando.",
   "notAuthorizedError": "No tienes los permisos necesarios para usar este comando dentro de tu gremio, pregunta a uno de tus superiores si lo necesitas.",
   "levelTooLow": "¡Debes ser **nivel {{level, number}}** para usar este comando! Vuelve más tarde.",
   "targetLevelTooLow": "¡Este jugador debe ser **nivel {{level, number}}** para que puedas usar este comando!",
@@ -112,7 +112,7 @@
     },
     "drunk": {
       "self": "¡Ahora mismo estás borracho!",
-      "other": "{{pseudo}} ¡está borracho!"
+      "other": "¡{{pseudo}} está borracho!"
     },
     "freezing": {
       "self": "¡Estás congelado!",
@@ -140,7 +140,7 @@
     },
     "occupied": {
       "self": "¡Estás ocupado en este momento!",
-      "other": "{{pseudo}} ¡está actualmente ocupado!"
+      "other": "¡{{pseudo}} está actualmente ocupado!"
     },
     "starving": {
       "self": "¡Te mueres de hambre!",
@@ -152,7 +152,7 @@
     },
     "scared": {
       "self": "¡Ahora mismo estás asustado!",
-      "other": "{{pseudo}} ¡está asustado!"
+      "other": "¡{{pseudo}} está asustado!"
     },
     "lost": {
       "self": "¡Estás perdido!",

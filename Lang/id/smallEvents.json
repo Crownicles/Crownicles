@@ -115,7 +115,7 @@
       "Ada jauh lebih banyak peristiwa yang menantimu di pulau misterius",
       "Setiap perjalanan di pulau misterius punya lebih banyak pemberhentian",
       "Kalau kamu melawan hewan dalam peristiwa kecil, monster di akhir perjalanan akan lebih mudah dikalahkan",
-      "Pergi ke pulau bersamaan dengan anggota guildmu yang lain menjamin kamu mendapat bonus eksklusif",
+      "Pergi ke pulau bersamaan dengan anggota guild-mu yang lain menjamin kamu mendapat bonus eksklusif",
       "Energimu tidak pulih di pulau. Pastikan energimu penuh sebelum berpetualang ke sana",
       "Begitu energimu mencapai 0, kamu akan dibawa kembali ke benua utama",
       "Perjalanan ke pulau hanya bisa gratis sekali seminggu. Kamu bisa pergi 2 kali lagi, tapi harus membayar dengan permata",
@@ -125,19 +125,19 @@
       "Sebuah pulau terdiri dari sejumlah tempat yang terbatas. Setelah tempat terakhir dikunjungi, kamu akan dibawa kembali ke benua utama",
       "Pulau misterius berubah setiap minggu",
       "Dalam pertarungan melawan monster, jika batas giliran terlampaui, monster akan cepat menjadi sangat kuat",
-      "Kalau anggota guildmu ingin menyusulmu di kapal, ia bisa menjalankan {command:joinboat}",
+      "Kalau anggota guild-mu ingin menyusulmu di kapal, ia bisa menjalankan {command:joinboat}",
       "Aksi yang tersedia saat bertarung melawan hewan bergantung pada statistik, item, peliharaanmu, dan sebagainya",
-      "Keganasan pulau tidak akan memberimu ampun soal kejadian tak terduga. Tapi kalau pergi ramai-ramai bersama anggota guildmu, kalian akan jauh lebih kuat",
+      "Keganasan pulau tidak akan memberimu ampun soal kejadian tak terduga. Tapi kalau pergi ramai-ramai bersama anggota guild-mu, kalian akan jauh lebih kuat",
       "Perintah {command:map} menampilkan peta pulau",
       "Kamu bisa memilih meninggalkan pulau setelah setiap pertarungan melawan monster. Kalau energimu rendah, lebih baik pergi selagi masih sadar",
       "Beberapa aksi seperti minum ramuan, membuka toko, atau mengambil bonus harian tidak tersedia di pulau",
       "Levelmu tidak memengaruhi jumlah poin guild, tapi memengaruhi hadiah lainnya",
       "Menang melawan monster yang lebih jauh di dalam pulau memberi lebih banyak poin guild daripada yang di awal",
       "Konon, jika beberapa anggota dari satu guild berada di pulau pada saat yang sama, kekuatan mereka bisa digabungkan untuk melancarkan serangan dahsyat",
-      "Anggota guildmu bisa membantumu melawan monster saat kamu pergi ke pulau misterius",
-      "Kamu bisa melihat anggota guildmu yang berada di pulau misterius dengan perintah {command:guild}",
+      "Anggota guild-mu bisa membantumu melawan monster saat kamu pergi ke pulau misterius",
+      "Kamu bisa melihat anggota guild-mu yang berada di pulau misterius dengan perintah {command:guild}",
       "Perintah {command:guild} menampilkan jumlah sekutu yang akan membantumu di pulau misterius",
-      "\"Sekutu\" adalah anggota guildmu yang sedang berada di pulau misterius atau belum lama meninggalkannya"
+      "\"Sekutu\" adalah anggota guild-mu yang sedang berada di pulau misterius atau belum lama meninggalkannya"
     ]
   },
   "goToPVEIsland": {
@@ -152,7 +152,7 @@
     "confirm": "Mau berangkat ke pulau? Kamu punya {emote:unitValues.energy} **{{energy, number}} / {{energyMax, number}}**.",
     "fearful": "{emote:effects.{{affectionId}}} Melihat kapal itu oleng saja perutmu sudah melilit: kamu tidak berani naik.",
     "endStoryAccept": "{{gainScore}} Kamu menerima dan naik ke kapal menuju pulau.",
-    "endStoryAcceptWithMember": "{{gainScore}} Kamu menerima, dan saat hendak naik, kamu melihat seorang anggota guildmu sudah ada di kapal. Kamu menyusulnya dan berangkat menuju pulau.",
+    "endStoryAcceptWithMember": "{{gainScore}} Kamu menerima, dan saat hendak naik, kamu melihat seorang anggota guild-mu sudah ada di kapal. Kamu menyusulnya dan berangkat menuju pulau.",
     "endStoryRefuse": "Kamu menolak tawaran itu dengan sopan dan melanjutkan perjalanan.",
     "notEnoughGems": "Kamu menerima, tapi saat hendak membayar, kamu sadar uangmu tidak cukup. Kamu pun pergi dengan kecewa.",
     "confirmedScore": "**{emote:unitValues.score} Poin didapat:** {{score, number}}\n"
@@ -182,7 +182,7 @@
     "rewardTypeText": {
       "xp": " Kamu mendapat **{{reward, number}} {emote:unitValues.xp}**.",
       "money": " Kamu mendapat **{{reward, number}} {emote:unitValues.money}**!",
-      "guildXp": " Guildmu mendapat **{{reward, number}} {emote:unitValues.xp}**.",
+      "guildXp": " Guild-mu mendapat **{{reward, number}} {emote:unitValues.xp}**.",
       "points": " Kamu mendapat **{{reward, number}} {emote:unitValues.score}**."
     }
   },
@@ -286,9 +286,9 @@
       "Kamu menyapa salah satu rekan **{{class}}**-mu, {{playerDisplay}}, yang sedang lewat. Tak sempat berhenti, kamu melanjutkan perjalanan."
     ],
     "same_guild": [
-      "Di jalan, kamu berpapasan dengan wajah yang sangat akrab... Ya, {{playerDisplay}} adalah anggota guildmu!",
-      "Kamu mendekati seseorang, wajahnya yang tak asing mengingatkanmu pada sesuatu... Oh iya, itu {{playerDisplay}}, salah satu anggota guildmu!",
-      "Kamu bertemu {{playerDisplay}} dari guildmu! Kalian melakukan jabat tangan rahasia guild, lalu kembali ke jalan masing-masing."
+      "Di jalan, kamu berpapasan dengan wajah yang sangat akrab... Ya, {{playerDisplay}} adalah anggota guild-mu!",
+      "Kamu mendekati seseorang, wajahnya yang tak asing mengingatkanmu pada sesuatu... Oh iya, itu {{playerDisplay}}, salah satu anggota guild-mu!",
+      "Kamu bertemu {{playerDisplay}} dari guild-mu! Kalian melakukan jabat tangan rahasia guild, lalu kembali ke jalan masing-masing."
     ],
     "staff_member": [
       "{{playerDisplay}}, anggota staf Crownicles, memberimu saran untuk kelanjutan petualanganmu:\n\n{{advice}}\n\nLalu kamu kembali berjalan.",
@@ -366,7 +366,7 @@
       "Kamu mengenali orang yang melintas di jalanmu... Itu {{playerDisplay}}, ketua guild **{{guildName}}**!"
     ],
     "guild_elder": [
-      "{{playerDisplay}} bercerita kepadamu tentang guildnya, **{{guildName}}**. Kamu jadi tahu bahwa ia tetuanya!",
+      "{{playerDisplay}} bercerita kepadamu tentang guild-nya, **{{guildName}}**. Kamu jadi tahu bahwa ia tetuanya!",
       "Kamu lewat di dekat {{playerDisplay}}. Ia adalah tetua guild **{{guildName}}**!",
       "Tangan kanan guild **{{guildName}}**, {{playerDisplay}}, menyapamu lalu melanjutkan perjalanannya."
     ],
@@ -1302,8 +1302,8 @@
   },
   "ultimateFoodMerchant": {
     "stories": [
-      "saat memandangi pemandangan sekitar, kamu tidak melihat lelaki di depanmu dan menabraknya. Kamu meminta maaf, dan karena lelaki itu sangat ramah, kamu segera dimaafkan dan diajak mengobrol. Namanya « Gaspard-Jo », seorang pedagang sup. Karena sangat murah hati, dia memberi imbalan atas bakat para pemain yang dia temui di jalan. ",
-      "sebuah karavan kecil bercerobong asap melaju ke arahmu. Kamu menyempatkan diri menyapa pedagangnya dengan sopan, dan setelah obrolan singkat tempat kamu tahu namanya « Gaspard-Jo », ternyata dia ingin memberimu imbalan atas perbuatan baikmu. "
+      "saat memandangi pemandangan sekitar, kamu tidak melihat lelaki di depanmu dan menabraknya. Kamu meminta maaf, dan karena lelaki itu sangat ramah, kamu segera dimaafkan dan diajak mengobrol. Namanya \"Gaspard-Jo\", seorang pedagang sup. Karena sangat murah hati, dia memberi imbalan atas bakat para pemain yang dia temui di jalan. ",
+      "sebuah karavan kecil bercerobong asap melaju ke arahmu. Kamu menyempatkan diri menyapa pedagangnya dengan sopan, dan setelah obrolan singkat tempat kamu tahu namanya \"Gaspard-Jo\", ternyata dia ingin memberimu imbalan atas perbuatan baikmu. "
     ],
     "rewards": {
       "ultimateFood_one": [
@@ -2601,7 +2601,7 @@
         "Di sebuah belokan jalan setapak, kamu bertemu Velanna. Dia mengamati **{{pet}}** dengan mata kritis lalu berbalik kepadamu dengan murka: peliharaan yang lapar tidak akan sanggup melangkah tiga kali sebelum ambruk. Kamu wajib memberinya makan, kalau tidak, hewan malang itu takkan pernah bisa membalas bantuanmu!"
       ],
       "petFeisty": [
-        "Di sebuah belokan jalan setapak, kamu bertemu Velanna. Dia melihat **{{pet}}** menggeram dan meludah ke arahmu, lalu mundur dengan hati-hati setelah menyadari bahwa hewan garang ini membencimu. Raih dulu kepercayaannya, karena kalau tidak, peliharaanmu takkan pernah mau bertarung untukmu."
+        "Di sebuah belokan jalan setapak, kamu bertemu Velanna. Dia melihat **{{pet}}** menggeram dan meludah ke arahmu, lalu mundur dengan hati-hati setelah menyadari bahwa hewan galak ini membencimu. Raih dulu kepercayaannya, karena kalau tidak, peliharaanmu takkan pernah mau bertarung untukmu."
       ],
       "noGuild": [
         "Di sebuah belokan jalan setapak, kamu berpapasan dengan Velanna. Dia menatapmu lama, lalu menghela napas setelah tahu kamu tidak tergabung dalam guild. $t(models:talisman.anchor) mengikat jiwa, tapi tidak bisa mengisi perut peliharaanmu! Kamu butuh persediaan makanan, dan itu bisa disediakan oleh sebuah guild."
@@ -2632,7 +2632,7 @@
       "Velanna menunggumu di persimpangan dengan tangan bersedekap. Kamu tersenyum polos, membuatnya memutar bola mata, kewalahan oleh keluguanmu. Berkenan memberimu nasihat berharga agar hidup tidak mempermainkanmu, dia mengajarkan bahwa ekspedisi bukanlah jalan-jalan santai. Teman petualanganmu akan menghadapi bahaya, pemangsa, cuaca buruk... tapi hadiahnya sepadan: emas, pengalaman, item langka, dan token.",
       "Kamu mendapati Velanna sedang menguliti seekor kelinci dengan kecekatan yang brutal. Dia mengangkat mata kepadamu tanpa berhenti bekerja, berkenan berbagi pengalamannya tentang ekspedisi hewan. Dia memberi tahu bahwa makin lama misinya, makin banyak hasilnya, tapi peliharaan akan butuh lebih banyak makanan untuk perjalanan. Dia mengelap bilahnya di paha, mengambil tangkapannya, lalu melanjutkan perjalanan.",
       "Velanna memergokimu sedang beristirahat lalu menendang botol minummu sampai terguling. Dengan sekali lompat, kamu bangkit, siap mendengarkan setiap petunjuknya. Berkenan berbagi ilmunya, sang pejuang menjelaskan bahwa risiko ekspedisi bergantung pada kekuatan peliharaanmu: hewan yang kuat dan terlatih sanggup menantang medan paling ganas, sedangkan hewan lemah dan penakut mungkin tak bisa melewati rintangan itu.",
-      "Velanna muncul di perkemahanmu dengan keranjang anyaman di bawah lengan. Dia mengeluarkan buah-buahan liar dan membaginya denganmu. Dia menjelaskan bahwa untuk berangkat ekspedisi, peliharaan harus kenyang dan percaya: hewan yang garang atau lapar menolak mentah-mentah. Dia menggigit sebuah apel, lalu pergi lagi membawa bekalnya.",
+      "Velanna muncul di perkemahanmu dengan keranjang anyaman di bawah lengan. Dia mengeluarkan buah-buahan liar dan membaginya denganmu. Dia menjelaskan bahwa untuk berangkat ekspedisi, peliharaan harus kenyang dan percaya: hewan yang galak atau lapar menolak mentah-mentah. Dia menggigit sebuah apel, lalu pergi lagi membawa bekalnya.",
       "Velanna menghampirimu dengan wajah serius, menatap lambang guild di tunikmu. Dia mengingatkanmu betapa pentingnya guild, karena lewat guild kamu bisa mendapatkan persediaan makanan untuk mengisi perut peliharaanmu selama ekspedisinya. Peliharaanmu memang perlu makan secara teratur agar bisa menuntaskan misinya!",
       "Velanna berjongkok di atas batu besar, menyapu cakrawala dengan mata. Tatapannya yang tajam tertuju padamu dan dia berkenan turun dari tempatnya bertengger. Dia mengajarkan bahwa medan memengaruhi hadiah ekspedisi: pegunungan menyimpan kekayaan, hutan menempa pengalaman, sedangkan menjelajahi rawa akan menyenangkan sang raja. Dia pergi dengan langkah senyap, membiarkanmu merenungkan ucapannya.",
       "Kamu mendapati Velanna duduk di tepi jalan, mengasah belatinya dengan gerakan teratur. Tatapannya tertuju padamu dan dia menyapamu dengan santai. Dia tetap berkenan menjelaskan bahwa ekspedisi yang panjang menghasilkan lebih banyak hadiah, tapi menguras persediaan makanan guild-mu lebih cepat. Dia menguji ketajaman bilahnya di ibu jari, lalu lenyap tanpa suara.",
@@ -2937,9 +2937,9 @@
       "Langkah kaki mendekat di belakangmu, dan kamu membenamkan kepala ke dalam tas. Ternyata Brann, yang menepuk bahumu: ia datang menjemputmu untuk menghadapi Sorren, saingan lamanya. Ia duduk di sampingmu sambil menghela napas. Belum pernah ada yang mengalahkan Sorren dengan kepala di dalam tas, jadi ia akan menunggu sampai rasa takutmu berlalu."
     ],
     "duelExhausted": [
-      "Brann melemparkan sebatang tongkat kepadamu dan mengajakmu bertukar beberapa pukulan sebelum menghadapi Sorren, saingan yang merebut gelarnya. Pada pukulan ketiga, tongkatmu terlepas dari tangan dan jatuh sepuluh langkah jauhnya. Ia memungutnya dan menggeleng. Ia baru akan menjemput saingannya setelah energimu pulih paling tidak **{{energyPercent}} %**.",
-      "Brann menyusulmu di tepi jalan dan mulai bercerita tentang duel melawan Sorren, yang dulu mengalahkannya. Kamu memejamkan mata sebentar agar bisa menyimak. Saat kamu membukanya lagi, ia sudah menyampirkan selimutnya di bahumu dan sedang berkemas tanpa suara. Duel itu akan menunggu sampai energimu paling tidak **{{energyPercent}} %**.",
-      "Brann mengantarmu menemui Sorren, saingan lamanya, untuk berduel. Ia cepat sekali meninggalkanmu dan harus berbalik lagi. Ia mendapatimu bersandar pada batu, kehabisan napas, lalu menyuruhmu putar balik. Kamu akan menempuh jalan ini lagi dengan energi paling tidak **{{energyPercent}} %**."
+      "Brann melemparkan sebatang tongkat kepadamu dan mengajakmu bertukar beberapa pukulan sebelum menghadapi Sorren, saingan yang merebut gelarnya. Pada pukulan ketiga, tongkatmu terlepas dari tangan dan jatuh sepuluh langkah jauhnya. Ia memungutnya dan menggeleng. Ia baru akan menjemput saingannya setelah energimu pulih paling tidak **{{energyPercent}}%**.",
+      "Brann menyusulmu di tepi jalan dan mulai bercerita tentang duel melawan Sorren, yang dulu mengalahkannya. Kamu memejamkan mata sebentar agar bisa menyimak. Saat kamu membukanya lagi, ia sudah menyampirkan selimutnya di bahumu dan sedang berkemas tanpa suara. Duel itu akan menunggu sampai energimu paling tidak **{{energyPercent}}%**.",
+      "Brann mengantarmu menemui Sorren, saingan lamanya, untuk berduel. Ia cepat sekali meninggalkanmu dan harus berbalik lagi. Ia mendapatimu bersandar pada batu, kehabisan napas, lalu menyuruhmu putar balik. Kamu akan menempuh jalan ini lagi dengan energi paling tidak **{{energyPercent}}%**."
     ],
     "duel": {
       "rematch": [

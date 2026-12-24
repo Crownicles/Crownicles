@@ -29,7 +29,7 @@
       "guildBonus": "con un po' di fortuna, dal bonus giornaliero della vostra gilda"
     },
     "sheet": {
-      "healthPotion": "{emote:itemNatures.1} **Pozione di cura**: −{{minutes}} min per ogni punto vita indicato sulla pozione, anche con la vita al massimo.",
+      "healthPotion": "{emote:itemNatures.1} **Pozione curativa**: −{{minutes}} min per ogni punto vita indicato sulla pozione, anche con la vita al massimo.",
       "naturalEnd": "{emote:affectionSheet.naturalEnd} **Fine naturale**: {{time}}",
       "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Fine naturale**: alla fine del prossimo evento",
       "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Fine naturale**: alla scelta della prossima destinazione",
@@ -394,20 +394,20 @@
     "14": "Una classe potente ma equilibrata. Piuttosto versatile.",
     "15": "Una classe potente ma equilibrata. Piuttosto versatile.",
     "16": "Una classe incentrata sulla difesa, senza bonus ai punti vita ma con un attacco superiore a quello di un tank.",
-    "17": "Una classe con ottime statistiche ma con una penalità importante ai punti vita.",
+    "17": "Una classe con ottime statistiche, ma con una forte penalità ai punti vita.",
     "18": "Una classe semplice. Abbastanza equilibrata.",
-    "19": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita supplementare per l'avventura.",
+    "19": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita extra per l'avventura.",
     "2": "Una classe semplice. Abbastanza equilibrata.",
     "20": "Una classe incentrata sulla velocità. Pochi punti vita e poca energia, ma velocità e attacco elevati.",
     "21": "Una classe potente ma equilibrata. Piuttosto versatile.",
     "22": "Una classe incentrata sulla difesa, senza bonus ai punti vita ma con un attacco superiore a quello di un tank.",
-    "23": "Una classe con ottime statistiche ma con una penalità importante ai punti vita.",
+    "23": "Una classe con ottime statistiche, ma con una forte penalità ai punti vita.",
     "24": "Una classe versatile con meccaniche di combattimento uniche.",
     "3": "Una classe semplice. Abbastanza equilibrata.",
-    "4": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita supplementare per l'avventura.",
-    "5": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita supplementare per l'avventura.",
-    "6": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita supplementare per l'avventura.",
-    "7": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita supplementare per l'avventura.",
+    "4": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita extra per l'avventura.",
+    "5": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita extra per l'avventura.",
+    "6": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita extra per l'avventura.",
+    "7": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita extra per l'avventura.",
     "8": "Una classe incentrata sulla velocità. Pochi punti vita e poca energia, ma velocità e attacco elevati.",
     "9": "Una classe incentrata sulla velocità. Pochi punti vita e poca energia, ma velocità e attacco elevati."
   },
@@ -417,8 +417,8 @@
     },
     "scentOfBlood": {
       "generalEffect": "viene raggiunto da **{{petNickname}}** che ha fiutato l'odore del sangue: lo squalo morde l'avversario ferito e gli provoca una ferita che sanguina abbondantemente.",
-      "success": "vede **{{petNickname}}** andare in delirio per il sangue che continua a scorrere: lo squalo si avventa sull’avversario e lo morde selvaggiamente.",
-      "failure": "vede **{{petNickname}}** perdere le tracce della sua preda: l’emorragia dell’avversario si è arrestata e lo squalo si allontana."
+      "success": "vede **{{petNickname}}** andare in delirio per il sangue che continua a scorrere: lo squalo si avventa sull'avversario e lo morde selvaggiamente.",
+      "failure": "vede **{{petNickname}}** perdere le tracce della sua preda: l'emorragia dell'avversario si è arrestata e lo squalo si allontana."
     },
     "unstoppable": {
       "generalEffect": "prende slancio al fianco di **{{petNickname}}**, la cui corsa pesante acquista velocità: i suoi attacchi corpo a corpo colpiscono sempre più forte.",
@@ -426,7 +426,7 @@
       "failure": "viene bloccato e **{{petNickname}}** perde tutto il suo slancio, bisognerà ricominciare da capo."
     },
     "woundedPrey": {
-      "success": "viene raggiunto da **{{petNickname}}**, che volteggiava sopra il combattimento: vedendo l’avversario ormai allo stremo delle forze, il rapace piomba su di lui in picchiata, con gli artigli protesi in avanti."
+      "success": "viene raggiunto da **{{petNickname}}**, che volteggiava sopra il combattimento: vedendo l'avversario ormai allo stremo delle forze, il rapace piomba su di lui in picchiata, con gli artigli protesi in avanti."
     },
     "drowning": {
       "customMessage": "afferra l'avversario con uno dei suoi tentacoli e lo immerge sott'acqua: solo gli avversari che hanno abbastanza fiato ne escono indenni.",
@@ -1422,7 +1422,7 @@
       "atParticle": "alla"
     },
     "10": {
-      "description": "Un tempo grande città fortificata, Ville Forte non è ormai che l’ombra di se stessa. Devastata dalla guerra di un tempo, ne rimangono solo una decina di case e alcuni contadini. Il resto delle antiche fortificazioni è in rovina e, sotto i bastioni crollati, antiche gallerie sotterranee si addentrano nella roccia.",
+      "description": "Un tempo grande città fortificata, Ville Forte non è ormai che l'ombra di se stessa. Devastata dalla guerra di un tempo, ne rimangono solo una decina di case e alcuni contadini. Il resto delle antiche fortificazioni è in rovina e, sotto i bastioni crollati, antiche gallerie sotterranee si addentrano nella roccia.",
       "name": "Ville Forte",
       "particle": "verso",
       "atParticle": "a",
@@ -1572,7 +1572,7 @@
       "atParticle": "al"
     },
     "15": {
-      "description": "Il Monte Celestrum è la montagna che domina la regione. Alta diversi chilometri, il Celestrum è visibile da ogni dove. Si dice che prenda il nome dall’antica dea. Inoltre, una sola persona è riuscita a scalare la vetta. Di questa persona si conoscono solo le iniziali: M-B. I suoi versanti sono costellati di grotte di cui nessuno ha mai trovato il fondo.",
+      "description": "Il Monte Celestrum è la montagna che domina la regione. Alta diversi chilometri, il Celestrum è visibile da ogni dove. Si dice che prenda il nome dall'antica dea. Inoltre, una sola persona è riuscita a scalare la vetta. Di questa persona si conoscono solo le iniziali: M-B. I suoi versanti sono costellati di grotte di cui nessuno ha mai trovato il fondo.",
       "name": "Monte Celestrum",
       "particle": "verso il",
       "atParticle": "al"
@@ -1615,7 +1615,7 @@
       "atParticle": "alla"
     },
     "21": {
-      "description": "Una strada molto frequentata dagli abitanti del villaggio. Molti piccoli venditori ambulanti vi si sistemano per l’arco della giornata, dando vita a un immenso mercato. Più avanti, vecchie bancarelle abbandonate da tempo stanno cadendo in rovina sotto la sabbia.",
+      "description": "Una strada molto frequentata dagli abitanti del villaggio. Molti piccoli venditori ambulanti vi si sistemano per l'arco della giornata, dando vita a un immenso mercato. Più avanti, vecchie bancarelle abbandonate da tempo stanno cadendo in rovina sotto la sabbia.",
       "name": "Strada delle Meraviglie",
       "particle": "verso la",
       "atParticle": "alla"
@@ -1627,7 +1627,7 @@
       "atParticle": "al"
     },
     "23": {
-      "description": "Grande città commerciale e crocevia economico, Claire de Ville non è sempre stata così accogliente. Inizialmente molto povera, ha saputo svilupparsi rapidamente grazie ai suoi numerosi negozi e alberghi che offrono un’ampia scelta ai viaggiatori della regione. Claire de Ville è nota anche per la sua tranquillità e il rispetto dell’ordine pubblico. Sotto le sue strade, i cunicoli scavati ai tempi della sua povertà serpeggiano ancora nella roccia.",
+      "description": "Grande città commerciale e crocevia economico, Claire de Ville non è sempre stata così accogliente. Inizialmente molto povera, ha saputo svilupparsi rapidamente grazie ai suoi numerosi negozi e alberghi che offrono un'ampia scelta ai viaggiatori della regione. Claire de Ville è nota anche per la sua tranquillità e il rispetto dell'ordine pubblico. Sotto le sue strade, i cunicoli scavati ai tempi della sua povertà serpeggiano ancora nella roccia.",
       "name": "Claire de Ville",
       "particle": "verso",
       "atParticle": "a",
@@ -1635,7 +1635,7 @@
     },
     "24": {
       "description": "Una strada molto ripida che porta a Claire de Ville. Tutto dipende dal senso in cui la percorrete.",
-      "name": "Strada Arrampicata",
+      "name": "Strada Rampicante",
       "particle": "verso la",
       "atParticle": "alla"
     },
@@ -1666,7 +1666,7 @@
     },
     "29": {
       "description": "Un'enorme sala decorata con numerose opere d'arte.",
-      "name": "Salotto",
+      "name": "Salone dei ricevimenti",
       "particle": "verso il",
       "atParticle": "al"
     },
@@ -1707,13 +1707,13 @@
     },
     "4": {
       "description": "Una vasta foresta a sud della Culla. Si dice che molti viaggiatori si siano persi qui.",
-      "name": "Foresta di Vecchietto",
+      "name": "Foresta del Vecchio",
       "particle": "verso la",
       "atParticle": "alla"
     },
     "5": {
-      "description": "Strada che deve il suo soprannome al percorso che traccia nel cuore della rigogliosa natura a sud della Foresta di Vecchietto. Sotto la vegetazione si intravedono ancora i muretti di un antico labirinto ormai dimenticato.",
-      "name": "Strada di Dedale",
+      "description": "Strada che deve il suo soprannome al percorso che traccia nel cuore della rigogliosa natura a sud della Foresta del Vecchio. Sotto la vegetazione si intravedono ancora i muretti di un antico labirinto ormai dimenticato.",
+      "name": "Strada del Dedalo",
       "particle": "verso la",
       "atParticle": "alla"
     },
@@ -1898,8 +1898,8 @@
     "buyGuildPetFood_one": "Acquistare {{count}} cibo per famigli",
     "buyGuildPetFood_other": "Acquistare {{count}} cibi per famigli",
     "buyItemFromAlderic": "Acquistare un oggetto da Aldéric",
-    "buyTokensFromShop_one": "Acquistare {{count}} gettone {emote:unitValues.token} dal venditore di gettoni",
-    "buyTokensFromShop_other": "Acquistare {{count}} gettoni {emote:unitValues.token} dal venditore di gettoni",
+    "buyTokensFromShop_one": "Acquistare {{count}} gettone {emote:unitValues.token} dal mercante di gettoni",
+    "buyTokensFromShop_other": "Acquistare {{count}} gettoni {emote:unitValues.token} dal mercante di gettoni",
     "buyUltimateSoups_one": "Acquistare almeno {{count}} zuppa definitiva",
     "buyUltimateSoups_other": "Acquistare almeno {{count}} zuppe definitive",
     "chooseClass": "Scegliere una classe diversa da {emote:classes.0} Recluta",
@@ -1919,10 +1919,10 @@
     "getAncestralTrees_one": "Raccogliere o acquistare {{count}} germoglio di albero ancestrale",
     "getAncestralTrees_other": "Raccogliere o acquistare {{count}} germogli di albero ancestrale",
     "dailyPotionsStock": "Acquistare tutta la scorta di pozioni del giorno",
-    "depositChestItem_one": "Depositare {{count}} oggetto nel baule di casa vostra",
-    "depositChestItem_other": "Depositare {{count}} oggetti nel baule di casa vostra",
-    "depositGuildTreasury_one": "Effettuare {{count}} versamento nel tesoro della vostra gilda",
-    "depositGuildTreasury_other": "Effettuare {{count}} versamenti nel tesoro della vostra gilda",
+    "depositChestItem_one": "Depositare {{count}} oggetto nel forziere di casa vostra",
+    "depositChestItem_other": "Depositare {{count}} oggetti nel forziere di casa vostra",
+    "depositGuildTreasury_one": "Effettuare {{count}} versamento nella tesoreria della vostra gilda",
+    "depositGuildTreasury_other": "Effettuare {{count}} versamenti nella tesoreria della vostra gilda",
     "doReports_one": "Fare {{count}} rapporto",
     "doReports_other": "Fare {{count}} rapporti",
     "drinkAlcohol": "Bere una bevanda alcolica",
@@ -2028,8 +2028,8 @@
     "travelHours_other": "Fare {{count}} viaggi di almeno {{variantText}}",
     "unlock": "Liberare qualcuno dalla prigione",
     "upgradeHomeLevel": "Migliorare la vostra casa fino al livello {{variantText}}",
-    "upgradeItem": "Migliorare un'arma o uno scudo",
-    "upgradeEpicItemLevel5": "Migliorare un'arma o uno scudo di rarità epica o superiore al livello 5",
+    "upgradeItem": "Potenziare un'arma o uno scudo",
+    "upgradeEpicItemLevel5": "Potenziare un'arma o uno scudo di rarità epica o superiore al livello 5",
     "visitCityNpc": "Visitare l'emporio di una città",
     "wealthyPayForPVEIsland": "Acquistare un viaggio verso un'isola misteriosa al prezzo massimo",
     "winBoss_one": "Sconfiggere {{count}} mostro",
@@ -2962,7 +2962,7 @@
         "guildUnlocked": "{emote:other.guild} | Gilde sbloccate con i comandi {command:guild}, {command:guildcreate}, {command:guildinvite}, {command:guildleave}, {command:guilddailybonus}, {command:guildkick} e molto altro! Per maggiori informazioni sulle gilde, usate il comando {command:help}.",
         "classUnlocked": "{emote:commands.classes} | Classi sbloccate con i comandi {command:classes} e {command:classesinfo}! Per maggiori informazioni sulle classi, usate il comando {command:help}.",
         "classTier": "{emote:commands.classes} | Classi di livello {{tier}} sbloccate! Per maggiori informazioni sulle classi, usate i comandi {command:classesinfo} e {command:help}.",
-        "newMissionSlot": "{emote:missions.sideMission} | Nuovo slot di missione sbloccato! Per maggiori informazioni sulle vostre missioni, usate il comando {command:missions}.",
+        "newMissionSlot": "{emote:missions.sideMission} | Nuovo spazio per missioni sbloccato! Per maggiori informazioni sulle vostre missioni, usate il comando {command:missions}.",
         "pveUnlocked": "{emote:other.island} | Accesso alle isole lontane sbloccato! Recatevi vicino a uno specchio d'acqua per vivere nuove avventure!",
         "statsIncreased": "{emote:other.increase} | Statistiche migliorate."
       }
