@@ -1,4 +1,4 @@
-import { AFFECTION_FLAG_BLOCKS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { AFFECTION_BLOCKING_FLAGS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import Player from "../database/game/models/Player";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import {
@@ -156,13 +156,14 @@ function remediesOf(player: Player, affection: Effect): AlterationRemedy[] {
  */
 function shownEffectsOf(player: Player, affection: Effect, date: Date): ShownAffectionEffect[] {
 	const effects = player.getAffectionEffects(date) ?? affection.effects;
-	const refusesCommands = player.affectionRemainingTime(date) > 0;
-	return SHOWN_AFFECTION_EFFECTS.filter(effect => {
-		if (!effects[effect] || effect in AFFECTION_FLAG_BLOCKS && !refusesCommands) {
-			return false;
-		}
-		return effect !== "hungry" || !hasEatenRationDuringAffection(player);
-	});
+	const overEffects = new Set<ShownAffectionEffect>();
+	if (player.affectionRemainingTime(date) <= 0) {
+		Object.values(AFFECTION_BLOCKING_FLAGS).forEach(flag => overEffects.add(flag));
+	}
+	if (hasEatenRationDuringAffection(player)) {
+		overEffects.add("hungry");
+	}
+	return SHOWN_AFFECTION_EFFECTS.filter(effect => effects[effect] && !overEffects.has(effect));
 }
 
 /**

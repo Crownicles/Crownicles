@@ -9,7 +9,9 @@ import {
 import {
 	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
-import { BlockingUtils } from "./BlockingUtils";
+import {
+	BlockingUtils, PlayerBlock
+} from "./BlockingUtils";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { PacketUtils } from "./PacketUtils";
 import { BlockingReason } from "../../../../Lib/src/constants/BlockingConstants";
@@ -74,9 +76,7 @@ export class ReactionCollectorInstance {
 
 	private endTimeout!: NodeJS.Timeout;
 
-	private readonly blocks: {
-		keycloakId: string; reason: BlockingReason;
-	}[] = [];
+	private readonly blocks: PlayerBlock[] = [];
 
 	private readonly afterEndCallbacks: ((response: CrowniclesPacket[]) => Promise<void>)[] = [];
 
@@ -227,10 +227,8 @@ export class ReactionCollectorInstance {
 	 */
 	public resetTimer(): void {
 		this._endTime = Date.now() + this.time;
-		for (const {
-			keycloakId, reason
-		} of this.blocks) {
-			BlockingUtils.extendBlock(keycloakId, reason, this._endTime);
+		for (const block of this.blocks) {
+			BlockingUtils.extendBlock(block, this._endTime);
 		}
 		clearTimeout(this.endTimeout);
 		this.endTimeout = setTimeout(this.endByTime.bind(this), this._endTime - Date.now());

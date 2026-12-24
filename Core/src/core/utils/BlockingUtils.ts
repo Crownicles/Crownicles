@@ -7,6 +7,14 @@ import {
 } from "../../../../Lib/src/constants/BlockingConstants";
 import { ChangeBlockingReasonPacket } from "../../../../Lib/src/packets/utils/ChangeBlockingReasonPacket";
 
+/**
+ * A player and why they are blocked
+ */
+export type PlayerBlock = {
+	keycloakId: string;
+	reason: BlockingReason;
+};
+
 type BlockingInfo = {
 	reason: BlockingReason;
 	limitTimestamp: number;
@@ -55,11 +63,12 @@ export abstract class BlockingUtils {
 
 	/**
 	 * Push back the end of the block of a player. Does nothing if they are not blocked for this reason anymore
-	 * @param keycloakId
-	 * @param reason
+	 * @param block
 	 * @param endTimestamp
 	 */
-	static extendBlock(keycloakId: string, reason: BlockingReason, endTimestamp: number): void {
+	static extendBlock({
+		keycloakId, reason
+	}: PlayerBlock, endTimestamp: number): void {
 		for (const block of BlockingUtils.blockedPlayers.get(keycloakId) ?? []) {
 			if (block.reason === reason && block.limitTimestamp !== 0) {
 				block.limitTimestamp = Math.max(block.limitTimestamp, endTimestamp);
