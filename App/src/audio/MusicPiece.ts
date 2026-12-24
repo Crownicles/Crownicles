@@ -7,7 +7,8 @@ export const MUSIC_PIECES = {
 	MOUNTAIN: "mountain",
 	CASTLE: "castle",
 	ISLAND: "island",
-	FIGHT: "fight"
+	FIGHT: "fight",
+	BOSS: "boss"
 } as const;
 export type MusicPiece = typeof MUSIC_PIECES[keyof typeof MUSIC_PIECES];
 
@@ -40,4 +41,9 @@ export function pieceOfPlace({
 		return MUSIC_PIECES.ISLAND;
 	}
 	return (mapTypeId && PIECE_OF_MAP_TYPE[mapTypeId]) || MUSIC_PIECES.ROAD;
+}
+
+/** The bosses of the island have a music of their own; a duel, friendly or not, is a duel. */
+export function pieceOfFight(monsterId: string | undefined): MusicPiece {
+	return monsterId ? MUSIC_PIECES.BOSS : MUSIC_PIECES.FIGHT;
 }

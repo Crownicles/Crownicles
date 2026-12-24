@@ -32,14 +32,28 @@ def recording(path):
     return np.frombuffer(raw, dtype=np.float32)
 
 
+def pitch_of(slice_, key, reach=100):
+    """In cents around the key. All the overtones vote: the bottom of a low brass note is too weak to be trusted alone."""
+    size = 1 << 17
+    spectrum = np.abs(np.fft.rfft(slice_ * np.hanning(len(slice_)), size))
+    cents = np.arange(-reach, reach + 1)
+    expected = 440 * 2 ** ((key - 69) / 12) * 2 ** (cents / 1200) * size / RATE
+    votes = np.zeros(len(cents))
+    for overtone in range(1, 9):
+        heard = np.interp(expected * overtone, np.arange(len(spectrum)), spectrum)
+        votes += heard / (heard.max() + 1e-9) * min(1, 4 * heard.max() / spectrum.max())
+    return cents[votes.argmax()]
+
+
+def pitches(sound, key):
+    """How far the player was from the note, early in it and further on: a light note is over long before a second."""
+    slices = [sound[start:start + 9000] for start in (2500, 9000, 18000)]
+    return [pitch_of(part, key) for part in slices if len(part) == 9000] or [0]
+
+
 def detuning(sound, key):
-    """How far the player was from the note, in semitones: together, instruments forgive less than alone."""
-    held = sound[9000:9000 + RATE]
-    expected = 440 * 2 ** ((key - 69) / 12)
-    spectrum = np.abs(np.fft.rfft(held * np.hanning(len(held)), 1 << 19))
-    pitches = np.fft.rfftfreq(1 << 19, 1 / RATE)
-    near = (pitches > expected * .965) & (pitches < expected * 1.035)
-    return 12 * np.log2(pitches[near][spectrum[near].argmax()] / expected)
+    """In semitones: together, instruments forgive less than alone."""
+    return float(np.median(pitches(sound, key))) / 100
 
 
 class Instrument:
@@ -187,6 +201,7 @@ class Winds:
     """One breath per phrase: the first note is tongued, the next ones are slurred out of the one before."""
 
     SLUR = .055
+    bowed = False
 
     def __init__(self, instrument, held, seconds, lateness, attack=.02, release=.13, short=None, breathes=False):
         """`held` and `short` name the recordings of a sustained note and of a light one."""
@@ -212,6 +227,9 @@ class Winds:
             leads = after is not None and not after[4] and after[1] - (moment + seconds) < .08
             # A slurred note comes in already sounding: its attack is skipped.
             light = self.short is not None and not slurred and not leads and seconds < .42
+            if light and self.bowed:
+                self.track.lay(self.stroke_of_bow(note, seconds, loudness), moment)
+                continue
             groups = self.short if light else self.held
             skipped = int((RANDOM.uniform(.13, .24) if slurred else 0 if light else RANDOM.uniform(.006, .02)) * RATE)
             length = int((after[1] - moment if leads else seconds) * RATE)
@@ -233,6 +251,37 @@ class Winds:
                 tone = tone + .4 * sosfilt(butter(1, (600, 1600), "band", fs=RATE, output="sos"), tone)
             self.track.lay(filtered(tone, 2200 + 5200 * min(loudness, 1.1)), moment)
         return self.track.audio
+
+
+class Bows(Winds):
+    """A section of strings. It was only recorded holding its notes: a short one is the start of a long one, bow bite included."""
+
+    DESKS, LIFT = 4, .18
+    bowed = True
+
+    def __init__(self, seconds):
+        held = "STRINGS SUS f"
+        super().__init__("09 Orchestral/09 Strings/String Ensemble.exs", held, seconds, -.05, .06, .22, held)
+
+    def desk(self, note, length):
+        """Two players of the section, a little beside the others, with a hand that vibrates."""
+        take = self.turns.next(note, len(self.instrument.takes(midi(note), self.held)))
+        entry = int(RANDOM.uniform(.02, .12) * RATE)
+        tone = self.instrument.tone(midi(note), self.held, take)[entry:entry + int(length * 1.05)]
+        vibrato = 1 + .0025 * np.sin(2 * np.pi * (RANDOM.uniform(4.5, 6.5) * np.arange(length) / RATE + RANDOM.random()))
+        tone = np.interp(np.cumsum(vibrato * 2 ** (RANDOM.normal(0, 7) / 1200)), np.arange(len(tone)), tone)
+        return tone / (np.sqrt(np.mean(tone ** 2)) + 1e-4)
+
+    def stroke_of_bow(self, note, seconds, loudness):
+        length = int((min(seconds, .3) + self.LIFT) * RATE)
+        time = np.arange(length) / RATE
+        stroke = np.zeros(length)
+        for _ in range(self.DESKS):
+            late = int(RANDOM.uniform(0, .02) * RATE)
+            stroke[late:] += self.desk(note, length)[:length - late] / np.sqrt(self.DESKS)
+        rosin = sosfilt(butter(1, (1800, 5200), "band", fs=RATE, output="sos"), RANDOM.normal(0, 1, length)) * (np.exp(-time / .03) + .15) * .5
+        shape = np.sin(np.clip(time / .02, 0, 1) * np.pi / 2) ** 2 * np.cos(np.clip((time - (length / RATE - .1)) / .1, 0, 1) * np.pi / 2)
+        return filtered((stroke * .7 + rosin) * shape * .12, 6000 + 5200 * min(loudness, 1.1)) * loudness * RANDOM.uniform(.85, 1.12)
 
 
 class Bassist:
@@ -286,7 +335,6 @@ class Drums:
         "stick": (KIT + "Drum Kit Designer Sticks/AP v1 Sticks.exs", "Sticks:Sticks:all", None, .3),
         "tambourine": (KIT + "Drum Kit Designer Tambourine/AP v1 Tambourine.exs", "Tambourine:Tambourine:hitLeft tempo100:", None, .32),
         "shake": (KIT + "Drum Kit Designer Tambourine/AP v1 Tambourine.exs", "Tambourine:Tambourine:left tempo100:", None, .14),
-        "clap": (KIT + "Drum Kit Designer Claps/AP v1 Claps.exs", "Handclaps:Handclaps:sloppy:", None, .3),
     }
 
     def __init__(self, seconds):

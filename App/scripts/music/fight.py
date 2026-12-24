@@ -1,4 +1,7 @@
-"""Croisons le fer: two people who dare each other, and stop dead to see what the other one does. D minor, four fast beats, eight quavers."""
+"""Croisons le fer: two people who dare each other, and stop dead to see what the other one does. D minor, four fast beats, eight quavers.
+
+The strings never stop running underneath: it is they who fight, the others only talk."""
+from bowing import beaten, saw
 
 # The fourth is thrown across the beat, then held: that is where the other one could strike. Eleven bars, two of them nearly empty.
 DARE = [
@@ -64,6 +67,30 @@ PARRY_AGAIN = [
 ]
 BITES = ["'D3:2 r:1 'D3:1 r:4", "'G2:2 r:6", "'C3:2 r:1 'C3:1 r:4", "'F2:2 r:6", "'Bb2:2 r:1 'Bb2:1 r:4", "'A2:2 r:2 'A2:2 'C#3:2", "'D3:4 r:4"]
 
+# What the cellos saw, chord by chord, and what the violins do.
+CELLOS = {"Dm": ("D3", "F3", "A3", "D4"), "F": ("F3", "A3", "C4", "F4"), "Gm": ("G2", "Bb2", "D3", "G3"), "C": ("C3", "E3", "G3", "C4"), "A": ("A2", "C#3", "E3", "A3"),
+          "A7": ("A2", "C#3", "E3", "G3"), "Am": ("A2", "C3", "E3", "A3"), "Bb": ("Bb2", "D3", "F3", "Bb3"), "A5": ("A2", "E3", "A3", "E4")}
+VIOLINS = {"Dm": ("D4", "F4", "A4", "D5"), "F": ("C4", "F4", "A4", "C5"), "Gm": ("D4", "G4", "Bb4", "D5"), "C": ("C4", "E4", "G4", "C5"), "A": ("C#4", "E4", "A4", "C#5"),
+           "A7": ("C#4", "E4", "G4", "C#5"), "Am": ("C4", "E4", "A4", "C5"), "Bb": ("D4", "F4", "Bb4", "D5"), "A5": ("A3", "E4", "A4", "E5")}
+RUNNING = ("0 0 2 0 0 2 3 2", "0 0 2 0 1 0 2 1", "0 0 2 3 2 0 2 1", "0 2 0 2 3 2 1 0")
+LEAPING = ("0 3 2 0 3 2 0 2", "0 2 3 0 2 3 1 2", "0 3 2 0 3 2 3 1", "0 2 3 2 0 2 3 2")
+PULSE = ("0 . 0 0 . 0 0 .", "0 . 0 0 . 0 2 1")
+GLINTS = (". 2 2 . 2 2 . 2", ". 2 2 . 3 3 . 2", ". 1 2 . 1 2 . 3")
+WHIRL = ("0 1 2 3 2 1 2 3", "3 2 1 2 3 2 1 0", "0 2 1 3 2 3 1 2", "3 1 2 0 1 2 3 2")
+DARE_VIOLINS = [
+    "r:8", "r:2 'D5:1 E5:1 'F5:2 r:2", "r:6 'C5:1 'F5:1", "'C5:1 'D5:1 'E5:1 'F5:1 'G5:1 'A5:1 'C6:2",
+    "'D5:2 'Bb4:1 'D5:1 'G5:2 'D5:2", "'C5:2 'G4:1 'C5:1 'E5:2 'G5:2", "'F5:3 'D5:1 'E5:3 r:1", "'A5:1 'G5:1 'E5:1 'C#5:1 'E5:1 'C#5:1 'A4:2",
+    "'F5:2 'D5:1 'F5:1 'A5:2 'F5:2", "'E5:2 'C5:1 'E5:1 'A5:2 'E5:2", "'D5:1 'A4:1 'D5:1 'F5:1 'D5:2 r:2",
+]
+# Nobody plays the tune, but it climbs.
+CLIMB = ["'D5:1 'D5:1 'D5:1 'D5:1 'D5:1 'D5:1 'D5:1 'D5:1", "'D5:1 'D5:1 'F5:1 'D5:1 'D5:1 'F5:1 'D5:1 'F5:1", "'G5:1 'G5:1 'D5:1 'G5:1 'G5:1 'D5:1 'G5:1 'Bb5:1", "'A5:1 'A5:1 'E5:1 'A5:1 'A5:1 'A5:1 'A5:2"]
+# For once the violins are of the same mind as the horns, an octave above, without ceasing to run.
+PROUD_VIOLINS = [bar.replace("4:", "5:").replace("3:4", "4:4") for bar in [
+    "'C4:2 'F4:3 G4:1 'A4:2", "~:2 'G4:1 F4:1 'G4:4", "'D4:2 'F4:3 G4:1 'A4:2", "'Bb4:3 A4:1 'F4:4"]] + [
+    "'C5:2 'F5:3 A5:1 'C6:2", "~:4 Bb5:2 'G5:2", "'A5:3 G5:1 'F5:4", "'G5:2 'F5:1 D5:1 'Bb4:4", "'A4:1 'C#5:1 'E5:1 'A5:1 r:4",
+]
+IN_THREE_SAW = ("0 2 3 0 2 3", "0 2 3 2 1 2", "0 3 2 0 3 2", "0 2 1 2 3 2")
+
 BASS = {"Dm": ((0, "D2", 2), (3, "D2", 1), (6, "A1", 2)), "Bb": ((0, "Bb1", 2), (3, "Bb1", 1), (6, "F2", 2)), "A": ((0, "A1", 2), (3, "A1", 1), (6, "E2", 2)),
         "A7": ((0, "A1", 2), (3, "A1", 1), (6, "E2", 2)), "C": ((0, "C2", 2), (3, "C2", 1), (6, "G1", 2)), "F": ((0, "F1", 2), (3, "F1", 1), (6, "C2", 2)),
         "Gm": ((0, "G1", 2), (3, "G1", 1), (6, "D2", 2)), "Am": ((0, "A1", 2), (3, "A1", 1), (6, "E2", 2)), "A5": ((0, "A1", 2),)}
@@ -84,30 +111,42 @@ CANTER = [((0, "low", .9), (3, "mid", .55), (5, "low", .5)), ((0, "low", .85), (
 ROLL = [((0, "low", 1),), ((3, "mid", .5), (6, "low", .8)), ((0, "low", .9), (6, "mid", .6)),
         ((0, "low", .9), (4, "mid", .6), (5, "mid", .7), (6, "low", .85), (7, "low", 1))]
 
+
+
+def driven(drums, bar=8):
+    """The same drums, with something shaken between the beats: it is what keeps one from sitting down."""
+    return [tuple(blows) + tuple((quaver, "shake", .75) for quaver in range(1, bar, 2)) for blows in drums]
+
+
 PIECE = {
-    "bar": 8, "loudness": -16.5, "sway": .25, "hall": 1.5, "bass": BASS, "scale": "D E F G A Bb C",
-    "stage": {"guitar": (-.4, .12), "horns": (-.1, .32), "trombones": (.35, .3), "trumpets": (.25, .36), "flute": (.3, .28), "clarinet": (-.25, .25), "bass": (-.05, .08), "drums": (.08, .25)},
-    "levels": {"guitar": -20, "horns": -20, "trombones": -24, "trumpets": -24.5, "flute": -20.5, "clarinet": -22, "bass": -21, "drums": -20.5},
+    "bar": 8, "loudness": -16.5, "sway": .15, "hall": 1.5, "bass": BASS, "scale": "D E F G A Bb C",
+    "stage": {"guitar": (-.4, .12), "horns": (-.1, .32), "trombones": (.35, .3), "trumpets": (.25, .36), "flute": (.3, .28), "clarinet": (-.25, .25), "cellos": (.3, .16), "violins": (-.3, .22), "bass": (-.05, .08), "drums": (.08, .25)},
+    "levels": {"cellos": -20, "violins": -21, "guitar": -23.5, "horns": -20, "trombones": -24, "trumpets": -24.5, "flute": -20.5, "clarinet": -22, "bass": -21, "drums": -18.5},
     "blocks": [
         {"opening": True, "sections": [
-            {"horns": DARE, "chords": DARE_CHORDS, "pickings": "gallop stop gallop2 stop gallop gallop3 gallop2 stop gallop gallop3 stop", "bass": True, "drums": DARE_DRUMS, "loudness": .92, "pulse": 146},
-            {"flute": FEINT, "clarinet": PARRY, "behind": (), "chords": FEINT_CHORDS, "pickings": "gallop2 gallop gallop3 gallop gallop2 gallop stop", "bass": True, "drums": LIGHT,
-             "loudness": .84, "pulse": 146},
+            {"horns": DARE, "chords": DARE_CHORDS, "pickings": "gallop stop gallop2 stop gallop gallop3 gallop2 stop gallop gallop3 stop", "bass": True,
+             "cellos": saw(DARE_CHORDS[:-1], RUNNING, CELLOS) + ["'D3:1 'D3:1 'A3:1 'D3:1 'D3:2 r:2"], "violins": DARE_VIOLINS, "accents": (0, 3, 6),
+             "drums": driven(DARE_DRUMS), "loudness": (.88, .98), "pulse": 160},
+            {"flute": FEINT, "clarinet": PARRY, "behind": (), "chords": FEINT_CHORDS, "pickings": "gallop2 gallop gallop3 gallop gallop2 gallop stop", "bass": True, "drums": driven(LIGHT[:6]) + LIGHT[6:7],
+             "cellos": saw(FEINT_CHORDS[:-1], PULSE, CELLOS) + ["'D3:2 r:6"], "violins": saw(FEINT_CHORDS[:-1], GLINTS, VIOLINS) + ["r:8"], "accents": (0, 3, 6), "loudness": .9, "pulse": 162},
         ]},
         {"sections": [
-            {"horns": BLOWS, "trombones": UNDER_BLOWS, "trumpets": JEER, "behind": (), "chords": BLOWS_CHORDS, "pickings": "gallop3 gallop3 gallop3 stop gallop3 gallop3 gallop stop",
-             "bass": True, "drums": TOGETHER, "loudness": (.88, 1), "pulse": 148},
-            {"chords": CIRCLING_CHORDS, "trombones": STABS, "horns": WATCHING, "behind": ("horns",), "pickings": "gallop stop gallop3 stop", "bass": True, "drums": ROLL,
-             "loudness": (.72, .92), "pulse": 146},
+            {"horns": BLOWS, "trombones": UNDER_BLOWS, "trumpets": JEER, "cellos": saw(BLOWS_CHORDS, LEAPING, CELLOS), "violins": saw(BLOWS_CHORDS, WHIRL, VIOLINS), "accents": (0, 3, 6), "behind": ("violins",), "chords": BLOWS_CHORDS, "pickings": "gallop3 gallop3 gallop3 stop gallop3 gallop3 gallop stop",
+             "bass": True, "drums": driven(TOGETHER), "loudness": (.92, 1.03), "pulse": 162},
+            {"chords": CIRCLING_CHORDS, "trombones": STABS, "horns": WATCHING, "behind": ("horns", "violins"), "pickings": "gallop stop gallop3 stop", "bass": True, "drums": driven(ROLL),
+             "cellos": saw(CIRCLING_CHORDS, RUNNING, CELLOS), "violins": CLIMB, "accents": (0, 3, 6), "loudness": (.74, 1), "pulse": 162},
         ]},
         {"sections": [
-            {"horns": PROUD, "trombones": SCHEMING, "behind": ("trombones",), "chords": PROUD_CHORDS, "pickings": "gallop2 gallop gallop2 gallop3 gallop gallop2 gallop gallop3 stop", "bass": True,
-             "drums": LIGHT, "loudness": .92, "pulse": 147},
-            {"flute": FEINT_AGAIN, "clarinet": PARRY_AGAIN, "trombones": BITES, "behind": ("trombones",), "chords": FEINT_CHORDS, "pickings": "gallop gallop2 gallop3 gallop gallop2 gallop stop",
-             "bass": True, "drums": TOGETHER[4:6] + LIGHT[2:4] + TOGETHER[4:5] + TOGETHER[6:], "loudness": (.88, 1), "pulse": 148},
+            {"horns": PROUD, "trombones": SCHEMING, "cellos": saw(PROUD_CHORDS[:-1], LEAPING, CELLOS) + ["'A2:2 r:6"], "violins": beaten(PROUD_VIOLINS), "accents": (0, 3, 6), "behind": ("trombones", "violins"), "chords": PROUD_CHORDS, "pickings": "gallop2 gallop gallop2 gallop3 gallop gallop2 gallop gallop3 stop", "bass": True,
+             "drums": driven(LIGHT), "loudness": .96, "pulse": 162},
+            {"flute": FEINT_AGAIN, "clarinet": PARRY_AGAIN, "trombones": BITES, "cellos": saw(FEINT_CHORDS[:-1], RUNNING, CELLOS) + ["'D3:2 r:6"], "violins": saw(FEINT_CHORDS[:-1], GLINTS, VIOLINS) + ["r:8"],
+             "accents": (0, 3, 6), "behind": ("trombones",), "chords": FEINT_CHORDS, "pickings": "gallop gallop2 gallop3 gallop gallop2 gallop stop",
+             "bass": True, "drums": driven(TOGETHER[4:6] + LIGHT[2:4] + TOGETHER[4:5] + TOGETHER[6:7]) + TOGETHER[7:], "loudness": (.92, 1.03), "pulse": 164},
         ]},
         {"sections": [
-            {"bar": 6, "clarinet": IN_THREE, "flute": IN_THREE_FLUTE, "horns": LAST_WORD, "behind": (), "chords": IN_THREE_CHORDS, "pickings": "canter", "bass": True, "drums": CANTER, "loudness": (.8, .95), "pulse": 148},
+            {"bar": 6, "clarinet": IN_THREE, "flute": IN_THREE_FLUTE, "horns": LAST_WORD, "behind": (), "chords": IN_THREE_CHORDS, "pickings": "canter", "bass": True, "drums": driven(CANTER, 6),
+             "cellos": saw(IN_THREE_CHORDS[:-1], IN_THREE_SAW, CELLOS) + ["'A2:2 r:4"], "violins": ["r:6"] * 4 + saw(IN_THREE_CHORDS[4:-1], (". 2 2 . 2 2", ". 2 3 . 3 2"), VIOLINS) + ["'A4:2 r:4"],
+             "accents": (0, 3), "loudness": (.84, 1), "pulse": 164},
         ]},
     ],
 }

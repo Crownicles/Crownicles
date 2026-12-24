@@ -41,8 +41,8 @@ LAUGHTER = [
     "r:6 'G4:1 C5:1", "r:4 'A4:1 C5:1 'F5:2", "'F5:1 E5:1 'D5:1 C5:1 'B4:2 'G4:2", "'E5:2 r:2 'D5:1 C5:1 'A4:1 F#4:1",
 ]
 
-# Everyone claps, nobody sings; then a flute remembers how it started.
-CLAPPING_CHORDS = ["Em", "C", "Am", "D7"]
+# Only the tambourine is left, nobody sings; then a flute remembers how it started.
+TAPPING_CHORDS = ["Em", "C", "Am", "D7"]
 REMEMBER = ["r:8", "r:8", "r:4 'E5:2 'C5:2", "'D5:2 r:2 'D5:1 E5:1 F#5:1 A5:1"]
 
 LAST = [
@@ -77,15 +77,15 @@ JINGLE = [((2, "tambourine", .7), (6, "tambourine", .8)), ((2, "tambourine", .7)
           ((2, "tambourine", .7), (6, "tambourine", .8)), ((2, "tambourine", .7), (3, "shake", .5), (6, "tambourine", .75)),
           ((2, "tambourine", .75), (6, "tambourine", .8), (7, "shake", .5)), (), ((2, "tambourine", .6),), ((2, "tambourine", .7), (4, "tambourine", .8))]
 WHISPER = [((2, "shake", .6), (6, "shake", .6)), ((2, "shake", .6), (5, "shake", .5), (6, "shake", .6)), ((2, "shake", .6),), ()]
-HANDS = [((0, "low", .4), (2, "clap", .7), (6, "clap", .75)), ((2, "clap", .7), (5, "clap", .5), (6, "clap", .75)),
-         ((0, "low", .4), (2, "clap", .7), (6, "clap", .75), (7, "shake", .6)), ((2, "clap", .75), (4, "clap", .6), (5, "clap", .65), (6, "clap", .8))]
-CROWD = [((0, "low", .35), (2, "clap", .6), (4, "low", .3), (6, "tambourine", .8), (7, "shake", .6)),
-         ((0, "low", .35), (2, "clap", .6), (4, "low", .3), (5, "shake", .5), (6, "clap", .6)),
-         ((0, "low", .35), (2, "tambourine", .7), (4, "low", .3), (6, "clap", .65)),
-         ((0, "low", .35), (2, "clap", .6), (4, "clap", .5), (5, "clap", .55), (6, "clap", .7)),
-         ((0, "low", .4), (2, "tambourine", .75), (4, "low", .3), (6, "clap", .6), (7, "shake", .6)),
-         ((0, "low", .35), (2, "clap", .6), (4, "low", .3), (6, "tambourine", .8)),
-         ((0, "low", .35), (2, "clap", .65), (4, "clap", .6), (6, "clap", .7)), ((0, "low", .4), (2, "clap", .6), (4, "clap", .8))]
+TAPPING = [((0, "low", .4), (2, "tambourine", .6), (6, "tambourine", .65)), ((2, "tambourine", .6), (5, "shake", .5), (6, "tambourine", .7)),
+           ((0, "low", .4), (2, "tambourine", .6), (6, "tambourine", .7), (7, "shake", .6)), ((2, "tambourine", .65), (4, "shake", .6), (5, "shake", .65), (6, "tambourine", .8))]
+CROWD = [((0, "low", .4), (2, "tambourine", .65), (4, "low", .35), (6, "tambourine", .8), (7, "shake", .6)),
+         ((0, "low", .4), (2, "tambourine", .6), (4, "low", .35), (5, "shake", .5), (6, "tambourine", .7)),
+         ((0, "low", .4), (2, "tambourine", .7), (3, "shake", .5), (4, "low", .35), (6, "tambourine", .75)),
+         ((0, "low", .4), (2, "tambourine", .6), (4, "mid", .35), (5, "mid", .4), (6, "tambourine", .8)),
+         ((0, "low", .45), (2, "tambourine", .75), (4, "low", .35), (6, "tambourine", .7), (7, "shake", .6)),
+         ((0, "low", .4), (2, "tambourine", .65), (4, "low", .35), (6, "tambourine", .8)),
+         ((0, "low", .4), (2, "tambourine", .7), (4, "mid", .4), (6, "tambourine", .8)), ((0, "low", .45), (2, "tambourine", .65), (4, "tambourine", .8))]
 
 PIECE = {
     "bar": 8, "loudness": -17, "swing": .16, "sway": .5, "hall": 1.1, "scale": "G A B C D E F#", "bass": BASS,
@@ -102,7 +102,7 @@ PIECE = {
         ]},
         {"sections": [
             {"tuba": SPEECH, "trombones": SPEECH_ABOVE, "clarinet": LAUGHTER, "behind": (), "chords": SPEECH_CHORDS, "pickings": "polka polka4 polka", "loudness": .85, "pulse": 124},
-            {"flute": REMEMBER, "chords": CLAPPING_CHORDS, "pickings": "polka3 polka2 polka4", "bass": True, "drums": HANDS, "loudness": (.74, .86), "pulse": 130},
+            {"flute": REMEMBER, "chords": TAPPING_CHORDS, "pickings": "polka3 polka2 polka4", "bass": True, "drums": TAPPING, "loudness": (.74, .86), "pulse": 130},
             {"clarinet": LAST, "flute": ABOVE, "behind": (), "tuba": TUBA, "chords": TUNE_CHORDS, "pickings": "polka2 polka polka4", "bass": True, "drums": CROWD,
              "loudness": (.88, 1), "pulse": 135},
         ]},

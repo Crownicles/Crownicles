@@ -22,10 +22,7 @@ from performance import record
 
 OUTPUT = Path(__file__).resolve().parents[2] / "assets" / "audio" / "music"
 BLOCKS = OUTPUT / "blocks.json"
-PIECES = ("road", "city", "forest", "water", "mountain", "castle", "island", "fight")
-
-# Heard in the player of the Tools repository only, until one of them replaces the piece of the app.
-TRIALS = ("fight_fast",)
+PIECES = ("road", "city", "forest", "water", "mountain", "castle", "island", "fight", "boss")
 CEILING = .84
 
 
@@ -57,5 +54,5 @@ if __name__ == "__main__":
         sys.exit("The instruments of GarageBand are not installed on this machine.")
     OUTPUT.mkdir(parents=True, exist_ok=True)
     known = json.loads(BLOCKS.read_text()) if BLOCKS.exists() else {}
-    known |= {piece: publish(piece) for piece in sys.argv[1:] or PIECES + TRIALS}
-    BLOCKS.write_text(json.dumps({piece: known[piece] for piece in PIECES + TRIALS if piece in known}, indent="\t") + "\n")
+    known |= {piece: publish(piece) for piece in sys.argv[1:] or PIECES}
+    BLOCKS.write_text(json.dumps({piece: known[piece] for piece in PIECES if piece in known}, indent="\t") + "\n")

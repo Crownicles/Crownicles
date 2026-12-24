@@ -14,7 +14,8 @@ const PIECE_FILES: Record<MusicPiece, number> = {
 	mountain: require("../../assets/audio/music/mountain.m4a"),
 	castle: require("../../assets/audio/music/castle.m4a"),
 	island: require("../../assets/audio/music/island.m4a"),
-	fight: require("../../assets/audio/music/fight.m4a")
+	fight: require("../../assets/audio/music/fight.m4a"),
+	boss: require("../../assets/audio/music/boss.m4a")
 };
 
 /** Under the sounds: a presence, not a concert. */
@@ -78,7 +79,7 @@ class Music {
 	/** A place goes on where it was left; a fight is a new one every time. */
 	private silence(piece: MusicPiece): void {
 		const loop = this.loopOf(piece);
-		if (piece === MUSIC_PIECES.FIGHT) {
+		if (piece === MUSIC_PIECES.FIGHT || piece === MUSIC_PIECES.BOSS) {
 			loop.rewind();
 			return;
 		}

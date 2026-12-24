@@ -4,7 +4,7 @@ slurred to the one before.
 A piece is made of blocks: a block is told from its first bar to its last chord, then the app draws another one."""
 import numpy as np
 
-from orchestra import RANDOM, RATE, Bassist, Drums, Guitarist, Strings, Winds, midi, mix
+from orchestra import RANDOM, RATE, Bassist, Bows, Drums, Guitarist, Strings, Winds, midi, mix
 
 # The left hand, string by string from the lowest (tuned down to D) to the highest; None is a string left alone.
 SHAPES = {
@@ -106,7 +106,8 @@ class Performance:
             "trombones": Winds(brass + "Trombones+.exs", "Legato:Mezzo Forte", seconds, -.03, .03, .2, "Staccato:Mezzo Forte"),
             "trumpets": Winds(brass + "Trumpets+.exs", "Legato:Mezzo Forte", seconds, -.03, .03, .18, "Staccato:Mezzo Forte"),
             "tuba": Winds(brass + "Tuba Solo+.exs", "Legato:Mezzo Forte", seconds, -.03, .025, .12, "Staccato:Mezzo Forte"),
-            "violins": Winds("09 Orchestral/09 Strings/String Ensemble.exs", "STRINGS SUS f", seconds, -.05, .06, .22),
+            "violins": Bows(seconds),
+            "cellos": Bows(seconds),
         }
         self.guitarist, self.bassist = Guitarist(seconds), Bassist(seconds)
         self.strings, self.drums = Strings(seconds), Drums(seconds)
@@ -116,14 +117,14 @@ class Performance:
         swing = self.piece.get("swing", 0)
         return position + (swing * RANDOM.uniform(.8, 1.2) if swing and position % 2 == 1 else 0)
 
-    def sing(self, player, bar, start, quaver, loudness):
+    def sing(self, player, bar, start, quaver, loudness, accents):
         for position, note, length, tongued in notes_of(bar):
             begin, end = self.swung(position), self.swung(position + length)
             if note == "~":
                 last = player.notes[-1]
                 last[2] = start + end * quaver - last[1]
                 continue
-            weight = 1.05 if position == 0 else .96 if length > 1 else .88
+            weight = 1.05 if position in accents else .96 if length > 1 else .88 if accents == (0,) else .74
             short = .8 if tongued and self.piece.get("swing") and length < 3 else .97
             player.sing(note, start + begin * quaver, (end - begin) * quaver * short, loudness * weight * (1 + .008 * (midi(note) - 69)), tongued)
 
@@ -188,7 +189,7 @@ class Performance:
         for name, player in self.singers.items():
             if name in section:
                 behind = name in section.get("behind", ("clarinet",) if "flute" in section and not section["flute"][index].startswith("r:6") else ())
-                self.sing(player, section[name][index], clock, quaver, loudness * (.72 if behind else 1))
+                self.sing(player, section[name][index], clock, quaver, loudness * (.72 if behind else 1), section.get("accents", (0,)))
 
     def play_section(self, section, clock):
         count = max(len(part) for name, part in section.items() if isinstance(part, list) and name != "drums")

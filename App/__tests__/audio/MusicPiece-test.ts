@@ -1,5 +1,5 @@
 import {
-	MUSIC_PIECES, pieceOfPlace
+	MUSIC_PIECES, pieceOfFight, pieceOfPlace
 } from "@/src/audio/MusicPiece";
 
 describe("piece of a place", () => {
@@ -38,5 +38,12 @@ describe("piece of a place", () => {
 		expect(pieceOfPlace({
 			inCity: false, mapTypeId: "ro"
 		})).toBe(MUSIC_PIECES.ROAD);
+	});
+});
+
+describe("piece of a fight", () => {
+	it("keeps the music of the bosses for them", () => {
+		expect(pieceOfFight("spiritTree")).toBe(MUSIC_PIECES.BOSS);
+		expect(pieceOfFight(undefined)).toBe(MUSIC_PIECES.FIGHT);
 	});
 });

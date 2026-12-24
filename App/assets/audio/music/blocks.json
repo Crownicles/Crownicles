@@ -161,44 +161,44 @@
 	"fight": [
 		{
 			"start": 0.0,
-			"end": 29.671,
+			"end": 26.915,
 			"opening": true
 		},
 		{
-			"start": 34.671,
-			"end": 54.305,
+			"start": 31.915,
+			"end": 49.74,
 			"opening": false
 		},
 		{
-			"start": 59.305,
-			"end": 85.442,
+			"start": 54.74,
+			"end": 78.367,
 			"opening": false
 		},
 		{
-			"start": 90.442,
-			"end": 105.082,
+			"start": 83.367,
+			"end": 96.562,
 			"opening": false
 		}
 	],
-	"fight_fast": [
+	"boss": [
 		{
 			"start": 0.0,
-			"end": 22.237,
+			"end": 20.72,
 			"opening": true
 		},
 		{
-			"start": 27.237,
-			"end": 46.127,
+			"start": 25.72,
+			"end": 47.324,
 			"opening": false
 		},
 		{
-			"start": 51.127,
-			"end": 72.988,
+			"start": 52.324,
+			"end": 79.092,
 			"opening": false
 		},
 		{
-			"start": 77.988,
-			"end": 104.122,
+			"start": 84.092,
+			"end": 105.712,
 			"opening": false
 		}
 	]

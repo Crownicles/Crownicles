@@ -4,7 +4,7 @@ import {
 import { AppState } from "react-native";
 import { music } from "@/src/audio/Music";
 import {
-	MUSIC_PIECES, MusicPiece, pieceOfPlace
+	MusicPiece, pieceOfFight, pieceOfPlace
 } from "@/src/audio/MusicPiece";
 import { Sounds } from "@/src/audio/Sounds";
 import {
@@ -51,7 +51,7 @@ function useMusicPiece(): MusicPiece | null {
 		return null;
 	}
 	if (fight.visible) {
-		return isFightDecided(fight) || fight.error ? null : MUSIC_PIECES.FIGHT;
+		return isFightDecided(fight) || fight.error ? null : pieceOfFight(fight.introduction?.opponent.monsterId);
 	}
 	return place;
 }
