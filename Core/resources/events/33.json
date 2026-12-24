@@ -96,7 +96,8 @@
           "tags": [
             "bigFeast",
             "drinkAlcohol"
-          ]
+          ],
+          "petLove": 1
         },
         "10": {
           "requirements": {
