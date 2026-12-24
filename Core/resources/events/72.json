@@ -406,6 +406,19 @@
           "petLove": 1,
           "effect": "occupied",
           "lostTime": 90
+        },
+        "16": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ],
+            "excludedPetTypeIds": [
+              13
+            ]
+          },
+          "money": 160,
+          "effect": "occupied",
+          "lostTime": 30
         }
       }
     },

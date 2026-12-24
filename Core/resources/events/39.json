@@ -311,6 +311,18 @@
           "effect": "injured",
           "health": -55,
           "money": -100
+        },
+        "10": {
+          "requirements": {
+            "speed": {
+              "min": 135
+            },
+            "equipment": [
+              "light"
+            ]
+          },
+          "money": 200,
+          "karma": -10
         }
       }
     },

@@ -37,6 +37,7 @@ describe("heavy armor told by an outcome", () => {
 		["a paladin who swapped their armor for a robe", LUMINOUS_PALADIN, ARCHMAGE_ROBE, false]
 	])("for %s", (_who, classId, armor, expected) => {
 		expect(carries(OUTCOME_EQUIPMENT.HEAVY_ARMOR, classId, { armor })).toBe(expected);
+		expect(carries(OUTCOME_EQUIPMENT.LIGHT, classId, { armor })).toBe(!expected);
 	});
 });
 

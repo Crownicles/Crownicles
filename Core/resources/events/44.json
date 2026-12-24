@@ -265,6 +265,15 @@
           },
           "money": 300,
           "karma": -14
+        },
+        "11": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "effect": "soaked",
+          "karma": -8
         }
       }
     },

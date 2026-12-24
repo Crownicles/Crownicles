@@ -232,6 +232,15 @@
           },
           "money": 180,
           "karma": -10
+        },
+        "7": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "randomItem": {},
+          "karma": -10
         }
       }
     },

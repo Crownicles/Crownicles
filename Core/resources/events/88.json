@@ -201,6 +201,13 @@
             ]
           },
           "petLove": 1
+        },
+        "12": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          }
         }
       }
     },

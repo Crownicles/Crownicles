@@ -47,7 +47,8 @@ function isArmoredClass(id) {
  * A profile does not record its items: its weapon is taken for granted, its heavy armor comes from its class
  */
 function isEquipmentCarried(equipment, profile) {
-	return !equipment.includes("heavyArmor") || isArmoredClass(profile.class);
+	const isArmored = isArmoredClass(profile.class);
+	return !(equipment.includes("heavyArmor") && !isArmored) && !(equipment.includes("light") && isArmored);
 }
 
 function isEquipmentValid(req, profile) {

@@ -2181,7 +2181,8 @@
           "6": "Vous attrapez la bourse de Price en passant, mais il sent le geste et se retourne. Vous filez dans la foule du port, et il renonce à vous suivre. Dans votre course, la bourse s'est ouverte : il n'y reste plus qu'une partie des pièces.",
           "7": "Price vous attrape le poignet au moment où vos doigts frôlent sa bourse. Il vous lâche, recule d'un pas et dégaine : sur le port, on ne vole pas un mercenaire sans en payer le prix.",
           "8": "Price saisit votre main sur sa bourse. Quand il vous lâche, vous vous mettez en garde au lieu de fuir. Il appelle les marins à venir voir ce que vaut son épée. Il dégaine, et les marins s'écartent pour faire cercle autour de vous.",
-          "9": "Price vous surprend la main sur sa bourse. Trop fatigué pour vous défendre, vous ne parez aucun de ses coups, et il ne s'arrête que quand vous vous effondrez sur les pavés. Il repart avec votre bourse. Vous vous relevez à grand-peine en vous tenant les côtes : même respirer vous fait mal."
+          "9": "Price vous surprend la main sur sa bourse. Trop fatigué pour vous défendre, vous ne parez aucun de ses coups, et il ne s'arrête que quand vous vous effondrez sur les pavés. Il repart avec votre bourse. Vous vous relevez à grand-peine en vous tenant les côtes : même respirer vous fait mal.",
+          "10": "Vous attendez qu'un marchand vienne parler escorte et tarifs avec Price. Sans armure pour vous trahir, vous passez dans son dos, dénouez le cordon de sa bourse et reculez sans un bruit. Il marchande encore quand vous disparaissez derrière les filets."
         },
         "fights": {
           "7": {
@@ -2620,7 +2621,8 @@
           "7": "Vous vous approchez pour le pousser, mais il vous voit arriver du coin de l'œil et vous reconnaît : on parle de vos mauvais coups jusqu'au Village Coco. Il se retourne, sa pierre brandie à deux mains, et vous jugez plus prudent de passer votre chemin.",
           "8": "Vous vous approchez pour le pousser et faites avancer votre familier pour lui barrer le passage. Entre la fosse et la bête, le plongeur choisit la fosse : il saute de lui-même, pierre comprise. Il remonte à l'abri du rocher, hors de votre portée, et ne bouge plus tant que vous êtes sur la berge.",
           "9": "Vous le poussez de toutes vos forces. Sa pierre lui échappe, la cordelette casse, et il tombe au-delà de la fosse, en plein courant, qui l'emporte jusqu'au bout de sa corde. Vous devez tirer un long moment pour le ramener sur le rocher, où il s'effondre, trop épuisé pour vous maudire.",
-          "10": "D'une bourrade dans le dos, vous l'envoyez dans la fosse, et sa pierre l'entraîne au fond. Le temps qu'il défasse sa cordelette, vous avez ramassé la bourse posée sur ses habits et disparu derrière les rochers. Son cri de rage remonte avant lui."
+          "10": "D'une bourrade dans le dos, vous l'envoyez dans la fosse, et sa pierre l'entraîne au fond. Le temps qu'il défasse sa cordelette, vous avez ramassé la bourse posée sur ses habits et disparu derrière les rochers. Son cri de rage remonte avant lui.",
+          "11": "Vous le poussez dans le dos, mais il attrape votre manche en basculant et vous entraîne dans la fosse. Rien de lourd ne vous tire vers le fond : vous remontez aussitôt, pendant qu'il se débat avec la pierre attachée à sa cheville. Vous regagnez la berge avant lui et détalez, trempé jusqu'aux os."
         }
       },
       "watch": {
@@ -3119,7 +3121,8 @@
           "5": "Un tintement vous tire d'un profond sommeil. Vous voyez un rôdeur s'enfuir en refermant le poing sur une poignée de pièces. À votre ceinture, votre bourse rebondie pend grande ouverte.",
           "6": "Vous vous rendormez, votre familier couché près de vous. Il relève soudain la tête, renifle l'air, puis vous pousse du museau jusqu'à ce que vous ouvriez les yeux : un inconnu est penché sur votre sac. Surpris, l'homme s'éloigne en hâte, et vous finissez votre sieste la main sur votre bourse.",
           "7": "Pendant votre sieste, votre familier se glisse dans la source pour se rafraîchir. Il en remonte avec une bague d'or accrochée à lui. Un noble qui se baignait là la reconnaît aussitôt : il l'avait perdue au fond de l'eau. Ravi, il vous réveille et vous donne une bourse bien garnie pour la peine.",
-          "8": "Peu habitué au désert, vous vous rendormez sans prendre garde au soleil qui tourne. Quand vous rouvrez les yeux, l'ombre du cocotier s'est déplacée, et vous cuisez en plein soleil, la tête lourde et la peau rougie."
+          "8": "Peu habitué au désert, vous vous rendormez sans prendre garde au soleil qui tourne. Quand vous rouvrez les yeux, l'ombre du cocotier s'est déplacée, et vous cuisez en plein soleil, la tête lourde et la peau rougie.",
+          "9": "Il fait trop chaud pour se rendormir, même à l'ombre. Sans armure à retirer, vous vous laissez glisser dans la source, de l'eau jusqu'au cou, et finissez votre sieste la nuque calée sur une pierre plate. Quand vous en sortez, bien plus tard, le soleil sèche vos vêtements en quelques pas."
         }
       },
       "leave": {
@@ -3308,7 +3311,8 @@
           "9": "En archer de métier, vous corrigez d'un geste la posture de chaque enfant. Vous aidez le plus petit à tendre la corde, et lui aussi touche la botte de foin. Les mères montent du lavoir voir ce prodige. Celle de l'aînée, qui rêve de voir sa fille entrer un jour dans la garde, court chez elle et revient avec un objet de famille de grande valeur : elle tient à vous l'offrir.",
           "10": "Au lavoir, une des mères vous reconnaît et crie à sa fille de garder son arc : les voyageurs de l'auberge racontent que rien n'est en sûreté près de vous. L'aînée serre l'arc contre elle et vous montre de loin comment elle tire. Elle touche la botte de foin du premier coup, et vous repartez sans avoir rien appris à personne.",
           "11": "Au lavoir, une des mères vous reconnaît : jusque dans les cuisines de l'auberge, on vante votre bonté. Rassurées, les mères vous confient la bande, et vous passez des heures à apprendre aux enfants à viser. Après la leçon, elles vous invitent à souper au bord du lavoir, et vous faites halte à Boug-Coton.",
-          "12": "Pour montrer l'exemple, vous tirez la première flèche, mais une rafale la dévie dans la fourche du vieux chêne. Votre familier grimpe et fait tomber la flèche, sous les acclamations de la bande. Vous le félicitez d'une caresse, puis vous prenez le temps de déplacer la botte de foin pour reprendre la leçon loin du chêne."
+          "12": "Pour montrer l'exemple, vous tirez la première flèche, mais une rafale la dévie dans la fourche du vieux chêne. Votre familier grimpe et fait tomber la flèche, sous les acclamations de la bande. Vous le félicitez d'une caresse, puis vous prenez le temps de déplacer la botte de foin pour reprendre la leçon loin du chêne.",
+          "13": "La première flèche de l'aînée passe au-dessus de la botte de foin et se plante dans le toit du lavoir. Les vieilles tuiles ne porteraient pas quelqu'un en armure, mais vous y grimpez sans en casser une. Vous redescendez la flèche entre les dents, sous les applaudissements des mères, et les enfants visent aussitôt le toit pour vous voir recommencer."
         }
       }
     }
@@ -4432,7 +4436,8 @@
           "2": "Vous lui proposez de vous bénir en chemin, pour ne pas vous attarder. Donia trottine à vos côtés en agitant son bâton, mais vous marchez trop vite pour elle : elle finit par s'arrêter, essoufflée, et vous souhaite bonne route.",
           "3": "Plutôt que de vous laisser bénir, vous lui proposez de bénir votre armure. Ravie, Donia abat trois fois son bâton sur votre protection, de toutes ses forces. Vous ne sentez rien, et c'est elle qui repart en se frottant le poignet.",
           "4": "Votre familier fascine Donia. Elle en oublie sa bénédiction et passe un long moment à l'observer en lui parlant à voix basse. Vous attendez qu'elle ait fini. Elle repart enfin, ravie, en vous souhaitant bonne route.",
-          "5": "Vous lui demandez une bénédiction rapide, sans rituel. Un peu vexée, Donia vous tapote l'épaule de son bâton et repart sans se retourner."
+          "5": "Vous lui demandez une bénédiction rapide, sans rituel. Un peu vexée, Donia vous tapote l'épaule de son bâton et repart sans se retourner.",
+          "6": "Plutôt qu'une bénédiction, vous proposez à Donia une danse. Rien de lourd ne vous gêne, et vous tournez avec elle entre les arbres jusqu'à ce qu'elle en oublie son bâton. Hors d'haleine et ravie, elle jure qu'aucun voyageur ne l'avait encore invitée, et tire de sa sacoche un objet qu'elle tient à vous offrir."
         }
       },
       "deny": {
@@ -4639,7 +4644,8 @@
           "3": "Xirtex se réveille au moment où vous ouvrez un coffre. Avant qu'il ne puisse crier, vous le plaquez sur sa natte et l'y maintenez jusqu'à ce qu'il se calme. Puis vous partez avec une bourse bien pleine et un objet de sa collection, sous son regard furieux.",
           "4": "Xirtex vous a fait bon accueil : on lui a dit que vous teniez parole. En forçant un de ses coffres, vous cassez le loquet. Pris de remords, vous le réveillez pour tout lui avouer. L'ermite éclate de rire. Vous lui laissez des pièces en dédommagement et restez un moment à réparer le coffre.",
           "5": "En vous accueillant, Xirtex vous glisse que les caravaniers cachent leurs bourses quand vous passez. Dans la nuit, vous le croyez endormi et prenez la lourde bourse posée près de ses coffres. À peine sorti, vous l'ouvrez au clair de lune : elle est remplie de cailloux plats, qui tintaient comme des pièces. Son rire vous parvient depuis la tente.",
-          "6": "Xirtex se réveille et vous frappe à coups de bâton, mais votre armure arrête chaque coup. Vous fuyez sans demander votre reste, avec les pièces déjà glissées dans votre poche."
+          "6": "Xirtex se réveille et vous frappe à coups de bâton, mais votre armure arrête chaque coup. Vous fuyez sans demander votre reste, avec les pièces déjà glissées dans votre poche.",
+          "7": "Vous attendez que Xirtex ronfle. Sans armure pour cliqueter, vous contournez sa natte à pas de loup et tirez un objet du coffre le plus proche. Puis vous rampez sous la toile, du côté opposé à la natte, et vous disparaissez entre les dunes."
         }
       },
       "clearChannel": {
@@ -4704,7 +4710,8 @@
           "12": "Un palefrenier vous prête un cheval, mais le bord abîmé de la sangle irrite le ventre de la bête. Vous sortez un morceau de cuir de votre sac pour que le palefrenier couvre la partie usée. Vous attendez qu'il ait fini de coudre la pièce pour entrer dans la lice. Après votre passe, il vous paie pour le cuir.",
           "13": "Vous n'avez pas de cheval, et on ne joute pas à pied. Plutôt que de vous renvoyer, le juge vous confie à un jouteur qui cherche un écuyer. Le temps de ses passes, vous lui tendez ses lances et resserrez ses sangles. Il vous paie pour votre peine, en vous souhaitant d'avoir un jour votre propre monture.",
           "14": "Pas besoin de palefrenier : vous entrez dans la lice sur votre cheval. Au premier choc, la lance d'Yvain, un chevalier de renom, vous fait vider les étriers. Votre cheval s'arrête aussitôt, revient vers vous et attend que vous remontiez. La foule l'acclame bien plus que vous, et vous lui flattez l'encolure.",
-          "15": "Pas besoin de palefrenier : vous entrez dans la lice sur votre cheval. Il charge si droit que vous n'avez plus qu'à viser, et vos adversaires mordent la poussière l'un après l'autre. Yseldia, l'épouse du seigneur Gauvain, vous remet la lourde bourse du vainqueur, et vous récompensez votre monture d'une caresse."
+          "15": "Pas besoin de palefrenier : vous entrez dans la lice sur votre cheval. Il charge si droit que vous n'avez plus qu'à viser, et vos adversaires mordent la poussière l'un après l'autre. Yseldia, l'épouse du seigneur Gauvain, vous remet la lourde bourse du vainqueur, et vous récompensez votre monture d'une caresse.",
+          "16": "Un palefrenier vous prête un petit cheval gris. Sans armure sur le dos, il file bien plus vite que le lourd destrier d'Yvain, un chevalier de renom. Trois fois, vous vous couchez sur l'encolure, et sa lance ne rencontre que le vent. La vôtre aussi. Le juge ne sait qui déclarer vainqueur, mais la foule a tant ri qu'elle vous lance des pièces."
         }
       },
       "joinMelee": {
@@ -4835,7 +4842,8 @@
           "7": "Vous criez à l'arnaque et faites avancer votre fauve jusqu'au bord du cercle. La différence saute aux yeux : les bébés tigres du dresseur ont les oreilles pointues, la queue fine et le museau d'un chat. Face à votre fauve, ils font le gros dos et crachent. Les badauds rient, puis réclament ce qu'ils ont mis dans le chapeau. Le dresseur leur laisse sa recette et remballe en vitesse.",
           "8": "Vous criez au scandale, et votre familier s'avance dans le cercle. À sa vue, le dresseur de fauves blêmit, lâche son fouet et court s'enfermer dans sa roulotte. Il n'en ressort pas, et la foule finit par se disperser en riant.",
           "9": "Vous criez qu'on n'a pas le droit de faire claquer un fouet si près de bêtes aussi jeunes. Le dresseur vous fait signe d'approcher et pose l'un des petits dans vos bras, pour vous montrer qu'il va bien. Il ronronne contre vous, et vous repartez rassuré, sans vous demander pourquoi un tigre ronronne.",
-          "10": "Vous criez à l'arnaque. Le dresseur vous met au défi de prendre l'un de ses bébés tigres dans vos bras. À peine l'avez-vous soulevé qu'il vous plante ses griffes dans la main. La foule éclate de rire : pour elle, voilà bien la preuve que c'est un fauve."
+          "10": "Vous criez à l'arnaque. Le dresseur vous met au défi de prendre l'un de ses bébés tigres dans vos bras. À peine l'avez-vous soulevé qu'il vous plante ses griffes dans la main. La foule éclate de rire : pour elle, voilà bien la preuve que c'est un fauve.",
+          "11": "Vous criez à l'arnaque, et le dresseur fait claquer son fouet pour vous chasser. Rien de lourd ne vous gêne : un pas de côté, puis un autre, et la mèche ne claque que dans le vide. La foule bat des mains en cadence, jusqu'à ce que le dresseur s'emmêle dans son propre fouet. On vous lance quelques pièces."
         }
       }
     }
@@ -4962,7 +4970,8 @@
           "4": "Un coup de vent emporte les dessins que Parziter faisait sécher devant sa porte. Vous courez après les feuilles et rattrapez la dernière juste avant qu'elle ne tombe dans la rivière. Parziter récupère ses dessins, un peu froissés, et vous donne quelques pièces.",
           "5": "Le vent arrache une tuile au toit délabré. Elle tombe devant la porte, et Parziter n'ose plus sortir pour aller au puits. Vous prenez son seau. Une autre tuile se brise sur votre armure au passage sans vous faire plier. Vous revenez un peu plus tard avec le seau plein.",
           "6": "Parziter jure qu'un esprit fait trembler sa maison. Vous lui proposez de monter la garde et sortez votre arme : elle se met à luire. Vous restez un moment sur le seuil avec lui. Comme rien ne bouge, Parziter se persuade que vous avez chassé l'esprit. Il vous serre les mains et vous donne quelques pièces.",
-          "7": "Vous prêtez l'oreille avec Parziter : à chaque rafale, un volet mal fermé cogne contre le mur. Vous allez le fermer. Quand vous revenez au seuil, Parziter ne sursaute plus au moindre coup de vent."
+          "7": "Vous prêtez l'oreille avec Parziter : à chaque rafale, un volet mal fermé cogne contre le mur. Vous allez le fermer. Quand vous revenez au seuil, Parziter ne sursaute plus au moindre coup de vent.",
+          "8": "Un nouveau cri sort de la cheminée, et Parziter jure qu'un revenant y habite. Le conduit est trop étroit pour quelqu'un en armure, mais vous vous y glissez et en délogez une chouette, aussi effrayée que lui. Vous ressortez noir de suie. Soulagé, Parziter vous donne quelques pièces et salue la chouette par la fenêtre."
         }
       },
       "explore": {
@@ -5763,7 +5772,8 @@
           "7": "Vous tirez si fort que l'anneau qui retient un côté du filet s'arrache de la voûte, avec des éclats de pierre qui vous tombent sur le pied. Les chaînes s'affaissent de ce côté : vous passez par-dessus en serrant les dents, puis quittez le corridor en boitant, sous les flèches qui ricochent autour de vous.",
           "8": "Vous essayez de tordre un maillon intact à mains nues. Là-haut, un archer vous montre le maillon rongé par la rouille, juste à côté de vos mains. La bande éclate de rire. L'homme en cuirasse fait relever le filet et vous laisse passer sans payer : selon lui, le spectacle valait bien le péage.",
           "9": "Votre familier s'appuie contre le filet de tout son poids. Les maillons rouillés sautent les uns après les autres, et il passe de l'autre côté en piétinant les chaînes, sous les yeux des archers restés bouche bée. Vous le suivez hors du corridor en le flattant de la main.",
-          "10": "Vous allumez au pied de la paroi une poignée de soufre tirée de votre sac. Une fumée âcre monte vers le haut de l'arche, et les bandits reculent du bord en toussant. Vous profitez de ce répit pour ouvrir un maillon rouillé à coups de pierre, puis passez de l'autre côté, la manche sur le nez."
+          "10": "Vous allumez au pied de la paroi une poignée de soufre tirée de votre sac. Une fumée âcre monte vers le haut de l'arche, et les bandits reculent du bord en toussant. Vous profitez de ce répit pour ouvrir un maillon rouillé à coups de pierre, puis passez de l'autre côté, la manche sur le nez.",
+          "11": "Vous tirez sur les chaînes de toutes vos forces, et deux maillons s'écartent à peine. C'est assez pour vous : sans armure pour vous coincer, vous rentrez le ventre et passez à travers les mailles. Là-haut, les archers se penchent, cherchent le trou et se disputent encore quand vous quittez le corridor."
         }
       },
       "payToll": {
@@ -5775,7 +5785,8 @@
           "3": "Un panier descend du haut de l'arche au bout d'une corde. L'homme en cuirasse jette un œil à votre armure et augmente le prix : selon lui, trop de ses flèches s'abîment sur les voyageurs en armure. Sous la menace des arcs, vous payez, puis le filet remonte, et vous passez sous l'arche.",
           "4": "Un panier descend du haut de l'arche au bout d'une corde. En vous voyant compter vos quelques pièces, l'homme en cuirasse vous fait payer autrement : vous passez un moment à ramasser les flèches perdues qui traînent dans le corridor, puis vous les déposez dans le panier. Le filet remonte enfin, et vous passez sous l'arche.",
           "5": "Un panier descend du haut de l'arche au bout d'une corde, mais l'homme en cuirasse vous a reconnu : il a entendu parler de vos larcins, et il exige de vous bien plus que des autres voyageurs, car il n'aime pas la concurrence. Sous la menace des arcs, vous payez, puis le filet remonte, et vous passez sous l'arche.",
-          "6": "Un panier descend du haut de l'arche au bout d'une corde. Habitué de ce genre de péage, vous savez qu'il se marchande : vous discutez le prix un bon moment, et l'homme en cuirasse finit par se contenter de la moitié. Le filet remonte, et vous passez sous l'arche."
+          "6": "Un panier descend du haut de l'arche au bout d'une corde. Habitué de ce genre de péage, vous savez qu'il se marchande : vous discutez le prix un bon moment, et l'homme en cuirasse finit par se contenter de la moitié. Le filet remonte, et vous passez sous l'arche.",
+          "7": "Un panier descend du haut de l'arche au bout d'une corde. L'homme en cuirasse vous détaille de la tête aux pieds : sans armure, vous ne devez pas valoir bien cher. Il vous réclame la moitié du tarif, presque gêné. Vous payez, le filet remonte, et vous passez sous l'arche."
         }
       }
     }
@@ -5983,7 +5994,8 @@
           "8": "Vous écrasez la tête du scorpion d'un coup de talon précis et lui arrachez le dard. À l'abri des blocs, vous allumez un petit feu avec une branche tirée de votre sac. Vous attendez d'avoir des braises pour y faire griller le scorpion. Il craque sous la dent, et vous reprenez la piste.",
           "9": "Avant que vous ne leviez le pied, votre familier fond sur le scorpion, l'emporte au sommet d'un bloc et le dévore sous vos yeux. Vous n'avez plus qu'à reprendre la piste.",
           "10": "Vous lancez sur le scorpion la chose la plus lourde que vous ayez sous la main : votre bourse rebondie. Elle l'écrase net, mais une couture cède sous le choc. Vos pièces s'éparpillent dans le sable brûlant. Vous en ramassez la plupart, les doigts rougis, et reprenez la piste un peu plus léger.",
-          "11": "Avant que vous ne leviez le pied, votre poussin se rue sur le scorpion en piaillant. Le scorpion se tourne vers lui, dard en avant. Le poussin fait aussitôt demi-tour pour se cacher entre vos bottes. Le temps de le rassurer au creux de vos mains, le scorpion a filé sous son bloc."
+          "11": "Avant que vous ne leviez le pied, votre poussin se rue sur le scorpion en piaillant. Le scorpion se tourne vers lui, dard en avant. Le poussin fait aussitôt demi-tour pour se cacher entre vos bottes. Le temps de le rassurer au creux de vos mains, le scorpion a filé sous son bloc.",
+          "12": "Au moment où vous levez le pied, le scorpion charge. Rien de lourd ne vous retient : vous bondissez sur le bloc. Il vous cherche en tournant, la queue dressée, jusqu'à passer juste au-dessous de vous. Vous sautez à pieds joints, et vous reprenez la piste en secouant votre botte."
         }
       },
       "end": {
@@ -6041,7 +6053,8 @@
           "4": "Vous traversez devant les chevaux. Pour vous écarter, un garde vous frappe aux côtes avec le manche de sa lance, mais votre armure amortit le choc. Vous filez parmi les passants avant qu'on ne vous attrape, le flanc un peu douloureux.",
           "5": "Vous continuez d'avancer malgré la sommation. Un garde vous barre la route, puis reconnaît en vous un chevalier et vous salue : il vous prie poliment d'attendre au bord de la voie. Vous n'insistez pas et patientez un moment, le temps que la colonne passe.",
           "6": "Vous traversez devant les chevaux. Pour vous écarter, un garde vous frappe aux côtes avec le manche de sa lance. Le souffle coupé, vous filez parmi les passants avant qu'on ne vous attrape. Vous marchez un moment plié en deux, une main sur le flanc.",
-          "7": "Vous continuez d'avancer et vous retrouvez face à une trentaine de soldats. Vous soutenez le regard du premier rang, puis vous écartez d'un pas, juste assez pour laisser passer les chevaux. Un officier retient un sourire, et la colonne défile en vous frôlant."
+          "7": "Vous continuez d'avancer et vous retrouvez face à une trentaine de soldats. Vous soutenez le regard du premier rang, puis vous écartez d'un pas, juste assez pour laisser passer les chevaux. Un officier retient un sourire, et la colonne défile en vous frôlant.",
+          "8": "Vous vous engagez sur la voie malgré l'ordre. Un garde tend la main pour vous saisir, mais aucune armure ne vous ralentit : vous passez sous son bras, puis entre deux chevaux. De l'autre côté, vous vous fondez dans la foule avant que la colonne n'ait eu le temps de ralentir."
         }
       },
       "bow": {
@@ -6354,7 +6367,8 @@
           "3": "Devant votre lourde armure, le barde vous prend pour un chevalier revenu de guerre et improvise une chanson où vous défendez seul les portes d'un château. La foule n'a aucun doute : elle applaudit à tout rompre, et le barde partage avec vous les pièces de son chapeau.",
           "4": "Le barde jette un regard inquiet à votre familier et improvise la chanson du monstre que vous auriez dompté. La foule, qui n'ose pas approcher la bête, croit chaque mot, et vous flattez votre familier pendant qu'on l'admire.",
           "5": "Le barde remarque votre bourse rebondie et vous invente une naissance princière. Il tend ensuite son chapeau vers vous. Sous le regard de la foule, vous n'osez pas refuser et y glissez quelques pièces.",
-          "6": "Le barde entonne votre ballade, et toute la place se tourne vers vous. Un jeune aventurier vous demande de raconter vous-même le combat du deuxième couplet. Vous bredouillez, et les passants préfèrent écouter la suite."
+          "6": "Le barde entonne votre ballade, et toute la place se tourne vers vous. Un jeune aventurier vous demande de raconter vous-même le combat du deuxième couplet. Vous bredouillez, et les passants préfèrent écouter la suite.",
+          "7": "Pendant que vous hésitez, le barde cherche dans votre tenue de quoi nourrir sa chanson : ni armure, ni blason. Il fait donc de vous un espion du roi, si discret que personne ne l'a jamais remarqué. Les passants hochent la tête d'un air entendu, et l'un d'eux vous glisse quelques pièces dans la main, pour la cause."
         }
       }
     }
@@ -6408,7 +6422,8 @@
           "2": "Vous plongez dans la Vacarme et traversez le courant à grandes brasses jusqu'à l'autre rive. Sur la berge d'en face, la meute vous regarde partir sans oser vous suivre.",
           "3": "Vous sautez dans la Vacarme, mais votre lourde armure vous tire sous l'eau. En cherchant un appui, vous vous cognez la tête contre un rocher. Vous reprenez pied dans les galets, bien en aval, et vous traînez hors de l'eau sur la rive que vous avez quittée. Encore sonné, vous longez la rivière vers le Lac Mirage.",
           "4": "Vous sautez dans la Vacarme, et votre familier plonge avec vous. Il refait surface à l'abri du courant derrière un rocher, et vous nagez jusqu'à lui. Vous gagnez ensemble l'autre rive, loin de la meute.",
-          "5": "Vous sautez dans la Vacarme et vous agrippez aussitôt à une racine de la berge. De l'eau glacée jusqu'au cou, vous attendez que la meute se lasse et regagne les tanières. Vous remontez sur le sentier, les dents qui claquent."
+          "5": "Vous sautez dans la Vacarme et vous agrippez aussitôt à une racine de la berge. De l'eau glacée jusqu'au cou, vous attendez que la meute se lasse et regagne les tanières. Vous remontez sur le sentier, les dents qui claquent.",
+          "6": "Vous sautez dans la Vacarme. Sans armure pour vous tirer vers le fond, vous vous laissez porter par le courant, les pieds en avant, et il vous dépose sur un banc de galets, loin de la meute. Trempé mais entier, vous longez la rivière vers le Lac Mirage."
         }
       },
       "fire": {

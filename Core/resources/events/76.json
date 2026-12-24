@@ -75,6 +75,15 @@
         },
         "7": {
           "karma": 2
+        },
+        "8": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "money": 80,
+          "karma": 3
         }
       }
     },
