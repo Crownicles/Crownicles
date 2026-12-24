@@ -62,7 +62,7 @@
         "7": {
           "requirements": {
             "attack": {
-              "min": 700
+              "min": 520
             }
           },
           "health": 25,
@@ -402,7 +402,8 @@
           "tags": [
             "bigFeast"
           ],
-          "health": 15
+          "health": 15,
+          "petLove": 1
         },
         "9": {
           "effect": "occupied",
