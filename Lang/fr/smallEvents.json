@@ -627,6 +627,10 @@
         "Vous croisez {{playerDisplay}} pour la troisième fois de la journée, chaque fois dans une direction différente. Il ne semble pas s'en rendre compte.",
         "{{playerDisplay}} contemple un panneau en se grattant la tête, puis part du côté opposé à celui qu'il indique.",
         "Vous trouvez {{playerDisplay}} assis à un carrefour, le regard perdu. Il ne sait plus d'où il vient ni où il va."
+      ],
+      "fished": [
+        "Vous croisez {{playerDisplay}}, une écaille collée au front, qui empeste le poisson. Vous gardez vos distances le temps que l'odeur se dissipe.",
+        "{{playerDisplay}} s'éponge le visage au bord de la route : quelqu'un vient visiblement de lui lancer un poisson en pleine figure. Vous retenez un fou rire et poursuivez votre chemin."
       ]
     },
     "good_karma": [
@@ -2571,7 +2575,7 @@
   },
   "findMaterial": {
     "typesStories": {
-      "wood":  "vous tombez sur un tas de bois abandonné au bord du chemin et encore en bon état. Vous prenez votre hache et en tirez les meilleurs morceaux.",
+      "wood": "vous tombez sur un tas de bois abandonné au bord du chemin et encore en bon état. Vous prenez votre hache et en tirez les meilleurs morceaux.",
       "metal": "vous découvrez de vieux outils cassés, abandonnés au bord du chemin. Vous triez la ferraille et gardez le métal encore utilisable.",
       "alloy": "vous apercevez un amas de débris métalliques et de fragments d'alliages divers, propice à la récupération de matériaux composites. Vous rassemblez les débris métalliques et commencez à trier les fragments d'alliages divers.",
       "rope": "vous trouvez des plantes fibreuses aux tiges longues et résistantes, parfaites pour tresser des cordes et des tissus. Vous prenez votre couteau et commencez à couper les plantes fibreuses.",
@@ -2709,6 +2713,10 @@
         "Impressionnée de voir que votre entrepôt déborde déjà de salades, la fermière fouille dans sa grange et vous offre **un objet** qu'elle gardait de côté depuis longtemps.",
         "Voyant que vous n'avez plus de place pour ses salades, la fermière, admirative, décide de vous offrir **un vieil objet** trouvé dans ses champs lors des labours.",
         "La fermière constate que votre réserve de salades est déjà pleine à craquer. Épatée, elle disparaît dans sa remise et revient avec **un objet poussiéreux** qu'elle vous tend avec un clin d'œil."
+      ],
+      "itemNoGuild": [
+        "Apprenant que vous n'avez pas de guilde où ranger ses salades, la fermière fouille dans sa grange et vous offre **un objet** qu'elle gardait de côté depuis longtemps.",
+        "Sans entrepôt de guilde, vous ne sauriez que faire de ses salades. La fermière vous tend plutôt **un vieil objet** trouvé dans ses champs lors des labours."
       ]
     }
   },

@@ -627,6 +627,10 @@
         "You come across {{playerDisplay}} for the third time today, each time heading in a different direction. They do not seem to notice.",
         "{{playerDisplay}} gazes at a signpost, scratching their head, then sets off the opposite way to the one it points.",
         "You find {{playerDisplay}} sitting at a crossroads with a lost look. They no longer know where they came from or where they are going."
+      ],
+      "fished": [
+        "You come across {{playerDisplay}}, a fish scale stuck to their forehead and reeking of fish. You keep your distance until the smell fades.",
+        "{{playerDisplay}} is wiping their face by the roadside: someone has clearly just thrown a fish right at them. You hold back a fit of laughter and continue on your way."
       ]
     },
     "good_karma": [
@@ -2709,6 +2713,10 @@
         "Impressed to see that your warehouse is already overflowing with salads, the farmer rummages around in her barn and offers you **an item** she's been saving for a long time.",
         "Seeing that you have no more room for her salads, the admiring farmer decides to offer you **an old object** found in her fields during ploughing.",
         "The farmer realizes that your salad stash is already full to bursting. Amazed, she disappears into her shed and returns with **a dusty object**, which she holds out to you with a wink."
+      ],
+      "itemNoGuild": [
+        "Learning that you have no guild to store her salads in, the farmer rummages around in her barn and offers you **an item** she's been saving for a long time.",
+        "Without a guild warehouse, you wouldn't know what to do with her salads. Instead, the farmer hands you **an old object** found in her fields during ploughing."
       ]
     }
   },

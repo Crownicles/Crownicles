@@ -627,6 +627,10 @@
         "Incrociate {{playerDisplay}} per la terza volta nella giornata, ogni volta in una direzione diversa. Non sembra rendersene conto.",
         "{{playerDisplay}} contempla un cartello grattandosi la testa, poi parte dalla parte opposta a quella che indica.",
         "Trovate {{playerDisplay}} lì a un incrocio, con lo sguardo perso. Non sa più da dove viene né dove va."
+      ],
+      "fished": [
+        "Incrociate {{playerDisplay}}, con una squama appiccicata alla fronte e un forte odore di pesce. Mantenete le distanze finché l'odore non svanisce.",
+        "{{playerDisplay}} si asciuga il viso sul ciglio della strada: qualcuno gli ha chiaramente appena lanciato un pesce in piena faccia. Trattenete una risata e proseguite per la vostra strada."
       ]
     },
     "good_karma": [
@@ -2709,6 +2713,10 @@
         "Colpita nel vedere che il vostro magazzino è già stracolmo di insalate, la contadina rovista nel suo granaio e vi offre **un oggetto** che teneva da parte da molto tempo.",
         "Vedendo che non avete più spazio per le sue insalate, la contadina ammirata decide di regalarvi **un vecchio oggetto** trovato nei suoi campi durante l'aratura.",
         "La contadina vede che la vostra scorta di insalata è già piena fino a scoppiare. Stupito, scompare nel suo capanno e torna con **un oggetto polveroso**, che vi porge con un occhiolino."
+      ],
+      "itemNoGuild": [
+        "Saputo che non avete una gilda in cui conservare le sue insalate, la contadina rovista nel suo granaio e vi offre **un oggetto** che teneva da parte da molto tempo.",
+        "Senza un magazzino di gilda, non sapreste che fare delle sue insalate. La contadina vi porge invece **un vecchio oggetto** trovato nei suoi campi durante l'aratura."
       ]
     }
   },

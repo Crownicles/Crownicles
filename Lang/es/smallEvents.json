@@ -627,6 +627,10 @@
         "Te cruzas con {{playerDisplay}} por tercera vez en el día, cada vez en una dirección distinta. No parece darse cuenta.",
         "{{playerDisplay}} contempla un cartel rascándose la cabeza y luego se va en sentido contrario al que indica.",
         "Encuentras a {{playerDisplay}} en una encrucijada, con la mirada ausente. Ya no sabe de dónde viene ni adónde va."
+      ],
+      "fished": [
+        "Te cruzas con {{playerDisplay}}, con una escama pegada en la frente y un fuerte olor a pescado. Guardas las distancias hasta que el olor se disipa.",
+        "{{playerDisplay}} se seca la cara al borde del camino: está claro que alguien acaba de lanzarle un pescado en plena cara. Contienes la risa y sigues tu camino."
       ]
     },
     "good_karma": [
@@ -2709,6 +2713,10 @@
         "Impresionada al ver que tu almacén ya rebosa de ensaladas, la granjera rebusca en su granero y te ofrece **un artículo** que lleva mucho tiempo guardando.",
         "Al ver que no tienes más espacio para sus ensaladas, la admirada granjera decide regalarte **un viejo objeto** encontrado en sus campos durante el arado.",
         "La granjera ve que tu provisión de ensaladas ya está llena a reventar. Asombrada, desaparece en su cobertizo y vuelve con **un objeto polvoriento**, que te entrega guiñándote un ojo."
+      ],
+      "itemNoGuild": [
+        "Al saber que no tienes un gremio donde guardar sus ensaladas, la granjera rebusca en su granero y te ofrece **un objeto** que lleva mucho tiempo guardando.",
+        "Sin almacén de gremio, no sabrías qué hacer con sus ensaladas. La granjera te entrega en su lugar **un viejo objeto** encontrado en sus campos durante el arado."
       ]
     }
   },

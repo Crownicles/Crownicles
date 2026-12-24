@@ -627,6 +627,10 @@
         "Sie begegnen {{playerDisplay}} zum dritten Mal an diesem Tag, jedes Mal in eine andere Richtung unterwegs. Das scheint gar nicht aufzufallen.",
         "{{playerDisplay}} betrachtet ein Schild, kratzt sich am Kopf und geht dann genau in die entgegengesetzte Richtung.",
         "Sie finden {{playerDisplay}} mit verlorenem Blick an einer Kreuzung sitzend. Weder das Woher noch das Wohin ist noch bekannt."
+      ],
+      "fished": [
+        "Sie begegnen {{playerDisplay}}, mit einer Schuppe auf der Stirn und nach Fisch stinkend. Sie halten Abstand, bis der Geruch verfliegt.",
+        "{{playerDisplay}} wischt sich am Straßenrand das Gesicht ab: Offenbar hat gerade jemand einen Fisch mitten hineingeworfen. Sie unterdrücken einen Lachanfall und setzen Ihren Weg fort."
       ]
     },
     "good_karma": [
@@ -2709,6 +2713,10 @@
         "Beeindruckt davon, dass Ihr Lagerhaus bereits mit Salat überquillt, kramt die Bäuerin in ihrer Scheune und schenkt Ihnen **einen Gegenstand**, den sie schon lange aufbewahrt hat.",
         "Als die Bäuerin sieht, dass Sie keinen Platz mehr für ihre Salate haben, beschließt sie bewundernd, Ihnen **einen alten Gegenstand** zu schenken, den sie beim Pflügen auf ihren Feldern gefunden hat.",
         "Die Bäuerin stellt fest, dass Ihr Salatvorrat bereits bis zum Rand gefüllt ist. Erstaunt verschwindet sie in ihrem Schuppen und kommt mit **einem staubigen Gegenstand** zurück, den sie Ihnen mit einem Augenzwinkern überreicht."
+      ],
+      "itemNoGuild": [
+        "Als die Bäuerin erfährt, dass Sie keine Gilde haben, in der Sie ihre Salate lagern könnten, kramt sie in ihrer Scheune und schenkt Ihnen **einen Gegenstand**, den sie schon lange aufbewahrt hat.",
+        "Ohne Gildenlager wüssten Sie nicht, wohin mit ihren Salaten. Die Bäuerin reicht Ihnen stattdessen **einen alten Gegenstand**, den sie beim Pflügen auf ihren Feldern gefunden hat."
       ]
     }
   },

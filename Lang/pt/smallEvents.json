@@ -627,6 +627,10 @@
         "Cruzas-te com {{playerDisplay}} pela terceira vez hoje, de cada vez numa direção diferente. Parece nem dar por isso.",
         "{{playerDisplay}} contempla uma tabuleta a coçar a cabeça e depois parte para o lado oposto ao que ela indica.",
         "Encontras {{playerDisplay}} numa encruzilhada, com o olhar perdido. Já não sabe de onde vem nem para onde vai."
+      ],
+      "fished": [
+        "Cruzas-te com {{playerDisplay}}, com uma escama colada na testa e um forte cheiro a peixe. Manténs a distância até o cheiro se dissipar.",
+        "{{playerDisplay}} limpa a cara na berma da estrada: é evidente que alguém acabou de lhe atirar um peixe em cheio. Conténs o riso e segues o teu caminho."
       ]
     },
     "good_karma": [
@@ -2709,6 +2713,10 @@
         "Impressionada por ver que o seu armazém já está cheio de saladas, a agricultora remexe no celeiro e oferece-lhe **um artigo** que tem guardado há muito tempo.",
         "Vendo que já não tens espaço para as suas saladas, a agricultora admiradora decide oferecer-te **um objeto velho** encontrado nos seus campos durante a lavoura.",
         "A agricultora vê que o seu stock de saladas já está cheio até rebentar. Espantada, desaparece no seu barracão e regressa com **um objeto empoeirado**, que lhe entrega com um piscar de olhos."
+      ],
+      "itemNoGuild": [
+        "Ao saber que não tens uma guilda onde guardar as suas saladas, a agricultora remexe no celeiro e oferece-te **um objeto** que tem guardado há muito tempo.",
+        "Sem um armazém de guilda, não saberias o que fazer com as suas saladas. Em vez disso, a agricultora entrega-te **um objeto velho** encontrado nos seus campos durante a lavoura."
       ]
     }
   },

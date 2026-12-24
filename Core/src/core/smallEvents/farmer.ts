@@ -29,7 +29,8 @@ import { ReactionCollectorCreationPacket } from "../../../../Lib/src/packets/int
 
 const FARMER_INTERACTIONS = {
 	SALAD: "salad",
-	ITEM: "item"
+	ITEM: "item",
+	ITEM_NO_GUILD: "itemNoGuild"
 };
 
 const SALAD_AMOUNT = {
@@ -70,7 +71,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 
 		const reward = new SmallEventFarmerPacket();
 		if (!guild || guild.herbivorousFood >= guild.getFoodCapacityFor(PetConstants.PET_FOOD.HERBIVOROUS_FOOD)) {
-			reward.interactionName = FARMER_INTERACTIONS.ITEM;
+			reward.interactionName = guild ? FARMER_INTERACTIONS.ITEM : FARMER_INTERACTIONS.ITEM_NO_GUILD;
 			const before = response.length;
 			await giveItemToPlayer(response, context, player, generateRandomItem({ maxRarity: ItemRarity.RARE }));
 
