@@ -457,9 +457,10 @@ function getGiveItemToPlayerEndCallback(
  * Determines if a potion can be drunk immediately based on its type and context
  * @param item - The item to check
  * @param canDrinkImmediately - Whether the context allows immediate drinking
+ * @param player
  * @returns true if the potion can be drunk immediately, false otherwise
  */
-function canPotionBeDrunkImmediately(item: GenericItem, canDrinkImmediately: boolean): boolean {
+function canPotionBeDrunkImmediately(item: GenericItem, canDrinkImmediately: boolean, player: Player): boolean {
 	if (!(item instanceof Potion)) {
 		return false;
 	}
@@ -475,8 +476,8 @@ function canPotionBeDrunkImmediately(item: GenericItem, canDrinkImmediately: boo
 		return true;
 	}
 
-	// TIME_SPEEDUP potions cannot be drunk immediately except if the context allows it
-	return canDrinkImmediately;
+	// TIME_SPEEDUP potions cannot be drunk immediately except if the context allows it, and under the same conditions as /drink
+	return canDrinkImmediately && canDrinkTimePotion(player);
 }
 
 type GiveItemOptions = {
@@ -530,7 +531,7 @@ export async function giveItemToPlayer(
 	const maxSlots = invInfo.slotLimitForCategory(category) + (homeBonus ? getSlotCountForCategory(homeBonus, category) : 0);
 	const items = inventorySlots.filter((slot: InventorySlot) => slot.itemCategory === category);
 	const itemToReplace = inventorySlots.filter((slot: InventorySlot) => (maxSlots === 1 ? slot.isEquipped() : slot.slot === 1) && slot.itemCategory === category)[0];
-	const canDrinkThisPotion = canPotionBeDrunkImmediately(item, canDrinkImmediately);
+	const canDrinkThisPotion = canPotionBeDrunkImmediately(item, canDrinkImmediately, player);
 	const autoSell = item.getCategory() !== ItemCategory.POTION || (item as Potion).isFightPotion() // Because we can't drink immediately these potions
 		? items.length === items.filter((slot: InventorySlot) => itemSlotDataEquals(slot, slotData)).length
 		: false;
