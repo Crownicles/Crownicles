@@ -30,6 +30,7 @@ interface OutcomeRequirements {
 	excludedPetTypeIds?: number[];
 	petTags?: string[];
 	weaponTags?: string[];
+	equipment?: string[];
 	badges?: string[];
 	introVariant?: string;
 	excludedIntroVariants?: string[];
@@ -260,6 +261,14 @@ function buildDimensions(outcomes: Outcome[], arrivals: Arrival[], leftVariants:
 		values: [false, true],
 		constrains: o => o.requirements?.weaponTags !== undefined,
 		accepts: (o, value) => !o.requirements?.weaponTags || value as boolean
+	});
+
+	// A high stat does not give the equipment the text tells: the player carries none of it, or all of it
+	dimensions.push({
+		name: 'equipment',
+		values: [false, true],
+		constrains: o => o.requirements?.equipment !== undefined,
+		accepts: (o, value) => !o.requirements?.equipment || value as boolean
 	});
 
 	dimensions.push({

@@ -2,5 +2,8 @@
   "rarity": 1,
   "rawDefense": 1,
   "type": "rope",
-  "materialCategory": 7
+  "materialCategory": 7,
+  "tags": [
+    "lightClothing"
+  ]
 }

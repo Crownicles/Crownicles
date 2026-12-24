@@ -12,7 +12,10 @@
             },
             "defense": {
               "min": 280
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -10,
           "effect": "confounded"
@@ -64,7 +67,10 @@
             },
             "defense": {
               "min": 510
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -10,
           "effect": "confounded"
@@ -76,7 +82,10 @@
             },
             "defense": {
               "min": 760
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -10,
           "effect": "confounded"
@@ -409,7 +418,10 @@
           "requirements": {
             "attack": {
               "min": 700
-            }
+            },
+            "equipment": [
+              "weapon"
+            ]
           },
           "health": 15
         }

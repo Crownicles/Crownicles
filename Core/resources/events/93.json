@@ -429,6 +429,9 @@
             },
             "excludedIntroVariants": [
               "ballad"
+            ],
+            "equipment": [
+              "heavyArmor"
             ]
           },
           "money": 150,

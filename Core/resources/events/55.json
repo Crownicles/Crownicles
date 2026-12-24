@@ -66,7 +66,10 @@
             },
             "attack": {
               "min": 700
-            }
+            },
+            "equipment": [
+              "weapon"
+            ]
           }
         },
         "9": {
@@ -80,7 +83,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "scared"
         },

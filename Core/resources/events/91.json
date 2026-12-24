@@ -414,6 +414,9 @@
             },
             "excludedIntroVariants": [
               "knottedRope"
+            ],
+            "equipment": [
+              "heavyArmor"
             ]
           },
           "money": -100,

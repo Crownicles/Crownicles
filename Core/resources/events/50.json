@@ -172,7 +172,10 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": 25
         },
@@ -397,7 +400,10 @@
           "requirements": {
             "defense": {
               "min": 860
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "effect": "occupied",
           "lostTime": 20,

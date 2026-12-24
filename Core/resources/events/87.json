@@ -125,7 +125,10 @@
             },
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -40,
           "effect": "hurt"
@@ -228,7 +231,10 @@
             },
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           }
         },
         "5": {

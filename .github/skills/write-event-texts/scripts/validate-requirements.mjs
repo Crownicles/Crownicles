@@ -6,7 +6,7 @@ import { checkTraceReferences } from "./validate-variants.mjs";
 /** @typedef {import("./texts.mjs").Report} Report */
 
 const REQ_RANGES = ["level", "karma", "health", "attack", "defense", "speed", "energyPercent", "money", "petRarity", "cookingLevel", "weaponLevel", "armorLevel"];
-const REQ_LISTS = ["validClassIds", "validPetTypeIds", "excludedPetTypeIds", "petTags", "weaponTags", "badges", "excludedIntroVariants", "traces", "excludedTraces"];
+const REQ_LISTS = ["validClassIds", "validPetTypeIds", "excludedPetTypeIds", "petTags", "weaponTags", "equipment", "badges", "excludedIntroVariants", "traces", "excludedTraces"];
 const REQ_KEYS = new Set([...REQ_RANGES, ...REQ_LISTS, "campaignCurrentMissionId", "materials", "enchantment", "introVariant", "hasPet"]);
 
 const ENCHANT_TYPES = new Set(["damage", "health", "defense", "speed", "magic", "other"]);
@@ -98,7 +98,13 @@ function checkRequirementIds(report, path, req, game) {
 	}
 }
 
+// What the text of an outcome can tell the player carries (OUTCOME_EQUIPMENT in Core/src/data/events/OutcomeEquipment.ts)
+const EQUIPMENT = new Set(["weapon", "heavyArmor"]);
+
 function checkRequirementTags(report, path, req, game) {
+	for (const asked of get(req, "equipment", []).filter(equipment => !EQUIPMENT.has(equipment))) {
+		report.errors.push(`${path}: unknown equipment ${pyStr(asked)}`);
+	}
 	const petTags = new Set([...game.pets.values()].flatMap(pet => pet.tags));
 	for (const [source, tags] of [["weapon", game.weaponTags], ["pet", petTags]]) {
 		for (const tag of get(req, `${source}Tags`, []).filter(tag => !tags.has(tag))) {

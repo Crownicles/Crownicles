@@ -251,7 +251,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "karma": -3,
           "forceLeaveCity": true

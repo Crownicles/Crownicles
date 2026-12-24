@@ -50,6 +50,9 @@
             },
             "excludedIntroVariants": [
               "newRecruit"
+            ],
+            "equipment": [
+              "weapon"
             ]
           },
           "health": -5,
@@ -251,7 +254,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "money": 60,
           "karma": 5

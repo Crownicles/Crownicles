@@ -1,3 +1,6 @@
+import { join } from "node:path";
+import { readJson, REPO_ROOT } from "./common.mjs";
+
 const isRangeValid = (range, value) => !range || ((range.min ?? -Infinity) <= value && value <= (range.max ?? Infinity));
 const allows = (options, value) => !options || options.includes(value);
 const overlaps = (options, values) => !options || options.some(option => values.includes(option));
@@ -28,11 +31,30 @@ function isEnchantmentValid(requirement, profile) {
 	});
 }
 
+const armoredClasses = new Map();
+
+/**
+ * Whether the class is tagged as armored in the game data
+ */
+function isArmoredClass(id) {
+	if (!armoredClasses.has(id)) {
+		armoredClasses.set(id, (readJson(join(REPO_ROOT, "Core", "resources", "classes", `${id}.json`)).tags ?? []).includes("armored"));
+	}
+	return armoredClasses.get(id);
+}
+
+/**
+ * A profile does not record its items: its weapon is taken for granted, its heavy armor comes from its class
+ */
+function isEquipmentCarried(equipment, profile) {
+	return !equipment.includes("heavyArmor") || isArmoredClass(profile.class);
+}
+
 function isEquipmentValid(req, profile) {
 	if (req.enchantment && !isEnchantmentValid(req.enchantment, profile)) {
 		return false;
 	}
-	return overlaps(req.weaponTags, profile.weapon.tags);
+	return overlaps(req.weaponTags, profile.weapon.tags) && isEquipmentCarried(req.equipment ?? [], profile);
 }
 
 function areResourcesValid(req, profile, materials) {

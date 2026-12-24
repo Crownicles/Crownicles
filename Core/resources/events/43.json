@@ -148,7 +148,10 @@
           "requirements": {
             "attack": {
               "min": 600
-            }
+            },
+            "equipment": [
+              "weapon"
+            ]
           }
         },
         "3": {
@@ -173,7 +176,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           }
         },
         "6": {
