@@ -60,7 +60,7 @@
     "food": {
       "outcomes": {
         "0": {
-          "health": 10
+          "health": 20
         },
         "1": {
           "karma": 1
@@ -83,7 +83,7 @@
               "min": 70
             }
           },
-          "health": 10,
+          "health": 20,
           "karma": 2
         },
         "5": {
@@ -118,7 +118,7 @@
               86
             ]
           },
-          "health": 10,
+          "health": 20,
           "petLove": 1
         },
         "9": {
@@ -289,7 +289,7 @@
         "4": {
           "requirements": {
             "attack": {
-              "max": 440
+              "max": 250
             }
           },
           "giveMaterials": {
@@ -306,8 +306,8 @@
         "5": {
           "requirements": {
             "attack": {
-              "min": 441,
-              "max": 699
+              "min": 251,
+              "max": 499
             }
           },
           "effect": "occupied",
@@ -326,7 +326,7 @@
         "6": {
           "requirements": {
             "attack": {
-              "min": 700
+              "min": 500
             }
           },
           "giveMaterials": {
