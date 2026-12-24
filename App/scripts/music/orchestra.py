@@ -355,6 +355,44 @@ class Drums:
         self.track.lay(filtered(tone, 1500 + 6000 * loudness) * loudness, moment + self.drift.next())
 
 
+class Weather:
+    """What is heard of a place when nobody plays: air on a ridge, or waves on the sand."""
+
+    def __init__(self, seconds):
+        self.track = Track(seconds)
+
+    def blow(self, moment, seconds):
+        """Gusts: each band of the wind rises and falls on its own."""
+        count = int(seconds * RATE)
+        air = np.zeros(count)
+        for low, high, weight in ((180, 420, 1), (420, 900, .8), (900, 1900, .35)):
+            knots = np.arange(0, seconds + 3, 1.5)
+            gusts = np.interp(np.arange(count) / RATE, knots, RANDOM.uniform(.15, 1, len(knots)) ** 1.6)
+            band = sosfilt(butter(2, (low, high), "band", fs=RATE, output="sos"), RANDOM.normal(0, 1, count))
+            air += weight * gusts * band / np.sqrt(np.mean(band ** 2))
+        self.lay(air, moment)
+
+    def break_waves(self, moment, seconds):
+        """A wave gathers, falls, and takes longer to go back than to come."""
+        count = int(seconds * RATE)
+        sea = np.zeros(count)
+        start = -2.0
+        while start < seconds:
+            coming, going = RANDOM.uniform(2, 2.8), RANDOM.uniform(4, 5.5)
+            time = np.arange(count) / RATE - start
+            swell = np.where(time < coming, np.clip(time / coming, 0, 1) ** 2.2, np.exp(-np.maximum(time - coming, 0) / going * 3))
+            noise = RANDOM.normal(0, 1, count)
+            sea += swell * (filtered(noise, 700) + .5 * swell * filtered(filtered(noise, 4200), 700, "high")) * RANDOM.uniform(.7, 1)
+            start += coming + going * RANDOM.uniform(.7, 1)
+        self.lay(sea, moment)
+
+    def lay(self, sound, moment):
+        edge = int(1.2 * RATE)
+        sound[:edge] *= np.linspace(0, 1, edge) ** 2
+        sound[-edge:] *= np.linspace(1, 0, edge) ** 2
+        self.track.lay(sound * .1 / np.sqrt(np.mean(sound ** 2)), moment)
+
+
 # ---------------------------------------------------------------- the room
 
 def reverberation(seconds=1.9):

@@ -4,7 +4,7 @@ slurred to the one before.
 A piece is made of blocks: a block is told from its first bar to its last chord, then the app draws another one."""
 import numpy as np
 
-from orchestra import RANDOM, RATE, Bassist, Bows, Drums, Guitarist, Strings, Winds, midi, mix
+from orchestra import RANDOM, RATE, Bassist, Bows, Drums, Guitarist, Strings, Weather, Winds, midi, mix
 
 # The left hand, string by string from the lowest (tuned down to D) to the highest; None is a string left alone.
 SHAPES = {
@@ -110,7 +110,7 @@ class Performance:
             "cellos": Bows(seconds),
         }
         self.guitarist, self.bassist = Guitarist(seconds), Bassist(seconds)
-        self.strings, self.drums = Strings(seconds), Drums(seconds)
+        self.strings, self.drums, self.weather = Strings(seconds), Drums(seconds), Weather(seconds)
 
     def swung(self, position):
         """Off the beat, a dance waits a little."""
@@ -193,10 +193,14 @@ class Performance:
 
     def play_section(self, section, clock):
         count = max(len(part) for name, part in section.items() if isinstance(part, list) and name != "drums")
+        began = clock
         for index in range(count):
             quaver = 30 / section["pulse"] * phrase(index, count, self.piece.get("sway", 1))
             self.play_bar(section, index, clock, quaver, level(section["loudness"], index, count) * arch(index, count))
             clock += section.get("bar", self.piece["bar"]) * quaver
+        if "weather" in section:
+            # It goes on under the last chord, and is gone when the silence between two blocks comes.
+            {"wind": self.weather.blow, "waves": self.weather.break_waves}[section["weather"]](began, clock - began + 1.2)
         return clock
 
     def play(self):
@@ -211,7 +215,7 @@ class Performance:
                 self.guitarist.damp(string, clock + TAIL)
             clock += TAIL + GAP
         stems = {name: player.play() for name, player in self.singers.items() if player.notes}
-        stems |= {"guitar": self.guitarist.play(), "bass": self.bassist.track.audio, "strings": self.strings.track.audio, "drums": self.drums.track.audio}
+        stems |= {"guitar": self.guitarist.play(), "bass": self.bassist.track.audio, "strings": self.strings.track.audio, "drums": self.drums.track.audio, "weather": self.weather.track.audio}
         return {name: stem for name, stem in stems.items() if np.any(stem)}, blocks
 
 

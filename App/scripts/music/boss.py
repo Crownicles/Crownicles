@@ -78,7 +78,8 @@ WAR = [pound(0, 3, 6, mids=(2, 5), crash=True), pound(0, 3, 6, mids=(1, 4, 7)), 
        pound(0, 3, 6, mids=(2, 5), crash=True), pound(0, 3, 6, mids=(1, 4, 7)), pound(0, 3, 6, mids=(2, 4, 5)), pound(0, 2, 4, 6, mids=(5, 7))]
 SWELL = [pound(0), pound(6), pound(0, 6), pound(0, 3, 6), pound(0, 3, 6, mids=(4, 5, 7)), pound(0, 2, 4, 5, 6, 7, mids=(1, 3))]
 WALL = [pound(0, crash=True), pound(4, 5, 6), pound(0), pound(0, 4, 6), pound(0, crash=True), pound(0, 4, 6), pound(0, mids=(5, 6, 7)), pound(0, 2, 4, 6, mids=(5, 7))]
-END = [pound(0, crash=True)]
+# The others stop dead on it, the skins and the cellos never do.
+END = [pound(0, 3, 6, mids=(4, 5, 7), crash=True)]
 
 PIECE = {
     "bar": 8, "loudness": -16, "sway": .3, "hall": 2.2, "bass": BASS,
@@ -87,7 +88,7 @@ PIECE = {
     "blocks": [
         {"opening": True, "sections": [
             {"cellos": saw(WAKING_CHORDS, LIMP, CELLOS), "trombones": WAKING, "accents": (0, 3, 6), "chords": WAKING_CHORDS, "bass": True, "drums": STEPS, "loudness": (.75, .92), "pulse": 150},
-            {"horns": THEME + [LAST], "violins": OVER_THEME + ["'E5:2 r:6"], "cellos": saw(THEME_CHORDS, LIMP, CELLOS) + ["'E3:2 r:6"], "trombones": TREAD + ["'E3:2 r:6"], "tuba": GROUND + ["'E2:2 r:6"], "behind": ("violins",), "accents": (0, 3, 6),
+            {"horns": THEME + [LAST], "violins": OVER_THEME + ["'E5:2 r:6"], "cellos": saw(THEME_CHORDS + ["Em"], LIMP, CELLOS), "trombones": TREAD + ["'E3:2 r:6"], "tuba": GROUND + ["'E2:2 r:6"], "behind": ("violins",), "accents": (0, 3, 6),
              "chords": THEME_CHORDS + ["Em"], "bass": True, "drums": WAR + END, "loudness": (.92, 1), "pulse": 152},
         ]},
         {"sections": [
@@ -100,14 +101,14 @@ PIECE = {
             {"horns": STANDING, "trumpets": ["r:8"] * 4 + STANDING[4:], "violins": saw(STANDING_CHORDS, STORM, VIOLINS), "cellos": saw(STANDING_CHORDS, ("0 2 3 2 0 2 3 2", "0 2 3 0 2 3 2 1"), CELLOS),
              "trombones": STANDING_TREAD, "tuba": STANDING_GROUND, "behind": ("violins", "trombones"), "accents": (0, 4), "chords": STANDING_CHORDS, "bass": True, "drums": WAR,
              "loudness": (.88, 1), "pulse": 150},
-            {"horns": THEME + [LAST], "trumpets": THEME + [LAST], "violins": saw(THEME_CHORDS, STORM, VIOLINS) + ["'E5:2 r:6"], "cellos": saw(THEME_CHORDS, LIMP, CELLOS) + ["'E3:2 r:6"],
+            {"horns": THEME + [LAST], "trumpets": THEME + [LAST], "violins": saw(THEME_CHORDS, STORM, VIOLINS) + ["'E5:2 r:6"], "cellos": saw(THEME_CHORDS + ["Em"], LIMP, CELLOS),
              "trombones": TREAD + ["'E3:2 r:6"], "tuba": GROUND + ["'E2:2 r:6"], "behind": ("violins",), "accents": (0, 3, 6), "chords": THEME_CHORDS + ["Em"], "bass": True,
              "drums": WAR + END, "loudness": (.98, 1.06), "pulse": 156},
         ]},
         {"sections": [
-            {"horns": BREATH, "trombones": WALLS, "tuba": WALLS, "cellos": saw(BREATH_CHORDS, (". . . 0 . . 0 .", ". . . 0 0 . 0 1"), CELLOS), "accents": (0, 3, 6), "chords": BREATH_CHORDS, "bass": True,
+            {"horns": BREATH, "trombones": WALLS, "tuba": WALLS, "cellos": saw(BREATH_CHORDS, ("0 . 0 0 . 0 0 .", "0 . 0 0 0 . 0 1"), CELLOS), "accents": (0, 3, 6), "chords": BREATH_CHORDS, "bass": True,
              "drums": WALL, "loudness": (.8, .96), "pulse": 140},
-            {"horns": BLOWS, "trumpets": BLOWS, "violins": saw(BLOWS_CHORDS[:-1], STORM, VIOLINS) + ["'E5:2 r:6"], "cellos": saw(BLOWS_CHORDS[:-1], LIMP, CELLOS) + ["'E3:2 r:6"], "trombones": BLOWS_LOW,
+            {"horns": BLOWS, "trumpets": BLOWS, "violins": saw(BLOWS_CHORDS[:-1], STORM, VIOLINS) + ["'E5:2 r:6"], "cellos": saw(BLOWS_CHORDS, LIMP, CELLOS), "trombones": BLOWS_LOW,
              "tuba": BLOWS_LOW, "behind": ("violins",), "accents": (0, 3, 6), "chords": BLOWS_CHORDS, "bass": True, "drums": WAR[:4] + END, "loudness": 1.04, "pulse": 154},
         ]},
     ],

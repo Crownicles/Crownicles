@@ -83,34 +83,34 @@
 		},
 		{
 			"start": 72.422,
-			"end": 88.314,
+			"end": 91.203,
 			"opening": false
 		},
 		{
-			"start": 93.314,
-			"end": 112.247,
+			"start": 96.203,
+			"end": 119.009,
 			"opening": true
 		}
 	],
 	"mountain": [
 		{
 			"start": 0.0,
-			"end": 26.528,
+			"end": 27.117,
 			"opening": true
 		},
 		{
-			"start": 31.528,
-			"end": 56.431,
+			"start": 32.117,
+			"end": 57.021,
 			"opening": true
 		},
 		{
-			"start": 61.431,
-			"end": 88.736,
+			"start": 62.021,
+			"end": 91.753,
 			"opening": false
 		},
 		{
-			"start": 93.736,
-			"end": 113.58,
+			"start": 96.753,
+			"end": 116.596,
 			"opening": false
 		}
 	],
