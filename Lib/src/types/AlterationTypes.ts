@@ -77,6 +77,12 @@ export type AffectionEffects = {
 	// Hunger: the first ration given to the pet during this hunger is eaten by the character
 	hungry?: boolean;
 
+	// A full stomach: no hunger falls on the character
+	preventsHunger?: boolean;
+
+	// Ratio of the max health recovered when the affection ends naturally (a digestion taken to its end)
+	naturalEndHealthRatio?: number;
+
 	// Sluggishness: the events read a speed of 0, the character outruns nothing. The fights keep their own effect
 	sluggish?: boolean;
 

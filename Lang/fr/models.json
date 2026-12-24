@@ -3071,7 +3071,9 @@
       "infectedWound": "Plaie infectée",
       "feverish": "Fiévreux",
       "weakened": "Affaibli",
-      "astray": "Égaré"
+      "astray": "Égaré",
+      "soaked": "Trempé",
+      "wellFed": "Repu"
     },
     "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
     "ended": {
@@ -3097,7 +3099,9 @@
         "infectedWound": "{{pseudo}}, votre plaie n'est plus infectée !",
         "feverish": "{{pseudo}}, vous n'êtes plus fiévreux !",
         "weakened": "{{pseudo}}, vous n'êtes plus affaibli !",
-        "astray": "{{pseudo}}, vous n'êtes plus égaré !"
+        "astray": "{{pseudo}}, vous n'êtes plus égaré !",
+        "soaked": "{{pseudo}}, vous n'êtes plus trempé !",
+        "wellFed": "{{pseudo}}, vous avez fini de digérer !"
       },
       "descriptions": {
         "sleeping": "{emote:effects.sleeping} Vous ouvrez les yeux, reposé, et pouvez reprendre votre route.",
@@ -3121,7 +3125,9 @@
         "infectedWound": "{emote:effects.infectedWound} L'infection a quitté votre plaie.",
         "feverish": "{emote:effects.feverish} Votre fièvre est tombée.",
         "weakened": "{emote:effects.weakened} Vous avez retrouvé vos forces.",
-        "astray": "{emote:effects.astray} Votre égarement a pris fin."
+        "astray": "{emote:effects.astray} Votre égarement a pris fin.",
+        "soaked": "{emote:effects.soaked} Vos vêtements ont fini de sécher.",
+        "wellFed": "{emote:effects.wellFed} Ce bon repas vous a redonné des forces."
       },
       "causes": {
         "bed": "Une nuit dans un vrai lit en est venue à bout.",
@@ -3192,7 +3198,9 @@
       "disoriented": "Vous ne pouvez pas rejoindre le bateau de votre guilde.",
       "hungry": "Vous avalerez la prochaine ration destinée à votre familier.",
       "sluggish": "Dans les événements, votre vitesse compte pour **0**.",
-      "impairedJudgement": "Vous ne pouvez pas changer de classe, créer une guilde, acheter ou vendre un familier, ni faire d'achat chez le notaire."
+      "impairedJudgement": "Vous ne pouvez pas changer de classe, créer une guilde, acheter ou vendre un familier, ni faire d'achat chez le notaire.",
+      "preventsHunger": "La faim ne peut pas vous atteindre.",
+      "naturalEndHealthRatio": "À la fin de votre digestion, vous récupérez **{{endHealth, number}} %** de votre vie maximale. Une autre affection y met fin avant."
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Potion de soin** : −{{minutes}} min par point de vie indiqué sur la potion, même si votre vie est au maximum.",

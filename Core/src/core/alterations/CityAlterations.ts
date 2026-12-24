@@ -61,7 +61,8 @@ export function findCityClosingAlteration(player: Player, date: Date): Effect | 
  * @param city
  */
 export async function buildCityAlterationData(player: Player, date: Date, city: CityCareContext): Promise<CityAlterationData> {
-	const affectionSheet = await buildAffectionSheet(player, date);
+	// There is nothing to heal in a beneficial affection: the city keeps quiet about it
+	const affectionSheet = player.getAffection(date)?.isBeneficial ? null : await buildAffectionSheet(player, date);
 	if (affectionSheet) {
 		locateCityRemedies(affectionSheet, city);
 	}

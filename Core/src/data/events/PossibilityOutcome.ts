@@ -112,9 +112,11 @@ async function applyOutcomeExperience(outcome: PossibilityOutcome, player: Playe
 			experienceChange -= BigEventConstants.EXPERIENCE.SLEEPING_STARVING_PENALTY;
 			break;
 		case Effect.CONFOUNDED.id:
+		case Effect.SOAKED.id:
 			experienceChange -= BigEventConstants.EXPERIENCE.CONFOUNDED_PENALTY;
 			break;
 		case Effect.NO_EFFECT.id:
+		case Effect.WELL_FED.id:
 			break;
 		default:
 			experienceChange = 0;
@@ -138,6 +140,38 @@ async function applyOutcomeExperience(outcome: PossibilityOutcome, player: Playe
 export type OutcomeEffectResult = Pick<CommandReportBigEventResultRes, "effect" | "affectionNotice">;
 
 /**
+ * Apply an affection and the time its outcome also makes the player lose: the affection takes its slot, the lost time
+ * the one of the activities. An affection that changes nothing is not told: a feast for a wounded player, a hunger on a
+ * full stomach
+ */
+async function applyOutcomeAffectionUnderLock(affection: Effect, lostTime: number, player: Locked<Player>, response: CrowniclesPacket[]): Promise<OutcomeEffectResult> {
+	const previous = snapshotAffection(player);
+	if (lostTime > 0) {
+		await player.setLastReportWithEffect(lostTime, Effect.OCCUPIED, NumberChangeReason.BIG_EVENT, response);
+	}
+	await player.setLastReportWithEffect(0, affection, NumberChangeReason.BIG_EVENT, response);
+	const affectionNotice = await buildAffectionNotice(player, affection, previous);
+	const mayChangeNothing = affection.isBeneficial || player.getAffection()?.isBeneficial;
+	if (affectionNotice || !mayChangeNothing) {
+		return {
+			...affectionNotice ? { affectionNotice } : {},
+			effect: {
+				time: affection.timeMinutes,
+				name: affection.id
+			}
+		};
+	}
+	return lostTime > 0
+		? {
+			effect: {
+				time: lostTime,
+				name: Effect.OCCUPIED.id
+			}
+		}
+		: {};
+}
+
+/**
  * Apply the alteration of the outcome and its lost time. The alteration of the outcome that killed the player is kept
  * for /respawn instead: applied over the death, it would erase it
  */
@@ -150,23 +184,23 @@ export async function applyOutcomeEffectUnderLock(outcome: Pick<PossibilityOutco
 		await memorizeLethalAlterationUnderLock(player, alteration);
 		return {};
 	}
-	const previous = snapshotAffection(player);
+	if (alteration.effect.isAffection()) {
+		return await applyOutcomeAffectionUnderLock(alteration.effect, alteration.lostTime, player, response);
+	}
 	await player.setLastReportWithEffect(alteration.lostTime, alteration.effect, NumberChangeReason.BIG_EVENT, response);
 	if (!outcome.effect) {
 		return {};
 	}
-	const affectionNotice = await buildAffectionNotice(player, alteration.effect, previous);
 	return {
-		...affectionNotice ? { affectionNotice } : {},
 		effect: {
-			time: alteration.effect.isAffection() ? alteration.effect.timeMinutes : player.effectDuration,
+			time: player.effectDuration,
 			name: alteration.effect.id
 		}
 	};
 }
 
 /**
- * The bed and the feast an outcome offers cure the affections they cure
+ * The bed and the feast an outcome offers, tagged or filling the player, cure the affections they cure
  */
 async function applyOutcomeRemediesUnderLock(outcome: PossibilityOutcome, player: Locked<Player>, response: CrowniclesPacket[]): Promise<void> {
 	const notice = {
@@ -177,7 +211,7 @@ async function applyOutcomeRemediesUnderLock(outcome: PossibilityOutcome, player
 		await player.markBedUsed(new Date());
 		await cureAffectionUnderLock(player, ALTERATION_REMEDIES.BED, notice);
 	}
-	if (outcome.tags?.includes(BIG_FEAST_TAG)) {
+	if (outcome.tags?.includes(BIG_FEAST_TAG) || outcome.effect === Effect.WELL_FED.id) {
 		await cureAffectionUnderLock(player, ALTERATION_REMEDIES.MEAL, notice);
 	}
 }

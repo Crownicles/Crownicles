@@ -447,6 +447,16 @@
       "Vous croisez {{playerDisplay}}, qui a fait taire à jamais le rugissement du Léviathan au niveau **{{bossLevel, number}}**. Le silence des mers profondes vous saisit."
     ],
     "effect": {
+      "soaked": [
+        "Vous croisez {{playerDisplay}}, trempé jusqu'aux os. Ses bottes font un bruit d'éponge à chaque pas.",
+        "{{playerDisplay}} tord sa chemise au bord de la route. Vu la flaque à ses pieds, ce n'est pas la première fois.",
+        "Vous suivez une traînée d'eau sur la route. Au bout, vous trouvez {{playerDisplay}}, qui goutte encore."
+      ],
+      "wellFed": [
+        "Vous croisez {{playerDisplay}}, qui marche à petits pas, une main sur le ventre et le sourire aux lèvres. Le repas devait être bon.",
+        "{{playerDisplay}} est allongé dans l'herbe, la ceinture desserrée, et vous salue sans se lever.",
+        "Vous proposez un morceau de pain à {{playerDisplay}}, qui pâlit et refuse poliment : plus une miette ne passerait."
+      ],
       "sick": [
         "Vous entendez un bruit au loin... C'est {{playerDisplay}}, plié en deux au bord du chemin, qui rend son dernier repas. Vous reprenez votre route bouleversé.",
         "{{playerDisplay}} ne peut se retenir et vomit à vos pieds. Vous esquivez de justesse l'attaque et accélérez votre cadence pour vous éloigner du massacre."

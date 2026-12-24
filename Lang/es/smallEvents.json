@@ -436,6 +436,16 @@
       "Pasas por {{playerDisplay}}, que ha acallado para siempre el rugido del Leviatán en **{{bossLevel, number}}**. El silencio de los mares profundos te embarga."
     ],
     "effect": {
+      "soaked": [
+        "Te cruzas con {{playerDisplay}}, con la ropa calada hasta los huesos. Sus botas suenan como esponjas a cada paso.",
+        "{{playerDisplay}} escurre su camisa al borde del camino. A juzgar por el charco, no es la primera vez.",
+        "Sigues un rastro de agua por el camino. Al final encuentras a {{playerDisplay}}, que todavía gotea."
+      ],
+      "wellFed": [
+        "Te cruzas con {{playerDisplay}}, que camina a pasitos, con una mano en la barriga y una sonrisa en los labios. La comida debía de estar buena.",
+        "{{playerDisplay}} descansa en la hierba con el cinturón aflojado y te saluda sin levantarse.",
+        "Le ofreces un trozo de pan a {{playerDisplay}}, que palidece y lo rechaza con cortesía: no le cabe ni una miga más."
+      ],
       "sick": [
         "Oyes un ruido a lo lejos... Es {{playerDisplay}}, doblado en dos al borde del camino, que está devolviendo su última comida. Continúas tu camino, angustiado.",
         "{{playerDisplay}} no puede contenerse y vomita a tus pies. Esquivas el ataque por los pelos y aceleras el paso para alejarte de la masacre."

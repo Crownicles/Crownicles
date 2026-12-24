@@ -58,7 +58,7 @@ function getRefusalAction(context: PacketContext, packet: RequirementEffectPacke
 		return null;
 	}
 	return {
-		row: remediesRow(lng),
+		row: remediesRow(affectionSheet, lng),
 		collect: (message, ownerId) => collectRemedies(message, affectionSheet, ownerId, lng)
 	};
 }

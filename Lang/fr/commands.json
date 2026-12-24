@@ -1749,7 +1749,9 @@
       "nowRepayable": "Vous avez maintenant assez de pièces pour rembourser le notaire.",
       "description": "{emote:unitValues.lostMoney} Votre dette de **{{debt, number}}** {emote:unitValues.money} gèle votre argent. Il vous manque **{{missing, number}}** {emote:unitValues.money} pour la solder chez le notaire de la prochaine ville.",
       "enough": "{emote:unitValues.lostMoney} Vous avez de quoi solder votre dette de **{{debt, number}}** {emote:unitValues.money} chez le notaire de la prochaine ville et débloquer votre argent."
-    }
+    },
+    "affectionDetails": "Voir l'effet",
+    "affectionDetailsTitle": "{{pseudo}}, votre état"
   },
   "update": {
     "description": "La version actuelle du noyau du bot est la **{{coreVersion}}**. Celle du module Discord est la **{{discordModuleVersion}}**.\n\nToutes les informations concernant les mises à jour sont disponibles ici :\nhttps://guide.crownicles.com/lore/historique-des-mises-a-jour",
@@ -3094,7 +3096,8 @@
           "infectedWound": "{emote:effects.infectedWound} | La plaie infectée de **{{fighter}}** l'affaiblit dès le premier échange.",
           "feverish": "{emote:effects.feverish} | Pris de fièvre, **{{fighter}}** délire et frappe au hasard.",
           "weakened": "{emote:effects.weakened} | Malade et le ventre vide, **{{fighter}}** manque de force pour ses premiers coups.",
-          "astray": "{emote:effects.astray} | Encore sonné, **{{fighter}}** cherche ses repères."
+          "astray": "{emote:effects.astray} | Encore sonné, **{{fighter}}** cherche ses repères.",
+          "soaked": "{emote:effects.soaked} | Alourdi par ses vêtements trempés, **{{fighter}}** entre dans le combat au ralenti."
         },
         "avoided": {
           "burning": "{emote:effects.burning} | L'$t(items:enchantments.{{enchantmentId}}) de **{{fighter}}** apaise sa brûlure.",

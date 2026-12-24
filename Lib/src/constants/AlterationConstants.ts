@@ -231,6 +231,11 @@ export abstract class AlterationConstants {
 	static readonly SET_OFF_HEALTH_COST_PER_HOUR = 5;
 
 	/**
+	 * Ratio of the max health a well-fed character recovers at the natural end of their digestion: as much as the hunger takes
+	 */
+	static readonly WELL_FED_HEALTH_RATIO = 0.05;
+
+	/**
 	 * A spread health loss never brings the player below this health
 	 */
 	static readonly SPREAD_HEALTH_LOSS_MIN_HEALTH = 1;

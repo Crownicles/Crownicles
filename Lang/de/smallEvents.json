@@ -436,6 +436,16 @@
       "Sie kreuzen {{playerDisplay}}, die das Brüllen des Leviathans auf der Ebene **{{bossLevel, number}}** für immer zum Schweigen gebracht hat. Die Stille der Tiefsee erfasst Sie."
     ],
     "effect": {
+      "soaked": [
+        "Du begegnest {{playerDisplay}}, nass bis auf die Knochen. Bei jedem Schritt schmatzen die Stiefel wie Schwämme.",
+        "{{playerDisplay}} wringt am Straßenrand ein Hemd aus. Der Pfütze nach zu urteilen nicht zum ersten Mal.",
+        "Du folgst einer Wasserspur auf der Straße. An ihrem Ende steht {{playerDisplay}} und tropft noch immer."
+      ],
+      "wellFed": [
+        "Du begegnest {{playerDisplay}}: kleine Schritte, eine Hand auf dem Bauch und ein Lächeln im Gesicht. Das Essen muss gut gewesen sein.",
+        "{{playerDisplay}} liegt mit gelockertem Gürtel im Gras und grüßt dich, ohne aufzustehen.",
+        "Du bietest {{playerDisplay}} ein Stück Brot an und erntest ein blasses Gesicht und ein höfliches Nein: Kein Krümel passt mehr hinein."
+      ],
       "sick": [
         "Sie hören ein Geräusch in der Ferne... Es ist {{playerDisplay}}, der zusammengekrümmt am Wegesrand steht und seine letzte Mahlzeit von sich gibt. Sie setzen Ihren Weg erschüttert fort.",
         "{{playerDisplay}} kann sich nicht mehr zurückhalten und erbricht sich vor Ihren Füßen. Sie können dem Angriff gerade noch ausweichen und beschleunigen Ihr Tempo, um sich von dem Massaker zu entfernen."

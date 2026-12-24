@@ -21,7 +21,7 @@ export type AffectionFusion = {
 	result: Effect;
 	duration: FusionDuration;
 
-	// The result relieves the player on purpose (liquid courage): it does not keep the effects of the fusion it replaces
+	// The result relieves the player on purpose (liquid courage, water on a burn): it does not keep the effects of the fusion it replaces
 	relief?: boolean;
 };
 
@@ -66,6 +66,15 @@ export const AFFECTION_FUSIONS: readonly AffectionFusion[] = [
 	fusion(Effect.SICK, Effect.FREEZING, Effect.FEVERISH),
 	fusion(Effect.SICK, Effect.STARVING, Effect.WEAKENED),
 	fusion(Effect.LOST, Effect.CONFOUNDED, Effect.ASTRAY),
+
+	// The water puts the fire out, and the cold bites a soaked character harder
+	{
+		parts: [Effect.SOAKED, Effect.BURNING],
+		result: Effect.SOAKED,
+		duration: FUSION_DURATIONS.RESULT,
+		relief: true
+	},
+	fusion(Effect.SOAKED, Effect.FREEZING, Effect.HYPOTHERMIA),
 
 	// The thermal shock
 	fusion(Effect.FREEZING, Effect.BURNING, Effect.HURT),

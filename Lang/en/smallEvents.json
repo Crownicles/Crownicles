@@ -436,6 +436,16 @@
       "You cross {{playerDisplay}}, who silenced Leviathan's roar at **{{bossLevel, number}}**. The silence of the deep-sea waters catches your attention."
     ],
     "effect": {
+      "soaked": [
+        "You pass {{playerDisplay}}, soaked to the skin. Their boots squelch like sponges at every step.",
+        "{{playerDisplay}} is wringing out a shirt by the roadside. Judging by the puddle, it is not the first time.",
+        "You follow a trail of water along the road. At the end of it stands {{playerDisplay}}, still dripping."
+      ],
+      "wellFed": [
+        "You pass {{playerDisplay}}, walking in small steps with a hand on their belly and a smile on their face. It must have been a good meal.",
+        "{{playerDisplay}} is lying in the grass with a loosened belt and greets you without getting up.",
+        "You offer {{playerDisplay}} a piece of bread. They turn pale and politely decline: not one more crumb would fit."
+      ],
       "sick": [
         "You hear a noise in the distance... It's {{playerDisplay}}, bent double by the roadside, bringing up his last meal. You continue on your way, distraught.",
         "{{playerDisplay}} can't hold back and vomits at your feet. You narrowly dodge the attack and pick up your pace to get away from the massacre."

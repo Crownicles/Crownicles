@@ -105,6 +105,78 @@ describe("resolveAffectionArrival: two affections", () => {
 	});
 });
 
+describe("resolveAffectionArrival: soaked", () => {
+	it("puts the fire out and starts drying again", () => {
+		for (const [current, incoming] of [[Effect.BURNING, Effect.SOAKED], [Effect.SOAKED, Effect.BURNING]]) {
+			expect(resolveAffectionArrival(timed(current, 10), timed(incoming, 20))).toEqual({
+				affection: Effect.SOAKED,
+				duration: Effect.SOAKED.timeMinutes * MINUTE_MS,
+				keepsCurrent: false,
+				inheritedFrom: []
+			});
+		}
+	});
+
+	it("turns the cold into a hypothermia", () => {
+		expect(resolveAffectionArrival(timed(Effect.SOAKED, 40), timed(Effect.FREEZING, 60)).affection).toBe(Effect.HYPOTHERMIA);
+	});
+});
+
+describe("resolveAffectionArrival: a beneficial affection", () => {
+	const hungers = [Effect.STARVING, Effect.FAMISHED];
+	const harmful = affections.filter(affection => !affection.isBeneficial && !hungers.includes(affection));
+
+	it("yields to every harmful affection but the hunger, which lasts its own time", () => {
+		for (const incoming of harmful) {
+			expect(resolveAffectionArrival(timed(Effect.WELL_FED, 200), timed(incoming, 15)), incoming.id).toEqual({
+				affection: incoming,
+				duration: 15 * MINUTE_MS,
+				keepsCurrent: false,
+				inheritedFrom: []
+			});
+		}
+	});
+
+	it("keeps the hunger away, and satisfies the one already there", () => {
+		for (const hunger of hungers) {
+			expect(resolveAffectionArrival(timed(Effect.WELL_FED, 200), timed(hunger, 50)), hunger.id).toEqual({
+				affection: Effect.WELL_FED,
+				duration: 200 * MINUTE_MS,
+				keepsCurrent: true,
+				inheritedFrom: []
+			});
+			expect(resolveAffectionArrival(timed(hunger, 50), timed(Effect.WELL_FED, 240)), hunger.id).toEqual({
+				affection: Effect.WELL_FED,
+				duration: 240 * MINUTE_MS,
+				keepsCurrent: false,
+				inheritedFrom: []
+			});
+		}
+	});
+
+	it("neither cures nor prolongs a harmful affection", () => {
+		for (const current of harmful) {
+			expect(resolveAffectionArrival(timed(current, 30), timed(Effect.WELL_FED, 240)), current.id).toEqual({
+				affection: current,
+				duration: 30 * MINUTE_MS,
+				keepsCurrent: true,
+				inheritedFrom: []
+			});
+		}
+	});
+
+	it("keeps the longest of two full stomachs, without adding them", () => {
+		expect(resolveAffectionArrival(timed(Effect.WELL_FED, 100), timed(Effect.WELL_FED, 240))).toMatchObject({
+			duration: 240 * MINUTE_MS,
+			keepsCurrent: false
+		});
+		expect(resolveAffectionArrival(timed(Effect.WELL_FED, 240), timed(Effect.WELL_FED, 240))).toMatchObject({
+			duration: 240 * MINUTE_MS,
+			keepsCurrent: true
+		});
+	});
+});
+
 describe("resolveAffectionArrival: a fusion and an affection", () => {
 	it("extends the fusion by half of one of its parts", () => {
 		expect(resolveAffectionArrival(timed(Effect.FAMISHED, 60), timed(Effect.STARVING, 50))).toEqual({
@@ -193,11 +265,11 @@ describe("resolveAffectionArrival: the rules of every pair", () => {
 		}
 	});
 
-	it("never lasts less than either of its parts, but for the durations fixed by the table", () => {
+	it("never lasts less than either of its parts, but for the durations fixed by the table and the beneficial affections", () => {
 		const fixed = new Set(AFFECTION_FUSIONS
 			.filter(fusion => fusion.duration === FUSION_DURATIONS.RESULT)
 			.map(({ result }) => result));
-		for (const [first, second] of pairs) {
+		for (const [first, second] of pairs.filter(pair => !pair.some(affection => affection.isBeneficial))) {
 			const arrival = resolveAffectionArrival(timed(first, 100), timed(second, 37));
 			if (!fixed.has(arrival.affection)) {
 				expect(minutes(arrival.duration), `${first.id} + ${second.id}`).toBeGreaterThanOrEqual(100);

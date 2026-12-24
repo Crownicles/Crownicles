@@ -83,6 +83,20 @@ describe("city doctor", () => {
 		expect(response[1]).toBeInstanceOf(CommandReportCityOfferChangedRes);
 	});
 
+	it("heals a well-fed patient without ending their digestion, and has nothing to sell them at full health", async () => {
+		locked.getAffection = () => Effect.WELL_FED;
+		await handleDoctorReaction(patient(), city, offer, response);
+
+		expect(endAlterationUnderLock).not.toHaveBeenCalled();
+		expect(response[0]).toMatchObject({ health: 100, moneySpent: 700 });
+
+		await handleDoctorReaction(patient(), city, {
+			...offer, health: { current: 100, max: 100 }
+		}, response);
+
+		expect(response[1]).toBeInstanceOf(CommandReportCityOfferChangedRes);
+	});
+
 	it("cures at full health without a redundant heal", async () => {
 		locked.health = 100;
 		locked.getAffection = () => Effect.INJURED;

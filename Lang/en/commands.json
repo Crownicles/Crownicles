@@ -1701,7 +1701,9 @@
     "healRefusedTitle": "{{pseudo}}, cancellation",
     "healRefusedDescription": "{emote:messages.refuse} You have decided not to treat yourself.",
     "healNoAlteration": "{emote:effects.none} You are not a victim of any status condition.",
-    "healCannotHealOccupied": "{emote:effects.occupied} You are currently busy. This status condition cannot be cured."
+    "healCannotHealOccupied": "{emote:effects.occupied} You are currently busy. This status condition cannot be cured.",
+    "affectionDetails": "View the effect",
+    "affectionDetailsTitle": "{{pseudo}}, your condition"
   },
   "update": {
     "description": "The latest version of the bot's core is **{{coreVersion}}**. The Discord module's version is **{{discordModuleVersion}}**.\n\nInformation about the changelog can be found here:\nhttps://guide.crownicles.com/v/en/lore/change-logs",
@@ -2982,7 +2984,12 @@
           "summoning": " `Invocation of {{amount, number}} allies`"
         }
       },
-      "aiChoose": "{emote:fightCommand.aiThinking} The opponent chooses an attack..."
+      "aiChoose": "{emote:fightCommand.aiThinking} The opponent chooses an attack...",
+      "affectionStartingState": {
+        "set": {
+          "soaked": "{emote:effects.soaked} | Weighed down by soaked clothes, **{{fighter}}** starts the fight slowly."
+        }
+      }
     },
     "fightReward": {
       "title": "{emote:fightCommand.gloryChange} Combat rewards",

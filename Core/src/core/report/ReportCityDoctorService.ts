@@ -38,7 +38,7 @@ function matchesTreatment(player: Player, offer: DoctorOffer, date: Date): boole
 		return false;
 	}
 	const affection = player.getAffection(date);
-	if (!affection) {
+	if (!affection || affection.isBeneficial) {
 		return !offer.affectionSheet && offer.health.current < offer.health.max;
 	}
 	return offer.affectionSheet?.affectionId === affection.id && offer.affectionSheet.endTime === player.affectionEndDate?.valueOf();

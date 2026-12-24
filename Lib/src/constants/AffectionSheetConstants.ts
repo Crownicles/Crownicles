@@ -58,6 +58,8 @@ export const SHOWN_AFFECTION_EFFECTS = [
 	"fearful",
 	"disoriented",
 	"hungry",
+	"preventsHunger",
+	"naturalEndHealthRatio",
 	"sluggish",
 	"impairedJudgement"
 ] as const satisfies readonly (keyof AffectionEffects)[];

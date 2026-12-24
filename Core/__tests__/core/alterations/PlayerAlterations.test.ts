@@ -211,6 +211,65 @@ describe("applyAffectionUnderLock: fusions", () => {
 	});
 });
 
+describe("beneficial affection", () => {
+	it("leaves a harmful affection untouched, its trigger already met included", async () => {
+		const before = affected(Effect.HURT, -HOUR_MS, HOUR_MS);
+		const player = playerWith(before);
+
+		const result = await underLock(() => applyAffectionUnderLock(player, Effect.WELL_FED, {
+			date: new Date(NOW), reason: NumberChangeReason.BIG_EVENT
+		}));
+
+		expect(result).toBe(Effect.HURT);
+		expect(harness.row).toMatchObject(before);
+		expect(logAlteration).not.toHaveBeenCalled();
+	});
+
+	it("gives health back at its natural end, told once, and is no recovery", async () => {
+		const player = playerWith({
+			...affected(Effect.WELL_FED, -4 * HOUR_MS, -MINUTE_MS),
+			health: 10
+		});
+		const expected = Math.round(player.getMaxHealth() * AlterationConstants.WELL_FED_HEALTH_RATIO);
+		const response: CrowniclesPacket[] = [];
+
+		await underLock(() => endFinishedAlterationsUnderLock(player, notice(response)));
+
+		expect(expected).toBeGreaterThan(0);
+		expect(harness.row.affectionId).toBe(Effect.NO_EFFECT.id);
+		expect(harness.row.health).toBe(10 + expected);
+		expect(endPackets(response)).toEqual([expect.objectContaining({
+			alterationId: Effect.WELL_FED.id, healthRecovered: expected
+		})]);
+		expect(recoveries()).toBe(0);
+	});
+
+	it("gives nothing back when another affection cuts the digestion short, nor to a dead player", async () => {
+		const player = playerWith({
+			...affected(Effect.WELL_FED, -HOUR_MS, HOUR_MS),
+			health: 10
+		});
+		await underLock(() => applyAffectionUnderLock(player, Effect.SCARED, {
+			date: new Date(NOW), reason: NumberChangeReason.BIG_EVENT
+		}));
+
+		expect(harness.row).toMatchObject({
+			affectionId: Effect.SCARED.id, health: 10
+		});
+
+		const dead = playerWith({
+			...affected(Effect.WELL_FED, -4 * HOUR_MS, -MINUTE_MS),
+			effectId: Effect.DEAD.id,
+			health: 0
+		});
+		await underLock(() => endAlterationUnderLock(dead, {
+			...notice([]), slot: ALTERATION_SLOTS.AFFECTION, cause: ALTERATION_END_CAUSES.NATURAL
+		}));
+
+		expect(harness.row.health).toBe(0);
+	});
+});
+
 describe("endAlterationUnderLock", () => {
 	it("does not end an affection naturally before it is due", async () => {
 		const player = playerWith(affected(Effect.HURT, -HOUR_MS, HOUR_MS));

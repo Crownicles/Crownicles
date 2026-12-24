@@ -168,6 +168,14 @@
     "deadHint": {
       "self": "Podes reviver utilizando o comando {command:respawn} para continuares a jogar.",
       "other": "Não é possível realizar esta ação."
+    },
+    "soaked": {
+      "self": "Você está encharcado!",
+      "other": "{{pseudo}} está encharcado!"
+    },
+    "wellFed": {
+      "self": "Você está saciado!",
+      "other": "{{pseudo}} está saciado!"
     }
   },
   "errorOccurredTitle": "Ocorreu um erro",

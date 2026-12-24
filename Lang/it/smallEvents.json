@@ -436,6 +436,16 @@
       "Superate {{playerDisplay}}, che ha messo a tacere per sempre il ruggito del Leviatano a **{{bossLevel, number}}**. Il silenzio dei mari profondi vi coglie."
     ],
     "effect": {
+      "soaked": [
+        "Incroci {{playerDisplay}}, con i vestiti zuppi. A ogni passo i suoi stivali fanno un rumore di spugna.",
+        "{{playerDisplay}} strizza la camicia sul ciglio della strada. A giudicare dalla pozzanghera, non è la prima volta.",
+        "Segui una scia d'acqua lungo la strada. In fondo trovi {{playerDisplay}}, che gocciola ancora."
+      ],
+      "wellFed": [
+        "Incroci {{playerDisplay}}, che cammina a piccoli passi con una mano sulla pancia e il sorriso sulle labbra. Il pasto doveva essere buono.",
+        "{{playerDisplay}} riposa nell'erba con la cintura allentata e ti saluta senza alzarsi.",
+        "Offri un pezzo di pane a {{playerDisplay}}, che impallidisce e rifiuta con cortesia: non ci starebbe più nemmeno una briciola."
+      ],
       "sick": [
         "Sentite un rumore in lontananza... È {{playerDisplay}}, piegato in due sul bordo del sentiero, che restituisce il suo ultimo pasto. Proseguite per la vostra strada, sconvolti.",
         "{{playerDisplay}} non riesce a trattenersi e vomita ai vostri piedi. Schivate per un pelo l'attacco e accelerate il passo per allontanarvi dal massacro."

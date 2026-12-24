@@ -61,7 +61,9 @@
       "infectedWound": "Ferita infetta",
       "feverish": "Febbricitante",
       "weakened": "Indebolito",
-      "astray": "Disorientato"
+      "astray": "Disorientato",
+      "soaked": "Fradicio",
+      "wellFed": "Sazio"
     },
     "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
     "effects": {
@@ -76,7 +78,9 @@
       "disoriented": "Non puoi salire sulla nave della tua gilda.",
       "hungry": "Mangerai la prossima razione destinata al tuo animale.",
       "sluggish": "Negli eventi, la tua velocità vale **0**.",
-      "impairedJudgement": "Non puoi cambiare classe, creare una gilda, comprare o vendere un animale né fare acquisti dal notaio."
+      "impairedJudgement": "Non puoi cambiare classe, creare una gilda, comprare o vendere un animale né fare acquisti dal notaio.",
+      "preventsHunger": "La fame non può colpirti.",
+      "naturalEndHealthRatio": "Alla fine della digestione recuperi il **{{endHealth, number}}%** della tua vita massima. Un'altra afflizione la interrompe prima."
     },
     "remedies": {
       "herbalTea": "$t(models:potions.98)",
@@ -85,6 +89,16 @@
       "healingBalm": "$t(models:potions.102)",
       "bed": "Letto",
       "meal": "Pasto"
+    },
+    "ended": {
+      "titles": {
+        "soaked": "{{pseudo}}, non sei più fradicio!",
+        "wellFed": "{{pseudo}}, hai finito di digerire!"
+      },
+      "descriptions": {
+        "soaked": "{emote:effects.soaked} I tuoi vestiti si sono finalmente asciugati.",
+        "wellFed": "{emote:effects.wellFed} Quel buon pasto ti ha ridato le forze."
+      }
     }
   },
   "armors": {

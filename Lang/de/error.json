@@ -168,6 +168,14 @@
     "deadHint": {
       "self": "Sie können mit dem Befehl {command:respawn} wiederbelebt werden, um weiterspielen zu können.",
       "other": "Es ist nicht möglich, diese Aktion auszuführen."
+    },
+    "soaked": {
+      "self": "Du bist gerade durchnässt!",
+      "other": "{{pseudo}} ist gerade durchnässt!"
+    },
+    "wellFed": {
+      "self": "Du bist gerade satt!",
+      "other": "{{pseudo}} ist gerade satt!"
     }
   },
   "errorOccurredTitle": "Ein Fehler ist aufgetreten",
