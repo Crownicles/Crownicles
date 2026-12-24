@@ -36,6 +36,7 @@ function patient() {
 		getDestinationId: () => 10,
 		getActivity: () => Effect.NO_EFFECT,
 		getAffection: () => null,
+		getTreatableAffection: (): Effect | null => (player.getAffection()?.isBeneficial ? null : player.getAffection()),
 		affectionRemainingTime: () => 0,
 		effectRemainingTime: () => 1,
 		isDead: () => false,

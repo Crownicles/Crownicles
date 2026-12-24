@@ -361,6 +361,7 @@ export class Effect {
 		announcesEnd: true,
 		effects: {
 			eventSpeedMultiplier: AlterationConstants.SOAKED_EVENT_SPEED_MULTIPLIER,
+			catchesCold: true,
 			fight: { startingAlteration: FIGHT_ALTERATIONS.SOAKED }
 		},
 		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.HOT_SOUP]

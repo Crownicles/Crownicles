@@ -80,6 +80,7 @@
       "sluggish": "Bei Ereignissen zählt deine Geschwindigkeit als **0**.",
       "impairedJudgement": "Du kannst weder die Klasse wechseln noch eine Gilde gründen, ein Haustier kaufen oder verkaufen oder beim Notar etwas kaufen.",
       "eventSpeedMultiplier": "Bei Ereignissen sinkt deine Geschwindigkeit um **{{speedLoss, number}} %**.",
+      "catchesCold": "Trocknet deine Kleidung am Körper, kannst du in den Bergen erfrieren und an der Küste oder im Sumpf krank werden.",
       "preventsHunger": "Der Hunger kann dir nichts anhaben.",
       "naturalEndHealthRatio": "Am Ende der Verdauung erhältst du **{{endHealth, number}} %** deiner maximalen Lebenspunkte zurück. Ein anderes Leiden beendet sie vorzeitig."
     },
@@ -92,6 +93,10 @@
       "meal": "Mahlzeit"
     },
     "ended": {
+      "caught": {
+        "freezing": "{emote:effects.soaked} Deine Kleidung ist am Körper getrocknet, aber die Kälte der Berge hat dich erwischt.",
+        "sick": "{emote:effects.soaked} Deine Kleidung ist am Körper getrocknet, aber die Feuchtigkeit hat dich krank gemacht."
+      },
       "titles": {
         "soaked": "{{pseudo}}, du bist nicht mehr durchnässt!",
         "wellFed": "{{pseudo}}, du hast fertig verdaut!"

@@ -80,6 +80,7 @@
       "sluggish": "Nos eventos, sua velocidade conta como **0**.",
       "impairedJudgement": "Você não pode mudar de classe, criar uma guilda, comprar ou vender um animal nem fazer compras no cartório.",
       "eventSpeedMultiplier": "Nos eventos, sua velocidade diminui **{{speedLoss, number}}%**.",
+      "catchesCold": "Se a roupa secar no corpo, você pode congelar na montanha ou adoecer na costa ou nos pântanos.",
       "preventsHunger": "A fome não pode afetar você.",
       "naturalEndHealthRatio": "No fim da digestão, você recupera **{{endHealth, number}}%** da sua vida máxima. Outra aflição a interrompe antes."
     },
@@ -92,6 +93,10 @@
       "meal": "Refeição"
     },
     "ended": {
+      "caught": {
+        "freezing": "{emote:effects.soaked} A roupa secou no corpo, mas o frio da montanha pegou você.",
+        "sick": "{emote:effects.soaked} A roupa secou no corpo, mas a umidade fez você adoecer."
+      },
       "titles": {
         "soaked": "{{pseudo}}, você não está mais encharcado!",
         "wellFed": "{{pseudo}}, você terminou a digestão!"

@@ -62,6 +62,7 @@ export const SHOWN_AFFECTION_EFFECTS = [
 	"naturalEndHealthRatio",
 	"sluggish",
 	"eventSpeedMultiplier",
+	"catchesCold",
 	"impairedJudgement"
 ] as const satisfies readonly (keyof AffectionEffects)[];
 

@@ -2,10 +2,10 @@ import {
 	describe, expect, it
 } from "vitest";
 import {
-	formatAffectionSheet, formatAffectionsCuredBy, formatSheetDuration
+	buildAlterationEndedDescription, formatAffectionSheet, formatAffectionsCuredBy, formatSheetDuration
 } from "../../src/utils/AlterationDisplayUtils";
 import {
-	AFFECTION_MINIMUM_DURATION_TRIGGERS, ALTERATION_REMEDIES, COOKED_REMEDIES
+	AFFECTION_MINIMUM_DURATION_TRIGGERS, ALTERATION_END_CAUSES, ALTERATION_REMEDIES, COOKED_REMEDIES
 } from "../../../Lib/src/constants/AlterationConstants";
 import { REMEDY_SOURCES } from "../../../Lib/src/constants/AffectionSheetConstants";
 import { AffectionSheet } from "../../../Lib/src/types/AffectionSheet";
@@ -54,6 +54,15 @@ describe("The sheet of an affection on Discord", () => {
 		expect(text).toContain("La faim ne peut pas vous atteindre.");
 		expect(text).toContain("**5 %** de votre vie maximale");
 		expect(text).not.toContain("Remèdes");
+	});
+
+	it("tells the cold caught in wet clothes instead of a mere drying", () => {
+		const end = {
+			keycloakId: "id", alterationId: "soaked", cause: ALTERATION_END_CAUSES.NATURAL
+		};
+
+		expect(buildAlterationEndedDescription(end, lng)).toContain("ont fini de sécher");
+		expect(buildAlterationEndedDescription({ ...end, caughtAffectionId: "freezing" }, lng)).toContain("le froid de la montagne vous a gagné");
 	});
 
 	it("tells how much slower a soaked character is", () => {
