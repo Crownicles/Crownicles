@@ -38,7 +38,10 @@ import { logAfterCommit } from "../database/logs/logAfterCommit";
 import {
 	logAlterationEnd, snapshotAlteration
 } from "./AlterationEndLogs";
-import { pendingTriggerData } from "./AffectionSheet";
+import {
+	pendingTriggerData, tellFallenAffection
+} from "./AffectionSheet";
+import { drawCaughtAffection } from "./CaughtCold";
 import { TimeConstants } from "../../../../Lib/src/constants/TimeConstants";
 import type { HealthPotionRelief } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 
@@ -252,7 +255,12 @@ function isEndPacketOf(packet: CrowniclesPacket, player: Player, alterationId: s
 /**
  * Tell the end, at most once per response, then the ends it caused
  */
-function pushEndPacket(player: Player, ended: EndedAlteration, request: AlterationEndRequest, date: Date): void {
+function pushEndPacket(player: Player, ended: EndedAlteration, request: AlterationEndRequest, end: {
+	date: Date; caught: Effect | null;
+}): void {
+	const {
+		date, caught
+	} = end;
 	const alterationId = ended.alteration.id;
 	const alreadyTold = request.response.some(packet => isEndPacketOf(packet, player, alterationId));
 	if (isToldEnd(ended, request) && !alreadyTold) {
@@ -262,11 +270,24 @@ function pushEndPacket(player: Player, ended: EndedAlteration, request: Alterati
 			alterationId,
 			cause: request.cause,
 			...remainingAffection ? { remainingAffectionId: remainingAffection.id } : {},
+			...caught ? { caughtAffectionId: caught.id } : {},
 			...ended.healthRecovered ? { healthRecovered: ended.healthRecovered } : {},
 			...ended.healthAffectionShare ? { healthAffectionShare: ended.healthAffectionShare } : {}
 		}));
 	}
 	request.response.push(...ended.followingPackets);
+}
+
+/**
+ * Give the player what they caught at the end of an affection, told only in their own response
+ */
+async function catchAffectionUnderLock(player: Locked<Player>, caught: Effect, notice: AlterationNotice, date: Date): Promise<void> {
+	await applyAffectionUnderLock(player, caught, {
+		date, reason: NumberChangeReason.AFFECTION, response: notice.response
+	});
+	if (notice.notify) {
+		await tellFallenAffection(player, caught, notice.response, null);
+	}
 }
 
 /**
@@ -295,7 +316,13 @@ export async function endAlterationUnderLock(player: Locked<Player>, request: Al
 	if (request.cause !== ALTERATION_END_CAUSES.REPLACED && !ended.alteration.isBeneficial) {
 		await MissionsController.update(player, request.response, { missionId: "recoverAlteration" });
 	}
-	pushEndPacket(player, ended, request, date);
+	const caught = request.cause === ALTERATION_END_CAUSES.NATURAL ? drawCaughtAffection(player, ended.alteration) : null;
+	pushEndPacket(player, ended, request, {
+		date, caught
+	});
+	if (caught) {
+		await catchAffectionUnderLock(player, caught, request, date);
+	}
 	return true;
 }
 

@@ -80,6 +80,7 @@
       "sluggish": "Negli eventi, la tua velocità vale **0**.",
       "impairedJudgement": "Non puoi cambiare classe, creare una gilda, comprare o vendere un animale né fare acquisti dal notaio.",
       "eventSpeedMultiplier": "Negli eventi, la tua velocità si riduce del **{{speedLoss, number}}%**.",
+      "catchesCold": "Se i vestiti ti si asciugano addosso, rischi di congelare in montagna e di ammalarti sulla costa o nelle paludi.",
       "preventsHunger": "La fame non può colpirti.",
       "naturalEndHealthRatio": "Alla fine della digestione recuperi il **{{endHealth, number}}%** della tua vita massima. Un'altra afflizione la interrompe prima."
     },
@@ -92,6 +93,10 @@
       "meal": "Pasto"
     },
     "ended": {
+      "caught": {
+        "freezing": "{emote:effects.soaked} I vestiti ti si sono asciugati addosso, ma il freddo della montagna ti ha raggiunto.",
+        "sick": "{emote:effects.soaked} I vestiti ti si sono asciugati addosso, ma l'umidità ti ha fatto ammalare."
+      },
       "titles": {
         "soaked": "{{pseudo}}, non sei più fradicio!",
         "wellFed": "{{pseudo}}, hai finito di digerire!"

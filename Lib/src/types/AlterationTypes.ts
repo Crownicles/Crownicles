@@ -89,6 +89,9 @@ export type AffectionEffects = {
 	// Heavy clothes: the speed the events read is multiplied by this value. The fights keep their own effect
 	eventSpeedMultiplier?: number;
 
+	// Clothes drying on the character: at its natural end, the affection may turn into a cold or a sickness, depending on the scenery
+	catchesCold?: boolean;
+
 	// Impaired judgement: the character signs nothing (class change, pet sale, guild creation, purchase at the notary)
 	impairedJudgement?: boolean;
 

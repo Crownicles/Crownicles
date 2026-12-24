@@ -21,7 +21,7 @@ Les **activités** bloquent le joueur et mettent le trajet en pause : `occupied`
 | `scared` | fuit les combats des events |
 | `lost` | sa prochaine destination est tirée au hasard |
 | `freezing`, `burning`, `starving` | perdent un peu de vie au fil du temps |
-| `soaked` | sa vitesse baisse de 40 % dans les events, et il commence ses combats trempé |
+| `soaked` | sa vitesse baisse de 40 % dans les events, et il commence ses combats trempé. S'il sèche sans se soigner, il a une chance sur quatre de geler en montagne, ou de tomber malade sur la côte et dans les marais |
 | `wellFed` | **bonus** : ne peut pas avoir faim, et récupère 5 % de sa vie à la fin de la digestion |
 
 `soaked` va au joueur trempé qui reprend sa route sans grelotter ; s'il grelotte, garde `freezing`. `wellFed` va à un vrai festin ou à un repas à volonté, pas à un en-cas ni à un repas ordinaire : il soigne aussi ce qu'un repas soigne, et s'efface devant toute autre affection que la faim.

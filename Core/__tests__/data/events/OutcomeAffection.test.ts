@@ -2,7 +2,7 @@ import {
 	beforeEach, describe, expect, it, vi
 } from "vitest";
 import Player from "../../../src/core/database/game/models/Player";
-import { applyOutcomeEffectUnderLock } from "../../../src/data/events/PossibilityOutcome";
+import { applyOutcomeEffectUnderLock } from "../../../src/data/events/OutcomeEffect";
 import * as CookedRemedies from "../../../src/core/alterations/CookedRemedies";
 import { COOKED_REMEDY_AVAILABILITIES } from "../../../../Lib/src/constants/AlterationConstants";
 import { Effect } from "../../../../Lib/src/types/Effect";

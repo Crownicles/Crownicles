@@ -236,6 +236,11 @@ export abstract class AlterationConstants {
 	static readonly SOAKED_EVENT_SPEED_MULTIPLIER = 0.6;
 
 	/**
+	 * Chance that a soaked character left to dry in a cold or damp scenery catches something
+	 */
+	static readonly CATCH_COLD_CHANCE = 0.25;
+
+	/**
 	 * Ratio of the max health a well-fed character recovers at the natural end of their digestion: as much as the hunger takes
 	 */
 	static readonly WELL_FED_HEALTH_RATIO = 0.05;

@@ -6,8 +6,11 @@ import {
 	creditMoneyUnderLock, MoneyReward
 } from "../../core/blessings/MoneyReward";
 import {
-	applyOutcomeEffectUnderLock, applyOutcomeHealthUnderLock, OutcomeEffectResult, OutcomeHealthResult, OutcomeRandomItem
+	applyOutcomeHealthUnderLock, OutcomeHealthResult, OutcomeRandomItem
 } from "./PossibilityOutcome";
+import {
+	applyOutcomeEffectUnderLock, OutcomeEffectResult
+} from "./OutcomeEffect";
 
 /**
  * Consequences of the fight of an outcome, applied once it is won or lost

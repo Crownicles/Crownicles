@@ -14,11 +14,16 @@ import {
 	sleepOffTiredness
 } from "../../../src/core/alterations/PlayerAlterations";
 import { TravelTime } from "../../../src/core/maps/TravelTime";
+import { Maps } from "../../../src/core/maps/Maps";
+import * as CookedRemediesService from "../../../src/core/alterations/CookedRemedies";
+import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
+import { Scenery } from "../../../../Lib/src/types/Biome";
+import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import InventorySlot, { InventorySlots } from "../../../src/core/database/game/models/InventorySlot";
 import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import {
-	ALTERATION_END_CAUSES, ALTERATION_REMEDIES, ALTERATION_SLOTS, AlterationConstants, COOKED_REMEDIES
+	ALTERATION_END_CAUSES, ALTERATION_REMEDIES, ALTERATION_SLOTS, AlterationConstants, COOKED_REMEDIES, COOKED_REMEDY_AVAILABILITIES
 } from "../../../../Lib/src/constants/AlterationConstants";
 import { asMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
@@ -208,6 +213,62 @@ describe("applyAffectionUnderLock: fusions", () => {
 
 		expect(harness.row.affectionId).toBe(Effect.DEAD_DRUNK.id);
 		expect(harness.row.effectId).not.toBe(Effect.SLEEPING.id);
+	});
+});
+
+describe("cold caught in wet clothes", () => {
+	async function dry(sceneries: Scenery[], isCaught: boolean, values: PlayerValues = {}): Promise<CrowniclesPacket[]> {
+		vi.spyOn(Maps, "getSceneriesAround").mockReturnValue(sceneries);
+		vi.spyOn(RandomUtils.crowniclesRandom, "bool").mockReturnValue(isCaught);
+		vi.spyOn(CookedRemediesService, "getCookedRemedyLocation").mockResolvedValue({
+			availability: COOKED_REMEDY_AVAILABILITIES.IN_INVENTORY, potionId: 100
+		});
+		const response: CrowniclesPacket[] = [];
+		await underLock(() => endFinishedAlterationsUnderLock(playerWith({
+			...affected(Effect.SOAKED, -HOUR_MS, -MINUTE_MS),
+			...values
+		}), notice(response)));
+		return response;
+	}
+
+	it.each([
+		[["mountain", "forest"], Effect.FREEZING],
+		[["swamp"], Effect.SICK],
+		[["coast", "plains"], Effect.SICK]
+	] as [Scenery[], Effect][])("catches in %s what this scenery gives, and tells it", async (sceneries, caught) => {
+		const response = await dry(sceneries, true);
+
+		expect(harness.row).toMatchObject({
+			affectionId: caught.id, affectionStartDate: new Date(NOW)
+		});
+		expect(endPackets(response)).toEqual([expect.objectContaining({
+			alterationId: Effect.SOAKED.id, caughtAffectionId: caught.id
+		})]);
+		expect(endPackets(response)[0].remainingAffectionId).toBeUndefined();
+		expect(response.some(packet => packet instanceof PlayerAffectionFallenPacket && packet.sheet.affectionId === caught.id)).toBe(true);
+	});
+
+	it.each([
+		["the draw spares the player", ["mountain"], false],
+		["the city shelters them", ["mountain", "settlement"], true],
+		["the desert dries them", ["desert", "coast"], true],
+		["nothing around is cold", ["plains"], true],
+		["the scenery is unknown", [], true]
+	] as [string, Scenery[], boolean][])("catches nothing when %s", async (_reason, sceneries, isCaught) => {
+		const response = await dry(sceneries, isCaught);
+
+		expect(harness.row.affectionId).toBe(Effect.NO_EFFECT.id);
+		expect(endPackets(response)[0].caughtAffectionId).toBeUndefined();
+	});
+
+	it("catches nothing once dried by a remedy, nor after another affection", async () => {
+		vi.spyOn(Maps, "getSceneriesAround").mockReturnValue(["mountain"]);
+		vi.spyOn(RandomUtils.crowniclesRandom, "bool").mockReturnValue(true);
+		await underLock(() => cureAffectionUnderLock(playerWith(affected(Effect.SOAKED, -MINUTE_MS, HOUR_MS)), ALTERATION_REMEDIES.BED, notice([])));
+		expect(harness.row.affectionId).toBe(Effect.NO_EFFECT.id);
+
+		await underLock(() => endFinishedAlterationsUnderLock(playerWith(affected(Effect.CONFOUNDED, -HOUR_MS, -MINUTE_MS)), notice([])));
+		expect(harness.row.affectionId).toBe(Effect.NO_EFFECT.id);
 	});
 });
 

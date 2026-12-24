@@ -80,6 +80,7 @@
       "sluggish": "Your speed counts as **0** in events.",
       "impairedJudgement": "You cannot change class, create a guild, buy or sell a pet, or make purchases at the notary's office.",
       "eventSpeedMultiplier": "Your speed is reduced by **{{speedLoss, number}}%** in events.",
+      "catchesCold": "If your clothes dry on you, you may freeze in the mountains or fall ill on the coast or in the swamps.",
       "preventsHunger": "Hunger cannot affect you.",
       "naturalEndHealthRatio": "When you finish digesting, you recover **{{endHealth, number}}%** of your maximum health. Another affliction ends it early."
     },
@@ -92,6 +93,10 @@
       "meal": "Meal"
     },
     "ended": {
+      "caught": {
+        "freezing": "{emote:effects.soaked} Your clothes dried on you, but the mountain cold got to you.",
+        "sick": "{emote:effects.soaked} Your clothes dried on you, but the damp made you ill."
+      },
       "titles": {
         "soaked": "{{pseudo}}, you are no longer soaked!",
         "wellFed": "{{pseudo}}, you have finished digesting!"

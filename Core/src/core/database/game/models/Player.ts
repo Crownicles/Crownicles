@@ -947,6 +947,15 @@ export class Player extends Model {
 	}
 
 	/**
+	 * The affection of the player a treatment can cure: none when it does them good
+	 * @param date
+	 */
+	public getTreatableAffection(date = new Date()): Effect | null {
+		const affection = this.getAffection(date);
+		return affection?.isBeneficial ? null : affection;
+	}
+
+	/**
 	 * The fusions whose effects the affection kept when it replaced them, the most recent first
 	 */
 	public getAffectionInheritance(): Effect[] {
