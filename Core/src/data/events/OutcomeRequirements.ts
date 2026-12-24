@@ -2,10 +2,7 @@ import Player from "../../core/database/game/models/Player";
 import { PlayerMissionsInfos } from "../../core/database/game/models/PlayerMissionsInfo";
 import { arePetRequirementsValid } from "./OutcomePetRequirements";
 import { getNextBedAvailableAt } from "../../core/utils/BedUtils";
-import {
-	EquippedMainItem, PlayerActiveObjects
-} from "../../core/database/game/models/PlayerActiveObjects";
-import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
+import { PlayerActiveObjects } from "../../core/database/game/models/PlayerActiveObjects";
 import { PetTag } from "../../../../Lib/src/constants/PetConstants";
 import { EventOutcomeBadge } from "../../../../Lib/src/types/Badge";
 import { PlayerBadgesManager } from "../../core/database/game/models/PlayerBadges";
@@ -19,19 +16,9 @@ import {
 	EventTraceReference, EventTraces
 } from "./EventTraces";
 import {
-	isEquipmentCarried, OutcomeEquipment
+	areEquipmentRequirementsValid, OutcomeEnchantmentRequirement, OutcomeEquipment
 } from "./OutcomeEquipment";
 import { BigEventConstants } from "../../../../Lib/src/constants/BigEventConstants";
-
-/**
- * Enchantment carried by one of the player's equipped weapon and armor
- */
-export type OutcomeEnchantmentRequirement = {
-	slot?: "weapon" | "armor";
-	types?: string[];
-	kinds?: string[];
-	level?: OutcomeRange;
-};
 
 export type OutcomeRequirements = {
 	level?: OutcomeRange;
@@ -226,12 +213,6 @@ function areStatRequirementsValid(
 		&& isPetOwnershipValid(req.hasPet, player);
 }
 
-function areEquipmentRequirementsValid(req: OutcomeRequirements, player: Player, playerActiveObjects: PlayerActiveObjects): boolean {
-	return isEnchantmentValid(req.enchantment, playerActiveObjects)
-		&& isEquipmentCarried(req.equipment ?? [], player, playerActiveObjects)
-		&& (!req.weaponTags || req.weaponTags.some(tag => playerActiveObjects.weapon?.item.tags?.includes(tag)));
-}
-
 /**
  * Check the requirements that need a database read: campaign progression and pet
  */
@@ -291,31 +272,3 @@ async function isCampaignMissionValid(requiredCampaignMissionId: number | undefi
 	return missionInfo.campaignProgression === requiredCampaignMissionId;
 }
 
-/**
- * Check if an equipped item carries an enchantment matching every filter of the requirement
- */
-function isItemEnchantmentMatching(item: EquippedMainItem | undefined, requirement: OutcomeEnchantmentRequirement): boolean {
-	const enchantment = item?.itemEnchantmentId ? ItemEnchantment.getById(item.itemEnchantmentId) : null;
-	if (!enchantment) {
-		return false;
-	}
-	const isTypeAllowed = !requirement.types || requirement.types.includes(enchantment.kind.type.id);
-	const isKindAllowed = !requirement.kinds || requirement.kinds.includes(enchantment.kind.id);
-	return isTypeAllowed && isKindAllowed && isRangeValid(requirement.level, enchantment.level);
-}
-
-/**
- * Check if one of the player's equipped weapon and armor carries an enchantment matching the requirement
- * @param requirement - The required slot, enchantment types, kinds and level
- * @param playerActiveObjects - The player's active objects
- */
-function isEnchantmentValid(requirement: OutcomeEnchantmentRequirement | undefined, playerActiveObjects: PlayerActiveObjects): boolean {
-	if (!requirement) {
-		return true;
-	}
-
-	const equipped: (EquippedMainItem | undefined)[] = requirement.slot
-		? [playerActiveObjects[requirement.slot]]
-		: [playerActiveObjects.weapon, playerActiveObjects.armor];
-	return equipped.some(item => isItemEnchantmentMatching(item, requirement));
-}
