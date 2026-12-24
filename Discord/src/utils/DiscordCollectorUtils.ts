@@ -53,6 +53,11 @@ type SendingValues = {
 	items: string[];
 };
 
+const ACCEPT_REFUSE_IDS = {
+	ACCEPT: "accept",
+	REFUSE: "refuse"
+} as const;
+
 type AcceptRefuseOptions = {
 	canInitiatorRefuse?: boolean;
 	acceptedUsersId?: string[];
@@ -288,12 +293,12 @@ export abstract class DiscordCollectorUtils {
 	/**
 	 * Whether the author of the click is one of the players the collector is meant for
 	 */
-	private static canReact(click: ButtonInteraction, context: PacketContext, userDiscordIds: string[], options?: AcceptRefuseOptions): boolean {
-		if (options?.anyoneCanReact || userDiscordIds.includes(click.user.id)) {
+	private static canReact(click: ButtonInteraction, context: PacketContext, userDiscordIds: string[], options: AcceptRefuseOptions): boolean {
+		if (options.anyoneCanReact || userDiscordIds.includes(click.user.id)) {
 			return true;
 		}
-		const isInitiatorRefusing = click.user.id === context.discord?.user && click.customId === "refuse";
-		return Boolean(options?.canInitiatorRefuse) && isInitiatorRefusing;
+		const isInitiatorRefusing = click.user.id === context.discord?.user && click.customId === ACCEPT_REFUSE_IDS.REFUSE;
+		return Boolean(options.canInitiatorRefuse) && isInitiatorRefusing;
 	}
 
 	/**
@@ -342,26 +347,29 @@ export abstract class DiscordCollectorUtils {
 		return label ? button.setLabel(label) : button;
 	}
 
+	private static buildAcceptRefuseRow({
+		emojis, labels, acceptDisabled = false
+	}: AcceptRefuseOptions): ActionRowBuilder<ButtonBuilder> {
+		const {
+			accept, refuse
+		} = {
+			...CrowniclesIcons.collectors, ...emojis
+		};
+		return new ActionRowBuilder<ButtonBuilder>().addComponents(
+			DiscordCollectorUtils.buildChoiceButton(ACCEPT_REFUSE_IDS.ACCEPT, accept, labels?.accept).setDisabled(acceptDisabled),
+			DiscordCollectorUtils.buildChoiceButton(ACCEPT_REFUSE_IDS.REFUSE, refuse, labels?.refuse)
+		);
+	}
+
 	static async createAcceptRefuseCollector(
 		interaction: CrowniclesInteraction,
 		messageContentOrEmbed: CrowniclesEmbed | string,
 		reactionCollectorCreationPacket: ReactionCollectorCreationPacket,
 		context: PacketContext,
-		options?: AcceptRefuseOptions
+		options: AcceptRefuseOptions = {}
 	): Promise<ReactionCollectorReturnTypeOrNull> {
-		const emojis = {
-			accept: CrowniclesIcons.collectors.accept,
-			refuse: CrowniclesIcons.collectors.refuse,
-			...options?.emojis
-		};
-		const userDiscordIds = await DiscordCollectorUtils.getAcceptedDiscordIds(context, options?.acceptedUsersId);
-
-		const acceptCustomId = "accept";
-		const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
-			DiscordCollectorUtils.buildChoiceButton(acceptCustomId, emojis.accept, options?.labels?.accept)
-				.setDisabled(options?.acceptDisabled ?? false),
-			DiscordCollectorUtils.buildChoiceButton("refuse", emojis.refuse, options?.labels?.refuse)
-		);
+		const userDiscordIds = await DiscordCollectorUtils.getAcceptedDiscordIds(context, options.acceptedUsersId);
+		const row = DiscordCollectorUtils.buildAcceptRefuseRow(options);
 
 		const sendFunction = reactionCollectorCreationPacket.mainPacket ? interaction.editReply : interaction.channel.send;
 
@@ -392,7 +400,7 @@ export abstract class DiscordCollectorUtils {
 				return;
 			}
 
-			if (options?.notDeferReply) {
+			if (options.notDeferReply) {
 				disableRows([row]);
 
 				await DiscordCollectorUtils.editWithoutBlocking(msg, {
@@ -409,7 +417,7 @@ export abstract class DiscordCollectorUtils {
 				context,
 				getReactingPlayer.payload.keycloakId,
 				buttonInteraction,
-				DiscordCollectorUtils.getAcceptRefuseIndex(reactionCollectorCreationPacket, buttonInteraction.customId === acceptCustomId, options?.indexes)
+				DiscordCollectorUtils.getAcceptRefuseIndex(reactionCollectorCreationPacket, buttonInteraction.customId === ACCEPT_REFUSE_IDS.ACCEPT, options.indexes)
 			);
 		});
 
