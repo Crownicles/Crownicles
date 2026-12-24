@@ -23,6 +23,9 @@ GROUNDS = {
 }
 LONGEST = .32
 
+# The traveller of the app comes down on the road every 220 ms: `DEPARTURE_MOTION` and `TRAVEL_DASH`, twice their stride.
+STRIDE = .22
+
 
 @lru_cache(maxsize=None)
 def footstep(ground, take):
@@ -39,7 +42,7 @@ def footstep(ground, take):
     return unit(sound) / np.sqrt(np.mean(sound[:int(.12 * RATE)] ** 2) / np.max(np.abs(sound)) ** 2) * .2
 
 
-def feet(ground, count, first, pace, far):
-    """Left, right, never the same foot twice in a row; at the last one, `far` is what remains of the first."""
+def feet(ground, count, pace, far):
+    """Left, right, the first one stride away, never the same foot twice in a row; at the last one, `far` is what remains of the first."""
     order = DICE.permutation(TAKES)
-    return [(first + pace * k + DICE.uniform(-.006, .006), far ** (k / (count - 1)) * DICE.uniform(.88, 1), footstep(ground, int(order[k % TAKES]))) for k in range(count)]
+    return [(STRIDE + pace * k + DICE.uniform(-.006, .006), far ** (k / (count - 1)) * DICE.uniform(.88, 1), footstep(ground, int(order[k % TAKES]))) for k in range(count)]

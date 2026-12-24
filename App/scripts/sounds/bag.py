@@ -6,7 +6,7 @@ a great one all three, and only a victory, heard after the music has stopped, is
 """
 import numpy as np
 
-from ground import GROUNDS, feet
+from ground import GROUNDS, STRIDE, feet
 from matter import (DICE, RATE, air, bandpass, bar, bubble, clock, coin, curve, fade_out, frequency, glass, grains, highpass, iron, leather, lowpass, mix,
                     parchment, room, skin, string, strike, thunderous, tine, unit, wood)
 
@@ -56,13 +56,9 @@ def locked():
 
 # ---------------------------------------------------------------- the road
 
-# The traveller of the app comes down on the road every 220 ms: `DEPARTURE_MOTION` and `TRAVEL_DASH`, twice their stride.
-STRIDE = .22
-
-
 def depart():
     """The lid of the bag, and off one goes, walking: one foot down for two strides of the screen."""
-    return room(mix(1.5, (0, .12, wood(294, .9, .14, .6)), *feet("earth", 3, STRIDE, 2 * STRIDE, .6)), .05)
+    return room(mix(1.5, (0, .12, wood(294, .9, .14, .6)), *feet("earth", 3, 2 * STRIDE, .6)), .05)
 
 
 def chime(note, ring):
@@ -85,7 +81,7 @@ def token():
 def dash(ground):
     """The token is paid, and one runs, on whatever lies there: five strides, lighter and lighter."""
     def make():
-        return room(mix(1.5, *tossed(), *feet(ground, 5, STRIDE, STRIDE, .5)), .05)
+        return room(mix(1.5, *tossed(), *feet(ground, 5, STRIDE, .5)), .05)
     return make
 
 
