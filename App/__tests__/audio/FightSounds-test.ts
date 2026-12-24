@@ -40,9 +40,10 @@ describe("sounds of a fight", () => {
 			fightActionId: "burned", status: "active"
 		}))).toEqual([]);
 		const [bite] = soundsOfAction(action({
-			fightActionId: "bite", pet: {
-				typeId: 1, sex: "m", rarity: 1, loveLevel: 1
-			} as unknown as NonNullable<FightLogEntry["pet"]>
+			fightActionId: "bite",
+			pet: {
+				typeId: 1, nickname: "", rarity: 1, sex: "m", loveLevel: 1, force: 1, feedDelay: 1, iridescent: false
+			}
 		}));
 		expect(bite.sound).toBe("jaws");
 		expect(bite.volume).toBeLessThan(1);

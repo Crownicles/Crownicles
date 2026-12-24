@@ -7,6 +7,7 @@ import {
 	MusicPiece, pieceOfFight, pieceOfPlace
 } from "@/src/audio/MusicPiece";
 import { Sounds } from "@/src/audio/Sounds";
+import { useDeathShown } from "@/src/components/useDeathShown";
 import {
 	musicPreference, useAudioOn
 } from "@/src/preferences/AudioPreference";
@@ -16,7 +17,6 @@ import {
 import {
 	FightSnapshot, useFight
 } from "@/src/store/FightStore";
-import { usePlayerIsDead } from "@/src/store/usePlayerIsDead";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import { useReportView } from "@/src/store/useReportActions";
 
@@ -44,7 +44,7 @@ function isLastBlowFalling(fight: FightSnapshot): boolean {
 function usePlacePiece(): MusicPiece | null {
 	const profile = usePlayerProfile();
 	const report = useReportView();
-	const dead = usePlayerIsDead();
+	const dead = useDeathShown();
 	if (dead) {
 		return null;
 	}
@@ -86,7 +86,7 @@ function useFightSounds(): void {
 /** Heard when the character dies, not when the app is opened on one who is dead already. */
 function useDeathSound(): void {
 	const profile = usePlayerProfile();
-	const dead = usePlayerIsDead();
+	const dead = useDeathShown();
 	const wasAlive = useRef(false);
 	useEffect(() => {
 		if (profile.status !== "ready") {

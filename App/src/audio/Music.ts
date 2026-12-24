@@ -37,8 +37,8 @@ export const MUSIC_TIMING = {
 	fightInMs: 250,
 	beforeFightMs: 450,
 
-	/** It dies away under the last blow, leaves the verdict to be heard alone, and the road comes back on tiptoe. */
-	fightOutMs: 2_200,
+	/** It dies away for as long as the last blow is shown, leaves the verdict to be heard alone, and the road comes back on tiptoe. */
+	fightOutMs: 4_000,
 	afterFightRestMs: 3_200,
 	afterFightInMs: 3_500,
 

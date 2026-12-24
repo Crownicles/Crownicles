@@ -39,9 +39,9 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { DeathScreen } from "@/src/components/DeathScreen";
 import {
-	UnlockCelebration, useAdventureBusy, useAdventureHoldsTabs, useAdventureTelling
+	UnlockCelebration, useAdventureBusy, useAdventureHoldsTabs
 } from "@/src/components/UnlockCelebration";
-import { usePlayerIsDead } from "@/src/store/usePlayerIsDead";
+import { useDeathShown } from "@/src/components/useDeathShown";
 import {
 	isJourneyTab, JOURNEY_TABS, JourneyTab
 } from "@/src/journey/Journey";
@@ -359,17 +359,14 @@ function StopToast(): ReactNode {
 }
 
 export default function TabLayout(): ReactNode {
-	const dead = usePlayerIsDead();
-
-	// The event that killed the character is told first, as on Discord: the death waits for the player to move on.
-	const telling = useAdventureTelling();
+	const dead = useDeathShown();
 	const journey = useJourney();
 	const colors = useColors();
 	useNotificationNavigation();
 	usePushRegistration();
 	useAppNotificationRefresh();
 	useNewsRefresh();
-	if (dead && !telling) {
+	if (dead) {
 		return <DeathScreen />;
 	}
 	return (

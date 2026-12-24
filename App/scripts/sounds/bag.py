@@ -287,12 +287,12 @@ def miss(dice):
 # For each sound: who makes it, how many takes, and how loud in LUFS (measured over its loudest eighth of a second).
 # The music plays at about -26. What is heard a hundred times a day stays well under it, what is heard once a week may rise above.
 BAG = {
-    "tab": (tab, 4, -37), "press": (press, 4, -33), "notch": (notch, 4, -35), "unfold": (unfold, 4, -36), "locked": (locked, 3, -29),
+    "tab": (tab, 4, -34), "press": (press, 4, -32), "notch": (notch, 4, -33), "unfold": (unfold, 4, -34), "locked": (locked, 3, -29),
     "depart": (depart, 1, -28), "dash": (dash, 2, -28),
     "page": (page, 4, -31), "purse": (purse, 3, -27), "counter": (counter, 3, -28), "wound": (wound, 3, -25),
     "unlocked": (unlocked, 2, -25), "buckle": (buckle, 3, -28), "flask": (flask, 2, -26), "seal": (seal, 2, -25),
     "success": (success, 3, -26), "notice": (notice, 2, -30), "celebration": (celebration, 2, -21), "victory": (victory, 1, -20), "defeat": (defeat, 1, -22),
-    "blade": (blade, 4, -24), "flurry": (flurry, 3, -25), "blow": (blow, 4, -23), "heavyBlow": (heavy_blow, 3, -18), "jaws": (jaws, 3, -24), "shot": (shot, 3, -23),
+    "blade": (blade, 4, -24), "flurry": (flurry, 3, -25), "blow": (blow, 4, -23), "heavyBlow": (heavy_blow, 3, -20), "jaws": (jaws, 3, -24), "shot": (shot, 3, -23),
     "flame": (flame, 2, -25), "frost": (frost, 2, -26), "lightning": (lightning, 2, -23), "wave": (wave, 2, -25), "venom": (venom, 2, -26), "curse": (curse, 2, -25),
-    "guard": (guard, 3, -25), "boon": (boon, 2, -27), "rally": (rally, 2, -25), "miss": (miss, 3, -30),
+    "guard": (guard, 3, -25), "boon": (boon, 2, -27), "rally": (rally, 2, -25), "miss": (miss, 3, -28),
 }

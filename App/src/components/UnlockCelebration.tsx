@@ -27,6 +27,7 @@ import {
 	useActivityExitOutcome, useAutomaticSmallEventOutcome, useBigEventFightOutcome, useBigEventOutcome, useLotteryOutcome, useShopResult,
 	useSmallEventChoiceOutcome, useTokenOutcome, useWitchOutcome
 } from "@/src/collectors/ReportEventStore";
+import { useFight } from "@/src/store/FightStore";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import { i18n } from "@/src/translations/i18n";
 import {
@@ -140,15 +141,16 @@ export function useAdventureTelling(): boolean {
 	return useAdventureStories().some(outcome => outcome !== null);
 }
 
-/** Whether the adventure tab is telling a story or asking something, which an unlock must not cover. */
+/** Whether the adventure tab is telling a story or asking something, which an unlock must not cover, or a fight covers it all. */
 export function useAdventureBusy(): boolean {
 	const { open } = useCollectors();
+	const { visible: fighting } = useFight();
 	const outcomes = [
 		...useAdventureStories(),
 		useTokenOutcome(),
 		useActivityExitOutcome()
 	];
-	return open.length > 0 || outcomes.some(outcome => outcome !== null);
+	return fighting || open.length > 0 || outcomes.some(outcome => outcome !== null);
 }
 
 /** Whether an event holds the player on the adventure tab; a token spent or a rest cut short is too quick to hide the tabs for. */
