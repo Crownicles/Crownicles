@@ -25,7 +25,9 @@ import {
 	buildRespawnConfirmation, createRespawnCollector
 } from "../../../src/commands/player/RespawnCommand";
 import { ReactionCollectorRespawn } from "../../../../Lib/src/packets/interaction/ReactionCollectorRespawn";
-import { ReactionCollectorReactPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
+import {
+	ReactionCollectorReactPacket, ReactionCollectorRefuseReaction
+} from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { CommandUpdatePacketRes } from "../../../../Lib/src/packets/commands/CommandUpdatePacket";
 import {
 	CommandGardenClosedRes, CommandGardenNoAccessRes, GardenNoAccessReason
@@ -282,6 +284,29 @@ describe("respawn", () => {
 		expect(sentPackets(ReactionCollectorReactPacket)).toHaveLength(before);
 		await clickOn(collector, fakeClick(interaction.user, "accept"));
 		expect(sentPackets(ReactionCollectorReactPacket)).toHaveLength(before + 1);
+	});
+
+	it("sends a single choice, only the one of the player, and lets them click again when Discord refused the click", async () => {
+		const { interaction, context } = fakeCommand("Phoenix");
+		const packet = new ReactionCollectorRespawn({
+			...respawned, fullRecoveryAt: Date.now() - 1000
+		}).creationPacket("single-choice", Date.now() + 60_000);
+		await createRespawnCollector(context, packet);
+		const [collector] = interaction.collectors;
+		const before = sentPackets(ReactionCollectorReactPacket).length;
+
+		await clickOn(collector, fakeClick(fakeUser("Stranger"), "accept"));
+		const refusedByDiscord = fakeClick(interaction.user, "refuse");
+		refusedByDiscord.deferUpdate = (): Promise<void> => Promise.reject(new Error("Unknown interaction"));
+		await clickOn(collector, refusedByDiscord);
+		expect(sentPackets(ReactionCollectorReactPacket)).toHaveLength(before);
+
+		await clickOn(collector, fakeClick(interaction.user, "refuse"));
+		const secondClick = fakeClick(interaction.user, "accept");
+		await clickOn(collector, secondClick);
+		expect(secondClick.deferred).toBe(true);
+		const sent = sentPackets(ReactionCollectorReactPacket).slice(before);
+		expect(sent.map(({ packet: { reactionIndex } }) => packet.reactions[reactionIndex].type)).toEqual([ReactionCollectorRefuseReaction.name]);
 	});
 
 	it("tells the alteration of the lethal outcome given back with its duration", async () => {
