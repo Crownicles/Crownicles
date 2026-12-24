@@ -52,13 +52,13 @@ describe("what a city service answers", () => {
 });
 
 describe("what happens on the side of an action", () => {
-	const pet = {petTypeId: 4, petSex: "f" as const, noRoomInGuild: false, giveInGuild: false, giveInPlayerInv: false};
+	const pet = {petTypeId: 4, petSex: "f" as const, petRarity: 7, noRoomInGuild: false, giveInGuild: false, giveInPlayerInv: false};
 
 	it.each([
-		[makePacket(PlayerReceivePetPacket, {...pet, giveInPlayerInv: true}), {type: "petReceived", petTypeId: 4, petSex: "f", place: "player"}],
-		[makePacket(PlayerReceivePetPacket, {...pet, giveInPlayerInv: true, iridescent: true}), {type: "petReceived", petTypeId: 4, petSex: "f", place: "player", iridescent: true}],
-		[makePacket(PlayerReceivePetPacket, {...pet, giveInGuild: true}), {type: "petReceived", petTypeId: 4, petSex: "f", place: "shelter"}],
-		[makePacket(PlayerReceivePetPacket, {...pet, noRoomInGuild: true}), {type: "petReceived", petTypeId: 4, petSex: "f", place: "nowhere"}],
+		[makePacket(PlayerReceivePetPacket, {...pet, giveInPlayerInv: true}), {type: "petReceived", petTypeId: 4, petSex: "f", petRarity: 7, place: "player"}],
+		[makePacket(PlayerReceivePetPacket, {...pet, giveInPlayerInv: true, iridescent: true}), {type: "petReceived", petTypeId: 4, petSex: "f", petRarity: 7, place: "player", iridescent: true}],
+		[makePacket(PlayerReceivePetPacket, {...pet, giveInGuild: true}), {type: "petReceived", petTypeId: 4, petSex: "f", petRarity: 7, place: "shelter"}],
+		[makePacket(PlayerReceivePetPacket, {...pet, noRoomInGuild: true}), {type: "petReceived", petTypeId: 4, petSex: "f", petRarity: 7, place: "nowhere"}],
 		[makePacket(GuildLevelUpPacket, {guildName: "Aurore", level: 12}), {type: "guildLevelUp", guildName: "Aurore", level: 12}],
 		[makePacket(MissionsExpiredPacket, {keycloakId: "player", missions: [{}, {}] as never}), {type: "missionsExpired", count: 2}],
 		[makePacket(PlayerLeavePveIslandPacket, {moneyLost: 50, guildPointsLost: 3}), {type: "islandFainted", moneyLost: 50, guildPointsLost: 3}],

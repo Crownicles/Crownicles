@@ -7,7 +7,9 @@ import {
 import { Image } from "expo-image";
 import { NotificationFeedbackType } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
-import { Sounds } from "@/src/audio/Sounds";
+import {
+	Sound, Sounds
+} from "@/src/audio/Sounds";
 import {
 	isAvailableAsync, shareAsync
 } from "expo-sharing";
@@ -389,14 +391,14 @@ function useShareCard(card: RefObject<ViewInstance | null>): {
 }
 
 /** The card bursts in once its window is there: started any sooner, the beginning would play unseen. */
-function useAppearance(): {
+function useAppearance(sound: Sound): {
 	shown: Animated.Value; appear: () => void;
 } {
 	const reducedMotion = useReducedMotion();
 	const [shown] = useState(() => new Animated.Value(reducedMotion ? 1 : 0));
 	const appear = (): void => {
 		Haptics.notification(NotificationFeedbackType.Success);
-		Sounds.play("celebration");
+		Sounds.play(sound);
 		if (reducedMotion) {
 			return;
 		}
@@ -433,7 +435,7 @@ function MemorableMomentWindow({
 	const sharing = useShareCard(card);
 	const {
 		shown, appear
-	} = useAppearance();
+	} = useAppearance(moment.kind === MEMORABLE_MOMENT_KINDS.MYTHIC_ITEM ? "foundMythical" : "celebration");
 	const cardWidth = Math.min(width - 2 * Theme.spacing.xxl, MOMENT_CARD.maxWidth);
 	const appearing = {
 		width: cardWidth,

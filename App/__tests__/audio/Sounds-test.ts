@@ -78,6 +78,28 @@ describe("sounds", () => {
 		expect(makeRoom).toHaveBeenCalledTimes(1);
 	});
 
+	it("lets a tune end before another one begins, and does not hold the smaller sounds back", async () => {
+		// The simulated clock goes back at each test: this one starts well after the tunes of the others.
+		jest.setSystemTime(Date.now() + 60_000);
+		Sounds.play("foundMythical");
+		await jest.advanceTimersByTimeAsync(LATER_MS / 5);
+		const mythical = lastPlayer();
+
+		Sounds.play("celebration");
+		Sounds.play("foundMythical");
+		await jest.advanceTimersByTimeAsync(0);
+		expect(lastPlayer()).toBe(mythical);
+		expect(mythical.play).toHaveBeenCalledTimes(1);
+
+		Sounds.play("locked");
+		await jest.advanceTimersByTimeAsync(LATER_MS * 2);
+		expect(lastPlayer()).not.toBe(mythical);
+
+		Sounds.play("foundMythical");
+		await jest.advanceTimersByTimeAsync(LATER_MS * 2);
+		expect(mythical.play).toHaveBeenCalledTimes(2);
+	});
+
 	it("puts the sounds of a fight away once it is over", async () => {
 		Sounds.play("blade");
 		await jest.advanceTimersByTimeAsync(0);
