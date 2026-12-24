@@ -16,9 +16,17 @@ export function currentOnboardingMission(missionInfo: PlayerMissionsInfo): Onboa
 	return CampaignData.getMissions()[progression - 1].missionId as OnboardingMissionId;
 }
 
+/**
+ * Whether the player holds nothing that /drink accepts at any time: neither a fight potion, which a newcomer can neither
+ * use nor sell yet, nor a remedy, which needs an affection to cure
+ */
+function hasNothingToDrink({ potion: { item } }: PlayerActiveObjects): boolean {
+	return item.id === 0 || item.isFightPotion() || item.isRemedy();
+}
+
 /** A teaching stop is useless when the player already holds what it would hand over. */
 const STILL_NEEDED: Partial<Record<OnboardingMissionId, (objects: PlayerActiveObjects) => boolean>> = {
-	drinkPotion: objects => objects.potion.item.id === 0
+	drinkPotion: hasNothingToDrink
 };
 
 /** The small event that teaches the current onboarding mission, if the player still needs it. */
