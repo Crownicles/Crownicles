@@ -5,7 +5,7 @@ import { packetHandler } from "../PacketHandler";
 import { RequirementEffectPacket } from "../../../../Lib/src/packets/commands/requirements/RequirementEffectPacket";
 import { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	effectsErrorTextValue, replyEphemeralErrorMessage, replyEphemerally
+	ComponentsEdit, editEphemeralReply, effectsErrorTextValue, replyEphemeralErrorMessage, replyEphemerally
 } from "../../utils/ErrorUtils";
 import { RequirementGuildNeededPacket } from "../../../../Lib/src/packets/commands/requirements/RequirementGuildNeededPacket";
 import { DiscordCache } from "../../bot/DiscordCache";
@@ -39,7 +39,7 @@ type EffectReplyTarget = {
 
 type RefusalAction = {
 	row: ActionRowBuilder<ButtonBuilder>;
-	collect: (message: Message, ownerId: string) => void;
+	collect: (message: Message, ownerId: string, edit: ComponentsEdit) => void;
 };
 
 function getRefusalAction(context: PacketContext, packet: RequirementEffectPacket, clickUser: User | null, lng: Language): RefusalAction | null {
@@ -48,9 +48,9 @@ function getRefusalAction(context: PacketContext, packet: RequirementEffectPacke
 	if (exitsRow) {
 		return {
 			row: exitsRow,
-			collect: message => collectExitButtons(message, exitsRow, {
+			collect: (message, _ownerId, edit) => collectExitButtons(message, exitsRow, {
 				context, lng
-			})
+			}, edit)
 		};
 	}
 	const { affectionSheet } = packet;
@@ -59,7 +59,9 @@ function getRefusalAction(context: PacketContext, packet: RequirementEffectPacke
 	}
 	return {
 		row: remediesRow(affectionSheet, lng),
-		collect: (message, ownerId) => collectRemedies(message, affectionSheet, ownerId, lng)
+		collect: (message, ownerId, edit) => collectRemedies(message, affectionSheet, {
+			ownerId, lng
+		}, edit)
 	};
 }
 
@@ -147,7 +149,7 @@ export default class CommandRequirementHandlers {
 			...action ? { components: [action.row] } : {}
 		}, ownsDeferredReply);
 		if (message) {
-			action?.collect(message, author.id);
+			action?.collect(message, author.id, options => editEphemeralReply(interaction, message, options));
 		}
 	}
 

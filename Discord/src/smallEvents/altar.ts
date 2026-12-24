@@ -40,11 +40,14 @@ export async function altarCollector(context: PacketContext, packet: ReactionCol
 
 	const embed = new CrowniclesSmallEventEmbed(
 		"altar",
-		`${getRandomSmallEventIntro(lng, packet.sceneries)}${getRandomSmallEventText("smallEvents:altar.intro", lng, packet.sceneries, {
-			poolAmount: data.poolAmount,
-			poolThreshold: data.poolThreshold,
-			moneyEmote: CrowniclesIcons.unitValues.money
-		})}${data.stonesVibrating ? i18n.t("smallEvents:altar.vibration", { lng }) : ""}\n\n${i18n.t("smallEvents:altar.menu", { lng })}`,
+		StringUtils.joinParagraphs([
+			`${getRandomSmallEventIntro(lng, packet.sceneries)}${getRandomSmallEventText("smallEvents:altar.intro", lng, packet.sceneries, {
+				poolAmount: data.poolAmount,
+				poolThreshold: data.poolThreshold,
+				moneyEmote: CrowniclesIcons.unitValues.money
+			})}${data.stonesVibrating ? i18n.t("smallEvents:altar.vibration", { lng }) : ""}`,
+			i18n.t("smallEvents:altar.menu", { lng })
+		]),
 		interaction.user,
 		lng
 	);

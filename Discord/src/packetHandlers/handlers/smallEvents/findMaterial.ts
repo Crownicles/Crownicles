@@ -1,3 +1,4 @@
+import { StringUtils } from "../../../utils/StringUtils";
 import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
@@ -28,7 +29,7 @@ export default class FindMaterialSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"findMaterial",
-					`${getRandomSmallEventIntro(lng, packet.sceneries)}${typeStory}\n\n${foundStory}`,
+					StringUtils.joinParagraphs([`${getRandomSmallEventIntro(lng, packet.sceneries)}${typeStory}`, foundStory]),
 					interaction.user,
 					lng
 				)

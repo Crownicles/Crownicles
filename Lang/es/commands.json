@@ -1564,7 +1564,7 @@
         "notaryLabel": "Notario gremial",
         "notaryDescription": "Un clérigo vestido con una toga oscura te saluda desde su estudio. Gestiona los títulos de propiedad de las fincas del gremio.",
         "menuTitle": "{{pseudo}} {{guildName}}",
-        "menuIntro": "{emote:ciudad.gremioDominio.menu} Entras por las pesadas puertas del dominio de **{{guildName}}**. El recinto amurallado alberga los edificios que tu gremio ha levantado pacientemente a lo largo de las estaciones. Los miembros del gremio se ocupan de sus asuntos entre los muros de piedra, y el emblema de tu orden vigila desde el torreón central.",
+        "menuIntro": "{emote:city.guildDomain.menu} Entras por las pesadas puertas del dominio de **{{guildName}}**. El recinto amurallado alberga los edificios que tu gremio ha levantado pacientemente a lo largo de las estaciones. Los miembros del gremio se ocupan de sus asuntos entre los muros de piedra, y el emblema de tu orden vigila desde el torreón central.",
         "guildLevelAndTreasury": "**Nivel Umbral {{guildLevel}}** | {emote:unitValues.money} **Tesorería** : {{treasury, number}}",
         "buildingUpgrade": "Nivel {{nextLevel}} : **{{cost, number}}** {emote:unitValues.money}",
         "buildingUpgradeBlocked": " - {emote:collectors.warning} Nivel de gremio **{{required}}** requerido",
@@ -1575,7 +1575,7 @@
           "shop": "{emote:city.guildDomain.shop} Tienda Niv.{{level}} ({{cost}} {emote:unitValues.money})",
           "shelter": "{emote:city.guildDomain.shelter} Refugio Niv.{{level}} ({{cost}} {emote:unitValues.money})",
           "pantry": "{emote:city.guildDomain.pantry} Almacén Niv.{{level}} ({{cost}} {emote:unitValues.money})",
-          "trainingGround": "{emote:ciudad.guildDomain.trainingGround} Menagerie Niv.{{level}} ({{cost}} {emote:unitValues.money})"
+          "trainingGround": "{emote:city.guildDomain.trainingGround} Menagerie Niv.{{level}} ({{cost}} {emote:unitValues.money})"
         },
         "upgradeConfirmDescription": "{emote:collectors.warning} Esta validación mejorará **{{building}}** al **nivel {{level}}** por **{{cost}} {emote:unitValues.money}** de la tesorería.\n\nTesorería actual: **{{treasury}} {emote:unitValues.money}**",
         "upgradeSuccess": "{emote:messages.info} ¡Se ha completado el trabajo! El edificio **{{building}}** ha sido mejorado al **nivel {{level}}**.\n{emote:unitValues.xp} El gremio gana **{{xpGained, number}}** puntos de experiencia.",
@@ -1587,14 +1587,14 @@
           "trainingGround": "Menagerie"
         },
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} El notario examina cuidadosamente los registros de tu gremio y asiente con satisfacción. Te informa de que la ciudad está ofreciendo dominios gremiales gratuitos para fomentar el desarrollo de la región. Te da tiempo para pensarlo y espera tu decisión.",
-        "notaryRelocateDescription": "{emote:ciudad.guildDomainNotary} El notario examina cuidadosamente los registros de tu gremio y consulta las finanzas de la tesorería. Tras analizar detenidamente tu situación, te informa de que trasladar el dominio a esta ciudad costará **{{cost}} {emote:unitValues.money}** de la tesorería del gremio. Te da tiempo para que consideres tu decisión.\n\nTesorería actual: **{{treasury}} {emote:unitValues.money}**",
+        "notaryRelocateDescription": "{emote:city.guildDomainNotary} El notario examina cuidadosamente los registros de tu gremio y consulta las finanzas de la tesorería. Tras analizar detenidamente tu situación, te informa de que trasladar el dominio a esta ciudad costará **{{cost}} {emote:unitValues.money}** de la tesorería del gremio. Te da tiempo para que consideres tu decisión.\n\nTesorería actual: **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmPurchaseDescription": "{emote:collectors.warning} Esta validación instalará el dominio del gremio en esta ciudad. La instalación es gratuita para esta operación.",
         "notaryConfirmRelocateDescription": "{emote:collectors.warning} Esta validación moverá el dominio del gremio a esta ciudad y tomará **{{cost}} {emote:unitValues.money}** de la tesorería.\n\nTesorería actual: **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmLabel": "Coste: **{{cost}} {emote:unitValues.money}** de la tesorería",
         "confirmPurchase": "Instalación del dominio",
         "confirmRelocate": "Trasladar el dominio",
         "purchaseTitle": "{{pseudo}}, ¡dominio instalado!",
-        "purchaseDescription": "{emote:ciudad.guildDomain.menu} El notario te felicita calurosamente y te entrega las escrituras oficiales selladas con el sello de la ciudad. El dominio de tu gremio está ahora arraigado en esta ciudad. Los primeros obreros ya están trabajando duro para preparar el terreno.",
+        "purchaseDescription": "{emote:city.guildDomain.menu} El notario te felicita calurosamente y te entrega las escrituras oficiales selladas con el sello de la ciudad. El dominio de tu gremio está ahora arraigado en esta ciudad. Los primeros obreros ya están trabajando duro para preparar el terreno.",
         "relocateTitle": "{{pseudo}}, un dominio fuera de lugar",
         "relocateDescription": "{emote:city.guildDomain.menu} El notario finaliza los documentos del traslado y te los entrega con una sonrisa profesional. Los carros de la mudanza ya están en camino. El dominio de tu gremio pronto se trasladará a esta ciudad, por **{{cost}} {emote:unitValues.money}** de la tesorería.",
         "notEnoughTreasuryDescription": "{emote:city.guildDomainNotary} Tras examinar detenidamente las finanzas de tu gremio, el notario sacude la cabeza con pesar. No hay fondos suficientes en la tesorería para esta operación: os falta **{{missingTreasury}} {emote:unitValues.money}**. Te anima a volver cuando el gremio haya ahorrado lo suficiente.",
@@ -1663,8 +1663,8 @@
             "autoFillNone": "{emote:messages.info} Mejora el almacén para disfrutar de un suministro diario automático de comida para mascotas."
           },
           "training": {
-            "title": "{emote:ciudad.guildDomain.trainingGround} Menagerie",
-            "descriptionInactive": "{emote:ciudad.guildDomain.trainingGround} La casa de fieras es un vasto espacio cerrado con vallas desvencijadas y paja rancia. Los bebederos están secos y las pistas de agilidad están cubiertas de musgo. Las mascotas no pueden entrenar en estas condiciones.",
+            "title": "{emote:city.guildDomain.trainingGround} Menagerie",
+            "descriptionInactive": "{emote:city.guildDomain.trainingGround} La casa de fieras es un vasto espacio cerrado con vallas desvencijadas y paja rancia. Los bebederos están secos y las pistas de agilidad están cubiertas de musgo. Las mascotas no pueden entrenar en estas condiciones.",
             "descriptionActive": "{emote:city.guildDomain.trainingGround} La casa de fieras bulle de actividad. Un antiguo entrenador real supervisa los ejercicios diarios de las mascotas, desde carreras de obstáculos de madera hasta dianas acolchadas. El aire se llena de gritos entusiastas y aleteos.\n\nLas mascotas del refugio ganan **+{{love}}** {emote:expedition.love} puntos de amor al día."
           }
         }

@@ -80,6 +80,45 @@ describe("A command refused by an alteration", () => {
 		expect(collector.ended).toBe(true);
 	});
 
+	it("sends a single request for a double click", async () => {
+		const command = fakeCommand("Hero");
+		await dispatch(command.context, makePacket(RequirementEffectPacket, {
+			currentEffectId: "working",
+			remainingTime: 30 * MINUTE_MS,
+			exits: [ACTIVITY_EXITS.TOKENS]
+		}));
+		const collector = latestCollector(command.interaction);
+		const click = (): Promise<void> => clickOn(collector, fakeClick(command.interaction.user, `alterationExit_${ACTIVITY_EXITS.TOKENS}`));
+
+		await Promise.all([click(), click()]);
+
+		expect(sentPackets()).toHaveLength(1);
+	});
+
+	it.each([
+		["exits", { currentEffectId: "working", exits: [ACTIVITY_EXITS.TOKENS] }],
+		["remedies", {
+			currentEffectId: "confounded",
+			affectionRefusal: {
+				flag: "disoriented", action: "joinBoat"
+			},
+			affectionSheet: {
+				affectionId: "confounded", endTime: Date.now() + MINUTE_MS, effects: [], remedies: []
+			}
+		}]
+	])("edits the ephemeral refusal through its interaction once the time to use its %s is over", async (_action, refusal) => {
+		const command = fakeCommand("Hero");
+		await dispatch(command.context, makePacket(RequirementEffectPacket, {
+			remainingTime: 30 * MINUTE_MS, ...refusal
+		} as RequirementEffectPacket));
+		command.interaction.messages.length = 0;
+
+		latestCollector(command.interaction).stop("time");
+		await vi.waitFor(() => expect(command.interaction.messages).toHaveLength(1));
+
+		expect(command.interaction.messages[0].method).toBe("webhook.editMessage");
+	});
+
 	it("offers no exit to another player refused while answering the command", async () => {
 		const command = fakeCommand("Seller");
 		const click = fakeClick(fakeUser("Buyer"), "accept");

@@ -16,7 +16,10 @@ import { Language } from "../../../Lib/src/Language";
 import i18n from "../translations/i18n";
 import { PacketUtils } from "./PacketUtils";
 import { DiscordCollectorUtils } from "./DiscordCollectorUtils";
-import { sendInteractionNotForYou } from "./ErrorUtils";
+import {
+	ComponentsEdit, sendInteractionNotForYou
+} from "./ErrorUtils";
+import { CrowniclesLogger } from "../../../Lib/src/logs/CrowniclesLogger";
 
 /**
  * The button of a way out of an activity, and the request it sends to Core
@@ -33,7 +36,7 @@ const EXIT_BUTTON_ID_PREFIX = "alterationExit_";
  * The button of each exit of an activity offered by a refusal: the single mapping exit → action. Core only offers the
  * exits the player can take right now (see OFFERED_EXITS in Core)
  */
-export const EXIT_BUTTONS: Readonly<Partial<Record<ActivityExit, ExitButton>>> = {
+const EXIT_BUTTONS: Readonly<Partial<Record<ActivityExit, ExitButton>>> = {
 	[ACTIVITY_EXITS.TOKENS]: {
 		emoji: CrowniclesIcons.unitValues.token,
 		labelKey: "models:alterations.exits.tokens",
@@ -76,7 +79,7 @@ export function buildExitButtonsRow(exits: readonly ActivityExit[] | undefined, 
  * The request of the exit whose button was clicked, null for any other button
  * @param customId
  */
-export function getExitRequest(customId: string): CrowniclesPacket | null {
+function getExitRequest(customId: string): CrowniclesPacket | null {
 	if (!customId.startsWith(EXIT_BUTTON_ID_PREFIX)) {
 		return null;
 	}
@@ -89,11 +92,12 @@ export function getExitRequest(customId: string): CrowniclesPacket | null {
  * @param message - The refusal showing the exit buttons
  * @param row
  * @param refusal - The context of the refused command, answered by the exit, and the language of the player
+ * @param edit - How to edit the refusal, which is ephemeral
  */
 export function collectExitButtons(message: Message, row: ActionRowBuilder<ButtonBuilder>, refusal: {
 	context: PacketContext;
 	lng: Language;
-}): void {
+}, edit: ComponentsEdit): void {
 	const {
 		context, lng
 	} = refusal;
@@ -101,11 +105,18 @@ export function collectExitButtons(message: Message, row: ActionRowBuilder<Butto
 		time: Constants.MESSAGES.COLLECTOR_TIME
 	});
 
+	// A second click can arrive while the first one is being acknowledged
+	let answered = false;
 	collector.on("collect", async (buttonInteraction: ButtonInteraction) => {
 		if (buttonInteraction.user.id !== context.discord?.user) {
 			await sendInteractionNotForYou(buttonInteraction.user, buttonInteraction, lng);
 			return;
 		}
+		if (answered) {
+			await DiscordCollectorUtils.deferUpdate(buttonInteraction);
+			return;
+		}
+		answered = true;
 		const request = getExitRequest(buttonInteraction.customId);
 		row.components.forEach(button => button.setDisabled(true));
 		await DiscordCollectorUtils.updateComponentMessage(buttonInteraction, { components: [row] });
@@ -117,6 +128,7 @@ export function collectExitButtons(message: Message, row: ActionRowBuilder<Butto
 
 	collector.on("end", async () => {
 		row.components.forEach(button => button.setDisabled(true));
-		await message.edit({ components: [row] }).catch(() => null);
+		await edit({ components: [row] })
+			.catch(error => CrowniclesLogger.warn(`Could not disable exit buttons: ${error}`));
 	});
 }
