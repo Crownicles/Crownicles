@@ -438,7 +438,8 @@
           },
           "effect": "occupied",
           "lostTime": 150,
-          "health": 25
+          "health": 25,
+          "petLove": 2
         }
       }
     }

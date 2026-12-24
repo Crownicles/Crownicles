@@ -170,7 +170,8 @@
           "forceStayInCity": true,
           "effect": "occupied",
           "health": 25,
-          "lostTime": 60
+          "lostTime": 60,
+          "petLove": 2
         }
       }
     },

@@ -140,7 +140,8 @@
             ]
           },
           "randomItem": {},
-          "karma": 1
+          "karma": 1,
+          "petLove": 1
         },
         "10": {
           "consumeMaterials": {
