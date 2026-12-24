@@ -301,7 +301,7 @@ describe("The sheet of an affection", () => {
 			affectionId: Effect.SCARED.id,
 			pendingTrigger: Effect.SCARED.minimumDurationTrigger,
 			endTime: NOW - HOUR_MS,
-			effects: ["fearful"]
+			effects: []
 		});
 	});
 
