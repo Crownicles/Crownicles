@@ -199,7 +199,7 @@
           ]
         },
         "2": {
-          "effect": "occupied",
+          "effect": "wellFed",
           "lostTime": 75,
           "health": 40,
           "tags": [
@@ -224,7 +224,8 @@
           "karma": 2,
           "tags": [
             "bigFeast"
-          ]
+          ],
+          "effect": "wellFed"
         },
         "5": {
           "requirements": {
@@ -232,7 +233,7 @@
               "master_chef"
             ]
           },
-          "effect": "occupied",
+          "effect": "wellFed",
           "lostTime": 20,
           "health": 50,
           "karma": 2,
@@ -274,7 +275,8 @@
           "petLove": 2,
           "tags": [
             "bigFeast"
-          ]
+          ],
+          "effect": "wellFed"
         },
         "9": {
           "requirements": {
@@ -351,7 +353,7 @@
           }
         },
         "3": {
-          "effect": "occupied",
+          "effect": "wellFed",
           "lostTime": 120,
           "health": 30,
           "karma": 1,

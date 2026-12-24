@@ -12,7 +12,7 @@ const TAG_LIST_MIN_LENGTH = 4;
 // Minutes an alteration keeps the player busy; occupied lasts lostTime (reference.md)
 const EFFECT_MINUTES = {
 	sleeping: 180, drunk: 240, freezing: 60, feetHurt: 110, hurt: 300, sick: 330, jailed: 1440, injured: 660,
-	starving: 50, confounded: 40, scared: 15, lost: 270, fished: 5, working: 75, burning: 25
+	starving: 50, confounded: 40, scared: 15, lost: 270, fished: 5, working: 75, burning: 25, soaked: 45
 };
 
 /**

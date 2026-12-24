@@ -101,7 +101,8 @@
             "petTags": [
               "mount"
             ]
-          }
+          },
+          "effect": "soaked"
         },
         "5": {
           "effect": "freezing"

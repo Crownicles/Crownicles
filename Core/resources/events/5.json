@@ -248,7 +248,8 @@
               97
             ]
           },
-          "petLove": 1
+          "petLove": 1,
+          "effect": "soaked"
         },
         "14": {
           "requirements": {

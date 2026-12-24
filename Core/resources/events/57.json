@@ -25,7 +25,8 @@
               "max": 134
             }
           },
-          "health": -3
+          "health": -3,
+          "effect": "soaked"
         },
         "5": {
           "requirements": {
@@ -286,7 +287,7 @@
               75
             ]
           },
-          "effect": "occupied",
+          "effect": "wellFed",
           "lostTime": 25,
           "health": 50
         },
@@ -408,7 +409,8 @@
             "petTags": [
               "heavy"
             ]
-          }
+          },
+          "effect": "soaked"
         }
       }
     }

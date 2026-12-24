@@ -179,7 +179,7 @@
               "min": 96
             }
           },
-          "effect": "occupied",
+          "effect": "wellFed",
           "health": 40,
           "lostTime": 40,
           "karma": 1

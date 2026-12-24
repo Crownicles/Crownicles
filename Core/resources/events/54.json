@@ -169,7 +169,8 @@
           },
           "health": 60,
           "forceStayInCity": true,
-          "karma": 2
+          "karma": 2,
+          "effect": "wellFed"
         },
         "5": {
           "requirements": {

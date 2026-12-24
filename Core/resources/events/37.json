@@ -3,7 +3,7 @@
     "end": {
       "outcomes": {
         "0": {
-          "effect": "occupied",
+          "effect": "soaked",
           "lostTime": 15
         },
         "1": {
@@ -44,13 +44,16 @@
     "run": {
       "outcomes": {
         "0": {},
-        "1": {},
+        "1": {
+          "effect": "soaked"
+        },
         "2": {
           "requirements": {
             "speed": {
               "max": 25
             }
-          }
+          },
+          "effect": "soaked"
         },
         "3": {
           "requirements": {
@@ -160,7 +163,8 @@
             "petTags": [
               "mount"
             ]
-          }
+          },
+          "effect": "soaked"
         },
         "14": {
           "requirements": {
@@ -293,7 +297,9 @@
     },
     "walk": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "effect": "soaked"
+        },
         "1": {},
         "2": {
           "effect": "freezing"

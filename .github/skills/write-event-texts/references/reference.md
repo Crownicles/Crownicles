@@ -7,7 +7,7 @@
 
 ## Altérations (`effect`) et leur durée en minutes
 
-`occupied` (durée = `lostTime`), `sleeping` 180, `drunk` 240, `freezing` 60, `feetHurt` 110, `hurt` 300, `sick` 330, `jailed` 1440, `injured` 660, `starving` 50, `confounded` 40, `scared` 15, `lost` 270, `fished` 5, `working` 75, `burning` 25. Utilise celles de l'original en priorité.
+`occupied` (durée = `lostTime`), `sleeping` 180, `drunk` 240, `freezing` 60, `feetHurt` 110, `hurt` 300, `sick` 330, `jailed` 1440, `injured` 660, `starving` 50, `confounded` 40, `scared` 15, `lost` 270, `fished` 5, `working` 75, `burning` 25, `soaked` 45, `wellFed` 240. Utilise celles de l'original en priorité.
 
 Les **activités** bloquent le joueur et mettent le trajet en pause : `occupied`, `sleeping`, `feetHurt`, `working`, `jailed`, `fished`. Les autres sont des **affections** : le trajet continue, et le joueur en subit l'effet pendant leur durée.
 
@@ -21,6 +21,12 @@ Les **activités** bloquent le joueur et mettent le trajet en pause : `occupied`
 | `scared` | fuit les combats des events |
 | `lost` | sa prochaine destination est tirée au hasard |
 | `freezing`, `burning`, `starving` | perdent un peu de vie au fil du temps |
+| `soaked` | commence ses combats trempé |
+| `wellFed` | **bonus** : ne peut pas avoir faim, et récupère 5 % de sa vie à la fin de la digestion |
+
+`soaked` va au joueur trempé qui reprend sa route sans grelotter ; s'il grelotte, garde `freezing`. `wellFed` va à un vrai festin ou à un repas à volonté, pas à un en-cas ni à un repas ordinaire : il soigne aussi ce qu'un repas soigne, et s'efface devant toute autre affection que la faim.
+
+Une affection peut aller avec du temps perdu : `"effect": "wellFed"` et `"lostTime": 75` donnent un joueur repu qui digère dans l'herbe. Le texte montre alors les deux.
 
 `confounded` veut dire **étourdi**, pas « confus » : c'est l'altération d'une petite blessure (un coup, une chute, une morsure légère). Préfère-la à `hurt`, qui dure 5 heures et doit rester pour une vraie blessure. Une simple égratignure n'a pas d'altération.
 

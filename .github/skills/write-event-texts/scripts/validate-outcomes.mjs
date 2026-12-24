@@ -15,7 +15,7 @@ const OUTCOME_KEYS = new Set([
 
 const EFFECTS = new Set([
 	"occupied", "sleeping", "drunk", "freezing", "feetHurt", "hurt", "sick", "jailed", "injured", "starving", "confounded", "scared",
-	"lost", "fished", "working", "burning"
+	"lost", "fished", "working", "burning", "soaked", "wellFed"
 ]);
 
 /**
@@ -31,7 +31,15 @@ function checkEffect(report, path, x) {
 	else if (x.effect === "occupied" && !truthy(get(x, "lostTime"))) {
 		report.warnings.push(`${path}: occupied without lostTime`);
 	}
+	else if (truthy(get(x, "lostTime")) && !EFFECTS_WITH_LOST_TIME.has(x.effect)) {
+		report.warnings.push(`${path}: lostTime is ignored with ${x.effect}, which has its own duration`);
+	}
 }
+
+// Affections keep the trip going: their outcome may also make the player lose time. The other effects have their own duration
+const EFFECTS_WITH_LOST_TIME = new Set([
+	"occupied", "sleeping", "drunk", "freezing", "hurt", "sick", "injured", "starving", "confounded", "scared", "lost", "burning", "soaked", "wellFed"
+]);
 
 // A big event moves the love of a pet as much as a small event or a meal (1 to 5 points)
 const MAX_PET_LOVE = 5;

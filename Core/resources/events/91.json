@@ -368,7 +368,7 @@
             ]
           },
           "money": -120,
-          "effect": "occupied",
+          "effect": "soaked",
           "lostTime": 20,
           "tags": [
             "moneyUsage"
