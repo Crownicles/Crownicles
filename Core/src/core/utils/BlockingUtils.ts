@@ -54,6 +54,20 @@ export abstract class BlockingUtils {
 	}
 
 	/**
+	 * Push back the end of the block of a player. Does nothing if they are not blocked for this reason anymore
+	 * @param keycloakId
+	 * @param reason
+	 * @param endTimestamp
+	 */
+	static extendBlock(keycloakId: string, reason: BlockingReason, endTimestamp: number): void {
+		for (const block of BlockingUtils.blockedPlayers.get(keycloakId) ?? []) {
+			if (block.reason === reason && block.limitTimestamp !== 0) {
+				block.limitTimestamp = Math.max(block.limitTimestamp, endTimestamp);
+			}
+		}
+	}
+
+	/**
 	 * Unblock a player for a given reason
 	 * @param keycloakId
 	 * @param reason

@@ -2,18 +2,14 @@ import {
 	afterEach, beforeEach, describe, expect, it, vi
 } from "vitest";
 
-vi.mock("../../../src/core/utils/BlockingUtils", () => ({
-	BlockingUtils: {
-		blockPlayerUntil: vi.fn()
-	}
-}));
-
 vi.mock("../../../src/core/utils/PacketUtils", () => ({
 	PacketUtils: {
 		sendPackets: vi.fn()
 	}
 }));
 
+import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
+import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import {
 	ReactionCollectorController, ReactionCollectorInstance
 } from "../../../src/core/utils/ReactionsCollector";
@@ -72,6 +68,47 @@ describe("ReactionCollectorController.resetTimer", () => {
 		vi.advanceTimersByTime(COLLECTOR_TIME / 2);
 		await vi.runAllTimersAsync();
 		expect(collector.hasEnded).toBe(true);
+	});
+});
+
+describe("blocks of a collector whose timer is reset", () => {
+	const PLAYER = "blocked-player";
+	const { CLASS, SELL } = BlockingConstants.REASONS;
+
+	beforeEach(() => {
+		vi.useFakeTimers();
+	});
+
+	afterEach(() => {
+		BlockingUtils.unblockPlayer(PLAYER, CLASS);
+		vi.useRealTimers();
+	});
+
+	it("keeps the player blocked until the new deadline", () => {
+		const collector = buildCollector();
+		collector.block(PLAYER, CLASS);
+		vi.advanceTimersByTime(COLLECTOR_TIME / 2);
+
+		collector.resetTimer();
+
+		vi.advanceTimersByTime(COLLECTOR_TIME - 1);
+		expect(BlockingUtils.getPlayerBlockingReason(PLAYER)).toEqual([CLASS]);
+		vi.advanceTimersByTime(2);
+		expect(BlockingUtils.getPlayerBlockingReason(PLAYER)).toEqual([]);
+	});
+
+	it("does not block again a player already freed, nor extend their other blocks", () => {
+		const collector = buildCollector();
+		collector.block(PLAYER, CLASS);
+		BlockingUtils.blockPlayer(PLAYER, SELL, COLLECTOR_TIME);
+		BlockingUtils.unblockPlayer(PLAYER, CLASS);
+		vi.advanceTimersByTime(COLLECTOR_TIME / 2);
+
+		collector.resetTimer();
+
+		expect(BlockingUtils.getPlayerBlockingReason(PLAYER)).toEqual([SELL]);
+		vi.advanceTimersByTime(COLLECTOR_TIME / 2 + 1);
+		expect(BlockingUtils.getPlayerBlockingReason(PLAYER)).toEqual([]);
 	});
 });
 

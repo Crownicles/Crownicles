@@ -17,6 +17,8 @@ import { InventorySlots } from "../../../src/core/database/game/models/Inventory
 import { LogsDatabase } from "../../../src/core/database/logs/LogsDatabase";
 import { LogsPveFightsResults } from "../../../src/core/database/logs/models/LogsPveFightsResults";
 import { withLockedEntities } from "../../../../Lib/src/locks/withLockedEntities";
+import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
+import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
@@ -617,8 +619,11 @@ describe("interact with other players small event", () => {
 				keycloakId: otherPlayer.keycloakId, rank: 3
 			});
 			expect(run.response).toContain(run.collector?.creationPacket);
-			expect(isBlocked(player)).toBe(true);
 			expect(await ignoresOtherPlayers(run)).toBe(true);
+
+			// The end of /report frees the player for its own reason only
+			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.REPORT_COMMAND);
+			expect(isBlocked(player)).toBe(true);
 		});
 
 		it("transfers a coin when the player accepts", async () => {
