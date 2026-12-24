@@ -85,15 +85,16 @@ function ThemedApp(): ReactNode {
 		return null;
 	}
 
+	// Left to itself, the system writes the clock for the theme of the phone, not the one chosen in the app.
+	const clockStyle = scheme === THEME_PREFERENCES.DARK ? "light" : "dark";
+
 	return <AppProviders>
-		<StatusBar hidden />
+		<StatusBar style={clockStyle} />
 		<Stack
 			screenOptions={{
 				headerShown: false,
 				contentStyle: { backgroundColor: colors.paper },
-
-				// Left to itself, iOS writes the clock for the theme of the phone, not the one chosen in the app.
-				statusBarStyle: scheme === THEME_PREFERENCES.DARK ? "light" : "dark"
+				statusBarStyle: clockStyle
 			}}
 		>
 			<Stack.Screen name="(protected)" options={{
