@@ -2543,7 +2543,7 @@
     "quests": {
       "title": "Quests for {{pseudo}}",
       "description": "Quests chronicle the great discoveries that await adventurers in the kingdom. They do not yield any rewards in and of themselves: each stage of the quest is rewarded along the way.",
-      "detailsTip": "*The buttons below open the details of each quest.*",
+      "openDetails": "View",
       "questHeader": "{{icon}} **{{name}}**",
       "questSummary": "{{icon}} **{{name}}** {{progressionBar}} {{count}}/{{max}}",
       "progression_one": "{{progressionBar}} {{count}} milestone achieved on {{max}}",

@@ -16,7 +16,7 @@ import {
 	CommandMissionsPacketReq,
 	CommandMissionsPacketRes
 } from "../../../../Lib/src/packets/commands/CommandMissionsPacket";
-import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
+import { disableV2Containers } from "../../messages/CrowniclesNestedMenus";
 import { MissionType } from "../../../../Lib/src/types/CompletedMission";
 import { MissionUtils } from "../../utils/MissionUtils";
 import {
@@ -27,7 +27,7 @@ import { MessageFlags } from "discord-api-types/v10";
 import { Language } from "../../../../Lib/src/Language";
 import { escapeUsername } from "../../../../Lib/src/utils/StringUtils";
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, ComponentType, Message, User, SlashCommandBuilder
+	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, ComponentType, ContainerBuilder, Message, SlashCommandBuilder, TextDisplayBuilder
 } from "discord.js";
 import { KingChallengeProgress } from "../../../../Lib/src/types/KingChallenge";
 import { KingChallengeConstants } from "../../../../Lib/src/constants/KingChallengeConstants";
@@ -38,7 +38,7 @@ import { Constants } from "../../../../Lib/src/constants/Constants";
 import { QuestProgress } from "../../../../Lib/src/types/QuestProgress";
 import { QuestUtils } from "../../utils/QuestUtils";
 import {
-	buildQuestDetailsRows, getQuestDetailsDescription, getQuestDetailsPageId, getQuestsDescription, QuestDetailsPageId
+	buildQuestSections, getQuestDetailsDescription, getQuestDetailsPageId, getQuestsDescription, QuestDetailsPageId
 } from "./QuestsPages";
 import { QuestProgressUtils } from "../../../../Lib/src/utils/QuestProgressUtils";
 
@@ -82,9 +82,9 @@ const MISSIONS_TAB_BUTTON_PREFIX = "missions_tab_";
 
 const QUESTS_OPTION_BUTTON_PREFIX = "missions_quests_";
 
-type MissionsEmbedAuthor = {
-	discordUser: User | null;
-	pseudo: string;
+type MissionsPage = {
+	title: string;
+	description: string;
 };
 
 type DisplayedPageId = MissionsPageId | QuestDetailsPageId;
@@ -92,7 +92,7 @@ type DisplayedPageId = MissionsPageId | QuestDetailsPageId;
 /**
  * Every page of the command, the details pages being only there for the ongoing quests
  */
-type MissionsPages = Record<MissionsPageId, CrowniclesEmbed> & Partial<Record<QuestDetailsPageId, CrowniclesEmbed>>;
+type MissionsPages = Record<MissionsPageId, MissionsPage> & Partial<Record<QuestDetailsPageId, MissionsPage>>;
 
 type DisplayedQuests = {
 	ongoing: QuestProgress[];
@@ -282,14 +282,6 @@ function getCompletedQuestsDescription(completedQuests: QuestProgress[], lng: La
 }
 
 /**
- * Build an embed of the missions command with the author of the displayed missions
- */
-function buildMissionsCommandEmbed(author: MissionsEmbedAuthor, title: string, description: string): CrowniclesEmbed {
-	const embed = new CrowniclesEmbed().setDescription(description);
-	return author.discordUser ? embed.formatAuthor(title, author.discordUser) : embed.setTitle(title);
-}
-
-/**
  * Whether a page belongs to the quests tab: the ongoing quests, the completed ones or the details of a quest
  */
 function isInQuestsTab(page: DisplayedPageId): page is QuestsPageId | QuestDetailsPageId {
@@ -297,17 +289,17 @@ function isInQuestsTab(page: DisplayedPageId): page is QuestsPageId | QuestDetai
 }
 
 /**
- * The tabs of the missions command: the tab of the displayed page is disabled, and every tab once no page is displayed anymore
+ * The tabs of the missions command: the tab of the displayed page is disabled
  */
-function buildTabsRow(displayedPage: DisplayedPageId | null, lng: Language): ActionRowBuilder<ButtonBuilder> {
-	const displayedTab = displayedPage !== null && isInQuestsTab(displayedPage) ? MISSIONS_PAGE_IDS.QUESTS : displayedPage;
+function buildTabsRow(displayedPage: DisplayedPageId, lng: Language): ActionRowBuilder<ButtonBuilder> {
+	const displayedTab = isInQuestsTab(displayedPage) ? MISSIONS_PAGE_IDS.QUESTS : displayedPage;
 	return new ActionRowBuilder<ButtonBuilder>().addComponents(MISSIONS_TABS
 		.map(tab => new ButtonBuilder()
 			.setCustomId(`${MISSIONS_TAB_BUTTON_PREFIX}${tab}`)
 			.setLabel(i18n.t(`commands:missions.pages.${tab}`, { lng }))
 			.setEmoji(MISSIONS_TAB_EMOTES[tab])
 			.setStyle(ButtonStyle.Secondary)
-			.setDisabled(displayedTab === null || tab === displayedTab)));
+			.setDisabled(tab === displayedTab)));
 }
 
 /**
@@ -325,27 +317,30 @@ function buildQuestsOptionRow(target: QuestsPageId, quests: DisplayedQuests, lng
 }
 
 /**
- * Buttons of the quests tab: the ongoing quests lead to the details of each one, and to the completed quests once there is one.
- * Every other page leads back to the ongoing quests
+ * Buttons below a page of the quests tab: the ongoing quests lead to the completed ones once there is one, every other page leads back to them
  */
 function buildQuestsRows(displayedPage: QuestsPageId | QuestDetailsPageId, quests: DisplayedQuests, lng: Language): ActionRowBuilder<ButtonBuilder>[] {
 	if (displayedPage !== MISSIONS_PAGE_IDS.QUESTS) {
 		return [buildQuestsOptionRow(MISSIONS_PAGE_IDS.QUESTS, quests, lng)];
 	}
-	return [
-		...buildQuestDetailsRows(quests.ongoing, QUESTS_OPTION_BUTTON_PREFIX, lng),
-		...quests.completed.length > 0 ? [buildQuestsOptionRow(MISSIONS_PAGE_IDS.COMPLETED_QUESTS, quests, lng)] : []
-	];
+	return quests.completed.length > 0 ? [buildQuestsOptionRow(MISSIONS_PAGE_IDS.COMPLETED_QUESTS, quests, lng)] : [];
 }
 
 /**
- * Components below a page of the missions command: the tabs, plus the buttons of the quests tab while one of its pages is displayed
+ * Display of a page of the missions command: its text, the summary of each quest on the ongoing quests page, then the tabs
  */
-function buildPageComponents(displayedPage: DisplayedPageId | null, quests: DisplayedQuests, lng: Language): ActionRowBuilder<ButtonBuilder>[] {
-	const tabsRow = buildTabsRow(displayedPage, lng);
-	return displayedPage !== null && isInQuestsTab(displayedPage)
-		? [tabsRow, ...buildQuestsRows(displayedPage, quests, lng)]
-		: [tabsRow];
+function buildPageContainer(pageId: DisplayedPageId, page: MissionsPage, quests: DisplayedQuests, lng: Language): ContainerBuilder {
+	const container = new ContainerBuilder().addTextDisplayComponents(
+		new TextDisplayBuilder().setContent(StringUtils.formatHeader(page.title)),
+		new TextDisplayBuilder().setContent(page.description)
+	);
+	if (pageId === MISSIONS_PAGE_IDS.QUESTS) {
+		container.addSectionComponents(buildQuestSections(quests.ongoing, QUESTS_OPTION_BUTTON_PREFIX, lng));
+	}
+	return container.addActionRowComponents(
+		buildTabsRow(pageId, lng),
+		...isInQuestsTab(pageId) ? buildQuestsRows(pageId, quests, lng) : []
+	);
 }
 
 function getPageOfButton(customId: string, pages: MissionsPages): DisplayedPageId | undefined {
@@ -358,6 +353,7 @@ function getPageOfButton(customId: string, pages: MissionsPages): DisplayedPageI
  */
 function setupMissionsPagesCollector(message: Message, interaction: CrowniclesInteraction, pages: MissionsPages, quests: DisplayedQuests): void {
 	const lng = interaction.userLanguage;
+	let displayedContainer = buildPageContainer(MISSIONS_PAGE_IDS.MISSIONS, pages.missions, quests, lng);
 	const collector = message.createMessageComponentCollector({
 		componentType: ComponentType.Button,
 		filter: (buttonInteraction: ButtonInteraction) => {
@@ -371,19 +367,18 @@ function setupMissionsPagesCollector(message: Message, interaction: CrowniclesIn
 	});
 
 	collector.on("collect", async (buttonInteraction: ButtonInteraction) => {
-		const page = getPageOfButton(buttonInteraction.customId, pages);
-		const embed = page && pages[page];
-		if (!embed) {
+		const pageId = getPageOfButton(buttonInteraction.customId, pages);
+		const page = pageId && pages[pageId];
+		if (!page) {
 			return;
 		}
-		await buttonInteraction.update({
-			embeds: [embed],
-			components: buildPageComponents(page, quests, lng)
-		});
+		displayedContainer = buildPageContainer(pageId, page, quests, lng);
+		await buttonInteraction.update({ components: [displayedContainer] });
 	});
 
 	collector.on("end", async () => {
-		await message.edit({ components: buildPageComponents(null, quests, lng) })
+		disableV2Containers([displayedContainer]);
+		await message.edit({ components: [displayedContainer] })
 			.catch(() => undefined);
 	});
 }
@@ -406,48 +401,54 @@ export async function handleCommandMissionsPacketRes(packet: CommandMissionsPack
 	const discordUser = getUser.payload.user.attributes.discordId
 		? crowniclesClient.users.cache.get(getUser.payload.user.attributes.discordId[0]) ?? await crowniclesClient.users.fetch(getUser.payload.user.attributes.discordId[0])
 		: null;
-	const author: MissionsEmbedAuthor = {
-		discordUser,
-		pseudo: escapeUsername(discordUser?.displayName ?? getUser.payload.user.username)
-	};
+	const pseudo = escapeUsername(discordUser?.displayName ?? getUser.payload.user.username);
 
 	const quests: DisplayedQuests = {
 		ongoing: QuestProgressUtils.sortByCompletion(packet.quests.filter(quest => !QuestProgressUtils.isCompleted(quest))),
 		completed: packet.quests.filter(QuestProgressUtils.isCompleted)
 	};
+	const questsTitle = i18n.t("commands:missions.quests.title", {
+		lng, pseudo
+	});
 	const pages: MissionsPages = {
-		missions: buildMissionsCommandEmbed(author, i18n.t("commands:missions.title", {
-			lng,
-			pseudo: author.pseudo
-		}), StringUtils.joinLines([
-			getCampaignMissionPart(packet, lng),
-			getDailyMissionPart(packet, lng),
-			getSideMissionsPart(packet, lng)
-		])),
-		kingChallenge: buildMissionsCommandEmbed(author, i18n.t("commands:missions.kingChallenge.title", {
-			lng,
-			pseudo: author.pseudo
-		}), getKingChallengeDescription(packet.kingChallenge, lng)),
-		quests: buildMissionsCommandEmbed(author, i18n.t("commands:missions.quests.title", {
-			lng,
-			pseudo: author.pseudo
-		}), getQuestsDescription(quests.ongoing, lng)),
-		completedQuests: buildMissionsCommandEmbed(author, i18n.t("commands:missions.quests.completedTitle", {
-			lng,
-			pseudo: author.pseudo
-		}), getCompletedQuestsDescription(quests.completed, lng)),
+		missions: {
+			title: i18n.t("commands:missions.title", {
+				lng, pseudo
+			}),
+			description: StringUtils.joinLines([
+				getCampaignMissionPart(packet, lng),
+				getDailyMissionPart(packet, lng),
+				getSideMissionsPart(packet, lng)
+			])
+		},
+		kingChallenge: {
+			title: i18n.t("commands:missions.kingChallenge.title", {
+				lng, pseudo
+			}),
+			description: getKingChallengeDescription(packet.kingChallenge, lng)
+		},
+		quests: {
+			title: questsTitle,
+			description: getQuestsDescription(quests.ongoing, lng)
+		},
+		completedQuests: {
+			title: i18n.t("commands:missions.quests.completedTitle", {
+				lng, pseudo
+			}),
+			description: getCompletedQuestsDescription(quests.completed, lng)
+		},
 		...Object.fromEntries(quests.ongoing.map(quest => [
 			getQuestDetailsPageId(quest.questId),
-			buildMissionsCommandEmbed(author, i18n.t("commands:missions.quests.title", {
-				lng,
-				pseudo: author.pseudo
-			}), getQuestDetailsDescription(quest, lng))
+			{
+				title: questsTitle,
+				description: getQuestDetailsDescription(quest, lng)
+			}
 		]))
 	};
 
 	const msg = await interaction.replyWithMessage({
-		embeds: [pages.missions],
-		components: buildPageComponents(MISSIONS_PAGE_IDS.MISSIONS, quests, lng)
+		components: [buildPageContainer(MISSIONS_PAGE_IDS.MISSIONS, pages.missions, quests, lng)],
+		flags: MessageFlags.IsComponentsV2
 	});
 	if (msg) {
 		setupMissionsPagesCollector(msg, interaction, pages, quests);

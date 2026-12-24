@@ -241,14 +241,14 @@ export abstract class QuestUtils {
 			});
 	}
 
-	static getIconAndName(quest: QuestProgress, lng: Language): QuestIconAndName {
+	private static getCategoryKey(quest: CollectionQuestProgress, category: QuestCategoryProgress): string {
+		return `commands:missions.quests.list.${quest.questId}.categories.${category.categoryId}`;
+	}
+
+	private static getIconAndName(quest: QuestProgress, lng: Language): QuestIconAndName {
 		return {
 			icon: i18n.t(`commands:missions.quests.list.${quest.questId}.icon`, { lng }),
 			name: i18n.t(`commands:missions.quests.list.${quest.questId}.name`, { lng })
 		};
-	}
-
-	private static getCategoryKey(quest: CollectionQuestProgress, category: QuestCategoryProgress): string {
-		return `commands:missions.quests.list.${quest.questId}.categories.${category.categoryId}`;
 	}
 }
