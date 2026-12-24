@@ -56,6 +56,14 @@ describe("The sheet of an affection on Discord", () => {
 		expect(text).not.toContain("Remèdes");
 	});
 
+	it("tells how much slower a soaked character is", () => {
+		const text = plain(formatAffectionSheet(sheet({
+			affectionId: "soaked", effects: ["eventSpeedMultiplier"]
+		}), lng, NOW));
+
+		expect(text).toContain("votre vitesse baisse de **40 %**");
+	});
+
 	it("tells when a remedy can be taken again", () => {
 		const text = plain(formatAffectionSheet(sheet({
 			remedies: [

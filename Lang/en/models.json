@@ -79,6 +79,7 @@
       "hungry": "You will eat the next ration meant for your pet.",
       "sluggish": "Your speed counts as **0** in events.",
       "impairedJudgement": "You cannot change class, create a guild, buy or sell a pet, or make purchases at the notary's office.",
+      "eventSpeedMultiplier": "Your speed is reduced by **{{speedLoss, number}}%** in events.",
       "preventsHunger": "Hunger cannot affect you.",
       "naturalEndHealthRatio": "When you finish digesting, you recover **{{endHealth, number}}%** of your maximum health. Another affliction ends it early."
     },

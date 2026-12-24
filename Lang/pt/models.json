@@ -79,6 +79,7 @@
       "hungry": "Você comerá a próxima ração destinada ao seu animal.",
       "sluggish": "Nos eventos, sua velocidade conta como **0**.",
       "impairedJudgement": "Você não pode mudar de classe, criar uma guilda, comprar ou vender um animal nem fazer compras no cartório.",
+      "eventSpeedMultiplier": "Nos eventos, sua velocidade diminui **{{speedLoss, number}}%**.",
       "preventsHunger": "A fome não pode afetar você.",
       "naturalEndHealthRatio": "No fim da digestão, você recupera **{{endHealth, number}}%** da sua vida máxima. Outra aflição a interrompe antes."
     },

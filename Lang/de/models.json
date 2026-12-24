@@ -79,6 +79,7 @@
       "hungry": "Du isst die nächste Ration für dein Haustier selbst.",
       "sluggish": "Bei Ereignissen zählt deine Geschwindigkeit als **0**.",
       "impairedJudgement": "Du kannst weder die Klasse wechseln noch eine Gilde gründen, ein Haustier kaufen oder verkaufen oder beim Notar etwas kaufen.",
+      "eventSpeedMultiplier": "Bei Ereignissen sinkt deine Geschwindigkeit um **{{speedLoss, number}} %**.",
       "preventsHunger": "Der Hunger kann dir nichts anhaben.",
       "naturalEndHealthRatio": "Am Ende der Verdauung erhältst du **{{endHealth, number}} %** deiner maximalen Lebenspunkte zurück. Ein anderes Leiden beendet sie vorzeitig."
     },

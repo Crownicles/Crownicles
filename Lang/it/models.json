@@ -79,6 +79,7 @@
       "hungry": "Mangerai la prossima razione destinata al tuo animale.",
       "sluggish": "Negli eventi, la tua velocità vale **0**.",
       "impairedJudgement": "Non puoi cambiare classe, creare una gilda, comprare o vendere un animale né fare acquisti dal notaio.",
+      "eventSpeedMultiplier": "Negli eventi, la tua velocità si riduce del **{{speedLoss, number}}%**.",
       "preventsHunger": "La fame non può colpirti.",
       "naturalEndHealthRatio": "Alla fine della digestione recuperi il **{{endHealth, number}}%** della tua vita massima. Un'altra afflizione la interrompe prima."
     },

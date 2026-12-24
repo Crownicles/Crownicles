@@ -132,12 +132,22 @@ describe('Player enchantment stat calculations', () => {
 			expect(withAffection(Effect.SLOW.id, 60_000).getEventSpeed(activeObjects)).toBe(0);
 		});
 
+		it('slows a soaked player down to a whole number, as much as in the fights', () => {
+			const activeObjects = buildActiveObjects({ armorEnchantmentId: 'speed3' });
+			const fullSpeed = buildPlayer(LEVEL, CLASS_ID).getCumulativeSpeed(activeObjects);
+			const soakedSpeed = withAffection(Effect.SOAKED.id, 60_000).getEventSpeed(activeObjects);
+
+			expect(soakedSpeed).toBe(Math.round(fullSpeed * 0.6));
+			expect(soakedSpeed).toBeLessThan(fullSpeed);
+		});
+
 		it('reads the whole speed once the slowness is over, or under another affection', () => {
 			const activeObjects = buildActiveObjects({ armorEnchantmentId: 'speed3' });
 			const fullSpeed = buildPlayer(LEVEL, CLASS_ID).getCumulativeSpeed(activeObjects);
 			expect(fullSpeed).toBeGreaterThan(0);
 
 			expect(withAffection(Effect.SLOW.id, -60_000).getEventSpeed(activeObjects)).toBe(fullSpeed);
+			expect(withAffection(Effect.SOAKED.id, -60_000).getEventSpeed(activeObjects)).toBe(fullSpeed);
 			expect(withAffection(Effect.TIRED.id, 60_000).getEventSpeed(activeObjects)).toBe(fullSpeed);
 		});
 	});

@@ -359,7 +359,10 @@ export class Effect {
 	public static readonly SOAKED = new Effect("soaked", ":droplet:", 45, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
-		effects: { fight: { startingAlteration: FIGHT_ALTERATIONS.SOAKED } },
+		effects: {
+			eventSpeedMultiplier: AlterationConstants.SOAKED_EVENT_SPEED_MULTIPLIER,
+			fight: { startingAlteration: FIGHT_ALTERATIONS.SOAKED }
+		},
 		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.HOT_SOUP]
 	});
 
