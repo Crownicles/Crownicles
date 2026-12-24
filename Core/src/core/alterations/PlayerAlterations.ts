@@ -172,6 +172,11 @@ export function advanceAffection(player: Player, time: Millisecond): void {
 	}
 	player.affectionStartDate = new Date(player.affectionStartDate.valueOf() - time);
 	player.affectionEndDate = new Date(player.affectionEndDate.valueOf() - time);
+
+	// Moved along, so that a ration eaten before this affection stays before it (see hasEatenRationDuringAffection)
+	if (player.rationEatenAt) {
+		player.rationEatenAt = new Date(player.rationEatenAt.valueOf() - time);
+	}
 }
 
 /**
@@ -572,8 +577,7 @@ export type AffectionApplication = {
 /**
  * What the affection slot of the player holds once the given affection arrives
  */
-function resolveArrival(player: Player, incoming: TimedAffection, date: Date): AffectionArrival {
-	const current = player.getAffection(date);
+function resolveArrival(player: Player, incoming: TimedAffection, date: Date, current = player.getAffection(date)): AffectionArrival {
 	if (!current) {
 		return {
 			...incoming,
@@ -599,16 +603,15 @@ export type AffectionProlongation = {
  * What an affection arriving now would do to the affection of the player, to tell the cost of an exit before the player
  * chooses it: the current affection it would only prolong, and by how much. Null when it would take the slot
  * @param player
- * @param incoming
- * @param duration - The duration of the arriving affection
+ * @param incoming - The arriving affection and its duration
  * @param date
+ * @param current - The affection it meets, when the exit first changes the one of the player
  */
-export function getAffectionProlongation(player: Player, incoming: Effect, duration: Millisecond, date: Date): AffectionProlongation | null {
+export function getAffectionProlongation(player: Player, incoming: Pick<TimedAffection, "affection" | "duration">, date: Date, current = player.getAffection(date)): AffectionProlongation | null {
 	const arrival = resolveArrival(player, {
-		affection: incoming,
-		duration,
+		...incoming,
 		inheritedFrom: []
-	}, date);
+	}, date, current);
 	return arrival.keepsCurrent
 		? {
 			affection: arrival.affection,

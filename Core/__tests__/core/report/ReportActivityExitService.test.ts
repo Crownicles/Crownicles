@@ -94,6 +94,17 @@ describe("buildActivityExitsData", () => {
 		});
 	});
 
+	it("names the affection a dead drunk player keeps once woken up early", () => {
+		vi.mocked(ActivityExits.getForcedWakeTiredness).mockReturnValue(asMilliseconds(7_200_000));
+		const deadDrunk = {
+			effect: Effect.DEAD_DRUNK, remainingMinutes: 30
+		};
+
+		expect(buildActivityExitsData(playerIn(Effect.SLEEPING, deadDrunk), new Date()).wakeUp?.prolongedAffection).toEqual({
+			id: Effect.DRUNK.id, extension: 3_600_000
+		});
+	});
+
 	it("offers nothing during another activity", () => {
 		expect(buildActivityExitsData(playerIn(Effect.OCCUPIED), new Date())).toEqual({});
 	});
