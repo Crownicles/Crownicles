@@ -23,7 +23,8 @@ import { PlayerActiveObjects } from "../../../../src/core/database/game/models/P
 import { Maps } from "../../../../src/core/maps/Maps";
 import { TravelTime } from "../../../../src/core/maps/TravelTime";
 import { PlayerSmallEvents } from "../../../../src/core/database/game/models/PlayerSmallEvent";
-import Guild, { Guilds } from "../../../../src/core/database/game/models/Guild";
+import Guild from "../../../../src/core/database/game/models/Guild";
+import { LockedRowNotFoundError } from "../../../../../Lib/src/locks/withLockedEntities";
 import { MapLinkDataController } from "../../../../src/data/MapLink";
 import { PlayerLeavePveIslandPacket } from "../../../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { RandomUtils } from "../../../../../Lib/src/utils/RandomUtils";
@@ -1041,7 +1042,9 @@ const recipes: RecipeDisplayInfo[] = [{
 			vi.spyOn(RandomUtils, "randInt").mockReturnValue(1);
 			vi.spyOn(RandomUtils.crowniclesRandom, "integer").mockReturnValue(5);
 			// Only the score of the guild and its update are used by the PVE island faint
-			vi.spyOn(Guilds, "getById").mockImplementation(() => Promise.resolve(guild as unknown as Guild));
+			vi.spyOn(Guild, "withLocked").mockImplementation((id, body) => guild
+				? body(guild as unknown as Guild)
+				: Promise.reject(new LockedRowNotFoundError("guilds", id)));
 		});
 
 		function leavePackets(response: CrowniclesPacket[]): PlayerLeavePveIslandPacket[] {
@@ -1081,7 +1084,7 @@ const recipes: RecipeDisplayInfo[] = [{
 			expect(Maps.startTravel).toHaveBeenCalledWith(player, MapLinkDataController.instance.getById(MapConstants.WATER_MAP_LINKS[1]), expect.any(Number));
 			expect(TravelTime.applyEffect).toHaveBeenCalledWith(expect.objectContaining({ id: PLAYER_ID }), Effect.CONFOUNDED, 0, { reason: NumberChangeReason.PVE_ISLAND, response: expect.any(Array) });
 			expect(PlayerSmallEvents.removeSmallEventsOfPlayer).toHaveBeenCalledWith(PLAYER_ID);
-			expect(Guilds.getById).not.toHaveBeenCalled();
+			expect(Guild.withLocked).not.toHaveBeenCalled();
 		});
 
 		it("never takes more money than the player owns", async () => {
@@ -1105,7 +1108,7 @@ const recipes: RecipeDisplayInfo[] = [{
 
 			expect(harness.row.money).toBe(500 - 34);
 			expect(RandomUtils.crowniclesRandom.integer).toHaveBeenCalledWith(-20, 20);
-			expect(Guilds.getById).toHaveBeenCalledWith(3);
+			expect(Guild.withLocked).toHaveBeenCalledWith(3, expect.any(Function));
 			expect(guild.addScore).toHaveBeenCalledWith({
 				amount: -155, response, reason: NumberChangeReason.PVE_ISLAND
 			});
@@ -1135,6 +1138,7 @@ const recipes: RecipeDisplayInfo[] = [{
 			expect(await harness.caller().leavePVEIslandIfNoEnergy(response, noEnchantmentActiveObjects)).toBe(true);
 
 			expect(harness.row.money).toBe(500 - 34);
+			expect(leavePackets(response)[0].guildPointsLost).toBe(0);
 		});
 
 		it("does not start a travel when the drawn water link is unknown", async () => {

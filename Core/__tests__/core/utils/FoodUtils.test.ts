@@ -4,6 +4,7 @@ import {
 import {
 	getFoodIndexOf, giveFoodToGuild, storeFoodInGuild
 } from "../../../src/core/utils/FoodUtils";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { runInFakeTransaction } from "../FakeTransaction";
 import { LockedRowNotFoundError } from "../../../../Lib/src/locks/withLockedEntities";
 import { Guild } from "../../../src/core/database/game/models/Guild";
@@ -115,6 +116,17 @@ describe('FoodUtils', () => {
 			await giveFoodToGuild(response, { guildId } as Player, PetFood.MEAT, 3, NumberChangeReason.SMALL_EVENT);
 
 			expect(response).toEqual([expect.any(NoFoodSpaceInGuildPacket)]);
+		});
+
+		it("logs a failure instead of breaking the rest of the committed transaction", async () => {
+			vi.spyOn(Guild, "withLocked").mockRejectedValue(new Error("lock timeout"));
+			const logError = vi.spyOn(CrowniclesLogger, "errorWithObj").mockImplementation(() => undefined);
+			const response: CrowniclesPacket[] = [];
+
+			await giveFoodToGuild(response, { guildId: 4 } as Player, PetFood.MEAT, 3, NumberChangeReason.SMALL_EVENT);
+
+			expect(logError).toHaveBeenCalledOnce();
+			expect(response).toEqual([]);
 		});
 	});
 });

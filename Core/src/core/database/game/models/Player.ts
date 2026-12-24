@@ -27,7 +27,7 @@ import { Maps } from "../../../maps/Maps";
 import { RandomUtils } from "../../../../../../Lib/src/utils/RandomUtils";
 import { LogsReadRequests } from "../../logs/LogsReadRequests";
 import { PlayerSmallEvents } from "./PlayerSmallEvent";
-import { Guilds } from "./Guild";
+import { Guild } from "./Guild";
 import {
 	CrowniclesPacket, makePacket
 } from "../../../../../../Lib/src/packets/CrowniclesPacket";
@@ -49,7 +49,7 @@ import {
 	Class, ClassDataController
 } from "../../../../data/Class";
 import {
-	LockKey, withLockedEntities
+	LockKey, withLockedEntities, LockedRowNotFoundError
 } from "../../../../../../Lib/src/locks/withLockedEntities";
 import {
 	getCrowniclesNamespace, runInChildContext
@@ -1863,26 +1863,42 @@ export class Player extends Model {
 		});
 		await this.save();
 
-		let guildPointsLost = PVEConstants.GUILD_POINTS_LOST_ON_DEATH
+		return {
+			moneyLost,
+			guildPointsLost: await this.loseGuildPointsOnPveFaint(response)
+		};
+	}
+
+	/**
+	 * Take the points a faint costs to the guild of the player, up to those it has. The guild is locked: its other
+	 * members on the island may be winning points at the same time
+	 * @param response
+	 * @returns the points lost
+	 */
+	private async loseGuildPointsOnPveFaint(response: CrowniclesPacket[]): Promise<number> {
+		if (!this.guildId) {
+			return 0;
+		}
+		const malus = PVEConstants.GUILD_POINTS_LOST_ON_DEATH
 			+ RandomUtils.crowniclesRandom.integer(-PVEConstants.RANDOM_RANGE_FOR_GUILD_POINTS_LOST_ON_DEATH, PVEConstants.RANDOM_RANGE_FOR_GUILD_POINTS_LOST_ON_DEATH);
-		if (this.hasAGuild()) {
-			const playerGuild = await Guilds.getById(this.guildId);
-			if (playerGuild) {
-				if (guildPointsLost > playerGuild.score) {
-					guildPointsLost = playerGuild.score;
-				}
-				await playerGuild.addScore({
-					amount: -guildPointsLost,
+		try {
+			return await Guild.withLocked(this.guildId, async guild => {
+				const pointsLost = Math.min(malus, guild.score);
+				await guild.addScore({
+					amount: -pointsLost,
 					response,
 					reason: NumberChangeReason.PVE_ISLAND
 				});
-				await playerGuild.save();
-			}
+				await guild.save();
+				return pointsLost;
+			});
 		}
-		return {
-			moneyLost,
-			guildPointsLost: this.hasAGuild() ? guildPointsLost : 0
-		};
+		catch (error) {
+			if (error instanceof LockedRowNotFoundError) {
+				return 0;
+			}
+			throw error;
+		}
 	}
 
 	/**

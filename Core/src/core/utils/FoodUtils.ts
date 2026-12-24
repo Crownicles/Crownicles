@@ -1,6 +1,7 @@
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { Guild } from "../database/game/models/Guild";
 import { LockedRowNotFoundError } from "../../../../Lib/src/locks/withLockedEntities";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { runAfterCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
 import Player from "../database/game/models/Player";
 import {
@@ -69,8 +70,10 @@ export async function giveFoodToGuild(response: CrowniclesPacket[], player: Play
 			}
 		}
 		catch (error) {
+			// Thrown after the commit, it would skip the other work waiting for it: the packets and the logs of the player
 			if (!(error instanceof LockedRowNotFoundError)) {
-				throw error;
+				CrowniclesLogger.errorWithObj(`Failed to store food in the guild ${guildId}`, error);
+				return;
 			}
 		}
 		response.push(makePacket(NoFoodSpaceInGuildPacket, {
