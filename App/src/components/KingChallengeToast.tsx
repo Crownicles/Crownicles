@@ -38,6 +38,7 @@ export function KingChallengeToast(): ReactNode {
 			count: reached.crossedTiers, tier: reached.tier, tierCount: rules.tierRewards.length
 		})}
 		subtitle={tierReachedRewards(reached, rules)}
+		sound="seal"
 		onDismiss={kingChallengeTierStore.announced}
 		onPress={(): void => {
 			kingChallengeTierStore.announced();

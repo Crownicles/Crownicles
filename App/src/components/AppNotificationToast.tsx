@@ -74,6 +74,7 @@ export function AppNotificationToast(): ReactNode {
 		emblem={<TwemojiIcon emoji={AppIcons.getIcon(`notifications.types.${packet.notificationType}`)} size={TOAST_EMBLEM_SIZE} />}
 		title={packet.title}
 		subtitle={packet.body}
+		sound="notice"
 		onDismiss={appNotificationStore.announced}
 		onPress={(): void => {
 			appNotificationStore.announced();

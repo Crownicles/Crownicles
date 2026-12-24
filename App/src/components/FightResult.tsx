@@ -146,7 +146,7 @@ function ResultBanner({ result }: { result: FightEnd }): ReactNode {
 	const won = !result.draw && result.winner.isSelf;
 	useEffect(() => {
 		if (!result.draw) {
-			Sounds.play(won ? "celebration" : "defeat");
+			Sounds.play(won ? "victory" : "defeat");
 		}
 	}, [result.draw, won]);
 	return <View style={styles.result}>

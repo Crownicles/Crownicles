@@ -1,9 +1,10 @@
 import {
-	ReactNode, useState
+	ReactNode, useEffect, useState
 } from "react";
 import { View } from "react-native";
 import { ShopPetCheckupRes } from "ws-packets/src/fromServer/shop/ShopRes";
 import { ShopResult } from "@/src/collectors/ReportEventStore";
+import { Sounds } from "@/src/audio/Sounds";
 import {
 	Note, Screen, SectionHeader
 } from "@/src/design/Primitives";
@@ -133,6 +134,12 @@ export function ShopResultScreen({
 }): ReactNode {
 	const [now] = useState(() => Date.now());
 	const colors = useColors();
+	const paid = result.kind !== "noPet" && result.kind !== "checkup" && !isShopRefusal(result.outcome);
+	useEffect(() => {
+		if (paid) {
+			Sounds.play("counter");
+		}
+	}, [paid]);
 
 	if (result.kind === "noPet") {
 		return (

@@ -177,6 +177,7 @@ export function NewsToast(): ReactNode {
 		title={title}
 		{...subtitle ? { subtitle } : {}}
 		{...value ? { value } : {}}
+		sound="notice"
 		onDismiss={newsStore.told}
 		{...route
 			? { onPress: (): void => {

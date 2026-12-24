@@ -1,9 +1,6 @@
-import {
-	ReactNode, useEffect
-} from "react";
+import { ReactNode } from "react";
 import { PlayerLevelUpRes } from "ws-packets/src/fromServer/character/PlayerLevelUpRes";
 import { AppIcons } from "@/src/AppIcons";
-import { Sounds } from "@/src/audio/Sounds";
 import { useAnnouncementTurn } from "@/src/components/useToastTurn";
 import { Toast } from "@/src/design/Sections";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
@@ -30,11 +27,6 @@ export function LevelUpToast(): ReactNode {
 	const levelUp = useLevelUp();
 	const myTurn = useAnnouncementTurn();
 	const announced = myTurn ? levelUp : null;
-	useEffect(() => {
-		if (announced) {
-			Sounds.play("celebration");
-		}
-	}, [announced]);
 	if (!announced) {
 		return null;
 	}
@@ -42,6 +34,7 @@ export function LevelUpToast(): ReactNode {
 		emblem={<TwemojiIcon emoji={AppIcons.getIcon("unitValues.xp")} size={TOAST_EMBLEM_SIZE} />}
 		title={i18n.t("app:levelUp.title", { level: announced.level })}
 		subtitle={levelUpGains(announced)}
+		sound="celebration"
 		onDismiss={levelUpStore.announced}
 	/>;
 }

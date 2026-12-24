@@ -12,6 +12,7 @@ import {
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
 import { EquipActionReq } from "ws-packets/src/fromClient/EquipActionReq";
 import { makeFromClientPacket } from "ws-packets/src/MakePackets";
+import { Sounds } from "@/src/audio/Sounds";
 import { useEquipmentActions } from "@/src/store/useEquipmentActions";
 import {
 	EmptyState, Note, SectionHeader
@@ -209,7 +210,13 @@ export function EquipCollector({
 			return;
 		}
 		unfolding.collapse();
-		submit(selection.request).catch(console.error);
+		submit(selection.request)
+			.then(refusal => {
+				if (!refusal) {
+					Sounds.play("buckle");
+				}
+			})
+			.catch(console.error);
 	};
 	return <Sheet
 		caption={i18n.t("app:equipment.eyebrow")}

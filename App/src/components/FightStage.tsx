@@ -7,6 +7,8 @@ import {
 import {
 	FightFighter, FightIntroduction, FightStatus
 } from "ws-packets/src/objects/Fight";
+import { soundsOfAction } from "@/src/audio/FightSounds";
+import { Sounds } from "@/src/audio/Sounds";
 import { FightLogRecord } from "@/src/store/FightStore";
 import { FightEffects } from "@/src/components/FightEffects";
 import {
@@ -61,7 +63,13 @@ export function FightStage({
 	} = useStageShake();
 	const hit = (): void => {
 		onImpact();
-		if (record && !reducedMotion) {
+		if (!record) {
+			return;
+		}
+		soundsOfAction(record).forEach(({
+			sound, volume
+		}) => Sounds.play(sound, volume));
+		if (!reducedMotion) {
 			shake(record);
 		}
 	};

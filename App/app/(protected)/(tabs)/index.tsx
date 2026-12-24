@@ -1118,7 +1118,7 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 			}
 
 			// Discord then asks for a report; here the runner dashes to the stop, which then opens.
-			celebrate();
+			celebrate(nextStop === null ? "success" : "dash");
 			const openStop = (): void => {
 				reportAction.submit().catch(console.error)
 					.finally(() => {

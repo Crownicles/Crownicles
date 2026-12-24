@@ -3,6 +3,7 @@ import { prepareAudioSession } from "@/src/audio/AudioSession";
 import {
 	MUSIC_PIECES, MusicPiece
 } from "@/src/audio/MusicPiece";
+import { Fader } from "@/src/audio/Fader";
 import { isOtherAudioPlaying } from "@/src/audio/OtherAudio";
 import { PieceLoop } from "@/src/audio/PieceLoop";
 
@@ -27,9 +28,28 @@ export const MUSIC_TIMING = {
 
 	/** Another app is playing: come back to see later. */
 	otherAudioMs: 30_000,
-	fadeMs: 700,
-	fadeStepMs: 50
+
+	/** From one place to the next, one walks. */
+	placeOutMs: 1_200,
+	placeInMs: 1_600,
+
+	/** A fight falls on the player: what was playing is cut short, and the fight is there at once. */
+	fightInMs: 250,
+	beforeFightMs: 450,
+
+	/** It dies away under the last blow, leaves the verdict to be heard alone, and the road comes back on tiptoe. */
+	fightOutMs: 2_200,
+	afterFightRestMs: 3_200,
+	afterFightInMs: 3_500,
+
+	/** For a sound which matters, the music steps back at once, and returns without being noticed. */
+	stepBackMs: 160,
+	comeBackMs: 1_400
 } as const;
+
+function isFight(piece: MusicPiece | null): boolean {
+	return piece === MUSIC_PIECES.FIGHT || piece === MUSIC_PIECES.BOSS;
+}
 
 /** Plays the piece of the moment. The one left behind fades away, and goes on from there when it comes back. */
 class Music {
@@ -42,7 +62,17 @@ class Music {
 
 	private wait: ReturnType<typeof setTimeout> | null = null;
 
-	private fade: ReturnType<typeof setInterval> | null = null;
+	/** Whether the last piece heard was a fight, whose end is given time. */
+	private afterFight = false;
+
+	private readonly presence = new Fader(0, () => this.applyVolume());
+
+	/** What the sounds leave to the music. */
+	private readonly room = new Fader(1, () => this.applyVolume());
+
+	private roomLeft = 1;
+
+	private roomTimer: ReturnType<typeof setTimeout> | null = null;
 
 	public readonly want = (piece: MusicPiece | null): void => {
 		if (this.wanted === piece) {
@@ -51,7 +81,7 @@ class Music {
 		this.wanted = piece;
 		this.stopWaiting();
 		if (this.current === null) {
-			this.startIn(MUSIC_TIMING.beforeFirstMs);
+			this.startAfterSilence();
 			return;
 		}
 		if (this.current === piece) {
@@ -61,17 +91,54 @@ class Music {
 		this.leave(this.current);
 	};
 
+	/** Leaves that share of its volume to the music while a sound is told, then gives it back. The most demanding sound wins. */
+	public readonly makeRoom = (share: number, seconds: number): void => {
+		this.roomLeft = Math.min(this.roomLeft, share);
+		this.room.moveTo(this.roomLeft, MUSIC_TIMING.stepBackMs);
+		clearTimeout(this.roomTimer ?? undefined);
+		this.roomTimer = setTimeout(() => {
+			this.roomLeft = 1;
+			this.room.moveTo(1, MUSIC_TIMING.comeBackMs);
+		}, seconds * 1000);
+	};
+
+	/** The ear hears ratios: squared, a steady hand sounds steady down to the end, instead of falling off a cliff there. */
+	private applyVolume(): void {
+		if (this.current) {
+			this.loopOf(this.current).volume = MUSIC_VOLUME * this.presence.value ** 2 * this.room.value;
+		}
+	}
+
 	/** Asked for again while it was fading away. The phone may have paused it meanwhile. */
 	private resume(piece: MusicPiece): void {
 		this.loopOf(piece).play()
 			.catch((error: unknown) => console.warn("The music could not go on", error));
-		this.fadeTo(piece, MUSIC_VOLUME);
+		this.presence.moveTo(1, MUSIC_TIMING.placeInMs);
+	}
+
+	private outMs(piece: MusicPiece): number {
+		if (isFight(piece)) {
+			return MUSIC_TIMING.fightOutMs;
+		}
+		return isFight(this.wanted) ? MUSIC_TIMING.beforeFightMs : MUSIC_TIMING.placeOutMs;
+	}
+
+	private inMs(piece: MusicPiece): number {
+		if (isFight(piece)) {
+			return MUSIC_TIMING.fightInMs;
+		}
+		return this.afterFight ? MUSIC_TIMING.afterFightInMs : MUSIC_TIMING.placeInMs;
 	}
 
 	private leave(piece: MusicPiece): void {
-		this.fadeTo(piece, 0, () => {
+		this.presence.moveTo(0, this.outMs(piece), () => {
 			this.silence(piece);
 			this.current = null;
+			this.afterFight = isFight(piece);
+			if (this.afterFight) {
+				this.startAfterSilence();
+				return;
+			}
 			this.start();
 		});
 	}
@@ -79,7 +146,7 @@ class Music {
 	/** A place goes on where it was left; a fight is a new one every time. */
 	private silence(piece: MusicPiece): void {
 		const loop = this.loopOf(piece);
-		if (piece === MUSIC_PIECES.FIGHT || piece === MUSIC_PIECES.BOSS) {
+		if (isFight(piece)) {
 			loop.rewind();
 			return;
 		}
@@ -93,11 +160,24 @@ class Music {
 		}
 	}
 
-	/** Out of silence, whatever plays on the phone is another app: the music waits for it to be done. */
-	private startIn(delay: number): void {
+	private startAfterSilence(): void {
 		if (this.wanted === null) {
 			return;
 		}
+		if (!this.afterFight) {
+			this.startIn(MUSIC_TIMING.beforeFirstMs);
+			return;
+		}
+
+		// The verdict may still be ringing, which Android would take for another app: nothing is asked.
+		this.wait = setTimeout(() => {
+			this.wait = null;
+			this.start();
+		}, isFight(this.wanted) ? 0 : MUSIC_TIMING.afterFightRestMs);
+	}
+
+	/** Out of silence, whatever plays on the phone is another app: the music waits for it to be done. */
+	private startIn(delay: number): void {
 		this.wait = setTimeout(() => {
 			this.wait = null;
 			if (isOtherAudioPlaying()) {
@@ -120,10 +200,10 @@ class Music {
 			return;
 		}
 		this.current = piece;
-		const loop = this.loopOf(piece);
-		loop.volume = 0;
-		this.fadeTo(piece, MUSIC_VOLUME);
-		await loop.play();
+		this.presence.set(0);
+		this.presence.moveTo(1, this.inMs(piece));
+		this.afterFight = false;
+		await this.loopOf(piece).play();
 	}
 
 	private loopOf(piece: MusicPiece): PieceLoop {
@@ -134,29 +214,6 @@ class Music {
 		const loop = new PieceLoop(PIECE_FILES[piece], blocks[piece]);
 		this.loops.set(piece, loop);
 		return loop;
-	}
-
-	private stopFading(): void {
-		if (this.fade) {
-			clearInterval(this.fade);
-			this.fade = null;
-		}
-	}
-
-	private fadeTo(piece: MusicPiece, target: number, done?: () => void): void {
-		this.stopFading();
-		const loop = this.loopOf(piece);
-		const step = MUSIC_VOLUME * MUSIC_TIMING.fadeStepMs / MUSIC_TIMING.fadeMs;
-		this.fade = setInterval(() => {
-			const left = target - loop.volume;
-			if (Math.abs(left) > step) {
-				loop.volume += Math.sign(left) * step;
-				return;
-			}
-			loop.volume = target;
-			this.stopFading();
-			done?.();
-		}, MUSIC_TIMING.fadeStepMs);
 	}
 }
 

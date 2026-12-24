@@ -2,6 +2,8 @@ import { ReactNode } from "react";
 import {
 	Pressable, Text, View
 } from "react-native";
+import { Sounds } from "@/src/audio/Sounds";
+import { Haptics } from "@/src/design/Haptics";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { Theme } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
@@ -78,7 +80,13 @@ export function SegmentedControl<Value extends string>({
 			{...segmentAccessibility(option, iconsOnly)}
 			accessibilityState={{ selected: option.value === value }}
 			style={[styles.segment, option.value === value && styles.selected]}
-			onPress={(): void => onChange(option.value)}
+			onPress={(): void => {
+				if (option.value !== value) {
+					Haptics.selection();
+					Sounds.play("notch");
+				}
+				onChange(option.value);
+			}}
 		>
 			<SegmentHeading option={option} />
 			{iconsOnly ? null : <Text style={[styles.label, option.value === value && styles.selectedLabel]}>{option.label}</Text>}

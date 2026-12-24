@@ -212,6 +212,7 @@ export function StopArrivedToast({
 		emblem={<TwemojiIcon emoji={AppIcons.getIcon("other.walking")} size={TOAST_EMBLEM_SIZE} />}
 		title={i18n.t("app:contest.stopArrived.title")}
 		subtitle={i18n.t("app:contest.stopArrived.subtitle")}
+		sound="notice"
 		onDismiss={dismiss}
 		onPress={(): void => {
 			dismiss();
