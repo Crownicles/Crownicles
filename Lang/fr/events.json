@@ -4922,10 +4922,10 @@
       "accept": {
         "text": "Accepter l'invitation.",
         "outcomes": {
-          "0": "Vous montez à bord, attiré par les chants et les lanternes. Le rhum coule sans retenue, et la soirée se brouille vite. Quand vous redescendez la passerelle, la plage tangue bien plus que le navire.",
+          "0": "Vous montez à bord, attiré par les chants et les lanternes. Le rhum coule sans retenue, et la soirée se brouille vite. Quand vous descendez de la passerelle, la plage tangue bien plus que le navire.",
           "1": "À peine sur le pont, vous sentez la tension. Deux marins s'empoignent, et la mêlée bloque la passerelle. À l'abri derrière un tonneau, vous attendez que la bagarre se calme. Il vous faut plus longtemps que prévu pour regagner la plage.",
           "2": "Le capitaine vous invite à une partie de dés aux règles douteuses. Contre toute attente, la chance vous sourit. Visiblement contrarié, il vous remet une bourse et un vieil objet gravé de symboles qu'il gardait dans sa cabine.",
-          "3": "Un vieux marin vous reconnaît et éclate de rire : au port, on raconte que les marchands cachent leur bourse à votre approche. On trinque à votre santé. Au moment de partir, le capitaine vous glisse une part du dernier butin. Vous l'empochez sans demander à qui il l'a pris.",
+          "3": "Un vieux marin vous reconnaît et éclate de rire : au port, on raconte que les marchands cachent leur bourse à votre approche. On trinque à votre santé. Au moment de partir, le capitaine vous glisse une part du dernier butin. Vous l'empochez sans demander d'où elle provient.",
           "4": "Le capitaine vous tend un seau et une brosse en vous assurant que tout invité a droit à sa part du travail. Vous le croyez et frottez le pont jusqu'à ce qu'il soit propre, sous les rires de l'équipage.",
           "5": "En cuisine, le cuistot ronfle, ivre mort, et l'équipage gronde de faim. Vous préparez une soupe avec les légumes qui restent. Votre bol vous redonne des forces, et le capitaine en reprend avant de vous payer comme un vrai cuisinier de bord.",
           "6": "À peine êtes-vous sur le pont qu'une bagarre éclate entre deux marins. Vous les attrapez chacun par le col et les séparez sans ménagement. Le silence tombe. Impressionné, le capitaine vous remet une lourde bourse tirée de sa caisse, pour avoir sauvé sa soirée.",
