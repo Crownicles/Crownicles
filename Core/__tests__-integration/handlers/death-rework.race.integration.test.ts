@@ -14,6 +14,7 @@ import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
 import { NumberChangeReason } from "../../../Lib/src/constants/LogsConstants";
 import { Effect } from "../../../Lib/src/types/Effect";
 
+type PlayerAlterationsModule = typeof import("../../src/core/alterations/PlayerAlterations");
 type RespawnModule = typeof import("../../src/core/death/Respawn");
 type RepairBillModule = typeof import("../../src/core/death/RepairBill");
 type NotaryModule = typeof import("../../src/core/report/ReportCityNotaryService");
@@ -22,6 +23,7 @@ type RecoveryNotificationsModule = typeof import("../../src/core/death/RecoveryN
 type PacketUtilsModule = typeof import("../../src/core/utils/PacketUtils");
 type PlayerLockModule = typeof import("../../src/core/utils/withLockedPlayerAndMissions");
 
+const HOUR_MS = 3_600_000;
 const N_CONCURRENT = 10;
 const RARE_WEAPON_ID = 1;
 const START_MONEY = 50_000;
@@ -138,6 +140,33 @@ describe("death rework races", () => {
 		expect(revived?.score).toBe(START_SCORE - 1650);
 		expect(revived?.effectId).not.toBe(Effect.DEAD.id);
 		expect(revived?.getHealthValue()).toBe(Math.ceil((revived?.getMaxHealth() ?? 0) * 0.3));
+	});
+
+	it("gives back the whole health of a long rest, the affection resuming where the death stopped it", async () => {
+		const now = Math.floor(Date.now() / 1000) * 1000;
+		const timeDown = 20 * HOUR_MS;
+		const dead = await createPlayer({
+			money: START_MONEY, score: START_SCORE, level: 50, effectId: Effect.DEAD.id
+		});
+		await dead.update({
+			health: 0,
+			effectDuration: Effect.DEAD.timeMinutes,
+			effectEndDate: new Date(now - timeDown + Effect.DEAD.timeMinutes * 60_000),
+			affectionId: Effect.STARVING.id,
+			affectionStartDate: new Date(now - timeDown - HOUR_MS / 60),
+			affectionEndDate: new Date(now - timeDown + 10 * HOUR_MS)
+		});
+		await equip(dead.id);
+		await dead.reload();
+
+		await respawn.respawnPlayer(dead, []);
+		const { settleFinishedAlterations } = loadProductionModule<PlayerAlterationsModule>("core/alterations/PlayerAlterations");
+		const revived = await Player.findByPk(dead.id, { rejectOnEmpty: true });
+		await settleFinishedAlterations(revived, []);
+
+		expect(revived.getHealthValue()).toBe(revived.getMaxHealth());
+		expect(revived.affectionId).toBe(Effect.STARVING.id);
+		expect(Math.abs((revived.affectionEndDate?.valueOf() ?? 0) - (now + 10 * HOUR_MS))).toBeLessThan(10_000);
 	});
 
 	it("refuses a stale quote and only charges the refreshed amount after confirmation", async () => {

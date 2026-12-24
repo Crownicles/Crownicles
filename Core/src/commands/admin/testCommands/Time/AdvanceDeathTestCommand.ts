@@ -4,6 +4,7 @@ import {
 import {
 	asMinutes, minutesToMilliseconds
 } from "../../../../../../Lib/src/utils/TimeUtils";
+import { advanceAffection } from "../../../../core/alterations/PlayerAlterations";
 
 export const commandInfo: ITestCommand = {
 	name: "advancedeath",
@@ -20,7 +21,11 @@ const advanceDeathTestCommand: ExecuteTestCommandLike = async (player, args) => 
 	if (!player.isDead()) {
 		throw new Error("Erreur advancedeath : vous n'êtes pas K.O. !");
 	}
-	player.effectEndDate = new Date(player.effectEndDate.valueOf() - minutesToMilliseconds(asMinutes(parseInt(args[0], 10))));
+	const time = minutesToMilliseconds(asMinutes(parseInt(args[0], 10)));
+	player.effectEndDate = new Date(player.effectEndDate.valueOf() - time);
+
+	// Frozen since the death: it moves along with it
+	advanceAffection(player, time);
 	await player.save();
 	return `Votre K.O. a reculé de ${args[0]} minutes !`;
 };

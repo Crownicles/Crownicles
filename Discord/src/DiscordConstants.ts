@@ -13,6 +13,8 @@ export abstract class DiscordConstants {
 
 	static MAX_BUTTON_LABEL_LENGTH = 80;
 
+	static MAX_SELECT_OPTION_LABEL_LENGTH = 100;
+
 	static MAX_SELECT_MENU_OPTIONS = 25;
 
 	static COMMAND_TIMEOUT_MS = 3000;

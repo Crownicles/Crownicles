@@ -39,7 +39,7 @@ import { getCookingGrade } from "../../../../Lib/src/constants/CookingConstants"
 import { CookingService } from "../../core/cooking/CookingService";
 import Home, { Homes } from "../../core/database/game/models/Home";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
-import { pendingTriggerData } from "../../core/alterations/AffectionSheet";
+import { buildCurrentAffectionData } from "../../core/alterations/AffectionSheet";
 
 /**
  * Get the current campaign progression of the player
@@ -115,20 +115,6 @@ function buildEffectData(player: Player): CommandProfilePacketRes["playerData"][
 		healed: (new Date() >= player.effectEndDate) && player.effectId !== Effect.NO_EFFECT.id,
 		hasTimeDisplay: player.isUnderEffect()
 	};
-}
-
-/**
- * Build affection data for profile
- */
-function buildAffectionData(player: Player): CommandProfilePacketRes["playerData"]["affection"] {
-	const affection = player.getAffection();
-	return affection
-		? {
-			id: affection.id,
-			timeLeft: player.affectionRemainingTime(),
-			...pendingTriggerData(player, affection)
-		}
-		: undefined;
 }
 
 /**
@@ -287,7 +273,7 @@ async function buildProfilePacket(
 			mapTypeId: resolveMapTypeId(destinationId),
 			isOnPveIsland: Maps.isOnPveIsland(toCheckPlayer),
 			effect: buildEffectData(toCheckPlayer),
-			affection: buildAffectionData(toCheckPlayer),
+			affection: buildCurrentAffectionData(toCheckPlayer),
 			fightRanking: await buildFightRankingData(toCheckPlayer, data.gloryRank) ?? undefined,
 			missions: {
 				gems: data.missionsInfo.gems,

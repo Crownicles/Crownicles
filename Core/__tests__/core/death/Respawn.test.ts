@@ -125,6 +125,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+	vi.useRealTimers();
 	setCrowniclesInstanceForTests(null);
 	logRespawn.mockClear();
 	vi.restoreAllMocks();
@@ -219,6 +220,48 @@ describe("respawnUnderLock", () => {
 		expect(respawnPacket(response).alteration).toEqual({
 			effectId: Effect.OCCUPIED.id, duration: 90
 		});
+	});
+
+	it("freezes the affection of the player while they are down", async () => {
+		const timeDown = 14 * HOUR_MS;
+		const now = Date.now();
+		vi.useFakeTimers({
+			now, toFake: ["Date"]
+		});
+		const player = Object.assign(deadPlayer({}, timeDown), {
+			affectionId: Effect.FAMISHED.id,
+			affectionStartDate: new Date(now - timeDown - HOUR_MS),
+			affectionEndDate: new Date(now - timeDown + 5 * HOUR_MS),
+			affectionLastsUntilTrigger: false,
+			rationEatenAt: new Date(now - timeDown - 2 * HOUR_MS)
+		});
+		expect((await getRespawnPreview(player, new Date())).alterationId).toBe(Effect.FAMISHED.id);
+		expect(AffectionSheet.buildCurrentAffectionData(player)).toEqual({
+			id: Effect.FAMISHED.id, timeLeft: 5 * HOUR_MS
+		});
+
+		const response = await respawn(player);
+
+		expect(player.affectionStartDate).toEqual(new Date(now - HOUR_MS));
+		expect(player.affectionEndDate).toEqual(new Date(now + 5 * HOUR_MS));
+		expect(player.rationEatenAt).toEqual(new Date(now - 2 * HOUR_MS));
+		expect(respawnPacket(response).alteration).toEqual({
+			effectId: Effect.FAMISHED.id, duration: 300
+		});
+	});
+
+	it("leaves an affection waiting for its trigger waiting for it", async () => {
+		const player = Object.assign(deadPlayer({}, HOUR_MS), {
+			affectionId: Effect.SCARED.id,
+			affectionStartDate: new Date(Date.now() - 3 * HOUR_MS),
+			affectionEndDate: new Date(Date.now() - 2 * HOUR_MS),
+			affectionLastsUntilTrigger: true
+		});
+
+		await respawn(player);
+
+		expect(player.getAffection()).toBe(Effect.SCARED);
+		expect(player.affectionRemainingTime()).toBe(0);
 	});
 
 	it("tells the affection the player really has when the one given back merged with the one kept through the death", async () => {
