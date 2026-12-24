@@ -206,7 +206,8 @@
             ]
           },
           "health": 10,
-          "randomItem": {}
+          "randomItem": {},
+          "petLove": 1
         },
         "4": {
           "requirements": {

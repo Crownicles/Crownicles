@@ -212,7 +212,8 @@
               "heavy"
             ]
           },
-          "karma": 2
+          "karma": 2,
+          "petLove": 1
         },
         "5": {
           "requirements": {

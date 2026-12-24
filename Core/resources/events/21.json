@@ -136,7 +136,8 @@
             }
           },
           "effect": "occupied",
-          "lostTime": 20
+          "lostTime": 20,
+          "petLove": 1
         },
         "6": {
           "requirements": {
@@ -148,7 +149,8 @@
             }
           },
           "effect": "occupied",
-          "lostTime": 20
+          "lostTime": 20,
+          "petLove": 1
         },
         "7": {
           "requirements": {
