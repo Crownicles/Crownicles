@@ -29,6 +29,7 @@ import {
 	CommandMenu, CommandMenuState, useCommandMenus
 } from "@/src/store/useInventoryMenus";
 import { FightGauge } from "@/src/components/FightGauge";
+import { playCaress } from "@/src/audio/PetSounds";
 import { PetCaress } from "@/src/components/PetReaction";
 import { PET_MANAGEMENT_MENUS } from "@/src/components/PetManagement";
 import { PetExpeditionJourney } from "@/src/components/PetExpeditionJourney";
@@ -217,7 +218,7 @@ function PetHomeActions({
 				type: "caress", pet
 			}).then(petted => {
 				if (petted) {
-					patience.stroke();
+					playCaress(pet, patience.stroke());
 				}
 			})
 				.catch(console.error);
