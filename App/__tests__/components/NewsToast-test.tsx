@@ -9,7 +9,7 @@ import { QuestUpdatedRes } from "ws-packets/src/fromServer/missions/QuestUpdated
 import { NewsToast } from "@/src/components/NewsToast";
 import { ADVENTURE_QUESTS } from "@/src/navigation/AdventureTools";
 import { newsStore } from "@/src/store/NewsStore";
-import { outcomeShownStore } from "@/src/store/OutcomeShownStore";
+import { useDeclareOutcomeShown } from "@/src/store/OutcomeShownStore";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 
 const mockNavigate = jest.fn();
@@ -28,6 +28,12 @@ async function push(wireName: string, packet: object): Promise<void> {
 	await act(async () => {
 		Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry").dispatch(wireName, packet);
 	});
+}
+
+/** The result of an action, on screen or not. */
+function Reading({ shown }: { shown: boolean }): null {
+	useDeclareOutcomeShown(shown);
+	return null;
 }
 
 describe("NewsToast", () => {
@@ -115,8 +121,7 @@ describe("NewsToast", () => {
 	});
 
 	it("waits until the result of the action has been read", async () => {
-		await render(<NewsToast />);
-		await act(async () => outcomeShownStore.set(true));
+		const view = await render(<><Reading shown /><NewsToast /></>);
 		await push(AffectionNewsRes.wireName, {
 			self: true,
 			news: {
@@ -124,7 +129,7 @@ describe("NewsToast", () => {
 			}
 		});
 		expect(screen.queryByText("app:affection.news.ended")).toBeNull();
-		await act(async () => outcomeShownStore.set(false));
+		await view.rerender(<><Reading shown={false} /><NewsToast /></>);
 		expect(screen.getByText("app:affection.news.ended")).toBeTruthy();
 	});
 

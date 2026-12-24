@@ -36,7 +36,7 @@ export type JourneyProgress = {
 	metPet: boolean;
 	hasGuild: boolean;
 
-	/** The campaign got past the first item, which the profile's inventory is there to equip. */
+	/** The campaign got past the first item, which the profile's inventory is there to equip, or the astronomer gave their telescope. */
 	inventoryTaught: boolean;
 };
 

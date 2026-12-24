@@ -20,7 +20,9 @@ import {
 } from "ws-packets/src/fromServer/collectors";
 import { EquipCollector } from "@/src/collectors/EquipCollector";
 import { SellCollector } from "@/src/collectors/SellCollector";
-import { useInventoryOutcome } from "@/src/store/useInventoryOutcome";
+import {
+	useFoundItemOutcome, useInventoryOutcome
+} from "@/src/store/useInventoryOutcome";
 import { InventoryOutcome } from "@/src/collectors/InventoryOutcome";
 import { ConsumableCollector } from "@/src/collectors/ConsumableCollector";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
@@ -175,6 +177,8 @@ function FoundItemCollector({ waiting }: { waiting: boolean }): ReactNode {
 
 function PendingOutcomes(): ReactNode {
 	const inventoryOutcome = useInventoryOutcome();
+	const telling = useAdventureTelling();
+	const foundItem = useFoundItemOutcome(telling);
 	const classOutcome = useClassOutcome();
 	const defenseOutcome = useDefenseOutcome();
 	const homePurchase = useHomePurchaseOutcome();
@@ -258,13 +262,15 @@ function PendingOutcomes(): ReactNode {
 		},
 		{
 			state: inventoryOutcome, node: <PendingOutcome state={inventoryOutcome} Content={InventoryOutcome} />
+		},
+		{
+			state: foundItem, node: <PendingOutcome state={foundItem} Content={InventoryOutcome} />
 		}
 	];
 	const current = outcomes.find(entry => entry.state.outcome !== null);
 	useDeclareOutcomeShown(current !== undefined);
 
 	// A small or big event that brought the item is told first: the player learns why before choosing.
-	const telling = useAdventureTelling();
 	return <>
 		{current?.node ?? null}
 		<FoundItemCollector waiting={current !== undefined || telling} />

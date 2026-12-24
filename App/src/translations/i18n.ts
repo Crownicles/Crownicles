@@ -1,4 +1,5 @@
 // skipcq: JS-C1003 - i18next does not expose itself as an ES Module.
+import { mentionKeys } from "@/src/translations/ClosedMentions";
 import * as i18next from "i18next";
 import { Language } from "@/src/translations/Language";
 import { AppIcons } from "@/src/AppIcons";
@@ -36,8 +37,8 @@ const COMMAND_MENTION = /{command:(.*?)}/g;
  */
 function convertCommandFormat(str: string): string {
 	return str.replace(COMMAND_MENTION, (_match, command: string) => {
-		const key = `app:commandMentions.${command}`;
-		return i18next.exists(key) ? String(i18next.t(key)) : `/${command}`;
+		const key = mentionKeys(command).find(candidate => i18next.exists(candidate));
+		return key ? String(i18next.t(key)) : `/${command}`;
 	});
 }
 

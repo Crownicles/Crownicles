@@ -28,6 +28,7 @@ import {
 	useSmallEventChoiceOutcome, useTokenOutcome, useWitchOutcome
 } from "@/src/collectors/ReportEventStore";
 import { useFight } from "@/src/store/FightStore";
+import { useDeclareCelebrationShown } from "@/src/store/OutcomeShownStore";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import { i18n } from "@/src/translations/i18n";
 import {
@@ -276,6 +277,7 @@ export function Celebration({
 export function CelebrationModal({
 	onClose, ...celebration
 }: CelebrationProps & { onClose: () => void }): ReactNode {
+	useDeclareCelebrationShown();
 	return <NativeWindow transparent animationType="none" statusBarTranslucent onRequestClose={onClose}>
 		<Celebration {...celebration} />
 	</NativeWindow>;

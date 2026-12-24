@@ -237,16 +237,19 @@ const ARTIFACTS: {
 	}
 ];
 
+/** Only what the player holds: a talisman still to be found is a surprise the inventory does not spoil. */
 function InventoryArtifactList({ artifacts }: { artifacts: InventoryArtifacts }): ReactNode {
 	const observation = useSkyObservation();
+	const held = ARTIFACTS.filter(artifact => artifact.owned(artifacts));
+	if (held.length === 0) {
+		return null;
+	}
 	return <>
 		<SectionHeader>{i18n.t("app:inventory.artifacts.title")}</SectionHeader>
-		<ExpandableList>{ARTIFACTS.map(artifact => <EntryRow
+		<ExpandableList>{held.map(artifact => <EntryRow
 			key={artifact.name}
-			disabled={!artifact.owned(artifacts)}
 			emblem={<TwemojiIcon emoji={AppIcons.getIcon(artifact.icon)} size={Theme.dimensions.headerIcon} />}
 			title={i18n.t(`app:inventory.artifacts.${artifact.name}`)}
-			end={i18n.t(artifact.owned(artifacts) ? "app:inventory.owned" : "app:inventory.absent")}
 		/>)}</ExpandableList>
 		{ownsTelescope(artifacts)
 			? <ActionStack><ActionBanner icon={Telescope} label={i18n.t("commands:inventory.observeSky")} onPress={observation.observe} /></ActionStack>

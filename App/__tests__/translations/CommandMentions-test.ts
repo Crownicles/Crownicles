@@ -1,5 +1,6 @@
 import i18next from "i18next";
 import { i18n } from "@/src/translations/i18n";
+import { setProfileClosed } from "@/src/translations/ClosedMentions";
 import frenchAdvices from "../../../Lang/fr/advices.json";
 import frenchApp from "../../../Lang/fr/app.json";
 
@@ -37,6 +38,14 @@ describe("command mentions", () => {
 
 		expect(story).toContain("depuis l'onglet Profil, rubrique Bénédictions.");
 		expect(story).not.toMatch(/{command:|\/blessing/);
+	});
+
+	it("tells a newcomer when the tab holding the guide will open", () => {
+		i18next.addResource("fr", "app", "commandMentionsTest", "Ouvrez {command:help}.");
+		setProfileClosed(true);
+		expect(i18n.t("app:commandMentionsTest")).toBe("Ouvrez l'onglet Profil, qui s'ouvrira avec votre premier objet,.");
+		setProfileClosed(false);
+		expect(i18n.t("app:commandMentionsTest")).toBe("Ouvrez l'onglet Profil, rubrique Guide.");
 	});
 
 	it("keeps the Discord name of a command the app does not offer", () => {

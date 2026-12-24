@@ -110,8 +110,7 @@ describe("inventory views", () => {
 			hasTalisman: true, hasCloneTalisman: false, hasRemoteHarvestTalisman: true, hasVeilTalisman: false
 		}} />);
 		expect(screen.getByText("models:weapons.7")).toBeTruthy();
-		expect(screen.getAllByText("app:inventory.owned")).toHaveLength(2);
-		expect(screen.getAllByText("app:inventory.absent")).toHaveLength(3);
+		expect(screen.getAllByText(/^app:inventory\.artifacts\.(?!title)/u)).toHaveLength(2);
 		expect(screen.queryByText("commands:inventory.observeSky")).toBeNull();
 		expect(screen.getByText(/items:potionsNatures\.3/)).toBeTruthy();
 		expect(screen.getByText(/items:objectsNatures\.6/)).toBeTruthy();

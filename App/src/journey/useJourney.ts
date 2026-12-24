@@ -1,3 +1,4 @@
+import { setProfileClosed } from "@/src/translations/ClosedMentions";
 import {
 	useEffect, useMemo
 } from "react";
@@ -15,6 +16,8 @@ import {
 	isInventoryTaught, JOURNEY_FEATURES, JOURNEY_STEPS, JOURNEY_TABS, JourneyFeature, JourneyProgress, JourneyStep, JourneyTab, nextLevelStep, openTabs, unlockedFeatures
 } from "@/src/journey/Journey";
 import { useMissions } from "@/src/components/Missions";
+import { useOwnInventory } from "@/src/store/useClaimables";
+import { ownsTelescope } from "@/src/store/useSkyObservation";
 import {
 	announcedFlag, firstRecord, journeyRecordOf, journeyStore, JourneyRecord, visitedFlag
 } from "@/src/journey/JourneyStore";
@@ -83,6 +86,10 @@ function useMissionsFacts(notStarted: boolean): MissionsFacts {
 	const queryClient = useQueryClient();
 	const missions = useMissions();
 
+	// The astronomer may give their telescope before any item is found, and it is used from the inventory.
+	const inventory = useOwnInventory();
+	const holdsTelescope = inventory.status === "ready" && ownsTelescope(inventory.data);
+
 	// Refused before the departure: that answer says nothing of the campaign now under way.
 	const outdated = !notStarted && refusedAsNotStarted(missions);
 	useEffect(() => {
@@ -94,7 +101,7 @@ function useMissionsFacts(notStarted: boolean): MissionsFacts {
 		known: missions.status !== "loading" && !outdated,
 
 		// Without the missions, a veteran keeps the profile rather than lose it on a failed request.
-		inventoryTaught: missions.status !== "ready" || isInventoryTaught(missions.data.campaignProgression)
+		inventoryTaught: missions.status !== "ready" || isInventoryTaught(missions.data.campaignProgression) || holdsTelescope
 	};
 }
 
@@ -208,6 +215,7 @@ export function useJourney(): Journey {
 	useEffect(() => {
 		if (unlocked) {
 			journeyStore.saveLastTabs(tabs);
+			setProfileClosed(!tabs.includes(JOURNEY_TABS.PROFILE));
 		}
 	}, [unlocked, tabs]);
 

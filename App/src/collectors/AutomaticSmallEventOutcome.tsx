@@ -18,7 +18,9 @@ import {
 import { skyRewardEffects } from "@/src/display/Sky";
 import { joinParagraphs } from "@/src/display/Paragraphs";
 import { MaterialQuantity } from "ws-packets/src/objects/MaterialQuantity";
-import type { Effect } from "@/src/design/Sections";
+import {
+	Effect, EFFECT_TONES
+} from "@/src/design/Sections";
 import { i18n } from "@/src/translations/i18n";
 
 type EffectsBuilder = (data: SmallEventResultData) => (Effect | null)[];
@@ -107,6 +109,17 @@ type OutcomeProps = {
 	onContinue: () => void;
 };
 
+/** The telescope is a find like any other, named as the inventory will name it. */
+function telescopeEffect(data: SmallEventResultData): Effect[] {
+	return data.telescopeGiven === true
+		? [
+			{
+				label: i18n.t("app:inventory.artifacts.telescope"), value: "", detail: i18n.t("app:inventoryActions.found"), emoji: AppIcons.getIcon("other.telescope"), tone: EFFECT_TONES.GAIN
+			}
+		]
+		: [];
+}
+
 const ASTRONOMER_EVENT = "SmallEventSpacePacket";
 
 /** Long enough to read what the astronomer is doing before they tell what they see. */
@@ -128,7 +141,7 @@ function AstronomerOutcome({
 	return <EventOutcomeScreen
 		emoji={smallEventIcon(smallEventKey(outcome.eventName))}
 		story={joinParagraphs([tale.meeting, searching ? tale.search : tale.findings])}
-		effects={searching ? [] : skyRewardEffects(skyRewardOf(data))}
+		effects={searching ? [] : [...telescopeEffect(data), ...skyRewardEffects(skyRewardOf(data))]}
 		continueLabel={i18n.t("app:adventure.smallEvent.continue")}
 		onContinue={onContinue}
 		pending={searching}

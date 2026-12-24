@@ -6,6 +6,7 @@ import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
 import { useJourney } from "@/src/journey/useJourney";
 import { useMissions } from "@/src/components/Missions";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
+import { useOwnInventory } from "@/src/store/useClaimables";
 import { fakeAppState } from "@/src/testing/fakeAppState";
 
 const mockResetQueries = jest.fn(() => Promise.resolve());
@@ -14,6 +15,8 @@ jest.mock("@tanstack/react-query", () => ({ useQueryClient: (): object => ({ res
 jest.mock("@/src/store/AppState", () => require("@/src/testing/fakeAppState").fakeAppState.hooks);
 jest.mock("@/src/store/usePlayerProfile", () => ({ usePlayerProfile: jest.fn() }));
 jest.mock("@/src/components/Missions", () => ({ useMissions: jest.fn() }));
+jest.mock("@/src/store/useClaimables", () => ({ useOwnInventory: jest.fn(() => ({ status: "loading" })) }));
+jest.mock("@/src/store/useSkyObservation", () => ({ ownsTelescope: (inventory: { specialItems?: string[] }): boolean => inventory.specialItems?.includes("telescope") === true }));
 jest.mock("expo-secure-store", () => ({
 	getItem: (): null => null, setItem: jest.fn()
 }));
@@ -57,6 +60,17 @@ describe("journey of a character who just set off", () => {
 			status: "ready", data: { campaignProgression: 5 } as MissionsRes
 		});
 		await rerender({});
+		expect(result.current.tabs).toEqual(["index", "profile"]);
+	});
+
+	it("opens the profile with the astronomer's telescope, even before the first item", async () => {
+		jest.mocked(useMissions).mockReturnValue({
+			status: "ready", data: { campaignProgression: 3 } as MissionsRes
+		});
+		jest.mocked(useOwnInventory).mockReturnValue({
+			status: "ready", data: { specialItems: ["telescope"] }
+		} as never);
+		const { result } = await renderHook(() => useJourney());
 		expect(result.current.tabs).toEqual(["index", "profile"]);
 	});
 });

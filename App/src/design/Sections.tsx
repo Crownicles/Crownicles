@@ -280,6 +280,9 @@ const effectStylesOf = styleGroup(colors => ({
 	effectRowLabel: {
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, lineHeight: Theme.lineHeight.body, color: colors.ink
 	},
+	effectRowDetail: {
+		fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.rowSubtitle, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted
+	},
 	effectRowValue: {
 		flexShrink: 1, textAlign: "right", fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.sectionHeader, lineHeight: Theme.lineHeight.body, fontVariant: ["tabular-nums"]
 	},
@@ -411,7 +414,14 @@ export type EffectTone = typeof EFFECT_TONES[keyof typeof EFFECT_TONES];
 
 /** One consequence on the player, drawn with the game emoji of what changed: a unit, or any emoji of the game. */
 export type Effect = {
-	label: string; value: string; tone: EffectTone; unit?: string; emoji?: string;
+	label: string;
+	value: string;
+	tone: EffectTone;
+	unit?: string;
+	emoji?: string;
+
+	/** A second line for what has no amount: the figures of an item, where a pet went. */
+	detail?: string;
 };
 
 const EFFECT_EMBLEM_SIZE = 15;
@@ -514,8 +524,11 @@ function EffectRow({
 		};
 	return <EffectPop tone={effect.tone} order={order} still={still} style={styles.effectRow}>
 		{drawn.unit || drawn.emoji ? <View style={styles.effectDisc}><EffectEmblem effect={drawn} size={EFFECT_ROW_EMBLEM_SIZE} /></View> : null}
-		<TwemojiText containerStyle={styles.effectRowName} textStyle={styles.effectRowLabel}>{text}</TwemojiText>
-		<Text style={[styles.effectRowValue, styles[EFFECT_TONE_STYLES[effect.tone].value]]}>{effect.value}</Text>
+		<View style={styles.effectRowName}>
+			<TwemojiText textStyle={styles.effectRowLabel}>{text}</TwemojiText>
+			{effect.detail ? <TwemojiText textStyle={styles.effectRowDetail}>{effect.detail}</TwemojiText> : null}
+		</View>
+		{effect.value ? <Text style={[styles.effectRowValue, styles[EFFECT_TONE_STYLES[effect.tone].value]]}>{effect.value}</Text> : null}
 	</EffectPop>;
 }
 
@@ -605,7 +618,7 @@ function ToastContent({
 		{emblem ? <Animated.View style={[styles.toastEmblem, { transform: [{ scale: emblemPop }] }]}>{emblem}</Animated.View> : null}
 		<View style={styles.body}>
 			<Text style={styles.toastTitle} numberOfLines={1}>{title}</Text>
-			{subtitle ? <Text style={styles.toastSubtitle} numberOfLines={2}>{subtitle}</Text> : null}
+			{subtitle ? <TwemojiText textStyle={styles.toastSubtitle} numberOfLines={2}>{subtitle}</TwemojiText> : null}
 		</View>
 		{value
 			? <View style={styles.figureValue}>

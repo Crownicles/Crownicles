@@ -101,22 +101,34 @@ describe("royal contest", () => {
 describe("departure fork", () => {
 	const road = contestView(ONBOARDING_MISSION_IDS.FIND_OR_BUY_ITEM, ROAD_START);
 
+	it("keeps the talk of the road for the road, away from the page the player just opened", () => {
+		const due = {
+			view: view(travel(120), false), contest: contestView(ONBOARDING_MISSION_IDS.FIND_OR_BUY_ITEM, ROAD_START), moments: moments(false)
+		};
+		expect(forkDue({
+			...due, pathname: "/pet"
+		})).toBeNull();
+		expect(forkDue({
+			...due, pathname: "/"
+		})).not.toBeNull();
+	});
+
 	it("offers the reminder once the long road of the second trial begins", () => {
 		const summary = travel(120);
 		expect(forkDue({
-			view: view(summary, false), contest: road, moments: moments(false)
+			view: view(summary, false), contest: road, moments: moments(false), pathname: "/"
 		})).toBe(summary);
 	});
 
 	it("stays away from short hops, the other trials, and a player who already chose", () => {
 		expect(forkDue({
-			view: view(travel(5), false), contest: road, moments: moments(false)
+			view: view(travel(5), false), contest: road, moments: moments(false), pathname: "/"
 		})).toBeNull();
 		expect(forkDue({
-			view: view(travel(120), false), contest: contestView(ONBOARDING_MISSION_IDS.EARN_MONEY, 3), moments: moments(false)
+			view: view(travel(120), false), contest: contestView(ONBOARDING_MISSION_IDS.EARN_MONEY, 3), moments: moments(false), pathname: "/"
 		})).toBeNull();
 		expect(forkDue({
-			view: view(travel(120), false), contest: road, moments: moments(true)
+			view: view(travel(120), false), contest: road, moments: moments(true), pathname: "/"
 		})).toBeNull();
 	});
 });

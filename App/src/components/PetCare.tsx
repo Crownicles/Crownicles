@@ -78,7 +78,8 @@ const MOOD_STEPS = 5;
 const PET_EMBLEM_SIZE = 40;
 
 const useStyles = createStyles(() => ({
-	awayAction: { marginTop: Theme.spacing.lg }
+	awayAction: { marginTop: Theme.spacing.lg },
+	reaction: { marginTop: Theme.spacing.lg }
 }));
 
 /** How each rung of that ladder reads at a glance, from a hostile pet to a devoted one. */
@@ -292,16 +293,20 @@ function PetRelease({ menus }: { menus: CommandMenuState }): ReactNode {
 	</>;
 }
 
-/** How the pet took the last caress, as Discord replies to it, while it is home; then what the server turned down. */
+/**
+ * How the pet took the last caress, as Discord replies to it, while it is home; then what the server turned down.
+ * Below the buttons: above them, each answer would move them from under the finger.
+ */
 function PetCareMessages({
 	actions, menus, home
 }: {
 	actions: PetActions; menus: CommandMenuState; home: boolean;
 }): ReactNode {
+	const styles = useStyles();
 	const reaction = home && !actions.failed ? actions.message : null;
 	const refusal = (actions.failed ? actions.message : null) ?? menus.message;
 	return <>
-		{reaction ? <Story>{reaction}</Story> : null}
+		{reaction ? <View style={styles.reaction} accessibilityLiveRegion="polite"><Story>{reaction}</Story></View> : null}
 		{refusal ? <Refusal>{refusal}</Refusal> : null}
 	</>;
 }
@@ -331,7 +336,6 @@ export function PetOverview({
 		{expedition
 			? <PetExpeditionJourney pet={pet} expedition={expedition} />
 			: <PetStanding pet={pet} strokes={patience.strokes} hadEnough={patience.hadEnough} />}
-		<PetCareMessages actions={actions} menus={menus} home={!expedition} />
 		<PetMainAction packet={packet} menus={menus} alteration={alteration} />
 		<QuickActions>
 			{expedition
@@ -340,6 +344,7 @@ export function PetOverview({
 					expedition: expeditionBlocked !== undefined, alteration: alteration !== undefined
 				}} onPage={onPage} />}
 		</QuickActions>
+		<PetCareMessages actions={actions} menus={menus} home={!expedition && !patience.hadEnough} />
 		<PetLocks expedition={expeditionBlocked} hadEnough={patience.hadEnough} pet={pet} />
 		{expedition ? null : <PetRelease menus={menus} />}
 	</>;

@@ -61,7 +61,7 @@ export function stageMoment(view: ReportViewRes | null): string {
 }
 
 type ForkContext = {
-	view: ReportViewRes | null; contest: ContestView | null; moments: OnboardingMoments;
+	view: ReportViewRes | null; contest: ContestView | null; moments: OnboardingMoments; pathname: string;
 };
 
 function roadTravel(view: ReportViewRes | null): ReportTravelSummaryRes | null {
@@ -78,8 +78,12 @@ function unseen(moments: OnboardingMoments, moment: OnboardingMoment): boolean {
 
 /** The long road of the contest's second trial is where a newcomer may leave: the guide offers the reminder there, once. */
 export function forkDue({
-	view, contest, moments
+	view, contest, moments, pathname
 }: ForkContext): ReportTravelSummaryRes | null {
+	// It speaks of the road: it waits for the player to be back on it, rather than cover the page they chose to open.
+	if (pathname !== "/") {
+		return null;
+	}
 	const travel = roadTravel(view);
 	if (!travel || !onRoadTrial(contest)) {
 		return null;

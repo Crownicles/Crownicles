@@ -1,6 +1,11 @@
 import {
-	render, screen
+	act, fireEvent, render, screen
 } from "@testing-library/react-native";
+import {
+	GAME_NOTICES, GameNoticeRes, RECEIVED_PET_PLACES
+} from "ws-packets/src/fromServer/common/GameNoticeRes";
+import { WebSocketClient } from "@/src/networking/WebSocketClient";
+import { gameNoticeStore } from "@/src/store/GameNoticeStore";
 import { EventOutcomeScreen } from "@/src/collectors/EventOutcomeScreen";
 import { EFFECT_TONES } from "@/src/design/Sections";
 
@@ -36,5 +41,18 @@ describe("the end of an event", () => {
 		await showOutcome("🪶 Aluminium léger");
 		expect(screen.getByLabelText("🪶")).toBeTruthy();
 		expect(screen.getByText("Aluminium léger")).toBeTruthy();
+	});
+
+	it("names the pet the event brought, then leaves nothing to announce", async () => {
+		await showOutcome("Bois");
+		await act(async () => Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry").dispatch(GameNoticeRes.wireName, {
+			notice: {
+				type: GAME_NOTICES.PET_RECEIVED, petTypeId: 11, petSex: "m", place: RECEIVED_PET_PLACES.PLAYER
+			}
+		}));
+		expect(screen.getAllByTestId("event-effect")).toHaveLength(2);
+		expect(gameNoticeStore.getSnapshot()).not.toBeNull();
+		await fireEvent.press(screen.getByRole("button", { name: /Continuer/ }));
+		expect(gameNoticeStore.getSnapshot()).toBeNull();
 	});
 });

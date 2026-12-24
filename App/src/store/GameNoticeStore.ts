@@ -23,6 +23,11 @@ class GameNoticeStore {
 
 	public readonly getSnapshot = (): GameNotice | null => this.queue[0] ?? null;
 
+	public readonly getAll = (): readonly GameNotice[] => this.queue;
+
+	/** Drops the notices already told elsewhere. */
+	public readonly settle = (told: readonly GameNotice[]): void => this.set(this.queue.filter(notice => !told.includes(notice)));
+
 	public readonly dismiss = (): void => this.set(this.queue.slice(1));
 
 	public readonly reset = (): void => this.set([]);
@@ -36,6 +41,10 @@ class GameNoticeStore {
 }
 
 export const gameNoticeStore = new GameNoticeStore();
+
+export function useGameNotices(): readonly GameNotice[] {
+	return useSyncExternalStore(gameNoticeStore.subscribe, gameNoticeStore.getAll, gameNoticeStore.getAll);
+}
 
 export function useGameNotice(): GameNotice | null {
 	return useSyncExternalStore(gameNoticeStore.subscribe, gameNoticeStore.getSnapshot, gameNoticeStore.getSnapshot);

@@ -14,6 +14,9 @@ import {
 import { DrinkCancel } from "ws-packets/src/fromServer/drink/DrinkCancel";
 import { ItemRefusedRes } from "ws-packets/src/fromServer/inventory/ItemRefusedRes";
 import { ItemFoundRes } from "ws-packets/src/fromServer/inventory/ItemFoundRes";
+import {
+	foundItemStore, useFoundItems
+} from "@/src/store/FoundItemStore";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import {
 	GAME_ENTITIES, gameKey
@@ -27,7 +30,7 @@ export type InventoryOutcome =
 		kind: "refused"; packet: ItemRefusedRes;
 	}
 	| {
-		kind: "found"; packet: ItemFoundRes;
+		kind: "found"; packet: Pick<ItemFoundRes, "item">;
 	}
 	| {
 		kind: "daily"; packet: DailyBonusRes;
@@ -50,17 +53,19 @@ export function useInventoryOutcome(): InventoryOutcomeState {
 	const queryClient = useQueryClient();
 	useEffect(() => {
 		const client = WebSocketClient.getInstance();
-		const receive = (result: InventoryOutcome): void => {
-			setOutcome(result);
-			if (result.kind === "cooldown") {
-				return;
-			}
+		const refresh = (): void => {
 			for (const entity of [
 				GAME_ENTITIES.PROFILE,
 				GAME_ENTITIES.INVENTORY,
 				GAME_ENTITIES.REPORT
 			]) {
 				queryClient.invalidateQueries({ queryKey: gameKey(entity) }).catch(error => console.error("Failed to refresh inventory outcome:", error));
+			}
+		};
+		const receive = (result: InventoryOutcome): void => {
+			setOutcome(result);
+			if (result.kind !== "cooldown") {
+				refresh();
 			}
 		};
 		const refreshAfterCancellation = (): void => {
@@ -74,12 +79,10 @@ export function useInventoryOutcome(): InventoryOutcomeState {
 				kind: "refused", packet
 			})),
 
-			// A find that does not fit is told by the choice, the sale or the destruction that follows.
+			// The find itself waits in its own store, for the story that brought it or for a toast.
 			client.registerPushedPacketHandler<ItemFoundRes>(ItemFoundRes.wireName, packet => {
 				if (packet.kept) {
-					receive({
-						kind: "found", packet
-					});
+					refresh();
 				}
 			}),
 			client.registerPushedPacketHandler<DailyBonusRes>(DailyBonusRes.wireName, packet => receive({
@@ -107,5 +110,18 @@ export function useInventoryOutcome(): InventoryOutcomeState {
 	}, [queryClient]);
 	return {
 		outcome, clear
+	};
+}
+
+/** An item found outside any story, at the shop for one, is said in passing; an event names its own. */
+export function useFoundItemOutcome(telling: boolean): InventoryOutcomeState {
+	const [item] = useFoundItems();
+	return {
+		outcome: item && !telling
+			? {
+				kind: "found", packet: { item }
+			}
+			: null,
+		clear: foundItemStore.dismiss
 	};
 }

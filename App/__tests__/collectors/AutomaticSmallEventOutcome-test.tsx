@@ -82,7 +82,7 @@ describe("AutomaticSmallEventOutcome", () => {
 		await act(() => jest.advanceTimersByTime(3_000));
 
 		expect(screen.getByText(/smallEvents:space\.telescopeGift/)).toBeTruthy();
-		expect(screen.getAllByTestId("event-effect")).toHaveLength(2);
+		expect(screen.getAllByTestId("event-effect")).toHaveLength(3);
 		await fireEvent.press(screen.getByText("app:adventure.smallEvent.continue"));
 		expect(onContinue).toHaveBeenCalledTimes(1);
 		jest.useRealTimers();

@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { useEventFinds } from "@/src/collectors/EventFinds";
 import { Sound } from "@/src/audio/Sounds";
 import {
 	Footer, Screen
@@ -71,9 +72,15 @@ export function EventOutcomeScreen({
 	/** What came along with the event and has details of its own, an affection for one. */
 	children?: ReactNode;
 }): ReactNode {
+	const {
+		finds, settle
+	} = useEventFinds();
 	return <Screen reading>
-		<EventJournal reading emoji={emoji} {...title ? { title } : {}} story={story} effects={effects} />
+		<EventJournal reading emoji={emoji} {...title ? { title } : {}} story={story} effects={[...finds, ...effects]} />
 		{children}
-		<Footer><ActionBanner icon={BookOpen} label={continueLabel} onPress={onContinue} pending={pending} /></Footer>
+		<Footer><ActionBanner icon={BookOpen} label={continueLabel} pending={pending} onPress={(): void => {
+			settle();
+			onContinue();
+		}} /></Footer>
 	</Screen>;
 }

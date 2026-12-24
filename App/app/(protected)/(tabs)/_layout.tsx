@@ -1,7 +1,9 @@
 import {
 	ReactElement, ReactNode, useEffect, useState
 } from "react";
-import { useRouter } from "expo-router";
+import {
+	usePathname, useRouter
+} from "expo-router";
 
 /** Expo Router no longer accepts react-navigation directly since SDK 57, so the top tabs come from its own copy. */
 import {
@@ -319,11 +321,12 @@ function ContestOverlay({
 }: {
 	view: ReportViewRes | null; contest: ContestView | null; moments: OnboardingMoments;
 }): ReactNode {
+	const pathname = usePathname();
 	if (sealDue(contest, moments)) {
 		return <ContestSeal onClose={(): void => moments.mark(ONBOARDING_MOMENTS.ROYAL_SEAL)} />;
 	}
 	const forkTravel = forkDue({
-		view, contest, moments
+		view, contest, moments, pathname
 	});
 	return forkTravel ? <DepartureFork travel={forkTravel} onClose={(): void => moments.mark(ONBOARDING_MOMENTS.FORK)} /> : null;
 }
