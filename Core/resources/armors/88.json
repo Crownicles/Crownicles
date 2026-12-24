@@ -3,5 +3,8 @@
   "rawDefense": 7,
   "speed": 10,
   "type": "metal",
-  "materialCategory": 4
+  "materialCategory": 4,
+  "tags": [
+    "shield"
+  ]
 }

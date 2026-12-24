@@ -333,7 +333,7 @@
         "Ajudas uns pescadores a puxar o seu barco para terra. Eles rebatizam-no **{{guild}}** em tua honra."
       ],
       "settlement": [
-        "Ao entrar numa estalagem, o proprietário reconhece o emblema no seu escudo, o símbolo do grémio **{{guild}}**. Decide oferecer uma rodada geral de bebidas em tua honra, com grande efeito junto dos outros clientes."
+        "Ao entrar numa estalagem, o proprietário reconhece o emblema $t(smallEvents:gear.emblem.{{armorLook}}), o símbolo do grémio **{{guild}}**. Decide oferecer uma rodada geral de bebidas em tua honra, com grande efeito junto dos outros clientes."
       ]
     }
   },
@@ -417,7 +417,7 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "Na curva de um bosque, um homem vestido de preto ataca-o, provavelmente para lhe roubar o dinheiro. Sacas da tua arma e consegues neutralizá-lo.",
+        "Na curva de um bosque, um homem vestido de preto ataca-o, provavelmente para lhe roubar o dinheiro. $t(smallEvents:gear.draw.{{weaponLook}}) e consegues neutralizá-lo.",
         "Enquanto caminha ao longo de um pequeno riacho, um cão vadio salta-lhe em cima. Consegue livrar-se dele após alguns minutos de luta."
       ],
       "mountain": [
@@ -434,7 +434,7 @@
         "um saqueador salta-te para cima do alto de um velho muro. Dás um passo para o lado, e o chão trata do resto."
       ],
       "plains": [
-        "Na curva de um bosque, um homem vestido de preto ataca-o, provavelmente para lhe roubar o dinheiro. Sacas da tua arma e consegues neutralizá-lo."
+        "Na curva de um bosque, um homem vestido de preto ataca-o, provavelmente para lhe roubar o dinheiro. $t(smallEvents:gear.draw.{{weaponLook}}) e consegues neutralizá-lo."
       ],
       "coast": [
         "Enquanto caminha ao longo de um pequeno riacho, um cão vadio salta-lhe em cima. Consegue livrar-se dele após alguns minutos de luta."

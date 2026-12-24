@@ -333,7 +333,7 @@
         "Ayudas a unos pescadores a sacar su barca del agua. La rebautizan **{{guild}}** en tu honor."
       ],
       "settlement": [
-        "Al entrar en una posada, el propietario reconoce el emblema de tu escudo, el símbolo del gremio **{{guild}}**. Decide ofrecer una ronda general de bebidas en tu honor, con gran éxito entre los demás clientes."
+        "Al entrar en una posada, el propietario reconoce el emblema $t(smallEvents:gear.emblem.{{armorLook}}), el símbolo del gremio **{{guild}}**. Decide ofrecer una ronda general de bebidas en tu honor, con gran éxito entre los demás clientes."
       ]
     }
   },
@@ -417,7 +417,7 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "En la curva de un bosquecillo, un hombre vestido completamente de negro te ataca, probablemente para robarte el dinero. Desenfundas tu arma y consigues neutralizarlo.",
+        "En la curva de un bosquecillo, un hombre vestido completamente de negro te ataca, probablemente para robarte el dinero. $t(smallEvents:gear.draw.{{weaponLook}}) y consigues neutralizarlo.",
         "Mientras caminas junto a un pequeño arroyo, un perro callejero salta hacia ti. Logras librarte de él tras unos minutos de forcejeo."
       ],
       "mountain": [
@@ -434,7 +434,7 @@
         "un saqueador se te echa encima desde lo alto de un viejo muro. Das un paso a un lado, y el suelo se encarga del resto."
       ],
       "plains": [
-        "En la curva de un bosquecillo, un hombre vestido completamente de negro te ataca, probablemente para robarte el dinero. Desenfundas tu arma y consigues neutralizarlo."
+        "En la curva de un bosquecillo, un hombre vestido completamente de negro te ataca, probablemente para robarte el dinero. $t(smallEvents:gear.draw.{{weaponLook}}) y consigues neutralizarlo."
       ],
       "coast": [
         "Mientras caminas junto a un pequeño arroyo, un perro callejero salta hacia ti. Logras librarte de él tras unos minutos de forcejeo."

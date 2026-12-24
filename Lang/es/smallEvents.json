@@ -1,4 +1,48 @@
 {
+  "gear": {
+    "draw": {
+      "bareHands": "Levantas los puños",
+      "blade": "Desenvainas tu hoja",
+      "blunt": "Blandes tu arma",
+      "ranged": "Apuntas con tu arma",
+      "odd": "Blandes lo que te sirve de arma"
+    },
+    "threaten": {
+      "bareHands": "con los puños",
+      "blade": "con tu hoja",
+      "blunt": "con tu arma",
+      "ranged": "con tu arma",
+      "odd": "con lo que te sirve de arma"
+    },
+    "grip": {
+      "bareHands": "Aprietas los puños",
+      "blade": "Aprietas con fuerza la empuñadura de tu hoja",
+      "blunt": "Aprietas con fuerza tu arma",
+      "ranged": "Aprietas con fuerza tu arma",
+      "odd": "Aprietas con fuerza lo que te sirve de arma"
+    },
+    "guard": {
+      "shield": "Levantas el escudo en alto delante de ti",
+      "heavyArmor": "Metes la cabeza dentro de tu armadura",
+      "clothes": "Cruzas los brazos delante de ti",
+      "none": "Cruzas los brazos delante de ti",
+      "odd": "Te refugias detrás de lo que te sirve de protección"
+    },
+    "hide": {
+      "shield": "detrás de tu escudo",
+      "heavyArmor": "a tu espalda, al abrigo de tu armadura",
+      "clothes": "bajo tu ropa",
+      "none": "en tu bolsa",
+      "odd": "en tu bolsa"
+    },
+    "emblem": {
+      "shield": "de tu escudo",
+      "heavyArmor": "de tu armadura",
+      "clothes": "de tu ropa",
+      "none": "de tu bolsa",
+      "odd": "de tu bolsa"
+    }
+  },
   "intro": [
     "Mientras viajas en paz, ",
     "Mientras avanzas tranquilamente por la carretera, ",
@@ -36,7 +80,7 @@
     "lifeLoss": [
       "oyes un ruido estridente procedente del cielo. Levantas la vista, pero es demasiado tarde: un pájaro de garras afiladas se abalanza sobre ti. En el momento en que te araña, se da cuenta de que no eres su presa habitual y se marcha inmediatamente. Contemplas tu herida, parece profunda. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**.",
       "tropiezas y te tuerces el tobillo derecho. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**.",
-      "ves una mosca revoloteando a tu alrededor. Sacas tu arma con la esperanza de matarla, pero solo consigues hacerte un pequeño corte en la muñeca, perdiendo **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      "ves una mosca revoloteando a tu alrededor. $t(smallEvents:gear.draw.{{weaponLook}}) con la esperanza de matarla, pero solo consigues hacerte un poco de daño en la muñeca, perdiendo **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
     ],
     "moneyLoss": [
       "te das cuenta de que tu bolsa está rasgada. Tras comprobarlo, descubres que tu monedero ha desaparecido, has perdido **{{moneyLost, number}} {emote:unitValues.lostMoney}**.",
@@ -52,7 +96,7 @@
       "unexpectedRider": "te sorprende un ciclista que aparece detrás de ti sin previo aviso. Te derriba y sigue su camino sin prestarte atención. Aturdido, te pones en pie con dificultad.",
       "fallingBranch": "un golpe en el cráneo te tumba en el suelo. Al recobrar el sentido, ves un gran pájaro que da vueltas sobre ti, buscando la tortuga que acaba de soltar. Herido, tardarás algún tiempo en volver a ponerte en marcha.",
       "precipiceFall": "el suelo se hunde bajo tus pies. A pesar de tus esfuerzos por agarrarte, no puedes evitar la caída.",
-      "ambushedByGroup": "Un grupo te detiene y te exige que le entregues tus pertenencias. No te dejas intimidar y blandes tu arma para ahuyentarlos. Sin embargo, uno de ellos aprovecha el pánico general para noquearte antes de huir.",
+      "ambushedByGroup": "Un grupo te detiene y te exige que le entregues tus pertenencias. No te dejas intimidar. $t(smallEvents:gear.draw.{{weaponLook}}) para ahuyentarlos. Sin embargo, uno de ellos aprovecha el pánico general para noquearte antes de huir.",
       "cowStampede": "una manada desbocada aparece de repente en el camino. Asustado por la masa de animales que acaba de pasar rozándote, tardas un rato en recuperarte de tus emociones.",
       "trippedOverRoot": "tropiezas con una piedra y caes de cabeza. Necesitarás atención médica.",
       "encounterWithBearCub": "ves una camada de pequeñas fieras a pocos metros. Temeroso de ser atrapado por su madre, huyes lo más rápido que puedes.",
@@ -621,7 +665,7 @@
   "winPersonalXP": {
     "stories": [
       "Gracias a un subterfugio digno de los mejores caballeros, consigues librarte de un extraño animal que lleva tiempo atacándote, tras lo cual te marchas sintiéndote renovado.",
-      "En tu camino, te cruzas con un extraño animal. Cuando pasas cerca de él, ¡te salta encima! Desenvainas tu espada y lo matas al instante. Continúas tu camino, en guardia.",
+      "En tu camino, te cruzas con un extraño animal. Cuando pasas cerca de él, ¡te salta encima! $t(smallEvents:gear.draw.{{weaponLook}}) y acabas con él al instante. Continúas tu camino, en guardia.",
       "Al ser atacado por bandidos, aprovechas un momento de falta de atención para escapar. Te apresuras durante unas horas antes de volver a sentirte seguro.",
       "En la curva del camino, ¡una sombra se abalanza sobre ti! Tras una terrible batalla, aplastas a tu adversario bajo una roca. Orgulloso de tu éxito, reemprendes la marcha.",
       "Caminas tranquilamente, contemplando el paisaje. De repente, una bestia enfurecida da un salto prodigioso, tirándote con fuerza al suelo. Logras vencer a la bestia estrangulándola con un palo.",
@@ -1188,7 +1232,7 @@
     "basic": {
       "winItem": [
         "Unos aldeanos se te acercan y te entregan un objeto en reconocimiento a una reciente hazaña de armas. Les das las gracias brevemente y continúas tu camino.",
-        "Un carro te detiene, intrigado y deseoso de continuar tu viaje, te acercas al dueño, que, al principio odioso, te dice que te quites de en medio y tomes otro camino. Esto le calma al instante. Te ofrece algo y te pide que esperes mientras mueve su carga.",
+        "Un carro te detiene, intrigado y deseoso de continuar tu viaje, te acercas al dueño, que, al principio odioso, te dice que te quites de en medio y tomes otro camino. Pierdes la paciencia y le amenazas $t(smallEvents:gear.threaten.{{weaponLook}}). Esto le calma al instante. Te ofrece algo y te pide que esperes mientras mueve su carga.",
         "un viajero demasiado cargado aligera su bolsa y te tiende un objeto que ya no necesita. Le das las gracias y continúas tu viaje."
       ],
       "winMoney": [
@@ -1435,7 +1479,7 @@
       "Distraído por los dos ojos rojos del animal que te mira fijamente, intentas concentrarte en un plan de acción.",
       "El aliento fétido del animal te hace girar la cabeza. Intentas concentrarte...",
       "Te preguntas si deberías huir, pero crees que podrías librarte si piensas en un plan de acción.",
-      "Aprietas con fuerza la empuñadura de tu espada y, un poco tranquilizado, piensas qué hacer.",
+      "$t(smallEvents:gear.grip.{{weaponLook}}) y, un poco tranquilizado, piensas qué hacer.",
       "Petrificado de miedo, observas cómo el animal se abalanza sobre ti, tratando de obligar a tu cerebro tetanizado a idear una solución.",
       "Estás desesperado por encontrar una solución que te mantenga con vida."
     ],
@@ -1568,8 +1612,8 @@
       },
       "protect": {
         "name": "Protegerse",
-        "success": "Levantas el escudo en alto delante de ti, preparado para recibir el golpe de la bestia. Se precipita hacia ti, pero mantienes los pies en el suelo lo mejor que puedes y acabas repeliendo el ataque. El animal huye después de sufrir este revés.",
-        "failure": "Pones tu escudo delante de ti, preparado para recibir el golpe de la bestia, pero el asalto es brutal. Tu defensa falla y caes unos metros. Convencido de que has sido incapacitado, el animal se aleja."
+        "success": "$t(smallEvents:gear.guard.{{armorLook}}), preparado para recibir el golpe de la bestia. Se precipita hacia ti, pero mantienes los pies en el suelo lo mejor que puedes y acabas repeliendo el ataque. El animal huye después de sufrir este revés.",
+        "failure": "$t(smallEvents:gear.guard.{{armorLook}}), preparado para recibir el golpe de la bestia, pero el asalto es brutal. Tu defensa falla y caes unos metros. Convencido de que has sido incapacitado, el animal se aleja."
       },
       "playDead": {
         "name": "Hacerse el muerto",
@@ -2349,11 +2393,11 @@
       "hide": {
         "success_male": [
           "Empujas a **{{pet}}** detrás de ti antes de que el enano se acerque y pones la cara más inocente posible. El enano, que ya no ve a la bestia, pierde interés y se aleja refunfuñando. Tu compañero aprecia tu discreción.",
-          "Encuentras un lugar ideal para esconderte **{{pet}}** bajo tu capa. El enano, al no ver ya al objeto de su odio, se calma por fin y continúa su camino. Tu compañero parece tranquilizado por tu protección."
+          "Encuentras un lugar ideal para esconder a **{{pet}}** $t(smallEvents:gear.hide.{{armorLook}}). El enano, al no ver ya al objeto de su odio, se calma por fin y continúa su camino. Tu compañero parece tranquilizado por tu protección."
         ],
         "success_female": [
           "Empujas a **{{pet}}** detrás de ti antes de que el enano se acerque y pones la cara más inocente posible. El enano, que ya no ve a la bestia, pierde interés y se aleja refunfuñando. Tu amiga aprecia tu discreción.",
-          "Encuentras un lugar ideal para esconderte **{{pet}}** bajo tu capa. El enano, al no ver ya al objeto de su odio, se calma por fin y continúa su camino. Tu amigo parece tranquilizado por tu protección."
+          "Encuentras un lugar ideal para esconder a **{{pet}}** $t(smallEvents:gear.hide.{{armorLook}}). El enano, al no ver ya al objeto de su odio, se calma por fin y continúa su camino. Tu amigo parece tranquilizado por tu protección."
         ],
         "fail_male": [
           "Intentas esconderte **{{pet}}** en un rincón, pero Moltiar te pilla in fraganti. Ruge de rabia y maltrata a tu compañero. Te lanza una mirada de reproche.",

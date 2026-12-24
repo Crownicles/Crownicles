@@ -333,7 +333,7 @@
         "Sie helfen Fischern, ihr Boot an Land zu ziehen. Ihnen zu Ehren taufen sie es auf den Namen **{{guild}}** um."
       ],
       "settlement": [
-        "Als Sie ein Gasthaus betreten, erkennt der Wirt das Emblem auf Ihrem Schild, das Symbol der Gilde **{{guild}}**. Er beschließt, Ihnen zu Ehren eine Runde auszugeben, was bei den anderen Gästen gut ankommt."
+        "Als Sie ein Gasthaus betreten, erkennt der Wirt das Emblem $t(smallEvents:gear.emblem.{{armorLook}}), das Symbol der Gilde **{{guild}}**. Er beschließt, Ihnen zu Ehren eine Runde auszugeben, was bei den anderen Gästen gut ankommt."
       ]
     }
   },
@@ -417,7 +417,7 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "In einem Wäldchen werden Sie von einem schwarz gekleideten Mann angegriffen, der vermutlich Ihr Geld stehlen will. Sie ziehen Ihre Waffe und können ihn ausschalten.",
+        "In einem Wäldchen werden Sie von einem schwarz gekleideten Mann angegriffen, der vermutlich Ihr Geld stehlen will. $t(smallEvents:gear.draw.{{weaponLook}}) und können ihn ausschalten.",
         "Während Sie an einem kleinen Wasserlauf entlanggehen, springt Sie ein streunender Hund an. Nach einigen Minuten Kampf gelingt es Ihnen, ihn abzuschütteln."
       ],
       "mountain": [
@@ -434,7 +434,7 @@
         "springt Sie ein Plünderer von einer alten Mauer herab an. Sie treten einen Schritt zur Seite, und der Boden erledigt den Rest."
       ],
       "plains": [
-        "In einem Wäldchen werden Sie von einem schwarz gekleideten Mann angegriffen, der vermutlich Ihr Geld stehlen will. Sie ziehen Ihre Waffe und können ihn ausschalten."
+        "In einem Wäldchen werden Sie von einem schwarz gekleideten Mann angegriffen, der vermutlich Ihr Geld stehlen will. $t(smallEvents:gear.draw.{{weaponLook}}) und können ihn ausschalten."
       ],
       "coast": [
         "Während Sie an einem kleinen Wasserlauf entlanggehen, springt Sie ein streunender Hund an. Nach einigen Minuten Kampf gelingt es Ihnen, ihn abzuschütteln."

@@ -18,6 +18,8 @@ import {
 } from "../utils/ReactionsCollector";
 import { SmallEventPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventPacket";
 import { Scenery } from "../../../../Lib/src/types/Biome";
+import { ShownGear } from "../../../../Lib/src/types/ShownGear";
+import { getShownGear } from "../utils/ShownGearUtils";
 import { Maps } from "../maps/Maps";
 import { ReactionCollectorCreationPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import {
@@ -210,6 +212,9 @@ async function runSmallEventUnderLock(
 
 		// Read before the small event runs: it may send the player elsewhere
 		const sceneries = Maps.getSceneriesAround(lockedPlayer);
+		const told: ToldContext = {
+			sceneries, gear: getShownGear(lockedPlayer, execution.playerActiveObjects)
+		};
 		await smallEvent.executeSmallEvent(lockedPlayer, {
 			...execution, sceneries
 		});
@@ -218,11 +223,11 @@ async function runSmallEventUnderLock(
 
 		// An interactive small event plays its outcome once the player answers: the affection lives it before the event ends for it
 		const smallEventPackets = execution.response.slice(packetsBefore);
-		setSceneries(smallEventPackets, sceneries);
+		setToldContext(smallEventPackets, told);
 		const collector = getCollectorStartedBy(smallEventPackets);
 		if (collector) {
 			collector.afterEnd(async response => {
-				setSceneries(response, sceneries);
+				setToldContext(response, told);
 				await endInteractiveSmallEvent(lockedPlayer, eventStartDate, response);
 			});
 			return;
@@ -235,17 +240,25 @@ async function runSmallEventUnderLock(
 }
 
 /**
- * Tell the front-end the sceneries its small event texts take place in, whether a packet or a collector tells them
- * @param packets - The packets the small event pushed
- * @param sceneries
+ * What the texts of a small event adapt to: the place, and the equipment of the player
  */
-function setSceneries(packets: CrowniclesPacket[], sceneries: Scenery[]): void {
-	if (sceneries.length === 0) {
-		return;
-	}
+type ToldContext = {
+	sceneries: Scenery[];
+	gear: ShownGear;
+};
+
+/**
+ * Tell the front-end what its small event texts adapt to, whether a packet or a collector tells them
+ * @param packets - The packets the small event pushed
+ * @param told
+ */
+function setToldContext(packets: CrowniclesPacket[], told: ToldContext): void {
 	for (const packet of packets) {
 		if (packet instanceof SmallEventPacket || packet instanceof ReactionCollectorCreationPacket) {
-			packet.sceneries = sceneries;
+			packet.gear = told.gear;
+			if (told.sceneries.length > 0) {
+				packet.sceneries = told.sceneries;
+			}
 		}
 	}
 }

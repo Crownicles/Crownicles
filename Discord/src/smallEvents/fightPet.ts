@@ -4,7 +4,9 @@ import { CrowniclesSmallEventEmbed } from "../messages/CrowniclesSmallEventEmbed
 import { StringUtils } from "../utils/StringUtils";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import i18n from "../translations/i18n";
-import { getRandomSmallEventIntro } from "../utils/SmallEventUtils";
+import {
+	getGearReplacements, getRandomSmallEventIntro
+} from "../utils/SmallEventUtils";
 import {
 	ReactionCollectorFightPetPacket,
 	ReactionCollectorFightPetReaction
@@ -66,7 +68,7 @@ export async function fightPetCollector(context: PacketContext, packet: Reaction
 					petName: i18n.t(`models:pets.${data.petId}`, sexOptions),
 					adjective: StringUtils.getRandomTranslation("smallEvents:fightPet.adjectives", lng, nameGenderOptions)
 				})
-			})} ${StringUtils.getRandomTranslation("smallEvents:fightPet.situation", lng)}`,
+			})} ${StringUtils.getRandomTranslation("smallEvents:fightPet.situation", lng, getGearReplacements(packet.gear))}`,
 		interaction.user,
 		lng
 	);
