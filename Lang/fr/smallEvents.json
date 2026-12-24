@@ -491,6 +491,10 @@
       "Vous croisez {{playerDisplay}}, qui a fait taire à jamais le rugissement du Léviathan au niveau **{{bossLevel, number}}**. Le silence des mers profondes vous saisit."
     ],
     "effect": {
+      "fished": [
+        "Vous croisez {{playerDisplay}}, une écaille collée au front, qui empeste le poisson. Vous gardez vos distances le temps que l'odeur se dissipe.",
+        "{{playerDisplay}} s'éponge le visage au bord de la route : quelqu'un vient visiblement de lui lancer un poisson en pleine figure. Vous retenez un fou rire et poursuivez votre chemin."
+      ],
       "soaked": [
         "Vous croisez {{playerDisplay}}, trempé jusqu'aux os. Ses bottes font un bruit d'éponge à chaque pas.",
         "{{playerDisplay}} tord sa chemise au bord de la route. Vu la flaque à ses pieds, ce n'est pas la première fois.",
@@ -2699,6 +2703,10 @@
       "une fermière aux joues rougies par le soleil vous accoste, une fourche plantée dans le sol à ses côtés. Elle dit s'appeler Mylène et vous raconte que la récolte a été exceptionnelle cette saison et qu'elle ne sait plus quoi faire de tous ses légumes. "
     ],
     "rewards": {
+      "itemNoGuild": [
+        "Apprenant que vous n'avez pas de guilde où ranger ses salades, la fermière fouille dans sa grange et vous offre **un objet** qu'elle gardait de côté depuis longtemps.",
+        "Sans entrepôt de guilde, vous ne sauriez que faire de ses salades. La fermière vous tend plutôt **un vieil objet** trouvé dans ses champs lors des labours."
+      ],
       "salad_one": [
         "Elle vous offre **une salade** {emote:foods.herbivorousFood} bien fraîche que vous rangez dans l'entrepôt de votre guilde."
       ],

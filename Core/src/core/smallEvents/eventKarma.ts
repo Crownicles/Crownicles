@@ -9,8 +9,10 @@ type KarmaChange = {
 	reason: NumberChangeReason;
 };
 
-/** Change the karma of the player for their choice, and keep the change on the packet so that they see it. */
+/** Change the karma of the player for their choice, and keep the change on the packet so that they see it, unless their karma was already at its bound. */
 export async function applySmallEventKarmaUnderLock(player: Locked<Player>, response: CrowniclesPacket[], packet: SmallEventWithKarma, change: KarmaChange): Promise<void> {
-	await player.addKarma(change.amount, response, change.reason);
-	packet.karma = change.amount;
+	const applied = await player.addKarma(change.amount, response, change.reason);
+	if (applied !== 0) {
+		packet.karma = applied;
+	}
 }

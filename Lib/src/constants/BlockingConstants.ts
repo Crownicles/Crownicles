@@ -53,7 +53,8 @@ export abstract class BlockingConstants {
 		SKIP_MISSION: "skipMission",
 		SLOT_EXTENSION: "slotExtension",
 		ALTAR_SMALL_EVENT: "altarSmallEvent",
-		ARENA_VETERAN_SMALL_EVENT: "arenaVeteranSmallEvent"
+		ARENA_VETERAN_SMALL_EVENT: "arenaVeteranSmallEvent",
+		INTERACT_OTHER_PLAYERS_SMALL_EVENT: "interactOtherPlayersSmallEvent"
 	} as const;
 }
 

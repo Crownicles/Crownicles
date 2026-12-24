@@ -491,6 +491,10 @@
       "You come across {{playerDisplay}}, who silenced the Leviathan's roar forever at level **{{bossLevel, number}}**. The silence of the deep seas grips you."
     ],
     "effect": {
+      "fished": [
+        "You come across {{playerDisplay}}, a fish scale stuck to their forehead and reeking of fish. You keep your distance until the smell fades.",
+        "{{playerDisplay}} is wiping their face by the roadside: someone has clearly just thrown a fish right at them. You hold back a fit of laughter and continue on your way."
+      ],
       "soaked": [
         "You pass {{playerDisplay}}, soaked to the skin. Their boots squelch like sponges at every step.",
         "{{playerDisplay}} is wringing out a shirt by the roadside. Judging by the puddle, it is not the first time.",
@@ -2699,6 +2703,10 @@
       "a farmer with sun-reddened cheeks accosts you, a pitchfork stuck in the ground at her side. She says her name is Mylène, and tells you that this season's harvest has been exceptional, and that she doesn't know what to do with all her vegetables. "
     ],
     "rewards": {
+      "itemNoGuild": [
+        "Learning that you have no guild to store her salads in, the farmer rummages around in her barn and offers you **an item** she's been saving for a long time.",
+        "Without a guild warehouse, you wouldn't know what to do with her salads. Instead, the farmer hands you **an old object** found in her fields during plowing."
+      ],
       "salad_one": [
         "She offers you **a fresh salad** {emote:foods.herbivorousFood} which you store in your guild storage."
       ],

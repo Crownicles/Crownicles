@@ -21,10 +21,11 @@ import {
 } from "../../../../Lib/src/constants/AlterationConstants";
 import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
-import { getAffectionProlongation } from "../alterations/PlayerAlterations";
+import {
+	AffectionProlongation, getAffectionProlongation
+} from "../alterations/PlayerAlterations";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { pendingTriggerData } from "../alterations/AffectionSheet";
-import { Millisecond } from "../../../../Lib/src/utils/TimeUtils";
 
 function toTimedAffectionData(player: Player, after: AffectionAfterExit): TimedAffectionData {
 	return {
@@ -66,8 +67,7 @@ function toSetOffCostData(cost: SetOffCost): SetOffCostData {
 /**
  * The affection of the player that the affection of an exit would only prolong, absent when it would take the slot
  */
-function prolongedAffectionData(player: Player, exitAffection: Effect, duration: Millisecond, date: Date): { prolongedAffection?: ProlongedAffectionData } {
-	const prolongation = getAffectionProlongation(player, exitAffection, duration, date);
+function prolongedAffectionData(prolongation: AffectionProlongation | null): { prolongedAffection?: ProlongedAffectionData } {
 	return prolongation
 		? {
 			prolongedAffection: {
@@ -80,16 +80,25 @@ function prolongedAffectionData(player: Player, exitAffection: Effect, duration:
 
 function wakeUpData(player: Player, date: Date): NonNullable<CommandReportTravelSummaryRes["wakeUp"]> {
 	const tiredDuration = getForcedWakeTiredness(player, date);
+
+	// A dead drunk character woken up early is only drunk: the tiredness meets that affection, see wakeUpUnderLock
+	const affection = player.getAffection(date);
 	return {
 		tiredDuration,
-		...prolongedAffectionData(player, Effect.TIRED, tiredDuration, date)
+		...prolongedAffectionData(getAffectionProlongation(player, {
+			affection: Effect.TIRED,
+			duration: tiredDuration
+		}, date, affection?.fallsAsleep?.wokenEarlyAs ?? affection))
 	};
 }
 
 function setOffData(player: Player, date: Date): SetOffCostData {
 	return {
 		...toSetOffCostData(computeSetOffCost(player, date)),
-		...prolongedAffectionData(player, Effect.SLOW, getSetOffSlowness(player, date), date)
+		...prolongedAffectionData(getAffectionProlongation(player, {
+			affection: Effect.SLOW,
+			duration: getSetOffSlowness(player, date)
+		}, date))
 	};
 }
 

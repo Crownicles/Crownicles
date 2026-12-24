@@ -491,6 +491,10 @@
       "Kamu berpapasan dengan {{playerDisplay}}, yang telah membungkam auman Leviathan untuk selamanya pada level **{{bossLevel, number}}**. Keheningan laut dalam mencekammu."
     ],
     "effect": {
+      "fished": [
+        "Kamu berpapasan dengan {{playerDisplay}}, dengan sisik ikan menempel di dahi dan bau amis yang menyengat. Kamu menjaga jarak sampai baunya hilang.",
+        "{{playerDisplay}} sedang menyeka wajahnya di tepi jalan: jelas sekali seseorang baru saja melemparkan ikan tepat ke mukanya. Kamu menahan tawa dan melanjutkan perjalananmu."
+      ],
       "soaked": [
         "Kamu berpapasan dengan {{playerDisplay}}, basah kuyup sampai ke tulang. Sepatu botnya berbunyi seperti spons di setiap langkah.",
         "{{playerDisplay}} sedang memeras kemejanya di pinggir jalan. Melihat genangan di kakinya, ini bukan yang pertama kali.",
@@ -2699,6 +2703,10 @@
       "seorang ibu petani berpipi kemerahan karena matahari menghampirimu, dengan garpu jerami tertancap di tanah di sampingnya. Dia mengaku bernama Mylène dan bercerita bahwa panen musim ini luar biasa sampai dia bingung mau diapakan semua sayurannya. "
     ],
     "rewards": {
+      "itemNoGuild": [
+        "Mengetahui kamu tidak punya guild untuk menyimpan saladnya, ibu petani itu membongkar lumbungnya dan memberimu **sebuah item** yang sudah lama dia simpan.",
+        "Tanpa gudang guild, kamu tidak akan tahu harus menyimpan saladnya di mana. Sebagai gantinya, ibu petani itu memberimu **sebuah item tua** yang ditemukannya di ladang saat membajak."
+      ],
       "salad_one": [
         "Dia memberimu **satu salad** {emote:foods.herbivorousFood} yang segar, yang kamu simpan di gudang guild-mu."
       ],

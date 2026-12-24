@@ -491,6 +491,10 @@
       "Sie begegnen {{playerDisplay}}, der das Brüllen des Leviathans auf der Stufe **{{bossLevel, number}}** für immer zum Schweigen gebracht hat. Die Stille der Tiefsee erfasst Sie."
     ],
     "effect": {
+      "fished": [
+        "Sie begegnen {{playerDisplay}}, mit einer Schuppe auf der Stirn und nach Fisch stinkend. Sie halten Abstand, bis der Geruch verfliegt.",
+        "{{playerDisplay}} wischt sich am Straßenrand das Gesicht ab: Offenbar hat gerade jemand einen Fisch mitten hineingeworfen. Sie unterdrücken einen Lachanfall und setzen Ihren Weg fort."
+      ],
       "soaked": [
         "Sie begegnen {{playerDisplay}}, nass bis auf die Knochen. Bei jedem Schritt schmatzen die Stiefel wie Schwämme.",
         "{{playerDisplay}} wringt am Straßenrand ein Hemd aus. Der Pfütze nach zu urteilen nicht zum ersten Mal.",
@@ -2699,6 +2703,10 @@
       "kommt Ihnen eine Bäuerin mit von der Sonne geröteten Wangen entgegen, neben sich eine Mistgabel in den Boden gerammt. Sie sagt, sie heiße Mylène und erzählt Ihnen, dass die Ernte in dieser Saison außergewöhnlich gut ausgefallen sei und sie nicht mehr wisse, was sie mit all ihrem Gemüse machen solle. "
     ],
     "rewards": {
+      "itemNoGuild": [
+        "Als die Bäuerin erfährt, dass Sie keine Gilde haben, in der Sie ihre Salate lagern könnten, kramt sie in ihrer Scheune und schenkt Ihnen **einen Gegenstand**, den sie schon lange aufbewahrt hat.",
+        "Ohne Gildenlager wüssten Sie nicht, wohin mit ihren Salaten. Die Bäuerin reicht Ihnen stattdessen **einen alten Gegenstand**, den sie beim Pflügen auf ihren Feldern gefunden hat."
+      ],
       "salad_one": [
         "Sie schenkt Ihnen **einen frischen Salat** {emote:foods.herbivorousFood}, den Sie ins Lager Ihrer Gilde bringen."
       ],

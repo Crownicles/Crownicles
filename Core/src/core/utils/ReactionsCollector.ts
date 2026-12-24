@@ -9,7 +9,9 @@ import {
 import {
 	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
-import { BlockingUtils } from "./BlockingUtils";
+import {
+	BlockingUtils, PlayerBlock
+} from "./BlockingUtils";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { PacketUtils } from "./PacketUtils";
 import { BlockingReason } from "../../../../Lib/src/constants/BlockingConstants";
@@ -73,6 +75,8 @@ export class ReactionCollectorInstance {
 	private endedByTime!: boolean;
 
 	private endTimeout!: NodeJS.Timeout;
+
+	private readonly blocks: PlayerBlock[] = [];
 
 	private readonly afterEndCallbacks: ((response: CrowniclesPacket[]) => Promise<void>)[] = [];
 
@@ -185,6 +189,9 @@ export class ReactionCollectorInstance {
 
 	public block(keycloakId: string, reason: BlockingReason): this {
 		BlockingUtils.blockPlayerUntil(keycloakId, reason, this._endTime);
+		this.blocks.push({
+			keycloakId, reason
+		});
 		return this;
 	}
 
@@ -214,8 +221,15 @@ export class ReactionCollectorInstance {
 		return index >= 0 && index < this._creationPacket.reactions.length;
 	}
 
+	/**
+	 * Push the deadline back, and the one of the blocks of the collector along: a player freed while the collector still
+	 * runs could start a second flow next to it
+	 */
 	public resetTimer(): void {
 		this._endTime = Date.now() + this.time;
+		for (const block of this.blocks) {
+			BlockingUtils.extendBlock(block, this._endTime);
+		}
 		clearTimeout(this.endTimeout);
 		this.endTimeout = setTimeout(this.endByTime.bind(this), this._endTime - Date.now());
 	}

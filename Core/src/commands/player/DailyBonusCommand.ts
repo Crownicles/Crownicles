@@ -208,6 +208,49 @@ function buildDailyBonusEndCallback(player: Player, usableObjects: InventorySlot
 	};
 }
 
+/**
+ * Claim the daily bonus with the equipped object, or ask which object to use when it gives none
+ * @returns whether the player has to choose: they stay blocked until their answer
+ */
+async function claimDailyBonusOrAskObject(response: CrowniclesPacket[], player: Player, context: PacketContext): Promise<boolean> {
+	// Get inventory info once and pass it to functions that need it
+	const inventoryInfo = await InventoryInfos.getOfPlayer(player.id);
+
+	if (dailyNotReady(inventoryInfo, response)) {
+		return false;
+	}
+
+	const usableObjects = (await InventorySlots.getOfPlayer(player.id)).filter(item => item.itemId !== 0 && item.isObject() && !isWrongObjectForDaily(item.getItem() as ObjectItem));
+
+	if (usableObjects.length === 0) {
+		response.push(makePacket(CommandDailyBonusNoAvailableObject, {}));
+		return false;
+	}
+
+	const equippedUsableObject = usableObjects.find(uo => uo.isEquipped());
+	if (equippedUsableObject) {
+		const item = equippedUsableObject.getItem() as ObjectItem;
+		await activateDailyItem(player, item, inventoryInfo, response);
+		crowniclesInstance?.logsDatabase.logPlayerDaily(player.keycloakId, item)
+			.then();
+		return false;
+	}
+
+	const collector = new ReactionCollectorDailyBonus(usableObjects.map(i => toItemWithDetails(player, i.getItem()!, i.itemLevel, i.itemEnchantmentId)));
+
+	response.push(new ReactionCollectorInstance(
+		collector,
+		context,
+		{
+			allowedPlayerKeycloakIds: [player.keycloakId],
+			reactionLimit: 1
+		},
+		buildDailyBonusEndCallback(player, usableObjects)
+	)
+		.build());
+	return true;
+}
+
 export default class DailyBonusCommand {
 	/**
 	 * Handle the daily bonus command
@@ -225,49 +268,14 @@ export default class DailyBonusCommand {
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CrowniclesPacket, context: PacketContext): Promise<void> {
 		// Block player immediately to prevent concurrent executions
 		BlockingUtils.blockPlayer(player.keycloakId, BlockingConstants.REASONS.DAILY_BONUS);
-
-		// Get inventory info once and pass it to functions that need it
-		const inventoryInfo = await InventoryInfos.getOfPlayer(player.id);
-
-		if (dailyNotReady(inventoryInfo, response)) {
-			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.DAILY_BONUS);
-			return;
+		let isChoiceAsked = false;
+		try {
+			isChoiceAsked = await claimDailyBonusOrAskObject(response, player, context);
 		}
-
-		const usableObjects = (await InventorySlots.getOfPlayer(player.id)).filter(item => item.itemId !== 0 && item.isObject() && !isWrongObjectForDaily(item.getItem() as ObjectItem));
-
-		if (usableObjects.length === 0) {
-			response.push(makePacket(CommandDailyBonusNoAvailableObject, {}));
-			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.DAILY_BONUS);
-			return;
+		finally {
+			if (!isChoiceAsked) {
+				BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.DAILY_BONUS);
+			}
 		}
-
-		const equippedUsableObject = usableObjects.find(uo => uo.isEquipped());
-		if (equippedUsableObject) {
-			const item = equippedUsableObject.getItem() as ObjectItem;
-			await activateDailyItem(player, item, inventoryInfo, response);
-			crowniclesInstance?.logsDatabase.logPlayerDaily(player.keycloakId, item)
-				.then();
-			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.DAILY_BONUS);
-			return;
-		}
-
-		const collector = new ReactionCollectorDailyBonus(usableObjects.map(i => toItemWithDetails(player, i.getItem()!, i.itemLevel, i.itemEnchantmentId)));
-
-		const endCallback = buildDailyBonusEndCallback(player, usableObjects);
-
-		const collectorPacket = new ReactionCollectorInstance(
-			collector,
-			context,
-			{
-				allowedPlayerKeycloakIds: [player.keycloakId],
-				reactionLimit: 1
-			},
-			endCallback
-		)
-			.build();
-
-		response.push(collectorPacket);
 	}
 }
-

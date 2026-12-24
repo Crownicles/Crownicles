@@ -60,7 +60,6 @@ export type WeeklyShopBuyoutScope = {
 	startOfWeek: Second;
 };
 
-
 /**
  * This class is used to read some information in the log database in case it is needed for gameplay purposes
  */
@@ -409,7 +408,6 @@ export class LogsReadRequests {
 		};
 	}
 
-
 	/**
 	 * Get the fights of a player against a specific other player this week
 	 * @param attackerKeycloakId - The keycloak id of the attacker
@@ -469,7 +467,6 @@ export class LogsReadRequests {
 		}
 		return resultMap;
 	}
-
 
 	/**
 	 * Get the amount of time a specific player has bought the energy heal since the last season reset

@@ -1,3 +1,4 @@
+import { AFFECTION_BLOCKING_FLAGS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import Player from "../database/game/models/Player";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import {
@@ -150,11 +151,19 @@ function remediesOf(player: Player, affection: Effect): AlterationRemedy[] {
 }
 
 /**
- * What the affection does, told on its sheet, the effects inherited from a replaced fusion included
+ * What the affection does, told on its sheet, the effects inherited from a replaced fusion included. An affection only
+ * waiting for its trigger refuses no command anymore, see findBlockingAlteration
  */
 function shownEffectsOf(player: Player, affection: Effect, date: Date): ShownAffectionEffect[] {
 	const effects = player.getAffectionEffects(date) ?? affection.effects;
-	return SHOWN_AFFECTION_EFFECTS.filter(effect => effects[effect] && (effect !== "hungry" || !hasEatenRationDuringAffection(player)));
+	const overEffects = new Set<ShownAffectionEffect>();
+	if (player.affectionRemainingTime(date) <= 0) {
+		Object.values(AFFECTION_BLOCKING_FLAGS).forEach(flag => overEffects.add(flag));
+	}
+	if (hasEatenRationDuringAffection(player)) {
+		overEffects.add("hungry");
+	}
+	return SHOWN_AFFECTION_EFFECTS.filter(effect => effects[effect] && !overEffects.has(effect));
 }
 
 /**

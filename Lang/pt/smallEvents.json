@@ -491,6 +491,10 @@
       "Você cruza com {{playerDisplay}}, que calou para sempre o rugido do Leviatã no nível **{{bossLevel, number}}**. O silêncio das profundezas do mar toma conta de você."
     ],
     "effect": {
+      "fished": [
+        "Você cruza com {{playerDisplay}}, com uma escama colada na testa e um forte cheiro de peixe. Você mantém distância até o cheiro passar.",
+        "{{playerDisplay}} enxuga o rosto na beira da estrada: está na cara que alguém acabou de acertar um peixe em cheio ali. Você segura o riso e segue seu caminho."
+      ],
       "soaked": [
         "Você cruza com {{playerDisplay}}, com a roupa encharcada até os ossos. As botas fazem barulho de esponja a cada passo.",
         "{{playerDisplay}} torce a camisa na beira da estrada. Pela poça no chão, não é a primeira vez.",
@@ -2699,6 +2703,10 @@
       "uma agricultora de bochechas coradas pelo sol aborda você, com um forcado fincado no chão ao lado. Ela diz que se chama Mylène e conta que a colheita foi excepcional neste ano e que já não sabe o que fazer com tantos legumes. "
     ],
     "rewards": {
+      "itemNoGuild": [
+        "Ao saber que você não tem uma guilda onde guardar as saladas, a agricultora revira o celeiro e oferece a você **um objeto** que guardava há muito tempo.",
+        "Sem um armazém de guilda, você não saberia o que fazer com as saladas. Em vez disso, a agricultora entrega a você **um objeto antigo** que encontrou nos campos enquanto arava."
+      ],
       "salad_one": [
         "Ela oferece a você **uma salada** {emote:foods.herbivorousFood} bem fresquinha, que você guarda no armazém da sua guilda."
       ],

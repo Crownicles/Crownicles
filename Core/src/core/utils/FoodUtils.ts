@@ -1,7 +1,8 @@
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import {
-	Guild, Guilds
-} from "../database/game/models/Guild";
+import { Guild } from "../database/game/models/Guild";
+import { LockedRowNotFoundError } from "../../../../Lib/src/locks/withLockedEntities";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { runAfterCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
 import Player from "../database/game/models/Player";
 import {
 	CrowniclesPacket, makePacket
@@ -53,18 +54,30 @@ export async function storeFoodInGuild(response: CrowniclesPacket[], guild: Guil
 }
 
 /**
- * Give food to the guild of the player, read without any lock: a flow that can lock the guild uses storeFoodInGuild
+ * Give food to the guild of the player. The guild is locked once the transaction of the player is committed: locking it
+ * late from there would invert the lock order. A flow which already locked the guild uses storeFoodInGuild
  */
 export async function giveFoodToGuild(response: CrowniclesPacket[], player: Player, selectedFood: string, quantity: number, reason: NumberChangeReason): Promise<void> {
-	const guild = await Guilds.getById(player.guildId);
 	const food = selectedFood as PetFood;
-	if (!guild) {
+	const { guildId } = player;
+	await runAfterCommit(async () => {
+		try {
+			if (guildId) {
+				await Guild.withLocked(guildId, guild => storeFoodInGuild(response, guild, {
+					food, quantity, reason
+				}));
+				return;
+			}
+		}
+		catch (error) {
+			// Thrown after the commit, it would skip the other work waiting for it: the packets and the logs of the player
+			if (!(error instanceof LockedRowNotFoundError)) {
+				CrowniclesLogger.errorWithObj(`Failed to store food in the guild ${guildId}`, error);
+				return;
+			}
+		}
 		response.push(makePacket(NoFoodSpaceInGuildPacket, {
 			food, quantity
 		}));
-		return;
-	}
-	await storeFoodInGuild(response, guild, {
-		food, quantity, reason
 	});
 }

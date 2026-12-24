@@ -1,3 +1,4 @@
+import { StringUtils } from "../utils/StringUtils";
 import {
 	ReactionCollectorRecipeShopSmallEventPacket,
 	RecipeShopSource
@@ -54,7 +55,7 @@ function buildOfferDescription(packet: ReactionCollectorRecipeShopSmallEventPack
 		recipe: formatRecipe(data.recipe, lng),
 		price: data.recipeCost
 	});
-	return `${buildBaseDescription(packet, lng)}\n\n${offerLine}`;
+	return StringUtils.joinParagraphs([buildBaseDescription(packet, lng), offerLine]);
 }
 
 /**

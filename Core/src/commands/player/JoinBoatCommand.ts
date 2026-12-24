@@ -39,6 +39,9 @@ import { withLockedPlayerAndMissionsSafe } from "../../core/utils/withLockedPlay
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { getFightAffectionWarning } from "../../core/alterations/AffectionFight";
+import {
+	endFinishedAlterationsUnderLock, settleFinishedAlterations
+} from "../../core/alterations/PlayerAlterations";
 
 
 /**
@@ -88,6 +91,12 @@ async function canJoinBoat(player: Player, response: CrowniclesPacket[], playerA
  * @param playerActiveObjects
  */
 async function acceptJoinBoatUnderLock(player: Locked<Player>, response: CrowniclesPacket[], playerActiveObjects: PlayerActiveObjects): Promise<void> {
+	// Boarding empties the activity slot: a sleep already over must first give its health and its cure, like in /report
+	await endFinishedAlterationsUnderLock(player, {
+		response,
+		notify: true
+	});
+
 	if (!await canJoinBoat(player, response, playerActiveObjects)) {
 		return;
 	}
@@ -153,6 +162,7 @@ export default class JoinBoatCommand {
 		whereAllowed: [WhereAllowed.CONTINENT]
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandJoinBoatPacketReq, context: PacketContext): Promise<void> {
+		await settleFinishedAlterations(player, response);
 		const playerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
 		if (!await canJoinBoat(player, response, playerActiveObjects)) {
 			return;

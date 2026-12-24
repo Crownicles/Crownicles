@@ -491,6 +491,10 @@
       "Te cruzas con {{playerDisplay}}, que ha acallado para siempre el rugido del Leviatán en el nivel **{{bossLevel, number}}**. El silencio de los mares profundos te embarga."
     ],
     "effect": {
+      "fished": [
+        "Te cruzas con {{playerDisplay}}, con una escama pegada en la frente y un fuerte olor a pescado. Guardas las distancias hasta que el olor se disipa.",
+        "{{playerDisplay}} se seca la cara al borde del camino: está claro que alguien acaba de lanzarle un pescado en plena cara. Contienes la risa y sigues tu camino."
+      ],
       "soaked": [
         "Te cruzas con {{playerDisplay}}, con la ropa calada hasta los huesos. Sus botas suenan como esponjas a cada paso.",
         "{{playerDisplay}} escurre su camisa al borde del camino. A juzgar por el charco, no es la primera vez.",
@@ -2699,6 +2703,10 @@
       "una campesina con las mejillas enrojecidas por el sol se acerca a ti, con una horca clavada en la tierra a su lado. Dice llamarse Mylène y te cuenta que la cosecha de esta temporada ha sido excepcional y que ya no sabe qué hacer con todas sus hortalizas. "
     ],
     "rewards": {
+      "itemNoGuild": [
+        "Al saber que no tienes un gremio donde guardar sus ensaladas, la granjera rebusca en su granero y te ofrece **un objeto** que lleva mucho tiempo guardando.",
+        "Sin almacén de gremio, no sabrías qué hacer con sus ensaladas. La granjera te entrega en su lugar **un viejo objeto** encontrado en sus campos durante el arado."
+      ],
       "salad_one": [
         "Te ofrece **una ensalada fresca** {emote:foods.herbivorousFood} que guardas en el almacén de tu gremio."
       ],

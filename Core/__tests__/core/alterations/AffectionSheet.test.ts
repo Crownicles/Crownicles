@@ -116,6 +116,22 @@ describe("The sheet of an affection", () => {
 		});
 	});
 
+	it.each([
+		[Effect.SCARED, "fearful"],
+		[Effect.LOST, "disoriented"],
+		[Effect.DRUNK, "impairedJudgement"]
+	])("no longer announces the refusals of %s once it only waits for its trigger", async (effect, refusal) => {
+		const lasting = affection(effect);
+		expect((await sheetOf(lasting))?.effects).toContain(refusal);
+
+		const waiting = await sheetOf({
+			...lasting, affectionEndDate: new Date(NOW - 1), affectionLastsUntilTrigger: true
+		});
+
+		expect(waiting?.affectionId).toBe(effect.id);
+		expect(waiting?.effects).not.toContain(refusal);
+	});
+
 	it("finds a cooked remedy in the inventory, or to cook when its recipe is known", async () => {
 		vi.mocked(getCookedRemedyLocation)
 			.mockResolvedValueOnce({
@@ -285,7 +301,7 @@ describe("The sheet of an affection", () => {
 			affectionId: Effect.SCARED.id,
 			pendingTrigger: Effect.SCARED.minimumDurationTrigger,
 			endTime: NOW - HOUR_MS,
-			effects: ["fearful"]
+			effects: []
 		});
 	});
 

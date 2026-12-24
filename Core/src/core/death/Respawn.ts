@@ -16,7 +16,7 @@ import {
 	getDebtCap, getFullRecoveryTime, getRespawnHealth, getRespawnHealthRatio, getRespawnScoreLoss, settleRepairBill
 } from "../../../../Lib/src/utils/RespawnUtils";
 import {
-	asMilliseconds, Millisecond
+	asMilliseconds, Millisecond, millisecondsToMinutes
 } from "../../../../Lib/src/utils/TimeUtils";
 import { ReactionCollectorRespawnData } from "../../../../Lib/src/packets/interaction/ReactionCollectorRespawn";
 import { RepairBillSettlement } from "../../../../Lib/src/types/RepairBill";
@@ -176,20 +176,39 @@ async function restartTravelUnderLock(player: Locked<Player>): Promise<void> {
 	await Maps.startTravel(player, newLink, Date.now());
 }
 
+/**
+ * The alteration of the lethal outcome as it runs once given back. An affection can have merged with the one the player
+ * kept through the death, or only prolonged it: the slot tells which one the player has, and until when
+ */
+function givenBackAlterationData(player: Player, {
+	effect, lostTime
+}: LethalAlteration): Pick<CommandRespawnPacketRes, "alteration"> {
+	if (!effect.isAffection()) {
+		return {
+			alteration: {
+				effectId: effect.id,
+				duration: TravelTime.getEffectDuration(effect, lostTime)
+			}
+		};
+	}
+	const affection = player.getAffection();
+	return affection
+		? {
+			alteration: {
+				effectId: affection.id,
+				duration: Math.ceil(millisecondsToMinutes(player.affectionRemainingTime()))
+			}
+		}
+		: {};
+}
+
 function buildRespawnPacket(player: Locked<Player>, cost: RespawnCost, alteration: LethalAlteration | null): CommandRespawnPacketRes {
 	return makePacket(CommandRespawnPacketRes, {
 		...chargesOf(cost),
 		health: player.getHealth(),
 		maxHealth: player.getMaxHealth(),
 		restedHealth: cost.restedHealth,
-		...alteration
-			? {
-				alteration: {
-					effectId: alteration.effect.id,
-					duration: TravelTime.getEffectDuration(alteration.effect, alteration.lostTime)
-				}
-			}
-			: {}
+		...alteration ? givenBackAlterationData(player, alteration) : {}
 	});
 }
 

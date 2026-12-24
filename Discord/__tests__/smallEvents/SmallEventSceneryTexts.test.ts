@@ -248,6 +248,7 @@ const SMALL_EVENTS: (() => CrowniclesPacket)[] = [
 	(): CrowniclesPacket => makePacket(SmallEventFarmerPacket, {
 		interactionName: "salad", amount: 2
 	}),
+	...["item", "itemNoGuild"].map(interactionName => (): CrowniclesPacket => makePacket(SmallEventFarmerPacket, { interactionName })),
 	...[true, false].map(isFirstEncounter => (): CrowniclesPacket => makePacket(SmallEventGardenerPacket, {
 		interactionName: GARDENER_INTERACTIONS.ADVICE, plantId: 0, materialId: 0, cost: 0, conditionKey: SEED_CONDITION_FAILURE.NEED_GARDEN, isFirstEncounter
 	})),

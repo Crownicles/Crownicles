@@ -53,6 +53,7 @@
     "witchChoose": "elección de una acción para la bruja",
     "altarSmallEvent": "contribución al altar del Oráculo",
     "arenaVeteranSmallEvent": "respuesta al duelo propuesto por Brann",
+    "interactOtherPlayersSmallEvent": "respuesta al jugador que pide una moneda",
     "badPetSmallEvent": "reacción ante el enano hostil Moltiar",
     "limogesSmallEvent": "respuesta a las preguntas del viajero encapuchado",
     "respawn": "elección del momento de tu regreso"

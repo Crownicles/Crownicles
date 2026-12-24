@@ -74,7 +74,7 @@ type EffectDefinition = {
 /**
  * Sleep an affection puts the character in (dead drunk)
  */
-export type AffectionSleep = {
+type AffectionSleep = {
 	minutes: number;
 
 	// The affection the character keeps when woken up before the end of the sleep

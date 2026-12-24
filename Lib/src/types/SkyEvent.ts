@@ -33,7 +33,7 @@ export type SkyRoad = {
 /**
  * A fireball and the road it fell on
  */
-export type SkyFireball = SkyRoad & {
+type SkyFireball = SkyRoad & {
 
 	/** Energy of the impact, in kilotons of TNT */
 	impactEnergy: number;

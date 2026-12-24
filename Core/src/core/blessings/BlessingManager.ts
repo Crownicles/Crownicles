@@ -19,14 +19,21 @@ import {
 import {
 	asHours, asMinutes, Day
 } from "../../../../Lib/src/types/TimeTypes";
-import { PlayerMissionsInfo } from "../database/game/models/PlayerMissionsInfo";
+import {
+	PlayerMissionsInfo, PlayerMissionsInfos
+} from "../database/game/models/PlayerMissionsInfo";
 import {
 	Op, Transaction
 } from "sequelize";
-import { DailyMissions } from "../database/game/models/DailyMission";
+import {
+	DailyMission, DailyMissions
+} from "../database/game/models/DailyMission";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import { Players } from "../database/game/models/Player";
+import {
+	Player, Players
+} from "../database/game/models/Player";
+import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { SkyAsteroid } from "../../../../Lib/src/types/SkyEvent";
 import { grazerPoolShare } from "../sky/SkyPlanning";
@@ -55,6 +62,14 @@ type Offering = PoolShare & {
 
 	/** Times the money weighs in the pool, more than once while a grazer makes the Echo Stones vibrate */
 	weight?: number;
+};
+
+/**
+ * Who triggered a blessing, and whether they had completed their daily mission by then
+ */
+type BlessingTrigger = {
+	keycloakId: string;
+	hadCompletedMission: boolean;
 };
 
 /** Total amount given by each player (keycloakId -> amount) */
@@ -434,7 +449,7 @@ export class BlessingManager {
 
 		// Apply one-time effects
 		if (blessingType === BlessingType.DAILY_MISSION) {
-			await this.applyRetroactiveDailyMission();
+			await this.scheduleRetroactiveDailyMission(triggeredByKeycloakId);
 		}
 	}
 
@@ -567,15 +582,36 @@ export class BlessingManager {
 	}
 
 	/**
+	 * Pay the retroactive daily mission bonus once the blessing is committed, hence visible to everyone: from then on, a
+	 * player completing their mission gets the doubled reward by themself. Each player is paid in their own transaction,
+	 * instead of locking all of them in the one of the offering
+	 * @param triggeredByKeycloakId - Their own transaction already sees the blessing: a mission they complete later in it
+	 * is doubled right away, so what they did before is read now
+	 */
+	private async scheduleRetroactiveDailyMission(triggeredByKeycloakId: string): Promise<void> {
+		const player = await Players.getByKeycloakId(triggeredByKeycloakId);
+		const missionInfo = player && await PlayerMissionsInfos.getOfPlayer(player.id);
+		const trigger: BlessingTrigger = {
+			keycloakId: triggeredByKeycloakId, hadCompletedMission: Boolean(missionInfo?.hasCompletedDailyMission())
+		};
+		scheduleAfterCommit(
+			() => this.applyRetroactiveDailyMission(new Date(), trigger),
+			error => CrowniclesLogger.errorWithObj("Retroactive daily mission bonus failed", error)
+		);
+	}
+
+	/**
 	 * Effect #9: Apply retroactive daily mission bonus to players who already completed today.
 	 * Automatically gives the bonus to all eligible players — no manual claim needed.
+	 * @param blessingStart - The players who completed their mission from then on already got the doubled reward
+	 * @param trigger
 	 */
-	private async applyRetroactiveDailyMission(): Promise<void> {
-		const todayStart = getTodayMidnight();
-
+	private async applyRetroactiveDailyMission(blessingStart: Date, trigger: BlessingTrigger): Promise<void> {
 		const completedToday = await PlayerMissionsInfo.findAll({
 			where: {
-				lastDailyMissionCompleted: { [Op.gte]: todayStart }
+				lastDailyMissionCompleted: {
+					[Op.gte]: getTodayMidnight(), [Op.lt]: blessingStart
+				}
 			}
 		});
 
@@ -584,35 +620,40 @@ export class BlessingManager {
 		}
 
 		const dailyMission = await DailyMissions.getOrGenerate();
-		const gemsWon = dailyMission.gemsToWin;
-		const xpWon = dailyMission.xpToWin;
-		const moneyWon = Math.round(dailyMission.moneyToWin * Constants.MISSIONS.DAILY_MISSION_MONEY_MULTIPLIER);
-		const pointsWon = Math.round(dailyMission.pointsToWin * Constants.MISSIONS.DAILY_MISSION_POINTS_MULTIPLIER);
+		for (const { playerId } of completedToday) {
+			try {
+				await withLockedPlayerAndMissions(playerId, player => this.payDailyMissionAgainUnderLock(player, dailyMission, trigger));
+			}
+			catch (error) {
+				CrowniclesLogger.errorWithObj(`Retroactive daily mission bonus of player ${playerId} failed`, error);
+			}
+		}
+	}
 
-		const players = await Promise.all(completedToday.map(m => Players.getById(m.playerId)));
+	private async payDailyMissionAgainUnderLock(player: Locked<Player>, dailyMission: DailyMission, trigger: BlessingTrigger): Promise<void> {
+		if (player.keycloakId === trigger.keycloakId && !trigger.hadCompletedMission) {
+			return;
+		}
+		const discardedResponse: CrowniclesPacket[] = [];
+		const missionInfo = await PlayerMissionsInfos.getOfPlayer(player.id);
 
-		await Promise.all(completedToday.map(async (missionInfo, index) => {
-			const player = players[index];
-			const discardedResponse: CrowniclesPacket[] = [];
-
-			await missionInfo.addGems(gemsWon, player.keycloakId, NumberChangeReason.BLESSING);
-			await player.addExperience({
-				amount: xpWon,
-				response: discardedResponse,
-				reason: NumberChangeReason.BLESSING
-			});
-			await player.addMoney({
-				amount: moneyWon,
-				response: discardedResponse,
-				reason: NumberChangeReason.BLESSING
-			});
-			await player.addScore({
-				amount: pointsWon,
-				response: discardedResponse,
-				reason: NumberChangeReason.BLESSING
-			});
-			await player.save();
-		}));
+		await missionInfo.addGems(dailyMission.gemsToWin, player.keycloakId, NumberChangeReason.BLESSING);
+		await player.addExperience({
+			amount: dailyMission.xpToWin,
+			response: discardedResponse,
+			reason: NumberChangeReason.BLESSING
+		});
+		await player.addMoney({
+			amount: Math.round(dailyMission.moneyToWin * Constants.MISSIONS.DAILY_MISSION_MONEY_MULTIPLIER),
+			response: discardedResponse,
+			reason: NumberChangeReason.BLESSING
+		});
+		await player.addScore({
+			amount: Math.round(dailyMission.pointsToWin * Constants.MISSIONS.DAILY_MISSION_POINTS_MULTIPLIER),
+			response: discardedResponse,
+			reason: NumberChangeReason.BLESSING
+		});
+		await player.save();
 	}
 
 	/**
@@ -744,7 +785,7 @@ export class BlessingManager {
 
 		// Apply one-time effects
 		if (type === BlessingType.DAILY_MISSION) {
-			await this.applyRetroactiveDailyMission();
+			await this.scheduleRetroactiveDailyMission(keycloakId);
 		}
 	}
 

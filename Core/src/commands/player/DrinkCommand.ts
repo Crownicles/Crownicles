@@ -22,9 +22,8 @@ import {
 import { BlockingUtils } from "../../core/utils/BlockingUtils";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { ReactionCollectorRefuseReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
-import {
-	checkDrinkPotionMissions, consumePotion, drinkHealthPotion
-} from "../../core/utils/ItemUtils";
+import { consumePotion } from "../../core/utils/ItemUtils";
+import { canDrinkTimePotion } from "../../core/utils/TimePotionUtils";
 import {
 	ReactionCollectorDrink,
 	ReactionCollectorDrinkReaction
@@ -38,14 +37,6 @@ import {
 	buildDrinkChoices, DrinkChoice
 } from "./InventoryPotionUtils";
 import { bufferUntilCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
-
-/**
- * A time potion moves the travel on: not in a city, and not during an activity it cannot shorten (no drinking while
- * asleep)
- */
-function canDrinkTimePotion(player: Player): boolean {
-	return !player.insideCity && player.canShortenActivityWithTimePotion();
-}
 
 async function getDrinkablePotions(player: Player): Promise<InventorySlot[]> {
 	return (await InventorySlots.getOfPlayer(player.id, true)).filter(item => {
@@ -62,10 +53,6 @@ async function drinkPotionOfSlot(response: CrowniclesPacket[], player: Player, c
 		potionSlot, secondSlot, reaction
 	} = choice;
 	const potion = potionSlot.getItem() as Potion;
-	if (potion.nature === ItemNature.HEALTH) {
-		await drinkHealthPotion(response, potion, player, potionSlot.slot);
-		return;
-	}
 	if (potion.isRemedy()) {
 		await runUnderAlterationsLock(player, locked => bufferUntilCommit(response, packets => drinkRemedyUnderLock(locked, {
 			slot: potionSlot.slot,
@@ -78,10 +65,7 @@ async function drinkPotionOfSlot(response: CrowniclesPacket[], player: Player, c
 		})));
 		return;
 	}
-	await consumePotion(response, potion, player, await InventorySlots.getPlayerActiveObjects(player.id));
-	await player.drinkPotion(potionSlot.slot);
-	await player.save();
-	await checkDrinkPotionMissions(response, player, potion, await InventorySlots.getOfPlayer(player.id, true));
+	await consumePotion(response, potion, player, potionSlot.slot);
 }
 
 function getDrinkEndCallback(player: Player, choices: DrinkChoice[]): EndCallback {

@@ -4,6 +4,9 @@ export abstract class BigEventConstants {
 	 */
 	static readonly MONEY_USAGE_TAG = "moneyUsage";
 
+	/** Tag of the outcomes offering a feast, which cures like a meal */
+	static readonly BIG_FEAST_TAG = "bigFeast";
+
 	/**
 	 * Largest share of its written amount by which the health or the money of an outcome varies, up or down
 	 */

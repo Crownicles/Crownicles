@@ -491,6 +491,10 @@
       "Incrociate {{playerDisplay}}, che ha messo a tacere per sempre il ruggito del Leviatano al livello **{{bossLevel, number}}**. Il silenzio dei mari profondi vi coglie."
     ],
     "effect": {
+      "fished": [
+        "Incrociate {{playerDisplay}}, con una squama appiccicata alla fronte e un forte odore di pesce. Mantenete le distanze finché l'odore non svanisce.",
+        "{{playerDisplay}} si asciuga il viso sul ciglio della strada: è chiaro che qualcuno ha appena lanciato un pesce proprio in quella direzione. Trattenete una risata e proseguite per la vostra strada."
+      ],
       "soaked": [
         "Incrociate {{playerDisplay}}, zuppo fino alle ossa. A ogni passo i suoi stivali fanno un rumore di spugna.",
         "{{playerDisplay}} strizza la camicia sul ciglio della strada. A giudicare dalla pozzanghera, non è la prima volta.",
@@ -2699,6 +2703,10 @@
       "una contadina con le guance arrossate dal sole si avvicina a voi, con un forcone conficcato nel terreno accanto. Dice di chiamarsi Mylène e racconta che il raccolto di questa stagione è stato eccezionale e che non sa più che farsene di tutta la verdura. "
     ],
     "rewards": {
+      "itemNoGuild": [
+        "Saputo che non avete una gilda in cui conservare le sue insalate, la contadina rovista nel suo granaio e vi offre **un oggetto** che teneva da parte da molto tempo.",
+        "Senza un magazzino di gilda, non sapreste che fare delle sue insalate. La contadina vi porge invece **un vecchio oggetto** trovato nei suoi campi durante l'aratura."
+      ],
       "salad_one": [
         "Vi offre **un'insalata fresca** {emote:foods.herbivorousFood} che riponete nel magazzino della vostra gilda."
       ],

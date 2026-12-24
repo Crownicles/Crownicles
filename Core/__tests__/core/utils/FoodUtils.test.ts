@@ -4,9 +4,10 @@ import {
 import {
 	getFoodIndexOf, giveFoodToGuild, storeFoodInGuild
 } from "../../../src/core/utils/FoodUtils";
-import {
-	Guild, Guilds
-} from "../../../src/core/database/game/models/Guild";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { runInFakeTransaction } from "../FakeTransaction";
+import { LockedRowNotFoundError } from "../../../../Lib/src/locks/withLockedEntities";
+import { Guild } from "../../../src/core/database/game/models/Guild";
 import Player from "../../../src/core/database/game/models/Player";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { PetFood } from "../../../../Lib/src/types/PetFood";
@@ -81,23 +82,51 @@ describe('FoodUtils', () => {
 
 		it("stores the food in the guild of the player", async () => {
 			const guild = guildWithMeat(0);
-			vi.spyOn(Guilds, "getById").mockResolvedValue(guild);
+			vi.spyOn(Guild, "withLocked").mockImplementation((_id, body) => body(guild));
 			const response: CrowniclesPacket[] = [];
 
 			await giveFoodToGuild(response, { guildId: 4 } as Player, PetFood.MEAT, 3, NumberChangeReason.SMALL_EVENT);
 
-			expect(Guilds.getById).toHaveBeenCalledWith(4);
+			expect(Guild.withLocked).toHaveBeenCalledWith(4, expect.any(Function));
 			expect(guild.stored).toBe(3);
 			expect(response[0]).toBeInstanceOf(GiveFoodToGuildPacket);
 		});
 
-		it("says the food is lost when the guild no longer exists", async () => {
-			vi.spyOn(Guilds, "getById").mockResolvedValue(null);
+		it("locks the guild only once the transaction of the player is committed", async () => {
+			const guild = guildWithMeat(0);
+			vi.spyOn(Guild, "withLocked").mockImplementation((_id, body) => body(guild));
+			const response: CrowniclesPacket[] = [];
+
+			await runInFakeTransaction(async () => {
+				await giveFoodToGuild(response, { guildId: 4 } as Player, PetFood.MEAT, 3, NumberChangeReason.SMALL_EVENT);
+				expect(Guild.withLocked).not.toHaveBeenCalled();
+			});
+
+			expect(guild.stored).toBe(3);
+			expect(response).toHaveLength(1);
+		});
+
+		it.each([
+			["the guild no longer exists", 4],
+			["the player has no guild", null]
+		])("says the food is lost when %s", async (_case, guildId) => {
+			vi.spyOn(Guild, "withLocked").mockRejectedValue(new LockedRowNotFoundError("guilds", 4));
+			const response: CrowniclesPacket[] = [];
+
+			await giveFoodToGuild(response, { guildId } as Player, PetFood.MEAT, 3, NumberChangeReason.SMALL_EVENT);
+
+			expect(response).toEqual([expect.any(NoFoodSpaceInGuildPacket)]);
+		});
+
+		it("logs a failure instead of breaking the rest of the committed transaction", async () => {
+			vi.spyOn(Guild, "withLocked").mockRejectedValue(new Error("lock timeout"));
+			const logError = vi.spyOn(CrowniclesLogger, "errorWithObj").mockImplementation(() => undefined);
 			const response: CrowniclesPacket[] = [];
 
 			await giveFoodToGuild(response, { guildId: 4 } as Player, PetFood.MEAT, 3, NumberChangeReason.SMALL_EVENT);
 
-			expect(response[0]).toBeInstanceOf(NoFoodSpaceInGuildPacket);
+			expect(logError).toHaveBeenCalledOnce();
+			expect(response).toEqual([]);
 		});
 	});
 });

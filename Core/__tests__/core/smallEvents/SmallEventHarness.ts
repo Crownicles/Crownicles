@@ -64,6 +64,7 @@ export type TestPlayer = {
 	getAffection: ReturnType<typeof vi.fn>;
 	getAffectionEffects: ReturnType<typeof vi.fn>;
 	getAffectionInheritance: ReturnType<typeof vi.fn>;
+	affectionRemainingTime: ReturnType<typeof vi.fn>;
 };
 
 type NumericField = "money" | "health" | "experience" | "score" | "rage" | "tokens" | "karma";
@@ -99,6 +100,7 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 
 	// The effects of the affection the test gives, without any inherited from a fusion
 	player.getAffectionEffects ??= vi.fn(() => player.getAffection()?.effects ?? null);
+	player.affectionRemainingTime ??= vi.fn(() => 1);
 	player.getAffectionInheritance ??= vi.fn(() => []);
 	player.addMoney = vi.fn((parameters: EditValueParameters): Promise<TestPlayer> => {
 		if (!parameters.ignoreBlessing) {
@@ -117,9 +119,9 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 	player.addScore = mutate("score");
 	player.addRage = mutate("rage");
 	player.addTokens = mutate("tokens");
-	player.addKarma = vi.fn((amount: number): Promise<void> => {
+	player.addKarma = vi.fn((amount: number): Promise<number> => {
 		player.karma += amount;
-		return Promise.resolve();
+		return Promise.resolve(amount);
 	});
 	player.spendMoney = vi.fn((parameters: EditValueParameters): Promise<TestPlayer> => {
 		player.money -= Math.abs(parameters.amount);

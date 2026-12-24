@@ -114,6 +114,32 @@ describe("migration 092: the affections of the players move to their own slot", 
 		expect(occupied.affectionId).toBe(Effect.NO_EFFECT.id);
 	});
 
+	it("advances the notification of the arrival with the trip, only when the affection was still running", async () => {
+		const now = Math.floor(Date.now() / 1000) * 1000;
+		const arrival = now + 5 * HOUR_MS;
+		const notifications = env.crownicles.gameDatabase.sequelize.models.ScheduledReportNotification;
+		const [running, over] = await Promise.all([HOUR_MS, -HOUR_MS].map((endOffset, index) => Player.create({
+			keycloakId: `migration-notified-${index}`,
+			effectId: Effect.INJURED.id,
+			effectDuration: 180,
+			effectEndDate: new Date(now + endOffset),
+			startTravelDate: new Date(now - 5 * HOUR_MS)
+		})));
+		await notifications.destroy({ where: {} });
+		await notifications.bulkCreate([running, over].map(player => ({
+			playerId: player.id, keycloakId: player.keycloakId, mapId: 1, scheduledAt: new Date(arrival)
+		})));
+
+		await migration.down({ context: queryInterface });
+		await migration.up({ context: queryInterface });
+		const elapsedMs = Date.now() - now;
+
+		const scheduledAt = async (player: PlayerType): Promise<Date> =>
+			(await notifications.findOne({ where: { playerId: player.id }, rejectOnEmpty: true })).get("scheduledAt") as Date;
+		expectClose(await scheduledAt(running), arrival - HOUR_MS, elapsedMs);
+		expect((await scheduledAt(over)).valueOf()).toBe(arrival);
+	});
+
 	it("can be run again after stopping between two columns", async () => {
 		await migration.down({ context: queryInterface });
 		await queryInterface.addColumn("players", "affectionId", {

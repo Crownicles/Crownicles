@@ -152,7 +152,8 @@ function rebuildStartingState(affection: Effect, outcome: FightStartingStateOutc
 /**
  * What the affection of a fighter did in a past fight, from what the logs keep: the affection, the outcome of its
  * starting state and whether the weapon softened its background effects. Null when the affection no longer exists or did
- * nothing
+ * nothing. The effects inherited from a replaced fusion are not logged: only the healing Famélique can keep from
+ * Affaibli is missing here
  * @param affectionId
  * @param outcome - Null when the affection gave no starting state
  * @param softened - Whether the weapon of the opposite element softened its background effects

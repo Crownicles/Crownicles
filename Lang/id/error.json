@@ -54,6 +54,7 @@
     "witchChoose": "memilih tindakan untuk penyihir",
     "altarSmallEvent": "menyumbang ke altar sang Peramal",
     "arenaVeteranSmallEvent": "menjawab tantangan duel dari Brann",
+    "interactOtherPlayersSmallEvent": "jawaban untuk pemain yang meminta sekeping koin",
     "badPetSmallEvent": "menanggapi Moltiar si kurcaci galak",
     "limogesSmallEvent": "menjawab pertanyaan pengelana bertudung"
   },

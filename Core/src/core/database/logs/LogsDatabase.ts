@@ -150,6 +150,13 @@ import {
 } from "./LogsCityLogger";
 import { transactionBelongsToSequelize } from "./LogsForeignTransactionGuard";
 import { MapCache } from "../../maps/MapCache";
+import { LogsPlayersKarma } from "./models/LogsPlayersKarma";
+import {
+	LogsDeathLogger, RespawnLogParams
+} from "./LogsDeathLogger";
+import {
+	AlterationEndLog, LogsAlterationEndLogger
+} from "./LogsAlterationEndLogger";
 
 /**
  * Data structure for expedition log entries
@@ -222,13 +229,6 @@ export interface LoggedBigEventOutcome {
 	 */
 	introVariant?: string;
 }
-import { LogsPlayersKarma } from "./models/LogsPlayersKarma";
-import {
-	LogsDeathLogger, RespawnLogParams
-} from "./LogsDeathLogger";
-import {
-	AlterationEndLog, LogsAlterationEndLogger
-} from "./LogsAlterationEndLogger";
 
 /**
  * This class is used to log all the changes in the game database
