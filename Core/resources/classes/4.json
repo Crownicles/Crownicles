@@ -13,5 +13,8 @@
     "simpleAttack",
     "intenseAttack",
     "defenseBuff"
+  ],
+  "tags": [
+    "armored"
   ]
 }

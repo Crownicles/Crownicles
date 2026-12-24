@@ -18,6 +18,9 @@ import {
 import {
 	EventTraceReference, EventTraces
 } from "./EventTraces";
+import {
+	isEquipmentCarried, OutcomeEquipment
+} from "./OutcomeEquipment";
 import { BigEventConstants } from "../../../../Lib/src/constants/BigEventConstants";
 
 /**
@@ -98,6 +101,11 @@ export type OutcomeRequirements = {
 	 * The equipped weapon has at least one of these item tags (blunt, fire, ranged…)
 	 */
 	weaponTags?: string[];
+
+	/**
+	 * What the text tells the player carries: a weapon, a heavy armor. A high stat does not guarantee it, a potion can give it
+	 */
+	equipment?: OutcomeEquipment[];
 
 	/**
 	 * The player owns at least one of these badges (only the badges of EVENT_OUTCOME_BADGES)
@@ -212,14 +220,15 @@ function areStatRequirementsValid(
 		[req.armorLevel, playerActiveObjects.armor?.itemLevel ?? 0]
 	];
 	return rangeChecks.every(([range, value]) => isRangeValid(range, value))
-		&& areEquipmentRequirementsValid(req, playerActiveObjects)
+		&& areEquipmentRequirementsValid(req, player, playerActiveObjects)
 		&& (!req.energyPercent || isRangeValid(req.energyPercent, Math.floor(player.getRatioCumulativeEnergy(playerActiveObjects) * 100)))
 		&& isClassValid(req.validClassIds, player.class)
 		&& isPetOwnershipValid(req.hasPet, player);
 }
 
-function areEquipmentRequirementsValid(req: OutcomeRequirements, playerActiveObjects: PlayerActiveObjects): boolean {
+function areEquipmentRequirementsValid(req: OutcomeRequirements, player: Player, playerActiveObjects: PlayerActiveObjects): boolean {
 	return isEnchantmentValid(req.enchantment, playerActiveObjects)
+		&& isEquipmentCarried(req.equipment ?? [], player, playerActiveObjects)
 		&& (!req.weaponTags || req.weaponTags.some(tag => playerActiveObjects.weapon?.item.tags?.includes(tag)));
 }
 

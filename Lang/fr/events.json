@@ -308,7 +308,7 @@
           "5": "Un garde compare votre visage à un avis de recherche, puis siffle ses collègues. Le temps qu'ils réagissent, vous avez déjà disparu dans une ruelle, et vous quittez la ville sans qu'ils vous revoient.",
           "6": "Un sergent vous confie un ivrogne endormi sur un banc, le temps de finir sa ronde. L'homme se réveille, vous prend pour son cousin et vous serre dans ses bras sans plus vous lâcher. À son retour, le sergent éclate de rire et vous remercie pour votre patience.",
           "7": "Les gardes vous envoient aider un marchand dont la charrette a perdu une roue au milieu de la grande rue. Vous la soulevez avec deux gardes, le temps qu'il remette la roue en place, et le marchand vous glisse quelques pièces pour la peine.",
-          "8": "Le sergent qui veille au carrefour remarque votre armure, améliorée bien des fois. Admiratif, il fait venir les jeunes gardes de sa ronde et vous fait rester un moment devant eux, le temps de leur en montrer chaque renfort. Pour votre patience, il vous glisse quelques pièces.",
+          "8": "Le sergent qui veille au carrefour remarque votre équipement, amélioré bien des fois. Admiratif, il fait venir les jeunes gardes de sa ronde et vous fait rester un moment devant eux, le temps de leur en montrer chaque renfort. Pour votre patience, il vous glisse quelques pièces.",
           "9": "Le sergent qui veille au carrefour vous reconnaît : c'est le garde qui, dans une ruelle, vous avait glissé une bourse volée en guise d'acompte, promu depuis. Il vous emmène sur sa ronde : à chaque échoppe, le marchand lui remet quelques pièces sans un mot. À la fin, il vous glisse une part de la collecte, pour votre silence."
         }
       },
@@ -470,7 +470,7 @@
           "2": "Sous le vieux ponton, une forme sombre repose au fond de l'eau. Vous avez fouillé assez de ruines pour reconnaître une barge coulée. Vous plongez plusieurs fois et remontez de l'épave une bourse et un objet.",
           "3": "Votre hippopotame se jette dans la rivière dans une grande gerbe d'eau. Vous le rejoignez, et la baignade vous fait du bien. Il refait surface un peu plus loin, un objet brillant entre les dents, et le laisse tomber à vos pieds.",
           "4": "En aval, la berge se perd dans les vasières où grouillent les crabes. Vous en attrapez une poignée et les faites griller sur un petit feu, avec les herbes de la rive qui relèvent leur goût. Ce repas improvisé vous redonne des forces.",
-          "5": "Au pied du vieux ponton, un objet tombé dans la rivière dépasse de la vase, mais des crabes grouillent tout autour. Plutôt que d'y mettre la main, vous tendez votre arme vers eux. Une goutte verdâtre perle sur le métal, et les crabes s'en écartent en filant de travers. Vous ramassez l'objet sans vous faire pincer.",
+          "5": "Au pied du vieux ponton, un objet tombé dans la rivière dépasse de la vase, mais des crabes grouillent tout autour. Plutôt que d'y mettre la main, vous tendez votre arme vers eux. Une goutte verdâtre y perle, et les crabes s'en écartent en filant de travers. Vous ramassez l'objet sans vous faire pincer.",
           "6": "En retournant une pierre de la berge, vous dérangez un gros crabe qui vous pince le doigt et ne lâche plus prise. Le temps de vous en défaire, vous avez fait fuir tout ce qui vivait alentour, et vous repartez les mains vides, le doigt tout rouge."
         }
       },
@@ -667,7 +667,7 @@
           "3": "Vous frottez la viande d'herbes cueillies au bord du chemin et la faites rôtir lentement. Le renard, d'ordinaire dur et fort en goût, devient un vrai repas. Vous repartez requinqué.",
           "4": "Le feu allumé, vous soulevez le renard par les pattes. Le corps est pris d'un dernier spasme et vous échappe des mains. Il tombe dans le feu, et en voulant le rattraper, vous plongez la main en plein dans les braises. Vous repartez la main bandée et le ventre vide.",
           "5": "Attiré par l'odeur de la viande, votre familier s'assoit près du feu, la truffe levée, et ne quitte plus la broche des yeux. Vous finissez par lui lancer quelques morceaux. Vous mangez un peu moins, mais le repas, partagé, vous fait du bien à tous les deux.",
-          "6": "Plutôt que de chercher du bois, vous posez votre arme à plat sur deux pierres et y étalez les morceaux de renard. Le métal se met à rougeoyer, et la viande grésille et cuit à cœur en quelques instants, sans brûler. Pour un renard trouvé au bord du chemin, c'est presque bon.",
+          "6": "Plutôt que de chercher du bois, vous posez votre arme à plat sur deux pierres et y étalez les morceaux de renard. Elle se met à rougeoyer, et la viande grésille et cuit à cœur en quelques instants, sans brûler. Pour un renard trouvé au bord du chemin, c'est presque bon.",
           "7": "Vous ramassez du bois pour le feu. À votre retour, votre renard est assis devant la dépouille et vous fixe sans bouger. Vous n'avez plus le cœur à la faire cuire, et vous repartez le ventre vide."
         }
       },
@@ -1932,7 +1932,7 @@
           "7": "Le bijoutier a entendu parler de vous : vous auriez fait reforger une simple babiole jusqu'à en faire une merveille. Fasciné, il vous interroge sur chaque étape du travail, puis vous offre l'un des plus beaux objets de sa boutique pour vous remercier.",
           "8": "Votre bourse est bien légère : pendant que vous parlez de pierres avec le vieil homme, vous sortez de votre sac une pierre précieuse et la lui proposez. Ses yeux s'allument. Il l'examine longuement sous sa loupe et vous demande d'où elle vient. Votre parole lui suffit : il vous la rachète à bon prix.",
           "9": "Pendant que vous discutez, votre corbeau saute sur le comptoir, attrape une bague dans son bec et s'envole pour se percher sur un toit. Il vous faut un moment pour le faire redescendre, et il lâche la bague sur les pavés : une pierre s'en détache. Vous ramassez le tout et payez la réparation au bijoutier.",
-          "10": "Pendant que vous parlez, le vieil artisan ne quitte pas votre armure des yeux. Il vous demande la permission de l'étudier à la loupe : un forgeron l'a retravaillée bien des fois, avec une finesse qu'il croyait réservée aux bijoutiers. Ravi de cette découverte, il vous offre un objet de sa réserve.",
+          "10": "Pendant que vous parlez, le vieil artisan ne quitte pas votre équipement des yeux. Il vous demande la permission de l'étudier à la loupe : un forgeron l'a retravaillé bien des fois, avec une finesse qu'il croyait réservée aux bijoutiers. Ravi de cette découverte, il vous offre un objet de sa réserve.",
           "11": "En parlant de son métier, le vieil artisan se plaint de manquer de poudre d'argent pour souder ses fermoirs. Vous en avez justement un peu dans votre sac : il vous donne en échange un objet de sa vitrine."
         }
       },
@@ -5837,7 +5837,7 @@
           "6": "Une perche finit par mordre à votre ligne de fortune. Vous la videz, allumez un feu et attendez qu'il baisse pour la cuire sur les braises : la peau dore sans que la chair sèche. Vous savourez ce repas au bord de l'eau, puis repartez requinqué.",
           "7": "Vous sortez de votre sac une poignée de baies de sureau et en accrochez une à votre ligne de fortune. Les gardons mordent à chaque lancer. Ils sont minuscules : vous en faites un en-cas et les mangez grillés au bord de l'eau.",
           "8": "Vous allez accrocher un ver à votre ligne de fortune, mais votre raton laveur vous le prend des mains. Il le trempe dans le lac et le frotte longuement entre ses pattes jusqu'à ce que le ver lui échappe. Votre familier recommence avec chaque ver que vous déterrez. Vous finissez par renoncer en riant.",
-          "9": "Votre aigle vous regarde nouer votre ficelle, chercher un ver, rater votre premier lancer, puis le deuxième. Au troisième, il soupire, du moins on le jurerait. Il s'envole, plonge et revient déposer une perche à vos pieds. Vous rangez votre canne sans un mot et faites griller son poisson.",
+          "9": "Votre aigle vous regarde nouer votre ficelle, chercher un ver, rater votre premier lancer, puis le deuxième. Au troisième, il soupire, du moins on le jurerait. Il s'envole, plonge et revient déposer une perche à vos pieds. Vous rangez votre ligne sans un mot et faites griller son poisson.",
           "10": "Au moment de lancer votre ligne de fortune, vous croisez le regard de votre poisson. Vous la rangez sans un mot, un peu gêné."
         }
       },
@@ -6054,7 +6054,7 @@
           "4": "Pendant votre salut, votre chat se faufile entre les jambes des passants. Vous le récupérez sous le regard amusé des gardes, puis vous passez quelques minutes à le calmer avant de repartir.",
           "5": "Vous vous inclinez près d'un mur quand une vieille femme, bousculée par la foule, perd l'équilibre. Vous la rattrapez à temps, mais vous vous écorchez le coude contre la pierre. Pour vous remercier, elle panse l'éraflure et vous tend sa gourde de tisane. Quelques gorgées vous remettent d'aplomb.",
           "6": "Vous vous inclinez au passage de la colonne. Un officier vous reconnaît : il a entendu le récit de vos quêtes les plus difficiles. Il vous rend votre salut et fait ouvrir un passage le long des murs. Vous traversez ainsi l'esplanade sans attendre la fin du cortège.",
-          "7": "Vous vous inclinez au passage de la colonne. Un garde de l'escorte remarque votre armure : il y reconnaît le travail d'un très bon forgeron. Sans quitter le rang, il vous rend votre salut d'un signe de tête, comme à un frère d'armes. Vous vous redressez, ragaillardi.",
+          "7": "Vous vous inclinez au passage de la colonne. Un garde de l'escorte remarque votre équipement : il y reconnaît le travail d'un très bon forgeron. Sans quitter le rang, il vous rend votre salut d'un signe de tête, comme à un frère d'armes. Vous vous redressez, ragaillardi.",
           "8": "Vous vous inclinez au passage de la Garde. Aucun soldat ne tourne la tête, mais un cheval baisse la sienne à votre hauteur. On dirait qu'il vous rend votre salut."
         }
       },

@@ -227,6 +227,9 @@
             },
             "excludedPetTypeIds": [
               13
+            ],
+            "equipment": [
+              "heavyArmor"
             ]
           }
         },
@@ -305,6 +308,9 @@
             },
             "excludedPetTypeIds": [
               13
+            ],
+            "equipment": [
+              "heavyArmor"
             ]
           },
           "effect": "occupied",

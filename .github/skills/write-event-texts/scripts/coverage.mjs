@@ -12,6 +12,7 @@ const PET_AWAY = "away";
 const BELONGING_FLAGS = [
 	["enchantment", "hasEnchantment"],
 	["weaponTags", "hasWeaponTags"],
+	["equipment", "hasEquipment"],
 	["badges", "hasBadges"]
 ];
 

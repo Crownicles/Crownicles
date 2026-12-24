@@ -55,7 +55,10 @@
           "requirements": {
             "defense": {
               "min": 520
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "money": 60,
           "karma": 1
@@ -202,6 +205,9 @@
             },
             "excludedPetTypeIds": [
               19
+            ],
+            "equipment": [
+              "heavyArmor"
             ]
           },
           "effect": "occupied",

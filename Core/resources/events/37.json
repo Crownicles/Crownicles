@@ -128,7 +128,10 @@
             },
             "defense": {
               "min": 280
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -6,
           "effect": "confounded"
@@ -141,7 +144,10 @@
             },
             "defense": {
               "min": 510
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -6,
           "effect": "confounded"
@@ -153,7 +159,10 @@
             },
             "defense": {
               "min": 760
-            }
+            },
+            "equipment": [
+              "heavyArmor"
+            ]
           },
           "health": -6,
           "effect": "confounded"

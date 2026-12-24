@@ -15,5 +15,8 @@
     "shieldAttack",
     "defenseBuff",
     "counterAttack"
+  ],
+  "tags": [
+    "armored"
   ]
 }
