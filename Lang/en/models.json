@@ -4,8 +4,8 @@
       "loss": "{emote:unitValues.lostHealth} Health lost: **{{amount, number}}**.",
       "damageBreakdown": "{{base, number}} + {{extra, number}}",
       "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** increases the damage you take.",
-      "title": "{{pseudo}}, your condition affects your health",
-      "heal": "{emote:unitValues.health} HP gained: **{{affected, number}}** instead of **{{nominal, number}}**, {{reason}}.",
+      "title": "{{pseudo}}, your condition is taking a toll on your health",
+      "heal": "{emote:unitValues.health} Health gained: **{{affected, number}}** instead of **{{nominal, number}}**, {{reason}}.",
       "reason": "because you are {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
       "reason_infectedWound": "because you have an {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
       "reason_hypothermia": "because you have {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
@@ -46,7 +46,7 @@
     "names": {
       "sleeping": "Asleep",
       "drunk": "Drunk",
-      "freezing": "Freezing",
+      "freezing": "Frozen",
       "feetHurt": "Sore feet",
       "hurt": "Injured",
       "sick": "Sick",
@@ -88,7 +88,7 @@
       "sluggish": "Your speed counts as **0** in events.",
       "impairedJudgement": "You cannot change class, create a guild, buy or sell a pet, or make purchases at the notary's office.",
       "eventSpeedMultiplier": "Your speed is reduced by **{{speedLoss, number}}%** in events.",
-      "catchesCold": "If your clothes dry on you, you may freeze in the mountains or fall ill on the coast or in the swamps.",
+      "catchesCold": "If your clothes dry on you, you may freeze in the mountains or fall ill on the coast or in the marshes.",
       "preventsHunger": "Hunger cannot affect you.",
       "naturalEndHealthRatio": "When you finish digesting, you recover **{{endHealth, number}}%** of your maximum health. Another affliction ends it early."
     },
@@ -220,16 +220,16 @@
     "100": "Plot armor",
     "101": "Heat shield",
     "102": "Mythril armor",
-    "103": "Faceplate",
+    "103": "Breastplate",
     "104": "Breastplate protection 4",
     "105": "Cuirass",
     "106": "Shield 3 in 1",
     "107": "Mk IX armor",
-    "108": "Shield",
-    "109": "Armour",
+    "108": "Boockler",
+    "109": "Armorberry",
     "11": "Beginner's shield",
     "110": "Chlorophyte armor",
-    "111": "Roque fort",
+    "111": "Rook-fort",
     "12": "Master shield",
     "13": "Ultimate shield",
     "14": "Powerful shield",
@@ -238,7 +238,7 @@
     "17": "Solar shield",
     "18": "Master's kimono",
     "19": "Safety jacket",
-    "2": "Security helmet",
+    "2": "Safety helmet",
     "20": "Human shield",
     "21": "Mechanical arm",
     "22": "Robot helmet",
@@ -254,7 +254,7 @@
     "31": "Shield of solitude",
     "32": "Royal shield",
     "33": "Scutum",
-    "34": "Roudache",
+    "34": "Rondache",
     "35": "Vibranium shield",
     "36": "Spiked shield",
     "37": "Geneva Conventions",
@@ -264,16 +264,16 @@
     "40": "Franklin's shell",
     "41": "Case law",
     "42": "War helmet",
-    "43": "Iron bucket",
+    "43": "Metal bucket",
     "44": "Wall",
     "45": "Row of pawns",
-    "46": "Plexiglas",
+    "46": "Plexiglass",
     "47": "Japanese fortress",
     "48": "Coat",
     "49": "Combat down jacket",
     "5": "Iron shield",
     "50": "Protective gown",
-    "51": "Protecting tent",
+    "51": "Protective tent",
     "52": "Powerful aegis",
     "53": "Counterfeit aegis",
     "54": "Nam Nam",
@@ -297,8 +297,8 @@
     "70": "Firewall",
     "71": "Hat",
     "72": "Gas mask",
-    "73": "Roque",
-    "74": "Grand Roque",
+    "73": "Castling",
+    "74": "Long castling",
     "75": "Vaccine",
     "76": "Cursed shield",
     "77": "Thorny shield",
@@ -333,7 +333,7 @@
     "10": "Archer",
     "11": "Gunner",
     "12": "Squire",
-    "13": "Cavalier",
+    "13": "Rider",
     "14": "Pikeman",
     "15": "Knight",
     "16": "Paladin",
@@ -352,15 +352,15 @@
     "6": "Mailed",
     "7": "Tank",
     "8": "Rock thrower",
-    "9": "Rebel"
+    "9": "Slinger"
   },
   "classes_plural": {
     "0": "Recruits",
     "1": "Fighters",
     "10": "Archers",
     "11": "Gunners",
-    "12": "Squire",
-    "13": "Horse riders",
+    "12": "Squires",
+    "13": "Riders",
     "14": "Pikemen",
     "15": "Knights",
     "16": "Paladins",
@@ -396,7 +396,7 @@
     "16": "A class focused on defense with no bonus hitpoints but with higher attack than a tank.",
     "17": "A class with very good stats but with a significant hitpoints penalty.",
     "18": "A simple class. Somewhat balanced.",
-    "19": "A class focused on defense. Poor combat performance but extra life for adventuring.",
+    "19": "A class focused on defense. Poor combat performance but extra health for adventuring.",
     "2": "A simple class. Somewhat balanced.",
     "20": "A class focused on speed. Low hitpoints and energy but high speed and attack.",
     "21": "A powerful but balanced class. Pretty versatile.",
@@ -404,32 +404,32 @@
     "23": "A class with very good stats but with a significant hitpoints penalty.",
     "24": "A versatile class focused on unique combat mechanics.",
     "3": "A simple class. Somewhat balanced.",
-    "4": "A class focused on defense. Poor combat performance but extra life for adventuring.",
-    "5": "A class focused on defense. Poor combat performance but extra life for adventuring.",
-    "6": "A class focused on defense. Poor combat performance but extra life for adventuring.",
-    "7": "A class focused on defense. Poor combat performance but extra life for adventuring.",
+    "4": "A class focused on defense. Poor combat performance but extra health for adventuring.",
+    "5": "A class focused on defense. Poor combat performance but extra health for adventuring.",
+    "6": "A class focused on defense. Poor combat performance but extra health for adventuring.",
+    "7": "A class focused on defense. Poor combat performance but extra health for adventuring.",
     "8": "A class focused on speed. Low hitpoints and energy but high speed and attack.",
     "9": "A class focused on speed. Low hitpoints and energy but high speed and attack."
   },
   "fight_actions": {
     "breathingHoleAmbush": {
-      "success": "is helped by **{{petNickname}}** which, from its hiding place, springs out as soon as the opponent catches their breath and lands a formidable swipe of the paw."
+      "success": "is helped by **{{petNickname}}** which, from its hiding place, springs out as soon as the opponent catches their breath and deals them a tremendous swipe of its paw."
     },
     "scentOfBlood": {
-      "generalEffect": "He is joined by **{{petNickname}}**, who has caught the scent of blood: the shark bites the wounded opponent and opens a wound that bleeds profusely.",
+      "generalEffect": "is joined by **{{petNickname}}**, who has caught the scent of blood: the shark bites the wounded opponent and opens a wound that bleeds profusely.",
       "success": "sees **{{petNickname}}** go into a frenzy because of the blood still flowing: the shark lunges at the opponent and bites savagely.",
       "failure": "sees **{{petNickname}}** lose track of its prey: the opponent has stopped bleeding, and the shark swims away."
     },
     "unstoppable": {
-      "generalEffect": "gains momentum alongside **{{petNickname}}**, whose heavy-hitting run is picking up speed: his close-range attacks are landing with increasing force.",
+      "generalEffect": "gains momentum alongside **{{petNickname}}**, whose heavy run is picking up speed: its close-range attacks hit harder and harder.",
       "success": "is swept along by the mad charge of **{{petNickname}}**: nothing seems able to stop the animal any more.",
-      "failure": "is stuck, and **{{petNickname}}** loses all its momentum—we'll have to start over from the beginning."
+      "failure": "is immobilized and **{{petNickname}}** loses all its momentum: it will have to build it up again from the start."
     },
     "woundedPrey": {
-      "success": "He is joined by **{{petNickname}}**, which was circling above the fight: seeing that its opponent is exhausted, the bird of prey dives toward it, talons outstretched."
+      "success": "is joined by **{{petNickname}}**, which was circling above the fight: seeing the opponent at the end of their strength, the bird of prey dives at them, talons first."
     },
     "drowning": {
-      "customMessage": "grabs his opponent with one of his tentacles and plunges him underwater, with only those with breath escaping unscathed.",
+      "customMessage": "grabs its opponent with one of its tentacles and plunges them underwater: only opponents with breath to spare escape unharmed.",
       "article": "a",
       "name_one": "Drowning",
       "name_other": "Drownings"
@@ -441,30 +441,30 @@
       "name_other": "Sepulchral hungers"
     },
     "aerialDiveAttack": {
-      "customMessage": "launches into the air to dive at its opponent, but the opponent manages to keep it at bay thanks to its attacks.",
+      "customMessage": "launches into the air to dive at its opponent, but the opponent manages to keep it at bay with their attacks.",
       "article": "an",
       "name_one": "Aerial Dive Attack",
       "name_other": "Aerial Dive Attacks"
     },
     "abyssalAura": {
-      "customMessage": "deploys an abyssal aura that compresses his opponent's lungs and plunges his soul into paralyzing terror, reducing his breath regeneration.",
+      "customMessage": "deploys an abyssal aura that compresses its opponent's lungs and plunges their soul into paralyzing terror, reducing their breath regeneration.",
       "article": "an",
       "name_one": "Abyssal aura",
       "name_other": "Abyssal auras"
     },
     "alliesArePresent": {
       "name": "victim of the allies",
-      "new": "falls victim to his opponent's allies.",
-      "active": "suffers attacks from its opponent's allies."
+      "new": "falls victim to their opponent's allies.",
+      "active": "suffers attacks from their opponent's allies."
     },
     "ambush": {
-      "customMessage": "hiding to prepare ambush...",
+      "customMessage": "hides to prepare an ambush...",
       "article": "an",
       "name_one": "Ambush",
       "name_other": "Ambushes"
     },
     "aqueousEvasion": {
-      "customMessage": "slides out of range in a watery vortex and slows down his opponent.",
+      "customMessage": "slides out of range in a watery vortex and slows down its opponent.",
       "article": "a",
       "name_one": "Water dodge",
       "name_other": "Water dodges"
@@ -476,19 +476,19 @@
       "name_other": "Blessings"
     },
     "bite": {
-      "success": "is helped by **{{petNickname}}** who decides to bite his opponent violently."
+      "success": "is helped by **{{petNickname}}** who decides to bite the opponent violently."
     },
     "bleeding": {
-      "name": "is bleeding",
-      "new": "bleeding.",
-      "active": "bleeding.",
+      "name": "bleeding",
+      "new": "is bleeding.",
+      "active": "is bleeding.",
       "stop": "is no longer bleeding."
     },
     "blind": {
       "name": "blind",
       "new": "is blinded.",
-      "active": "is blinded and strikes at random all around him.",
-      "noAction": "is blinded and misses his target completely.",
+      "active": "is blinded and strikes at random all around.",
+      "noAction": "is blinded and misses the target completely.",
       "stop": "regains their sight."
     },
     "blizzardRageAttack": {
@@ -498,13 +498,13 @@
       "name_other": "Blizzard Rage Attacks"
     },
     "boomerangAttack": {
-      "description": "This attack can inflict damages up to 2 additional times.",
+      "description": "This attack can come back up to 2 times to deal damage.",
       "article": "a",
       "name_one": "Boomerang attack",
       "name_other": "Boomerang attacks"
     },
     "boostDefense": {
-      "success": "fortifies itself behind the sturdy bulwark that is **{{petNickname}}**, gaining formidable protection at the cost of its speed."
+      "success": "takes cover behind the sturdy bulwark that is **{{petNickname}}**, gaining formidable protection at the cost of speed."
     },
     "boostSpeed": {
       "success": "rides on the back of **{{petNickname}}** to move faster."
@@ -516,36 +516,36 @@
     },
     "breakArmor": {
       "failure": "calls on **{{petNickname}}** who charges the opponent. Unfortunately, the animal misses its target completely.",
-      "success": "asks for help from its pet, who charges at its opponent. The latter protects himself from the attack, but his equipment is carried away by **{{petNickname}}** !"
+      "success": "asks for help from their pet, who charges heavily at the opponent. The latter withstands the attack, but their equipment is carried far away by **{{petNickname}}**!"
     },
     "breathTakingAttack": {
       "description": "Inflicts a small amount of damage but can steal your opponent's breath or slow them down.",
       "article": "a",
       "name_one": "Breath-stealing attack",
-      "name_other": "Breath-taking attacks"
+      "name_other": "Breath-stealing attacks"
     },
     "buildBarrage": {
-      "success": "is helped by **{{petNickname}}** who builds a barrier to protect his master."
+      "success": "is helped by **{{petNickname}}** who builds a dam to protect its master."
     },
     "burned": {
       "name": "burned",
       "new": "is burned.",
-      "active": "suffers from its burn.",
-      "stop": "is no longer burnt."
+      "active": "suffers from the burn.",
+      "stop": "is no longer burned."
     },
     "callOfTheSea": {
-      "article": "an",
-      "name_one": "Attack call from the sea",
-      "name_other": "Attack calls from the seas"
+      "article": "a",
+      "name_one": "Call of the sea attack",
+      "name_other": "Call of the sea attacks"
     },
     "callPack": {
-      "customMessage": "calls his pack with a strident howl.",
+      "customMessage": "calls its pack with a shrill howl.",
       "article": "a",
-      "name_one": "Call to Pack",
-      "name_other": "Pack calls"
+      "name_one": "Call to the pack",
+      "name_other": "Calls to the pack"
     },
     "canonAttack": {
-      "description": "The accuracy of this attack decreases on fast opponents. A damage bonus is applied to this attack if the opponent is slow. Opponent may be slowed down by attack. Deals more damage if used multiple times in a row.",
+      "description": "The accuracy of this attack decreases against fast opponents. A damage bonus is applied to this attack if the opponent is very slow. The opponent may be slowed down by the attack. Deals more damage if used multiple times in a row.",
       "article": "a",
       "name_one": "Cannon attack",
       "name_other": "Cannon attacks"
@@ -553,17 +553,17 @@
     "chargeChargeMaelstromAttack": {
       "customMessage": "comes to a standstill and prepares to unleash a disaster.",
       "article": "a",
-      "name_one": "Maelström",
-      "name_other": "Maelströms"
+      "name_one": "Maelstrom",
+      "name_other": "Maelstroms"
     },
     "chargeChargeRadiantBlastAttack": {
-      "customMessage": "loads its power and prepares itself to launch a powerful attack.",
+      "customMessage": "charges its energy and prepares to launch a powerful attack.",
       "article": "a",
       "name_one": "Radiant explosive attack",
       "name_other": "Radiant Explosive Attacks"
     },
     "chargeChargingAttack": {
-      "description": "Attacks for 2 turns. During the first turn, the user's defense is increased by 50%. During the second turn, the user's defense is decreased, dealing heavy damage in the process.",
+      "description": "An attack over 2 turns. During the first turn, the user's defense is increased by 50%. During the second turn, the user's defense is decreased, dealing heavy damage in the process.",
       "article": "a",
       "name_one": "Charging attack",
       "name_other": "Charging attacks"
@@ -582,11 +582,11 @@
     "chargeMaelstromAttack": {
       "customMessage": "continues to concentrate its energy, ready to unleash devastating power.",
       "article": "a",
-      "name_one": "Maelström",
-      "name_other": "Maelströms"
+      "name_one": "Maelstrom",
+      "name_other": "Maelstroms"
     },
     "chargeRadiantBlastAttack": {
-      "customMessage": "continues to charge its power and prepare to launch a powerful attack.",
+      "customMessage": "continues to charge its energy and prepares to launch a powerful attack.",
       "article": "a",
       "name_one": "Radiant explosive attack",
       "name_other": "Radiant Explosive Attacks"
@@ -608,7 +608,7 @@
       "name_other": "Claw Attacks"
     },
     "claws": {
-      "success": "is supported in his fight by **{{petNickname}}** who gives his opponent a great clawing blow."
+      "success": "is supported in the fight by **{{petNickname}}** who gives the opponent a mighty swipe of its claws."
     },
     "clubSmashAttack": {
       "article": "a",
@@ -617,12 +617,12 @@
     },
     "concentrated": {
       "name": "focused",
-      "new": "concentrates its power. `Damage boost active`.",
-      "active": "concentrates its power.",
-      "stop": "is no longer concentrated."
+      "new": "is focusing their power. `Damage boost active`",
+      "active": "is focusing their power.",
+      "stop": "is no longer focused."
     },
     "concentration": {
-      "description": "Fails if you use this action while altered. The \"concentrated\" alteration greatly increases the damage inflicted by the affected fighter on the next turn.",
+      "description": "Fails if you use this action while you have a status alteration. The \"focused\" alteration greatly increases the damage inflicted by the affected fighter on the next turn.",
       "customMessage": "concentrates and prepares to strike harder.",
       "article": "a",
       "name_one": "Concentration",
@@ -632,7 +632,7 @@
       "name": "confused",
       "new": "is confused.",
       "active": "is confused.",
-      "randomAction": "is confused and performs a random action in his confusion.",
+      "randomAction": "is confused and performs a random action.",
       "stop": "is no longer confused."
     },
     "counterAttack": {
@@ -643,13 +643,13 @@
       "name_other": "Counterattacks"
     },
     "createBomb": {
-      "generalEffect": "is supported in his fight by **{{petNickname}}** who pretends to ferociously harass his opponent with precise and painful pecking blows.",
-      "failure": "failed to receive help from **{{petNickname}}** who, out of caution, refrained from acting: stepping in was more likely to injure its master than the adversary! Sensing you in danger might have eased its scruples...",
-      "success": "takes advantage of the talent of **{{petNickname}}** who has discreetly prepared a powerful bomb. After activating the detonator, you take off running with all your might!"
+      "generalEffect": "is supported in the fight by **{{petNickname}}** who pretends to ferociously harass the opponent with precise and painful pecks.",
+      "failure": "almost received help from **{{petNickname}}** who, out of caution, preferred not to act: stepping in was more likely to injure its master than the opponent! Sensing you in danger might have eased its scruples...",
+      "success": "takes advantage of the talent of **{{petNickname}}** who has discreetly prepared a powerful bomb. After activating the detonator, you get clear by running with all your might!"
     },
     "crush": {
-      "generalEffect": "calls **{{petNickname}}** to the rescue, the animal begins to wobble in the center of the arena...",
-      "success": "is helped by **{{petNickname}}** who crushes his opponent under his weight.",
+      "generalEffect": "calls **{{petNickname}}** to the rescue: the animal begins to wobble in the center of the arena...",
+      "success": "is helped by **{{petNickname}}** who crushes the opponent under its weight.",
       "failure": "is helped by **{{petNickname}}** which crashes onto the battlefield, but completely misses its target, which has escaped thanks to its speed."
     },
     "crystallineArmorAttack": {
@@ -670,7 +670,7 @@
       "stop": "suffers the consequences of the curse."
     },
     "cursedAttack": {
-      "description": "Curse the opponent—perhaps they will suffer the consequences in the future... As long as they are cursed, the opponent regains less energy from healing and takes the full brunt of the dark attack. Heals the caster if the opponent has more than 40% of their energy.",
+      "description": "Curses the opponent, who may suffer the consequences in the future... As long as they are cursed, the opponent regains less energy from healing and takes the dark attack at full power. Heals the caster if the opponent has more than 40% of their energy.",
       "article": "a",
       "name_one": "Cursed attack",
       "name_other": "Cursed attacks"
@@ -687,38 +687,38 @@
       "stop": "is condemned by the cursed waters."
     },
     "cursedOfTheSea": {
-      "customMessage": "condemns his opponent to damnation by the sea.",
+      "customMessage": "condemns the opponent to be damned by the sea.",
       "article": "a",
       "name_one": "Curse of the sea",
-      "name_other": "Curses from the sea"
+      "name_other": "Curses of the sea"
     },
     "darkAttack": {
-      "description": "Pay little attention to the opponent's defense. More effective against a player with a high attack stat. Very powerful the first time it’s used; it weakens with each subsequent successful use but regains strength when the caster goes without using it for a few turns. It always hits a cursed opponent at full power. Its current power level is displayed on its button.",
+      "description": "Largely ignores the opponent's defense. More effective against a player with a high attack. Very powerful the first time it is used, it weakens with each new successful use and regains strength when the caster goes a few actions without it. It always hits a cursed opponent at full power. Its current power is displayed on its button.",
       "article": "a",
       "name_one": "Dark attack",
       "name_other": "Dark attacks"
     },
     "defenseBuff": {
       "description": "The more this action is performed in succession, the greater the defense bonus.",
-      "customMessage": "prepares to defend itself...",
+      "customMessage": "prepares to defend...",
       "article": "a",
       "name_one": "Defense boost",
       "name_other": "Defense boosts"
     },
     "deluge": {
-      "customMessage": "unleashes a cataclysmic storm, lightning and waterspouts fall on you.",
+      "customMessage": "unleashes a cataclysmic storm: lightning and torrents of water crash down on you.",
       "article": "a",
-      "name_one": "Flood",
-      "name_other": "Floods"
+      "name_one": "Deluge",
+      "name_other": "Deluges"
     },
     "dirty": {
       "name": "disgusting",
-      "new": "is absolutely repugnant, its attacks are strengthened.",
+      "new": "is absolutely disgusting, which makes their attacks stronger.",
       "active": "is disgusting.",
-      "stop": "managed to clean itself."
+      "stop": "managed to get clean."
     },
     "divineAttack": {
-      "description": "This attack's precision increases with the duration of the combat. It is part of the \"actions of the gods\". Fails if 2 actions of the gods have already been performed in the combat.",
+      "description": "The accuracy of this attack increases the longer the fight lasts. Part of the \"actions of the gods\" group. Fails if 2 actions of the gods have already been performed in the fight.",
       "article": "a",
       "name_one": "Divine attack",
       "name_other": "Divine attacks"
@@ -726,8 +726,8 @@
     "celestialLightning": {
       "customMessage": "summons heavenly lightning to strike the opponent.",
       "article": "a",
-      "name_one": "Heavenly lightning",
-      "name_other": "Heavenly lightning"
+      "name_one": "Heavenly lightning bolt",
+      "name_other": "Heavenly lightning bolts"
     },
     "earthquake": {
       "customMessage": "shakes the earth, and only the strongest opponents can withstand it.",
@@ -736,9 +736,9 @@
       "name_other": "Earthquakes"
     },
     "elephantRememberLastAction": {
-      "success": "is helped by **{{petNickname}}** whose searing memory of recent events enables him to restore his master's lost breath.",
-      "failure": "is helped by **{{petNickname}}** who, despite his powerful memories of past actions, fails to restore the expended breath.",
-      "afraid": "is aided by **{{petNickname}}** who, despite remembering recent events perfectly, trembles too much with fear to be able to restore lost breath."
+      "success": "is helped by **{{petNickname}}** whose lightning-fast memory of recent events allows it to restore its master's lost breath.",
+      "failure": "is helped by **{{petNickname}}** who, despite its powerful memories of past actions, fails to restore the breath spent.",
+      "afraid": "is helped by **{{petNickname}}** who, although it remembers recent events perfectly, is trembling too much with fear to restore the lost breath."
     },
     "energeticAttack": {
       "description": "A portion of the damage dealt by this attack is returned to the caster as healing. Ignores a portion of the opponent's defense. Deals additional damage to an opponent who has just rested. The healing is reduced against monsters.",
@@ -759,13 +759,13 @@
     },
     "fatalFlight": {
       "customMessageFail": "summons spectral ravens, but your pet orders them to return to nothingness.",
-      "customMessage": "summons spectral ravens that swoop down on his opponent, lacerating him all over.",
+      "customMessage": "summons spectral ravens that swoop down on the opponent and lacerate them all over.",
       "article": "a",
       "name_one": "Fateful flight",
       "name_other": "Fateful flights"
     },
     "fireAttack": {
-      "description": "Burns the opponent. The \"burned\" condition inflicts damage to your opponent over time.",
+      "description": "Burns the opponent. The \"burned\" alteration deals damage to your opponent over time.",
       "article": "a",
       "name_one": "Fire attack",
       "name_other": "Fire attacks"
@@ -776,8 +776,8 @@
       "name_other": "Fireballs"
     },
     "fishProtectAgainstFire": {
-      "afraid": "asks **{{petNickname}}** to help them not to burn but **{{petNickname}}** is far too scared to help.",
-      "success": "is cured of his burns by **{{petNickname}}**."
+      "afraid": "asks **{{petNickname}}** for help to avoid burning, but **{{petNickname}}** is far too scared to help.",
+      "success": "has their burns healed by **{{petNickname}}**."
     },
     "frozen": {
       "name": "frozen",
@@ -786,7 +786,7 @@
     },
     "aceratedFangs": {
       "customMessage": "bites violently with its sharp fangs, leaving a bloody mark.",
-      "article": "a",
+      "article": "its",
       "name_one": "Sharp fangs",
       "name_other": "Sharp fangs"
     },
@@ -796,14 +796,14 @@
       "name_other": "Frozen Kiss Attacks"
     },
     "full": {
-      "name": "sated and healed of your status conditions",
+      "name": "sated and healed of your status alterations",
       "new": "is full and needs to rest. `Speed: 0`",
       "active": "is full and needs to rest.",
       "stop": "is no longer full."
     },
     "getDirty": {
-      "description": "Performed if the attacker has recently found himself in dirty places. The fighter will find himself repulsed or sick, depending on the situation.",
-      "customMessage": "managed to extricate himself from a perilous situation without too much damage, but at the sacrifice of his dignity and cleanliness.",
+      "description": "Triggers if the attacker has recently been in dirty places. The fighter will end up disgusting or sick, depending on the situation.",
+      "customMessage": "managed to escape from a perilous situation without too much damage, but sacrificed dignity and cleanliness.",
       "article": "a",
       "name_one": "Soiling",
       "name_other": "Soiling"
@@ -814,13 +814,13 @@
       "name_other": "Glacial Breath Attacks"
     },
     "glacialCaveCollapseAttack": {
-      "customMessage": "roars so loud that ice stalactites break off from the ceiling! But the enemy is close enough to avoid attack.",
+      "customMessage": "roars so loud that ice stalactites break off from the ceiling! But the enemy is close enough to avoid the attack.",
       "article": "a",
-      "name_one": "Coldbreakdown attack",
-      "name_other": "Frost Fall Attacks"
+      "name_one": "Glacial Collapse Attack",
+      "name_other": "Glacial Collapse Attacks"
     },
     "goesWild": {
-      "success": "orders **{{petNickname}}** to attack. The animal bursts into a rage and starts hitting everything in sight."
+      "success": "orders **{{petNickname}}** to attack. The animal bursts into a rage and starts hitting everything that comes near it."
     },
     "grabAndThrowAttack": {
       "article": "a",
@@ -834,10 +834,10 @@
       "name_other": "Guild attacks"
     },
     "hammerQuakeAttack": {
-      "customMessage": "hits the ground with a titanic force, provoking an earthquake! But the enemy jumped up in the air with his winged companion, escaping from the jolt.",
+      "customMessage": "hits the ground with titanic force, causing an earthquake! But the enemy rises into the air with their winged companion, escaping the tremors.",
       "article": "a",
       "name_one": "Seismic Hammer Attack",
-      "name_other": "Seismic Hammer Attack"
+      "name_other": "Seismic Hammer Attacks"
     },
     "hardBiteAttack": {
       "article": "a",
@@ -845,14 +845,14 @@
       "name_other": "Powerful Bite Attacks"
     },
     "healEveryone": {
-      "generalEffect": "calls on **{{petNickname}}** who, with a benevolent look, sees that no one has been hurt and goes back to resting happily.",
-      "success": "is lucky enough to be accompanied by **{{petNickname}}** who, overflowing with love and wishing to put an end to the confrontation, looks after the combatants."
+      "generalEffect": "calls on **{{petNickname}}** who, with a kindly look, sees that no one has been hurt and happily goes back to rest.",
+      "success": "is lucky to be accompanied by **{{petNickname}}** who, overflowing with love and wishing to put an end to the confrontation, heals the fighters."
     },
     "healOwnerInEnergyRange": {
-      "success": "is treated by **{{petNickname}}** who gives him back his energy."
+      "success": "is healed by **{{petNickname}}** who gives them back some energy."
     },
     "heatDrainAttack": {
-      "customMessage": "drains the heat of his opponent.",
+      "customMessage": "drains the opponent's heat.",
       "article": "a",
       "name_one": "Heat drain",
       "name_other": "Heat drains"
@@ -863,7 +863,7 @@
       "name_other": "Burning mud attacks"
     },
     "heavyAttack": {
-      "description": "Works best when the caster is rested. Enemy defense is reduced on first use.",
+      "description": "Works best when the caster is rested. The enemy's defense is reduced during the first uses.",
       "article": "a",
       "name_one": "Heavy attack",
       "name_other": "Heavy attacks"
@@ -871,17 +871,17 @@
     "hellishScream": {
       "article": "an",
       "name_one": "Infernal scream attack",
-      "name_other": "Infernal screams attacks"
+      "name_other": "Infernal scream attacks"
     },
     "helpBreathe": {
-      "success": "is helped by **{{petNickname}}** who, thanks to his diving skills, passes on a little breath to his owner."
+      "success": "is helped by **{{petNickname}}** who, thanks to its diving skills, passes on a little breath to its owner."
     },
     "horn": {
-      "success": "was right to call **{{petNickname}}**! The animal has just impaled his opponent on his horn, and it's not a pretty sight.",
-      "generalEffect": "calls **{{petNickname}}** to the rescue, the animal takes off and charges straight at his opponent..."
+      "success": "was right to call **{{petNickname}}**! The animal has just impaled the opponent on its horn, and it's not a pretty sight.",
+      "generalEffect": "calls **{{petNickname}}** to the rescue: the animal takes a run-up and charges straight at the opponent..."
     },
     "howlAttack": {
-      "customMessage": "Howls in the sky.",
+      "customMessage": "howls at the sky.",
       "article": "a",
       "name_one": "Howl",
       "name_other": "Howls"
@@ -889,11 +889,11 @@
     "hydraulicHeal": {
       "customMessage": "calls on the forces of water to regain strength.",
       "article": "a",
-      "name_one": "Hydraulic care",
-      "name_other": "Hydraulic care"
+      "name_one": "Hydraulic heal",
+      "name_other": "Hydraulic heals"
     },
     "hypnosis": {
-      "success": "is helped by **{{petNickname}}** who uses his hypnotic powers to confuse the enemy."
+      "success": "is helped by **{{petNickname}}** who uses its hypnotic powers to confuse the enemy."
     },
     "icySeductionAttack": {
       "article": "an",
@@ -901,13 +901,13 @@
       "name_other": "Icy Seduction Attacks"
     },
     "inkJet": {
-      "customMessage": "launches a powerful jet of ink at his opponent.",
+      "customMessage": "launches a powerful jet of ink at its opponent.",
       "article": "an",
-      "name_one": "Inkjet",
-      "name_other": "Inkjet"
+      "name_one": "Ink jet",
+      "name_other": "Ink jets"
     },
     "intenseAttack": {
-      "description": "Defense effectively protects against this attack. Never fails on a faster opponent. Works best on a faster opponent. Forces the user to use the \"rest\" action on the next turn. Cannot kill the opponent.",
+      "description": "Defense effectively protects against this attack. Never fails on a faster opponent. Works best on a fast opponent. Forces the user to use the \"rest\" action on the next turn. Cannot kill the opponent.",
       "article": "an",
       "name_one": "Intense attack",
       "name_other": "Intense attacks"
@@ -919,13 +919,13 @@
       "stop": "is no longer corroded."
     },
     "isStuckInPolarEmbrace": {
-      "customMessage": "fails to maintain its grip on its opponent, who manages to break free thanks to its attacks",
+      "customMessage": "fails to maintain its grip on its opponent, who manages to break free by attacking",
       "article": "a",
       "name_one": "Polar Embrace Attack",
       "name_other": "Polar Embrace Attacks"
     },
     "isUseless": {
-      "generalEffect": "asks for help from **{{petNickname}}** who, with remarkable indifference, stares blankly at his opponent."
+      "generalEffect": "asks for help from **{{petNickname}}** who, with remarkable indifference, stares blankly at the opponent."
     },
     "lavaWaveAttack": {
       "article": "a",
@@ -940,8 +940,8 @@
     "maelstromAttack": {
       "customMessage": "unleashes a maelstrom, combining winds and currents in a devastating whirlwind.",
       "article": "a",
-      "name_one": "Maelström",
-      "name_other": "Maelströms"
+      "name_one": "Maelstrom",
+      "name_other": "Maelstroms"
     },
     "magicMimicAttack": {
       "article": "a",
@@ -955,7 +955,7 @@
       "name_other": "Magma baths"
     },
     "meduseParalyze": {
-      "success": "receives help from **{{petNickname}}** who petrifies his opponent with a glance."
+      "success": "receives help from **{{petNickname}}** who petrifies the opponent with a glance."
     },
     "mudShotAttack": {
       "article": "a",
@@ -963,19 +963,19 @@
       "name_other": "Mud shot attacks"
     },
     "mutiny": {
-      "customMessage": "summons the ghosts of his old crew, it's a general battle!",
+      "customMessage": "summons the ghosts of his old crew: it's an all-out battle!",
       "article": "a",
       "name_one": "Mutiny",
-      "name_other": "Mutiny"
+      "name_other": "Mutinies"
     },
     "none": {
       "customMessage": "cannot attack."
     },
     "outOfBreath": {
-      "active": "is too out of breath to attack and has to catch its breath."
+      "active": "is too out of breath to attack and has to rest for a moment."
     },
     "outrage": {
-      "name": "outrage",
+      "name": "angry",
       "new": "is angry.",
       "active": "is angry.",
       "stop": "is no longer angry but becomes stunned."
@@ -999,31 +999,31 @@
       "stop": "is no longer paralyzed."
     },
     "peck": {
-      "success": "is supported in his fight by **{{petNickname}}** who ferociously harasses his opponent with precise and painful pecks."
+      "success": "is supported in the fight by **{{petNickname}}** who ferociously harasses the opponent with precise and painful pecks."
     },
     "petCharge": {
-      "generalEffect": "orders **{{petNickname}}** to attack. The animal rubs its paws impatiently, ready to charge.",
-      "success": "is assisted by **{{petNickname}}** who finally decides to charge his opponent with great force."
+      "generalEffect": "orders **{{petNickname}}** to attack. The animal paws the ground impatiently, ready to charge.",
+      "success": "is assisted by **{{petNickname}}** who finally decides to charge the opponent with great force."
     },
     "petCurse": {
-      "success": "invokes the powers of **{{petNickname}}** to curse his opponent."
+      "success": "invokes the powers of **{{petNickname}}** to curse the opponent."
     },
     "petHit": {
-      "success": "needs the help of **{{petNickname}}** following the violent attack he has just received. Out of revenge, **{{petNickname}}** hits his opponent hard."
+      "success": "needs the help of **{{petNickname}}** after the violent attack they have just received. Out of revenge, **{{petNickname}}** hits the opponent hard."
     },
     "petMakeBleed": {
-      "success": "is helped by **{{petNickname}}** who bites his opponent on the neck.",
-      "failure": "calls **{{petNickname}}** who tries to bite his opponent, but his target seems impervious to this type of attack."
+      "success": "is helped by **{{petNickname}}** who bites the opponent on the neck.",
+      "failure": "calls **{{petNickname}}** who tries to bite the opponent, but the target seems impervious to this type of attack."
     },
     "petPetrified": {
       "success": "is helped by **{{petNickname}}** who looks the opponent in the eyes and petrifies them.",
-      "failure": "is assisted by **{{petNickname}}** who looks at his opponent, but this has no effect against that opponent."
+      "failure": "is assisted by **{{petNickname}}** who stares at the opponent, but this has no effect on them."
     },
     "petPoison": {
-      "success": "uses **{{petNickname}}** to poison his opponent."
+      "success": "uses **{{petNickname}}** to poison the opponent."
     },
     "petrificationAttack": {
-      "customMessage": "petrifies his opponent.",
+      "customMessage": "petrifies the opponent.",
       "article": "a",
       "name_one": "Petrification",
       "name_other": "Petrifications"
@@ -1035,17 +1035,17 @@
       "stop": "is no longer petrified."
     },
     "petSmallCharge": {
-      "generalEffect": "orders **{{petNickname}}** to attack. The animal rubs its paws impatiently, ready to charge.",
-      "success": "is helped by **{{petNickname}}** who finally decides to charge his opponent with force."
+      "generalEffect": "orders **{{petNickname}}** to attack. The animal paws the ground impatiently, ready to charge.",
+      "success": "is helped by **{{petNickname}}** who finally decides to charge the opponent with force."
     },
     "piercingAttack": {
-      "description": "Almost completely ignores the opponent's defense. The attacker has a probability of slightly reducing his opponent's defense.",
+      "description": "Almost completely ignores the opponent's defense. The attacker has a chance of slightly reducing the opponent's defense.",
       "article": "a",
       "name_one": "Piercing attack",
       "name_other": "Piercing attacks"
     },
     "pinch": {
-      "success": "is helped by **{{petNickname}}** who pinches his opponent with his little pincers."
+      "success": "is helped by **{{petNickname}}** who pinches the opponent with its little pincers."
     },
     "poisoned": {
       "name": "poisoned",
@@ -1054,7 +1054,7 @@
       "stop": "is no longer poisoned."
     },
     "poisonousAttack": {
-      "description": "Most effective at the start of a fight. Poisons the opponent. The \"poisoned\" condition lasts at least three turns and inflicts damage to your opponent over time.",
+      "description": "More effective at the start of a fight. Poisons the opponent. The \"poisoned\" alteration lasts at least three turns and deals damage to your opponent over time.",
       "article": "a",
       "name_one": "Poisonous attack",
       "name_other": "Poisonous attacks"
@@ -1062,11 +1062,11 @@
     "spiderPoisonAttack": {
       "article": "a",
       "name_one": "Poison Spray",
-      "name_other": "Poison Blasts"
+      "name_other": "Poison Sprays"
     },
     "poisonousBite": {
       "generalEffect": "needs **{{petNickname}}**, the animal needs time to prepare...",
-      "success": "receives support from **{{petNickname}}** who decides to bite his opponent... The latter is suddenly not feeling well."
+      "success": "receives support from **{{petNickname}}** who decides to bite the opponent... The latter is suddenly not feeling very well."
     },
     "powerfulAttack": {
       "description": "This attack has a 25% chance to deal more damage, at the cost of stunning the attacker. Reduces the opponent's speed. After 3 uses, the attack's damage is reduced by 70%.",
@@ -1076,27 +1076,27 @@
     },
     "guardianPowerfulAttack": {
       "article": "a",
-      "name_one": "Sharp Attack",
-      "name_other": "Sharp Attacks"
+      "name_one": "Slashing Attack",
+      "name_other": "Slashing Attacks"
     },
     "protectAgainstCold": {
       "success": "is protected from the cold by **{{petNickname}}**."
     },
     "protected": {
-      "name": "shielded",
+      "name": "protected",
       "new": "is protected.",
       "active": "is protected.",
       "stop": "is no longer protected."
     },
     "protection": {
-      "description": "Fails if you use this action while you have a status condition. The \"protected\" condition lasts 3 turns and prevents you from being afflicted by another condition while granting you a 30% defense boost.",
-      "customMessage": "protects itself.",
+      "description": "Fails if you use this action while you have a status alteration. The \"protected\" alteration lasts 3 turns and prevents you from being afflicted by another alteration while granting you a 30% boost to your defense.",
+      "customMessage": "takes a protective stance.",
       "article": "a",
       "name_one": "Protection",
       "name_other": "Protections"
     },
     "quickAttack": {
-      "description": "Never fail on a slower opponent. The slower your opponent, the more damage this attack will do.",
+      "description": "Never fails on a slower opponent. The slower your opponent, the more damage this attack deals.",
       "article": "a",
       "name_one": "Quick attack",
       "name_other": "Quick attacks"
@@ -1107,17 +1107,17 @@
       "name_other": "Radiant Explosive Attacks"
     },
     "rageExplosion": {
-      "description": "Explodes the rage accumulated during the journey on the enemy.",
-      "customMessage": "unleashes its rage on the enemy!",
+      "description": "Unleashes on the enemy the rage built up during the journey.",
+      "customMessage": "unleashes their rage on the enemy!",
       "article": "a",
       "name_one": "Rage explosion",
       "name_other": "Rage explosions"
     },
     "rainbowPower": {
-      "success": "is assisted by **{{petNickname}}** who channels the magic of recent attacks to heal his owner."
+      "success": "is assisted by **{{petNickname}}** who channels the magic of recent attacks to heal its owner."
     },
     "ramAttack": {
-      "description": "If the attacker is not stunned by the attack, he receives part of the damage inflicted. The attack can also stun the opponent.",
+      "description": "If the attacker is not stunned by the attack, they receive part of the damage dealt. The attack can also stun the opponent.",
       "article": "a",
       "name_one": "Ram Attack",
       "name_other": "Ram Attacks"
@@ -1133,10 +1133,10 @@
       "customMessage": "withdraws into its shell.",
       "article": "a",
       "name_one": "Withdrawal",
-      "name_other": "Folds"
+      "name_other": "Withdrawals"
     },
     "revenge": {
-      "success": "is supported by **{{petNickname}}** who injures his opponent following his attack."
+      "success": "is supported by **{{petNickname}}** who injures the opponent in retaliation for their attack."
     },
     "roarAttack": {
       "article": "a",
@@ -1144,13 +1144,13 @@
       "name_other": "Roars"
     },
     "rockShieldAttack": {
-      "customMessage": "accumulates rock to defend itself...",
+      "customMessage": "gathers rock for defense...",
       "article": "a",
-      "name_one": "Stone shield",
-      "name_other": "Stone shields"
+      "name_one": "Rock shield",
+      "name_other": "Rock shields"
     },
     "sabotageAttack": {
-      "description": "Completely ignores the opponent's defense. Works best on an opponent with little attack. A low-breath attack that can paralyze the caster. If so, damage is increased.",
+      "description": "Completely ignores the opponent's defense. Works best on an opponent with low attack. This attack costs little breath but can paralyze the caster. If it does, the damage is increased.",
       "article": "a",
       "name_one": "Sabotage attack",
       "name_other": "Sabotage attacks"
@@ -1180,12 +1180,12 @@
     },
     "skeletonSimpleAttack": {
       "article": "a",
-      "name_one": "Bone fracture",
+      "name_one": "Bone Strike",
       "name_other": "Bone Strikes"
     },
     "elementaryPiercingAttack": {
       "article": "an",
-      "name_one": "Elemental Burst",
+      "name_one": "Elemental Shard",
       "name_other": "Elemental Shards"
     },
     "sing": {
@@ -1206,7 +1206,7 @@
       "stop": "woke up."
     },
     "slipping": {
-      "failure": "uses **{{petNickname}}** to slide along the ground. The animal isn't the one that slides the furthest on the ice floe, so it hits the opponent with little force.",
+      "failure": "calls on **{{petNickname}}** who slides along the ground. This animal isn't the one that slides the furthest on the ice floe, so it hits the opponent with little force.",
       "success": "is aided by **{{petNickname}}** which slides across the floor until it crashes into the opponent."
     },
     "slowed": {
@@ -1216,16 +1216,16 @@
       "stop": "is no longer slowed down."
     },
     "smallBite": {
-      "success": "is helped by **{{petNickname}}** who decides to bite his opponent... The bite isn't very deep, but it threatens to become infected."
+      "success": "is helped by **{{petNickname}}** who decides to bite the opponent... The bite isn't very deep, but it threatens to become infected."
     },
     "smallClaws": {
-      "success": "is supported in his fight by **{{petNickname}}** who gives his opponent a little scratch, how cute..."
+      "success": "is supported in the fight by **{{petNickname}}** who gives the opponent a little scratch, how cute..."
     },
     "smallRegen": {
       "success": "learns from the regenerative abilities of **{{petNickname}}** and recovers energy."
     },
     "snowBall": {
-      "success": "is helped by **{{petNickname}}** who throws a snowball at his opponent."
+      "success": "is helped by **{{petNickname}}** who throws a snowball at the opponent."
     },
     "soaked": {
       "name": "soaked",
@@ -1234,7 +1234,7 @@
       "stop": "is no longer soaked."
     },
     "solidification": {
-      "customMessage": "solidifies and returns some of the physical damage.",
+      "customMessage": "solidifies and reflects part of the physical damage.",
       "article": "a",
       "name_one": "Solidification",
       "name_other": "Solidifications"
@@ -1246,29 +1246,29 @@
       "name_other": "Spectral Revenges"
     },
     "spit": {
-      "failure": "is helped by **{{petNickname}}** spitting on his opponent.",
-      "success": "is supported by **{{petNickname}}** who spits at his opponent. Luckily, the spit lands perfectly in the enemy's eyes!"
+      "failure": "is helped by **{{petNickname}}** who spits at the opponent.",
+      "success": "is supported by **{{petNickname}}** who spits at the opponent. Luckily, the spit lands perfectly in the enemy's eyes!"
     },
     "spitFire": {
-      "success": "is aided in his fight by **{{petNickname}}** who sets the arena ablaze with his fiery flames."
+      "success": "is helped in the fight by **{{petNickname}}** who sets the arena ablaze with its fiery flames."
     },
     "spitInk": {
       "success": "calls **{{petNickname}}** who spits ink at the opponent."
     },
     "startPolarEmbraceAttack": {
-      "customMessage": "failed to catch his opponent who kept him from a respectable distance due to his attacks",
+      "customMessage": "fails to catch its opponent, who keeps it at a respectable distance by attacking",
       "article": "a",
       "name_one": "Polar Embrace Attack",
       "name_other": "Polar Embrace Attacks"
     },
     "stealth": {
-      "customMessage": "discreetly hides to make preparations that will increase the damage of his next attack...",
+      "customMessage": "discreetly hides to make preparations that will increase the damage of the next attack...",
       "article": "a",
       "name_one": "Stealth",
       "name_other": "Stealth"
     },
     "stealWeapon": {
-      "failure": "appeals to **{{petNickname}}** for a little help, but the creature, finding no treasure worthy of its interest on the adversary, refuses to venture into hostile territory.",
+      "failure": "calls on **{{petNickname}}** for a little help, but the creature, finding no treasure on the opponent worthy of its interest, refuses to venture into hostile territory.",
       "success": "asks for help from **{{petNickname}}** who bravely dashes forward and seizes the enemy's weapon in an act of boldness."
     },
     "stoneSkinAttack": {
@@ -1285,15 +1285,15 @@
     },
     "tetanized": {
       "name": "tetanized",
-      "new": "is tetanized with fear, and his gestures become clumsy and hesitant.",
-      "active": "is still tetanized with fear, his body refusing to respond normally.",
-      "stop": "comes to his senses and is no longer tetanized."
+      "new": "is tetanized with fear: every gesture becomes clumsy and hesitant.",
+      "active": "is still tetanized with fear, unable to move normally.",
+      "stop": "regains composure and is no longer tetanized."
     },
     "submerged": {
       "name": "submerged",
-      "new": "is overwhelmed.",
-      "active": "is overwhelmed and finds it hard to breathe.",
-      "stop": "managed to extricate himself from the water, but came out completely soaked."
+      "new": "is submerged.",
+      "active": "is submerged and finds it hard to breathe.",
+      "stop": "managed to get out of the water, but came out completely soaked."
     },
     "summonAttack": {
       "article": "an",
@@ -1301,7 +1301,7 @@
       "name_other": "Ally Summoning"
     },
     "swallow": {
-      "success": "asks for help from **{{petNickname}}** who, not knowing what to do, decides to swallow his opponent whole."
+      "success": "asks for help from **{{petNickname}}** who, not knowing what to do, decides to swallow the opponent whole."
     },
     "swallowed": {
       "name": "swallowed",
@@ -1312,7 +1312,7 @@
     "tailWhipAttack": {
       "article": "a",
       "name_one": "Tail Strike Attack",
-      "name_other": "Tail Strikes"
+      "name_other": "Tail Strike Attacks"
     },
     "targeted": {
       "name": "targeted by a boomerang",
@@ -1321,10 +1321,10 @@
       "active": "is hit by the boomerang."
     },
     "tentacleBlowAttack": {
-      "customMessage": "swings a tentacle at his opponent.",
+      "customMessage": "swings a tentacle at its opponent.",
       "article": "a",
       "name_one": "Tentacle strike",
-      "name_other": "Tentacle attacks"
+      "name_other": "Tentacle strikes"
     },
     "tentacleShield": {
       "customMessage": "shakes its tentacles in all directions, deflecting some of the projectiles.",
@@ -1338,7 +1338,7 @@
       "name_other": "Tidal wave attacks"
     },
     "triesToHelp": {
-      "success": "calls on **{{petNickname}}** who, despite fierce determination and relentless efforts, only manages to inflict a negligible impact on the fight."
+      "success": "calls on **{{petNickname}}** who, despite fierce determination and relentless efforts, only manages to have a negligible impact on the fight."
     },
     "ultimateAttack": {
       "article": "an",
@@ -1346,16 +1346,16 @@
       "name_other": "Ultimate attacks"
     },
     "unBlind": {
-      "success": "is helped by **{{petNickname}}** whose keen eyesight enables him to see around him properly again."
+      "success": "is helped by **{{petNickname}}** whose keen eyesight allows them to see their surroundings properly again."
     },
     "useTool": {
-      "success": "is helped by **{{petNickname}}** who has made a tool from objects found on the battlefield. This will be very useful for the rest of the battle!"
+      "success": "is helped by **{{petNickname}}** who has made a tool from objects found on the battlefield. This will be very useful for the rest of the fight!"
     },
     "vampirism": {
-      "success": "is assisted by **{{petNickname}}** who sucks a little energy from his opponent and offers it as tribute to his master."
+      "success": "is assisted by **{{petNickname}}** who drains a little energy from the opponent and offers it as a tribute to its master."
     },
     "fairyHeal": {
-      "success": "is enveloped in a soft golden glow as **{{petNickname}}** sprinkles fairy dust on his wounds, restoring some of his energy."
+      "success": "is enveloped in a soft golden glow as **{{petNickname}}** sprinkles fairy dust on their wounds, restoring a little energy."
     },
     "waterJet": {
       "article": "a",
@@ -1364,8 +1364,8 @@
     },
     "wateryGust": {
       "article": "a",
-      "name_one": "Watery burst attack",
-      "name_other": "Aqueous burst attacks"
+      "name_one": "Watery gust attack",
+      "name_other": "Watery gust attacks"
     },
     "weak": {
       "name": "weakened",
@@ -1379,7 +1379,7 @@
       "name_other": "Web shots"
     },
     "woundStrike": {
-      "customMessage": "takes advantage of the state of his opponent and strikes with all his might.",
+      "customMessage": "takes advantage of the opponent's condition and strikes with full force.",
       "article": "a",
       "name_one": "Wound strike",
       "name_other": "Wound strikes"
@@ -1395,7 +1395,7 @@
       "name_other": "Low blows"
     },
     "overconfidence": {
-      "customMessage": "thinks he has already won: he lowers his guard and strikes with less force. His opponent takes the opportunity to recover.",
+      "customMessage": "already claims victory, drops their guard and strikes with less force. The opponent takes the opportunity to recover.",
       "article": "an",
       "name_one": "Overconfidence",
       "name_other": "Overconfidences"
@@ -1412,21 +1412,21 @@
     "7": "Elite league",
     "8": "Infinite league",
     "9": "Legend league",
-    "10": "Royal League"
+    "10": "Royal league"
   },
   "map_locations": {
     "1": {
       "description": "A large sandy beach on the edge of the town.",
       "name": "Sentinel Beach",
-      "particle": "towards the",
+      "particle": "towards",
       "atParticle": "at"
     },
     "10": {
       "description": "Once a great fortified city, Ville Forte is now a shadow of its former self. Ravaged by the war of long ago, only about ten houses and a handful of peasants remain. The rest of the old fortifications lie in ruins, and beneath the collapsed ramparts, ancient underground tunnels wind deep into the rock.",
       "name": "Ville Forte",
-      "particle": "of",
+      "particle": "towards",
       "atParticle": "at",
-      "inParticle": "in the"
+      "inParticle": "in"
     },
     "1000": {
       "description": "A large beach of black volcanic sand. It takes its name from its very particular color. The first men to set foot on the black beach feared a great curse. This is obviously not the case. Be careful though, the black sand stains your feet and clothes.",
@@ -1435,45 +1435,45 @@
       "atParticle": "at"
     },
     "1001": {
-      "description": "A huge forest that covers almost the entire island. Fine particles of ash fall from the Grumble Volcano, which makes the visibility in this forest rather difficult. It is therefore very little explored.",
+      "description": "A huge forest that covers almost the entire island. Fine particles of ash fall from the Rumbling volcano, which makes visibility in this forest rather poor. It has therefore been very little explored.",
       "name": "Forest of twilight",
       "particle": "towards the",
       "atParticle": "at"
     },
     "1002": {
-      "description": "A small village of about twenty houses, partially destroyed, which is located near the forest of twilight. Nobody knows exactly why this village is in ruins. Many think that it is the village of the former inhabitants who succumbed to the lava flows of the Grumble Volcano. But others put forward the theory of a disease, the plague and many rats. There is not a single inhabitant left here...",
+      "description": "A small village of about twenty houses, partially destroyed, which is located near the forest of twilight. Nobody knows exactly why this village is in ruins. Many think that it is the village of the former inhabitants who succumbed to the lava flows of the Rumbling volcano. But others put forward the theory of a disease, of the plague and many rats. There is not a single inhabitant left here...",
       "name": "Village in ruins",
       "particle": "towards the",
       "atParticle": "to"
     },
     "1003": {
-      "description": "This old abandoned mine passes under the steep path and the mountains. It is so large and labyrinthine that it ends up in the heart of the volcano. It is however difficult to get there. Be careful though, some people would have found old banana remains in the misty mine.",
+      "description": "This old abandoned mine passes under the steep path and the mountains. It is so large and labyrinthine that it ends in the heart of the volcano. It is however difficult to get there. Be careful though, some are said to have found old banana remains in the misty mine.",
       "name": "Misty mine",
       "particle": "towards the",
       "atParticle": "at"
     },
     "1004": {
-      "description": "This path is the only real path to the top of the Grumble Volcano. It is very difficult to use and very dangerous. Many men have died trying to use it. At your own risk.",
+      "description": "This path is the only real path to the top of the Rumbling volcano. It is very difficult to use and very dangerous. Many men have died trying to climb it. At your own risk.",
       "name": "Steep path",
       "particle": "towards the",
       "atParticle": "to"
     },
     "1005": {
-      "description": "The centerpiece of the volcanic island, this volcano is still active. It pours several tons of ash per year on this small island, which only grows. The lava that flows in the center is in such great quantity that an underground channel called Lava Channel runs for several kilometers. From the boats on the water, you can see this channel boiling the water deep below. This volcano is said to be the creator of several small islands in the area, such as the Ice Island.",
+      "description": "The centerpiece of the volcanic island, this volcano is still active. It pours several tons of ash per year on this small island, which therefore keeps growing. The lava that flows in the center is in such great quantity that an underground channel called Lava Channel runs for several kilometers. From the boats on the water, you can see this channel boiling the water deep below. This volcano is said to be the creator of several small islands in the area, such as the Ice Island.",
       "name": "Rumbling volcano",
       "particle": "towards the",
       "atParticle": "to"
     },
     "11": {
-      "description": "The last true road that still allows you to bypass Mount Celestrum to the north; the Great Road is still widely used today, primarily by brigands.",
+      "description": "The last true road that still allows you to bypass Mount Celestrum to the north, the Great Highway is still widely used today, primarily by brigands.",
       "name": "Great Highway",
       "particle": "towards the",
       "atParticle": "to"
     },
     "1100": {
-      "description": "This shoreline is the first thing we see when we arrive at the icy island. It bears its name from the noise coming from the sailors when they docked. Obviously, they came from the volcanic island where the temperature is much warmer.",
+      "description": "This shoreline is the first thing you see when you arrive at the ice island. It takes its name from the noise the sailors made when they docked. Obviously, they came from the volcanic island where the temperature is much warmer.",
       "name": "Icy-icy Shore",
-      "particle": "towards the",
+      "particle": "towards",
       "atParticle": "to"
     },
     "1101": {
@@ -1485,25 +1485,25 @@
     "1102": {
       "description": "A large cave in which the slightest ray of sunlight that gets in is multiplied by the crystals, making it very bright. Pointed stalactites and sharp stalagmites, which mean serious or even deadly wounds if one of them falls on us or if we take a wrong step, make up the scenery of the cave. If you dare to venture further, you will have to choose between going out towards the summit of the snowy peak or going even deeper.",
       "name": "Crystal cave",
-      "particle": "of the",
+      "particle": "towards the",
       "atParticle": "at"
     },
     "1103": {
-      "description": "Two majestic doors stand at the top of a long flight of steps. Climbing them will be no easy task. It is said that they were built by an ancient civilisation in honor of a deity.",
+      "description": "Two majestic doors stand at the top of a long flight of steps. Climbing them will be no easy task. It is said that they were built by an ancient civilization in honor of a deity.",
       "name": "Sacred Doors",
-      "particle": "of the",
+      "particle": "towards the",
       "atParticle": "to"
     },
     "1104": {
       "description": "In the mountain range, this peak stands out for the violence of its snowstorms and the speed of its winds. It is so high that oxygen is scarce there and the risk of freezing to death is high if you have not already fallen to the wild animals…",
       "name": "Snowy peak",
-      "particle": "of",
+      "particle": "towards the",
       "atParticle": "to"
     },
     "1105": {
       "description": "A large lake in the heart of the mountain, whose crossing is not without risk. As the temperature is freezing, the fact that it is not frozen remains a mystery. Nobody knows its depth or its wildlife.",
       "name": "Underground Lake",
-      "particle": "of",
+      "particle": "towards the",
       "atParticle": "to"
     },
     "1106": {
@@ -1513,45 +1513,45 @@
       "atParticle": "to"
     },
     "1107": {
-      "description": "A region where the cold becomes extreme. Behind a wall of ice, explorers can glimpse a gigantic silhouette reflecting on the frozen surface.",
+      "description": "No one has ventured this far yet. In the distance, you see a gigantic silhouette reflected on a wall of ice.",
       "name": "Ice Nest",
-      "particle": "of",
+      "particle": "towards the",
       "atParticle": "to"
     },
     "1200": {
       "description": "A heavenly beach covered with shells of every color. It is said that each shell holds within it the echo of the ocean. The fine white sand contrasts with the turquoise waters of the nearby lagoon. Be careful where you step: some shells are as sharp as blades.",
       "name": "Shell beach",
-      "particle": "of the"
+      "particle": "towards"
     },
     "1201": {
-      "description": "A crystal-blue lagoon protected by a coral reef. Behind the limpidity of the waves, devious currents, born of the beating of the ocean, lie in wait for the slightest imprudence to drag the lost into the abyss. In this fragile marine setting, thousand-year-old turtles come to seek a rest that the turmoil of the open sea denies them.",
+      "description": "A crystal-blue lagoon protected by a coral reef. Behind the clarity of the water, devious currents, born of the ocean's heartbeat, lie in wait for the slightest imprudence to drag the lost into the abyss. In this fragile marine setting, thousand-year-old turtles come to seek a rest that the turmoil of the open sea denies them.",
       "name": "Creux du Lagon",
-      "particle": "of"
+      "particle": "towards"
     },
     "1202": {
       "description": "A sea cave that can only be conquered at low tide, revealing a limestone maw with dripping walls. Inside, ethereal gleams emerge from the rock, casting azure reflections on the vaults. Between waves and shadows, silhouettes of mist and foam dance a silent ballet, as if the soul of the sea itself had taken refuge in this sanctuary.",
       "name": "Sea Cave",
-      "particle": "of the"
+      "particle": "towards the"
     },
     "1203": {
       "description": "A secluded cove that unfurls its reefs like blades of black granite, barely concealed beneath a frothy surf that never subsides. At night, spectral blue will-o'-the-wisps float over the waves like the souls of lost sailors, performing a macabre dance. A sinister aura hangs over this cursed place.",
       "name": "Crique du Revenant",
-      "particle": "of the"
+      "particle": "towards"
     },
     "1204": {
-      "description": "An underwater cathedral sculpted to amplify the breath of the tides into a bewitching heart. It's not the wind, it's the call of a melodious song that speaks directly to your soul. In this sonorous penumbra, the boundary between your own thoughts and the murmurings of the rock gently fades, and those who linger there never emerge quite alone.",
+      "description": "An underwater cathedral sculpted to amplify the breath of the tides into a bewitching choir. It's not the wind, it's the call of a melodious song that speaks directly to your soul. In this echoing half-light, the boundary between your own thoughts and the murmurings of the rock gently fades, and those who linger there never emerge quite alone.",
       "name": "Cave des murmures",
-      "particle": "of the"
+      "particle": "towards"
     },
     "1205": {
-      "description": "As you approach the edge, the water turns inky black, a dark mirror reflecting only your own fear. Occasionally, a disproportionate ripple breaks the surface, the fleeting passage of a giant tentacle rising from the depths before sinking back into oblivion. No one has ever probed the heart of this pit, for the Abyss accepts no witnesses.",
+      "description": "As you approach the edge, the water turns inky black, a dark mirror reflecting only your own fear. Occasionally, a enormous ripple breaks the surface, the fleeting passage of a giant tentacle rising from the depths before sinking back into oblivion. No one has ever probed the heart of this pit, for the Gouffre accepts no witnesses.",
       "name": "Gouffre des Profondeurs",
-      "particle": "of"
+      "particle": "towards"
     },
     "1206": {
       "description": "The deepest point of these waters, an underwater ravine that plunges into absolute darkness. The pressure here is such that few creatures can survive. It is rumored that a primordial beast has slumbered there since the dawn of time, guardian of the world's most ancient secrets. Only the boldest dare approach it.",
       "name": "Ravin des Abysses",
-      "particle": "of"
+      "particle": "towards"
     },
     "12": {
       "description": "A great empty Nordic plain, without much interest.",
@@ -1560,7 +1560,7 @@
       "atParticle": "in"
     },
     "13": {
-      "description": "A hard-to-access path, muddy and wet. The Marshy Road connects the Expanse to the Crab River.",
+      "description": "A hard-to-access path, muddy and wet. The Marshy Road connects the Expanse to the Crabs' River.",
       "name": "Marshy Road",
       "particle": "towards the",
       "atParticle": "at"
@@ -1568,13 +1568,13 @@
     "14": {
       "description": "A large lake where families love to gather. The Vacarme River flows into it, and its farthest shores fade into marshes covered with reeds.",
       "name": "Mirage Lake",
-      "particle": "towards the",
+      "particle": "towards",
       "atParticle": "to"
     },
     "15": {
       "description": "Mount Celestrum is the region’s most prominent mountain. Standing several kilometers tall, Celestrum is visible to everyone. Legend has it that it is named after an ancient goddess. Furthermore, only one person has ever managed to climb to its summit. All that is known about this person are their initials: M-B. Its slopes are dotted with caves whose depths no one has ever reached.",
       "name": "Mount Celestrum",
-      "particle": "towards the",
+      "particle": "towards",
       "atParticle": "to"
     },
     "16": {
@@ -1584,11 +1584,11 @@
       "atParticle": "to"
     },
     "17": {
-      "description": "An oasis village popular with the nobles of the Valley of the Kings seeking respite from the heat. The coconuts harvested there are renowned throughout the country and fetch a high price in the kingdom’s markets. The scarcity of buildable land around the spring makes it one of the most coveted locations.",
+      "description": "An oasis village popular with the nobles of the Kings' Valley seeking respite from the heat. The coconuts harvested there are renowned throughout the country and fetch a high price in the kingdom’s markets. The scarcity of buildable land around the spring makes it one of the most coveted locations.",
       "name": "Coco Village",
-      "particle": "towards the",
+      "particle": "towards",
       "atParticle": "to",
-      "inParticle": "in the"
+      "inParticle": "in"
     },
     "18": {
       "description": "This river owes its name to the noise produced by its strong current which took the lives of many villagers.",
@@ -1609,7 +1609,7 @@
       "atParticle": "to"
     },
     "2": {
-      "description": "A small road that takes you to the countryside from Mergagnan and vice versa.",
+      "description": "A small road that takes you to the countryside from Seawynne and vice versa.",
       "name": "Rural Path",
       "particle": "towards the",
       "atParticle": "at"
@@ -1621,7 +1621,7 @@
       "atParticle": "at"
     },
     "22": {
-      "description": "A notorious forest on the outskirts of Claire de Ville, Bois Hurlant has a very bad reputation. A hideout for bandits and outlaws of all kinds, it owes its name primarily to the shady activities that took place there hundreds of years ago. Bandits still lurk in the caves carved into its hills.",
+      "description": "A notorious forest on the outskirts of Claire de Ville, the Howling Woods have a very bad reputation. A hideout for bandits and outlaws of all kinds, they owe their name primarily to the shady activities that took place there hundreds of years ago. Bandits still lurk in the caves that burrow into their hills.",
       "name": "Howling Woods",
       "particle": "towards the",
       "atParticle": "to"
@@ -1640,20 +1640,20 @@
       "atParticle": "at"
     },
     "25": {
-      "description": "The name says it all. A river much loved by the fishmongers of Claire de Ville. Downstream, its banks give way to muddy mudflats teeming with crabs.",
+      "description": "The name says it all. A river much loved by the fishmongers of Claire de Ville. Downstream, its banks give way to mudflats teeming with crabs.",
       "name": "Crabs' River",
       "particle": "towards the",
       "atParticle": "at"
     },
     "26": {
-      "description": "A peaceful town on the edge of the Sentinel Beach.",
+      "description": "A peaceful town on the edge of Sentinel Beach.",
       "name": "Seawynne",
       "particle": "towards",
       "atParticle": "in",
       "inParticle": "in"
     },
     "27": {
-      "description": "A forest at the foot of Mount Célestrum. Its edges climb up the mountain's steep slopes.",
+      "description": "A forest at the foot of Mount Celestrum. Its edges climb up the mountain's steep slopes.",
       "name": "Celestrum Forest",
       "particle": "towards the",
       "atParticle": "at"
@@ -1671,32 +1671,32 @@
       "atParticle": "at"
     },
     "3": {
-      "description": "Huge plain in the West of the region bordered by a large forest and crossed by a large road.",
+      "description": "Huge plain in the west of the region bordered by a large forest and crossed by a large road.",
       "name": "The Cradle",
-      "particle": "of",
+      "particle": "towards",
       "atParticle": "to"
     },
     "32": {
       "description": "The road which leads to the King's castle.",
       "name": "Road to the King's castle",
-      "particle": "towards",
+      "particle": "towards the",
       "atParticle": "in"
     },
     "33": {
       "description": "",
       "name": "Principal continent",
-      "particle": "of",
+      "particle": "towards the",
       "atParticle": "to"
     },
     "39": {
-      "description": "A path drowned in thick mist, motionless and without origin. There are no landmarks or shapes to locate this place.",
+      "description": "A path drowned in thick mist, motionless and without any known origin. There are no landmarks or shapes to locate this place.",
       "name": "Misty trail",
-      "particle": "of"
+      "particle": "towards the"
     },
     "40": {
       "description": "A dilapidated old house standing in a thick mist, as if suspended between two worlds. Impossible to say where it comes from, or even if it still belongs to ours. Its cracked windows let indistinct shadows dance, while a muffled creak escapes from inside, echoing a forgotten presence.",
       "name": "Haunted house",
-      "particle": "of the"
+      "particle": "towards the"
     },
     "41": {
       "description": "A cobblestone esplanade connecting Boug-Coton to the gates of the royal castle. Messengers cross paths here before entering the king’s apartments. Beneath the cobblestones run secret passages carved into the rock, extending all the way to the castle’s foundations.",
@@ -1706,13 +1706,13 @@
       "inParticle": "in the"
     },
     "4": {
-      "description": "Huge forest at the South of the Cradle. It is said that many travelers got lost there.",
+      "description": "Huge forest south of the Cradle. It is said that many travelers got lost there.",
       "name": "Oldster's Forest",
       "particle": "towards the",
       "atParticle": "at"
     },
     "5": {
-      "description": "A path that gets its nickname from the way it winds through the lush natural landscape of the southern part of the Old Man's Forest. Beneath the vegetation, one can still make out the low walls of an ancient, forgotten labyrinth.",
+      "description": "A path that gets its nickname from the way it winds through the lush natural landscape of the southern part of the Oldster's Forest. Beneath the vegetation, one can still make out the low walls of an ancient, forgotten labyrinth.",
       "name": "Daedalus Path",
       "particle": "towards the",
       "atParticle": "to"
@@ -1731,13 +1731,13 @@
       "atParticle": "at"
     },
     "8": {
-      "description": "A major crossroad that links main paths to the West of Mount Celestrum.",
+      "description": "A very large crossroads that links the main paths to the west of Mount Celestrum.",
       "name": "Crossroads of Fates",
       "particle": "towards the",
       "atParticle": "to"
     },
     "9": {
-      "description": "The Main Road was once a vital artery of trade, allowing merchants, travelers and caravans to quickly link The Cradle to Ville Forte. This road has seen generations of traders, soldiers and adventurers pass by. But today, it is only a shadow of its former self: wars, time and neglect have left it a relic. All that remains are a few old chipped paving stones, silent witnesses of a prosperous past.",
+      "description": "The Main Road was once a vital artery of trade, allowing merchants, travelers and caravans to quickly link the Cradle to Ville Forte. This road has seen generations of traders, soldiers and adventurers pass by. But today, it is only a shadow of its former self: wars, time and neglect have left it a relic. All that remains are a few old chipped paving stones, silent witnesses of a prosperous past.",
       "name": "Main Road",
       "particle": "towards the",
       "atParticle": "at"
@@ -1746,79 +1746,79 @@
   "map_types": {
     "abyss": {
       "name": "",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "be": {
       "name": "Beach",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "castleEntrance": {
       "name": "",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "castleThrone": {
       "name": "",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "cavern": {
       "name": "",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "ci": {
       "name": "City",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "continent": {
       "name": "",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "creek": {
       "name": "",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "crystalCavern": {
       "name": "Crystal cave",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "de": {
       "name": "Desert",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "fo": {
       "name": "Forest",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "iceBeach": {
       "name": "Ice beach",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "la": {
       "name": "Lake",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "mine": {
       "name": "Mine",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "mo": {
       "name": "Mountain",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "pl": {
       "name": "Plain",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "pveExit": {
       "name": "",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "ri": {
       "name": "River",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "ro": {
       "name": "Road",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "ruins": {
       "name": "Ruins",
@@ -1826,43 +1826,43 @@
     },
     "testZone": {
       "name": "",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "tundra": {
       "name": "Tundra",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "vi": {
       "name": "Village",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "volcano": {
       "name": "Volcano",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "blessedDoors": {
       "name": "",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "icePeak": {
       "name": "Peak",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "undergroundLake": {
       "name": "Lake",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "dragonsNest": {
       "name": "",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "hauntedHouse": {
       "name": "",
-      "prefix": "of the"
+      "prefix": "the"
     },
     "mistyPath": {
       "name": "",
-      "prefix": "of the"
+      "prefix": "the"
     }
   },
   "petTags": {
@@ -1871,7 +1871,7 @@
     "nocturnal": "sees in the dark",
     "fire": "masters fire",
     "keenNose": "keen nose",
-    "mount": "can carry a rider",
+    "mount": "can carry you",
     "heavy": "very heavy",
     "intimidating": "intimidating",
     "climber": "climbs trees",
@@ -1884,44 +1884,44 @@
     "desert": "Desert",
     "swamp": "Marshes",
     "ruins": "Ruins",
-    "cave": "Grotto",
+    "cave": "Cave",
     "plains": "Plain",
     "coast": "Coast"
   },
   "missions": {
-    "anyFight_one": "Do {{count}} fight",
-    "anyFight_other": "Do {{count}} fights",
-    "bigFeast": "Participate in a big feast",
-    "buyApartment": "Owning a home",
-    "buyHome": "Buying a House",
+    "anyFight_one": "Fight {{count}} time",
+    "anyFight_other": "Fight {{count}} times",
+    "bigFeast": "Attend a big feast",
+    "buyApartment": "Own a dwelling",
+    "buyHome": "Buy a house",
     "buyApartments": "Own {{count}} dwellings",
     "buyGuildPetFood_one": "Buy {{count}} pet food",
     "buyGuildPetFood_other": "Buy {{count}} pet food",
     "buyItemFromAlderic": "Buy an item from Aldéric",
-    "buyTokensFromShop_one": "Buy {{count}} {emote:unitValues.token} token at the store",
-    "buyTokensFromShop_other": "Buy {{count}} {emote:unitValues.token} tokens at the store",
+    "buyTokensFromShop_one": "Buy {{count}} {emote:unitValues.token} token from the token merchant",
+    "buyTokensFromShop_other": "Buy {{count}} {emote:unitValues.token} tokens from the token merchant",
     "buyUltimateSoups_one": "Buy at least {{count}} ultimate soup",
     "buyUltimateSoups_other": "Buy at least {{count}} ultimate soups",
     "chooseClass": "Choose a class other than {emote:classes.0} Recruit",
-    "chooseClassTier": "Get a class of tier {{variantText}} or more",
-    "collectMaterials_one": "Collect {{count}} rare materials {{variantText}} or more",
-    "collectMaterials_other": "Collect {{count}} rare materials {{variantText}} or more",
+    "chooseClassTier": "Have a class of tier {{variantText}} or higher",
+    "collectMaterials_one": "Collect {{count}} material of {{variantText}} rarity or higher",
+    "collectMaterials_other": "Collect {{count}} materials of {{variantText}} rarity or higher",
     "collectRent": "Collect rent for a dwelling",
-    "commandFightHistory": "View the battle history",
-    "commandMap": "Execute the {command:map} command",
+    "commandFightHistory": "View your fight history",
+    "commandMap": "Use the {command:map} command",
     "commandMission": "Use the {command:missions} command",
     "commandReport": "Use the {command:report} command",
     "cookPotionRarity": "Brew a potion of rarity {{variantText}} or higher",
-    "cookRecipes_one": "Make the \" {{count}} \" recipe",
+    "cookRecipes_one": "Make {{count}} recipe",
     "cookRecipes_other": "Make {{count}} recipes",
-    "cultivatePlants_one": "Harvesting {{count}} plant",
-    "cultivatePlants_other": "Harvesting {{count}} plants",
+    "cultivatePlants_one": "Harvest {{count}} plant",
+    "cultivatePlants_other": "Harvest {{count}} plants",
     "getAncestralTrees_one": "Harvest or buy {{count}} ancestral tree shoot",
     "getAncestralTrees_other": "Harvest or buy {{count}} ancestral tree shoots",
     "dailyPotionsStock": "Buy the whole stock of daily potions",
-    "depositChestItem_one": "Place the {{count}} item in the chest in your house",
-    "depositChestItem_other": "Place {{count}} items in your home's safe",
-    "depositGuildTreasury_one": "Make a deposit at {{count}} into your guild's treasury",
+    "depositChestItem_one": "Place {{count}} item in the chest in your house",
+    "depositChestItem_other": "Place {{count}} items in the chest in your house",
+    "depositGuildTreasury_one": "Make {{count}} deposit into your guild's treasury",
     "depositGuildTreasury_other": "Make {{count}} deposits into your guild's treasury",
     "doReports_one": "Do {{count}} report",
     "doReports_other": "Do {{count}} reports",
@@ -1933,58 +1933,58 @@
     "drinkPotionWithoutEffect_other": "Drink {{count}} potions without effect",
     "drinkPotion_one": "Drink {{count}} potion",
     "drinkPotion_other": "Drink {{count}} potions",
-    "earnLifePoints_one": "Gain {{count}} hit points {emote:unitValues.health}",
-    "earnLifePoints_other": "Gain {{count}} hit points {emote:unitValues.health}",
-    "earnMoney": "Harvest {{count, number}} {emote:unitValues.money}",
-    "earnPoints": "Win {{count, number}} {emote:unitValues.score}",
-    "earnTokens_one": "Win {{count}} token {emote:unitValues.token}",
-    "earnTokens_other": "Win {{count}} tokens {emote:unitValues.token}",
-    "earnTokensInOneExpedition_one": "Win {{count}} {emote:unitValues.token} tokens in a single expedition",
-    "earnTokensInOneExpedition_other": "Win {{count}} {emote:unitValues.token} tokens in a single expedition",
+    "earnLifePoints_one": "Gain {{count}} health point {emote:unitValues.health}",
+    "earnLifePoints_other": "Gain {{count}} health points {emote:unitValues.health}",
+    "earnMoney": "Collect {{count, number}} {emote:unitValues.money}",
+    "earnPoints": "Earn {{count, number}} {emote:unitValues.score}",
+    "earnTokens_one": "Earn {{count}} token {emote:unitValues.token}",
+    "earnTokens_other": "Earn {{count}} tokens {emote:unitValues.token}",
+    "earnTokensInOneExpedition_one": "Earn {{count}} {emote:unitValues.token} token in a single expedition",
+    "earnTokensInOneExpedition_other": "Earn {{count}} {emote:unitValues.token} tokens in a single expedition",
     "earnXP": "Earn {{count, number}} {emote:unitValues.xp}",
-    "enchantItem": "Enchanting a Weapon or Shield",
+    "enchantItem": "Enchant a weapon or a shield",
     "exploreDifferentPlaces": "Explore {{count}} different places",
-    "fightAttacks": "Do {{count}} {{variantText}} in fights",
+    "fightAttacks": "Use {{count}} {{variantText}} in fights",
     "fightHealthPercent_one": "Win {{count}} fight with less than {{variantText}}% of your health remaining",
     "fightHealthPercent_other": "Win {{count}} fights with less than {{variantText}}% of your health remaining",
-    "fightMinTurns_one": "Win {{count}} battle of at least {{variantText}} rounds",
-    "fightMinTurns_other": "Win {{count}} battles of at least {{variantText}} rounds",
-    "fightStreak": "Do a fight for {{count}} consecutive days",
+    "fightMinTurns_one": "Win {{count}} fight lasting at least {{variantText}} turns",
+    "fightMinTurns_other": "Win {{count}} fights lasting at least {{variantText}} turns",
+    "fightStreak": "Fight {{count}} days in a row",
     "findOrBuyItem_one": "Find or buy {{count}} item",
     "findOrBuyItem_other": "Find or buy {{count}} items",
-    "finishWithAttack": "Use the {{variantText}} {{count}} times",
+    "finishWithAttack": "Finish off your opponent {{count}} times with {{variantText}}",
     "fromPlaceToPlace": "{{variantText}}",
-    "gainRage_one": "Earn {{count}} rage point {emote:unitValues.rage} by beating wild animals",
+    "gainRage_one": "Earn {{count}} rage point {emote:unitValues.rage} by defeating wild animals",
     "gainRage_other": "Earn {{count}} rage points {emote:unitValues.rage} by defeating wild animals",
     "goToPlace": "Travel to {{variantText}}",
     "guildDailyFromSomeoneElse": "Receive a guild reward without claiming it",
     "guildDaily_one": "Receive {{count}} guild reward",
     "guildDaily_other": "Receive {{count}} guild rewards",
-    "guildHasPoints": "Help your guild get more than {{count, number}} guild points {emote:unitValues.guildPoint}",
-    "guildLevel": "Be in a guild level {{count, number}} or more",
-    "haveItemRarity": "Have an item with a rarity {{variantText}} or better",
+    "guildHasPoints": "Help your guild have more than {{count, number}} guild points {emote:unitValues.guildPoint}",
+    "guildLevel": "Be in a guild of level {{count, number}} or higher",
+    "haveItemRarity": "Own equipment of rarity {{variantText}} or better",
     "havePet": "Have a pet with you",
-    "haveGardenTalisman": "To own the $t(models:talisman.remoteHarvest)",
+    "haveGardenTalisman": "Own the $t(models:talisman.remoteHarvest)",
     "depositPetInShelter": "Shelter or free your pet",
-    "petCaress": "Petting your pet",
-    "petAssistedFight": "Getting help from your pet in combat",
+    "petCaress": "Stroke your pet",
+    "petAssistedFight": "Get help from your pet in a fight",
     "havePotions": "Have {{count}} potions at the same time",
-    "healInBed_one": "Treating you {{count}} times in bed",
-    "healInBed_other": "Treating you {{count}} times in bed",
-    "innMeal_one": "Eating {{count}} meals at the inn",
-    "innMeal_other": "Eating {{count}} meals at the inn",
+    "healInBed_one": "Heal in a bed {{count}} time",
+    "healInBed_other": "Heal in a bed {{count}} times",
+    "innMeal_one": "Eat {{count}} meal at the inn",
+    "innMeal_other": "Eat {{count}} meals at the inn",
     "joinGuild": "Join or create a guild",
-    "joinGuildHouse": "Joining a guild realm",
+    "joinGuildHouse": "Be part of a guild domain",
     "joinMemberOnBoat": "Join a member on the island",
     "joinPVEIsland": "Join the mysterious island",
     "kingsMoneyValue": "Get less than 6500 {emote:unitValues.money} in the King's Money",
-    "maxTokensReached_one": "Reach the maximum number of tokens {emote:unitValues.token} {{count}} times",
+    "maxTokensReached_one": "Reach the maximum number of tokens {emote:unitValues.token} {{count}} time",
     "maxTokensReached_other": "Reach the maximum number of tokens {emote:unitValues.token} {{count}} times",
     "meetDifferentPlayers_one": "Meet {{count}} player",
     "meetDifferentPlayers_other": "Meet {{count}} different players",
     "meetGruffo": "Meet Gruffo",
     "meetHermit": "Meet a hermit",
-    "meetSirRowan_one": "Receive {{count}} fighting tips from Sir Rowan",
+    "meetSirRowan_one": "Receive {{count}} fighting tip from Sir Rowan",
     "meetSirRowan_other": "Receive {{count}} fighting tips from Sir Rowan",
     "meetTalvar": "Meet Talvar",
     "meetVelanna": "Meet Velanna",
@@ -1994,31 +1994,31 @@
     "contributeToBlessing_other": "Contribute {{count, number}} {emote:unitValues.money} to blessings",
     "doExpeditions_one": "Complete {{count}} pet expedition",
     "doExpeditions_other": "Complete {{count}} pet expeditions",
-    "longExpedition": "A successful expedition of at least {{variantText}}",
-    "dangerousExpedition": "Successfully complete an expedition of \"{{variantText}}\" or higher danger level",
-    "expeditionStreak_one": "Successful {{count}} expedition in a row",
-    "expeditionStreak_other": "Successful {{count}} expeditions in a row",
-    "dailyStreak_one": "Accomplish the daily mission {{count}} day in a row",
+    "longExpedition": "Complete an expedition of at least {{variantText}}",
+    "dangerousExpedition": "Complete an expedition with a danger level of \"{{variantText}}\" or higher",
+    "expeditionStreak_one": "Complete {{count}} expedition in a row",
+    "expeditionStreak_other": "Complete {{count}} expeditions in a row",
+    "dailyStreak_one": "Complete the daily mission {{count}} day in a row",
     "dailyStreak_other": "Complete the daily mission {{count}} days in a row",
     "showCloneToTalvar": "Show Talvar a clone",
-    "petEarnHealth": "Earn health with a pet",
-    "plantSeed": "Planting a Seed in Your Garden",
-    "reachCookingLevel": "Become a $t(models:cooking.grades.roaster) in the kitchen",
-    "reachGlory": "{{count}} glory points {emote:unitValues.glory} or more",
+    "petEarnHealth": "Gain health thanks to a pet",
+    "plantSeed": "Plant a seed in your garden",
+    "reachCookingLevel": "Become a $t(models:cooking.grades.roaster) in cooking",
+    "reachGlory": "Have {{count}} glory points {emote:unitValues.glory} or more",
     "reachLevel": "Reach level {{count}}",
     "reachScore": "Have a score higher than {{count}} {emote:unitValues.score}",
     "recoverAlteration_one": "Recover from {{count}} status alteration",
     "recoverAlteration_other": "Recover from {{count}} status alterations",
-    "replaceMission": "Replace a task",
-    "sellItemWithGivenCost_one": "Sell {{count}} equipment for more than {{variantText}} {emote:unitValues.money}",
-    "sellItemWithGivenCost_other": "Sell {{count}} equipment for more than {{variantText}} {emote:unitValues.money}",
+    "replaceMission": "Replace a mission",
+    "sellItemWithGivenCost_one": "Sell {{count}} piece of equipment for more than {{variantText}} {emote:unitValues.money}",
+    "sellItemWithGivenCost_other": "Sell {{count}} pieces of equipment for more than {{variantText}} {emote:unitValues.money}",
     "sellItems_one": "Sell {{count}} item",
     "sellItems_other": "Sell {{count}} items",
     "sellOrTradePet": "Sell a pet to another player",
-    "showPetsToTalvar_one": "Showing {{count}} animal to Talvar",
-    "showPetsToTalvar_other": "Showing {{count}} animals to Talvar",
-    "sleepInInn": "Staying at a hostel",
-    "spendGems": "Spend gems {emote:unitValues.gem} in the mission store",
+    "showPetsToTalvar_one": "Show {{count}} animal to Talvar",
+    "showPetsToTalvar_other": "Show {{count}} animals to Talvar",
+    "sleepInInn": "Sleep at an inn",
+    "spendGems": "Spend gems {emote:unitValues.gem}",
     "spendMoney": "Spend {{count, number}} {emote:unitValues.money}",
     "spendTokens_one": "Spend {{count}} token {emote:unitValues.token} in {command:report}",
     "spendTokens_other": "Spend {{count}} tokens {emote:unitValues.token} in {command:report}",
@@ -2027,18 +2027,18 @@
     "travelHours_one": "Take {{count}} trip that lasts at least {{variantText}}",
     "travelHours_other": "Take {{count}} trips that last at least {{variantText}}",
     "unlock": "Free someone from prison",
-    "upgradeHomeLevel": "Upgrade Your Home to the Next Level {{variantText}}",
-    "upgradeItem": "Upgrading a Weapon or Shield",
-    "upgradeEpicItemLevel5": "Upgrade a weapon or shield of Epic rarity or higher to level 5",
-    "visitCityNpc": "Visit a town's general store",
-    "wealthyPayForPVEIsland": "Buy a trip to a mysterious island at a very high price",
+    "upgradeHomeLevel": "Upgrade your house to level {{variantText}}",
+    "upgradeItem": "Upgrade a weapon or a shield",
+    "upgradeEpicItemLevel5": "Upgrade a weapon or shield of epic rarity or higher to level 5",
+    "visitCityNpc": "Visit a city's general store",
+    "wealthyPayForPVEIsland": "Buy a trip to a mysterious island at the maximum price",
     "winBoss_one": "Defeat {{count}} monster",
     "winBoss_other": "Defeat {{count}} monsters",
     "winAnyBossWithDifferentClasses_one": "Defeat {{count}} boss",
     "winAnyBossWithDifferentClasses_other": "Defeat bosses using {{count}} different classes",
-    "winBossWithDifferentClasses_one": "Defeat a final island boss (only the last boss on each island counts)",
+    "winBossWithDifferentClasses_one": "Defeat the final boss of an island (only the last boss on each island counts)",
     "winBossWithDifferentClasses_other": "Defeat final island bosses using {{count}} different classes (only the last boss on each island counts)",
-    "commandHelp": "Use the command {command:help}"
+    "commandHelp": "Use the {command:help} command"
   },
   "missionVariants": {
     "default": "{{variant}}",
@@ -2049,14 +2049,14 @@
     "haveItemRarity": "$t(items:rarities.{{variant}})",
     "fightMinTurns": "{{variant}}",
     "fromPlaceToPlace_order": "Travel from {{place1}} to {{place2}} in less than {{time}} hours",
-    "fromPlaceToPlace_noOrder": "{{place1}}-{{place2}} (or vice versa) in less than {{time}} hours",
+    "fromPlaceToPlace_noOrder": "Travel {{place1}}-{{place2}} (or the reverse) in less than {{time}} hours",
     "fromPlaceToPlace_secondPart": "Reach {{place}} before {{time}}",
     "goToPlace": "{emote:mapTypes.{{mapType}}} $t(models:map_locations.{{variant}}.name)",
     "fightAttacks": "{emote:fightActions.{{variant}}} $t(models:fight_actions.{{variant}}.name, {\"count\": {{count}}})",
     "finishWithAttack": "{emote:fightActions.{{variant}}} $t(models:fight_actions.{{variant}}.name, {\"count\": {{count}}})"
   },
   "materialRarityNames": {
-    "1": "municipality",
+    "1": "common",
     "2": "uncommon",
     "3": "rare"
   },
@@ -2074,11 +2074,11 @@
   "monsters": {
     "forestTroll": {
       "name": "Forest troll",
-      "description": "A large, forest-dwelling troll. Very strong and hardy, it is also very aggressive, attacking anything that moves. He is very dangerous to adventurers who venture into the forest."
+      "description": "A large troll that lives in the forests. Very strong and very tough, it is also very aggressive and attacks anything that moves. It is very dangerous to adventurers who venture into the forests."
     },
     "spider": {
       "name": "Spider",
-      "description": "A big, hairy spider. Of an unknown species, it attacks any traveller who approaches its nest. Venomous, it can also project silk to immobilize its prey."
+      "description": "A big, hairy spider. Of an unknown species, it attacks any traveler who approaches its nest. Venomous, it can also project silk to immobilize its prey."
     },
     "magmaTitan": {
       "name": "Magma titan",
@@ -2090,15 +2090,15 @@
     },
     "skeleton": {
       "name": "Skeleton",
-      "description": "A strange skeleton, he seems to be an ancient warrior. He may look weak, but he's actually very dangerous, and many have been taken by surprise."
+      "description": "A strange skeleton that seems to be a former warrior. It looks weak but is actually very dangerous, and many have been taken by surprise."
     },
     "slimyMutant": {
       "name": "Slimy Mutant",
-      "description": "The Slime Mutant is a monster that can copy other monsters or its opponent directly. It is highly versatile and can adapt to any situation."
+      "description": "The Slimy Mutant is a monster that can copy other monsters or its opponent directly. It is highly versatile and can adapt to any situation."
     },
     "whiteWolf": {
       "name": "White Wolf",
-      "description": "A ferocious and agile predator. Its sharp claws and snow-white fur allow it to blend in with the tundra and take its prey by surprise."
+      "description": "A ferocious and agile predator. Its sharp claws could seal your fate. The cold and the winding trails give it a great advantage over careless adventurers."
     },
     "shinyElementary": {
       "name": "Shiny Elemental",
@@ -2106,39 +2106,39 @@
     },
     "crocodile": {
       "name": "Crocodile",
-      "description": "A terrifying crocodile, looking for an adventurer to make it his feast."
+      "description": "A large, terrifying crocodile, looking for an adventurer to feast on."
     },
     "yukiOnna": {
       "name": "Yuki-Onna",
-      "description": "A female snow spirit who lures travelers with an enchanting melody. Behind her beauty hides a relentless force. Taking on human form, she can freeze anything in her path."
+      "description": "A female snow spirit. She is very beautiful but also very dangerous. She can freeze her prey with a mere glance and make them vanish into the snow."
     },
     "captainCrow": {
       "name": "Captain Crow",
-      "description": "The damned soul of the most feared of pirates, Captain Crow has haunted Revenant's Cove since his tragic death. His fiery gaze and sinister laugh chill the blood of all who dare tread his cursed waters."
+      "description": "The damned soul of the most feared of pirates, Captain Crow has haunted Crique du Revenant since his tragic death. His fiery gaze and sinister laugh chill the blood of all who dare tread his cursed waters."
     },
     "celestialGuardian": {
       "name": "Celestial Guardian",
-      "description": "Preventing adventurers from passing is its duty. Its sheer size and stone hammer make it a formidable opponent. Few have dared to challenge it, and fewer still have survived."
+      "description": "The guardian of the Sacred Doors. Its duty is to keep adventurers from passing, and it will use its divine hammer to make it clear that you are not welcome."
     },
     "maleIceDragon": {
       "name": "Ice Lord",
-      "description": "The male ice dragon rules the skies with unmatched power. Its sharp talons allow it to swoop down on its prey from the heights with deadly precision. Its icy breath can freeze an area in an instant."
+      "description": "A majestic dragon with crystalline scales that reigns from the icy summits. Perched on the highest peaks, it keeps a watchful eye on its territory. Its icy breath can turn an adventurer into an ice statue in seconds, and its sharp talons let it swoop down on its prey from the heights with deadly precision."
     },
     "femaleIceDragon": {
       "name": "Ice Queen",
-      "description": "The female ice dragon fiercely protects her nest. She does not hesitate to unleash her fury on anyone who threatens her offspring. More aggressive than her male counterpart, she has a much wider range of attacks."
+      "description": "A fearsome dragoness who fiercely protects her treasure and her offspring in the icy depths of her lair. More aggressive than her mate, she does not hesitate to unleash her fury on anyone who dares approach her nest. Her scales sparkle like diamonds and her tail can shatter the thickest ice in a single blow."
     },
     "turtle": {
-      "name": "Giant Tortoise",
-      "description": "A gigantic turtle resting peacefully in its lagoon. When threatened, it retreats into its shell before unleashing powerful jets of water capable of toppling its enemies. A thousand years of survival have transformed this carapace into a fortress of horn and lichen that time itself seems to have failed to wear away."
+      "name": "Giant Turtle",
+      "description": "A gigantic turtle resting peacefully in its lagoon. When threatened, it retreats into its shell before unleashing powerful jets of water capable of toppling its enemies. A thousand years of survival have transformed this carapace into a fortress of horn and lichen that time itself seems to have given up trying to wear away."
     },
     "waterSpirit": {
       "name": "Spirit of the seas",
-      "description": "An entity endowed with predatory vivacity, capable of appearing from nowhere to set deadly ambushes. Her icy breath freezes opponents in place, while her powerful jets of water and devastating tidal waves leave no respite. She can even draw from the waves to heal her wounds."
+      "description": "An entity endowed with a predator's swiftness, capable of appearing from nowhere to set deadly ambushes. Its icy breath freezes opponents in place, while its powerful jets of water and devastating tidal waves leave no respite. It can even draw from the waves to heal its wounds."
     },
     "mermaid": {
       "name": "Siren",
-      "description": "Half-female, half-fish, this enchanting creature lures her prey with her bewitching song before finishing them off with an icy kiss. Her shrill cry echoes like a call from the depths, and her icy seduction paralyzes even the bravest. Few would fail to succumb to the temptation she embodies."
+      "description": "Half-female, half-fish, this enchanting creature lures her prey with her bewitching song before finishing them off with an icy kiss. Her shrill cry echoes like a call from the depths, and her icy seduction paralyzes even the bravest. Few are those who do not end up giving in to the temptation she embodies."
     },
     "kraken": {
       "name": "Kraken",
@@ -2146,11 +2146,11 @@
     },
     "leviathan": {
       "name": "Leviathan",
-      "description": "The undisputed lord of the oceans, capable of summoning heavenly lightning and unleashing apocalyptic deluges. His sharp fangs tear everything in their path, and his sepulchral hunger is insatiable. Sometimes carried away by blind fury, he unleashes a maelstrom so violent that it leaves behind only a wake of debris and silence."
+      "description": "The undisputed lord of the oceans, capable of summoning heavenly lightning and unleashing apocalyptic deluges. Its sharp fangs tear apart everything in their path, and its sepulchral hunger is insatiable. Sometimes carried away by blind fury, it unleashes a maelstrom so violent that it leaves behind only a wake of debris and silence."
     },
     "sorren": {
       "name": "Sorren",
-      "description": "A cold, quick duelist who took the title of arena champion from Brann. He watches his opponent for a long time, then strikes where they are already hurt."
+      "description": "A cold, quick duelist who took the title of arena champion from Brann. He watches his opponent for a long time and strikes where they are already hurt."
     },
     "giantFish": {
       "name": "Giant fish",
@@ -2184,7 +2184,7 @@
     "11": "Sky's blessing",
     "12": "Piece of obsidian",
     "13": "Dead leaves",
-    "14": "Red Apple",
+    "14": "Red apple",
     "15": "Green apple",
     "16": "Heart container",
     "17": "Spellbook volume 1",
@@ -2205,7 +2205,7 @@
     "30": "Mechanical leg",
     "31": "Cute cat with laser eyes",
     "32": "Kyu'spoon",
-    "33": "Jack-o'-lantern",
+    "33": "Pumpkin",
     "34": "Teddy bear",
     "35": "Magnet",
     "36": "Bandage",
@@ -2284,7 +2284,7 @@
     "102_male": "Fairy",
     "102_female": "Fairy",
     "103_male": "Sea urchin",
-    "103_female": "Sea Urchin",
+    "103_female": "Sea urchin",
     "10_female": "Hen",
     "10_male": "Rooster",
     "11_female": "Bird",
@@ -2329,11 +2329,11 @@
     "29_male": "Wild boar",
     "2_female": "Poodle",
     "2_male": "Poodle",
-    "30_female": "Seal",
+    "30_female": "Sea lion",
     "30_male": "Seal",
     "31_female": "Hippopotamus",
     "31_male": "Hippopotamus",
-    "32_female": "Lamate",
+    "32_female": "Llama",
     "32_male": "Llama",
     "33_female": "Swan",
     "33_male": "Swan",
@@ -2342,7 +2342,7 @@
     "35_female": "Raccoon",
     "35_male": "Raccoon",
     "36_female": "Skunk",
-    "36_male": "Skunk",
+    "36_male": "Polecat",
     "37_female": "Badger",
     "37_male": "Badger",
     "38_female": "Beaver",
@@ -2351,7 +2351,7 @@
     "39_male": "Sloth",
     "3_female": "Cat",
     "3_male": "Cat",
-    "40_female": "Tamia",
+    "40_female": "Chipmunk",
     "40_male": "Chipmunk",
     "41_female": "Hedgehog",
     "41_male": "Hedgehog",
@@ -2405,8 +2405,8 @@
     "63_male": "Unicorn",
     "64_female": "Dragon",
     "64_male": "Dragon",
-    "65_female": "T. Rex",
-    "65_male": "T -Rex",
+    "65_female": "T-Rex",
+    "65_male": "T-Rex",
     "66_female": "Angel",
     "66_male": "Stitch",
     "67_female": "Snowwoman",
@@ -2454,7 +2454,7 @@
     "86_female": "Crab",
     "86_male": "Crab",
     "87_female": "Doe",
-    "87_male": "Deer",
+    "87_male": "Stag",
     "88_female": "Water buffalo",
     "88_male": "Water buffalo",
     "89_female": "Bison",
@@ -2482,7 +2482,7 @@
     "99_male": "Jack-o'-lantern",
     "99_female": "Jack-o'-lantern",
     "9_female": "Sow",
-    "9_male": "Boar"
+    "9_male": "Pig"
   },
   "petNameGenders": {
     "0_female": "female",
@@ -2712,7 +2712,7 @@
     "21": "Speed potion",
     "22": "Healing potion",
     "23": "Ultimate healing potion",
-    "24": "Healing potion",
+    "24": "Recovery potion",
     "25": "Tropical drink",
     "26": "Glass of milk",
     "27": "Baby bottle",
@@ -2738,7 +2738,7 @@
     "45": "Coca concoction",
     "46": "Ghost pepper oil",
     "47": "Potion of Deadly Death",
-    "48": "Battery oil",
+    "48": "Battery juice",
     "49": "Nut oil",
     "5": "Super Potion",
     "50": "Potion of Courage",
@@ -2790,8 +2790,8 @@
     "92": "Troll drool",
     "93": "Titan's tear",
     "94": "ChocoChoc bar",
-    "95": "Amazing Speed Mega Potion",
-    "96": "Tisane Tisane",
+    "95": "Incredible Speed Mega Potion",
+    "96": "Lukewarm herbal tea",
     "97": "Quick Infusion",
     "98": "Medicinal tea",
     "99": "Clarity infusion",
@@ -2819,7 +2819,7 @@
     "23": "Pan",
     "24": "Scissors",
     "25": "Fragile dagger",
-    "26": "Club",
+    "26": "Hockey stick",
     "27": "Saber",
     "28": "Battle hammer",
     "29": "Beginner's knife",
@@ -2834,7 +2834,7 @@
     "37": "Beginner's sword",
     "38": "Master sword",
     "39": "Double swords",
-    "4": "Wolfslayer",
+    "4": "Piercer",
     "40": "Diamond sword",
     "41": "Sharpness 4 sword",
     "42": "Loaded pistol",
@@ -2851,7 +2851,7 @@
     "52": "Razor",
     "53": "Chair",
     "54": "Brick",
-    "55": "Fork and knife",
+    "55": "Forknife",
     "56": "Kokiri Sword",
     "57": "Fire extinguisher",
     "58": "Big book",
@@ -2874,32 +2874,32 @@
     "73": "Ashoir",
     "74": "Devil's soul",
     "75": "Boomerang",
-    "76": "Sweep axe",
+    "76": "Charge blade",
     "77": "Oxygen sabotage",
     "78": "Power of friendship",
     "79": "Grandma's umbrella",
     "8": "Gas Piercer",
     "80": "100-spell scepter",
-    "81": "Exagide",
+    "81": "Aegislash",
     "82": "Rabid cat's claw",
-    "83": "Injuries",
+    "83": "Insults",
     "84": "Sonic screwdriver",
     "85": "Power of love",
     "86": "Mojaro mask",
     "87": "Plothammer",
     "88": "Icarus' left wing",
-    "89": "Dragon' s Sword",
+    "89": "Dragon's sword",
     "9": "Rusty key",
     "90": "Unicorn horn",
     "91": "Fibonacci's wand",
     "92": "Game Over",
-    "93": "Kitchen towel",
+    "93": "Cook's dish towel",
     "94": "Skeleton powder",
     "95": "Silver aura blade",
     "96": "Electektron",
     "97": "Phoenix Blade",
     "98": "Frost sword",
-    "99": "Raven claw"
+    "99": "Eagle talon"
   },
   "foods": {
     "herbivorousFood_one": "salad",
@@ -2925,13 +2925,19 @@
   "talisman": {
     "anchor": "{emote:expedition.talisman} **Anchoring Talisman**",
     "clone": "{emote:expedition.cloneTalisman} **Cloning Talisman**",
-    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Silent Heart**",
+    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Sylvan Heart**",
     "veil": "{emote:expedition.veilTalisman} **Veil Talisman**"
   },
   "ordinals": {
-    "get_feminine_ordinal_one": "1st",
+    "get_feminine_ordinal_one": "{{count}}st",
+    "get_feminine_ordinal_two": "{{count}}nd",
+    "get_feminine_ordinal_few": "{{count}}rd",
+    "get_feminine_ordinal_many": "{{count}}th",
     "get_feminine_ordinal_other": "{{count}}th",
-    "get_ordinal_one": "1st",
+    "get_ordinal_one": "{{count}}st",
+    "get_ordinal_two": "{{count}}nd",
+    "get_ordinal_few": "{{count}}rd",
+    "get_ordinal_many": "{{count}}th",
     "get_ordinal_other": "{{count}}th"
   },
   "guilds": {
@@ -2943,37 +2949,37 @@
     "koDesc": "{emote:effects.dead} Use {command:respawn} to set out now with **{{percent, number}}%** of your health.\nResting gradually restores your health. You'll be back at full health {{time}}.",
     "koDmTitle": "Your journey has been interrupted",
     "koDmDesc": "{emote:effects.dead} You've been knocked out. You can get back on the road now with **{{percent, number}}%** of your health by using {command:respawn}.\n\nIf you stay down, you'll gradually regain your strength. You'll be back at full health {{time}}.",
-    "leavePVEIslandTitle": "{{pseudo}}, fainting",
-    "leavePVEIslandDescStart": "{emote:effects.confounded} You feel your strength leave you, you're at your wits' end. You pass out on the floor...\n\n{emote:unitValues.lostMoney} Money lost: **{{moneyLost, number}}**",
+    "leavePVEIslandTitle": "{{pseudo}}, you pass out",
+    "leavePVEIslandDescStart": "{emote:effects.confounded} You feel your strength leave you, you are at the end of your tether. You pass out on the ground...\n\n{emote:unitValues.lostMoney} Money lost: **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Guild points lost: **{{guildPointsLost, number}}**",
-    "leavePVEIslandDescEnd": "\n\nA boat will pick you up and take you back to a coast on the mainland.",
+    "leavePVEIslandDescEnd": "\n\nA boat comes to pick you up and takes you back to a coast of the mainland.",
     "levelUp": {
       "title": "{{pseudo}}, you leveled up!",
       "description": "{emote:unitValues.xp} You are now level **{{level, number}}**!\n\n",
       "rewards": {
-        "healthRestored": "{emote:unitValues.health} | Your life has been restored.",
-        "fightUnlocked": "{emote:unitValues.attack} | Battles unlocked with commands {command:fight} and {command:fighthistory} ! For more information about combat, execute the {command:help} command.",
+        "healthRestored": "{emote:unitValues.health} | Your health has been restored.",
+        "fightUnlocked": "{emote:unitValues.attack} | Fights unlocked with the {command:fight} and {command:fighthistory} commands! For more information about fights, use the {command:help} command.",
         "guildUnlocked": "{emote:other.guild} | Guilds unlocked with the commands {command:guild}, {command:guildcreate}, {command:guildinvite}, {command:guildleave}, {command:guilddailybonus}, {command:guildkick} and much more! For more information on guilds, use the command {command:help}.",
-        "classUnlocked": "{emote:commands.classes} | Classes unlocked with {command:classes} and {command:classesinfo} commands! For more information on classes, use the {command:help} command.",
-        "classTier": "{emote:commands.classes} | Tier {{tier}} unlocked! For more information on the classes, use the commands {command:classesinfo} and {command:help}.",
+        "classUnlocked": "{emote:commands.classes} | Classes unlocked with the {command:classes} and {command:classesinfo} commands! For more information on classes, use the {command:help} command.",
+        "classTier": "{emote:commands.classes} | Tier {{tier}} classes unlocked! For more information on classes, use the {command:classesinfo} and {command:help} commands.",
         "newMissionSlot": "{emote:missions.sideMission} | New mission slot unlocked! For more information on your missions, use the command {command:missions}.",
         "pveUnlocked": "{emote:other.island} | Access to remote islands unlocked! Head to a body of water for new adventures!",
-        "statsIncreased": "{emote:other.increase} | Improved statistics."
+        "statsIncreased": "{emote:other.increase} | Stats improved."
       }
     }
   },
   "petReceived": {
-    "genericGiveTitle": "{{pseudo}} obtaining a pet",
+    "genericGiveTitle": "{{pseudo}}, you got a new pet",
     "genericGiveNoSlot": "You get a new pet: **{{pet}}**. However, you don't have room for it.",
-    "genericGiveGuild": "You get a new pet: **{{pet}}**. Place it in the guild hut.",
-    "genericGivePlayer": "You get a new pet: **{{pet}}**. You decide to take him with you.",
-    "iridescent_m": "{emote:other.iridescentPet} He wears the colors of the aurora: **he is iridescent**!",
-    "iridescent_f": "{emote:other.iridescentPet} She wears the colors of the aurora: **she is iridescent**!"
+    "genericGiveGuild": "You get a new pet: **{{pet}}**. You place it in the guild shelter.",
+    "genericGivePlayer": "You get a new pet: **{{pet}}**. You decide to take it with you.",
+    "iridescent_m": "{emote:other.iridescentPet} He bears the colors of the dawn: **he is iridescent**!",
+    "iridescent_f": "{emote:other.iridescentPet} She bears the colors of the dawn: **she is iridescent**!"
   },
   "pveMapsStory": {
     "1001": {
-      "forestTroll": "You venture deeper into the Forest of Gloom, where volcanic ashes dance in the air like grayish snow. The reduced visibility forces you to move cautiously between century-old trees with blackened trunks. Suddenly, a deep crack breaks the eerie silence. Branches bend and snap under immense weight. Through the veil of ashes, a massive silhouette emerges: a colossal troll, its rough skin smeared with volcanic soot. Its glowing red eyes pierce the dusty darkness as it lets out a roar that shakes the surrounding trees. This primitive forest guardian clearly does not appreciate your intrusion into its domain...",
-      "slimyMutant": "The further you progress into the Forest of Gloom, the more oppressive the atmosphere becomes. The volcanic ashes seem to absorb all sounds, creating an almost supernatural silence. That's when you notice something strange: your own shadow seems to move independently of your movements. You turn abruptly and discover with horror a gelatinous, greenish mass slowly undulating toward you. But the most disturbing part is that it starts taking on your appearance, copying your features, your clothes, even your weapons. The Slimy Mutant watches you with your own eyes, a malicious smile distorting what should be your face. This perfect mimicry makes the coming fight all the more unsettling..."
+      "forestTroll": "You venture deeper into the Forest of twilight, where volcanic ashes dance in the air like grayish snow. The reduced visibility forces you to move cautiously between century-old trees with blackened trunks. Suddenly, a deep crack breaks the eerie silence. Branches bend and snap under immense weight. Through the veil of ashes, a massive silhouette emerges: a colossal troll, its rough skin smeared with volcanic soot. Its glowing red eyes pierce the dusty darkness as it lets out a roar that shakes the surrounding trees. This primitive forest guardian clearly does not appreciate your intrusion into its domain...",
+      "slimyMutant": "The further you progress into the Forest of twilight, the more oppressive the atmosphere becomes. The volcanic ashes seem to absorb all sounds, creating an almost supernatural silence. That's when you notice something strange: your own shadow seems to move independently of your movements. You turn abruptly and discover with horror a gelatinous, greenish mass slowly undulating toward you. But the most disturbing part is that it starts taking on your appearance, copying your features, your clothes, even your weapons. The Slimy Mutant watches you with your own eyes, a malicious smile distorting what should be your face. This perfect mimicry makes the coming fight all the more unsettling..."
     },
     "1002": {
       "skeleton": "As you progress along the path, the ruins of an ancient village appear on the horizon. At first glance, the place seems peaceful despite the collapsed roofs. You advance cautiously between the dilapidated houses, scrutinizing every corner hoping to find a sign of life. Suddenly, around the corner of an alley, you freeze. A sharp crack echoes on the cobblestones. Before you stands a skeleton with an empty gaze, armed to the teeth, seemingly ready for a fight..."
@@ -2991,10 +2997,10 @@
       "whiteWolf": "In this merciless tundra, every step you take sinks deep into the fresh snow. The icy wind lashes your face while the perpetual storm reduces your visibility to just a few meters. Your limbs gradually go numb despite your efforts to keep your blood flowing. Suddenly, you spot a dark shape moving silently through the curtain of snow. You freeze, all your senses on alert. A deep rumble pierces through the howling wind. Then from the storm emerge two eyes of icy blue, shining with feral intelligence. A white wolf, majestic and imposing, stands before you. Its immaculate fur blends perfectly with its surroundings, and its sharp fangs gleam in the darkness. This arctic predator sizes you up, assessing whether you are prey or a threat. Its piercing gaze seems to read into your soul as it prepares to pounce..."
     },
     "1102": {
-      "shinyElementary": "You continue your quest for adventure through the crystal cavern, a path carved into the mountainside that leads to other landscapes. You notice from the magnificent gems protruding from the walls that the place truly lives up to its name. Your footsteps echo against the surrounding walls, their sound bouncing back to you just like your reflection in the thousands of precious stones. You play with the echo while admiring the place, but suddenly, a sound that doesn't seem to come from you reaches your ears. Crystals seem to be clashing together, louder and louder. All at once, a cluster of these stones takes on a humanoid shape twice your size. The light passing through this entity splits into a magnificent rainbow, but given the creature's aggression toward you, you decide it will be necessary to put an end to this beautiful display."
+      "shinyElementary": "You continue your quest for adventure through the crystal cave, a path carved into the mountainside that leads to other landscapes. You notice from the magnificent gems protruding from the walls that the place truly lives up to its name. Your footsteps echo against the surrounding walls, their sound bouncing back to you just like your reflection in the thousands of precious stones. You play with the echo while admiring the place, but suddenly, a sound that doesn't seem to come from you reaches your ears. Crystals seem to be clashing together, louder and louder. All at once, a cluster of these stones takes on a humanoid shape twice your size. The light passing through this entity splits into a magnificent rainbow, but given the creature's aggression toward you, you decide it will be necessary to put an end to this beautiful display."
     },
     "1103": {
-      "celestialGuardian": "You exit the crystal cavern and find yourself dazzled by the sun reflecting off the snow surrounding you. After several seconds adjusting to the brightness, you spot hundreds of steps leading to two gigantic doors flanked by two equally massive statues. You don't intend to stop when you've come this far, so you begin painstakingly climbing the steps one by one. You take care not to slip on the stones made slick by the ice that has formed on them. After several minutes of arduous climbing, you arrive at the foot of the structure. The inscriptions on the doors are unfamiliar to you — indeed, they are written in a script you do not recognize. In any case, the doors are in your way, and you must pass through them to continue. You place your palm on the cold stone, and suddenly a mechanism activates and the doors begin to creak. After several seconds, the doors are finally fully open, but the mechanism doesn't stop making noise. It is then, turning to your right, that you notice one of the statues beginning to move and grasping a hammer proportioned to its enormous scale..."
+      "celestialGuardian": "You exit the crystal cave and find yourself dazzled by the sun reflecting off the snow surrounding you. After several seconds adjusting to the brightness, you spot hundreds of steps leading to two gigantic doors flanked by two equally massive statues. You don't intend to stop when you've come this far, so you begin painstakingly climbing the steps one by one. You take care not to slip on the stones made slick by the ice that has formed on them. After several minutes of arduous climbing, you arrive at the foot of the structure. The inscriptions on the doors are unfamiliar to you — indeed, they are written in a script you do not recognize. In any case, the doors are in your way, and you must pass through them to continue. You place your palm on the cold stone, and suddenly a mechanism activates and the doors begin to creak. After several seconds, the doors are finally fully open, but the mechanism doesn't stop making noise. It is then, turning to your right, that you notice one of the statues beginning to move and grasping a hammer proportioned to its enormous scale..."
     },
     "1104": {
       "maleIceDragon": "The climb up the snowy peak has brought you to the brink of exhaustion. At this dizzying altitude, every breath is a battle against the thin air that burns your lungs. Your steps crack on the snow hardened by fierce winds that threaten to knock you off balance at every moment. Just as you thought you had reached the summit, the ground trembles beneath your feet. A titanic roar tears through the icy air, so powerful it triggers an avalanche in the distance. Looking up toward the low clouds, you see a gigantic shadow hovering above you. Suddenly, it plunges earthward with a deafening crash. A colossal ice dragon lands before you, its crystalline scales glittering like a thousand diamonds. Its breath instantly turns the air into frozen mist while its arctic blue eyes fix upon you with ancient intelligence. This lord of the peaks has decided that your intrusion into its domain deserves a... definitive response."
@@ -3009,100 +3015,100 @@
       "femaleIceDragon": "You advance into this unexplored region, guided by a curiosity mixed with apprehension. The ice wall before you reflects a silhouette so imposing it defies the imagination. The closer you get in the frozen gloom, the more you grasp the sheer magnitude of the creature hidden behind this barrier. Suddenly, cracks appear in the ice, spreading like spider webs. A deep rumble makes the rocky walls vibrate. The wall explodes in an apocalyptic crash, hurling massive ice blocks. Through this curtain of shattered crystals emerges the most majestic of creatures: a female ice dragon of colossal proportions. Her presence is awe-inspiring, her folded wings nearly touching the stone vaults above. She possesses a terrifying beauty, her iridescent scales catching the faint light in frozen rainbows. Her eyes, deep blue like the abyss, shine with ancient wisdom and maternal fury. Behind her, you spot a gigantic egg with pearlescent reflections, pulsing with a mysterious glow. You have just entered her nursery, and no intrusion will go unpunished in the sanctuary of the Ice Queen..."
     },
     "1201": {
-      "turtle": "You arrive near a natural pool protected by a coral reef. The calmness of the place encourages you to come closer and admire the seabed. You notice an imposing rock covered in algae in the center of the pool. Suddenly, it starts to move. A massive head emerges, followed by four colossal legs. A Giant Tortoise stands before you, its size rivaling that of a small ship. Its large eyes stare back at you with ancestral wisdom. Then it opens its mouth and a powerful jet of water brushes against you, letting you know that this peaceful lagoon is its territory..."
+      "turtle": "You arrive near a natural pool protected by a coral reef. The calmness of the place encourages you to come closer and admire the seabed. You notice an imposing rock covered in algae in the center of the pool. Suddenly, it starts to move. A massive head emerges, followed by four colossal legs. A Giant Turtle stands before you, its size rivaling that of a small ship. Its large eyes stare back at you with ancestral wisdom. Then it opens its mouth and a powerful jet of water narrowly misses you, letting you know that this peaceful lagoon is its territory..."
     },
     "1202": {
-      "waterSpirit": "You enter a sea cave at low tide. Strange echoes echo in the depths and bluish glows dance in the darkness, drawing you further in. Suddenly, the stagnant water begins to swirl and myriads of droplets on the walls converge on this central point. A translucent form comes to life before you, half mist, half water. The Spirit of the Seas stares back at you with its abysmal blue eyes. Before you can react, he disappears and reappears behind your back. This evanescent guardian won't let you leave his sanctuary so easily..."
+      "waterSpirit": "You enter a sea cave at low tide. Strange echoes resound in the depths and bluish glows dance in the darkness, drawing you further in. Suddenly, the stagnant water begins to swirl and myriads of droplets on the walls converge on this central point. A translucent form comes to life before you, half mist, half water. The Spirit of the Seas stares back at you with its abyssal blue eyes. Before you can react, it disappears and reappears behind your back. This evanescent guardian won't let you leave its sanctuary so easily..."
     },
     "1203": {
       "captainCrow": "The mist thickens as you approach Crique du Revenant. The sun has long since set and only a few will-o'-the-wisps light your way. You make your way cautiously over the wet pebbles, your gaze catching the carcasses of several gutted ships, their rotting hulls constantly licked by the ebb and flow of the waves. Suddenly, the mist condenses into a humanoid shape a few meters ahead. Eyes appear, two glowing embers in the void. Captain Crow, specter of the most feared pirate on the seas, materializes his silhouette before you, his saber crackling with cursed energy. He's not done claiming souls."
     },
     "1204": {
-      "mermaid": "You're exploring an underwater cavern, and the further you go, the more you hear a haunting melody. Despite yourself, your legs carry you towards its source. At the bend of a passage, you discover a pool of turquoise water. And there, sitting on a rock, she awaits you. Half-female, half-fish, the Siren watches you with hypnotic eyes. Her beauty is striking, but her smile is bloodcurdling. Her sharp claws tap the stone, marking a dull beat that reverberates against the walls. Her song changes key: it no longer seeks to seduce you, but to resonate with the very structure of the cavern. It's a trap, and it's closing in on you..."
+      "mermaid": "You're exploring an underwater cavern, and the further you go, the more you hear a haunting melody. Despite yourself, your legs carry you towards its source. At the bend of a passage, you discover a pool of turquoise water. And there, sitting on a rock, she awaits you. Half-female, half-fish, the Siren watches you with hypnotic eyes. Her beauty is striking, but her smile makes your blood run cold. Her sharp claws tap the stone, marking a dull beat that reverberates against the walls. Her song changes key: it no longer seeks to seduce you, but to resonate with the very structure of the cavern. It's a trap, and it's closing in on you..."
     },
     "1205": {
-      "kraken": "You're standing on the edge of an ocean abyss, scanning the inky black waters. Nothing seems to move in this bottomless abyss. Then bubbles begin to rise to the surface. First a few, then hundreds. The water begins to bubble violently. Suddenly, a massive tentacle bursts from the depths, as wide as a tree trunk. Then another. And another. The Kraken emerges from its lair, its yellow eyes gleaming with malevolent intelligence. Its suction cups slam against the rock with bone-crushing, primordial force. The abyss has risen to the surface, and it's hungry..."
+      "kraken": "You're standing on the edge of a sea chasm, scanning the inky black waters. Nothing seems to move in this bottomless abyss. Then bubbles begin to rise to the surface. First a few, then hundreds. The water begins to bubble violently. Suddenly, a massive tentacle bursts from the depths, as wide as a tree trunk. Then another. And another. The Kraken emerges from its lair, its yellow eyes gleaming with malevolent intelligence. Its suction cups slam against the rock with bone-crushing, primordial force. The abyss has risen to the surface, and it's hungry..."
     },
     "1206": {
-      "leviathan": "You descend into an underwater ravine where there is no longer any light. Darkness envelops you, the silence oppressive. Then you feel it before you see it: a titanic presence emitting a low vibration that shakes every bone in your body. Two pupils open, as wide as shields, an electric blue that sizzles in the black water. Leviathan awakens, slowly unfurling, its size defying belief. Lightning begins to crackle between its fangs as the water swirls in a nascent maelstrom. You've just made the mistake of waking him up..."
+      "leviathan": "You descend into an underwater ravine where there is no longer any light. Darkness envelops you, the silence is oppressive. Then you feel it before you see it: a titanic presence emitting a low vibration that shakes every bone in your body. Two pupils open, as wide as shields, an electric blue that sizzles in the black water. The Leviathan awakens, slowly unfurling, its size defying belief. Lightning begins to crackle between its fangs as the water swirls in a nascent maelstrom. You've just made the mistake of waking it up..."
     }
   },
   "materials": {
     "1": "Potassium Chlorate",
     "2": "Acacia Plank",
     "3": "Alien Cell",
-    "4": "Aluminium",
-    "5": "amethyst crystal",
+    "4": "Aluminum",
+    "5": "Amethyst Crystal",
     "6": "Ammonia",
     "7": "Ancient Bronze",
     "8": "Bamboo Rod",
     "9": "Beech bark",
-    "10": "Belladone",
+    "10": "Belladonna",
     "11": "Bison Hide",
-    "12": "Hemp string braided",
+    "12": "Braided Hemp Rope",
     "13": "Brass",
     "14": "Bronze",
     "15": "Cactus",
     "16": "Carbon steel",
-    "17": "Rice Seed",
-    "18": "Belt Wood",
+    "17": "Castor Bean",
+    "18": "Cedar Wood",
     "19": "Celestial Vine",
-    "20": "Lump of Cloth",
+    "20": "Piece of Cloth",
     "21": "Coal Powder",
-    "22": "Composite Meal",
+    "22": "Composite Metal",
     "23": "Compressed Gas",
     "24": "Copper",
     "25": "Cotton",
     "26": "Cow Hide",
     "27": "Crocodile Leather",
-    "28": "Raw Oil",
+    "28": "Crude Oil",
     "29": "Deer Leather",
-    "30": "Lavender wrought",
-    "31": "Bee Bark",
-    "32": "Sugar Mules",
+    "30": "Dried Lavender",
+    "31": "Ebony Bark",
+    "32": "Elderberries",
     "33": "Elemental tear",
     "34": "Enchanted Rune",
     "35": "Eternal Flame",
-    "36": "Extremely veenous fungus",
-    "37": "Linen Wire",
-    "38": "fugu otrodotoxin",
-    "39": "Galvanised Steel",
-    "40": "Fantoe Grass",
+    "36": "Extremely Poisonous Mushroom",
+    "37": "Linen Thread",
+    "38": "Fugu Tetrodotoxin",
+    "39": "Galvanized Steel",
+    "40": "Ghost Grass",
     "41": "Ginger root",
-    "42": "Hair Leather",
-    "43": "Grated brass",
-    "44": "Cannon Dust",
+    "42": "Goat Leather",
+    "43": "Gilded Brass",
+    "44": "Gunpowder",
     "45": "Hemp fiber",
     "46": "Hydrogen Peroxide",
     "47": "Jute Rope",
     "48": "Lamb Hide",
-    "49": "Leather Braided Rope",
-    "50": "Light aluminum",
+    "49": "Braided Leather Rope",
+    "50": "Lightweight Aluminum",
     "51": "Maple Leaf",
     "52": "Meadow Grass",
     "53": "Moonstone",
-    "54": "Foam mat",
+    "54": "Moss Carpet",
     "55": "Mushroom",
     "56": "Nitroglycerine",
-    "57": "Nylon Wire",
-    "58": "Bank Branch",
+    "57": "Nylon Thread",
+    "58": "Oak Branch",
     "59": "Oak leaf",
-    "60": "oud Resine",
+    "60": "Oud Resin",
     "61": "Philosophical Book",
     "62": "Phoenix Feather",
-    "63": "Pork Leather",
-    "64": "Pine Ring",
+    "63": "Pig Leather",
+    "64": "Pine Nut",
     "65": "Plutonium 239",
-    "66": "Vein Mushroom",
+    "66": "Poisonous Mushroom",
     "67": "Precious Stone",
     "68": "Purified water",
     "69": "Rainbow Quartz",
     "70": "Raw Iron",
     "71": "Red Copper",
-    "72": "Sacred Encens",
-    "73": "Incense of sage",
+    "72": "Sacred Incense",
+    "73": "Sage Incense",
     "74": "Sandalwood",
-    "75": "Silk Slash",
+    "75": "Silk Mesh",
     "76": "Silver Dragon Scale",
     "77": "Silver Dust",
     "78": "Snake Hide",
@@ -3111,145 +3117,145 @@
     "81": "Steel",
     "82": "Sulfur",
     "83": "Synthetic Leather",
-    "84": "Teak Board",
-    "85": "Toughened Steel",
+    "84": "Teak Plank",
+    "85": "Tempered Steel",
     "86": "Titanium",
-    "87": "Novice Rose",
+    "87": "Void Rose",
     "88": "Walnut Branch",
     "89": "White Candle",
     "90": "Zinc"
   },
   "plants": {
-    "1": "Common grass",
-    "2": "Trefle Dored",
-    "3": "Moon Foam",
+    "1": "Common Herb",
+    "2": "Golden Clover",
+    "3": "Moon Moss",
     "4": "Iron Root",
     "5": "Night Mushroom",
     "6": "Venomous Leaf",
     "7": "Fire Bulb",
-    "8": "Carnegie Plant",
+    "8": "Meat Plant",
     "9": "Crystal Flower",
     "10": "Ancestral Tree"
   },
   "cooking": {
     "recipeDisplay": "{emote:cookingRecipeTypes.{{recipeType}}} $t(models:cooking.recipes.{{recipeId}}) (Level {{level}})",
     "grades": {
-      "kitchenHelper": "Kitchen Help",
-      "scullion": "Pot",
+      "kitchenHelper": "Kitchen Helper",
+      "scullion": "Scullion",
       "cook": "Cook",
       "roaster": "Roaster",
-      "saucier": "Sauce",
-      "steward": "Kitchen Master",
-      "tableChef": "Table leader",
-      "stoveChef": "Master Furnace",
-      "kitchenMaster": "Kitchen Mayor",
-      "royalGrandChef": "Royal Grand Cook"
+      "saucier": "Sauce Chef",
+      "steward": "Steward",
+      "tableChef": "Table Chef",
+      "stoveChef": "Stove Chef",
+      "kitchenMaster": "Kitchen Master",
+      "royalGrandChef": "Royal Grand Chef"
     },
     "stations": {
-      "0": "AIRPORT",
+      "0": "Hearth",
       "1": "Cauldron",
       "2": "Smelter",
-      "3": "Alambic",
-      "4": "Blaze",
+      "3": "Alembic",
+      "4": "Brazier",
       "5": "Chef's Specialty"
     },
     "recipes": {
       "potion_health_1": "Basic Healing Potion",
-      "potion_health_2": "Elevated Healing Potion",
+      "potion_health_2": "Light Healing Potion",
       "potion_health_3": "Healing potion",
       "potion_health_4": "Improved Healing Potion",
       "potion_health_5": "Potent Healing Potion",
-      "potion_health_6": "Supreme Healing Potion",
+      "potion_health_6": "Superior Healing Potion",
       "potion_health_7": "Elixir of Life",
-      "potion_health_8": "Elixir of Major Life",
-      "potion_energy_1": "Basic Potion of Vigor",
-      "potion_energy_2": "Elevated Potion of Vigor",
-      "potion_energy_3": "Potion of Vigour",
-      "potion_energy_4": "Improved Potion of Vigor",
-      "potion_energy_5": "Powerful Potion of Vigor",
-      "potion_energy_6": "Supreme Vigor Potion",
-      "potion_energy_7": "Power Elixir",
-      "potion_energy_8": "Major Energy Elixir",
-      "potion_time_speedup_1": "Basic Potion of Treerity",
-      "potion_time_speedup_2": "Elevated Potion",
-      "potion_time_speedup_3": "Potion of this rank",
-      "potion_time_speedup_4": "Improved Potion of this",
-      "potion_time_speedup_5": "Powerful Potion of Treasured",
-      "potion_time_speedup_6": "Potion of this higher",
-      "potion_time_speedup_7": "Elixir of time",
-      "potion_time_speedup_8": "Elixir of Major Time",
+      "potion_health_8": "Major Elixir of Life",
+      "potion_energy_1": "Basic Vigor Potion",
+      "potion_energy_2": "Light Vigor Potion",
+      "potion_energy_3": "Vigor Potion",
+      "potion_energy_4": "Improved Vigor Potion",
+      "potion_energy_5": "Potent Vigor Potion",
+      "potion_energy_6": "Superior Vigor Potion",
+      "potion_energy_7": "Elixir of Energy",
+      "potion_energy_8": "Major Elixir of Energy",
+      "potion_time_speedup_1": "Basic Celerity Potion",
+      "potion_time_speedup_2": "Light Celerity Potion",
+      "potion_time_speedup_3": "Celerity Potion",
+      "potion_time_speedup_4": "Improved Celerity Potion",
+      "potion_time_speedup_5": "Potent Celerity Potion",
+      "potion_time_speedup_6": "Superior Celerity Potion",
+      "potion_time_speedup_7": "Elixir of Time",
+      "potion_time_speedup_8": "Major Elixir of Time",
       "potion_defense_1": "Basic Protection Potion",
-      "potion_defense_2": "Elevated Protection Potion",
+      "potion_defense_2": "Light Protection Potion",
       "potion_defense_3": "Protection Potion",
-      "potion_defense_4": "Enhanced Protection Potion",
-      "potion_defense_5": "Powerful Protection Potion",
-      "potion_defense_6": "Supreme Protection Potion",
-      "potion_defense_7": "Elixir Guard",
-      "potion_defense_8": "Elixir Major Guard",
-      "potion_attack_1": "Basic Potion of Strength",
-      "potion_attack_2": "Elevated Strength Potion",
+      "potion_defense_4": "Improved Protection Potion",
+      "potion_defense_5": "Potent Protection Potion",
+      "potion_defense_6": "Superior Protection Potion",
+      "potion_defense_7": "Elixir of Guarding",
+      "potion_defense_8": "Major Elixir of Guarding",
+      "potion_attack_1": "Basic Strength Potion",
+      "potion_attack_2": "Light Strength Potion",
       "potion_attack_3": "Strength potion",
-      "potion_attack_4": "Enhanced Strength Potion",
-      "potion_attack_5": "Potency Potion",
-      "potion_attack_6": "Potion of Strength",
-      "potion_attack_7": "Power Elixir",
-      "potion_attack_8": "Elixir of Major Power",
-      "potion_speed_1": "Basic Veteran Potion",
-      "potion_speed_2": "Elevated Veteran Potion",
-      "potion_speed_3": "Veteran Potion",
-      "potion_speed_4": "Improved Veteran Potion",
-      "potion_speed_5": "Potent Veteran Potion",
-      "potion_speed_6": "Veteran Potion",
-      "potion_speed_7": "Quickened Elixir",
-      "potion_speed_8": "Major Quickness Elixir",
+      "potion_attack_4": "Improved Strength Potion",
+      "potion_attack_5": "Potent Strength Potion",
+      "potion_attack_6": "Superior Strength Potion",
+      "potion_attack_7": "Elixir of Power",
+      "potion_attack_8": "Major Elixir of Power",
+      "potion_speed_1": "Basic Velocity Potion",
+      "potion_speed_2": "Light Velocity Potion",
+      "potion_speed_3": "Velocity Potion",
+      "potion_speed_4": "Improved Velocity Potion",
+      "potion_speed_5": "Potent Velocity Potion",
+      "potion_speed_6": "Superior Velocity Potion",
+      "potion_speed_7": "Elixir of Swiftness",
+      "potion_speed_8": "Major Elixir of Swiftness",
       "petfood_salad_1": "Simple Salad",
-      "petfood_salad_2": "Dipped Salad",
-      "petfood_salad_3": "Greedy Salad",
+      "petfood_salad_2": "Mixed Salad",
+      "petfood_salad_3": "Gourmet Salad",
       "petfood_salad_4": "Royal Salad",
       "petfood_salad_5": "Legendary Salad",
-      "petfood_candy_1": "Candy",
+      "petfood_candy_1": "Handmade Candy",
       "petfood_candy_2": "Sweet candy",
       "petfood_candy_3": "Exquisite Candy",
       "petfood_candy_4": "Refined candy",
-      "petfood_candy_5": "Holy Candy",
+      "petfood_candy_5": "Divine Candy",
       "petfood_meat_1": "Grilled Meat",
-      "petfood_meat_2": "Sea Meat",
+      "petfood_meat_2": "Marinated Meat",
       "petfood_meat_3": "Seasoned Meat",
-      "petfood_meat_4": "Gastronomic Meat",
+      "petfood_meat_4": "Gourmet Meat",
       "petfood_meat_5": "Legendary Meat",
       "petfood_ultimate_1": "Traveler's Soup",
-      "petfood_ultimate_2": "Feeding Soup",
-      "petfood_ultimate_3": "Champion Feast",
+      "petfood_ultimate_2": "Nourishing Soup",
+      "petfood_ultimate_3": "Champion's Feast",
       "petfood_ultimate_4": "Royal banquet",
       "petfood_ultimate_5": "Feast of the Gods",
-      "material_metal_1": "Metallic Font",
+      "material_metal_1": "Cast Metal",
       "material_metal_2": "Reinforced Metal Alloy",
       "material_metal_3": "Ancient metallic ingot",
       "material_alloy_1": "Forged Alloy",
       "material_alloy_2": "Composite Alloy",
-      "material_alloy_3": "Gender Alloy",
+      "material_alloy_3": "Legendary Alloy",
       "material_nature_1": "Concentrated Natural Essence",
       "material_nature_2": "Nature distillate",
       "material_nature_3": "Pure Nature Crystal",
       "material_spiritual_1": "Condensed Spirit Ether",
-      "material_spiritual_2": "Ace Fragment",
-      "material_spiritual_3": "Greater Spiritual Essence",
+      "material_spiritual_2": "Soul Fragment",
+      "material_spiritual_3": "Supreme Spiritual Essence",
       "material_magic_1": "Crystallized Magic Dust",
       "material_magic_2": "Arcane Crystal",
       "material_magic_3": "Ancient Magic Stone",
-      "material_leather_1": "Strengthened Tanned Hide",
+      "material_leather_1": "Reinforced Tanned Leather",
       "material_leather_2": "Elite Leather",
-      "material_leather_3": "Dragonhide",
-      "material_rope_1": "Straight braid",
-      "material_rope_2": "Enchanted Filin",
-      "material_rope_3": "Legendary Coordination",
+      "material_leather_3": "Draconic Leather",
+      "material_rope_1": "Reinforced Braided Rope",
+      "material_rope_2": "Enchanted Line",
+      "material_rope_3": "Legendary Rigging",
       "material_poison_1": "Concentrated Toxin",
       "material_poison_2": "Distilled Venom",
       "material_poison_3": "Shadow Poison",
       "material_explosive_1": "Refined Explosive Powder",
       "material_explosive_2": "Enhanced Explosive Charge",
-      "material_explosive_3": "Ancestral Intonator",
-      "material_wood_1": "Hardwood",
+      "material_explosive_3": "Ancestral Detonator",
+      "material_wood_1": "Petrified Wood",
       "material_wood_2": "Enchanted Wood",
       "material_wood_3": "World Tree Wood",
       "remedy_herbal_tea": "$t(models:potions.98)",

@@ -1,10 +1,10 @@
 {
   "badges": {
     "description": "Informationen über Abzeichen und ihre Funktionsweise anzeigen.",
-    "name": "badges"
+    "name": "abzeichen"
   },
   "help": {
-    "description": "Eine Liste der verfügbaren Bestellungen oder detaillierte Informationen zu einer Bestellung anzeigen.",
+    "description": "Eine Liste der verfügbaren Befehle oder detaillierte Informationen zu einem Befehl anzeigen.",
     "name": "hilfe",
     "options": {
       "commandName": {
@@ -19,21 +19,21 @@
   },
   "inventory": {
     "description": "Zeigt das Inventar des Spielers an.",
-    "name": "bestandsaufnahme",
+    "name": "inventar",
     "options": {
       "rank": {
-        "description": "Die Rangfolge des Spielers, dessen Bestand angezeigt werden soll.",
-        "name": "rangfolge"
+        "description": "Der Rang des Spielers, dessen Inventar angezeigt werden soll.",
+        "name": "rang"
       },
       "user": {
-        "description": "Der Benutzer, dessen Bestand angezeigt werden soll.",
-        "name": "user"
+        "description": "Der Benutzer, dessen Inventar angezeigt werden soll.",
+        "name": "benutzer"
       }
     }
   },
   "invite": {
-    "description": "Fügen Sie den Bot auf Ihrem Server hinzu.",
-    "name": "invitationdraftbot"
+    "description": "Den Bot zu Ihrem Server hinzufügen.",
+    "name": "einladungcrownicles"
   },
   "language": {
     "description": "Ändern Sie die Sprache des Bots für Ihre nächsten Interaktionen.",
@@ -44,36 +44,36 @@
     "name": "ping"
   },
   "pet": {
-    "description": "Informationen über den Vertrauten eines Spielers anzeigen.",
-    "name": "vertraut",
+    "description": "Informationen über den Begleiter eines Spielers anzeigen.",
+    "name": "begleiter",
     "options": {
       "rank": {
-        "description": "Die Rangliste des Spielers, dessen Vertrauter angezeigt werden soll.",
-        "name": "rangliste"
+        "description": "Der Rang des Spielers, dessen Begleiter angezeigt werden soll.",
+        "name": "rang"
       },
       "user": {
-        "description": "Der Nutzer, dessen Vertrauter angezeigt werden soll.",
+        "description": "Der Benutzer, dessen Begleiter angezeigt werden soll.",
         "name": "benutzer"
       }
     }
   },
   "petFree": {
-    "description": "Einen Vertrauten befreien.",
-    "name": "libererfamilier"
+    "description": "Einen Begleiter freilassen.",
+    "name": "begleiterfreilassen"
   },
   "petNick": {
-    "description": "Geben Sie Ihrem Vertrauten einen Namen.",
-    "name": "spitznamefamilier",
+    "description": "Ihrem Begleiter einen Namen geben.",
+    "name": "begleiterspitzname",
     "options": {
       "nickname": {
-        "description": "Der Spitzname, den du deinem Begleiter geben möchtest. (Lassen Sie ihn leer, um den Spitznamen zu löschen)",
+        "description": "Der Spitzname für Ihren Begleiter. (Leer lassen, um den Spitznamen zu löschen)",
         "name": "spitzname"
       }
     }
   },
   "guildCreate": {
     "description": "Eine neue Gilde gründen.",
-    "name": "creationguilde",
+    "name": "gildegründen",
     "options": {
       "guildName": {
         "description": "Der Name der Gilde.",
@@ -82,21 +82,21 @@
     }
   },
   "guildDescription": {
-    "description": "Ändern Sie die Beschreibung der Gilde.",
-    "name": "beschreibungguilde",
+    "description": "Die Beschreibung der Gilde ändern.",
+    "name": "gildenbeschreibung",
     "options": {
       "description": {
-        "description": "Beschreibung.",
+        "description": "Die Beschreibung.",
         "name": "beschreibung"
       }
     }
   },
   "guildInvite": {
-    "description": "Werben Sie ein neues Mitglied für Ihre Gilde.",
-    "name": "einladungguilde",
+    "description": "Ein neues Mitglied für Ihre Gilde anwerben.",
+    "name": "gildeneinladung",
     "options": {
       "user": {
-        "description": "Der zu rekrutierende Nutzer.",
+        "description": "Der Benutzer, der angeworben werden soll.",
         "name": "benutzer"
       }
     }
@@ -106,8 +106,8 @@
     "name": "gilde",
     "options": {
       "rank": {
-        "description": "Die Rangliste des Spielers, dessen Gilde angezeigt werden soll.",
-        "name": "rangliste"
+        "description": "Der Rang des Spielers, dessen Gilde angezeigt werden soll.",
+        "name": "rang"
       },
       "user": {
         "description": "Der Benutzer, dessen Gilde angezeigt werden soll.",
@@ -124,12 +124,12 @@
     "name": "profil",
     "options": {
       "rank": {
-        "description": "Die Rangfolge des Spielers, dessen Profil angezeigt werden soll.",
-        "name": "rangfolge"
+        "description": "Der Rang des Spielers, dessen Profil angezeigt werden soll.",
+        "name": "rang"
       },
       "user": {
         "description": "Der Benutzer, dessen Profil angezeigt werden soll.",
-        "name": "user"
+        "name": "benutzer"
       }
     }
   },
@@ -138,11 +138,11 @@
     "name": "seltenheit"
   },
   "report": {
-    "description": "Holen Sie sich einen Bericht über die Situation Ihres Charakters.",
+    "description": "Einen Bericht über die Lage Ihres Charakters erhalten.",
     "name": "bericht"
   },
   "test": {
-    "description": "Schmacks-Befehl für Tester (NUR TESTMODUS).",
+    "description": "Cheat-Befehl für Tester (NUR TESTMODUS).",
     "name": "test",
     "options": {
       "commandName": {
@@ -160,19 +160,19 @@
     "name": "abstimmung"
   },
   "map": {
-    "description": "Karte anzeigen, um anzuzeigen, wohin Sie gehen.",
+    "description": "Die Karte anzeigen, um zu sehen, wohin Sie gehen.",
     "name": "karte"
   },
   "garden": {
-    "description": "Zugriff auf Ihren Garten, aus der Ferne, wenn Sie das Sylvesterherz besitzen.",
+    "description": "Ihren Garten aufrufen, auch aus der Ferne, wenn Sie das Waldherz besitzen.",
     "name": "garten"
   },
   "classesInfo": {
     "description": "Informationen über die für Ihren Charakter auswählbaren Klassen anzeigen.",
-    "name": "infosclasses"
+    "name": "klasseninfos"
   },
   "respawn": {
-    "description": "Wiederaufnahme des Abenteuers nach ... \"einem Unfall\".",
+    "description": "Das Abenteuer nach... \"einem Unfall\" fortsetzen.",
     "name": "wiederbeleben"
   },
   "notifications": {
@@ -200,69 +200,69 @@
     }
   },
   "missions": {
-    "description": "Die Aufgaben eines Spielers auflisten.",
+    "description": "Die Missionen eines Spielers auflisten.",
     "name": "missionen",
     "options": {
       "rank": {
-        "description": "Die Rangliste des Spielers, dessen Aufgaben angezeigt werden sollen.",
-        "name": "rangliste"
+        "description": "Der Rang des Spielers, dessen Missionen angezeigt werden sollen.",
+        "name": "rang"
       },
       "user": {
-        "description": "Der Nutzer, dessen Aufgaben angezeigt werden müssen.",
+        "description": "Der Benutzer, dessen Missionen angezeigt werden sollen.",
         "name": "benutzer"
       }
     }
   },
   "guildKick": {
     "description": "Ein Mitglied aus der Gilde ausschließen.",
-    "name": "ausschließengilde",
+    "name": "gildenausschluss",
     "options": {
       "rank": {
-        "description": "Die Rangliste des Spielers, der aus der Gilde ausgeschlossen werden soll.",
-        "name": "rangliste"
+        "description": "Der Rang des Spielers, der aus der Gilde ausgeschlossen werden soll.",
+        "name": "rang"
       },
       "user": {
-        "description": "Der Nutzer, der aus der Gilde ausgeschlossen werden soll.",
+        "description": "Der Benutzer, der aus der Gilde ausgeschlossen werden soll.",
         "name": "benutzer"
       }
     }
   },
   "guildDaily": {
-    "description": "Sammelt die tägliche Belohnung der Gilde ein.",
-    "name": "bonusjournalgilde"
+    "description": "Die tägliche Belohnung der Gilde abholen.",
+    "name": "gildentagesbonus"
   },
   "guildElder": {
     "description": "Ein Gildenmitglied zum Ältesten befördern.",
-    "name": "aineguilde",
+    "name": "gildenältester",
     "options": {
       "user": {
-        "description": "Der Nutzer, der als Ältester befördert wird.",
+        "description": "Der Benutzer, der zum Ältesten befördert wird.",
         "name": "benutzer"
       }
     }
   },
   "guildElderRemove": {
-    "description": "Entlassung des Gildenältesten aus dem Amt.",
-    "name": "löschegilde"
+    "description": "Den Gildenältesten seines Amtes entheben.",
+    "name": "gildenältestenabsetzen"
   },
   "guildLeave": {
     "description": "Die Gilde verlassen.",
-    "name": "verlassengilde"
+    "name": "gildeverlassen"
   },
   "daily": {
     "description": "Benutzen Sie Ihren ausgerüsteten Gegenstand, um einen täglichen Bonus zu erhalten.",
-    "name": "bonustag"
+    "name": "tagesbonus"
   },
   "unlock": {
-    "description": "Befreie einen anderen Spieler aus dem Gefängnis.",
-    "name": "liefern",
+    "description": "Einen anderen Spieler aus dem Gefängnis befreien.",
+    "name": "befreien",
     "options": {
       "rank": {
-        "description": "Die Einstufung des auszustellenden Spielers.",
-        "name": "rangliste"
+        "description": "Der Rang des Spielers, der befreit werden soll.",
+        "name": "rang"
       },
       "user": {
-        "description": "Der zu liefernde Nutzer.",
+        "description": "Der Benutzer, der befreit werden soll.",
         "name": "benutzer"
       }
     }
@@ -286,7 +286,7 @@
     },
     "options": {
       "timing": {
-        "description": "Die Dauer der angezeigten Rangliste (Seit immer als Standard).",
+        "description": "Der Zeitraum der angezeigten Rangliste (standardmäßig seit jeher).",
         "name": "dauer"
       },
       "page": {
@@ -304,16 +304,16 @@
     "name": "kampf"
   },
   "friendlyFight": {
-    "description": "Starte einen freundschaftlichen Kampf ohne jegliche Konsequenzen gegen einen anderen, von der KI gesteuerten Spieler.",
-    "name": "freundschaftsspiel",
+    "description": "Einen Freundschaftskampf ohne Folgen gegen einen anderen, von einer KI gesteuerten Spieler starten.",
+    "name": "freundschaftskampf",
     "options": {
       "rank": {
-        "description": "Die Rangliste des Gegners.",
-        "name": "rangliste"
+        "description": "Der Rang des Spielers, gegen den Sie antreten möchten.",
+        "name": "rang"
       },
       "user": {
-        "description": "Der Gegner, dem man sich stellen muss.",
-        "name": "spieler"
+        "description": "Der Benutzer, gegen den Sie antreten möchten.",
+        "name": "benutzer"
       }
     }
   },
@@ -326,22 +326,22 @@
     "description": "Einen Trank trinken."
   },
   "petSell": {
-    "name": "verkaufenfamiliär",
-    "description": "Verkaufen Sie einen Vertrauten an einen anderen Spieler.",
+    "name": "begleiterverkaufen",
+    "description": "Einen Begleiter an einen anderen Spieler verkaufen.",
     "options": {
       "price": {
         "name": "preis",
-        "description": "Der Verkaufspreis des Vertrauten."
+        "description": "Der Verkaufspreis des Begleiters."
       },
       "user": {
-        "name": "spieler",
+        "name": "benutzer",
         "description": "Der Spieler, an den der Begleiter verkauft werden soll."
       }
     }
   },
   "defense": {
     "name": "verteidigung",
-    "description": "Wähle den Verteidigungsstil deines Charakters aus."
+    "description": "Den Verteidigungsstil Ihres Charakters wählen."
   },
   "classes": {
     "name": "klassen",
@@ -349,34 +349,34 @@
   },
   "sell": {
     "name": "verkaufen",
-    "description": "Eine Ausrüstung verkaufen."
+    "description": "Einen Ausrüstungsgegenstand verkaufen."
   },
   "petTransfer": {
-    "name": "transfererfamilier",
-    "description": "Einen Begleiter aus dem oder in den Gildenunterschlupf transferieren."
+    "name": "begleiterverlegen",
+    "description": "Einen Begleiter aus der oder in die Gildenunterkunft verlegen."
   },
   "petFeed": {
-    "name": "ernährenfamiliär",
-    "description": "Füttern Sie Ihren Begleiter."
+    "name": "begleiterfüttern",
+    "description": "Ihren Begleiter füttern."
   },
   "guildShelter": {
-    "name": "abriguilde",
-    "description": "Informationen über den Gildenunterstand anzeigen."
+    "name": "gildenunterkunft",
+    "description": "Informationen über die Gildenunterkunft anzeigen."
   },
   "leagueReward": {
-    "name": "bonusliga",
-    "description": "Sammeln Sie die Belohnung, die mit Ihrer Liga verbunden ist."
+    "name": "ligabonus",
+    "description": "Die Belohnung Ihrer Liga abholen."
   },
   "guildStorage": {
-    "name": "entrepotguilde",
+    "name": "gildenlager",
     "description": "Zeigt den Inhalt des Gildenlagers an."
   },
   "joinBoat": {
-    "name": "joinbateau",
+    "name": "schiffbeitreten",
     "description": "Schließen Sie sich dem Schiff an, wenn sich ein Mitglied Ihrer Gilde darauf befindet."
   },
   "giveBadge": {
-    "name": "donnerbadge",
+    "name": "abzeichenvergeben",
     "description": "Einem Spieler ein Abzeichen geben.",
     "options": {
       "user": {
@@ -386,8 +386,8 @@
     }
   },
   "fightHistory": {
-    "name": "kampfhistorisch",
-    "description": "Die Historisch der Kämpfe anzeigen."
+    "name": "kampfverlauf",
+    "description": "Den Verlauf der Kämpfe anzeigen."
   },
   "deletecode": {
     "name": "deletecode",
@@ -400,7 +400,7 @@
     }
   },
   "exportgdpr": {
-    "name": "exportrgpd",
+    "name": "exportdsgvo",
     "description": "Exportieren Sie alle persönlichen Daten eines Spielers (DSGVO Art. 15).",
     "options": {
       "discordid": {

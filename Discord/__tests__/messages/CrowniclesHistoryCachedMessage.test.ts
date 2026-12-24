@@ -50,8 +50,8 @@ describe("CrowniclesHistoryCachedMessage attack sentences (#5193)", () => {
 	});
 
 	it.each([
-		["elementaryPiercingAttack", "Elementarer Blitz"],
-		["ultimateAttack", "Letzter Angriff"]
+		["elementaryPiercingAttack", "Elementarsplitter"],
+		["ultimateAttack", "Ultimativer Angriff"]
 	])("quotes the name of %s in German, whose adjectives would need a declension", async (fightActionId, name) => {
 		expect(await getHistoryLine(fightActionId, LANGUAGE.GERMAN)).toContain(` die Attacke „${name}“`);
 	});

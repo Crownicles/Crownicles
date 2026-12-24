@@ -539,7 +539,7 @@
         "description": "Permet de rejoindre un membre de la guilde dans un bateau allant vers une île mystérieuse."
       },
       "LANGUAGE": {
-        "description": "Permet de choisir la langue à utiliser pour vos intéractions avec le bot parmi 6 langues disponibles :\n\n- Français\n- Anglais\n- Espagnol\n- Allemand\n- Italien\n- Portugais"
+        "description": "Permet de choisir la langue à utiliser pour vos intéractions avec le bot parmi 7 langues disponibles :\n\n- Français\n- Anglais\n- Espagnol\n- Allemand\n- Italien\n- Portugais\n- Indonésien"
       },
       "LEAGUE_BONUS": {
         "description": "Permet d'obtenir une récompense de ligue chaque dimanche."
@@ -692,6 +692,7 @@
       "en": "Anglais",
       "es": "Espagnol",
       "fr": "Français",
+      "id": "Indonésien",
       "it": "Italien",
       "pt": "Portugais"
     },

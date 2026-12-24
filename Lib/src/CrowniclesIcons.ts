@@ -3342,16 +3342,18 @@ export const CrowniclesIcons: {
 		en: "🇬🇧",
 		es: "🇪🇸",
 		fr: "🇫🇷",
+		id: "🇮🇩",
 		it: "🇮🇹",
-		pt: "🇵🇹"
+		pt: "🇧🇷"
 	},
 	languageFlavors: {
 		de: "🍺",
 		en: "🍵",
 		es: "🐂",
 		fr: "🥖",
+		id: "🍜",
 		it: "🍕",
-		pt: "🐓"
+		pt: "🦜"
 	},
 	rarity: [
 		"🔸",

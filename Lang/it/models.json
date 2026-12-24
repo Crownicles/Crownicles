@@ -3,19 +3,19 @@
     "healthShare": {
       "loss": "{emote:unitValues.lostHealth} Vita persa: **{{amount, number}}**.",
       "damageBreakdown": "{{base, number}} + {{extra, number}}",
-      "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** aumenta i danni che subisci.",
-      "title": "{{pseudo}}, la tua condizione influisce sulla tua salute",
-      "heal": "{emote:unitValues.health} PV recuperati: **{{affected, number}}** invece di **{{nominal, number}}**, {{reason}}.",
-      "reason": "perché sei {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
-      "reason_infectedWound": "perché hai una {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
-      "reason_hypothermia": "perché soffri di {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+      "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** aumenta i danni subiti.",
+      "title": "{{pseudo}}, il vostro stato pesa sulla vostra salute",
+      "heal": "{emote:unitValues.health} Vita recuperata: **{{affected, number}}** invece di **{{nominal, number}}**, {{reason}}.",
+      "reason": "perché siete {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_infectedWound": "perché avete una {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_hypothermia": "perché soffrite di {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
     },
     "remedySources": {
       "recipeMerchants": "ricetta in vendita dal contadino delle pianure o da Gaspard Jo",
       "recipeProgression": "ricetta appresa al livello {{requiredLevel}} del personaggio o dopo {{requiredMissions}} missioni della campagna",
-      "homeBed": "gratis nel tuo alloggio",
-      "homeOrInn": "gratis nel tuo alloggio o a pagamento alla locanda",
-      "frozenInn": "alla locanda dopo aver saldato il debito",
+      "homeBed": "gratis nel vostro alloggio",
+      "homeOrInn": "gratis nel vostro alloggio o a pagamento alla locanda",
+      "frozenInn": "alla locanda dopo aver saldato il vostro debito",
       "anyInnMeal": "alla locanda di una città",
       "cityInn": "alla locanda di questa città",
       "anyInn": "alla locanda di una città o a casa",
@@ -37,7 +37,7 @@
         "eventEnd": "non prima di {{time}}, una volta terminato il prossimo evento",
         "destinationChoice": "non prima di {{time}}, una volta scelta la prossima destinazione"
       },
-      "fullCure": "disturbo completamente guarito",
+      "fullCure": "afflizione completamente curata",
       "partialCure": "cura parziale: rimane {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
       "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}})",
       "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}}) · Disponibile {{time}}",
@@ -75,22 +75,22 @@
     },
     "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
     "effects": {
-      "fragile": "Subisci più danni.",
+      "fragile": "Subite più danni.",
       "healingMultiplier": "Le cure sono meno efficaci.",
-      "maxHealthRatio": "Le cure non possono portarti oltre il **{{healthCap, number}}%** della tua vita massima.",
-      "spreadHealthLossRatio": "Perdi vita gradualmente. Questo effetto non può farti scendere sotto **{{minHealth, number}}** {emote:unitValues.health}.",
-      "randomDestination": "La tua prossima destinazione sarà scelta a caso al posto tuo.",
-      "masksChoices": "In alcuni eventi il testo delle opzioni è nascosto. Puoi comunque usare i pulsanti.",
-      "randomBigEventChoiceChance": "Durante un grande evento, un'azione casuale può sostituire quella che scegli.",
-      "fearful": "Non puoi iniziare un combattimento classificato né imbarcarti per l'isola. Gli altri giocatori possono ancora attaccarti.",
-      "disoriented": "Non puoi salire sulla nave della tua gilda.",
-      "hungry": "Mangerai la prossima razione destinata al tuo animale.",
-      "sluggish": "Negli eventi, la tua velocità vale **0**.",
-      "impairedJudgement": "Non puoi cambiare classe, creare una gilda, comprare o vendere un animale né fare acquisti dal notaio.",
-      "eventSpeedMultiplier": "Negli eventi, la tua velocità si riduce del **{{speedLoss, number}}%**.",
-      "catchesCold": "Se i vestiti ti si asciugano addosso, rischi di congelare in montagna e di ammalarti sulla costa o nelle paludi.",
-      "preventsHunger": "La fame non può colpirti.",
-      "naturalEndHealthRatio": "Alla fine della digestione recuperi il **{{endHealth, number}}%** della tua vita massima. Un'altra afflizione la interrompe prima."
+      "maxHealthRatio": "Le cure non possono portarvi oltre il **{{healthCap, number}}%** della vostra vita massima.",
+      "spreadHealthLossRatio": "Perdete vita a poco a poco. Questo effetto non può farvi scendere sotto **{{minHealth, number}}** {emote:unitValues.health}.",
+      "randomDestination": "La vostra prossima destinazione sarà scelta a caso al posto vostro.",
+      "masksChoices": "In alcuni eventi il testo delle scelte è nascosto. I pulsanti restano utilizzabili.",
+      "randomBigEventChoiceChance": "Durante un grande evento, un'altra azione può essere scelta a caso al posto della vostra.",
+      "fearful": "Non potete iniziare un combattimento classificato né imbarcarvi per l'isola. Gli altri giocatori possono sempre attaccarvi.",
+      "disoriented": "Non potete raggiungere la barca della vostra gilda.",
+      "hungry": "Mangerete la prossima razione destinata al vostro famiglio.",
+      "sluggish": "Negli eventi, la vostra velocità vale **0**.",
+      "impairedJudgement": "Non potete cambiare classe, creare una gilda, comprare o vendere un famiglio, né fare acquisti dal notaio.",
+      "eventSpeedMultiplier": "Negli eventi, la vostra velocità si riduce del **{{speedLoss, number}}%**.",
+      "catchesCold": "Se i vestiti vi si asciugano addosso, rischiate di congelare in montagna e di ammalarvi sulla costa o nelle paludi.",
+      "preventsHunger": "La fame non può colpirvi.",
+      "naturalEndHealthRatio": "Alla fine della digestione recuperate il **{{endHealth, number}}%** della vostra vita massima. Un'altra afflizione la interrompe prima."
     },
     "remedies": {
       "herbalTea": "$t(models:potions.98)",
@@ -105,12 +105,12 @@
     },
     "ended": {
       "caught": {
-        "freezing": "{emote:effects.soaked} I vestiti ti si sono asciugati addosso, ma il freddo della montagna ti ha raggiunto.",
-        "sick": "{emote:effects.soaked} I vestiti ti si sono asciugati addosso, ma l'umidità ti ha fatto ammalare."
+        "freezing": "{emote:effects.soaked} I vestiti vi si sono asciugati addosso, ma il freddo della montagna vi ha raggiunto.",
+        "sick": "{emote:effects.soaked} I vestiti vi si sono asciugati addosso, ma l'umidità vi ha fatto ammalare."
       },
       "titles": {
-        "soaked": "{{pseudo}}, non sei più fradicio!",
-        "wellFed": "{{pseudo}}, hai finito di digerire!",
+        "soaked": "{{pseudo}}, i vostri vestiti sono di nuovo asciutti!",
+        "wellFed": "{{pseudo}}, avete finito di digerire!",
         "sleeping": "{{pseudo}}, vi svegliate!",
         "jailed": "{{pseudo}}, la libertà è vostra!",
         "drunk": "{{pseudo}}, la sbornia è passata!",
@@ -135,8 +135,8 @@
         "astray": "{{pseudo}}, avete ritrovato l'orientamento!"
       },
       "descriptions": {
-        "soaked": "{emote:effects.soaked} I tuoi vestiti si sono finalmente asciugati.",
-        "wellFed": "{emote:effects.wellFed} Quel buon pasto ti ha ridato le forze.",
+        "soaked": "{emote:effects.soaked} I vostri vestiti si sono finalmente asciugati.",
+        "wellFed": "{emote:effects.wellFed} Quel buon pasto vi ha ridato le forze.",
         "sleeping": "{emote:effects.sleeping} Aprite gli occhi con nuove energie e potete rimettervi in cammino.",
         "jailed": "{emote:effects.jailed} Il carceriere apre la porta della vostra cella: potete rimettervi in cammino.",
         "drunk": "{emote:effects.drunk} I fumi dell'alcol si sono dissipati.",
@@ -214,27 +214,27 @@
     }
   },
   "armors": {
-    "0": "Nessuno scudo e armatura",
+    "0": "Nessuno scudo né armatura",
     "1": "Scudo deflettore Engi",
     "10": "Scudo pesante",
-    "100": "Tramarmor",
+    "100": "Plot armor",
     "101": "Scudo termico",
-    "102": "Armatura di mitrilica",
+    "102": "Armatura di mithril",
     "103": "Pettorale",
-    "104": "Protezione della piastra 4",
-    "105": "Cuirass",
+    "104": "Pettorale protezione 4",
+    "105": "Corazza",
     "106": "Scudo 3 in 1",
     "107": "Armatura Mk IX",
-    "108": "Scudo",
-    "109": "Armatura",
+    "108": "Scubuhdo",
+    "109": "Armoratura",
     "11": "Scudo di principiante",
-    "110": "Armatura per clorofite",
-    "111": "Forte Roque",
+    "110": "Armatura di clorofite",
+    "111": "Arrocco forte",
     "12": "Scudo di maestro",
-    "13": "Scudo ultimo",
+    "13": "Scudo definitivo",
     "14": "Scudo potente",
     "15": "Scudo arrugginito",
-    "16": "Scudo usato",
+    "16": "Scudo logoro",
     "17": "Scudo solare",
     "18": "Kimono di maestro",
     "19": "Giacca di sicurezza",
@@ -242,10 +242,10 @@
     "20": "Scudo umano",
     "21": "Braccio meccanico",
     "22": "Casco di robot",
-    "23": "Ombrello d'auto difesa",
+    "23": "Ombrello da autodifesa",
     "24": "Scudo di gladiatore",
     "25": "Scudo di guerriero",
-    "26": "Scudo di Brennus",
+    "26": "Scudo di Brenno",
     "27": "Campo di forza",
     "28": "Scudo di lynel",
     "29": "Scudo robusto",
@@ -254,63 +254,63 @@
     "31": "Scudo della solitudine",
     "32": "Scudo reale",
     "33": "Scutum",
-    "34": "Rondache",
+    "34": "Rotella",
     "35": "Scudo in vibranium",
     "36": "Scudo chiodato",
-    "37": "Convenzione di Ginevra",
+    "37": "Convenzioni di Ginevra",
     "38": "Luce di node",
-    "39": "Schermatura del maresciallo",
+    "39": "Corazza del Maggiore",
     "4": "Scudo di legno",
-    "40": "Conchiglia di Franklin",
+    "40": "Guscio di Franklin",
     "41": "Giurisprudenza",
     "42": "Casco di guerra",
     "43": "Secchio in metallo",
     "44": "Muro",
-    "45": "Riga di pioni",
+    "45": "Fila di pedoni",
     "46": "Plexiglas",
     "47": "Fortezza giapponese",
-    "48": "Giacca",
-    "49": "Piumino in metallo",
+    "48": "Cappotto",
+    "49": "Piumino da combattimento",
     "5": "Scudo di ferro",
-    "50": "Camicetta di protezione",
+    "50": "Camice di protezione",
     "51": "Tenda di protezione",
     "52": "Egida potente",
     "53": "Egida contraffatta",
     "54": "Nam Nam",
-    "55": "Auto derisione",
+    "55": "Autoironia",
     "56": "Pigrizia",
-    "57": "Ala destra d'Icare",
+    "57": "Ala destra di Icaro",
     "58": "Lampada Magica",
-    "59": "Capello Magico",
+    "59": "Cappello Magico",
     "6": "Armatura di ferro",
-    "60": "Giga Ciad",
+    "60": "Giga Chad",
     "61": "Grido UwUrlante",
     "62": "Scudo di gelo",
-    "63": "Scudo antivento",
+    "63": "Scudo del vento",
     "64": "Scudo gigante",
     "65": "Armatura a banana",
     "66": "Scudo del guardiano",
-    "67": "paradenti",
+    "67": "Paradenti",
     "68": "Protego",
     "69": "Rhinoshield",
     "7": "Kimono rinforzato",
     "70": "Firewall",
     "71": "Cappello",
     "72": "Maschera antigas",
-    "73": "Roque",
-    "74": "Grande Roque",
+    "73": "Arrocco",
+    "74": "Arrocco lungo",
     "75": "Vaccino",
     "76": "Scudo maledetto",
     "77": "Scudo spinoso",
-    "78": "Cappello",
+    "78": "Berretto",
     "79": "Armatura leggera",
     "8": "Scudo semplice",
     "80": "Scudo magico",
     "81": "Esercito di robot difensivi",
     "82": "Scudo rotondo",
     "83": "Scudo comune",
-    "84": "Targe",
-    "85": "Pavise",
+    "84": "Targa",
+    "85": "Pavese",
     "86": "Scudo normanno",
     "87": "Scudo oplita",
     "88": "Scudo zulu",
@@ -333,26 +333,26 @@
     "10": "Arciere",
     "11": "Cannoniere",
     "12": "Scudiero",
-    "13": "Paggio",
+    "13": "Cavalleggero",
     "14": "Picchiere",
     "15": "Cavaliere",
     "16": "Paladino",
     "17": "Veterano",
     "18": "Fante potente",
-    "19": "Carro armato impenetrabile ",
+    "19": "Tank impenetrabile",
     "2": "Soldato",
     "20": "Cannoniere formidabile",
     "21": "Cavaliere valoroso",
     "22": "Paladino luminoso",
-    "23": "Veterano condito",
+    "23": "Veterano esperto",
     "24": "Mago mistico",
     "3": "Fante",
-    "4": "Lottatore",
-    "5": "Cascone",
-    "6": "Scudiero",
-    "7": "Carro armato",
-    "8": "Lanciatore di pietra",
-    "9": "Fronda"
+    "4": "Guantato",
+    "5": "Elmato",
+    "6": "Loricato",
+    "7": "Tank",
+    "8": "Lanciatore di pietre",
+    "9": "Fromboliere"
   },
   "classes_plural": {
     "0": "Reclute",
@@ -360,56 +360,56 @@
     "10": "Arcieri",
     "11": "Cannonieri",
     "12": "Scudieri",
-    "13": "Paggi",
+    "13": "Cavalleggeri",
     "14": "Picchieri",
     "15": "Cavalieri",
     "16": "Paladini",
     "17": "Veterani",
     "18": "Fanti potenti",
-    "19": "Carri armati impenetrabili",
+    "19": "Tank impenetrabili",
     "2": "Soldati",
     "20": "Cannonieri formidabili",
     "21": "Cavalieri valorosi",
     "22": "Paladini luminosi",
-    "23": "Veterani conditi",
+    "23": "Veterani esperti",
     "24": "Maghi mistici",
     "3": "Fanti",
-    "4": "Lottatori",
-    "5": "Casconi",
-    "6": "Scudieri",
-    "7": "Carri armati",
+    "4": "Guantati",
+    "5": "Elmati",
+    "6": "Loricati",
+    "7": "Tank",
     "8": "Lanciatori di pietre",
-    "9": "Fronde"
+    "9": "Frombolieri"
   },
   "classFormat": "{emote:classes.{{id}}} $t(models:classes.{{id}})",
   "classPluralFormat": "{emote:classes.{{id}}} $t(models:classes_plural.{{id}})",
-  "classWithStatsFormat": "{emote:classes.{{id}}} $t(models:classes.{{id}}) :\n{emote:unitValues.energy} {{energy, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}} | {emote:unitValues.breath} {{initialBreath, number}} / {{maxBreath, number}} | {emote:unitValues.health} {{health, number}}",
+  "classWithStatsFormat": "{emote:classes.{{id}}} $t(models:classes.{{id}}):\n{emote:unitValues.energy} {{energy, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}} | {emote:unitValues.breath} {{initialBreath, number}} / {{maxBreath, number}} | {emote:unitValues.health} {{health, number}}",
   "class_descriptions": {
     "0": "Una classe semplice. Abbastanza equilibrata.",
     "1": "Una classe semplice. Abbastanza equilibrata.",
-    "10": "Una classe incentrata sulla velocità. Bassa salute e punti energia, ma alta velocità e attacco.",
-    "11": "Una classe incentrata sulla velocità. Bassa salute e punti energia, ma alta velocità e attacco.",
+    "10": "Una classe incentrata sulla velocità. Pochi punti vita e poca energia, ma velocità e attacco elevati.",
+    "11": "Una classe incentrata sulla velocità. Pochi punti vita e poca energia, ma velocità e attacco elevati.",
     "12": "Una classe potente ma equilibrata. Piuttosto versatile.",
     "13": "Una classe potente ma equilibrata. Piuttosto versatile.",
     "14": "Una classe potente ma equilibrata. Piuttosto versatile.",
     "15": "Una classe potente ma equilibrata. Piuttosto versatile.",
-    "16": "Una classe incentrata sulla difesa, senza bonus ai punti ferita ma con più attacchi di un tank.",
-    "17": "Una classe con ottime statistiche ma con una significativa penalità ai punti ferita.",
+    "16": "Una classe incentrata sulla difesa, senza bonus ai punti vita ma con un attacco superiore a quello di un tank.",
+    "17": "Una classe con ottime statistiche ma con una penalità importante ai punti vita.",
     "18": "Una classe semplice. Abbastanza equilibrata.",
-    "19": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma una vita in più per l'avventura.",
+    "19": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita supplementare per l'avventura.",
     "2": "Una classe semplice. Abbastanza equilibrata.",
-    "20": "Una classe incentrata sulla velocità. Bassa salute e punti energia, ma alta velocità e attacco.",
+    "20": "Una classe incentrata sulla velocità. Pochi punti vita e poca energia, ma velocità e attacco elevati.",
     "21": "Una classe potente ma equilibrata. Piuttosto versatile.",
-    "22": "Una classe incentrata sulla difesa, senza bonus ai punti ferita ma con più attacchi di un tank.",
-    "23": "Una classe con ottime statistiche ma con una significativa penalità ai punti ferita.",
+    "22": "Una classe incentrata sulla difesa, senza bonus ai punti vita ma con un attacco superiore a quello di un tank.",
+    "23": "Una classe con ottime statistiche ma con una penalità importante ai punti vita.",
     "24": "Una classe versatile con meccaniche di combattimento uniche.",
     "3": "Una classe semplice. Abbastanza equilibrata.",
-    "4": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma una vita in più per l'avventura.",
-    "5": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma una vita in più per l'avventura.",
-    "6": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma una vita in più per l'avventura.",
-    "7": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma una vita in più per l'avventura.",
-    "8": "Una classe incentrata sulla velocità. Bassa salute e punti energia, ma alta velocità e attacco.",
-    "9": "Una classe incentrata sulla velocità. Bassa salute e punti energia, ma alta velocità e attacco."
+    "4": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita supplementare per l'avventura.",
+    "5": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita supplementare per l'avventura.",
+    "6": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita supplementare per l'avventura.",
+    "7": "Una classe incentrata sulla difesa. Scarse prestazioni in combattimento, ma vita supplementare per l'avventura.",
+    "8": "Una classe incentrata sulla velocità. Pochi punti vita e poca energia, ma velocità e attacco elevati.",
+    "9": "Una classe incentrata sulla velocità. Pochi punti vita e poca energia, ma velocità e attacco elevati."
   },
   "fight_actions": {
     "breathingHoleAmbush": {
@@ -429,16 +429,16 @@
       "success": "viene raggiunto da **{{petNickname}}**, che volteggiava sopra il combattimento: vedendo l’avversario ormai allo stremo delle forze, il rapace piomba su di lui in picchiata, con gli artigli protesi in avanti."
     },
     "drowning": {
-      "customMessage": "afferra l'avversario con uno dei suoi tentacoli e lo immerge sott'acqua, facendo uscire indenni solo gli avversari dotati di respiro.",
+      "customMessage": "afferra l'avversario con uno dei suoi tentacoli e lo immerge sott'acqua: solo gli avversari che hanno abbastanza fiato ne escono indenni.",
       "article": "un",
       "name_one": "Annegamento",
-      "name_other": "Annegamento"
+      "name_other": "Annegamenti"
     },
     "sepulcralHunger": {
       "customMessage": "percepisce la debolezza della sua preda e attacca con raddoppiata ferocia, con gli occhi che brillano di un bagliore predatorio.",
       "article": "una",
       "name_one": "Fame sepolcrale",
-      "name_other": "Fame sepolcrale"
+      "name_other": "Fami sepolcrali"
     },
     "aerialDiveAttack": {
       "customMessage": "salta in aria per tuffarsi sull'avversario, ma quest'ultimo riesce a tenerlo a bada con i suoi attacchi.",
@@ -447,7 +447,7 @@
       "name_other": "Attacchi aerei in picchiata"
     },
     "abyssalAura": {
-      "customMessage": "dispiega un'aura abissale che comprime i polmoni dell'avversario e sprofonda la sua anima in un terrore paralizzante, riducendo la rigenerazione del respiro.",
+      "customMessage": "dispiega un'aura abissale che comprime i polmoni dell'avversario e sprofonda la sua anima in un terrore paralizzante, riducendo la rigenerazione del suo fiato.",
       "article": "una",
       "name_one": "Aura abissale",
       "name_other": "Aure abissali"
@@ -465,12 +465,12 @@
     },
     "aqueousEvasion": {
       "customMessage": "scivola fuori portata in un vortice d'acqua e rallenta il suo avversario.",
-      "article": "un",
-      "name_one": "Schivare l'acqua",
-      "name_other": "Schivate d'acqua"
+      "article": "una",
+      "name_one": "Schivata acquatica",
+      "name_other": "Schivate acquatiche"
     },
     "benediction": {
-      "description": "Fa parte del gruppo \"azioni degli dei\". Fallisce se 1 azione degli dei è già stata eseguita in combattimento. Aumenta tutte le statistiche dell'incantatore. Più tardi nel combattimento si usa la benedizione, maggiore è l'aumento delle statistiche.",
+      "description": "Fa parte del gruppo delle \"azioni degli dei\". Fallisce se nel combattimento è già stata eseguita 1 azione degli dei. Aumenta tutte le statistiche di chi la usa. Più tardi nel combattimento si usa la benedizione, maggiore è l'aumento delle statistiche.",
       "article": "una",
       "name_one": "Benedizione",
       "name_other": "Benedizioni"
@@ -479,26 +479,26 @@
       "success": "è aiutato da **{{petNickname}}** che decide di mordere forte il suo avversario."
     },
     "bleeding": {
-      "name": "sanguinamento",
-      "new": "sanguinamento.",
-      "active": "sanguinamento.",
+      "name": "sanguinante",
+      "new": "sanguina.",
+      "active": "sanguina.",
       "stop": "non sanguina più."
     },
     "blind": {
-      "name": "cieco",
+      "name": "accecato",
       "new": "è accecato.",
-      "active": "è accecato e colpisce a caso tutto intorno a lui.",
+      "active": "è accecato e colpisce a caso tutto intorno a sé.",
       "noAction": "è accecato e manca completamente il bersaglio.",
       "stop": "riacquista la vista."
     },
     "blizzardRageAttack": {
       "customMessage": "invoca la furia della bufera sul suo avversario, ma i venti gelidi stanno già imperversando nell'arena.",
       "article": "un",
-      "name_one": "Attacco di rabbia Blizzard",
-      "name_other": "Attacchi di rabbia Blizzard"
+      "name_one": "Attacco furia della bufera",
+      "name_other": "Attacchi furia della bufera"
     },
     "boomerangAttack": {
-      "description": "Questo attacco può infliggere fino a 2 ritorni di danni.",
+      "description": "Questo attacco può infliggere danni di ritorno fino a 2 volte.",
       "article": "un",
       "name_one": "Attacco boomerang",
       "name_other": "Attacchi boomerang"
@@ -507,7 +507,7 @@
       "success": "si fortifica dietro il robusto bastione che è **{{petNickname}}**, ottenendo una formidabile protezione al costo della sua velocità."
     },
     "boostSpeed": {
-      "success": "cavalca il dorso di **{{petNickname}}** per muoversi più velocemente."
+      "success": "sale in groppa a **{{petNickname}}** per muoversi più velocemente."
     },
     "boulderTossAttack": {
       "article": "un",
@@ -516,54 +516,54 @@
     },
     "breakArmor": {
       "failure": "chiama **{{petNickname}}**, che carica l'avversario. Purtroppo, l'animale manca del tutto il bersaglio.",
-      "success": "chiede aiuto al suo famiglio, che carica l'avversario. Quest'ultimo si protegge dall'attacco, ma il suo equipaggiamento viene portato via da **{{petNickname}}** !"
+      "success": "chiede aiuto al suo famiglio, che carica pesantemente l'avversario. Quest'ultimo si protegge dall'attacco, ma il suo equipaggiamento viene portato via da **{{petNickname}}**!"
     },
     "breathTakingAttack": {
-      "description": "Infligge una piccola quantità di danni ma può rubare del soffio di vostro avversario o rallentarlo.",
+      "description": "Infligge pochi danni, ma può rubare il fiato all'avversario o rallentarlo.",
       "article": "un",
-      "name_one": "Attacco ruba soffio",
-      "name_other": "Attacchi ruba soffi"
+      "name_one": "Attacco ruba fiato",
+      "name_other": "Attacchi ruba fiato"
     },
     "buildBarrage": {
       "success": "è aiutato da **{{petNickname}}** che costruisce una diga per proteggere il suo padrone."
     },
     "burned": {
-      "name": "bruciato",
-      "new": "è bruciato.",
+      "name": "ustionato",
+      "new": "è ustionato.",
       "active": "soffre per la sua ustione.",
-      "stop": "non è più bruciato."
+      "stop": "non è più ustionato."
     },
     "callOfTheSea": {
       "article": "un",
-      "name_one": "Attacco dal mare",
-      "name_other": "Chiamate d'attacco dai mari"
+      "name_one": "Attacco richiamo del mare",
+      "name_other": "Attacchi richiamo del mare"
     },
     "callPack": {
       "customMessage": "chiama il suo branco con un ululato stridulo.",
       "article": "un",
-      "name_one": "Chiamare il branco",
-      "name_other": "Chiamaci il branco"
+      "name_one": "Richiamo del branco",
+      "name_other": "Richiami del branco"
     },
     "canonAttack": {
       "description": "La precisione di questo attacco è ridotta sugli avversari che si muovono velocemente. Se l'avversario è molto lento, a questo attacco viene applicato un bonus ai danni. L'avversario può essere rallentato dall'attacco. Infligge più danni se usato più volte di seguito.",
       "article": "un",
-      "name_one": "Attacco canone",
-      "name_other": "Attacchi canoni"
+      "name_one": "Attacco cannone",
+      "name_other": "Attacchi cannone"
     },
     "chargeChargeMaelstromAttack": {
       "customMessage": "si blocca e si prepara a scatenare un disastro.",
       "article": "un",
       "name_one": "Maelstrom",
-      "name_other": "Maelströms"
+      "name_other": "Maelstrom"
     },
     "chargeChargeRadiantBlastAttack": {
       "customMessage": "si carica di energia e si prepara a sferrare un potente attacco.",
       "article": "un",
       "name_one": "Attacco con raggio esplosivo radiante",
-      "name_other": "Attacchi esplosivi a raggio radiante"
+      "name_other": "Attacchi con raggio esplosivo radiante"
     },
     "chargeChargingAttack": {
-      "description": "Attacco a 2 turni. Durante il primo turno, la difesa dell'incantatore viene aumentata del 50%. Durante il secondo turno, la difesa dell'incantatore viene ridotta, infliggendo ingenti danni.",
+      "description": "Attacco su 2 turni. Durante il primo turno, la difesa di chi lo usa aumenta del 50%. Durante il secondo turno, la difesa di chi lo usa diminuisce, infliggendo al tempo stesso ingenti danni.",
       "article": "un",
       "name_one": "Attacco caricato",
       "name_other": "Attacchi caricati"
@@ -576,31 +576,31 @@
     "chargeDeluge": {
       "customMessage": "concentra la sua energia primordiale, il cielo si oscura e i fulmini iniziano a percorrerlo.",
       "article": "un",
-      "name_one": "Attacco a diluvio",
-      "name_other": "Attacchi a diluvio"
+      "name_one": "Attacco diluvio",
+      "name_other": "Attacchi diluvio"
     },
     "chargeMaelstromAttack": {
       "customMessage": "continua a concentrare la sua energia, pronto a scatenare una potenza devastante.",
       "article": "un",
       "name_one": "Maelstrom",
-      "name_other": "Maelströms"
+      "name_other": "Maelstrom"
     },
     "chargeRadiantBlastAttack": {
       "customMessage": "continua a caricare la sua energia e si prepara a sferrare un potente attacco.",
       "article": "un",
       "name_one": "Attacco con raggio esplosivo radiante",
-      "name_other": "Attacchi esplosivi a raggio radiante"
+      "name_other": "Attacchi con raggio esplosivo radiante"
     },
     "chargeUltimateAttack": {
       "description": "Richiede un turno per caricare l'attacco. Se l'attaccante ha meno del 45% della sua energia, questo attacco non può fallire. Questo attacco può essere usato solo una volta per giocatore e per combattimento.",
       "article": "un",
-      "name_one": "Attacco ultimo",
-      "name_other": "Attacchi ultimi"
+      "name_one": "Attacco definitivo",
+      "name_other": "Attacchi definitivi"
     },
     "chargingAttack": {
       "article": "un",
       "name_one": "Attacco caricato",
-      "name_other": "Attacchi caricati "
+      "name_other": "Attacchi caricati"
     },
     "clawAttack": {
       "article": "un",
@@ -616,36 +616,36 @@
       "name_other": "Attacchi clava"
     },
     "concentrated": {
-      "name": "concentrarsi",
-      "new": "concentra il suo potere, \"Potenziamento del danno attivo\".",
-      "active": "concentra la sua potenza.",
+      "name": "concentrato",
+      "new": "concentra il suo potere. `Potenziamento dei danni attivo`",
+      "active": "concentra il suo potere.",
       "stop": "non è più concentrato."
     },
     "concentration": {
-      "description": "Fallisce se si usa questa azione mentre si è alterati. L'alterazione \"concentrata\" aumenta notevolmente i danni inflitti dal combattente colpito durante il prossimo turno.",
+      "description": "Fallisce se usate questa azione mentre avete un'alterazione di stato. L'alterazione \"concentrato\" aumenta notevolmente i danni inflitti dal combattente interessato durante il turno successivo.",
       "customMessage": "si concentra e si prepara a colpire più duramente.",
       "article": "un",
-      "name_one": "Concentrato",
-      "name_other": "Concentrazione"
+      "name_one": "Concentrazione",
+      "name_other": "Concentrazioni"
     },
     "confused": {
       "name": "confuso",
       "new": "è confuso.",
       "active": "è confuso.",
-      "randomAction": "è confuso e compie un'azione casuale mentre è confuso.",
+      "randomAction": "è confuso e, nella sua confusione, compie un'azione casuale.",
       "stop": "non è più confuso."
     },
     "counterAttack": {
-      "description": "Ripete la stessa azione appena eseguita dal tuo avversario. Infligge più danni ai mostri. Non funziona con alcuni attacchi, né se l'avversario non ha attaccato.",
+      "description": "Risponde con la stessa azione appena eseguita dal vostro avversario. Infligge più danni ai mostri. Non funziona con alcuni attacchi, né se l'avversario non ha attaccato.",
       "article": "un",
-      "name_one": "Attacco risposto",
-      "customMessage": "non era in grado di reagire.",
-      "name_other": "Attacchi risposto"
+      "name_one": "Attacco di risposta",
+      "customMessage": "non riesce a rispondere all'attacco.",
+      "name_other": "Attacchi di risposta"
     },
     "createBomb": {
       "generalEffect": "è supportato nella sua lotta da **{{petNickname}}** che finge di tormentare ferocemente l'avversario con beccate precise e dolorose.",
       "failure": "non ha ricevuto aiuto da **{{petNickname}}** che, per prudenza, ha preferito non agire: il suo intervento aveva più probabilità di ferire il padrone che l'avversario! Sentirvi in pericolo avrebbe forse dissipato i suoi scrupoli...",
-      "success": "sfrutta il talento di **{{petNickname}}** che ha preparato con discrezione una potente bomba. Dopo aver attivato il detonatore, si parte di corsa con tutte le forze!"
+      "success": "sfrutta il talento di **{{petNickname}}** che ha preparato con discrezione una potente bomba. Dopo aver attivato il detonatore, vi allontanate correndo con tutte le vostre forze!"
     },
     "crush": {
       "generalEffect": "chiama **{{petNickname}}** in soccorso, l'animale inizia a barcollare al centro dell'arena...",
@@ -653,15 +653,15 @@
       "failure": "è aiutato da **{{petNickname}}** che si schianta sul campo di battaglia, ma manca completamente il suo bersaglio che è fuggito grazie alla sua velocità."
     },
     "crystallineArmorAttack": {
-      "customMessage": "fa brillare la sua armatura cristallina nella speranza di ferire l'avversario, ma le punte taglienti rimangono intatte.",
+      "customMessage": "fa brillare la sua armatura cristallina nella speranza di ferire l'avversario, ma nessuno ha toccato le punte affilate.",
       "article": "un",
       "name_one": "Attacco armatura cristallina",
-      "name_other": "Attacchi con armatura cristallina"
+      "name_other": "Attacchi armatura cristallina"
     },
     "crystalShardAttack": {
       "article": "un",
-      "name_one": "Attacco del frammento di cristallo",
-      "name_other": "Attacchi del frammenti di cristallo"
+      "name_one": "Attacco scheggia di cristallo",
+      "name_other": "Attacchi scheggia di cristallo"
     },
     "cursed": {
       "name": "maledetto",
@@ -670,10 +670,10 @@
       "stop": "subisce le conseguenze della maledizione."
     },
     "cursedAttack": {
-      "description": "Maledetto l'avversario, forse ne subirà le conseguenze in futuro... Finché rimane maledetto, l'avversario recupera meno energia grazie alle cure e subisce l'attacco oscuro a piena potenza. Cura il lanciatore se l’avversario ha più del 40% della sua energia.",
-      "article": "una",
-      "name_one": "Attacca maledetta",
-      "name_other": "Attacchi maledette"
+      "description": "Maledice l'avversario, che forse ne subirà le conseguenze in futuro... Finché è maledetto, l'avversario recupera meno energia grazie alle cure e subisce l'attacco oscuro a piena potenza. Cura chi lo usa se l'avversario ha più del 40% della sua energia.",
+      "article": "un",
+      "name_one": "Attacco maledetto",
+      "name_other": "Attacchi maledetti"
     },
     "skeletonCursedAttack": {
       "article": "un",
@@ -687,19 +687,19 @@
       "stop": "è condannato dalle acque maledette."
     },
     "cursedOfTheSea": {
-      "customMessage": "condanna il suo avversario alla dannazione in mare.",
+      "customMessage": "condanna il suo avversario a essere dannato dal mare.",
       "article": "una",
       "name_one": "Maledizione del mare",
-      "name_other": "Maledizioni dal mare"
+      "name_other": "Maledizioni del mare"
     },
     "darkAttack": {
-      "description": "Non tiene molto conto della difesa dell'avversario. È più efficace contro un giocatore con un attacco elevato. Molto potente al primo utilizzo, si indebolisce ad ogni nuovo utilizzo riuscito e recupera forza quando chi la lancia ne fa a meno per alcune azioni. Colpisce sempre un avversario maledetto con tutta la sua potenza. La sua potenza attuale è visualizzata sul pulsante.",
+      "description": "Tiene poco conto della difesa dell'avversario. È più efficace contro un giocatore con un attacco elevato. Molto potente al primo utilizzo, si indebolisce a ogni nuovo utilizzo riuscito e riprende forza quando chi lo usa ne fa a meno per alcune azioni. Colpisce sempre a piena potenza un avversario maledetto. La sua potenza attuale è indicata sul pulsante.",
       "article": "un",
       "name_one": "Attacco oscuro",
-      "name_other": "Attacchi oscure"
+      "name_other": "Attacchi oscuri"
     },
     "defenseBuff": {
-      "description": "Più questa azione è effettuata al seguito, più il bonus di difesa è importante.",
+      "description": "Più volte di seguito si esegue questa azione, maggiore è il bonus di difesa.",
       "customMessage": "si prepara a difendersi...",
       "article": "un",
       "name_one": "Aumento della difesa",
@@ -707,18 +707,18 @@
     },
     "deluge": {
       "customMessage": "scatena una tempesta catastrofica, con fulmini e torrenti d'acqua che si riversano su di voi.",
-      "article": "una",
-      "name_one": "Alluvione",
-      "name_other": "Alluvioni"
+      "article": "un",
+      "name_one": "Diluvio",
+      "name_other": "Diluvi"
     },
     "dirty": {
-      "name": "disgustoso",
+      "name": "ripugnante",
       "new": "è assolutamente ripugnante, i suoi attacchi sono rafforzati.",
-      "active": "è disgustoso.",
-      "stop": "è riuscito a pulirsi da solo."
+      "active": "è ripugnante.",
+      "stop": "è riuscito a pulirsi."
     },
     "divineAttack": {
-      "description": "La precisione di questo attacco aumenta con la durata del combattimento. Fa parte del gruppo delle \"azione degli dei\". Fallisce se 2 di queste azione sono state effettuate nel combattimento.",
+      "description": "La precisione di questo attacco aumenta con la durata del combattimento. Fa parte del gruppo delle \"azioni degli dei\". Fallisce se nel combattimento sono già state eseguite 2 azioni degli dei.",
       "article": "un",
       "name_one": "Attacco divino",
       "name_other": "Attacchi divini"
@@ -727,29 +727,29 @@
       "customMessage": "evoca un fulmine celeste per colpire l'avversario.",
       "article": "un",
       "name_one": "Fulmine celeste",
-      "name_other": "Fulmine celeste"
+      "name_other": "Fulmini celesti"
     },
     "earthquake": {
-      "customMessage": "scuote la terra e solo il più forte degli avversari può resistere.",
+      "customMessage": "fa tremare la terra: solo gli avversari più robusti riescono a resistere.",
       "article": "un",
       "name_one": "Terremoto",
       "name_other": "Terremoti"
     },
     "elephantRememberLastAction": {
-      "success": "è aiutato da **{{petNickname}}** la cui memoria bruciante degli eventi recenti gli permette di ripristinare lo spirito perduto del suo padrone.",
-      "failure": "è aiutato da **{{petNickname}}** che, nonostante i suoi potenti ricordi delle azioni passate, non riesce a ripristinare il fiato speso.",
-      "afraid": "è aiutato da **{{petNickname}}** che, pur ricordando perfettamente gli ultimi eventi, trema troppo per la paura per poter ripristinare il respiro perduto."
+      "success": "è aiutato da **{{petNickname}}** la cui memoria fulminea degli eventi recenti gli permette di restituire il fiato perduto al suo padrone.",
+      "failure": "è aiutato da **{{petNickname}}** che, nonostante i suoi vividi ricordi delle azioni passate, non riesce a restituire il fiato speso.",
+      "afraid": "è aiutato da **{{petNickname}}** che, pur ricordando perfettamente gli ultimi eventi, trema troppo per la paura per poter restituire il fiato perduto."
     },
     "energeticAttack": {
-      "description": "Una parte dei danni inflitti da questo attacco viene restituita a chi lo lancia sotto forma di cura. Ignora una parte della difesa avversaria. Infligge più danni a un avversario che si è appena riposato. La cura è ridotta contro i mostri.",
-      "article": "una",
-      "name_one": "Attacca energica ",
-      "name_other": "Attacchi energetiche"
+      "description": "Una parte dei danni inflitti da questo attacco viene restituita a chi lo usa sotto forma di cura. Ignora una parte della difesa avversaria. Infligge più danni a un avversario che si è appena riposato. La cura è ridotta contro i mostri.",
+      "article": "un",
+      "name_one": "Attacco energico",
+      "name_other": "Attacchi energici"
     },
     "eruptionAttack": {
-      "customMessage": "provoca l'eruzione del vulcano, e solo gli avversari più veloci riescono a evitare l'eruzione.",
+      "customMessage": "fa eruttare il vulcano: solo gli avversari più veloci riescono a evitare l'eruzione.",
       "article": "una",
-      "name_one": "Eruzione ",
+      "name_one": "Eruzione",
       "name_other": "Eruzioni"
     },
     "familyMealAttack": {
@@ -758,17 +758,17 @@
       "name_other": "Pasti di famiglia"
     },
     "fatalFlight": {
-      "customMessageFail": "evoca corvi spettrali, ma il vostro animale domestico ordina loro di tornare nel nulla.",
+      "customMessageFail": "evoca corvi spettrali, ma il vostro famiglio ordina loro di tornare nel nulla.",
       "customMessage": "evoca corvi spettrali che piombano sull'avversario, lacerandolo dappertutto.",
-      "article": "un",
-      "name_one": "Volo fatale",
-      "name_other": "Voli fatali"
+      "article": "uno",
+      "name_one": "Stormo funesto",
+      "name_other": "Stormi funesti"
     },
     "fireAttack": {
-      "description": "Brucia l'avversario. L'alterazione “bruciata” infligge danni all'avversario nel tempo.",
+      "description": "Ustiona l'avversario. L'alterazione \"ustionato\" infligge danni all'avversario nel tempo.",
       "article": "un",
-      "name_one": "Attacco fuoco",
-      "name_other": "Attacchi fuoco"
+      "name_one": "Attacco di fuoco",
+      "name_other": "Attacchi di fuoco"
     },
     "titanFireAttack": {
       "article": "una",
@@ -792,17 +792,17 @@
     },
     "frozenKissAttack": {
       "article": "un",
-      "name_one": "Attacco del bacio congelato",
-      "name_other": "Attacchi di bacio congelato"
+      "name_one": "Attacco bacio gelido",
+      "name_other": "Attacchi bacio gelido"
     },
     "full": {
-      "name": "riparato e curato",
-      "new": "è pieno e deve riposare. velocità: 0",
-      "active": "è pieno e ha bisogno di riposare.",
-      "stop": "non è più pieno."
+      "name": "sazio e curato dalle vostre alterazioni",
+      "new": "è sazio e deve riposare. `Velocità: 0`",
+      "active": "è sazio e deve riposare.",
+      "stop": "non è più sazio."
     },
     "getDirty": {
-      "description": "Si esegue se l'aggressore è stato di recente in luoghi sporchi. Il combattente si sentirà respinto o malato, a seconda della situazione.",
+      "description": "Si esegue se l'attaccante si è trovato di recente in luoghi sporchi. A seconda della situazione, il combattente diventerà ripugnante o malato.",
       "customMessage": "è riuscito a uscire da una situazione pericolosa senza troppi danni, ma sacrificando la propria dignità e pulizia.",
       "article": "una",
       "name_one": "Sporcizia",
@@ -810,8 +810,8 @@
     },
     "glacialBreathAttack": {
       "article": "un",
-      "name_one": "Attacco con esplosione di ghiaccio",
-      "name_other": "Attacchi con esplosione di ghiaccio"
+      "name_one": "Attacco soffio glaciale",
+      "name_other": "Attacchi soffio glaciale"
     },
     "glacialCaveCollapseAttack": {
       "customMessage": "ruggisce così forte che le stalattiti di ghiaccio si staccano dal soffitto! Ma il nemico è abbastanza vicino da evitare l'attacco.",
@@ -824,38 +824,38 @@
     },
     "grabAndThrowAttack": {
       "article": "un",
-      "name_one": "Attacco proiettiva",
-      "name_other": "Attacchi proiettive"
+      "name_one": "Attacco con lancio",
+      "name_other": "Attacchi con lancio"
     },
     "guildAttack": {
-      "description": "I giocatori della gilda si re uniscono per realizzare un attacco di gruppo potente.",
+      "description": "I giocatori della gilda si riuniscono per sferrare un potente attacco di gruppo.",
       "article": "un",
       "name_one": "Attacco di gilda",
-      "name_other": "Attacchi di gilda "
+      "name_other": "Attacchi di gilda"
     },
     "hammerQuakeAttack": {
       "customMessage": "colpisce il suolo con forza titanica, provocando un terremoto! Ma il nemico si alza in volo con il suo compagno alato, sfuggendo alle scosse.",
       "article": "un",
       "name_one": "Attacco con martello sismico",
-      "name_other": "Attacco con martelli sismici"
+      "name_other": "Attacchi con martello sismico"
     },
     "hardBiteAttack": {
       "article": "un",
-      "name_one": "Potente attacco con morso",
-      "name_other": "Potenti attacchi con il morso"
+      "name_one": "Attacco con morso potente",
+      "name_other": "Attacchi con morso potente"
     },
     "healEveryone": {
       "generalEffect": "chiama **{{petNickname}}** che, con uno sguardo benevolo, vede che nessuno è stato ferito e torna felicemente a riposare.",
-      "success": "ha la fortuna di essere accompagnato da **{{petNickname}}** che, traboccante d'amore e desideroso di porre fine allo scontro, si prende cura dei combattenti."
+      "success": "ha la fortuna di essere accompagnato da **{{petNickname}}** che, traboccante d'amore e desideroso di porre fine allo scontro, cura i combattenti."
     },
     "healOwnerInEnergyRange": {
       "success": "viene curato da **{{petNickname}}** che gli restituisce l'energia."
     },
     "heatDrainAttack": {
-      "customMessage": "prosciuga il calore dell'avversario.",
-      "article": "uno",
-      "name_one": "Scarico del calore",
-      "name_other": "Scariche del calore "
+      "customMessage": "assorbe il calore dell'avversario.",
+      "article": "un",
+      "name_one": "Assorbimento di calore",
+      "name_other": "Assorbimenti di calore"
     },
     "heatMudAttack": {
       "article": "un",
@@ -863,10 +863,10 @@
       "name_other": "Attacchi di fango bruciante"
     },
     "heavyAttack": {
-      "description": "Funziona meglio quando il lanciatore è riposato. La difesa dei nemici viene ridotta per i primi utilizzi.",
+      "description": "Funziona meglio se chi lo usa è riposato. La difesa del nemico viene ridotta durante i primi utilizzi.",
       "article": "un",
-      "name_one": "Attacco lordo",
-      "name_other": "Attacchi lorde"
+      "name_one": "Attacco pesante",
+      "name_other": "Attacchi pesanti"
     },
     "hellishScream": {
       "article": "un",
@@ -877,39 +877,39 @@
       "success": "è aiutato da **{{petNickname}}** che, grazie alle sue abilità subacquee, passa un po' di fiato al suo padrone."
     },
     "horn": {
-      "success": "aveva ragione a chiamare **{{petNickname}}** ! L'animale ha appena impalato l'avversario sul suo corno, e non è un bello spettacolo.",
-      "generalEffect": "chiama **{{petNickname}}** in soccorso, l'animale decolla e si lancia contro l'avversario..."
+      "success": "ha fatto bene a chiamare **{{petNickname}}**! L'animale ha appena infilzato l'avversario con il suo corno, e non è un bello spettacolo.",
+      "generalEffect": "chiama **{{petNickname}}** in soccorso, l'animale prende la rincorsa e si lancia dritto contro l'avversario..."
     },
     "howlAttack": {
-      "customMessage": "urla al cielo.",
+      "customMessage": "ulula al cielo.",
       "article": "un",
       "name_one": "Ululato",
-      "name_other": "L'ululato"
+      "name_other": "Ululati"
     },
     "hydraulicHeal": {
-      "customMessage": "fa appello alle forze dell'acqua per recuperare le forze.",
+      "customMessage": "fa appello al potere dell'acqua per recuperare le forze.",
       "article": "una",
       "name_one": "Cura idraulica",
-      "name_other": "Cura idraulica"
+      "name_other": "Cure idrauliche"
     },
     "hypnosis": {
       "success": "è aiutato da **{{petNickname}}** che usa i suoi poteri ipnotici per confondere il nemico."
     },
     "icySeductionAttack": {
       "article": "un",
-      "name_one": "Attacco di seduzione gelida",
-      "name_other": "Attacco di seduzione glaciale"
+      "name_one": "Attacco di seduzione glaciale",
+      "name_other": "Attacchi di seduzione glaciale"
     },
     "inkJet": {
       "customMessage": "lancia un potente getto d'inchiostro contro l'avversario.",
       "article": "un",
       "name_one": "Getto d'inchiostro",
-      "name_other": "Getto d'inchiostro"
+      "name_other": "Getti d'inchiostro"
     },
     "intenseAttack": {
-      "description": "Difendersi efficacemente da questo attacco. Non fallisce mai contro un avversario più veloce. Funziona meglio su un avversario veloce. Costringe l'incantatore a usare l'azione “riposo” il prossimo turno. Non può uccidere l'avversario.",
+      "description": "La difesa permette di proteggersi efficacemente da questo attacco. Non fallisce mai contro un avversario più veloce. Funziona meglio contro un avversario veloce. Costringe chi lo usa a eseguire l'azione \"riposo\" nel turno successivo. Non può uccidere l'avversario.",
       "article": "un",
-      "name_one": "Attacco intense",
+      "name_one": "Attacco intenso",
       "name_other": "Attacchi intensi"
     },
     "blackCorrosion": {
@@ -919,18 +919,18 @@
       "stop": "non è più corroso."
     },
     "isStuckInPolarEmbrace": {
-      "customMessage": "non riesce a trattenere il suo avversario, che riesce a liberarsi con i suoi attacchi",
+      "customMessage": "non riesce a mantenere la presa sull'avversario, che si libera grazie ai suoi attacchi",
       "article": "un",
-      "name_one": "Attacco dell'abbraccio polare",
-      "name_other": "Attacchi dell'abbracci polare"
+      "name_one": "Attacco abbraccio polare",
+      "name_other": "Attacchi abbraccio polare"
     },
     "isUseless": {
-      "generalEffect": "chiede aiuto a **{{petNickname}}** che, con notevole indifferenza, fissa il suo avversario nel vuoto."
+      "generalEffect": "chiede aiuto a **{{petNickname}}** che, con notevole indifferenza, fissa l'avversario con sguardo vuoto."
     },
     "lavaWaveAttack": {
       "article": "un",
       "name_one": "Attacco con onda di lava",
-      "name_other": "Attacco con onda di lava"
+      "name_other": "Attacchi con onda di lava"
     },
     "lightRayAttack": {
       "article": "un",
@@ -938,15 +938,15 @@
       "name_other": "Attacchi raggio di luce"
     },
     "maelstromAttack": {
-      "customMessage": "scatena un vortice, combinando venti e correnti in un turbine devastante.",
+      "customMessage": "scatena un maelstrom, mescolando venti e correnti in un vortice devastante.",
       "article": "un",
       "name_one": "Maelstrom",
-      "name_other": "Maelströms"
+      "name_other": "Maelstrom"
     },
     "magicMimicAttack": {
       "article": "un",
-      "name_one": "Attacco magico mimico",
-      "name_other": "Attacchi magici mimici"
+      "name_one": "Attacco imitazione magica",
+      "name_other": "Attacchi imitazione magica"
     },
     "magmaBathAttack": {
       "customMessage": "fa un tuffo nella lava e recupera energia.",
@@ -960,25 +960,25 @@
     "mudShotAttack": {
       "article": "un",
       "name_one": "Attacco con colpo di fango",
-      "name_other": "Attacchi con pallini di fango"
+      "name_other": "Attacchi con colpo di fango"
     },
     "mutiny": {
       "customMessage": "evoca i fantasmi del suo vecchio equipaggio, è una battaglia generale!",
       "article": "un",
       "name_one": "Ammutinamento",
-      "name_other": "Ammutinamento"
+      "name_other": "Ammutinamenti"
     },
     "none": {
       "customMessage": "non può attaccare."
     },
     "outOfBreath": {
-      "active": "è troppo stanco per attaccare e deve riprendere fiato."
+      "active": "è troppo a corto di fiato per attaccare e deve riprendersi."
     },
     "outrage": {
       "name": "arrabbiato",
       "new": "è arrabbiato.",
       "active": "è arrabbiato.",
-      "stop": "non è più arrabbiato, ma diventa euforico."
+      "stop": "non è più arrabbiato, ma rimane stordito."
     },
     "outrageAttack": {
       "customMessage": "si arrabbia.",
@@ -1026,7 +1026,7 @@
       "customMessage": "pietrifica l'avversario.",
       "article": "una",
       "name_one": "Pietrificazione",
-      "name_other": "Pietrificazione"
+      "name_other": "Pietrificazioni"
     },
     "petrified": {
       "name": "pietrificato",
@@ -1039,13 +1039,13 @@
       "success": "è aiutato da **{{petNickname}}** che finalmente decide di caricare l'avversario con forza."
     },
     "piercingAttack": {
-      "description": "Ignora quasi completamente la difesa dell'avversario. È probabile che l'attaccante riduca leggermente la difesa dell'avversario.",
+      "description": "Ignora quasi completamente la difesa dell'avversario. L'attaccante ha una probabilità di ridurre leggermente la difesa dell'avversario.",
       "article": "un",
       "name_one": "Attacco perforante",
       "name_other": "Attacchi perforanti"
     },
     "pinch": {
-      "success": "è aiutato da **{{petNickname}}** che pizzica l'avversario con le sue piccole tenaglie."
+      "success": "è aiutato da **{{petNickname}}** che pizzica l'avversario con le sue piccole chele."
     },
     "poisoned": {
       "name": "avvelenato",
@@ -1054,14 +1054,14 @@
       "stop": "non è più avvelenato."
     },
     "poisonousAttack": {
-      "description": "Più efficace all'inizio del combattimento. Avvelena l'avversario. Avvelenato\" dura almeno tre turni e infligge danni all'avversario nel tempo.",
+      "description": "Più efficace all'inizio del combattimento. Avvelena l'avversario. L'alterazione \"avvelenato\" dura almeno tre turni e infligge danni all'avversario nel tempo.",
       "article": "un",
       "name_one": "Attacco avvelenato",
       "name_other": "Attacchi avvelenati"
     },
     "spiderPoisonAttack": {
       "article": "un",
-      "name_one": "Getto velenoso",
+      "name_one": "Getto di veleno",
       "name_other": "Getti di veleno"
     },
     "poisonousBite": {
@@ -1071,13 +1071,13 @@
     "powerfulAttack": {
       "description": "Questo attacco ha una probabilità del 25% di fare più danni, al costo di stordire l'attaccante. Riduce la velocità dell'avversario. Dopo 3 utilizzi, i danni dell'attacco si riducono del 70%.",
       "article": "un",
-      "name_one": "Attacco Potente",
+      "name_one": "Attacco potente",
       "name_other": "Attacchi potenti"
     },
     "guardianPowerfulAttack": {
       "article": "un",
-      "name_one": "Attacco incisivo",
-      "name_other": "Attacchi incisivi"
+      "name_one": "Attacco tagliente",
+      "name_other": "Attacchi taglienti"
     },
     "protectAgainstCold": {
       "success": "è protetto dal freddo da **{{petNickname}}**."
@@ -1089,25 +1089,25 @@
       "stop": "non è più protetto."
     },
     "protection": {
-      "description": "Fallisce se si usa questa azione mentre si ha un'alterazione di stato. L'alterazione \"protetto\" dura 3 turni e impedisce di essere vittima di un'altra alterazione, dando un bonus del 30% alla difesa.",
-      "customMessage": "si protegge da solo.",
+      "description": "Fallisce se usate questa azione mentre avete un'alterazione di stato. L'alterazione \"protetto\" dura 3 turni e vi impedisce di subire un'altra alterazione, offrendovi inoltre un aumento del 30% della difesa.",
+      "customMessage": "si protegge.",
       "article": "una",
       "name_one": "Protezione",
       "name_other": "Protezioni"
     },
     "quickAttack": {
-      "description": "Non fallire mai su un avversario più lento. Più lento è l'avversario, maggiore sarà il danno di questo attacco.",
+      "description": "Non fallisce mai contro un avversario più lento. Più lento è l'avversario, maggiori saranno i danni di questo attacco.",
       "article": "un",
       "name_one": "Attacco rapido",
-      "name_other": "Attacchi rapido"
+      "name_other": "Attacchi rapidi"
     },
     "radiantBlastAttack": {
       "article": "un",
       "name_one": "Attacco con raggio esplosivo radiante",
-      "name_other": "Attacchi esplosivi a raggio radiante"
+      "name_other": "Attacchi con raggio esplosivo radiante"
     },
     "rageExplosion": {
-      "description": "Scatenate la rabbia che avete accumulato mentre il vostro percorso sul nemico.",
+      "description": "Scarica sul nemico tutta la rabbia accumulata durante il tragitto.",
       "customMessage": "scatena la sua rabbia sul nemico!",
       "article": "una",
       "name_one": "Esplosione di rabbia",
@@ -1119,12 +1119,12 @@
     "ramAttack": {
       "description": "Se l'attaccante non viene stordito dall'attacco, riceve parte dei danni inflitti. L'attacco può anche stordire l'avversario.",
       "article": "un",
-      "name_one": "Attacco frontale",
-      "name_other": "Attacchi frontali"
+      "name_one": "Attacco ariete",
+      "name_other": "Attacchi ariete"
     },
     "resting": {
-      "description": "Si applica a chi lo lancia sotto forma di cura. La quantità di energia recuperata viene divisa per 4 dopo 4 utilizzi.",
-      "customMessage": "sta riposando...",
+      "description": "Si applica a chi lo usa sotto forma di cura. La quantità di energia recuperata viene divisa per 4 dopo 4 utilizzi.",
+      "customMessage": "si riposa...",
       "article": "un",
       "name_one": "Riposo",
       "name_other": "Riposi"
@@ -1133,7 +1133,7 @@
       "customMessage": "si ritira nel suo guscio.",
       "article": "un",
       "name_one": "Ritiro",
-      "name_other": "Pieghe"
+      "name_other": "Ritiri"
     },
     "revenge": {
       "success": "è supportato da **{{petNickname}}** che ferisce l'avversario in seguito al suo attacco."
@@ -1147,13 +1147,13 @@
       "customMessage": "accumula roccia per difendersi...",
       "article": "uno",
       "name_one": "Scudo di roccia",
-      "name_other": "Scudo di roccia"
+      "name_other": "Scudi di roccia"
     },
     "sabotageAttack": {
-      "description": "Ignora completamente la difesa dell'avversario. Funziona meglio su un avversario con pochi attacchi. Un attacco a bassa respirazione che può paralizzare l'incantatore. In tal caso, i danni aumentano.",
+      "description": "Ignora completamente la difesa dell'avversario. Funziona meglio contro un avversario con poco attacco. Costa poco fiato, ma può paralizzare chi lo usa. In tal caso, i danni aumentano.",
       "article": "un",
       "name_one": "Attacco sabotaggio",
-      "name_other": "Attacchi sabotaggi"
+      "name_other": "Attacchi sabotaggio"
     },
     "scareElephant": {
       "generalEffect": "è assistito da **{{petNickname}}** che spaventa gli elefanti."
@@ -1165,7 +1165,7 @@
       "description": "Usa la difesa dell'attaccante per attaccare, indebolendo l'avversario, il che riduce il suo attacco del 70% per 2 turni.",
       "article": "un",
       "name_one": "Attacco scudo",
-      "name_other": "Attacchi scudi"
+      "name_other": "Attacchi scudo"
     },
     "skeletonShieldAttack": {
       "article": "una",
@@ -1180,13 +1180,13 @@
     },
     "skeletonSimpleAttack": {
       "article": "un",
-      "name_one": "Colpo alle ossa",
-      "name_other": "Colpi alle ossa"
+      "name_one": "Colpo osseo",
+      "name_other": "Colpi ossei"
     },
     "elementaryPiercingAttack": {
-      "article": "un",
-      "name_one": "Lume elementare",
-      "name_other": "Frammenti elementari"
+      "article": "una",
+      "name_one": "Scheggia elementale",
+      "name_other": "Schegge elementali"
     },
     "sing": {
       "customMessage": "inizia a cantare.",
@@ -1197,7 +1197,7 @@
     "slamAttack": {
       "article": "un",
       "name_one": "Attacco impatto",
-      "name_other": "Impatti"
+      "name_other": "Attacchi impatto"
     },
     "sleeping": {
       "name": "addormentato",
@@ -1206,11 +1206,11 @@
       "stop": "si è svegliato."
     },
     "slipping": {
-      "failure": "utilizza **{{petNickname}}** per scivolare sul terreno. L'animale non è quello che scivola più lontano sulla banchisa, quindi colpisce l'avversario con poca forza.",
+      "failure": "chiama **{{petNickname}}** che scivola sul terreno. L'animale non è quello che scivola più lontano sulla banchisa, quindi colpisce l'avversario con poca forza.",
       "success": "è aiutato da **{{petNickname}}** che scivola sul pavimento fino a schiantarsi contro l'avversario."
     },
     "slowed": {
-      "name": "inattivo",
+      "name": "rallentato",
       "new": "è rallentato.",
       "active": "è rallentato.",
       "stop": "non è più rallentato."
@@ -1219,7 +1219,7 @@
       "success": "è aiutato da **{{petNickname}}** che decide di mordere il suo avversario... Il morso non è molto profondo, ma rischia di infettarsi."
     },
     "smallClaws": {
-      "success": "è supportato nella sua lotta da **{{petNickname}}** che dà al suo avversario un piccolo artiglio, che carino..."
+      "success": "è supportato nella sua lotta da **{{petNickname}}** che assesta all'avversario una piccola artigliata, che carino..."
     },
     "smallRegen": {
       "success": "impara dalle capacità rigenerative di **{{petNickname}}** e recupera energia."
@@ -1228,13 +1228,13 @@
       "success": "è aiutato da **{{petNickname}}** che lancia una palla di neve all'avversario."
     },
     "soaked": {
-      "name": "temperato",
-      "new": "è impregnato.",
-      "active": "è impregnato.",
-      "stop": "non è più imbevuto."
+      "name": "fradicio",
+      "new": "è fradicio.",
+      "active": "è fradicio.",
+      "stop": "non è più fradicio."
     },
     "solidification": {
-      "customMessage": "si solidifica e restituisce parte del danno fisico.",
+      "customMessage": "si solidifica e rimanda indietro una parte dei danni fisici.",
       "article": "una",
       "name_one": "Solidificazione",
       "name_other": "Solidificazioni"
@@ -1243,11 +1243,11 @@
       "customMessage": "non riesce a vendicarsi dell'avversario.",
       "article": "una",
       "name_one": "Vendetta spettrale",
-      "name_other": "Vendetta spettrale"
+      "name_other": "Vendette spettrali"
     },
     "spit": {
-      "failure": "è aiutato da **{{petNickname}}** che sputa all'avversario.",
-      "success": "è supportato da **{{petNickname}}** che sputa all'avversario. Fortunatamente, lo sputo finisce perfettamente negli occhi del suo nemico!"
+      "failure": "è aiutato da **{{petNickname}}** che sputa addosso all'avversario.",
+      "success": "è supportato da **{{petNickname}}** che sputa addosso all'avversario. Per fortuna, lo sputo finisce dritto negli occhi del nemico!"
     },
     "spitFire": {
       "success": "è aiutato nella sua lotta da **{{petNickname}}** che incendia l'arena con le sue fiamme ardenti."
@@ -1256,16 +1256,16 @@
       "success": "chiama **{{petNickname}}** che sputa inchiostro sull'avversario."
     },
     "startPolarEmbraceAttack": {
-      "customMessage": "non riesce a prendere la sua avversaria, che la tiene a una distanza rispettabile con i suoi attacchi",
+      "customMessage": "non riesce ad afferrare l'avversario, che si mantiene a debita distanza grazie ai suoi attacchi",
       "article": "un",
-      "name_one": "Attacco dell'abbraccio polare",
-      "name_other": "Attacchi dell'abbracci polare"
+      "name_one": "Attacco abbraccio polare",
+      "name_other": "Attacchi abbraccio polare"
     },
     "stealth": {
       "customMessage": "si nasconde discretamente per fare i preparativi che aumenteranno il danno del suo prossimo attacco...",
       "article": "una",
       "name_one": "Furtività",
-      "name_other": "Furtivi"
+      "name_other": "Furtività"
     },
     "stealWeapon": {
       "failure": "chiede a **{{petNickname}}** un piccolo aiuto, ma la creatura, non trovando nel nemico un tesoro degno del suo interesse, si rifiuta di avventurarsi in territorio ostile.",
@@ -1278,41 +1278,41 @@
       "name_other": "Pelli di roccia"
     },
     "stunned": {
-      "name": "vertigine",
+      "name": "stordito",
       "active": "è stordito.",
       "noAction": "è stordito e non può attaccare.",
-      "stop": "non ha più le vertigini."
+      "stop": "non è più stordito."
     },
     "tetanized": {
-      "name": "tetanizzato",
-      "new": "è stordito dalla paura e i suoi movimenti diventano goffi ed esitanti.",
-      "active": "è ancora congelato dalla paura, il suo corpo si rifiuta di rispondere normalmente.",
-      "stop": "rinsavisce e non è più stordito."
+      "name": "impietrito",
+      "new": "è impietrito dalla paura e i suoi movimenti diventano goffi ed esitanti.",
+      "active": "è ancora impietrito dalla paura, il suo corpo si rifiuta di rispondere normalmente.",
+      "stop": "si riprende e non è più impietrito."
     },
     "submerged": {
       "name": "sommerso",
-      "new": "è sopraffatto.",
-      "active": "è sopraffatto e riesce a malapena a respirare.",
-      "stop": "è riuscito a uscire dall'acqua, ma ne è uscito completamente inzuppato."
+      "new": "è sommerso.",
+      "active": "è sommerso e fatica a respirare.",
+      "stop": "è riuscito a uscire dall'acqua, ma ne esce completamente fradicio."
     },
     "summonAttack": {
       "article": "una",
       "name_one": "Invocazione di alleati",
-      "name_other": "Invocazione di alleati"
+      "name_other": "Invocazioni di alleati"
     },
     "swallow": {
-      "success": "chiede aiuto a **{{petNickname}}** che, non sapendo cosa fare, decide di inghiottire l'avversario."
+      "success": "chiede aiuto a **{{petNickname}}** che, non sapendo cosa fare, decide di inghiottire l'avversario in un sol boccone."
     },
     "swallowed": {
       "name": "inghiottito",
-      "new": "viene ingerito.",
+      "new": "viene inghiottito.",
       "noAction": "è in uno stomaco e non può attaccare.",
-      "stop": "è uscito illeso dall'animale."
+      "stop": "è uscito dall'animale sano e salvo."
     },
     "tailWhipAttack": {
       "article": "un",
       "name_one": "Attacco colpo di coda",
-      "name_other": "Attacchi colpi di coda"
+      "name_other": "Attacchi colpo di coda"
     },
     "targeted": {
       "name": "bersaglio di un boomerang",
@@ -1323,27 +1323,27 @@
     "tentacleBlowAttack": {
       "customMessage": "lancia un tentacolo contro l'avversario.",
       "article": "un",
-      "name_one": "Attacco dei tentacoli",
-      "name_other": "Attacchi di tentacoli"
+      "name_one": "Attacco con colpo di tentacolo",
+      "name_other": "Attacchi con colpo di tentacolo"
     },
     "tentacleShield": {
-      "customMessage": "scuote i tentacoli in tutte le direzioni, deviando alcuni dei proiettili.",
+      "customMessage": "agita i tentacoli in tutte le direzioni, respingendo una parte dei proiettili.",
       "article": "uno",
       "name_one": "Scudo tentacolare",
       "name_other": "Scudi tentacolari"
     },
     "tidalWave": {
       "article": "un",
-      "name_one": "Attacco con onda anomala",
-      "name_other": "Attacchi di marea"
+      "name_one": "Attacco maremoto",
+      "name_other": "Attacchi maremoto"
     },
     "triesToHelp": {
-      "success": "chiama **{{petNickname}}** che, nonostante la feroce determinazione e gli sforzi incessanti, riesce solo a infliggere un impatto trascurabile sulla lotta."
+      "success": "chiama **{{petNickname}}** che, nonostante una feroce determinazione e sforzi accaniti, riesce ad avere solo un impatto trascurabile sul combattimento."
     },
     "ultimateAttack": {
       "article": "un",
-      "name_one": "Attacco ultimo",
-      "name_other": "verso lo"
+      "name_one": "Attacco definitivo",
+      "name_other": "Attacchi definitivi"
     },
     "unBlind": {
       "success": "è aiutato da **{{petNickname}}** la cui vista acuta gli permette di vedere di nuovo bene intorno a sé."
@@ -1364,18 +1364,18 @@
     },
     "wateryGust": {
       "article": "un",
-      "name_one": "Attacco a scoppio acquoso",
-      "name_other": "Attacchi a raffica acquosi"
+      "name_one": "Attacco raffica d'acqua",
+      "name_other": "Attacchi raffica d'acqua"
     },
     "weak": {
-      "name": "compromesso",
+      "name": "indebolito",
       "new": "è indebolito.",
       "active": "è indebolito.",
       "stop": "non è più indebolito."
     },
     "webShotAttack": {
-      "article": "degli",
-      "name_one": "Attacchi getto di ragnatela",
+      "article": "un",
+      "name_one": "Attacco getto di ragnatela",
       "name_other": "Attacchi getto di ragnatela"
     },
     "woundStrike": {
@@ -1409,9 +1409,9 @@
     "4": "Lega d'argento",
     "5": "Lega d'oro",
     "6": "Lega di diamante",
-    "7": "Lega d'élite ",
-    "8": "Lega infinito",
-    "9": "Lega legenda",
+    "7": "Lega d'élite",
+    "8": "Lega infinita",
+    "9": "Lega leggenda",
     "10": "Lega reale"
   },
   "map_locations": {
@@ -1419,53 +1419,53 @@
       "description": "Una grande spiaggia di sabbia ai margini della città.",
       "name": "Spiaggia Sentinella",
       "particle": "verso la",
-      "atParticle": "al"
+      "atParticle": "alla"
     },
     "10": {
       "description": "Un tempo grande città fortificata, Ville Forte non è ormai che l’ombra di se stessa. Devastata dalla guerra di un tempo, ne rimangono solo una decina di case e alcuni contadini. Il resto delle antiche fortificazioni è in rovina e, sotto i bastioni crollati, antiche gallerie sotterranee si addentrano nella roccia.",
       "name": "Ville Forte",
-      "particle": "verso la",
-      "atParticle": "al",
-      "inParticle": "nel"
+      "particle": "verso",
+      "atParticle": "a",
+      "inParticle": "a"
     },
     "1000": {
       "description": "Una grande spiaggia di sabbia nera vulcanica. Prende il nome dal suo colore caratteristico. I primi uomini a mettere piede sulla spiaggia nera temevano una grande maledizione. Ovviamente non è così. Fate attenzione, però, perché la sabbia nera macchia piedi e vestiti.",
       "name": "Spiaggia Nera",
       "particle": "verso la",
-      "atParticle": "al"
+      "atParticle": "alla"
     },
     "1001": {
       "description": "Un'immensa foresta che copre praticamente tutta l'isola. Le sottili particelle di cenere che cadono dal Vulcano Rimbombante rendono la visibilità di questa foresta piuttosto difficile. Di conseguenza, viene esplorata raramente.",
       "name": "Foresta del Crepuscolo",
       "particle": "verso la",
-      "atParticle": "al"
+      "atParticle": "alla"
     },
     "1002": {
       "description": "Un piccolo villaggio di circa venti case, parzialmente distrutto, vicino alla Foresta del Crepuscolo. Nessuno sa esattamente perché il villaggio sia in rovina. Molti credono che sia il villaggio degli ex abitanti morti nelle colate laviche del Vulcano Rimbombante. Ma altri avanzano l'ipotesi di una malattia, la peste e i numerosi ratti. Qui non è rimasto un solo abitante...",
       "name": "Villaggio in rovina",
-      "particle": "verso lo",
-      "atParticle": "a"
-    },
-    "1003": {
-      "description": "Questa vecchia miniera abbandonata passa sotto il ripido sentiero e le montagne. È così grande e labirintica che finisce nel cuore del vulcano. Tuttavia, è difficile arrivarci. Fate attenzione a non scivolare, però, perché alcune persone hanno riferito di aver trovato vecchi resti di banane nella nebbiosa miniera.",
-      "name": "Miniera brumosa",
-      "particle": "verso la",
+      "particle": "verso il",
       "atParticle": "al"
     },
+    "1003": {
+      "description": "Questa vecchia miniera abbandonata passa sotto il Sentiero ripido e le montagne. È così grande e labirintica che finisce nel cuore del vulcano. Tuttavia, è difficile arrivare fin là. Fate attenzione a non scivolare, però: pare che qualcuno abbia trovato vecchi resti di banane nella Miniera brumosa.",
+      "name": "Miniera brumosa",
+      "particle": "verso la",
+      "atParticle": "alla"
+    },
     "1004": {
-      "description": "Questo è l'unico vero sentiero che porta alla cima del Volcan Rimbombante. È molto difficile da percorrere e, soprattutto, molto pericoloso. Molti uomini sono morti nel tentativo di scalarlo. A proprio rischio e pericolo.",
+      "description": "Questo è l'unico vero sentiero che porta alla cima del Vulcano Rimbombante. È molto difficile da percorrere e, soprattutto, molto pericoloso. Molti uomini sono morti nel tentativo di scalarlo. A vostro rischio e pericolo.",
       "name": "Sentiero ripido",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "1005": {
-      "description": "Il centro dell'isola vulcanica, questo vulcano è ancora attivo. Scarica tonnellate di cenere all'anno su questa piccola isola, che di conseguenza cresce costantemente. Dal suo centro fuoriesce così tanta lava che un canale sotterraneo, noto come Canale di Lavique, si estende per diversi chilometri. Dalle barche in navigazione, è possibile vedere questo canale che fa bollire l'acqua in profondità sotto la superficie. Si dice che questo vulcano sia anche il creatore di alcune piccole isole della zona, tra cui l'Isola del Ghiaccio.",
+      "description": "Fulcro dell'isola vulcanica, questo vulcano è ancora attivo. Riversa ogni anno diverse tonnellate di cenere su questa piccola isola, che di conseguenza continua a crescere. La lava che scorre al suo centro è così abbondante che un canale sotterraneo, chiamato Canale Lavico, si estende per diversi chilometri. Dalle barche sull'acqua si può scorgere questo canale che fa ribollire l'acqua in profondità. Si dice che questo vulcano abbia creato anche diverse piccole isole dei dintorni, come l'isola di ghiaccio.",
       "name": "Vulcano Rimbombante",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "11": {
-      "description": "Questa è stata l'ultima vera strada che ha aggirato il Monte Celestrum dal nord ed è ancora oggi molto utilizzata, soprattutto dai briganti.",
+      "description": "Ultima vera strada che permette ancora di aggirare il Monte Celestrum da nord, la Strada Maestra è ancora oggi molto utilizzata, soprattutto dai briganti.",
       "name": "Strada Maestra",
       "particle": "verso la",
       "atParticle": "alla"
@@ -1473,8 +1473,8 @@
     "1100": {
       "description": "Questa riva è la prima cosa che si vede quando si arriva sull'isola di ghiaccio. Prende il nome dal rumore che facevano i marinai quando sbarcavano. Ovviamente, stavano tornando dall'isola vulcanica, dove la temperatura è molto più calda.",
       "name": "Litorale Gla-gla",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "1101": {
       "description": "Una distesa di terra ghiacciata dove il clima è spietato. Una tempesta di neve permanente rende difficile avanzare e mappare il luogo. Vi si possono incontrare animali artici di ogni tipo.",
@@ -1486,37 +1486,37 @@
       "description": "Una grande grotta in cui il minimo raggio di sole che entra viene moltiplicato dai cristalli, rendendola molto luminosa. Stalattiti appuntite e stalagmiti taglienti, sinonimo di ferite gravi o addirittura mortali se una vi cade addosso o se mettete un piede in fallo, fanno da scenario alla grotta. Se osate avventurarvi oltre, dovrete scegliere se uscire verso la cima del Picco innevato o addentrarvi ancora più in profondità.",
       "name": "Grotta di cristallo",
       "particle": "verso la",
-      "atParticle": "al"
+      "atParticle": "alla"
     },
     "1103": {
       "description": "Due maestose porte si ergono in cima a una lunga serie di gradini. Salirli non sarà una passeggiata. Si racconta che siano state costruite da un'antica civiltà in onore di una divinità.",
       "name": "Porte sacre",
-      "particle": "verso gli",
-      "atParticle": "a"
+      "particle": "verso le",
+      "atParticle": "alle"
     },
     "1104": {
       "description": "Nella catena di montagne, questo picco si distingue per la violenza delle sue tempeste di neve e la velocità dei suoi venti. È così alto che l'ossigeno scarseggia e il rischio di morire di freddo è elevato, se non siete già caduti vittime degli animali selvatici…",
       "name": "Picco innevato",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "1105": {
       "description": "Un grande lago nel cuore della montagna, la cui traversata non è priva di rischi. Poiché la temperatura è glaciale, il fatto che non sia ghiacciato resta un mistero. Nessuno ne conosce la profondità né la fauna.",
       "name": "Lago sotterraneo",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "1106": {
       "description": "Un ricco villaggio abbandonato di cui restano solo rovine e desolazione. Vi si può vedere il tetto di un maniero che si è piegato sotto il peso della campana della chiesa crollata. Vi regna un silenzio opprimente, interrotto a volte dalle grida di dolore delle anime smarrite.",
       "name": "Villaggio devastato",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "1107": {
-      "description": "Nessuno si è ancora avventurato così lontano. In lontananza, si vede una sagoma gigantesca riflessa su una parete di ghiaccio.",
+      "description": "Nessuno si è ancora avventurato fin qui. In lontananza, vedete una sagoma gigantesca riflettersi su una parete di ghiaccio.",
       "name": "Nido congelato",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "1200": {
       "description": "Una spiaggia paradisiaca ricoperta di conchiglie di ogni colore. Si dice che ogni conchiglia custodisca al suo interno l'eco dell'oceano. La sabbia fine e bianca fa da contrasto alle acque turchesi della laguna vicina. Attenzione a dove mettete i piedi: alcune conchiglie sono affilate come lame.",
@@ -1524,9 +1524,9 @@
       "particle": "verso la"
     },
     "1201": {
-      "description": "Una laguna dalle acque cristalline protetta da una barriera corallina. Dietro la limpidezza delle onde, correnti insidiose, generate dal battito dell'oceano, sono in agguato, pronte a trascinare verso l'abisso chiunque commetta la minima imprudenza. In questo fragile scrigno marino, le tartarughe millenarie vengono a cercare quel riposo che l'agitazione del mare aperto non concede loro.",
+      "description": "Una laguna dalle acque di un azzurro cristallino, protetta da una barriera corallina. Dietro la limpidezza delle onde, correnti insidiose, generate dal battito dell'oceano, sono in agguato, pronte a trascinare verso l'abisso chiunque commetta la minima imprudenza. In questo fragile scrigno marino, le tartarughe millenarie vengono a cercare quel riposo che l'agitazione del mare aperto non concede loro.",
       "name": "Fossa della Laguna",
-      "particle": "verso lo"
+      "particle": "verso la"
     },
     "1202": {
       "description": "Una grotta marina che si lascia conquistare solo con la bassa marea, rivelando una bocca calcarea dalle pareti bagnate a filo d'acqua. All'interno, luci eteree nascono dalla roccia, proiettando riflessi azzurri sulle volte. Tra le onde e le ombre, sagome di nebbia e schiuma danzano un balletto muto, come se l'anima stessa del mare si fosse rifugiata in questo santuario.",
@@ -1539,135 +1539,135 @@
       "particle": "verso la"
     },
     "1204": {
-      "description": "Una cattedrale sottomarina scolpita per amplificare il respiro delle maree in un cuore ammaliante. Non è il vento, è il richiamo di un canto melodioso che si rivolge direttamente alla vostra anima. In questa penombra sonora, il confine tra i vostri pensieri e i sussurri della roccia svanisce dolcemente, e chi vi indugia non ne esce mai del tutto solo.",
+      "description": "Una cattedrale sottomarina scolpita per amplificare il respiro delle maree in un coro ammaliante. Non è il vento, è il richiamo di un canto melodioso che si rivolge direttamente alla vostra anima. In questa penombra sonora, il confine tra i vostri pensieri e i sussurri della roccia svanisce dolcemente, e chi vi indugia non ne esce mai del tutto solo.",
       "name": "Cantina dei sussurri",
       "particle": "verso la"
     },
     "1205": {
-      "description": "Quando ci si avvicina alla riva, l'acqua diventa nera come l'inchiostro, uno specchio scuro che riflette solo la propria paura. Di tanto in tanto, un'increspatura sproporzionata rompe la superficie, il passaggio fugace di un tentacolo gigante che emerge dalle profondità prima di sprofondare nuovamente nell'oblio. Nessuno ha mai sondato il cuore di questa fossa, perché l'Abisso non accetta testimoni.",
+      "description": "Man mano che ci si avvicina al bordo, l'acqua diventa nera come l'inchiostro, uno specchio scuro che riflette soltanto la vostra paura. Di tanto in tanto, un'increspatura smisurata rompe la superficie: è il passaggio fugace di un tentacolo gigante che risale dalle profondità prima di sprofondare di nuovo nell'oblio. Nessuno ha mai sondato il cuore di questa fossa, perché l'Abisso non accetta testimoni.",
       "name": "Abisso delle Profondità",
-      "particle": "verso lo"
+      "particle": "verso"
     },
     "1206": {
       "description": "Il punto più profondo di queste acque, una gola sottomarina che sprofonda nel buio più assoluto. Qui la pressione è tale che poche creature possono sopravvivere. Si dice che una bestia primordiale vi si sia assopita fin dall'alba dei tempi, custode dei più antichi segreti del mondo. Solo i più audaci osano avvicinarsi.",
       "name": "Burrone degli Abissi",
-      "particle": "verso lo"
+      "particle": "verso il"
     },
     "12": {
       "description": "Una vasta pianura vuota settentrionale di scarso interesso.",
       "name": "La Distesa",
       "particle": "verso",
-      "atParticle": "à"
+      "atParticle": "a"
     },
     "13": {
-      "description": "Una strada difficile, fangosa e bagnata. La Strada Paludosa collega la Distesa al Fiume dei granchi.",
+      "description": "Una strada di difficile accesso, fangosa e umida. La Strada Paludosa collega la Distesa al Fiume dei Granchi.",
       "name": "Strada Paludosa",
       "particle": "verso la",
-      "atParticle": "al"
+      "atParticle": "alla"
     },
     "14": {
-      "description": "Un grande lago dove le famiglie amano ritrovarsi. Il fiume Vacarme vi sfocia, e le sue rive più remote si perdono in paludi ricoperte di canneti.",
+      "description": "Un grande lago dove le famiglie amano ritrovarsi. Il Fiume Baccano vi sfocia, e le sue rive più remote si perdono in paludi ricoperte di canneti.",
       "name": "Lago Miraggio",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "15": {
       "description": "Il Monte Celestrum è la montagna che domina la regione. Alta diversi chilometri, il Celestrum è visibile da ogni dove. Si dice che prenda il nome dall’antica dea. Inoltre, una sola persona è riuscita a scalare la vetta. Di questa persona si conoscono solo le iniziali: M-B. I suoi versanti sono costellati di grotte di cui nessuno ha mai trovato il fondo.",
       "name": "Monte Celestrum",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "16": {
-      "description": "Piccola strada pericolosa vicina al fiume Baccano. Attenzione a non cadere.",
+      "description": "Piccola strada pericolosa che costeggia il Fiume Baccano. Attenzione a non cadere.",
       "name": "Strada dei Lupi",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso la",
+      "atParticle": "alla"
     },
     "17": {
-      "description": "Un villaggio-oasi molto apprezzato dai nobili della Valle dei Re in cerca di frescura. Le noci di cocco che vi si raccolgono sono famose in tutto il paese e vengono vendute a prezzi esorbitanti nei mercati del regno. La scarsità di terreni edificabili intorno alla sorgente ne fa uno dei luoghi più ambiti.",
+      "description": "Un villaggio-oasi molto apprezzato dai nobili della Vallata dei re in cerca di frescura. Le noci di cocco che vi si raccolgono sono famose in tutto il paese e vengono vendute a peso d'oro nei mercati del regno. La scarsità di terreni edificabili intorno alla sorgente ne fa uno dei luoghi più ambiti.",
       "name": "Villaggio Coco",
-      "particle": "verso lo",
-      "atParticle": "a",
+      "particle": "verso il",
+      "atParticle": "al",
       "inParticle": "nel"
     },
     "18": {
       "description": "Questo fiume deve il suo nome al rumore prodotto dalla sua forte corrente, che ha causato la morte di molti abitanti del villaggio.",
       "name": "Fiume Baccano",
-      "particle": "verso la",
+      "particle": "verso il",
       "atParticle": "al"
     },
     "19": {
       "description": "Spiaggia creata dai forti venti della Vallata dei re. La Duna protegge le Pianure del Contre Bois dal calore e porta l'acqua del Fiume Baccano fino al mare.",
       "name": "La Duna",
       "particle": "verso",
-      "atParticle": "à"
+      "atParticle": "a"
     },
     "1999": {
       "description": "Una vecchia barca in legno, che sembra resistere bene grazie alle riparazioni effettuate dagli operai. È pronta a partire, aspetta solo il vostro arrivo.",
       "name": "Barca per lasciare l'isola",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso la",
+      "atParticle": "alla"
     },
     "2": {
       "description": "Una piccola strada che conduce alla campagna da Mergagnan e viceversa.",
       "name": "Strada di campagna",
       "particle": "verso la",
-      "atParticle": "al"
+      "atParticle": "alla"
     },
     "21": {
       "description": "Una strada molto frequentata dagli abitanti del villaggio. Molti piccoli venditori ambulanti vi si sistemano per l’arco della giornata, dando vita a un immenso mercato. Più avanti, vecchie bancarelle abbandonate da tempo stanno cadendo in rovina sotto la sabbia.",
       "name": "Strada delle Meraviglie",
       "particle": "verso la",
-      "atParticle": "al"
+      "atParticle": "alla"
     },
     "22": {
-      "description": "Bosco malfamato alle porte di Claire de Ville, Bois Hurlant gode di pessima reputazione. Covo di banditi e fuorilegge di ogni genere, deve il suo nome soprattutto a quelle pratiche discutibili risalenti a centinaia di anni fa. I briganti si nascondono ancora nelle grotte scavate nelle sue colline.",
+      "description": "Foresta malfamata ai margini di Claire de Ville, il Bosco Urlante gode di una pessima reputazione. Covo di banditi e fuorilegge di ogni genere, deve il suo nome soprattutto a quelle pratiche discutibili risalenti a centinaia di anni fa. I briganti si nascondono ancora nelle grotte scavate nelle sue colline.",
       "name": "Bosco Urlante",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "23": {
       "description": "Grande città commerciale e crocevia economico, Claire de Ville non è sempre stata così accogliente. Inizialmente molto povera, ha saputo svilupparsi rapidamente grazie ai suoi numerosi negozi e alberghi che offrono un’ampia scelta ai viaggiatori della regione. Claire de Ville è nota anche per la sua tranquillità e il rispetto dell’ordine pubblico. Sotto le sue strade, i cunicoli scavati ai tempi della sua povertà serpeggiano ancora nella roccia.",
       "name": "Claire de Ville",
       "particle": "verso",
-      "atParticle": "à",
-      "inParticle": "in"
+      "atParticle": "a",
+      "inParticle": "a"
     },
     "24": {
-      "description": "Una strada molto ripida che porta a Claire de Ville. Tutto dipende dalla strada che prendete.",
+      "description": "Una strada molto ripida che porta a Claire de Ville. Tutto dipende dal senso in cui la percorrete.",
       "name": "Strada Arrampicata",
       "particle": "verso la",
-      "atParticle": "al"
+      "atParticle": "alla"
     },
     "25": {
       "description": "Il nome dice già tutto. Un fiume molto apprezzato dai pescivendoli di Claire de Ville. A valle, le sue rive si perdono in distese fangose dove pullulano i granchi.",
       "name": "Fiume dei Granchi",
-      "particle": "verso la",
+      "particle": "verso il",
       "atParticle": "al"
     },
     "26": {
-      "description": "Una piccola cita tranquilla sulle rive di Spiaggia Sentinella.",
+      "description": "Una tranquilla città ai bordi della Spiaggia Sentinella.",
       "name": "Mergagnan",
       "particle": "verso",
-      "atParticle": "à",
-      "inParticle": "in"
+      "atParticle": "a",
+      "inParticle": "a"
     },
     "27": {
-      "description": "Una foresta ai piedi del Monte Célestrum. I suoi margini si arrampicano sui ripidi pendii della montagna.",
+      "description": "Una foresta ai piedi del Monte Celestrum. I suoi margini si arrampicano sui ripidi pendii della montagna.",
       "name": "Foresta di Celestrum",
       "particle": "verso la",
-      "atParticle": "al"
+      "atParticle": "alla"
     },
     "28": {
-      "description": "Ingresso del castello del Re. Circondato da uno spesso muro, sembra in grado di resistere a qualsiasi attacco immaginabile.",
+      "description": "Ingresso del castello del Re. Circondato da spesse mura, sembra in grado di resistere a qualsiasi attacco immaginabile.",
       "name": "Porte del castello",
-      "particle": "verso gli",
-      "atParticle": "a"
+      "particle": "verso le",
+      "atParticle": "alle"
     },
     "29": {
       "description": "Un'enorme sala decorata con numerose opere d'arte.",
       "name": "Salotto",
-      "particle": "verso la",
+      "particle": "verso il",
       "atParticle": "al"
     },
     "3": {
@@ -1679,19 +1679,19 @@
     "32": {
       "description": "La strada per andare al castello del Re.",
       "name": "Percorso verso il castello del Re",
-      "particle": "verso",
-      "atParticle": "à"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "33": {
       "description": "",
       "name": "Continente principale",
-      "particle": "verso",
-      "atParticle": "a"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "39": {
       "description": "Un sentiero annegato in una fitta nebbia, immobile e senza origine. Non ci sono punti di riferimento o forme per identificare questo luogo.",
       "name": "Sentiero nebbioso",
-      "particle": "verso lo"
+      "particle": "verso il"
     },
     "40": {
       "description": "Una vecchia casa fatiscente immersa in una fitta nebbia, come sospesa tra due mondi. È impossibile dire da dove provenga, o addirittura se appartenga ancora al nostro. Le sue finestre incrinate lasciano danzare ombre indistinte, mentre dall'interno fuoriesce uno scricchiolio soffocato, eco di una presenza dimenticata.",
@@ -1709,32 +1709,32 @@
       "description": "Una vasta foresta a sud della Culla. Si dice che molti viaggiatori si siano persi qui.",
       "name": "Foresta di Vecchietto",
       "particle": "verso la",
-      "atParticle": "al"
+      "atParticle": "alla"
     },
     "5": {
-      "description": "Sentiero che deve il suo soprannome al percorso che traccia nel cuore della rigogliosa natura a sud della foresta del Vecchio. Sotto la vegetazione si intravedono ancora i muretti di un antico labirinto ormai dimenticato.",
+      "description": "Strada che deve il suo soprannome al percorso che traccia nel cuore della rigogliosa natura a sud della Foresta di Vecchietto. Sotto la vegetazione si intravedono ancora i muretti di un antico labirinto ormai dimenticato.",
       "name": "Strada di Dedale",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso la",
+      "atParticle": "alla"
     },
     "6": {
       "description": "Un tranquillo paesino famoso per la sua accogliente locanda. Sotto la locanda si estendono vaste cantine segrete scavate direttamente nella roccia.",
       "name": "Boug-Coton",
       "particle": "verso",
-      "atParticle": "à",
-      "inParticle": "in"
+      "atParticle": "a",
+      "inParticle": "a"
     },
     "7": {
       "description": "Deserto di sabbia calda, chiamato così in onore degli antichi re della regione. Le loro tombe, semisepolte, costellano ancora le dune.",
       "name": "Vallata dei re",
       "particle": "verso la",
-      "atParticle": "al"
+      "atParticle": "alla"
     },
     "8": {
       "description": "Un importante crocevia che collega le strade principali a ovest del Monte Celestrum.",
       "name": "Crocevia del destino",
-      "particle": "verso lo",
-      "atParticle": "a"
+      "particle": "verso il",
+      "atParticle": "al"
     },
     "9": {
       "description": "La Strada Principale era un tempo un'arteria vitale del commercio, che permetteva a mercanti, viaggiatori e carovane di collegare rapidamente la Culla a Ville Forte. Questa strada ha visto passare generazioni di commercianti, soldati e avventurieri. Ma oggi non è che l'ombra di sé stessa: le guerre, il tempo e l'abbandono l'hanno ridotta a un rudere. Ne restano solo alcuni vecchi ciottoli scheggiati, testimoni silenziosi di un passato prospero.",
@@ -1758,7 +1758,7 @@
     },
     "castleThrone": {
       "name": "",
-      "prefix": "della"
+      "prefix": "del"
     },
     "cavern": {
       "name": "",
@@ -1770,7 +1770,7 @@
     },
     "continent": {
       "name": "",
-      "prefix": "di"
+      "prefix": "del"
     },
     "creek": {
       "name": "",
@@ -1782,7 +1782,7 @@
     },
     "de": {
       "name": "Deserto",
-      "prefix": "di"
+      "prefix": "del"
     },
     "fo": {
       "name": "Foresta",
@@ -1794,7 +1794,7 @@
     },
     "la": {
       "name": "Lago",
-      "prefix": "di"
+      "prefix": "del"
     },
     "mine": {
       "name": "Miniera",
@@ -1810,11 +1810,11 @@
     },
     "pveExit": {
       "name": "",
-      "prefix": "di"
+      "prefix": "della"
     },
     "ri": {
       "name": "Fiume",
-      "prefix": "della"
+      "prefix": "del"
     },
     "ro": {
       "name": "Strada",
@@ -1834,27 +1834,27 @@
     },
     "vi": {
       "name": "Villaggio",
-      "prefix": "di"
+      "prefix": "del"
     },
     "volcano": {
       "name": "Vulcano",
-      "prefix": "di"
+      "prefix": "del"
     },
     "blessedDoors": {
       "name": "",
       "prefix": "delle"
     },
     "icePeak": {
-      "name": "Cima",
-      "prefix": "di"
+      "name": "Picco",
+      "prefix": "del"
     },
     "undergroundLake": {
       "name": "Lago",
-      "prefix": "di"
+      "prefix": "del"
     },
     "dragonsNest": {
       "name": "",
-      "prefix": "di"
+      "prefix": "del"
     },
     "hauntedHouse": {
       "name": "",
@@ -1862,7 +1862,7 @@
     },
     "mistyPath": {
       "name": "",
-      "prefix": "di"
+      "prefix": "del"
     }
   },
   "petTags": {
@@ -1870,19 +1870,19 @@
     "aquatic": "a suo agio in acqua",
     "nocturnal": "vede al buio",
     "fire": "domina il fuoco",
-    "keenNose": "buon fiuto",
-    "mount": "può portare un cavaliere",
+    "keenNose": "ha buon fiuto",
+    "mount": "può portarvi",
     "heavy": "molto pesante",
     "intimidating": "intimidatorio",
     "climber": "si arrampica sugli alberi",
     "grazer": "pascola",
-    "diver": "si tuffa sott'acqua"
+    "diver": "si immerge sott'acqua"
   },
   "biomes": {
     "forest": "Foresta",
     "mountain": "Montagna",
     "desert": "Deserto",
-    "swamp": "Marais",
+    "swamp": "Palude",
     "ruins": "Rovine",
     "cave": "Grotta",
     "plains": "Pianura",
@@ -1892,152 +1892,152 @@
     "anyFight_one": "Fare {{count}} combattimento",
     "anyFight_other": "Fare {{count}} combattimenti",
     "bigFeast": "Partecipare a un grande banchetto",
-    "buyApartment": "Possedere un'abitazione",
+    "buyApartment": "Possedere un alloggio",
     "buyHome": "Acquistare una casa",
-    "buyApartments": "Possedere {{count}} un'abitazione",
-    "buyGuildPetFood_one": "Acquista {{count}} cibo per animali domestici",
-    "buyGuildPetFood_other": "Acquista {{count}} cibo per animali domestici",
-    "buyItemFromAlderic": "Acquista un articolo da Aldéric",
-    "buyTokensFromShop_one": "Acquista {{count}} un gettone {emote:unitValues.token} dal venditore di gettoni",
-    "buyTokensFromShop_other": "Acquista {{count}} gettoni {emote:unitValues.token} dal venditore di gettoni",
-    "buyUltimateSoups_one": "Acquistare almeno {{count}} zuppa ultime",
-    "buyUltimateSoups_other": "Acquistare almeno {{count}} zuppe ultime",
+    "buyApartments": "Possedere {{count}} alloggi",
+    "buyGuildPetFood_one": "Acquistare {{count}} cibo per famigli",
+    "buyGuildPetFood_other": "Acquistare {{count}} cibi per famigli",
+    "buyItemFromAlderic": "Acquistare un oggetto da Aldéric",
+    "buyTokensFromShop_one": "Acquistare {{count}} gettone {emote:unitValues.token} dal venditore di gettoni",
+    "buyTokensFromShop_other": "Acquistare {{count}} gettoni {emote:unitValues.token} dal venditore di gettoni",
+    "buyUltimateSoups_one": "Acquistare almeno {{count}} zuppa definitiva",
+    "buyUltimateSoups_other": "Acquistare almeno {{count}} zuppe definitive",
     "chooseClass": "Scegliere una classe diversa da {emote:classes.0} Recluta",
-    "chooseClassTier": "Avere un livello di classe pari o superiore a {{variantText}}",
-    "collectMaterials_one": "Raccogliere {{count}} materiale raro {{variantText}} o più",
-    "collectMaterials_other": "Raccogliere {{count}} materiali rari {{variantText}} o più",
+    "chooseClassTier": "Avere una classe di livello {{variantText}} o superiore",
+    "collectMaterials_one": "Raccogliere {{count}} materiale di rarità {{variantText}} o superiore",
+    "collectMaterials_other": "Raccogliere {{count}} materiali di rarità {{variantText}} o superiore",
     "collectRent": "Incassare l'affitto di un alloggio",
-    "commandFightHistory": "Visualizza la cronologia degli incontri",
-    "commandMap": "Eseguire il comando {command:map}",
+    "commandFightHistory": "Consultare la cronologia dei combattimenti",
+    "commandMap": "Usare il comando {command:map}",
     "commandMission": "Usare il comando {command:missions}",
     "commandReport": "Usare il comando {command:report}",
-    "cookPotionRarity": "Preparare una pozione di rarità {{variantText}} o o superiore",
-    "cookRecipes_one": "Realizza la ricetta \" {{count}}\"",
-    "cookRecipes_other": "Realizza le ricette di {{count}}",
+    "cookPotionRarity": "Cucinare una pozione di rarità {{variantText}} o superiore",
+    "cookRecipes_one": "Realizzare {{count}} ricetta",
+    "cookRecipes_other": "Realizzare {{count}} ricette",
     "cultivatePlants_one": "Raccogliere {{count}} pianta",
     "cultivatePlants_other": "Raccogliere {{count}} piante",
-    "getAncestralTrees_one": "Raccogliere o acquistare {{count}} germoglio di un albero ancestrale",
-    "getAncestralTrees_other": "Raccogliere o acquistare {{count}} germogli di un albero secolare",
+    "getAncestralTrees_one": "Raccogliere o acquistare {{count}} germoglio di albero ancestrale",
+    "getAncestralTrees_other": "Raccogliere o acquistare {{count}} germogli di albero ancestrale",
     "dailyPotionsStock": "Acquistare tutta la scorta di pozioni del giorno",
-    "depositChestItem_one": "Deposita l'oggetto \" {{count}} \" nella cassaforte di casa tua",
-    "depositChestItem_other": "Deposita {{count}} oggetti nel baule di casa tua",
-    "depositGuildTreasury_one": "Effettuare un versamento su {{count}} nel tesoro della propria gilda",
-    "depositGuildTreasury_other": "Effettuare {{count}} versamenti nella cassa della propria gilda",
+    "depositChestItem_one": "Depositare {{count}} oggetto nel baule di casa vostra",
+    "depositChestItem_other": "Depositare {{count}} oggetti nel baule di casa vostra",
+    "depositGuildTreasury_one": "Effettuare {{count}} versamento nel tesoro della vostra gilda",
+    "depositGuildTreasury_other": "Effettuare {{count}} versamenti nel tesoro della vostra gilda",
     "doReports_one": "Fare {{count}} rapporto",
     "doReports_other": "Fare {{count}} rapporti",
     "drinkAlcohol": "Bere una bevanda alcolica",
     "drinkEnergyPotion_one": "Bere {{count}} pozione d'energia",
-    "drinkEnergyPotion_other": "Bere {{count}} pozione d'energia",
-    "drinkPotionRarity": "Bevete una pozione di rarità {{variantText}} o superiore",
+    "drinkEnergyPotion_other": "Bere {{count}} pozioni d'energia",
+    "drinkPotionRarity": "Bere una pozione di rarità {{variantText}} o superiore",
     "drinkPotionWithoutEffect_one": "Bere {{count}} pozione senza effetto",
-    "drinkPotionWithoutEffect_other": "Bere {{count}} pozione senza effetto",
+    "drinkPotionWithoutEffect_other": "Bere {{count}} pozioni senza effetto",
     "drinkPotion_one": "Bere {{count}} pozione",
-    "drinkPotion_other": "Bere {{count}} pozione",
-    "earnLifePoints_one": "Guadagna {{count}} punti ferita {emote:unitValues.health}",
-    "earnLifePoints_other": "Guadagna {{count}} punti ferita {emote:unitValues.health}",
-    "earnMoney": "Raccolta {{count, number}} {emote:unitValues.money}",
-    "earnPoints": "Win {{count, number}} {emote:unitValues.score}",
-    "earnTokens_one": "Vinci {{count}} {emote:unitValues.token}",
-    "earnTokens_other": "Vinci {{count}} {emote:unitValues.token}",
-    "earnTokensInOneExpedition_one": "Vincete {{count}} {emote:unitValues.token} gettoni in un'unica spedizione",
-    "earnTokensInOneExpedition_other": "Vincere {{count}} tokens {emote:unitValues.token} in un'unica spedizione",
-    "earnXP": "Win {{count, number}} {emote:unitValues.xp}",
+    "drinkPotion_other": "Bere {{count}} pozioni",
+    "earnLifePoints_one": "Guadagnare {{count}} punto vita {emote:unitValues.health}",
+    "earnLifePoints_other": "Guadagnare {{count}} punti vita {emote:unitValues.health}",
+    "earnMoney": "Raccogliere {{count, number}} {emote:unitValues.money}",
+    "earnPoints": "Guadagnare {{count, number}} {emote:unitValues.score}",
+    "earnTokens_one": "Guadagnare {{count}} gettone {emote:unitValues.token}",
+    "earnTokens_other": "Guadagnare {{count}} gettoni {emote:unitValues.token}",
+    "earnTokensInOneExpedition_one": "Guadagnare {{count}} gettone {emote:unitValues.token} in una sola spedizione",
+    "earnTokensInOneExpedition_other": "Guadagnare {{count}} gettoni {emote:unitValues.token} in una sola spedizione",
+    "earnXP": "Guadagnare {{count, number}} {emote:unitValues.xp}",
     "enchantItem": "Incantare un'arma o uno scudo",
-    "exploreDifferentPlaces": "Esplorare {{count}} diversi posti",
+    "exploreDifferentPlaces": "Esplorare {{count}} luoghi diversi",
     "fightAttacks": "Fare {{count}} {{variantText}} nei combattimenti",
-    "fightHealthPercent_one": "Vincere {{count}} affronti con meno di {{variantText}}% di vostra vita rimanente",
-    "fightHealthPercent_other": "Vincere {{count}} affronti con meno di {{variantText}}% di vostra vita rimanente",
-    "fightMinTurns_one": "Vincere {{count}} battaglia di almeno {{variantText}} round",
-    "fightMinTurns_other": "Vincere {{count}} incontri di almeno {{variantText}} round",
+    "fightHealthPercent_one": "Vincere {{count}} combattimento con meno del {{variantText}}% della vostra vita rimanente",
+    "fightHealthPercent_other": "Vincere {{count}} combattimenti con meno del {{variantText}}% della vostra vita rimanente",
+    "fightMinTurns_one": "Vincere {{count}} combattimento di almeno {{variantText}} turni",
+    "fightMinTurns_other": "Vincere {{count}} combattimenti di almeno {{variantText}} turni",
     "fightStreak": "Fare un combattimento per {{count}} giorni di seguito",
-    "findOrBuyItem_one": "Trova o acquista {{count}} oggetto",
-    "findOrBuyItem_other": "Trova o acquista {{count}} oggetti",
-    "finishWithAttack": "Usare {{count}} volte {{variantText}} per finire il tuo avversario",
+    "findOrBuyItem_one": "Trovare o acquistare {{count}} oggetto",
+    "findOrBuyItem_other": "Trovare o acquistare {{count}} oggetti",
+    "finishWithAttack": "Usare {{count}} volte l'{{variantText}} per finire il vostro avversario",
     "fromPlaceToPlace": "{{variantText}}",
-    "gainRage_one": "Ottenete {{count}} punti rabbia {emote:unitValues.rage} sconfiggendo gli animali selvatici.",
-    "gainRage_other": "Guadagna {{count}} punti rabbia {emote:unitValues.rage} sconfiggendo gli animali selvatici",
+    "gainRage_one": "Guadagnare {{count}} punto rabbia {emote:unitValues.rage} sconfiggendo animali selvatici",
+    "gainRage_other": "Guadagnare {{count}} punti rabbia {emote:unitValues.rage} sconfiggendo animali selvatici",
     "goToPlace": "Viaggiare fino a {{variantText}}",
     "guildDailyFromSomeoneElse": "Ricevere una ricompensa di gilda senza averla reclamata",
     "guildDaily_one": "Ricevere {{count}} ricompensa di gilda",
     "guildDaily_other": "Ricevere {{count}} ricompense di gilda",
-    "guildHasPoints": "Aiuta la tua gilda a ottenere più {{count, number}} punti gilda {emote:unitValues.guildPoint}",
+    "guildHasPoints": "Aiutare la vostra gilda a possedere più di {{count, number}} punti gilda {emote:unitValues.guildPoint}",
     "guildLevel": "Fare parte di una gilda di livello {{count, number}} o superiore",
-    "haveItemRarity": "Equipaggiamento raro {{variantText}} o superiore",
-    "havePet": "Avere un animale domestico con sé",
+    "haveItemRarity": "Possedere un equipaggiamento di rarità {{variantText}} o superiore",
+    "havePet": "Avere un famiglio con sé",
     "haveGardenTalisman": "Possedere il $t(models:talisman.remoteHarvest)",
-    "depositPetInShelter": "Lasciare o rilasciare il proprio animale domestico",
-    "petCaress": "Accarezzare il proprio animale domestico",
-    "petAssistedFight": "Ottenere aiuto dal proprio animale domestico in combattimento",
-    "havePotions": "Possedere {{count}} pozione al stesso momento",
-    "healInBed_one": "Curarsi {{count}} volte a letto",
-    "healInBed_other": "Curarsi {{count}} volte a letto",
-    "innMeal_one": "Mangiare {{count}} pasti alla locanda",
+    "depositPetInShelter": "Depositare o liberare il proprio famiglio",
+    "petCaress": "Accarezzare il vostro famiglio",
+    "petAssistedFight": "Farsi aiutare dal vostro famiglio in combattimento",
+    "havePotions": "Possedere {{count}} pozioni contemporaneamente",
+    "healInBed_one": "Curarvi {{count}} volta in un letto",
+    "healInBed_other": "Curarvi {{count}} volte in un letto",
+    "innMeal_one": "Mangiare {{count}} pasto alla locanda",
     "innMeal_other": "Mangiare {{count}} pasti alla locanda",
-    "joinGuild": "Raggiungere o creare una gilda",
+    "joinGuild": "Entrare in una gilda o crearne una",
     "joinGuildHouse": "Far parte di un dominio di gilda",
-    "joinMemberOnBoat": "Unirsi a un membro sull'isola",
+    "joinMemberOnBoat": "Raggiungere un membro sull'isola",
     "joinPVEIsland": "Raggiungere l'isola misteriosa",
     "kingsMoneyValue": "Ottenere meno di 6500 {emote:unitValues.money} nel denaro del re",
-    "maxTokensReached_one": "Raggiungere il numero massimo di gettoni {emote:unitValues.token} {{count}} volte",
+    "maxTokensReached_one": "Raggiungere il numero massimo di gettoni {emote:unitValues.token} {{count}} volta",
     "maxTokensReached_other": "Raggiungere il numero massimo di gettoni {emote:unitValues.token} {{count}} volte",
     "meetDifferentPlayers_one": "Incontrare {{count}} giocatore",
     "meetDifferentPlayers_other": "Incontrare {{count}} giocatori diversi",
     "meetGruffo": "Incontrare Gruffo",
     "meetHermit": "Incontrare un eremita",
-    "meetSirRowan_one": "Ricevere consigli di combattimento da Sir Rowan su {{count}}",
-    "meetSirRowan_other": "Ottenete i consigli di combattimento di Sir Rowan su {{count}}",
+    "meetSirRowan_one": "Ricevere {{count}} consiglio di combattimento da Sir Rowan",
+    "meetSirRowan_other": "Ricevere {{count}} consigli di combattimento da Sir Rowan",
     "meetTalvar": "Incontrare Talvar",
     "meetVelanna": "Incontrare Velanna",
     "meetOracle": "Incontrare l'Oracolo o l'astronomo",
     "meetAllOracles": "Incontrare l'Oracolo e l'astronomo",
     "contributeToBlessing_one": "Contribuire {{count, number}} {emote:unitValues.money} a una benedizione",
     "contributeToBlessing_other": "Contribuire {{count, number}} {emote:unitValues.money} alle benedizioni",
-    "doExpeditions_one": "Portare a termine con successo {{count}} la spedizione del famiglio",
-    "doExpeditions_other": "Completa con successo {{count}} le spedizioni dei famigli",
-    "longExpedition": "Una spedizione di successo di almeno {{variantText}}",
-    "dangerousExpedition": "Una spedizione riuscita di \"{{variantText}}\" o di livello di pericolo superiore",
-    "expeditionStreak_one": "Una spedizione di successo su {{count}}",
-    "expeditionStreak_other": "Successo di fila per le spedizioni di {{count}}",
-    "dailyStreak_one": "Eseguire la missione giornaliera {{count}} giorno consecutivo",
-    "dailyStreak_other": "Completare la missione giornaliera {{count}} giorni di fila",
-    "showCloneToTalvar": "Mostrare a Talvar un clone",
-    "petEarnHealth": "Ottenere della vita con un animale domestico",
+    "doExpeditions_one": "Portare a termine {{count}} spedizione del famiglio",
+    "doExpeditions_other": "Portare a termine {{count}} spedizioni del famiglio",
+    "longExpedition": "Portare a termine una spedizione di almeno {{variantText}}",
+    "dangerousExpedition": "Portare a termine una spedizione di pericolosità \"{{variantText}}\" o superiore",
+    "expeditionStreak_one": "Portare a termine {{count}} spedizione di seguito",
+    "expeditionStreak_other": "Portare a termine {{count}} spedizioni di seguito",
+    "dailyStreak_one": "Completare la missione giornaliera {{count}} giorno di seguito",
+    "dailyStreak_other": "Completare la missione giornaliera {{count}} giorni di seguito",
+    "showCloneToTalvar": "Mostrare un clone a Talvar",
+    "petEarnHealth": "Ottenere vita grazie a un famiglio",
     "plantSeed": "Piantare un seme nel proprio giardino",
-    "reachCookingLevel": "Diventare un $t(models:cooking.grades.roaster) e in cucina",
+    "reachCookingLevel": "Diventare $t(models:cooking.grades.roaster) in cucina",
     "reachGlory": "Avere {{count}} punti gloria {emote:unitValues.glory} o più",
     "reachLevel": "Raggiungere il livello {{count}}",
     "reachScore": "Avere un punteggio superiore a {{count}} {emote:unitValues.score}",
-    "recoverAlteration_one": "Recuperarsi da {{count}} alterazione di stato",
-    "recoverAlteration_other": "Recuperarsi da {{count}} alterazione di stato",
-    "replaceMission": "Sostituire un incarico",
+    "recoverAlteration_one": "Riprendersi da {{count}} alterazione di stato",
+    "recoverAlteration_other": "Riprendersi da {{count}} alterazioni di stato",
+    "replaceMission": "Sostituire una missione",
     "sellItemWithGivenCost_one": "Vendere {{count}} equipaggiamento per più di {{variantText}} {emote:unitValues.money}",
     "sellItemWithGivenCost_other": "Vendere {{count}} equipaggiamenti per più di {{variantText}} {emote:unitValues.money}",
-    "sellItems_one": "Vendere {{count}}",
-    "sellItems_other": "Vendere articoli di {{count}}",
-    "sellOrTradePet": "Vendere un animale domestico a un altro giocatore",
-    "showPetsToTalvar_one": "Mostra {{count}} a Talvar",
-    "showPetsToTalvar_other": "Mostrare a Talvar gli animali di {{count}}",
-    "sleepInInn": "Dormire in un ostello",
-    "spendGems": "Spendere {emote:unitValues.gem} gemme",
-    "spendMoney": "Spend {{count, number}} {emote:unitValues.money}",
+    "sellItems_one": "Vendere {{count}} oggetto",
+    "sellItems_other": "Vendere {{count}} oggetti",
+    "sellOrTradePet": "Vendere un famiglio a un altro giocatore",
+    "showPetsToTalvar_one": "Aver mostrato {{count}} animale a Talvar",
+    "showPetsToTalvar_other": "Aver mostrato {{count}} animali a Talvar",
+    "sleepInInn": "Dormire in una locanda",
+    "spendGems": "Spendere delle gemme {emote:unitValues.gem}",
+    "spendMoney": "Spendere {{count, number}} {emote:unitValues.money}",
     "spendTokens_one": "Spendere {{count}} gettone {emote:unitValues.token} in {command:report}",
     "spendTokens_other": "Spendere {{count}} gettoni {emote:unitValues.token} in {command:report}",
-    "tamedPet": "Avere un animale domestico addomesticato o allenato",
-    "trainedPet": "Avere un animale domestico addestrato",
-    "travelHours_one": "Organizzare un viaggio su {{count}} della durata di almeno {{variantText}}",
-    "travelHours_other": "Organizzare {{count}} viaggi di almeno {{variantText}}",
-    "unlock": "Liberare Qualcuno di prigione",
-    "upgradeHomeLevel": "Migliorare la vostra casa a livello {{variantText}}",
+    "tamedPet": "Avere un famiglio addomesticato o addestrato",
+    "trainedPet": "Avere un famiglio addestrato",
+    "travelHours_one": "Fare {{count}} viaggio di almeno {{variantText}}",
+    "travelHours_other": "Fare {{count}} viaggi di almeno {{variantText}}",
+    "unlock": "Liberare qualcuno dalla prigione",
+    "upgradeHomeLevel": "Migliorare la vostra casa fino al livello {{variantText}}",
     "upgradeItem": "Migliorare un'arma o uno scudo",
     "upgradeEpicItemLevel5": "Migliorare un'arma o uno scudo di rarità epica o superiore al livello 5",
-    "visitCityNpc": "Visitare il negozio di generi vari di una città",
-    "wealthyPayForPVEIsland": "Acquistare un viaggio su un'isola misteriosa al prezzo massimo",
+    "visitCityNpc": "Visitare l'emporio di una città",
+    "wealthyPayForPVEIsland": "Acquistare un viaggio verso un'isola misteriosa al prezzo massimo",
     "winBoss_one": "Sconfiggere {{count}} mostro",
     "winBoss_other": "Sconfiggere {{count}} mostri",
-    "winAnyBossWithDifferentClasses_one": "Sconfiggi il boss {{count}}",
-    "winAnyBossWithDifferentClasses_other": "Sconfiggi i boss utilizzando {{count}} classi diverse",
-    "winBossWithDifferentClasses_one": "Sconfiggere un boss finale dell'isola (conta solo l'ultimo boss di ogni isola)",
-    "winBossWithDifferentClasses_other": "Sconfiggere i boss finali delle isole utilizzando {{count}} classi diverse (conta solo l'ultimo boss di ogni isola)",
+    "winAnyBossWithDifferentClasses_one": "Sconfiggere {{count}} boss",
+    "winAnyBossWithDifferentClasses_other": "Sconfiggere dei boss utilizzando {{count}} classi diverse",
+    "winBossWithDifferentClasses_one": "Sconfiggere un boss finale di isola (conta solo l'ultimo boss di ogni isola)",
+    "winBossWithDifferentClasses_other": "Sconfiggere dei boss finali di isola utilizzando {{count}} classi diverse (conta solo l'ultimo boss di ogni isola)",
     "commandHelp": "Usare il comando {command:help}"
   },
   "missionVariants": {
@@ -2057,8 +2057,8 @@
   },
   "materialRarityNames": {
     "1": "comune",
-    "2": "insolita",
-    "3": "raro"
+    "2": "poco comune",
+    "3": "rara"
   },
   "cityNpcNames": {
     "1": "$t(commands:report.city.shops.royalMarket.label)",
@@ -2073,12 +2073,12 @@
   },
   "monsters": {
     "forestTroll": {
-      "name": "Troll di foresta",
-      "description": "Un grande troll che vive nella foresta. Molto forte e resistente, è anche molto aggressivo e attacca tutto ciò che si muove. È molto pericoloso per gli avventurieri che si avventurano nelle foreste."
+      "name": "Troll della foresta",
+      "description": "Un grande troll che vive nelle foreste. Molto forte e molto resistente, è anche molto aggressivo e attacca tutto ciò che si muove. È molto pericoloso per gli avventurieri che si addentrano nelle foreste."
     },
     "spider": {
       "name": "Ragno",
-      "description": "Un grosso ragno peloso. Di specie sconosciuta, attacca tutti i viaggiatori che si avvicinano al suo nido. Velenoso, può anche proiettare seta per immobilizzare la preda."
+      "description": "Un grosso ragno peloso. Di specie sconosciuta, attacca tutti i viaggiatori che si avvicinano al suo nido. Velenoso, può anche lanciare seta per immobilizzare le sue prede."
     },
     "magmaTitan": {
       "name": "Titano di magma",
@@ -2094,15 +2094,15 @@
     },
     "slimyMutant": {
       "name": "Mutante fangoso",
-      "description": "Lo Slime Mutante è un mostro che può copiare altri mostri o direttamente l'avversario. È molto versatile e può adattarsi a qualsiasi situazione."
+      "description": "Il Mutante fangoso è un mostro che può copiare gli altri mostri o direttamente il suo avversario. È molto versatile e può adattarsi a qualsiasi situazione."
     },
     "whiteWolf": {
       "name": "Lupo bianco",
       "description": "Un predatore feroce e agile. I suoi artigli affilati potrebbero segnare il vostro destino. Il freddo e i sentieri tortuosi gli danno un grande vantaggio sugli avventurieri incauti."
     },
     "shinyElementary": {
-      "name": "Elementare luminoso",
-      "description": "Un essere nato dai cristalli della grotta. Non esiterà a usare i suoi poteri elementali per mandarvi all'altro capo del sentiero."
+      "name": "Elementale luminoso",
+      "description": "Un essere nato dai cristalli della grotta. Non esiterà a usare i suoi poteri elementali per scaraventarvi all'altro capo del sentiero."
     },
     "crocodile": {
       "name": "Coccodrillo",
@@ -2114,15 +2114,15 @@
     },
     "captainCrow": {
       "name": "Capitano Corvo",
-      "description": "L'anima dannata del più temuto dei pirati, Capitan Corvo infesta Revenant's Cove dalla sua tragica morte. Il suo sguardo di fuoco e la sua risata sinistra raggelano il sangue di tutti coloro che osano calcare le sue acque maledette."
+      "description": "Anima dannata del più temuto dei pirati, il Capitano Corvo infesta la Baia dello Spirito dalla sua tragica morte. Il suo sguardo di brace e la sua risata sinistra gelano il sangue di chi osa solcare le sue acque maledette."
     },
     "celestialGuardian": {
-      "name": "Guardiano Celeste",
-      "description": "Il guardiano dei sacri cancelli. Il suo compito è impedire agli avventurieri di passare e userà il suo martello divino per farvi capire che non siete i benvenuti."
+      "name": "Guardiano celeste",
+      "description": "Il guardiano delle Porte sacre. Il suo compito è impedire agli avventurieri di passare, e userà il suo martello divino per farvi capire che la vostra presenza non è gradita."
     },
     "maleIceDragon": {
-      "name": "Signore del ghiaccio",
-      "description": "Un maestoso drago dalle scaglie cristalline che regna dalle cime ghiacciate. Appollaiato sulle cime più alte, tiene d'occhio il suo territorio. Il suo alito gelido può trasformare un avventuriero in una statua di ghiaccio in pochi secondi e i suoi artigli affilati gli permettono di colpire le sue prede dall'alto con una precisione micidiale."
+      "name": "Signore dei ghiacci",
+      "description": "Un maestoso drago dalle scaglie cristalline che regna dalle cime ghiacciate. Appollaiato sulle vette più alte, sorveglia il suo territorio con occhio vigile. Il suo soffio glaciale può trasformare un avventuriero in una statua di ghiaccio in pochi secondi, e i suoi artigli affilati gli permettono di piombare sulle prede dall'alto con una precisione mortale."
     },
     "femaleIceDragon": {
       "name": "Regina dei ghiacci",
@@ -2134,19 +2134,19 @@
     },
     "waterSpirit": {
       "name": "Spirito dei mari",
-      "description": "Un'entità dalla velocità predatoria, capace di apparire dal nulla per tendere agguati mortali. Il suo respiro gelido congela gli avversari, mentre i suoi potenti getti d'acqua e le devastanti onde di marea non lasciano tregua. Può anche attingere dalle onde per curare le proprie ferite."
+      "description": "Un'entità dalla rapidità predatoria, capace di spuntare dal nulla per tendere agguati mortali. Il suo soffio glaciale congela gli avversari sul posto, mentre i suoi potenti getti d'acqua e i suoi devastanti maremoti non lasciano tregua. Può anche attingere dalle onde per curare le proprie ferite."
     },
     "mermaid": {
       "name": "Sirena",
-      "description": "Metà femmina e metà pesce, questa incantevole creatura attira le prede con il suo canto ammaliante prima di finirle con un bacio gelido. Il suo grido stridulo risuona come un richiamo dagli abissi e la sua gelida seduzione paralizza anche i più coraggiosi. Pochi riuscirebbero a non soccombere alla tentazione che incarna."
+      "description": "Metà donna e metà pesce, questa creatura incantatrice attira le prede con il suo canto ammaliante prima di finirle con un bacio gelido. Il suo grido stridulo risuona come un richiamo dagli abissi e la sua gelida seduzione paralizza anche i più coraggiosi. Pochi sono coloro che non finiscono per soccombere alla tentazione che incarna."
     },
     "kraken": {
       "name": "Kraken",
-      "description": "Un titano delle profondità marine i cui massicci tentacoli colpiscono con forza devastante. Corrode le prede con getti di inchiostro nero, le soffoca nel suo abbraccio abissale e può scatenare vortici in grado di inghiottire tutto. Il suo procedere è ingombrante, ma nasconde un potere colossale."
+      "description": "Un titano delle profondità marine i cui massicci tentacoli colpiscono con forza devastante. Corrode le prede con getti di inchiostro nero, le soffoca nel suo abbraccio abissale e può scatenare maelstrom in grado di inghiottire tutto. La sua avanzata è lenta e pesante, ma nasconde una potenza colossale."
     },
     "leviathan": {
       "name": "Leviatano",
-      "description": "Il signore indiscusso degli oceani, capace di evocare fulmini celesti e scatenare diluvi apocalittici. Le sue zanne affilate lacerano ogni cosa sul loro cammino e la sua fame sepolcrale è insaziabile. A volte, trascinato da una furia cieca, genera un vortice così violento da lasciare dietro di sé solo una scia di detriti e silenzio."
+      "description": "Il signore indiscusso degli oceani, capace di evocare fulmini celesti e scatenare diluvi apocalittici. Le sue zanne affilate lacerano ogni cosa sul loro cammino e la sua fame sepolcrale è insaziabile. A volte, trascinato da una furia cieca, genera un maelstrom così violento da lasciare dietro di sé solo una scia di detriti e silenzio."
     },
     "sorren": {
       "name": "Sorren",
@@ -2180,63 +2180,63 @@
   "objects": {
     "0": "Spazio libero",
     "1": "Bandiera della pace",
-    "10": "Scarpe da corsa",
-    "11": "Benedizione degli Dei",
-    "12": "Muro di ossidiana",
+    "10": "Scarpa da corsa",
+    "11": "Benedizione del cielo",
+    "12": "Pezzo di ossidiana",
     "13": "Foglie morte",
     "14": "Mela rossa",
     "15": "Mela verde",
-    "16": "Ricettacolo di cuore",
-    "17": "Libro d'incantesimo numero 1",
-    "18": "Libro d'incantesimo numero 2",
-    "19": "Libro d'incantesimo numero 3",
-    "2": "Dado magico ",
-    "20": "Libro d'incantesimo numero 4",
+    "16": "Portacuore",
+    "17": "Libro d'incantesimi Volume 1",
+    "18": "Libro d'incantesimi Volume 2",
+    "19": "Libro d'incantesimi Volume 3",
+    "2": "Dado magico",
+    "20": "Libro d'incantesimi Volume 4",
     "21": "Rosario mitico",
     "22": "Bandiera della morte",
     "23": "Fiore reale",
     "24": "Barile metallico",
     "25": "Vecchia candela",
     "26": "Vaso in terracotta",
-    "27": "Saxo magico",
+    "27": "Sax magico",
     "28": "Chitarra terrificante",
-    "29": "Carta di credito ",
-    "3": "Diamante Kéraunique",
-    "30": "Gamba meccanica ",
-    "31": "Gatto con occhi laser carino",
+    "29": "Carta di credito",
+    "3": "Diamante Keraunico",
+    "30": "Gamba meccanica",
+    "31": "Gatto carino dagli occhi laser",
     "32": "Kyucchiaio",
     "33": "Zucca",
-    "34": "Orso in peluche",
+    "34": "Orsacchiotto di peluche",
     "35": "Magnete",
     "36": "Cerotto",
     "37": "Sci scivolosi",
     "38": "Amuleto ciclonico",
     "39": "Potere di Nayru",
     "4": "Fiore della speranza",
-    "40": "Badge dell'angelo senza vita",
-    "41": "Urna ornata del Minotauro",
+    "40": "Anello dell'angelo senza vita",
+    "41": "Urna ornata del minotauro",
     "42": "Orologio del coniglio",
     "43": "Banan'ase split",
     "44": "Mela del grande albero",
-    "45": "Amuleto di mydas",
+    "45": "Amuleto di Mida",
     "46": "Stella cadente",
     "47": "Kyuran",
-    "48": "Acceleratore di particole",
+    "48": "Acceleratore di particelle",
     "49": "Gel idroalcolico",
     "5": "Luna di Mojaro",
     "50": "Stivali di Pegaso",
     "51": "Nimbus 2000",
     "52": "Sapone scivoloso",
-    "53": "Medaglia dell merito",
+    "53": "Medaglia al merito",
     "54": "Corno di caccia",
-    "55": "Borsa di ladro",
+    "55": "Borsa del ladro",
     "56": "Slot-machine",
     "57": "Tacchi alti",
-    "58": "Anelli di difesa ",
+    "58": "Anelli di difesa",
     "59": "Chocobrie",
     "6": "Palla di vetro magica",
-    "60": "Multinazionale ",
-    "61": "Rubatuto",
+    "60": "Multinazionale",
+    "61": "Rubatutto",
     "62": "Occhio di Fatalis",
     "63": "Piede di porco",
     "64": "Lego",
@@ -2249,39 +2249,39 @@
     "70": "Letto",
     "71": "Figurina di Buzz Lightyear",
     "72": "Sole",
-    "73": "Biglietto di montagne russe",
-    "74": "Pepe",
+    "73": "Biglietto per le montagne russe",
+    "74": "Peperoncino",
     "75": "Defibrillatore",
     "76": "Cibo per cani",
-    "77": "Dottore di tasca",
+    "77": "Dottore tascabile",
     "78": "Cuore artificiale",
-    "79": "Programmo di doping",
+    "79": "Programma di doping",
     "8": "Foglia di vento",
     "80": "Batteria scarica",
     "81": "Batteria carica",
     "82": "Script di Easy",
     "83": "Razzo in cartone",
-    "84": "Trifoglio a 4 foglie",
+    "84": "Quadrifoglio",
     "85": "Carta igienica",
     "86": "Stella del destino",
     "87": "Chitarra elettrica",
     "88": "Carta SYM",
     "89": "Pesce morto",
-    "9": "Chiave Arrugginita",
+    "9": "Chiave arrugginita",
     "90": "Talismano della rana",
     "91": "Sputnik",
-    "92": "Chiamata del corvo",
+    "92": "Richiamo per corvi",
     "93": "Carta Kiwi",
     "94": "911"
   },
   "pets": {
-    "0_female": "Nessuno animale di compagnia",
-    "0_male": "Nessuno animale di compagnia",
+    "0_female": "Nessun famiglio",
+    "0_male": "Nessun famiglio",
     "100_male": "Fantasma",
     "100_female": "Fantasma",
     "101_male": "Vampiro",
-    "101_female": "Vampiro",
-    "102_male": "Féetaud",
+    "101_female": "Vampira",
+    "102_male": "Folletto",
     "102_female": "Fata",
     "103_male": "Riccio di mare",
     "103_female": "Riccio di mare",
@@ -2290,8 +2290,8 @@
     "11_female": "Uccello",
     "11_male": "Uccello",
     "12_female": "Anatra",
-    "12_male": "Anatre",
-    "13_female": "Cavallo",
+    "12_male": "Papero",
+    "13_female": "Giumenta",
     "13_male": "Stallone",
     "14_female": "Tartaruga",
     "14_male": "Tartaruga",
@@ -2299,15 +2299,15 @@
     "15_male": "Serpente",
     "16_female": "Lucertola",
     "16_male": "Lucertola",
-    "17_female": "Agnello",
+    "17_female": "Pecora",
     "17_male": "Ariete",
     "18_female": "Capra",
     "18_male": "Caprone",
-    "19_female": "Tacchino",
+    "19_female": "Tacchina",
     "19_male": "Tacchino",
     "1_female": "Cagna",
     "1_male": "Cane",
-    "20_female": "Volpeta",
+    "20_female": "Volpe",
     "20_male": "Volpe",
     "21_female": "Orsa",
     "21_male": "Orso",
@@ -2319,18 +2319,18 @@
     "24_male": "Scimmia",
     "25_female": "Pinguino",
     "25_male": "Pinguino",
-    "26_female": "Gufo",
+    "26_female": "Civetta",
     "26_male": "Gufo",
     "27_female": "Pipistrello",
     "27_male": "Pipistrello",
     "28_female": "Lupa",
     "28_male": "Lupo",
-    "29_female": "Scrofa",
+    "29_female": "Cinghiala",
     "29_male": "Cinghiale",
     "2_female": "Barboncino",
     "2_male": "Barboncino",
     "30_female": "Otaria",
-    "30_male": "Foca ",
+    "30_male": "Foca",
     "31_female": "Ippopotamo",
     "31_male": "Ippopotamo",
     "32_female": "Lama",
@@ -2341,7 +2341,7 @@
     "34_male": "Fenicottero",
     "35_female": "Procione",
     "35_male": "Procione",
-    "36_female": "Puzzola",
+    "36_female": "Moffetta",
     "36_male": "Puzzola",
     "37_female": "Tasso",
     "37_male": "Tasso",
@@ -2351,11 +2351,11 @@
     "39_male": "Bradipo",
     "3_female": "Gatta",
     "3_male": "Gatto",
-    "40_female": "Scoiattolo",
-    "40_male": "Scoiattolo",
+    "40_female": "Tamia",
+    "40_male": "Tamia",
     "41_female": "Riccio",
     "41_male": "Riccio",
-    "42_female": "Orso polare",
+    "42_female": "Orsa polare",
     "42_male": "Orso polare",
     "43_female": "Panda",
     "43_male": "Panda",
@@ -2363,23 +2363,23 @@
     "44_male": "Scorpione",
     "45_female": "Coccodrillo",
     "45_male": "Coccodrillo",
-    "46_female": "Elefante",
+    "46_female": "Elefantessa",
     "46_male": "Elefante",
     "47_female": "Zebra",
     "47_male": "Zebra",
     "48_female": "Rinoceronte",
     "48_male": "Rinoceronte",
-    "49_female": "Cammello",
+    "49_female": "Cammella",
     "49_male": "Dromedario",
     "4_female": "Gatta nera",
     "4_male": "Gatto nero",
-    "50_female": "Cammello",
+    "50_female": "Cammella",
     "50_male": "Cammello",
     "51_female": "Giraffa",
     "51_male": "Giraffa",
     "52_female": "Canguro",
     "52_male": "Canguro",
-    "53_female": "Pavone",
+    "53_female": "Pavonessa",
     "53_male": "Pavone",
     "54_female": "Pappagallo",
     "54_male": "Pappagallo",
@@ -2387,7 +2387,7 @@
     "55_male": "Lontra",
     "56_female": "Tigre",
     "56_male": "Tigre",
-    "57_female": "Leone",
+    "57_female": "Leonessa",
     "57_male": "Leone",
     "58_female": "Aquila",
     "58_male": "Aquila",
@@ -2403,30 +2403,30 @@
     "62_male": "Colomba",
     "63_female": "Unicorno",
     "63_male": "Unicorno",
-    "64_female": "Drago ",
+    "64_female": "Dragonessa",
     "64_male": "Drago",
     "65_female": "T-Rex",
     "65_male": "T-Rex",
-    "66_female": "Angelo",
+    "66_female": "Angel",
     "66_male": "Stitch",
     "67_female": "Donna di neve",
     "67_male": "Pupazzo di neve",
-    "68_female": "Anatra scarlatto",
-    "68_male": "Anatra scarlatta",
+    "68_female": "Anatra scarlatta",
+    "68_male": "Papero scarlatto",
     "69_female": "Donna di neve",
     "69_male": "Pupazzo di neve",
     "6_female": "Criceto",
     "6_male": "Criceto",
-    "70_female": "Aliene",
-    "70_male": "Alien",
-    "71_female": "Calamaro",
+    "70_female": "Aliena",
+    "70_male": "Alieno",
+    "71_female": "Piovra",
     "71_male": "Polpo",
     "72_female": "Pinguino",
     "72_male": "Pinguino",
     "73_female": "Pesce",
     "73_male": "Pesce",
-    "74_female": "Pesci tropicali",
-    "74_male": "Pesci tropicali",
+    "74_female": "Pesce tropicale",
+    "74_male": "Pesce tropicale",
     "75_female": "Pesce palla",
     "75_male": "Pesce palla",
     "76_female": "Medusa",
@@ -2437,27 +2437,27 @@
     "78_male": "Balena",
     "79_female": "Balena",
     "79_male": "Balena",
-    "7_female": "Coniglio",
+    "7_female": "Coniglia",
     "7_male": "Coniglio",
     "80_female": "Gambero",
     "80_male": "Gambero",
-    "81_female": "Aragosta",
-    "81_male": "Aragosta",
+    "81_female": "Astice",
+    "81_male": "Astice",
     "82_female": "Delfino",
     "82_male": "Delfino",
-    "83_female": "Phoenix",
-    "83_male": "Phoenix",
+    "83_female": "Fenice",
+    "83_male": "Fenice",
     "84_female": "Diplodocus",
     "84_male": "Diplodocus",
     "85_female": "Lumaca",
     "85_male": "Lumaca",
     "86_female": "Granchio",
     "86_male": "Granchio",
-    "87_female": "Sconosciuto",
+    "87_female": "Cerva",
     "87_male": "Cervo",
     "88_female": "Bufalo d'acqua",
     "88_male": "Bufalo d'acqua",
-    "89_female": "Addio",
+    "89_female": "Bisonte",
     "89_male": "Bisonte",
     "8_female": "Mucca",
     "8_male": "Bue",
@@ -2467,21 +2467,21 @@
     "91_male": "Gorilla",
     "92_female": "Pulcino",
     "92_male": "Pulcino",
-    "93_female": "Tasso",
+    "93_female": "Ratto",
     "93_male": "Ratto",
     "94_female": "Merlo",
     "94_male": "Merlo",
     "95_female": "Corvo",
     "95_male": "Corvo",
-    "96_female": "Asino",
+    "96_female": "Asina",
     "96_male": "Asino",
     "97_female": "Oca",
     "97_male": "Oca",
-    "98_female": "Momento",
-    "98_male": "Momento",
+    "98_female": "Alce",
+    "98_male": "Alce",
     "99_male": "Jack-o'-lantern",
     "99_female": "Jack-o'-lantern",
-    "9_female": "Maiale",
+    "9_female": "Scrofa",
     "9_male": "Maiale"
   },
   "petNameGenders": {
@@ -2490,7 +2490,7 @@
     "100_male": "male",
     "100_female": "male",
     "101_male": "male",
-    "101_female": "male",
+    "101_female": "female",
     "102_male": "male",
     "102_female": "female",
     "103_male": "male",
@@ -2500,8 +2500,8 @@
     "11_female": "male",
     "11_male": "male",
     "12_female": "female",
-    "12_male": "female",
-    "13_female": "male",
+    "12_male": "male",
+    "13_female": "female",
     "13_male": "male",
     "14_female": "female",
     "14_male": "female",
@@ -2509,11 +2509,11 @@
     "15_male": "male",
     "16_female": "female",
     "16_male": "female",
-    "17_female": "male",
+    "17_female": "female",
     "17_male": "male",
     "18_female": "female",
     "18_male": "male",
-    "19_female": "male",
+    "19_female": "female",
     "19_male": "male",
     "1_female": "female",
     "1_male": "male",
@@ -2529,7 +2529,7 @@
     "24_male": "female",
     "25_female": "male",
     "25_male": "male",
-    "26_female": "male",
+    "26_female": "female",
     "26_male": "male",
     "27_female": "male",
     "27_male": "male",
@@ -2565,7 +2565,7 @@
     "40_male": "male",
     "41_female": "male",
     "41_male": "male",
-    "42_female": "male",
+    "42_female": "female",
     "42_male": "male",
     "43_female": "male",
     "43_male": "male",
@@ -2573,23 +2573,23 @@
     "44_male": "male",
     "45_female": "male",
     "45_male": "male",
-    "46_female": "male",
+    "46_female": "female",
     "46_male": "male",
     "47_female": "female",
     "47_male": "female",
     "48_female": "male",
     "48_male": "male",
-    "49_female": "male",
+    "49_female": "female",
     "49_male": "male",
     "4_female": "female",
     "4_male": "male",
-    "50_female": "male",
+    "50_female": "female",
     "50_male": "male",
     "51_female": "female",
     "51_male": "female",
     "52_female": "male",
     "52_male": "male",
-    "53_female": "male",
+    "53_female": "female",
     "53_male": "male",
     "54_female": "male",
     "54_male": "male",
@@ -2597,7 +2597,7 @@
     "55_male": "female",
     "56_female": "female",
     "56_male": "female",
-    "57_female": "male",
+    "57_female": "female",
     "57_male": "male",
     "58_female": "female",
     "58_male": "female",
@@ -2613,23 +2613,23 @@
     "62_male": "female",
     "63_female": "male",
     "63_male": "male",
-    "64_female": "male",
+    "64_female": "female",
     "64_male": "male",
     "65_female": "male",
     "65_male": "male",
-    "66_female": "male",
+    "66_female": "female",
     "66_male": "male",
     "67_female": "female",
     "67_male": "male",
     "68_female": "female",
-    "68_male": "female",
+    "68_male": "male",
     "69_female": "female",
     "69_male": "male",
     "6_female": "male",
     "6_male": "male",
     "70_female": "female",
     "70_male": "male",
-    "71_female": "male",
+    "71_female": "female",
     "71_male": "male",
     "72_female": "male",
     "72_male": "male",
@@ -2647,16 +2647,16 @@
     "78_male": "female",
     "79_female": "female",
     "79_male": "female",
-    "7_female": "male",
+    "7_female": "female",
     "7_male": "male",
     "80_female": "male",
     "80_male": "male",
-    "81_female": "female",
-    "81_male": "female",
+    "81_female": "male",
+    "81_male": "male",
     "82_female": "male",
     "82_male": "male",
-    "83_female": "male",
-    "83_male": "male",
+    "83_female": "female",
+    "83_male": "female",
     "84_female": "male",
     "84_male": "male",
     "85_female": "female",
@@ -2667,7 +2667,7 @@
     "87_male": "male",
     "88_female": "male",
     "88_male": "male",
-    "89_female": "female",
+    "89_female": "male",
     "89_male": "male",
     "8_female": "female",
     "8_male": "male",
@@ -2683,7 +2683,7 @@
     "94_male": "male",
     "95_female": "male",
     "95_male": "male",
-    "96_female": "male",
+    "96_female": "female",
     "96_male": "male",
     "97_female": "female",
     "97_male": "female",
@@ -2691,7 +2691,7 @@
     "98_male": "male",
     "99_male": "male",
     "99_female": "male",
-    "9_female": "male",
+    "9_female": "female",
     "9_male": "male"
   },
   "potions": {
@@ -2704,81 +2704,81 @@
     "14": "Pozione scaduta",
     "15": "Pozione magica",
     "16": "Pozione mocciosa",
-    "17": "Pozione ultima",
-    "18": "Pozione scossa",
+    "17": "Pozione definitiva",
+    "18": "Pozione agitata",
     "19": "Pozione di forza",
     "2": "Pozione semplice",
     "20": "Pozione esplosiva",
     "21": "Pozione di velocità",
     "22": "Pozione curativa",
-    "23": "Pozione di cura ultima",
+    "23": "Pozione curativa definitiva",
     "24": "Pozione di guarigione",
-    "25": "Pozione tropicale",
-    "26": "Bicchiere di Latte",
+    "25": "Bevanda tropicale",
+    "26": "Bicchiere di latte",
     "27": "Biberon",
     "28": "Tè",
-    "29": "Cafe",
+    "29": "Caffè",
     "3": "Pozione",
     "30": "Alcol",
-    "31": "Zuppa di nonna",
-    "32": "Acqua Purificata",
-    "33": "Vino Rosso",
+    "31": "Zuppa della nonna",
+    "32": "Acqua purificata",
+    "33": "Vino rosso",
     "34": "Essenza di pollame n°5",
     "35": "Kyurburant",
     "36": "Succo",
-    "37": "Ghiaccioli sciolti",
+    "37": "Cubetti di ghiaccio sciolti",
     "38": "Sakè",
     "39": "Mate",
     "4": "Grande pozione",
-    "40": "Sciabola champagne",
+    "40": "Champagne sciabolato",
     "41": "Succo di calze",
     "42": "Baci'Kolpi",
-    "43": "L'armi dell'avversario",
+    "43": "Lacrime dell'avversario",
     "44": "Pozione di sangue di lupo",
     "45": "Bevanda con coca",
     "46": "Olio di ghost pepper",
     "47": "Pozione della morte che uccide",
-    "48": "Succo di batterie",
+    "48": "Succo di batteria",
     "49": "Olio di noci",
     "5": "Superpozione",
     "50": "Bevanda di coraggio",
     "51": "Spinaci",
     "52": "Succo di kiwi",
-    "53": "Succo di Banana",
+    "53": "Succo di banana",
     "54": "Friandwill",
     "55": "Fonduta invernale",
-    "56": "Crema di nocciole",
+    "56": "Crema spalmabile",
     "57": "Pozione di sangue di drago",
     "58": "Pozione di resistenza estrema",
-    "59": "Sapone a bolle",
+    "59": "Pozione a bolle",
     "6": "Pozione verde",
     "60": "Sudore",
-    "61": "Pozione no potabile",
+    "61": "Pozione non potabile",
     "62": "Pozione di mare",
     "63": "Pozione vuota",
     "64": "Pozione riciclabile",
     "65": "Pozione rovesciata",
     "66": "Bubble tea",
-    "67": "Succo d'Arancia",
+    "67": "Succo d'arancia",
     "68": "Succo di mela",
     "69": "Miele",
-    "7": "Pozione strana",
+    "7": "Pozione dubbia",
     "70": "Zuppa di cipolle",
     "71": "Super Nariwa",
-    "72": "Succo di fulmini",
+    "72": "Succo di temporale",
     "73": "Espresso",
-    "74": "Pozione rovesciata",
+    "74": "Pozione sbalorditiva",
     "75": "Succo di cactus",
-    "76": "Acqua di doccia",
+    "76": "Acqua della doccia",
     "77": "SP 95",
-    "78": "Acqua saponosa",
-    "79": "Rosea del mattino",
+    "78": "Acqua saponata",
+    "79": "Rugiada del mattino",
     "8": "Pozione fumante",
     "80": "Acqua di stalattiti",
     "81": "Inchiostro",
     "82": "Bava sul cuscino",
-    "83": "Gocce di Pioggia",
-    "84": "Anima di fenice",
+    "83": "Gocce di pioggia",
+    "84": "Essenza di fenice",
     "85": "Sostanza sconosciuta",
     "86": "Cocktail tonico",
     "87": "Rum",
@@ -2790,29 +2790,29 @@
     "92": "Bava di troll",
     "93": "Lacrima di titano",
     "94": "Barretta ChocoChoc",
-    "95": "Incredibile pozione Mega Velocità",
-    "96": "Tisana calda",
-    "97": "Infusione rapida",
+    "95": "Pozione mega incredibile di velocità",
+    "96": "Tisana tiepida",
+    "97": "Infuso rapido",
     "98": "Tisana medicinale",
     "99": "Infuso di lucidità",
     "100": "Zuppa calda",
     "102": "Balsamo cicatrizzante"
   },
   "weapons": {
-    "0": "Pugni",
+    "0": "Pugno",
     "1": "Fulmine di Zeus",
     "10": "Spada di legno",
-    "100": "La sentenza della Morte",
+    "100": "Sentenza della Mietitrice",
     "11": "Pistola vuota",
-    "12": "Siringa sporca",
+    "12": "Siringa infetta",
     "13": "Bomba",
-    "14": "Chitarra lorda",
+    "14": "Chitarra pesante",
     "15": "Paio di pugnali",
     "16": "Piccone",
-    "17": "Massa",
+    "17": "Mazza",
     "18": "Bastone",
-    "19": "Vecchio coltello",
-    "2": "Utensili usati",
+    "19": "Coltello antico",
+    "2": "Attrezzi logori",
     "20": "Ramo flessibile",
     "21": "Piccone danneggiato",
     "22": "Arco",
@@ -2820,11 +2820,11 @@
     "24": "Forbici",
     "25": "Pugnale fragile",
     "26": "Bastone di hockey",
-    "27": "Scimitarra",
+    "27": "Sciabola",
     "28": "Martello da combattimento",
     "29": "Coltello di principiante",
     "3": "Storditore",
-    "30": "Guantoni da boxe",
+    "30": "Guantone da boxe",
     "31": "Pugno rinforzato",
     "32": "Canna da pesca da principiante",
     "33": "Vecchio coltello",
@@ -2838,32 +2838,32 @@
     "40": "Spada di diamante",
     "41": "Spada sharpness 4",
     "42": "Pistola carica",
-    "43": "Cetriolo",
+    "43": "Cetriolino",
     "44": "Mazzo di rose",
     "45": "Banana",
     "46": "Vecchio grimorio",
     "47": "Palla di neve",
     "48": "Arco da cavaliere",
-    "49": "Arco del soldato",
+    "49": "Arco da soldato",
     "5": "Martello",
-    "50": "Arco per principianti",
+    "50": "Arco da principiante",
     "51": "Arco dell'eroe",
     "52": "Rasoio",
     "53": "Sedia",
-    "54": "Mattoncino",
-    "55": "Coltello della forchetta",
+    "54": "Mattone",
+    "55": "Forchettacoltello",
     "56": "Spada Kokiri",
     "57": "Estintore",
     "58": "Grosso libro",
     "59": "Siringa",
-    "6": "Coltello singolo",
+    "6": "Coltello semplice",
     "60": "Siringa contaminata",
     "61": "Siringa sporca",
     "62": "Bio-Arma",
-    "63": "Bomba nucleare",
-    "64": "Accendino",
+    "63": "Bomba atomica",
+    "64": "Bruciatore",
     "65": "Piu Piu",
-    "66": "Mazza laser",
+    "66": "Beat Saber",
     "67": "Spada reale",
     "68": "Artiglio",
     "69": "Ines'word",
@@ -2872,12 +2872,12 @@
     "71": "Spada di Ragnell",
     "72": "Pallone di fluxball",
     "73": "Tritacarne",
-    "74": "Anima demoniaca",
+    "74": "Anima del demone",
     "75": "Boomerang",
     "76": "Voltascia",
     "77": "Sabotaggio dell'ossigeno",
-    "78": "Potere di l'amicizia",
-    "79": "Ombrello di nonna",
+    "78": "Potere dell'amicizia",
+    "79": "Ombrello della nonna",
     "8": "Piercingasitore",
     "80": "Scettro a 100 incantesimi",
     "81": "Exagide",
@@ -2885,21 +2885,21 @@
     "83": "Parolacce",
     "84": "Cacciavite sonico",
     "85": "Potere dell'amore",
-    "86": "Masco di Mojaro",
+    "86": "Maschera Mojaro",
     "87": "Plothammer",
-    "88": "Ala sinistra d'Icare",
+    "88": "Ala sinistra di Icaro",
     "89": "La spada del drago",
     "9": "Chiave arrugginita",
     "90": "Corno di unicorno",
     "91": "Bacchetta di Fibonacci",
     "92": "Game Over",
-    "93": "Asciugamano da Cuoco",
+    "93": "Strofinaccio del cuoco",
     "94": "Polvere di scheletro",
     "95": "Lama dell'aura d'argento",
     "96": "Electektron",
-    "97": "Lama di fenice",
+    "97": "Lama della fenice",
     "98": "Spada di gelo",
-    "99": "Serre d'Aigle"
+    "99": "Artiglio d'aquila"
   },
   "foods": {
     "herbivorousFood_one": "insalata",
@@ -2924,62 +2924,68 @@
   },
   "talisman": {
     "anchor": "{emote:expedition.talisman} **Talismano di Ancoraggio**",
-    "clone": "{emote:expedition.cloneTalisman} **Talismano di clonazione**",
-    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Cuore di silvestro**",
+    "clone": "{emote:expedition.cloneTalisman} **Talismano di Clonazione**",
+    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Cuore Silvestre**",
     "veil": "{emote:expedition.veilTalisman} **Talismano del Velo**"
   },
   "ordinals": {
-    "get_feminine_ordinal_one": "1a",
-    "get_feminine_ordinal_other": "{{count}}th",
-    "get_ordinal_one": "1a",
-    "get_ordinal_other": "{{count}}th"
+    "get_feminine_ordinal_one": "{{count}}ª",
+    "get_feminine_ordinal_two": "{{count}}ª",
+    "get_feminine_ordinal_few": "{{count}}ª",
+    "get_feminine_ordinal_many": "{{count}}ª",
+    "get_feminine_ordinal_other": "{{count}}ª",
+    "get_ordinal_one": "{{count}}º",
+    "get_ordinal_two": "{{count}}º",
+    "get_ordinal_few": "{{count}}º",
+    "get_ordinal_many": "{{count}}º",
+    "get_ordinal_other": "{{count}}º"
   },
   "guilds": {
-    "levelUpTitle": "{emote:unitValues.xp} La gilda {{guild}} sta salendo di livello!",
+    "levelUpTitle": "{emote:unitValues.xp} La gilda {{guild}} sale di livello!",
     "levelUpDesc": "La gilda è ora di livello **{{level, number}}**!"
   },
   "players": {
-    "koTitle": "{{pseudo}}, sei al tappeto!",
-    "koDesc": "{emote:effects.dead} Usa {command:respawn} per ripartire subito con il **{{percent, number}}%** dei tuoi punti vita.\nCon il riposo recuperi vita a poco a poco. Avrai di nuovo tutta la vita {{time}}.",
-    "koDmTitle": "Il tuo viaggio si è interrotto",
-    "koDmDesc": "{emote:effects.dead} Sei al tappeto. Puoi rimetterti subito in cammino con il **{{percent, number}}%** dei tuoi punti vita usando {command:respawn}.\n\nSe resti a terra, riprenderai le forze a poco a poco. Avrai di nuovo tutti i punti vita {{time}}.",
+    "koTitle": "{{pseudo}}, siete al tappeto!",
+    "koDesc": "{emote:effects.dead} Potete ripartire subito con il **{{percent, number}}%** della vostra vita grazie a {command:respawn}.\nRecuperate le forze a poco a poco. Avrete di nuovo tutta la vita {{time}}.",
+    "koDmTitle": "Il vostro viaggio si è interrotto",
+    "koDmDesc": "{emote:effects.dead} Siete al tappeto. Potete rimettervi subito in cammino con il **{{percent, number}}%** della vostra vita usando {command:respawn}.\n\nSe preferite restare a terra, riprenderete le forze a poco a poco. Avrete di nuovo tutta la vita {{time}}.",
     "leavePVEIslandTitle": "{{pseudo}}, svenimento",
-    "leavePVEIslandDescStart": "{emote:effects.confounded} Sentite che le vostre forze si stanno esaurendo, siete allo stremo delle forze. Si sviene sul pavimento...\n\n{emote:unitValues.lostMoney} Denaro perso: **{{moneyLost, number}}**",
+    "leavePVEIslandDescStart": "{emote:effects.confounded} Sentite le forze abbandonarvi, siete allo stremo. Svenite a terra...\n\n{emote:unitValues.lostMoney} Denaro perso: **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Punti gilda persi: **{{guildPointsLost, number}}**",
-    "leavePVEIslandDescEnd": "\n\nUna barca vi preleverà e vi riporterà su una costa della terraferma.",
+    "leavePVEIslandDescEnd": "\n\nUna barca viene a prendervi e vi riporta su una costa del continente principale.",
     "levelUp": {
-      "title": "{{pseudo}}, stai salendo di livello!",
-      "description": "{emote:unitValues.xp} Ora sei al livello **{{level, number}}**!\n\n",
+      "title": "{{pseudo}}, salite di livello!",
+      "description": "{emote:unitValues.xp} Ora siete al livello **{{level, number}}**!\n\n",
       "rewards": {
         "healthRestored": "{emote:unitValues.health} | La vostra vita è stata ripristinata.",
-        "fightUnlocked": "{emote:unitValues.attack} | Battaglie sbloccate con i comandi {command:fight} e {command:fighthistory} ! Per ulteriori informazioni sulle battaglie, eseguire il comando {command:help}.",
-        "guildUnlocked": "{emote:other.guild} | Gilde sbloccate con i comandi {command:guild}, {command:guildcreate}, {command:guildinvite}, {command:guildleave}, {command:guilddailybonus}, {command:guildkick} e molto altro! Per maggiori informazioni sulle gilde, utilizzate il comando {command:help}.",
-        "classUnlocked": "{emote:commands.classes} | Classi sbloccate con i comandi {command:classes} e {command:classesinfo} ! Per ulteriori informazioni sulle classi, utilizzare il comando {command:help}.",
-        "classTier": "{emote:commands.classes} | Classi di livello {{tier}} sbloccate! Per ulteriori informazioni sulle classi, utilizzare i comandi {command:classesinfo} e {command:help}.",
-        "newMissionSlot": "{emote:missions.sideMission} | Nuovo slot di missione sbloccato! Per ulteriori informazioni sulle missioni, utilizzare il comando {command:missions}.",
-        "pveUnlocked": "{emote:other.island} | Accesso alle isole remote sbloccate! Incontratevi in un punto di ristoro per vivere nuove avventure!",
+        "fightUnlocked": "{emote:unitValues.attack} | Combattimenti sbloccati con i comandi {command:fight} e {command:fighthistory}! Per maggiori informazioni sui combattimenti, usate il comando {command:help}.",
+        "guildUnlocked": "{emote:other.guild} | Gilde sbloccate con i comandi {command:guild}, {command:guildcreate}, {command:guildinvite}, {command:guildleave}, {command:guilddailybonus}, {command:guildkick} e molto altro! Per maggiori informazioni sulle gilde, usate il comando {command:help}.",
+        "classUnlocked": "{emote:commands.classes} | Classi sbloccate con i comandi {command:classes} e {command:classesinfo}! Per maggiori informazioni sulle classi, usate il comando {command:help}.",
+        "classTier": "{emote:commands.classes} | Classi di livello {{tier}} sbloccate! Per maggiori informazioni sulle classi, usate i comandi {command:classesinfo} e {command:help}.",
+        "newMissionSlot": "{emote:missions.sideMission} | Nuovo slot di missione sbloccato! Per maggiori informazioni sulle vostre missioni, usate il comando {command:missions}.",
+        "pveUnlocked": "{emote:other.island} | Accesso alle isole lontane sbloccato! Recatevi vicino a uno specchio d'acqua per vivere nuove avventure!",
         "statsIncreased": "{emote:other.increase} | Statistiche migliorate."
       }
     }
   },
   "petReceived": {
-    "genericGiveTitle": "{{pseudo}}, ottenere un animale domestico",
-    "genericGiveNoSlot": "Si ottiene un nuovo animale domestico: **{{pet}}**. Tuttavia, non avete spazio per lui.",
-    "genericGiveGuild": "Si ottiene un nuovo animale domestico: **{{pet}}**. Mettilo nella capanna della gilda.",
-    "genericGivePlayer": "Si ottiene un nuovo animale domestico: **{{pet}}**. Si decide di portarlo con sé.",
+    "genericGiveTitle": "{{pseudo}}, nuovo famiglio",
+    "genericGiveNoSlot": "Ottenete un nuovo famiglio: **{{pet}}**. Tuttavia, non avete posto per accoglierlo.",
+    "genericGiveGuild": "Ottenete un nuovo famiglio: **{{pet}}**. Lo sistemate nel rifugio della gilda.",
+    "genericGivePlayer": "Ottenete un nuovo famiglio: **{{pet}}**. Decidete di portarlo con voi.",
     "iridescent_m": "{emote:other.iridescentPet} Porta i colori dell'aurora: **è iridescente**!",
     "iridescent_f": "{emote:other.iridescentPet} Porta i colori dell'aurora: **è iridescente**!"
   },
   "pveMapsStory": {
     "1001": {
-      "forestTroll": "Si entra nella Foresta del Crepuscolo, dove la cenere vulcanica danza nell'aria come una neve grigiastra. La scarsa visibilità obbliga a camminare con cautela tra gli alberi centenari dai tronchi anneriti. All'improvviso, un crepitio ovattato rompe l'inquietante silenzio. I rami si piegano e si spezzano sotto l'immenso peso. Attraverso il velo di cenere, emerge una figura massiccia: un troll colossale, con la pelle ruvida imbrattata di fuliggine vulcanica. I suoi occhi luminosi perforano l'oscurità polverosa mentre emette un ruggito che scuote gli alberi circostanti. Questo primitivo guardiano della foresta chiaramente non sopporta la vostra intrusione nel suo dominio...",
-      "slimyMutant": "Più ci si addentra nella Foresta del Crepuscolo, più l'atmosfera diventa opprimente. La cenere vulcanica sembra assorbire ogni suono, creando un silenzio quasi soprannaturale. Poi notate qualcosa di strano: la vostra stessa ombra sembra muoversi indipendentemente dai vostri movimenti. Vi girate bruscamente e scoprite, con orrore, una massa gelatinosa e verdastra che si muove lentamente verso di voi. Ma la cosa più inquietante è che inizia ad assumere il vostro aspetto, copiando i vostri lineamenti, i vostri vestiti e persino le vostre armi. Il mutante melma vi osserva con i vostri stessi occhi, un sorriso maligno che distorce quello che dovrebbe essere il vostro volto. Questo mimetismo perfetto rende la battaglia imminente ancora più destabilizzante..."
+      "forestTroll": "Vi addentrate nella Foresta del Crepuscolo, dove la cenere vulcanica danza nell'aria come una neve grigiastra. La scarsa visibilità vi obbliga ad avanzare con cautela tra gli alberi centenari dai tronchi anneriti. All'improvviso, uno scricchiolio sordo rompe l'inquietante silenzio. I rami si piegano e si spezzano sotto un peso immenso. Attraverso il velo di cenere, emerge una sagoma massiccia: un troll colossale, con la pelle ruvida imbrattata di fuliggine vulcanica. I suoi occhi rosseggianti trafiggono l'oscurità polverosa mentre emette un ruggito che scuote gli alberi circostanti. Questo primitivo guardiano della foresta chiaramente non gradisce la vostra intrusione nel suo dominio...",
+      "slimyMutant": "Più avanzate nella Foresta del Crepuscolo, più l'atmosfera diventa opprimente. La cenere vulcanica sembra assorbire ogni suono, creando un silenzio quasi soprannaturale. È allora che notate qualcosa di strano: la vostra stessa ombra sembra muoversi indipendentemente dai vostri movimenti. Vi girate bruscamente e scoprite, con orrore, una massa gelatinosa e verdastra che ondeggia lentamente verso di voi. Ma la cosa più inquietante è che inizia ad assumere il vostro aspetto, copiando i vostri lineamenti, i vostri vestiti e persino le vostre armi. Il Mutante fangoso vi osserva con i vostri stessi occhi, un sorriso maligno che distorce quello che dovrebbe essere il vostro volto. Questo mimetismo perfetto rende la battaglia imminente ancora più destabilizzante..."
     },
     "1002": {
       "skeleton": "Mentre avanzate sul sentiero, le rovine di un antico villaggio compaiono all'orizzonte. A prima vista il luogo sembra tranquillo, nonostante i tetti crollati. Avanzate con cautela tra le case diroccate, scrutando ogni angolo nella speranza di trovare un segno di vita. All'improvviso, alla svolta di un vicolo, vi bloccate. Uno schiocco secco risuona sul selciato. Davanti a voi si erge uno scheletro dallo sguardo vuoto, armato fino ai denti, che sembra deciso a menare le mani..."
     },
     "1003": {
-      "spider": "Arrivate all'ingresso di una miniera abbandonata, la cui struttura in legno invecchiato impedisce alle pareti di crollare. Entrate, pulendo le numerose ragnatele e esplorando le gallerie. Più si va avanti, più piccoli ragni si affollano intorno ai piedi. Costretti a calpestarli, le grida spaventate di queste piccole creature riecheggiano nella caverna. Sentite il terreno vibrare quando qualcosa di grosso si avvicina ad alta velocità, nientemeno che un abominevole ragno di dimensioni immense. Vedendo i cadaveri dei suoi figli ai vostri piedi, urla di rabbia e vi carica."
+      "spider": "Arrivate all'ingresso di una miniera abbandonata, la cui struttura in legno invecchiato impedisce alle pareti di crollare. Entrate, togliendo di mezzo le numerose ragnatele, ed esplorate le gallerie. Più avanzate, più ragni minuscoli si ammassano intorno ai vostri piedi. Siete costretti a calpestarli, e le grida di spavento di queste piccole creature riecheggiano nella caverna. Sentite il terreno vibrare: qualcosa di grosso si avvicina a gran velocità, nientemeno che un abominevole ragno di dimensioni immense. Vedendo i cadaveri dei suoi figli ai vostri piedi, urla di rabbia e si avventa su di voi."
     },
     "1004": {
       "rockGolem": "Mentre arrancate lungo il ripido sentiero, decidete di fare una pausa. Senza fiato, vi lasciate cadere su una roccia, pensando di poter finalmente riposare dopo aver combattuto tutti quei mostri. In quel momento sentite un rumore simile a quello di una frana lontana. Vi rimettete in piedi e davanti ai vostri occhi stupiti emerge dal fianco della montagna un enorme golem di roccia. Sembra lento, ma sapendo che non bisogna mai sottovalutare l'avversario, estraete la vostra arma, pronti ad affrontare questa nuova minaccia..."
@@ -2988,43 +2994,43 @@
       "magmaTitan": "Raccogliendo le forze più profonde, scalate con coraggio il vulcano. Il calore del suolo vi trafigge, ma il vostro valore vi tiene in piedi. L'aria soffocante, carica delle risalite di magma, vi fa girare la testa. A ogni respiro vi assale la nausea. Le vecchie ferite si risvegliano, ogni passo è più pesante del precedente, ma avanzate a ogni costo. Quando credete di essere alla fine delle vostre pene, il suolo trema. Il magma si rapprende, la lava cola e insieme prendono forma. Un'entità si solleva. Un colosso si erge davanti a voi. Il sangue, rovente come questo vulcano, pulsa in voi. Vi preparate all'ultima battaglia."
     },
     "1101": {
-      "whiteWolf": "In questa tundra spietata, ogni passo che si fa affonda nella neve fresca. Il vento gelido vi sferza il viso, mentre la tempesta perenne riduce la visibilità a pochi metri. Gli arti si intorpidiscono gradualmente, nonostante gli sforzi per mantenere la circolazione. Improvvisamente, scorgete una forma scura che si muove silenziosamente attraverso la cortina di neve. Vi bloccate, tutti i vostri sensi sono all'erta. Un ruggito sordo trafigge il vento ululante. Due gelidi occhi blu emergono dalla tempesta, brillando con selvaggia intelligenza. Un lupo bianco, maestoso e imponente, si erge davanti a voi. La sua pelliccia immacolata si fonde perfettamente con l'ambiente circostante e le sue zanne affilate brillano nella penombra. Questo predatore artico vi sta giudicando, valutando se siete una preda o una minaccia. Il suo sguardo penetrante sembra leggere nella vostra anima, mentre si prepara a colpirvi..."
+      "whiteWolf": "In questa tundra spietata, ogni passo che fate affonda in profondità nella neve fresca. Il vento gelido vi sferza il viso, mentre la tempesta perenne riduce la visibilità a pochi metri. Le membra vi si intorpidiscono gradualmente, nonostante gli sforzi per mantenere la circolazione. Improvvisamente, scorgete una forma scura che si muove silenziosamente attraverso la cortina di neve. Vi bloccate, tutti i vostri sensi sono all'erta. Un ringhio sordo trafigge l'ululato del vento. Due gelidi occhi blu emergono dalla tempesta, brillando con selvaggia intelligenza. Un lupo bianco, maestoso e imponente, si erge davanti a voi. La sua pelliccia immacolata si fonde perfettamente con l'ambiente circostante e le sue zanne affilate brillano nella penombra. Questo predatore artico vi sta giudicando, valutando se siete una preda o una minaccia. Il suo sguardo penetrante sembra leggere nella vostra anima, mentre si prepara a balzare..."
     },
     "1102": {
-      "shinyElementary": "Continuate la vostra ricerca di avventure nella Grotta dei Cristalli, un sentiero nel fianco della montagna che conduce ad altri paesaggi. Le magnifiche gemme che spuntano dalle pareti dimostrano che il luogo è all'altezza del suo nome. I vostri passi riecheggiano contro le pareti intorno a voi e il loro suono vi ritorna in mente proprio mentre la vostra immagine si riflette sulle migliaia di gemme. Giocate con l'eco mentre ammirate il luogo, ma all'improvviso un suono che non sembra provenire da voi vi raggiunge i timpani. I cristalli sembrano sbattere l'uno contro l'altro, sempre più forte. All'improvviso, un ammasso di queste pietre assume una forma umanoide grande il doppio di voi. La luce che attraversa questa entità si scompone in un magnifico arcobaleno, ma vista l'aggressività della creatura nei vostri confronti, pensate che sarà necessario porre fine a questa splendida illuminazione."
+      "shinyElementary": "Continuate la vostra ricerca di avventure nella Grotta di cristallo, un sentiero nel fianco della montagna che conduce ad altri paesaggi. Le magnifiche gemme che spuntano dalle pareti dimostrano che il luogo porta bene il suo nome. I vostri passi riecheggiano contro le pareti intorno a voi e il loro suono torna verso di voi, proprio come la vostra immagine che si riflette sulle migliaia di gemme. Giocate con l'eco mentre ammirate il luogo, ma all'improvviso un suono che non sembra provenire da voi vi raggiunge i timpani. I cristalli sembrano sbattere l'uno contro l'altro, sempre più forte. All'improvviso, un ammasso di queste pietre assume una forma umanoide grande il doppio di voi. La luce che attraversa questa entità si scompone in un magnifico arcobaleno, ma vista l'aggressività della creatura nei vostri confronti, ritenete che sarà necessario porre fine a questa splendida illuminazione."
     },
     "1103": {
-      "celestialGuardian": "Vous sortez de la caverne de cristal et vous vous retrouvez ébloui par le soleil qui de reflète sur la neige qui vous entoure. Après plusieurs secondes pour vous habituer à la luminosité, vous apercevez des centaines de marches qui mènent à deux gigantesques portes entourées de deux statues tout aussi grandes. Vous ne comptez pas vous arrêter en si bon chemin, donc vous commencez à gravir difficilement les marches les unes après les autres. Vous faites attention à ne pas déraper sur les pierres rendues glissantes par la glace qui s'est formée dessus. Après plusieurs minutes de marche intense, vous arrivez aux pieds de la construction. Les inscriptions sur les portes ne vous sont pas familières: en effet, elles sont rédigées dans une écriture qui vous est inconnue. En tout cas, les portes sont sur votre chemin, et il vous faut les franchir pour avancer. Vous tentez donc de poser votre paume sur la pierre froide, et soudain, un mécanisme s'active et les portes commencent à grincer. Après plusieurs secondes, les portes sont enfin totalement ouvertes, mais le mécanisme ne s'arrête pourtant pas de faire du bruit. C'est alors qu'en vous retournant sur votre droite, vous remarquez que la statue commence à bouger et attraper un marteau qui est à son échelle..."
+      "celestialGuardian": "Uscite dalla Grotta di cristallo e rimanete abbagliati dal sole che si riflette sulla neve tutt'intorno a voi. Dopo qualche secondo per abituarvi alla luce, scorgete centinaia di gradini che conducono a due porte gigantesche, affiancate da due statue altrettanto grandi. Non avete intenzione di fermarvi proprio sul più bello, quindi cominciate a salire faticosamente i gradini, uno dopo l'altro. Fate attenzione a non slittare sulle pietre rese scivolose dal ghiaccio che vi si è formato sopra. Dopo diversi minuti di intensa salita, arrivate ai piedi della costruzione. Le iscrizioni sulle porte non vi sono familiari: sono infatti redatte in una scrittura che non conoscete. In ogni caso, le porte sono sulla vostra strada e dovete varcarle per proseguire. Provate quindi a posare il palmo sulla pietra fredda e, all'improvviso, un meccanismo si attiva e le porte cominciano a cigolare. Dopo diversi secondi, le porte sono finalmente del tutto aperte, eppure il meccanismo non smette di fare rumore. È allora che, voltandovi verso destra, notate che la statua comincia a muoversi e ad afferrare un martello fatto a sua misura..."
     },
     "1104": {
-      "maleIceDragon": "La scalata della vetta innevata vi ha lasciato esausti. A questa altitudine vertiginosa, ogni respiro è una battaglia contro l'aria rarefatta che brucia i polmoni. I vostri passi scricchiolano sulla neve indurita da venti violenti che minacciano di farvi perdere l'equilibrio in qualsiasi momento. Proprio quando pensate di aver raggiunto la vetta, la terra trema sotto i vostri piedi. Un boato titanico squarcia l'aria gelida, così potente da provocare una valanga in lontananza. Guardando le nuvole basse, vedete un'ombra gigantesca che si libra sopra di voi. Improvvisamente, precipita sulla terra con uno schianto assordante. Un colossale drago di ghiaccio atterra di fronte a voi, con le sue scaglie cristalline che scintillano come mille diamanti. Il suo respiro trasforma istantaneamente l'aria in nebbia ghiacciata, mentre i suoi occhi blu artico vi fissano con un'intelligenza millenaria. Questo signore delle vette ha deciso che la vostra intrusione nel suo dominio merita una risposta... definitiva."
+      "maleIceDragon": "La scalata del Picco innevato vi ha lasciato esausti. A questa altitudine vertiginosa, ogni respiro è una battaglia contro l'aria rarefatta che brucia i polmoni. I vostri passi scricchiolano sulla neve indurita da venti violenti che minacciano di farvi perdere l'equilibrio in qualsiasi momento. Proprio quando pensate di aver raggiunto la vetta, la terra trema sotto i vostri piedi. Un ruggito titanico squarcia l'aria gelida, così potente da provocare una valanga in lontananza. Alzando gli occhi verso le nuvole basse, vedete un'ombra gigantesca che si libra sopra di voi. Improvvisamente, precipita sulla terra con uno schianto assordante. Un colossale drago di ghiaccio atterra di fronte a voi, con le sue scaglie cristalline che scintillano come mille diamanti. Il suo respiro trasforma istantaneamente l'aria in nebbia ghiacciata, mentre i suoi occhi blu artico vi fissano con un'intelligenza millenaria. Questo signore delle vette ha deciso che la vostra intrusione nel suo dominio merita una risposta... definitiva."
     },
     "1105": {
-      "crocodile": "Ci si avvicina con cautela alle sponde del lago sotterraneo, incuriositi da questo mistero geologico. Come possono queste acque rimanere liquide a temperature così basse? La temperatura ambientale normalmente trasformerebbe questo lago in un solido blocco di ghiaccio. Ci si inginocchia per esaminare l'acqua scura, cercando di svelare il segreto della sua abissale profondità. Proprio in quel momento, una serie di bolle sale lentamente in superficie, disturbando lo specchio perfetto del lago. Si indietreggia istintivamente quando all'improvviso l'acqua inizia a ribollire violentemente. Dalle profondità emerge un mostruoso muso, armato di zanne preistoriche. Un coccodrillo gigante, adattato al freddo estremo da migliaia di anni di evoluzione, emerge dalla sua tana acquatica. La sua pelle spessa e squamosa porta i segni di innumerevoli battaglie. I suoi occhi gialli, freddi come il ghiaccio che lo circonda, vi fissano con l'implacabile pazienza di un perfetto predatore. È sopravvissuto in queste acque misteriose divorando tutto ciò che osa avvicinarsi al suo territorio..."
+      "crocodile": "Vi avvicinate con cautela alle sponde del Lago sotterraneo, incuriositi da questo mistero geologico. Come possono queste acque rimanere liquide a temperature così basse? La temperatura ambientale normalmente trasformerebbe questo lago in un solido blocco di ghiaccio. Vi inginocchiate per esaminare l'acqua scura, cercando di svelare il segreto della sua abissale profondità. Proprio in quel momento, una serie di bolle sale lentamente in superficie, disturbando lo specchio perfetto del lago. Indietreggiate istintivamente quando all'improvviso l'acqua inizia a ribollire violentemente. Dalle profondità emergono fauci mostruose, armate di zanne preistoriche. Un coccodrillo gigante, adattato al freddo estremo da migliaia di anni di evoluzione, emerge dalla sua tana acquatica. La sua pelle spessa e squamosa porta i segni di innumerevoli battaglie. I suoi occhi gialli, freddi come il ghiaccio che lo circonda, vi fissano con l'implacabile pazienza di un perfetto predatore. È sopravvissuto in queste acque misteriose divorando tutto ciò che osava avvicinarsi al suo territorio..."
     },
     "1106": {
-      "yukiOnna": "Si entra nelle rovine del villaggio devastato, dove il silenzio opprimente è rotto solo dal mesto sibilo del vento attraverso le strutture crollate. Ogni passo risuona stranamente in questa desolazione, come se le pietre stesse conservassero la memoria di tragedie passate. Esplorate con cautela le macerie, cercando di immaginare la prosperità che un tempo regnava qui. All'improvviso, una melodia cristallina fluttua nell'aria gelida, così bella che vi attira irresistibilmente verso la sua fonte. All'angolo di una casa crollata, intravedete una figura eterea di straordinaria bellezza. Una donna con un kimono bianco immacolato sembra scivolare sulla neve senza lasciare traccia. I suoi lunghi capelli neri fluttuano in una brezza invisibile, mentre la sua pelle d'alabastro risplende di una luminosità spettrale. Ma quando gira il viso verso di voi, vi rendete conto con orrore che i suoi occhi sono due fasci di gelido nulla. Lo Yuki-Onna, spirito vendicativo delle montagne innevate, rivela un ghigno che promette una morte tanto bella quanto terribile."
+      "yukiOnna": "Entrate nelle rovine del Villaggio devastato, dove il silenzio opprimente è rotto solo dal mesto sibilo del vento attraverso le strutture crollate. Ogni passo risuona stranamente in questa desolazione, come se le pietre stesse conservassero la memoria di tragedie passate. Esplorate con cautela le macerie, cercando di immaginare la prosperità che un tempo regnava qui. All'improvviso, una melodia cristallina fluttua nell'aria gelida, così bella che vi attira irresistibilmente verso la sua fonte. All'angolo di una casa crollata, intravedete una figura eterea di straordinaria bellezza. Una donna con un kimono bianco immacolato sembra scivolare sulla neve senza lasciare traccia. I suoi lunghi capelli neri fluttuano in una brezza invisibile, mentre la sua pelle d'alabastro risplende di una luminosità spettrale. Ma quando gira il viso verso di voi, vi rendete conto con orrore che i suoi occhi sono due pozzi di gelido nulla. La Yuki-Onna, spirito vendicativo delle montagne innevate, vi rivela un ghigno che promette una morte tanto bella quanto terribile."
     },
     "1107": {
-      "femaleIceDragon": "Vi fate strada in questa regione inesplorata, guidati da curiosità mista ad apprensione. La parete di ghiaccio davanti a voi riflette una figura così imponente da sfidare l'immaginazione. Più ci si avvicina nel buio gelido, più ci si rende conto delle dimensioni della creatura nascosta dietro questa barriera. Improvvisamente, nel ghiaccio appaiono delle crepe che si allargano come ragnatele. Un ruggito sordo fa vibrare le pareti di roccia. La parete esplode con uno schianto apocalittico, scagliando enormi blocchi di ghiaccio. Attraverso questa cortina di cristalli frantumati emerge la più maestosa delle creature: un drago di ghiaccio di proporzioni faraoniche. La sua presenza sembra imponente, le sue ali ripiegate quasi toccano le volte di pietra. Ha una bellezza terrificante, le sue scaglie iridescenti catturano la debole luce in arcobaleni ghiacciati. I suoi occhi, di un blu profondo come l'abisso, brillano di antica saggezza e di furia materna. Dietro di lei si intravede un gigantesco uovo dalla lucentezza perlacea, che pulsa di un bagliore misterioso. Siete appena entrati nella sua nursery, e nessuna intrusione resterà impunita nel santuario della Regina dei Ghiacci..."
+      "femaleIceDragon": "Avanzate in questa regione inesplorata, guidati da curiosità mista ad apprensione. La parete di ghiaccio davanti a voi riflette una figura così imponente da sfidare l'immaginazione. Più vi avvicinate nella penombra gelida, più vi rendete conto delle dimensioni della creatura nascosta dietro questa barriera. Improvvisamente, nel ghiaccio appaiono delle crepe che si allargano come ragnatele. Un boato sordo fa vibrare le pareti di roccia. La parete esplode con uno schianto apocalittico, scagliando enormi blocchi di ghiaccio. Attraverso questa cortina di cristalli frantumati emerge la più maestosa delle creature: una dragonessa di ghiaccio di proporzioni faraoniche. La sua presenza sembra imponente, le sue ali ripiegate quasi toccano le volte di pietra. Ha una bellezza terrificante, le sue scaglie iridescenti catturano la debole luce in arcobaleni ghiacciati. I suoi occhi, di un blu profondo come l'abisso, brillano di antica saggezza e di furia materna. Dietro di lei intravedete un gigantesco uovo dalla lucentezza perlacea, che pulsa di un bagliore misterioso. Siete appena entrati nel suo nido, e nessuna intrusione resterà impunita nel santuario della Regina dei Ghiacci..."
     },
     "1201": {
-      "turtle": "Si arriva in prossimità di una piscina naturale protetta da una barriera corallina. La calma del luogo vi incoraggia ad avvicinarvi per ammirare il fondale marino. Si nota poi un'imponente roccia ricoperta di alghe al centro della piscina. Improvvisamente, inizia a muoversi. Emerge una testa massiccia, seguita da quattro zampe colossali. Davanti a voi si erge una tartaruga gigante, le cui dimensioni sono pari a quelle di una piccola nave. I suoi grandi occhi vi fissano con saggezza ancestrale. Poi apre la bocca e un potente getto d'acqua vi sfiora, facendovi capire che questa tranquilla laguna è il suo territorio..."
+      "turtle": "Arrivate vicino a un bacino naturale protetto da una barriera corallina. La calma del luogo vi incoraggia ad avvicinarvi per ammirare il fondale marino. Notate allora un'imponente roccia ricoperta di alghe al centro del bacino. Improvvisamente, inizia a muoversi. Emerge una testa massiccia, seguita da quattro zampe colossali. Davanti a voi si erge una Tartaruga gigante, le cui dimensioni sono pari a quelle di una piccola nave. I suoi grandi occhi vi fissano con saggezza ancestrale. Poi apre la bocca e un potente getto d'acqua vi sfiora, facendovi capire che questa tranquilla laguna è il suo territorio..."
     },
     "1202": {
-      "waterSpirit": "Si entra in una grotta marina durante la bassa marea. Strani echi risuonano nelle profondità e luci bluastre danzano nell'oscurità, attirandovi ancora di più. All'improvviso, l'acqua stagnante inizia a vorticare e miriadi di gocce sulle pareti convergono verso un punto centrale. Davanti a voi prende vita una forma traslucida, metà nebbia e metà acqua. Lo Spirito dei Mari vi fissa con i suoi abissali occhi blu. Prima che possiate reagire, scompare e riappare alle vostre spalle. Questo guardiano evanescente non vi lascerà lasciare il suo santuario così facilmente..."
+      "waterSpirit": "Entrate in una grotta marina durante la bassa marea. Strani echi risuonano nelle profondità e luci bluastre danzano nell'oscurità, attirandovi ancora di più. All'improvviso, l'acqua stagnante inizia a vorticare e miriadi di gocce sulle pareti convergono verso un punto centrale. Davanti a voi prende vita una forma traslucida, metà nebbia e metà acqua. Lo Spirito dei mari vi fissa con i suoi abissali occhi blu. Prima che possiate reagire, scompare e riappare alle vostre spalle. Questo guardiano evanescente non vi permetterà di lasciare il suo santuario così facilmente..."
     },
     "1203": {
-      "captainCrow": "La nebbia si addensa man mano che ci si avvicina alla Crique du Revenant. Il sole è tramontato da tempo e solo pochi spiragli illuminano il vostro cammino. Vi fate strada con cautela sui ciottoli bagnati, mentre il vostro sguardo cattura le carcasse di diverse navi sventrate, i cui scafi in decomposizione sono costantemente lambiti dal flusso e riflusso delle onde. All'improvviso, la nebbia si condensa in una forma umanoide a pochi metri di fronte a voi. Gli occhi appaiono, due braci incandescenti nel vuoto. Capitan Corvo, lo spettro del pirata più temuto dei mari, si materializza davanti a voi, con la sua spada che crepita di energia maledetta. Non ha ancora finito di reclamare anime."
+      "captainCrow": "La nebbia si addensa man mano che vi avvicinate alla Baia dello Spirito. Il sole è tramontato da tempo e solo dei fuochi fatui illuminano il vostro cammino. Vi fate strada con cautela sui ciottoli bagnati, mentre il vostro sguardo cattura le carcasse di diverse navi sventrate, i cui scafi in decomposizione sono costantemente lambiti dal flusso e riflusso delle onde. All'improvviso, la nebbia si condensa in una forma umanoide a pochi metri di fronte a voi. Si delineano degli occhi, due braci incandescenti nel vuoto. Il Capitano Corvo, lo spettro del pirata più temuto dei mari, si materializza davanti a voi, con la sua sciabola che crepita di energia maledetta. Non ha ancora finito di reclamare anime."
     },
     "1204": {
-      "mermaid": "State esplorando una caverna sottomarina e più vi inoltrate, più sentite una melodia ammaliante. Le vostre gambe vi portano, vostro malgrado, verso la sua sorgente. Alla svolta di un passaggio, scoprite una vasca di acqua turchese. E lì, seduta su una roccia, vi aspetta lei. Metà donna e metà pesce, la Sirena vi osserva con occhi ipnotici. La sua bellezza è impressionante, ma il suo sorriso è straziante. Le sue chele affilate picchiettano sulla pietra, scandendo un ritmo sordo che si riverbera sulle pareti. Il suo canto cambia tonalità: non cerca più di sedurvi, ma di risuonare con la struttura stessa della caverna. È una trappola e si sta avvicinando a voi..."
+      "mermaid": "State esplorando una caverna sottomarina e più vi inoltrate, più sentite una melodia ammaliante. Le vostre gambe vi portano, vostro malgrado, verso la sua sorgente. Alla svolta di un passaggio, scoprite una vasca di acqua turchese. E lì, seduta su una roccia, vi aspetta lei. Metà donna e metà pesce, la Sirena vi osserva con i suoi occhi ipnotici. La sua bellezza è impressionante, ma il suo sorriso vi gela il sangue. I suoi artigli affilati picchiettano sulla pietra, scandendo un ritmo sordo che si riverbera sulle pareti. Il suo canto cambia tonalità: non cerca più di sedurvi, ma di risuonare con la struttura stessa della caverna. È una trappola e si sta chiudendo su di voi..."
     },
     "1205": {
-      "kraken": "Siete in piedi sull'orlo di un abisso oceanico e state fissando l'acqua nera come l'inchiostro. Nulla sembra muoversi in questo abisso senza fondo. Poi le bolle cominciano a salire in superficie. Prima poche, poi centinaia. L'acqua inizia a ribollire violentemente. All'improvviso, un enorme tentacolo irrompe dalle profondità, largo come un tronco d'albero. Poi un altro. E un altro ancora. Il Kraken emerge dalla sua tana, con gli occhi gialli che brillano di intelligenza malevola. Le sue ventose sbattono contro la roccia con una forza primordiale che frantuma le ossa. L'abisso è salito in superficie ed è affamato..."
+      "kraken": "Siete in piedi sull'orlo di un abisso oceanico e state fissando l'acqua nera come l'inchiostro. Nulla sembra muoversi in questo abisso senza fondo. Poi delle bolle cominciano a salire in superficie. Prima poche, poi centinaia. L'acqua inizia a ribollire violentemente. All'improvviso, un enorme tentacolo irrompe dalle profondità, largo come un tronco d'albero. Poi un altro. E un altro ancora. Il Kraken emerge dalla sua tana, con gli occhi gialli che brillano di intelligenza malevola. Le sue ventose sbattono contro la roccia con una forza primordiale, capace di frantumare le ossa. L'abisso è salito in superficie ed è affamato..."
     },
     "1206": {
-      "leviathan": "Scendete in una gola sottomarina dove non c'è più luce. L'oscurità vi avvolge, il silenzio è opprimente. Poi lo sentite prima di vederlo: una presenza titanica che emette una bassa vibrazione che scuote ogni osso del vostro corpo. Due pupille si aprono, larghe come scudi, di un blu elettrico che sfrigola nell'acqua nera. Il Leviatano si risveglia, dispiegandosi lentamente, le sue dimensioni sfidano l'immaginazione. I fulmini iniziano a crepitare tra le zanne, mentre l'acqua vortica in un vortice nascente. Avete appena commesso l'errore di svegliarlo..."
+      "leviathan": "Scendete in una gola sottomarina dove non c'è più luce. L'oscurità vi avvolge, il silenzio è opprimente. Poi la sentite prima di vederla: una presenza titanica che emette una bassa vibrazione che scuote ogni osso del vostro corpo. Due pupille si aprono, larghe come scudi, di un blu elettrico che sfrigola nell'acqua nera. Il Leviatano si risveglia, dispiegandosi lentamente, le sue dimensioni sfidano l'immaginazione. Dei fulmini iniziano a crepitare tra le zanne, mentre l'acqua turbina in un maelstrom nascente. Avete appena commesso l'errore di svegliarlo..."
     }
   },
   "materials": {
@@ -3035,18 +3041,18 @@
     "5": "Cristallo di ametista",
     "6": "Ammoniaca",
     "7": "Bronzo antico",
-    "8": "Gambo di bambù",
+    "8": "Canna di bambù",
     "9": "Corteccia di faggio",
     "10": "Belladonna",
-    "11": "Pelle di bufalo",
+    "11": "Pelle di bisonte",
     "12": "Corda di canapa intrecciata",
     "13": "Ottone",
     "14": "Bronzo",
     "15": "Cactus",
     "16": "Acciaio al carbonio",
-    "17": "Semi di ricino",
+    "17": "Seme di ricino",
     "18": "Legno di cedro",
-    "19": "Liana Celeste",
+    "19": "Liana celeste",
     "20": "Pezzo di tessuto",
     "21": "Polvere di carbone",
     "22": "Metallo composito",
@@ -3056,21 +3062,21 @@
     "26": "Pelle di mucca",
     "27": "Pelle di coccodrillo",
     "28": "Petrolio greggio",
-    "29": "Pelle scamosciata",
+    "29": "Pelle di daino",
     "30": "Lavanda essiccata",
     "31": "Corteccia di ebano",
     "32": "Bacche di sambuco",
-    "33": "Lacrime elementari",
+    "33": "Lacrima di elementale",
     "34": "Runa incantata",
     "35": "Fiamma eterna",
     "36": "Fungo estremamente velenoso",
     "37": "Filato di lino",
-    "38": "Tetrodotossina di Fugu",
+    "38": "Tetrodotossina di fugu",
     "39": "Acciaio zincato",
     "40": "Erba fantasma",
     "41": "Radice di zenzero",
     "42": "Pelle di capra",
-    "43": "Ottone placcato oro",
+    "43": "Ottone dorato",
     "44": "Polvere da sparo",
     "45": "Fibra di canapa",
     "46": "Perossido di idrogeno",
@@ -3079,9 +3085,9 @@
     "49": "Corda intrecciata in pelle",
     "50": "Alluminio leggero",
     "51": "Foglia d'acero",
-    "52": "Erba di campo",
+    "52": "Erba di prateria",
     "53": "Pietra di luna",
-    "54": "Tappetino in schiuma",
+    "54": "Tappeto di muschio",
     "55": "Fungo",
     "56": "Nitroglicerina",
     "57": "Filo di nylon",
@@ -3091,19 +3097,19 @@
     "61": "Libro filosofico",
     "62": "Piuma di fenice",
     "63": "Pelle di maiale",
-    "64": "Pino pignone",
+    "64": "Pinolo",
     "65": "Plutonio 239",
     "66": "Fungo velenoso",
     "67": "Pietra preziosa",
-    "68": "Acqua Purificata",
+    "68": "Acqua purificata",
     "69": "Quarzo arcobaleno",
     "70": "Ferro grezzo",
     "71": "Rame rosso",
     "72": "Incenso sacro",
     "73": "Incenso alla salvia",
-    "74": "Sandalo",
+    "74": "Legno di sandalo",
     "75": "Maglia di seta",
-    "76": "Scaglia di drago argentata",
+    "76": "Scaglia di drago argentato",
     "77": "Polvere d'argento",
     "78": "Pelle di serpente",
     "79": "Acciaio inox",
@@ -3111,45 +3117,45 @@
     "81": "Acciaio",
     "82": "Zolfo",
     "83": "Pelle sintetica",
-    "84": "Tavola in teak",
+    "84": "Tavola di teak",
     "85": "Acciaio temperato",
     "86": "Titanio",
-    "87": "Rosa di niente",
+    "87": "Rosa del nulla",
     "88": "Ramo di noce",
     "89": "Candela bianca",
     "90": "Zinco"
   },
   "plants": {
     "1": "Erba comune",
-    "2": "Trifoglio d'oro",
+    "2": "Trifoglio dorato",
     "3": "Muschio lunare",
     "4": "Radice di ferro",
     "5": "Fungo notturno",
     "6": "Foglia velenosa",
-    "7": "Lampadina a fuoco",
-    "8": "Impianto di produzione di carne",
+    "7": "Bulbo di fuoco",
+    "8": "Pianta carnosa",
     "9": "Fiore di cristallo",
     "10": "Albero ancestrale"
   },
   "cooking": {
     "recipeDisplay": "{emote:cookingRecipeTypes.{{recipeType}}} $t(models:cooking.recipes.{{recipeId}}) (Liv. {{level}})",
     "grades": {
-      "kitchenHelper": "Assistente di cucina",
-      "scullion": "Marmiton",
+      "kitchenHelper": "Aiuto cucina",
+      "scullion": "Sguattero",
       "cook": "Cuoco",
-      "roaster": "Tostatrice",
+      "roaster": "Rosticciere",
       "saucier": "Saucier",
-      "steward": "Maestro di corte",
-      "tableChef": "Chef de table",
-      "stoveChef": "Capo cuoco",
-      "kitchenMaster": "Maestro di cucina",
-      "royalGrandChef": "Cuoco reale"
+      "steward": "Dispensiere",
+      "tableChef": "Chef di tavola",
+      "stoveChef": "Chef dei fornelli",
+      "kitchenMaster": "Maestro delle cucine",
+      "royalGrandChef": "Gran cuoco reale"
     },
     "stations": {
-      "0": "Per essere",
+      "0": "Focolare",
       "1": "Calderone",
       "2": "Fonderia",
-      "3": "Ancora",
+      "3": "Alambicco",
       "4": "Braciere",
       "5": "Specialità dello chef"
     },
@@ -3158,82 +3164,82 @@
       "potion_health_2": "Pozione curativa leggera",
       "potion_health_3": "Pozione curativa",
       "potion_health_4": "Pozione curativa migliorata",
-      "potion_health_5": "Potente pozione curativa",
+      "potion_health_5": "Pozione curativa potente",
       "potion_health_6": "Pozione curativa superiore",
       "potion_health_7": "Elisir di vita",
-      "potion_health_8": "Il principale elisir di lunga vita",
-      "potion_energy_1": "Pozione di base del vigore",
-      "potion_energy_2": "Pozione di vigore leggero",
+      "potion_health_8": "Elisir di vita maggiore",
+      "potion_energy_1": "Pozione di vigore di base",
+      "potion_energy_2": "Pozione di vigore leggera",
       "potion_energy_3": "Pozione di vigore",
-      "potion_energy_4": "Pozione del vigore migliorata",
-      "potion_energy_5": "Potente pozione di vigore",
+      "potion_energy_4": "Pozione di vigore migliorata",
+      "potion_energy_5": "Pozione di vigore potente",
       "potion_energy_6": "Pozione di vigore superiore",
       "potion_energy_7": "Elisir di energia",
-      "potion_energy_8": "Un grande elisir di energia",
-      "potion_time_speedup_1": "Pozione di velocità di base",
-      "potion_time_speedup_2": "Pozione di velocità della luce",
-      "potion_time_speedup_3": "Pozione di velocità",
-      "potion_time_speedup_4": "Pozione di velocità migliorata",
-      "potion_time_speedup_5": "Potente pozione di velocità",
-      "potion_time_speedup_6": "Pozione di velocità superiore",
-      "potion_time_speedup_7": "L'elisir del tempo",
-      "potion_time_speedup_8": "Un grande elisir di tempo",
+      "potion_energy_8": "Elisir di energia maggiore",
+      "potion_time_speedup_1": "Pozione di celerità di base",
+      "potion_time_speedup_2": "Pozione di celerità leggera",
+      "potion_time_speedup_3": "Pozione di celerità",
+      "potion_time_speedup_4": "Pozione di celerità migliorata",
+      "potion_time_speedup_5": "Pozione di celerità potente",
+      "potion_time_speedup_6": "Pozione di celerità superiore",
+      "potion_time_speedup_7": "Elisir del tempo",
+      "potion_time_speedup_8": "Elisir del tempo maggiore",
       "potion_defense_1": "Pozione di protezione di base",
-      "potion_defense_2": "Pozione di protezione dalla luce",
+      "potion_defense_2": "Pozione di protezione leggera",
       "potion_defense_3": "Pozione di protezione",
       "potion_defense_4": "Pozione di protezione migliorata",
-      "potion_defense_5": "Potente pozione di protezione",
+      "potion_defense_5": "Pozione di protezione potente",
       "potion_defense_6": "Pozione di protezione superiore",
       "potion_defense_7": "Elisir di guardia",
-      "potion_defense_8": "Elisir di cura maggiore",
+      "potion_defense_8": "Elisir di guardia maggiore",
       "potion_attack_1": "Pozione di forza di base",
       "potion_attack_2": "Pozione di forza leggera",
       "potion_attack_3": "Pozione di forza",
       "potion_attack_4": "Pozione di forza migliorata",
       "potion_attack_5": "Pozione di forza potente",
       "potion_attack_6": "Pozione di forza superiore",
-      "potion_attack_7": "Elisir di potere",
+      "potion_attack_7": "Elisir di potenza",
       "potion_attack_8": "Elisir di potenza maggiore",
       "potion_speed_1": "Pozione di velocità di base",
-      "potion_speed_2": "Pozione di velocità della luce",
+      "potion_speed_2": "Pozione di velocità leggera",
       "potion_speed_3": "Pozione di velocità",
       "potion_speed_4": "Pozione di velocità migliorata",
-      "potion_speed_5": "Potente pozione di velocità",
+      "potion_speed_5": "Pozione di velocità potente",
       "potion_speed_6": "Pozione di velocità superiore",
-      "potion_speed_7": "Elisir di velocità",
-      "potion_speed_8": "Elisir di grande velocità",
+      "potion_speed_7": "Elisir di rapidità",
+      "potion_speed_8": "Elisir di rapidità maggiore",
       "petfood_salad_1": "Insalata semplice",
       "petfood_salad_2": "Insalata mista",
       "petfood_salad_3": "Insalata gourmet",
       "petfood_salad_4": "Insalata reale",
       "petfood_salad_5": "Insalata leggendaria",
-      "petfood_candy_1": "Dolci artigianali",
-      "petfood_candy_2": "Dolci caramelle",
-      "petfood_candy_3": "Caramelle squisite",
-      "petfood_candy_4": "Dolci raffinati",
-      "petfood_candy_5": "Caramelle divine",
+      "petfood_candy_1": "Caramella artigianale",
+      "petfood_candy_2": "Caramella zuccherata",
+      "petfood_candy_3": "Caramella squisita",
+      "petfood_candy_4": "Caramella raffinata",
+      "petfood_candy_5": "Caramella divina",
       "petfood_meat_1": "Carne alla griglia",
       "petfood_meat_2": "Carne marinata",
-      "petfood_meat_3": "Carne stagionata",
+      "petfood_meat_3": "Carne condita",
       "petfood_meat_4": "Carne gourmet",
       "petfood_meat_5": "Carne leggendaria",
       "petfood_ultimate_1": "Zuppa del viaggiatore",
       "petfood_ultimate_2": "Zuppa nutriente",
-      "petfood_ultimate_3": "Festa del campione",
+      "petfood_ultimate_3": "Festino del campione",
       "petfood_ultimate_4": "Banchetto reale",
-      "petfood_ultimate_5": "Festa degli dei",
+      "petfood_ultimate_5": "Festino degli dei",
       "material_metal_1": "Metallo fuso",
       "material_metal_2": "Lega metallica rinforzata",
       "material_metal_3": "Lingotto di metallo antico",
       "material_alloy_1": "Lega forgiata",
-      "material_alloy_2": "Leghe composite",
+      "material_alloy_2": "Lega composita",
       "material_alloy_3": "Lega leggendaria",
       "material_nature_1": "Essenza naturale concentrata",
       "material_nature_2": "Distillato naturale",
       "material_nature_3": "Cristallo di pura natura",
       "material_spiritual_1": "Etere spirituale condensato",
       "material_spiritual_2": "Frammento d'anima",
-      "material_spiritual_3": "Suprema essenza spirituale",
+      "material_spiritual_3": "Essenza spirituale suprema",
       "material_magic_1": "Polvere magica cristallizzata",
       "material_magic_2": "Cristallo arcano",
       "material_magic_3": "Pietra magica ancestrale",
@@ -3250,7 +3256,7 @@
       "material_explosive_2": "Carica esplosiva migliorata",
       "material_explosive_3": "Detonatore ancestrale",
       "material_wood_1": "Legno pietrificato",
-      "material_wood_2": "Bosco incantato",
+      "material_wood_2": "Legno incantato",
       "material_wood_3": "Legno dell'albero del mondo",
       "remedy_herbal_tea": "$t(models:potions.98)",
       "remedy_moon_infusion": "$t(models:potions.99)",

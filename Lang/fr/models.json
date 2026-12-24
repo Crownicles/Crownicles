@@ -2715,9 +2715,15 @@
     "veil": "{emote:expedition.veilTalisman} **Talisman du Voile**"
   },
   "ordinals": {
-    "get_feminine_ordinal_one": "1ère",
+    "get_feminine_ordinal_one": "{{count}}ère",
+    "get_feminine_ordinal_two": "{{count}}ème",
+    "get_feminine_ordinal_few": "{{count}}ème",
+    "get_feminine_ordinal_many": "{{count}}ème",
     "get_feminine_ordinal_other": "{{count}}ème",
-    "get_ordinal_one": "1er",
+    "get_ordinal_one": "{{count}}er",
+    "get_ordinal_two": "{{count}}ème",
+    "get_ordinal_few": "{{count}}ème",
+    "get_ordinal_many": "{{count}}ème",
     "get_ordinal_other": "{{count}}ème"
   },
   "guilds": {

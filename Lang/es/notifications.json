@@ -15,8 +15,8 @@
     "journalValue": "Sigue el progreso de todas tus misiones en la pestaña {emote:quests.icon} **Misiones** del comando {command:missions}."
   },
   "kingChallenge": {
-    "title_one": "{{pseudo}}, ¡habéis superado la fase {{tier}}/{{tierCount}} del desafío del rey!",
-    "title_other": "{{pseudo}}, ¡superas {{count}} los niveles del desafío del rey, hasta llegar al nivel {{tier}}/{{tierCount}}!",
+    "title_one": "{{pseudo}}, ¡superas el nivel {{tier}}/{{tierCount}} del desafío del rey!",
+    "title_other": "{{pseudo}}, ¡superas {{count}} niveles del desafío del rey, hasta el nivel {{tier}}/{{tierCount}}!",
     "rewards": "{emote:kingChallenge.icon} El rey te recompensa ({{rewards}}).",
     "nextTier": "Siguiente nivel en **{{points, number}}** {emote:unitValues.score}.",
     "completed": "¡Has superado el reto del rey hasta el último nivel!",
@@ -25,13 +25,13 @@
   "missions": {
     "expired": {
       "title_one": "{{pseudo}}, una misión ha expirado",
-      "title_other": "{{pseudo}}, las misiones han expirado",
-      "description_one": "{emote:missions.expired}\n{{missionsExpired}}**La siguiente asignación ha expirado:**",
-      "description_other": "{emote:missions.expired}\n{{missionsExpired}}**Las siguientes asignaciones han expirado:**"
+      "title_other": "{{pseudo}}, algunas misiones han expirado",
+      "description_one": "{emote:missions.expired} **La siguiente misión ha expirado:**\n{{missionsExpired}}",
+      "description_other": "{emote:missions.expired} **Las siguientes misiones han expirado:**\n{{missionsExpired}}"
     },
     "completed": {
       "title_one": "{{pseudo}}, se ha completado una misión.",
-      "title_other": "{{pseudo}}, se han completado las misiones.",
+      "title_other": "{{pseudo}}, se han completado varias misiones.",
       "subcategories": {
         "campaign_one": "{emote:missions.campaign} **Misión de la campaña**",
         "campaign_other": "{emote:missions.campaign} **Misiones de campaña**",
@@ -39,7 +39,7 @@
         "sideMission_one": "{emote:missions.sideMission} **Misión secundaria**",
         "sideMission_other": "{emote:missions.sideMission} **Misiones secundarias**"
       },
-      "totalRewards": "{emote:missions.total} Remuneración total",
+      "totalRewards": "{emote:missions.total} Total de recompensas",
       "totalDisplay": {
         "gems": "Gemas ganadas: {{count, number}} {emote:unitValues.gem}",
         "points": "Puntos ganados: {{count, number}} {emote:unitValues.score}",
@@ -62,10 +62,10 @@
     "receivedFoodDescription": "Tu gremio ha recibido **{{amount}} {{foodName}}** {emote:foods.{{foodId}}}."
   },
   "playerFreedFromJail": {
-    "description": "¡Has sido puesto en libertad por **{{freedByPlayer}}** !"
+    "description": "¡**{{freedByPlayer}}** te ha sacado de la cárcel!"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} ¡Has sido atacado por **{{attackerPseudo}}** ! Averigua el resultado de este combate usando el comando `/historyfight`.",
+    "description": "{emote:fightCommand.crossedSwords} ¡**{{attackerPseudo}}** te ha atacado! Descubre el resultado de este combate con el comando `/historialcombates`.",
     "veilHint": "\nCon un Talismán del Velo, esta afección no habría cambiado nada en tu defensa.",
     "affection": "\n\nTu afección ha pesado en este combate:\n{{affection}}"
   },

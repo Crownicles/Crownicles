@@ -1,54 +1,54 @@
 {
   "anotherPlayerBlocked": "Sie können dies nicht ausführen, da {{username}} eine ausstehende Aktion ({{reasons}}) hat.",
   "blockedContext": {
-    "acceptItem": "Auswahl zum Bewahren eines Objekts oder nicht",
+    "acceptItem": "Entscheidung, ob ein Gegenstand behalten wird",
     "cartSmallEvent": "Wahl, ob Sie in den Karren steigen wollen oder nicht",
-    "chiefGuildLeave": "Vergabeverfahren",
+    "chiefGuildLeave": "Machtübergabe",
     "chooseDestination": "Zielauswahl",
     "class": "Klassenwechsel",
     "confirmBuy": "Bestätigung des Kaufs",
     "cooldown": "Sie schicken Befehle zu schnell!",
     "dailyBonus": "Tagesbonus",
     "defensePersonality": "Wahl der Verteidigungsstrategie",
-    "descriptionEdit": "Bearbeitung der Gilde-Beschreibung",
-    "drink": "Wahl eines Trunkens oder nicht",
+    "descriptionEdit": "Bearbeitung der Gildenbeschreibung",
+    "drink": "Entscheidung, ob ein Trank getrunken wird",
     "fight": "Kampf",
     "fightConfirmation": "Wahl, ob ein Kampf begonnen werden soll oder nicht",
-    "fightPetChoose": "Auswahl einer Aktion für den vertrauten Kampf",
+    "fightPetChoose": "Auswahl einer Aktion für den Begleiterkampf",
     "gobletChoose": "Wahl eines Bechers",
     "guildCreate": "Erstellen einer Gilde",
-    "guildElder": "Wahl des Ältester",
-    "guildElderRemove": "Abschaffung des Ältesten",
+    "guildElder": "Wahl des Ältesten",
+    "guildElderRemove": "Absetzung des Ältesten",
     "guildInvite": "Aufnahme in eine Gilde",
     "guildKick": "Ausschluss eines Mitglieds aus einer Gilde",
-    "guildLeave": "Beginn einer Gilde",
+    "guildLeave": "Verlassen einer Gilde",
     "leagueReward": "Abholung der Liga-Belohnung",
-    "lottery": "Minifächer Lotterie",
-    "merchant": "Wahl des Kaufmann",
-    "petFeed": "Auswahl von Nahrungsmitteln, die dem Begleiter zu geben sind",
-    "petFree": "Begleiter freigeben",
-    "petSell": "Verkauf von Begleiter",
-    "petSellConfirm": "Bestätigung des Ankaufs eines Begleites",
+    "lottery": "Lotterie-Minievent",
+    "merchant": "Wahl beim Händler",
+    "petFeed": "Auswahl eines Futters für den Begleiter",
+    "petFree": "Freilassung eines Begleiters",
+    "petSell": "Verkauf eines Begleiters",
+    "petSellConfirm": "Bestätigung des Kaufs eines Begleiters",
     "petTransfer": "Tiertransfer",
-    "petExpedition": "laufende Versandberatung",
-    "petExpeditionChoice": "Wahl einer Sendung",
-    "pveIsland": "Mini-Wind aus der PVE",
+    "petExpedition": "Ansicht der laufenden Expedition",
+    "petExpeditionChoice": "Wahl einer Expedition",
+    "pveIsland": "PvE-Insel-Minievent",
     "report": "Bericht",
-    "reportCommand": "Bericht, Befehl",
+    "reportCommand": "Berichtsbefehl",
     "reportUseTokens": "Bestätigung der Nutzung von Tokens",
-    "reportBuyHeal": "Bestätigung des Kaufs von Pflege",
-    "gardenCommand": "Gartenberatung",
+    "reportBuyHeal": "Bestätigung des Kaufs einer Heilung",
+    "gardenCommand": "Ansicht des Gartens",
     "selectQuantity": "Auswahl einer Menge",
     "sell": "Verkauf eines Objekts",
     "sellConfirm": "Bestätigung des Verkaufs eines Objekts",
-    "shop": "Auswahl im Lagerort",
+    "shop": "Auswahl im Geschäft",
     "shopConfirmation": "Bestätigung der Auswahl im Geschäft",
-    "skipMission": "Durchgang einer Mission",
+    "skipMission": "Überspringen einer Mission",
     "slotExtension": "Kauf von Inventarerweiterungen",
     "startBossFight": "Beginn eines Boss-Kampfes",
-    "equip": "Ausstattungsmanagement",
+    "equip": "Ausrüstungsverwaltung",
     "test": "Test",
-    "unlock": "Person freigeben",
+    "unlock": "Befreiung einer Person",
     "witchChoose": "Entscheidung für eine Aktion für die Hexe",
     "altarSmallEvent": "Beitrag zum Altar des Orakels",
     "arenaVeteranSmallEvent": "Antwort auf das von Brann angebotene Duell",
@@ -61,40 +61,40 @@
   "playerBlocked": "Sie können dies nicht ausführen, da Sie eine Aktion im Wartestatus ({{reasons}}) haben.",
   "playerDoesntExist": "Der angeforderte Spieler hat noch nicht mit dem Spiel begonnen!",
   "titleBlocked": "{{pseudo}}, diese Person ist blockiert!",
-  "titleCanceled": "{{pseudo}}, Rücknahme berücksichtigt!",
+  "titleCanceled": "{{pseudo}}, Abbruch vermerkt!",
   "titleDidntWork": "{{pseudo}}, hmmm ... Das hat nicht funktioniert!",
-  "guildDoesntExist": "Es wurden keine Gilden gefunden.",
+  "guildDoesntExist": "Es wurde keine Gilde gefunden.",
   "guildAlreadyExist": "Der von Ihnen gewählte Gildenname wird bereits verwendet.",
   "guildNameNotValid": "Die Regeln für den Namen einer Gilde lauten wie folgt:\n$t(error:stringRules)",
   "alreadyInAGuild": "Sie gehören bereits einer Gilde an.",
-  "petDoesntExist": "Es wurden keine Vertrauten gefunden.",
+  "petDoesntExist": "Es wurde kein Begleiter gefunden.",
   "pleaseWaitForHeal": "Bitte warten Sie mit dem Weiterspielen, bis die Heilung Ihrer Zustandsveränderung abgeschlossen ist: {{time}}",
-  "pleaseWaitForHisHeal": "Bitte warten Sie bis zum Ende der Pflege seines veränderten Zustands: {{time}}",
-  "notEnoughMoney": "Sie haben nicht genug Geld, um diese Aktion durchzuführen. Es fehlt Ihnen {{money, number}}{emote:unitValues.money}.",
-  "cooldownPetFree": "Sie können nur einen Begleiter pro Stunde befreien. Sie können einen weiteren befreien {{remainingTime}}.",
+  "pleaseWaitForHisHeal": "Bitte warten Sie, bis die Heilung seiner Zustandsveränderung abgeschlossen ist: {{time}}",
+  "notEnoughMoney": "Sie haben nicht genug Geld, um diese Aktion durchzuführen. Es fehlen Ihnen {{money, number}} {emote:unitValues.money}.",
+  "cooldownPetFree": "Sie können nur einen Begleiter pro Stunde freilassen. Sie können {{remainingTime}} einen weiteren freilassen.",
   "unknownPlayer": "Pseudo 404",
-  "petNickNotValid": "Die Regeln für den Namen eines Vertrauten lauten wie folgt:\n$t(error:stringRules)",
+  "petNickNotValid": "Die Regeln für den Namen eines Begleiters lauten wie folgt:\n$t(error:stringRules)",
   "guildDescriptionNotValid": "Die Regeln für die Beschreibung einer Gilde lauten wie folgt:\n$t(error:stringRules)",
   "stringRules": "- Mindestens einen Buchstaben verwenden\n- Keine zwei Leerzeichen und keine zwei Satzzeichen hintereinander\n- Nicht mehr als zwei Buchstaben mit Akzent hintereinander\n- Sonderzeichen sind nicht erlaubt\n- Zwischen {{min}} und {{max}} Zeichen",
   "notInAGuild": "Sie müssen zu einer Gilde gehören, um diesen Befehl ausführen zu können.",
-  "notAuthorizedError": "Sie haben nicht die erforderlichen Berechtigungen, um diese Bestellung innerhalb Ihrer Gilde durchzuführen. Fragen Sie ggf. einen Ihrer Vorgesetzten.",
-  "levelTooLow": "Sie müssen **level {{level, number}}** sein, um diesen Befehl zu verwenden! Kommen Sie später wieder!",
-  "targetLevelTooLow": "Dieser Spieler muss **level {{level, number}}** sein, damit du diesen Befehl verwenden kannst!",
+  "notAuthorizedError": "Sie haben nicht die erforderlichen Berechtigungen, um diesen Befehl innerhalb Ihrer Gilde auszuführen. Fragen Sie gegebenenfalls einen Ihrer Vorgesetzten.",
+  "levelTooLow": "Sie müssen **Level {{level, number}}** sein, um diesen Befehl zu verwenden! Kommen Sie später wieder!",
+  "targetLevelTooLow": "Dieser Spieler muss **Level {{level, number}}** sein, damit Sie diesen Befehl verwenden können!",
   "notAuthorizedRight": "Sie haben nicht die erforderlichen Berechtigungen, um diesen Befehl auszuführen.",
   "notPossibleWithoutStatus": "Sie benötigen unsere Dienste derzeit nicht",
   "alterationRefusals": {
     "fearful": {
-      "rankedFight": "{emote:effects.{{affectionId}}} Aus Angst kannst du keinen Ranglistenkampf starten. Du kannst weiterhin einen Freundschaftskampf annehmen.",
-      "joinBoat": "{emote:effects.{{affectionId}}} Aus Angst kannst du nicht an Bord des Schiffs deiner Gilde gehen."
+      "rankedFight": "{emote:effects.{{affectionId}}} Aus Angst können Sie keinen Ranglistenkampf starten. Sie können weiterhin einen Freundschaftskampf annehmen.",
+      "joinBoat": "{emote:effects.{{affectionId}}} Aus Angst können Sie nicht an Bord des Schiffs Ihrer Gilde gehen."
     },
     "disoriented": {
-      "joinBoat": "{emote:effects.{{affectionId}}} Du hast dich verirrt und kannst nicht an Bord des Schiffs deiner Gilde gehen."
+      "joinBoat": "{emote:effects.{{affectionId}}} Sie haben sich verirrt und können nicht an Bord des Schiffs Ihrer Gilde gehen."
     },
     "impairedJudgement": {
-      "classChange": "{emote:effects.{{affectionId}}} Du brauchst einen klaren Kopf, um die Klasse zu wechseln.",
-      "petSale": "{emote:effects.{{affectionId}}} In diesem Zustand kannst du kein Haustier kaufen oder verkaufen.",
-      "guildCreation": "{emote:effects.{{affectionId}}} Der Schreiber lässt dich in diesem Zustand keine Gilde gründen.",
-      "notaryPurchase": "{emote:effects.{{affectionId}}} Der Notar verkauft dir in diesem Zustand keine Immobilie. Du kannst aber Schulden zurückzahlen."
+      "classChange": "{emote:effects.{{affectionId}}} Sie brauchen einen klaren Kopf, um die Klasse zu wechseln.",
+      "petSale": "{emote:effects.{{affectionId}}} In diesem Zustand können Sie keinen Begleiter kaufen oder verkaufen.",
+      "guildCreation": "{emote:effects.{{affectionId}}} Der Schreiber lässt Sie in diesem Zustand keine Gilde gründen.",
+      "notaryPurchase": "{emote:effects.{{affectionId}}} Der Notar verkauft Ihnen in diesem Zustand keine Immobilie. Sie können aber Schulden zurückzahlen."
     }
   },
   "effects": {
@@ -132,7 +132,7 @@
     },
     "jailed": {
       "self": "Sie sind derzeit eingesperrt!",
-      "other": "{{pseudo}} derzeit eingesperrt ist!"
+      "other": "{{pseudo}} ist derzeit eingesperrt!"
     },
     "injured": {
       "self": "Sie sind derzeit schwer verletzt!",
@@ -140,7 +140,7 @@
     },
     "occupied": {
       "self": "Sie sind derzeit beschäftigt!",
-      "other": "{{pseudo}} ist derzeit besetzt!"
+      "other": "{{pseudo}} ist derzeit beschäftigt!"
     },
     "starving": {
       "self": "Sie sind derzeit hungrig!",
@@ -155,15 +155,15 @@
       "other": "{{pseudo}} ist derzeit verängstigt!"
     },
     "lost": {
-      "self": "Sie sind derzeit verloren!",
-      "other": "{{pseudo}} ist derzeit verloren!"
+      "self": "Sie haben sich derzeit verirrt!",
+      "other": "{{pseudo}} hat sich derzeit verirrt!"
     },
     "fished": {
-      "self": "Sie werden derzeit gepfählt!",
-      "other": "{{pseudo}} ist derzeit vergiftet!"
+      "self": "Sie sind derzeit beim Angeln!",
+      "other": "{{pseudo}} ist derzeit beim Angeln!"
     },
     "notStartedHint": {
-      "self": "Verwenden Sie den Befehl {command:report} , um Ihr Abenteuer zu beginnen!",
+      "self": "Verwenden Sie den Befehl {command:report}, um Ihr Abenteuer zu beginnen!",
       "other": "Es ist nicht möglich, diese Aktion auszuführen."
     },
     "deadHint": {
@@ -171,12 +171,12 @@
       "other": "Es ist nicht möglich, diese Aktion auszuführen."
     },
     "soaked": {
-      "self": "Du bist gerade durchnässt!",
-      "other": "{{pseudo}} ist gerade durchnässt!"
+      "self": "Sie sind derzeit durchnässt!",
+      "other": "{{pseudo}} ist derzeit durchnässt!"
     },
     "wellFed": {
-      "self": "Du bist gerade satt!",
-      "other": "{{pseudo}} ist gerade satt!"
+      "self": "Sie sind derzeit satt!",
+      "other": "{{pseudo}} ist derzeit satt!"
     },
     "working": {
       "self": "Sie sind derzeit bei der Arbeit!",
@@ -228,7 +228,7 @@
     }
   },
   "errorOccurredTitle": "Ein Fehler ist aufgetreten",
-  "errorOccurred": "Bei der Ausführung dieses Befehls ist ein Fehler aufgetreten:(\n\nBitte melden Sie dieses Problem einem Teammitglied und geben Sie die Uhrzeit und den Server an, auf dem Sie das Problem festgestellt haben.\n\nBitte zögern Sie nicht, unseren Support-Server zu erreichen, um Hilfe zu erhalten: https://discord.gg/5JqrMtZ",
+  "errorOccurred": "Bei der Ausführung dieses Befehls ist ein Fehler aufgetreten :(\n\nBitte melden Sie dieses Problem einem Teammitglied und geben Sie die Uhrzeit und den Server an, auf dem Sie das Problem festgestellt haben.\n\nSie können gerne unserem Support-Server beitreten, um Hilfe zu erhalten: https://discord.gg/5JqrMtZ",
   "maintenanceTitle": "Wartung",
   "maintenance": "Das Spiel wird derzeit gewartet, bitte versuchen Sie es später noch einmal.\n\nWeitere Informationen finden Sie auf dem offiziellen Discord-Server: https://discord.gg/AP3Wmzb",
   "banned": "Sie wurden aus dem Spiel verbannt.",
@@ -236,7 +236,7 @@
   "internalError": "$t(error:aDevMessedUp)\n\nWenn Sie uns die folgenden Informationen übermitteln, helfen Sie uns, die Ursache des Problems schneller zu ermitteln:\n```\n{{reason}}\n```",
   "commandNotAvailableHere": "Dieser Befehl kann an dieser Stelle nicht verwendet werden.",
   "oracleNotMet": "Dieser Befehl ist für Sie noch nicht zugänglich.",
-  "guildFoodStorageFull": "Du hast **{{quantity, number}}x {{food}}** erhalten, aber der Nahrungsvorrat deiner Gilde ist voll. Die Nahrung wurde weggeworfen.",
+  "guildFoodStorageFull": "Sie haben **{{quantity, number}}x {{food}}** erhalten, aber der Nahrungsvorrat Ihrer Gilde ist voll. Die Nahrung wurde weggeworfen.",
   "fightBugged": "Der Kampf wurde abgebrochen, weil es ein technisches Problem gab. Dies ist in der Regel darauf zurückzuführen, dass eine für den Kampf notwendige Nachricht gelöscht wurde oder ein Problem mit den Berechtigungen vorliegt.",
   "resetIsNow": "{emote:announcements.trophy} Die Rangliste der Woche wird zurückgesetzt! Der Gewinner wird in Kürze auf dem Bot-Server bekannt gegeben! Das Spiel wird in weniger als 5 Minuten fortgesetzt!",
   "seasonEndIsNow": "{emote:unitValues.glory} Die Kampfsaison wird gerade zurückgesetzt! Der Gewinner wird in Kürze auf dem Bot-Server bekannt gegeben! Das Spiel wird in weniger als 20 Minuten fortgesetzt!",

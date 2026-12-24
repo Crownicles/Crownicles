@@ -172,7 +172,7 @@ Add a new entry at the end of the JSON (before the closing `}`):
 - Use `{{variable}}` for template variables (e.g., `{{pet}}`, `{{health, number}}`)
 - Use `{emote:path}` for emojis (e.g., `{emote:unitValues.token}`, `{emote:unitValues.health}`)
 - Bold important info with `**text**`
-- Write French first, then add the same entry (same number of stories, same placeholders) in `Lang/{de,en,es,it,pt}/smallEvents.json` — the `Translations` CI workflow fails when a locale is missing a key
+- Write French first, then add the same entry (same number of stories, same placeholders) in `Lang/{de,en,es,id,it,pt}/smallEvents.json` — the `Translations` CI workflow fails when a locale is missing a key
 - NEVER use direct speech (no dialogue with quotes)
 - Stories are appended to a random intro phrase, so start with lowercase
 

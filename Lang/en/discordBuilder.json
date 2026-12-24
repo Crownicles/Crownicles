@@ -44,7 +44,7 @@
     "name": "ping"
   },
   "pet": {
-    "description": "Displays information about the pet of a player.",
+    "description": "Display information about a player's pet.",
     "name": "pet",
     "options": {
       "rank": {
@@ -92,11 +92,11 @@
     }
   },
   "guildInvite": {
-    "description": "Invite a new member in your guild.",
+    "description": "Recruit a new member into your guild.",
     "name": "guildinvite",
     "options": {
       "user": {
-        "description": "The user to be recruited.",
+        "description": "The user to recruit.",
         "name": "user"
       }
     }
@@ -120,7 +120,7 @@
     }
   },
   "profile": {
-    "description": "Displays the profile of a player.",
+    "description": "Display a player's profile.",
     "name": "profile",
     "options": {
       "rank": {
@@ -156,15 +156,15 @@
     "name": "update"
   },
   "vote": {
-    "description": "Displays the link to vote for the bot.",
+    "description": "Display the link to vote for the bot.",
     "name": "vote"
   },
   "map": {
-    "description": "Show map to indicate where you're going.",
+    "description": "Show the map to see where you are going.",
     "name": "map"
   },
   "garden": {
-    "description": "Access to your garden, at a distance if you own the Heart of Sylvestre.",
+    "description": "Access your garden, remotely if you own the Sylvan Heart.",
     "name": "garden"
   },
   "classesInfo": {
@@ -172,7 +172,7 @@
     "name": "classesinfo"
   },
   "respawn": {
-    "description": "Respawn after... \"an accident\".",
+    "description": "Resume the adventure after... \"an accident\".",
     "name": "respawn"
   },
   "notifications": {
@@ -186,7 +186,7 @@
     }
   },
   "maintenance": {
-    "description": "Set the bot in maintenance mode.",
+    "description": "Put the bot in maintenance mode.",
     "name": "maintenance",
     "options": {
       "enable": {
@@ -214,15 +214,15 @@
     }
   },
   "guildKick": {
-    "description": "Kick a player from the guild.",
+    "description": "Kick a member from the guild.",
     "name": "guildkick",
     "options": {
       "rank": {
-        "description": "The rank of the player who must be kicked from the guild.",
+        "description": "The rank of the player to kick from the guild.",
         "name": "rank"
       },
       "user": {
-        "description": "The user who must be kicked from the guild.",
+        "description": "The user to kick from the guild.",
         "name": "user"
       }
     }
@@ -236,17 +236,17 @@
     "name": "guildelder",
     "options": {
       "user": {
-        "description": "The user who will be promoted as an elder.",
+        "description": "The user who will be promoted to elder.",
         "name": "user"
       }
     }
   },
   "guildElderRemove": {
-    "description": "Demote the elder of the guild.",
+    "description": "Remove the guild elder from their position.",
     "name": "guildelderremove"
   },
   "guildLeave": {
-    "description": "Leave your guild",
+    "description": "Leave the guild.",
     "name": "guildleave"
   },
   "daily": {
@@ -254,15 +254,15 @@
     "name": "dailybonus"
   },
   "unlock": {
-    "description": "Free a player from jail.",
+    "description": "Free another player from jail.",
     "name": "unlock",
     "options": {
       "rank": {
-        "description": "The player rank to be unlocked.",
+        "description": "The rank of the player to free.",
         "name": "rank"
       },
       "user": {
-        "description": "The user who must be unlocked.",
+        "description": "The user to free.",
         "name": "user"
       }
     }
@@ -286,7 +286,7 @@
     },
     "options": {
       "timing": {
-        "description": "The timing of the displayed ranking (All time by default).",
+        "description": "The period covered by the ranking (all time by default).",
         "name": "duration"
       },
       "page": {
@@ -331,7 +331,7 @@
     "options": {
       "price": {
         "name": "price",
-        "description": "The price of the pet."
+        "description": "The selling price of the pet."
       },
       "user": {
         "name": "user",

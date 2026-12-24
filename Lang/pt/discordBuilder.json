@@ -1,15 +1,15 @@
 {
   "badges": {
-    "description": "Apresentar informações sobre os crachás e o seu funcionamento.",
-    "name": "distintivos"
+    "description": "Mostrar informações sobre os emblemas e como eles funcionam.",
+    "name": "emblemas"
   },
   "help": {
-    "description": "Apresenta a lista de encomendas disponíveis ou informações pormenorizadas sobre uma encomenda.",
+    "description": "Mostrar a lista de comandos disponíveis ou informações detalhadas sobre um comando.",
     "name": "ajuda",
     "options": {
       "commandName": {
-        "description": "O comando cujas informações devem ser visualizadas.",
-        "name": "ordem"
+        "description": "O comando cujas informações devem ser mostradas.",
+        "name": "comando"
       }
     }
   },
@@ -18,170 +18,170 @@
     "name": "sugestão"
   },
   "inventory": {
-    "description": "Mostra o inventário do jogador.",
+    "description": "Mostrar o inventário do jogador.",
     "name": "inventário",
     "options": {
       "rank": {
-        "description": "A classificação do jogador cujo inventário deve ser apresentado.",
+        "description": "A classificação do jogador cujo inventário deve ser mostrado.",
         "name": "classificação"
       },
       "user": {
-        "description": "O utilizador cujo inventário deve ser apresentado.",
-        "name": "utilizador"
+        "description": "O usuário cujo inventário deve ser mostrado.",
+        "name": "usuário"
       }
     }
   },
   "invite": {
-    "description": "Adicione o bot ao seu servidor.",
-    "name": "invitationdraftbot"
+    "description": "Adicionar o bot ao seu servidor.",
+    "name": "convitecrownicles"
   },
   "language": {
-    "description": "Alterar o idioma do bot para futuras interações.",
-    "name": "língua"
+    "description": "Mudar o idioma do bot nas suas próximas interações.",
+    "name": "idioma"
   },
   "ping": {
-    "description": "Mostra a latência do bot e permite ao jogador verificar se o bot está online.",
+    "description": "Mostrar a latência do bot e permitir que o jogador verifique se o bot está online.",
     "name": "ping"
   },
   "pet": {
-    "description": "Mostra informações sobre a mascote de um jogador.",
-    "name": "familiar",
+    "description": "Mostrar as informações do animal de estimação de um jogador.",
+    "name": "mascote",
     "options": {
       "rank": {
-        "description": "A classificação do jogador cujo animal de estimação deve ser apresentado.",
+        "description": "A classificação do jogador cujo animal de estimação deve ser mostrado.",
         "name": "classificação"
       },
       "user": {
-        "description": "O utilizador cujo animal de estimação deve ser apresentado.",
-        "name": "utilizador"
+        "description": "O usuário cujo animal de estimação deve ser mostrado.",
+        "name": "usuário"
       }
     }
   },
   "petFree": {
     "description": "Libertar um animal de estimação.",
-    "name": "libertador familiar"
+    "name": "libertarmascote"
   },
   "petNick": {
-    "description": "Dê um nome ao seu animal de estimação.",
-    "name": "apelidofamiliar",
+    "description": "Dar um nome ao seu animal de estimação.",
+    "name": "apelidomascote",
     "options": {
       "nickname": {
-        "description": "A alcunha que pretende dar ao seu animal de estimação. (Deixe em branco para apagar a alcunha)",
-        "name": "alcunha"
+        "description": "O apelido que você quer dar ao seu animal de estimação. (Deixe em branco para remover o apelido)",
+        "name": "apelido"
       }
     }
   },
   "guildCreate": {
-    "description": "Criar um novo grémio.",
-    "name": "criaçãoguilde",
+    "description": "Criar uma nova guilda.",
+    "name": "criarguilda",
     "options": {
       "guildName": {
-        "description": "O nome do grémio.",
+        "description": "O nome da guilda.",
         "name": "nome"
       }
     }
   },
   "guildDescription": {
-    "description": "Alterar a descrição do grémio.",
-    "name": "descriçãoguilde",
+    "description": "Mudar a descrição da guilda.",
+    "name": "descriçãoguilda",
     "options": {
       "description": {
-        "description": "Descrição.",
+        "description": "A descrição.",
         "name": "descrição"
       }
     }
   },
   "guildInvite": {
-    "description": "Recruta um novo membro para a tua guilda.",
-    "name": "conviteguilde",
+    "description": "Recrutar um novo membro para a sua guilda.",
+    "name": "conviteguilda",
     "options": {
       "user": {
-        "description": "O utilizador a recrutar.",
-        "name": "utilizador"
+        "description": "O usuário a recrutar.",
+        "name": "usuário"
       }
     }
   },
   "guild": {
-    "description": "Mostrar informações sobre um grémio.",
-    "name": "grémio",
+    "description": "Mostrar informações sobre uma guilda.",
+    "name": "guilda",
     "options": {
       "rank": {
-        "description": "A classificação do jogador cujo grémio deve ser apresentado.",
+        "description": "A classificação do jogador cuja guilda deve ser mostrada.",
         "name": "classificação"
       },
       "user": {
-        "description": "O utilizador cujo grémio deve ser apresentado.",
-        "name": "utilizador"
+        "description": "O usuário cuja guilda deve ser mostrada.",
+        "name": "usuário"
       },
       "guildName": {
-        "description": "O nome do grémio cujas informações devem ser visualizadas.",
-        "name": "grémio"
+        "description": "O nome da guilda cujas informações devem ser mostradas.",
+        "name": "guilda"
       }
     }
   },
   "profile": {
-    "description": "Ver o perfil de um jogador.",
+    "description": "Mostrar o perfil de um jogador.",
     "name": "perfil",
     "options": {
       "rank": {
-        "description": "A classificação do jogador cujo perfil deve ser apresentado.",
+        "description": "A classificação do jogador cujo perfil deve ser mostrado.",
         "name": "classificação"
       },
       "user": {
-        "description": "O utilizador cujo perfil deve ser apresentado.",
-        "name": "utilizador"
+        "description": "O usuário cujo perfil deve ser mostrado.",
+        "name": "usuário"
       }
     }
   },
   "rarity": {
-    "description": "Mostrar as diferentes raridades do equipamento.",
+    "description": "Mostrar as diferentes raridades dos equipamentos.",
     "name": "raridade"
   },
   "report": {
-    "description": "Obter um relatório sobre a situação da sua personagem.",
+    "description": "Obter um relatório sobre a situação do seu personagem.",
     "name": "relatório"
   },
   "test": {
-    "description": "Controlo de fraude para testadores (APENAS MODO DE TESTE).",
+    "description": "Comando de trapaça para os testadores (APENAS EM MODO DE TESTE).",
     "name": "teste",
     "options": {
       "commandName": {
-        "description": "Comando de teste a ser executado.",
-        "name": "ordem"
+        "description": "Comando de teste a executar.",
+        "name": "comando"
       }
     }
   },
   "update": {
-    "description": "Mostra a versão atual do bot.",
-    "name": "novos produtos"
+    "description": "Mostrar a versão atual do bot.",
+    "name": "novidades"
   },
   "vote": {
-    "description": "Mostrar a ligação para votar no bot.",
-    "name": "votação"
+    "description": "Mostrar o link para votar no bot.",
+    "name": "voto"
   },
   "map": {
-    "description": "Mostrar o mapa para indicar o local para onde se dirige.",
-    "name": "cartão"
+    "description": "Mostrar o mapa para indicar aonde você está indo.",
+    "name": "mapa"
   },
   "garden": {
-    "description": "Aceder ao seu jardim, à distância, se tiver o Woodland Heart.",
+    "description": "Acessar o seu jardim, à distância se você tiver o Coração Silvestre.",
     "name": "jardim"
   },
   "classesInfo": {
-    "description": "Mostra informações sobre as classes que podem ser selecionadas para a sua personagem.",
-    "name": "aulas de informação"
+    "description": "Mostrar informações sobre as classes que seu personagem pode escolher.",
+    "name": "infoclasses"
   },
   "respawn": {
     "description": "Retomar a aventura depois de... \"um acidente\".",
     "name": "reviver"
   },
   "notifications": {
-    "description": "Gerir notificações de bots.",
+    "description": "Gerenciar as notificações do bot.",
     "name": "notificações",
     "options": {
       "toggle": {
         "description": "Ativar ou desativar notificações de um determinado tipo.",
-        "name": "mudança"
+        "name": "alterar"
       }
     }
   },
@@ -194,208 +194,208 @@
         "name": "ativar"
       },
       "save": {
-        "description": "Guardar o modo de manutenção no ficheiro de configuração.",
+        "description": "Salvar o modo de manutenção no arquivo de configuração.",
         "name": "salvar"
       }
     }
   },
   "missions": {
-    "description": "Lista as missões de um jogador.",
+    "description": "Listar as missões de um jogador.",
     "name": "missões",
     "options": {
       "rank": {
-        "description": "A classificação do jogador cujas missões devem ser apresentadas.",
+        "description": "A classificação do jogador cujas missões devem ser mostradas.",
         "name": "classificação"
       },
       "user": {
-        "description": "O utilizador cujas tarefas devem ser visualizadas.",
-        "name": "utilizador"
+        "description": "O usuário cujas missões devem ser mostradas.",
+        "name": "usuário"
       }
     }
   },
   "guildKick": {
-    "description": "Excluir um membro da guilda.",
-    "name": "excluirguilde",
+    "description": "Expulsar um membro da guilda.",
+    "name": "expulsarguilda",
     "options": {
       "rank": {
-        "description": "A classificação do jogador a ser excluído do grémio.",
+        "description": "A classificação do jogador a expulsar da guilda.",
         "name": "classificação"
       },
       "user": {
-        "description": "O utilizador a ser excluído do grémio.",
-        "name": "utilizador"
+        "description": "O usuário a expulsar da guilda.",
+        "name": "usuário"
       }
     }
   },
   "guildDaily": {
     "description": "Receber a recompensa diária da guilda.",
-    "name": "bónusjornalierguilde"
+    "name": "bônusdiárioguilda"
   },
   "guildElder": {
-    "description": "Promover um membro da guilda à categoria de ancião.",
-    "name": "aineguilde",
+    "description": "Promover um membro da guilda ao posto de ancião.",
+    "name": "anciãoguilda",
     "options": {
       "user": {
-        "description": "O utilizador que será promovido como sénior.",
-        "name": "utilizador"
+        "description": "O usuário que será promovido a ancião.",
+        "name": "usuário"
       }
     }
   },
   "guildElderRemove": {
-    "description": "Destituir o membro mais velho do grémio do seu cargo.",
-    "name": "deleteaineguilde"
+    "description": "Destituir o ancião da guilda do seu cargo.",
+    "name": "removeranciãoguilda"
   },
   "guildLeave": {
-    "description": "Deixar o grémio.",
-    "name": "leaveguilde"
+    "description": "Sair da guilda.",
+    "name": "sairguilda"
   },
   "daily": {
-    "description": "Utilize o seu item equipado para obter um bónus diário.",
-    "name": "bónus diário"
+    "description": "Usar o seu objeto equipado para obter um bônus diário.",
+    "name": "bônusdiário"
   },
   "unlock": {
     "description": "Libertar outro jogador da prisão.",
-    "name": "entregar",
+    "name": "libertar",
     "options": {
       "rank": {
-        "description": "A classificação do jogador a ser emitida.",
+        "description": "A classificação do jogador a libertar.",
         "name": "classificação"
       },
       "user": {
-        "description": "O utilizador a ser entregue.",
-        "name": "utilizador"
+        "description": "O usuário a libertar.",
+        "name": "usuário"
       }
     }
   },
   "top": {
-    "description": "Apresentar as classificações dos jogos.",
+    "description": "Mostrar as classificações do jogo.",
     "name": "classificação",
     "subcommands": {
       "score": {
-        "description": "Apresentar as classificações dos jogadores com base na sua pontuação.",
+        "description": "Mostrar a classificação dos jogadores por pontuação.",
         "name": "pontuação"
       },
       "glory": {
-        "description": "Apresenta a classificação dos jogadores de acordo com a sua fama.",
-        "name": "glorioso"
+        "description": "Mostrar a classificação dos jogadores por glória.",
+        "name": "glória"
       },
       "guild": {
-        "description": "Mostra a classificação das guildas de acordo com os seus pontos.",
-        "name": "grémio"
+        "description": "Mostrar a classificação das guildas por pontos.",
+        "name": "guilda"
       }
     },
     "options": {
       "timing": {
-        "description": "A duração da classificação apresentada (desde sempre, por defeito).",
+        "description": "O período da classificação mostrada (desde sempre por padrão).",
         "name": "duração"
       },
       "page": {
-        "description": "A página de classificação a ser apresentada.",
+        "description": "A página da classificação a mostrar.",
         "name": "página"
       }
     },
     "timings": {
-      "allTime": "{emote:top.allTime} Sempre o fiz.",
+      "allTime": "{emote:top.allTime} Desde sempre.",
       "weekly": "{emote:top.weekly} Esta semana."
     }
   },
   "fight": {
-    "description": "Começar uma luta.",
+    "description": "Iniciar um combate.",
     "name": "combate"
   },
   "friendlyFight": {
-    "description": "Iniciar um combate amigável, sem quaisquer consequências, contra outro jogador controlado pela IA.",
-    "name": "combate amigável",
+    "description": "Iniciar um combate amistoso, sem consequências, contra outro jogador controlado por uma IA.",
+    "name": "combateamistoso",
     "options": {
       "rank": {
-        "description": "A classificação do jogador que se vai enfrentar.",
+        "description": "A classificação do jogador a enfrentar.",
         "name": "classificação"
       },
       "user": {
-        "description": "O utilizador a enfrentar.",
-        "name": "utilizador"
+        "description": "O usuário a enfrentar.",
+        "name": "usuário"
       }
     }
   },
   "equip": {
     "name": "equipar",
-    "description": "Gerir o seu equipamento: equipar, guardar ou trocar os seus objectos."
+    "description": "Gerenciar o seu equipamento: equipar, guardar ou trocar seus itens."
   },
   "drink": {
-    "name": "bebida",
-    "description": "Bebe uma poção."
+    "name": "beber",
+    "description": "Beber uma poção."
   },
   "petSell": {
-    "name": "vendercasa de família",
-    "description": "Vender uma mascote a outro jogador.",
+    "name": "vendermascote",
+    "description": "Vender um animal de estimação a outro jogador.",
     "options": {
       "price": {
         "name": "preço",
         "description": "O preço de venda do animal de estimação."
       },
       "user": {
-        "name": "jogador",
-        "description": "O jogador a quem vender a mascote."
+        "name": "usuário",
+        "description": "O jogador a quem vender o animal de estimação."
       }
     }
   },
   "defense": {
     "name": "defesa",
-    "description": "Escolha o estilo de defesa da tua personagem."
+    "description": "Escolher o estilo de defesa do seu personagem."
   },
   "classes": {
-    "name": "aulas",
+    "name": "classes",
     "description": "Mudar de classe."
   },
   "sell": {
     "name": "vender",
-    "description": "Venda de equipamento."
+    "description": "Vender um equipamento."
   },
   "petTransfer": {
-    "name": "transferidorfamiliar",
-    "description": "Transferir uma mascote de ou para o abrigo da guilda."
+    "name": "transferirmascote",
+    "description": "Transferir um animal de estimação de ou para o abrigo da guilda."
   },
   "petFeed": {
-    "name": "feedfamiliar",
-    "description": "Alimente o seu animal de estimação."
+    "name": "alimentarmascote",
+    "description": "Alimentar o seu animal de estimação."
   },
   "guildShelter": {
-    "name": "abriguilde",
-    "description": "Apresenta informações sobre o abrigo do grémio."
+    "name": "abrigoguilda",
+    "description": "Mostrar as informações do abrigo da guilda."
   },
   "leagueReward": {
-    "name": "bónusligue",
-    "description": "Recolha a recompensa associada à sua liga."
+    "name": "bônusliga",
+    "description": "Receber a recompensa ligada à sua liga."
   },
   "guildStorage": {
-    "name": "entrepotguilde",
-    "description": "Mostrar o conteúdo do armazém do grém."
+    "name": "armazémguilda",
+    "description": "Mostrar o conteúdo do armazém da guilda."
   },
   "joinBoat": {
-    "name": "juntar-se ao barco",
-    "description": "Junta-te ao barco se um membro do teu grémio estiver nele."
+    "name": "entrarnobarco",
+    "description": "Entrar no barco se um membro da sua guilda estiver nele."
   },
   "giveBadge": {
-    "name": "givebadge",
-    "description": "Dar um crachá a um jogador.",
+    "name": "daremblema",
+    "description": "Dar um emblema a um jogador.",
     "options": {
       "user": {
-        "name": "utilizador",
-        "description": "O jogador a quem dar o crachá."
+        "name": "usuário",
+        "description": "O jogador a quem dar o emblema."
       }
     }
   },
   "fightHistory": {
-    "name": "combate histórico",
-    "description": "Ver o historial de batalhas."
+    "name": "históricocombates",
+    "description": "Mostrar o histórico de combates."
   },
   "deletecode": {
     "name": "deletecode",
-    "description": "Gerar um código de eliminação de conta para um utilizador.",
+    "description": "Gerar um código de exclusão de conta para um usuário.",
     "options": {
       "discordid": {
-        "name": "discordante",
-        "description": "O ID Discord do utilizador."
+        "name": "discordid",
+        "description": "O ID do Discord do usuário."
       }
     }
   },
@@ -404,8 +404,8 @@
     "description": "Exportar todos os dados pessoais de um jogador (RGPD Art. 15).",
     "options": {
       "discordid": {
-        "name": "discordante",
-        "description": "O ID Discord do jogador."
+        "name": "discordid",
+        "description": "O ID do Discord do jogador."
       }
     }
   },

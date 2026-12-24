@@ -1,32 +1,32 @@
 {
-  "armorsFieldName": "Armadura/Escudo :",
+  "armorsFieldName": "Armadura/Escudo:",
   "stat": "{{value}}",
   "statNerf": "~~{{oldDisplay}}~~ {{max}}",
   "attack": "{emote:unitValues.attack} {{value, number}}",
   "defense": "{emote:unitValues.defense} {{value, number}}",
   "nameDisplay": "{emote:{{itemCategory}}.{{itemId}}} **$t(models:{{itemCategory}}.{{itemId}})**",
-  "objectsFieldName": "Assunto :",
+  "objectsFieldName": "Objeto:",
   "objectsNatures": [
     "{emote:itemNatures.0} Sem efeito",
     "{emote:itemNatures.1} Vida + {{power, number}} por dia",
-    "{emote:itemNatures.2} Velocidade + {{power, number}} durante o combate",
-    "{emote:itemNatures.3} Ataque + {{power, number}} durante o combate",
-    "{emote:itemNatures.4} Defesa + {{power, number}} durante o combate",
-    "{emote:itemNatures.5} Avançar para {{power}} todos os dias",
+    "{emote:itemNatures.2} Velocidade + {{power, number}} durante os combates",
+    "{emote:itemNatures.3} Ataque + {{power, number}} durante os combates",
+    "{emote:itemNatures.4} Defesa + {{power, number}} durante os combates",
+    "{emote:itemNatures.5} Avança o tempo em {{power}} por dia",
     "{emote:itemNatures.6} Dinheiro + {{power, number}} por dia",
     "{emote:itemNatures.7} Energia + {{power, number}} por dia"
   ],
-  "potionsFieldName": "Poção :",
+  "potionsFieldName": "Poção:",
   "potionsNatures": [
     "{emote:itemNatures.0} Sem efeito",
-    "{emote:itemNatures.1} Life + {{power, number}}",
+    "{emote:itemNatures.1} Vida + {{power, number}}",
     "{emote:itemNatures.2} Velocidade + {{power, number}} durante o próximo combate",
-    "{emote:itemNatures.3} Ataque + {{power, number}} durante a próxima luta",
+    "{emote:itemNatures.3} Ataque + {{power, number}} durante o próximo combate",
     "{emote:itemNatures.4} Defesa + {{power, number}} durante o próximo combate",
-    "{emote:itemNatures.5} Tempo de antecedência {{power}}",
-    "{emote:itemNatures.6} Prata + {{power, number}}",
+    "{emote:itemNatures.5} Avança o tempo em {{power}}",
+    "{emote:itemNatures.6} Dinheiro + {{power, number}}",
     "{emote:itemNatures.7} Energia + {{power, number}}",
-    "{emote:itemNatures.8} Trata: {{affections}}"
+    "{emote:itemNatures.8} Cura: {{affections}}"
   ],
   "rarities": [
     "{emote:rarity.0} Básico",
@@ -40,11 +40,11 @@
     "{emote:rarity.8} Mítico"
   ],
   "speed": "{emote:unitValues.speed} {{value, number}}",
-  "weaponsFieldName": "Arma :",
+  "weaponsFieldName": "Arma:",
   "mainItemsFieldNoUpgradeNoEnchant": "**{{emote}} {{name}}** | {{rarity}} | {{values}}",
   "mainItemsFieldNoUpgradeEnchant": "**{{emote}} {{name}}** | {{rarity}} | {{values}} | {{enchantEmote}} {{enchant}}",
-  "mainItemsFieldUpgrade": "**{{emote}} {{name}} (niv. {{level}})** | {{rarity}} | {{values}}",
-  "mainItemsFieldUpgradeEnchant": "**{{emote}} {{name}} (niv. {{level}})** | {{rarity}} | {{values}} | {{enchantEmote}} {{enchant}}",
+  "mainItemsFieldUpgrade": "**{{emote}} {{name}} (nív. {{level}})** | {{rarity}} | {{values}}",
+  "mainItemsFieldUpgradeEnchant": "**{{emote}} {{name}} (nív. {{level}})** | {{rarity}} | {{values}} | {{enchantEmote}} {{enchant}}",
   "supportItemsField": "**{{emote}} {{name}}** | {{rarity}} | {{values}}",
   "enchantments": {
     "pvpAttack1": "Ataque PvP I",
@@ -62,20 +62,20 @@
     "speed1": "Velocidade I",
     "speed2": "Velocidade II",
     "speed3": "Velocidade III",
-    "maxEnergy1": "Energia máxima I",
-    "maxEnergy2": "Energia max II",
-    "maxEnergy3": "Energia max III",
-    "baseBreath1": "Respiração básica I",
-    "baseBreath2": "Respiração básica II",
-    "maxBreath1": "Respiração máxima",
-    "burnedDamage1": "Aspecto do fogo",
+    "maxEnergy1": "Energia máx. I",
+    "maxEnergy2": "Energia máx. II",
+    "maxEnergy3": "Energia máx. III",
+    "baseBreath1": "Fôlego base I",
+    "baseBreath2": "Fôlego base II",
+    "maxBreath1": "Fôlego máx.",
+    "burnedDamage1": "Aspecto de fogo",
     "frozenDamage1": "Aspecto de gelo",
-    "poisonedDamage1": "Aspecto do veneno"
+    "poisonedDamage1": "Aspecto de veneno"
   },
   "categories": {
     "weapons": "Armas",
-    "armors": "Armadura",
+    "armors": "Armaduras",
     "potions": "Poções",
-    "objects": "Objectos"
+    "objects": "Objetos"
   }
 }

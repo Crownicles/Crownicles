@@ -1,0 +1,245 @@
+{
+  "anotherPlayerBlocked": "Kamu tidak bisa melakukan itu karena {{username}} masih punya tindakan yang tertunda ({{reasons}})!",
+  "blockedContext": {
+    "acceptItem": "memilih menyimpan item atau tidak",
+    "cartSmallEvent": "memilih naik gerobak atau tidak",
+    "chiefGuildLeave": "serah terima kepemimpinan",
+    "chooseDestination": "memilih tujuan",
+    "class": "ganti kelas",
+    "confirmBuy": "konfirmasi pembelian",
+    "cooldown": "Kamu mengirim perintah terlalu cepat!",
+    "dailyBonus": "bonus harian",
+    "defensePersonality": "memilih gaya bertahan",
+    "descriptionEdit": "menyunting deskripsi guild",
+    "drink": "memilih minum ramuan atau tidak",
+    "fight": "pertarungan",
+    "fightConfirmation": "memilih memulai pertarungan atau tidak",
+    "fightPetChoose": "memilih tindakan untuk pertarungan peliharaan",
+    "gobletChoose": "memilih cawan",
+    "guildCreate": "membuat guild",
+    "guildElder": "memilih tetua",
+    "guildElderRemove": "mencopot tetua",
+    "guildInvite": "penambahan ke guild",
+    "guildKick": "mengeluarkan anggota dari guild",
+    "guildLeave": "keluar dari guild",
+    "leagueReward": "mengambil hadiah liga",
+    "lottery": "peristiwa kecil lotre",
+    "merchant": "memilih di tempat pedagang",
+    "petFeed": "memilih makanan untuk peliharaan",
+    "petFree": "melepas peliharaan",
+    "petSell": "menjual peliharaan",
+    "petSellConfirm": "konfirmasi pembelian peliharaan",
+    "petTransfer": "memindahkan hewan",
+    "petExpedition": "melihat ekspedisi yang sedang berlangsung",
+    "petExpeditionChoice": "memilih ekspedisi",
+    "pveIsland": "peristiwa kecil pulau PVE",
+    "report": "laporan",
+    "reportCommand": "perintah laporan",
+    "reportUseTokens": "konfirmasi pemakaian token",
+    "reportBuyHeal": "konfirmasi pembelian penyembuhan",
+    "gardenCommand": "melihat kebun",
+    "selectQuantity": "memilih jumlah",
+    "sell": "menjual item",
+    "sellConfirm": "konfirmasi penjualan item",
+    "shop": "memilih di toko",
+    "shopConfirmation": "konfirmasi pilihan di toko",
+    "skipMission": "melewati misi",
+    "slotExtension": "membeli perluasan inventaris",
+    "startBossFight": "memulai pertarungan bos",
+    "equip": "mengatur perlengkapan",
+    "test": "tes",
+    "unlock": "membebaskan seseorang",
+    "respawn": "memilih waktu untuk kembali",
+    "witchChoose": "memilih tindakan untuk penyihir",
+    "altarSmallEvent": "menyumbang ke altar sang Peramal",
+    "arenaVeteranSmallEvent": "menjawab tantangan duel dari Brann",
+    "badPetSmallEvent": "menanggapi Moltiar si kurcaci galak",
+    "limogesSmallEvent": "menjawab pertanyaan pengelana bertudung"
+  },
+  "commandDoesntExist": "GALAT: Perintah tidak dikenal",
+  "interactionNotForYou": "Interaksi ini bukan untukmu!",
+  "playerBlocked": "Kamu tidak bisa melakukan itu karena masih punya tindakan yang tertunda ({{reasons}})!",
+  "playerDoesntExist": "Pemain yang diminta belum mulai bermain!",
+  "titleBlocked": "{{pseudo}}, orang ini sedang tertahan!",
+  "titleCanceled": "{{pseudo}}, pembatalan sudah dicatat!",
+  "titleDidntWork": "{{pseudo}}, hmmm... Ternyata tidak berhasil!",
+  "guildDoesntExist": "Guild tidak ditemukan.",
+  "guildAlreadyExist": "Nama guild yang kamu pilih sudah dipakai.",
+  "guildNameNotValid": "Aturan untuk nama guild adalah sebagai berikut:\n$t(error:stringRules)",
+  "alreadyInAGuild": "Kamu sudah menjadi anggota sebuah guild.",
+  "petDoesntExist": "Peliharaan tidak ditemukan.",
+  "pleaseWaitForHeal": "Tunggu sampai gangguanmu pulih untuk melanjutkan permainan: {{time}}",
+  "pleaseWaitForHisHeal": "Tunggu sampai gangguannya pulih: {{time}}",
+  "notEnoughMoney": "Uangmu tidak cukup untuk melakukan tindakan ini. Kamu kekurangan {{money, number}} {emote:unitValues.money}.",
+  "cooldownPetFree": "Kamu hanya bisa melepas satu peliharaan per jam. Kamu bisa melepas yang lain {{remainingTime}}.",
+  "unknownPlayer": "Nama panggilan 404",
+  "petNickNotValid": "Aturan untuk nama peliharaan adalah sebagai berikut:\n$t(error:stringRules)",
+  "guildDescriptionNotValid": "Aturan untuk deskripsi guild adalah sebagai berikut:\n$t(error:stringRules)",
+  "stringRules": "- Gunakan setidaknya satu huruf\n- Tidak boleh ada dua spasi atau dua tanda baca berturut-turut\n- Tidak boleh lebih dari dua huruf beraksen berturut-turut\n- Karakter khusus tidak diizinkan\n- Antara {{min}} dan {{max}} karakter",
+  "notInAGuild": "Kamu harus menjadi anggota guild untuk menjalankan perintah ini.",
+  "notAuthorizedError": "Kamu tidak punya izin yang diperlukan untuk menjalankan perintah ini di guild-mu, mintalah kepada salah satu atasanmu jika perlu.",
+  "levelTooLow": "Kamu harus mencapai **level {{level, number}}** untuk memakai perintah ini! Kembalilah nanti!",
+  "targetLevelTooLow": "Pemain ini harus mencapai **level {{level, number}}** agar kamu bisa memakai perintah ini!",
+  "notAuthorizedRight": "Kamu tidak punya izin yang diperlukan untuk menjalankan perintah ini.",
+  "notPossibleWithoutStatus": "Saat ini kamu tidak memerlukan jasa kami",
+  "effects": {
+    "notStarted": {
+      "self": "Kamu belum memulai petualangan!",
+      "other": "{{pseudo}} belum memulai petualangan!"
+    },
+    "dead": {
+      "self": "Kamu sedang K.O.!",
+      "other": "{{pseudo}} sedang K.O.!"
+    },
+    "sleeping": {
+      "self": "Kamu sedang tertidur!",
+      "other": "{{pseudo}} sedang tertidur!"
+    },
+    "drunk": {
+      "self": "Kamu sedang mabuk!",
+      "other": "{{pseudo}} sedang mabuk!"
+    },
+    "freezing": {
+      "self": "Kamu sedang kedinginan!",
+      "other": "{{pseudo}} sedang kedinginan!"
+    },
+    "feetHurt": {
+      "self": "Kakimu sedang sakit!",
+      "other": "Kaki {{pseudo}} sedang sakit!"
+    },
+    "hurt": {
+      "self": "Kamu sedang terluka!",
+      "other": "{{pseudo}} sedang terluka!"
+    },
+    "sick": {
+      "self": "Kamu sedang sakit!",
+      "other": "{{pseudo}} sedang sakit!"
+    },
+    "jailed": {
+      "self": "Kamu sedang dikurung!",
+      "other": "{{pseudo}} sedang dikurung!"
+    },
+    "injured": {
+      "self": "Kamu sedang luka parah!",
+      "other": "{{pseudo}} sedang luka parah!"
+    },
+    "occupied": {
+      "self": "Kamu sedang sibuk!",
+      "other": "{{pseudo}} sedang sibuk!"
+    },
+    "starving": {
+      "self": "Kamu sedang lapar!",
+      "other": "{{pseudo}} sedang lapar!"
+    },
+    "confounded": {
+      "self": "Kamu sedang pusing!",
+      "other": "{{pseudo}} sedang pusing!"
+    },
+    "scared": {
+      "self": "Kamu sedang ketakutan!",
+      "other": "{{pseudo}} sedang ketakutan!"
+    },
+    "lost": {
+      "self": "Kamu sedang tersesat!",
+      "other": "{{pseudo}} sedang tersesat!"
+    },
+    "fished": {
+      "self": "Kamu sedang dipenuhi ikan!",
+      "other": "{{pseudo}} sedang dipenuhi ikan!"
+    },
+    "working": {
+      "self": "Kamu sedang bekerja!",
+      "other": "{{pseudo}} sedang bekerja!"
+    },
+    "burning": {
+      "self": "Kamu sedang terbakar!",
+      "other": "{{pseudo}} sedang terbakar!"
+    },
+    "tired": {
+      "self": "Kamu sedang lelah!",
+      "other": "{{pseudo}} sedang lelah!"
+    },
+    "slow": {
+      "self": "Kamu sedang melambat!",
+      "other": "{{pseudo}} sedang melambat!"
+    },
+    "famished": {
+      "self": "Kamu sedang kelaparan!",
+      "other": "{{pseudo}} sedang kelaparan!"
+    },
+    "hypothermia": {
+      "self": "Kamu sedang mengalami hipotermia!",
+      "other": "{{pseudo}} sedang mengalami hipotermia!"
+    },
+    "terrified": {
+      "self": "Kamu sedang dicekam teror!",
+      "other": "{{pseudo}} sedang dicekam teror!"
+    },
+    "deadDrunk": {
+      "self": "Kamu sedang mabuk berat!",
+      "other": "{{pseudo}} sedang mabuk berat!"
+    },
+    "infectedWound": {
+      "self": "Lukamu sedang terinfeksi!",
+      "other": "Luka {{pseudo}} sedang terinfeksi!"
+    },
+    "feverish": {
+      "self": "Kamu sedang demam!",
+      "other": "{{pseudo}} sedang demam!"
+    },
+    "weakened": {
+      "self": "Kamu sedang lemah!",
+      "other": "{{pseudo}} sedang lemah!"
+    },
+    "astray": {
+      "self": "Kamu sedang hilang arah!",
+      "other": "{{pseudo}} sedang hilang arah!"
+    },
+    "notStartedHint": {
+      "self": "Gunakan perintah {command:report} untuk memulai petualanganmu!",
+      "other": "Tindakan ini tidak bisa dilakukan."
+    },
+    "deadHint": {
+      "self": "Kamu bisa hidup lagi dengan perintah {command:respawn} agar bisa terus bermain.",
+      "other": "Tindakan ini tidak bisa dilakukan."
+    },
+    "soaked": {
+      "self": "Kamu sedang basah kuyup!",
+      "other": "{{pseudo}} sedang basah kuyup!"
+    },
+    "wellFed": {
+      "self": "Kamu sedang kenyang!",
+      "other": "{{pseudo}} sedang kenyang!"
+    }
+  },
+  "effectDescription": "{emote:effects.{{effectId}}} {{description}}",
+  "errorOccurredTitle": "Terjadi kesalahan",
+  "errorOccurred": "Terjadi kesalahan saat menjalankan perintah ini :(\n\nTolong laporkan masalah ini kepada anggota tim, sertakan waktu serta server tempat kamu mengalaminya.\n\nJangan ragu bergabung ke server dukungan kami untuk mendapat bantuan: https://discord.gg/5JqrMtZ",
+  "maintenanceTitle": "Pemeliharaan",
+  "maintenance": "Permainan sedang dalam pemeliharaan, silakan coba lagi nanti.\n\nUntuk informasi lebih lanjut, kunjungi server Discord resmi: https://discord.gg/AP3Wmzb",
+  "banned": "Kamu telah diblokir dari permainan.",
+  "aDevMessedUp": "Ups! Terjadi kesalahan. Tenang, ini bukan salahmu. Mohon maaf atas gangguan yang ditimbulkan. Untuk mengatasi masalah ini, silakan hubungi dukungan kami lewat server Discord: https://discord.gg/5JqrMtZ",
+  "internalError": "$t(error:aDevMessedUp)\n\nDengan mengirimkan rincian berikut, kamu membantu kami menemukan sumber masalah lebih cepat:\n```\n{{reason}}\n```",
+  "commandNotAvailableHere": "Perintah ini tidak bisa digunakan di tempat ini.",
+  "oracleNotMet": "Perintah ini belum bisa kamu akses.",
+  "guildFoodStorageFull": "Kamu menerima **{{quantity, number}}x {{food}}**, tetapi stok makanan guild-mu penuh. Makanan itu dibuang.",
+  "fightBugged": "Pertarungan dibatalkan karena ada masalah teknis. Biasanya ini disebabkan terhapusnya pesan yang diperlukan untuk pertarungan atau masalah izin.",
+  "resetIsNow": "{emote:announcements.trophy} Peringkat mingguan sedang diatur ulang! Pemenangnya akan segera diumumkan di server bot! Permainan akan dilanjutkan dalam waktu kurang dari 5 menit!",
+  "seasonEndIsNow": "{emote:unitValues.glory} Musim pertarungan sedang diatur ulang! Pemenangnya akan segera diumumkan di server bot! Permainan akan dilanjutkan dalam waktu kurang dari 20 menit!",
+  "alterationRefusals": {
+    "fearful": {
+      "rankedFight": "{emote:effects.{{affectionId}}} Rasa takut membuatmu tidak bisa memulai pertarungan peringkat. Kamu masih bisa menerima tarung persahabatan.",
+      "joinBoat": "{emote:effects.{{affectionId}}} Rasa takut membuatmu tidak bisa naik ke kapal guild-mu."
+    },
+    "disoriented": {
+      "joinBoat": "{emote:effects.{{affectionId}}} Kamu kehilangan jalan dan tidak bisa naik ke kapal guild-mu."
+    },
+    "impairedJudgement": {
+      "classChange": "{emote:effects.{{affectionId}}} Kamu harus jernih kembali sebelum berganti kelas.",
+      "petSale": "{emote:effects.{{affectionId}}} Dalam keadaan ini, kamu tidak bisa membeli ataupun menjual peliharaan.",
+      "guildCreation": "{emote:effects.{{affectionId}}} Juru tulis menolak membiarkanmu membuat guild dalam keadaan ini.",
+      "notaryPurchase": "{emote:effects.{{affectionId}}} Notaris menolak menjual properti kepadamu dalam keadaan ini. Kamu tetap bisa melunasi utang."
+    }
+  },
+  "moneyFrozenByDebt": "{emote:city.apartmentNotary.menu} Uangmu dibekukan: kamu masih berutang **{{debt, number}}** {emote:unitValues.money} kepada notaris sejak K.O. terakhirmu. Lunasi utangmu di notaris kota mana pun agar bisa berbelanja lagi."
+}

@@ -44,7 +44,9 @@ import { withMoneyBlessing } from "../../utils/MoneyDisplayUtils";
 import {
 	CompletedMission, MissionType
 } from "../../../../Lib/src/types/CompletedMission";
-import { Language } from "../../../../Lib/src/Language";
+import {
+	Language, LANGUAGE
+} from "../../../../Lib/src/Language";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { CrowniclesErrorEmbed } from "../../messages/CrowniclesErrorEmbed";
@@ -340,6 +342,14 @@ function getDestinationKind(packet: CommandReportChooseDestinationRes): "goBackM
 	return packet.randomDestinationAffectionId ? "randomMap" : "choseMap";
 }
 
+/**
+ * Name of a map type as written in the middle of a sentence: only German keeps the capital letter of its nouns
+ */
+function getMapTypeInSentence(mapTypeId: string, lng: Language): string {
+	const mapTypeName = i18n.t(`models:map_types.${mapTypeId}.name`, { lng });
+	return lng === LANGUAGE.GERMAN ? mapTypeName : mapTypeName.toLowerCase();
+}
+
 export default class EventsHandlers {
 	@packetHandler(CommandReportChooseDestinationRes)
 	async chooseDestinationRes(context: PacketContext, packet: CommandReportChooseDestinationRes): Promise<void> {
@@ -371,7 +381,7 @@ export default class EventsHandlers {
 				count: time,
 				lng,
 				mapPrefix: i18n.t(`models:map_types.${packet.mapTypeId}.prefix`, { lng }),
-				mapType: (i18n.t(`models:map_types.${packet.mapTypeId}.name`, { lng }) as string).toLowerCase(),
+				mapType: getMapTypeInSentence(packet.mapTypeId, lng),
 				mapEmote: CrowniclesIcons.mapTypes[packet.mapTypeId],
 				mapName: i18n.t(`models:map_locations.${packet.mapId}.name`, { lng }),
 				time,
