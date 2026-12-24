@@ -1102,7 +1102,7 @@
       "success": "is helped by **{{petNickname}}** who throws a snowball at his opponent."
     },
     "soaked": {
-      "name": "tempered",
+      "name": "soaked",
       "new": "is soaked.",
       "active": "is soaked.",
       "stop": "is no longer soaked."
