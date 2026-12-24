@@ -215,37 +215,39 @@ describe("blocks of a collector whose timer is reset", () => {
 
 	beforeEach(() => {
 		vi.useFakeTimers();
+		vi.spyOn(PacketUtils, "sendPackets").mockImplementation(() => {});
 	});
 
 	afterEach(() => {
 		BlockingUtils.unblockPlayer(PLAYER, CLASS);
 		vi.useRealTimers();
+		vi.restoreAllMocks();
 	});
 
-	it("keeps the player blocked until the new deadline", () => {
+	it("keeps the player blocked until the new deadline", async () => {
 		const { collector } = buildCollector();
 		collector.block(PLAYER, CLASS);
-		vi.advanceTimersByTime(COLLECTOR_TIME / 2);
+		await vi.advanceTimersByTimeAsync(COLLECTOR_TIME / 2);
 
 		collector.resetTimer();
 
-		vi.advanceTimersByTime(COLLECTOR_TIME - 1);
+		await vi.advanceTimersByTimeAsync(COLLECTOR_TIME - 1);
 		expect(BlockingUtils.getPlayerBlockingReason(PLAYER)).toEqual([CLASS]);
-		vi.advanceTimersByTime(2);
+		await vi.advanceTimersByTimeAsync(2);
 		expect(BlockingUtils.getPlayerBlockingReason(PLAYER)).toEqual([]);
 	});
 
-	it("does not block again a player already freed, nor extend their other blocks", () => {
+	it("does not block again a player already freed, nor extend their other blocks", async () => {
 		const { collector } = buildCollector();
 		collector.block(PLAYER, CLASS);
 		BlockingUtils.blockPlayer(PLAYER, SELL, COLLECTOR_TIME);
 		BlockingUtils.unblockPlayer(PLAYER, CLASS);
-		vi.advanceTimersByTime(COLLECTOR_TIME / 2);
+		await vi.advanceTimersByTimeAsync(COLLECTOR_TIME / 2);
 
 		collector.resetTimer();
 
 		expect(BlockingUtils.getPlayerBlockingReason(PLAYER)).toEqual([SELL]);
-		vi.advanceTimersByTime(COLLECTOR_TIME / 2 + 1);
+		await vi.advanceTimersByTimeAsync(COLLECTOR_TIME / 2 + 1);
 		expect(BlockingUtils.getPlayerBlockingReason(PLAYER)).toEqual([]);
 	});
 });
