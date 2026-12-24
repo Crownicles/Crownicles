@@ -66,12 +66,36 @@
   },
   "fightChallenge": {
     "description": "{emote:fightCommand.crossedSwords} Sei stato attaccato da **{{attackerPseudo}}**! Scopri il risultato di questo combattimento usando il comando `/historyfight`.",
-    "veilHint": "\nCon un Talismano del Velo, questa afflizione non avrebbe cambiato nulla nella tua difesa."
+    "veilHint": "\nCon un Talismano del Velo, questa afflizione non avrebbe cambiato nulla nella tua difesa.",
+    "affection": "\n\nLa vostra afflizione ha pesato su questo combattimento:\n{{affection}}"
   },
   "gdprExport": {
     "title": "Esportazione RGPD completata",
     "success": "L'esportazione RGPD è stata generata con successo.\n\n**ID giocatore anonimo:** `{{anonymizedId}}`\n**File generati:** {{fileCount}}\n\nIl file ZIP è disponibile come allegato.",
     "error": "Si è verificato un errore durante l'esportazione di RGPD: {{error}}",
     "fileName": "export_rgpd_{{anonymizedId}}.zip"
+  },
+  "royalMail": {
+    "title": "{{pseudo}}, una lettera del re vi aspetta",
+    "progress": "{emote:other.royalLetter} Lettera {{letter}} di {{letters}}",
+    "letters": {
+      "1": "Un messaggero con i colori del regno vi porge una lettera sigillata. Re Aubéric vi dà il benvenuto tra i candidati del Concorso e vi ricorda che una missione giornaliera aspetta ogni avventuriero: compierla ogni giorno vi fa progredire più in fretta.",
+      "2": "Il re vi scrive a proposito della classifica del Concorso: ogni punto guadagnato per strada vi fa salire, e ogni settimana un foglio della Grande Cronaca rende omaggio ai migliori candidati.",
+      "3": "Il re ha sentito parlare dei vostri primi passi. Vi consiglia di visitare le botteghe e i fabbri delle città: un buon equipaggiamento fa la differenza sulle strade del regno.",
+      "4": "Nella sua quarta lettera, il re parla dell'arena: a partire dal livello {{fightLevel}}, i candidati possono affrontarvisi per conquistare la gloria.",
+      "5": "Il re vi scrive a proposito delle gilde: a partire dal livello {{guildLevel}}, unirsi a una gilda o fondarne una permette di raccogliere sfide quotidiane con altri avventurieri.",
+      "6": "La sesta lettera del re parla dei compagni di viaggio: un famiglio incontrato per strada può condividere la vostra avventura, combattere al vostro fianco e partire in spedizione.",
+      "7": "L'ultima lettera della settimana porta il grande sigillo reale. Il re saluta la vostra perseveranza e annuncia, ancora una volta, che consegnerà la Corona al campione di fine stagione."
+    },
+    "gifts": "Il re vi allega:",
+    "gift": {
+      "tokens_one": "{{count}} gettone {emote:unitValues.token}",
+      "tokens_other": "{{count}} gettoni {emote:unitValues.token}",
+      "money_one": "{{count}} moneta {emote:unitValues.money}",
+      "money_other": "{{count}} monete {emote:unitValues.money}",
+      "gems_one": "{{count}} gemma {emote:unitValues.gem}",
+      "gems_other": "{{count}} gemme {emote:unitValues.gem}"
+    },
+    "rank": "{emote:unitValues.score} Il vostro posto nella classifica del Concorso: {{rank}} su {{rankedPlayers}}"
   }
 }

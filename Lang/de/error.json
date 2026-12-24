@@ -53,7 +53,8 @@
     "altarSmallEvent": "Beitrag zum Altar des Orakels",
     "arenaVeteranSmallEvent": "Antwort auf das von Brann angebotene Duell",
     "badPetSmallEvent": "Reaktion auf den feindseligen Zwerg Moltiar",
-    "limogesSmallEvent": "Antwort auf die Fragen des Reisenden mit Kapuze"
+    "limogesSmallEvent": "Antwort auf die Fragen des Reisenden mit Kapuze",
+    "respawn": "Wahl des Zeitpunkts Ihrer Rückkehr"
   },
   "commandDoesntExist": "FEHLER: Unbekannter Befehl",
   "interactionNotForYou": "Diese Interaktion ist nicht für Sie!",
@@ -146,8 +147,8 @@
       "other": "{{pseudo}} ist derzeit hungrig!"
     },
     "confounded": {
-      "self": "Sie sind derzeit verwirrt!",
-      "other": "{{pseudo}} ist derzeit verwirrend!"
+      "self": "Sie sind derzeit benommen!",
+      "other": "{{pseudo}} ist derzeit benommen!"
     },
     "scared": {
       "self": "Sie sind derzeit verängstigt!",
@@ -176,6 +177,54 @@
     "wellFed": {
       "self": "Du bist gerade satt!",
       "other": "{{pseudo}} ist gerade satt!"
+    },
+    "working": {
+      "self": "Sie sind derzeit bei der Arbeit!",
+      "other": "{{pseudo}} ist derzeit bei der Arbeit!"
+    },
+    "burning": {
+      "self": "Sie sind derzeit verbrannt!",
+      "other": "{{pseudo}} ist derzeit verbrannt!"
+    },
+    "tired": {
+      "self": "Sie sind derzeit müde!",
+      "other": "{{pseudo}} ist derzeit müde!"
+    },
+    "slow": {
+      "self": "Sie sind derzeit verlangsamt!",
+      "other": "{{pseudo}} ist derzeit verlangsamt!"
+    },
+    "famished": {
+      "self": "Sie sind derzeit ausgehungert!",
+      "other": "{{pseudo}} ist derzeit ausgehungert!"
+    },
+    "hypothermia": {
+      "self": "Sie sind derzeit unterkühlt!",
+      "other": "{{pseudo}} ist derzeit unterkühlt!"
+    },
+    "terrified": {
+      "self": "Sie sind derzeit in Panik!",
+      "other": "{{pseudo}} ist derzeit in Panik!"
+    },
+    "deadDrunk": {
+      "self": "Sie sind derzeit sturzbetrunken!",
+      "other": "{{pseudo}} ist derzeit sturzbetrunken!"
+    },
+    "infectedWound": {
+      "self": "Ihre Wunde ist derzeit entzündet!",
+      "other": "Die Wunde von {{pseudo}} ist derzeit entzündet!"
+    },
+    "feverish": {
+      "self": "Sie sind derzeit fiebrig!",
+      "other": "{{pseudo}} ist derzeit fiebrig!"
+    },
+    "weakened": {
+      "self": "Sie sind derzeit geschwächt!",
+      "other": "{{pseudo}} ist derzeit geschwächt!"
+    },
+    "astray": {
+      "self": "Sie sind derzeit orientierungslos!",
+      "other": "{{pseudo}} ist derzeit orientierungslos!"
     }
   },
   "errorOccurredTitle": "Ein Fehler ist aufgetreten",
@@ -190,5 +239,7 @@
   "guildFoodStorageFull": "Du hast **{{quantity, number}}x {{food}}** erhalten, aber der Nahrungsvorrat deiner Gilde ist voll. Die Nahrung wurde weggeworfen.",
   "fightBugged": "Der Kampf wurde abgebrochen, weil es ein technisches Problem gab. Dies ist in der Regel darauf zurückzuführen, dass eine für den Kampf notwendige Nachricht gelöscht wurde oder ein Problem mit den Berechtigungen vorliegt.",
   "resetIsNow": "{emote:announcements.trophy} Die Rangliste der Woche wird zurückgesetzt! Der Gewinner wird in Kürze auf dem Bot-Server bekannt gegeben! Das Spiel wird in weniger als 5 Minuten fortgesetzt!",
-  "seasonEndIsNow": "{emote:unitValues.glory} Die Kampfsaison wird gerade zurückgesetzt! Der Gewinner wird in Kürze auf dem Bot-Server bekannt gegeben! Das Spiel wird in weniger als 20 Minuten fortgesetzt!"
+  "seasonEndIsNow": "{emote:unitValues.glory} Die Kampfsaison wird gerade zurückgesetzt! Der Gewinner wird in Kürze auf dem Bot-Server bekannt gegeben! Das Spiel wird in weniger als 20 Minuten fortgesetzt!",
+  "effectDescription": "{emote:effects.{{effectId}}} {{description}}",
+  "moneyFrozenByDebt": "{emote:city.apartmentNotary.menu} Ihr Geld ist eingefroren: Seit Ihrem letzten K. o. schulden Sie dem Notar noch **{{debt, number}}** {emote:unitValues.money}. Zahlen Sie Ihre Schulden beim Notar einer beliebigen Stadt zurück, um wieder Geld ausgeben zu können."
 }

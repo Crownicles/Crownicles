@@ -67,7 +67,7 @@
     "stories": [
       "ves a alguien que se parece extrañamente a Pérotin. Corres hacia él, pero él también acelera, probablemente por miedo. Logras alcanzarle y te das cuenta de que te has equivocado de persona. Rápidamente te disculpas. Sin embargo, has ganado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu camino.",
       "oyes un carro detrás de ti. El hombre del vehículo se ofrece a llevarte a donde quieras. Aceptas y le indicas tu destino. Después de conducir unos kilómetros, el hombre te dice que tiene que ir en una dirección diferente a la tuya, así que te lleva y le das las gracias. Ganas **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje.",
-      "ves un carruaje a lo lejos. Puede que la princesa esté a bordo. Decides ir a hablar con ella y corres tan rápido como puedes. Una vez que estás lo suficientemente cerca, te decepciona descubrir que no puedes acercarte a ella porque el vehículo está protegido por una procesión de jinetes. Sin embargo, has ganado **{{timeDisplay}} {emote:unitValues.timeGain}** sobre tu destino.",
+      "ves a lo lejos la carroza del rey. Decides ir a preguntarle cuándo piensa ceder de una vez la Corona y corres todo lo que puedes. Cuando estás lo bastante cerca, descubres con fastidio que no puedes acercarte: una comitiva de jinetes protege el vehículo. Aun así, has ganado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu trayecto.",
       "Estás tomando un tentempié cuando, de repente, una sombra se precipita y te lo arrebata. La persigues, pero no consigues alcanzarla y te rindes. Sin embargo, este percance te ha salvado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje.",
       "ves a alguien que se parece sospechosamente a Gruffo. Corres hacia él, pero él también acelera, probablemente por miedo. Una vez que le has alcanzado, te das cuenta de que no es en absoluto la persona que creías. Sin embargo, has ganado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje.",
       "Un punto brillante te llama la atención. Tu curiosidad te impulsa a correr hacia la fuente de la luz. Es sólo una moneda de cobre, pero te ha salvado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje.",
@@ -154,10 +154,11 @@
     "endStoryAcceptWithMember": "{{gainScore}} Aceptas y, cuando estás a punto de embarcar, te das cuenta de que un miembro de tu gremio ya está en el barco, así que te unes a él y ponéis rumbo a la isla.",
     "endStoryRefuse": "Declinas amablemente la oferta y continúas tu camino.",
     "notEnoughGems": "Aceptas, pero cuando llega el momento de pagar, te das cuenta de que no tienes suficiente para hacerlo. Así que te vas decepcionado.",
-    "confirmedScore": "**{emote:unitValues.score} Puntos ganados:** {{score, number}}\n"
+    "confirmedScore": "**{emote:unitValues.score} Puntos ganados:** {{score, number}}\n",
+    "fearful": "{emote:effects.{{affectionId}}} Solo de ver cabecear el barco se te hace un nudo en el estómago: no te atreves a subir a bordo."
   },
   "lottery": {
-    "intro": "Te cruzas con un hombre que te llama. Curioso, te detienes. Te ofrece participar en un juego de azar que ha creado. Puedes elegir entre varios niveles de recompensa.\n\n{emote:collectors.lottery.easy} Pequeña recompensa\n{emote:collectors.lottery.medium} Mediana recompensa\n{emote:collectors.lottery.hard} Grande recompensa\n",
+    "intro": "Te cruzas con un hombre que te llama. Con curiosidad, te detienes. Te ofrece participar en un juego de azar que ha creado. Puedes elegir entre varios niveles de recompensa.",
     "easy": {
       "success": "Participas y consigues ganar un premio, que el hombre te entrega antes de marcharse.",
       "fail": "Se pierde en el juego de los hombres. Sin embargo, la participación era gratuita. Así que decides continuar tu camino."
@@ -178,6 +179,11 @@
       "money": " ¡Has ganado **{{reward, number}} {emote:unitValues.money}**!",
       "guildXp": " ¡Tu gremio gana **{{reward, number}} {emote:unitValues.xp}**!",
       "points": " ¡Has ganado **{{reward, number}} {emote:unitValues.score}**!"
+    },
+    "choices": {
+      "easy": "Pequeña recompensa",
+      "medium": "Mediana recompensa",
+      "hard": "Gran recompensa"
     }
   },
   "limoges": {
@@ -223,7 +229,12 @@
       "money": "Molesto por tu falta de asombro, te pide una ofrenda \"para el mantenimiento de los hornos sagrados y la gloria de los artesanos\". Para librarte de este importuno, terminas cediéndole a regañadientes **{{amount, number}} {emote:unitValues.lostMoney}**.",
       "time": "El forastero se niega obstinadamente a dejarle marchar sin relatarle detalladamente todas las maravillas de la ciudad. Su interminable perorata te retrasa **{{amountDisplay}} :clock2:**."
     },
-    "failureFallback": "El desconocido se inclina con decepcionada rigidez antes de alejarse sin decir palabra, dejándote reflexionando amargamente sobre tu falta de entusiasmo."
+    "failureFallback": "El desconocido se inclina con decepcionada rigidez antes de alejarse sin decir palabra, dejándote reflexionando amargamente sobre tu falta de entusiasmo.",
+    "maskedQuestions": [
+      "Termina con una pregunta, pero las palabras se te mezclan en la cabeza y no captas su sentido.",
+      "Te hace una pregunta. Por más que aguzas el oído, sus palabras se te escapan una tras otra.",
+      "Espera tu respuesta a una pregunta que no has entendido: se te nublan las ideas en cuanto habla."
+    ]
   },
   "interactOtherPlayers": {
     "playerDisplayRanked": "**{{pseudo}}** ({{rank, number}} {emote:top.congrats})",
@@ -440,7 +451,7 @@
       "El talismán clon que lleva {{playerDisplay}} emite un aura sobrenatural. Gracias a ella, nunca se separa realmente de su compañero, ni siquiera durante las expediciones."
     ],
     "same_pet": [
-      "¡Oh! {{playerDisplay}} tiene el mismo tipo de mascota que tú! Su **{{petEmote}}** **{{petName}}** y el tuyo parecen llevarse muy bien.",
+      "¡Oh! ¡{{playerDisplay}} tiene el mismo tipo de mascota que tú! Su mascota **{{petEmote}}** **{{petName}}** y la tuya parecen llevarse muy bien.",
       "¡Qué casualidad! {{playerDisplay}} también se pasea con una mascota de la misma especie que la tuya: **{{petEmote}}** **{{petName}}**. Vuestros dos compañeros se miran con curiosidad.",
       "Te encuentras con {{playerDisplay}} en compañía de **{{petEmote}}** **{{petName}}**, ¡una mascota de la misma especie que la tuya! Las dos mascotas se olisquean amistosamente."
     ],
@@ -581,6 +592,41 @@
         "Te cruzas con {{playerDisplay}}, con las mejillas hundidas y la mirada fija en tu bolsa. No tienes nada que ofrecerle y aceleras el paso.",
         "{{playerDisplay}} rebusca al borde del camino algo que comer. Está tan flaco que la ropa le baila alrededor del cuerpo.",
         "Encuentras a {{playerDisplay}} sentado en una piedra, demasiado débil para levantarse. Le rugen tanto las tripas que lo oyes desde lejos."
+      ],
+      "working": [
+        "Te cruzas con {{playerDisplay}}, que está en plena faena. Te dedica un breve saludo antes de volver a sus tareas.",
+        "{{playerDisplay}} tiene la cabeza puesta en sus obligaciones y no puede entretenerse. Sigues tu camino sin molestar.",
+        "{{playerDisplay}} está en pleno trabajo, con las mangas arremangadas y sudando del esfuerzo. Te saluda con la mano, pero no puede parar: a todas luces le ocupa una tarea urgente."
+      ],
+      "burning": [
+        "¡Te cruzas con {{playerDisplay}}, que está en llamas! Corre de un lado a otro gritando e intenta apagar el fuego que le consume.",
+        "{{playerDisplay}} pasa a tu lado aullando de dolor, con las llamas bailando alrededor de su cuerpo. Retrocedes con prudencia para que no te alcance el fuego.",
+        "Ves a {{playerDisplay}} rodando por el suelo, intentando a la desesperada apagar las llamas que le envuelven. ¡La situación parece crítica!"
+      ],
+      "burned": [
+        "Te cruzas con {{playerDisplay}}, con marcas de quemaduras visibles en la ropa y la piel. Avanza con paso prudente, a todas luces aún con las secuelas de un reciente accidente con fuego.",
+        "{{playerDisplay}} pasa a tu lado con una mueca de dolor. Lleva la ropa ennegrecida y humeante: parece que hace poco tuvo un encontronazo con las llamas.",
+        "Ves a {{playerDisplay}} avanzando despacio, con el pelo chamuscado y la piel enrojecida por haber estado hace poco ante un calor intenso. Te saluda débilmente antes de seguir su camino."
+      ],
+      "slow": [
+        "Alcanzas a {{playerDisplay}}, que avanza cojeando. Hace una mueca a cada paso, pero se niega a parar.",
+        "{{playerDisplay}} camina tan despacio que le adelantas sin apretar el paso. Parece que le duelen los pies.",
+        "Te cruzas con {{playerDisplay}}, que se apoya en un bastón para aliviar los pies. Te hace señas de que pases delante."
+      ],
+      "hypothermia": [
+        "Te cruzas con {{playerDisplay}}, con los labios azules y el cuerpo sacudido por escalofríos. Aprieta la capa contra sí sin lograr entrar en calor.",
+        "{{playerDisplay}} avanza con el cuerpo rígido y cubierto de escarcha. Los dientes le castañetean tan fuerte que le oyes acercarse.",
+        "Encuentras a {{playerDisplay}} hecho un ovillo junto a las cenizas de un fuego apagado. Le dejas un poco de leña seca antes de seguir."
+      ],
+      "infectedWound": [
+        "Te cruzas con {{playerDisplay}}, con una venda sucia en el brazo. La herida de debajo está roja e hinchada, y hace una mueca a cada paso.",
+        "{{playerDisplay}} está al borde del camino limpiándose una herida que supura. Tiene la frente ardiendo y la tez gris.",
+        "Un olor desagradable te llega antes incluso de ver a {{playerDisplay}}: su herida se ha infectado, y busca un curandero."
+      ],
+      "astray": [
+        "Te cruzas con {{playerDisplay}} por tercera vez en el día, cada vez en una dirección distinta. No parece darse cuenta.",
+        "{{playerDisplay}} contempla un cartel rascándose la cabeza y luego se va en sentido contrario al que indica.",
+        "Encuentras a {{playerDisplay}} en una encrucijada, con la mirada ausente. Ya no sabe de dónde viene ni adónde va."
       ]
     },
     "good_karma": [
@@ -637,7 +683,7 @@
       "No ha ocurrido nada significativo desde el informe anterior.",
       "Ningún acontecimiento significativo desde la última vez.",
       "Los perros ladran y la caravana pasa de largo. Usted continúa tranquilamente su camino.",
-      "¡La princesa se acerca a ti! Al menos esa es la impresión que te da... Continúas tu camino."
+      "¡La Corona está cada vez más cerca de ti! Al menos esa es la impresión que te da... Continúas tu camino."
     ]
   },
   "winEnergyOnIsland": {
@@ -684,23 +730,23 @@
       "En tu camino, un jinete llega al galope y se detiene frente a ti. Dice que está buscando a **{{pseudo}}**. Ante tu mirada inquisitiva, añade: \"{{sentence}}\"."
     ],
     "members": {
-      "Nysvaa": "un pretendiente a la mano de la princesa que no pretende conquistarla luchando, sino demostrando su astucia durante sus aventuras (y su suerte un poco... mucho)",
-      "Thero1st": "uno de los primeros competidores por la mano de la princesa y gran cocinero especializado en brochetas de pulpo, este luchador se toma sin embargo la competición a la ligera, prefiriendo pasar el tiempo en sus establos con sus animales",
+      "Nysvaa": "un aspirante del Concurso que no piensa ganarlo luchando, sino demostrando su astucia en sus aventuras (y con su suerte un poco... mucho)",
+      "Thero1st": "uno de los primeros aspirantes del Concurso y gran cocinero especializado en brochetas de pulpo; este luchador se toma sin embargo la competición a la ligera y prefiere pasar el tiempo en sus puestos con sus animales",
       "Oscar": "un guerrero mediocre que, en su apogeo en una época pasada, dominaba la clasificación por puntos y conocimientos",
       "QQtin": "un caballero fiel que venció a muchos enemigos gracias al don del cielo y ayudó a hacer del mundo un lugar mejor",
       "LePourfendeur": "un aventurero experimentado, experto en ahorrar dinero, quizá demasiado. Antes muy activo, ahora es más discreto, pero sigue siendo uno de los mejores.",
-      "Ines": "un luchador de los primeros tiempos de este mundo, que desgraciadamente cada vez lucha menos por él debido a la falta de tiempo, pero que sigue en la carrera por la princesa, o más bien por el príncipe. Un leal partidario del kyutismo",
+      "Ines": "una luchadora de los primeros tiempos de este mundo, que por desgracia cada vez lucha menos por él por falta de tiempo, pero que sigue en la carrera por la Corona. Fiel partidaria del kyutismo",
       "romain22222": "un gran intelecto, que busca tanto resolver situaciones de forma óptima como crearlas. Habla demasiado, demasiado, con los juglares y sus adoradores, y evita las tiendas en los bosques.",
       "Asemerald": "un aventurero sin suerte conocido por su inimaginable potencia de fuego",
-      "Izuku": "un rico inventor que creó una poción de amor para la bella princesa, sólo para que se la robara un mercader",
+      "Izuku": "un rico inventor que creó una poción destinada a valerle la Corona, pero a quien se la robó un mercader",
       "Draft": "un antiguo dios que creó el mundo en el que todos viven. Asombrado por las habilidades de su pueblo, deambula entre ellos mientras trabaja para perfeccionar su experiencia.",
-      "Royal": "un experimentado empresario que antepone el dinero a la moral. Aficionado a los torneos, no dudará en luchar por la princesa.",
+      "Royal": "un empresario curtido que antepone el dinero a la moral. Aficionado a los torneos, no dudará en luchar por la Corona",
       "Max": "un inventor loco al que le encanta viajar. Es la única persona que ha viajado por el país de los dragones. Cuenta la leyenda que casi todos sus proyectos han llevado a la humanidad al borde de la extinción.",
       "Eagle": "un criador de dragones, que dirigió los primeros golpes de estado del reino",
       "DeadAngelV6": "Un ser humano corriente que ama la vida, comer es una de sus pasiones. Dale algo de comer cuando le veas",
       "Kyusaki": "primer Sumo Sacerdote del Kyutismo, lleva un camino de meditación de incógnito entre los aventureros del mundo, dando a menudo consejos a quienes se los piden.",
       "Greninja_san": "batracio con un intelecto extraordinario, utilizó sus amplios conocimientos para integrarse en la vida humana y aprender los preceptos de su magia.",
-      "nwcubeok": "un famoso mago que viaja por el país promocionando sus talentos mágicos. Espera que la princesa sepa apreciarlos.",
+      "nwcubeok": "un famoso mago que recorre la comarca para dar a conocer su talento mágico. Espera que el rey sepa apreciarlo",
       "SuperBananeNinja": "un mago discreto que recorre la tierra, generalmente solitario, a menudo salutífero, con sus maneras abigarradas y sus trucos desconcertantes, pero siempre recto en sus botas",
       "Hitori": "una artista completamente incoherente que destaca por su extraordinario dinamismo. Pregunta a quien quiera escucharla si sabe dónde se esconden los dioses y es tristemente célebre por su excepcional mala suerte, que ha provocado la destrucción de numerosos edificios.",
       "Pietagorh": "director de una asociación que ayuda a jóvenes aventureros a mejorar sus habilidades. Se rumorea que puede determinar los límites de este mundo.",
@@ -1337,7 +1383,12 @@
       "Cuenta sus monedas, pero no tiene suficientes para el viaje. El zorro sacude la cabeza y se marcha en su carro.",
       "Revisa su bolso, pero por desgracia no tiene suficiente dinero. El desconocido asiente y se marcha con su carrito."
     ],
-    "confirmedScore": "\n\n**{emote:unitValues.score} Puntos ganados :** {{score, number}}"
+    "confirmedScore": "\n\n**{emote:unitValues.score} Puntos ganados :** {{score, number}}",
+    "destinationHiddenByAffection": [
+      "un hombre con una carreta destartalada te propone llevarte por **{{price}}** {emote:unitValues.money}. Nombra su destino, pero no logras decir dónde queda ese lugar.",
+      "un pícaro de barba hirsuta te ofrece un sitio en su carreta por **{{price}}** {emote:unitValues.money}. Te dice adónde va, pero el nombre se te escapa al instante.",
+      "una carreta se detiene a tu altura, y su conductor te propone subir por **{{price}}** {emote:unitValues.money}. Te explica adónde se dirige, pero no consigues situar ese lugar."
+    ]
   },
   "findMission": {
     "intrigue": [
@@ -1494,7 +1545,7 @@
     "customPetDisplay_male": "{emote:pets.{{petId}}.emoteMale} **{{petName}} {{adjective}}**",
     "customPetDisplay_female": "{emote:pets.{{petId}}.emoteFemale} **{{petName}} {{adjective}}**",
     "adjectives_male": [
-      "faché",
+      "enfadado",
       "hambriento",
       "enfurecido",
       "furioso",
@@ -1527,7 +1578,7 @@
       "feroz"
     ],
     "adjectives_female": [
-      "defectuoso",
+      "enfadada",
       "hambriento",
       "enfurecido",
       "furioso",
@@ -1965,7 +2016,7 @@
       "El sabio enano observa **{{pet}}** con inusual recelo. Confiesa que ya ha tenido el placer de admirar a una criatura de este tipo, pero que ésta le inquieta. Murmura que esta criatura parece estar ahí sin estarlo realmente, como un eco o una sombra viviente. Sacude la cabeza y se aleja, dejando caer que debe meditar sobre este misterio."
     ],
     "badge": [
-      "La mirada de Talvar se vuelve seria, y luego se ilumina con un destello de orgullo. Cada gesto, cada expresión, delata una sincera admiración. Reconoce plenamente el valor de tus acciones, celebrando tu valentía, tu discernimiento y el respeto que has mostrado a las criaturas. En reconocimiento, te entrega la insignia {emote:badges.animal_lover}, un regalo significativo. Esta muestra de estima sella vuestro vínculo. Se separan en un silencio lleno de respeto, unidos por una comprensión tácita que solo comparten quienes han trabajado por una causa superior a ellos mismos."
+      "La mirada de Talvar se vuelve grave y luego se ilumina con un destello de orgullo. Cada gesto, cada expresión, delata una sincera admiración. Reconoce plenamente el valor de tus actos, celebrando tu valentía, tu discernimiento y el respeto que has mostrado a las criaturas. En reconocimiento, te entrega la insignia {emote:badges.animal_lover}, un regalo cargado de sentido. Esta muestra de estima sella vuestro vínculo. Os separáis en un silencio lleno de respeto, unidos por un entendimiento tácito que solo comparten quienes han obrado por una causa mayor que ellos mismos."
     ]
   },
   "infoFight": {

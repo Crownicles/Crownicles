@@ -53,7 +53,8 @@
     "altarSmallEvent": "contribution to the Oracle altar",
     "arenaVeteranSmallEvent": "answer to the duel offered by Brann",
     "badPetSmallEvent": "response to the hostile dwarf Moltiar",
-    "limogesSmallEvent": "answers to the questions of the hooded traveler"
+    "limogesSmallEvent": "answers to the questions of the hooded traveler",
+    "respawn": "choosing when to return"
   },
   "commandDoesntExist": "ERROR: Unknown command",
   "interactionNotForYou": "This interaction is not intended for you!",
@@ -146,8 +147,8 @@
       "other": "{{pseudo}} is currently hungry!"
     },
     "confounded": {
-      "self": "You are currently confused!",
-      "other": "{{pseudo}} is currently confused!"
+      "self": "You are currently dazed!",
+      "other": "{{pseudo}} is currently dazed!"
     },
     "scared": {
       "self": "You are currently frightened!",
@@ -176,6 +177,54 @@
     "wellFed": {
       "self": "You are currently well fed!",
       "other": "{{pseudo}} is currently well fed!"
+    },
+    "working": {
+      "self": "You are currently working!",
+      "other": "{{pseudo}} is currently working!"
+    },
+    "burning": {
+      "self": "You are currently burned!",
+      "other": "{{pseudo}} is currently burned!"
+    },
+    "tired": {
+      "self": "You are currently tired!",
+      "other": "{{pseudo}} is currently tired!"
+    },
+    "slow": {
+      "self": "You are currently slowed down!",
+      "other": "{{pseudo}} is currently slowed down!"
+    },
+    "famished": {
+      "self": "You are currently famished!",
+      "other": "{{pseudo}} is currently famished!"
+    },
+    "hypothermia": {
+      "self": "You are currently suffering from hypothermia!",
+      "other": "{{pseudo}} is currently suffering from hypothermia!"
+    },
+    "terrified": {
+      "self": "You are currently terrified!",
+      "other": "{{pseudo}} is currently terrified!"
+    },
+    "deadDrunk": {
+      "self": "You are currently dead drunk!",
+      "other": "{{pseudo}} is currently dead drunk!"
+    },
+    "infectedWound": {
+      "self": "Your wound is currently infected!",
+      "other": "{{pseudo}}'s wound is currently infected!"
+    },
+    "feverish": {
+      "self": "You are currently feverish!",
+      "other": "{{pseudo}} is currently feverish!"
+    },
+    "weakened": {
+      "self": "You are currently weakened!",
+      "other": "{{pseudo}} is currently weakened!"
+    },
+    "astray": {
+      "self": "You are currently disoriented!",
+      "other": "{{pseudo}} is currently disoriented!"
     }
   },
   "errorOccurredTitle": "An error occurred",
@@ -190,5 +239,7 @@
   "guildFoodStorageFull": "You have received **{{quantity, number}}x {{food}}**, but your guild's food supply is full. The food has been thrown away.",
   "fightBugged": "The battle was cancelled because there was a technical problem. This is due to the deletion of a message necessary for combat or a permission issue.",
   "resetIsNow": "{emote:announcements.trophy} The weekly ranking is currently being reset. The winner will soon be announced on the bot's server! The game will resume in less than 5 minutes!",
-  "seasonEndIsNow": "{emote:unitValues.glory} The fighting season is being reset! The winner will be announced shortly on the bot's server! The game will resume in less than 20 minutes!"
+  "seasonEndIsNow": "{emote:unitValues.glory} The fighting season is being reset! The winner will be announced shortly on the bot's server! The game will resume in less than 20 minutes!",
+  "effectDescription": "{emote:effects.{{effectId}}} {{description}}",
+  "moneyFrozenByDebt": "{emote:city.apartmentNotary.menu} Your money is frozen: you still owe the notary **{{debt, number}}** {emote:unitValues.money} since your last KO. Repay your debt at the notary's office in any town to spend again."
 }

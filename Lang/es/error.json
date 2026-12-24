@@ -53,7 +53,8 @@
     "altarSmallEvent": "contribución al altar del Oráculo",
     "arenaVeteranSmallEvent": "respuesta al duelo propuesto por Brann",
     "badPetSmallEvent": "reacción al enano hostil Moltiar",
-    "limogesSmallEvent": "respuestas a las preguntas del viajero encapuchado"
+    "limogesSmallEvent": "respuestas a las preguntas del viajero encapuchado",
+    "respawn": "elección del momento de tu regreso"
   },
   "commandDoesntExist": "ERROR: Comando desconocido",
   "interactionNotForYou": "Esta interacción no es para ti.",
@@ -146,8 +147,8 @@
       "other": "{{pseudo}} se está muriendo de hambre."
     },
     "confounded": {
-      "self": "¡Estás confundido!",
-      "other": "{{pseudo}} ¡está confundido!"
+      "self": "¡Ahora mismo sufres aturdimiento!",
+      "other": "¡{{pseudo}} sufre aturdimiento ahora mismo!"
     },
     "scared": {
       "self": "¡Realmente estás asustado!",
@@ -176,6 +177,54 @@
     "wellFed": {
       "self": "¡Estás saciado!",
       "other": "¡{{pseudo}} está saciado!"
+    },
+    "working": {
+      "self": "¡Ahora mismo estás trabajando!",
+      "other": "¡{{pseudo}} está trabajando ahora mismo!"
+    },
+    "burning": {
+      "self": "¡Ahora mismo sufres quemaduras!",
+      "other": "¡{{pseudo}} sufre quemaduras ahora mismo!"
+    },
+    "tired": {
+      "self": "¡Ahora mismo te puede el cansancio!",
+      "other": "¡A {{pseudo}} le puede el cansancio ahora mismo!"
+    },
+    "slow": {
+      "self": "¡Ahora mismo vas con lentitud!",
+      "other": "¡{{pseudo}} va con lentitud ahora mismo!"
+    },
+    "famished": {
+      "self": "¡Ahora mismo te consume el hambre!",
+      "other": "¡A {{pseudo}} le consume el hambre ahora mismo!"
+    },
+    "hypothermia": {
+      "self": "¡Ahora mismo sufres hipotermia!",
+      "other": "¡{{pseudo}} sufre hipotermia ahora mismo!"
+    },
+    "terrified": {
+      "self": "¡Ahora mismo te paraliza el terror!",
+      "other": "¡A {{pseudo}} le paraliza el terror ahora mismo!"
+    },
+    "deadDrunk": {
+      "self": "¡Ahora mismo llevas una borrachera tremenda!",
+      "other": "¡{{pseudo}} lleva una borrachera tremenda ahora mismo!"
+    },
+    "infectedWound": {
+      "self": "¡Ahora mismo tienes la herida infectada!",
+      "other": "¡{{pseudo}} tiene la herida infectada ahora mismo!"
+    },
+    "feverish": {
+      "self": "¡Ahora mismo tienes fiebre!",
+      "other": "¡{{pseudo}} tiene fiebre ahora mismo!"
+    },
+    "weakened": {
+      "self": "¡Ahora mismo sufres debilidad!",
+      "other": "¡{{pseudo}} sufre debilidad ahora mismo!"
+    },
+    "astray": {
+      "self": "¡Ahora mismo vas sin rumbo!",
+      "other": "¡{{pseudo}} va sin rumbo ahora mismo!"
     }
   },
   "errorOccurredTitle": "Se ha producido un error",
@@ -190,5 +239,7 @@
   "guildFoodStorageFull": "Has recibido **{{quantity, number}}x {{food}}**, pero las reservas de comida de tu gremio están llenas. La comida se ha tirado.",
   "fightBugged": "El combate se ha cancelado debido a un problema técnico. Normalmente se debe a la eliminación de un mensaje necesario para el combate o a un problema con los permisos.",
   "resetIsNow": "{emote:announcements.trophy} ¡Se restablecen las clasificaciones de esta semana! El ganador se anunciará en breve en el servidor de bots. El juego se reanudará en menos de 5 minutos.",
-  "seasonEndIsNow": "{emote:unitValues.glory} ¡Se reinicia la temporada de combates! ¡El ganador será anunciado en breve en el servidor bot! ¡El juego se reanudará en menos de 20 minutos!"
+  "seasonEndIsNow": "{emote:unitValues.glory} ¡Se reinicia la temporada de combates! ¡El ganador será anunciado en breve en el servidor bot! ¡El juego se reanudará en menos de 20 minutos!",
+  "effectDescription": "{emote:effects.{{effectId}}} {{description}}",
+  "moneyFrozenByDebt": "{emote:city.apartmentNotary.menu} Tu dinero está congelado: aún debes **{{debt, number}}** {emote:unitValues.money} al notario desde tu último K.O. Salda tu deuda con el notario de cualquier ciudad para volver a gastar."
 }

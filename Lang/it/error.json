@@ -53,7 +53,8 @@
     "altarSmallEvent": "contributo all'altare dell'Oracolo",
     "arenaVeteranSmallEvent": "risposta al duello proposto da Brann",
     "badPetSmallEvent": "reazione alla nana ostile Moltiar",
-    "limogesSmallEvent": "risposte alle domande del viaggiatore incappucciato"
+    "limogesSmallEvent": "risposte alle domande del viaggiatore incappucciato",
+    "respawn": "scelta del momento del vostro ritorno"
   },
   "commandDoesntExist": "ERRORE: comando sconosciuto",
   "interactionNotForYou": "Questa interazione non è per voi !",
@@ -146,8 +147,8 @@
       "other": "{{pseudo}} sta morendo di fame!"
     },
     "confounded": {
-      "self": "Sei confuso!",
-      "other": "{{pseudo}} è attualmente confuso!"
+      "self": "Al momento avete la testa intontita!",
+      "other": "{{pseudo}} al momento ha la testa intontita!"
     },
     "scared": {
       "self": "Hai davvero paura!",
@@ -176,6 +177,54 @@
     "wellFed": {
       "self": "Sei sazio!",
       "other": "{{pseudo}} è sazio!"
+    },
+    "working": {
+      "self": "Al momento state lavorando!",
+      "other": "{{pseudo}} al momento sta lavorando!"
+    },
+    "burning": {
+      "self": "Al momento avete delle ustioni!",
+      "other": "{{pseudo}} al momento ha delle ustioni!"
+    },
+    "tired": {
+      "self": "Al momento la stanchezza vi opprime!",
+      "other": "{{pseudo}} al momento sente tutta la stanchezza!"
+    },
+    "slow": {
+      "self": "Al momento i vostri movimenti sono rallentati!",
+      "other": "{{pseudo}} al momento ha i movimenti rallentati!"
+    },
+    "famished": {
+      "self": "Al momento avete una fame da lupi!",
+      "other": "{{pseudo}} al momento ha una fame da lupi!"
+    },
+    "hypothermia": {
+      "self": "Al momento siete in ipotermia!",
+      "other": "{{pseudo}} al momento è in ipotermia!"
+    },
+    "terrified": {
+      "self": "Al momento siete in preda al terrore!",
+      "other": "{{pseudo}} al momento è in preda al terrore!"
+    },
+    "deadDrunk": {
+      "self": "Al momento avete una sbornia colossale!",
+      "other": "{{pseudo}} al momento ha una sbornia colossale!"
+    },
+    "infectedWound": {
+      "self": "Al momento la vostra ferita è infetta!",
+      "other": "Al momento la ferita di {{pseudo}} è infetta!"
+    },
+    "feverish": {
+      "self": "Al momento avete la febbre!",
+      "other": "{{pseudo}} al momento ha la febbre!"
+    },
+    "weakened": {
+      "self": "Al momento siete senza forze!",
+      "other": "{{pseudo}} al momento è senza forze!"
+    },
+    "astray": {
+      "self": "Al momento avete perso l'orientamento!",
+      "other": "{{pseudo}} al momento ha perso l'orientamento!"
     }
   },
   "errorOccurredTitle": "Si è verificato un errore",
@@ -190,5 +239,7 @@
   "guildFoodStorageFull": "Hai ricevuto **{{quantity, number}}x {{food}}**, ma le scorte di cibo della tua gilda sono piene. Il cibo è stato gettato via.",
   "fightBugged": "L'incontro è stato annullato a causa di un problema tecnico. Di solito ciò è dovuto alla cancellazione di un messaggio necessario per l'incontro o a un problema di permessi.",
   "resetIsNow": "{emote:announcements.trophy} Le classifiche della settimana sono in corso di reimpostazione ! Il vincitore sarà annunciato tra poco sul server del bot ! Il gioco riprenderà tra 5 minuti !",
-  "seasonEndIsNow": "{emote:unitValues.glory} Le classifiche della settimana sono in corso di reimpostazione ! Il vincitore sarà annunciato tra poco sul server del bot ! Il gioco riprenderà tra 5 minuti !"
+  "seasonEndIsNow": "{emote:unitValues.glory} Le classifiche della settimana sono in corso di reimpostazione ! Il vincitore sarà annunciato tra poco sul server del bot ! Il gioco riprenderà tra 5 minuti !",
+  "effectDescription": "{emote:effects.{{effectId}}} {{description}}",
+  "moneyFrozenByDebt": "{emote:city.apartmentNotary.menu} Il vostro denaro è bloccato: dovete ancora **{{debt, number}}** {emote:unitValues.money} al notaio dal vostro ultimo K.O. Saldate il debito dal notaio di una città qualsiasi per spendere di nuovo."
 }
