@@ -13,12 +13,12 @@ import { EFFECT_TONES } from "@/src/design/Sections";
 
 jest.mock("@/src/store/usePlayerProfile", () => ({ usePlayerProfile: (): object => ({ status: "loading" }) }));
 
-async function showOutcome(label: string): Promise<void> {
+async function showOutcome(label: string, value = "+3"): Promise<void> {
 	await render(<EventOutcomeScreen
 		story="Belle trouvaille."
 		effects={[
 			{
-				label, value: "+3", tone: EFFECT_TONES.GAIN
+				label, value, tone: EFFECT_TONES.GAIN
 			}
 		]}
 		continueLabel="Continuer"
@@ -43,6 +43,13 @@ describe("the end of an event", () => {
 		await showOutcome("🪶 Aluminium léger");
 		expect(screen.getByLabelText("🪶")).toBeTruthy();
 		expect(screen.getByText("Aluminium léger")).toBeTruthy();
+	});
+
+	it("gives the row to a gain told in words, and keeps what it is under it", async () => {
+		await showOutcome("Recette découverte", "🍬 Bonbon artisanal (Niv. 1)");
+		expect(screen.getByLabelText("🍬")).toBeTruthy();
+		const page = JSON.stringify(screen.toJSON());
+		expect(page.indexOf("Bonbon artisanal (Niv. 1)")).toBeLessThan(page.indexOf("Recette découverte"));
 	});
 
 	it("names the pet the event brought, then leaves nothing to announce", async () => {

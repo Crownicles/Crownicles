@@ -284,7 +284,7 @@ const effectStylesOf = styleGroup(colors => ({
 		fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.rowSubtitle, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted
 	},
 	effectRowValue: {
-		flexShrink: 1, textAlign: "right", fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.sectionHeader, lineHeight: Theme.lineHeight.body, fontVariant: ["tabular-nums"]
+		flexShrink: 0, textAlign: "right", fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.sectionHeader, lineHeight: Theme.lineHeight.body, fontVariant: ["tabular-nums"]
 	},
 	effectGain: { color: colors.greenInk },
 	effectLoss: { color: colors.redInk },
@@ -506,17 +506,38 @@ function EffectChip({
 	</EffectPop>;
 }
 
+/** Longer than this, a value is words rather than an amount: it cannot stand at the end of a row. */
+const AMOUNT_LENGTH = 12;
+
+/** What a row reads: an amount faces its name, words take the place of the name, which then says what they are. */
+function rowWords({
+	label, value, detail
+}: Effect): {
+	name: string; detail?: string | undefined; amount?: string;
+} {
+	return value.length > AMOUNT_LENGTH
+		? {
+			name: value, detail: label
+		}
+		: {
+			name: label, detail, amount: value
+		};
+}
+
 function EffectRow({
 	effect, order, still
 }: {
 	effect: Effect; order: number; still: boolean;
 }): ReactNode {
 	const styles = useStyles();
+	const {
+		name, detail, amount
+	} = rowWords(effect);
 
 	// An item brings its own emoji at the head of its name.
 	const {
 		emoji: nameEmoji, text
-	} = splitLeadingEmoji(effect.label);
+	} = splitLeadingEmoji(name);
 	const drawn = effect.unit || effect.emoji || !nameEmoji
 		? effect
 		: {
@@ -526,9 +547,9 @@ function EffectRow({
 		{drawn.unit || drawn.emoji ? <View style={styles.effectDisc}><EffectEmblem effect={drawn} size={EFFECT_ROW_EMBLEM_SIZE} /></View> : null}
 		<View style={styles.effectRowName}>
 			<TwemojiText textStyle={styles.effectRowLabel}>{text}</TwemojiText>
-			{effect.detail ? <TwemojiText textStyle={styles.effectRowDetail}>{effect.detail}</TwemojiText> : null}
+			{detail ? <TwemojiText textStyle={styles.effectRowDetail}>{detail}</TwemojiText> : null}
 		</View>
-		{effect.value ? <Text style={[styles.effectRowValue, styles[EFFECT_TONE_STYLES[effect.tone].value]]}>{effect.value}</Text> : null}
+		{amount ? <Text style={[styles.effectRowValue, styles[EFFECT_TONE_STYLES[effect.tone].value]]}>{amount}</Text> : null}
 	</EffectPop>;
 }
 
