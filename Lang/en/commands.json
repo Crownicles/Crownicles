@@ -3169,11 +3169,11 @@
         "description": "Strengthens his defense and weakens his opponent with his shield."
       },
       "tankRiposte": {
-        "name": "Reporter",
+        "name": "Riposter",
         "description": "Let your opponent make the first move so you can counter with their most damaging attacks."
       },
       "paladinCrusader": {
-        "name": "Crossed",
+        "name": "Crusader",
         "description": "Charges up his ultimate attack midway through combat, uses his divine attacks at the end of combat, and strikes an opponent already under the effect of a status condition with his shield or battering ram."
       },
       "paladinJusticar": {
@@ -3205,7 +3205,7 @@
         "description": "He curses his opponent whenever he can, sets him ablaze whenever he has the breath to do so, and takes advantage of both the curse and the burns with his dark attacks."
       },
       "mageWarlock": {
-        "name": "Enchanting",
+        "name": "Enchanter",
         "description": "He consistently curses his opponent, preventing them from healing properly, and then takes advantage of the situation with his dark attacks."
       }
     }
