@@ -146,14 +146,6 @@ export abstract class Settings {
 	);
 
 	/**
-	 * Whether the one-time 6.0.0 release gift has already been applied (0 = not applied, 1 = applied)
-	 */
-	public static readonly RELEASE_GIFT_600_APPLIED = new SettingClassNumber(
-		"releaseGift600Applied",
-		(): Promise<number> => Promise.resolve(0)
-	);
-
-	/**
 	 * Weekly scores of the reference rank of the last weeks (comma separated), used to compute the king's challenge ladder
 	 */
 	public static readonly KING_CHALLENGE_REFERENCE_SCORES = new SettingClassString(
