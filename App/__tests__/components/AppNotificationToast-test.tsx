@@ -74,6 +74,15 @@ describe("a notification received with the app open", () => {
 		expect(invalidate).toHaveBeenCalledWith({ queryKey: gameKey(GAME_ENTITIES.PET) });
 	});
 
+	it("asks for the adventure again when a letter of the king is announced, since that view hands it over", async () => {
+		const client = new QueryClient();
+		const invalidate = jest.spyOn(client, "invalidateQueries");
+		await render(<Screen />, { wrapper: withCache(client) });
+		await notified("royalLetter", "Une lettre du roi vous attend");
+
+		expect(invalidate).toHaveBeenCalledWith({ queryKey: gameKey(GAME_ENTITIES.REPORT) });
+	});
+
 	it("leaves an arrival to the adventure screen, which already tells it, but still refreshes the report", async () => {
 		const client = new QueryClient();
 		const invalidate = jest.spyOn(client, "invalidateQueries");

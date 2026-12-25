@@ -72,6 +72,7 @@ function useRewardsRefresh(queryClient: QueryClient): void {
 	}), [queryClient]);
 	useEffect(() => WebSocketClient.getInstance().registerPushedPacketHandler(RoyalLetterRes.wireName, () => {
 		refresh(queryClient, GAME_ENTITIES.APP_STATE);
+		refresh(queryClient, GAME_ENTITIES.PROFILE);
 	}), [queryClient]);
 	useEffect(() => WebSocketClient.getInstance().registerPushedPacketHandler<ItemFoundRes>(ItemFoundRes.wireName, packet => {
 		if (packet.item.rarity === ItemRarity.MYTHICAL) {

@@ -20,6 +20,7 @@ import {
 import {
 	endFinishedAlterationsUnderLock, runUnderAlterationsLock
 } from "../../core/alterations/PlayerAlterations";
+import { deliverRoyalLetter } from "../../core/onboarding/RoyalMail";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
@@ -89,6 +90,10 @@ export default class ReportViewCommand {
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
 	static async view(response: CrowniclesPacket[], player: Player): Promise<void> {
+		// The letter was announced: the app opens on this view, where Discord leads to a report.
+		if (player.effectId !== Effect.NOT_STARTED.id) {
+			await deliverRoyalLetter(player, response);
+		}
 		await sendReportView(response, player);
 	}
 

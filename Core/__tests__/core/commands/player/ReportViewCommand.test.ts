@@ -9,6 +9,9 @@ vi.mock("../../../../src/core/report/ReportTravelService", async importOriginal 
 vi.mock("../../../../src/core/utils/withLockedPlayerAndMissions", () => ({
 	withLockedPlayerAndMissions: vi.fn()
 }));
+vi.mock("../../../../src/core/onboarding/RoyalMail", () => ({
+	deliverRoyalLetter: vi.fn()
+}));
 vi.mock("../../../../src/commands/player/ReportCommand", async importOriginal => ({
 	...await importOriginal<typeof import("../../../../src/commands/player/ReportCommand")>(),
 	buildCitySnapshot: vi.fn()
@@ -28,6 +31,8 @@ import ReportViewCommand from "../../../../src/commands/player/ReportViewCommand
 import { buildCitySnapshot } from "../../../../src/commands/player/ReportCommand";
 import { buildCityView } from "../../../../src/core/report/ReportViewService";
 import { buildTravelSummary } from "../../../../src/core/report/ReportTravelService";
+import { deliverRoyalLetter } from "../../../../src/core/onboarding/RoyalMail";
+import { RoyalLetterPacket } from "../../../../../Lib/src/packets/events/RoyalLetterPacket";
 import { BlockingUtils } from "../../../../src/core/utils/BlockingUtils";
 import {
 	Player, Players
@@ -92,6 +97,32 @@ describe("the report as the app shows it", () => {
 
 			expect(view.travel).toBeDefined();
 			expect(view.city).toBeUndefined();
+		});
+
+		it("hands over the letter of the king its notification announced, before the view that counts its gifts", async () => {
+			const letter = makePacket(RoyalLetterPacket, {
+				keycloakId: APP_KEYCLOAK_ID, letter: 1, letters: 7, tokens: 2, money: 50, gems: 0
+			});
+			vi.mocked(deliverRoyalLetter).mockImplementationOnce((_player, response) => {
+				response.push(letter);
+				return Promise.resolve();
+			});
+
+			const response = await dispatch(CommandReportViewReq);
+
+			expect(response[0]).toBe(letter);
+			expect(viewsOf(response)).toHaveLength(1);
+		});
+
+		it("does not start the mail of a player who has not set off yet", async () => {
+			vi.mocked(deliverRoyalLetter).mockClear();
+			givePlayer({
+				effectId: Effect.NOT_STARTED.id, insideCity: false
+			});
+
+			await dispatch(CommandReportViewReq);
+
+			expect(deliverRoyalLetter).not.toHaveBeenCalled();
 		});
 
 		it("wakes a rested player up in their city, and tells it once", async () => {
