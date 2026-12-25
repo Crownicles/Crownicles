@@ -15,7 +15,7 @@
       },
       "bundleIdentifier": "com.crownicles.app",
       "appleTeamId": "WJS86RD78F",
-      "buildNumber": "8",
+      "buildNumber": "9",
       "entitlements": {
         "com.apple.developer.game-center": true
       }
@@ -26,7 +26,7 @@
         "backgroundColor": "#B95E4B"
       },
       "package": "com.crownicles.app",
-      "versionCode": 13
+      "versionCode": 14
     },
     "web": {
       "bundler": "metro",
