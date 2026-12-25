@@ -200,6 +200,61 @@ export class CookingService {
 	}
 
 	/**
+	 * Draw the recipe of each rotating station, the pinned one taking its place among them
+	 */
+	private static drawRecipes(
+		drawFor: Omit<PinnedRecipeInjection, "slotRecipes">,
+		daySeed: number,
+		specialtyIds: ReadonlySet<CookingRecipeId>
+	): (CookingRecipe | null)[] {
+		const {
+			player, discoveredIds, guild, cookingSlots
+		} = drawFor;
+		const slotRecipes = getUniqueRecipesForSlots({
+			cookingSlots,
+			furnacePosition: player.furnacePosition,
+			daySeed,
+			discoveredRecipeIds: discoveredIds,
+			allowPetFoodRecipes: Boolean(guild),
+			maxRecipeLevelWithoutPenalty: getCookingGrade(player.cookingLevel).maxRecipeLevelWithoutPenalty
+		});
+		CookingService.injectPinnedRecipeIfEligible({
+			slotRecipes, ...drawFor
+		}, specialtyIds);
+		return slotRecipes;
+	}
+
+	/**
+	 * The specialty station offers one specialty at a time: each furnace re-roll moves to the next one
+	 */
+	private static getOfferedSpecialties(specialties: CookingRecipe[], furnacePosition: number): CookingRecipe[] {
+		return specialties.length > 0 ? [specialties[furnacePosition % specialties.length]] : [];
+	}
+
+	private static getKeptRecipeIds(player: Player, specialtyIds: ReadonlySet<CookingRecipeId>): ReadonlySet<CookingRecipeId> {
+		return new Set([...specialtyIds, ...player.pinnedCookingRecipeId ? [player.pinnedCookingRecipeId] : []]);
+	}
+
+	private static buildStations(slotRecipes: (CookingRecipe | null)[], context: RecipeSlotContext): CookingSlotData[] {
+		return slotRecipes.map((recipe, slotIndex) => ({
+			slotIndex,
+			recipe: recipe ? CookingService.buildRecipeSlotData(slotIndex, recipe, context) : null
+		}));
+	}
+
+	private static rememberStations(keycloakId: string, stations: CookingSlotData[], {
+		furnacePosition, daySeed
+	}: RecipeSlotContext): void {
+		rememberFurnaceDraw(keycloakId, {
+			furnacePosition,
+			daySeed,
+			stations: stations.map(({ recipe }) => recipe && {
+				recipeId: recipe.id, isSecret: recipe.isSecret
+			})
+		});
+	}
+
+	/**
 	 * Get all slot recipes for the current furnace state. A burning furnace keeps the recipes it offered, whatever changed
 	 * meanwhile (day, guild, level, pin), until it is lit again. A craft asks for a refresh, which can offer what it taught.
 	 */
@@ -224,23 +279,10 @@ export class CookingService {
 		const specialtyIds = new Set(specialties.map(specialty => specialty.id));
 		const slotRecipes = keptDraw
 			? CookingService.getDrawnRecipes(keptDraw, cookingSlots)
-			: getUniqueRecipesForSlots({
-				cookingSlots,
-				furnacePosition: player.furnacePosition,
-				daySeed,
-				discoveredRecipeIds: discoveredIds,
-				allowPetFoodRecipes: Boolean(guild),
-				maxRecipeLevelWithoutPenalty: grade.maxRecipeLevelWithoutPenalty
-			});
-
-		if (!keptDraw) {
-			CookingService.injectPinnedRecipeIfEligible({
-				slotRecipes, player, discoveredIds, guild, cookingSlots
-			}, specialtyIds);
-		}
-
-		// The specialty station offers one specialty at a time: each furnace re-roll moves to the next one
-		const offeredSpecialties = specialties.length > 0 ? [specialties[player.furnacePosition % specialties.length]] : [];
+			: CookingService.drawRecipes({
+				player, discoveredIds, guild, cookingSlots
+			}, daySeed, specialtyIds);
+		const offeredSpecialties = CookingService.getOfferedSpecialties(specialties, player.furnacePosition);
 
 		const context: RecipeSlotContext = {
 			furnacePosition: player.furnacePosition,
@@ -248,23 +290,14 @@ export class CookingService {
 			grade,
 			...await CookingService.loadIngredientStocks(homeId, player.id),
 			guild,
-			keptRecipeIds: new Set([...specialtyIds, ...player.pinnedCookingRecipeId ? [player.pinnedCookingRecipeId] : []]),
+			keptRecipeIds: CookingService.getKeptRecipeIds(player, specialtyIds),
 			...keptDraw ? { secretStations: keptDraw.stations.map(station => station?.isSecret) } : {},
 			timePotionsLeftThisWeek: CookingService.getTimePotionsLeftThisWeek(player, [...slotRecipes, ...offeredSpecialties])
 		};
 
-		const stations = slotRecipes.map((recipe, i) => ({
-			slotIndex: i,
-			recipe: recipe ? CookingService.buildRecipeSlotData(i, recipe, context) : null
-		}));
+		const stations = CookingService.buildStations(slotRecipes, context);
 		if (!keptDraw) {
-			rememberFurnaceDraw(player.keycloakId, {
-				furnacePosition: player.furnacePosition,
-				daySeed,
-				stations: stations.map(({ recipe }) => recipe && {
-					recipeId: recipe.id, isSecret: recipe.isSecret
-				})
-			});
+			CookingService.rememberStations(player.keycloakId, stations, context);
 		}
 
 		return [
