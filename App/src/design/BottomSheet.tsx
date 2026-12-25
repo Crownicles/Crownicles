@@ -284,7 +284,8 @@ type SheetRise = {
 function useSheetRise(offset: Animated.Value, distance: number, onShown: (() => void) | undefined): SheetRise {
 	const [settled, setSettled] = useState(false);
 	return {
-		animationType: settled ? "fade" : "none",
+		// Android rebuilds an open window whose animation changes: the sheet would leave and rise a second time.
+		animationType: settled && Platform.OS !== "android" ? "fade" : "none",
 		rise: (): void => {
 			Sounds.play("unfold");
 			offset.setValue(distance);
