@@ -149,6 +149,39 @@ describe("expedition collectors", () => {
 		expect(screen.queryByText("app:common.back")).toBeNull();
 	});
 
+	it.each([
+		[
+			32,
+			40,
+			"app:expedition.fasterThanPlanned"
+		],
+		[
+			52,
+			40,
+			"app:expedition.slowerThanPlanned"
+		],
+		[
+			42,
+			40,
+			null
+		]
+	])("tells a trip of %i minutes announced as %i when the pet's speed explains it", async (durationMinutes, originalDisplayDurationMinutes, notice) => {
+		const packet = Object.assign(new PetExpeditionStartedRes(), {
+			success: true,
+			originalDisplayDurationMinutes,
+			expedition: {
+				pet: PET, durationMinutes, locationType: "forest", mapLocationId: 12
+			}
+		});
+		await render(<PetExpeditionOutcome outcome={{
+			kind: "started", packet
+		}} onContinue={jest.fn()} />);
+		expect(screen.queryByText(/ThanPlanned/) === null).toBe(notice === null);
+		if (notice) {
+			expect(screen.getByText(notice)).toBeTruthy();
+		}
+	});
+
 	it("displays the granted rewards without applying another partial-success multiplier", async () => {
 		const packet = Object.assign(new PetExpeditionResolveRes(), {
 			success: true,

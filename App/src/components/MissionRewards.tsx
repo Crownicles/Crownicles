@@ -85,10 +85,10 @@ function MissionRewardsReveal({
 		testID="mission-rewards-reveal"
 	>
 		<View style={styles.rewards}>
-			{effects.length > 0 ? <Effects items={effects} /> : <Note>{i18n.t("app:missions.rewards.none")}</Note>}
+			{effects.length > 0 ? <Effects items={effects} /> : <Note centered>{i18n.t("app:missions.rewards.none")}</Note>}
 		</View>
 		{rewards.nextCampaignMission
-			? <Note>{i18n.t("app:missions.rewards.nextCampaign", { mission: missionDescription(rewards.nextCampaignMission, now) })}</Note>
+			? <Note centered>{i18n.t("app:missions.rewards.nextCampaign", { mission: missionDescription(rewards.nextCampaignMission, now) })}</Note>
 			: null}
 		<ActionBanner icon={Check} label={i18n.t("app:missions.rewards.continue")} onPress={onClose} testID="mission-rewards-continue" />
 	</CelebrationModal>;

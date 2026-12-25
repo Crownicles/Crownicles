@@ -19,7 +19,6 @@ import { gameRules } from "@/src/rules/GameRules";
 import { i18n } from "@/src/translations/i18n";
 
 const styles = StyleSheet.create({
-	rank: { alignItems: "center" },
 	gifts: {
 		alignItems: "center", marginBottom: Theme.spacing.lg
 	}
@@ -50,7 +49,7 @@ export function RoyalLetter({ unread }: { unread: UnreadRoyalLetter }): ReactNod
 	>
 		{gifts.length > 0 ? <View style={styles.gifts}><Effects items={gifts} /></View> : null}
 		{letter.ranking
-			? <View style={styles.rank}><Note>{i18n.t("app:contest.letter.rank", letter.ranking)}</Note></View>
+			? <Note centered>{i18n.t("app:contest.letter.rank", letter.ranking)}</Note>
 			: null}
 		<ActionBanner icon={Check} label={i18n.t("app:contest.letter.continue")} onPress={close} testID="royal-letter-continue" />
 	</CelebrationModal>;

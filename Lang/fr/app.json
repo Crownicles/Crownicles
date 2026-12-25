@@ -2057,7 +2057,7 @@
     "provisions": "{{pet}} · {{rations}} dans la guilde",
     "noProvisions": "{{pet}} · aucune provision de guilde",
     "cloneBonus": "Artefact légendaire",
-    "foodConsumed": "Rations consommées",
+    "foodConsumed": "Rations",
     "returnAt": "Retour prévu",
     "remaining": "Temps restant",
     "start": "Partir en expédition",
@@ -2070,6 +2070,8 @@
     "itemFound": "Équipement trouvé",
     "seeItem": "Voir l'équipement trouvé",
     "plannedDuration": "Durée annoncée avant le départ : {{duration}}",
+    "fasterThanPlanned": "Familier rapide : {{duration}} au lieu de {{planned}}",
+    "slowerThanPlanned": "Familier lent : {{duration}} au lieu de {{planned}}",
     "away": {
       "exploring": "{{pet}} explore la région · retour prévu le {{date}}",
       "back": "{{pet}} est de retour : ses trouvailles n'attendent plus que vous."

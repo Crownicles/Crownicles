@@ -2057,7 +2057,7 @@
     "provisions": "{{pet}} · {{rations}} en el gremio",
     "noProvisions": "{{pet}} · sin provisiones del gremio",
     "cloneBonus": "Artefacto legendario",
-    "foodConsumed": "Raciones consumidas",
+    "foodConsumed": "Raciones",
     "returnAt": "Regreso previsto",
     "remaining": "Tiempo restante",
     "start": "Partir de expedición",
@@ -2070,6 +2070,8 @@
     "itemFound": "Equipamiento encontrado",
     "seeItem": "Ver el equipamiento encontrado",
     "plannedDuration": "Duración anunciada antes de partir: {{duration}}",
+    "fasterThanPlanned": "Mascota rápida: {{duration}} en vez de {{planned}}",
+    "slowerThanPlanned": "Mascota lenta: {{duration}} en vez de {{planned}}",
     "away": {
       "exploring": "{{pet}} explora la región · regreso previsto el {{date}}",
       "back": "{{pet}} está de vuelta: sus hallazgos solo te esperan a ti."

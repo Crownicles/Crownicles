@@ -2057,7 +2057,7 @@
     "provisions": "{{pet}} · {{rations}} na guilda",
     "noProvisions": "{{pet}} · nenhuma provisão de guilda",
     "cloneBonus": "Artefato lendário",
-    "foodConsumed": "Rações consumidas",
+    "foodConsumed": "Rações",
     "returnAt": "Retorno previsto",
     "remaining": "Tempo restante",
     "start": "Partir em expedição",
@@ -2070,6 +2070,8 @@
     "itemFound": "Equipamento encontrado",
     "seeItem": "Ver o equipamento encontrado",
     "plannedDuration": "Duração anunciada antes da partida: {{duration}}",
+    "fasterThanPlanned": "Mascote rápida: {{duration}} em vez de {{planned}}",
+    "slowerThanPlanned": "Mascote lenta: {{duration}} em vez de {{planned}}",
     "away": {
       "exploring": "{{pet}} está explorando a região · retorno previsto em {{date}}",
       "back": "{{pet}} está de volta: os achados só esperam por você."

@@ -2057,7 +2057,7 @@
     "provisions": "{{pet}} · {{rations}} di guild",
     "noProvisions": "{{pet}} · tidak ada bekal guild",
     "cloneBonus": "Artefak legendaris",
-    "foodConsumed": "Ransum terpakai",
+    "foodConsumed": "Ransum",
     "returnAt": "Perkiraan kembali",
     "remaining": "Sisa waktu",
     "start": "Berangkat ekspedisi",
@@ -2070,6 +2070,8 @@
     "itemFound": "Perlengkapan ditemukan",
     "seeItem": "Lihat perlengkapan yang ditemukan",
     "plannedDuration": "Durasi yang diumumkan sebelum berangkat: {{duration}}",
+    "fasterThanPlanned": "Peliharaan cepat: {{duration}}, bukan {{planned}}",
+    "slowerThanPlanned": "Peliharaan lambat: {{duration}}, bukan {{planned}}",
     "away": {
       "exploring": "{{pet}} sedang menjelajahi daerah ini · perkiraan kembali {{date}}",
       "back": "{{pet}} sudah kembali: temuannya tinggal menunggumu."

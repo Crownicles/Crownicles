@@ -9,7 +9,7 @@ import {
 import { Sounds } from "@/src/audio/Sounds";
 import { ExpeditionOutcome } from "@/src/store/useExpeditionOutcome";
 import {
-	Note, Screen
+	Footer, Note, Screen
 } from "@/src/design/Primitives";
 import {
 	ActionBanner, Effect, EFFECT_TONES, FULL_SCREEN_KINDS, FullScreen, JournalEntry, QuestionSheet, Toast
@@ -19,7 +19,9 @@ import {
 	ArrowRight, BookOpen
 } from "@/src/design/FightIcons";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
-import { Story } from "@/src/design/Story";
+import {
+	ReadingStory, Story
+} from "@/src/design/Story";
 import { Theme } from "@/src/design/Theme";
 import {
 	ExpeditionStarted, ExpeditionStatus
@@ -33,7 +35,7 @@ import {
 import {
 	formatNumber, formatSignedNumber
 } from "@/src/display/Amounts";
-import { materialName } from "@/src/display/Resources";
+import { formatLongDurationMinutes } from "@/src/display/ItemEffects";
 import { randomTranslation } from "@/src/translations/RandomTranslation";
 import { AppIcons } from "@/src/AppIcons";
 import {
@@ -87,7 +89,7 @@ const AMOUNT_GAINS = [
 		field: "experience", label: "app:profile.fields.experience", unit: "xp"
 	},
 	{
-		field: "points", label: "app:profile.fields.score", unit: "score"
+		field: "points", label: "app:adventure.event.fields.points", unit: "score"
 	},
 	{
 		field: "tokens", label: "app:profile.fields.tokens", unit: "token"
@@ -103,7 +105,7 @@ function rewardEffects(rewards: ExpeditionRewards): Effect[] {
 		const amount = rewards[field] ?? 0;
 		return amount > 0 ? [gain(i18n.t(label), amount, { unit })] : [];
 	});
-	const materials = (rewards.materialLoot ?? []).map(material => gain(materialName(material.materialId), material.quantity, { emoji: AppIcons.getIcon(`materials.${material.materialId}`) }));
+	const materials = (rewards.materialLoot ?? []).map(material => gain(i18n.t(`models:materials.${material.materialId}`), material.quantity, { emoji: AppIcons.getIcon(`materials.${material.materialId}`) }));
 	const talisman = rewards.cloneTalismanFound ? [gain(i18n.t("app:expedition.cloneFound"), 1, { emoji: AppIcons.getIcon("expedition.cloneTalisman") })] : [];
 	const item = rewards.itemGiven ? [gain(i18n.t("app:expedition.itemFound"), 1, { emoji: AppIcons.getIcon("commands.inventory") })] : [];
 	return [
@@ -122,7 +124,7 @@ function loveEffects(loveChange: number): Effect[] {
 	const gained = loveChange > 0;
 	return [
 		{
-			label: i18n.t("app:expedition.love"), value: `${gained ? "+" : ""}${formatNumber(loveChange)}`, tone: gained ? EFFECT_TONES.GAIN : EFFECT_TONES.LOSS, emoji: AppIcons.getIcon("expedition.love")
+			label: i18n.t("app:expedition.love"), value: formatSignedNumber(loveChange), tone: gained ? EFFECT_TONES.GAIN : EFFECT_TONES.LOSS, emoji: AppIcons.getIcon("expedition.love")
 		}
 	];
 }
@@ -146,14 +148,14 @@ function resolvedStory(packet: ResolvedPacket, result: ExpeditionResult): string
 }
 
 function ExpeditionResolved({
-	packet, emblem, plain
+	packet, emblem
 }: {
-	packet: ResolvedPacket; emblem: ReactNode; plain: boolean;
+	packet: ResolvedPacket; emblem: ReactNode;
 }): ReactNode {
 	const result = expeditionResult(packet);
 	return <>
-		<JournalEntry plain={plain} emblem={emblem} title={i18n.t(`app:expedition.resolvedTitles.${result}`)} effects={resolvedEffects(packet)} sound="page">
-			<Story>{resolvedStory(packet, result)}</Story>
+		<JournalEntry reading emblem={emblem} title={i18n.t(`app:expedition.resolvedTitles.${result}`)} effects={resolvedEffects(packet)} sound="page">
+			<ReadingStory>{resolvedStory(packet, result)}</ReadingStory>
 		</JournalEntry>
 		{packet.badgeEarned ? <Note>{i18n.t("app:expedition.badge", { badge: i18n.t(`app:reference.badges.names.${packet.badgeEarned}`) })}</Note> : null}
 	</>;
@@ -209,7 +211,7 @@ function petMood(outcome: JournalOutcome): PetMood {
 }
 
 function outcomeEmblem(outcome: JournalOutcome, play: number): ReactNode {
-	const size = Theme.dimensions.headerIcon;
+	const size = outcome.kind === "resolved" ? Theme.fontSize.title : Theme.dimensions.headerIcon;
 	const emoji = expeditionPetIcon(outcome.packet.pet);
 	const mood = petMood(outcome);
 	return mood === PET_MOODS.TRIUMPHANT
@@ -218,8 +220,8 @@ function outcomeEmblem(outcome: JournalOutcome, play: number): ReactNode {
 }
 
 /**
- * A homecoming or a let-down is told like an event of the journey, in a sheet over the pet page. When
- * the pet brought equipment back, the story holds the whole screen until the player goes on to keep it.
+ * A homecoming is told like an event of the journey, on a reading page of its own. A trip cut short only
+ * needs a word, in a sheet over the pet page.
  */
 function OutcomeJournal({
 	outcome, onContinue
@@ -233,22 +235,36 @@ function OutcomeJournal({
 		Sounds.play(SOUND_OF_MOOD[petMood(outcome)]);
 	};
 	const emblem = outcomeEmblem(outcome, play);
-	const loot = outcome.kind === "resolved" && outcome.packet.rewards?.itemGiven === true;
-	const story = outcome.kind === "resolved"
-		? <ExpeditionResolved packet={outcome.packet} emblem={emblem} plain={!loot} />
-		: <ExpeditionLetDown outcome={outcome} emblem={emblem} />;
-	if (loot) {
+	if (outcome.kind === "resolved") {
+		const loot = outcome.packet.rewards?.itemGiven === true;
 		return <FullScreen onClose={onContinue} onShow={react} kind={FULL_SCREEN_KINDS.BLOCKING}>
-			<Screen>
-				{story}
-				<ActionBanner icon={ArrowRight} emoji={AppIcons.getIcon("commands.inventory")} label={i18n.t("app:expedition.seeItem")} onPress={onContinue} />
+			<Screen reading>
+				<ExpeditionResolved packet={outcome.packet} emblem={emblem} />
+				<Footer>{loot
+					? <ActionBanner icon={ArrowRight} emoji={AppIcons.getIcon("commands.inventory")} label={i18n.t("app:expedition.seeItem")} onPress={onContinue} />
+					: <ActionBanner icon={BookOpen} label={i18n.t("app:common.continue")} onPress={onContinue} />}</Footer>
 			</Screen>
 		</FullScreen>;
 	}
 	return <BottomSheet onClose={onContinue} onShown={react}>
-		{story}
+		<ExpeditionLetDown outcome={outcome} emblem={emblem} />
 		<ActionBanner icon={BookOpen} label={i18n.t("app:common.continue")} onPress={onContinue} />
 	</BottomSheet>;
+}
+
+/** Announced durations are rounded to ten minutes: under half of that, the pet's speed changed nothing worth telling. */
+const TOLD_SPEED_GAP_MINUTES = 5;
+
+/** The pet's own speed shortens or lengthens the trip that was announced. */
+function speedNotice(packet: StartedOutcome["packet"]): string | undefined {
+	const planned = packet.originalDisplayDurationMinutes;
+	const actual = packet.expedition?.durationMinutes;
+	if (planned === undefined || actual === undefined || Math.abs(actual - planned) < TOLD_SPEED_GAP_MINUTES) {
+		return undefined;
+	}
+	return i18n.t(actual < planned ? "app:expedition.fasterThanPlanned" : "app:expedition.slowerThanPlanned", {
+		duration: formatLongDurationMinutes(actual), planned: formatLongDurationMinutes(planned)
+	});
 }
 
 type StartedOutcome = Extract<ExpeditionOutcome, { kind: "started" }>;
@@ -262,7 +278,7 @@ function DepartureToast({
 	const pet = packet.expedition?.pet;
 	const subtitle = packet.insufficientFood
 		? i18n.t(`app:expedition.insufficientFood.${packet.insufficientFoodCause ?? "noGuild"}`)
-		: packet.expedition ? expeditionLocationName(packet.expedition) : undefined;
+		: speedNotice(packet) ?? (packet.expedition ? expeditionLocationName(packet.expedition) : undefined);
 	return <Toast
 		{...pet ? { emblem: <TwemojiIcon emoji={expeditionPetIcon(pet)} size={TOAST_EMBLEM_SIZE} /> } : {}}
 		title={i18n.t("app:expedition.outcomes.started")}

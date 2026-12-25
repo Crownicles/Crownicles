@@ -160,6 +160,7 @@ const fieldStylesOf = styleGroup(colors => StyleSheet.create({
 		paddingVertical: Theme.spacing.noteVertical
 	},
 	noteInCard: { paddingHorizontal: Theme.spacing.lg },
+	noteCentered: { textAlign: "center" },
 	noteText: {
 		fontFamily: Theme.fonts.regular,
 		fontSize: Theme.fontSize.note,
@@ -410,10 +411,17 @@ export function SectionHeader({
 	);
 }
 
-export function Note({ children }: { children: string }): ReactNode {
+export function Note({
+	children, centered = false
+}: {
+	children: string;
+
+	/** Under the centered title of a window. */
+	centered?: boolean;
+}): ReactNode {
 	const styles = useStyles();
 	const inCard = useSurface() === SURFACES.CARD;
-	return <TwemojiText containerStyle={[styles.note, inCard && styles.noteInCard]} textStyle={styles.noteText}>{children}</TwemojiText>;
+	return <TwemojiText containerStyle={[styles.note, inCard && styles.noteInCard]} textStyle={[styles.noteText, centered && styles.noteCentered]}>{children}</TwemojiText>;
 }
 
 /** A game text set aside like a note, a travel advice for one: it keeps its emphasis, and its links still open. */

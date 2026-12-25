@@ -2057,7 +2057,7 @@
     "provisions": "{{pet}} · {{rations}} in der Gilde",
     "noProvisions": "{{pet}} · kein Proviant in der Gilde",
     "cloneBonus": "Legendäres Artefakt",
-    "foodConsumed": "Verbrauchte Rationen",
+    "foodConsumed": "Rationen",
     "returnAt": "Rückkehr geplant",
     "remaining": "Verbleibende Zeit",
     "start": "Auf Expedition gehen",
@@ -2070,6 +2070,8 @@
     "itemFound": "Ausrüstung gefunden",
     "seeItem": "Gefundene Ausrüstung ansehen",
     "plannedDuration": "Vor dem Aufbruch angegebene Dauer: {{duration}}",
+    "fasterThanPlanned": "Ein schneller Vertrauter: {{duration}} statt {{planned}}",
+    "slowerThanPlanned": "Ein langsamer Vertrauter: {{duration}} statt {{planned}}",
     "away": {
       "exploring": "{{pet}} erkundet die Gegend · Rückkehr voraussichtlich am {{date}}",
       "back": "{{pet}} ist zurück: Die Fundstücke warten nur noch auf Sie."

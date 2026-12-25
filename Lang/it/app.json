@@ -2057,7 +2057,7 @@
     "provisions": "{{pet}} · {{rations}} nella gilda",
     "noProvisions": "{{pet}} · nessuna provvista di gilda",
     "cloneBonus": "Artefatto leggendario",
-    "foodConsumed": "Razioni consumate",
+    "foodConsumed": "Razioni",
     "returnAt": "Ritorno previsto",
     "remaining": "Tempo restante",
     "start": "Parti in spedizione",
@@ -2070,6 +2070,8 @@
     "itemFound": "Equipaggiamento trovato",
     "seeItem": "Vedi l'equipaggiamento trovato",
     "plannedDuration": "Durata annunciata prima della partenza: {{duration}}",
+    "fasterThanPlanned": "Animale veloce: {{duration}} invece di {{planned}}",
+    "slowerThanPlanned": "Animale lento: {{duration}} invece di {{planned}}",
     "away": {
       "exploring": "{{pet}} esplora la regione · ritorno previsto il {{date}}",
       "back": "{{pet}} è di ritorno: le sue scoperte aspettano solo voi."

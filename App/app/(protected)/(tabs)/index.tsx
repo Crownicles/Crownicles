@@ -1334,8 +1334,10 @@ export default function Index(): ReactNode {
 	useCloseOnTabPress(useCallback(() => setTool(null), []));
 	return (
 		<View style={styles.adventureRoot}>
-			<PlayerVitals />
-			<CoveredPage covered={tool !== null}><AdventureBody tools={<AdventureTools onOpen={setTool} />} /></CoveredPage>
+			<CoveredPage covered={tool !== null}>
+				<PlayerVitals />
+				<AdventureBody tools={<AdventureTools onOpen={setTool} />} />
+			</CoveredPage>
 			{tool ? <AdventureToolScreen tool={tool} onClose={(): void => setTool(null)} /> : null}
 		</View>
 	);

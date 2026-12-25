@@ -2057,7 +2057,7 @@
     "provisions": "{{pet}} · {{rations}} in the guild",
     "noProvisions": "{{pet}} · no guild provisions",
     "cloneBonus": "Legendary artifact",
-    "foodConsumed": "Rations consumed",
+    "foodConsumed": "Rations",
     "returnAt": "Expected return",
     "remaining": "Time remaining",
     "start": "Leave on an expedition",
@@ -2070,6 +2070,8 @@
     "itemFound": "Equipment found",
     "seeItem": "See the equipment found",
     "plannedDuration": "Duration announced before departure: {{duration}}",
+    "fasterThanPlanned": "A fast pet: {{duration}} instead of {{planned}}",
+    "slowerThanPlanned": "A slow pet: {{duration}} instead of {{planned}}",
     "away": {
       "exploring": "{{pet}} is exploring the area · expected back on {{date}}",
       "back": "{{pet}} is back: the spoils are just waiting for you."
