@@ -24,4 +24,18 @@ describe("city navigation", () => {
 		await act(() => result.current.back());
 		expect(result.current.submenu).toBeNull();
 	});
+
+	it("does not go back to the care page once there is nothing left to treat", async () => {
+		const {
+			result, rerender
+		} = await renderHook(({ careNeeded }: { careNeeded: boolean }) => useCityNavigation(careNeeded), { initialProps: { careNeeded: true } });
+		await act(() => result.current.navigate(item("care")));
+		await act(() => result.current.navigate(item("inn")));
+		await rerender({ careNeeded: false });
+		expect(result.current.submenu).toBe("inn");
+		await act(() => result.current.back());
+		expect(result.current.submenu).toBeNull();
+		await act(() => result.current.navigate(item("blacksmith")));
+		expect(result.current.submenu).toBe("blacksmith");
+	});
 });

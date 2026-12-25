@@ -261,7 +261,10 @@ function renderSubmenuView({
 	const submenuEntries = submenu === "inn" && innId
 		? model.submenus.inn.filter(entry => (entry.reaction.data as { innId: string }).innId === innId)
 		: model.submenus[submenu];
+
+	// Each page of the trail is its own: the one under a page swept off the screen must not take its place there.
 	return <CitySubmenuView
+		key={`${submenu}-${innId ?? ""}`}
 		overlay
 		view={submenu}
 		innId={innId}
@@ -325,9 +328,12 @@ type SubmenuStep = {
 };
 
 /** Submenus open on top of each other, so going back returns to the one they were opened from. */
-export function useCityNavigation(): CityNavigation {
+export function useCityNavigation(careNeeded = true): CityNavigation {
 	const router = useRouter();
-	const [trail, setTrail] = useState<SubmenuStep[]>([]);
+	const [steps, setTrail] = useState<SubmenuStep[]>([]);
+
+	// Healed meanwhile, the player has nothing left to do on the care page.
+	const trail = careNeeded ? steps : steps.filter(step => step.view !== "care");
 	const navigate = (item: CityNavigationItem): void => {
 		if (item.view in HOME_SERVICE_DESTINATIONS) {
 			router.push(homeServiceHref(HOME_SERVICE_DESTINATIONS[item.view as keyof typeof HOME_SERVICE_DESTINATIONS]));
@@ -350,7 +356,7 @@ export function CityMenu({
 }: CityMenuProps): ReactNode {
 	const {
 		submenu, back, innId, navigate
-	} = useCityNavigation();
+	} = useCityNavigation(collector.data.type !== CITY_DATA_KINDS.CITY || needsCare(collector.data.data.snapshot));
 	const locked = submitting;
 	const entries = collector.reactions.map((reaction, index) => ({
 		reaction, index

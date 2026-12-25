@@ -15,6 +15,9 @@ const RELEASE_RATIO = 0.32;
 const RELEASE_VELOCITY = 0.5;
 const CLOSE_DURATION = 170;
 
+/** How long a page swept off the screen may take to go away, before it is shown again rather than left blank. */
+const GONE_DELAY = 300;
+
 type Gesture = {
 	x0: number; dx: number; dy: number; vx: number;
 };
@@ -137,7 +140,10 @@ export function SwipeBack({
 						toValue: width,
 						duration: CLOSE_DURATION,
 						useNativeDriver: true
-					}).start(onClose);
+					}).start(() => {
+						onClose();
+						setTimeout(() => translateX.setValue(0), GONE_DELAY);
+					});
 					return;
 				}
 				settle();
