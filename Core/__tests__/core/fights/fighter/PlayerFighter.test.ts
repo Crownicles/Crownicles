@@ -60,8 +60,9 @@ import { missionInterface as finishWithAttack } from "../../../../src/core/missi
 import { FightActionController } from "../../../../src/core/fights/actions/FightActionController";
 import { PVEConstants } from "../../../../../Lib/src/constants/PVEConstants";
 import { required } from "../FightTestData";
+import { AlterationConstants } from "../../../../../Lib/src/constants/AlterationConstants";
 import { Effect } from "../../../../../Lib/src/types/Effect";
-import { FIGHT_STARTING_STATE_OUTCOMES } from "../../../../../Lib/src/types/FightAffection";
+import { FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES } from "../../../../../Lib/src/types/FightAffection";
 
 function buildPlayer(level = 20): Player {
 	return {
@@ -551,7 +552,9 @@ describe("PlayerFighter with consequences", () => {
 			startingState: {
 				alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
 			},
-			backgroundEffects: []
+			backgroundEffects: [{
+				effect: FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN, multiplier: AlterationConstants.FRAGILE_FIGHT_DAMAGE_TAKEN_MULTIPLIER
+			}]
 		});
 		expect(fighter.getAttack()).toBe(10);
 	});
