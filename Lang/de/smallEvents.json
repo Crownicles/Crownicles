@@ -2739,10 +2739,10 @@
           "Der alte Théobald kramt in seiner Satteltasche und holt einen kleinen Samen heraus, den er Ihnen reicht. Er erklärt Ihnen, dass er sich perfekt für den Anfang eignet, um die Grundlagen der Gartenarbeit zu erlernen. Sie erhalten einen **Samen** {emote:smallEvents.gardener}."
         ],
         "paid": [
-          "Théobald zeigt Ihnen einen Samen, den er im Licht betrachtet. Er erklärt sich bereit, ihn Ihnen für **{{cost}} {emote:unitValues.money}** zu überlassen."
+          "Théobald zeigt Ihnen einen Samen, den er im Licht betrachtet. Er erklärt sich bereit, ihn Ihnen für **{{cost, number}} {emote:unitValues.money}** zu überlassen."
         ],
         "paidAccepted": [
-          "Théobald zeigt Ihnen einen Samen, den er im Licht betrachtet. Nachdem Sie **{{cost}} {emote:unitValues.money}** bezahlt haben, verstauen Sie den **Samen** {emote:smallEvents.gardener} sorgsam in Ihrer Tasche."
+          "Théobald zeigt Ihnen einen Samen, den er im Licht betrachtet. Nachdem Sie **{{cost, number}} {emote:unitValues.money}** bezahlt haben, verstauen Sie den **Samen** {emote:smallEvents.gardener} sorgsam in Ihrer Tasche."
         ],
         "night": [
           "Théobald betrachtet zufrieden den dunklen Himmel. Die Nacht ist ideal, um Ihnen diesen Samen anzuvertrauen, denn die Pflanze braucht die Dunkelheit, um zu gedeihen. Sie erhalten einen **Samen** {emote:smallEvents.gardener}."
@@ -2785,8 +2785,8 @@
           "Der Gärtner seufzt. Ohne Garten ist es sinnlos, sich mit neuem Saatgut zu belasten. Besorgen Sie sich ein **Haus mit Gartenbereich** und kommen Sie dann wieder."
         ],
         "needMoney": [
-          "Théobald zeigt Ihnen den nächsten Samen, steckt ihn aber gleich wieder weg. Sie brauchen **{{cost}} {emote:unitValues.money}**, um ihn zu bekommen, und Sie haben nicht genug dabei.",
-          "Der Gärtner lässt einen Samen vor Ihren Augen schimmern, bevor er ihn sorgsam wieder wegsteckt. Sein Preis beträgt **{{cost}} {emote:unitValues.money}**, kommen Sie wieder, wenn Sie es sich leisten können."
+          "Théobald zeigt Ihnen den nächsten Samen, steckt ihn aber gleich wieder weg. Sie brauchen **{{cost, number}} {emote:unitValues.money}**, um ihn zu bekommen, und Sie haben nicht genug dabei.",
+          "Der Gärtner lässt einen Samen vor Ihren Augen schimmern, bevor er ihn sorgsam wieder wegsteckt. Sein Preis beträgt **{{cost, number}} {emote:unitValues.money}**, kommen Sie wieder, wenn Sie es sich leisten können."
         ],
         "needHerbivorePet": [
           "Der Gärtner sucht die Umgebung ab und bemerkt, dass Sie keinen dressierten pflanzenfressenden Begleiter an Ihrer Seite haben. Sie bräuchten einen **pflanzenfressenden Begleiter mit maximaler Vertrauensbindung**.",

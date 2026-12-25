@@ -2739,10 +2739,10 @@
           "Il vecchio Théobald fruga nella sua bisaccia e tira fuori un piccolo seme, che vi porge. Vi spiega che è perfetto per iniziare e imparare le basi del giardinaggio. Ricevete un **seme** {emote:smallEvents.gardener}."
         ],
         "paid": [
-          "Théobald vi mostra un seme che sta esaminando alla luce. Accetta di darvelo per **{{cost}} {emote:unitValues.money}**."
+          "Théobald vi mostra un seme che sta esaminando alla luce. Accetta di darvelo per **{{cost, number}} {emote:unitValues.money}**."
         ],
         "paidAccepted": [
-          "Théobald vi mostra un seme che esamina alla luce. Dopo aver pagato **{{cost}} {emote:unitValues.money}**, riponete con cura questo **seme** {emote:smallEvents.gardener} nella vostra borsa."
+          "Théobald vi mostra un seme che esamina alla luce. Dopo aver pagato **{{cost, number}} {emote:unitValues.money}**, riponete con cura questo **seme** {emote:smallEvents.gardener} nella vostra borsa."
         ],
         "night": [
           "Théobald scruta soddisfatto il cielo che si sta oscurando. La notte è il momento ideale per affidare questo seme, poiché la pianta ha bisogno dell'oscurità per fiorire. Ricevete un **seme** {emote:smallEvents.gardener}."
@@ -2785,8 +2785,8 @@
           "Il giardiniere sospira. Senza un giardino, non ha senso preoccuparsi di nuovi semi. Procuratevi una **casa con un'area per il giardinaggio**, poi tornate."
         ],
         "needMoney": [
-          "Théobald vi mostra il prossimo seme, ma lo ripone subito. Per ottenerlo vi servono **{{cost}} {emote:unitValues.money}** e con voi non ne avete abbastanza.",
-          "Il giardiniere fa luccicare un seme davanti ai vostri occhi prima di riporlo con cura. Il suo prezzo è **{{cost}} {emote:unitValues.money}**, tornate quando potrete permettervelo."
+          "Théobald vi mostra il prossimo seme, ma lo ripone subito. Per ottenerlo vi servono **{{cost, number}} {emote:unitValues.money}** e con voi non ne avete abbastanza.",
+          "Il giardiniere fa luccicare un seme davanti ai vostri occhi prima di riporlo con cura. Il suo prezzo è **{{cost, number}} {emote:unitValues.money}**, tornate quando potrete permettervelo."
         ],
         "needHerbivorePet": [
           "Il giardiniere scruta l'ambiente circostante e nota che non avete un famiglio erbivoro addestrato al vostro fianco. Avreste bisogno di un **famiglio erbivoro con un legame di fiducia massimo**.",

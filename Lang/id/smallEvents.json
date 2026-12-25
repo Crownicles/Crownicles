@@ -2739,10 +2739,10 @@
           "Pak Théobald merogoh tasnya, mengeluarkan sebutir benih kecil, lalu menyodorkannya kepadamu. Ia menjelaskan bahwa benih ini pas untuk memulai dan belajar dasar-dasar berkebun. Kamu menerima sebutir **benih** {emote:smallEvents.gardener}."
         ],
         "paid": [
-          "Théobald menunjukkan sebutir benih yang sedang diamatinya di bawah cahaya. Ia bersedia menyerahkannya kepadamu seharga **{{cost}} {emote:unitValues.money}**."
+          "Théobald menunjukkan sebutir benih yang sedang diamatinya di bawah cahaya. Ia bersedia menyerahkannya kepadamu seharga **{{cost, number}} {emote:unitValues.money}**."
         ],
         "paidAccepted": [
-          "Théobald menunjukkan sebutir benih yang sedang diamatinya di bawah cahaya. Setelah membayar **{{cost}} {emote:unitValues.money}**, kamu menyimpan **benih** {emote:smallEvents.gardener} itu baik-baik di tasmu."
+          "Théobald menunjukkan sebutir benih yang sedang diamatinya di bawah cahaya. Setelah membayar **{{cost, number}} {emote:unitValues.money}**, kamu menyimpan **benih** {emote:smallEvents.gardener} itu baik-baik di tasmu."
         ],
         "night": [
           "Théobald mengamati langit yang menggelap dengan puas. Malam adalah waktu ideal untuk memercayakan benih ini, karena tanamannya butuh kegelapan untuk tumbuh subur. Kamu menerima sebutir **benih** {emote:smallEvents.gardener}."
@@ -2785,8 +2785,8 @@
           "Si tukang kebun menghela napas. Tanpa kebun, percuma membawa-bawa benih baru. Dapatkan dulu **rumah dengan lahan untuk berkebun**, lalu kembalilah."
         ],
         "needMoney": [
-          "Théobald menunjukkan benih berikutnya, lalu langsung menyimpannya lagi. Kamu butuh **{{cost}} {emote:unitValues.money}** untuk mendapatkannya, dan uang yang kamu bawa tidak cukup.",
-          "Si tukang kebun memamerkan sebutir benih di depan matamu sebelum menyimpannya baik-baik. Harganya **{{cost}} {emote:unitValues.money}**, kembalilah kalau kamu sudah mampu."
+          "Théobald menunjukkan benih berikutnya, lalu langsung menyimpannya lagi. Kamu butuh **{{cost, number}} {emote:unitValues.money}** untuk mendapatkannya, dan uang yang kamu bawa tidak cukup.",
+          "Si tukang kebun memamerkan sebutir benih di depan matamu sebelum menyimpannya baik-baik. Harganya **{{cost, number}} {emote:unitValues.money}**, kembalilah kalau kamu sudah mampu."
         ],
         "needHerbivorePet": [
           "Si tukang kebun melihat-lihat sekitar dan menyadari kamu tidak ditemani peliharaan herbivora yang terlatih. Kamu butuh **peliharaan herbivora dengan ikatan kepercayaan maksimal**.",
