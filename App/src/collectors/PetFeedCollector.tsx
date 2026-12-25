@@ -169,6 +169,7 @@ function FeedMenu({
 			expanded={expanded === option.index}
 			onToggle={(): void => setExpanded(previous => previous === option.index ? undefined : option.index)}
 		>
+			<StoryNote>{i18n.t(`app:guildDomain.foodDescriptions.${option.food}`)}</StoryNote>
 			<FeedAction lock={feedLock(option, secondsLeft === 0)} pending={pending} onPress={(): void => choose(option.index)} />
 		</FeedEntry>)}</ExpandableList>
 		{lone ? <View style={styles.decision}><FeedAction lock={feedLock(lone, secondsLeft === 0)} pending={pending} onPress={(): void => choose(lone.index)} /></View> : null}

@@ -124,7 +124,7 @@ describe("pet care screens", () => {
 		});
 		expect(screen.getByText("app:requirements.effect")).toBeTruthy();
 		await fireEvent.press(screen.getByText("app:pet.care.feedPet"));
-		await fireEvent.press(screen.getByText("app:pet.sale.title"));
+		await fireEvent.press(screen.getByText("app:pet.care.sell"));
 		expect(GameClient.request).not.toHaveBeenCalled();
 		expect(onPage).not.toHaveBeenCalled();
 	});
@@ -148,7 +148,7 @@ describe("pet care screens", () => {
 		expect(screen.queryByTestId("pet-standing")).toBeNull();
 		expect(screen.queryByText("app:pet.care.feedPet")).toBeNull();
 		expect(screen.queryByText("app:pet.care.caress")).toBeNull();
-		expect(screen.queryByText("app:pet.sale.title")).toBeNull();
+		expect(screen.queryByText("app:pet.care.sell")).toBeNull();
 		expect(screen.queryByText("app:pet.management.free")).toBeNull();
 		await fireEvent.press(screen.getByText("app:pet.care.rename"));
 		expect(onPage).toHaveBeenCalledWith("rename");

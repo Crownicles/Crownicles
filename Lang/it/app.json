@@ -1452,6 +1452,7 @@
       "caress": "Accarezza",
       "feed": "Nutri",
       "rename": "Rinomina",
+      "sell": "Vendi",
       "feedPet": "Nutri {{pet}}",
       "notHungryUntil": "{{pet}} non ha ancora fame, il prossimo pasto sarà possibile tra {{time}}.",
       "price": "Prezzo",

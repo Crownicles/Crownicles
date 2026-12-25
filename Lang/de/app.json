@@ -1452,6 +1452,7 @@
       "caress": "Streicheln",
       "feed": "Füttern",
       "rename": "Umbenennen",
+      "sell": "Verkaufen",
       "feedPet": "{{pet}} füttern",
       "notHungryUntil": "{{pet}} hat noch keinen Hunger, die nächste Mahlzeit ist in {{time}} möglich.",
       "price": "Preis",

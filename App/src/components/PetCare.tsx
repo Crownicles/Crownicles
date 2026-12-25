@@ -231,7 +231,7 @@ function PetHomeActions({
 		}}>{i18n.t("app:pet.care.caress")}</QuickAction>
 		<QuickAction icon={AppIcons.getIcon("expedition.map")} disabled={menus.pending || locks.expedition} onPress={(): void => openExpeditionMenu(menus)}>{i18n.t("app:expedition.open")}</QuickAction>
 		<RenameAction onPage={onPage} />
-		<QuickAction icon={AppIcons.getIcon("unitValues.money")} disabled={locks.alteration} onPress={(): void => onPage("sell")}>{i18n.t("app:pet.sale.title")}</QuickAction>
+		<QuickAction icon={AppIcons.getIcon("unitValues.money")} disabled={locks.alteration} onPress={(): void => onPage("sell")}>{i18n.t("app:pet.care.sell")}</QuickAction>
 	</>;
 }
 

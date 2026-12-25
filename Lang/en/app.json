@@ -1452,6 +1452,7 @@
       "caress": "Caress",
       "feed": "Feed",
       "rename": "Rename",
+      "sell": "Sell",
       "feedPet": "Feed {{pet}}",
       "notHungryUntil": "{{pet}} isn't hungry yet, the next meal will be possible in {{time}}.",
       "price": "Price",

@@ -1452,6 +1452,7 @@
       "caress": "Acariciar",
       "feed": "Alimentar",
       "rename": "Mudar nome",
+      "sell": "Vender",
       "feedPet": "Alimentar {{pet}}",
       "notHungryUntil": "{{pet}} ainda não está com fome, a próxima refeição será possível em {{time}}.",
       "price": "Preço",
