@@ -614,7 +614,7 @@
     "descriptions": {
       "unknownItem": "diesen Gegenstand",
       "destination": "Wählen Sie die nächste Etappe Ihres Abenteuers.",
-      "destinationBiomes": "Wählen Sie die nächste Etappe Ihres Abenteuers. Angegeben sind die Gelände, die Ihr Vertrauter dort auf Expeditionen erkunden kann.",
+      "destinationBiomes": "Wählen Sie die nächste Etappe Ihres Abenteuers. Das Bild zeigt die Gelände, die Ihr Vertrauter dort auf Expeditionen erkunden kann.",
       "unknownDuration": "Unbekannte Dauer"
     },
     "shop": {

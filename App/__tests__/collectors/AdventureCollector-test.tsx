@@ -973,7 +973,7 @@ describe("AdventureCollector", () => {
 		await render(<AdventureCollector collector={destinationCollector()} onChoose={onChoose} submitting={false} />);
 
 		expect(screen.getByLabelText("app:map.image").props.source).toEqual({ uri: MAP_IMAGE_URL });
-		await fireEvent.press(screen.getAllByText(REPORT_COLLECTOR_REACTION_KINDS.DESTINATION)[1]);
+		await fireEvent.press(screen.getAllByRole("button", { name: REPORT_COLLECTOR_REACTION_KINDS.DESTINATION })[1]);
 		expect(onChoose).toHaveBeenCalledWith(1);
 	});
 
@@ -984,7 +984,7 @@ describe("AdventureCollector", () => {
 
 		expect(screen.queryByLabelText("app:map.image")).toBeNull();
 		expect(screen.queryByText("app:common.error")).toBeNull();
-		await fireEvent.press(screen.getAllByText(REPORT_COLLECTOR_REACTION_KINDS.DESTINATION)[0]);
+		await fireEvent.press(screen.getAllByRole("button", { name: REPORT_COLLECTOR_REACTION_KINDS.DESTINATION })[0]);
 		expect(onChoose).toHaveBeenCalledWith(0);
 	});
 });

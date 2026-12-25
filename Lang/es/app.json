@@ -614,7 +614,7 @@
     "descriptions": {
       "unknownItem": "este objeto",
       "destination": "Elige la próxima etapa de tu aventura.",
-      "destinationBiomes": "Elige la próxima etapa de tu aventura. Los terrenos indicados son los que tu mascota podrá explorar allí en expedición.",
+      "destinationBiomes": "Elige la próxima etapa de tu aventura. La imagen muestra los terrenos que tu mascota podrá explorar allí en expedición.",
       "unknownDuration": "Duración desconocida"
     },
     "shop": {

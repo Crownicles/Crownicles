@@ -173,6 +173,15 @@ const listStylesOf = styleGroup(colors => ({
 	choiceActionLabel: {
 		flex: 1, minWidth: 0
 	},
+
+	/** The picture touches the edges of its button: the words keep the vertical padding instead. */
+	choiceWithScenery: {
+		paddingVertical: 0, paddingLeft: 0, overflow: "hidden"
+	},
+	choiceScenery: {
+		width: Theme.dimensions.choiceScenery, flexShrink: 0, alignSelf: "stretch"
+	},
+	choiceSceneryLabel: { paddingVertical: Theme.spacing.sm },
 	dangerLabel: { color: colors.redInk },
 	detailHead: {
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
@@ -376,21 +385,48 @@ export type Lock = {
 	reason: string; icon?: LucideIcon;
 };
 
+/** A picture standing for part of the label, and the words left to read next to it. */
+export type ChoiceScenery = {
+	picture: ReactNode;
+	name: string;
+	detail: string;
+};
+
+/** What a choice shows before its arrow: its emoji and its words, or its picture and what the picture does not say. */
+function ChoiceContent({
+	label, scenery
+}: {
+	label: string; scenery?: ChoiceScenery;
+}): ReactNode {
+	const styles = useStyles();
+	const {
+		emoji: leadingEmoji, text
+	} = splitLeadingEmoji(label);
+	const [name, ...details] = scenery ? [scenery.name, scenery.detail] : text.split("\n");
+	return <>
+		{scenery ? <View style={styles.choiceScenery}>{scenery.picture}</View> : null}
+		{!scenery && leadingEmoji ? <View style={styles.choiceEmblem}><TwemojiIcon emoji={leadingEmoji} size={Theme.fontSize.title} /></View> : null}
+		<View style={[styles.choiceActionLabel, scenery && styles.choiceSceneryLabel]}>
+			<TwemojiText textStyle={styles.entryLabel}>{name}</TwemojiText>
+			{details.length > 0 ? <TwemojiText textStyle={styles.caption}>{details.join("\n")}</TwemojiText> : null}
+		</View>
+	</>;
+}
+
 export function ChoiceAction({
-	label, disabled = false, onPress
+	label, scenery, disabled = false, onPress
 }: {
 
 	/** What a choice needs told beyond its name goes on a second line. */
 	label: string;
+
+	/** The label is then only read aloud. */
+	scenery?: ChoiceScenery;
 	disabled?: boolean;
 	onPress: () => void;
 }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
-	const {
-		emoji: leadingEmoji, text
-	} = splitLeadingEmoji(label);
-	const [name, ...details] = text.split("\n");
 	return <Pressable
 		accessibilityRole="button"
 		accessibilityLabel={label}
@@ -402,15 +438,12 @@ export function ChoiceAction({
 		}}
 		style={({ pressed }): object[] => [
 			styles.choiceAction,
+			scenery && styles.choiceWithScenery,
 			disabled && styles.disabled,
 			pressed && styles.pressed
 		].filter(Boolean) as object[]}
 	>
-		{leadingEmoji ? <View style={styles.choiceEmblem}><TwemojiIcon emoji={leadingEmoji} size={Theme.fontSize.title} /></View> : null}
-		<View style={styles.choiceActionLabel}>
-			<TwemojiText textStyle={styles.entryLabel}>{name}</TwemojiText>
-			{details.length > 0 ? <TwemojiText textStyle={styles.caption}>{details.join("\n")}</TwemojiText> : null}
-		</View>
+		<ChoiceContent label={label} scenery={scenery} />
 		<ArrowRight size={18} color={colors.goldInk} />
 	</Pressable>;
 }

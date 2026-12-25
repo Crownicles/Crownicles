@@ -31,7 +31,7 @@ import { i18n } from "@/src/translations/i18n";
 import { joinParagraphs } from "@/src/display/Paragraphs";
 import { defenseStyleName } from "@/src/display/DefenseStyles";
 import {
-	formatDurationMinutes, itemTypeFromCategory
+	itemTypeFromCategory
 } from "@/src/display/ItemEffects";
 import { randomTranslation } from "@/src/translations/RandomTranslation";
 import {
@@ -47,6 +47,9 @@ import {
 } from "@/src/display/PetDisplay";
 import { fightActionName } from "@/src/display/Fight";
 import { biomeName } from "@/src/display/PetExpedition";
+import {
+	destinationDuration, destinationName
+} from "@/src/display/Destinations";
 import {
 	AFFECTION_PERSPECTIVES, fightAffection
 } from "@/src/display/FightAffections";
@@ -202,13 +205,6 @@ function duelStory({ data }: ReactionCollectorDataOf<typeof SMALL_EVENT_DATA_KIN
 		return randomTranslation(`smallEvents:arenaVeteran.duel.${alreadyWounded ? "wounded.rematch" : "rematch"}`, { level: data.monsterLevel });
 	}
 	return i18n.t(alreadyWounded ? "smallEvents:arenaVeteran.duel.wounded.introduction" : "smallEvents:arenaVeteran.steps.duel");
-}
-
-function destinationDuration(tripDurationMinutes: number | undefined): string {
-	if (tripDurationMinutes === undefined) {
-		return i18n.t("app:collector.descriptions.unknownDuration");
-	}
-	return formatDurationMinutes(tripDurationMinutes);
 }
 
 function eventReactionIcon(eventId: number, possibilityName: string): string | null {
@@ -558,10 +554,10 @@ const REACTION_LABEL_HANDLERS: Record<ReactionCollectorReaction["type"], Reactio
 	[ITEM_REACTION_KINDS.ACCEPT_DRINK_POTION]: () => withIcon("collectors.accept", i18n.t("app:collector.choices.drinkPotion")),
 	[REPORT_COLLECTOR_REACTION_KINDS.DESTINATION]: makeReactionHandler(REPORT_COLLECTOR_REACTION_KINDS.DESTINATION, reaction => {
 		const icon = AppIcons.getIconOrNull(`mapTypes.${reaction.data.mapTypeId}`);
-		const destination = i18n.t(`models:map_locations.${reaction.data.mapId}.name`);
-		return i18n.t("app:collector.choices.destinationBiomes", {
+		const destination = destinationName(reaction.data);
+		return i18n.t(`app:collector.choices.${reaction.data.biomes.length > 0 ? "destinationBiomes" : "destination"}`, {
 			destination: icon ? `${icon} ${destination}` : destination,
-			duration: destinationDuration(reaction.data.tripDurationMinutes),
+			duration: destinationDuration(reaction.data),
 			biomes: reaction.data.biomes.map(biomeName).join(", ")
 		});
 	}),

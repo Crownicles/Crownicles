@@ -614,7 +614,7 @@
     "descriptions": {
       "unknownItem": "cet objet",
       "destination": "Choisissez la prochaine étape de votre aventure.",
-      "destinationBiomes": "Choisissez la prochaine étape de votre aventure. Les terrains indiqués sont ceux que votre familier pourra y explorer en expédition.",
+      "destinationBiomes": "Choisissez la prochaine étape de votre aventure. L'image montre les terrains que votre familier pourra y explorer en expédition.",
       "unknownDuration": "Durée inconnue"
     },
     "shop": {

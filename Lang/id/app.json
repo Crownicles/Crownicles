@@ -614,7 +614,7 @@
     "descriptions": {
       "unknownItem": "item ini",
       "destination": "Pilih tahap berikutnya dari petualanganmu.",
-      "destinationBiomes": "Pilih tahap berikutnya dari petualanganmu. Medan yang tertera adalah medan yang bisa dijelajahi peliharaanmu di sana saat ekspedisi.",
+      "destinationBiomes": "Pilih tahap berikutnya dari petualanganmu. Gambarnya menunjukkan medan yang bisa dijelajahi peliharaanmu di sana saat ekspedisi.",
       "unknownDuration": "Durasi tidak diketahui"
     },
     "shop": {

@@ -614,7 +614,7 @@
     "descriptions": {
       "unknownItem": "this item",
       "destination": "Choose the next stage of your adventure.",
-      "destinationBiomes": "Choose the next stage of your adventure. The terrains shown are the ones your pet will be able to explore there on an expedition.",
+      "destinationBiomes": "Choose the next stage of your adventure. The picture shows the terrains your pet will be able to explore there on an expedition.",
       "unknownDuration": "Unknown duration"
     },
     "shop": {
