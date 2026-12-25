@@ -185,12 +185,11 @@ describe("end of a fight", () => {
 	});
 
 	it("moves the words under the drawing for a very large text, so none is cut", async () => {
-		const size = jest.spyOn(ReactNative, "useWindowDimensions").mockReturnValue({
-			width: 390, height: 844, scale: 3, fontScale: 2
-		});
+		ReactNative.Dimensions.set({ window: {
+			...ReactNative.Dimensions.get("window"), fontScale: 2
+		} });
 		await renderResult(VICTORY);
 		const heading = screen.getByTestId("fight-result-heading");
 		expect(ReactNative.StyleSheet.flatten(heading.props.style).flexDirection).toBe("column-reverse");
-		size.mockRestore();
 	});
 });

@@ -8,7 +8,6 @@ import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 
 const CITY_ICON_PATHS: Partial<Record<ReactionCollectorReaction["type"], string>> = {
-	[CITY_REACTION_KINDS.EXIT]: "city.exit",
 	[CITY_REACTION_KINDS.INN_MEAL]: "city.inn",
 	[CITY_REACTION_KINDS.INN_ROOM]: "city.inn",
 	[CITY_REACTION_KINDS.ENCHANT]: "city.services.enchanter",

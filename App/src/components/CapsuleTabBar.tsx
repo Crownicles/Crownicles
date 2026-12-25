@@ -4,15 +4,14 @@ import {
 import {
 	Animated, Easing, LayoutChangeEvent, Pressable, StyleSheet, View
 } from "react-native";
-import Svg, {
-	Defs, LinearGradient, Rect, Stop
-} from "react-native-svg";
 import { Haptics } from "@/src/design/Haptics";
 import { Sounds } from "@/src/audio/Sounds";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LucideIcon } from "@/src/design/FightIcons";
 import { CountBadge } from "@/src/design/Primitives";
 import { ProgressRing } from "@/src/design/ProgressRing";
+import { PageFade } from "@/src/design/PageFade";
+import { TAB_BAR_FADE_RISE } from "@/src/design/TabBarSpace";
 import { Theme } from "@/src/design/Theme";
 import {
 	createStyles, useColors
@@ -79,7 +78,7 @@ const FILL = {
 
 /** The page thins out as it slides under the bar: from nothing, a little above it, to the plain ground at the middle of the capsule. */
 const FADE = {
-	rise: 24, solidFrom: 0.5, gradientId: "capsule-bar-fade"
+	rise: TAB_BAR_FADE_RISE, solidFrom: 0.5
 } as const;
 
 /** How much of the foot of the page the bar covers, on a phone whose own bottom inset is `insetBottom`. */
@@ -90,9 +89,6 @@ export function capsuleBarSpace(insetBottom: number): number {
 const useStyles = createStyles(colors => ({
 	bar: {
 		position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: CAPSULE.sideInset, paddingTop: CAPSULE.gapAbove
-	},
-	fade: {
-		...FILL, top: -FADE.rise
 	},
 	capsule: {
 		height: CAPSULE.height,
@@ -158,22 +154,6 @@ const useStyles = createStyles(colors => ({
 		borderColor: colors.paper
 	}
 }));
-
-function BarFade(): ReactElement {
-	const styles = useStyles();
-	const colors = useColors();
-	return <View pointerEvents="none" style={styles.fade}>
-		<Svg width="100%" height="100%">
-			<Defs>
-				<LinearGradient id={FADE.gradientId} x1="0" y1="0" x2="0" y2="1">
-					<Stop offset={0} stopColor={colors.wash} stopOpacity={0} />
-					<Stop offset={FADE.solidFrom} stopColor={colors.wash} stopOpacity={1} />
-				</LinearGradient>
-			</Defs>
-			<Rect width="100%" height="100%" fill={`url(#${FADE.gradientId})`} />
-		</Svg>
-	</View>;
-}
 
 /** How wide an idle tab and the focused one are, sharing the capsule's inner width. */
 type Slots = {
@@ -350,7 +330,7 @@ export function CapsuleTabBar({
 		{ paddingBottom: Math.max(insets.bottom, CAPSULE.minBottom) },
 		hidden && styles.hidden
 	]} testID="capsule-bar">
-		<BarFade />
+		<PageFade rise={FADE.rise} solidFrom={FADE.solidFrom} />
 		{/* Reads the position whatever the width, while the pill's nodes come and go with the layout. */}
 		<Animated.View pointerEvents="none" style={[styles.anchor, { transform: [{ translateX: position }] }]} />
 		<View style={styles.capsule}>

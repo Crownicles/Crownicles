@@ -1,0 +1,81 @@
+import {
+	ReactNode, useState
+} from "react";
+import { View } from "react-native";
+import {
+	CITY_DATA_KINDS, CITY_REACTION_KINDS
+} from "ws-packets/src/fromServer/collectors";
+import type { CityMenuData } from "@/src/collectors/CityCollector";
+import { isChoosable } from "@/src/collectors/CollectorLabels";
+import { PageFade } from "@/src/design/PageFade";
+import { Note } from "@/src/design/Primitives";
+import { ActionBanner } from "@/src/design/Sections";
+import {
+	TAB_BAR_FADE_RISE, TabBarSpaceProvider, useTabBarSpace
+} from "@/src/design/TabBarSpace";
+import { Theme } from "@/src/design/Theme";
+import { createStyles } from "@/src/design/ThemeContext";
+import { useLargeText } from "@/src/design/useLargeText";
+import { i18n } from "@/src/translations/i18n";
+
+const FADE = {
+	rise: 28, solidFrom: 0.35
+} as const;
+
+/** Room the button took last time, a banner of one line until then: a page resumed down to its end is not cut short while it is measured. */
+let measuredHeight = 52 + TAB_BAR_FADE_RISE;
+
+const useStyles = createStyles(() => ({
+	page: { flex: 1 },
+	footer: {
+		position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: Theme.spacing.xl
+	}
+}));
+
+/** Leaving pays the stay: the points already guaranteed are said on the way out. */
+function stayScore(data: CityMenuData["data"]): string | undefined {
+	const score = data.type === CITY_DATA_KINDS.CITY ? data.data.snapshot?.minimumCityStayScore : undefined;
+	return score ? i18n.t("app:city.subtitles.exitStayScore", { count: score }) : undefined;
+}
+
+/** In a very large text, the button only keeps its name: the points are told at the end of the page. */
+export function StayScoreNote({ collector }: { collector: CityMenuData }): ReactNode {
+	const largeText = useLargeText();
+	const score = stayScore(collector.data);
+	return largeText && score ? <Note>{score}</Note> : null;
+}
+
+/** The page of the city, with the way back to the road always in sight above the tab bar. */
+export function CityWithWayOut({
+	collector, pending, onChoose, children
+}: {
+	collector: CityMenuData; pending: boolean; onChoose: (index: number) => void; children: ReactNode;
+}): ReactNode {
+	const styles = useStyles();
+	const tabBarSpace = useTabBarSpace();
+	const [height, setHeight] = useState(measuredHeight);
+	const largeText = useLargeText();
+	const exitIndex = collector.reactions.findIndex(reaction => reaction.type === CITY_REACTION_KINDS.EXIT);
+	if (exitIndex < 0) {
+		return children;
+	}
+	const detail = largeText ? undefined : stayScore(collector.data);
+	return <View style={styles.page}>
+		<TabBarSpaceProvider space={tabBarSpace + height}>{children}</TabBarSpaceProvider>
+		<View pointerEvents="box-none" style={[styles.footer, { paddingBottom: tabBarSpace }]}>
+			<PageFade {...FADE} />
+			<View style={{ paddingBottom: TAB_BAR_FADE_RISE }} onLayout={(event): void => {
+				measuredHeight = event.nativeEvent.layout.height;
+				setHeight(measuredHeight);
+			}}>
+				<ActionBanner
+					label={i18n.t("app:city.resumeRoad")}
+					{...detail ? { detail } : {}}
+					pending={pending}
+					disabled={!isChoosable(collector.reactions[exitIndex], collector.data)}
+					onPress={(): void => onChoose(exitIndex)}
+				/>
+			</View>
+		</View>
+	</View>;
+}

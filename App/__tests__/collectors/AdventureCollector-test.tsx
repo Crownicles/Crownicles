@@ -399,7 +399,7 @@ const collectorScenarios: CollectorScenario[] = [
 	{
 		name: "renders the city menu in the adventure tab and submits its indexed choice",
 		collector: cityCollector,
-		choiceText: "commands:report.city.reactions.exit.label",
+		choiceText: "app:city.resumeRoad",
 		assertView: () => {
 			expect(screen.getByText("app:city.titles.eyebrow")).toBeTruthy();
 			expect(screen.getByText("app:city.titles.housing")).toBeTruthy();
@@ -408,7 +408,9 @@ const collectorScenarios: CollectorScenario[] = [
 			expect(screen.getByText("commands:report.city.shops.generalShop.label")).toBeTruthy();
 			expect(screen.getByText("commands:report.city.shopEmptyDescription")).toBeTruthy();
 			expect(screen.getByText("commands:report.city.guildFoodShop.label")).toBeTruthy();
-			expect(screen.getByText("app:city.titles.quit")).toBeTruthy();
+			expect(screen.getByText("app:map.title")).toBeTruthy();
+			expect(screen.getByText("app:adventure.journal.title")).toBeTruthy();
+			expect(screen.queryByText("app:profile.titles.missions")).toBeNull();
 			expect(screen.queryByText("commands:report.city.reactions.stay.label")).toBeNull();
 			expect(screen.queryByText("app:collector.timeLeft")).toBeNull();
 		}
@@ -654,7 +656,8 @@ describe("AdventureCollector", () => {
 		const collector = confirmationCollector("reinforce-sail", {
 			type: REPORT_COLLECTOR_DATA_KINDS.REINFORCE_SAIL,
 			data: {
-				damage: "tear", materials: [
+				damage: "tear",
+				materials: [
 					{
 						materialId: 12, quantity: 2
 					}

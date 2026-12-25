@@ -522,7 +522,7 @@ describe("Adventure screen", () => {
 		await render(<Adventure />);
 		expect(screen.getByText("app:city.titles.eyebrow")).toBeTruthy();
 		expect(request).not.toHaveBeenCalled();
-		await fireEvent.press(screen.getByText("commands:report.city.reactions.exit.label"));
+		await fireEvent.press(screen.getByText("app:city.resumeRoad"));
 		expect(request).toHaveBeenCalledTimes(1);
 		expect(request.mock.calls[0][0]).toBeInstanceOf(ReportCityActionReq);
 		expect(request.mock.calls[0][0]).toMatchObject({

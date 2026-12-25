@@ -69,5 +69,16 @@ afterEach((): void => {
 
 // React Native's own mocks pretend the phone doubles every text; the tests read the sizes as written.
 beforeEach(() => {
-	jest.spyOn(jest.requireActual("react-native").PixelRatio, "getFontScale").mockReturnValue(1);
+	const {
+		Dimensions, PixelRatio
+	} = jest.requireActual("react-native");
+	jest.spyOn(PixelRatio, "getFontScale").mockReturnValue(1);
+	Dimensions.set({
+		window: {
+			...Dimensions.get("window"), fontScale: 1
+		},
+		screen: {
+			...Dimensions.get("screen"), fontScale: 1
+		}
+	});
 });

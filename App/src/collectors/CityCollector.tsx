@@ -26,6 +26,11 @@ import {
 import { groupCityEntries } from "@/src/collectors/CityMenuModel";
 import { CitySection } from "@/src/collectors/CityRows";
 import { CityMissionBoard } from "@/src/components/CityMissionBoard";
+import { CityTools } from "@/src/components/CityTools";
+import {
+	CityWithWayOut, StayScoreNote
+} from "@/src/collectors/CityWayOut";
+import { rememberPromisedHome } from "@/src/store/PromisedHome";
 import {
 	Note, Screen
 } from "@/src/design/Primitives";
@@ -89,7 +94,7 @@ export type CityReactionItem = {
 	kind: "reaction"; entry: CityEntry;
 };
 export type CityListItem = CityNavigationItem | CityInfoItem | CityReactionItem;
-export type CityGroup = "housing" | "services" | "shops" | "guild" | "quit";
+export type CityGroup = "housing" | "services" | "shops" | "guild";
 export type CityMenuModel = {
 	groups: Record<CityGroup, CityListItem[]>; submenus: Record<CitySubmenu, CityEntry[]>;
 };
@@ -146,9 +151,6 @@ function citySectionDefinitions(): {
 		},
 		{
 			key: "guild", title: i18n.t("app:city.titles.guild")
-		},
-		{
-			key: "quit", title: i18n.t("app:city.titles.quit")
 		}
 	];
 }
@@ -168,8 +170,9 @@ function cityOverview({
 	submitting: boolean;
 }): ReactNode {
 	const sections = citySectionDefinitions().filter(section => model.groups[section.key].length > 0);
-	return <Screen scroll={scroll}>
+	return <CityWithWayOut collector={collector} pending={submitting} onChoose={choose}><Screen scroll={scroll}>
 		<Standing {...mapIcon ? { emblem: mapIcon } : {}} caption={i18n.t("app:city.titles.eyebrow")} title={locationName} subtitle={locationDescription} />
+		<CityTools />
 		<CityMissionBoard />
 		{sections.map(section => <CitySection
 			key={section.key}
@@ -187,8 +190,9 @@ function cityOverview({
 			rowEnd={renderCityRowEnd}
 			reactionAvailable={cityReactionAvailable}
 		/>)}
+		<StayScoreNote collector={collector} />
 		{submitting ? <Note>{i18n.t("app:collector.answering")}</Note> : null}
-	</Screen>;
+	</Screen></CityWithWayOut>;
 }
 
 function cityServiceOptions(data: CityCollectorData): Pick<CityGroupingOptions, "availableServices" | "innIds" | "shops" | "guildFoodShop"> {
@@ -380,6 +384,9 @@ export function CityMenu({
 		// Everything but the way out brings the player back to this page.
 		if (collector.reactions[index]?.type !== CITY_REACTION_KINDS.EXIT) {
 			scroll.keep();
+		}
+		if (collector.reactions[index]?.type === CITY_REACTION_KINDS.APARTMENT_BUY && collector.data.type === CITY_DATA_KINDS.CITY) {
+			rememberPromisedHome(collector.data.data.snapshot?.home?.elsewhere);
 		}
 		onChoose(index);
 	};

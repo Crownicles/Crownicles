@@ -2,7 +2,7 @@ import {
 	ReactNode, useEffect
 } from "react";
 import {
-	Text, useWindowDimensions, View
+	Text, View
 } from "react-native";
 import { Image } from "expo-image";
 import {
@@ -34,6 +34,7 @@ import {
 	Card, Effect, GaugeBar
 } from "@/src/design/Sections";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
+import { useLargeText } from "@/src/design/useLargeText";
 import {
 	splitLeadingEmoji, TwemojiText
 } from "@/src/design/TwemojiText";
@@ -55,9 +56,6 @@ const ENERGY_ICON_SIZE = 14;
 const FIGURE_HEIGHT = {
 	ROOMY: 212, COMPACT: 156
 } as const;
-
-/** Past this text size, the words no longer fit beside the drawing: they go under it. */
-const STACKED_FONT_SCALE = 1.35;
 
 /** A verdict is one word, drawn smaller rather than cut in the languages where it is long. */
 const SMALLEST_VERDICT_SCALE = 0.5;
@@ -257,7 +255,7 @@ function ResultHeading({ result }: { result: FightEnd }): ReactNode {
 	const styles = useStyles();
 	const compact = useCompactFight();
 	const inset = useBattleInset();
-	const stacked = useWindowDimensions().fontScale >= STACKED_FONT_SCALE;
+	const stacked = useLargeText();
 	const verdict = verdictOf(result);
 	const {
 		image, ratio

@@ -30,6 +30,7 @@ import {
 import {
 	splitLeadingEmoji, TwemojiText
 } from "@/src/design/TwemojiText";
+import { useLargeText } from "@/src/design/useLargeText";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { i18n } from "@/src/translations/i18n";
 import {
@@ -44,6 +45,9 @@ import {
  * The grammar every detail screen is written in: an identity banner, a row of figures, a dark
  * call to action that says beforehand why it cannot be pressed, and expandable lists.
  */
+
+/** Round at both ends on one line, without its corners biting into the words of several. */
+const BANNER_RADIUS = 32;
 
 const identityStylesOf = styleGroup(colors => ({
 	surface: {
@@ -91,6 +95,10 @@ const bannerStylesOf = styleGroup(colors => ({
 	},
 	figureEnd: { alignItems: "flex-end" },
 	figureEndCaption: { textAlign: "right" },
+	figuresStacked: {
+		flexDirection: "column", alignItems: "stretch", gap: Theme.spacing.md
+	},
+	figureStacked: { gap: 6 },
 	figuresNamed: {
 		alignItems: "flex-start", gap: Theme.spacing.md
 	},
@@ -108,7 +116,7 @@ const bannerStylesOf = styleGroup(colors => ({
 	/** Kept off words: it would spread their hyphens as wide as a digit. */
 	figureDigits: { fontVariant: ["tabular-nums"] },
 	banner: {
-		minHeight: 52, paddingHorizontal: Theme.spacing.xl, paddingVertical: Theme.spacing.md, borderRadius: Theme.pillRadius, backgroundColor: colors.ink, flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
+		minHeight: 52, paddingHorizontal: Theme.spacing.xl, paddingVertical: Theme.spacing.md, borderRadius: BANNER_RADIUS, backgroundColor: colors.ink, flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
 	},
 	bannerQuiet: {
 		backgroundColor: colors.paper, borderWidth: 1, borderColor: colors.line
@@ -1020,6 +1028,7 @@ export function Figures({
 }): ReactNode {
 	const styles = useStyles();
 	const inCard = useSurface() === SURFACES.CARD;
+	const stacked = useLargeText();
 	if (items.length === 1) {
 		return <View style={[
 			styles.figures,
@@ -1030,6 +1039,16 @@ export function Figures({
 			<Text style={styles.caption}>{items[0].caption}</Text>
 			<FigureValue figure={items[0]} named={named} />
 		</View>;
+	}
+	if (stacked) {
+		return <View style={[
+			styles.figures,
+			inCard && styles.figuresInCard,
+			styles.figuresStacked
+		]}>{items.map(figure => <View key={figure.caption} style={styles.figureStacked}>
+				<Text style={styles.caption}>{figure.caption}</Text>
+				<FigureValue figure={figure} named />
+			</View>)}</View>;
 	}
 	return <View style={[
 		styles.figures,

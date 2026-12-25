@@ -29,7 +29,6 @@ export function cityRowTitle(reaction: ReactionCollectorReaction, collectorData:
 		case CITY_REACTION_KINDS.INN_MEAL: return i18n.t(`commands:report.city.inns.meals.${reaction.data.mealId}`);
 		case CITY_REACTION_KINDS.INN_ROOM: return i18n.t(`commands:report.city.inns.rooms.${reaction.data.roomId}`);
 		case CITY_REACTION_KINDS.SHOP: return i18n.t(`commands:report.city.shops.${reaction.data.shopId}.label`);
-		case CITY_REACTION_KINDS.EXIT: return i18n.t("commands:report.city.reactions.exit.label");
 		case CITY_REACTION_KINDS.ENCHANT:
 		case CITY_REACTION_KINDS.ENCHANTER_DISENCHANT:
 		case CITY_REACTION_KINDS.UPGRADE_ITEM:

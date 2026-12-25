@@ -30,7 +30,6 @@ import {
 import { i18n } from "@/src/translations/i18n";
 
 const CITY_SUBTITLE_KEYS: Partial<Record<ReactionCollectorReaction["type"], string>> = {
-	[CITY_REACTION_KINDS.EXIT]: "commands:report.city.reactions.exit.description",
 	[CITY_REACTION_KINDS.ENCHANT]: "commands:report.city.reactions.enchanter.description",
 	[CITY_REACTION_KINDS.BLACKSMITH_MENU]: "commands:report.city.blacksmith.menuDescription",
 	[CITY_REACTION_KINDS.BLACKSMITH_UPGRADE]: "commands:report.city.blacksmith.upgradeDescription",
@@ -132,15 +131,9 @@ function homeBedSubtitle(snapshot: CityMobileSnapshot | undefined, reaction: Rea
 	return cure && health === 0 ? cure : joinFacts([i18n.t("commands:report.city.homes.bed.menuDescription", { health }), cure]);
 }
 
-/** Leaving pays the stay: the points already guaranteed are said on the way out. */
-function exitSubtitle(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): string | undefined {
-	return snapshot?.minimumCityStayScore ? i18n.t("app:city.subtitles.exitStayScore", { count: snapshot.minimumCityStayScore }) : defaultSubtitle(reaction);
-}
-
 type ContextualResolver = (reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined) => string | undefined;
 
 const CONTEXTUAL_RESOLVERS: Partial<Record<ReactionCollectorReaction["type"], ContextualResolver>> = {
-	[CITY_REACTION_KINDS.EXIT]: exitSubtitle,
 	[CITY_REACTION_KINDS.SHOP]: reaction => shopSubtitle(reaction),
 	[CITY_REACTION_KINDS.HOME_MENU]: (_, snapshot) => i18n.t("commands:report.city.homes.goToOwnedHomeDescription", { level: snapshot?.home?.owned?.level }),
 	[CITY_REACTION_KINDS.INN_MEAL]: mealSubtitle,

@@ -80,20 +80,10 @@ describe("Mernil's free disenchanting", () => {
 		expect(cityRowEnd(reaction, enchanter)).toBe("Gratuit");
 	});
 
-	it("never shows the chest close Discord uses to rebuild the city", () => {
+	it("never lists the chest close Discord uses to rebuild the city, nor the way out, which has its own button", () => {
 		const model = groupCityEntries([entry(CITY_REACTION_KINDS.HOME_CHEST_CLOSE, 0), entry(CITY_REACTION_KINDS.EXIT, 1)]);
 
-		expect(Object.values(model.groups).flat()
-			.map(item => item.kind === "reaction" ? item.entry.reaction.type : item.kind)).toEqual([CITY_REACTION_KINDS.EXIT]);
+		expect(Object.values(model.groups).flat()).toEqual([]);
 		expect(Object.values(model.submenus).flat()).toEqual([]);
-	});
-});
-
-describe("leaving the city", () => {
-	it("says on the way out how many points the stay already guarantees", () => {
-		const exit = entry(CITY_REACTION_KINDS.EXIT, 0).reaction;
-
-		expect(cityRowSubtitle(exit, { minimumCityStayScore: 42 })).toBe("Au moins 42 points garantis à votre départ");
-		expect(cityRowSubtitle(exit, {})).toBe("Sortez de la ville pour continuer votre aventure.");
 	});
 });
