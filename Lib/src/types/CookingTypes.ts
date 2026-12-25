@@ -96,6 +96,14 @@ export interface CookingSpecialtyInfo extends RecipeDisplayInfo {
 }
 
 /**
+ * What lighting the furnace took: the wood that burns in it, unless the cook's skill saved it
+ */
+export interface FurnaceWood {
+	woodConsumed: boolean;
+	woodMaterialId: number;
+}
+
+/**
  * Authoritative snapshot of the cooking feature's state, produced by Core
  * and consumed by Discord as the single source of truth for every cooking
  * render. The Discord client must NOT keep any cached cooking state of its

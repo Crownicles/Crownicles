@@ -32,11 +32,11 @@ import {
 import type { CookingRecipeId } from "../../types/CookingRecipe";
 import type { SetOffRefusal } from "../../constants/AlterationConstants";
 export {
-	CookingSlotData, CookingCraftErrors, CookingCraftError, PinnedRecipeInfo, RecipeIngredients, CookingMenuSnapshot,
+	CookingSlotData, CookingCraftErrors, CookingCraftError, PinnedRecipeInfo, RecipeIngredients, CookingMenuSnapshot, FurnaceWood,
 	CookingSpecialtyInfo, CookingSpecialtyErrors, CookingSpecialtyError, CookingSlotRecipeRef
 } from "../../types/CookingTypes";
 import {
-	CookingCraftError, CookingMenuSnapshot, CookingSpecialtyError, RecipeDisplayInfo
+	CookingCraftError, CookingMenuSnapshot, CookingSpecialtyError, FurnaceWood, RecipeDisplayInfo
 } from "../../types/CookingTypes";
 import { HealthAlertData } from "../../types/HealthAlertData";
 
@@ -908,6 +908,9 @@ export class CommandReportCookingIgniteRes extends CrowniclesPacket {
 @sendablePacket(PacketDirection.NONE)
 export class CommandReportCookingNoWoodRes extends CrowniclesPacket {}
 
+@sendablePacket(PacketDirection.NONE)
+export class CommandReportCookingUnavailableRes extends CrowniclesPacket {}
+
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
 export class CommandReportCookingReviveReq extends CrowniclesPacket {}
 
@@ -992,6 +995,9 @@ export class CommandReportCookingMenuReq extends CrowniclesPacket {}
 @sendablePacket(PacketDirection.NONE)
 export class CommandReportCookingMenuRes extends CrowniclesPacket {
 	menu!: CookingMenuSnapshot;
+
+	/** The wood burning in a furnace the player finds still lit */
+	litWith?: FurnaceWood;
 }
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)

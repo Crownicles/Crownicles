@@ -20,6 +20,7 @@ export default {
 		"src/core/blessings/MoneyReward.ts",
 		"src/core/cooking/CookingService.ts",
 		"src/core/cooking/CookingSlotRotation.ts",
+		"src/core/cooking/LitFurnaces.ts",
 		"src/core/cooking/RecipeDiscoveryService.ts",
 		"src/core/death/*.ts",
 		"src/core/cooking/RecipeEntitlements.ts",
