@@ -13,7 +13,9 @@ import {
 } from "ws-packets/src/fromServer/collectors";
 import { Sounds } from "@/src/audio/Sounds";
 import { Haptics } from "@/src/design/Haptics";
-import { Note } from "@/src/design/Primitives";
+import {
+	Note, oneWordFit
+} from "@/src/design/Primitives";
 import { QuestionSheet } from "@/src/design/Sections";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
@@ -160,6 +162,7 @@ function ActionBody({
 	const styles = useStyles();
 	const compact = useCompactFight();
 	const icon = AppIcons.getIconOrNull(`fightActions.${actionId}`);
+	const name = fightActionName(actionId);
 	return <>
 		{icon ? <View style={figures.breathless && styles.riskyIcon}><TwemojiIcon emoji={icon} size={compact ? ACTION_EMOJI.compact : ACTION_EMOJI.roomy} /></View> : null}
 		<View style={styles.body}>
@@ -167,7 +170,7 @@ function ActionBody({
 				styles.label,
 				compact && styles.compactLabel,
 				figures.breathless && styles.riskyLabel
-			]} numberOfLines={2}>{fightActionName(actionId)}</Text>
+			]} numberOfLines={2} {...oneWordFit(name)}>{name}</Text>
 			<ActionFigures {...figures} />
 		</View>
 	</>;

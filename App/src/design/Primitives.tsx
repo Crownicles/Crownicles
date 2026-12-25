@@ -5,7 +5,7 @@ import { ImpactFeedbackStyle } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
 import { Sounds } from "@/src/audio/Sounds";
 import {
-	Animated, Easing, Platform, Pressable, type PressableProps, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle
+	Animated, Easing, Platform, Pressable, type PressableProps, ScrollView, StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle
 } from "react-native";
 import {
 	FIXED_FRAME_TEXT_SCALE, Theme
@@ -615,13 +615,16 @@ export function CountBadge({
 	</View>;
 }
 
-/** A lone word too long for its tile shrinks a little: broken in two, it would not read. */
-const ONE_WORD_FIT = {
-	numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.75
-} as const;
+/** How small a lone word may get before it is cut after all. */
+const SMALLEST_WORD_SCALE = 0.65;
 
-function isOneWord(label: string): boolean {
-	return !label.trim().includes(" ");
+/** A lone word too long for its tile shrinks a little: broken in two, as German words would be, it would not read. */
+export function oneWordFit(label: string): Pick<TextProps, "numberOfLines" | "adjustsFontSizeToFit" | "minimumFontScale"> {
+	return label.trim().includes(" ")
+		? {}
+		: {
+			numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: SMALLEST_WORD_SCALE
+		};
 }
 
 function QuickActionContent({
@@ -634,7 +637,7 @@ function QuickActionContent({
 		<Animated.View style={iconScale ? { transform: [{ scale: iconScale }] } : undefined}>
 			<TwemojiIcon emoji={icon} size={Theme.dimensions.quickActionIcon} />
 		</Animated.View>
-		<Text style={styles.quickActionLabel} maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} {...isOneWord(label) ? ONE_WORD_FIT : {}}>{label}</Text>
+		<Text style={styles.quickActionLabel} maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} {...oneWordFit(label)}>{label}</Text>
 		{badge ? <View style={styles.quickActionBadge}><CountBadge count={badge} /></View> : null}
 	</>;
 }
