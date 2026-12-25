@@ -15,31 +15,56 @@ const TIME_HORIZONS = [
 	"oneWeek"
 ] as const;
 
-function plantHeader(plantId: number, bold: boolean): string {
-	return i18n.t("commands:shop.shopItems.marketAnalysis.plantHeader", {
-		plantId, ...bold ? { context: "bold" } : {}
-	});
+function plantHeader(plantId: number): string {
+	return i18n.t("commands:shop.shopItems.marketAnalysis.plantHeader", { plantId });
 }
+
+/** What the advisor says of one moment to come. */
+export type ForecastLine = {
+	trend: MarketTrendKind; horizon: string; text: string;
+};
 
 /** One thing the advisor forecasts, and what it says at each horizon it can see. */
 export type MarketForecast = {
-	id: string; heading: string; lines: string[];
+	id: string; heading: string; lines: ForecastLine[];
 };
+
+/** A section of the report as Discord writes it: "🌿 **Title:** what it says", on a single line. */
+const TITLED_TEXT = /^[^*]*\*\*(?<title>.+?)\s*:?\s*\*\*\s*:?\s*(?<text>.*)$/su;
+
+/** The bold opening of a text and what follows it, so a page can lay them out apart. */
+export function titledText(text: string): {
+	title: string; text: string;
+} {
+	const groups = TITLED_TEXT.exec(text)?.groups;
+	return {
+		title: groups?.title ?? "", text: groups?.text ?? text
+	};
+}
+
+function forecastLine(key: string, trend: MarketTrendKind, plantId?: number): ForecastLine {
+	const {
+		title, text
+	} = titledText(i18n.t(`commands:shop.shopItems.marketAnalysis.${key}.${trend}`, { plantId }));
+	return {
+		trend, horizon: title, text
+	};
+}
 
 export type MarketReport = {
 	intro: string;
 	kingsMoneyTitle: string;
-	kingsMoney: string[];
+	kingsMoney: ForecastLine[];
 	plantsTitle: string;
 	plants: MarketForecast[];
 	rotation?: {
-		notice: string; plants: MarketForecast[];
+		title: string; notice: string; plants: MarketForecast[];
 	};
 	outro: string;
 };
 
-function forecastLines(forecast: PlantForecast, prefix: string, stopAtUnknown: boolean): string[] {
-	const lines: string[] = [];
+function forecastLines(forecast: PlantForecast, prefix: string, stopAtUnknown: boolean): ForecastLine[] {
+	const lines: ForecastLine[] = [];
 	for (let i = 0; i < TIME_HORIZONS.length; i++) {
 		if (forecast.trends[i] === MARKET_TRENDS.NON_APPLICABLE) {
 			if (stopAtUnknown) {
@@ -47,7 +72,7 @@ function forecastLines(forecast: PlantForecast, prefix: string, stopAtUnknown: b
 			}
 			continue;
 		}
-		lines.push(i18n.t(`commands:shop.shopItems.marketAnalysis.${prefix}.${TIME_HORIZONS[i]}.${forecast.trends[i]}`, { plantId: forecast.plantId }));
+		lines.push(forecastLine(`${prefix}.${TIME_HORIZONS[i]}`, forecast.trends[i], forecast.plantId));
 	}
 	return lines;
 }
@@ -57,7 +82,7 @@ function plantForecasts(forecasts: PlantForecast[], prefix: string, stopAtUnknow
 		.filter(forecast => !forecast.trends.every(trend => trend === MARKET_TRENDS.NON_APPLICABLE))
 		.map(forecast => ({
 			id: `${prefix}-${forecast.plantId}`,
-			heading: plantHeader(forecast.plantId, false),
+			heading: plantHeader(forecast.plantId),
 			lines: forecastLines(forecast, prefix, stopAtUnknown)
 		}));
 }
@@ -65,11 +90,15 @@ function plantForecasts(forecasts: PlantForecast[], prefix: string, stopAtUnknow
 function rotationReport(rotation: {
 	daysUntilRotation: number; newPlantIds: number[]; newPlantForecasts: PlantForecast[];
 }): MarketReport["rotation"] {
+	const {
+		title, text
+	} = titledText(i18n.t("commands:shop.shopItems.marketAnalysis.rotation", {
+		horizon: i18n.t("commands:shop.shopItems.marketAnalysis.rotationHorizon", { count: rotation.daysUntilRotation }),
+		newPlants: rotation.newPlantIds.map(plantId => plantHeader(plantId)).join(", ")
+	}));
 	return {
-		notice: i18n.t("commands:shop.shopItems.marketAnalysis.rotation", {
-			horizon: i18n.t("commands:shop.shopItems.marketAnalysis.rotationHorizon", { count: rotation.daysUntilRotation }),
-			newPlants: rotation.newPlantIds.map(plantId => plantHeader(plantId, false)).join(", ")
-		}),
+		title,
+		notice: text,
 		plants: plantForecasts(rotation.newPlantForecasts, "newPlants", false)
 	};
 }
@@ -78,12 +107,12 @@ function rotationReport(rotation: {
 export function marketReport(outcome: Extract<ShopOutcome, { kind: "marketAnalysis" }>): MarketReport {
 	return {
 		intro: i18n.t("commands:shop.shopItems.marketAnalysis.intro"),
-		kingsMoneyTitle: i18n.t("commands:shop.shopItems.marketAnalysis.kingsMoneyTitle"),
+		kingsMoneyTitle: titledText(i18n.t("commands:shop.shopItems.marketAnalysis.kingsMoneyTitle")).title,
 		kingsMoney: TIME_HORIZONS.map((horizon, index) => {
 			const trend: MarketTrendKind = outcome.kingsMoneyTrends[index] ?? MARKET_TRENDS.STABLE;
-			return i18n.t(`commands:shop.shopItems.marketAnalysis.kingsMoney.${horizon}.${trend === MARKET_TRENDS.NON_APPLICABLE ? MARKET_TRENDS.STABLE : trend}`);
+			return forecastLine(`kingsMoney.${horizon}`, trend === MARKET_TRENDS.NON_APPLICABLE ? MARKET_TRENDS.STABLE : trend);
 		}),
-		plantsTitle: i18n.t("commands:shop.shopItems.marketAnalysis.plantsTitle"),
+		plantsTitle: titledText(i18n.t("commands:shop.shopItems.marketAnalysis.plantsTitle")).title,
 		plants: plantForecasts(outcome.plantTrends, "plants", true),
 		...outcome.plantRotation ? { rotation: rotationReport(outcome.plantRotation) } : {},
 		outro: i18n.t("commands:shop.shopItems.marketAnalysis.outro")

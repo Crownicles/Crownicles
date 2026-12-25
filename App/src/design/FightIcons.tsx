@@ -8,6 +8,9 @@ import {
 	Castle as NativeCastle,
 	Check as NativeCheck,
 	ChevronDown as NativeChevronDown,
+	ChevronsDown as NativeChevronsDown,
+	ChevronsUp as NativeChevronsUp,
+	ChevronUp as NativeChevronUp,
 	ChevronRight as NativeChevronRight,
 	CircleAlert as NativeCircleAlert,
 	CircleDashed as NativeCircleDashed,
@@ -98,6 +101,9 @@ export const Bell = iconComponent(NativeBell);
 export const BookOpen = iconComponent(NativeBookOpen);
 export const Castle = iconComponent(NativeCastle);
 export const ChevronDown = iconComponent(NativeChevronDown);
+export const ChevronsDown = iconComponent(NativeChevronsDown);
+export const ChevronsUp = iconComponent(NativeChevronsUp);
+export const ChevronUp = iconComponent(NativeChevronUp);
 export const ChevronRight = iconComponent(NativeChevronRight);
 export const Check = iconComponent(NativeCheck);
 export const CircleAlert = iconComponent(NativeCircleAlert);

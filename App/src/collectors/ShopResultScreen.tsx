@@ -27,6 +27,7 @@ import {
 	ExpeditionAffinities, petCheckupSummary
 } from "@/src/display/PetCheckup";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
+import { splitLeadingEmoji } from "@/src/design/TwemojiText";
 import { formatNumber } from "@/src/display/Amounts";
 import {
 	isShopRefusal, shopOutcomeReport
@@ -159,6 +160,20 @@ export function ShopResultScreen({
 			</Screen>
 		);
 	}
+	if (result.outcome.kind === "marketAnalysis") {
+		const name = splitLeadingEmoji(i18n.t("commands:shop.shopItems.marketAnalysis.name"));
+		return (
+			<Screen>
+				<Standing
+					{...name.emoji ? { emblem: <TwemojiIcon emoji={name.emoji} size={RESULT_EMBLEM_SIZE} /> } : {}}
+					caption={i18n.t("app:city.shop.result.eyebrow")}
+					title={name.text}
+				/>
+				<MarketAnalysis outcome={result.outcome} />
+				<ContinueBanner onContinue={onContinue} />
+			</Screen>
+		);
+	}
 	const refused = isShopRefusal(result.outcome);
 	return (
 		<Screen>
@@ -167,9 +182,7 @@ export function ShopResultScreen({
 				caption={i18n.t("app:city.shop.result.eyebrow")}
 				title={i18n.t(refused ? "app:city.shop.result.refused" : "app:city.shop.result.done")}
 			/>
-			{result.outcome.kind === "marketAnalysis"
-				? <MarketAnalysis outcome={result.outcome} />
-				: <Story>{shopOutcomeReport(result.outcome, now)}</Story>}
+			<Story>{shopOutcomeReport(result.outcome, now)}</Story>
 			<ContinueBanner onContinue={onContinue} />
 		</Screen>
 	);

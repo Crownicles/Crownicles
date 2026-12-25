@@ -86,10 +86,14 @@ describe("shop outcome report", () => {
 				}
 			]
 		});
-		expect(report.kingsMoney[0]).toContain("marketAnalysis.kingsMoney.tomorrow.rise");
-		expect(report.kingsMoney[1]).toContain("marketAnalysis.kingsMoney.threeDays.drop");
+		expect(report.kingsMoney[0].text).toContain("marketAnalysis.kingsMoney.tomorrow.rise");
+		expect(report.kingsMoney[1].text).toContain("marketAnalysis.kingsMoney.threeDays.drop");
 		expect(report.plants).toHaveLength(1);
-		expect(report.plants[0].lines).toEqual([expect.stringContaining("marketAnalysis.plants.tomorrow.bigRise")]);
+		expect(report.plants[0].lines).toEqual([
+			{
+				trend: MARKET_TRENDS.BIG_RISE, horizon: "", text: expect.stringContaining("marketAnalysis.plants.tomorrow.bigRise")
+			}
+		]);
 		expect(report.outro).toContain("marketAnalysis.outro");
 	});
 

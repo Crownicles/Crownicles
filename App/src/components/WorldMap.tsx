@@ -32,7 +32,8 @@ import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
 
-const DEFAULT_MAP_RATIO = 4 / 3;
+/** The shape of the kingdom's map: the frame has it before the picture comes, so the choices below stay where they are. */
+const KINGDOM_MAP_RATIO = 8192 / 5488;
 const useStyles = createStyles(colors => ({
 	map: {
 		width: "100%", backgroundColor: colors.wash
@@ -52,7 +53,7 @@ export function MapImage({ packet }: { packet: MapRes }): ReactNode {
 	const [loadedUri, setLoadedUri] = useState<string | null>(null);
 	const [failed, setFailed] = useState(false);
 	const [expanded, setExpanded] = useState(false);
-	const [ratio, setRatio] = useState(DEFAULT_MAP_RATIO);
+	const [ratio, setRatio] = useState(KINGDOM_MAP_RATIO);
 	useEffect(() => {
 		let active = true;
 		Image.getSize(uri, (width, height): void => {
