@@ -115,9 +115,11 @@ describe("blacksmith upgrade", () => {
 			requiredPlayerLevel: 100,
 			playerMoney: 5_000,
 			playerGems: 1,
-			upgradeableItems: [upgrade({
-				hasAllMaterials: true, missingMaterialsCost: 0, gemCost: 4
-			})]
+			upgradeableItems: [
+				upgrade({
+					hasAllMaterials: true, missingMaterialsCost: 0, gemCost: 4
+				})
+			]
 		} };
 		await render(<>{cityUpgradeDetails(reaction, snapshot)}</>);
 

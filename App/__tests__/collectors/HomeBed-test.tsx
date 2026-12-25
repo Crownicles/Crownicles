@@ -39,7 +39,7 @@ describe("home bed", () => {
 		expect(cityReactionAvailable(bed, bedroom(66), now)).toBe(false);
 		expect(cityReactionLock(bed, bedroom(66), now)?.reason).toBe("Votre vie est déjà au maximum.");
 		expect(cityReactionAvailable(bed, bedroom(40, now + 60_000), now)).toBe(false);
-		expect(cityReactionLock(bed, bedroom(40, now + 60_000), now)?.reason).toMatch(/^Votre dernier repos dans un lit est trop récent/u);
+		expect(cityReactionLock(bed, bedroom(40, now + 60_000), now)?.reason).toMatch(/^Prochaine nuit dans /u);
 	});
 
 	it("shows where health stands and where a rest would take it", async () => {

@@ -4,6 +4,7 @@ import {
 import {
 	Animated, Easing, Pressable, Text, View
 } from "react-native";
+import { StoryText } from "@/src/design/Story";
 import { NotificationFeedbackType } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
 import { Sounds } from "@/src/audio/Sounds";
@@ -266,8 +267,8 @@ export function Celebration({
 		]}>
 			<UnlockEmblem icon={icon} burst={burst} />
 			<Text style={styles.eyebrow}>{caption}</Text>
-			<Text style={styles.title}>{title}</Text>
-			{description ? <Text style={styles.description}>{description}</Text> : null}
+			<StoryText style={styles.title}>{title}</StoryText>
+			{description ? <StoryText style={styles.description}>{description}</StoryText> : null}
 			<View style={styles.actions}>{children}</View>
 		</Animated.View>
 	</View>;

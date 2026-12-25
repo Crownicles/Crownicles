@@ -11,7 +11,7 @@ describe("durations", () => {
 	});
 
 	it("keeps the minutes when there are some", () => {
-		expect(formatDurationMinutes(90)).toBe("app:adventure.duration.hoursMinutes {\"hours\":1,\"minutes\":30}");
+		expect(formatDurationMinutes(90)).toBe("app:adventure.duration.hoursMinutes {\"hours\":1,\"minutes\":\"30\"}");
 		expect(formatDurationMinutes(45)).toBe("app:adventure.duration.minutes {\"count\":45}");
 	});
 
@@ -21,7 +21,7 @@ describe("durations", () => {
 	});
 
 	it("keeps hours and minutes within the last day", () => {
-		expect(formatLongDurationMinutes(1_439)).toBe("app:adventure.duration.hoursMinutes {\"hours\":23,\"minutes\":59}");
+		expect(formatLongDurationMinutes(1_439)).toBe("app:adventure.duration.hoursMinutes {\"hours\":23,\"minutes\":\"59\"}");
 		expect(formatLongDurationMinutes(-5)).toBe("app:adventure.duration.minutes {\"count\":0}");
 	});
 });

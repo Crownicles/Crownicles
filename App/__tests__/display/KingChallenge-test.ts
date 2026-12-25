@@ -13,8 +13,8 @@ describe("time left before the king's challenge starts over", () => {
 	});
 
 	it("counts the last day in hours and minutes", () => {
-		expect(formatTimeLeft(5 * HOUR + 30 * MINUTE)).toBe("app:adventure.duration.hoursMinutes {\"hours\":5,\"minutes\":30}");
-		expect(formatTimeLeft(DAY - MINUTE)).toBe("app:adventure.duration.hoursMinutes {\"hours\":23,\"minutes\":59}");
+		expect(formatTimeLeft(5 * HOUR + 30 * MINUTE)).toBe("app:adventure.duration.hoursMinutes {\"hours\":5,\"minutes\":\"30\"}");
+		expect(formatTimeLeft(DAY - MINUTE)).toBe("app:adventure.duration.hoursMinutes {\"hours\":23,\"minutes\":\"59\"}");
 	});
 
 	it("never counts below zero once the moment has passed", () => {

@@ -72,7 +72,7 @@ export function formatDurationMinutes(totalMinutes: number): string {
 	return minutes === 0
 		? i18n.t("app:adventure.duration.hours", { count: hours })
 		: i18n.t("app:adventure.duration.hoursMinutes", {
-			hours, minutes
+			hours, minutes: String(minutes).padStart(2, "0")
 		});
 }
 

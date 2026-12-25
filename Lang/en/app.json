@@ -623,7 +623,7 @@
       "lotteryMedium": "Medium reward",
       "lotteryHard": "Big reward",
       "destination": "{{destination}} ({{duration}})",
-      "destinationBiomes": "{{destination}} ({{duration}}) · {{biomes}}",
+      "destinationBiomes": "{{destination}}\n{{duration}} · {{biomes}}",
       "stayInCity": "Stay in the city"
     },
     "pveIsland": {
@@ -1028,6 +1028,7 @@
       "cooking": "Level {{level}} stove",
       "homeDetails": "Level {{level}} home · {{services}}",
       "mealDetails": "Energy +{{energy}} {emote:unitValues.energy}",
+      "mealUseless": "Your energy is already full",
       "roomDetails": "Health +{{health}} {emote:unitValues.health}",
       "notary": "Buy, upgrade or move your housing",
       "buyHome": "Your first home, in this city",
@@ -1213,8 +1214,8 @@
       "homeElsewhereApartment": "It is $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). A lodging here would give you access to its chest and a bed.",
       "playerLevel": "You must be level {{level}} for this upgrade.",
       "homeMaxLevel": "Your home is already at its maximum level.",
-      "mealCooldown": "Your last meal was too recent: next meal in {{time}}.",
-      "roomCooldown": "Your last rest in a bed was too recent: next rest in {{time}}.",
+      "mealCooldown": "Next meal in {{time}}.",
+      "roomCooldown": "Next night in {{time}}.",
       "healthFull": "You're already at full health.",
       "unavailable": "This action isn't available right now."
     },

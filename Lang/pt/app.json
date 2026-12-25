@@ -623,7 +623,7 @@
       "lotteryMedium": "Recompensa média",
       "lotteryHard": "Grande recompensa",
       "destination": "{{destination}} ({{duration}})",
-      "destinationBiomes": "{{destination}} ({{duration}}) · {{biomes}}",
+      "destinationBiomes": "{{destination}}\n{{duration}} · {{biomes}}",
       "stayInCity": "Ficar na cidade"
     },
     "pveIsland": {
@@ -1028,6 +1028,7 @@
       "cooking": "Fogão de nível {{level}}",
       "homeDetails": "Casa de nível {{level}} · {{services}}",
       "mealDetails": "Energia +{{energy}} {emote:unitValues.energy}",
+      "mealUseless": "Sua energia já está no máximo",
       "roomDetails": "Vida +{{health}} {emote:unitValues.health}",
       "notary": "Comprar, melhorar ou mudar uma moradia",
       "buyHome": "Sua primeira casa, nesta cidade",
@@ -1213,8 +1214,8 @@
       "homeElsewhereApartment": "Fica $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). Um imóvel aqui daria a você acesso ao baú da casa e a uma cama.",
       "playerLevel": "É preciso ter o nível {{level}} para esta melhoria.",
       "homeMaxLevel": "Sua casa já está no nível máximo.",
-      "mealCooldown": "Sua última refeição é recente demais: próxima refeição em {{time}}.",
-      "roomCooldown": "Seu último descanso em uma cama é recente demais: próximo descanso em {{time}}.",
+      "mealCooldown": "Próxima refeição em {{time}}.",
+      "roomCooldown": "Próxima noite em {{time}}.",
       "healthFull": "Sua vida já está no máximo.",
       "unavailable": "Esta ação não está disponível no momento."
     },

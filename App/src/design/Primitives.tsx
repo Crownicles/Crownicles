@@ -652,7 +652,7 @@ export function EmptyState({ children }: { children: string }): ReactNode {
 	const styles = useStyles();
 	return (
 		<View style={styles.empty}>
-			<Text style={styles.emptyText}>{children}</Text>
+			<StoryText style={styles.emptyText}>{children}</StoryText>
 		</View>
 	);
 }

@@ -623,7 +623,7 @@
       "lotteryMedium": "Mittlere Belohnung",
       "lotteryHard": "Große Belohnung",
       "destination": "{{destination}} ({{duration}})",
-      "destinationBiomes": "{{destination}} ({{duration}}) · {{biomes}}",
+      "destinationBiomes": "{{destination}}\n{{duration}} · {{biomes}}",
       "stayInCity": "In der Stadt bleiben"
     },
     "pveIsland": {
@@ -1028,6 +1028,7 @@
       "cooking": "Herd Level {{level}}",
       "homeDetails": "Haus Level {{level}} · {{services}}",
       "mealDetails": "Energie +{{energy}} {emote:unitValues.energy}",
+      "mealUseless": "Ihre Energie ist bereits voll",
       "roomDetails": "Leben +{{health}} {emote:unitValues.health}",
       "notary": "Ein Heim kaufen, verbessern oder verlegen",
       "buyHome": "Ihr erstes eigenes Heim, in dieser Stadt",
@@ -1213,8 +1214,8 @@
       "homeElsewhereApartment": "Es steht $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). Mit einer Wohnung hier hätten Sie Zugang zu seiner Truhe und zu einem Bett.",
       "playerLevel": "Für diese Verbesserung müssen Sie Level {{level}} sein.",
       "homeMaxLevel": "Ihr Haus hat bereits das maximale Level.",
-      "mealCooldown": "Ihre letzte Mahlzeit ist noch nicht lange genug her: nächste Mahlzeit in {{time}}.",
-      "roomCooldown": "Sie haben erst kürzlich in einem Bett geschlafen: nächste Ruhe in {{time}}.",
+      "mealCooldown": "Nächste Mahlzeit in {{time}}.",
+      "roomCooldown": "Nächste Nacht in {{time}}.",
       "healthFull": "Ihr Leben ist bereits auf dem Maximum.",
       "unavailable": "Diese Aktion ist derzeit nicht verfügbar."
     },

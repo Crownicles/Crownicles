@@ -370,6 +370,8 @@ export type Lock = {
 export function ChoiceAction({
 	label, disabled = false, onPress
 }: {
+
+	/** What a choice needs told beyond its name goes on a second line. */
 	label: string;
 	disabled?: boolean;
 	onPress: () => void;
@@ -379,6 +381,7 @@ export function ChoiceAction({
 	const {
 		emoji: leadingEmoji, text
 	} = splitLeadingEmoji(label);
+	const [name, ...details] = text.split("\n");
 	return <Pressable
 		accessibilityRole="button"
 		accessibilityLabel={label}
@@ -395,7 +398,10 @@ export function ChoiceAction({
 		].filter(Boolean) as object[]}
 	>
 		{leadingEmoji ? <View style={styles.choiceEmblem}><TwemojiIcon emoji={leadingEmoji} size={Theme.fontSize.title} /></View> : null}
-		<TwemojiText containerStyle={styles.choiceActionLabel} textStyle={styles.entryLabel}>{text}</TwemojiText>
+		<View style={styles.choiceActionLabel}>
+			<TwemojiText textStyle={styles.entryLabel}>{name}</TwemojiText>
+			{details.length > 0 ? <TwemojiText textStyle={styles.caption}>{details.join("\n")}</TwemojiText> : null}
+		</View>
 		<ArrowRight size={18} color={colors.goldInk} />
 	</Pressable>;
 }
@@ -764,7 +770,7 @@ export function LockHint({
 	const refusal = tone === HINT_TONES.REFUSAL;
 	return <View style={styles.lock} testID={testID}>
 		<Icon size={15} color={refusal ? colors.red : colors.muted} />
-		<Text style={[styles.lockText, refusal && styles.lockRefusal]}>{lock.reason}</Text>
+		<StoryText style={[styles.lockText, refusal && styles.lockRefusal]}>{lock.reason}</StoryText>
 	</View>;
 }
 
@@ -1032,7 +1038,7 @@ function BannerLabel({
 	const styles = useStyles();
 	return <View style={styles.bannerLabelBox}>
 		<TwemojiText textStyle={quiet ? [styles.bannerLabel, styles.bannerQuietLabel] : styles.bannerLabel} numberOfLines={BANNER_LABEL_LINES}>{label}</TwemojiText>
-		{detail ? <Text style={[styles.bannerDetail, quiet && styles.bannerQuietDetail]} numberOfLines={BANNER_LABEL_LINES}>{detail}</Text> : null}
+		{detail ? <TwemojiText textStyle={[styles.bannerDetail, quiet && styles.bannerQuietDetail]} numberOfLines={BANNER_LABEL_LINES}>{detail}</TwemojiText> : null}
 	</View>;
 }
 

@@ -38,7 +38,7 @@ describe("time lost to an event", () => {
 			}}
 			onContinue={jest.fn()}
 		/>);
-		expect(screen.getByText(/hoursMinutes.*"hours":1,"minutes":30/)).toBeTruthy();
+		expect(screen.getByText(/hoursMinutes.*"hours":1,"minutes":"30"/)).toBeTruthy();
 	});
 
 	it("reads the time a lottery cost in minutes too", async () => {

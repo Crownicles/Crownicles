@@ -31,7 +31,7 @@ describe("item upgrade celebration", () => {
 		const { rerender } = await render(<ItemUpgradeOutcome outcome={outcome({
 			artisan: ITEM_UPGRADE_ARTISANS.ROYAL_BLACKSMITH, itemLevel: 5, moneySpent: 8_000, gemsSpent: 3
 		})} onContinue={jest.fn()} />);
-		expect(screen.getByText(/^Niveau 5 atteint pour 8\s000 .* et 3 /u)).toBeTruthy();
+		expect(screen.getByText(/^Niveau 5 atteint pour 8\s000\s+et 3/u)).toBeTruthy();
 
 		await rerender(<ItemUpgradeOutcome outcome={outcome({
 			artisan: ITEM_UPGRADE_ARTISANS.HOME, moneySpent: 0

@@ -73,8 +73,16 @@ function catchUpSleep(minutes: number): string {
 	return i18n.t("app:city.subtitles.catchUpSleep", { time: formatDurationMinutes(minutes) });
 }
 
+/** What the meal really gives back: a player already full of energy must not pay for nothing unknowingly. */
+function mealEnergy(energy: number, snapshot: CityMobileSnapshot | undefined): string {
+	const missing = snapshot?.energy ? Math.max(0, snapshot.energy.max - snapshot.energy.current) : energy;
+	return missing === 0
+		? i18n.t("app:city.subtitles.mealUseless")
+		: i18n.t("app:city.subtitles.mealDetails", { energy: Math.min(energy, missing) });
+}
+
 function mealSubtitle(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): string {
-	return joinFacts([i18n.t("app:city.subtitles.mealDetails", reaction.data as { energy: number }), remedyOutcome(snapshot?.affectionSheet, ALTERATION_REMEDIES.MEAL)]);
+	return joinFacts([mealEnergy((reaction.data as { energy: number }).energy, snapshot), remedyOutcome(snapshot?.affectionSheet, ALTERATION_REMEDIES.MEAL)]);
 }
 
 type InnRoomChoice = {

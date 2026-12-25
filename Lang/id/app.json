@@ -623,7 +623,7 @@
       "lotteryMedium": "Hadiah sedang",
       "lotteryHard": "Hadiah besar",
       "destination": "{{destination}} ({{duration}})",
-      "destinationBiomes": "{{destination}} ({{duration}}) · {{biomes}}",
+      "destinationBiomes": "{{destination}}\n{{duration}} · {{biomes}}",
       "stayInCity": "Tetap di kota"
     },
     "pveIsland": {
@@ -1028,6 +1028,7 @@
       "cooking": "Tungku level {{level}}",
       "homeDetails": "Rumah level {{level}} · {{services}}",
       "mealDetails": "Energi +{{energy}} {emote:unitValues.energy}",
+      "mealUseless": "Energimu sudah penuh",
       "roomDetails": "Nyawa +{{health}} {emote:unitValues.health}",
       "notary": "Beli, tingkatkan, atau pindahkan tempat tinggal",
       "buyHome": "Rumah pertamamu, di kota ini",
@@ -1213,8 +1214,8 @@
       "homeElsewhereApartment": "Rumahmu ada $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). Dengan hunian di sini, kamu bisa memakai petinya dan sebuah tempat tidur.",
       "playerLevel": "Kamu harus mencapai level {{level}} untuk peningkatan ini.",
       "homeMaxLevel": "Rumahmu sudah di level maksimum.",
-      "mealCooldown": "Kamu belum lama makan: makan berikutnya dalam {{time}}.",
-      "roomCooldown": "Kamu belum lama beristirahat di tempat tidur: istirahat berikutnya dalam {{time}}.",
+      "mealCooldown": "Makan berikutnya dalam {{time}}.",
+      "roomCooldown": "Malam berikutnya dalam {{time}}.",
       "healthFull": "Nyawamu sudah maksimal.",
       "unavailable": "Tindakan ini tidak tersedia untuk saat ini."
     },
