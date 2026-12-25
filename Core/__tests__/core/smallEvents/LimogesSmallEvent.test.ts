@@ -76,6 +76,20 @@ describe("limoges small event", () => {
 		expect(isBlocked(player)).toBe(false);
 	});
 
+	it("announces the points a blessing really gave (#5291)", async () => {
+		const player = createTestPlayer();
+
+		// As Player.addScore does during a blessing: the amount is raised on the parameters themselves
+		player.addScore.mockImplementation((parameters: { amount: number }) => {
+			parameters.amount *= 2;
+			return Promise.resolve();
+		});
+
+		const response = await reactWith(await meet(player, QUESTION_TO_ACCEPT), ReactionCollectorAcceptReaction);
+
+		expect(packetOf(response, SmallEventLimogesPacket).reward?.score).toBe(22);
+	});
+
 	it.each([
 		[QUESTION_TO_ACCEPT, ReactionCollectorRefuseReaction],
 		[QUESTION_TO_REFUSE, ReactionCollectorAcceptReaction]

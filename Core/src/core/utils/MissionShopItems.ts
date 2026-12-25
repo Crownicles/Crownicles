@@ -123,13 +123,14 @@ export function getAThousandPointsShopItem(): ShopItem {
 						response.push(makePacket(CommandMissionShopAlreadyBoughtPointsThisWeek, {}));
 						return;
 					}
-					await lockedPlayer.addScore({
+					const scoreParameters = {
 						amount: Constants.MISSION_SHOP.THOUSAND_POINTS,
 						response,
 						reason: NumberChangeReason.MISSION_SHOP
-					});
+					};
+					await lockedPlayer.addScore(scoreParameters);
 					lockedMissionsInfo.hasBoughtPointsThisWeek = true;
-					response.push(makePacket(CommandMissionShopKingsFavor, { amount: Constants.MISSION_SHOP.THOUSAND_POINTS }));
+					response.push(makePacket(CommandMissionShopKingsFavor, { amount: scoreParameters.amount }));
 					await Promise.all([lockedPlayer.save(), lockedMissionsInfo.save()]);
 					success = true;
 				}

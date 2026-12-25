@@ -7,6 +7,7 @@ import {
 	CommandReportCookingIgniteReq,
 	CommandReportCookingIgniteRes,
 	CommandReportCookingNoWoodRes,
+	CommandReportCookingUnavailableRes,
 	CommandReportCookingWoodConfirmRes,
 	CommandReportCookingWoodConfirmReq,
 	CommandReportCookingReviveReq,
@@ -30,6 +31,7 @@ import {
 	CookingSlotData,
 	CookingSlotRecipeRef,
 	CookingMenuSnapshot,
+	FurnaceWood,
 	CraftPetFoodResult,
 	CraftMaterialResult,
 	PinnedRecipeInfo
@@ -74,6 +76,9 @@ import {
 import {
 	asMinutes, minutesToMilliseconds
 } from "../../../../Lib/src/utils/TimeUtils";
+import {
+	getFurnaceWood, isFurnaceLit, keepFurnaceLit, lightFurnace
+} from "../cooking/LitFurnaces";
 import { PlayerCookingRecipe } from "../database/game/models/PlayerCookingRecipe";
 import { PlayerCookingSpecialty } from "../database/game/models/PlayerCookingSpecialty";
 import { crowniclesInstance } from "../../app";
@@ -262,9 +267,7 @@ async function buildCookingMenuSnapshot(params: CookingMenuSnapshotParams): Prom
 	};
 }
 
-interface IgniteOrReviveParams {
-	woodConsumed: boolean;
-	woodMaterialId: number;
+interface IgniteOrReviveParams extends FurnaceWood {
 	menu: CookingMenuSnapshot;
 }
 
@@ -311,6 +314,7 @@ async function igniteOrReviveFurnace(
 ): Promise<void> {
 	const data = await getPlayerAndHome(keycloakId);
 	if (!data) {
+		response.push(makePacket(CommandReportCookingUnavailableRes, {}));
 		return;
 	}
 	const {
@@ -358,6 +362,10 @@ async function igniteOrReviveFurnace(
 		player.furnacePosition = lockedPlayer.furnacePosition;
 		return saved;
 	});
+	const furnaceWood = {
+		woodConsumed: !woodSaved, woodMaterialId: wood.materialId
+	};
+	lightFurnace(keycloakId, furnaceWood);
 
 	const slots = await CookingService.getSlotRecipes({
 		player, homeId: home.id, cookingSlots
@@ -366,7 +374,7 @@ async function igniteOrReviveFurnace(
 		player, home, cookingSlots, isIgnited: true, currentSlots: slots
 	});
 	response.push(buildIgniteOrReviveResponse(PacketClass, {
-		woodConsumed: !woodSaved, woodMaterialId: wood.materialId, menu
+		...furnaceWood, menu
 	}));
 }
 
@@ -386,14 +394,16 @@ export async function handleCookingWoodConfirm(
 	const response: CrowniclesPacket[] = [];
 	const pending = consumePendingWoodConfirmation(keycloakId);
 
-	if (!packet.accepted || !pending) {
-		// Cancelled — return empty so Discord goes back to cooking menu
-		return response;
+	if (!packet.accepted) {
+		return buildCookingMenuResponse(await getPlayerAndHome(keycloakId), isFurnaceLit(keycloakId));
+	}
+	if (!pending) {
+		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
 
 	const data = await getPlayerAndHome(keycloakId);
 	if (!data) {
-		return response;
+		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
 	const {
 		player, home, cookingSlots
@@ -410,6 +420,10 @@ export async function handleCookingWoodConfirm(
 		await lockedPlayer.save();
 		player.furnacePosition = lockedPlayer.furnacePosition;
 	});
+	const furnaceWood = {
+		woodConsumed: true, woodMaterialId: pending.materialId
+	};
+	lightFurnace(keycloakId, furnaceWood);
 
 	const slots = await CookingService.getSlotRecipes({
 		player, homeId: home.id, cookingSlots
@@ -419,7 +433,7 @@ export async function handleCookingWoodConfirm(
 	});
 	const ResponseClass = pending.isRevive ? CommandReportCookingReviveRes : CommandReportCookingIgniteRes;
 	response.push(buildIgniteOrReviveResponse(ResponseClass, {
-		woodConsumed: true, woodMaterialId: pending.materialId, menu
+		...furnaceWood, menu
 	}));
 	return response;
 }
@@ -1062,7 +1076,8 @@ async function executeReadyCookingCraftUnderLock(
 	const updatedSlots = await CookingService.getSlotRecipes({
 		player: craftContext.player,
 		homeId: craftContext.home.id,
-		cookingSlots: craftContext.cookingSlots
+		cookingSlots: craftContext.cookingSlots,
+		refresh: true
 	});
 	const menu = await buildCookingMenuSnapshot({
 		player: craftContext.player,
@@ -1113,7 +1128,7 @@ async function craftUnderLock(
 	// The home is read again under its lock: the one read before the lock may be stale, or no longer the player's
 	const homeWithSlots = await getHomeWithCookingSlots(lockedPlayer.id);
 	if (!homeWithSlots || homeWithSlots.home.id !== lockedHomeId) {
-		return [];
+		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
 	const craftContext = await loadCookingCraftContext({
 		player: lockedPlayer, ...homeWithSlots
@@ -1154,8 +1169,9 @@ export async function handleCookingCraft(
 ): Promise<CrowniclesPacket[]> {
 	const data = await getPlayerAndHome(keycloakId);
 	if (!data) {
-		return [];
+		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
+	keepFurnaceLit(keycloakId);
 
 	try {
 		const packetsAfterAnswer: CrowniclesPacket[] = [];
@@ -1177,29 +1193,36 @@ export async function handleCookingCraft(
 	catch (error) {
 		if (error instanceof LockedRowNotFoundError) {
 			// The player, their home or their guild disappeared before the lock: nothing was cooked
-			return [];
+			return [makePacket(CommandReportCookingUnavailableRes, {})];
 		}
 		throw error;
 	}
 }
 
-export async function handleCookingMenu(
-	keycloakId: string,
-	_packet: CommandReportCookingMenuReq
-): Promise<CrowniclesPacket[]> {
+async function buildCookingMenuResponse(data: PlayerAndHome | null, isIgnited: boolean, litWith?: FurnaceWood): Promise<CrowniclesPacket[]> {
 	const response: CrowniclesPacket[] = [];
-	const data = await getPlayerAndHome(keycloakId);
 	if (!data) {
-		return response;
+		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
 	const menu = await buildCookingMenuSnapshot({
 		player: data.player,
 		home: data.home,
 		cookingSlots: data.cookingSlots,
-		isIgnited: false
+		isIgnited
 	});
-	response.push(makePacket(CommandReportCookingMenuRes, { menu }));
+	response.push(makePacket(CommandReportCookingMenuRes, {
+		menu, ...litWith ? { litWith } : {}
+	}));
 	return response;
+}
+
+/**
+ * Open the kitchen. A furnace still burning shows as the player left it, without taking wood again.
+ */
+export async function handleCookingMenu(keycloakId: string, _packet: CommandReportCookingMenuReq): Promise<CrowniclesPacket[]> {
+	const data = await getPlayerAndHome(keycloakId);
+	const wood = getFurnaceWood(keycloakId);
+	return buildCookingMenuResponse(data, wood !== undefined, wood);
 }
 
 async function validatePinRecipe(player: Player, recipeId: string): Promise<ValidatedPinRecipe | null> {
@@ -1229,7 +1252,7 @@ export async function handleCookingPin(
 	const response: CrowniclesPacket[] = [];
 	const data = await getPlayerAndHome(keycloakId);
 	if (!data) {
-		return response;
+		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
 	const {
 		player, home, cookingSlots
@@ -1237,7 +1260,7 @@ export async function handleCookingPin(
 
 	const validated = await validatePinRecipe(player, packet.recipeId);
 	if (!validated) {
-		return response;
+		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
 
 	const pinnedRecipe = await CookingService.getPinnedRecipeInfo({
@@ -1247,7 +1270,7 @@ export async function handleCookingPin(
 		guild: validated.guild
 	});
 	if (!pinnedRecipe) {
-		return response;
+		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
 
 	await Player.withLocked(player.id, async lockedPlayer => {
@@ -1270,7 +1293,7 @@ export async function handleCookingUnpin(
 	const response: CrowniclesPacket[] = [];
 	const data = await getPlayerAndHome(keycloakId);
 	if (!data) {
-		return response;
+		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
 	const {
 		player, home, cookingSlots
@@ -1384,8 +1407,9 @@ export async function handleCookingSetSpecialty(
 ): Promise<CrowniclesPacket[]> {
 	const data = await getPlayerAndHome(keycloakId);
 	if (!data) {
-		return [];
+		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
+	keepFurnaceLit(keycloakId);
 
 	const error = await setSpecialty(data, {
 		slotIndex: packet.slotIndex,
@@ -1409,7 +1433,7 @@ export async function handleCookingRemoveSpecialty(
 ): Promise<CrowniclesPacket[]> {
 	const data = await getPlayerAndHome(keycloakId);
 	if (!data) {
-		return [];
+		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
 
 	await PlayerCookingSpecialty.destroy({

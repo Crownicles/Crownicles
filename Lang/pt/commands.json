@@ -1917,8 +1917,8 @@
         "give": "{emote:shopItems.regen} Você foi completamente curado."
       },
       "moneyMouthBadge": {
-        "name": "{emote:shopItems.moneyMouthBadge} Emblema \"Money Mouth\"",
-        "info": "Você receberá o emblema automaticamente após o pagamento. Para mais informações sobre os emblemas, use o comando {command:help}.\n\n{emote:unitValues.gem} **Cotação das gemas hoje**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} por gema no Mercado Real."
+        "name": "{emote:shopItems.moneyMouthBadge} Emblema \"Fortuna do reino\"",
+        "info": "Você receberá o emblema automaticamente após o pagamento. Para mais informações sobre os emblemas, consulte {command:badges}.\n\n{emote:unitValues.gem} **Cotação das gemas hoje**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} por gema no Mercado Real."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Novo espaço de inventário",
@@ -2029,11 +2029,11 @@
       },
       "woodCommonBundle": {
         "name": "{emote:shopItems.woodCommonBundle} Lenha",
-        "info": "Madeira comum, perfeita para alimentar o fogão da sua cozinha."
+        "info": "Madeira comum escolhida ao acaso, perfeita para alimentar o fogão da sua cozinha."
       },
       "woodUncommonBundle": {
         "name": "{emote:shopItems.woodUncommonBundle} Madeira trabalhada",
-        "info": "Madeira de qualidade intermediária, útil como ingrediente em algumas receitas."
+        "info": "Madeira de qualidade intermediária escolhida ao acaso, útil como ingrediente em algumas receitas."
       },
       "randomMaterialPack": {
         "name": "{emote:shopItems.randomMaterialPack} Lote de materiais",
@@ -2093,7 +2093,7 @@
       },
       "kingsFavor": {
         "name": "{emote:unitValues.score} Fervor do rei",
-        "info": "Concede {{thousandPoints, number}} pontos. Só pode ser usado uma vez por semana.",
+        "info": "Concede {{thousandPoints, number}} pontos, mais se uma bênção aumentar os ganhos de pontuação. Só pode ser usado uma vez por semana.",
         "giveTitle": "{{pseudo}}, compra realizada!",
         "giveDescription": "Você recebeu {{thousandPoints, number}} {emote:unitValues.score}. Até a semana que vem para um novo fervor!"
       },

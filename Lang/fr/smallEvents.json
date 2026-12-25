@@ -2739,10 +2739,10 @@
           "Le vieux Théobald fouille dans sa sacoche et en sort une petite graine qu'il vous tend. Il vous explique que c'est parfait pour débuter et apprendre les bases du jardinage. Vous recevez une **graine** {emote:smallEvents.gardener}."
         ],
         "paid": [
-          "Théobald vous montre une graine qu'il examine à la lumière. Il accepte de vous la céder contre **{{cost}} {emote:unitValues.money}**."
+          "Théobald vous montre une graine qu'il examine à la lumière. Il accepte de vous la céder contre **{{cost, number}} {emote:unitValues.money}**."
         ],
         "paidAccepted": [
-          "Théobald vous montre une graine qu'il examine à la lumière. Après avoir déboursé **{{cost}} {emote:unitValues.money}**, vous rangez précieusement cette **graine** {emote:smallEvents.gardener} dans votre sac."
+          "Théobald vous montre une graine qu'il examine à la lumière. Après avoir déboursé **{{cost, number}} {emote:unitValues.money}**, vous rangez précieusement cette **graine** {emote:smallEvents.gardener} dans votre sac."
         ],
         "night": [
           "Théobald scrute le ciel assombri avec satisfaction. La nuit est idéale pour confier cette graine, car la plante a besoin de l'obscurité pour s'épanouir. Vous recevez une **graine** {emote:smallEvents.gardener}."
@@ -2785,8 +2785,8 @@
           "Le jardinier soupire. Sans jardin, inutile de s'encombrer de nouvelles graines. Procurez-vous une **maison avec un espace de jardinage**, puis revenez."
         ],
         "needMoney": [
-          "Théobald vous montre la prochaine graine mais la range aussitôt. Il vous faudra **{{cost}} {emote:unitValues.money}** pour l'obtenir, et vous n'avez pas assez sur vous.",
-          "Le jardinier fait miroiter une graine devant vos yeux avant de la ranger précieusement. Son prix est de **{{cost}} {emote:unitValues.money}**, revenez quand vous aurez les moyens."
+          "Théobald vous montre la prochaine graine mais la range aussitôt. Il vous faudra **{{cost, number}} {emote:unitValues.money}** pour l'obtenir, et vous n'avez pas assez sur vous.",
+          "Le jardinier fait miroiter une graine devant vos yeux avant de la ranger précieusement. Son prix est de **{{cost, number}} {emote:unitValues.money}**, revenez quand vous aurez les moyens."
         ],
         "needHerbivorePet": [
           "Le jardinier scrute les alentours et remarque que vous n'avez pas de familier herbivore dressé à vos côtés. Il vous faudrait un **familier herbivore avec un lien de confiance maximal**.",

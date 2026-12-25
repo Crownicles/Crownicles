@@ -42,6 +42,13 @@ export enum ItemRarity {
 	MYTHICAL
 }
 
+/** The item rarity of the same name, whose icon a material rarity is drawn with */
+export const MATERIAL_ITEM_RARITIES: Record<MaterialRarity, ItemRarity> = {
+	[MaterialRarity.COMMON]: ItemRarity.COMMON,
+	[MaterialRarity.UNCOMMON]: ItemRarity.UNCOMMON,
+	[MaterialRarity.RARE]: ItemRarity.RARE
+};
+
 export enum ItemNature {
 	NONE,
 	HEALTH,

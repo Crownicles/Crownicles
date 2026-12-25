@@ -1917,8 +1917,8 @@
         "give": "{emote:shopItems.regen} Siete stati completamente curati."
       },
       "moneyMouthBadge": {
-        "name": "{emote:shopItems.moneyMouthBadge} Badge \"Money Mouth\"",
-        "info": "Riceverete il badge automaticamente dopo il pagamento. Per maggiori informazioni sui badge, usate il comando {command:help}.\n\n{emote:unitValues.gem} **Quotazione del giorno delle gemme**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per gemma al Mercato reale."
+        "name": "{emote:shopItems.moneyMouthBadge} Badge \"Fortuna del regno\"",
+        "info": "Riceverete il badge automaticamente dopo il pagamento. Per maggiori informazioni sui badge, consultate {command:badges}.\n\n{emote:unitValues.gem} **Quotazione del giorno delle gemme**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per gemma al Mercato reale."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Nuovo spazio d'inventario",
@@ -2029,11 +2029,11 @@
       },
       "woodCommonBundle": {
         "name": "{emote:shopItems.woodCommonBundle} Legna da ardere",
-        "info": "Legno comune, perfetto per alimentare i fornelli della cucina."
+        "info": "Legno comune scelto a caso, perfetto per alimentare i fornelli della cucina."
       },
       "woodUncommonBundle": {
         "name": "{emote:shopItems.woodUncommonBundle} Legno lavorato",
-        "info": "Legno di qualità intermedia, utile come ingrediente in alcune ricette."
+        "info": "Legno di qualità intermedia scelto a caso, utile come ingrediente in alcune ricette."
       },
       "randomMaterialPack": {
         "name": "{emote:shopItems.randomMaterialPack} Lotto di materiali",
@@ -2093,7 +2093,7 @@
       },
       "kingsFavor": {
         "name": "{emote:unitValues.score} Fervore del re",
-        "info": "Vi conferisce {{thousandPoints, number}} punti. Può essere usato solo una volta alla settimana.",
+        "info": "Vi conferisce {{thousandPoints, number}} punti, di più se una benedizione aumenta i guadagni di punteggio. Può essere usato solo una volta alla settimana.",
         "giveTitle": "{{pseudo}}, acquisto effettuato!",
         "giveDescription": "Avete ricevuto {{thousandPoints, number}} {emote:unitValues.score}. Alla prossima settimana per un nuovo fervore!"
       },

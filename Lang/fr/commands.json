@@ -1924,8 +1924,8 @@
         "give": "{emote:shopItems.regen} Vous avez été complètement soigné."
       },
       "moneyMouthBadge": {
-        "name": "{emote:shopItems.moneyMouthBadge} Badge \"Money Mouth\"",
-        "info": "Vous recevrez le badge automatiquement après le paiement. Pour plus d'informations sur les badges, utilisez la commande {command:help}.\n\n{emote:unitValues.gem} **Cours du jour des gemmes** : `{{kingsMoneyAmount, number}}` {emote:unitValues.money} par gemme au Marché royal."
+        "name": "{emote:shopItems.moneyMouthBadge} Badge « Fortune du royaume »",
+        "info": "Vous recevrez le badge automatiquement après le paiement. Pour plus d'informations sur les badges, consultez {command:badges}.\n\n{emote:unitValues.gem} **Cours du jour des gemmes** : `{{kingsMoneyAmount, number}}` {emote:unitValues.money} par gemme au Marché royal."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Nouvel emplacement d'inventaire",
@@ -2036,11 +2036,11 @@
       },
       "woodCommonBundle": {
         "name": "{emote:shopItems.woodCommonBundle} Bois de chauffage",
-        "info": "Du bois commun, parfait pour alimenter votre fourneau de cuisine."
+        "info": "Du bois commun tiré au hasard, parfait pour alimenter votre fourneau de cuisine."
       },
       "woodUncommonBundle": {
         "name": "{emote:shopItems.woodUncommonBundle} Bois travaillé",
-        "info": "Du bois de qualité intermédiaire, utile comme ingrédient dans certaines recettes."
+        "info": "Du bois de qualité intermédiaire tiré au hasard, utile comme ingrédient dans certaines recettes."
       },
       "randomMaterialPack": {
         "name": "{emote:shopItems.randomMaterialPack} Lot de matériaux",
@@ -2100,7 +2100,7 @@
       },
       "kingsFavor": {
         "name": "{emote:unitValues.score} Ferveur du roi",
-        "info": "Vous octroie {{thousandPoints, number}} points. Ne peut être utilisé qu'une fois par semaine.",
+        "info": "Vous octroie {{thousandPoints, number}} points, davantage si une bénédiction augmente les gains de score. Ne peut être utilisé qu'une fois par semaine.",
         "giveTitle": "{{pseudo}}, achat effectué !",
         "giveDescription": "Vous avez reçu {{thousandPoints, number}} {emote:unitValues.score}. À la semaine prochaine pour une nouvelle ferveur !"
       },

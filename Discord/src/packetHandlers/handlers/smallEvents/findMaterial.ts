@@ -8,6 +8,7 @@ import {
 } from "../../../utils/SmallEventUtils";
 import i18n from "../../../translations/i18n";
 import { CrowniclesIcons } from "../../../../../Lib/src/CrowniclesIcons";
+import { MATERIAL_ITEM_RARITIES } from "../../../../../Lib/src/constants/ItemConstants";
 import { SmallEventFindMaterialPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventFindMaterialPacket";
 
 export default class FindMaterialSmallEventHandler {
@@ -21,7 +22,7 @@ export default class FindMaterialSmallEventHandler {
 			lng,
 			materialId: packet.materialId,
 			materialEmote: CrowniclesIcons.materials[packet.materialId],
-			rarityEmote: CrowniclesIcons.rarity[packet.materialRarity - 1],
+			rarityEmote: CrowniclesIcons.rarity[MATERIAL_ITEM_RARITIES[packet.materialRarity]],
 			quantity: packet.quantity
 		});
 
