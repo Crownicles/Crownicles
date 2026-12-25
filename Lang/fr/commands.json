@@ -2100,7 +2100,7 @@
       },
       "kingsFavor": {
         "name": "{emote:unitValues.score} Ferveur du roi",
-        "info": "Vous octroie {{thousandPoints, number}} points. Ne peut être utilisé qu'une fois par semaine.",
+        "info": "Vous octroie {{thousandPoints, number}} points, davantage si une bénédiction augmente les gains de score. Ne peut être utilisé qu'une fois par semaine.",
         "giveTitle": "{{pseudo}}, achat effectué !",
         "giveDescription": "Vous avez reçu {{thousandPoints, number}} {emote:unitValues.score}. À la semaine prochaine pour une nouvelle ferveur !"
       },

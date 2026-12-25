@@ -2100,7 +2100,7 @@
       },
       "kingsFavor": {
         "name": "{emote:unitValues.score} Restu raja",
-        "info": "Memberimu {{thousandPoints, number}} poin. Hanya bisa dipakai sekali seminggu.",
+        "info": "Memberimu {{thousandPoints, number}} poin, lebih banyak bila ada berkah yang menambah perolehan skor. Hanya bisa dipakai sekali seminggu.",
         "giveTitle": "{{pseudo}}, pembelian berhasil!",
         "giveDescription": "Kamu menerima {{thousandPoints, number}} {emote:unitValues.score}. Sampai jumpa minggu depan untuk restu berikutnya!"
       },
