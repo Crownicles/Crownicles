@@ -26,6 +26,7 @@ import {
 	SURFACES, SurfaceProvider, useSurface
 } from "@/src/design/Surface";
 import { useTabBarSpace } from "@/src/design/TabBarSpace";
+import { ScrollPlace } from "@/src/store/useKeptScroll";
 
 /** The scroll offset only feeds the keyboard reveal, which needs no finer grain than a frame. */
 const SCROLL_EVENT_THROTTLE_MS = 16;
@@ -339,9 +340,12 @@ function variantStyle(styles: PrimitiveStyles, key: keyof PrimitiveStyles | unde
  */
 
 export function Screen({
-	children, contentContainerStyle, reading = false
+	children, contentContainerStyle, reading = false, scroll
 }: {
 	children: ReactNode;
+
+	/** Where the page starts, and who follows how far it is read. */
+	scroll?: Pick<ScrollPlace, "initialOffset" | "onOffset">;
 
 	/** A page to read, white from edge to edge, instead of the backdrop cards are laid on. */
 	reading?: boolean;
@@ -366,7 +370,15 @@ export function Screen({
 		automaticallyAdjustKeyboardInsets
 		keyboardShouldPersistTaps="handled"
 		keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
-		onScroll={onScroll}
+		{...scroll
+			? { contentOffset: {
+				x: 0, y: scroll.initialOffset
+			} }
+			: {}}
+		onScroll={(event): void => {
+			onScroll(event);
+			scroll?.onOffset(event.nativeEvent.contentOffset.y);
+		}}
 		scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS}
 	>
 		<KeyboardRevealProvider reveal={reveal}><SurfaceProvider surface={reading ? SURFACES.SHEET : SURFACES.PAGE}>{children}</SurfaceProvider></KeyboardRevealProvider>

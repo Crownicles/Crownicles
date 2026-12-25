@@ -8,6 +8,7 @@ import { useRouter } from "expo-router";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
 	CITY_DATA_KINDS,
+	CITY_REACTION_KINDS,
 	GENERIC_REACTION_KINDS,
 	CityMobileSnapshot,
 	ReactionCollectorReaction
@@ -33,6 +34,9 @@ import {
 } from "@/src/design/Sections";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { CoveredPage } from "@/src/design/CoveredPage";
+import {
+	ScrollPlace, useKeptScroll
+} from "@/src/store/useKeptScroll";
 import { i18n } from "@/src/translations/i18n";
 import {
 	HOME_SERVICE_DESTINATIONS, homeServiceHref
@@ -150,9 +154,10 @@ function citySectionDefinitions(): {
 }
 
 function cityOverview({
-	collector, model, locationName, locationDescription, mapIcon, choose, navigate, locked, submitting
+	collector, model, locationName, locationDescription, mapIcon, choose, navigate, locked, submitting, scroll
 }: {
 	collector: CityMenuData;
+	scroll: ScrollPlace;
 	model: CityMenuModel;
 	locationName: string;
 	locationDescription: string;
@@ -163,7 +168,7 @@ function cityOverview({
 	submitting: boolean;
 }): ReactNode {
 	const sections = citySectionDefinitions().filter(section => model.groups[section.key].length > 0);
-	return <Screen>
+	return <Screen scroll={scroll}>
 		<Standing {...mapIcon ? { emblem: mapIcon } : {}} caption={i18n.t("app:city.titles.eyebrow")} title={locationName} subtitle={locationDescription} />
 		<CityMissionBoard />
 		{sections.map(section => <CitySection
@@ -283,9 +288,10 @@ function renderSubmenuView({
 }
 
 function cityCollectorView({
-	collector, model, snapshot, gardenOnly, gardenCloseIndex, submenu, innId, choose, navigate, back, locked, locationName, locationDescription, mapIcon, submitting
+	collector, model, snapshot, gardenOnly, gardenCloseIndex, submenu, innId, choose, navigate, back, locked, locationName, locationDescription, mapIcon, submitting, scroll
 }: {
 	collector: CityMenuData;
+	scroll: ScrollPlace;
 	model: CityMenuModel;
 	snapshot: CityMobileSnapshot | undefined;
 	gardenOnly: boolean;
@@ -310,7 +316,7 @@ function cityCollectorView({
 	/** The city list keeps its place in the tree so an opening submenu never remounts it. */
 	return <View style={cityStyles.stack}>
 		<CoveredPage covered={submenu !== null}>{cityOverview({
-			collector, model, locationName, locationDescription, mapIcon, choose, navigate, locked, submitting
+			collector, model, locationName, locationDescription, mapIcon, choose, navigate, locked, submitting, scroll
 		})}</CoveredPage>
 		{submenu
 			? renderSubmenuView({
@@ -361,14 +367,21 @@ export function CityMenu({
 	const {
 		submenu, back, innId, navigate
 	} = useCityNavigation(collector.data.type !== CITY_DATA_KINDS.CITY || needsCare(collector.data.data.snapshot));
+	const scroll = useKeptScroll(collector.data.type === CITY_DATA_KINDS.CITY ? collector.data.data.mapLocationId.toString() : "");
 	const locked = submitting;
 	const entries = collector.reactions.map((reaction, index) => ({
 		reaction, index
 	}));
 	const choose = (index: number): void => {
-		if (!locked) {
-			onChoose(index);
+		if (locked) {
+			return;
 		}
+
+		// Everything but the way out brings the player back to this page.
+		if (collector.reactions[index]?.type !== CITY_REACTION_KINDS.EXIT) {
+			scroll.keep();
+		}
+		onChoose(index);
 	};
 	if (collector.data.type !== CITY_DATA_KINDS.CITY) {
 		return null;
@@ -383,7 +396,7 @@ export function CityMenu({
 	const gardenOnly = data.data.gardenOnly === true;
 	const gardenCloseIndex = gardenOnly ? collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE) : -1;
 	return cityCollectorView({
-		collector, model, snapshot, gardenOnly, gardenCloseIndex, submenu, innId, choose, navigate, back, locked, locationName, locationDescription, mapIcon, submitting
+		collector, model, snapshot, gardenOnly, gardenCloseIndex, submenu, innId, choose, navigate, back, locked, locationName, locationDescription, mapIcon, submitting, scroll
 	});
 }
 

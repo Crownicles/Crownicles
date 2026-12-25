@@ -52,4 +52,9 @@ describe("game prose", () => {
 		expect(screen.getByLabelText(emoji)).toBeTruthy();
 		expect(screen.getByText("Choix")).toBeTruthy();
 	});
+
+	it("keeps the line as tall as the others when it opens on a pet's name in bold", async () => {
+		await render(<Story>{"**🐦 Piou-piou** vous fait confiance."}</Story>);
+		expect(screen.getByText(/^\u200B/u)).toBeTruthy();
+	});
 });

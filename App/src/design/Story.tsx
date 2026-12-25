@@ -3,7 +3,7 @@ import {
 	Linking, StyleProp, Text, TextStyle, View
 } from "react-native";
 import {
-	StorySpan, storySpans
+	plainStory, StorySpan, storySpans
 } from "@/src/display/Markdown";
 import {
 	InlineEmoji, inlineEmoji, lineStart, twemojiParts
@@ -69,7 +69,7 @@ export function StoryText({
 	// Android places inline emojis from a greedy layout: a balanced one moves the words but not the emojis.
 	return <Text style={style} textBreakStrategy="simple">{children.split("\n").flatMap((line, lineIndex) => [
 		...lineIndex > 0 ? ["\n"] : [],
-		lineStart(line),
+		lineStart(plainStory(line)),
 		...storySpans(line).flatMap(span => storySpan(styles, span, `${lineIndex}-${span.id}`, emoji))
 	])}</Text>;
 }
