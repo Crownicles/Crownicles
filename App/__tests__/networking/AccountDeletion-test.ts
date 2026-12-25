@@ -52,4 +52,16 @@ describe("account deletion HTTP failures", () => {
 			method: "DELETE", body: JSON.stringify({ code: "ABCD" }), headers: expect.objectContaining({ Authorization: "Bearer test-token" })
 		}));
 	});
+
+	it("asks for the deletion without announcing a body it does not send", async () => {
+		fetch.mockResolvedValue({
+			ok: true, status: 200
+		});
+		await expect(RestApi.requestAccountDeletion("test-token")).resolves.toBe(true);
+		const [url, request] = fetch.mock.calls[0];
+		expect(url).toBe("https://api.example.test/account/deletion-request");
+		expect(request.method).toBe("POST");
+		expect(request.body).toBeUndefined();
+		expect(Object.keys(request.headers)).toEqual(["Authorization"]);
+	});
 });

@@ -21,12 +21,15 @@ import {
 	Button, Note, Screen
 } from "@/src/design/Primitives";
 import {
-	ActionBanner, Refusal, Standing
+	ActionBanner, LockHint, Refusal, Standing
 } from "@/src/design/Sections";
 import {
-	AtSign, MessageCircle, UserPlus
+	AtSign, Check, MessageCircle, UserPlus
 } from "@/src/design/FightIcons";
 import { i18n } from "@/src/translations/i18n";
+import {
+	accountDeletedStore, useAccountDeleted
+} from "@/src/store/AccountDeletedStore";
 import { AccountCollisionScreen } from "@/src/authentication/AccountCollisionScreen";
 import { AppIncompatibilityFailure } from "@/src/networking/RestApi";
 
@@ -144,6 +147,7 @@ function useAuthorization(authState: LoginAuthState, onNotice: (notice: LoginNot
 		}
 		authorizationPending.current = true;
 		setAuthorizing(true);
+		accountDeletedStore.dismiss();
 		onNotice(null);
 		handleLogin(authState, authorize, onNotice).catch((error: unknown) => {
 			console.error("Login error:", error);
@@ -181,6 +185,7 @@ export default function LoginScreen(): React.ReactElement {
 	const authState = React.useContext(AuthContext);
 	const [notice, setNotice] = useState<LoginNotice | null>(null);
 	const [entry, setEntry] = useState<LoginEntry>(authState.state === AuthStateEnum.TOKEN_INVALID_OR_EXPIRED ? LOGIN_ENTRIES.ACCOUNT : LOGIN_ENTRIES.WELCOME);
+	const accountDeleted = useAccountDeleted();
 	const collision = authState.collision;
 	const {
 		connecting, start
@@ -213,6 +218,11 @@ export default function LoginScreen(): React.ReactElement {
 		<Screen contentContainerStyle={styles.screen}>
 			<LoginStanding welcome={welcome} />
 			<LoginNoticeView notice={notice} />
+			{accountDeleted
+				? <LockHint lock={{
+					reason: i18n.t("app:auth.accountDeleted"), icon: Check
+				}} />
+				: null}
 			<View style={styles.choices}>
 				<LoginChoices entry={entry} connecting={connecting} onChoose={chooseEntry} onAuthorize={start} />
 				{welcome ? null : <Button disabled={connecting} onPress={backToWelcome}>{i18n.t("app:common.back")}</Button>}

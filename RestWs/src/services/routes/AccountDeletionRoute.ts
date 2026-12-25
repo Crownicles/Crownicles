@@ -96,6 +96,16 @@ function deletionRequestOf(keycloakId: string, user: KeycloakUser): DeletionRequ
 }
 
 /**
+ * Nothing is read from this request. Fastify refuses an empty body announced as JSON, which is how the first
+ * published apps ask: the body is ignored rather than turning their players away.
+ * @param server
+ */
+function ignoreBody(server: FastifyInstance): void {
+	server.removeAllContentTypeParsers();
+	server.addContentTypeParser("*", { parseAs: "string" }, (_request, _body, done) => done(null));
+}
+
+/**
  * Registers the deletion request of a player and warns the administrator about it.
  * @param server
  * @param config
@@ -195,6 +205,10 @@ function setupDeletionRoute(server: FastifyInstance, config: AccountDeletionConf
  * @param config
  */
 export function setupAccountDeletionRoutes(server: FastifyInstance, config: AccountDeletionConfig): void {
-	setupDeletionRequestRoute(server, config);
+	server.register((scope, _options, done) => {
+		ignoreBody(scope);
+		setupDeletionRequestRoute(scope, config);
+		done();
+	});
 	setupDeletionRoute(server, config);
 }

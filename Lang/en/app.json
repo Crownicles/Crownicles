@@ -270,6 +270,7 @@
         "unavailable": "This couldn't be completed. Try again; no other identity will be chosen automatically."
       }
     },
+    "accountDeleted": "Your account has been deleted.",
     "sessionExpired": "Your session has expired. Log back in to resume your adventure.",
     "loginFailed": "Unable to continue",
     "failures": {

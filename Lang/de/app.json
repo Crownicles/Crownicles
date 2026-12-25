@@ -270,6 +270,7 @@
         "unavailable": "Der Vorgang konnte nicht abgeschlossen werden. Versuchen Sie es erneut; es wird keine andere Identität automatisch ausgewählt."
       }
     },
+    "accountDeleted": "Ihr Konto wurde gelöscht.",
     "sessionExpired": "Ihre Sitzung ist abgelaufen. Melden Sie sich wieder an, um Ihr Abenteuer fortzusetzen.",
     "loginFailed": "Fortfahren nicht möglich",
     "failures": {

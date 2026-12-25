@@ -270,6 +270,7 @@
         "unavailable": "No se ha podido terminar la resolución. Inténtalo de nuevo; no se elegirá ninguna otra identidad automáticamente."
       }
     },
+    "accountDeleted": "Tu cuenta ha sido eliminada.",
     "sessionExpired": "Tu sesión ha caducado. Vuelve a iniciar sesión para retomar tu aventura.",
     "loginFailed": "No se puede continuar",
     "failures": {

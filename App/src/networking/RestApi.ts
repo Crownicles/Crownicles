@@ -157,9 +157,10 @@ export class RestApi {
 		const confirming = code !== undefined;
 		const response = await fetchWithTimeout(`${RestApi.getBaseUrl()}/account${confirming ? "" : "/deletion-request"}`, {
 			method: confirming ? "DELETE" : "POST",
+
+			// The server refuses an empty body announced as JSON: only the confirmation has one.
 			headers: {
-				"Content-Type": "application/json",
-				"Authorization": `Bearer ${accessToken}`
+				Authorization: `Bearer ${accessToken}`, ...confirming ? { "Content-Type": "application/json" } : {}
 			},
 			...confirming ? { body: JSON.stringify({ code: code.trim().toUpperCase() }) } : {}
 		}, REST_TIMEOUT_MS);

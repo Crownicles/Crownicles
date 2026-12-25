@@ -270,6 +270,7 @@
         "unavailable": "La résolution n'a pas pu être terminée. Réessayez ; aucune autre identité ne sera choisie automatiquement."
       }
     },
+    "accountDeleted": "Votre compte a été supprimé.",
     "sessionExpired": "Votre session a expiré. Reconnectez-vous pour reprendre votre aventure.",
     "loginFailed": "Impossible de continuer",
     "failures": {
@@ -557,7 +558,7 @@
       "requestStep": "Étape 1 : demander la suppression",
       "requestExplanation": "Votre demande est transmise à l'équipe, qui vérifie qu'elle vient bien de vous. Un code de confirmation vous est ensuite envoyé à l'adresse rattachée à votre compte.",
       "ask": "Demander la suppression",
-      "requested": "Votre demande a été transmise à l'équipe. Après vérification manuelle, un code de confirmation vous sera envoyé par courrier électronique.",
+      "requested": "Votre demande a été transmise à l'équipe. Après vérification manuelle, un code de confirmation vous sera envoyé par email.",
       "sessionExpired": "Votre session a expiré. Reconnectez-vous avant de réessayer.",
       "unavailable": "Le service de suppression est indisponible pour le moment. Réessayez plus tard.",
       "deleted": "Votre compte a été supprimé. La session est en cours de fermeture.",

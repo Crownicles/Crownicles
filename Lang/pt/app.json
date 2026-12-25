@@ -270,6 +270,7 @@
         "unavailable": "Não foi possível concluir a resolução. Tente novamente; nenhuma outra identidade será escolhida automaticamente."
       }
     },
+    "accountDeleted": "Sua conta foi excluída.",
     "sessionExpired": "Sua sessão expirou. Entre novamente para retomar sua aventura.",
     "loginFailed": "Não é possível continuar",
     "failures": {

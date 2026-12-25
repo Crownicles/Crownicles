@@ -11,6 +11,7 @@ import { KeycloakOAuth2Token } from "@/src/authentication/KeycloakOAuth2Token";
 import {
 	AUTH_FAILURES, AuthFailure
 } from "@/src/authentication/AuthFailure";
+import { accountDeletedStore } from "@/src/store/AccountDeletedStore";
 import { fakeAuthState } from "@/src/testing/fakeAuthState";
 import { AppIncompatibilityFailure } from "@/src/networking/RestApi";
 import { APP_COMPATIBILITY_STATUSES } from "ws-packets/src/AppCompatibility";
@@ -61,6 +62,14 @@ describe("login screen", () => {
 		expect(screen.getAllByRole("button")[0]).toBe(screen.getByRole("button", { name: "app:auth.createAccount" }));
 		expect(KeycloakAuth.login).not.toHaveBeenCalled();
 		expect(KeycloakAuth.register).not.toHaveBeenCalled();
+	});
+
+	it("tells a player whose account was just deleted, until they sign in again", async () => {
+		accountDeletedStore.announce();
+		await renderLogin();
+		expect(screen.getByText("app:auth.accountDeleted")).toBeTruthy();
+		await fireEvent.press(screen.getByText("app:auth.createAccount"));
+		expect(screen.queryByText("app:auth.accountDeleted")).toBeNull();
 	});
 
 	it("allows correcting the entry choice without opening authentication", async () => {

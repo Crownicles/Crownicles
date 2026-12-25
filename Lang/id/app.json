@@ -270,6 +270,7 @@
         "unavailable": "Proses ini tidak dapat diselesaikan. Coba lagi; tidak ada identitas lain yang akan dipilih secara otomatis."
       }
     },
+    "accountDeleted": "Akunmu telah dihapus.",
     "sessionExpired": "Sesimu telah berakhir. Masuk lagi untuk melanjutkan petualanganmu.",
     "loginFailed": "Tidak dapat melanjutkan",
     "failures": {

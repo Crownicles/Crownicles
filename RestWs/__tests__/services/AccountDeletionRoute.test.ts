@@ -60,6 +60,14 @@ describe("account deletion HTTP boundary", () => {
 		expect(mocks.deleteUser).not.toHaveBeenCalled();
 	});
 
+	it("accepts the empty body the published apps announce as JSON", async () => {
+		mocks.authenticate.mockResolvedValue({isError: false, payload: {keycloakId: "published-app-player"}});
+		setup();
+		const response = await server.inject({method: "POST", url: "/account/deletion-request", headers: {"authorization": "Bearer test-token", "content-type": "application/json"}});
+		expect(response.statusCode).toBe(200);
+		expect(mocks.notify).toHaveBeenCalledTimes(1);
+	});
+
 	it("tells the administrator once for requests repeated within the hour", async () => {
 		mocks.authenticate.mockResolvedValue({isError: false, payload: {keycloakId: "insisting-player"}});
 		setup();

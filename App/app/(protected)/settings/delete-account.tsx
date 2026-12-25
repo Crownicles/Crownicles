@@ -1,6 +1,7 @@
 import React from "react";
 import { useRouter } from "expo-router";
 import { AuthContext } from "@/src/authentication/AuthContext";
+import { accountDeletedStore } from "@/src/store/AccountDeletedStore";
 import {
 	ACCOUNT_DELETION_FAILURES, AccountDeletionFailure, AccountDeletionRequestFailure, RestApi
 } from "@/src/networking/RestApi";
@@ -114,6 +115,7 @@ export default function DeleteAccount(): React.ReactElement {
 
 	const confirmDeletion = (): void => runStep(DELETION_STEPS.CONFIRM, async accessToken => {
 		await RestApi.deleteAccount(accessToken, code.trim());
+		accountDeletedStore.announce();
 		if (!mounted.current) {
 			return;
 		}
@@ -146,11 +148,12 @@ export default function DeleteAccount(): React.ReactElement {
 
 					<SectionHeader>{i18n.t("app:settings.deleteAccount.requestStep")}</SectionHeader>
 					<Note>{i18n.t("app:settings.deleteAccount.requestExplanation")}</Note>
+					{/* What came of it is said under the button, as everywhere else. */}
+					<DangerAction label={i18n.t("app:settings.deleteAccount.ask")} disabled={pending} onPress={requestDeletion} />
 					{requested && <LockHint lock={{
 						reason: i18n.t("app:settings.deleteAccount.requested"), icon: Check
 					}} />}
 					{failure?.step === DELETION_STEPS.REQUEST && <Refusal>{i18n.t(FAILURE_KEYS[failure.reason])}</Refusal>}
-					<DangerAction label={i18n.t("app:settings.deleteAccount.ask")} disabled={pending} onPress={requestDeletion} />
 
 					<SectionHeader>{i18n.t("app:settings.deleteAccount.confirmStep")}</SectionHeader>
 					<Note>{i18n.t("app:settings.deleteAccount.confirmExplanation")}</Note>
