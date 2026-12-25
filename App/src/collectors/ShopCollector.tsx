@@ -241,9 +241,13 @@ function ArticlePrice({
 }): ReactNode {
 	const styles = useStyles();
 	const bundled = !isSingleUnit(article);
+	const amount = bundled ? unitPrice(article) : article.offers[0].reaction.data.price;
+	if (amount === 0) {
+		return <Text style={styles.priceAmount}>{i18n.t("app:city.free")}</Text>;
+	}
 	return <View style={styles.price}>
 		<View style={styles.priceValue}>
-			<Text style={styles.priceAmount}>{formatNumber(bundled ? unitPrice(article) : article.offers[0].reaction.data.price)}</Text>
+			<Text style={styles.priceAmount}>{formatNumber(amount)}</Text>
 			<UnitIcon unit={currency} size={PRICE_UNIT_SIZE} />
 		</View>
 		{bundled ? <Text style={styles.priceNote}>{i18n.t("app:city.shop.perUnit")}</Text> : null}
@@ -325,13 +329,15 @@ function ArticleSheet({
 		{potion ? <ItemDetails item={potion} /> : null}
 		<ArticleInfo article={article} data={data} />
 		<QuantityChoice article={article} chosen={chosen} onChoose={setChosen} />
-		<ExpandableList>
-			<Fact label={i18n.t(isSingleUnit(article) ? "app:city.shop.fields.price" : "app:city.shop.fields.lotPrice")} value={formatNumber(price)} unit={data.currency} />
-			{lock ? null : <Fact label={i18n.t("app:city.shop.fields.after")} value={formatNumber(data.availableCurrency - price)} unit={data.currency} />}
-		</ExpandableList>
+		{price === 0
+			? null
+			: <ExpandableList>
+				<Fact label={i18n.t(isSingleUnit(article) ? "app:city.shop.fields.price" : "app:city.shop.fields.lotPrice")} value={formatNumber(price)} unit={data.currency} />
+				{lock ? null : <Fact label={i18n.t("app:city.shop.fields.after")} value={formatNumber(data.availableCurrency - price)} unit={data.currency} />}
+			</ExpandableList>}
 		<ActionBanner
 			icon={ShoppingBag}
-			label={i18n.t("app:city.shop.buyFor", { price: formatAmount(price, data.currency) })}
+			label={price === 0 ? i18n.t("app:city.shop.takeFree") : i18n.t("app:city.shop.buyFor", { price: formatAmount(price, data.currency) })}
 			pending={locked}
 			onPress={(): void => onBuy(offer.index)}
 			{...purchaseLockProps(lock, rowLock)}

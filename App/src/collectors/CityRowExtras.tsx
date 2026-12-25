@@ -11,6 +11,7 @@ import {
 import {
 	Benefit, Benefits
 } from "@/src/components/Benefits";
+import { formatNumber } from "@/src/display/Amounts";
 import { firstHomeBenefits } from "@/src/collectors/FirstHomeBenefits";
 import { Story } from "@/src/design/Story";
 import { i18n } from "@/src/translations/i18n";
@@ -70,7 +71,7 @@ function guildDomainDetails(snapshot: CityMobileSnapshot | undefined): ReactNode
 	const notary = snapshot?.guildDomainNotary;
 	return notary
 		? <Story>{i18n.t(`commands:report.city.guildDomain.${notary.hasDomain ? "notaryRelocateDescription" : "notaryPurchaseDescription"}`, {
-			cost: notary.cost, treasury: notary.treasury
+			cost: formatNumber(notary.cost), treasury: formatNumber(notary.treasury)
 		})}</Story>
 		: null;
 }

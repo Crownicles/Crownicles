@@ -1312,6 +1312,7 @@
         "after": "Setelah pembelian"
       },
       "buyFor": "Beli seharga {{price}}",
+      "takeFree": "Ambil gratis",
       "skipMission": {
         "eyebrow": "Ganti misi",
         "title": "Misi mana yang diganti?",

@@ -1312,6 +1312,7 @@
         "after": "Après l'achat"
       },
       "buyFor": "Acheter pour {{price}}",
+      "takeFree": "Prendre gratuitement",
       "skipMission": {
         "eyebrow": "Change-mission",
         "title": "Quelle mission changer ?",
