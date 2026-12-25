@@ -31,12 +31,17 @@ describe("applyAffectionToHealthChange", () => {
 			}
 		});
 		expect(change(-5, Effect.INFECTED_WOUND).amount).toBe(-8);
+		expect(change(-10, Effect.INJURED)).toEqual({
+			amount: -15,
+			share: {
+				affectionId: Effect.INJURED.id, nominal: -10, affected: -15
+			}
+		});
 	});
 
-	it("does not change the heals of a fragile player nor the losses of a sick or an injured one", () => {
+	it("does not change the heals of a fragile player nor the losses of a sick one", () => {
 		expect(change(10, Effect.HURT)).toEqual({ amount: 10 });
 		expect(change(-10, Effect.SICK)).toEqual({ amount: -10 });
-		expect(change(-10, Effect.INJURED)).toEqual({ amount: -10 });
 	});
 
 	it("only counts extra damage up to the HP the player could actually lose", () => {
