@@ -645,6 +645,78 @@
 			"end": 6.4802
 		}
 	],
+	"petLeaves": [
+		{
+			"start": 0.0,
+			"end": 1.8047
+		},
+		{
+			"start": 2.0547,
+			"end": 3.8687
+		},
+		{
+			"start": 4.1187,
+			"end": 5.9273
+		}
+	],
+	"petTriumph": [
+		{
+			"start": 0.0,
+			"end": 2.6093
+		},
+		{
+			"start": 2.8593,
+			"end": 5.4832
+		},
+		{
+			"start": 5.7332,
+			"end": 8.3735
+		}
+	],
+	"petPuzzled": [
+		{
+			"start": 0.0,
+			"end": 1.6204
+		},
+		{
+			"start": 1.8704,
+			"end": 3.5065
+		}
+	],
+	"petLetDown": [
+		{
+			"start": 0.0,
+			"end": 2.2662
+		},
+		{
+			"start": 2.5162,
+			"end": 4.885
+		}
+	],
+	"petMeal": [
+		{
+			"start": 0.0,
+			"end": 1.3431
+		},
+		{
+			"start": 1.5931,
+			"end": 3.6962
+		},
+		{
+			"start": 3.9462,
+			"end": 6.7997
+		}
+	],
+	"petEmptyBowl": [
+		{
+			"start": 0.0,
+			"end": 1.1347
+		},
+		{
+			"start": 1.3847,
+			"end": 2.5436
+		}
+	],
 	"caressSulk": [
 		{
 			"start": 0.0,
