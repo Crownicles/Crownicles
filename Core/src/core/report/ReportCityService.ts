@@ -638,6 +638,7 @@ export function buildUpgradeStationData(
 			slot: inventorySlot.slot,
 			category: inventorySlot.itemCategory,
 			details,
+			nextDetails: inventorySlot.itemWithDetailsAtLevel(player, nextLevel) as MainItemDetails,
 			nextLevel,
 			requiredMaterials,
 			canUpgrade

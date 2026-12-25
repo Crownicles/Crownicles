@@ -39,6 +39,9 @@ function makeSlot(slot: number, rarity: number, itemLevel: number): InventorySlo
 		isWeapon: () => true,
 		itemWithDetails: () => ({
 			id: rarity, itemLevel
+		}),
+		itemWithDetailsAtLevel: (_player: Player, level: number) => ({
+			id: rarity, itemLevel: level
 		})
 	} as never;
 }
@@ -57,6 +60,7 @@ describe("buildUpgradeStationData", () => {
 		], new Map(), homeLevel, { money: 0 } as Player);
 
 		expect(data.upgradeableItems.map(item => item.slot)).toEqual([0]);
+		expect(data.upgradeableItems[0].nextDetails?.itemLevel).toBe(data.upgradeableItems[0].nextLevel);
 		expect(data.beyondReachItems.map(item => [item.slot, item.limit])).toEqual([
 			[1, HomeConstants.UPGRADE_STATION_LIMITS.HOME_LEVEL],
 			[2, HomeConstants.UPGRADE_STATION_LIMITS.RARITY],

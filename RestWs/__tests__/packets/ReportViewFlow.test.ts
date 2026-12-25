@@ -1,3 +1,4 @@
+import type {CityMobileSnapshot} from "../../../WsPackets/src/fromServer/collectors/families/CityCollectors";
 import {describe, expect, it} from "vitest";
 import {makePacket, PacketContext} from "../../../Lib/src/packets/CrowniclesPacket";
 import {CommandReportViewRes} from "../../../Lib/src/packets/commands/CommandReportViewPacket";
@@ -91,5 +92,20 @@ describe("read-only adventure protocol", () => {
 			slot: 0, itemId: 12, itemCategory: ItemCategory.WEAPON, itemLevel: 2, enchantmentId: "attack1", enchantmentType: "damage",
 			targets: [{slot: 2, itemId: 7, itemCategory: ItemCategory.WEAPON, itemLevel: 1, cost: 3000, canAfford: false}]
 		}]}}}});
+	});
+	it("shows what an upgrade brings when Core says it, and leaves it out otherwise", async () => {
+		const stat = (baseValue: number, upgradeValue: number): MainItemDetails["attack"] => ({baseValue, upgradeValue, maxValue: 100});
+		const details = {id: 12, rarity: 2, itemCategory: ItemCategory.WEAPON, itemLevel: 0, attack: stat(24, 0), defense: stat(0, 0), speed: stat(0, 0)} as MainItemDetails;
+		const nextDetails = {...details, itemLevel: 1, attack: stat(24, 3)};
+		const upgrade = {slot: 0, category: ItemCategory.WEAPON, details, nextLevel: 1, upgradeCost: 41, requiredMaterials: [], missingMaterialsCost: 0, hasAllMaterials: true, canUpgrade: true, canBuyAndUpgrade: false};
+		const data = Object.assign(new ReactionCollectorCityData(), {
+			mapTypeId: "ci", mapLocationId: 23, availableServices: ["blacksmith"], energy: {current: 100, max: 100}, health: {current: 100, max: 100}, home: {}, apartmentNotary: {ownedApartments: []},
+			blacksmith: {upgradeableItems: [{...upgrade, nextDetails}, {...upgrade, slot: 1}], enchantmentTransfers: [], beyondReachItems: [], playerMoney: 500}
+		});
+		const result = await ReportViewServerTranslator.view(CONTEXT, makePacket(CommandReportViewRes, {reportReady: false, city: {data, actions: []}}));
+		const {snapshot} = (result.city?.data as {data: {snapshot: CityMobileSnapshot}}).data;
+		const [announced, unannounced] = snapshot.blacksmith!.upgradeableItems;
+		expect(announced.gain).toEqual({current: details, upgraded: nextDetails});
+		expect(unannounced).not.toHaveProperty("gain");
 	});
 });

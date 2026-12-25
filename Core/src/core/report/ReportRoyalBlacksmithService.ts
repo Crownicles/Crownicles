@@ -104,6 +104,7 @@ function buildUpgradeableItems(
 			slot: inventorySlot.slot,
 			category: inventorySlot.itemCategory,
 			details: inventorySlot.itemWithDetails(player) as MainItemDetails,
+			nextDetails: inventorySlot.itemWithDetailsAtLevel(player, targetLevel) as MainItemDetails,
 			upgradeCost,
 			gemCost,
 			itemRarity: itemData.rarity,

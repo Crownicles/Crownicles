@@ -170,6 +170,10 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 					slot: number;
 					category: ItemCategory;
 					details: MainItemDetails;
+
+					/** The same item once upgraded, with the values the upgrade really gives */
+					nextDetails?: MainItemDetails;
+
 					nextLevel: number;
 					requiredMaterials: (MaterialQuantity & {
 						playerQuantity: number;
@@ -297,6 +301,10 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 			slot: number;
 			category: ItemCategory;
 			details: MainItemDetails;
+
+			/** The same item once upgraded, with the values the upgrade really gives */
+			nextDetails?: MainItemDetails;
+
 			nextLevel: number;
 
 			/** Gold cost for the upgrade */
@@ -369,6 +377,9 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 			slot: number;
 			category: ItemCategory;
 			details: MainItemDetails;
+
+			/** The same item once upgraded, with the values the upgrade really gives */
+			nextDetails?: MainItemDetails;
 
 			/** Gold cost (formula same as standard blacksmith for target level 5). */
 			upgradeCost: number;

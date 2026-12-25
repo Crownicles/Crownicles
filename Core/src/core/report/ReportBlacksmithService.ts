@@ -109,6 +109,7 @@ function buildBlacksmithUpgradeableItems(
 			slot: inventorySlot.slot,
 			category: inventorySlot.itemCategory,
 			details: inventorySlot.itemWithDetails(player) as MainItemDetails,
+			nextDetails: inventorySlot.itemWithDetailsAtLevel(player, nextLevel) as MainItemDetails,
 			nextLevel,
 			upgradeCost,
 			requiredMaterials,

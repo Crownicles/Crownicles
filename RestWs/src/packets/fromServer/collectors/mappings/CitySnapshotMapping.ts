@@ -1,6 +1,7 @@
 import {
 	EnchanterCityData, ReactionCollectorCityData
 } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
+import { MainItemDetails } from "../../../../../../Lib/src/types/MainItemDetails";
 import { DisenchantableItem } from "../../../../../../Lib/src/types/DisenchantableItem";
 import { affectionSheet } from "../../AffectionDisplay";
 import { presentFields } from "../../PresentFields";
@@ -42,9 +43,8 @@ function itemSnapshot(item: {
 function upgradeItemSnapshot(item: {
 	category: number;
 	slot: number;
-	details: {
-		id: number; itemLevel: number;
-	};
+	details: MainItemDetails;
+	nextDetails?: MainItemDetails;
 	nextLevel?: number;
 	upgradeCost: number;
 	gemCost?: number;
@@ -59,6 +59,13 @@ function upgradeItemSnapshot(item: {
 	return {
 		...itemSnapshot(item),
 		nextLevel: item.nextLevel ?? item.details.itemLevel + 1,
+		...item.nextDetails === undefined
+			? {}
+			: {
+				gain: {
+					current: item.details, upgraded: item.nextDetails
+				}
+			},
 		upgradeCost: item.upgradeCost,
 		...item.gemCost === undefined ? {} : { gemCost: item.gemCost },
 		missingMaterialsCost: item.missingMaterialsCost,

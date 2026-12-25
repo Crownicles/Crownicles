@@ -2,6 +2,7 @@ import {
 	GuildDomainSnapshot, GuildFoodShop
 } from "../../../objects/GuildDomain";
 import { HomeUpgradeChange } from "../../../objects/HomeUpgrade";
+import { MainItem } from "../../../objects/MainItem";
 import {
 	AffectionRefusal, AffectionSheet
 } from "../../../objects/Affection";
@@ -201,8 +202,16 @@ export type CityMobileItem = {
 	itemLevel: number;
 };
 
+/** An item before and after its upgrade, with every value it gives. */
+export type ItemUpgradeGain = {
+	current: MainItem; upgraded: MainItem;
+};
+
 export type CityMobileUpgradeItem = CityMobileItem & {
 	nextLevel: number;
+
+	/** Absent from servers older than the preview of an upgrade. */
+	gain?: ItemUpgradeGain;
 	upgradeCost: number;
 
 	/** Only the royal blacksmith asks for gems on top of the coins. */
