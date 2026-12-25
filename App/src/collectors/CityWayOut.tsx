@@ -8,6 +8,7 @@ import {
 import type { CityMenuData } from "@/src/collectors/CityCollector";
 import { isChoosable } from "@/src/collectors/CollectorLabels";
 import { PageFade } from "@/src/design/PageFade";
+import { CONTENT_WIDTH } from "@/src/design/Layout";
 import { Note } from "@/src/design/Primitives";
 import { ActionBanner } from "@/src/design/Sections";
 import {
@@ -29,6 +30,11 @@ const useStyles = createStyles(() => ({
 	page: { flex: 1 },
 	footer: {
 		position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: Theme.spacing.xl
+	},
+
+	/** As wide as the page above it, which does not fill a wide screen. */
+	action: {
+		width: "100%", maxWidth: CONTENT_WIDTH - Theme.spacing.xl * 2, alignSelf: "center", paddingBottom: TAB_BAR_FADE_RISE
 	}
 }));
 
@@ -64,7 +70,7 @@ export function CityWithWayOut({
 		<TabBarSpaceProvider space={tabBarSpace + height}>{children}</TabBarSpaceProvider>
 		<View pointerEvents="box-none" style={[styles.footer, { paddingBottom: tabBarSpace }]}>
 			<PageFade {...FADE} />
-			<View style={{ paddingBottom: TAB_BAR_FADE_RISE }} onLayout={(event): void => {
+			<View style={styles.action} onLayout={(event): void => {
 				measuredHeight = event.nativeEvent.layout.height;
 				setHeight(measuredHeight);
 			}}>

@@ -115,7 +115,7 @@ export function SideRail({
 		onSelect(name);
 	};
 	return <View style={styles.rail} testID="side-rail">
-		<ScrollView contentContainerStyle={[
+		<ScrollView testID="side-rail-content" contentContainerStyle={[
 			styles.content, {
 				paddingTop: insets.top + Theme.spacing.xl, paddingBottom: insets.bottom + Theme.spacing.lg, paddingLeft: insets.left + Theme.spacing.md
 			}
