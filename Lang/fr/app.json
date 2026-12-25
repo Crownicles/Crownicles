@@ -882,6 +882,7 @@
     "staleAction": "La situation a changé. Les actions de la ville ont été actualisées.",
     "notEnoughMoney": "Pas assez d'argent",
     "free": "Gratuit",
+    "enchantFor": "Enchanter · {{cost}}",
     "disenchanted": {
       "title": "Enchantement effacé",
       "description": "Mernil a retiré {{enchantment}} sans rien demander en retour."
@@ -1067,6 +1068,19 @@
       "catchUpSleep": "Rattrape {{time}} de sommeil",
       "veilSetting": "Le voile de Brann attend ses cristaux"
     },
+    "enchantmentEffects": {
+      "pvpAttack": "Vos attaques font plus de dégâts contre les autres joueurs, jusqu'à +{{targetedAttackPercent, number}} % au niveau III. Sans effet contre les monstres.",
+      "pveAttack": "Vos attaques font plus de dégâts contre les monstres, jusqu'à +{{targetedAttackPercent, number}} % au niveau III. Sans effet contre les autres joueurs.",
+      "allAttack": "Toutes vos attaques font plus de dégâts, jusqu'à +{{attackPercent, number}} % au niveau III.",
+      "defense": "Vous subissez moins de dégâts, jusqu'à −{{damageTakenPercent, number}} % au niveau III.",
+      "speed": "Vous gagnez en vitesse, jusqu'à +{{speedPercent, number}} % au niveau III.",
+      "maxEnergy": "Votre énergie maximale augmente, jusqu'à +{{energyPercent, number}} % au niveau III.",
+      "baseBreath": "Vous commencez les combats avec plus de souffle, jusqu'à +{{baseBreath, number}} au niveau II.",
+      "maxBreath": "Votre souffle maximal augmente de {{maxBreath, number}}.",
+      "burnedDamage": "Vos brûlures font {{alterationDamagePercent, number}} % de dégâts en plus, et vous résistez à {{alterationResistancePercent, number}} % des dégâts du gel.",
+      "frozenDamage": "Votre gel fait {{alterationDamagePercent, number}} % de dégâts en plus, et vous résistez à {{alterationResistancePercent, number}} % des dégâts des brûlures.",
+      "poisonedDamage": "Votre poison fait {{alterationDamagePercent, number}} % de dégâts en plus, et vous résistez à {{alterationResistancePercent, number}} % des dégâts du poison."
+    },
     "enchantmentCatalog": {
       "title": "Catalogue des enchantements",
       "attack": "Attaque I à III",
@@ -1201,7 +1215,6 @@
       "compatibleWith": "Compatible avec",
       "price": "Coût",
       "discount": "Réduction mage",
-      "eligibleItems": "Équipements éligibles",
       "money": "Votre argent",
       "status": "État",
       "playerLevel": "Votre niveau",

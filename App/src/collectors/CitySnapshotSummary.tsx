@@ -3,11 +3,13 @@ import { CityMobileSnapshot } from "ws-packets/src/fromServer/collectors";
 import { AppIcons } from "@/src/AppIcons";
 import { CityCareSummary } from "@/src/collectors/CityCareSummary";
 import {
-	AMOUNT_UNITS, formatMoney, formatNumber
+	AMOUNT_UNITS, formatNumber
 } from "@/src/display/Amounts";
 import {
 	ExpandableList, Fact, Figure, Figures, Gauge
 } from "@/src/design/Sections";
+import { enchantmentEffect } from "@/src/collectors/CityGuildItems";
+import { Note } from "@/src/design/Primitives";
 import { i18n } from "@/src/translations/i18n";
 import { plantName } from "@/src/display/Resources";
 import { renderCityNotarySummary } from "@/src/collectors/CityNotarySummary";
@@ -125,17 +127,14 @@ function renderEnchanterSummary(snapshot: CityMobileSnapshot): ReactNode {
 			},
 			{
 				caption: i18n.t("app:city.summary.gems"), value: formatNumber(data.enchantmentCost.gems), unit: AMOUNT_UNITS.GEM
-			},
-			{
-				caption: i18n.t("app:city.summary.eligibleItems"), value: formatNumber(data.enchantableItems.length)
 			}
 		]} />
 		<ExpandableList>
 			<Fact label={i18n.t("app:city.summary.enchantment")} value={`${AppIcons.getIcon(`enchantmentTypes.${data.enchantmentType}`)} ${i18n.t(`items:enchantments.${data.enchantmentId}`)}`} />
 			<Fact label={i18n.t("app:city.summary.compatibleWith")} value={compatibleItemType} />
-			<Fact label={i18n.t("app:city.summary.money")} value={`${formatMoney(data.playerMoney)} · ${data.playerGems} ${AppIcons.getIcon("unitValues.gem")}`} />
 			{data.mageReduction ? <Fact label={i18n.t("app:city.summary.discount")} value={i18n.t("app:common.yes")} /> : null}
 		</ExpandableList>
+		<Note>{enchantmentEffect(data.enchantmentId)}</Note>
 	</>;
 }
 

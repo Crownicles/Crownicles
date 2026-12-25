@@ -882,6 +882,7 @@
     "staleAction": "A situação mudou. As ações da cidade foram atualizadas.",
     "notEnoughMoney": "Dinheiro insuficiente",
     "free": "Grátis",
+    "enchantFor": "Encantar · {{cost}}",
     "disenchanted": {
       "title": "Encantamento apagado",
       "description": "Mernil retirou {{enchantment}} sem pedir nada em troca."
@@ -1067,6 +1068,19 @@
       "catchUpSleep": "Recupera {{time}} de sono",
       "veilSetting": "O véu de Brann espera seus cristais"
     },
+    "enchantmentEffects": {
+      "pvpAttack": "Seus ataques causam mais dano a outros jogadores, até +{{targetedAttackPercent, number}}% no nível III. Sem efeito contra monstros.",
+      "pveAttack": "Seus ataques causam mais dano a monstros, até +{{targetedAttackPercent, number}}% no nível III. Sem efeito contra outros jogadores.",
+      "allAttack": "Todos os seus ataques causam mais dano, até +{{attackPercent, number}}% no nível III.",
+      "defense": "Você sofre menos dano, até −{{damageTakenPercent, number}}% no nível III.",
+      "speed": "Você ganha velocidade, até +{{speedPercent, number}}% no nível III.",
+      "maxEnergy": "Sua energia máxima aumenta, até +{{energyPercent, number}}% no nível III.",
+      "baseBreath": "Você começa os combates com mais fôlego, até +{{baseBreath, number}} no nível II.",
+      "maxBreath": "Seu fôlego máximo aumenta em {{maxBreath, number}}.",
+      "burnedDamage": "Suas queimaduras causam {{alterationDamagePercent, number}}% a mais de dano, e você resiste a {{alterationResistancePercent, number}}% do dano de congelamento.",
+      "frozenDamage": "Seu congelamento causa {{alterationDamagePercent, number}}% a mais de dano, e você resiste a {{alterationResistancePercent, number}}% do dano de queimadura.",
+      "poisonedDamage": "Seu veneno causa {{alterationDamagePercent, number}}% a mais de dano, e você resiste a {{alterationResistancePercent, number}}% do dano de veneno."
+    },
     "enchantmentCatalog": {
       "title": "Catálogo de encantamentos",
       "attack": "Ataque I a III",
@@ -1201,7 +1215,6 @@
       "compatibleWith": "Compatível com",
       "price": "Custo",
       "discount": "Desconto de mago",
-      "eligibleItems": "Equipamentos elegíveis",
       "money": "Seu dinheiro",
       "status": "Estado",
       "playerLevel": "Seu nível",

@@ -882,6 +882,7 @@
     "staleAction": "The situation has changed. The city actions have been refreshed.",
     "notEnoughMoney": "Not enough money",
     "free": "Free",
+    "enchantFor": "Enchant · {{cost}}",
     "disenchanted": {
       "title": "Enchantment removed",
       "description": "Mernil removed {{enchantment}} without asking for anything in return."
@@ -1067,6 +1068,19 @@
       "catchUpSleep": "Catches up on {{time}} of sleep",
       "veilSetting": "Brann's veil is waiting for its crystals"
     },
+    "enchantmentEffects": {
+      "pvpAttack": "Your attacks deal more damage to other players, up to +{{targetedAttackPercent, number}}% at level III. No effect on monsters.",
+      "pveAttack": "Your attacks deal more damage to monsters, up to +{{targetedAttackPercent, number}}% at level III. No effect on other players.",
+      "allAttack": "All your attacks deal more damage, up to +{{attackPercent, number}}% at level III.",
+      "defense": "You take less damage, up to −{{damageTakenPercent, number}}% at level III.",
+      "speed": "You gain speed, up to +{{speedPercent, number}}% at level III.",
+      "maxEnergy": "Your maximum energy increases, up to +{{energyPercent, number}}% at level III.",
+      "baseBreath": "You start fights with more breath, up to +{{baseBreath, number}} at level II.",
+      "maxBreath": "Your maximum breath increases by {{maxBreath, number}}.",
+      "burnedDamage": "Your burns deal {{alterationDamagePercent, number}}% more damage, and you resist {{alterationResistancePercent, number}}% of frost damage.",
+      "frozenDamage": "Your frost deals {{alterationDamagePercent, number}}% more damage, and you resist {{alterationResistancePercent, number}}% of burn damage.",
+      "poisonedDamage": "Your poison deals {{alterationDamagePercent, number}}% more damage, and you resist {{alterationResistancePercent, number}}% of poison damage."
+    },
     "enchantmentCatalog": {
       "title": "Enchantment catalog",
       "attack": "Attack I to III",
@@ -1201,7 +1215,6 @@
       "compatibleWith": "Compatible with",
       "price": "Cost",
       "discount": "Mage discount",
-      "eligibleItems": "Eligible equipment",
       "money": "Your money",
       "status": "Status",
       "playerLevel": "Your level",

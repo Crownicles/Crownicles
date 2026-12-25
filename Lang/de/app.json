@@ -882,6 +882,7 @@
     "staleAction": "Die Lage hat sich geändert. Die Aktionen in der Stadt wurden aktualisiert.",
     "notEnoughMoney": "Nicht genug Geld",
     "free": "Gratis",
+    "enchantFor": "Verzaubern · {{cost}}",
     "disenchanted": {
       "title": "Verzauberung entfernt",
       "description": "Mernil hat {{enchantment}} entfernt, ohne etwas dafür zu verlangen."
@@ -1067,6 +1068,19 @@
       "catchUpSleep": "Holt {{time}} Schlaf nach",
       "veilSetting": "Branns Schleier wartet auf seine Kristalle"
     },
+    "enchantmentEffects": {
+      "pvpAttack": "Ihre Angriffe richten mehr Schaden bei anderen Spielern an, bis zu +{{targetedAttackPercent, number}} % auf Stufe III. Keine Wirkung auf Monster.",
+      "pveAttack": "Ihre Angriffe richten mehr Schaden bei Monstern an, bis zu +{{targetedAttackPercent, number}} % auf Stufe III. Keine Wirkung auf andere Spieler.",
+      "allAttack": "Alle Ihre Angriffe richten mehr Schaden an, bis zu +{{attackPercent, number}} % auf Stufe III.",
+      "defense": "Sie erleiden weniger Schaden, bis zu −{{damageTakenPercent, number}} % auf Stufe III.",
+      "speed": "Sie werden schneller, bis zu +{{speedPercent, number}} % auf Stufe III.",
+      "maxEnergy": "Ihre maximale Energie steigt, bis zu +{{energyPercent, number}} % auf Stufe III.",
+      "baseBreath": "Sie beginnen Kämpfe mit mehr Atem, bis zu +{{baseBreath, number}} auf Stufe II.",
+      "maxBreath": "Ihr maximaler Atem steigt um {{maxBreath, number}}.",
+      "burnedDamage": "Ihre Verbrennungen richten {{alterationDamagePercent, number}} % mehr Schaden an, und Sie widerstehen {{alterationResistancePercent, number}} % des Frostschadens.",
+      "frozenDamage": "Ihr Frost richtet {{alterationDamagePercent, number}} % mehr Schaden an, und Sie widerstehen {{alterationResistancePercent, number}} % des Verbrennungsschadens.",
+      "poisonedDamage": "Ihr Gift richtet {{alterationDamagePercent, number}} % mehr Schaden an, und Sie widerstehen {{alterationResistancePercent, number}} % des Giftschadens."
+    },
     "enchantmentCatalog": {
       "title": "Katalog der Verzauberungen",
       "attack": "Angriff I bis III",
@@ -1201,7 +1215,6 @@
       "compatibleWith": "Geeignet für",
       "price": "Kosten",
       "discount": "Magierrabatt",
-      "eligibleItems": "Geeignete Ausrüstung",
       "money": "Ihr Geld",
       "status": "Status",
       "playerLevel": "Ihr Level",

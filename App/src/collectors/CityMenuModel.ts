@@ -184,10 +184,23 @@ function navigationItem(view: Exclude<CitySubmenu, "inn">, key: string): CityNav
 	};
 }
 
-function homeNavigationItem(homeOwned: NonNullable<CityMobileSnapshot["home"]>["owned"]): CityNavigationItem {
+type OwnedHome = NonNullable<CityMobileSnapshot["home"]>["owned"];
+
+/** The roof the player has in this city: their house, or the apartment standing in for it. */
+export function ownedHomeSign(homeOwned: OwnedHome): Pick<CityNavigationItem, "iconPath" | "title"> {
+	return homeOwned?.isApartment
+		? {
+			iconPath: "city.apartmentNotary.menu", title: i18n.t("app:city.labels.apartment")
+		}
+		: {
+			iconPath: homeIconPath(homeOwned?.level), title: i18n.t("app:city.labels.home")
+		};
+}
+
+function homeNavigationItem(homeOwned: OwnedHome): CityNavigationItem {
 	const apartment = homeOwned?.isApartment === true;
 	return {
-		kind: "navigation", key: "home", view: "home", iconPath: homeIconPath(homeOwned?.level), title: i18n.t(apartment ? "app:city.labels.apartment" : "app:city.labels.home"), subtitle: i18n.t(apartment ? "commands:report.city.homes.goToOwnedApartmentDescription" : "commands:report.city.homes.goToOwnedHomeDescription", { level: homeOwned?.level })
+		kind: "navigation", key: "home", view: "home", ...ownedHomeSign(homeOwned), subtitle: i18n.t(apartment ? "commands:report.city.homes.goToOwnedApartmentDescription" : "commands:report.city.homes.goToOwnedHomeDescription", { level: homeOwned?.level })
 	};
 }
 

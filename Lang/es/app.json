@@ -882,6 +882,7 @@
     "staleAction": "La situación ha cambiado. Las acciones de la ciudad se han actualizado.",
     "notEnoughMoney": "No tienes suficiente dinero",
     "free": "Gratis",
+    "enchantFor": "Encantar · {{cost}}",
     "disenchanted": {
       "title": "Encantamiento eliminado",
       "description": "Mernil ha retirado {{enchantment}} sin pedir nada a cambio."
@@ -1067,6 +1068,19 @@
       "catchUpSleep": "Recupera {{time}} de sueño",
       "veilSetting": "El velo de Brann espera sus cristales"
     },
+    "enchantmentEffects": {
+      "pvpAttack": "Sus ataques hacen más daño a otros jugadores, hasta +{{targetedAttackPercent, number}} % en el nivel III. Sin efecto contra los monstruos.",
+      "pveAttack": "Sus ataques hacen más daño a los monstruos, hasta +{{targetedAttackPercent, number}} % en el nivel III. Sin efecto contra otros jugadores.",
+      "allAttack": "Todos sus ataques hacen más daño, hasta +{{attackPercent, number}} % en el nivel III.",
+      "defense": "Recibe menos daño, hasta −{{damageTakenPercent, number}} % en el nivel III.",
+      "speed": "Gana velocidad, hasta +{{speedPercent, number}} % en el nivel III.",
+      "maxEnergy": "Su energía máxima aumenta, hasta +{{energyPercent, number}} % en el nivel III.",
+      "baseBreath": "Empieza los combates con más aliento, hasta +{{baseBreath, number}} en el nivel II.",
+      "maxBreath": "Su aliento máximo aumenta en {{maxBreath, number}}.",
+      "burnedDamage": "Sus quemaduras hacen un {{alterationDamagePercent, number}} % más de daño y usted resiste el {{alterationResistancePercent, number}} % del daño por congelación.",
+      "frozenDamage": "Su congelación hace un {{alterationDamagePercent, number}} % más de daño y usted resiste el {{alterationResistancePercent, number}} % del daño por quemaduras.",
+      "poisonedDamage": "Su veneno hace un {{alterationDamagePercent, number}} % más de daño y usted resiste el {{alterationResistancePercent, number}} % del daño por veneno."
+    },
     "enchantmentCatalog": {
       "title": "Catálogo de encantamientos",
       "attack": "Ataque I a III",
@@ -1201,7 +1215,6 @@
       "compatibleWith": "Compatible con",
       "price": "Coste",
       "discount": "Descuento de mago",
-      "eligibleItems": "Equipamiento apto",
       "money": "Tu dinero",
       "status": "Estado",
       "playerLevel": "Tu nivel",

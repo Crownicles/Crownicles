@@ -882,6 +882,7 @@
     "staleAction": "La situazione è cambiata. Le azioni della città sono state aggiornate.",
     "notEnoughMoney": "Denaro insufficiente",
     "free": "Gratis",
+    "enchantFor": "Incantare · {{cost}}",
     "disenchanted": {
       "title": "Incantesimo rimosso",
       "description": "Mernil ha rimosso {{enchantment}} senza chiedere nulla in cambio."
@@ -1067,6 +1068,19 @@
       "catchUpSleep": "Recupera {{time}} di sonno",
       "veilSetting": "Il velo di Brann attende i suoi cristalli"
     },
+    "enchantmentEffects": {
+      "pvpAttack": "I vostri attacchi infliggono più danni agli altri giocatori, fino a +{{targetedAttackPercent, number}} % al livello III. Nessun effetto sui mostri.",
+      "pveAttack": "I vostri attacchi infliggono più danni ai mostri, fino a +{{targetedAttackPercent, number}} % al livello III. Nessun effetto sugli altri giocatori.",
+      "allAttack": "Tutti i vostri attacchi infliggono più danni, fino a +{{attackPercent, number}} % al livello III.",
+      "defense": "Subite meno danni, fino a −{{damageTakenPercent, number}} % al livello III.",
+      "speed": "Guadagnate velocità, fino a +{{speedPercent, number}} % al livello III.",
+      "maxEnergy": "La vostra energia massima aumenta, fino a +{{energyPercent, number}} % al livello III.",
+      "baseBreath": "Iniziate i combattimenti con più fiato, fino a +{{baseBreath, number}} al livello II.",
+      "maxBreath": "Il vostro fiato massimo aumenta di {{maxBreath, number}}.",
+      "burnedDamage": "Le vostre bruciature infliggono il {{alterationDamagePercent, number}} % di danni in più e resistete al {{alterationResistancePercent, number}} % dei danni da gelo.",
+      "frozenDamage": "Il vostro gelo infligge il {{alterationDamagePercent, number}} % di danni in più e resistete al {{alterationResistancePercent, number}} % dei danni da bruciatura.",
+      "poisonedDamage": "Il vostro veleno infligge il {{alterationDamagePercent, number}} % di danni in più e resistete al {{alterationResistancePercent, number}} % dei danni da veleno."
+    },
     "enchantmentCatalog": {
       "title": "Catalogo degli incantesimi",
       "attack": "Attacco da I a III",
@@ -1201,7 +1215,6 @@
       "compatibleWith": "Compatibile con",
       "price": "Costo",
       "discount": "Sconto mago",
-      "eligibleItems": "Equipaggiamenti idonei",
       "money": "Il vostro denaro",
       "status": "Stato",
       "playerLevel": "Il vostro livello",

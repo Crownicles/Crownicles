@@ -1,11 +1,10 @@
 import { ReactNode } from "react";
-import {
-	Text, View
-} from "react-native";
+import { View } from "react-native";
 import { AppIcons } from "@/src/AppIcons";
 import { Theme } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
+import { TwemojiText } from "@/src/design/TwemojiText";
 
 /** One thing a purchase brings, drawn with the game emoji of what it is. */
 export type Benefit = {
@@ -42,8 +41,8 @@ function BenefitRow({ benefit }: { benefit: Benefit }): ReactNode {
 	return <View style={styles.row} testID="benefit">
 		<View style={styles.tile}>{emoji ? <TwemojiIcon emoji={emoji} size={TILE_EMOJI_SIZE} /> : null}</View>
 		<View style={styles.body}>
-			<Text style={styles.title}>{benefit.title}</Text>
-			<Text style={styles.description}>{benefit.description}</Text>
+			<TwemojiText textStyle={styles.title}>{benefit.title}</TwemojiText>
+			<TwemojiText textStyle={styles.description}>{benefit.description}</TwemojiText>
 		</View>
 	</View>;
 }

@@ -2,6 +2,7 @@ import {
 	CITY_BLACKSMITH_LIMITS, CITY_REACTION_KINDS, CityMobileSnapshot, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
 import { submenuSections } from "@/src/collectors/CitySubmenuSections";
+import { ownedHomeSign } from "@/src/collectors/CityMenuModel";
 import type {
 	CityEntry, CityListItem
 } from "@/src/collectors/CityCollector";
@@ -63,5 +64,17 @@ describe("blacksmith anvil", () => {
 		const sections = submenuSections("blacksmith", [], blacksmith({}), deps);
 
 		expect(sections.every(section => section.items.length === 0)).toBe(true);
+	});
+});
+
+describe("the roof the player has in a city", () => {
+	it("is an apartment under its own name, not the house standing elsewhere", () => {
+		const home = {
+			level: 4, isApartment: true
+		} as Parameters<typeof ownedHomeSign>[0];
+		expect(ownedHomeSign(home).title).toBe("Votre logis");
+		expect(ownedHomeSign({
+			...home!, isApartment: false
+		}).title).toBe("Votre maison");
 	});
 });

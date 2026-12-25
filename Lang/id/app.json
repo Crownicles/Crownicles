@@ -882,6 +882,7 @@
     "staleAction": "Situasinya sudah berubah. Pilihan tindakan di kota telah diperbarui.",
     "notEnoughMoney": "Uang tidak cukup",
     "free": "Gratis",
+    "enchantFor": "Sihir · {{cost}}",
     "disenchanted": {
       "title": "Mantra dihapus",
       "description": "Mernil melepas {{enchantment}} tanpa meminta imbalan apa pun."
@@ -1067,6 +1068,19 @@
       "catchUpSleep": "Menebus kurang tidur selama {{time}}",
       "veilSetting": "Selubung Brann menunggu kristalnya"
     },
+    "enchantmentEffects": {
+      "pvpAttack": "Seranganmu lebih kuat terhadap pemain lain, hingga +{{targetedAttackPercent, number}}% di level III. Tidak berpengaruh pada monster.",
+      "pveAttack": "Seranganmu lebih kuat terhadap monster, hingga +{{targetedAttackPercent, number}}% di level III. Tidak berpengaruh pada pemain lain.",
+      "allAttack": "Semua seranganmu lebih kuat, hingga +{{attackPercent, number}}% di level III.",
+      "defense": "Kamu menerima lebih sedikit kerusakan, hingga −{{damageTakenPercent, number}}% di level III.",
+      "speed": "Kecepatanmu bertambah, hingga +{{speedPercent, number}}% di level III.",
+      "maxEnergy": "Energi maksimummu bertambah, hingga +{{energyPercent, number}}% di level III.",
+      "baseBreath": "Kamu memulai pertarungan dengan lebih banyak napas, hingga +{{baseBreath, number}} di level II.",
+      "maxBreath": "Napas maksimummu bertambah {{maxBreath, number}}.",
+      "burnedDamage": "Luka bakarmu {{alterationDamagePercent, number}}% lebih kuat, dan kamu menahan {{alterationResistancePercent, number}}% kerusakan beku.",
+      "frozenDamage": "Bekumu {{alterationDamagePercent, number}}% lebih kuat, dan kamu menahan {{alterationResistancePercent, number}}% kerusakan luka bakar.",
+      "poisonedDamage": "Racunmu {{alterationDamagePercent, number}}% lebih kuat, dan kamu menahan {{alterationResistancePercent, number}}% kerusakan racun."
+    },
     "enchantmentCatalog": {
       "title": "Katalog mantra",
       "attack": "Serangan I sampai III",
@@ -1201,7 +1215,6 @@
       "compatibleWith": "Cocok untuk",
       "price": "Biaya",
       "discount": "Diskon penyihir",
-      "eligibleItems": "Perlengkapan yang memenuhi syarat",
       "money": "Uangmu",
       "status": "Status",
       "playerLevel": "Levelmu",

@@ -11,7 +11,11 @@ import {
 import {
 	Benefit, Benefits
 } from "@/src/components/Benefits";
-import { formatNumber } from "@/src/display/Amounts";
+import {
+	formatMoneyAndGems, formatNumber
+} from "@/src/display/Amounts";
+import { enchantmentEffect } from "@/src/collectors/CityGuildItems";
+import { Sparkles } from "@/src/design/FightIcons";
 import { firstHomeBenefits } from "@/src/collectors/FirstHomeBenefits";
 import { Story } from "@/src/design/Story";
 import { i18n } from "@/src/translations/i18n";
@@ -87,11 +91,23 @@ export function cityRowDetails(reaction: ReactionCollectorReaction, snapshot: Ci
 	if (reaction.type === CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY) {
 		return guildDomainDetails(snapshot);
 	}
+	if (reaction.type === CITY_REACTION_KINDS.ENCHANT && snapshot?.enchanter) {
+		return <Story>{enchantmentEffect(snapshot.enchanter.enchantmentId)}</Story>;
+	}
 	const benefits = rowBenefits(reaction, snapshot);
 	return benefits.length > 0 ? <Benefits items={benefits} /> : null;
 }
 
+function enchantConfirm(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): RowConfirm | undefined {
+	const cost = snapshot?.enchanter?.enchantmentCost;
+	return reaction.type === CITY_REACTION_KINDS.ENCHANT && cost
+		? {
+			label: i18n.t("app:city.enchantFor", { cost: formatMoneyAndGems(cost.money, cost.gems) }), icon: Sparkles
+		}
+		: undefined;
+}
+
 /** The craftsman's own word on the confirm button: upgrade, buy and upgrade, or dismantle. */
 export function cityRowConfirm(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): RowConfirm | undefined {
-	return cityUpgradeConfirm(reaction, snapshot) ?? cityRecycleConfirm(reaction, snapshot);
+	return cityUpgradeConfirm(reaction, snapshot) ?? cityRecycleConfirm(reaction, snapshot) ?? enchantConfirm(reaction, snapshot);
 }

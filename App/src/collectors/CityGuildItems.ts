@@ -32,3 +32,8 @@ export function enchantmentCatalogItems(): CityListItem[] {
 		kind: "info" as const, key: `enchantment-${entry.key}`, iconPath: entry.iconPath, title: i18n.t(entry.titleKey), subtitle: i18n.t(entry.subtitleKey, enchantments)
 	}));
 }
+
+/** What an enchantment does in a fight, told in full before it is paid for. Its level is the last character of its identifier. */
+export function enchantmentEffect(enchantmentId: string): string {
+	return i18n.t(`app:city.enchantmentEffects.${enchantmentId.replace(/\d+$/u, "")}`, gameRules().enchantments);
+}

@@ -7,7 +7,7 @@ import { AppIcons } from "@/src/AppIcons";
 import { useCitySnapshotSummary } from "@/src/collectors/CitySnapshotSummary";
 import { citySnapshotNote } from "@/src/collectors/CitySnapshotNote";
 import {
-	gardenPlotItems, homeFeatureItems, homeIconPath
+	gardenPlotItems, homeFeatureItems
 } from "@/src/collectors/CityHomeItems";
 import { enchantmentCatalogItems } from "@/src/collectors/CityGuildItems";
 import {
@@ -21,7 +21,7 @@ import {
 	cityReactionAvailable, cityRowIcon, cityRowTitle, iconForPath
 } from "@/src/collectors/CityRowPresentation";
 import {
-	cityNavigationMeta, submenuTitle
+	cityNavigationMeta, submenuTitle, ownedHomeSign
 } from "@/src/collectors/CityMenuModel";
 import { CitySection } from "@/src/collectors/CityRows";
 import { submenuSections } from "@/src/collectors/CitySubmenuSections";
@@ -58,7 +58,7 @@ function submenuIcon(view: CitySubmenu, snapshot?: CityMobileSnapshot): string |
 		return AppIcons.getIconOrNull("city.inn");
 	}
 	if (view === "home") {
-		return AppIcons.getIconOrNull(homeIconPath(snapshot?.home?.owned?.level));
+		return AppIcons.getIconOrNull(ownedHomeSign(snapshot?.home?.owned).iconPath);
 	}
 	return AppIcons.getIconOrNull(cityNavigationMeta(view).iconPath);
 }
@@ -89,7 +89,7 @@ function SubmenuHeading({
 	return <Standing
 		{...icon ? { emblem: <TwemojiIcon emoji={icon} size={SUBMENU_EMBLEM_SIZE} /> } : {}}
 		caption={details.eyebrow}
-		title={plainStory(details.title)}
+		title={view === "home" ? ownedHomeSign(snapshot?.home?.owned).title : plainStory(details.title)}
 		{...details.subtitle ? { subtitle: plainStory(details.subtitle) } : {}}
 		{...WARM_SUBMENUS.has(view)
 			? {

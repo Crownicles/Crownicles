@@ -25,7 +25,7 @@ import {
 	missingMaterialUnits, upgradeForReaction
 } from "@/src/collectors/CityUpgrades";
 import {
-	formatMoney, formatMoneyAndGems
+	formatMoney
 } from "@/src/display/Amounts";
 import { i18n } from "@/src/translations/i18n";
 
@@ -159,7 +159,7 @@ function contextualSubtitle(reaction: ReactionCollectorReaction, snapshot: CityM
 }
 
 function enchantSubtitle(snapshot: CityMobileSnapshot | undefined): string | undefined {
-	return snapshot?.enchanter ? `${AppIcons.getIcon(`enchantmentTypes.${snapshot.enchanter.enchantmentType}`)} ${i18n.t(`items:enchantments.${snapshot.enchanter.enchantmentId}`)} · ${formatMoneyAndGems(snapshot.enchanter.enchantmentCost.money, snapshot.enchanter.enchantmentCost.gems)}` : undefined;
+	return snapshot?.enchanter ? `${AppIcons.getIcon(`enchantmentTypes.${snapshot.enchanter.enchantmentType}`)} ${i18n.t(`items:enchantments.${snapshot.enchanter.enchantmentId}`)}` : undefined;
 }
 
 /** Ready, or how many materials the blacksmith will sell: the full list waits in the unfolded row. */
