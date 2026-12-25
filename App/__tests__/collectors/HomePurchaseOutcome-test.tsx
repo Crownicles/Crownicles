@@ -5,14 +5,17 @@ import {
 	HOME_PURCHASES, HomePurchaseRes
 } from "ws-packets/src/fromServer/home/HomePurchaseRes";
 import { HomePurchaseOutcome } from "@/src/collectors/HomePurchaseOutcome";
+import { HomePurchase } from "@/src/store/useHomePurchaseOutcome";
 
 jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 	getIcon: (): string => "", getIconOrNull: (): null => null
 } }));
 jest.mock("@/src/translations/i18n", () => ({ i18n: { t: (key: string, options?: object): string => options ? `${key} ${JSON.stringify(options)}` : key } }));
 
-function purchase(data: Omit<HomePurchaseRes, "wireName">): HomePurchaseRes {
-	return Object.assign(new HomePurchaseRes(), data);
+function purchase(data: Omit<HomePurchaseRes, "wireName">, home?: HomePurchase["home"]): HomePurchase {
+	return {
+		packet: Object.assign(new HomePurchaseRes(), data), ...home ? { home } : {}
+	};
 }
 
 describe("home purchase celebration", () => {
@@ -41,6 +44,26 @@ describe("home purchase celebration", () => {
 			purchase: HOME_PURCHASES.HOME, cost: 1000, homeLevel: 1
 		})} onContinue={jest.fn()} />);
 		expect(screen.getByText("app:city.firstHome.apartments.title")).toBeTruthy();
+	});
+
+	it("speaks of the stove again when it was promised before the purchase, and only then", async () => {
+		const apartment = {
+			purchase: HOME_PURCHASES.APARTMENT, cost: 12000, mapLocationId: 23, isRented: false
+		};
+		const view = await render(<HomePurchaseOutcome outcome={purchase(apartment, {
+			mapLocationId: 4, level: 3, hasCooking: true
+		})} onContinue={jest.fn()} />);
+		expect(screen.getByText("app:city.apartmentBenefits.cooking.title {}")).toBeTruthy();
+
+		for (const home of [
+			{
+				mapLocationId: 4, level: 1, hasCooking: false
+			},
+			undefined
+		]) {
+			await view.rerender(<HomePurchaseOutcome outcome={purchase(apartment, home)} onContinue={jest.fn()} />);
+			expect(screen.queryByText("app:city.apartmentBenefits.cooking.title {}")).toBeNull();
+		}
 	});
 
 	it("tells what a foothold opens, and what a let apartment earns", async () => {

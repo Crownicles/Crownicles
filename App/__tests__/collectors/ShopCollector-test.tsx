@@ -23,7 +23,7 @@ jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 
 /** Positions in Lib's ShopItemType enum. */
 const SHOP_ITEMS = {
-	DAILY_POTION: 0, RANDOM_ITEM: 1, WOOD_COMMON_BUNDLE: 25
+	DAILY_POTION: 0, RANDOM_ITEM: 1, MONEY_MOUTH_BADGE: 5, WOOD_COMMON_BUNDLE: 25
 } as const;
 const RANDOM_ITEM_PRICE = 2_500;
 
@@ -67,6 +67,24 @@ async function renderShop(collector: ReactionCollectorCreation): Promise<jest.Mo
 
 describe("city shop", () => {
 	afterEach(() => jest.restoreAllMocks());
+
+	it("says the rate of a gem beside the purse, and no longer with the badge", async () => {
+		await renderShop(shop(90_000, [
+			{
+				shopItemId: SHOP_ITEMS.MONEY_MOUTH_BADGE, shopCategoryId: "permanentItem", amount: 1, price: 75_000
+			}
+		], { gemToMoneyRatio: 4_512 }));
+		expect(screen.getByText("Cours du jour d'une gemme")).toBeTruthy();
+		expect(screen.getAllByText(/4.512/u)).toHaveLength(1);
+		await fireEvent.press(screen.getByText(/Fortune du royaume/u));
+		expect(screen.getByText(/Vous recevrez le badge automatiquement/u)).toBeTruthy();
+		expect(screen.getAllByText(/4.512/u)).toHaveLength(1);
+	});
+
+	it("shows no rate in a shop that does not deal in gems", async () => {
+		await renderShop(shop(90_000, [RANDOM_ITEM]));
+		expect(screen.queryByText("Cours du jour d'une gemme")).toBeNull();
+	});
 
 	it("opens on the commerce and the purse, every price on its row and no button to aim for", async () => {
 		await renderShop(shop(16_156, [RANDOM_ITEM, DAILY_POTION], { remainingPotions: 4 }));

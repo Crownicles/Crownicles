@@ -2084,11 +2084,11 @@
       },
       "woodCommonBundle": {
         "name": "{emote:shopItems.woodCommonBundle} Brennholz",
-        "info": "Gewöhnliches Holz, das sich perfekt dazu eignet, Ihren Küchenherd zu befeuern."
+        "info": "Zufällig ausgewähltes gewöhnliches Holz, das sich perfekt dazu eignet, Ihren Küchenherd zu befeuern."
       },
       "woodUncommonBundle": {
         "name": "{emote:shopItems.woodUncommonBundle} Bearbeitetes Holz",
-        "info": "Holz von mittlerer Qualität, das als Zutat in einigen Rezepten nützlich ist."
+        "info": "Zufällig ausgewähltes Holz von mittlerer Qualität, das als Zutat in einigen Rezepten nützlich ist."
       },
       "randomMaterialPack": {
         "name": "{emote:shopItems.randomMaterialPack} Materialpaket",

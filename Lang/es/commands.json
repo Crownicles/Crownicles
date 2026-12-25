@@ -2084,11 +2084,11 @@
       },
       "woodCommonBundle": {
         "name": "{emote:shopItems.woodCommonBundle} Leña",
-        "info": "Madera común, perfecta para avivar los fogones de tu cocina."
+        "info": "Madera común elegida al azar, perfecta para avivar los fogones de tu cocina."
       },
       "woodUncommonBundle": {
         "name": "{emote:shopItems.woodUncommonBundle} Madera trabajada",
-        "info": "Madera de calidad intermedia, útil como ingrediente en ciertas recetas."
+        "info": "Madera de calidad intermedia elegida al azar, útil como ingrediente en ciertas recetas."
       },
       "randomMaterialPack": {
         "name": "{emote:shopItems.randomMaterialPack} Lote de materiales",
