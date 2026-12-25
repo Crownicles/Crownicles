@@ -12,7 +12,8 @@ export class CommandPlayerSearchPacketReq extends CrowniclesPacket {
 	purpose!: PlayerSearchPurpose;
 }
 
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
+/** Sent to the app only: Discord has its own way to pick a player. */
+@sendablePacket(PacketDirection.NONE)
 export class CommandPlayerSearchPacketRes extends CrowniclesPacket {
 	players!: FoundPlayer[];
 }
