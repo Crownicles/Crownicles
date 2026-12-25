@@ -614,7 +614,7 @@
     "descriptions": {
       "unknownItem": "questo oggetto",
       "destination": "Scegliete la prossima tappa della vostra avventura.",
-      "destinationBiomes": "Scegliete la prossima tappa della vostra avventura. I terreni indicati sono quelli che il vostro animale potrà esplorarvi in spedizione.",
+      "destinationBiomes": "Scegliete la prossima tappa della vostra avventura. L'immagine mostra i terreni che il vostro animale potrà esplorarvi in spedizione.",
       "unknownDuration": "Durata sconosciuta"
     },
     "shop": {
@@ -2089,6 +2089,11 @@
     "destination": "Destinazione",
     "duration": "Durata",
     "risk": "Rischio",
+    "stats": {
+      "risk": "Rischio: {{value}}",
+      "terrain": "Terreno: {{value}}",
+      "reward": "Ricompense: {{value}}"
+    },
     "provisions": "{{pet}} · {{rations}} nella gilda",
     "noProvisions": "{{pet}} · nessuna provvista di gilda",
     "cloneBonus": "Artefatto leggendario",

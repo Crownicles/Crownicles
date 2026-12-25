@@ -614,7 +614,7 @@
     "descriptions": {
       "unknownItem": "item ini",
       "destination": "Pilih tahap berikutnya dari petualanganmu.",
-      "destinationBiomes": "Pilih tahap berikutnya dari petualanganmu. Medan yang tertera adalah medan yang bisa dijelajahi peliharaanmu di sana saat ekspedisi.",
+      "destinationBiomes": "Pilih tahap berikutnya dari petualanganmu. Gambarnya menunjukkan medan yang bisa dijelajahi peliharaanmu di sana saat ekspedisi.",
       "unknownDuration": "Durasi tidak diketahui"
     },
     "shop": {
@@ -2089,6 +2089,11 @@
     "destination": "Tujuan",
     "duration": "Durasi",
     "risk": "Risiko",
+    "stats": {
+      "risk": "Risiko: {{value}}",
+      "terrain": "Medan: {{value}}",
+      "reward": "Hadiah: {{value}}"
+    },
     "provisions": "{{pet}} · {{rations}} di guild",
     "noProvisions": "{{pet}} · tidak ada bekal guild",
     "cloneBonus": "Artefak legendaris",

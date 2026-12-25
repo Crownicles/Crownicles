@@ -16,7 +16,7 @@ import {
 	collectorDescription, collectorTitle, isChoosable, reactionLabel
 } from "@/src/collectors/CollectorLabels";
 import {
-	ActionBanner, ChoiceAction
+	ActionBanner, ChoiceAction, ChoiceScenery
 } from "@/src/design/Sections";
 import {
 	Check, LucideIcon
@@ -25,6 +25,12 @@ import { Theme } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 import { clockTime } from "@/src/display/Clock";
 import { TwemojiText } from "@/src/design/TwemojiText";
+import {
+	BiomeScenery, hasBiomeScenery
+} from "@/src/components/BiomeScenery";
+import {
+	destinationDuration, destinationName, isDestinationReaction
+} from "@/src/display/Destinations";
 
 export function useSecondsLeft(endTime: number): number {
 	const [secondsLeft, setSecondsLeft] = useState(() => Math.max(0, Math.ceil((endTime - Date.now()) / 1000)));
@@ -123,6 +129,18 @@ export function countdownLabel(secondsLeft: number, submitting: boolean): string
 		: i18n.t("app:collector.timeLeft", { seconds: secondsLeft });
 }
 
+/** A place shows the landscapes its label names, so only its name and how far it is are left to read. */
+function choiceScenery(reaction: IndexedChoice["reaction"]): ChoiceScenery | undefined {
+	if (!isDestinationReaction(reaction) || !hasBiomeScenery(reaction.data.biomes)) {
+		return undefined;
+	}
+	return {
+		picture: <BiomeScenery biomes={reaction.data.biomes} />,
+		name: destinationName(reaction.data),
+		detail: destinationDuration(reaction.data)
+	};
+}
+
 function CollectorChoiceRow({
 	choice, collector, locked, onChoose
 }: {
@@ -142,6 +160,7 @@ function CollectorChoiceRow({
 			}
 		}}
 		label={reactionLabel(choice.reaction, collector.data)}
+		scenery={choiceScenery(choice.reaction)}
 	/>;
 }
 

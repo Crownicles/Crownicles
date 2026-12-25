@@ -12,7 +12,9 @@ import { formatLongDurationMinutes } from "@/src/display/ItemEffects";
 import { formatNumber } from "@/src/display/Amounts";
 import { missionDate } from "@/src/display/Missions";
 import { useSecondsLeft } from "@/src/collectors/CollectorPrompt";
-import { capitalized } from "@/src/display/Affections";
+import {
+	capitalized, uncapitalized
+} from "@/src/display/Affections";
 import { i18n } from "@/src/translations/i18n";
 import {
 	ExpandableList, Fact, Gauge
@@ -85,10 +87,10 @@ const useOptionStyles = createStyles(colors => ({
 		flexDirection: "row", flexWrap: "wrap", columnGap: Theme.spacing.md, rowGap: 2
 	},
 	stat: {
-		flexDirection: "row", alignItems: "center", gap: 4
+		maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: 4
 	},
 	statText: {
-		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted
+		flexShrink: 1, fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted
 	},
 	plain: {},
 	warning: { color: colors.redInk },
@@ -100,31 +102,46 @@ function ladderTone(ladder: readonly string[], category: string, threshold: numb
 	return ladder.indexOf(category) >= threshold ? tone : STAT_TONES.PLAIN;
 }
 
-/** What Discord writes under each destination, reduced to its emojis and values so three fit on one screen. */
-function optionStats(option: ExpeditionOption): OptionStat[] {
+type CategoryStat = "risk" | "terrain" | "reward";
+
+/** Risk and terrain share some of their words: each one says what it describes. */
+function categoryText(stat: CategoryStat, category: string): string {
+	return i18n.t(`app:expedition.stats.${stat}`, {
+		value: uncapitalized(i18n.t(`commands:petExpedition.${stat}Categories.${category}`))
+	});
+}
+
+/** What Discord writes under each destination, line by line: what the trip takes, what awaits the pet, what it may bring back. */
+function optionStats(option: ExpeditionOption): OptionStat[][] {
 	return [
-		{
-			key: "duration", emoji: AppIcons.getIcon("expedition.duration"), text: formatLongDurationMinutes(option.displayDurationMinutes), tone: STAT_TONES.PLAIN
-		},
-		{
-			key: "risk", emoji: AppIcons.getIcon(`expedition.risk.${option.riskCategory}`), text: i18n.t(`commands:petExpedition.riskCategories.${option.riskCategory}`), tone: ladderTone(RISK_LADDER, option.riskCategory, FIRST_PERILOUS_RISK, STAT_TONES.WARNING)
-		},
-		{
-			key: "terrain", emoji: AppIcons.getIcon(`expedition.terrain.${option.difficultyCategory}`), text: i18n.t(`commands:petExpedition.terrainCategories.${option.difficultyCategory}`), tone: STAT_TONES.PLAIN
-		},
-		{
-			key: "rewards", emoji: AppIcons.getIcon("expedition.reward"), text: i18n.t(`commands:petExpedition.rewardCategories.${option.rewardCategory}`), tone: ladderTone(REWARD_LADDER, option.rewardCategory, FIRST_GENEROUS_REWARD, STAT_TONES.GOOD)
-		},
-		{
-			key: "food", emoji: AppIcons.getIcon("expedition.food"), text: i18n.t("commands:petExpedition.foodCost", { count: option.foodCost }), tone: STAT_TONES.PLAIN
-		},
-		...option.hasCloneTalismanBonus
-			? [
-				{
-					key: "clone", emoji: AppIcons.getIcon("expedition.cloneTalisman"), text: i18n.t("app:expedition.cloneBonus"), tone: STAT_TONES.BONUS
-				}
-			]
-			: []
+		[
+			{
+				key: "duration", emoji: AppIcons.getIcon("expedition.duration"), text: formatLongDurationMinutes(option.displayDurationMinutes), tone: STAT_TONES.PLAIN
+			},
+			{
+				key: "food", emoji: AppIcons.getIcon("expedition.food"), text: i18n.t("commands:petExpedition.foodCost", { count: option.foodCost }), tone: STAT_TONES.PLAIN
+			}
+		],
+		[
+			{
+				key: "risk", emoji: AppIcons.getIcon(`expedition.risk.${option.riskCategory}`), text: categoryText("risk", option.riskCategory), tone: ladderTone(RISK_LADDER, option.riskCategory, FIRST_PERILOUS_RISK, STAT_TONES.WARNING)
+			},
+			{
+				key: "terrain", emoji: AppIcons.getIcon(`expedition.terrain.${option.difficultyCategory}`), text: categoryText("terrain", option.difficultyCategory), tone: STAT_TONES.PLAIN
+			}
+		],
+		[
+			{
+				key: "rewards", emoji: AppIcons.getIcon("expedition.reward"), text: categoryText("reward", option.rewardCategory), tone: ladderTone(REWARD_LADDER, option.rewardCategory, FIRST_GENEROUS_REWARD, STAT_TONES.GOOD)
+			},
+			...option.hasCloneTalismanBonus
+				? [
+					{
+						key: "clone", emoji: AppIcons.getIcon("expedition.cloneTalisman"), text: i18n.t("app:expedition.cloneBonus"), tone: STAT_TONES.BONUS
+					}
+				]
+				: []
+		]
 	];
 }
 
@@ -147,11 +164,11 @@ export function ExpeditionOptionRow({
 	>
 		<TwemojiIcon emoji={expeditionLocationIcon(option)} size={OPTION_EMBLEM_SIZE} />
 		<View style={styles.body}>
-			<Text style={styles.title} numberOfLines={2}>{capitalized(expeditionLocationTitle(option))}</Text>
-			<View style={styles.stats}>{optionStats(option).map(stat => <View key={stat.key} style={styles.stat}>
+			<Text style={styles.title}>{capitalized(expeditionLocationTitle(option))}</Text>
+			{optionStats(option).map(line => <View key={line[0].key} style={styles.stats}>{line.map(stat => <View key={stat.key} style={styles.stat}>
 				<TwemojiIcon emoji={stat.emoji} size={STAT_EMOJI_SIZE} />
 				<Text style={[styles.statText, styles[stat.tone]]}>{stat.text}</Text>
-			</View>)}</View>
+			</View>)}</View>)}
 			{/* A word or two would not say what the tokens are about: the hint is written out as Discord does. */}
 			{option.hasBonusTokens
 				? <StoryText style={[styles.statText, styles.bonus]} emojiSize={STAT_EMOJI_SIZE}>{i18n.t("commands:petExpedition.expeditionOption.bonusTokens")}</StoryText>

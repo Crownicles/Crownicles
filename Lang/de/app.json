@@ -614,7 +614,7 @@
     "descriptions": {
       "unknownItem": "diesen Gegenstand",
       "destination": "Wählen Sie die nächste Etappe Ihres Abenteuers.",
-      "destinationBiomes": "Wählen Sie die nächste Etappe Ihres Abenteuers. Angegeben sind die Gelände, die Ihr Vertrauter dort auf Expeditionen erkunden kann.",
+      "destinationBiomes": "Wählen Sie die nächste Etappe Ihres Abenteuers. Das Bild zeigt die Gelände, die Ihr Vertrauter dort auf Expeditionen erkunden kann.",
       "unknownDuration": "Unbekannte Dauer"
     },
     "shop": {
@@ -2089,6 +2089,11 @@
     "destination": "Reiseziel",
     "duration": "Dauer",
     "risk": "Risiko",
+    "stats": {
+      "risk": "Risiko: {{value}}",
+      "terrain": "Gelände: {{value}}",
+      "reward": "Belohnungen: {{value}}"
+    },
     "provisions": "{{pet}} · {{rations}} in der Gilde",
     "noProvisions": "{{pet}} · kein Proviant in der Gilde",
     "cloneBonus": "Legendäres Artefakt",

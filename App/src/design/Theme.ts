@@ -180,6 +180,7 @@ export const Theme = {
 		/** An answer to an event, and the disc holding its emoji. */
 		choiceMinHeight: 56,
 		choiceEmblem: 36,
+		choiceScenery: 84,
 		actionButtonMinWidth: 60,
 		headerIcon: 24,
 		travelTrackHeight: 5,

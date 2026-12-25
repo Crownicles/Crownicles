@@ -614,7 +614,7 @@
     "descriptions": {
       "unknownItem": "este objeto",
       "destination": "Escolha a próxima etapa da sua aventura.",
-      "destinationBiomes": "Escolha a próxima etapa da sua aventura. Os terrenos indicados são os que sua mascote poderá explorar lá em expedição.",
+      "destinationBiomes": "Escolha a próxima etapa da sua aventura. A imagem mostra os terrenos que sua mascote poderá explorar lá em expedição.",
       "unknownDuration": "Duração desconhecida"
     },
     "shop": {
@@ -2089,6 +2089,11 @@
     "destination": "Destino",
     "duration": "Duração",
     "risk": "Risco",
+    "stats": {
+      "risk": "Risco: {{value}}",
+      "terrain": "Terreno: {{value}}",
+      "reward": "Recompensas: {{value}}"
+    },
     "provisions": "{{pet}} · {{rations}} na guilda",
     "noProvisions": "{{pet}} · nenhuma provisão de guilda",
     "cloneBonus": "Artefato lendário",
