@@ -104,6 +104,22 @@ function useReadingTime(record: FightLogRecord | undefined, controls: PlaybackCo
 	]);
 }
 
+/**
+ * The outcome is readable as soon as the action appears, so reading runs alongside the animation instead
+ * of after it, and the next action waits for both. A busy phone delivers the two ends at once: neither can
+ * tell the other is over, so moving on is decided from the state they both left.
+ */
+function useNextOnceEnded(record: FightLogRecord | undefined, cursor: PlaybackCursor, onEnded: () => void): void {
+	const next = useEffectEvent(onEnded);
+	const sequence = record?.sequence;
+	const ended = sequence !== undefined && cursor.finishedSequence === sequence && cursor.readSequence === sequence;
+	useEffect(() => {
+		if (ended) {
+			next();
+		}
+	}, [ended, sequence]);
+}
+
 export function useFightPlayback(fight: FightSnapshot, controls: PlaybackControls = {
 	speed: FIGHT_SPEEDS.NORMAL, paused: false
 }): FightPlayback {
@@ -129,27 +145,19 @@ export function useFightPlayback(fight: FightSnapshot, controls: PlaybackControl
 		}
 	};
 
-	/*
-	 * The outcome is readable as soon as the action appears, so reading runs alongside the animation
-	 * instead of after it: whichever of the two ends last moves on to the next action.
-	 */
-	const endPart = (otherEndedAt: number | undefined, ended: (sequence: number) => Partial<PlaybackCursor>) => (): void => {
-		if (!record) {
-			return;
+	const endPart = (ended: (sequence: number) => Partial<PlaybackCursor>) => (): void => {
+		if (record) {
+			setCursor(previous => ({
+				...previous, ...ended(record.sequence)
+			}));
 		}
-		if (otherEndedAt === record.sequence) {
-			complete();
-			return;
-		}
-		setCursor(previous => ({
-			...previous, ...ended(record.sequence)
-		}));
 	};
-	const finishMotion = endPart(cursor.readSequence, sequence => ({
+	const finishMotion = endPart(sequence => ({
 		impactSequence: sequence, finishedSequence: sequence
 	}));
-	const markRead = endPart(cursor.finishedSequence, sequence => ({ readSequence: sequence }));
+	const markRead = endPart(sequence => ({ readSequence: sequence }));
 	useReadingTime(record, controls, markRead);
+	useNextOnceEnded(record, cursor, complete);
 	return {
 		record,
 		status: playbackStatus(fight.status, record, cursor.impactSequence),
