@@ -187,6 +187,8 @@ const listStylesOf = styleGroup(colors => ({
 }));
 
 const factStylesOf = styleGroup(colors => ({
+	/** React Native stands a switch at the top of its row unless told otherwise. */
+	switch: { alignSelf: "center" },
 	fact: {
 		minHeight: 44, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: Theme.spacing.md, paddingVertical: Theme.spacing.md, paddingHorizontal: Theme.spacing.md
 	},
@@ -1382,6 +1384,7 @@ export function SwitchRow({
 	disabled?: boolean;
 	testID?: string;
 }): ReactNode {
+	const styles = useStyles();
 	const colors = useColors();
 	const known = value !== undefined;
 	const set = (next: boolean): void => {
@@ -1400,6 +1403,7 @@ export function SwitchRow({
 		{...testID === undefined ? {} : { testID }}
 		end={known
 			? <Switch
+				style={styles.switch}
 				accessibilityLabel={label}
 				value={value}
 				disabled={disabled}

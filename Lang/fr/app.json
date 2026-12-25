@@ -222,21 +222,21 @@
     "loginTitle": "Se connecter",
     "chooseAccount": "Reprenez votre aventure avec votre compte.",
     "withDiscord": "Continuer avec Discord",
-    "withAccount": "Se connecter par e-mail",
+    "withAccount": "Se connecter par email",
     "createAccount": "Commencer l'aventure",
     "connecting": "Connexion en cours",
     "collision": {
       "caption": "Choix du compte",
       "title": "Deux comptes, une seule adresse",
       "intro": {
-        "discord": "Vous êtes connecté avec Discord, mais un compte Crownicles a aussi été créé avec l'adresse e-mail de votre compte Discord. Une adresse ne peut appartenir qu'à un seul compte.",
-        "email": "Vous êtes connecté avec votre adresse e-mail, mais c'est aussi celle de votre compte Discord, qui possède déjà son propre compte Crownicles. Une adresse ne peut appartenir qu'à un seul compte."
+        "discord": "Vous êtes connecté avec Discord, mais un compte Crownicles a aussi été créé avec l'adresse email de votre compte Discord. Une adresse ne peut appartenir qu'à un seul compte.",
+        "email": "Vous êtes connecté avec votre adresse email, mais c'est aussi celle de votre compte Discord, qui possède déjà son propre compte Crownicles. Une adresse ne peut appartenir qu'à un seul compte."
       },
       "choose": "Quel compte garder ?",
       "deletion": "Le compte que vous ne gardez pas sera supprimé : vous ne pourrez plus vous y connecter, et sa progression ne sera pas transférée.",
       "accounts": {
         "discord": "Compte Discord",
-        "email": "Compte e-mail"
+        "email": "Compte email"
       },
       "current": "Connecté",
       "fields": {
@@ -249,13 +249,13 @@
       "progressionUnavailable": "La progression de ce compte n'est pas disponible pour le moment.",
       "keep": "Garder ce compte",
       "confirmKeep": "Confirmer et supprimer l'autre compte",
-      "proveEmail": "Connexion au compte e-mail demandée pour confirmer",
+      "proveEmail": "Connexion au compte email demandée pour confirmer",
       "proveDiscord": "Connexion à Discord demandée pour continuer sur ce compte",
       "pending": "Vérification et résolution en cours…",
       "keepBoth": {
         "title": "Garder les deux comptes",
-        "explanation": "Connectez-vous au compte e-mail et remplacez son adresse par une autre. Chaque compte aura alors la sienne, et les deux seront conservés.",
-        "action": "Changer l'adresse du compte e-mail",
+        "explanation": "Connectez-vous au compte email et remplacez son adresse par une autre. Chaque compte aura alors la sienne, et les deux seront conservés.",
+        "action": "Changer l'adresse du compte email",
         "awaitingLink": "Un lien de confirmation a été envoyé à la nouvelle adresse. Ouvrez-le, puis revenez ici pour continuer l'aventure.",
         "failed": "L'adresse n'a pas pu être changée. Réessayez dans un instant."
       },
@@ -1051,6 +1051,7 @@
       "cookingScreen": "Préparer des recettes et gérer vos fourneaux",
       "cooking": "Fourneau de niveau {{level}}",
       "homeDetails": "Maison de niveau {{level}} · {{services}}",
+      "apartmentDetails": "Pied-à-terre · {{services}}",
       "mealDetails": "Énergie +{{energy}} {emote:unitValues.energy}",
       "mealUseless": "Votre énergie est déjà au maximum",
       "roomDetails": "Vie +{{health}} {emote:unitValues.health}",

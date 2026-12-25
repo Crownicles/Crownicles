@@ -1051,6 +1051,7 @@
       "cookingScreen": "Rezepte zubereiten und Ihren Herd verwalten",
       "cooking": "Herd Level {{level}}",
       "homeDetails": "Haus Level {{level}} · {{services}}",
+      "apartmentDetails": "Wohnung · {{services}}",
       "mealDetails": "Energie +{{energy}} {emote:unitValues.energy}",
       "mealUseless": "Ihre Energie ist bereits voll",
       "roomDetails": "Leben +{{health}} {emote:unitValues.health}",

@@ -1051,6 +1051,7 @@
       "cookingScreen": "Prepare recipes and manage your stove",
       "cooking": "Level {{level}} stove",
       "homeDetails": "Level {{level}} home · {{services}}",
+      "apartmentDetails": "Apartment · {{services}}",
       "mealDetails": "Energy +{{energy}} {emote:unitValues.energy}",
       "mealUseless": "Your energy is already full",
       "roomDetails": "Health +{{health}} {emote:unitValues.health}",

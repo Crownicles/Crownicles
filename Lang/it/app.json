@@ -1051,6 +1051,7 @@
       "cookingScreen": "Preparare ricette e gestire la vostra stufa",
       "cooking": "Stufa di livello {{level}}",
       "homeDetails": "Casa di livello {{level}} · {{services}}",
+      "apartmentDetails": "Alloggio · {{services}}",
       "mealDetails": "Energia +{{energy}} {emote:unitValues.energy}",
       "mealUseless": "La vostra energia è già al massimo",
       "roomDetails": "Vita +{{health}} {emote:unitValues.health}",

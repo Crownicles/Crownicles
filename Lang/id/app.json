@@ -1051,6 +1051,7 @@
       "cookingScreen": "Siapkan resep dan kelola tungkumu",
       "cooking": "Tungku level {{level}}",
       "homeDetails": "Rumah level {{level}} · {{services}}",
+      "apartmentDetails": "Apartemen · {{services}}",
       "mealDetails": "Energi +{{energy}} {emote:unitValues.energy}",
       "mealUseless": "Energimu sudah penuh",
       "roomDetails": "Nyawa +{{health}} {emote:unitValues.health}",

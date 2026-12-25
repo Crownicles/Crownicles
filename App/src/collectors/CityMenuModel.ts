@@ -430,8 +430,7 @@ function decorateHomeNavigation(state: CityGroupingState, home: CityGroupingOpti
 	state.groups.housing = state.groups.housing.map(item => item.kind === "navigation" && item.view === "home"
 		? {
 			...item,
-			iconPath: homeIconPath(home.level),
-			subtitle: i18n.t("app:city.subtitles.homeDetails", {
+			subtitle: i18n.t(home.isApartment ? "app:city.subtitles.apartmentDetails" : "app:city.subtitles.homeDetails", {
 				level: home.level,
 				services: [
 					home.hasBed ? i18n.t("app:city.summary.bed") : null,
