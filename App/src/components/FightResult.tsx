@@ -42,7 +42,7 @@ const useStyles = createStyles(colors => ({
 		alignItems: "center", paddingTop: 20, paddingBottom: 24, gap: 10
 	},
 	emblem: {
-		width: 80, height: 80, alignItems: "center", justifyContent: "center", backgroundColor: colors.wash, borderRadius: 22, marginBottom: 4
+		width: 80, height: 80, alignItems: "center", justifyContent: "center", backgroundColor: colors.paper, borderRadius: 22, marginBottom: 4
 	},
 	resultTitle: {
 		fontFamily: Theme.fonts.extraBold, fontSize: 30, lineHeight: 36, color: colors.ink, textAlign: "center"
@@ -71,31 +71,35 @@ function GloryReward({ ranking }: { ranking: FightRanking }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
 	const gloryChange = ranking.newGlory - ranking.oldGlory;
-	return <View style={styles.reward}><Medal size={23} color={colors.gold} /><Text style={[styles.rewardValue, { color: gloryChange < 0 ? colors.redInk : colors.greenInk }]}>{formatSignedNumber(gloryChange)}</Text><Text style={styles.rewardLabel}>{i18n.t("app:arena.glory")}</Text></View>;
+	const color = gloryChange < 0 ? colors.redInk : colors.greenInk;
+	return <View style={styles.reward}><Medal size={23} color={colors.gold} /><Text style={[styles.rewardValue, gloryChange !== 0 && { color }]}>{formatSignedNumber(gloryChange)}</Text><Text style={styles.rewardLabel}>{i18n.t("app:arena.glory")}</Text></View>;
+}
+
+function ownRanking(reward: FightReward | null): FightRanking | undefined {
+	return reward?.player1?.isSelf ? reward.player1 : reward?.player2;
 }
 
 function GloryDetails({ ranking }: { ranking: FightRanking }): ReactNode {
-	const styles = useStyles();
-	return <View style={styles.resultDetails}>
+	return <>
 		<Fact label={i18n.t("app:arena.glory")} value={i18n.t("app:arena.gloryChange", {
 			before: ranking.oldGlory, after: formatGlory(ranking.newGlory)
 		})} />
 		<Fact label={i18n.t("app:arena.league")} value={leagueName(ranking.newLeagueId)} />
-	</View>;
+	</>;
 }
 
 /** A fight against a king guard carries no ranking: no glory was at stake. */
 function FightRewards({ reward }: { reward: FightReward }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
-	const ranking = reward.player1?.isSelf ? reward.player1 : reward.player2;
+	const ranking = ownRanking(reward);
 	return <>
 		<View style={styles.rewards}>
 			{ranking ? <GloryReward ranking={ranking} /> : null}
-			<View style={styles.reward}><Coins size={23} color={colors.gold} /><Text style={styles.rewardValue}>{formatNumber(reward.money)}</Text><Text style={styles.rewardLabel}>{i18n.t("app:profile.fields.money")}</Text></View>
-			<View style={styles.reward}><Flag size={23} color={colors.blue} /><Text style={styles.rewardValue}>{formatNumber(reward.points)}</Text><Text style={styles.rewardLabel}>{i18n.t("app:profile.fields.score")}</Text></View>
+			<View style={styles.reward}><Coins size={23} color={colors.gold} /><Text style={styles.rewardValue}>{formatSignedNumber(reward.money)}</Text><Text style={styles.rewardLabel}>{i18n.t("app:profile.fields.money")}</Text></View>
+			<View style={styles.reward}><Flag size={23} color={colors.blue} /><Text style={styles.rewardValue}>{formatSignedNumber(reward.points)}</Text><Text style={styles.rewardLabel}>{i18n.t("app:profile.fields.score")}</Text></View>
 		</View>
-		{ranking ? <GloryDetails ranking={ranking} /> : <Note>{i18n.t("app:arena.kingGuardNoGlory")}</Note>}
+		{ranking ? null : <Note>{i18n.t("app:arena.kingGuardNoGlory")}</Note>}
 		{reward.moneyBlessingBonus ? <StoryNote>{i18n.t("app:inventoryActions.blessingBonus", { bonus: formatMoney(reward.moneyBlessingBonus) })}</StoryNote> : null}
 		{reward.petLoveChange ? <Note>{i18n.t("app:arena.petLove", { count: reward.petLoveChange.loveChange })}</Note> : null}
 	</>;
@@ -169,13 +173,14 @@ export function FightResult({
 }: {
 	result: FightEnd; reward: FightReward | null; monsterReward: MonsterReward | null; friendly: boolean;
 }): ReactNode {
+	const ranking = ownRanking(reward);
 	return <>
 		<ResultBanner result={result} />
 		{reward ? <FightRewards reward={reward} /> : null}
 		{friendly ? <Note>{i18n.t("app:arena.friendlyNoConsequence")}</Note> : null}
 		{monsterReward ? <MonsterRewards reward={monsterReward} /> : null}
 		<ExpandableList>
-			<Fact label={i18n.t("app:arena.turns")} value={formatNumber(result.turns)} />
+			{ranking ? <GloryDetails ranking={ranking} /> : null}
 			{[result.winner, result.loser].map(fighter => <Fact key={fighter.isSelf ? "self" : "opponent"} label={fighterName(fighter)} value={i18n.t("app:profile.formats.progress", {
 				value: fighter.finalEnergy, max: fighter.maxEnergy
 			})} />)}

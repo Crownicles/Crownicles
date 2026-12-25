@@ -11,7 +11,6 @@ import { AppIcons } from "@/src/AppIcons";
 import { soundOfFoundItem } from "@/src/audio/FoundSounds";
 import { Sound } from "@/src/audio/Sounds";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
-import { usePlayerPseudo } from "@/src/collectors/EventOutcomeScreen";
 import { plainStory } from "@/src/display/Markdown";
 import {
 	Toast, ToastValue
@@ -51,19 +50,19 @@ function withBlessing(subtitle: string, bonus: number | undefined): string {
 	return joinLines([subtitle, bonus ? i18n.t("app:inventoryActions.blessingBonus", { bonus: formatMoney(bonus) }) : null]);
 }
 
-/** Same titles as Discord: a potion is destroyed, anything else is sold, and a duplicate find says so. */
+/** A potion is thrown away, anything else is sold, and a duplicate find says so; short, for a line beside the amount. */
 function refusedTitleKey(autoSell: boolean, potion: boolean): string {
 	if (autoSell) {
-		return "commands:sell.soldMessageAlreadyOwnTitle";
+		return "app:inventoryActions.duplicateSold";
 	}
-	return potion ? "commands:sell.potionDestroyedTitle" : "commands:sell.soldMessageTitle";
+	return potion ? "app:inventoryActions.destroyed" : "app:inventoryActions.sold";
 }
 
 function refusedToast({
 	item, autoSell, soldMoney, moneyBlessingBonus
-}: ItemRefusedRes, pseudo: string): OutcomeToast {
+}: ItemRefusedRes): OutcomeToast {
 	const potion = isPotionCategory(item.category);
-	const title = plainStory(i18n.t(refusedTitleKey(autoSell, potion), { pseudo }));
+	const title = i18n.t(refusedTitleKey(autoSell, potion));
 	return potion || soldMoney <= 0
 		? {
 			unit: NO_GAIN_UNIT, title, subtitle: itemDisplayName(item)
@@ -108,13 +107,13 @@ type OutcomeOf<Kind extends Outcome["kind"]> = Extract<Outcome, { kind: Kind }>;
 
 function saleToast({
 	price, item, moneyBlessingBonus
-}: OutcomeOf<"sale">["packet"], pseudo: string): OutcomeToast {
+}: OutcomeOf<"sale">["packet"]): OutcomeToast {
 	return price > 0
 		? {
-			unit: "money", title: plainStory(i18n.t("commands:sell.soldMessageTitle", { pseudo })), subtitle: withBlessing(itemDisplayName(item), moneyBlessingBonus), value: gain(formatNumber(price), "money"), sound: "purse"
+			unit: "money", title: i18n.t("app:inventoryActions.sold"), subtitle: withBlessing(itemDisplayName(item), moneyBlessingBonus), value: gain(formatNumber(price), "money"), sound: "purse"
 		}
 		: {
-			unit: NO_GAIN_UNIT, title: plainStory(i18n.t("commands:sell.potionDestroyedTitle")), subtitle: itemDisplayName(item)
+			unit: NO_GAIN_UNIT, title: i18n.t("app:inventoryActions.destroyed"), subtitle: itemDisplayName(item)
 		};
 }
 
@@ -155,10 +154,10 @@ function dailyToast({
 	};
 }
 
-function outcomeToast(outcome: Outcome, pseudo: string): OutcomeToast {
+function outcomeToast(outcome: Outcome): OutcomeToast {
 	switch (outcome.kind) {
-		case "sale": return saleToast(outcome.packet, pseudo);
-		case "refused": return refusedToast(outcome.packet, pseudo);
+		case "sale": return saleToast(outcome.packet);
+		case "refused": return refusedToast(outcome.packet);
 		case "found": return foundToast(outcome.packet);
 		case "cooldown": return cooldownToast(outcome.packet);
 		case "drink": return drinkToast(outcome.packet);
@@ -175,7 +174,7 @@ export function InventoryOutcome({
 }: {
 	outcome: Outcome; onContinue: () => void;
 }): ReactNode {
-	const toast = outcomeToast(outcome, usePlayerPseudo());
+	const toast = outcomeToast(outcome);
 	return <Toast
 		emblem={toast.icon ? <TwemojiIcon emoji={toast.icon} size={EMBLEM_SIZE} /> : <UnitIcon unit={toast.unit} size={EMBLEM_SIZE} />}
 		title={toast.title}

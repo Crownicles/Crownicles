@@ -113,7 +113,7 @@ function altarEffects(result: Result<"altar">): Effect[] {
 	return presentEffects([
 		lostAmountEffect(label("contribution"), result.amount, UNITS.lostMoney),
 		amountEffect(label("gems"), result.bonusGems, { gain: AMOUNT_UNITS.GEM }),
-		result.blessingTriggered ? gainEffect(label("blessing"), i18n.t(`bot:blessingNames.${result.blessingType}`)) : null,
+		result.blessingTriggered ? gainEffect(label("blessing"), i18n.t(`bot:blessingNames.${result.blessingType}`), { emoji: AppIcons.getIcon("announcements.blessing") }) : null,
 		result.bonusItemGiven ? gainEffect(label("bonusItem"), i18n.t("app:common.yes")) : null,
 		result.badgeAwarded ? gainEffect(label("badge"), i18n.t("app:common.yes")) : null,
 		infoEffect(label("pool"), i18n.t("app:profile.formats.progress", {

@@ -250,7 +250,14 @@ const ACCEPT_LABELS: Partial<Record<ReactionCollectorData["type"], ChoiceLabel>>
 	}
 };
 
+const WALK_ON_LABEL: ChoiceLabel = {
+	icon: "smallEvents.doNothing", key: "app:collector.shop.refuse"
+};
+
 const REFUSE_LABELS: Partial<Record<ReactionCollectorData["type"], ChoiceLabel>> = {
+	[SMALL_EVENT_DATA_KINDS.ALTAR]: WALK_ON_LABEL,
+	[SMALL_EVENT_DATA_KINDS.GARDENER]: WALK_ON_LABEL,
+	[SMALL_EVENT_DATA_KINDS.INTERACT_OTHER_PLAYERS]: WALK_ON_LABEL,
 	[SMALL_EVENT_DATA_KINDS.PVE_ISLAND]: {
 		icon: "collectors.refuse", key: "app:collector.pveIsland.continueJourney"
 	},

@@ -94,7 +94,7 @@ describe("sale confirmation", () => {
 				price: 132
 			}
 		}} onContinue={onContinue} />);
-		expect(screen.getByText("commands:sell.soldMessageTitle")).toBeTruthy();
+		expect(screen.getByText("app:inventoryActions.sold")).toBeTruthy();
 		expect(screen.getByText("app:inventoryActions.gain:132")).toBeTruthy();
 		await fireEvent.press(screen.getByRole("alert"));
 		expect(onContinue).toHaveBeenCalledTimes(1);
@@ -127,7 +127,7 @@ describe("item left behind after a find", () => {
 		}, {
 			autoSell: false, soldMoney: 132
 		});
-		expect(screen.getByText("commands:sell.soldMessageTitle")).toBeTruthy();
+		expect(screen.getByText("app:inventoryActions.sold")).toBeTruthy();
 		expect(screen.getByText("models:weapons.7")).toBeTruthy();
 		expect(screen.getByText("app:inventoryActions.gain:132")).toBeTruthy();
 	});
@@ -138,7 +138,7 @@ describe("item left behind after a find", () => {
 		}, {
 			autoSell: true, soldMoney: 40
 		});
-		expect(screen.getByText("commands:sell.soldMessageAlreadyOwnTitle")).toBeTruthy();
+		expect(screen.getByText("app:inventoryActions.duplicateSold")).toBeTruthy();
 		expect(screen.getByText("app:inventoryActions.gain:40")).toBeTruthy();
 	});
 
@@ -148,7 +148,7 @@ describe("item left behind after a find", () => {
 		}, {
 			autoSell: false, soldMoney: 0
 		});
-		expect(screen.getByText("commands:sell.potionDestroyedTitle")).toBeTruthy();
+		expect(screen.getByText("app:inventoryActions.destroyed")).toBeTruthy();
 		expect(screen.queryByText(/inventoryActions.gain/)).toBeNull();
 	});
 });

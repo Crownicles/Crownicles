@@ -665,7 +665,7 @@ describe("live battle presentation", () => {
 		expect(screen.getByText("app:arena.victory")).toBeTruthy();
 		expect(screen.getByText("app:arena.kingGuardNoGlory")).toBeTruthy();
 		expect(screen.getAllByText("app:arena.kingGuards.unnamed").length).toBeGreaterThan(0);
-		expect(screen.getByText("42")).toBeTruthy();
+		expect(screen.getByText("+42")).toBeTruthy();
 		expect(screen.queryByText("app:arena.league")).toBeNull();
 		expect(screen.getByText("app:battle.returnToArena")).toBeTruthy();
 	});

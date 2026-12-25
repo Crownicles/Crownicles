@@ -81,13 +81,19 @@ function agendaParams(event: SkyEventView): Record<string, unknown> {
 }
 
 /** What the astronomer expects of the next days, one line for each event. */
+/** The night's own events are still told once started: their time would read as a day gone by. */
+function isUnderWay(event: SkyEventView): boolean {
+	const now = Date.now();
+	return event.startDate <= now && now < event.endDate;
+}
+
 export function skyAgenda(agenda: readonly SkyEventView[]): string {
 	return agenda.length === 0
 		? i18n.t("smallEvents:space.agendaEmpty")
 		: joinLines([
 			i18n.t("smallEvents:space.agendaTitle"),
 			...agenda.map(event => i18n.t(`smallEvents:space.agenda.${event.details.type}`, {
-				time: skyMoment(keyMoment(event)), ...agendaParams(event)
+				time: isUnderWay(event) ? i18n.t("app:adventure.skyNow") : skyMoment(keyMoment(event)), ...agendaParams(event)
 			}))
 		]);
 }
