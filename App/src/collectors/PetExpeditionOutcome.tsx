@@ -4,7 +4,7 @@ import {
 import { PetExpeditionResolveRes } from "ws-packets/src/fromServer/pet/PetExpeditionRes";
 import { ExpeditionRewards } from "ws-packets/src/objects/PetExpedition";
 import {
-	PET_MOODS, PetMood, SOUND_OF_MOOD, soundOfDeparture
+	PET_MOODS, PetMood, SOUND_OF_MOOD
 } from "@/src/audio/PetSounds";
 import { Sounds } from "@/src/audio/Sounds";
 import { ExpeditionOutcome } from "@/src/store/useExpeditionOutcome";
@@ -264,7 +264,7 @@ function DepartureToast({
 	return <Toast
 		{...pet ? { emblem: <TwemojiIcon emoji={expeditionPetIcon(pet)} size={TOAST_EMBLEM_SIZE} /> } : {}}
 		title={i18n.t("app:expedition.outcomes.started")}
-		{...packet.expedition ? { sound: soundOfDeparture(packet.expedition.pet.petTypeId, packet.expedition.locationType) } : {}}
+		sound="petLeaves"
 		{...subtitle ? { subtitle } : {}}
 		onDismiss={onContinue}
 	/>;

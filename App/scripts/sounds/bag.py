@@ -5,8 +5,8 @@ out of tune wherever it is heard. The great moments are small tunes of their own
 """
 import numpy as np
 
-from ground import GROUNDS, STRIDE, feet, paws
-from guitar import CARESSES, CELEBRATION, DEFEAT, DRAW, EPIC, FOUND, LEGENDARY, LET_DOWN, MYTHICAL, PUZZLED, SEALED, SLIPPING, STROKES, SUCCESSES, SULK, TRIUMPHS, VICTORY, feast, play
+from ground import GROUNDS, STRIDE, feet
+from guitar import CARESSES, CELEBRATION, DEFEAT, DRAW, EPIC, FOUND, LEAVING, LEGENDARY, LET_DOWN, MYTHICAL, PUZZLED, SEALED, STROKES, SUCCESSES, SULK, TRIUMPHS, VICTORY, feast, play
 from matter import (DICE, RATE, air, bandpass, bar, bubble, clock, coin, curve, fade_out, frequency, glass, grains, highpass, iron, leather, lowpass,
                     mix, parchment, room, skin, string, strike, thunderous, tine, unit, wood)
 
@@ -272,18 +272,11 @@ def miss():
 
 
 # ---------------------------------------------------------------- the pet
-
-def trot(ground):
-    def make():
-        return room(mix(1.4, *paws(ground)), .05)
-    return make
-
+# Whatever its species, a pet speaks with the guitar; only the things around it make a noise.
 
 def meal(take):
-    """Three quick nibbles, and it dances: once, twice or three times, as it liked it."""
-    nibbles = [(k * .085, .8 - .12 * k, wood(about(610, .08), .45, .06, .25)) for k in range(3)]
-    length = 1.8 + .76 * take
-    return mix(length, (0, .45, room(mix(.35, *nibbles), .06)), (0, .8, play(feast(take + 1), length)))
+    """It dances from the first note: once, twice or three times, as it liked it."""
+    return play(feast(take + 1), 1.4 + .76 * take)
 
 
 def empty_bowl():
@@ -308,9 +301,8 @@ BAG.update({
     "draw": (lambda: play(DRAW, 3.2), 1, -22), "foundEpic": (lambda: play(EPIC, 3.9), 1, -22), "foundLegendary": (lambda: play(LEGENDARY, 5.4), 1, -21), "foundMythical": (lambda: play(MYTHICAL, 7.4, .24), 1, -20.5),
 })
 BAG.update({f"caress{manner.capitalize()}": (lambda take, tell=tell: play(tell(take), 1.5), STROKES, -29) for manner, tell in CARESSES.items()})
-BAG.update({f"trot{ground.capitalize()}": (trot(ground), 4, -31) for ground in ("grass", "stone", "sand")})
 BAG.update({
-    "petSlips": (lambda take: play(SLIPPING[take], 1.9), len(SLIPPING), -30), "petTriumph": (lambda take: play(TRIUMPHS[take], 2.7), len(TRIUMPHS), -26),
+    "petLeaves": (lambda take: play(LEAVING[take], 1.9), len(LEAVING), -29), "petTriumph": (lambda take: play(TRIUMPHS[take], 2.7), len(TRIUMPHS), -26),
     "petPuzzled": (lambda take: play(PUZZLED[take], 1.7), len(PUZZLED), -28), "petLetDown": (lambda take: play(LET_DOWN[take], 2.4), len(LET_DOWN), -27),
     "petMeal": (meal, 3, -27), "petEmptyBowl": (empty_bowl, 2, -30),
 })

@@ -1,4 +1,3 @@
-import { ExpeditionLocationType } from "ws-packets/src/fromServer/pet/PetRes";
 import {
 	PET_FEED_RESULTS, PetFeedResult
 } from "ws-packets/src/objects/PetFood";
@@ -11,6 +10,7 @@ import {
 } from "@/src/display/PetDance";
 import { PET_PATIENCE } from "@/src/store/usePetPatience";
 
+/** Whatever its species, a pet speaks with the guitar; only the things around it, such as its bowl, make a noise. */
 const SOUND_OF_DANCE: Partial<Record<PetDance, Sound>> = {
 	[PET_DANCES.NUZZLE]: "caressNuzzle",
 	[PET_DANCES.PURR]: "caressPurr",
@@ -20,54 +20,6 @@ const SOUND_OF_DANCE: Partial<Record<PetDance, Sound>> = {
 	[PET_DANCES.LEAN]: "caressLean",
 	[PET_DANCES.HUFF]: "caressSulk"
 };
-
-const TROT_OF_LOCATION: Readonly<Record<ExpeditionLocationType, Sound>> = {
-	forest: "trotGrass",
-	plains: "trotGrass",
-	swamp: "trotGrass",
-	mountain: "trotStone",
-	ruins: "trotStone",
-	cave: "trotStone",
-	desert: "trotSand",
-	coast: "trotSand"
-};
-
-/** Those who fly, swim, crawl or float: no paw of theirs is heard leaving. */
-const PAWLESS_SPECIES = new Set([
-	11,
-	15,
-	26,
-	27,
-	30,
-	54,
-	58,
-	62,
-	67,
-	69,
-	71,
-	73,
-	74,
-	75,
-	76,
-	77,
-	78,
-	79,
-	80,
-	82,
-	83,
-	85,
-	94,
-	95,
-	99,
-	100,
-	102,
-	103
-]);
-
-/** Off on an expedition: small paws, on the ground of the place it goes to. */
-export function soundOfDeparture(petTypeId: number, location: ExpeditionLocationType): Sound {
-	return PAWLESS_SPECIES.has(petTypeId) ? "petSlips" : TROT_OF_LOCATION[location] ?? "trotGrass";
-}
 
 /** How a pet takes what just happened to it, which its emblem acts out. */
 export const PET_MOODS = {

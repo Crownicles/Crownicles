@@ -142,14 +142,17 @@ PUZZLED = ([(0, 4, "D4", .6), (.2, 4, "E4", .55), (.62, 5, "A4", .5)], [(0, 3, "
 # Let down: the head goes lower and lower, for as long as the heart breaks over it.
 LET_DOWN = ([(0, 5, "A4", .6), (.28, 4, "E4", .55), (.62, 4, "D4", .5), (1.05, 3, "A3", .55)], [(0, 4, "E4", .6), (.28, 4, "D4", .55), (.62, 3, "A3", .5), (1.05, 2, "D3", .55)])
 
-# Those who have no feet to be heard: they slip away, higher and fainter.
-SLIPPING = ([(0, 2, "D3", .6), (.13, 3, "A3", .55), (.26, 4, "D4", .48), (.41, 5, "A4", .4), (.6, 5, "D5", .3), (.84, 5, "E5", .2)],
-            [(0, 1, "A2", .6), (.13, 2, "E3", .55), (.26, 3, "A3", .48), (.41, 4, "E4", .4), (.6, 5, "A4", .3), (.84, 5, "D5", .2)])
+# Off it trots, two notes by two, higher and fainter until it is out of hearing.
+LEAVING = tuple([(k * .27 + (k % 2) * -.16, string, note, .6 * .8 ** k) for k, (string, note) in enumerate(road)] for road in (
+    ((4, "D4"), (4, "E4"), (5, "A4"), (4, "E4"), (5, "A4"), (5, "D5")),
+    ((3, "A3"), (4, "E4"), (4, "D4"), (5, "A4"), (5, "D5"), (5, "E5")),
+    ((4, "E4"), (5, "A4"), (4, "D4"), (5, "A4"), (5, "E5"), (5, "D5")),
+))
 
 
 def feast(encores):
     """Each turn of the dance is told again one step higher: the better the meal, the longer it goes."""
-    return [(turn * HOP + moment, *rung(turn, above), loudness * (1 + .08 * turn)) for turn in range(encores) for moment, above, loudness in ((.3, 1, .6), (.42, 2, .5), (.61, 3, .7))]
+    return [(turn * HOP + moment, *rung(turn, above), loudness * (1 + .08 * turn)) for turn in range(encores) for moment, above, loudness in ((0, 0, .5), (.3, 1, .6), (.42, 2, .5), (.61, 3, .7))]
 
 
 def play(tune, seconds, distance=.16):

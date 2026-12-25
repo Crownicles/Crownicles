@@ -1,7 +1,7 @@
 import { OwnedPet } from "ws-packets/src/objects/OwnedPet";
 import { PET_FEED_RESULTS } from "ws-packets/src/objects/PetFood";
 import {
-	playCaress, playMeal, soundOfDeparture
+	playCaress, playMeal
 } from "@/src/audio/PetSounds";
 import { Sounds } from "@/src/audio/Sounds";
 import takes from "../../assets/audio/takes.json";
@@ -39,16 +39,7 @@ describe("sound of a caress", () => {
 	});
 });
 
-describe("sound of a trip and of a meal", () => {
-	const PARROT = 54;
-
-	it("trots away on the ground of the place, unless it has no paws to be heard", () => {
-		expect(soundOfDeparture(DOG, "forest")).toBe("trotGrass");
-		expect(soundOfDeparture(DOG, "cave")).toBe("trotStone");
-		expect(soundOfDeparture(DOG, "coast")).toBe("trotSand");
-		expect(soundOfDeparture(PARROT, "cave")).toBe("petSlips");
-	});
-
+describe("sound of a meal", () => {
 	it("tells a meal for as many turns as the pet dances, and sulks at one it does not like", () => {
 		const playTake = jest.spyOn(Sounds, "playTake").mockImplementation(() => undefined);
 		const play = jest.spyOn(Sounds, "play").mockImplementation(() => undefined);

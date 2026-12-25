@@ -61,10 +61,7 @@ const DASH_FILES = {
 
 /** The life of a pet: a stroke, one step higher each time, then one too many, a meal, a trip. Each is loaded when it is first called for. */
 const PET_FILES = {
-	trotGrass: require("../../assets/audio/trotGrass.wav"),
-	trotStone: require("../../assets/audio/trotStone.wav"),
-	trotSand: require("../../assets/audio/trotSand.wav"),
-	petSlips: require("../../assets/audio/petSlips.wav"),
+	petLeaves: require("../../assets/audio/petLeaves.wav"),
 	petTriumph: require("../../assets/audio/petTriumph.wav"),
 	petPuzzled: require("../../assets/audio/petPuzzled.wav"),
 	petLetDown: require("../../assets/audio/petLetDown.wav"),
