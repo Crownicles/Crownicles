@@ -11,6 +11,12 @@ jest.mock("@/src/authentication/TokenStorage", () => ({
 	}
 }));
 
+let mockAppAddress: string | null = null;
+jest.mock("expo-linking", () => ({
+	getLinkingURL: (): string | null => mockAppAddress,
+	parse: (url: string): object => ({ queryParams: Object.fromEntries(new URL(url).searchParams) })
+}));
+
 type Subject = typeof import("@/src/authentication/InterruptedSignIn");
 
 /** What the phone does when it closes the app: only the keychain is left. */
@@ -27,7 +33,10 @@ const KEY = {
 };
 
 describe("a sign-in the phone closed the app on", () => {
-	beforeEach(() => mockStored.clear());
+	beforeEach(() => {
+		mockStored.clear();
+		mockAppAddress = null;
+	});
 	afterEach(() => jest.restoreAllMocks());
 
 	it("is finished once by the answer it was waiting for", async () => {
@@ -41,6 +50,14 @@ describe("a sign-in the phone closed the app on", () => {
 		} });
 		expect(mockStored.size).toBe(0);
 		await expect(app.interruptedSignIn()).resolves.toBeNull();
+	});
+
+	it("is finished by the address the phone reopened the app with, even when no screen received it", async () => {
+		await startApp().rememberSignIn(KEY);
+		mockAppAddress = "crownicles://auth?state=state&code=code";
+		await expect(startApp().interruptedSignIn()).resolves.toEqual({ resume: {
+			code: "code", codeVerifier: "verifier"
+		} });
 	});
 
 	it("never trades the code of another request", async () => {

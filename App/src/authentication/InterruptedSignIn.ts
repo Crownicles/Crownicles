@@ -1,4 +1,7 @@
 import {
+	getLinkingURL, parse
+} from "expo-linking";
+import {
 	deleteStoredToken, readStoredToken, writeStoredToken
 } from "@/src/authentication/TokenStorage";
 
@@ -88,12 +91,32 @@ export function onSignInReturned(listener: () => void): () => void {
 	};
 }
 
+function single(parameter: string | string[] | undefined): string | undefined {
+	return typeof parameter === "string" ? parameter : undefined;
+}
+
+/**
+ * The address the app was opened with, read from the system: Android recreates a closed app before handing it the answer, which
+ * then reaches no screen.
+ */
+function answerOfAppAddress(): SignInReturn | null {
+	const url = getLinkingURL();
+	const parameters = url ? parse(url).queryParams : null;
+	const state = single(parameters?.state);
+	const code = single(parameters?.code);
+	return state && code
+		? {
+			state, code
+		}
+		: null;
+}
+
 /**
  * The sign-in a previous start of the app left unfinished. It is handed over with its code once, then forgotten; without its
  * code it waits until it gets too old or another one starts. An answer to another request than the one kept is no answer.
  */
 export async function interruptedSignIn(): Promise<InterruptedSignIn | null> {
-	const answer = lastReturn;
+	const answer = lastReturn ?? answerOfAppAddress();
 	lastReturn = null;
 	const kept = parsed(await readStoredToken(STORAGE_KEY).catch((): null => null));
 	if (!kept || kept.state === ownState) {
