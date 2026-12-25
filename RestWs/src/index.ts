@@ -4,6 +4,7 @@ import "source-map-support/register";
 import { RestApi } from "./services/RestApi";
 import { WebSocketServer } from "./services/WebSocketServer";
 import { PendingRegistrations } from "./services/PendingRegistrations";
+import { PlayerNameDirectory } from "./services/PlayerNameDirectory";
 import { MqttManager } from "./mqtt/MqttManager";
 import { registerAllClientTranslators } from "./packets/fromClient/FromClientTranslator";
 import { registerAllServerTranslators } from "./packets/fromServer/FromServerTranslator";
@@ -63,6 +64,9 @@ async function main(): Promise<void> {
 	WebSocketServer.start(restWsConfig.WEB_SOCKET_PORT);
 
 	PendingRegistrations.start();
+
+	// Read ahead, so the first search does not wait for every name
+	PlayerNameDirectory.warmUp();
 
 	// Log the version of the application
 	CrowniclesLogger.info(`Crownicles RestWs ${process.env.npm_package_version}`);

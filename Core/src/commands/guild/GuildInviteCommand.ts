@@ -21,7 +21,6 @@ import {
 import {
 	Guild, Guilds
 } from "../../core/database/game/models/Guild.js";
-import { Maps } from "../../core/maps/Maps.js";
 import { GuildConstants } from "../../../../Lib/src/constants/GuildConstants.js";
 import { ReactionCollectorGuildInvite } from "../../../../Lib/src/packets/interaction/ReactionCollectorGuildInvite.js";
 import {
@@ -45,6 +44,10 @@ import {
 import {
 	attachMemberUnderLock, GUILD_ATTACH_RESULTS, GuildAttachResult
 } from "../../core/utils/GuildJoinUtils";
+import {
+	getAvailabilityObstacle, getMembershipObstacle
+} from "../../core/utils/PlayerObstacles";
+import { PLAYER_SEARCH_OBSTACLES } from "../../../../Lib/src/constants/PlayerSearchConstants";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class GuildInviteCommand {
@@ -130,13 +133,12 @@ async function canSendInvite(invitedPlayer: Player, guild: Guild | null, respons
 		return false;
 	}
 
-	if (invitedPlayer.level < GuildConstants.REQUIRED_LEVEL) {
-		response.push(makePacket(CommandGuildInviteLevelTooLow, packetData));
-		return false;
-	}
-
-	if (invitedPlayer.hasAGuild()) {
-		response.push(makePacket(CommandGuildInviteAlreadyInAGuild, packetData));
+	const membershipObstacle = getMembershipObstacle(invitedPlayer);
+	if (membershipObstacle) {
+		response.push(makePacket(
+			membershipObstacle === PLAYER_SEARCH_OBSTACLES.LEVEL_TOO_LOW ? CommandGuildInviteLevelTooLow : CommandGuildInviteAlreadyInAGuild,
+			packetData
+		));
 		return false;
 	}
 
@@ -145,13 +147,12 @@ async function canSendInvite(invitedPlayer: Player, guild: Guild | null, respons
 		return false;
 	}
 
-	if (invitedPlayer.isDead()) {
-		response.push(makePacket(CommandGuildInviteInvitedPlayerIsDead, packetData));
-		return false;
-	}
-
-	if (Maps.isOnPveIsland(invitedPlayer) || Maps.isOnBoat(invitedPlayer)) {
-		response.push(makePacket(CommandGuildInviteInvitedPlayerIsOnPveIsland, packetData));
+	const availabilityObstacle = getAvailabilityObstacle(invitedPlayer);
+	if (availabilityObstacle) {
+		response.push(makePacket(
+			availabilityObstacle === PLAYER_SEARCH_OBSTACLES.DEAD ? CommandGuildInviteInvitedPlayerIsDead : CommandGuildInviteInvitedPlayerIsOnPveIsland,
+			packetData
+		));
 		return false;
 	}
 	return true;

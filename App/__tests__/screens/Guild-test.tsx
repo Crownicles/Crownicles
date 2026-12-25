@@ -31,6 +31,10 @@ import { formatNumber } from "@/src/display/Amounts";
 import {
 	GuildCommandRes, GuildRes
 } from "ws-packets/src/fromServer/guild/GuildRes";
+import { PlayerSearchReq } from "ws-packets/src/fromClient/PlayerSearchReq";
+import { PlayerSearchRes } from "ws-packets/src/fromServer/common/PlayerSearchRes";
+import { fakeGameRules } from "@/src/testing/fakeGameRules";
+import { loadGameRules } from "@/src/rules/GameRules";
 import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
 import {
 	QueryClient, QueryClientProvider
@@ -367,9 +371,60 @@ describe("guild screens", () => {
 		expect(jest.mocked(GameClient.request).mock.calls[0][0]).toBeInstanceOf(scenario.Packet);
 		expect(jest.mocked(GameClient.request).mock.calls[0][0]).toMatchObject(scenario.expected);
 	});
-	it("sends an invitation using the entered rank without selecting another identity", async () => {
+	it("opens the search of a player from the members, for those who may invite", async () => {
+		const onPage = jest.fn();
+		const view = await render(<GuildOverview guild={guildData()} onPage={onPage} />);
+		await fireEvent.press(screen.getByRole("button", { name: "app:guild.invite" }));
+		expect(onPage).toHaveBeenCalledWith("invite");
+
+		await view.rerender(<GuildOverview guild={guildData({
+			chiefId: 99, elderId: SELF.id
+		})} onPage={onPage} />);
+		expect(screen.getByRole("button", { name: "app:guild.invite" })).toBeTruthy();
+		await view.rerender(<GuildOverview guild={guildData({ chiefId: 99 })} onPage={onPage} />);
+		expect(screen.queryByRole("button", { name: "app:guild.invite" })).toBeNull();
+	});
+	it("says a guild is full instead of opening the search", async () => {
+		const onPage = jest.fn();
+		const guild = guildData({ members: Array.from({ length: 6 }, (_, index) => ({
+			...SELF, id: SELF.id + index, isSelf: index === 0
+		})) });
+		await render(<GuildOverview guild={guild} onPage={onPage} />);
+		expect(screen.getByText("app:guild.memberErrors.full")).toBeTruthy();
+		await fireEvent.press(screen.getByRole("button", { name: "app:guild.invite" }));
+		expect(onPage).not.toHaveBeenCalled();
+		await render(<GuildInvitation guild={guild} />);
+		expect(screen.queryByLabelText("app:playerSearch.label")).toBeNull();
+	});
+	it("invites the player found by name through their handle", async () => {
+		jest.mocked(GameClient.request).mockImplementation(packet => Promise.resolve(packet instanceof PlayerSearchReq
+			? {
+				kind: "answer",
+				packet: Object.assign(new PlayerSearchRes(), { outcome: {
+					type: "found",
+					players: [
+						{
+							playerRef: "ref-alaric", name: "Alaric", level: 42, classId: 4
+						}
+					]
+				} })
+			}
+			: { kind: "timeout" }) as never);
+		await render(<GuildInvitation guild={guildData()} />);
+		await fireEvent.changeText(screen.getByLabelText("app:playerSearch.label"), "Alar");
+		await waitFor(() => expect(screen.getByText("Alaric")).toBeTruthy());
+		await fireEvent.press(screen.getByText("app:guild.inviteAction"));
+		await waitFor(() => expect(GameClient.request).toHaveBeenCalledTimes(2));
+		expect(jest.mocked(GameClient.request).mock.calls[1][0]).toEqual(Object.assign(new GuildInvitePlayerReq(), { playerRef: "ref-alaric" }));
+	});
+	it("sends an invitation using the entered rank on a server that cannot find a player by name", async () => {
+		const {
+			playerSearch: _, ...olderServer
+		} = fakeGameRules;
+		loadGameRules(olderServer);
 		jest.mocked(GameClient.request).mockResolvedValue({ kind: "timeout" });
-		await render(<GuildInvitation />);
+		await render(<GuildInvitation guild={guildData()} />);
+		loadGameRules(fakeGameRules);
 		await fireEvent.changeText(screen.getByLabelText("app:guild.inviteRank"), "42");
 		await fireEvent.press(screen.getByRole("button", { name: "app:guild.sendInvitation" }));
 		await waitFor(() => expect(GameClient.request).toHaveBeenCalled());
@@ -405,7 +460,7 @@ describe("guild screens", () => {
 		});
 		it.each([
 			{
-				name: "a member who is not the chief", guild: guildData({ chiefId: 99 })
+				name: "a plain member", guild: guildData({ chiefId: 99 })
 			},
 			{
 				name: "a chief whose guild is full",

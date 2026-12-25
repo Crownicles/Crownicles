@@ -1252,7 +1252,7 @@ type EntryHeadingProps = {
 };
 
 /** The emblem, name and caption a line shows, repeated on top of its details so the player knows what they are reading. */
-function EntryHeading({
+export function EntryHeading({
 	emblem, label, caption, danger = false
 }: EntryHeadingProps): ReactNode {
 	const styles = useStyles();

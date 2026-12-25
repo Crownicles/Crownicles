@@ -1677,7 +1677,8 @@
     },
     "respawnedAlteration": "{{alteration}}: ainda {{time}}.",
     "respawnTitle": "De volta à aventura",
-    "unlockHint": "Pague a fiança de um jogador preso para devolver a liberdade a ele. O valor é informado antes da confirmação."
+    "unlockHint": "Pague a fiança de um jogador preso para devolver a liberdade a ele. O valor é informado antes da confirmação.",
+    "free": "Libertar"
   },
   "battle": {
     "story": {
@@ -2072,7 +2073,8 @@
       "domain": "Domínio",
       "rankings": "Classificação",
       "leave": "Sair",
-      "join": "Entrar em uma guilda"
+      "join": "Entrar em uma guilda",
+      "invite": "Convidar um jogador"
     },
     "domainLocks": {
       "none": "Sua guilda ainda não tem domínio. Instale-o com um notário, na cidade."
@@ -2106,7 +2108,8 @@
       "advanceTime": "A viagem dos membros avançou {{duration}}.",
       "alteration": "As alterações de estado foram curadas. Vida restaurada: {{health}}.",
       "pet": "Uma mascote entrou no abrigo: {{pet}}."
-    }
+    },
+    "inviteAction": "Convidar"
   },
   "expedition": {
     "open": "Expedição",
@@ -2600,5 +2603,27 @@
     "islandFaintedLoss": "Dinheiro perdido: {{money}}.",
     "islandFaintedGuildLoss": "Dinheiro perdido: {{money}}. Pontos de guilda perdidos: {{points, number}}.",
     "guildFoodLost": "O armazém da guilda está cheio"
+  },
+  "playerSearch": {
+    "label": "Nome do jogador",
+    "hint_one": "Digite pelo menos {{count}} letra do nome.",
+    "hint_other": "Digite pelo menos {{count}} letras do nome.",
+    "searching": "Pesquisando…",
+    "noMatch": "Nenhum aventureiro tem esse nome.",
+    "tooMany": "Muitas pesquisas seguidas. Tente novamente em alguns instantes.",
+    "unavailable": "A pesquisa está indisponível no momento. Tente novamente em alguns instantes.",
+    "caption": "{{class}} · nível {{level}}",
+    "actionOn": "{{action}}: {{player}}",
+    "choose": "Escolher",
+    "change": "Trocar",
+    "obstacles": {
+      "levelTooLow": "Nível baixo demais para uma guilda",
+      "alreadyInGuild": "Já está em uma guilda",
+      "sameGuild": "Membro da sua guilda",
+      "dead": "Atualmente nocauteado",
+      "onIsland": "Viajando na ilha",
+      "notJailed": "Não está na prisão",
+      "hasPet": "Já tem uma mascote"
+    }
   }
 }

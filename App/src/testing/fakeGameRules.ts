@@ -58,6 +58,7 @@ export const fakeGameRules: GameRules = {
 		},
 		tamedLoveThreshold: 20
 	},
+	playerSearch: { minLength: 2 },
 	friendlyFight: { levelCap: 100 },
 	sailMaterialQuantity: 2,
 	cooldownHours: {

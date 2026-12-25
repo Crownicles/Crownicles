@@ -77,7 +77,7 @@ import {
 	asMinutes, minutesToMilliseconds
 } from "../../../../Lib/src/utils/TimeUtils";
 import {
-	getFurnaceWood, isFurnaceLit, lightFurnace
+	getFurnaceWood, isFurnaceLit, keepFurnaceLit, lightFurnace
 } from "../cooking/LitFurnaces";
 import { PlayerCookingRecipe } from "../database/game/models/PlayerCookingRecipe";
 import { PlayerCookingSpecialty } from "../database/game/models/PlayerCookingSpecialty";
@@ -1171,6 +1171,7 @@ export async function handleCookingCraft(
 	if (!data) {
 		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
+	keepFurnaceLit(keycloakId);
 
 	try {
 		const packetsAfterAnswer: CrowniclesPacket[] = [];
@@ -1408,6 +1409,7 @@ export async function handleCookingSetSpecialty(
 	if (!data) {
 		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
+	keepFurnaceLit(keycloakId);
 
 	const error = await setSpecialty(data, {
 		slotIndex: packet.slotIndex,

@@ -1677,7 +1677,8 @@
     },
     "respawnedAlteration": "{{alteration}}: ancora {{time}}.",
     "respawnTitle": "Di nuovo in avventura",
-    "unlockHint": "Pagate la cauzione di un giocatore imprigionato per restituirgli la libertà. L'importo vi viene indicato prima di confermare."
+    "unlockHint": "Pagate la cauzione di un giocatore imprigionato per restituirgli la libertà. L'importo vi viene indicato prima di confermare.",
+    "free": "Libera"
   },
   "battle": {
     "story": {
@@ -2072,7 +2073,8 @@
       "domain": "Dominio",
       "rankings": "Classifica",
       "leave": "Lascia",
-      "join": "Unisciti a una gilda"
+      "join": "Unisciti a una gilda",
+      "invite": "Invita un giocatore"
     },
     "domainLocks": {
       "none": "La vostra gilda non ha ancora un dominio. Insediatelo presso un notaio, in città."
@@ -2106,7 +2108,8 @@
       "advanceTime": "Il viaggio dei membri è avanzato di {{duration}}.",
       "alteration": "Le alterazioni sono state curate. Vita ripristinata: {{health}}.",
       "pet": "Un famiglio ha raggiunto il rifugio: {{pet}}."
-    }
+    },
+    "inviteAction": "Invita"
   },
   "expedition": {
     "open": "Spedizione",
@@ -2600,5 +2603,27 @@
     "islandFaintedLoss": "Denaro perso: {{money}}.",
     "islandFaintedGuildLoss": "Denaro perso: {{money}}. Punti gilda persi: {{points, number}}.",
     "guildFoodLost": "La dispensa della gilda è piena"
+  },
+  "playerSearch": {
+    "label": "Nome del giocatore",
+    "hint_one": "Scrivete almeno {{count}} lettera del suo nome.",
+    "hint_other": "Scrivete almeno {{count}} lettere del suo nome.",
+    "searching": "Ricerca in corso…",
+    "noMatch": "Nessun avventuriero porta questo nome.",
+    "tooMany": "Troppe ricerche di seguito. Riprovate tra qualche istante.",
+    "unavailable": "La ricerca non è disponibile per il momento. Riprovate tra qualche istante.",
+    "caption": "{{class}} · livello {{level}}",
+    "actionOn": "{{action}}: {{player}}",
+    "choose": "Scegli",
+    "change": "Cambia",
+    "obstacles": {
+      "levelTooLow": "Livello troppo basso per una gilda",
+      "alreadyInGuild": "Già in una gilda",
+      "sameGuild": "Membro della vostra gilda",
+      "dead": "Attualmente K.O.",
+      "onIsland": "In viaggio sull'isola",
+      "notJailed": "Non è in prigione",
+      "hasPet": "Ha già un animale"
+    }
   }
 }

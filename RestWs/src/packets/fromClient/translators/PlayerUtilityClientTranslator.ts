@@ -7,9 +7,10 @@ import { CommandUnlockPacketReq } from "../../../../../Lib/src/packets/commands/
 import { CommandJoinBoatPacketReq } from "../../../../../Lib/src/packets/commands/CommandJoinBoatPacket";
 import { CommandUpdatePacketReq } from "../../../../../Lib/src/packets/commands/CommandUpdatePacket";
 import {
-	RespawnReq, UnlockReq, JoinBoatReq, VersionReq
+	RespawnReq, UnlockReq, UnlockPlayerReq, JoinBoatReq, VersionReq
 } from "../../../../../WsPackets/src/fromClient/PlayerUtilityReq";
 import { InvalidClientPacketError } from "../InvalidClientPacketError";
+import { referencedKeycloakId } from "../../../services/PlayerReference";
 
 export default class PlayerUtilityClientTranslator {
 	@fromClientTranslator(RespawnReq)
@@ -23,6 +24,11 @@ export default class PlayerUtilityClientTranslator {
 			throw new InvalidClientPacketError("Invalid prisoner rank");
 		}
 		return asyncMakePacket(CommandUnlockPacketReq, { askedPlayer: { rank: packet.rank } });
+	}
+
+	@fromClientTranslator(UnlockPlayerReq)
+	public static unlockPlayer(_context: PacketContext, packet: UnlockPlayerReq): Promise<CommandUnlockPacketReq> {
+		return asyncMakePacket(CommandUnlockPacketReq, { askedPlayer: { keycloakId: referencedKeycloakId(packet.playerRef) } });
 	}
 
 	@fromClientTranslator(JoinBoatReq)

@@ -23,7 +23,13 @@ import {
 import {
 	PET_FEED_ERRORS, PET_FEED_RESULTS
 } from "ws-packets/src/objects/PetFood";
-import { PetSellReq } from "ws-packets/src/fromClient/PetManagementReq";
+import {
+	PetSellReq, PetSellToPlayerReq
+} from "ws-packets/src/fromClient/PetManagementReq";
+import { PlayerSearchReq } from "ws-packets/src/fromClient/PlayerSearchReq";
+import { PlayerSearchRes } from "ws-packets/src/fromServer/common/PlayerSearchRes";
+import { fakeGameRules } from "@/src/testing/fakeGameRules";
+import { loadGameRules } from "@/src/rules/GameRules";
 import { GuildShelterRes } from "ws-packets/src/fromServer/pet/PetManagementRes";
 import { PetExpeditionReq } from "ws-packets/src/fromClient/PetExpeditionReq";
 import { PetRes } from "ws-packets/src/fromServer/pet/PetRes";
@@ -211,7 +217,46 @@ describe("pet care screens", () => {
 		await waitFor(() => expect(mockAnswerWithoutShowing).toHaveBeenCalledWith("finished", 1));
 	});
 
-	it("offers a pet to the chosen rank without changing the price", async () => {
+	it("offers a pet to the player found by name, who can still be changed", async () => {
+		jest.mocked(GameClient.request).mockImplementation(packet => Promise.resolve(packet instanceof PlayerSearchReq
+			? {
+				kind: "answer",
+				packet: Object.assign(new PlayerSearchRes(), { outcome: {
+					type: "found",
+					players: [
+						{
+							playerRef: "ref-alaric", name: "Alaric", level: 42, classId: 4
+						}
+					]
+				} })
+			}
+			: {
+				kind: "alternative", packetName: "PetManagementRes", packet: {}
+			}) as never);
+		const chooseAlaric = async (): Promise<void> => {
+			await fireEvent.changeText(screen.getByLabelText("app:playerSearch.label"), "Alar");
+			await waitFor(() => expect(screen.getByText("app:playerSearch.choose")).toBeTruthy());
+			await fireEvent.press(screen.getByText("app:playerSearch.choose"));
+		};
+		await render(<PetSale pet={PET} />);
+		await fireEvent.changeText(screen.getByLabelText("app:pet.sale.price"), "321");
+		await fireEvent.press(screen.getByText("app:pet.sale.offer"));
+		expect(GameClient.request).not.toHaveBeenCalled();
+		await chooseAlaric();
+		await fireEvent.press(screen.getByText("app:playerSearch.change"));
+		await chooseAlaric();
+		await fireEvent.press(screen.getByText("app:pet.sale.offer"));
+		await waitFor(() => expect(GameClient.request).toHaveBeenCalledTimes(3));
+		expect(jest.mocked(GameClient.request).mock.calls[2][0]).toEqual(Object.assign(new PetSellToPlayerReq(), {
+			playerRef: "ref-alaric", price: 321
+		}));
+	});
+
+	it("offers a pet to the chosen rank on a server that cannot find a player by name", async () => {
+		const {
+			playerSearch: _, ...olderServer
+		} = fakeGameRules;
+		loadGameRules(olderServer);
 		jest.mocked(GameClient.request).mockResolvedValue({
 			kind: "alternative", packetName: "PetManagementRes", packet: {}
 		});
@@ -223,11 +268,11 @@ describe("pet care screens", () => {
 		expect(jest.mocked(GameClient.request).mock.calls[0][0]).toEqual(Object.assign(new PetSellReq(), {
 			rank: 12, price: 321
 		}));
+		loadGameRules(fakeGameRules);
 	});
 
 	it("says a price is outside what the server accepts and keeps the offer from being sent", async () => {
 		await render(<PetSale pet={PET} />);
-		await fireEvent.changeText(screen.getByLabelText("app:pet.sale.rank"), "12");
 		await fireEvent.changeText(screen.getByLabelText("app:pet.sale.price"), "50");
 		expect(screen.getByText("app:inputIssues.belowMin")).toBeTruthy();
 		await fireEvent.press(screen.getByText("app:pet.sale.offer"));

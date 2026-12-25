@@ -14,9 +14,7 @@ import {
 import {
 	isAtGuildDomain, isAtLodging, isInOpenCity
 } from "../../../src/core/report/CityPresence";
-import {
-	isFurnaceLit, keepFurnaceLit
-} from "../../../src/core/cooking/LitFurnaces";
+import { isFurnaceLit } from "../../../src/core/cooking/LitFurnaces";
 import {
 	handleCookingCraft, handleCookingMenu, handleCookingUnpin
 } from "../../../src/core/report/ReportCookingService";
@@ -31,7 +29,7 @@ vi.mock("../../../src/core/report/CityPresence", () => ({
 	isAtGuildDomain: vi.fn(), isAtLodging: vi.fn(), isInOpenCity: vi.fn()
 }));
 vi.mock("../../../src/core/cooking/LitFurnaces", () => ({
-	isFurnaceLit: vi.fn(), keepFurnaceLit: vi.fn()
+	isFurnaceLit: vi.fn()
 }));
 vi.mock("../../../src/core/report/ReportCookingService", () => ({
 	handleCookingIgnite: vi.fn(), handleCookingWoodConfirm: vi.fn(), handleCookingRevive: vi.fn(), handleCookingCraft: vi.fn(),
@@ -94,13 +92,12 @@ describe("actions of a city menu sent from anywhere", () => {
 		expect(handleCookingCraft).not.toHaveBeenCalled();
 	});
 
-	it("cooks at home on a burning furnace, which keeps burning", async () => {
+	it("cooks at home on a burning furnace", async () => {
 		vi.mocked(isAtLodging).mockResolvedValue(true);
 		vi.mocked(isFurnaceLit).mockReturnValue(true);
 		vi.mocked(handleCookingCraft).mockResolvedValue([]);
 		await dispatch(CommandReportCookingCraftReq, CRAFT);
 		expect(handleCookingCraft).toHaveBeenCalledWith(APP_KEYCLOAK_ID, expect.objectContaining(CRAFT), APP_CONTEXT);
-		expect(keepFurnaceLit).toHaveBeenCalledWith(APP_KEYCLOAK_ID);
 	});
 
 	it("does not take the front end's word for a burning furnace", async () => {

@@ -80,6 +80,11 @@ export type GameRules = {
 		tamedLoveThreshold: number;
 	};
 
+	/** Looking for a player by name; missing on a server that cannot, where a player is still chosen by their rank. */
+	playerSearch?: {
+		minLength: number;
+	};
+
 	/** Fighters above this level are fought at it in a friendly fight. */
 	friendlyFight: {
 		levelCap: number;

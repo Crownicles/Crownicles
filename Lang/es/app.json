@@ -1677,7 +1677,8 @@
     },
     "respawnedAlteration": "{{alteration}}: quedan {{time}}.",
     "respawnTitle": "De vuelta a la aventura",
-    "unlockHint": "Paga la fianza de un jugador encarcelado para devolverle la libertad. Se te indica el importe antes de confirmar."
+    "unlockHint": "Paga la fianza de un jugador encarcelado para devolverle la libertad. Se te indica el importe antes de confirmar.",
+    "free": "Liberar"
   },
   "battle": {
     "story": {
@@ -2072,7 +2073,8 @@
       "domain": "Dominio",
       "rankings": "Clasificación",
       "leave": "Abandonar",
-      "join": "Unirse a un gremio"
+      "join": "Unirse a un gremio",
+      "invite": "Invitar a un jugador"
     },
     "domainLocks": {
       "none": "Tu gremio aún no tiene dominio. Instálalo con un notario, en una ciudad."
@@ -2106,7 +2108,8 @@
       "advanceTime": "El viaje de los miembros ha avanzado {{duration}}.",
       "alteration": "Se han curado las alteraciones. Vida recuperada: {{health}}.",
       "pet": "Una mascota ha llegado al refugio: {{pet}}."
-    }
+    },
+    "inviteAction": "Invitar"
   },
   "expedition": {
     "open": "Expedición",
@@ -2600,5 +2603,27 @@
     "islandFaintedLoss": "Dinero perdido: {{money}}.",
     "islandFaintedGuildLoss": "Dinero perdido: {{money}}. Puntos de gremio perdidos: {{points, number}}.",
     "guildFoodLost": "La despensa del gremio está llena"
+  },
+  "playerSearch": {
+    "label": "Nombre del jugador",
+    "hint_one": "Escribe al menos {{count}} letra de su nombre.",
+    "hint_other": "Escribe al menos {{count}} letras de su nombre.",
+    "searching": "Buscando…",
+    "noMatch": "Ningún aventurero lleva ese nombre.",
+    "tooMany": "Demasiadas búsquedas seguidas. Inténtalo de nuevo en unos instantes.",
+    "unavailable": "La búsqueda no está disponible por ahora. Inténtalo de nuevo en unos instantes.",
+    "caption": "{{class}} · nivel {{level}}",
+    "actionOn": "{{action}}: {{player}}",
+    "choose": "Elegir",
+    "change": "Cambiar",
+    "obstacles": {
+      "levelTooLow": "Nivel demasiado bajo para un gremio",
+      "alreadyInGuild": "Ya está en un gremio",
+      "sameGuild": "Miembro de tu gremio",
+      "dead": "Actualmente K.O.",
+      "onIsland": "De viaje en la isla",
+      "notJailed": "No está en prisión",
+      "hasPet": "Ya tiene una mascota"
+    }
   }
 }
