@@ -371,7 +371,8 @@
     "discard": "Buang",
     "confirmSell": "Jual item ini?",
     "confirmSellFor": "Jual item ini seharga {{price}}?",
-    "confirmDiscard": "Buang item ini?"
+    "confirmDiscard": "Buang item ini?",
+    "losesEnchantment": "Sihirnya, {{enchantment}}, akan hilang."
   },
   "equipment": {
     "eyebrow": "Inventaris",
@@ -2227,6 +2228,8 @@
     "guide": "Buka panduan daring",
     "blessing": {
       "activated": "Berkah diaktifkan: {{name}}",
+      "active": "Berkah yang aktif",
+      "next": "Berkah berikutnya",
       "contributors": "Penyumbang",
       "triggeredBy": "Dipicu oleh",
       "topContributor": "Penyumbang terbesar",

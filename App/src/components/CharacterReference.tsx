@@ -38,7 +38,8 @@ import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { AppIcons } from "@/src/AppIcons";
 import { formatNumber } from "@/src/display/Amounts";
-import { missionDate } from "@/src/display/Missions";
+import { formatTimeLeft } from "@/src/display/KingChallenge";
+import { useCurrentTime } from "@/src/store/useCurrentTime";
 import { useHelpRead } from "@/src/store/useHelpRead";
 import { ADVENTURE_HOME } from "@/src/navigation/AdventureTools";
 import { i18n } from "@/src/translations/i18n";
@@ -82,8 +83,15 @@ export function Rarity(): ReactNode {
 	return <GameQueryContent state={state} entity={GAME_ENTITIES.RARITY}>{data => <RarityContent rarities={data.rarities} />}</GameQueryContent>;
 }
 
+/** The page counts in hours: a minute is soon enough to refresh it. */
+const BLESSING_CLOCK_MS = 60_000;
+
+function blessingTimeLeft(date: number, now: number): string {
+	return i18n.t("app:kingChallenge.resetIn", { duration: formatTimeLeft(date - now) });
+}
+
 /** The people and dates behind a blessing, each shown only when the server sent it. */
-function blessingDetails(data: BlessingRes, active: boolean): {
+function blessingDetails(data: BlessingRes, active: boolean, now: number): {
 	label: string; value: string;
 }[] {
 	const triggeredBy = data.triggeredBySky ? i18n.t("commands:blessing.skyTrigger") : data.lastTriggeredBy;
@@ -91,14 +99,14 @@ function blessingDetails(data: BlessingRes, active: boolean): {
 		...active && data.blessingEndAt
 			? [
 				{
-					label: i18n.t("app:reference.blessing.endsAt"), value: missionDate(data.blessingEndAt)
+					label: i18n.t("app:reference.blessing.endsAt"), value: blessingTimeLeft(data.blessingEndAt, now)
 				}
 			]
 			: [],
 		...!active && data.poolExpiresAt > 0
 			? [
 				{
-					label: i18n.t("app:reference.blessing.expiresAt"), value: missionDate(data.poolExpiresAt)
+					label: i18n.t("app:reference.blessing.expiresAt"), value: blessingTimeLeft(data.poolExpiresAt, now)
 				}
 			]
 			: [],
@@ -136,12 +144,13 @@ function blessingFigures(data: BlessingRes): Figure[] {
 
 export function BlessingContent({ data }: { data: BlessingRes }): ReactNode {
 	const colors = useColors();
+	const now = useCurrentTime(BLESSING_CLOCK_MS);
 	const active = data.activeBlessingType !== BlessingType.NONE;
-	const details = blessingDetails(data, active);
+	const details = blessingDetails(data, active, now);
 	return <>
 		<Standing
 			emblem={<TwemojiIcon emoji={AppIcons.getIcon("smallEvents.altar")} size={BLESSING_EMBLEM_SIZE} />}
-			caption={i18n.t("app:profile.titles.blessing")}
+			caption={i18n.t(active ? "app:reference.blessing.active" : "app:reference.blessing.next")}
 			title={active ? i18n.t(`bot:blessingNames.${data.activeBlessingType}`) : i18n.t("app:reference.blessing.pool")}
 			{...active ? { subtitle: i18n.t(`bot:blessingEffects.${data.activeBlessingType}`) } : {}}
 		>

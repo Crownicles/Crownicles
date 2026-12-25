@@ -371,7 +371,8 @@
     "discard": "Jeter",
     "confirmSell": "Vendre cet objet ?",
     "confirmSellFor": "Vendre cet objet pour {{price}} ?",
-    "confirmDiscard": "Jeter cet objet ?"
+    "confirmDiscard": "Jeter cet objet ?",
+    "losesEnchantment": "Son enchantement, {{enchantment}}, sera perdu."
   },
   "equipment": {
     "eyebrow": "Inventaire",
@@ -2227,6 +2228,8 @@
     "guide": "Ouvrir le guide en ligne",
     "blessing": {
       "activated": "Bénédiction activée : {{name}}",
+      "active": "Bénédiction en cours",
+      "next": "Prochaine bénédiction",
       "contributors": "Contributeurs",
       "triggeredBy": "Déclenchée par",
       "topContributor": "Plus gros contributeur",
@@ -2242,7 +2245,7 @@
     },
     "badges": {
       "total": "Badges obtenus : {{count}} / {{total}}",
-      "none": "Aucun badge obtenu pour l'instant : touche ici pour voir ceux à gagner.",
+      "none": "Aucun badge obtenu pour l'instant : touchez ici pour voir ceux à gagner.",
       "noneOther": "Aucun badge obtenu pour l'instant.",
       "names": {
         "top_v1_player": "Meilleur joueur de la première saison",

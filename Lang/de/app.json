@@ -371,7 +371,8 @@
     "discard": "Wegwerfen",
     "confirmSell": "Diesen Gegenstand verkaufen?",
     "confirmSellFor": "Diesen Gegenstand für {{price}} verkaufen?",
-    "confirmDiscard": "Diesen Gegenstand wegwerfen?"
+    "confirmDiscard": "Diesen Gegenstand wegwerfen?",
+    "losesEnchantment": "Die Verzauberung {{enchantment}} geht verloren."
   },
   "equipment": {
     "eyebrow": "Inventar",
@@ -2227,6 +2228,8 @@
     "guide": "Online-Anleitung öffnen",
     "blessing": {
       "activated": "Segen aktiviert: {{name}}",
+      "active": "Aktiver Segen",
+      "next": "Nächster Segen",
       "contributors": "Spender",
       "triggeredBy": "Ausgelöst durch",
       "topContributor": "Größter Spender",

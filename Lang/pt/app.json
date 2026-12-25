@@ -371,7 +371,8 @@
     "discard": "Jogar fora",
     "confirmSell": "Vender este objeto?",
     "confirmSellFor": "Vender este objeto por {{price}}?",
-    "confirmDiscard": "Jogar fora este objeto?"
+    "confirmDiscard": "Jogar fora este objeto?",
+    "losesEnchantment": "Seu encantamento, {{enchantment}}, será perdido."
   },
   "equipment": {
     "eyebrow": "Inventário",
@@ -2227,6 +2228,8 @@
     "guide": "Abrir o guia online",
     "blessing": {
       "activated": "Bênção ativada: {{name}}",
+      "active": "Bênção em andamento",
+      "next": "Próxima bênção",
       "contributors": "Contribuidores",
       "triggeredBy": "Ativada por",
       "topContributor": "Maior contribuidor",

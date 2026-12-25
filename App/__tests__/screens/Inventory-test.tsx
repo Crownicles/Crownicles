@@ -313,6 +313,18 @@ describe("inventory views", () => {
 		expect(mockTrack).not.toHaveBeenCalled();
 	});
 
+	it("tells what the enchantment does, and that it goes with the item sold", async () => {
+		const enchanted = inventory();
+		const weapon = enchanted.backupWeapons!.find(({ display }) => display.id === 7)!;
+		Object.assign(weapon.display, { itemEnchantmentId: "pveAttack3" });
+		await renderWithGameQuery(<Inventory inventoryData={enchanted} />);
+		await fireEvent.press(screen.getByRole("tab", { name: "app:inventory.views.reserve" }));
+		await fireEvent.press(screen.getByRole("button", { name: "models:weapons.7" }));
+		expect(screen.getByText("app:city.enchantmentEffects.pveAttack")).toBeTruthy();
+		await fireEvent.press(screen.getByRole("button", { name: "app:inventory.actions.sell" }));
+		expect(screen.getByText("app:sale.confirmSellFor app:sale.losesEnchantment")).toBeTruthy();
+	});
+
 	it("keeps the server's refusal of a sale in the item sheet where it was asked, the item kept", async () => {
 		mockAnswer.mockClear();
 		const request = jest.spyOn(GameClient, "request").mockResolvedValue({

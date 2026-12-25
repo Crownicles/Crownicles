@@ -3,8 +3,9 @@ import {
 } from "react";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
 import {
-	inventoryItemDetails, inventoryItemEmblem
+	inventoryItemDetails, inventoryItemEmblem, isMainItem
 } from "@/src/components/InventoryItemRow";
+import { enchantmentEffect } from "@/src/collectors/CityGuildItems";
 import { itemDisplayName } from "@/src/collectors/CollectorLabels";
 import {
 	Coins, Droplets, Gift, LucideIcon, Package, Swords, X
@@ -98,21 +99,33 @@ function OtherItemAction({
 	>{actionLabel(choice.action, confirming)}</Button>;
 }
 
-/** The question the second tap answers, with the money it brings when it sells. */
-function confirmationText(action: ItemAction | null, sellPrice: number | undefined): string | undefined {
-	if (action === ITEM_ACTIONS.SELL && sellPrice) {
-		return i18n.t("app:sale.confirmSellFor", { price: formatMoney(sellPrice) });
-	}
+function enchantmentOf(item: ItemWithDetails): string | null {
+	return isMainItem(item) ? item.itemEnchantmentId ?? null : null;
+}
+
+/** The question the second tap answers, with the money it brings when it sells and the enchantment that goes with the item. */
+function confirmationText(action: ItemAction | null, {
+	item, sellPrice
+}: InventoryItem): string | undefined {
 	const confirmation = action ? CONFIRMATIONS[action] : undefined;
-	return confirmation ? i18n.t(confirmation) : undefined;
+	if (!confirmation) {
+		return undefined;
+	}
+	const question = action === ITEM_ACTIONS.SELL && sellPrice
+		? i18n.t("app:sale.confirmSellFor", { price: formatMoney(sellPrice) })
+		: i18n.t(confirmation);
+	const enchantmentId = enchantmentOf(item);
+	return enchantmentId
+		? `${question} ${i18n.t("app:sale.losesEnchantment", { enchantment: i18n.t(`items:enchantments.${enchantmentId}`) })}`
+		: question;
 }
 
 function OtherItemActions({
-	choices, state, sellPrice
+	choices, state, entry
 }: {
-	choices: ItemActionChoice[]; state: ActionPress; sellPrice: number | undefined;
+	choices: ItemActionChoice[]; state: ActionPress; entry: InventoryItem;
 }): ReactNode {
-	const confirmation = confirmationText(state.confirming, sellPrice);
+	const confirmation = confirmationText(state.confirming, entry);
 	return <>
 		{choices.length > 0 ? <ButtonRow>{choices.map(choice => <OtherItemAction key={choice.action} choice={choice} state={state} />)}</ButtonRow> : null}
 		{confirmation ? <Note>{confirmation}</Note> : null}
@@ -154,7 +167,7 @@ function ItemActions({
 	const main = isIrreversible(choices[0].action) ? undefined : choices[0];
 	return <>
 		{main ? <MainItemAction choice={main} pending={actions.pending} press={press} badge={badge} /> : null}
-		<OtherItemActions choices={main ? choices.slice(1) : choices} sellPrice={entry.sellPrice} state={{
+		<OtherItemActions choices={main ? choices.slice(1) : choices} entry={entry} state={{
 			confirming, pending: actions.pending, press
 		}} />
 		{refusal ? <Refusal>{refusal}</Refusal> : null}
@@ -173,6 +186,7 @@ export function InventoryItemCard({
 }): ReactNode {
 	const key = inventoryItemKey(entry);
 	const expanded = unfolding.isExpanded(key);
+	const enchantmentId = enchantmentOf(entry.item);
 	return <ExpandableEntry
 		emblem={inventoryItemEmblem(entry.item)}
 		label={itemDisplayName(entry.item)}
@@ -183,6 +197,7 @@ export function InventoryItemCard({
 		testID={`inventory-item-${key}`}
 	>
 		<ItemDetails item={entry.item} />
+		{enchantmentId ? <Note>{enchantmentEffect(enchantmentId)}</Note> : null}
 		{choices.length > 0 ? <ItemActions entry={entry} choices={choices} actions={actions} onDone={unfolding.collapse} badge={badge} /> : null}
 	</ExpandableEntry>;
 }

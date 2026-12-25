@@ -371,7 +371,8 @@
     "discard": "Getta",
     "confirmSell": "Vendere questo oggetto?",
     "confirmSellFor": "Vendere questo oggetto per {{price}}?",
-    "confirmDiscard": "Gettare questo oggetto?"
+    "confirmDiscard": "Gettare questo oggetto?",
+    "losesEnchantment": "Il suo incantesimo, {{enchantment}}, andrà perduto."
   },
   "equipment": {
     "eyebrow": "Inventario",
@@ -2227,6 +2228,8 @@
     "guide": "Apri la guida online",
     "blessing": {
       "activated": "Benedizione attivata: {{name}}",
+      "active": "Benedizione in corso",
+      "next": "Prossima benedizione",
       "contributors": "Contributori",
       "triggeredBy": "Attivata da",
       "topContributor": "Maggior contributore",
