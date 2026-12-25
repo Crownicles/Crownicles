@@ -8,7 +8,11 @@ export const PET_PATIENCE = {
 };
 
 export type PetPatience = {
-	strokes: number; hadEnough: boolean; stroke: () => void;
+	strokes: number;
+	hadEnough: boolean;
+
+	/** Counts one more stroke; how many it makes in a row, for whoever answers it at once. */
+	stroke: () => number;
 };
 
 /**
@@ -31,13 +35,14 @@ export function usePetPatience(): PetPatience {
 		}, PET_PATIENCE.SULK_MS);
 		return (): void => clearTimeout(forgiveness);
 	}, [hadEnough]);
-	const stroke = (): void => {
+	const stroke = (): number => {
 		const now = Date.now();
 		recent.current = [...recent.current.filter(at => now - at < PET_PATIENCE.WITHIN_MS), now];
 		setStrokes(count => count + 1);
 		if (recent.current.length >= PET_PATIENCE.STROKES) {
 			setHadEnough(true);
 		}
+		return recent.current.length;
 	};
 	return {
 		strokes, hadEnough, stroke

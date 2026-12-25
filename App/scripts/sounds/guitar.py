@@ -98,6 +98,30 @@ MYTHICAL = [
 ]
 
 
+# A pet lets itself be stroked four times, and sulks at the fifth (`PET_PATIENCE`): each stroke is told one step higher, on the notes every music shares.
+LADDER = (("A3", 3), ("D4", 4), ("E4", 4), ("A4", 5), ("D5", 5), ("E5", 5), ("A5", 5))
+STROKES = 4
+
+
+def rung(step, above=0):
+    note, string = LADDER[min(step + above, len(LADDER) - 1)]
+    return string, note
+
+
+# The six manners of `PetDance`: a species always answers a stroke with the same one, in the time its emblem moves.
+CARESSES = {
+    "nuzzle": lambda k: [(0, *rung(k), .7), (.13, *rung(k, 1), .5), (.26, *rung(k), .55)],
+    "purr": lambda k: [(.075 * n, *rung(k), .34 + .06 * (3 - abs(n - 3))) for n in range(7)],
+    "wag": lambda k: [(.11 * n, *rung(k, n % 2), .65 - .07 * n) for n in range(5)],
+    "stretch": lambda k: [(0, 2, "D3", .4), (.1, *rung(k), .5), (.28, *rung(k, 1), .6), (.5, *rung(k, 2), .7)],
+    "melt": lambda k: [(0, *rung(k, 2), .6), (.17, *rung(k, 1), .5), (.38, *rung(k), .6), (.38, 2, "D3", .3)],
+    "lean": lambda k: [(0, *rung(k), .7), (.02, 2, "A2" if k % 2 else "D3", .35), (.24, *rung(k, 2), .45)],
+}
+
+# One stroke too many: it looks away.
+SULK = [(0, 1, "A2", .8), (.02, 2, "D3", .4), (.2, 1, "E3", .45), (.36, 1, "D3", .75)]
+
+
 def play(tune, seconds, distance=.16):
     """The same dice as the other sounds: the same bag always gives the same files."""
     orchestra.RANDOM.bit_generator.state = np.random.default_rng(int(DICE.integers(1 << 32))).bit_generator.state
