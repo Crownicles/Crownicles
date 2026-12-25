@@ -422,7 +422,7 @@
     ],
     "same_league": [
       "Vaya, ¡{{playerDisplay}} lucha en la misma liga que tú! Los dos están en {{leagueEmoji}} **{{leagueName}}**. ¿Quizá se enfrenten pronto en la arena?",
-      "Reconoces el rango de {{playerDisplay}} : {{leagueEmoji}} **{{leagueName}}**, ¡igual que tú! Un rival potencial en tu camino.",
+      "Reconoces el rango de {{playerDisplay}}: {{leagueEmoji}} **{{leagueName}}**, ¡igual que tú! Un rival potencial en tu camino.",
       "{{playerDisplay}} está en {{leagueEmoji}} **{{leagueName}}**, ¡igual que tú! Intercambian algunas técnicas de combate antes de retomar el camino."
     ],
     "top_glory": [

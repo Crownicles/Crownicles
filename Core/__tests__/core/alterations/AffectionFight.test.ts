@@ -99,11 +99,13 @@ describe("resolveFighterAffection", () => {
 		expect(resolveFighterAffection(Effect.INFECTED_WOUND, null)?.backgroundEffects).toContainEqual(expect.objectContaining({ effect: FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN }));
 	});
 
-	it("starts an injured fighter bleeding, without making them take more damage", () => {
+	it("starts an injured fighter bleeding, and makes them take more damage", () => {
 		const injured = resolveFighterAffection(Effect.INJURED, null);
 
 		expect(injured).toMatchObject({ startingState: { alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING } });
-		expect(injured?.backgroundEffects ?? []).not.toContainEqual(expect.objectContaining({ effect: FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN }));
+		expect(injured.backgroundEffects).toEqual([{
+			effect: FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN, multiplier: 1.25
+		}]);
 	});
 
 	it("lets a frost weapon bring the fever down in the fights: the heals are less reduced, the delirium stays", () => {

@@ -2034,7 +2034,7 @@
         },
         "plantsTitle": "{emote:shopItems.plantSlotExtension} **Pasar tanaman:**",
         "plantHeader": "{emote:plants.{{plantId}}} $t(models:plants.{{plantId}})",
-        "plantHeader_bold": "{emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})** :",
+        "plantHeader_bold": "{emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})**:",
         "plants": {
           "tomorrow": {
             "bigDrop": "• **Besok**: Stok dalam jumlah besar akan tiba di lapak-lapak, harga akan ambruk.",
@@ -2630,7 +2630,7 @@
       "currentStep": "{emote:quests.stepCurrent} **Tahap {{stepNumber}}**: {{label}}",
       "objectives": {
         "count": "• Kemajuan: **{{done}}/{{required}}**",
-        "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}) : **{{done}}/{{required}}**"
+        "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}): **{{done}}/{{required}}**"
       },
       "categoryLine_completed": "{emote:quests.stepDone} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "categoryLine_ongoing": "{emote:quests.stepCurrent} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
@@ -3196,11 +3196,11 @@
       "points": "{emote:unitValues.score} Poin didapat: **{{count, number}}**",
       "money": "{emote:unitValues.money} Uang didapat: **{{count, number}}**",
       "gloryField": "Perubahan kejayaan",
-      "gloryNegative": "**{{player}} :** - {{count}} {emote:unitValues.glory}\n",
-      "gloryPositive": "**{{player}} :** + {{count}} {emote:unitValues.glory}\n",
+      "gloryNegative": "**{{player}}:** - {{count}} {emote:unitValues.glory}\n",
+      "gloryPositive": "**{{player}}:** + {{count}} {emote:unitValues.glory}\n",
       "leagueField": "Perubahan liga",
-      "leagueChangeUp": "{emote:other.leagueUp} **{{player}} :** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
-      "leagueChangeDown": "{emote:other.leagueDown} **{{player}} :** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
+      "leagueChangeUp": "{emote:other.leagueUp} **{{player}}:** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
+      "leagueChangeDown": "{emote:other.leagueDown} **{{player}}:** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
       "higherEloWins": [
         "{{winner}} unggul di arena dengan penampilan yang mencolok.",
         "{{loser}} sudah mengerahkan segalanya, tapi {{winner}} menunjukkan penguasaan permainan yang lebih baik.",
