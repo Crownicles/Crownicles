@@ -6,9 +6,12 @@ import { useLayout } from "@/src/design/Layout";
 import { CoveredPage } from "@/src/design/CoveredPage";
 import { createStyles } from "@/src/design/ThemeContext";
 
-/** The page keeps the width of a phone; what it opens takes the rest. */
+/**
+ * The page keeps the width of a phone; what it opens takes the rest. No minimum width: the layout engine would start from
+ * it before sharing what is left, and the page would always reach its maximum.
+ */
 const MAIN_PANE = {
-	share: 0.42, minWidth: 340, maxWidth: 480
+	share: 0.45, maxWidth: 480
 } as const;
 
 const useStyles = createStyles(colors => ({
@@ -16,7 +19,7 @@ const useStyles = createStyles(colors => ({
 	sideBySide: { flexDirection: "row" },
 	main: { flex: 1 },
 	mainPane: {
-		flex: MAIN_PANE.share, minWidth: MAIN_PANE.minWidth, maxWidth: MAIN_PANE.maxWidth, borderRightWidth: 1, borderRightColor: colors.line
+		flex: MAIN_PANE.share, maxWidth: MAIN_PANE.maxWidth, borderRightWidth: 1, borderRightColor: colors.line
 	},
 	detailPane: { flex: 1 - MAIN_PANE.share },
 	resting: { display: "none" },
