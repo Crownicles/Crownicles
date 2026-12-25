@@ -2029,11 +2029,11 @@
       },
       "woodCommonBundle": {
         "name": "{emote:shopItems.woodCommonBundle} Firewood",
-        "info": "Common wood, perfect for feeding your kitchen stove."
+        "info": "Common wood picked at random, perfect for feeding your kitchen stove."
       },
       "woodUncommonBundle": {
         "name": "{emote:shopItems.woodUncommonBundle} Crafted wood",
-        "info": "Medium-quality wood, useful as an ingredient in some recipes."
+        "info": "Medium-quality wood picked at random, useful as an ingredient in some recipes."
       },
       "randomMaterialPack": {
         "name": "{emote:shopItems.randomMaterialPack} Material bundle",

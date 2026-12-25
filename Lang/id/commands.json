@@ -2036,11 +2036,11 @@
       },
       "woodCommonBundle": {
         "name": "{emote:shopItems.woodCommonBundle} Kayu bakar",
-        "info": "Kayu umum, pas untuk menyalakan tungku masakmu."
+        "info": "Kayu umum yang dipilih secara acak, pas untuk menyalakan tungku masakmu."
       },
       "woodUncommonBundle": {
         "name": "{emote:shopItems.woodUncommonBundle} Kayu olahan",
-        "info": "Kayu berkualitas menengah, berguna sebagai bahan dalam beberapa resep."
+        "info": "Kayu berkualitas menengah yang dipilih secara acak, berguna sebagai bahan dalam beberapa resep."
       },
       "randomMaterialPack": {
         "name": "{emote:shopItems.randomMaterialPack} Paket material",

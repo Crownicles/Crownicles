@@ -2029,11 +2029,11 @@
       },
       "woodCommonBundle": {
         "name": "{emote:shopItems.woodCommonBundle} Legna da ardere",
-        "info": "Legno comune, perfetto per alimentare i fornelli della cucina."
+        "info": "Legno comune scelto a caso, perfetto per alimentare i fornelli della cucina."
       },
       "woodUncommonBundle": {
         "name": "{emote:shopItems.woodUncommonBundle} Legno lavorato",
-        "info": "Legno di qualità intermedia, utile come ingrediente in alcune ricette."
+        "info": "Legno di qualità intermedia scelto a caso, utile come ingrediente in alcune ricette."
       },
       "randomMaterialPack": {
         "name": "{emote:shopItems.randomMaterialPack} Lotto di materiali",

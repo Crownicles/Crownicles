@@ -2036,11 +2036,11 @@
       },
       "woodCommonBundle": {
         "name": "{emote:shopItems.woodCommonBundle} Bois de chauffage",
-        "info": "Du bois commun, parfait pour alimenter votre fourneau de cuisine."
+        "info": "Du bois commun tiré au hasard, parfait pour alimenter votre fourneau de cuisine."
       },
       "woodUncommonBundle": {
         "name": "{emote:shopItems.woodUncommonBundle} Bois travaillé",
-        "info": "Du bois de qualité intermédiaire, utile comme ingrédient dans certaines recettes."
+        "info": "Du bois de qualité intermédiaire tiré au hasard, utile comme ingrédient dans certaines recettes."
       },
       "randomMaterialPack": {
         "name": "{emote:shopItems.randomMaterialPack} Lot de matériaux",
