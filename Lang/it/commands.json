@@ -1439,7 +1439,7 @@
         },
         "chest": {
           "menuLabel": "Forziere",
-          "menuDescription": "Conservate i vostri oggetti di ricambio",
+          "menuDescription": "Conservate i vostri oggetti di riserva",
           "buttonLabel": "Aprire",
           "title": "{{pseudo}}, forziere",
           "placeholder": "Scegliete una categoria",
