@@ -138,6 +138,8 @@ describe("sounds", () => {
 	});
 
 	it("lets a tune end before another one begins, and does not hold the smaller sounds back", async () => {
+		// The simulated clock goes back at each test: this one starts well after the tunes of the others.
+		jest.setSystemTime(Date.now() + 60_000);
 		Sounds.play("foundMythical");
 		await jest.advanceTimersByTimeAsync(LATER_MS / 5);
 		const mythical = lastPlayer();
