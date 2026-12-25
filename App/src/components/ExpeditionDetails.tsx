@@ -164,7 +164,7 @@ export function ExpeditionOptionRow({
 	>
 		<TwemojiIcon emoji={expeditionLocationIcon(option)} size={OPTION_EMBLEM_SIZE} />
 		<View style={styles.body}>
-			<Text style={styles.title} numberOfLines={2}>{capitalized(expeditionLocationTitle(option))}</Text>
+			<Text style={styles.title}>{capitalized(expeditionLocationTitle(option))}</Text>
 			{optionStats(option).map(line => <View key={line[0].key} style={styles.stats}>{line.map(stat => <View key={stat.key} style={styles.stat}>
 				<TwemojiIcon emoji={stat.emoji} size={STAT_EMOJI_SIZE} />
 				<Text style={[styles.statText, styles[stat.tone]]}>{stat.text}</Text>
