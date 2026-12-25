@@ -19,6 +19,7 @@ const useStyles = createStyles(colors => ({
 		flex: MAIN_PANE.share, minWidth: MAIN_PANE.minWidth, maxWidth: MAIN_PANE.maxWidth, borderRightWidth: 1, borderRightColor: colors.line
 	},
 	detailPane: { flex: 1 - MAIN_PANE.share },
+	resting: { display: "none" },
 	over: {
 		position: "absolute", top: 0, right: 0, bottom: 0, left: 0
 	}
@@ -45,7 +46,7 @@ export function PaneStep({
  * same place in the tree, so turning a tablet keeps what is open and what is being typed.
  */
 export function SplitView({
-	main, detail, placeholder, nested = false
+	main, detail, placeholder, nested = false, resting = false
 }: {
 	main: ReactNode;
 
@@ -57,17 +58,21 @@ export function SplitView({
 
 	/** The detail was itself opened from another one: its way back stays. */
 	nested?: boolean;
+
+	/** The detail only holds what stands beside the page: over it, it waits out of sight, with what was typed in it. */
+	resting?: boolean;
 }): ReactNode {
 	const styles = useStyles();
 	const { panes } = useLayout();
 	const aside = detail ?? (panes ? placeholder : null);
 	const sideBySide = panes && Boolean(aside);
+	const hidden = !panes && resting;
 	return <View style={[styles.root, sideBySide && styles.sideBySide]}>
 		<View style={sideBySide ? styles.mainPane : styles.main}>
-			<CoveredPage covered={!panes && Boolean(detail)}>{main}</CoveredPage>
+			<CoveredPage covered={!panes && !hidden && Boolean(detail)}>{main}</CoveredPage>
 		</View>
 		{aside
-			? <View pointerEvents="box-none" style={sideBySide ? styles.detailPane : styles.over}>
+			? <View pointerEvents="box-none" style={[sideBySide ? styles.detailPane : styles.over, hidden && styles.resting]}>
 				<PaneRoot.Provider value={sideBySide && !nested}>{aside}</PaneRoot.Provider>
 			</View>
 			: null}

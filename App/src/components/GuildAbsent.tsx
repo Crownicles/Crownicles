@@ -1,4 +1,6 @@
-import { ReactNode } from "react";
+import {
+	ReactNode, useState
+} from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { gameRules } from "@/src/rules/GameRules";
@@ -18,9 +20,6 @@ import {
 } from "@/src/design/FightIcons";
 import { formatMoney } from "@/src/display/Amounts";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
-import {
-	guildFoundingDraft, useGuildFoundingDraft
-} from "@/src/store/GuildFoundingDraft";
 import { useLayout } from "@/src/design/Layout";
 import { i18n } from "@/src/translations/i18n";
 import {
@@ -60,7 +59,7 @@ export function GuildAbsent(): ReactNode {
 	const colors = useColors();
 	const router = useRouter();
 	const profile = usePlayerProfile();
-	const { open: creating } = useGuildFoundingDraft();
+	const [creating, setCreating] = useState(false);
 
 	// The guilds that recruit are already beside it.
 	const { panes } = useLayout();
@@ -79,7 +78,7 @@ export function GuildAbsent(): ReactNode {
 			<ActionBanner
 				icon={Flag}
 				label={i18n.t("app:guild.absent.createWithCost", { price: formatMoney(price) })}
-				onPress={guildFoundingDraft.start}
+				onPress={(): void => setCreating(true)}
 				{...lock ? { lock } : {}}
 			/>
 			{creating ? <GuildCreation /> : null}

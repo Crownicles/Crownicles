@@ -1,6 +1,4 @@
-import {
-	ReactNode, useEffect
-} from "react";
+import { ReactNode } from "react";
 import { GuildPageView } from "@/app/(protected)/(tabs)/guild/[page]";
 import {
 	TabHome, useOpenTabPage
@@ -11,17 +9,10 @@ import { GameQueryContent } from "@/src/components/GameQueryContent";
 import { GuildOverview } from "@/src/components/Guild";
 import { GuildAbsent } from "@/src/components/GuildAbsent";
 import { Screen } from "@/src/design/Primitives";
-import { guildFoundingDraft } from "@/src/store/GuildFoundingDraft";
 
 export function GuildHome(): ReactNode {
 	const openPage = useOpenTabPage();
 	const state = useOwnGuild();
-	const inGuild = state.status === "ready" && state.data.foundGuild;
-	useEffect(() => {
-		if (inGuild) {
-			guildFoundingDraft.forget();
-		}
-	}, [inGuild]);
 	return <Screen><GameQueryContent state={state} entity={GAME_ENTITIES.GUILD}>{data => data.foundGuild && data.data
 		? <GuildOverview guild={data.data} onPage={(page): void => openPage(`/guild/${page}`)} />
 		: <GuildAbsent />}</GameQueryContent></Screen>;

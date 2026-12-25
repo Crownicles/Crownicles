@@ -70,7 +70,12 @@ afterEach((): void => {
 	clearTestQueryClients();
 });
 
-// React Native's own mocks pretend the phone doubles every text; the tests read the sizes as written.
+/** React Native's own mocks have the width of a small tablet, which lays the app out differently. */
+const PHONE = {
+	width: 390, height: 844
+} as const;
+
+// They also pretend the phone doubles every text; the tests read the sizes as written.
 beforeEach(() => {
 	const {
 		Dimensions, PixelRatio
@@ -78,10 +83,10 @@ beforeEach(() => {
 	jest.spyOn(PixelRatio, "getFontScale").mockReturnValue(1);
 	Dimensions.set({
 		window: {
-			...Dimensions.get("window"), fontScale: 1
+			...Dimensions.get("window"), ...PHONE, fontScale: 1
 		},
 		screen: {
-			...Dimensions.get("screen"), fontScale: 1
+			...Dimensions.get("screen"), ...PHONE, fontScale: 1
 		}
 	});
 });

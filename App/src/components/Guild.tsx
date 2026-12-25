@@ -58,9 +58,6 @@ import {
 } from "@/src/display/ItemEffects";
 import { i18n } from "@/src/translations/i18n";
 import {
-	guildFoundingDraft, useGuildFoundingDraft
-} from "@/src/store/GuildFoundingDraft";
-import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
 import {
@@ -110,14 +107,14 @@ export function gaugeEmoji(path: string): { emoji?: string } {
 }
 
 export function GuildCreation(): ReactNode {
-	const { name } = useGuildFoundingDraft();
+	const [name, setName] = useState("");
 	const {
 		pending, message, open, clearMessage
 	} = useCommandMenus();
 	const guildName = checkText(name, TEXT_RULE_IDS.GUILD_NAME);
 	return <FormBlock>
 		<TextField autoFocus label={i18n.t("app:guild.name")} value={name} onChangeText={(value): void => {
-			guildFoundingDraft.type(value);
+			setName(value);
 			clearMessage();
 		}} editable={!pending} autoCorrect={false} lock={guildName.lock} refusal={message} />
 		<ButtonRow><Button variant="primary" disabled={pending || guildName.lock !== null} onPress={(): Promise<void> => open(CREATE_MENU, makeFromClientPacket(GuildCreateReq, { askedGuildName: guildName.value }))}>{i18n.t("app:guild.create")}</Button></ButtonRow>

@@ -10,8 +10,6 @@ import {
 } from "react-native-safe-area-context";
 import * as SafeArea from "react-native-safe-area-context";
 import { SideRail } from "@/src/components/SideRail";
-import { GuildCreation } from "@/src/components/Guild";
-import { guildFoundingDraft } from "@/src/store/GuildFoundingDraft";
 import { BottomSheet } from "@/src/design/BottomSheet";
 import {
 	CONTENT_WIDTH, RAIL_WIDTH, SHEET_WIDTH, useLayout
@@ -22,9 +20,6 @@ import { SplitView } from "@/src/design/SplitView";
 jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 	getIcon: (): string => "", getIconOrNull: (): null => null
 } }));
-jest.mock("@/src/collectors/CollectorsContext", () => ({ useCollectors: (): object => ({
-	track: jest.fn(), open: [], react: jest.fn(), isAnswerPending: (): boolean => false
-}) }));
 jest.mock("@/src/translations/i18n", () => ({ i18n: { t: (key: string): string => key } }));
 
 /** An iPad has no notch: its clock takes 24 points, 32 on the latest ones, and its home bar 20. */
@@ -55,10 +50,7 @@ function Typing(): React.JSX.Element {
 
 describe("on an iPad", () => {
 	beforeEach(() => jest.spyOn(SafeArea, "useSafeAreaInsets").mockReturnValue(IPAD_INSETS));
-	afterEach(() => {
-		jest.restoreAllMocks();
-		guildFoundingDraft.forget();
-	});
+	afterEach(() => jest.restoreAllMocks());
 
 	it.each([
 		{
@@ -101,12 +93,15 @@ describe("on an iPad", () => {
 		}
 	});
 
-	it("keeps the name of the guild being founded although its page is drawn anew", async () => {
-		const first = await render(<GuildCreation />);
-		await fireEvent.changeText(screen.getByLabelText("app:guild.name"), "Aurore");
-		await first.unmount();
-		await render(<GuildCreation />);
-		expect(screen.getByLabelText("app:guild.name")).toHaveProp("value", "Aurore");
+	it("keeps what is typed in the page shown by default beside the home, out of sight while the tablet is upright", async () => {
+		await hold(1_133, 744);
+		await render(<SplitView main={<Text>home</Text>} detail={<Typing />} resting />);
+		await fireEvent.changeText(screen.getByTestId("field"), "Aurore");
+		await hold(744, 1_133);
+		expect(screen.getByTestId("field", { includeHiddenElements: true })).not.toBeVisible();
+		expect(screen.getByText("home")).toBeVisible();
+		await hold(1_133, 744);
+		expect(screen.getByTestId("field")).toHaveProp("value", "Aurore");
 	});
 
 	it("starts the rail under the clock and ends it over the home bar", async () => {

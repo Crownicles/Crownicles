@@ -4,7 +4,6 @@ import { journeyStore } from "@/src/journey/JourneyStore";
 import { fightStore } from "@/src/store/FightStore";
 import { foundItemStore } from "@/src/store/FoundItemStore";
 import { gameNoticeStore } from "@/src/store/GameNoticeStore";
-import { guildFoundingDraft } from "@/src/store/GuildFoundingDraft";
 import { memorableMomentStore } from "@/src/store/MemorableMomentStore";
 import { missionRewardsStore } from "@/src/store/MissionRewardsStore";
 import { newsStore } from "@/src/store/NewsStore";
@@ -21,6 +20,5 @@ export function resetPlayerStores(): void {
 	foundItemStore.reset();
 	missionRewardsStore.announced();
 	journeyStore.forgetNewcomer();
-	guildFoundingDraft.forget();
 	PushedAnnouncementStore.forgetAll();
 }
