@@ -1,0 +1,81 @@
+const mockStored = new Map<string, string>();
+jest.mock("@/src/authentication/TokenStorage", () => ({
+	readStoredToken: (key: string): Promise<string | null> => Promise.resolve(mockStored.get(key) ?? null),
+	writeStoredToken: (key: string, value: string): Promise<void> => {
+		mockStored.set(key, value);
+		return Promise.resolve();
+	},
+	deleteStoredToken: (key: string): Promise<void> => {
+		mockStored.delete(key);
+		return Promise.resolve();
+	}
+}));
+
+type Subject = typeof import("@/src/authentication/InterruptedSignIn");
+
+/** What the phone does when it closes the app: only the keychain is left. */
+function startApp(): Subject {
+	let subject!: Subject;
+	jest.isolateModules(() => {
+		subject = jest.requireActual<Subject>("@/src/authentication/InterruptedSignIn");
+	});
+	return subject;
+}
+
+const KEY = {
+	state: "state", codeVerifier: "verifier"
+};
+
+describe("a sign-in the phone closed the app on", () => {
+	beforeEach(() => mockStored.clear());
+	afterEach(() => jest.restoreAllMocks());
+
+	it("is finished once by the answer it was waiting for", async () => {
+		await startApp().rememberSignIn(KEY);
+		const app = startApp();
+		app.signInReturned({
+			state: "state", code: "code"
+		});
+		await expect(app.takeInterruptedSignIn()).resolves.toEqual({ resume: {
+			code: "code", codeVerifier: "verifier"
+		} });
+		expect(mockStored.size).toBe(0);
+		await expect(app.takeInterruptedSignIn()).resolves.toBeNull();
+	});
+
+	it("never trades the code of another request", async () => {
+		await startApp().rememberSignIn(KEY);
+		const app = startApp();
+		app.signInReturned({
+			state: "forged", code: "code"
+		});
+		await expect(app.takeInterruptedSignIn()).resolves.toEqual({ resume: null });
+		expect(mockStored.size).toBe(0);
+	});
+
+	it("is known as interrupted when the player opens the app by themselves", async () => {
+		await startApp().rememberSignIn(KEY);
+		await expect(startApp().takeInterruptedSignIn()).resolves.toEqual({ resume: null });
+	});
+
+	it("is forgotten once its link can no longer be valid", async () => {
+		await startApp().rememberSignIn(KEY);
+		jest.spyOn(Date, "now").mockReturnValue(Date.now() + 30 * 60_000);
+		const app = startApp();
+		app.signInReturned({
+			state: "state", code: "code"
+		});
+		await expect(app.takeInterruptedSignIn()).resolves.toBeNull();
+		expect(mockStored.size).toBe(0);
+	});
+
+	it("is left alone while the app that started it is still waiting", async () => {
+		const app = startApp();
+		await app.rememberSignIn(KEY);
+		app.signInReturned({
+			state: "state", code: "code"
+		});
+		await expect(app.takeInterruptedSignIn()).resolves.toBeNull();
+		expect(mockStored.size).toBe(1);
+	});
+});

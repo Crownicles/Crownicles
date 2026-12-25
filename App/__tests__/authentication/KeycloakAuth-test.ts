@@ -28,6 +28,22 @@ jest.mock("expo-auth-session", () => ({
 	ResponseType: { Code: "code" }
 }));
 
+const mockKept: string[] = [];
+jest.mock("@/src/authentication/InterruptedSignIn", () => ({
+	rememberSignIn: ({
+		state, codeVerifier
+	}: {
+		state: string; codeVerifier: string;
+	}): Promise<void> => {
+		mockKept.push(`${state}/${codeVerifier}`);
+		return Promise.resolve();
+	},
+	forgetSignIn: (): Promise<void> => {
+		mockKept.length = 0;
+		return Promise.resolve();
+	}
+}));
+
 jest.mock("expo-web-browser", () => ({
 	openAuthSessionAsync: (...args: unknown[]): unknown => mockOpenAuthSession(...args)
 }));
@@ -170,6 +186,16 @@ describe("KeycloakAuth", () => {
 		await KeycloakAuth.login();
 
 		expect(mockAuthRequestConfigs.at(-1)).toMatchObject({ extraParams: { ui_locales: "fr" } });
+	});
+
+	it("keeps what finishes the sign-in only while the browser is open", async () => {
+		mockPromptAsync.mockImplementation(() => {
+			expect(mockKept).toEqual(["s/code-verifier"]);
+			return Promise.resolve({ type: "dismiss" });
+		});
+
+		await expect(KeycloakAuth.login()).rejects.toMatchObject({ reason: AUTH_FAILURES.CANCELLED });
+		expect(mockKept).toEqual([]);
 	});
 
 	it("reports a cancellation as such rather than as a failure", async () => {

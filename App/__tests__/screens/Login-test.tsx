@@ -11,6 +11,7 @@ import { KeycloakOAuth2Token } from "@/src/authentication/KeycloakOAuth2Token";
 import {
 	AUTH_FAILURES, AuthFailure
 } from "@/src/authentication/AuthFailure";
+import { takeInterruptedSignIn } from "@/src/authentication/InterruptedSignIn";
 import { accountDeletedStore } from "@/src/store/AccountDeletedStore";
 import { fakeAuthState } from "@/src/testing/fakeAuthState";
 import { AppIncompatibilityFailure } from "@/src/networking/RestApi";
@@ -28,10 +29,11 @@ jest.mock("@/src/authentication/TokenStorage", () => ({
 	writeStoredToken: jest.fn().mockResolvedValue(undefined),
 	deleteStoredToken: jest.fn().mockResolvedValue(undefined)
 }));
+jest.mock("@/src/authentication/InterruptedSignIn", () => ({ takeInterruptedSignIn: jest.fn().mockResolvedValue(null) }));
 jest.mock("@/src/authentication/KeycloakAuth", () => ({
 	IDENTITY_PROVIDERS: { DISCORD: "discord" },
 	KeycloakAuth: {
-		login: jest.fn(), register: jest.fn()
+		login: jest.fn(), register: jest.fn(), exchangeCode: jest.fn()
 	}
 }));
 jest.mock("@/src/networking/WebSocketClient", () => ({ WebSocketClient: { getInstance: (): object => ({ registerPushedPacketHandler: (): () => void => (): void => undefined }) } }));
@@ -62,6 +64,38 @@ describe("login screen", () => {
 		expect(screen.getAllByRole("button")[0]).toBe(screen.getByRole("button", { name: "app:auth.createAccount" }));
 		expect(KeycloakAuth.login).not.toHaveBeenCalled();
 		expect(KeycloakAuth.register).not.toHaveBeenCalled();
+	});
+
+	it("finishes the sign-in the phone closed the app on", async () => {
+		jest.mocked(takeInterruptedSignIn).mockResolvedValueOnce({ resume: {
+			code: "code", codeVerifier: "verifier"
+		} });
+		jest.mocked(KeycloakAuth.exchangeCode).mockResolvedValue({
+			access_token: "a", refresh_token: "r", expires_in: 300, refresh_expires_in: 0
+		} as KeycloakOAuth2Token);
+		await renderLogin();
+		await waitFor(() => expect(mockEnter).toHaveBeenCalledTimes(1));
+		expect(KeycloakAuth.exchangeCode).toHaveBeenCalledWith("code", "verifier");
+		expect(screen.queryByText("app:auth.interrupted.title")).toBeNull();
+	});
+
+	it("explains an interrupted sign-in and leads to the account that already exists", async () => {
+		jest.mocked(takeInterruptedSignIn).mockResolvedValueOnce({ resume: null });
+		await renderLogin();
+		await waitFor(() => expect(screen.getByText("app:auth.interrupted.title")).toBeTruthy());
+		expect(screen.getByText("app:auth.withAccount")).toBeTruthy();
+		expect(screen.queryByText("app:auth.createAccount")).toBeNull();
+	});
+
+	it("explains it too when its code no longer serves", async () => {
+		jest.mocked(takeInterruptedSignIn).mockResolvedValueOnce({ resume: {
+			code: "old", codeVerifier: "verifier"
+		} });
+		jest.mocked(KeycloakAuth.exchangeCode).mockRejectedValue(new AuthFailure(AUTH_FAILURES.UNREACHABLE, "400"));
+		await renderLogin();
+		await waitFor(() => expect(screen.getByText("app:auth.interrupted.title")).toBeTruthy());
+		expect(screen.queryByText("app:auth.loginFailed")).toBeNull();
+		expect(mockEnter).not.toHaveBeenCalled();
 	});
 
 	it("tells a player whose account was just deleted, until they sign in again", async () => {
