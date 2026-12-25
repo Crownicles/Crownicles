@@ -4,6 +4,9 @@
 <@layout.registrationLayout displayMessage=false; section>
     <#if section = "header">
         ${msg("emailLinkIdpTitle", idpDisplayName)}
+    <#elseif section = "show-username">
+        <#-- The page has its own button to start again: crownicles.css then leaves out the one next to the account. -->
+        <span class="crownicles-own-restart" hidden></span>
     <#elseif section = "form">
         <p class="instruction">${msg("crowniclesProviderLinkSent", idpDisplayName)}</p>
         <p id="crownicles-link-status" class="crownicles-status" role="status"

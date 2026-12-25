@@ -114,9 +114,10 @@ body {
 /* The account being signed in, and the way to start over: a quiet line above the form. */
 #kc-username {
 	display: flex;
-	align-items: center;
+	flex-wrap: wrap;
+	align-items: baseline;
 	justify-content: center;
-	gap: 8px;
+	gap: 2px 8px;
 	margin: 0 0 10px;
 }
 
@@ -131,12 +132,33 @@ body {
 
 #reset-login {
 	color: var(--crownicles-muted);
-	text-decoration: none;
+	text-decoration: underline;
 }
 
-/* Its hover bubble sits off-screen and makes the whole page scroll sideways on a phone. */
-#reset-login .kc-tooltip-text {
+.crownicles-own-restart ~ #kc-username #reset-login {
 	display: none;
+}
+
+/* Keycloak's icon reads as a share button: the words of its hover bubble are written out instead. */
+#reset-login i {
+	display: none;
+}
+
+#reset-login .kc-tooltip-text,
+#reset-login:hover .kc-tooltip-text {
+	position: static;
+	visibility: visible;
+	opacity: 1;
+	min-width: 0;
+	padding: 0;
+	color: inherit;
+	background: none;
+	box-shadow: none;
+	text-decoration: underline;
+}
+
+#reset-login .kc-tooltip-text::after {
+	content: none;
 }
 
 #kc-info-message p,

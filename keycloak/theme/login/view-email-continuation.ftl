@@ -3,6 +3,9 @@
 <@layout.registrationLayout displayRequiredFields=false displayMessage=false; section>
     <#if section = "header">
         ${msg("crowniclesLinkTitle")}
+    <#elseif section = "show-username">
+        <#-- The page has its own button to start again: crownicles.css then leaves out the one next to the account. -->
+        <span class="crownicles-own-restart" hidden></span>
     <#elseif section = "form">
         <#-- Keycloak shows the account above instead of the header once it is known: the title moves here. -->
         <h2 class="crownicles-lead">${msg("crowniclesLinkTitle")}</h2>
