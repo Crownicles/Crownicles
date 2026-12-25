@@ -34,6 +34,13 @@ const useStyles = createStyles(colors => ({
 
 const SEGMENT_ICON_SIZE = 18;
 
+const SMALLEST_LABEL_SCALE = 0.75;
+
+/** A name may wrap between its words, never inside one: on a narrow screen it is written smaller instead. */
+function linesOf(label: string): number {
+	return label.includes(" ") ? 2 : 1;
+}
+
 function badgeOf(option: Segment<string>): number {
 	return option.badge ?? 0;
 }
@@ -89,7 +96,16 @@ export function SegmentedControl<Value extends string>({
 			}}
 		>
 			<SegmentHeading option={option} />
-			{iconsOnly ? null : <Text style={[styles.label, option.value === value && styles.selectedLabel]}>{option.label}</Text>}
+			{iconsOnly
+				? null
+				: <Text
+					numberOfLines={linesOf(option.label)}
+					adjustsFontSizeToFit
+					minimumFontScale={SMALLEST_LABEL_SCALE}
+					style={[styles.label, option.value === value && styles.selectedLabel]}
+				>
+					{option.label}
+				</Text>}
 		</Pressable>)}
 	</View>;
 }

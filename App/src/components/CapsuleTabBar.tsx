@@ -61,8 +61,11 @@ export const RING_TICK_MS = 5_000;
 /** The focused tab takes this many shares of the width, the others one each. */
 const FOCUSED_SHARE = 2.3;
 const LABEL = {
-	gap: 8, padding: 14
+	gap: 8, padding: 14, room: 66
 } as const;
+
+/** Its share alone cuts the longest name on most phones: whatever the screen, the open tab keeps room to say it whole. */
+const FOCUSED_MINIMUM = RING.size + LABEL.gap + LABEL.room + LABEL.padding * 2;
 const CAPSULE_SHADOW = {
 	opacity: 0.14, radius: 15, offsetY: 10, elevation: 8
 } as const;
@@ -177,10 +180,12 @@ type Slots = {
 	idle: number; focused: number;
 };
 
-function slotsOf(width: number, count: number): Slots {
-	const idle = width / (count - 1 + FOCUSED_SHARE);
+export function slotsOf(width: number, count: number): Slots {
+	const others = count - 1;
+	const share = width / (others + FOCUSED_SHARE);
+	const focused = Math.min(width, Math.max(share * FOCUSED_SHARE, FOCUSED_MINIMUM));
 	return {
-		idle, focused: idle * FOCUSED_SHARE
+		idle: others > 0 ? (width - focused) / others : share, focused
 	};
 }
 

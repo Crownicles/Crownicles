@@ -3,7 +3,7 @@ import {
 	act, fireEvent, render, screen
 } from "@testing-library/react-native";
 import {
-	CapsuleTab, CapsuleTabBar
+	CapsuleTab, CapsuleTabBar, slotsOf
 } from "@/src/components/CapsuleTabBar";
 import {
 	Compass, PawPrint, UserRound
@@ -112,5 +112,19 @@ describe("CapsuleTabBar", () => {
 
 		expect(detach).not.toHaveBeenCalled();
 		expect(screen.getByTestId("capsule-bar")).not.toHaveStyle({ display: "none" });
+	});
+
+	it.each([
+		320,
+		360,
+		375,
+		390,
+		440
+	])("keeps room to name the open tab, and to touch the others, on a screen %i wide", screenWidth => {
+		const width = screenWidth - 42;
+		const slots = slotsOf(width, 5);
+		expect(slots.focused - 68).toBeGreaterThanOrEqual(66);
+		expect(slots.idle).toBeGreaterThanOrEqual(35);
+		expect(slots.focused + 4 * slots.idle).toBeCloseTo(width);
 	});
 });
