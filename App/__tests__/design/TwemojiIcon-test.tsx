@@ -9,7 +9,7 @@ import {
 	TwemojiIcon, twemojiAssetUrl, twemojiSource
 } from "@/src/design/TwemojiIcon";
 import {
-	inlineEmoji, TwemojiText
+	inlineEmoji, lineStart, TwemojiText
 } from "@/src/design/TwemojiText";
 import {
 	ArrowRight, Cannon
@@ -138,6 +138,20 @@ describe("emojis among words", () => {
 		// Inter's capitals sit in the middle of the line: an emoji centred on them spans the middle ± half its size.
 		expect(line / 2 - emoji.size / 2).toBeGreaterThanOrEqual(0);
 		expect(line / 2 + emoji.size / 2).toBeLessThanOrEqual(line);
+	});
+
+	it("raises the emojis with the words iOS centres in a line taller than they need", () => {
+		const natural = inlineEmoji({ fontSize: 16.5 }, 16);
+		const tall = inlineEmoji({
+			fontSize: 16.5, lineHeight: 25
+		}, 16);
+		expect(natural.offset - tall.offset).toBeCloseTo((25 - 16.5 * 1.21) / 2);
+	});
+
+	it("gives a line opening with an emoji a first character, for the height iOS takes from it", () => {
+		expect(lineStart("🔥 Peu commun")).toBe("\u200B");
+		expect(lineStart("Peu commun 🔥")).toBe("");
+		expect(lineStart("")).toBe("");
 	});
 
 	it("lowers each emoji of a text by what its own text size asks", async () => {

@@ -102,6 +102,6 @@ describe("travelling merchant offer", () => {
 				item: SPEED_CHARM, price: 500, tip: false
 			}
 		});
-		expect(screen.getByText(/^Rare · .*30/)).toBeTruthy();
+		expect(screen.getByText(/^\u200B Rare · .*30/u)).toBeTruthy();
 	});
 });

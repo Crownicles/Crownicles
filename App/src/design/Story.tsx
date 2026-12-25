@@ -6,7 +6,7 @@ import {
 	StorySpan, storySpans
 } from "@/src/display/Markdown";
 import {
-	InlineEmoji, inlineEmoji, twemojiParts
+	InlineEmoji, inlineEmoji, lineStart, twemojiParts
 } from "@/src/design/TwemojiText";
 import { readingText } from "@/src/display/ReadingText";
 import { Theme } from "@/src/design/Theme";
@@ -69,6 +69,7 @@ export function StoryText({
 	// Android places inline emojis from a greedy layout: a balanced one moves the words but not the emojis.
 	return <Text style={style} textBreakStrategy="simple">{children.split("\n").flatMap((line, lineIndex) => [
 		...lineIndex > 0 ? ["\n"] : [],
+		lineStart(line),
 		...storySpans(line).flatMap(span => storySpan(styles, span, `${lineIndex}-${span.id}`, emoji))
 	])}</Text>;
 }

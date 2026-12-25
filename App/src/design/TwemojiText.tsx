@@ -1,7 +1,7 @@
 import { parse } from "@twemoji/parser";
 import { ReactNode } from "react";
 import {
-	StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle
+	Platform, StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle
 } from "react-native";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 
@@ -60,6 +60,14 @@ export type InlineEmoji = {
 };
 
 /**
+ * iOS centres the words in a line taller than they need, but leaves the images at the bottom of it: how far those
+ * must be raised to follow the words.
+ */
+function wordsRise(fontSize: number, lineHeight: number | undefined): number {
+	return Platform.OS === "ios" && lineHeight ? Math.max(0, lineHeight - fontSize * NATURAL_LINE_HEIGHT_RATIO) / 2 : 0;
+}
+
+/**
  * Both platforms stand an inline image on the baseline of its line, so an emoji as tall as the letters rises
  * above them, and iOS cuts what passes the box of the text. Lowered by `offset`, it is centred on the capitals
  * whatever the size of the text and of the emoji; and since Inter's capitals sit in the middle of its line, an
@@ -70,8 +78,16 @@ export function inlineEmoji(textStyle: StyleProp<TextStyle>, emojiSize?: number)
 	const fontSize = flat?.fontSize ?? DEFAULT_FONT_SIZE;
 	const size = Math.min(emojiSize ?? fontSize, flat?.lineHeight ?? fontSize * NATURAL_LINE_HEIGHT_RATIO);
 	return {
-		size, offset: (size - fontSize * CAP_HEIGHT_RATIO) / 2
+		size, offset: (size - fontSize * CAP_HEIGHT_RATIO) / 2 - wordsRise(fontSize, flat?.lineHeight)
 	};
+}
+
+/** Draws nothing: iOS takes the line height of a paragraph from its first character, and an image has none. */
+const LINE_START = "\u200B";
+
+/** What a line opening with an emoji needs before it, to be as tall as the others. */
+export function lineStart(line: string): string {
+	return Platform.OS === "ios" && emojiEntities(line)[0]?.indices[0] === 0 ? LINE_START : "";
 }
 
 /**
@@ -152,7 +168,7 @@ export function TwemojiText({
 	emojiSize?: number;
 	numberOfLines?: number;
 }): ReactNode {
-	return <View style={containerStyle}><Text style={textStyle} numberOfLines={numberOfLines}>{twemojiParts({
+	return <View style={containerStyle}><Text style={textStyle} numberOfLines={numberOfLines}>{lineStart(children)}{twemojiParts({
 		text: children, emoji: inlineEmoji(textStyle, emojiSize)
 	})}</Text></View>;
 }
