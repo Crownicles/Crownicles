@@ -38,4 +38,16 @@ describe("city navigation", () => {
 		await act(() => result.current.navigate(item("blacksmith")));
 		expect(result.current.submenu).toBe("blacksmith");
 	});
+
+	it("takes the place of the page shown when another one is entered from the city", async () => {
+		const { result } = await renderHook(() => useCityNavigation());
+		await act(() => result.current.enter(item("home")));
+		await act(() => result.current.navigate(item("homeUpgrade")));
+		expect(result.current.deep).toBe(true);
+		await act(() => result.current.enter(item("blacksmith")));
+		expect(result.current.submenu).toBe("blacksmith");
+		expect(result.current.deep).toBe(false);
+		await act(() => result.current.back());
+		expect(result.current.submenu).toBeNull();
+	});
 });

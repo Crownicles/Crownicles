@@ -1,6 +1,4 @@
-import {
-	useNavigation, useRouter
-} from "expo-router";
+import { useNavigation } from "expo-router";
 import {
 	ReactNode, useEffect
 } from "react";
@@ -13,6 +11,10 @@ import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
 import {
 	ProfilePage, ProfileView
 } from "@/src/components/ProfileView";
+import { ProfilePageView } from "@/app/(protected)/(tabs)/profile/[page]";
+import {
+	TabHome, useOpenTabPage
+} from "@/src/navigation/TabStack";
 import { AppIcons } from "@/src/AppIcons";
 import {
 	EmptyState, QuickAction, QuickActions, Screen
@@ -118,10 +120,10 @@ function ProfileState({
 	return <ProfileDetails profile={state.data} onPage={onPage} />;
 }
 
-export default function Profile(): ReactNode {
+export function ProfileHome(): ReactNode {
 	const profileState = usePlayerProfile();
 	const navigation = useNavigation();
-	const router = useRouter();
+	const openPage = useOpenTabPage();
 	const profile = profileState.status === "ready" ? profileState.data : null;
 
 	useEffect(() => {
@@ -130,5 +132,9 @@ export default function Profile(): ReactNode {
 		}
 	}, [profile, navigation]);
 
-	return <Screen><ProfileState state={profileState} onPage={(page): void => router.push(`/profile/${page}`)} /></Screen>;
+	return <Screen><ProfileState state={profileState} onPage={(page): void => openPage(`/profile/${page}`)} /></Screen>;
+}
+
+export default function Profile(): ReactNode {
+	return <TabHome home={<ProfileHome />} beside={<ProfilePageView page="inventory" onClose={(): void => undefined} />} />;
 }

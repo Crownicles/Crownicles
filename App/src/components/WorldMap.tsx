@@ -18,7 +18,7 @@ import {
 import { GameQueryContent } from "@/src/components/GameQueryContent";
 import { MapViewer } from "@/src/components/MapViewer";
 import {
-	Button, Note
+	Button, Note, Screen
 } from "@/src/design/Primitives";
 import {
 	LockHint, SheetModal, Standing
@@ -143,4 +143,16 @@ export function WorldMap(): ReactNode {
 export function DestinationMap(): ReactNode {
 	const state = useMapQuery();
 	return state.status === "ready" ? <MapImage key={state.data.imageUrl} packet={state.data} /> : null;
+}
+
+/**
+ * The second pane of a wide screen while nothing is open: where the player stands, without counting as consulting the map.
+ * Beside a page that already names the place, the picture alone is enough.
+ */
+export function KingdomMapPage({ unnamed = false }: { unnamed?: boolean }): ReactNode {
+	const state = useMapQuery();
+	if (unnamed) {
+		return <Screen><DestinationMap /></Screen>;
+	}
+	return <Screen>{state.status === "ready" ? <WorldMapContent packet={state.data} /> : null}</Screen>;
 }

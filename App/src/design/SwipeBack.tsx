@@ -97,9 +97,14 @@ export function useSwipeBackOpen(): boolean {
 
 /** Dragging from the left edge closes the view, the same way a pushed route would. */
 export function SwipeBack({
-	onClose, overlay, children
+	onClose, overlay, still = false, children
 }: {
-	onClose: () => void; overlay?: boolean; children: ReactNode;
+	onClose: () => void;
+	overlay?: boolean;
+
+	/** Nothing is under the view: it stays in place under the finger. */
+	still?: boolean;
+	children: ReactNode;
 }): ReactNode {
 	const styles = useStyles();
 	const { width } = useWindowDimensions();
@@ -132,7 +137,7 @@ export function SwipeBack({
 		};
 		return PanResponder.create({
 			/** Claimed on capture, otherwise the scrolling content underneath keeps the finger for itself. */
-			onMoveShouldSetPanResponderCapture: (_event, gesture) => !suspensions.active && edgeSwipeStarts(gesture),
+			onMoveShouldSetPanResponderCapture: (_event, gesture) => !still && !suspensions.active && edgeSwipeStarts(gesture),
 			onPanResponderMove: (_event, gesture) => translateX.setValue(Math.max(0, gesture.dx)),
 			onPanResponderRelease: (_event, gesture) => {
 				if (edgeSwipeCloses(gesture, width)) {
@@ -152,6 +157,7 @@ export function SwipeBack({
 		});
 	}, [
 		onClose,
+		still,
 		suspensions,
 		translateX,
 		width

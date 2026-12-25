@@ -205,7 +205,7 @@ function alongTabs(position: Animated.AnimatedInterpolation<number>, count: numb
 	});
 }
 
-function TabGlyph({
+export function TabGlyph({
 	tab, color, ring
 }: {
 	tab: CapsuleTab; color: string; ring: Animated.Value;
@@ -220,7 +220,7 @@ function TabGlyph({
  * Glides from one reading to the next over the time between them, races along a leap such as a dash to the
  * stop, and starts a new wait from empty at once rather than unwinding.
  */
-function useRingProgress(target: number | undefined): Animated.Value {
+export function useRingProgress(target: number | undefined): Animated.Value {
 	const still = useReducedMotion();
 	const [ring] = useState(() => new Animated.Value(target ?? 0));
 	const previous = useRef(target ?? 0);

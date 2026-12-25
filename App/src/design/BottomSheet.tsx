@@ -9,6 +9,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Sounds } from "@/src/audio/Sounds";
 import { NativeWindow } from "@/src/design/NativeWindow";
 import { useSuspendSwipeBack } from "@/src/design/SwipeBack";
+import {
+	SHEET_WIDTH, useLayout
+} from "@/src/design/Layout";
 import { Theme } from "@/src/design/Theme";
 import {
 	SURFACES, SurfaceProvider
@@ -27,7 +30,12 @@ const useStyles = createStyles(colors => ({
 		...StyleSheet.absoluteFill, backgroundColor: colors.overlay
 	},
 	card: {
-		backgroundColor: colors.paper, borderTopLeftRadius: Theme.radius * 2, borderTopRightRadius: Theme.radius * 2, paddingHorizontal: Theme.spacing.xl, paddingTop: Theme.spacing.md, gap: Theme.spacing.lg, maxHeight: "85%"
+		backgroundColor: colors.paper, borderTopLeftRadius: Theme.radius * 2, borderTopRightRadius: Theme.radius * 2, paddingHorizontal: Theme.spacing.xl, paddingTop: Theme.spacing.md, gap: Theme.spacing.lg, maxHeight: "85%", width: "100%", maxWidth: SHEET_WIDTH, alignSelf: "center"
+	},
+
+	// Away from the edges of a wide screen, the sheet is a card of its own.
+	cardAfloat: {
+		borderRadius: Theme.radius * 2, marginBottom: Theme.spacing.xxl
 	},
 	grabber: {
 		alignSelf: "center", width: 40, height: GRABBER_HEIGHT, borderRadius: GRABBER_HEIGHT / 2, backgroundColor: colors.line
@@ -315,6 +323,7 @@ export function BottomSheet({
 	const styles = useStyles();
 	const insets = useSafeAreaInsets();
 	const { height } = useWindowDimensions();
+	const afloat = useLayout().rail;
 	const [offset] = useState(() => new Animated.Value(height));
 	const [gestureState] = useState(() => new SheetGestureState());
 
@@ -350,8 +359,10 @@ export function BottomSheet({
 			<Animated.View pointerEvents="none" style={[styles.veil, { opacity: veilOpacity }]} />
 			<Pressable accessibilityRole="button" accessibilityLabel={i18n.t("app:common.back")} style={StyleSheet.absoluteFill} onPress={(): void => leave()} testID="detail-sheet-backdrop" />
 			<Animated.View {...contentDrag.panHandlers} style={[
-				styles.card, {
-					paddingBottom: insets.bottom + Theme.spacing.xl, transform: [{ translateY: offset }]
+				styles.card,
+				afloat && styles.cardAfloat,
+				{
+					paddingBottom: (afloat ? 0 : insets.bottom) + Theme.spacing.xl, transform: [{ translateY: offset }]
 				}
 			]} onLayout={(event): void => setDistance(event.nativeEvent.layout.height)} testID={testID}>
 				<SheetPage drag={headerDrag} heading={heading} gestureState={gestureState} leave={leave}>{children}</SheetPage>

@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
-import { Stack } from "expo-router";
+import { GuildHome } from "@/app/(protected)/(tabs)/guild/index";
+import { TabStack } from "@/src/navigation/TabStack";
 
 /**
  * A sub-page opened directly (a tapped notification, a link) still has the tab's home under it: back returns
@@ -8,7 +9,6 @@ import { Stack } from "expo-router";
 // eslint-disable-next-line camelcase -- name imposed by expo-router
 export const unstable_settings = { anchor: "index" };
 
-/** A real stack, so the sub-pages get the native back gesture instead of a home-made button. */
 export default function GuildLayout(): ReactNode {
-	return <Stack screenOptions={{ headerShown: false }} />;
+	return <TabStack home={<GuildHome />} />;
 }

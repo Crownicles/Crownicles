@@ -15,6 +15,7 @@ import {
 import {
 	FROM_GUILD_PARAM, useOpenGuild
 } from "@/src/navigation/OtherProfiles";
+import { StackedPage } from "@/src/navigation/TabStack";
 import { i18n } from "@/src/translations/i18n";
 
 /** Opening a profile's guild steps back when that guild is where the profile was opened from, so the two never stack endlessly. */
@@ -62,7 +63,7 @@ export default function PlayerScreen(): ReactNode {
 		}
 		else { router.replace("/"); }
 	};
-	return <Page onClose={close}>
+	return <StackedPage><Page onClose={close}>
 		{typeof ref === "string" ? <OtherPlayerProfile playerRef={ref} fromGuild={typeof fromGuild === "string" ? fromGuild : undefined} /> : <EmptyState>{i18n.t("app:profile.notFound")}</EmptyState>}
-	</Page>;
+	</Page></StackedPage>;
 }

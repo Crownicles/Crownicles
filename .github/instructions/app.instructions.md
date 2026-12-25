@@ -176,6 +176,9 @@ has **8 formats** — tab home, toast, bottom sheet, journal, celebration, page,
 each carried by one primitive (`BottomSheet`/`QuestionSheet`, `FullScreen`, `Page`, `Toast`,
 `JournalEntry`, `CelebrationModal`...). Open the ADR before adding or reworking a screen.
 
+- **A tablet uses the same formats**, placed by `useLayout()` (`src/design/Layout.ts`): tabs on the side
+  (`SideRail`), then two pages side by side (`SplitView`, `TabStack`). A page that opens another one goes
+  through them, and turning the tablet keeps the page open.
 - **Pick the format with the ADR's decision tree** and stay within its budget. Never open a window by
   hand: ESLint rejects `Modal` and `Alert` from `react-native`, and `SheetModal`/`ModalSurface`, outside
   the primitives. Inside `src/design`, every native window goes through `NativeWindow`: iOS loses a window

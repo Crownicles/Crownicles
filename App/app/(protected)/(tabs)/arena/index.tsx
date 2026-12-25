@@ -2,7 +2,10 @@ import { ReactNode } from "react";
 import {
 	Text, View
 } from "react-native";
-import { useRouter } from "expo-router";
+import { ArenaPageView } from "@/app/(protected)/(tabs)/arena/[page]";
+import {
+	TabHome, useOpenTabPage
+} from "@/src/navigation/TabStack";
 import {
 	CircleAlert, Swords, Zap
 } from "@/src/design/FightIcons";
@@ -300,8 +303,8 @@ function arenaEligibility(profile: ProfileRes | null, ongoing: boolean, travel: 
 	};
 }
 
-export default function Arena(): ReactNode {
-	const router = useRouter();
+export function ArenaHome(): ReactNode {
+	const openPage = useOpenTabPage();
 	const state = usePlayerProfile();
 	const {
 		ongoing, startError, pending, message, start
@@ -319,7 +322,11 @@ export default function Arena(): ReactNode {
 		{message ? <Note>{message}</Note> : null}
 		<ArenaStart pending={pending} ongoing={ongoing} lock={ongoing ? undefined : startLock(eligibility, profile)} onStart={start} />
 		{startError ? <ArenaStartError error={startError} /> : null}
-		<ArenaLinks pages={canFight ? ARENA_PAGES : BEFORE_FIGHTS_PAGES} onSelect={(page): void => router.push(`/arena/${page}`)} {...playerEmblems(state)} />
+		<ArenaLinks pages={canFight ? ARENA_PAGES : BEFORE_FIGHTS_PAGES} onSelect={(page): void => openPage(`/arena/${page}`)} {...playerEmblems(state)} />
 		{canFight ? <Note>{i18n.t("app:arena.friendlyFightHint")}</Note> : null}
 	</Screen>;
+}
+
+export default function Arena(): ReactNode {
+	return <TabHome home={<ArenaHome />} beside={<ArenaPageView page="leagues" onClose={(): void => undefined} />} />;
 }

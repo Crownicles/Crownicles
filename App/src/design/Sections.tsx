@@ -24,6 +24,7 @@ import {
 } from "@/src/design/Primitives";
 import { SwipeBack } from "@/src/design/SwipeBack";
 import { StoryText } from "@/src/design/Story";
+import { WINDOW_WIDTH } from "@/src/design/Layout";
 import {
 	BRAND_COLORS, Theme
 } from "@/src/design/Theme";
@@ -247,6 +248,9 @@ const factStylesOf = styleGroup(colors => ({
 const toastStylesOf = styleGroup(colors => ({
 	toastLayer: {
 		...StyleSheet.absoluteFill, paddingHorizontal: Theme.spacing.lg
+	},
+	toastPlace: {
+		width: "100%", maxWidth: WINDOW_WIDTH, alignSelf: "center"
 	},
 	toast: {
 		flexDirection: "row",
@@ -753,14 +757,16 @@ function ShownToast({
 		return (): void => clearTimeout(timer);
 	}, [entrance, emblemPop]);
 	return <View pointerEvents="box-none" style={[styles.toastLayer, { paddingTop: insets.top + Theme.spacing.sm }]}>
-		<Animated.View style={{
-			opacity: entrance,
-			transform: [
-				{ translateY: entrance.interpolate({
-					inputRange: [0, 1], outputRange: [TOAST_ENTRANCE_OFFSET, 0]
-				}) }
-			]
-		}}>
+		<Animated.View style={[
+			styles.toastPlace, {
+				opacity: entrance,
+				transform: [
+					{ translateY: entrance.interpolate({
+						inputRange: [0, 1], outputRange: [TOAST_ENTRANCE_OFFSET, 0]
+					}) }
+				]
+			}
+		]}>
 			<Pressable
 				accessibilityRole="alert"
 				accessibilityLiveRegion="polite"

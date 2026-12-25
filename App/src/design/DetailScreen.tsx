@@ -3,6 +3,7 @@ import { Screen } from "@/src/design/Primitives";
 import {
 	BackButton, Standing
 } from "@/src/design/Sections";
+import { usePaneRoot } from "@/src/design/SplitView";
 import { SwipeBack } from "@/src/design/SwipeBack";
 import { i18n } from "@/src/translations/i18n";
 
@@ -22,9 +23,13 @@ export function Page({
 	overlay?: boolean;
 	children: ReactNode;
 }): ReactNode {
-	return <SwipeBack onClose={onClose} {...overlay ? { overlay } : {}}>
+	const paneRoot = usePaneRoot();
+
+
+	// Beside the page it was opened from, there is nothing to uncover.
+	return <SwipeBack onClose={onClose} still={paneRoot} {...overlay ? { overlay } : {}}>
 		<Screen reading={reading}>
-			<BackButton label={backLabel ?? i18n.t("app:common.back")} onClose={onClose} />
+			{paneRoot ? null : <BackButton label={backLabel ?? i18n.t("app:common.back")} onClose={onClose} />}
 			{heading}
 			{children}
 		</Screen>

@@ -5,7 +5,15 @@ import { CityMenu } from "@/src/collectors/CityCollector";
 import { Note } from "@/src/design/Primitives";
 import { useReportCityAction } from "@/src/store/useReportActions";
 
-export function ReportCity({ city }: { city: ReportCityView }): ReactNode {
+export function ReportCity({
+	city, tool, onLeaveTool
+}: {
+	city: ReportCityView;
+
+	/** Beside the city on a wide screen, in place of what it opens. */
+	tool?: ReactNode;
+	onLeaveTool?: () => void;
+}): ReactNode {
 	const {
 		submit, pending, message
 	} = useReportCityAction();
@@ -25,6 +33,6 @@ export function ReportCity({ city }: { city: ReportCityView }): ReactNode {
 		{message ? <Note>{message}</Note> : null}
 		<CityMenu key={mapLocationId} collector={{
 			data: city.data, reactions: city.actions.map(action => action.reaction)
-		}} onChoose={choose} submitting={pending} />
+		}} onChoose={choose} submitting={pending} tool={tool} {...onLeaveTool ? { onLeaveTool } : {}} />
 	</>;
 }

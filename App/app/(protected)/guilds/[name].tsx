@@ -8,6 +8,7 @@ import { EmptyState } from "@/src/design/Primitives";
 import { Page } from "@/src/design/DetailScreen";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import { useNamedGuild } from "@/src/store/useGuild";
+import { StackedPage } from "@/src/navigation/TabStack";
 import { i18n } from "@/src/translations/i18n";
 
 function OtherGuild({ name }: { name: string }): ReactNode {
@@ -27,7 +28,7 @@ export default function GuildScreen(): ReactNode {
 		}
 		else { router.replace("/"); }
 	};
-	return <Page onClose={close}>
+	return <StackedPage><Page onClose={close}>
 		{typeof name === "string" ? <OtherGuild name={name} /> : <EmptyState>{i18n.t("app:guild.notFound")}</EmptyState>}
-	</Page>;
+	</Page></StackedPage>;
 }

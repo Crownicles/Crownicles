@@ -17,6 +17,7 @@ import {
 import {
 	Castle, Compass, LucideIcon, PawPrint, Sparkles, Swords, UserRound
 } from "@/src/design/FightIcons";
+import { WINDOW_WIDTH } from "@/src/design/Layout";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import {
@@ -71,7 +72,7 @@ const useStyles = createStyles(colors => ({
 		...FILL, backgroundColor: colors.overlay
 	},
 	card: {
-		alignItems: "center", paddingTop: Theme.spacing.xl, paddingBottom: Theme.spacing.xl, paddingHorizontal: Theme.spacing.xl, borderRadius: Theme.radius, backgroundColor: colors.paper
+		width: "100%", maxWidth: WINDOW_WIDTH, alignSelf: "center", alignItems: "center", paddingTop: Theme.spacing.xl, paddingBottom: Theme.spacing.xl, paddingHorizontal: Theme.spacing.xl, borderRadius: Theme.radius, backgroundColor: colors.paper
 	},
 	burst: {
 		position: "absolute", alignItems: "center", justifyContent: "center"

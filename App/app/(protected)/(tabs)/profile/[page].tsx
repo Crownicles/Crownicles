@@ -73,6 +73,14 @@ function ProfilePageContent({ page }: { page: ProfilePageName }): ReactNode {
 	}
 }
 
+export function ProfilePageView({
+	page, onClose
+}: {
+	page: ProfilePageName; onClose: () => void;
+}): ReactNode {
+	return <DetailScreen title={i18n.t(`app:profile.titles.${page}`)} eyebrow={i18n.t("app:profile.eyebrow")} onClose={onClose}><ProfilePageContent page={page} /></DetailScreen>;
+}
+
 export default function ProfilePageScreen(): ReactNode {
 	const { page } = useLocalSearchParams();
 	const router = useRouter();
@@ -85,5 +93,5 @@ export default function ProfilePageScreen(): ReactNode {
 	if (!isProfilePage(page)) {
 		return <DetailScreen title={i18n.t("app:profile.eyebrow")} eyebrow={i18n.t("app:profile.eyebrow")} onClose={close}><Note>{i18n.t("app:common.error")}</Note></DetailScreen>;
 	}
-	return <DetailScreen title={i18n.t(`app:profile.titles.${page}`)} eyebrow={i18n.t("app:profile.eyebrow")} onClose={close}><ProfilePageContent page={page} /></DetailScreen>;
+	return <ProfilePageView page={page} onClose={close} />;
 }

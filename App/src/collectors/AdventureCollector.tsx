@@ -50,7 +50,11 @@ import {
 import { plainStory } from "@/src/display/Markdown";
 import { SailCollector } from "@/src/components/SailReinforcement";
 import { TokenMerchantAway } from "@/src/components/TokenMerchantAway";
-import { DestinationMap } from "@/src/components/WorldMap";
+import {
+	DestinationMap, KingdomMapPage
+} from "@/src/components/WorldMap";
+import { useLayout } from "@/src/design/Layout";
+import { SplitView } from "@/src/design/SplitView";
 import {
 	amountEffect, gainEffect, lossEffect, lostAmountEffect, moneyEffects, presentEffects
 } from "@/src/display/OutcomeEffects";
@@ -272,6 +276,26 @@ function DestinationGuide({ collector }: { collector: ReactionCollectorCreation 
 	return <GuideTip text={i18n.t("app:contest.tips.stayInCity")} testID="guide-tip-stay-in-city" />;
 }
 
+/** Where to go next, with the map above the roads or, on a wide screen, beside them. */
+function DestinationChoice(props: AdventureCollectorProps): ReactNode {
+	const { panes } = useLayout();
+	return <SplitView
+		main={<Screen>
+			<Standing
+				caption={eventEyebrow(props.collector)}
+				title={collectorTitle(props.collector.data)}
+				subtitle={collectorDescription(props.collector)}
+			>
+				{panes ? null : <DestinationMap />}
+			</Standing>
+			<DestinationGuide collector={props.collector} />
+			<CollectorChoices {...props} />
+		</Screen>}
+		detail={null}
+		placeholder={<KingdomMapPage />}
+	/>;
+}
+
 /** The report-owned collector is rendered in the same screen hierarchy as the mobile mockup. */
 export function AdventureCollector(props: AdventureCollectorProps): ReactNode {
 	const SpecializedCollector = SPECIALIZED_COLLECTORS[props.collector.data.type];
@@ -288,16 +312,12 @@ export function AdventureCollector(props: AdventureCollectorProps): ReactNode {
 			</Screen>
 		);
 	}
+	if (isDestination(props.collector)) {
+		return <DestinationChoice {...props} />;
+	}
 	return (
 		<Screen>
-			<Standing
-				caption={eventEyebrow(props.collector)}
-				title={collectorTitle(props.collector.data)}
-				subtitle={description}
-			>
-				{isDestination(props.collector) ? <DestinationMap /> : null}
-			</Standing>
-			{isDestination(props.collector) ? <DestinationGuide collector={props.collector} /> : null}
+			<Standing caption={eventEyebrow(props.collector)} title={collectorTitle(props.collector.data)} subtitle={description} />
 			<CollectorChoices {...props} />
 		</Screen>
 	);

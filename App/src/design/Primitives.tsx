@@ -26,6 +26,7 @@ import {
 	SURFACES, SurfaceProvider, useSurface
 } from "@/src/design/Surface";
 import { useTabBarSpace } from "@/src/design/TabBarSpace";
+import { CONTENT_WIDTH } from "@/src/design/Layout";
 import { ScrollPlace } from "@/src/store/useKeptScroll";
 
 /** The scroll offset only feeds the keyboard reveal, which needs no finer grain than a frame. */
@@ -34,6 +35,9 @@ const SCROLL_EVENT_THROTTLE_MS = 16;
 const screenStylesOf = styleGroup(colors => StyleSheet.create({
 	screenContent: {
 		flexGrow: 1,
+		width: "100%",
+		maxWidth: CONTENT_WIDTH,
+		alignSelf: "center",
 		paddingTop: Theme.spacing.screenTop,
 		paddingHorizontal: Theme.spacing.xl,
 		paddingBottom: Theme.spacing.screenBottom,
@@ -71,6 +75,7 @@ const sectionStylesOf = styleGroup(colors => StyleSheet.create({
 	footer: {
 		flexGrow: 1, justifyContent: "flex-end"
 	},
+	screen: { backgroundColor: colors.wash },
 	readingPage: { backgroundColor: colors.paper },
 	sectionHead: {
 		flexDirection: "row",
@@ -359,7 +364,11 @@ export function Screen({
 
 	return <ScrollView
 		ref={scrollRef}
-		style={{ marginBottom: clearance }}
+		style={[
+			styles.screen,
+			reading && styles.readingPage,
+			{ marginBottom: clearance }
+		]}
 		contentContainerStyle={[
 			styles.screenContent,
 			reading && styles.readingPage,

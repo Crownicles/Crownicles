@@ -20,6 +20,9 @@ import { useNavigationStyles } from "@/src/design/Navigation";
 import {
 	SwipeBackBoundary, useSwipeBackOpen
 } from "@/src/design/SwipeBack";
+import {
+	RAIL_WIDTH, useLayout
+} from "@/src/design/Layout";
 import { TabBarSpaceProvider } from "@/src/design/TabBarSpace";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
@@ -29,6 +32,7 @@ import {
 import {
 	CapsuleTabBar, capsuleBarSpace, RING_TICK_MS
 } from "@/src/components/CapsuleTabBar";
+import { SideRail } from "@/src/components/SideRail";
 import { reportWaitProgress } from "@/src/display/ReportTiming";
 import { useCurrentTime } from "@/src/store/useCurrentTime";
 import { useTabClaimables } from "@/src/store/useClaimables";
@@ -154,11 +158,45 @@ function useEnergyProgress(followed: boolean): number | undefined {
 	return regenerating && energy.max > 0 ? energy.value / energy.max : undefined;
 }
 
+function ProfileIdentity({ profile }: { profile: ProfileRes | null }): ReactNode {
+	const navigationStyles = useNavigationStyles();
+	const classIcon = profile ? AppIcons.getIconOrNull(`classes.${profile.classId}`) : null;
+	return <>
+		{classIcon ? <View style={navigationStyles.profileClassIcon}><TwemojiIcon emoji={classIcon} size={Theme.fontSize.hero} /></View> : null}
+		<View style={navigationStyles.profileIdentity}>
+			<Text style={navigationStyles.profileName}>{profile?.pseudo}</Text>
+			{profile ? <Text style={navigationStyles.profileLevel}>{i18n.t("app:profile.level", { level: profile.level })}</Text> : null}
+		</View>
+	</>;
+}
+
+const ProfileHeader = (): ReactNode => {
+	const navigationStyles = useNavigationStyles();
+
+	/*
+	 * Reads the profile from the store rather than waiting for the profile screen to fill it in:
+	 * the header is shown before that screen is ever opened, and both share this single request.
+	 */
+	const state = usePlayerProfile();
+	const router = useRouter();
+	const journey = useJourney();
+	const profile = state.status === "ready" ? state.data : null;
+
+	// The pseudo leads to the player's profile, once its tab is open.
+	const showProfile = journey.tabs.includes(JOURNEY_TABS.PROFILE) ? (): void => router.navigate("/profile") : undefined;
+	return (
+		<TouchableOpacity disabled={!showProfile} onPress={showProfile} style={navigationStyles.profileHeader}>
+			<ProfileIdentity profile={profile} />
+		</TouchableOpacity>
+	);
+};
+
 function NavigatorTabBar({
-	state, position, emitter, journey, hidden
+	state, position, emitter, journey, hidden, held
 }: MaterialTopTabBarProps & {
-	journey: Journey; hidden: boolean;
+	journey: Journey; hidden: boolean; held: boolean;
 }): ReactNode {
+	const { rail } = useLayout();
 	const currentTime = useCurrentTime(RING_TICK_MS);
 	const progress: Partial<Record<JourneyTab, number | undefined>> = {
 		[JOURNEY_TABS.ADVENTURE]: useTravelProgress(currentTime),
@@ -202,41 +240,16 @@ function NavigatorTabBar({
 			router.navigate(tabHome(name));
 		}
 	};
-	return <CapsuleTabBar tabs={tabs} focused={state.routes[state.index].name} position={position} onSelect={select} hidden={hidden} />;
-}
+	const focused = state.routes[state.index].name;
 
-function ProfileIdentity({ profile }: { profile: ProfileRes | null }): ReactNode {
-	const navigationStyles = useNavigationStyles();
-	const classIcon = profile ? AppIcons.getIconOrNull(`classes.${profile.classId}`) : null;
+	// The capsule stays mounted under the rail: it is what keeps the pager's position alive.
 	return <>
-		{classIcon ? <View style={navigationStyles.profileClassIcon}><TwemojiIcon emoji={classIcon} size={Theme.fontSize.hero} /></View> : null}
-		<View style={navigationStyles.profileIdentity}>
-			<Text style={navigationStyles.profileName}>{profile?.pseudo}</Text>
-			{profile ? <Text style={navigationStyles.profileLevel}>{i18n.t("app:profile.level", { level: profile.level })}</Text> : null}
-		</View>
+		<CapsuleTabBar tabs={tabs} focused={focused} position={position} onSelect={select} hidden={hidden || rail} />
+		{rail
+			? <SideRail tabs={tabs} focused={focused} held={held} identity={<ProfileHeader />} onSelect={select} onSettings={(): void => router.push("/settings")} />
+			: null}
 	</>;
 }
-
-const ProfileHeader = (): ReactNode => {
-	const navigationStyles = useNavigationStyles();
-
-	/*
-	 * Reads the profile from the store rather than waiting for the profile screen to fill it in:
-	 * the header is shown before that screen is ever opened, and both share this single request.
-	 */
-	const state = usePlayerProfile();
-	const router = useRouter();
-	const journey = useJourney();
-	const profile = state.status === "ready" ? state.data : null;
-
-	// The pseudo leads to the player's profile, once its tab is open.
-	const showProfile = journey.tabs.includes(JOURNEY_TABS.PROFILE) ? (): void => router.navigate("/profile") : undefined;
-	return (
-		<TouchableOpacity disabled={!showProfile} onPress={showProfile} style={navigationStyles.profileHeader}>
-			<ProfileIdentity profile={profile} />
-		</TouchableOpacity>
-	);
-};
 
 function TabsHeader(): ReactNode {
 	const navigationStyles = useNavigationStyles();
@@ -253,7 +266,26 @@ function TabsHeader(): ReactNode {
 	);
 }
 
+/** The page of a tab, beside the rail when there is one; the header is gone then, and the page starts under the clock itself. */
+function TabScene({
+	barSpace, children
+}: {
+	barSpace: number; children: ReactNode;
+}): ReactNode {
+	const colors = useColors();
+	const insets = useSafeAreaInsets();
+	const { rail } = useLayout();
+	return <TabBarSpaceProvider space={rail ? 0 : barSpace}>
+		<View style={[
+			{ flex: 1 }, rail && {
+				paddingLeft: RAIL_WIDTH, paddingTop: insets.top, backgroundColor: colors.paper
+			}
+		]}>{children}</View>
+	</TabBarSpaceProvider>;
+}
+
 function TabPager({ journey }: { journey: Journey }): ReactNode {
+	const { rail } = useLayout();
 	const detailOpen = useSwipeBackOpen();
 	const held = useAdventureHoldsTabs();
 	const insets = useSafeAreaInsets();
@@ -267,16 +299,19 @@ function TabPager({ journey }: { journey: Journey }): ReactNode {
 	return (
 		<TopTabs
 			tabBarPosition="bottom"
-			tabBar={(props: MaterialTopTabBarProps) => <NavigatorTabBar {...props} journey={journey} hidden={hidesBar(props.state.routes[props.state.index].name)} />}
+			tabBar={(props: MaterialTopTabBarProps) => {
+				const shown = props.state.routes[props.state.index].name;
+				return <NavigatorTabBar {...props} journey={journey} hidden={hidesBar(shown)} held={heldOn(shown)} />;
+			}}
 			screenLayout={({
 				route, children
 			}: {
 				route: { name: string }; children: ReactElement;
-			}) => <TabBarSpaceProvider space={hidesBar(route.name) ? 0 : capsuleBarSpace(insets.bottom)}>{children}</TabBarSpaceProvider>}
+			}) => <TabScene barSpace={hidesBar(route.name) ? 0 : capsuleBarSpace(insets.bottom)}>{children}</TabScene>}
 
 			// A tab is drawn once it is reached or next to the one on screen, so a swipe never lands on a blank page.
 			screenOptions={({ route }: { route: { name: string } }) => ({
-				swipeEnabled: !detailOpen && hasTabs && !heldOn(route.name), lazy: true, lazyPreloadDistance: 1
+				swipeEnabled: !rail && !detailOpen && hasTabs && !heldOn(route.name), lazy: true, lazyPreloadDistance: 1
 			})}
 			screenListeners={({ route }: { route: { name: string } }) => ({ focus: (): void => {
 				if (isJourneyTab(route.name)) {
@@ -377,6 +412,7 @@ export default function TabLayout(): ReactNode {
 	const dead = useDeathShown();
 	const journey = useJourney();
 	const colors = useColors();
+	const { rail } = useLayout();
 	useNotificationNavigation(journey.progress !== null);
 	usePushRegistration();
 	useAppNotificationRefresh();
@@ -388,7 +424,7 @@ export default function TabLayout(): ReactNode {
 		<View style={{
 			flex: 1, backgroundColor: colors.paper
 		}}>
-			<TabsHeader />
+			{rail ? null : <TabsHeader />}
 			<SwipeBackBoundary><TabPager journey={journey} /></SwipeBackBoundary>
 			<OnboardingOverlays journey={journey} />
 			<MissionCompletedToast />

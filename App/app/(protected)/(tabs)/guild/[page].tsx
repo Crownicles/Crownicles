@@ -43,6 +43,15 @@ function isGuildPage(page: string | string[] | undefined): page is GuildPageName
 	return typeof page === "string" && page in GUILD_PAGES;
 }
 
+export function GuildPageView({
+	page, onClose
+}: {
+	page: GuildPageName; onClose: () => void;
+}): ReactNode {
+	const Content = GUILD_PAGES[page];
+	return <DetailScreen title={i18n.t(`app:guild.pages.${page}`)} eyebrow={i18n.t("app:guild.eyebrow")} onClose={onClose}><Content /></DetailScreen>;
+}
+
 export default function GuildPageScreen(): ReactNode {
 	const { page } = useLocalSearchParams();
 	const router = useRouter();
@@ -55,6 +64,5 @@ export default function GuildPageScreen(): ReactNode {
 	if (!isGuildPage(page)) {
 		return <DetailScreen title={i18n.t("app:guild.eyebrow")} eyebrow={i18n.t("app:guild.eyebrow")} onClose={close}><Note>{i18n.t("app:common.error")}</Note></DetailScreen>;
 	}
-	const Content = GUILD_PAGES[page];
-	return <DetailScreen title={i18n.t(`app:guild.pages.${page}`)} eyebrow={i18n.t("app:guild.eyebrow")} onClose={close}><Content /></DetailScreen>;
+	return <GuildPageView page={page} onClose={close} />;
 }

@@ -119,7 +119,11 @@ import {
 import {
 	TRAVEL_ADVICE_LEVEL, useTravelAdvicesShown
 } from "@/src/preferences/TravelAdvicePreference";
-import { WorldMap } from "@/src/components/WorldMap";
+import {
+	KingdomMapPage, WorldMap
+} from "@/src/components/WorldMap";
+import { useLayout } from "@/src/design/Layout";
+import { SplitView } from "@/src/design/SplitView";
 import { CoveredPage } from "@/src/design/CoveredPage";
 import { DetailScreen } from "@/src/design/DetailScreen";
 import { Missions } from "@/src/components/Missions";
@@ -1100,7 +1104,15 @@ function useTokenDash(travel: ReportTravelSummaryRes | undefined): {
 	};
 }
 
-function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
+function AdventureBody({
+	tools, beside, onLeaveTool
+}: {
+	tools: ReactNode;
+
+	/** The tool open beside the adventure, on a screen wide enough for both. */
+	beside: ReactNode;
+	onLeaveTool: () => void;
+}): ReactNode {
 	const reportState = useReportView();
 	const travel = reportState.status === "ready" ? reportState.data.travel : undefined;
 	const reportAction = useReportAdvance();
@@ -1232,7 +1244,7 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 		continueAfterSail
 	});
 	if (collectorOutcome) {
-		return <Entrance key={bigEventCollector?.id ?? adventureCollector?.id ?? "outcome"}>{collectorOutcome}</Entrance>;
+		return <SplitView main={<Entrance key={bigEventCollector?.id ?? adventureCollector?.id ?? "outcome"}>{collectorOutcome}</Entrance>} detail={beside} />;
 	}
 	const pendingReportConfirmation = confirmationCollector ? collectorScreen(confirmationCollector, reactToCollector, isAnswerPending) : null;
 	if (confirmationCollector && reportState.status !== "ready") {
@@ -1253,7 +1265,7 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 		return <ReportStatusView reportState={reportState} waitingForCollector={reportIsWaitingForCollector} />;
 	}
 	if (reportState.data.city) {
-		return <><ReportCity city={reportState.data.city} />{pendingReportConfirmation}</>;
+		return <><ReportCity city={reportState.data.city} tool={beside} onLeaveTool={onLeaveTool} />{pendingReportConfirmation}</>;
 	}
 	if (!travel) {
 		return <>
@@ -1264,17 +1276,21 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 
 	return (
 		<>
-			<AdventureSheet
-				packet={travel}
-				actions={{
-					advance: {
-						pending: advance.pending, onPress: advanceWithTokens
-					},
-					reportReady: reportState.data.reportReady,
-					reportAction
-				}}
-				tools={tools}
-				dash={dash}
+			<SplitView
+				main={<AdventureSheet
+					packet={travel}
+					actions={{
+						advance: {
+							pending: advance.pending, onPress: advanceWithTokens
+						},
+						reportReady: reportState.data.reportReady,
+						reportAction
+					}}
+					tools={tools}
+					dash={dash}
+				/>}
+				detail={beside}
+				placeholder={<KingdomMapPage />}
 			/>
 			{pendingReportConfirmation}
 		</>
@@ -1332,13 +1348,16 @@ export default function Index(): ReactNode {
 	const [tool, setTool] = useState<AdventureTool | null>(null);
 	useRequestedTool(setTool);
 	useCloseOnTabPress(useCallback(() => setTool(null), []));
+	const { panes } = useLayout();
+	const closeTool = (): void => setTool(null);
+	const toolScreen = tool ? <AdventureToolScreen tool={tool} onClose={closeTool} /> : null;
 	return (
 		<View style={styles.adventureRoot}>
-			<CoveredPage covered={tool !== null}>
+			<CoveredPage covered={!panes && tool !== null}>
 				<PlayerVitals />
-				<AdventureBody tools={<AdventureTools onOpen={setTool} />} />
+				<AdventureBody tools={<AdventureTools onOpen={setTool} />} beside={panes ? toolScreen : null} onLeaveTool={closeTool} />
 			</CoveredPage>
-			{tool ? <AdventureToolScreen tool={tool} onClose={(): void => setTool(null)} /> : null}
+			{panes ? null : toolScreen}
 		</View>
 	);
 }

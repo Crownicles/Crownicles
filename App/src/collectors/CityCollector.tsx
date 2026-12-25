@@ -1,9 +1,6 @@
 import {
 	ReactNode, useState
 } from "react";
-import {
-	StyleSheet, View
-} from "react-native";
 import { useRouter } from "expo-router";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
@@ -33,7 +30,10 @@ import {
 	Lock, Standing
 } from "@/src/design/Sections";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
-import { CoveredPage } from "@/src/design/CoveredPage";
+import { SplitView } from "@/src/design/SplitView";
+import { useLayout } from "@/src/design/Layout";
+import { HomeServicePage } from "@/src/components/HomeServicePage";
+import { KingdomMapPage } from "@/src/components/WorldMap";
 import {
 	ScrollPlace, useKeptScroll
 } from "@/src/store/useKeptScroll";
@@ -126,10 +126,6 @@ export type CitySubmenuSection = {
 };
 
 const CITY_EMBLEM_SIZE = 34;
-
-const cityStyles = StyleSheet.create({
-	stack: { flex: 1 }
-});
 
 function citySectionDefinitions(): {
 	key: CityGroup; title: string; hint?: string;
@@ -272,6 +268,14 @@ function renderSubmenuView({
 		: model.submenus[submenu];
 
 	// Each page of the trail is its own: the one under a page swept off the screen must not take its place there.
+	if (submenu in HOME_SERVICE_DESTINATIONS) {
+		return <HomeServicePage
+			key={submenu}
+			overlay
+			service={HOME_SERVICE_DESTINATIONS[submenu as keyof typeof HOME_SERVICE_DESTINATIONS]}
+			onClose={back}
+		/>;
+	}
 	return <CitySubmenuView
 		key={`${submenu}-${innId ?? ""}`}
 		overlay
@@ -288,7 +292,7 @@ function renderSubmenuView({
 }
 
 function cityCollectorView({
-	collector, model, snapshot, gardenOnly, gardenCloseIndex, submenu, innId, choose, navigate, back, locked, locationName, locationDescription, mapIcon, submitting, scroll
+	collector, model, snapshot, gardenOnly, gardenCloseIndex, submenu, innId, choose, navigate, enter, back, deep, tool, locked, locationName, locationDescription, mapIcon, submitting, scroll
 }: {
 	collector: CityMenuData;
 	scroll: ScrollPlace;
@@ -300,7 +304,16 @@ function cityCollectorView({
 	innId: string | undefined;
 	choose: (index: number) => void;
 	navigate: (item: CityNavigationItem) => void;
+
+	/** From the list of the city, a place takes the one shown beside it. */
+	enter: (item: CityNavigationItem) => void;
 	back: () => void;
+
+	/** The page shown was opened from another one. */
+	deep: boolean;
+
+	/** A tool of the adventure asked for over the city. */
+	tool: ReactNode;
 	locked: boolean;
 	locationName: string;
 	locationDescription: string;
@@ -314,16 +327,18 @@ function cityCollectorView({
 	}
 
 	/** The city list keeps its place in the tree so an opening submenu never remounts it. */
-	return <View style={cityStyles.stack}>
-		<CoveredPage covered={submenu !== null}>{cityOverview({
-			collector, model, locationName, locationDescription, mapIcon, choose, navigate, locked, submitting, scroll
-		})}</CoveredPage>
-		{submenu
+	return <SplitView
+		main={cityOverview({
+			collector, model, locationName, locationDescription, mapIcon, choose, navigate: enter, locked, submitting, scroll
+		})}
+		detail={tool ?? (submenu
 			? renderSubmenuView({
 				submenu, innId, model, collector, snapshot, choose, navigate, back, locked
 			})
-			: null}
-	</View>;
+			: null)}
+		placeholder={<KingdomMapPage unnamed />}
+		nested={!tool && deep}
+	/>;
 }
 
 type CityNavigation = {
@@ -331,6 +346,8 @@ type CityNavigation = {
 	back: () => void;
 	innId: string | undefined;
 	navigate: (item: CityNavigationItem) => void;
+	enter: (item: CityNavigationItem) => void;
+	deep: boolean;
 };
 
 type SubmenuStep = {
@@ -344,28 +361,35 @@ export function useCityNavigation(careNeeded = true): CityNavigation {
 
 	// Healed meanwhile, the player has nothing left to do on the care page.
 	const trail = careNeeded ? steps : steps.filter(step => step.view !== "care");
-	const navigate = (item: CityNavigationItem): void => {
-		if (item.view in HOME_SERVICE_DESTINATIONS) {
+	const { panes } = useLayout();
+	const openFrom = (under: SubmenuStep[]) => (item: CityNavigationItem): void => {
+		// Side by side, a service of the home stays next to the city; on a phone, it is a page of its own.
+		if (!panes && item.view in HOME_SERVICE_DESTINATIONS) {
 			router.push(homeServiceHref(HOME_SERVICE_DESTINATIONS[item.view as keyof typeof HOME_SERVICE_DESTINATIONS]));
 			return;
 		}
 		setTrail([
-			...trail, {
+			...under, {
 				view: item.view, innId: item.innId
 			}
 		]);
 	};
 	const current = trail.at(-1);
 	return {
-		submenu: current?.view ?? null, back: (): void => setTrail(trail.slice(0, -1)), innId: current?.innId, navigate
+		submenu: current?.view ?? null, back: (): void => setTrail(trail.slice(0, -1)), innId: current?.innId, navigate: openFrom(trail), enter: openFrom([]), deep: trail.length > 1
 	};
 }
 
 export function CityMenu({
-	collector, onChoose, submitting
-}: CityMenuProps): ReactNode {
+	collector, onChoose, submitting, tool = null, onLeaveTool
+}: CityMenuProps & {
+	tool?: ReactNode;
+
+	/** Entering a place puts the tool shown beside the city away. */
+	onLeaveTool?: () => void;
+}): ReactNode {
 	const {
-		submenu, back, innId, navigate
+		submenu, back, innId, navigate, enter, deep
 	} = useCityNavigation(collector.data.type !== CITY_DATA_KINDS.CITY || needsCare(collector.data.data.snapshot));
 	const scroll = useKeptScroll(collector.data.type === CITY_DATA_KINDS.CITY ? collector.data.data.mapLocationId.toString() : "");
 	const locked = submitting;
@@ -395,8 +419,30 @@ export function CityMenu({
 	const mapIcon = mapEmoji ? <TwemojiIcon emoji={mapEmoji} size={CITY_EMBLEM_SIZE} /> : undefined;
 	const gardenOnly = data.data.gardenOnly === true;
 	const gardenCloseIndex = gardenOnly ? collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE) : -1;
+	const enterPlace = (item: CityNavigationItem): void => {
+		onLeaveTool?.();
+		enter(item);
+	};
 	return cityCollectorView({
-		collector, model, snapshot, gardenOnly, gardenCloseIndex, submenu, innId, choose, navigate, back, locked, locationName, locationDescription, mapIcon, submitting, scroll
+		collector,
+		model,
+		snapshot,
+		gardenOnly,
+		gardenCloseIndex,
+		submenu,
+		innId,
+		choose,
+		navigate,
+		enter: enterPlace,
+		back,
+		deep,
+		tool,
+		locked,
+		locationName,
+		locationDescription,
+		mapIcon,
+		submitting,
+		scroll
 	});
 }
 
