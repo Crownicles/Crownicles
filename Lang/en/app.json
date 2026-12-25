@@ -1667,7 +1667,8 @@
     },
     "respawnedAlteration": "{{alteration}}: {{time}} left.",
     "respawnTitle": "Back to your adventure",
-    "unlockHint": "Pay the bail of an imprisoned player to set them free. You are told how much before confirming."
+    "unlockHint": "Pay the bail of an imprisoned player to set them free. You are told how much before confirming.",
+    "free": "Free"
   },
   "battle": {
     "story": {
@@ -2062,7 +2063,8 @@
       "domain": "Domain",
       "rankings": "Ranking",
       "leave": "Leave",
-      "join": "Join a guild"
+      "join": "Join a guild",
+      "invite": "Invite a player"
     },
     "domainLocks": {
       "none": "Your guild doesn't have a domain yet. Set one up at a notary's office, in town."
@@ -2096,7 +2098,8 @@
       "advanceTime": "The members' journey has moved forward by {{duration}}.",
       "alteration": "Status effects have been cured. Health restored: {{health}}.",
       "pet": "A pet has joined the shelter: {{pet}}."
-    }
+    },
+    "inviteAction": "Invite"
   },
   "expedition": {
     "open": "Expedition",
@@ -2590,5 +2593,27 @@
     "islandFaintedLoss": "Money lost: {{money}}.",
     "islandFaintedGuildLoss": "Money lost: {{money}}. Guild points lost: {{points, number}}.",
     "guildFoodLost": "The guild pantry is full"
+  },
+  "playerSearch": {
+    "label": "Player's name",
+    "hint_one": "Type at least {{count}} letter of their name.",
+    "hint_other": "Type at least {{count}} letters of their name.",
+    "searching": "Searching…",
+    "noMatch": "No adventurer goes by this name.",
+    "tooMany": "Too many searches in a row. Try again in a moment.",
+    "unavailable": "The search is unavailable for now. Try again in a moment.",
+    "caption": "{{class}} · level {{level}}",
+    "actionOn": "{{action}}: {{player}}",
+    "choose": "Choose",
+    "change": "Change",
+    "obstacles": {
+      "levelTooLow": "Level too low for a guild",
+      "alreadyInGuild": "Already in a guild",
+      "sameGuild": "Member of your guild",
+      "dead": "Currently knocked out",
+      "onIsland": "Away on the island",
+      "notJailed": "Not in prison",
+      "hasPet": "Already has a pet"
+    }
   }
 }

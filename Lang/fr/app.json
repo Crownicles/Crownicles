@@ -1667,7 +1667,8 @@
     },
     "respawnedAlteration": "{{alteration}} : encore {{time}}.",
     "respawnTitle": "De retour dans l'aventure",
-    "unlockHint": "Payez la caution d'un joueur emprisonné pour lui rendre sa liberté. Son montant vous est annoncé avant de confirmer."
+    "unlockHint": "Payez la caution d'un joueur emprisonné pour lui rendre sa liberté. Son montant vous est annoncé avant de confirmer.",
+    "free": "Libérer"
   },
   "battle": {
     "story": {
@@ -2062,7 +2063,8 @@
       "domain": "Domaine",
       "rankings": "Classement",
       "leave": "Quitter",
-      "join": "Rejoindre une guilde"
+      "join": "Rejoindre une guilde",
+      "invite": "Inviter un joueur"
     },
     "domainLocks": {
       "none": "Votre guilde n'a pas encore de domaine. Implantez-le chez un notaire, en ville."
@@ -2096,7 +2098,8 @@
       "advanceTime": "Le voyage des membres a avancé de {{duration}}.",
       "alteration": "Les altérations ont été soignées. Vie restaurée : {{health}}.",
       "pet": "Un familier a rejoint le refuge : {{pet}}."
-    }
+    },
+    "inviteAction": "Inviter"
   },
   "expedition": {
     "open": "Expédition",
@@ -2590,5 +2593,27 @@
     "islandFaintedLoss": "Argent perdu : {{money}}.",
     "islandFaintedGuildLoss": "Argent perdu : {{money}}. Points de guilde perdus : {{points, number}}.",
     "guildFoodLost": "Le garde-manger de la guilde est plein"
+  },
+  "playerSearch": {
+    "label": "Pseudo du joueur",
+    "hint_one": "Saisissez au moins {{count}} lettre de son pseudo.",
+    "hint_other": "Saisissez au moins {{count}} lettres de son pseudo.",
+    "searching": "Recherche en cours…",
+    "noMatch": "Aucun aventurier ne porte ce pseudo.",
+    "tooMany": "Trop de recherches à la suite. Réessayez dans quelques instants.",
+    "unavailable": "La recherche est indisponible pour le moment. Réessayez dans quelques instants.",
+    "caption": "{{class}} · niveau {{level}}",
+    "actionOn": "{{action}} : {{player}}",
+    "choose": "Choisir",
+    "change": "Changer",
+    "obstacles": {
+      "levelTooLow": "Niveau trop bas pour une guilde",
+      "alreadyInGuild": "Déjà dans une guilde",
+      "sameGuild": "Membre de votre guilde",
+      "dead": "Actuellement K.O.",
+      "onIsland": "Parti sur l'île",
+      "notJailed": "N'est pas en prison",
+      "hasPet": "A déjà un familier"
+    }
   }
 }

@@ -1667,7 +1667,8 @@
     },
     "respawnedAlteration": "{{alteration}}: masih {{time}}.",
     "respawnTitle": "Kembali bertualang",
-    "unlockHint": "Bayar jaminan pemain yang dipenjara untuk mengembalikan kebebasannya. Jumlahnya ditampilkan sebelum kamu mengonfirmasi."
+    "unlockHint": "Bayar jaminan pemain yang dipenjara untuk mengembalikan kebebasannya. Jumlahnya ditampilkan sebelum kamu mengonfirmasi.",
+    "free": "Bebaskan"
   },
   "battle": {
     "story": {
@@ -2062,7 +2063,8 @@
       "domain": "Wilayah",
       "rankings": "Peringkat",
       "leave": "Keluar",
-      "join": "Bergabung dengan guild"
+      "join": "Bergabung dengan guild",
+      "invite": "Undang pemain"
     },
     "domainLocks": {
       "none": "Guild-mu belum punya wilayah. Dirikan lewat notaris, di kota."
@@ -2096,7 +2098,8 @@
       "advanceTime": "Perjalanan para anggota maju {{duration}}.",
       "alteration": "Gangguan telah disembuhkan. Nyawa pulih: {{health}}.",
       "pet": "Seekor peliharaan bergabung ke penampungan: {{pet}}."
-    }
+    },
+    "inviteAction": "Undang"
   },
   "expedition": {
     "open": "Ekspedisi",
@@ -2590,5 +2593,27 @@
     "islandFaintedLoss": "Uang yang hilang: {{money}}.",
     "islandFaintedGuildLoss": "Uang yang hilang: {{money}}. Poin guild yang hilang: {{points, number}}.",
     "guildFoodLost": "Gudang makanan guild sudah penuh"
+  },
+  "playerSearch": {
+    "label": "Nama pemain",
+    "hint_one": "Ketik setidaknya {{count}} huruf dari namanya.",
+    "hint_other": "Ketik setidaknya {{count}} huruf dari namanya.",
+    "searching": "Mencari…",
+    "noMatch": "Tidak ada petualang dengan nama ini.",
+    "tooMany": "Terlalu banyak pencarian berturut-turut. Coba lagi sebentar lagi.",
+    "unavailable": "Pencarian belum tersedia untuk saat ini. Coba lagi sebentar lagi.",
+    "caption": "{{class}} · level {{level}}",
+    "actionOn": "{{action}}: {{player}}",
+    "choose": "Pilih",
+    "change": "Ganti",
+    "obstacles": {
+      "levelTooLow": "Level terlalu rendah untuk guild",
+      "alreadyInGuild": "Sudah tergabung dalam guild",
+      "sameGuild": "Anggota guild kamu",
+      "dead": "Sedang K.O.",
+      "onIsland": "Sedang di pulau",
+      "notJailed": "Tidak dipenjara",
+      "hasPet": "Sudah punya peliharaan"
+    }
   }
 }

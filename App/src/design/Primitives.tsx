@@ -301,6 +301,9 @@ type ButtonProps = {
 
 	/** A game emoji telling the action at a glance, drawn where `icon` would be. */
 	emoji?: string;
+
+	/** What the button does, for assistive tech, when its words only make sense beside the rest of its row. */
+	accessibilityLabel?: string;
 };
 
 type QuickActionProps = {
@@ -460,7 +463,7 @@ function getButtonStyle(styles: PrimitiveStyles, variant: ButtonVariant, disable
 }
 
 export function Button({
-	children, onPress, variant = "secondary", disabled = false, icon: Icon, emoji
+	children, onPress, variant = "secondary", disabled = false, icon: Icon, emoji, accessibilityLabel
 }: ButtonProps): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
@@ -479,6 +482,7 @@ export function Button({
 	return (
 		<Pressable
 			accessibilityRole="button"
+			{...accessibilityLabel ? { accessibilityLabel } : {}}
 			disabled={disabled}
 			onPress={onPress}
 			style={({ pressed }) => getButtonStyle(styles, variant, disabled, pressed)}

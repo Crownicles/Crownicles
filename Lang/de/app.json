@@ -1667,7 +1667,8 @@
     },
     "respawnedAlteration": "{{alteration}}: noch {{time}}.",
     "respawnTitle": "Zurück im Abenteuer",
-    "unlockHint": "Bezahlen Sie die Kaution eines inhaftierten Spielers, um ihn zu befreien. Der Betrag wird Ihnen vor der Bestätigung genannt."
+    "unlockHint": "Bezahlen Sie die Kaution eines inhaftierten Spielers, um ihn zu befreien. Der Betrag wird Ihnen vor der Bestätigung genannt.",
+    "free": "Befreien"
   },
   "battle": {
     "story": {
@@ -2062,7 +2063,8 @@
       "domain": "Domäne",
       "rankings": "Rangliste",
       "leave": "Verlassen",
-      "join": "Einer Gilde beitreten"
+      "join": "Einer Gilde beitreten",
+      "invite": "Spieler einladen"
     },
     "domainLocks": {
       "none": "Ihre Gilde hat noch keine Domäne. Errichten Sie sie bei einem Notar in der Stadt."
@@ -2096,7 +2098,8 @@
       "advanceTime": "Die Reise der Mitglieder ist um {{duration}} vorangekommen.",
       "alteration": "Die Zustandsveränderungen wurden geheilt. Leben wiederhergestellt: {{health}}.",
       "pet": "Ein Vertrauter ist in die Zuflucht eingezogen: {{pet}}."
-    }
+    },
+    "inviteAction": "Einladen"
   },
   "expedition": {
     "open": "Expedition",
@@ -2590,5 +2593,27 @@
     "islandFaintedLoss": "Verlorenes Geld: {{money}}.",
     "islandFaintedGuildLoss": "Verlorenes Geld: {{money}}. Verlorene Gildenpunkte: {{points, number}}.",
     "guildFoodLost": "Die Vorratskammer der Gilde ist voll"
+  },
+  "playerSearch": {
+    "label": "Name des Spielers",
+    "hint_one": "Geben Sie mindestens {{count}} Buchstaben des Namens ein.",
+    "hint_other": "Geben Sie mindestens {{count}} Buchstaben des Namens ein.",
+    "searching": "Suche läuft…",
+    "noMatch": "Kein Abenteurer trägt diesen Namen.",
+    "tooMany": "Zu viele Suchen hintereinander. Versuchen Sie es gleich noch einmal.",
+    "unavailable": "Die Suche ist derzeit nicht verfügbar. Versuchen Sie es gleich noch einmal.",
+    "caption": "{{class}} · Level {{level}}",
+    "actionOn": "{{action}}: {{player}}",
+    "choose": "Auswählen",
+    "change": "Ändern",
+    "obstacles": {
+      "levelTooLow": "Level zu niedrig für eine Gilde",
+      "alreadyInGuild": "Bereits in einer Gilde",
+      "sameGuild": "Mitglied Ihrer Gilde",
+      "dead": "Derzeit K. o.",
+      "onIsland": "Auf der Insel unterwegs",
+      "notJailed": "Nicht im Gefängnis",
+      "hasPet": "Hat bereits einen Vertrauten"
+    }
   }
 }
