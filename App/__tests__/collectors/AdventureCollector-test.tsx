@@ -418,7 +418,7 @@ const collectorScenarios: CollectorScenario[] = [
 		collector: smallEvent,
 		choiceText: SMALL_EVENT_REACTION_KINDS.ALTAR_CONTRIBUTE,
 		assertView: () => {
-			expect(screen.getByText("commands:report.journal")).toBeTruthy();
+			expect(screen.getByText("app:adventure.ownJournal")).toBeTruthy();
 			expect(screen.getByText("small-event-description")).toBeTruthy();
 			expect(screen.queryByText("small-event-title")).toBeNull();
 		}
@@ -436,7 +436,7 @@ const collectorScenarios: CollectorScenario[] = [
 		}),
 		choiceText: GENERIC_REACTION_KINDS.ACCEPT,
 		assertView: () => {
-			expect(screen.getByText("commands:report.journal")).toBeTruthy();
+			expect(screen.getByText("app:adventure.ownJournal")).toBeTruthy();
 			expect(screen.getByText("small-event-description")).toBeTruthy();
 		}
 	},
@@ -520,7 +520,7 @@ const collectorScenarios: CollectorScenario[] = [
 		}),
 		choiceText: "app:city.shop.buyItem",
 		assertView: () => {
-			expect(screen.getByText("commands:report.journal")).toBeTruthy();
+			expect(screen.getByText("app:adventure.ownJournal")).toBeTruthy();
 			expect(screen.getByText("small-event-description")).toBeTruthy();
 		}
 	},
@@ -580,7 +580,7 @@ const outcomeScenarios: OutcomeScenario[] = [
 		renderOutcome: onContinue => <BigEventOutcome outcome={bigEventOutcome()} onContinue={onContinue} />,
 		continueText: "app:adventure.event.continue",
 		assertView: () => {
-			expect(screen.getByText("commands:report.journal")).toBeTruthy();
+			expect(screen.getByText("app:adventure.ownJournal")).toBeTruthy();
 			expect(screen.getByText("events:19.possibilities.cook.outcomes.success")).toBeTruthy();
 			expect(screen.getByText("app:adventure.event.fields.money")).toBeTruthy();
 			expect(screen.getByText("+20")).toBeTruthy();

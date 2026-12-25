@@ -114,7 +114,7 @@ describe("SmallEventChoiceOutcome", () => {
 		await render(<SmallEventChoiceOutcome outcome={{ result } as SmallEventChoiceResultRes} onContinue={onContinue} />);
 
 		expect(screen.getByText(new RegExp(storyKey.replace(/\./g, "\\.")))).toBeTruthy();
-		expect(screen.getByText("commands:report.journal")).toBeTruthy();
+		expect(screen.getByText("app:adventure.ownJournal")).toBeTruthy();
 		await fireEvent.press(screen.getByText("app:adventure.smallEvent.continue"));
 		expect(onContinue).toHaveBeenCalledTimes(1);
 	});
@@ -142,6 +142,17 @@ describe("SmallEventChoiceOutcome", () => {
 
 		expect(screen.getByText(/smallEvents:gardener\.rewards\.plant$/u)).toBeTruthy();
 		expect(screen.queryByText(/plantSentToHomeStorage/u) !== null).toBe(sentToHomeStorage);
+	});
+
+	it.each([
+		["seed", "app:inventory.seed"],
+		["plant", "app:adventure.choiceResults.fields.plant"]
+	])("tells a seed from the plant it will become (%s)", async (interactionName, kind) => {
+		await render(<SmallEventChoiceOutcome outcome={{ result: {
+			event: "gardener", outcome: "resolved", interactionName, conditionKey: "free", plantId: 2, materialId: 0, cost: 0
+		} } as SmallEventChoiceResultRes} onContinue={jest.fn()} />);
+
+		expect(screen.getByText(kind)).toBeTruthy();
 	});
 
 	it("tells the score of the cart once, under its story", async () => {

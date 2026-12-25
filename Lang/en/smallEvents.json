@@ -2739,10 +2739,10 @@
           "Old Théobald rummages in his satchel and pulls out a small seed, which he holds out to you. He explains that it is perfect for getting started and learning the basics of gardening. You receive a **seed** {emote:smallEvents.gardener}."
         ],
         "paid": [
-          "Théobald shows you a seed that he examines in the light. He agrees to part with it for **{{cost}} {emote:unitValues.money}**."
+          "Théobald shows you a seed that he examines in the light. He agrees to part with it for **{{cost, number}} {emote:unitValues.money}**."
         ],
         "paidAccepted": [
-          "Théobald shows you a seed that he examines in the light. After paying **{{cost}} {emote:unitValues.money}**, you carefully stow this **seed** {emote:smallEvents.gardener} in your bag."
+          "Théobald shows you a seed that he examines in the light. After paying **{{cost, number}} {emote:unitValues.money}**, you carefully stow this **seed** {emote:smallEvents.gardener} in your bag."
         ],
         "night": [
           "Théobald watches the dark sky with satisfaction. The night is ideal for entrusting this seed, because the plant needs darkness to flourish. You receive a **seed** {emote:smallEvents.gardener}."
@@ -2785,8 +2785,8 @@
           "The gardener sighs. Without a garden, there is no point burdening yourself with new seeds. Get a **house with a gardening space**, then come back."
         ],
         "needMoney": [
-          "Théobald shows you the next seed but puts it away at once. You will need **{{cost}} {emote:unitValues.money}** to get it, and you don't have enough on you.",
-          "The gardener dangles a seed before your eyes, then carefully puts it away. Its price is **{{cost}} {emote:unitValues.money}**, come back when you can afford it."
+          "Théobald shows you the next seed but puts it away at once. You will need **{{cost, number}} {emote:unitValues.money}** to get it, and you don't have enough on you.",
+          "The gardener dangles a seed before your eyes, then carefully puts it away. Its price is **{{cost, number}} {emote:unitValues.money}**, come back when you can afford it."
         ],
         "needHerbivorePet": [
           "The gardener looks around and notices that you don't have a trained herbivore pet at your side. You would need a **herbivore pet with a maximum trust bond**.",

@@ -614,7 +614,7 @@
       "unknownItem": "item ini",
       "destination": "Pilih tahap berikutnya dari petualanganmu.",
       "destinationBiomes": "Pilih tahap berikutnya dari petualanganmu. Medan yang tertera adalah medan yang bisa dijelajahi peliharaanmu di sana saat ekspedisi.",
-      "unknownDuration": "durasi tidak diketahui"
+      "unknownDuration": "Durasi tidak diketahui"
     },
     "shop": {
       "refuse": "Lewati saja",
@@ -652,6 +652,9 @@
     "cart": {
       "accept": "Naik ke gerobak",
       "refuse": "Lanjut berjalan kaki"
+    },
+    "gardener": {
+      "accept": "Beli benihnya"
     },
     "arenaVeteranDuel": {
       "refuse": "Tunda duel"
@@ -1383,7 +1386,8 @@
       "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
-      "missingHealth": "Nyawamu kurang {{missing, number}} poin.",
+      "missingHealth_one": "Nyawamu kurang {{count, number}} poin.",
+      "missingHealth_other": "Nyawamu kurang {{count, number}} poin.",
       "healed": "Nyawamu pulih sepenuhnya",
       "paid": "Konsultasi dibayar {{price}}.",
       "offerChanged": "Penawaran ini sudah tidak berlaku",
@@ -1812,7 +1816,8 @@
     "defeat": "Kalah",
     "draw": "Seri",
     "gloryChange": "{{before}} → {{after}}",
-    "petLove": "Peliharaanmu mendapat {{count}} poin cinta.",
+    "petLove_one": "Peliharaanmu mendapat {{count}} poin cinta.",
+    "petLove_other": "Peliharaanmu mendapat {{count}} poin cinta.",
     "kingGuardNoGlory": "Tidak ada lawan yang tersedia: pertarungan melawan garda raja ini tidak mempertaruhkan kejayaan.",
     "friendlyFightHint": "Pertarungan persahabatan, tanpa konsekuensi apa pun, dimulai dari profil pemain lain yang dibuka lewat peringkat atau guild.",
     "friendlyNoConsequence": "Pertarungan persahabatan ini tidak membawa konsekuensi: tanpa kejayaan, tanpa hadiah, dan tanpa kehilangan energi.",

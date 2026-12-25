@@ -22,16 +22,11 @@ export function usePlayerPseudo(): string {
 	return profile.status === "ready" ? profile.data.pseudo : "";
 }
 
-/** Whose journal an entry belongs to; before the first report the profile cannot name the player yet. */
-function journalTitle(pseudo: string): string {
-	return pseudo ? i18n.t("commands:report.journal", { pseudo }) : i18n.t("app:adventure.ownJournal");
-}
-
 /**
  * An entry of the player's journal, laid out the way Discord posts one: whose journal it is with the
  * event's emoji, what the event changed if anything, then the game's prose. Prompts and results
  * both use it, so an event keeps the same look from its question to its answer. A commerce passes
- * its own name as the title.
+ * its own name as the title. Only the player reads it, so it speaks to them rather than naming them.
  */
 export function EventJournal({
 	emoji, title, story, effects = [], sound, reading = false
@@ -45,10 +40,9 @@ export function EventJournal({
 	/** On a reading page of its own, rather than on a card above other content. */
 	reading?: boolean;
 }): ReactNode {
-	const pseudo = usePlayerPseudo();
 	return <JournalEntry
 		{...emoji ? { emblem: <TwemojiIcon emoji={emoji} size={reading ? Theme.fontSize.title : Theme.dimensions.headerIcon} /> } : {}}
-		title={title ?? journalTitle(pseudo)}
+		title={title ?? i18n.t("app:adventure.ownJournal")}
 		effects={effects}
 		reading={reading}
 		{...sound ? { sound } : {}}

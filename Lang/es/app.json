@@ -614,7 +614,7 @@
       "unknownItem": "este objeto",
       "destination": "Elige la próxima etapa de tu aventura.",
       "destinationBiomes": "Elige la próxima etapa de tu aventura. Los terrenos indicados son los que tu mascota podrá explorar allí en expedición.",
-      "unknownDuration": "duración desconocida"
+      "unknownDuration": "Duración desconocida"
     },
     "shop": {
       "refuse": "Seguir tu camino",
@@ -652,6 +652,9 @@
     "cart": {
       "accept": "Subir al carro",
       "refuse": "Seguir a pie"
+    },
+    "gardener": {
+      "accept": "Comprar la semilla"
     },
     "arenaVeteranDuel": {
       "refuse": "Aplazar el duelo"
@@ -1383,7 +1386,8 @@
       "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
-      "missingHealth": "Te faltan {{missing, number}} puntos de vida.",
+      "missingHealth_one": "Te falta {{count, number}} punto de vida.",
+      "missingHealth_other": "Te faltan {{count, number}} puntos de vida.",
       "healed": "Recuperas toda tu vida",
       "paid": "Consulta pagada: {{price}}.",
       "offerChanged": "Esta oferta ya no es válida",
@@ -1812,7 +1816,8 @@
     "defeat": "Derrota",
     "draw": "Empate",
     "gloryChange": "{{before}} → {{after}}",
-    "petLove": "Tu mascota gana {{count}} puntos de amor.",
+    "petLove_one": "Tu mascota gana {{count}} punto de amor.",
+    "petLove_other": "Tu mascota gana {{count}} puntos de amor.",
     "kingGuardNoGlory": "No había ningún adversario disponible: en este combate contra un guardia del rey no había gloria en juego.",
     "friendlyFightHint": "Un combate amistoso, sin ninguna consecuencia, se lanza desde el perfil de otro jugador, que puedes abrir desde las clasificaciones o desde un gremio.",
     "friendlyNoConsequence": "Este combate amistoso no ha tenido ninguna consecuencia: ni gloria, ni recompensa, ni energía perdida.",

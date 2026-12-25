@@ -614,7 +614,7 @@
       "unknownItem": "this item",
       "destination": "Choose the next stage of your adventure.",
       "destinationBiomes": "Choose the next stage of your adventure. The terrains shown are the ones your pet will be able to explore there on an expedition.",
-      "unknownDuration": "unknown duration"
+      "unknownDuration": "Unknown duration"
     },
     "shop": {
       "refuse": "Move along",
@@ -652,6 +652,9 @@
     "cart": {
       "accept": "Get in the cart",
       "refuse": "Continue on foot"
+    },
+    "gardener": {
+      "accept": "Buy the seed"
     },
     "arenaVeteranDuel": {
       "refuse": "Postpone the duel"
@@ -1383,7 +1386,8 @@
       "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
-      "missingHealth": "You are missing {{missing, number}} health points.",
+      "missingHealth_one": "You are missing {{count, number}} health point.",
+      "missingHealth_other": "You are missing {{count, number}} health points.",
       "healed": "You're back at full health",
       "paid": "You paid {{price}} for the visit.",
       "offerChanged": "This offer is no longer valid",
@@ -1812,7 +1816,8 @@
     "defeat": "Defeat",
     "draw": "Draw",
     "gloryChange": "{{before}} → {{after}}",
-    "petLove": "Your pet gains {{count}} love points.",
+    "petLove_one": "Your pet gains {{count}} love point.",
+    "petLove_other": "Your pet gains {{count}} love points.",
     "kingGuardNoGlory": "No opponent was available: no glory was at stake in this fight against a royal guard.",
     "friendlyFightHint": "A friendly fight, with no consequences whatsoever, can be started from another player's profile, opened from the rankings or from a guild.",
     "friendlyNoConsequence": "This friendly fight had no consequences: no glory, no reward, no energy lost.",

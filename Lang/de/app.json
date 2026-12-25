@@ -614,7 +614,7 @@
       "unknownItem": "diesen Gegenstand",
       "destination": "Wählen Sie die nächste Etappe Ihres Abenteuers.",
       "destinationBiomes": "Wählen Sie die nächste Etappe Ihres Abenteuers. Angegeben sind die Gelände, die Ihr Vertrauter dort auf Expeditionen erkunden kann.",
-      "unknownDuration": "unbekannte Dauer"
+      "unknownDuration": "Unbekannte Dauer"
     },
     "shop": {
       "refuse": "Weitergehen",
@@ -652,6 +652,9 @@
     "cart": {
       "accept": "In den Karren steigen",
       "refuse": "Zu Fuß weitergehen"
+    },
+    "gardener": {
+      "accept": "Den Samen kaufen"
     },
     "arenaVeteranDuel": {
       "refuse": "Duell verschieben"
@@ -1383,7 +1386,8 @@
       "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
-      "missingHealth": "Ihnen fehlen {{missing, number}} Lebenspunkte.",
+      "missingHealth_one": "Ihnen fehlt {{count, number}} Lebenspunkt.",
+      "missingHealth_other": "Ihnen fehlen {{count, number}} Lebenspunkte.",
       "healed": "Sie sind wieder bei vollem Leben",
       "paid": "Für die Untersuchung bezahlt: {{price}}.",
       "offerChanged": "Dieses Angebot gilt nicht mehr",
@@ -1812,7 +1816,8 @@
     "defeat": "Niederlage",
     "draw": "Unentschieden",
     "gloryChange": "{{before}} → {{after}}",
-    "petLove": "Ihr Vertrauter erhält {{count}} Liebespunkte.",
+    "petLove_one": "Ihr Vertrauter erhält {{count}} Liebespunkt.",
+    "petLove_other": "Ihr Vertrauter erhält {{count}} Liebespunkte.",
     "kingGuardNoGlory": "Es war kein Gegner verfügbar: Bei diesem Kampf gegen einen Königswächter stand kein Ruhm auf dem Spiel.",
     "friendlyFightHint": "Einen Freundschaftskampf ganz ohne Folgen starten Sie über das Profil eines anderen Spielers, das Sie aus den Ranglisten oder aus einer Gilde öffnen.",
     "friendlyNoConsequence": "Dieser Freundschaftskampf hatte keine Folgen: kein Ruhm, keine Belohnung, kein Energieverlust.",

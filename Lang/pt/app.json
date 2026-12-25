@@ -614,7 +614,7 @@
       "unknownItem": "este objeto",
       "destination": "Escolha a próxima etapa da sua aventura.",
       "destinationBiomes": "Escolha a próxima etapa da sua aventura. Os terrenos indicados são os que sua mascote poderá explorar lá em expedição.",
-      "unknownDuration": "duração desconhecida"
+      "unknownDuration": "Duração desconhecida"
     },
     "shop": {
       "refuse": "Seguir caminho",
@@ -652,6 +652,9 @@
     "cart": {
       "accept": "Subir na carroça",
       "refuse": "Continuar a pé"
+    },
+    "gardener": {
+      "accept": "Comprar a semente"
     },
     "arenaVeteranDuel": {
       "refuse": "Adiar o duelo"
@@ -1383,7 +1386,8 @@
       "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
-      "missingHealth": "Faltam {{missing, number}} pontos de vida para você.",
+      "missingHealth_one": "Falta {{count, number}} ponto de vida para você.",
+      "missingHealth_other": "Faltam {{count, number}} pontos de vida para você.",
       "healed": "Você recupera toda a sua vida",
       "paid": "Consulta paga por {{price}}.",
       "offerChanged": "Esta oferta não é mais válida",
@@ -1812,7 +1816,8 @@
     "defeat": "Derrota",
     "draw": "Empate",
     "gloryChange": "{{before}} → {{after}}",
-    "petLove": "Sua mascote ganha {{count}} pontos de amor.",
+    "petLove_one": "Sua mascote ganha {{count}} ponto de amor.",
+    "petLove_other": "Sua mascote ganha {{count}} pontos de amor.",
     "kingGuardNoGlory": "Nenhum adversário estava disponível: este combate contra um guarda do rei não valia nenhuma glória.",
     "friendlyFightHint": "Um combate amigável, sem nenhuma consequência, é iniciado pelo perfil de outro jogador, aberto nas classificações ou em uma guilda.",
     "friendlyNoConsequence": "Este combate amigável não teve nenhuma consequência: nem glória, nem recompensa, nem energia perdida.",

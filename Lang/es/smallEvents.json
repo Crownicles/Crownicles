@@ -2739,10 +2739,10 @@
           "El viejo Théobald rebusca en su alforja y saca una pequeña semilla que te entrega. Te explica que es perfecta para empezar y aprender los fundamentos de la jardinería. Recibes una **semilla** {emote:smallEvents.gardener}."
         ],
         "paid": [
-          "Théobald te muestra una semilla que está examinando a la luz. Acepta dártela por **{{cost}} {emote:unitValues.money}**."
+          "Théobald te muestra una semilla que está examinando a la luz. Acepta dártela por **{{cost, number}} {emote:unitValues.money}**."
         ],
         "paidAccepted": [
-          "Théobald te muestra una semilla que examina a la luz. Tras pagar **{{cost}} {emote:unitValues.money}**, guardas con cuidado esta **semilla** {emote:smallEvents.gardener} en tu bolsa."
+          "Théobald te muestra una semilla que examina a la luz. Tras pagar **{{cost, number}} {emote:unitValues.money}**, guardas con cuidado esta **semilla** {emote:smallEvents.gardener} en tu bolsa."
         ],
         "night": [
           "Théobald escruta el cielo cada vez más oscuro con satisfacción. La noche es el momento ideal para confiar esta semilla, ya que la planta necesita oscuridad para florecer. Recibes una **semilla** {emote:smallEvents.gardener}."
@@ -2785,8 +2785,8 @@
           "El jardinero suspira. Sin jardín, no tiene sentido molestarse con nuevas semillas. Búscate una **casa con zona de jardín**, y luego vuelve."
         ],
         "needMoney": [
-          "Théobald te muestra la siguiente semilla, pero la guarda enseguida. Necesitarás **{{cost}} {emote:unitValues.money}** para conseguirla, y no llevas suficiente.",
-          "El jardinero hace brillar una semilla ante tus ojos antes de guardarla cuidadosamente. Su precio es **{{cost}} {emote:unitValues.money}**, vuelve cuando puedas permitírtelo."
+          "Théobald te muestra la siguiente semilla, pero la guarda enseguida. Necesitarás **{{cost, number}} {emote:unitValues.money}** para conseguirla, y no llevas suficiente.",
+          "El jardinero hace brillar una semilla ante tus ojos antes de guardarla cuidadosamente. Su precio es **{{cost, number}} {emote:unitValues.money}**, vuelve cuando puedas permitírtelo."
         ],
         "needHerbivorePet": [
           "El jardinero escruta los alrededores y se da cuenta de que no tienes una mascota herbívora adiestrada a tu lado. Necesitarías una **mascota herbívora con un vínculo máximo de confianza**.",

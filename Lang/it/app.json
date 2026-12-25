@@ -614,7 +614,7 @@
       "unknownItem": "questo oggetto",
       "destination": "Scegliete la prossima tappa della vostra avventura.",
       "destinationBiomes": "Scegliete la prossima tappa della vostra avventura. I terreni indicati sono quelli che il vostro animale potrà esplorarvi in spedizione.",
-      "unknownDuration": "durata sconosciuta"
+      "unknownDuration": "Durata sconosciuta"
     },
     "shop": {
       "refuse": "Tira dritto",
@@ -652,6 +652,9 @@
     "cart": {
       "accept": "Sali sul carretto",
       "refuse": "Continua a piedi"
+    },
+    "gardener": {
+      "accept": "Comprare il seme"
     },
     "arenaVeteranDuel": {
       "refuse": "Rimanda il duello"
@@ -1383,7 +1386,8 @@
       "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
-      "missingHealth": "Vi mancano {{missing, number}} punti vita.",
+      "missingHealth_one": "Vi manca {{count, number}} punto vita.",
+      "missingHealth_other": "Vi mancano {{count, number}} punti vita.",
       "healed": "Recuperate tutta la vostra vita",
       "paid": "Visita pagata {{price}}.",
       "offerChanged": "Questa offerta non è più valida",
@@ -1812,7 +1816,8 @@
     "defeat": "Sconfitta",
     "draw": "Pareggio",
     "gloryChange": "{{before}} → {{after}}",
-    "petLove": "Il vostro animale guadagna {{count}} punti amore.",
+    "petLove_one": "Il vostro animale guadagna {{count}} punto amore.",
+    "petLove_other": "Il vostro animale guadagna {{count}} punti amore.",
     "kingGuardNoGlory": "Nessun avversario era disponibile: in questo combattimento contro una guardia del re non c'era in palio alcuna gloria.",
     "friendlyFightHint": "Un combattimento amichevole, senza alcuna conseguenza, si avvia dal profilo di un altro giocatore, aperto dalle classifiche o da una gilda.",
     "friendlyNoConsequence": "Questo combattimento amichevole non ha avuto alcuna conseguenza: né gloria, né ricompensa, né energia persa.",

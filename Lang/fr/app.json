@@ -614,7 +614,7 @@
       "unknownItem": "cet objet",
       "destination": "Choisissez la prochaine étape de votre aventure.",
       "destinationBiomes": "Choisissez la prochaine étape de votre aventure. Les terrains indiqués sont ceux que votre familier pourra y explorer en expédition.",
-      "unknownDuration": "durée inconnue"
+      "unknownDuration": "Durée inconnue"
     },
     "shop": {
       "refuse": "Passer son chemin",
@@ -652,6 +652,9 @@
     "cart": {
       "accept": "Monter dans la charrette",
       "refuse": "Continuer à pied"
+    },
+    "gardener": {
+      "accept": "Acheter la graine"
     },
     "arenaVeteranDuel": {
       "refuse": "Reporter le duel"
@@ -1383,7 +1386,8 @@
       "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
-      "missingHealth": "Il vous manque {{missing, number}} points de vie.",
+      "missingHealth_one": "Il vous manque {{count, number}} point de vie.",
+      "missingHealth_other": "Il vous manque {{count, number}} points de vie.",
       "healed": "Vous retrouvez toute votre vie",
       "paid": "Consultation payée {{price}}.",
       "offerChanged": "Cette offre n'est plus valable",
@@ -1812,7 +1816,8 @@
     "defeat": "Défaite",
     "draw": "Match nul",
     "gloryChange": "{{before}} → {{after}}",
-    "petLove": "Votre familier gagne {{count}} points d'amour.",
+    "petLove_one": "Votre familier gagne {{count}} point d'amour.",
+    "petLove_other": "Votre familier gagne {{count}} points d'amour.",
     "kingGuardNoGlory": "Aucun adversaire n'était disponible : ce combat contre un garde du roi ne mettait aucune gloire en jeu.",
     "friendlyFightHint": "Un combat amical, sans aucune conséquence, se lance depuis le profil d'un autre joueur, ouvert depuis les classements ou depuis une guilde.",
     "friendlyNoConsequence": "Ce combat amical n'a eu aucune conséquence : ni gloire, ni récompense, ni énergie perdue.",

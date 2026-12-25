@@ -239,6 +239,9 @@ const ACCEPT_LABELS: Partial<Record<ReactionCollectorData["type"], ChoiceLabel>>
 	[SMALL_EVENT_DATA_KINDS.CART]: {
 		icon: "cartSmallEvent.accept", key: "app:collector.cart.accept"
 	},
+	[SMALL_EVENT_DATA_KINDS.GARDENER]: {
+		icon: "collectors.accept", key: "app:collector.gardener.accept"
+	},
 	[SMALL_EVENT_DATA_KINDS.LIMOGES]: {
 		icon: "collectors.accept", key: "app:common.yes"
 	},

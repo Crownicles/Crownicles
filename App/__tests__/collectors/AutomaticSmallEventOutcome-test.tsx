@@ -72,6 +72,24 @@ describe("AutomaticSmallEventOutcome", () => {
 		expect(onContinue).toHaveBeenCalledTimes(1);
 	});
 
+	it.each([
+		["xp", "withGuild", "app:battle.monsterReward.guildXp", "+88"],
+		["xp", "solo", "app:adventure.event.fields.experience", "+88"],
+		["guildPoint", "soloWithGuild", "app:battle.monsterReward.guildPoints", "+88"],
+		["lostHealth", "solo", "app:adventure.event.fields.health", "\u221288"],
+		["lostMoney", "withGuild", "app:adventure.event.fields.money", "\u221288"]
+	])("counts what the island gave or took (%s, %s)", async (emoteKey, surrounding, label, amount) => {
+		await render(<AutomaticSmallEventOutcome outcome={{
+			eventName: "SmallEventBonusGuildPVEIslandPacket",
+			data: {
+				event: 0, result: "success", surrounding, amount: 88, isExperienceGain: false, emoteKey
+			}
+		} as SmallEventResultRes} onContinue={jest.fn()} />);
+
+		expect(screen.getByText(label)).toBeTruthy();
+		expect(screen.getByText(amount)).toBeTruthy();
+	});
+
 	it("tells a quiet road with the Discord story alone", async () => {
 		await render(<AutomaticSmallEventOutcome outcome={{
 			eventName: "SmallEventDoNothingPacket", data: {}

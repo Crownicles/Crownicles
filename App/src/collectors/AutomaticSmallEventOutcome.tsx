@@ -92,6 +92,16 @@ function consolationTokens(data: SmallEventResultData): number {
 	return typeof levelTooLow === "object" && levelTooLow !== null && !Array.isArray(levelTooLow) ? num(levelTooLow, "tokens") : 0;
 }
 
+/** The island pays the guild, or the lone traveller, and hurts only the player: the emoji Core sends tells which. */
+const GUILD_ISLAND_EFFECTS: Record<string, EffectsBuilder> = {
+	xp: data => data.surrounding === "solo"
+		? [amountEffect(field("experience"), num(data, "amount"), { gain: "xp" })]
+		: [amountEffect(i18n.t("app:battle.monsterReward.guildXp"), num(data, "amount"), { gain: "xp" })],
+	guildPoint: data => [amountEffect(i18n.t("app:battle.monsterReward.guildPoints"), num(data, "amount"), { gain: "guildPoint" })],
+	lostHealth: SMALL_BAD_EFFECTS.healthLost,
+	lostMoney: SMALL_BAD_EFFECTS.moneyLost
+};
+
 function materialGain({
 	materialId, quantity
 }: MaterialQuantity): Effect {
@@ -101,6 +111,7 @@ function materialGain({
 /** What each automatic small event did to the player, read from the fields its own packet defines. */
 const EFFECTS: Record<string, EffectsBuilder> = {
 	advanceTime: timeGain,
+	bonusGuildPVEIsland: data => GUILD_ISLAND_EFFECTS[String(data.emoteKey)]?.(data) ?? [],
 	bigBad: data => BIG_BAD_EFFECTS[String(data.kind)]?.(data) ?? [],
 	smallBad: data => SMALL_BAD_EFFECTS[String(data.issue)]?.(data) ?? [],
 	dwarfPetFan: data => data.isGemReward === true

@@ -17,6 +17,9 @@ import {
 } from "@/src/display/OutcomeEffects";
 import { petShortField } from "@/src/display/PetDisplay";
 import {
+	materialName, plantName
+} from "@/src/display/Resources";
+import {
 	anySmallEventText, gearParams, Sceneries, smallEventIntro, withKarmaTrend
 } from "@/src/display/SmallEventTexts";
 import type { Effect } from "@/src/design/Sections";
@@ -194,8 +197,8 @@ function consolationEffect(consolation: GardenerConsolation): Effect | null {
 		return null;
 	}
 	return "materialId" in consolation
-		? gainEffect(label("material"), i18n.t(`models:materials.${consolation.materialId}`))
-		: gainEffect(label("plant"), i18n.t(`models:plants.${consolation.plantId}`));
+		? gainEffect(label("material"), materialName(consolation.materialId))
+		: gainEffect(label("plant"), plantName(consolation.plantId));
 }
 
 const GARDENER_REWARDS: Record<string, (result: Result<"gardener">, sceneries: Sceneries) => string> = {
@@ -215,6 +218,11 @@ const GARDENER_REWARDS: Record<string, (result: Result<"gardener">, sceneries: S
 	material: (result, sceneries) => any(sceneries, "gardener.rewards.material", { materialId: result.materialId })
 };
 
+/** A seed is still to be planted: named after its plant alone, it would read as the plant itself. */
+function gardenerPlantLabel(result: Result<"gardener">): string {
+	return result.interactionName === "seed" ? i18n.t("app:inventory.seed") : label("plant");
+}
+
 function gardenerDetails(result: Result<"gardener">, sceneries: Sceneries): OutcomeDetails {
 	const story = result.isFirstEncounter === undefined
 		? ""
@@ -222,8 +230,8 @@ function gardenerDetails(result: Result<"gardener">, sceneries: Sceneries): Outc
 	return {
 		story: story + (GARDENER_REWARDS[result.interactionName]?.(result, sceneries) ?? ""),
 		effects: presentEffects([
-			result.plantId > 0 && result.interactionName !== "advice" ? gainEffect(label("plant"), i18n.t(`models:plants.${result.plantId}`)) : null,
-			result.materialId > 0 ? gainEffect(label("material"), i18n.t(`models:materials.${result.materialId}`)) : null,
+			result.plantId > 0 && result.interactionName !== "advice" ? gainEffect(gardenerPlantLabel(result), plantName(result.plantId)) : null,
+			result.materialId > 0 ? gainEffect(label("material"), materialName(result.materialId)) : null,
 			consolationEffect(result.consolation),
 			lostAmountEffect(label("cost"), result.cost, UNITS.lostMoney)
 		])

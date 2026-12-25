@@ -2739,10 +2739,10 @@
           "O velho Théobald vasculha a bolsa e tira uma pequena semente, que entrega a você. Ele explica que ela é perfeita para começar e aprender o básico da jardinagem. Você recebe uma **semente** {emote:smallEvents.gardener}."
         ],
         "paid": [
-          "Théobald mostra uma semente, examinando-a contra a luz. Ele aceita cedê-la a você por **{{cost}} {emote:unitValues.money}**."
+          "Théobald mostra uma semente, examinando-a contra a luz. Ele aceita cedê-la a você por **{{cost, number}} {emote:unitValues.money}**."
         ],
         "paidAccepted": [
-          "Théobald mostra uma semente, examinando-a contra a luz. Depois de desembolsar **{{cost}} {emote:unitValues.money}**, você guarda com cuidado essa **semente** {emote:smallEvents.gardener} na sua bolsa."
+          "Théobald mostra uma semente, examinando-a contra a luz. Depois de desembolsar **{{cost, number}} {emote:unitValues.money}**, você guarda com cuidado essa **semente** {emote:smallEvents.gardener} na sua bolsa."
         ],
         "night": [
           "Théobald observa satisfeito o céu escurecido. A noite é ideal para confiar esta semente, pois a planta precisa da escuridão para se desenvolver. Você recebe uma **semente** {emote:smallEvents.gardener}."
@@ -2785,8 +2785,8 @@
           "O jardineiro suspira. Sem jardim, não adianta se encher de sementes novas. Arranje uma **casa com um espaço para jardinagem** e depois volte."
         ],
         "needMoney": [
-          "Théobald mostra a próxima semente, mas logo a guarda. Você vai precisar de **{{cost}} {emote:unitValues.money}** para consegui-la, e não tem o bastante com você.",
-          "O jardineiro faz uma semente reluzir diante dos seus olhos antes de guardá-la com cuidado. O preço é **{{cost}} {emote:unitValues.money}**, volte quando puder pagar."
+          "Théobald mostra a próxima semente, mas logo a guarda. Você vai precisar de **{{cost, number}} {emote:unitValues.money}** para consegui-la, e não tem o bastante com você.",
+          "O jardineiro faz uma semente reluzir diante dos seus olhos antes de guardá-la com cuidado. O preço é **{{cost, number}} {emote:unitValues.money}**, volte quando puder pagar."
         ],
         "needHerbivorePet": [
           "O jardineiro olha ao redor e repara que você não tem uma mascote herbívora adestrada ao seu lado. Você precisaria de uma **mascote herbívora com um laço de confiança máximo**.",
