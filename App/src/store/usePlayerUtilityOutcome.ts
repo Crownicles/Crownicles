@@ -31,6 +31,12 @@ export function usePlayerUtilityOutcome(): UtilityOutcomeState {
 			return;
 		}
 		setOutcome(packet.outcome);
+
+		// Whatever was asked while down was refused, and the refusal kept as an answer: everything is asked again.
+		if (packet.outcome.type === "respawn") {
+			queryClient.invalidateQueries().catch(console.error);
+			return;
+		}
 		for (const entity of [
 			GAME_ENTITIES.PROFILE,
 			GAME_ENTITIES.REPORT,
