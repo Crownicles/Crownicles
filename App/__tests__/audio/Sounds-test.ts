@@ -49,6 +49,18 @@ describe("sounds", () => {
 		expect(lastPlayer().play).toHaveBeenCalledTimes(12);
 	});
 
+	it("plays the take it is asked for when their order tells something", async () => {
+		for (const take of [
+			2,
+			0,
+			3
+		]) {
+			Sounds.playTake("caressWag", take);
+			await jest.advanceTimersByTimeAsync(LATER_MS);
+			expect(lastPlayer().seekTo.mock.calls.at(-2)?.[0]).toBe(takes.caressWag[take].start);
+		}
+	});
+
 	it("stops at the end of its take, before the next one of the file is heard", async () => {
 		Sounds.play("notch");
 		await jest.advanceTimersByTimeAsync(0);

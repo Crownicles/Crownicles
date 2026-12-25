@@ -51,7 +51,7 @@ def record(name):
     takes = []
     for index in range(count):
         throw(name, index)
-        raw = make(index) if inspect.signature(make).parameters else make()
+        raw = make(index) if any(given.default is given.empty for given in inspect.signature(make).parameters.values()) else make()
         take = trimmed(highpass(raw, 70, 2))
         take *= 10 ** ((level - loudness(take)) / 20)
         peak = np.max(np.abs(take))

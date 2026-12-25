@@ -26,10 +26,14 @@ export class SoundVoice {
 		this.inPlace = this.setInPlace();
 	}
 
-	/** Heard again before its end, it is cut and starts over. */
-	public async play(volume: number): Promise<void> {
+	/** Heard again before its end, it is cut and starts over. The take may be chosen, when their order tells something. */
+	public async play(volume: number, chosen?: number): Promise<void> {
 		if (this.stopTimer) {
 			this.moveOn();
+		}
+		if (chosen !== undefined && chosen !== this.next) {
+			this.next = Math.min(chosen, this.takes.length - 1);
+			this.inPlace = this.setInPlace();
 		}
 		await this.inPlace;
 		const take = this.takes[this.next];

@@ -57,6 +57,17 @@ const DASH_FILES = {
 	dashSnow: require("../../assets/audio/dashSnow.wav")
 } as const;
 
+/** How each species answers a stroke, one step higher each time, then one too many; loaded with the first stroke. */
+const CARESS_FILES = {
+	caressNuzzle: require("../../assets/audio/caressNuzzle.wav"),
+	caressPurr: require("../../assets/audio/caressPurr.wav"),
+	caressWag: require("../../assets/audio/caressWag.wav"),
+	caressStretch: require("../../assets/audio/caressStretch.wav"),
+	caressMelt: require("../../assets/audio/caressMelt.wav"),
+	caressLean: require("../../assets/audio/caressLean.wav"),
+	caressSulk: require("../../assets/audio/caressSulk.wav")
+} as const;
+
 /** Too rare to be kept at hand: each is loaded when it is called for. */
 const RARE_FILES = {
 	foundEpic: require("../../assets/audio/foundEpic.wav"),
@@ -64,7 +75,7 @@ const RARE_FILES = {
 	foundMythical: require("../../assets/audio/foundMythical.wav")
 } as const;
 const SOUND_FILES = {
-	...EVERYDAY_FILES, ...FIGHT_FILES, ...DASH_FILES, ...RARE_FILES
+	...EVERYDAY_FILES, ...FIGHT_FILES, ...DASH_FILES, ...CARESS_FILES, ...RARE_FILES
 } as const;
 export type Sound = keyof typeof SOUND_FILES;
 
@@ -142,10 +153,10 @@ function makeRoomFor(sound: Sound): void {
 	}
 }
 
-async function playNow(sound: Sound, volume: number): Promise<void> {
+async function playNow(sound: Sound, volume: number, take?: number): Promise<void> {
 	await prepareAudioSession();
 	makeRoomFor(sound);
-	await voiceOf(sound).play(volume);
+	await voiceOf(sound).play(volume, take);
 }
 
 function prepare(sounds: readonly Sound[]): void {
@@ -161,6 +172,13 @@ export const Sounds = {
 	play: (sound: Sound, volume = 1): void => {
 		if (soundsPreference.isOn() && isWelcome(sound)) {
 			playNow(sound, volume).catch(() => undefined);
+		}
+	},
+
+	/** A sound whose takes follow each other: this one, and not any of them. */
+	playTake: (sound: Sound, take: number): void => {
+		if (soundsPreference.isOn() && isWelcome(sound)) {
+			playNow(sound, 1, take).catch(() => undefined);
 		}
 	},
 
