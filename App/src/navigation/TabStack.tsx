@@ -8,12 +8,15 @@ import {
 	PaneStep, SplitView
 } from "@/src/design/SplitView";
 
-/** Whether the stack of the tab only holds the screen it stands on. */
-function useStackAtHome(): boolean {
+/** The screen each of these stacks stands on. */
+const HOME_SCREEN = "index";
+
+/** Whether the tab shows its home: a page opened by a link may be alone in the stack, with no home under it. */
+function useAtHome(): boolean {
 	const { key } = useRoute();
 	return useNavigationState(tabs => {
 		const pages = tabs.routes.find(route => route.key === key)?.state;
-		return (pages?.index ?? (pages?.routes.length ?? 1) - 1) === 0;
+		return !pages || pages.routes[pages.index ?? pages.routes.length - 1].name === HOME_SCREEN;
 	});
 }
 
@@ -24,7 +27,7 @@ function useStackAtHome(): boolean {
  */
 export function TabStack({ home }: { home: ReactNode }): ReactNode {
 	const { rail } = useLayout();
-	const atHome = useStackAtHome();
+	const atHome = useAtHome();
 	const stack = <Stack screenOptions={({ navigation }) => ({
 		headerShown: false,
 		animation: rail ? "none" : "default",

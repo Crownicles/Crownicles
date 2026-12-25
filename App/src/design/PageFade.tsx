@@ -2,7 +2,7 @@ import {
 	ReactNode, useId
 } from "react";
 import {
-	StyleSheet, View
+	StyleSheet, useWindowDimensions, View
 } from "react-native";
 import Svg, {
 	Defs, LinearGradient, Rect, Stop
@@ -20,8 +20,11 @@ export function PageFade({
 }): ReactNode {
 	const colors = useColors();
 	const gradientId = useId();
+
+	// Its percentages are only read once: a tablet turned meanwhile would leave part of the page uncovered.
+	const { width } = useWindowDimensions();
 	return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { top: -rise }]}>
-		<Svg width="100%" height="100%">
+		<Svg key={width} width="100%" height="100%">
 			<Defs>
 				<LinearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
 					<Stop offset={0} stopColor={colors.wash} stopOpacity={0} />
