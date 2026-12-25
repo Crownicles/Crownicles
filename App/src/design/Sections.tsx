@@ -87,13 +87,19 @@ const bannerStylesOf = styleGroup(colors => ({
 		flex: 1, minWidth: 0, gap: 6
 	},
 	figureSingle: {
-		alignItems: "center", justifyContent: "space-between", gap: Theme.spacing.md
+		alignItems: "center", justifyContent: "space-between"
 	},
 	figureEnd: { alignItems: "flex-end" },
 	figureEndCaption: { textAlign: "right" },
-	figuresTopAligned: { alignItems: "flex-start" },
+	figuresNamed: {
+		alignItems: "flex-start", gap: Theme.spacing.md
+	},
+	figureFitted: {
+		flexShrink: 0, gap: 6
+	},
+	figureName: { flexShrink: 1 },
 	figureValue: {
-		flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 4
+		flexDirection: "row", alignItems: "center", gap: 4
 	},
 	figureAmount: {
 		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.title, color: colors.ink
@@ -991,9 +997,13 @@ export type Figure = {
 
 const FIGURE_DIGIT = /\d/u;
 
-function FigureValue({ figure }: { figure: Figure }): ReactNode {
+function FigureValue({
+	figure, named = false
+}: {
+	figure: Figure; named?: boolean;
+}): ReactNode {
 	const styles = useStyles();
-	return <View style={styles.figureValue}>
+	return <View style={[styles.figureValue, named && styles.figureName]}>
 		<TwemojiText textStyle={[styles.figureAmount, FIGURE_DIGIT.test(figure.value) && styles.figureDigits]}>{figure.value}</TwemojiText>
 		{figure.unit ? <UnitIcon unit={figure.unit} size={15} /> : null}
 	</View>;
@@ -1001,12 +1011,12 @@ function FigureValue({ figure }: { figure: Figure }): ReactNode {
 
 /** Side by side when there are several; a lone figure spans the line instead of sitting in a corner. */
 export function Figures({
-	items, topAligned = false
+	items, named = false
 }: {
 	items: Figure[];
 
-	/** For a value that may take several lines: the captions stay level. */
-	topAligned?: boolean;
+	/** The first value is a name that may take several lines: it gets the room the others leave, and the captions stay level. */
+	named?: boolean;
 }): ReactNode {
 	const styles = useStyles();
 	const inCard = useSurface() === SURFACES.CARD;
@@ -1014,19 +1024,23 @@ export function Figures({
 		return <View style={[
 			styles.figures,
 			inCard && styles.figuresInCard,
+			named && styles.figuresNamed,
 			styles.figureSingle
 		]}>
 			<Text style={styles.caption}>{items[0].caption}</Text>
-			<FigureValue figure={items[0]} />
+			<FigureValue figure={items[0]} named={named} />
 		</View>;
 	}
 	return <View style={[
 		styles.figures,
 		inCard && styles.figuresInCard,
-		topAligned && styles.figuresTopAligned
+		named && styles.figuresNamed
 	]}>{items.map((figure, index) => {
 			const last = index === items.length - 1 && index > 0;
-			return <View key={figure.caption} style={[styles.figure, last && styles.figureEnd]}>
+			return <View key={figure.caption} style={[
+				named && index > 0 ? styles.figureFitted : styles.figure,
+				last && styles.figureEnd
+			]}>
 				<Text style={[styles.caption, last && styles.figureEndCaption]}>{figure.caption}</Text>
 				<FigureValue figure={figure} />
 			</View>;

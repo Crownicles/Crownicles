@@ -171,7 +171,7 @@ function ExpeditionReturn({
 			title={i18n.t("app:expedition.away.back", { pet: petName(pet) })}
 			subtitle={i18n.t("app:expedition.away.findings")}
 		/>
-		<Figures topAligned items={[
+		<Figures named items={[
 			{
 				caption: i18n.t("app:expedition.destination"), value: destinationTitle(expedition)
 			},
