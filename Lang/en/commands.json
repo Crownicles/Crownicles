@@ -1918,7 +1918,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} \"Money Mouth\" Badge",
-        "info": "You will receive the badge automatically after payment. For more information on badges, use the {command:help} command.\n\n{emote:unitValues.gem} **Today's gem rate**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per gem at the Royal Market."
+        "info": "You will receive the badge automatically after payment. For more information on badges, use the {command:help} command.\n\n{emote:unitValues.gem} **Today's gem rate** : `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per gem at the Royal Market."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} New inventory slot",
