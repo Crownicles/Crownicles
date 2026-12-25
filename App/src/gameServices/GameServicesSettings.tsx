@@ -83,7 +83,9 @@ function AvailableServices({
 
 export function GameServicesSettings(): ReactNode {
 	const state = useGameServices();
-	if (state.provider === GAME_SERVICE_PROVIDERS.UNSUPPORTED) {
+
+	// A build without game services has nothing to offer here: a section saying only that would puzzle the player.
+	if (state.provider === GAME_SERVICE_PROVIDERS.UNSUPPORTED || state.availability === GAME_SERVICE_AVAILABILITY.NOT_CONFIGURED) {
 		return null;
 	}
 	const provider = i18n.t(`app:settings.gameServices.providers.${state.provider}`);

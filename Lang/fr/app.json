@@ -476,7 +476,6 @@
       "failed": "La synchronisation a échoué. Vos succès et votre record restent enregistrés sur cet appareil.",
       "retry": "Réessayer la synchronisation",
       "unavailable": {
-        "notConfigured": "Les services de jeu ne sont pas encore configurés pour cette version.",
         "nativeUnavailable": "Les services de jeu ne sont pas disponibles dans cette version de l'application."
       }
     },

@@ -305,12 +305,12 @@ describe("settings", () => {
 		expect(auth.leave).not.toHaveBeenCalled();
 	});
 
-	it("explains missing platform configuration before offering any action", async () => {
+	it("keeps quiet about game services a build does not have", async () => {
 		jest.mocked(useGameServices).mockReturnValue({
 			provider: GAME_SERVICE_PROVIDERS.PLAY_GAMES, availability: GAME_SERVICE_AVAILABILITY.NOT_CONFIGURED, player: null, bestTopweekScore: 0, busy: false, syncFailed: false
 		});
 		await renderSettings();
-		expect(screen.getByText("app:settings.gameServices.unavailable.notConfigured")).toBeTruthy();
+		expect(screen.queryByText(/app:settings\.gameServices/)).toBeNull();
 		expect(screen.queryByText("app:settings.gameServices.achievements")).toBeNull();
 	});
 

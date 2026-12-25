@@ -476,7 +476,6 @@
       "failed": "Die Synchronisierung ist fehlgeschlagen. Ihre Erfolge und Ihr Rekord bleiben auf diesem Gerät gespeichert.",
       "retry": "Synchronisierung wiederholen",
       "unavailable": {
-        "notConfigured": "Die Spieldienste sind für diese Version noch nicht eingerichtet.",
         "nativeUnavailable": "Die Spieldienste sind in dieser Version der App nicht verfügbar."
       }
     },

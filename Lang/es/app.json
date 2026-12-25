@@ -476,7 +476,6 @@
       "failed": "La sincronización ha fallado. Tus logros y tu récord siguen guardados en este dispositivo.",
       "retry": "Reintentar la sincronización",
       "unavailable": {
-        "notConfigured": "Los servicios de juego aún no están configurados para esta versión.",
         "nativeUnavailable": "Los servicios de juego no están disponibles en esta versión de la aplicación."
       }
     },

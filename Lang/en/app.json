@@ -476,7 +476,6 @@
       "failed": "Syncing failed. Your achievements and record are still saved on this device.",
       "retry": "Retry syncing",
       "unavailable": {
-        "notConfigured": "Game services aren't set up for this version yet.",
         "nativeUnavailable": "Game services aren't available in this version of the app."
       }
     },

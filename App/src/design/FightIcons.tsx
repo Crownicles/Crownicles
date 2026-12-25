@@ -53,6 +53,7 @@ import {
 	Telescope as NativeTelescope,
 	Trophy as NativeTrophy,
 	UserPlus as NativeUserPlus,
+	Trash2 as NativeTrash2,
 	UserRound as NativeUserRound,
 	Utensils as NativeUtensils,
 	Waves as NativeWaves,
@@ -143,6 +144,7 @@ export const Sword = iconComponent(NativeSword);
 export const Telescope = iconComponent(NativeTelescope);
 export const Trophy = iconComponent(NativeTrophy);
 export const UserPlus = iconComponent(NativeUserPlus);
+export const Trash2 = iconComponent(NativeTrash2);
 export const UserRound = iconComponent(NativeUserRound);
 export const Utensils = iconComponent(NativeUtensils);
 export const Waves = iconComponent(NativeWaves);

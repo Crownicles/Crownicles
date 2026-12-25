@@ -476,7 +476,6 @@
       "failed": "Sinkronisasi gagal. Pencapaian dan rekormu tetap tersimpan di perangkat ini.",
       "retry": "Coba sinkronkan lagi",
       "unavailable": {
-        "notConfigured": "Layanan game belum dikonfigurasi untuk versi ini.",
         "nativeUnavailable": "Layanan game tidak tersedia di versi aplikasi ini."
       }
     },

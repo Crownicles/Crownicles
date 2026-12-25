@@ -61,7 +61,7 @@ import {
 } from "@/src/design/ThemeTransition";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import {
-	AtSign, BookOpen, CircleAlert, KeyRound, LogOut, Shield
+	AtSign, BookOpen, CircleAlert, KeyRound, LogOut, Shield, Trash2
 } from "@/src/design/FightIcons";
 import { AppConstants } from "@/src/AppConstants";
 import { Theme } from "@/src/design/Theme";
@@ -312,12 +312,13 @@ function AccountSettings(): ReactNode {
 				onPress={passwordChange.start}
 			/>
 			<EntryRow
+				emblem={<LogOut size={ROW_EMBLEM_SIZE} />}
 				title={i18n.t("app:common.logout")}
 				subtitle={i18n.t("app:settings.logoutHint")}
 				disabled={sessionExit.pending}
 				onPress={(): void => setLeaving(true)}
 			/>
-			<EntryRow title={i18n.t("app:settings.deleteAccount.entry")} disabled={sessionExit.pending} danger onPress={(): void => router.push("/settings/delete-account")} />
+			<EntryRow emblem={<Trash2 size={ROW_EMBLEM_SIZE} />} title={i18n.t("app:settings.deleteAccount.entry")} disabled={sessionExit.pending} danger onPress={(): void => router.push("/settings/delete-account")} />
 		</ExpandableList>
 		<AccountFeedback emailChange={emailChange} passwordChange={passwordChange} sessionExit={sessionExit} logoutOpen={leaving} />
 		{leaving
