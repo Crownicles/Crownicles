@@ -1,3 +1,5 @@
+import { playMeal } from "@/src/audio/PetSounds";
+import { Sounds } from "@/src/audio/Sounds";
 import {
 	ReactNode, useState
 } from "react";
@@ -91,6 +93,20 @@ function feedScene(outcome: Outcome, pet: OwnedPet | undefined, play: number, ps
 	};
 }
 
+function playFeeding(outcome: Outcome): void {
+	if ("rationEaten" in outcome) {
+		Sounds.play("petEmptyBowl");
+		return;
+	}
+	if (outcome.success) {
+		playMeal(outcome.result);
+		return;
+	}
+	if (outcome.error === PET_FEED_ERRORS.EMPTY_STORAGE) {
+		Sounds.play("petEmptyBowl");
+	}
+}
+
 export function PetFeedOutcome({
 	outcome, onContinue
 }: {
@@ -104,7 +120,11 @@ export function PetFeedOutcome({
 	const {
 		title, subtitle, stage, hint
 	} = feedScene(outcome, pet, play, pseudo);
-	return <BottomSheet onClose={onContinue} onShown={(): void => setPlay(1)}>
+	const react = (): void => {
+		setPlay(1);
+		playFeeding(outcome);
+	};
+	return <BottomSheet onClose={onContinue} onShown={react}>
 		{stage}
 		<JournalEntry plain title={title} effects={[]}>
 			<Story>{subtitle}</Story>
