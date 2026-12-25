@@ -4,11 +4,14 @@ import {
 import {
 	ActivityIndicator, Image, Pressable, StyleSheet, View
 } from "react-native";
+import { useQueryClient } from "@tanstack/react-query";
 import { makeFromClientPacket } from "ws-packets/src/MakePackets";
 import { MapReq } from "ws-packets/src/fromClient/MapReq";
 import { MapRes } from "ws-packets/src/fromServer/report/MapRes";
 import { GameClient } from "@/src/networking/GameClient";
-import { GAME_ENTITIES } from "@/src/store/GameEntities";
+import {
+	GAME_ENTITIES, gameKey
+} from "@/src/store/GameEntities";
 import {
 	RequestState, useGameQuery
 } from "@/src/store/useGameQuery";
@@ -112,8 +115,21 @@ function useMapQuery(): RequestState<MapRes> {
 	return useGameQuery(GAME_ENTITIES.MAP, () => GameClient.request(makeFromClientPacket(MapReq, { language: i18n.language }), MapRes));
 }
 
+/**
+ * Opening the map is what the campaign counts as consulting it, and only Core counts: a map still in the cache
+ * is shown at once, but asked for again. A request already under way is not doubled.
+ */
+function useConsultMap(): void {
+	const queryClient = useQueryClient();
+	useEffect(() => {
+		queryClient.refetchQueries({ queryKey: gameKey(GAME_ENTITIES.MAP) }, { cancelRefetch: false })
+			.catch(error => console.error("Failed to consult the map:", error));
+	}, [queryClient]);
+}
+
 export function WorldMap(): ReactNode {
 	const state = useMapQuery();
+	useConsultMap();
 	return <GameQueryContent state={state} entity={GAME_ENTITIES.MAP}>{packet => <WorldMapContent packet={packet} />}</GameQueryContent>;
 }
 

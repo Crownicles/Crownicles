@@ -10,8 +10,16 @@ import {
 	fireGestureHandler, getByGestureTestId
 } from "react-native-gesture-handler/jest-utils";
 import * as Reanimated from "react-native-reanimated";
+import { QueryClient } from "@tanstack/react-query";
+import { GameClient } from "@/src/networking/GameClient";
+import {
+	GAME_ENTITIES, gameKey
+} from "@/src/store/GameEntities";
+import { GameQueryProvider } from "@/src/store/GameQueryProvider";
 import { MapViewer } from "@/src/components/MapViewer";
-import { WorldMapContent } from "@/src/components/WorldMap";
+import {
+	WorldMap, WorldMapContent
+} from "@/src/components/WorldMap";
 import { MapRes } from "ws-packets/src/fromServer/report/MapRes";
 
 jest.mock("expo-router", () => ({ useFocusEffect: jest.fn() }));
@@ -147,6 +155,29 @@ describe("world map", () => {
 		expect(screen.getByText("models:map_locations.10.name")).toBeTruthy();
 		expect(screen.getByText("app:map.destination")).toBeTruthy();
 		expect(screen.queryByText(/commands:report.city/)).toBeNull();
+	});
+	it.each([
+		{
+			name: "a map still in the cache", cached: true
+		},
+		{
+			name: "a map never seen", cached: false
+		}
+	])("asks the server once on opening $name: the campaign only counts what Core sees", async ({ cached }) => {
+		const answer = {
+			kind: "answer" as const, packet: MAP
+		};
+		const request = jest.spyOn(GameClient, "request").mockResolvedValue(answer);
+		const client = new QueryClient({ defaultOptions: { queries: {
+			staleTime: 30_000, gcTime: Infinity, retry: false
+		} } });
+		if (cached) {
+			client.setQueryData(gameKey(GAME_ENTITIES.MAP), answer);
+		}
+		await render(<GameQueryProvider client={client}><WorldMap /></GameQueryProvider>);
+		expect(await screen.findByText("models:map_locations.10.name")).toBeTruthy();
+		expect(request).toHaveBeenCalledTimes(1);
+		client.clear();
 	});
 	it("tries the server fallback then offers retry when both images fail", async () => {
 		await render(<WorldMapContent packet={MAP} />);
