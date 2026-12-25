@@ -127,4 +127,10 @@ describe("CapsuleTabBar", () => {
 		expect(slots.idle).toBeGreaterThanOrEqual(35);
 		expect(slots.focused + 4 * slots.idle).toBeCloseTo(width);
 	});
+
+	it("gives the open tab the room its name takes in another language, without crushing the other icons", () => {
+		const petualangan = 92;
+		expect(slotsOf(318, 5, petualangan).focused - 68).toBeGreaterThanOrEqual(petualangan);
+		expect(slotsOf(278, 5, 200).idle).toBeGreaterThanOrEqual(32);
+	});
 });
