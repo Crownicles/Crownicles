@@ -2127,6 +2127,18 @@ export class Players {
 	}
 
 	/**
+	 * Among accounts, the players who started the adventure
+	 */
+	static getStartedByKeycloakIds(keycloakIds: string[]): Promise<Player[]> {
+		return Promise.resolve(Player.findAll({
+			where: {
+				keycloakId: { [Op.in]: keycloakIds },
+				effectId: { [Op.ne]: Effect.NOT_STARTED.id }
+			}
+		}));
+	}
+
+	/**
 	 * Manage a player parameter to get the interesting player
 	 * @param askedPlayer
 	 * @param originalPlayer

@@ -94,6 +94,15 @@ describe("WebSocket session ownership", () => {
 		expect(WebSocketServer.isConnected(PLAYER)).toBe(false);
 	});
 
+	it("asks Core nothing when the request was already answered", async (): Promise<void> => {
+		const socket = new SocketStub();
+		await connect(socket);
+		mocks.translator.mockResolvedValueOnce(null);
+		await send(socket);
+		expect(mocks.translator).toHaveBeenCalled();
+		expect(mocks.publish).not.toHaveBeenCalled();
+	});
+
 	it("closes a socket that floods the game", async (): Promise<void> => {
 		const socket = new SocketStub();
 		await connect(socket);

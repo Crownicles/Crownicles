@@ -385,6 +385,19 @@ export abstract class KeycloakUtils {
 		}));
 	}
 
+	/**
+	 * The accounts bearing exactly this game name, whatever its case
+	 * @param keycloakConfig
+	 * @param gameUsername
+	 * @param max
+	 */
+	public static getUsersByGameUsername(keycloakConfig: KeycloakConfig, gameUsername: string, max: number): Promise<ApiCallReturnType<{ users: KeycloakUser[] }>> {
+		// The quotes keep a name with spaces in one piece: one of its own would end it, and let the rest search other attributes
+		return this.searchUsers(keycloakConfig, new URLSearchParams({
+			q: `gameUsername:"${gameUsername.replaceAll(/["\\]/gu, "")}"`, max: String(max)
+		}));
+	}
+
 	public static getPendingRegistrations(keycloakConfig: KeycloakConfig, first: number, max: number): Promise<ApiCallReturnType<{ users: KeycloakUser[] }>> {
 		return this.searchUsers(keycloakConfig, new URLSearchParams({
 			q: "registrationPending:true", emailVerified: "false", first: String(first), max: String(max)

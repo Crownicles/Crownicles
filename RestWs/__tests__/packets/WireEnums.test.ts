@@ -28,6 +28,8 @@ import {SPECIAL_ITEMS} from "../../../WsPackets/src/objects/SpecialItem";
 import {QUEST_IDS, QUEST_UPDATE_KINDS} from "../../../WsPackets/src/objects/Quest";
 import {ARMOR_LOOKS as LibArmorLooks, WEAPON_LOOKS as LibWeaponLooks} from "../../../Lib/src/types/ShownGear";
 import {ARMOR_LOOKS, WEAPON_LOOKS} from "../../../WsPackets/src/objects/ShownGear";
+import {PLAYER_SEARCH_OBSTACLES as LibPlayerSearchObstacles, PLAYER_SEARCH_PURPOSES as LibPlayerSearchPurposes} from "../../../Lib/src/constants/PlayerSearchConstants";
+import {PLAYER_SEARCH_OBSTACLES, PLAYER_SEARCH_PURPOSES} from "../../../WsPackets/src/objects/PlayerSearch";
 import {GARDENER_CONDITION_KEYS} from "../../../WsPackets/src/fromServer/collectors";
 import {
 	describe, expect, it
@@ -110,6 +112,8 @@ describe("wire enums mirror their back-end counterpart", () => {
 		["ReportCityActionResults", REPORT_CITY_ACTION_RESULTS, CoreCityActionResults],
 		["WeaponLooks", WEAPON_LOOKS, LibWeaponLooks],
 		["ArmorLooks", ARMOR_LOOKS, LibArmorLooks],
+		["PlayerSearchPurposes", PLAYER_SEARCH_PURPOSES, LibPlayerSearchPurposes],
+		["PlayerSearchObstacles", PLAYER_SEARCH_OBSTACLES, LibPlayerSearchObstacles],
 		["GardenOperations", GARDEN_OPERATIONS, CoreGardenOperations],
 		["GardenAccess", GARDEN_ACCESS, GardenAccessMode],
 		["GardenNoAccess", GARDEN_NO_ACCESS, GardenNoAccessReason],

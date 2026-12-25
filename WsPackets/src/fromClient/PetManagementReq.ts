@@ -13,6 +13,15 @@ export class PetSellReq extends FromClientPacket {
 
 	price!: number;
 }
+
+/** Offers the pet to a player found by their name, through the opaque handle the search sent with them. */
+export class PetSellToPlayerReq extends FromClientPacket {
+	public static readonly wireName = "PetSellToPlayerReq";
+
+	public playerRef!: string;
+
+	public price!: number;
+}
 export class GuildShelterReq extends FromClientPacket {
 	public static readonly wireName = "GuildShelterReq";
 }

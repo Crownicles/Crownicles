@@ -167,7 +167,7 @@ async function handleClientMessage(ws: WebSocket, {
 
 		// todo verify that all properties are present in the message
 		const packet = await translator(context, parsedMessage.data);
-		if (WebSocketServer.isActiveConnection(keycloakId, ws)) {
+		if (packet && WebSocketServer.isActiveConnection(keycloakId, ws)) {
 			MqttManager.globalMqttClient.sendToBackEnd(context, packet);
 		}
 	}
