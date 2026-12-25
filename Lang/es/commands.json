@@ -1972,7 +1972,7 @@
         },
         "plantsTitle": "{emote:shopItems.plantSlotExtension} **Mercado de plantas:**",
         "plantHeader": "{emote:plants.{{plantId}}} $t(models:plants.{{plantId}})",
-        "plantHeader_bold": "{emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})** :",
+        "plantHeader_bold": "{emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})**:",
         "plants": {
           "tomorrow": {
             "bigDrop": "• **Mañana**: Llegarán grandes cantidades de productos a los puestos y los precios se desplomarán.",
@@ -3139,11 +3139,11 @@
       "points": "{emote:unitValues.score} Puntos ganados: **{{count, number}}**",
       "money": "{emote:unitValues.money} Dinero ganado: **{{count, number}}**",
       "gloryField": "Cambios de gloria",
-      "gloryNegative": "**{{player}} :** - {{count}} {emote:unitValues.glory}\n",
-      "gloryPositive": "**{{player}} :** + {{count}} {emote:unitValues.glory}\n",
+      "gloryNegative": "**{{player}}:** - {{count}} {emote:unitValues.glory}\n",
+      "gloryPositive": "**{{player}}:** + {{count}} {emote:unitValues.glory}\n",
       "leagueField": "Cambios de liga",
-      "leagueChangeUp": "{emote:other.leagueUp} **{{player}} :** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
-      "leagueChangeDown": "{emote:other.leagueDown} **{{player}} :** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
+      "leagueChangeUp": "{emote:other.leagueUp} **{{player}}:** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
+      "leagueChangeDown": "{emote:other.leagueDown} **{{player}}:** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
       "higherEloWins": [
         "{{winner}} se impone en el terreno con una actuación destacada.",
         "{{loser}} dio todo lo que tenía, pero {{winner}} mostró un mayor control de su juego.",
@@ -3293,8 +3293,8 @@
     "recentDefensesTitle_one": "Tus defensas de las últimas 24 horas",
     "recentDefensesTitle_other": "Tus defensas de los últimos {{count}} días",
     "noRecentDefense": "Nadie te ha atacado recientemente.",
-    "recentDefense_one": "{{className}} : {{won}}/{{count}} defensa exitosa",
-    "recentDefense_other": "{{className}} : {{won}}/{{count}} defensas exitosas",
+    "recentDefense_one": "{{className}}: {{won}}/{{count}} defensa exitosa",
+    "recentDefense_other": "{{className}}: {{won}}/{{count}} defensas exitosas",
     "canceled": "Tu estilo de defensa no ha cambiado.",
     "personalities": {
       "random": {
@@ -3490,7 +3490,7 @@
   "guildStorage": {
     "embed": {
       "title": "Almacén del gremio {{guildName}}",
-      "descriptionTitle": "**Alimentos** : ",
+      "descriptionTitle": "**Alimentos**: ",
       "description": "La comida es útil para alimentar a todas tus mascotas. Si se te acaba, puedes comprar más en la ciudad."
     },
     "food": {

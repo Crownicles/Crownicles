@@ -1387,7 +1387,7 @@
       "You count your coins, but you don't have enough for the journey. The rogue shakes his head and moves away with his cart.",
       "You check your purse, but unfortunately you don't have enough money. The stranger nods and leaves with his cart."
     ],
-    "confirmedScore": "\n\n**{emote:unitValues.score} Points earned :** {{score, number}}",
+    "confirmedScore": "\n\n**{emote:unitValues.score} Points earned:** {{score, number}}",
     "destinationHiddenByAffection": [
       "a man with a ramshackle cart offers to take you along for **{{price}}** {emote:unitValues.money}. He names his destination, but you are unable to say where this place is.",
       "a rogue with a shaggy beard offers you a seat in his cart for **{{price}}** {emote:unitValues.money}. He tells you where he is going, but the name escapes you at once.",
