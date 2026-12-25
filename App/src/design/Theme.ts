@@ -134,6 +134,12 @@ export const BOSS_MOMENT_PALETTES: Readonly<Partial<Record<string, MomentPalette
  * Style tokens taken from `App/mockups/mobile.html`. A screen declares no colour and no spacing of
  * its own: it composes these. Colours come from `useColors()`, since the palette follows the theme live.
  */
+/**
+ * How far the system's large text may grow where the frame cannot follow: the tab bar, the chips and the tiles.
+ * Everywhere else, the text takes the size the player asked for.
+ */
+export const FIXED_FRAME_TEXT_SCALE = 1.3;
+
 export const Theme = {
 	fonts: {
 		regular: "Inter_400Regular",

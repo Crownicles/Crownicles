@@ -304,6 +304,7 @@ function TabContent({
 		</Animated.View>
 		<Animated.Text
 			key={`label-${place}`}
+			maxFontSizeMultiplier={1}
 			numberOfLines={1}
 			onLayout={measure}
 			style={[

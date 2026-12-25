@@ -4,7 +4,9 @@ import {
 	act, fireEvent, render, screen
 } from "@testing-library/react-native";
 import { createElement } from "react";
-import { TextStyle } from "react-native";
+import {
+	PixelRatio, TextStyle
+} from "react-native";
 import {
 	TwemojiIcon, twemojiAssetUrl, twemojiSource
 } from "@/src/design/TwemojiIcon";
@@ -162,5 +164,19 @@ describe("emojis among words", () => {
 			width: 20, height: 20, transform: [{ translateY: expected.offset }]
 		}));
 		expect(expected.offset).toBeGreaterThan(0);
+	});
+});
+
+describe("inline emojis on a phone set to larger text", () => {
+	it("grow and settle as much as the words around them (#5110)", () => {
+		const style = {
+			fontSize: 16, lineHeight: 24
+		};
+		const usual = inlineEmoji(style);
+		jest.spyOn(PixelRatio, "getFontScale").mockReturnValue(2);
+
+		expect(inlineEmoji(style)).toEqual({
+			size: usual.size * 2, offset: usual.offset * 2
+		});
 	});
 });

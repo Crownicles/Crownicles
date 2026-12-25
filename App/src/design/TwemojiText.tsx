@@ -1,7 +1,7 @@
 import { parse } from "@twemoji/parser";
 import { ReactNode } from "react";
 import {
-	Platform, StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle
+	PixelRatio, Platform, StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle
 } from "react-native";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 
@@ -72,13 +72,17 @@ function wordsRise(fontSize: number, lineHeight: number | undefined): number {
  * above them, and iOS cuts what passes the box of the text. Lowered by `offset`, it is centred on the capitals
  * whatever the size of the text and of the emoji; and since Inter's capitals sit in the middle of its line, an
  * emoji no taller than the line always stays whole. It is as tall as the letters unless a size is asked.
+ *
+ * The phone's own text size enlarges the letters and their lines, never the images: they are enlarged with them here.
  */
 export function inlineEmoji(textStyle: StyleProp<TextStyle>, emojiSize?: number): InlineEmoji {
 	const flat = StyleSheet.flatten(textStyle);
 	const fontSize = flat?.fontSize ?? DEFAULT_FONT_SIZE;
 	const size = Math.min(emojiSize ?? fontSize, flat?.lineHeight ?? fontSize * NATURAL_LINE_HEIGHT_RATIO);
+	const offset = (size - fontSize * CAP_HEIGHT_RATIO) / 2 - wordsRise(fontSize, flat?.lineHeight);
+	const scale = PixelRatio.getFontScale();
 	return {
-		size, offset: (size - fontSize * CAP_HEIGHT_RATIO) / 2 - wordsRise(fontSize, flat?.lineHeight)
+		size: size * scale, offset: offset * scale
 	};
 }
 

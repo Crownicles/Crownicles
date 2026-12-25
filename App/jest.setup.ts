@@ -66,3 +66,8 @@ jest.mock("react-native-reanimated", () => {
 afterEach((): void => {
 	clearTestQueryClients();
 });
+
+// React Native's own mocks pretend the phone doubles every text; the tests read the sizes as written.
+beforeEach(() => {
+	jest.spyOn(jest.requireActual("react-native").PixelRatio, "getFontScale").mockReturnValue(1);
+});

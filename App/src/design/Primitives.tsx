@@ -7,7 +7,9 @@ import { Sounds } from "@/src/audio/Sounds";
 import {
 	Animated, Easing, Platform, Pressable, type PressableProps, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle
 } from "react-native";
-import { Theme } from "@/src/design/Theme";
+import {
+	FIXED_FRAME_TEXT_SCALE, Theme
+} from "@/src/design/Theme";
 import { LucideIcon } from "@/src/design/FightIcons";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { TwemojiText } from "@/src/design/TwemojiText";
@@ -611,7 +613,7 @@ function QuickActionContent({
 		<Animated.View style={iconScale ? { transform: [{ scale: iconScale }] } : undefined}>
 			<TwemojiIcon emoji={icon} size={Theme.dimensions.quickActionIcon} />
 		</Animated.View>
-		<Text style={styles.quickActionLabel} {...isOneWord(label) ? ONE_WORD_FIT : {}}>{label}</Text>
+		<Text style={styles.quickActionLabel} maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} {...isOneWord(label) ? ONE_WORD_FIT : {}}>{label}</Text>
 		{badge ? <View style={styles.quickActionBadge}><CountBadge count={badge} /></View> : null}
 	</>;
 }

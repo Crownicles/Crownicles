@@ -7,7 +7,9 @@ import { AppIcons } from "@/src/AppIcons";
 import {
 	AMOUNT_UNITS, AmountUnit, formatNumber
 } from "@/src/display/Amounts";
-import { Theme } from "@/src/design/Theme";
+import {
+	FIXED_FRAME_TEXT_SCALE, Theme
+} from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import { requestReportView } from "@/src/store/useReportActions";
@@ -116,7 +118,7 @@ function EmojiLabel({
 	const styles = useStyles();
 	return <View style={styles.emojiLabel}>
 		<TwemojiIcon emoji={emoji} size={size} />
-		<Text style={textStyle} numberOfLines={1}>{text}</Text>
+		<Text style={textStyle} numberOfLines={1} maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE}>{text}</Text>
 	</View>;
 }
 
@@ -134,7 +136,7 @@ function Vital({
 		<View style={styles.vital}>
 			<View style={styles.vitalHead}>
 				<EmojiLabel emoji={icon} text={label} textStyle={styles.vitalLabel} size={Theme.fontSize.vitalLabel} />
-				<Text style={styles.vitalValue}>{`${formatNumber(current)} / ${formatNumber(max)}`}</Text>
+				<Text style={styles.vitalValue} maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE}>{`${formatNumber(current)} / ${formatNumber(max)}`}</Text>
 			</View>
 			<View style={styles.track}>
 				<View style={[
@@ -166,7 +168,7 @@ function Score({ score }: { score: number }): ReactNode {
 	const styles = useStyles();
 	return (
 		<View style={styles.score} testID="vitals-score">
-			<Text style={styles.vitalLabel}>{i18n.t("app:vitals.points")}</Text>
+			<Text style={styles.vitalLabel} maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE}>{i18n.t("app:vitals.points")}</Text>
 			<EmojiLabel emoji={AppIcons.getIcon("unitValues.score")} text={formatNumber(score)} textStyle={styles.scoreValue} size={Theme.fontSize.rowTitle} />
 		</View>
 	);
