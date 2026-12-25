@@ -1,5 +1,6 @@
 import {describe, expect, it, vi} from "vitest";
 import {makePacket, PacketContext} from "../../../Lib/src/packets/CrowniclesPacket";
+import {CommandFightEndOfFightPacket} from "../../../Lib/src/packets/fights/EndOfFightPacket";
 import {CommandFightStatusPacket} from "../../../Lib/src/packets/fights/FightStatusPacket";
 import {CommandFightIntroduceFightersPacket} from "../../../Lib/src/packets/fights/FightIntroductionPacket";
 import {ReactionCollectorFightChooseAction} from "../../../Lib/src/packets/interaction/ReactionCollectorFightChooseAction";
@@ -43,6 +44,20 @@ describe("fight protocol", () => {
 		const result = await FightServerTranslator.introduction(CONTEXT, makePacket(CommandFightIntroduceFightersPacket, {fightId: "guard", fightInitiatorKeycloakId: "private-self", fightOpponentKeycloakId: KingGuardIdentity.toKeycloakId(112), fightInitiatorActions: [], fightOpponentActions: []}));
 		expect(result.introduction.opponent).toEqual({isSelf: false, isKingGuard: true, kingGuardId: 112});
 		expect(resolvePlayerName).not.toHaveBeenCalledWith(KingGuardIdentity.toKeycloakId(112));
+	});
+	it.each([
+		["the player who lost for not playing in time", "private-self", true, true],
+		["nobody when the defeat is an ordinary one", "private-self", undefined, undefined],
+		["nobody when it is the opponent who did not play", "private-opponent", true, undefined]
+	] as const)("tells the time ran out to %s", async (_case, loserId, outOfTime, told) => {
+		const winnerId = loserId === "private-self" ? "private-opponent" : "private-self";
+		const {result} = await FightServerTranslator.ended(CONTEXT, makePacket(CommandFightEndOfFightPacket, {
+			winner: {keycloakId: winnerId, finalEnergy: 80, maxEnergy: 100},
+			looser: {keycloakId: loserId, finalEnergy: 0, maxEnergy: 100, ...outOfTime ? {outOfTime} : {}},
+			draw: false, turns: 4, maxTurns: 30
+		}));
+		expect(result.outOfTime).toBe(told);
+		expect(JSON.stringify(result)).not.toContain("private-");
 	});
 	it("ends a king guard fight on its rewards, with no glory ranking", async () => {
 		const own = {loveChange: 2, reactionType: "loveGain", petId: 1, petSex: "f", petNickname: "Milo", keycloakId: "private-self"};
