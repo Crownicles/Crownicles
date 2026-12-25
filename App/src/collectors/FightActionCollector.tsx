@@ -154,6 +154,9 @@ function actionAccessibility(actionId: string, {
 	};
 }
 
+/** A name up to this long fits its button on every phone; Android would shrink it all the same if it were asked to fit. */
+const LONGEST_PLAIN_NAME = 13;
+
 function ActionBody({
 	actionId, figures
 }: {
@@ -170,7 +173,7 @@ function ActionBody({
 				styles.label,
 				compact && styles.compactLabel,
 				figures.breathless && styles.riskyLabel
-			]} numberOfLines={2} {...oneWordFit(name)}>{name}</Text>
+			]} numberOfLines={2} {...name.length > LONGEST_PLAIN_NAME ? oneWordFit(name) : {}}>{name}</Text>
 			<ActionFigures {...figures} />
 		</View>
 	</>;
