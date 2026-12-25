@@ -30,14 +30,11 @@ import { i18n } from "@/src/translations/i18n";
 
 const SAIL_TEXTS = "commands:report.reinforceSail";
 
-/** On the boat leaving the island, cloth and thread make it arrive sooner. */
+/** On the boat leaving the island, cloth and thread make it arrive sooner: an aside, the dark banner being the way on. */
 export function SailBanner({
-	sail, quiet
+	sail
 }: {
 	sail: NonNullable<ReportTravelSummaryRes["sail"]>;
-
-	/** The report has something better to do first. */
-	quiet: boolean;
 }): ReactNode {
 	const {
 		submit, pending, message
@@ -51,7 +48,7 @@ export function SailBanner({
 				? {}
 				: { lock: { reason: i18n.t(`${SAIL_TEXTS}.buttonMissingMaterials`, { quantity: gameRules().sailMaterialQuantity }) } }}
 			pending={pending}
-			quiet={quiet}
+			quiet
 			onPress={(): void => {
 				submit().catch(console.error);
 			}}

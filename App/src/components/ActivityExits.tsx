@@ -98,7 +98,7 @@ export function ActivityExits({
 					? { detail: setOffPrice(setOff) }
 					: { lock: { reason: i18n.t("app:adventure.exits.tooWeak", { health: setOff.healthCost }) } }}
 				pending={pending}
-				quiet={quiet}
+				quiet={quiet || Boolean(wakeUp)}
 				onPress={(): void => {
 					submit(SetOffReq).catch(console.error);
 				}}

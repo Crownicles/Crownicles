@@ -48,6 +48,14 @@ describe("command mentions", () => {
 		expect(i18n.t("app:commandMentionsTest")).toBe("Ouvrez l'onglet Profil, rubrique Guide.");
 	});
 
+	it("sends a newcomer to the missions without naming a tab that is not drawn yet", () => {
+		i18next.addResource("fr", "app", "commandMentionsTest", "Consultez vos missions avec {command:missions}.");
+		setProfileClosed(true);
+		expect(i18n.t("app:commandMentionsTest")).toBe("Consultez vos missions avec la tuile Missions, sur la page de votre voyage.");
+		setProfileClosed(false);
+		expect(i18n.t("app:commandMentionsTest")).toBe("Consultez vos missions avec l'onglet Aventure, rubrique Missions.");
+	});
+
 	it("keeps the Discord name of a command the app does not offer", () => {
 		i18next.addResource("fr", "app", "commandMentionsTest", "Votez avec {command:vote}.");
 
