@@ -11,6 +11,8 @@ import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/Reac
 import {
 	FIGHT_REACTION_KINDS, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
+import { Sounds } from "@/src/audio/Sounds";
+import { Haptics } from "@/src/design/Haptics";
 import { Note } from "@/src/design/Primitives";
 import { QuestionSheet } from "@/src/design/Sections";
 import { Theme } from "@/src/design/Theme";
@@ -190,7 +192,13 @@ function FightActionButton({
 			{...actionAccessibility(actionId, figures)}
 			accessibilityState={{ disabled }}
 			onAccessibilityAction={onDetails}
-			onPress={disabled ? undefined : onPress}
+			onPress={disabled
+				? undefined
+				: (): void => {
+					Haptics.selection();
+					Sounds.play("pick");
+					onPress();
+				}}
 			onLongPress={onDetails}
 			style={({ pressed }) => [
 				styles.button,

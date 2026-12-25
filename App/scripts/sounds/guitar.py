@@ -39,6 +39,12 @@ DEFEAT = [
     (1, 1, "A2", .5), (1, 5, "E4", .6), (1.18, 3, "C#4", .35), *roll(1.5, ((1, "A2"), (2, "D3"), (3, "A3"), (4, "D4"), (5, "F4")), .55, .055),
 ]
 
+# Nobody won: the two of them look at each other, and the last chord asks a question.
+DRAW = [
+    (0, 2, "D3", .6), (0, 5, "A4", .75), (.2, 3, "A3", .4), (.4, 5, "G4", .65), (.6, 4, "D4", .4), (.8, 1, "B2", .5), (.8, 5, "F#4", .65),
+    *roll(1.25, ((1, "A2"), (2, "E3"), (3, "A3"), (4, "D4"), (5, "E4")), .7, .04),
+]
+
 # These three are heard over the music: only the notes it always shares, so that they belong to it.
 SUCCESSES = (
     [(0, 2, "D3", .4), (0, 4, "D4", .6), (.1, 5, "A4", .7), (.21, 5, "D5", .9)],

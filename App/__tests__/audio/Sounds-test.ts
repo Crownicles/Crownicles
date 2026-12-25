@@ -70,12 +70,59 @@ describe("sounds", () => {
 		expect(lastPlayer().pause).toHaveBeenCalledTimes(1);
 	});
 
+	it("lowers a little what is heard again and again, never to nothing, and forgets it once left alone", async () => {
+		const heard = async (sound: Parameters<typeof Sounds.play>[0]): Promise<number> => {
+			Sounds.play(sound);
+			await jest.advanceTimersByTimeAsync(LATER_MS);
+			return lastPlayer().volume;
+		};
+		const row: number[] = [];
+		for (let step = 0; step < 30; step++) {
+			row.push(await heard("token"));
+		}
+
+		expect(row.slice(0, 3)).toEqual([
+			1,
+			1,
+			1
+		]);
+		expect(row[4]).toBeLessThan(row[3]);
+		expect(row[3]).toBeGreaterThan(0.85);
+		expect(Math.min(...row)).toBe(row.at(-1));
+		expect(row.at(-1)).toBeGreaterThan(0.5);
+		expect(await heard("dashSand")).toBeLessThan(1);
+
+		await jest.advanceTimersByTimeAsync(120_000);
+		Sounds.play("dashSand");
+		await jest.advanceTimersByTimeAsync(LATER_MS);
+		expect(lastPlayer().volume).toBe(1);
+	});
+
+	it("never softens the blows of a fight", async () => {
+		for (let blow = 0; blow < 10; blow++) {
+			Sounds.play("blade");
+			await jest.advanceTimersByTimeAsync(LATER_MS);
+		}
+		expect(lastPlayer().volume).toBe(1);
+		Sounds.endFight();
+	});
+
 	it("is heard once when two parts of a screen ask for it together", async () => {
 		Sounds.play("page");
 		Sounds.play("page");
 		await jest.advanceTimersByTimeAsync(0);
 
 		expect(lastPlayer().play).toHaveBeenCalledTimes(1);
+	});
+
+	it("is not silenced by the clock of the phone being set back", async () => {
+		Sounds.play("counter");
+		await jest.advanceTimersByTimeAsync(LATER_MS);
+		jest.setSystemTime(Date.now() - 3_600_000);
+
+		Sounds.play("counter");
+		await jest.advanceTimersByTimeAsync(0);
+		expect(lastPlayer().play).toHaveBeenCalledTimes(2);
 	});
 
 	it("asks the music for room when it tells something, not for a mere press", async () => {
