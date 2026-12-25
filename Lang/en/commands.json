@@ -2148,7 +2148,7 @@
       },
       "kingsFavor": {
         "name": "{emote:unitValues.score} King's fervor",
-        "info": "Grants you {{thousandPoints, number}} points. Can only be used once per week.",
+        "info": "Grants you {{thousandPoints, number}} points, more if a blessing increases score gains. Can only be used once per week.",
         "giveTitle": "{{pseudo}}, purchase successful!",
         "giveDescription": "You got {{thousandPoints, number}} {emote:unitValues.score}. See you next week for a new fervor!"
       },

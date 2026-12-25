@@ -2148,7 +2148,7 @@
       },
       "kingsFavor": {
         "name": "{emote:unitValues.score} Fervore del re",
-        "info": "Vi conferisce {{thousandPoints, number}} punti. Può essere usato solo una volta alla settimana.",
+        "info": "Vi conferisce {{thousandPoints, number}} punti, di più se una benedizione aumenta i guadagni di punteggio. Può essere usato solo una volta alla settimana.",
         "giveTitle": "{{pseudo}}, acquisto effettuato!",
         "giveDescription": "Avete ricevuto {{thousandPoints, number}} {emote:unitValues.score}. Alla prossima settimana per un nuovo fervore!"
       },

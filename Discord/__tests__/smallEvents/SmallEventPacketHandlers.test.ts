@@ -72,6 +72,7 @@ import { SmallEventLeagueRewardPacket } from "../../../Lib/src/packets/smallEven
 import { SmallEventPetDropTokenPacket } from "../../../Lib/src/packets/smallEvents/SmallEventPetDropTokenPacket";
 import { SmallEventSpacePacket } from "../../../Lib/src/packets/smallEvents/SmallEventSpacePacket";
 import { ClassKind } from "../../../Lib/src/types/ClassKind";
+import { ItemRarity } from "../../../Lib/src/constants/ItemConstants";
 import { MaterialRarity } from "../../../Lib/src/types/MaterialRarity";
 import { MissionType } from "../../../Lib/src/types/CompletedMission";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
@@ -118,7 +119,13 @@ const SMALL_EVENTS: [CrowniclesPacket, keyof typeof CrowniclesIcons.smallEvents,
 	[makePacket(SmallEventFindItemPacket, {}), "findItem", []],
 	[makePacket(SmallEventFindMaterialPacket, {
 		materialId: "1", materialType: "wood", materialRarity: MaterialRarity.COMMON, quantity: 2
-	}), "findMaterial", ["2×"]],
+	}), "findMaterial", ["2×", CrowniclesIcons.rarity[ItemRarity.COMMON]]],
+	[makePacket(SmallEventFindMaterialPacket, {
+		materialId: "1", materialType: "wood", materialRarity: MaterialRarity.UNCOMMON, quantity: 1
+	}), "findMaterial", [CrowniclesIcons.rarity[ItemRarity.UNCOMMON]]],
+	[makePacket(SmallEventFindMaterialPacket, {
+		materialId: "1", materialType: "wood", materialRarity: MaterialRarity.RARE, quantity: 1
+	}), "findMaterial", [CrowniclesIcons.rarity[ItemRarity.RARE]]],
 	[makePacket(SmallEventFindMissionPacket, {
 		mission: {
 			missionId: "doReports", missionObjective: 3, missionVariant: 0, numberDone: 0, missionType: MissionType.NORMAL

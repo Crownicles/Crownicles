@@ -2148,7 +2148,7 @@
       },
       "kingsFavor": {
         "name": "{emote:unitValues.score} Inbrunst des Königs",
-        "info": "Gewährt Ihnen {{thousandPoints, number}} Punkte. Kann nur einmal pro Woche verwendet werden.",
+        "info": "Gewährt Ihnen {{thousandPoints, number}} Punkte, mehr, wenn ein Segen die Punktzahlgewinne erhöht. Kann nur einmal pro Woche verwendet werden.",
         "giveTitle": "{{pseudo}}, Kauf getätigt!",
         "giveDescription": "Sie haben {{thousandPoints, number}} {emote:unitValues.score} erhalten. Bis nächste Woche für neue Inbrunst!"
       },
