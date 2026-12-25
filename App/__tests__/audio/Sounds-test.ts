@@ -71,7 +71,6 @@ describe("sounds", () => {
 	});
 
 	it("lowers a little what is heard again and again, never to nothing, and forgets it once left alone", async () => {
-		jest.setSystemTime(Date.now() + 3_600_000);
 		const heard = async (sound: Parameters<typeof Sounds.play>[0]): Promise<number> => {
 			Sounds.play(sound);
 			await jest.advanceTimersByTimeAsync(LATER_MS);
@@ -116,6 +115,16 @@ describe("sounds", () => {
 		expect(lastPlayer().play).toHaveBeenCalledTimes(1);
 	});
 
+	it("is not silenced by the clock of the phone being set back", async () => {
+		Sounds.play("counter");
+		await jest.advanceTimersByTimeAsync(LATER_MS);
+		jest.setSystemTime(Date.now() - 3_600_000);
+
+		Sounds.play("counter");
+		await jest.advanceTimersByTimeAsync(0);
+		expect(lastPlayer().play).toHaveBeenCalledTimes(2);
+	});
+
 	it("asks the music for room when it tells something, not for a mere press", async () => {
 		const makeRoom = jest.spyOn(music, "makeRoom");
 
@@ -129,8 +138,6 @@ describe("sounds", () => {
 	});
 
 	it("lets a tune end before another one begins, and does not hold the smaller sounds back", async () => {
-		// The simulated clock goes back at each test: this one starts well after the tunes of the others.
-		jest.setSystemTime(Date.now() + 60_000);
 		Sounds.play("foundMythical");
 		await jest.advanceTimersByTimeAsync(LATER_MS / 5);
 		const mythical = lastPlayer();

@@ -105,6 +105,7 @@ const ECHO_MS = 60;
 
 /** The sounds the music all but stops for are tunes: two at once would be a din, the one which began goes to its end. */
 const TUNE_SHARE = 0.1;
+let tuneStartedAt = 0;
 let tuneEndsAt = 0;
 
 /**
@@ -132,11 +133,16 @@ function voiceOf(sound: Sound): SoundVoice {
 	return voice;
 }
 
-function isEcho(sound: Sound): boolean {
+/** The clock of a phone may be set back: what then seems to come from the future is long gone. */
+function isWithin(since: number, until: number): boolean {
 	const now = Date.now();
-	const echo = now - (lastPlayed.get(sound) ?? 0) < ECHO_MS;
-	lastPlayed.set(sound, now);
-	return echo;
+	return now >= since && now < until;
+}
+
+function isEcho(sound: Sound): boolean {
+	const last = lastPlayed.get(sound) ?? 0;
+	lastPlayed.set(sound, Date.now());
+	return isWithin(last, last + ECHO_MS);
 }
 
 /** The run is the same sound on every ground. */
@@ -148,12 +154,11 @@ function softened(sound: Sound): number {
 	if (sound in FIGHT_FILES) {
 		return 1;
 	}
-	const now = Date.now();
 	const family = familyOf(sound);
 	const last = repeats.get(family);
-	const count = last && now - last.at < REPEATS.forgottenMs ? last.count + 1 : 1;
+	const count = last && isWithin(last.at, last.at + REPEATS.forgottenMs) ? last.count + 1 : 1;
 	repeats.set(family, {
-		count, at: now
+		count, at: Date.now()
 	});
 	return Math.max(REPEATS.softest, REPEATS.softer ** Math.max(0, count - REPEATS.untouched));
 }
@@ -167,11 +172,11 @@ function isDrownedOut(sound: Sound): boolean {
 	if ((MUSIC_SHARES[sound] ?? 1) > TUNE_SHARE) {
 		return false;
 	}
-	const now = Date.now();
-	if (now < tuneEndsAt) {
+	if (isWithin(tuneStartedAt, tuneEndsAt)) {
 		return true;
 	}
-	tuneEndsAt = now + lengthOf(sound) * 1000;
+	tuneStartedAt = Date.now();
+	tuneEndsAt = tuneStartedAt + lengthOf(sound) * 1000;
 	return false;
 }
 
