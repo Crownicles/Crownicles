@@ -32,9 +32,14 @@ export default class CookingServerTranslator {
 	@fromServerTranslator(CommandReportCookingPinRes, CookingRes)
 	@fromServerTranslator(CommandReportCookingUnpinRes, CookingRes)
 	public static menu(_context: PacketContext, packet: CommandReportCookingMenuRes): Promise<CookingRes> {
-		return asyncMakeFromServerPacket(CookingRes, { outcome: {
-			kind: "menu", menu: toWireCookingMenu(packet.menu)
-		} });
+		const menu = toWireCookingMenu(packet.menu);
+		return asyncMakeFromServerPacket(CookingRes, { outcome: packet.litWith
+			? {
+				kind: "furnace", menu, woodConsumed: packet.litWith.woodConsumed, woodMaterialId: packet.litWith.woodMaterialId
+			}
+			: {
+				kind: "menu", menu
+			} });
 	}
 
 	@fromServerTranslator(CommandReportCookingIgniteRes, CookingRes)

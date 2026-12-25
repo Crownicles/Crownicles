@@ -321,7 +321,16 @@ function WoodConfirmation({
 	</>;
 }
 
-function CookingContent({ menu }: { menu: CookingMenu }): ReactNode {
+/** A furnace found still burning tells which wood feeds it; what a former dish gave is not told again. */
+function foundLit(opening: CookingOutcome): CookingOutcome | null {
+	return opening.kind === "furnace" ? opening : null;
+}
+
+function CookingContent({
+	menu, opening
+}: {
+	menu: CookingMenu; opening: CookingOutcome;
+}): ReactNode {
 	const actions = useCookingActions();
 	const [openSlot, setOpenSlot] = useState<number>();
 	const station = menu.currentSlots.find(slot => isSpecialtyStation(slot, menu));
@@ -347,7 +356,7 @@ function CookingContent({ menu }: { menu: CookingMenu }): ReactNode {
 			}
 		]} />
 		{actions.message ? <Note>{actions.message}</Note> : null}
-		<HomeCookingResults outcome={actions.outcome} />
+		<HomeCookingResults outcome={actions.outcome ?? foundLit(opening)} />
 		<PinnedRecipe menu={menu} actions={actions} />
 		{rotating.length ? <SectionHeader>{i18n.t("app:cooking.recipes")}</SectionHeader> : null}
 		{rotating.length ? <ExpandableList>{rotating.map(slotEntry)}</ExpandableList> : null}
@@ -362,6 +371,6 @@ export function HomeCooking(): ReactNode {
 	const state = useGameQuery(GAME_ENTITIES.COOKING, () => GameClient.request(makeFromClientPacket(CookingMenuReq, {}), CookingRes));
 	return <GameQueryContent state={state} entity={GAME_ENTITIES.COOKING}>{packet => {
 		const menu = cookingMenuFromOutcome(packet.outcome);
-		return menu ? <CookingContent menu={menu} /> : <Note>{i18n.t("app:cooking.unavailable")}</Note>;
+		return menu ? <CookingContent menu={menu} opening={packet.outcome} /> : <Note>{i18n.t("app:cooking.unavailable")}</Note>;
 	}}</GameQueryContent>;
 }

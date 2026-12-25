@@ -23,6 +23,7 @@ import {
 import {
 	Home, Homes
 } from "../../../src/core/database/game/models/Home";
+import { lightFurnace } from "../../../src/core/cooking/LitFurnaces";
 import {MaterialRarity} from "../../../../Lib/src/types/MaterialRarity";
 
 const player = {
@@ -117,6 +118,7 @@ describe("handleCookingCraft snapshot guard", () => {
 
 	it("keeps the lit menu when a rare-wood revival is declined", async () => {
 		vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue({materialId: 9, rarity: MaterialRarity.UNCOMMON, needsConfirmation: true});
+		lightFurnace(player.keycloakId, {woodConsumed: true, woodMaterialId: 58});
 		await handleCookingRevive(player.keycloakId, {});
 		const response = await handleCookingWoodConfirm(player.keycloakId, {accepted: false});
 		expect(response[0]).toMatchObject({menu: {isIgnited: true, currentSlots: [currentSlot]}});

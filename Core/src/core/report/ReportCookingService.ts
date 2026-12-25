@@ -31,6 +31,7 @@ import {
 	CookingSlotData,
 	CookingSlotRecipeRef,
 	CookingMenuSnapshot,
+	FurnaceWood,
 	CraftPetFoodResult,
 	CraftMaterialResult,
 	PinnedRecipeInfo
@@ -75,7 +76,9 @@ import {
 import {
 	asMinutes, minutesToMilliseconds
 } from "../../../../Lib/src/utils/TimeUtils";
-import { keepFurnaceLit } from "../cooking/LitFurnaces";
+import {
+	getFurnaceWood, isFurnaceLit, lightFurnace
+} from "../cooking/LitFurnaces";
 import { PlayerCookingRecipe } from "../database/game/models/PlayerCookingRecipe";
 import { PlayerCookingSpecialty } from "../database/game/models/PlayerCookingSpecialty";
 import { crowniclesInstance } from "../../app";
@@ -264,9 +267,7 @@ async function buildCookingMenuSnapshot(params: CookingMenuSnapshotParams): Prom
 	};
 }
 
-interface IgniteOrReviveParams {
-	woodConsumed: boolean;
-	woodMaterialId: number;
+interface IgniteOrReviveParams extends FurnaceWood {
 	menu: CookingMenuSnapshot;
 }
 
@@ -361,7 +362,10 @@ async function igniteOrReviveFurnace(
 		player.furnacePosition = lockedPlayer.furnacePosition;
 		return saved;
 	});
-	keepFurnaceLit(keycloakId);
+	const furnaceWood = {
+		woodConsumed: !woodSaved, woodMaterialId: wood.materialId
+	};
+	lightFurnace(keycloakId, furnaceWood);
 
 	const slots = await CookingService.getSlotRecipes({
 		player, homeId: home.id, cookingSlots
@@ -370,7 +374,7 @@ async function igniteOrReviveFurnace(
 		player, home, cookingSlots, isIgnited: true, currentSlots: slots
 	});
 	response.push(buildIgniteOrReviveResponse(PacketClass, {
-		woodConsumed: !woodSaved, woodMaterialId: wood.materialId, menu
+		...furnaceWood, menu
 	}));
 }
 
@@ -391,7 +395,7 @@ export async function handleCookingWoodConfirm(
 	const pending = consumePendingWoodConfirmation(keycloakId);
 
 	if (!packet.accepted) {
-		return buildCookingMenuResponse(await getPlayerAndHome(keycloakId), pending?.isRevive ?? false);
+		return buildCookingMenuResponse(await getPlayerAndHome(keycloakId), isFurnaceLit(keycloakId));
 	}
 	if (!pending) {
 		return [makePacket(CommandReportCookingUnavailableRes, {})];
@@ -416,7 +420,10 @@ export async function handleCookingWoodConfirm(
 		await lockedPlayer.save();
 		player.furnacePosition = lockedPlayer.furnacePosition;
 	});
-	keepFurnaceLit(keycloakId);
+	const furnaceWood = {
+		woodConsumed: true, woodMaterialId: pending.materialId
+	};
+	lightFurnace(keycloakId, furnaceWood);
 
 	const slots = await CookingService.getSlotRecipes({
 		player, homeId: home.id, cookingSlots
@@ -426,7 +433,7 @@ export async function handleCookingWoodConfirm(
 	});
 	const ResponseClass = pending.isRevive ? CommandReportCookingReviveRes : CommandReportCookingIgniteRes;
 	response.push(buildIgniteOrReviveResponse(ResponseClass, {
-		woodConsumed: true, woodMaterialId: pending.materialId, menu
+		...furnaceWood, menu
 	}));
 	return response;
 }
@@ -1069,7 +1076,8 @@ async function executeReadyCookingCraftUnderLock(
 	const updatedSlots = await CookingService.getSlotRecipes({
 		player: craftContext.player,
 		homeId: craftContext.home.id,
-		cookingSlots: craftContext.cookingSlots
+		cookingSlots: craftContext.cookingSlots,
+		refresh: true
 	});
 	const menu = await buildCookingMenuSnapshot({
 		player: craftContext.player,
@@ -1190,7 +1198,7 @@ export async function handleCookingCraft(
 	}
 }
 
-async function buildCookingMenuResponse(data: PlayerAndHome | null, isIgnited: boolean): Promise<CrowniclesPacket[]> {
+async function buildCookingMenuResponse(data: PlayerAndHome | null, isIgnited: boolean, litWith?: FurnaceWood): Promise<CrowniclesPacket[]> {
 	const response: CrowniclesPacket[] = [];
 	if (!data) {
 		return [makePacket(CommandReportCookingUnavailableRes, {})];
@@ -1201,12 +1209,19 @@ async function buildCookingMenuResponse(data: PlayerAndHome | null, isIgnited: b
 		cookingSlots: data.cookingSlots,
 		isIgnited
 	});
-	response.push(makePacket(CommandReportCookingMenuRes, { menu }));
+	response.push(makePacket(CommandReportCookingMenuRes, {
+		menu, ...litWith ? { litWith } : {}
+	}));
 	return response;
 }
 
+/**
+ * Open the kitchen. A furnace still burning shows as the player left it, without taking wood again.
+ */
 export async function handleCookingMenu(keycloakId: string, _packet: CommandReportCookingMenuReq): Promise<CrowniclesPacket[]> {
-	return buildCookingMenuResponse(await getPlayerAndHome(keycloakId), false);
+	const data = await getPlayerAndHome(keycloakId);
+	const wood = getFurnaceWood(keycloakId);
+	return buildCookingMenuResponse(data, wood !== undefined, wood);
 }
 
 async function validatePinRecipe(player: Player, recipeId: string): Promise<ValidatedPinRecipe | null> {

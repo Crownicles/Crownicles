@@ -285,6 +285,26 @@ describe("CookingFeatureHandler", () => {
 		});
 	});
 
+	it("should open on the recipes and the wood of a furnace still burning", async () => {
+		const ctx = createHandlerContext({ homeData: createCookingHomeData(2) });
+		const nestedMenus = createMockNestedMenus();
+		await handler.handleFeatureSelection(ctx, createMockComponentInteraction() as any, nestedMenus as any);
+		await simulateMqttResponse(CommandReportCookingMenuRes.name, {
+			menu: {
+				cookingLevel: 5, cookingGrade: "apprentice", currentSlots: [createSlotWithRecipe()], isIgnited: true
+			},
+			litWith: {
+				woodConsumed: true, woodMaterialId: 58
+			}
+		} as CommandReportCookingMenuRes);
+
+		const [, menu] = vi.mocked(nestedMenus.registerMenu).mock.calls.at(-1)!;
+		const shown = JSON.stringify((menu as any).containers);
+		expect(shown).toContain("woodConsumed");
+		expect(shown).toContain(HomeMenuIds.COOKING_REVIVE);
+		expect(shown).not.toContain(HomeMenuIds.COOKING_IGNITE);
+	});
+
 	describe("handleSubMenuSelection", () => {
 		it("should navigate back to home on BACK_TO_HOME", async () => {
 			const ctx = createHandlerContext({

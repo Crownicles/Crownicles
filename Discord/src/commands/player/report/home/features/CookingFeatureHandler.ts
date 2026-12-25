@@ -56,7 +56,7 @@ import { buildRecipeDiscoveryMessage } from "../../../../../utils/CookingDisplay
 import { ReactionCollectorRefuseReaction } from "../../../../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import type { CookingRecipeId } from "../../../../../../../Lib/src/types/CookingRecipe";
 import type {
-	CookingCraftError, CookingSlotRecipeRef
+	CookingCraftError, CookingSlotRecipeRef, FurnaceWood
 } from "../../../../../../../Lib/src/types/CookingTypes";
 import {
 	buildSlotRecipeCustomId, buildSpecialtiesDisplay, buildSpecialtyRotationLine, buildSpecialtySelectRow,
@@ -315,7 +315,7 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 	}
 
 	/**
-	 * Fetch cooking menu info (level, grade, pinned recipe) from Core and show the pre-ignite menu
+	 * Fetch the cooking menu from Core and show it, with its recipes if the furnace still burns
 	 */
 	private async fetchAndShowCookingMenu(ctx: HomeFeatureHandlerContext, nestedMenus: CrowniclesNestedMenus): Promise<void> {
 		await DiscordMQTT.asyncPacketSender.sendPacketAndHandleResponse(
@@ -326,7 +326,7 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 				if (packetName === CommandReportCookingMenuRes.name) {
 					const response = responsePacket as CommandReportCookingMenuRes;
 					this.applySnapshot(ctx, response.menu);
-					this.registerFromCurrentState(ctx, nestedMenus);
+					this.registerFromCurrentState(ctx, nestedMenus, response.litWith && this.buildWoodConsumedMessage(response.litWith, ctx));
 				}
 				else {
 					this.registerCookingMenu(ctx, nestedMenus);
@@ -460,14 +460,14 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 	 * Build a message indicating which wood was consumed (or saved)
 	 */
 	private buildWoodConsumedMessage(
-		response: CommandReportCookingIgniteRes | CommandReportCookingReviveRes,
+		wood: FurnaceWood,
 		ctx: HomeFeatureHandlerContext
 	): CookingMenuNotice {
-		const key = response.woodConsumed ? "woodConsumed" : "woodSaved";
+		const key = wood.woodConsumed ? "woodConsumed" : "woodSaved";
 		return {
 			text: i18n.t(`commands:report.city.homes.cooking.${key}`, {
 				lng: ctx.lng,
-				woodId: response.woodMaterialId
+				woodId: wood.woodMaterialId
 			})
 		};
 	}
