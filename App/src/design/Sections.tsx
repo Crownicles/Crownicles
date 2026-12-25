@@ -24,7 +24,9 @@ import {
 } from "@/src/design/Primitives";
 import { SwipeBack } from "@/src/design/SwipeBack";
 import { StoryText } from "@/src/design/Story";
-import { Theme } from "@/src/design/Theme";
+import {
+	BRAND_COLORS, Theme
+} from "@/src/design/Theme";
 import {
 	splitLeadingEmoji, TwemojiText
 } from "@/src/design/TwemojiText";
@@ -1377,6 +1379,9 @@ export function ChoiceRow({
 	</View>;
 }
 
+/** Android draws the knob in its own teal when it is not given a colour; iOS already draws it white, with its shadow. */
+const ANDROID_SWITCH = Platform.OS === "android" ? { thumbColor: BRAND_COLORS.white } : {};
+
 /**
  * A setting turned on or off, written like the rows around it: the whole line toggles it, not only the switch.
  * An unknown value, still on its way from the server, shows a spinner rather than a guess.
@@ -1419,6 +1424,7 @@ export function SwitchRow({
 				trackColor={{
 					false: colors.line, true: colors.green
 				}}
+				{...ANDROID_SWITCH}
 			/>
 			: <ActivityIndicator size="small" color={colors.muted} />}
 		expanded={false}
