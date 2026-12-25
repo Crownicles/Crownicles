@@ -4,9 +4,7 @@ import {
 	CLASSES_DATA_KINDS, CLASSES_REACTION_KINDS, GENERIC_REACTION_KINDS
 } from "ws-packets/src/fromServer/collectors";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
-import {
-	Note, Screen
-} from "@/src/design/Primitives";
+import { Screen } from "@/src/design/Primitives";
 import {
 	ActionBanner, BackButton, ExpandableEntry, ExpandableList, FullScreen, Standing
 } from "@/src/design/Sections";
@@ -16,6 +14,7 @@ import { ClassStatistics } from "@/src/components/ClassStatistics";
 import { className } from "@/src/display/Classes";
 import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import { formatDurationMinutes } from "@/src/display/ItemEffects";
+import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
 import { i18n } from "@/src/translations/i18n";
 
 type ClassChoice = {
@@ -109,7 +108,7 @@ export function ClassesCollector({
 					onConfirm={(): void => choose(choice.index)}
 				/>)}
 			</ExpandableList>
-			<Note>{i18n.t("app:collector.timeLeft", { seconds: secondsLeft })}</Note>
+			<ReplyCountdown secondsLeft={secondsLeft} />
 		</Screen>
 	</FullScreen>;
 }

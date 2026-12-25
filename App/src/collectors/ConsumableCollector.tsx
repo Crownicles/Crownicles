@@ -6,9 +6,8 @@ import {
 	DAILY_BONUS_DATA_KINDS, DAILY_BONUS_REACTION_KINDS, DRINK_REACTION_KINDS, GENERIC_REACTION_KINDS, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
-import {
-	countdownLabel, useSecondsLeft
-} from "@/src/collectors/CollectorPrompt";
+import { useSecondsLeft } from "@/src/collectors/CollectorPrompt";
+import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
 import {
 	itemDisplayName, itemIconPath
 } from "@/src/collectors/CollectorLabels";
@@ -16,7 +15,6 @@ import { inventoryItemDetails } from "@/src/components/InventoryItemRow";
 import {
 	Clock3, Droplets, Gift
 } from "@/src/design/FightIcons";
-import { Note } from "@/src/design/Primitives";
 import {
 	ActionBanner, ENTRY_CHEVRONS, ExpandableEntry, ExpandableList, QuestionSheet
 } from "@/src/design/Sections";
@@ -136,7 +134,7 @@ function ConsumableMenu({
 			}}
 			{...lock}
 		/>
-		<Note>{countdownLabel(secondsLeft, pending)}</Note>
+		<ReplyCountdown secondsLeft={secondsLeft} pending={pending} />
 	</QuestionSheet>;
 }
 

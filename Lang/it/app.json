@@ -585,10 +585,9 @@
     "pending": "Un'azione è in attesa",
     "answering": "Invio della vostra scelta…",
     "yourAction": "La vostra azione",
-    "replyBefore": "Rispondete entro {{time}}",
-    "timeLeft": "Tempo per rispondere: {{seconds}} s",
+    "timeLeft": "Ancora {{time}}",
     "expired": "Il tempo a disposizione è scaduto",
-    "skipCountdown": "{emote:messages.notReplied} Non reagire e salta il conto alla rovescia",
+    "skipCountdown": "Non fare nulla",
     "titles": {
       "drink": "Quale pozione bere?",
       "bigEvent": "Evento in corso",
@@ -850,6 +849,7 @@
       "daysHours": "{{days}} g {{hours}} h",
       "days_one": "{{count}} giorno",
       "days_other": "{{count}} giorni",
+      "shortMinutes": "{{count}} min",
       "minutes_one": "{{count}} minuto",
       "minutes_other": "{{count}} minuti",
       "seconds_one": "{{count}} secondo",
@@ -1022,6 +1022,7 @@
         "description": "Con più postazioni di cottura"
       }
     },
+    "resumeRoad": "Riprendere il cammino",
     "titles": {
       "eyebrow": "Siete in città",
       "housing": "La vostra abitazione",
@@ -1029,7 +1030,6 @@
       "shops": "Negozi",
       "missions": "Missioni",
       "guild": "Gilda",
-      "quit": "Esci",
       "meals": "Pasti",
       "rooms": "Camere",
       "actions": "Azioni",
@@ -1319,6 +1319,8 @@
         "money": "Il vostro denaro",
         "gem": "Le vostre gemme"
       },
+      "gemRate": "Quotazione di una gemma oggi",
+      "moneyMouthBadgeInfo": "Riceverete il badge automaticamente dopo il pagamento. Per maggiori informazioni sui badge, consultate {command:badges}.",
       "stock_zero": "Esaurito",
       "stock_one": "{{count}} disponibile",
       "stock_other": "{{count}} disponibili",

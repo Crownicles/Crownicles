@@ -16,7 +16,6 @@ jest.mock("@/src/translations/i18n", () => ({
 		t: (key: string): string => key
 	}
 }));
-jest.mock("@/src/display/Clock", () => ({ clockTime: (): string => "12:30" }));
 
 function collector(): ReactionCollectorCreation {
 	return {
@@ -38,12 +37,11 @@ function collector(): ReactionCollectorCreation {
 }
 
 describe("CollectorPrompt", () => {
-	it("presents choices as explicit actions under the hour to answer by, instead of a countdown target", async () => {
+	it("presents choices as explicit actions under the time left to answer", async () => {
 		await render(<CollectorPrompt collector={collector()} onChoose={jest.fn()} />);
 		expect(screen.getByText("app:collector.yourAction")).toBeTruthy();
 		expect(screen.getByRole("button", { name: "valid choice" })).toBeTruthy();
-		expect(screen.getByText("app:collector.replyBefore")).toBeTruthy();
-		expect(screen.queryByText("app:collector.timeLeft")).toBeNull();
+		expect(screen.getByText("app:collector.timeLeft")).toBeTruthy();
 	});
 
 	it("sends one index and locks every choice after the first press", async () => {
@@ -56,7 +54,7 @@ describe("CollectorPrompt", () => {
 		expect(onChoose).toHaveBeenCalledTimes(1);
 		expect(onChoose).toHaveBeenCalledWith(0);
 		expect(screen.getByText("app:collector.answering")).toBeTruthy();
-		expect(screen.queryByText("app:collector.replyBefore")).toBeNull();
+		expect(screen.queryByText("app:collector.timeLeft")).toBeNull();
 	});
 
 	it("does not offer an unknown reaction as an enabled choice", async () => {

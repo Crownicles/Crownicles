@@ -23,8 +23,9 @@ import {
 } from "@/src/design/FightIcons";
 import { Theme } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
-import { clockTime } from "@/src/display/Clock";
-import { TwemojiText } from "@/src/design/TwemojiText";
+import {
+	replyTimeLeft, spokenReplyTimeLeft
+} from "@/src/collectors/ReplyCountdown";
 import { BiomeScenery } from "@/src/components/BiomeScenery";
 import { knownBiomes } from "@/src/display/PetExpedition";
 import {
@@ -115,17 +116,22 @@ function SkipCountdown({
 		style={({ pressed }): object[] => [styles.cancel, pressed && styles.pressed].filter(Boolean) as object[]}
 		testID="collector-skip-countdown"
 	>
-		<TwemojiText textStyle={styles.cancelLabel}>{i18n.t("app:collector.skipCountdown")}</TwemojiText>
+		<Text style={styles.cancelLabel}>{i18n.t("app:collector.skipCountdown")}</Text>
 	</Pressable>;
 }
 
-export function countdownLabel(secondsLeft: number, submitting: boolean): string {
-	if (submitting) {
-		return i18n.t("app:collector.answering");
+/** What stands beside the title of the choices, and how a screen reader says it. */
+function deadlineHint(secondsLeft: number, answering: boolean): {
+	hint: string; hintLabel?: string;
+} {
+	if (answering) {
+		return { hint: i18n.t("app:collector.answering") };
 	}
 	return secondsLeft === 0
-		? i18n.t("app:collector.expired")
-		: i18n.t("app:collector.timeLeft", { seconds: secondsLeft });
+		? { hint: i18n.t("app:collector.expired") }
+		: {
+			hint: replyTimeLeft(secondsLeft), hintLabel: spokenReplyTimeLeft(secondsLeft)
+		};
 }
 
 /** A place shows the landscapes its label names, so only its name and how far it is are left to read. */
@@ -192,15 +198,10 @@ export function CollectorChoices({
 	const endChoice = choices.find(choice => isEndChoice(collector, choice));
 
 	const answering = submitting || answeredCollectorId === collector.id;
-	const deadline = answering
-		? i18n.t("app:collector.answering")
-		: secondsLeft === 0
-			? i18n.t("app:collector.expired")
-			: i18n.t("app:collector.replyBefore", { time: clockTime(collector.endTime) });
 
 	return (
 		<View style={styles.choices}>
-			<SectionHeader action={{ hint: deadline }} hintStandsOut>{i18n.t("app:collector.yourAction")}</SectionHeader>
+			<SectionHeader action={deadlineHint(secondsLeft, answering)} hintStandsOut>{i18n.t("app:collector.yourAction")}</SectionHeader>
 			<View style={styles.actions}>{choices.filter(choice => choice !== endChoice).map(choice => <CollectorChoiceRow
 				key={choice.key}
 				choice={choice}

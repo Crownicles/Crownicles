@@ -585,10 +585,9 @@
     "pending": "An action is pending",
     "answering": "Sending your choice…",
     "yourAction": "Your action",
-    "replyBefore": "Reply before {{time}}",
-    "timeLeft": "Time left to reply: {{seconds}}s",
+    "timeLeft": "{{time}} left",
     "expired": "Time's up",
-    "skipCountdown": "{emote:messages.notReplied} Don't react and skip the countdown",
+    "skipCountdown": "Do nothing",
     "titles": {
       "drink": "Which potion to drink?",
       "bigEvent": "Event in progress",
@@ -850,6 +849,7 @@
       "daysHours": "{{days}}d {{hours}}h",
       "days_one": "{{count}} day",
       "days_other": "{{count}} days",
+      "shortMinutes": "{{count}}min",
       "minutes_one": "{{count}} minute",
       "minutes_other": "{{count}} minutes",
       "seconds_one": "{{count}} second",
@@ -1022,6 +1022,7 @@
         "description": "With more cooking slots"
       }
     },
+    "resumeRoad": "Back on the road",
     "titles": {
       "eyebrow": "You are in a city",
       "housing": "Your housing",
@@ -1029,7 +1030,6 @@
       "shops": "Shops",
       "missions": "Missions",
       "guild": "Guild",
-      "quit": "Leave",
       "meals": "Meals",
       "rooms": "Rooms",
       "actions": "Actions",
@@ -1319,6 +1319,8 @@
         "money": "Your money",
         "gem": "Your gems"
       },
+      "gemRate": "Today's rate for a gem",
+      "moneyMouthBadgeInfo": "You will receive the badge automatically after payment. For more information on badges, see {command:badges}.",
       "stock_zero": "Sold out",
       "stock_one": "{{count}} in stock",
       "stock_other": "{{count}} in stock",

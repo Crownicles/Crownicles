@@ -7,7 +7,7 @@ import {
 	DEFENSE_DATA_KINDS, DEFENSE_REACTION_KINDS, GENERIC_REACTION_KINDS, ReactionCollectorDataOf
 } from "ws-packets/src/fromServer/collectors";
 import { DefenseRecord } from "ws-packets/src/objects/DefenseRecord";
-import { countdownLabel } from "@/src/collectors/CollectorPrompt";
+import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
 import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import {
 	Note, SectionHeader
@@ -151,7 +151,7 @@ function DefenseMenu({
 			}}
 			{...lock ? { lock } : {}}
 		/>
-		<Note>{countdownLabel(secondsLeft, pending)}</Note>
+		<ReplyCountdown secondsLeft={secondsLeft} pending={pending} />
 	</QuestionSheet>;
 }
 

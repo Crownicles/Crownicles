@@ -585,10 +585,9 @@
     "pending": "Há uma ação pendente",
     "answering": "Enviando sua escolha…",
     "yourAction": "Sua ação",
-    "replyBefore": "Responder antes de {{time}}",
-    "timeLeft": "Tempo para responder: {{seconds}} s",
+    "timeLeft": "Tempo restante: {{time}}",
     "expired": "O tempo acabou",
-    "skipCountdown": "{emote:messages.notReplied} Não reagir e pular a contagem",
+    "skipCountdown": "Não fazer nada",
     "titles": {
       "drink": "Qual poção beber?",
       "bigEvent": "Evento em andamento",
@@ -850,6 +849,7 @@
       "daysHours": "{{days}} d {{hours}} h",
       "days_one": "{{count}} dia",
       "days_other": "{{count}} dias",
+      "shortMinutes": "{{count}} min",
       "minutes_one": "{{count}} minuto",
       "minutes_other": "{{count}} minutos",
       "seconds_one": "{{count}} segundo",
@@ -1022,6 +1022,7 @@
         "description": "Com mais espaços para cozinhar"
       }
     },
+    "resumeRoad": "Retomar a estrada",
     "titles": {
       "eyebrow": "Você está na cidade",
       "housing": "Sua moradia",
@@ -1029,7 +1030,6 @@
       "shops": "Lojas",
       "missions": "Missões",
       "guild": "Guilda",
-      "quit": "Sair",
       "meals": "Refeições",
       "rooms": "Quartos",
       "actions": "Ações",
@@ -1319,6 +1319,8 @@
         "money": "Seu dinheiro",
         "gem": "Suas gemas"
       },
+      "gemRate": "Cotação de uma gema hoje",
+      "moneyMouthBadgeInfo": "Você receberá o emblema automaticamente após o pagamento. Para mais informações sobre os emblemas, consulte {command:badges}.",
       "stock_zero": "Esgotado",
       "stock_one": "{{count}} em estoque",
       "stock_other": "{{count}} em estoque",

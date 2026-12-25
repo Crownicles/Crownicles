@@ -399,7 +399,12 @@ export function SectionHeader({
 	/** The game emoji of what the section holds, when it has one. */
 	icon?: string;
 	action?: {
-		label?: string; hint?: string; onPress?: () => void;
+		label?: string;
+		hint?: string;
+
+		/** How a screen reader says the hint, when what is written changes too often to be read out. */
+		hintLabel?: string;
+		onPress?: () => void;
 	};
 
 	/** A hint the player must not miss, such as a deadline. */
@@ -413,7 +418,7 @@ export function SectionHeader({
 				{icon ? <TwemojiIcon emoji={icon} size={Theme.fontSize.note} /> : null}
 				<Text style={styles.sectionHeader}>{children}</Text>
 			</View>
-			{action?.hint ? <Text style={[styles.sectionHint, hintStandsOut && styles.sectionHintOut]}>{action.hint}</Text> : null}
+			{action?.hint ? <Text accessibilityLabel={action.hintLabel} style={[styles.sectionHint, hintStandsOut && styles.sectionHintOut]}>{action.hint}</Text> : null}
 			{action?.label && action.onPress
 				? (
 					<Pressable accessibilityRole="button" onPress={action.onPress} style={styles.sectionAction}>
