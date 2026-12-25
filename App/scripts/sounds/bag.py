@@ -6,7 +6,7 @@ out of tune wherever it is heard. The great moments are small tunes of their own
 import numpy as np
 
 from ground import GROUNDS, STRIDE, feet
-from guitar import CARESSES, CELEBRATION, DEFEAT, EPIC, FOUND, LEGENDARY, MYTHICAL, SEALED, STROKES, SUCCESSES, SULK, VICTORY, play
+from guitar import CARESSES, CELEBRATION, DEFEAT, DRAW, EPIC, FOUND, LEGENDARY, MYTHICAL, SEALED, STROKES, SUCCESSES, SULK, VICTORY, play
 from matter import (DICE, RATE, air, bandpass, bar, bubble, clock, coin, curve, fade_out, frequency, glass, grains, highpass, iron, leather, lowpass,
                     mix, parchment, room, skin, string, strike, thunderous, tine, unit, wood)
 
@@ -63,7 +63,7 @@ def tossed():
     """The thumb sends the token up, it rings twice, and the hand closes on it."""
     caught = about(.31, .04)
     first, second = (fade_out(chime(note, 1.1)[:int(length * RATE)], .03) for note, length in (("A6", caught), ("E7", caught - .085)))
-    return [(0, .34, first), (.085, .3, second), (caught, .3, wood(330, .9, .08, .3))]
+    return [(0, .26, first), (.085, .22, second), (caught, .3, wood(330, .9, .08, .3))]
 
 
 def token():
@@ -80,10 +80,12 @@ def dash(ground):
 # ---------------------------------------------------------------- the story
 
 def page():
-    """The page of the journal is turned, and laid flat."""
-    turned = about(.36)
-    sheet = parchment(curve(turned, (0, 0), (.05, .4), (.12, .22), (.22, 1), (.3, .5), (turned, 0)), .6)
-    return room(mix(.5, (0, 1, sheet), (0, .28, air(curve(turned, (0, 0), (.2, 1), (turned, 0)), 500, 1500)), (turned - .05, .12, wood(196, 1, .12, .8))), .12)
+    """The page of the journal is turned, and laid flat. The most heard of the story: a breath of paper, and hardly a crackle."""
+    turned = about(.33, .12)
+    middle = about(.55, .12) * turned
+    leaf = air(curve(turned, (0, 0), (.2 * turned, .3), (middle, 1), (.8 * turned, .35), (turned, 0)), about(1500, .12), about(2300, .12), .9)
+    fibres = parchment(curve(turned, (0, 0), (middle, 1), (turned, 0)), .9)
+    return room(lowpass(mix(.5, (0, 1, leaf), (0, .16, fibres), (turned - .05, .14, wood(about(196), 1, .12, .8))), 4200), .12)
 
 
 COINS = (("D8", "A7", "E8"), ("A7", "E8", "D8"), ("E8", "D8", "A7"))
@@ -189,6 +191,11 @@ def heavy_blow():
     return room(mix(.85, (0, 1, skin(84, .55, .5, 1.5)), (.002, .6, skin(140, .3, .5, .8)), (.001, .45, wood(150, .6, .24, 1)), (.03, .22, unit(debris)), (.05, .2, thunderous(.6) * np.exp(-clock(.6) / .2))), .16)
 
 
+def pick():
+    """A hand closes on the hilt: the choice of the turn, made two hundred times a day by some. The shortest and the lowest of the fight."""
+    return room(mix(.14, (0, 1, wood(about(392, .03), .75, .08, .35)), (about(.03), .4, wood(about(523, .03), .6, .06, .2))), .08)
+
+
 def jaws():
     """Teeth meet, something gives."""
     crunch = grains(curve(.12, (0, 0), (.02, 1), (.12, 0)), 1500, (600, 3200), (.0016, 6))
@@ -268,17 +275,17 @@ def miss():
 # The music plays at about -26. What is heard a hundred times a day stays well under it, what is heard once a week may rise above.
 BAG = {
     "tab": (tab, 4, -34), "press": (press, 4, -32), "notch": (notch, 4, -33), "unfold": (unfold, 4, -34), "locked": (locked, 3, -29),
-    "depart": (depart, 2, -29), "token": (token, 3, -30),
-    "page": (page, 4, -31), "purse": (purse, 3, -27), "counter": (counter, 3, -28), "wound": (wound, 3, -25),
+    "depart": (depart, 2, -29), "token": (token, 6, -32),
+    "page": (page, 8, -33), "purse": (purse, 3, -27), "counter": (counter, 3, -28), "wound": (wound, 3, -25),
     "unlocked": (unlocked, 2, -25), "buckle": (buckle, 3, -28), "flask": (flask, 2, -26), "seal": (seal, 2, -25),
     "success": (success, 3, -26), "notice": (notice, 2, -30), "celebration": (celebration, 2, -21), "victory": (victory, 1, -20), "defeat": (defeat, 1, -22),
-    "blade": (blade, 4, -24), "flurry": (flurry, 3, -25), "blow": (blow, 4, -23), "heavyBlow": (heavy_blow, 3, -20), "jaws": (jaws, 3, -24), "shot": (shot, 3, -23),
+    "pick": (pick, 6, -34), "blade": (blade, 4, -24), "flurry": (flurry, 3, -25), "blow": (blow, 4, -23), "heavyBlow": (heavy_blow, 3, -20), "jaws": (jaws, 3, -24), "shot": (shot, 3, -23),
     "flame": (flame, 2, -25), "frost": (frost, 2, -26), "lightning": (lightning, 2, -23), "wave": (wave, 2, -25), "venom": (venom, 2, -26), "curse": (curse, 2, -25),
     "guard": (guard, 3, -25), "boon": (boon, 2, -27), "rally": (rally, 2, -25), "miss": (miss, 3, -28),
 }
 BAG.update({
-    "foundEpic": (lambda: play(EPIC, 3.9), 1, -22), "foundLegendary": (lambda: play(LEGENDARY, 5.4), 1, -21), "foundMythical": (lambda: play(MYTHICAL, 7.4, .24), 1, -20.5),
+    "draw": (lambda: play(DRAW, 3.2), 1, -22), "foundEpic": (lambda: play(EPIC, 3.9), 1, -22), "foundLegendary": (lambda: play(LEGENDARY, 5.4), 1, -21), "foundMythical": (lambda: play(MYTHICAL, 7.4, .24), 1, -20.5),
 })
 BAG.update({f"caress{manner.capitalize()}": (lambda take, tell=tell: play(tell(take), 1.5), STROKES, -29) for manner, tell in CARESSES.items()})
 BAG["caressSulk"] = (lambda: play(SULK, 1.4), 1, -28)
-BAG.update({f"dash{ground.capitalize()}": (dash(ground), 3, -28) for ground in GROUNDS})
+BAG.update({f"dash{ground.capitalize()}": (dash(ground), 6, -29.5) for ground in GROUNDS})

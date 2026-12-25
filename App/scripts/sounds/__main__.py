@@ -11,13 +11,16 @@ from pathlib import Path
 
 import numpy as np
 from scipy.io import wavfile
-from scipy.signal import lfilter
+from scipy.signal import lfilter, resample_poly
 
 from bag import BAG
 from matter import DICE, RATE, fade_out, highpass
 
 OUTPUT = Path(__file__).resolve().parents[2] / "assets" / "audio"
 SILENCE = .25
+
+# Nothing is heard above 16 kHz in these sounds: written so, the files are a quarter lighter.
+WRITTEN_RATE = 32000
 INAUDIBLE = 10 ** (-52 / 20)
 CEILING = .9
 
@@ -70,7 +73,7 @@ def write(name, takes):
         moment += len(take) + int(SILENCE * RATE)
     with tempfile.TemporaryDirectory() as folder:
         source = Path(folder) / "takes.wav"
-        wavfile.write(source, RATE, (np.concatenate(tape) * 32767).round().astype(np.int16))
+        wavfile.write(source, WRITTEN_RATE, (resample_poly(np.concatenate(tape), WRITTEN_RATE // 100, RATE // 100) * 32767).round().clip(-32768, 32767).astype(np.int16))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", source, "-map_metadata", "-1", "-fflags", "+bitexact", OUTPUT / f"{name}.wav"], check=True)
     return marks
 

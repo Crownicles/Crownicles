@@ -26,11 +26,13 @@ const EVERYDAY_FILES = {
 	celebration: require("../../assets/audio/celebration.wav"),
 	victory: require("../../assets/audio/victory.wav"),
 	defeat: require("../../assets/audio/defeat.wav"),
+	draw: require("../../assets/audio/draw.wav"),
 	heavyBlow: require("../../assets/audio/heavyBlow.wav")
 } as const;
 
 /** Loaded for the time of a fight only: a phone does not keep that many players for nothing. */
 const FIGHT_FILES = {
+	pick: require("../../assets/audio/pick.wav"),
 	blade: require("../../assets/audio/blade.wav"),
 	flurry: require("../../assets/audio/flurry.wav"),
 	blow: require("../../assets/audio/blow.wav"),
@@ -84,6 +86,7 @@ const MUSIC_SHARES: Partial<Record<Sound, number>> = {
 	celebration: 0.1,
 	victory: 0.1,
 	defeat: 0.1,
+	draw: 0.1,
 	foundEpic: 0.1,
 	foundLegendary: 0.1,
 	foundMythical: 0.05,
@@ -102,10 +105,22 @@ const ECHO_MS = 60;
 
 /** The sounds the music all but stops for are tunes: two at once would be a din, the one which began goes to its end. */
 const TUNE_SHARE = 0.1;
+let tuneStartedAt = 0;
 let tuneEndsAt = 0;
+
+/**
+ * Heard again and again, a sound is told a little lower: enough to rest the ear, too little to be noticed. It starts afresh once left
+ * alone. A blow is not softened: in a fight, each one counts.
+ */
+const REPEATS = {
+	untouched: 3, softer: 0.9, softest: 0.6, forgottenMs: 60_000
+} as const;
 
 const voices = new Map<Sound, SoundVoice>();
 const lastPlayed = new Map<Sound, number>();
+const repeats = new Map<string, {
+	count: number; at: number;
+}>();
 
 /** One voice per sound, kept for the next time: loading it again would make the sound late. */
 function voiceOf(sound: Sound): SoundVoice {
@@ -118,11 +133,34 @@ function voiceOf(sound: Sound): SoundVoice {
 	return voice;
 }
 
-function isEcho(sound: Sound): boolean {
+/** The clock of a phone may be set back: what then seems to come from the future is long gone. */
+function isWithin(since: number, until: number): boolean {
 	const now = Date.now();
-	const echo = now - (lastPlayed.get(sound) ?? 0) < ECHO_MS;
-	lastPlayed.set(sound, now);
-	return echo;
+	return now >= since && now < until;
+}
+
+function isEcho(sound: Sound): boolean {
+	const last = lastPlayed.get(sound) ?? 0;
+	lastPlayed.set(sound, Date.now());
+	return isWithin(last, last + ECHO_MS);
+}
+
+/** The run is the same sound on every ground. */
+function familyOf(sound: Sound): string {
+	return sound === "token" || sound in DASH_FILES ? "token" : sound;
+}
+
+function softened(sound: Sound): number {
+	if (sound in FIGHT_FILES) {
+		return 1;
+	}
+	const family = familyOf(sound);
+	const last = repeats.get(family);
+	const count = last && isWithin(last.at, last.at + REPEATS.forgottenMs) ? last.count + 1 : 1;
+	repeats.set(family, {
+		count, at: Date.now()
+	});
+	return Math.max(REPEATS.softest, REPEATS.softer ** Math.max(0, count - REPEATS.untouched));
 }
 
 function lengthOf(sound: Sound): number {
@@ -134,11 +172,11 @@ function isDrownedOut(sound: Sound): boolean {
 	if ((MUSIC_SHARES[sound] ?? 1) > TUNE_SHARE) {
 		return false;
 	}
-	const now = Date.now();
-	if (now < tuneEndsAt) {
+	if (isWithin(tuneStartedAt, tuneEndsAt)) {
 		return true;
 	}
-	tuneEndsAt = now + lengthOf(sound) * 1000;
+	tuneStartedAt = Date.now();
+	tuneEndsAt = tuneStartedAt + lengthOf(sound) * 1000;
 	return false;
 }
 
@@ -171,7 +209,7 @@ function prepare(sounds: readonly Sound[]): void {
 export const Sounds = {
 	play: (sound: Sound, volume = 1): void => {
 		if (soundsPreference.isOn() && isWelcome(sound)) {
-			playNow(sound, volume).catch(() => undefined);
+			playNow(sound, volume * softened(sound)).catch(() => undefined);
 		}
 	},
 

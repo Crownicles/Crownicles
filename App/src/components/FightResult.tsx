@@ -14,7 +14,9 @@ import {
 	Note, StoryNote
 } from "@/src/design/Primitives";
 import { Theme } from "@/src/design/Theme";
-import { Sounds } from "@/src/audio/Sounds";
+import {
+	Sound, Sounds
+} from "@/src/audio/Sounds";
 import {
 	formatGlory, formatMoney, formatNumber, formatSignedNumber
 } from "@/src/display/Amounts";
@@ -139,16 +141,20 @@ function resultTitleKey(result: FightEnd): string {
 	return result.winner.isSelf ? "app:arena.victory" : "app:arena.defeat";
 }
 
+function verdictSound(result: FightEnd): Sound {
+	if (result.draw) {
+		return "draw";
+	}
+	return result.winner.isSelf ? "victory" : "defeat";
+}
+
 function ResultBanner({ result }: { result: FightEnd }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
 	const opponent = result.winner.isSelf ? result.loser : result.winner;
 	const won = !result.draw && result.winner.isSelf;
-	useEffect(() => {
-		if (!result.draw) {
-			Sounds.play(won ? "victory" : "defeat");
-		}
-	}, [result.draw, won]);
+	const verdict = verdictSound(result);
+	useEffect(() => Sounds.play(verdict), [verdict]);
 	return <View style={styles.result}>
 		<View style={styles.emblem}>{won ? <Trophy size={43} color={colors.gold} /> : <Swords size={43} color={colors.muted} />}</View>
 		<Text style={styles.resultTitle}>{i18n.t(resultTitleKey(result))}</Text>

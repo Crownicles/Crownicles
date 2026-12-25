@@ -53,6 +53,27 @@ const DANCE_FRAMES = {
 const SPECIES_FEASTS = [PET_DANCES.HOP, PET_DANCES.WIGGLE, PET_DANCES.SPIN, PET_DANCES.BOUNCE, PET_DANCES.SWAY, PET_DANCES.POUNCE] as const;
 const SPECIES_CARESSES = [PET_DANCES.NUZZLE, PET_DANCES.PURR, PET_DANCES.WAG, PET_DANCES.STRETCH, PET_DANCES.MELT, PET_DANCES.LEAN] as const;
 
+/** How each species answers a stroke, so that a dog wags and a cat purrs; one unknown to this app takes its turn in the catalogue. */
+const CARESS_OF_SPECIES = new Map<number, PetDance>(Object.entries({
+	/** The cats, small and big. */
+	[PET_DANCES.PURR]: [3, 4, 56, 57, 60],
+
+	/** Whatever has a tail to say it with. */
+	[PET_DANCES.WAG]: [1, 2, 16, 20, 28, 35, 45, 55, 64, 65, 66, 73, 74, 77, 82],
+
+	/** Muzzles, horns and whiskers pushed in the hand. */
+	[PET_DANCES.NUZZLE]: [5, 6, 7, 8, 9, 13, 17, 18, 29, 32, 36, 37, 38, 40, 41, 47, 51, 63, 87, 88, 89, 93, 96, 98],
+
+	/** Long necks and wings. */
+	[PET_DANCES.STRETCH]: [10, 11, 12, 15, 19, 26, 27, 33, 34, 53, 54, 58, 59, 62, 68, 83, 92, 94, 95, 97],
+
+	/** The slow and the soft. */
+	[PET_DANCES.MELT]: [14, 22, 23, 30, 31, 39, 43, 67, 69, 71, 75, 76, 78, 79, 85, 100],
+
+	/** The heavy, the proud and the strange, who only come nearer. */
+	[PET_DANCES.LEAN]: [21, 24, 25, 42, 44, 46, 48, 49, 50, 52, 61, 70, 72, 80, 81, 84, 86, 90, 91, 99, 101, 102, 103]
+}).flatMap(([dance, species]) => species.map(typeId => [typeId, dance as PetDance] as const)));
+
 function speciesIndex(pet: OwnedPet, catalogueSize: number): number {
 	return Math.abs(pet.typeId) % catalogueSize;
 }
@@ -63,7 +84,10 @@ export function feastDance(pet: OwnedPet, result: PetFeedResult): PetDance {
 }
 
 export function caressDance(pet: OwnedPet, hadEnough = false): PetDance {
-	return hadEnough ? PET_DANCES.HUFF : SPECIES_CARESSES[speciesIndex(pet, SPECIES_CARESSES.length)];
+	if (hadEnough) {
+		return PET_DANCES.HUFF;
+	}
+	return CARESS_OF_SPECIES.get(pet.typeId) ?? SPECIES_CARESSES[speciesIndex(pet, SPECIES_CARESSES.length)];
 }
 
 export function feastFrames(pet: OwnedPet, result: PetFeedResult): DanceFrames {
