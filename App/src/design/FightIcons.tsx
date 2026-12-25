@@ -34,6 +34,7 @@ import {
 	MessageCircle as NativeMessageCircle,
 	Minus as NativeMinus,
 	Pause as NativePause,
+	Package as NativePackage,
 	PawPrint as NativePawPrint,
 	Play as NativePlay,
 	Plus as NativePlus,
@@ -122,6 +123,7 @@ export const Maximize2 = iconComponent(NativeMaximize2);
 export const Medal = iconComponent(NativeMedal);
 export const MessageCircle = iconComponent(NativeMessageCircle);
 export const Minus = iconComponent(NativeMinus);
+export const Package = iconComponent(NativePackage);
 export const PawPrint = iconComponent(NativePawPrint);
 export const Pause = iconComponent(NativePause);
 export const Play = iconComponent(NativePlay);

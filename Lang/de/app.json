@@ -369,6 +369,7 @@
     },
     "noEquippedItem": "In dieser Kategorie ist nichts angelegt.",
     "emptyReserve": "Keine Gegenstände in der Reserve.",
+    "noReserve": "Noch kein Reserveplatz: Ein Händler verkauft Ihnen welche in der Stadt.",
     "capacity": "Reserve: {{count}} / {{max}}",
     "close": "Fertig",
     "confirm": {
@@ -378,7 +379,8 @@
     "errors": {
       "invalid": "Dieser Gegenstand ist nicht mehr verfügbar. Schließen Sie dieses Menü und versuchen Sie es erneut.",
       "noItem": "Kein Gegenstand zum Ablegen.",
-      "reserveFull": "Die Reserve ist voll."
+      "reserveFull": "Die Reserve ist voll.",
+      "noReserve": "Sie haben noch keine Reserve, um es zu verstauen."
     }
   },
   "settings": {
@@ -698,10 +700,10 @@
       "eyebrow": "Bericht · auf Reisen",
       "title": "In Ihrem Abenteuer läuft alles gut",
       "titleWithLastEvent": "Seit Ihrem letzten Abenteuer läuft alles gut {{smallEvent}}",
-      "heading": "Unterwegs nach {{destination}}",
+      "heading": "Unterwegs {{particle}} {{destination}}",
       "arrivedEyebrow": "Bericht · Ankunft",
       "arrivedTitle": "Sie haben Ihr Ziel erreicht",
-      "arrivedSubtitle": "{{destination}} ist in Sicht: Setzen Sie das Abenteuer fort, um zu entdecken, was Sie dort erwartet.",
+      "arrivedSubtitle": "Ihr Ziel ist in Sicht: {{destination}}. Setzen Sie das Abenteuer fort, um zu entdecken, was Sie dort erwartet.",
       "titleThreatened": "Vorsicht ist geboten",
       "titleAffected": "Sie ziehen trotz Ihres Zustands weiter"
     },
@@ -841,7 +843,7 @@
     "ownJournal": "Ihr Tagebuch",
     "journal": {
       "title": "Erinnerungen",
-      "window": "Ihre Erinnerungen reichen bis zum {{date}} zurück.",
+      "window": "Ihre Abenteuer der letzten {{count}} Tage.",
       "empty": "Noch keine Erinnerungen: Ihre nächsten Abenteuer werden hier festgehalten.",
       "noAnswer": "Keine Antwort gegeben",
       "situation": "Die Situation",
@@ -2160,7 +2162,8 @@
       "section": "Belohnungen zum Öffnen",
       "completed_one": "Mission erfüllt",
       "completed_other": "{{count}} Missionen erfüllt",
-      "toast": "In Ihren Missionen wartet eine Belohnung auf Sie.",
+      "toast_one": "In Ihren Missionen wartet eine Belohnung auf Sie.",
+      "toast_other": "Ihre Belohnungen warten in Ihren Missionen.",
       "waiting_one": "Eine Missionsbelohnung wartet auf Sie",
       "waiting_other": "{{count}} Missionsbelohnungen warten auf Sie",
       "claim_one": "Meine Belohnung öffnen",

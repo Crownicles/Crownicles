@@ -369,6 +369,7 @@
     },
     "noEquippedItem": "Nenhum objeto equipado nesta categoria.",
     "emptyReserve": "Nenhum objeto na reserva.",
+    "noReserve": "Nenhum espaço de reserva por enquanto: um comerciante vende na cidade.",
     "capacity": "Reserva: {{count}} / {{max}}",
     "close": "Concluir",
     "confirm": {
@@ -378,7 +379,8 @@
     "errors": {
       "invalid": "Este objeto não está mais disponível. Feche este menu e tente novamente.",
       "noItem": "Nenhum objeto para guardar.",
-      "reserveFull": "A reserva está cheia."
+      "reserveFull": "A reserva está cheia.",
+      "noReserve": "Você ainda não tem reserva para guardar isto."
     }
   },
   "settings": {
@@ -698,10 +700,10 @@
       "eyebrow": "Relatório · em viagem",
       "title": "Tudo está correndo bem na sua aventura",
       "titleWithLastEvent": "Tudo está correndo bem desde sua última aventura {{smallEvent}}",
-      "heading": "A caminho de {{destination}}",
+      "heading": "Indo {{particle}} {{destination}}",
       "arrivedEyebrow": "Relatório · chegada",
       "arrivedTitle": "Você chegou ao seu destino",
-      "arrivedSubtitle": "{{destination}} está à vista: continue a aventura para descobrir o que espera por você lá.",
+      "arrivedSubtitle": "Seu destino está à vista: {{destination}}. Continue a aventura para descobrir o que espera por você lá.",
       "titleThreatened": "Todo o cuidado é pouco",
       "titleAffected": "Você avança apesar do seu estado"
     },
@@ -841,7 +843,7 @@
     "ownJournal": "Seu diário",
     "journal": {
       "title": "Lembranças",
-      "window": "Suas lembranças vão até {{date}}.",
+      "window": "Suas aventuras dos últimos {{count}} dias.",
       "empty": "Nenhuma lembrança no momento: suas próximas aventuras ficarão registradas aqui.",
       "noAnswer": "Nenhuma resposta dada",
       "situation": "A situação",
@@ -2160,7 +2162,8 @@
       "section": "Recompensas a abrir",
       "completed_one": "Missão cumprida",
       "completed_other": "{{count}} missões cumpridas",
-      "toast": "Há uma recompensa à sua espera nas suas missões.",
+      "toast_one": "Há uma recompensa à sua espera nas suas missões.",
+      "toast_other": "Suas recompensas esperam por você nas missões.",
       "waiting_one": "Há uma recompensa de missão à sua espera",
       "waiting_other": "Há {{count}} recompensas de missões à sua espera",
       "claim_one": "Abrir minha recompensa",

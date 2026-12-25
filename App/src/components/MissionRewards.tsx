@@ -180,7 +180,7 @@ export function MissionCompletedToast(): ReactNode {
 	return <Toast
 		emblem={<TwemojiIcon emoji={missionIcon(latest.mission.missionType)} size={TOAST_EMBLEM_SIZE} />}
 		title={i18n.t("app:missions.rewards.completed", { count: unannounced })}
-		subtitle={i18n.t("app:missions.rewards.toast")}
+		subtitle={i18n.t("app:missions.rewards.toast", { count: unannounced })}
 		sound="seal"
 		onDismiss={dismiss}
 		onPress={(): void => {

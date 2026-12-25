@@ -12,6 +12,7 @@ import {
 import { consumableEffect } from "@/src/display/ItemEffects";
 import { i18n } from "@/src/translations/i18n";
 import { joinFacts } from "@/src/display/Facts";
+import { EmptyState } from "@/src/design/Primitives";
 import { EntryRow } from "@/src/design/Sections";
 import { formatNumber } from "@/src/display/Amounts";
 
@@ -92,7 +93,8 @@ export function InventoryItemRow({
 	item: ItemWithDetails; location?: string; onPress?: () => void; disabled?: boolean;
 }): ReactNode {
 	if (item.id === 0) {
-		return <EntryRow title={i18n.t("app:profile.inventory.emptySlot")} {...location === undefined ? {} : { end: location }} />;
+		const label = i18n.t("app:profile.inventory.emptySlot");
+		return location === undefined ? <EmptyState>{label}</EmptyState> : <EntryRow title={label} end={location} />;
 	}
 	return <EntryRow
 		emblem={inventoryItemEmblem(item)}

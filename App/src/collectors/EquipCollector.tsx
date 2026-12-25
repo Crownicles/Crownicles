@@ -24,7 +24,7 @@ import {
 	ActionBanner, ExpandableEntry, ExpandableList, useSectionStyles, Sheet
 } from "@/src/design/Sections";
 import {
-	ArrowRight, Check
+	Check, Package
 } from "@/src/design/FightIcons";
 import {
 	ExpandedEntry, useExpandedEntry
@@ -112,7 +112,7 @@ function EquippedSection({
 				onToggle={onToggle}
 			>
 				<ActionBanner
-					icon={ArrowRight}
+					icon={Package}
 					label={i18n.t(`app:equipment.confirm.${EQUIP_ACTIONS.DEPOSIT}`)}
 					pending={locked}
 					{...category.canDeposit ? {} : { lock: { reason: i18n.t("app:equipment.errors.reserveFull") } }}

@@ -133,10 +133,9 @@ export function DepartureFork({
 		testID="departure-fork"
 	>
 		<View style={styles.actions}>
-			<ActionBanner icon={Footprints} label={i18n.t("app:contest.fork.continue")} onPress={onClose} testID="departure-fork-continue" />
-			{allowed === false
-				? <ActionBanner icon={Bell} label={i18n.t("app:contest.fork.notify")} onPress={notify} testID="departure-fork-notify" />
-				: allowed ? <Text style={styles.notified}>{i18n.t("app:contest.fork.notified")}</Text> : null}
+			{allowed === false ? <ActionBanner icon={Bell} label={i18n.t("app:contest.fork.notify")} onPress={notify} testID="departure-fork-notify" /> : null}
+			<ActionBanner icon={Footprints} quiet={allowed === false} label={i18n.t("app:contest.fork.continue")} onPress={onClose} testID="departure-fork-continue" />
+			{allowed ? <Text style={styles.notified}>{i18n.t("app:contest.fork.notified")}</Text> : null}
 		</View>
 	</CelebrationModal>;
 }

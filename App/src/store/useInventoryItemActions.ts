@@ -46,7 +46,7 @@ export type InventoryItem = {
 
 /** What the rest of the inventory decides about an item: whether it can be put away, whether the daily bonus is ready. */
 export type ItemActionContext = {
-	reserveFull: boolean; dailyLock: Lock | undefined; equippedObjectGivesDaily: boolean;
+	reserveFull: boolean; noReserve?: boolean; dailyLock: Lock | undefined; equippedObjectGivesDaily: boolean;
 };
 
 export type ItemActionChoice = {
@@ -89,7 +89,7 @@ export function itemActions(entry: InventoryItem, context: ItemActionContext): I
 	if (entry.equipped) {
 		const deposit: ItemActionChoice = {
 			action: ITEM_ACTIONS.DEPOSIT,
-			...context.reserveFull ? { lock: { reason: i18n.t(`app:equipment.errors.${EQUIP_ERRORS.RESERVE_FULL}`) } } : {}
+			...context.reserveFull ? { lock: { reason: i18n.t(context.noReserve ? "app:equipment.errors.noReserve" : `app:equipment.errors.${EQUIP_ERRORS.RESERVE_FULL}`) } } : {}
 		};
 		return [...consumeAction(entry, context), deposit];
 	}

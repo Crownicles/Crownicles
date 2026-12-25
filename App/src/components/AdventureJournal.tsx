@@ -21,7 +21,6 @@ import { Story } from "@/src/design/Story";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { Theme } from "@/src/design/Theme";
 import { plainStory } from "@/src/display/Markdown";
-import { missionDate } from "@/src/display/Missions";
 import { AppIcons } from "@/src/AppIcons";
 import { i18n } from "@/src/translations/i18n";
 
@@ -43,10 +42,13 @@ function memoryPlace(memory: AdventureHistoryEvent): string {
 	return memory.mapId === undefined ? i18n.t("app:adventure.unknownLocation") : i18n.t(`models:map_locations.${memory.mapId}.name`);
 }
 
+const DAY_MS = 86_400_000;
+
 function memoryDay(date: number): string {
-	return new Intl.DateTimeFormat(i18n.language, {
+	const day = new Intl.DateTimeFormat(i18n.language, {
 		weekday: "long", day: "numeric", month: "long"
 	}).format(date);
+	return `${day.charAt(0).toLocaleUpperCase(i18n.language)}${day.slice(1)}`;
 }
 
 function memoryTime(date: number): string {
@@ -145,7 +147,7 @@ export function AdventureJournalContent({ first }: { first: AdventureHistoryRes 
 		return <EmptyState>{i18n.t("app:adventure.journal.empty")}</EmptyState>;
 	}
 	return <>
-		<Note>{i18n.t("app:adventure.journal.window", { date: missionDate(first.windowStartsAt) })}</Note>
+		<Note>{i18n.t("app:adventure.journal.window", { count: Math.round((first.until - first.windowStartsAt) / DAY_MS) })}</Note>
 		{memories.length === 0 ? <EmptyState>{i18n.t("app:adventure.journal.empty")}</EmptyState> : null}
 		{groupByDay(memories).map((day, dayIndex) => <View key={day.label}>
 			<SectionHeader first={dayIndex === 0}>{day.label}</SectionHeader>

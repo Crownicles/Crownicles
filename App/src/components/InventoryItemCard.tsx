@@ -7,7 +7,7 @@ import {
 } from "@/src/components/InventoryItemRow";
 import { itemDisplayName } from "@/src/collectors/CollectorLabels";
 import {
-	ArrowRight, Coins, Droplets, Gift, LucideIcon, Swords, X
+	Coins, Droplets, Gift, LucideIcon, Package, Swords, X
 } from "@/src/design/FightIcons";
 import {
 	Button, ButtonRow, CountBadge, Note
@@ -26,7 +26,7 @@ import { i18n } from "@/src/translations/i18n";
 
 const ACTION_ICONS: Record<ItemAction, LucideIcon> = {
 	[ITEM_ACTIONS.EQUIP]: Swords,
-	[ITEM_ACTIONS.DEPOSIT]: ArrowRight,
+	[ITEM_ACTIONS.DEPOSIT]: Package,
 	[ITEM_ACTIONS.DRINK]: Droplets,
 	[ITEM_ACTIONS.DAILY]: Gift,
 	[ITEM_ACTIONS.SELL]: Coins,

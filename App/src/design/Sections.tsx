@@ -76,7 +76,7 @@ const identityStylesOf = styleGroup(colors => ({
 const bannerStylesOf = styleGroup(colors => ({
 	// Aligned on the numbers: a caption running over two lines must not push its own down.
 	figures: {
-		flexDirection: "row", alignItems: "flex-end", paddingVertical: Theme.spacing.sm
+		flexDirection: "row", alignItems: "flex-end", paddingTop: Theme.spacing.sm, paddingBottom: Theme.spacing.lg
 	},
 	figuresInCard: {
 		paddingVertical: Theme.spacing.lg, paddingHorizontal: Theme.spacing.md

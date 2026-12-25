@@ -158,7 +158,7 @@ function InventoryReserve({
 					},
 					category
 				)}</Fragment>)
-				: <EmptyState>{i18n.t("app:equipment.emptyReserve")}</EmptyState>}
+				: <EmptyState>{i18n.t(maximum > 0 ? "app:equipment.emptyReserve" : "app:equipment.noReserve")}</EmptyState>}
 			</ExpandableList>
 		</Fragment>;
 	});
@@ -298,9 +298,10 @@ function useItemRows(data: InventoryData, dailyBonusAvailableAt: number | undefi
 			if (entry.item.id === 0) {
 				return <InventoryItemRow item={entry.item} />;
 			}
-			const reserveFull = data[category.reserve].length >= reserveCapacity(data, category);
+			const capacity = reserveCapacity(data, category);
+			const reserveFull = data[category.reserve].length >= capacity;
 			const choices = itemActions(entry, {
-				reserveFull, dailyLock, equippedObjectGivesDaily
+				reserveFull, noReserve: capacity === 0, dailyLock, equippedObjectGivesDaily
 			});
 			return <InventoryItemCard
 				entry={entry}

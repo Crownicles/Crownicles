@@ -261,13 +261,13 @@ function rankingSection(profile: ProfileRes): ProfileSection {
 }
 
 function SectionGauge({
-	label, value, max, emojiPath
+	label, value, max, emojiPath, amount
 }: {
-	label: string; value: number; max: number; emojiPath: string;
+	label: string; value: number; max: number; emojiPath: string; amount?: string;
 }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
-	return <View style={styles.gauge}><FightGauge label={label} value={value} max={max} color={colors.gold} {...gaugeEmoji(emojiPath)} /></View>;
+	return <View style={styles.gauge}><FightGauge label={label} value={value} max={max} color={colors.gold} {...gaugeEmoji(emojiPath)} {...amount ? { amount } : {}} /></View>;
 }
 
 function campaignSection(profile: ProfileRes): ProfileSection {
@@ -275,7 +275,13 @@ function campaignSection(profile: ProfileRes): ProfileSection {
 		id: "missions",
 		icon: "missions.campaign",
 		label: i18n.t("app:profile.fields.campaign"),
-		content: <SectionGauge label={i18n.t("app:missions.progress")} value={profile.missions.campaignProgression} max={CAMPAIGN_COMPLETE} emojiPath="missions.campaign" />
+		content: <SectionGauge
+			label={i18n.t("app:missions.progress")}
+			value={profile.missions.campaignProgression}
+			max={CAMPAIGN_COMPLETE}
+			amount={i18n.t("app:reference.percentage", { value: profile.missions.campaignProgression })}
+			emojiPath="missions.campaign"
+		/>
 	};
 }
 

@@ -369,6 +369,7 @@
     },
     "noEquippedItem": "Tidak ada item terpasang di kategori ini.",
     "emptyReserve": "Tidak ada item di cadangan.",
+    "noReserve": "Belum ada tempat cadangan: seorang pedagang menjualnya di kota.",
     "capacity": "Cadangan: {{count}} / {{max}}",
     "close": "Selesai",
     "confirm": {
@@ -378,7 +379,8 @@
     "errors": {
       "invalid": "Item ini sudah tidak tersedia. Tutup menu ini lalu coba lagi.",
       "noItem": "Tidak ada item untuk disimpan.",
-      "reserveFull": "Cadangan penuh."
+      "reserveFull": "Cadangan penuh.",
+      "noReserve": "Kamu belum punya cadangan untuk menyimpannya."
     }
   },
   "settings": {
@@ -698,10 +700,10 @@
       "eyebrow": "Laporan · dalam perjalanan",
       "title": "Semuanya lancar dalam petualanganmu",
       "titleWithLastEvent": "Semuanya lancar sejak petualangan terakhirmu {{smallEvent}}",
-      "heading": "Menuju {{destination}}",
+      "heading": "Dalam perjalanan {{particle}} {{destination}}",
       "arrivedEyebrow": "Laporan · kedatangan",
       "arrivedTitle": "Kamu sudah sampai di tujuan",
-      "arrivedSubtitle": "{{destination}} sudah terlihat: lanjutkan petualangan untuk mengetahui apa yang menantimu di sana.",
+      "arrivedSubtitle": "Tujuanmu sudah terlihat: {{destination}}. Lanjutkan petualangan untuk mengetahui apa yang menantimu di sana.",
       "titleThreatened": "Berhati-hatilah",
       "titleAffected": "Kamu terus maju meski sedang tidak sehat"
     },
@@ -841,7 +843,7 @@
     "ownJournal": "Jurnalmu",
     "journal": {
       "title": "Kenangan",
-      "window": "Kenanganmu tersimpan sejak {{date}}.",
+      "window": "Petualanganmu selama {{count}} hari terakhir.",
       "empty": "Belum ada kenangan: petualanganmu berikutnya akan tercatat di sini.",
       "noAnswer": "Tidak ada jawaban",
       "situation": "Situasinya",
@@ -2160,7 +2162,8 @@
       "section": "Hadiah untuk dibuka",
       "completed_one": "Misi selesai",
       "completed_other": "{{count}} misi selesai",
-      "toast": "Sebuah hadiah menantimu di daftar misimu.",
+      "toast_one": "Sebuah hadiah menantimu di daftar misimu.",
+      "toast_other": "Hadiahmu menunggu di misimu.",
       "waiting_one": "Sebuah hadiah misi menantimu",
       "waiting_other": "{{count}} hadiah misi menantimu",
       "claim_one": "Buka hadiahku",

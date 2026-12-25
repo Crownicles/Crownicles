@@ -369,6 +369,7 @@
     },
     "noEquippedItem": "Nessun oggetto indossato in questa categoria.",
     "emptyReserve": "Nessun oggetto in riserva.",
+    "noReserve": "Nessuno spazio di riserva per ora: un mercante ve ne venderà in città.",
     "capacity": "Riserva: {{count}} / {{max}}",
     "close": "Fine",
     "confirm": {
@@ -378,7 +379,8 @@
     "errors": {
       "invalid": "Questo oggetto non è più disponibile. Chiudete questo menu e riprovate.",
       "noItem": "Nessun oggetto da depositare.",
-      "reserveFull": "La riserva è piena."
+      "reserveFull": "La riserva è piena.",
+      "noReserve": "Non avete ancora una riserva dove metterlo."
     }
   },
   "settings": {
@@ -698,10 +700,10 @@
       "eyebrow": "Rapporto · in viaggio",
       "title": "Tutto procede bene nella vostra avventura",
       "titleWithLastEvent": "Tutto procede bene dalla vostra ultima avventura {{smallEvent}}",
-      "heading": "In viaggio verso {{destination}}",
+      "heading": "In viaggio {{particle}} {{destination}}",
       "arrivedEyebrow": "Rapporto · arrivo",
       "arrivedTitle": "Siete arrivati a destinazione",
-      "arrivedSubtitle": "{{destination}} è in vista: continuate l'avventura per scoprire che cosa vi aspetta.",
+      "arrivedSubtitle": "La vostra destinazione è in vista: {{destination}}. Continuate l'avventura per scoprire che cosa vi aspetta.",
       "titleThreatened": "La prudenza è d'obbligo",
       "titleAffected": "Avanzate nonostante il vostro stato"
     },
@@ -841,7 +843,7 @@
     "ownJournal": "Il vostro diario",
     "journal": {
       "title": "Ricordi",
-      "window": "I vostri ricordi risalgono fino al {{date}}.",
+      "window": "Le vostre avventure degli ultimi {{count}} giorni.",
       "empty": "Nessun ricordo per il momento: le vostre prossime avventure verranno annotate qui.",
       "noAnswer": "Nessuna risposta data",
       "situation": "La situazione",
@@ -2160,7 +2162,8 @@
       "section": "Ricompense da aprire",
       "completed_one": "Missione compiuta",
       "completed_other": "{{count}} missioni compiute",
-      "toast": "Una ricompensa vi aspetta nelle vostre missioni.",
+      "toast_one": "Una ricompensa vi aspetta nelle vostre missioni.",
+      "toast_other": "Le vostre ricompense vi aspettano nelle missioni.",
       "waiting_one": "Una ricompensa di missione vi aspetta",
       "waiting_other": "{{count}} ricompense di missione vi aspettano",
       "claim_one": "Apri la mia ricompensa",

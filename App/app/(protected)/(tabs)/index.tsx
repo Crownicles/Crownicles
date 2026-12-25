@@ -720,9 +720,15 @@ function adventureTitle(context: AdventureContext): string {
 
 function travelSubtitle(context: AdventureContext): string {
 	const { destination } = context;
-	return journeyStage(context) === JOURNEY_STAGES.ARRIVED
-		? i18n.t("app:adventure.travel.arrivedSubtitle", { destination })
-		: i18n.t("app:adventure.travel.heading", { destination });
+	if (journeyStage(context) === JOURNEY_STAGES.ARRIVED) {
+		return i18n.t("app:adventure.travel.arrivedSubtitle", { destination });
+	}
+	const { id } = context.packet.endMap;
+	return id > NO_PROGRESS
+		? i18n.t("app:adventure.travel.heading", {
+			destination, particle: i18n.t(`models:map_locations.${id}.particle`)
+		})
+		: destination;
 }
 
 function adventureSubtitle(context: AdventureContext): string {

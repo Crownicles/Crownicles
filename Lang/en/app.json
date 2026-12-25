@@ -369,6 +369,7 @@
     },
     "noEquippedItem": "No equipped item in this category.",
     "emptyReserve": "No items in reserve.",
+    "noReserve": "No reserve slot yet: a merchant will sell you some in town.",
     "capacity": "Reserve: {{count}} / {{max}}",
     "close": "Done",
     "confirm": {
@@ -378,7 +379,8 @@
     "errors": {
       "invalid": "This item is no longer available. Close this menu and try again.",
       "noItem": "No item to put away.",
-      "reserveFull": "The reserve is full."
+      "reserveFull": "The reserve is full.",
+      "noReserve": "You have no reserve to put it in yet."
     }
   },
   "settings": {
@@ -698,10 +700,10 @@
       "eyebrow": "Report · traveling",
       "title": "All is well on your adventure",
       "titleWithLastEvent": "All has been well since your last adventure {{smallEvent}}",
-      "heading": "On the way to {{destination}}",
+      "heading": "On the way {{particle}} {{destination}}",
       "arrivedEyebrow": "Report · arrival",
       "arrivedTitle": "You have arrived at your destination",
-      "arrivedSubtitle": "{{destination}} is in sight: continue the adventure to find out what awaits you there.",
+      "arrivedSubtitle": "Your destination is in sight: {{destination}}. Continue the adventure to find out what awaits you there.",
       "titleThreatened": "Tread carefully",
       "titleAffected": "You press on despite your condition"
     },
@@ -841,7 +843,7 @@
     "ownJournal": "Your journal",
     "journal": {
       "title": "Memories",
-      "window": "Your memories go back to {{date}}.",
+      "window": "Your adventures of the last {{count}} days.",
       "empty": "No memories for now: your next adventures will be written here.",
       "noAnswer": "No answer given",
       "situation": "The situation",
@@ -2160,7 +2162,8 @@
       "section": "Rewards to open",
       "completed_one": "Mission completed",
       "completed_other": "{{count}} missions completed",
-      "toast": "A reward awaits you in your missions.",
+      "toast_one": "A reward awaits you in your missions.",
+      "toast_other": "Your rewards are waiting in your missions.",
       "waiting_one": "A mission reward awaits you",
       "waiting_other": "{{count}} mission rewards await you",
       "claim_one": "Open my reward",

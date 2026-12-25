@@ -138,9 +138,18 @@ export function gaugeRatio(value: number, max: number | undefined): number {
 }
 
 export function FightGauge({
-	label, value, max, color, reducedMotion = false, icon, emoji
+	label, value, max, color, reducedMotion = false, icon, emoji, amount
 }: {
-	label: string; value: number; max?: number; color: string; reducedMotion?: boolean; icon?: LucideIcon; emoji?: string;
+	label: string;
+	value: number;
+	max?: number;
+	color: string;
+	reducedMotion?: boolean;
+	icon?: LucideIcon;
+	emoji?: string;
+
+	/** How the value is written, when it is not a count out of its maximum. */
+	amount?: string;
 }): ReactNode {
 	const styles = useStyles();
 	return <View accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{
@@ -148,11 +157,11 @@ export function FightGauge({
 	}}>
 		<View style={styles.top}>
 			<GaugeLabel label={label} color={color} {...icon ? { icon } : {}} {...emoji ? { emoji } : {}} />
-			<Text style={styles.value} adjustsFontSizeToFit minimumFontScale={0.8} numberOfLines={1}>{max === undefined
+			<Text style={styles.value} adjustsFontSizeToFit minimumFontScale={0.8} numberOfLines={1}>{amount ?? (max === undefined
 				? formatNumber(value)
 				: i18n.t("app:profile.formats.progress", {
 					value, max
-				})}</Text></View>
+				}))}</Text></View>
 		<GaugeTrack ratio={gaugeRatio(value, max)} color={color} reducedMotion={reducedMotion} />
 	</View>;
 }
