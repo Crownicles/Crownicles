@@ -189,7 +189,21 @@
     "error": "The translations couldn't be loaded. Check your connection and try again.",
     "retry": "Try again",
     "appOutdated": "A new version of the app is available. Update it from your app store to continue the adventure.",
-    "serverOutdated": "The kingdom is being updated. Try again in a few moments."
+    "serverOutdated": "The kingdom is being updated. Try again in a few moments.",
+    "notices": {
+      "unreachable": {
+        "eyebrow": "Offline",
+        "title": "The kingdom is out of reach"
+      },
+      "appOutdated": {
+        "eyebrow": "Update",
+        "title": "A new version awaits you"
+      },
+      "serverOutdated": {
+        "eyebrow": "Update",
+        "title": "The kingdom is getting ready"
+      }
+    }
   },
   "crash": {
     "eyebrow": "Incident",

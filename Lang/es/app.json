@@ -189,7 +189,21 @@
     "error": "No se han podido cargar las traducciones. Comprueba tu conexión e inténtalo de nuevo.",
     "retry": "Reintentar",
     "appOutdated": "Hay una nueva versión de la aplicación. Actualízala desde tu tienda de aplicaciones para continuar la aventura.",
-    "serverOutdated": "El reino se está actualizando. Inténtalo de nuevo en unos instantes."
+    "serverOutdated": "El reino se está actualizando. Inténtalo de nuevo en unos instantes.",
+    "notices": {
+      "unreachable": {
+        "eyebrow": "Sin conexión",
+        "title": "El reino está fuera de alcance"
+      },
+      "appOutdated": {
+        "eyebrow": "Actualización",
+        "title": "Te espera una nueva versión"
+      },
+      "serverOutdated": {
+        "eyebrow": "Actualización",
+        "title": "El reino se está preparando"
+      }
+    }
   },
   "crash": {
     "eyebrow": "Incidente",

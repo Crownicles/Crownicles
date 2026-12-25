@@ -189,7 +189,21 @@
     "error": "Impossibile caricare le traduzioni. Controllate la connessione e riprovate.",
     "retry": "Riprova",
     "appOutdated": "È disponibile una nuova versione dell'applicazione. Aggiornatela dal vostro negozio di app per continuare l'avventura.",
-    "serverOutdated": "Il regno è in fase di aggiornamento. Riprovate tra qualche istante."
+    "serverOutdated": "Il regno è in fase di aggiornamento. Riprovate tra qualche istante.",
+    "notices": {
+      "unreachable": {
+        "eyebrow": "Offline",
+        "title": "Il regno è fuori portata"
+      },
+      "appOutdated": {
+        "eyebrow": "Aggiornamento",
+        "title": "Una nuova versione vi attende"
+      },
+      "serverOutdated": {
+        "eyebrow": "Aggiornamento",
+        "title": "Il regno si prepara"
+      }
+    }
   },
   "crash": {
     "eyebrow": "Incidente",

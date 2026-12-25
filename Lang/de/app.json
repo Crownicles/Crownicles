@@ -189,7 +189,21 @@
     "error": "Die Übersetzungen konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "retry": "Erneut versuchen",
     "appOutdated": "Eine neue Version der App ist verfügbar. Aktualisieren Sie sie in Ihrem App-Store, um das Abenteuer fortzusetzen.",
-    "serverOutdated": "Das Königreich wird gerade aktualisiert. Versuchen Sie es in wenigen Augenblicken erneut."
+    "serverOutdated": "Das Königreich wird gerade aktualisiert. Versuchen Sie es in wenigen Augenblicken erneut.",
+    "notices": {
+      "unreachable": {
+        "eyebrow": "Offline",
+        "title": "Das Königreich ist außer Reichweite"
+      },
+      "appOutdated": {
+        "eyebrow": "Aktualisierung",
+        "title": "Eine neue Version erwartet Sie"
+      },
+      "serverOutdated": {
+        "eyebrow": "Aktualisierung",
+        "title": "Das Königreich bereitet sich vor"
+      }
+    }
   },
   "crash": {
     "eyebrow": "Zwischenfall",

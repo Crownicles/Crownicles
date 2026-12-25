@@ -189,7 +189,21 @@
     "error": "Terjemahan tidak dapat dimuat. Periksa koneksimu lalu coba lagi.",
     "retry": "Coba lagi",
     "appOutdated": "Versi baru aplikasi sudah tersedia. Perbarui lewat toko aplikasimu untuk melanjutkan petualangan.",
-    "serverOutdated": "Kerajaan sedang diperbarui. Coba lagi beberapa saat lagi."
+    "serverOutdated": "Kerajaan sedang diperbarui. Coba lagi beberapa saat lagi.",
+    "notices": {
+      "unreachable": {
+        "eyebrow": "Luring",
+        "title": "Kerajaan di luar jangkauan"
+      },
+      "appOutdated": {
+        "eyebrow": "Pembaruan",
+        "title": "Versi baru menantimu"
+      },
+      "serverOutdated": {
+        "eyebrow": "Pembaruan",
+        "title": "Kerajaan sedang bersiap"
+      }
+    }
   },
   "crash": {
     "eyebrow": "Insiden",

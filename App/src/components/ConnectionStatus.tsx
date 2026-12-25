@@ -32,6 +32,11 @@ const useStyles = createStyles(colors => ({
 	}
 }));
 
+/** Whether the banner stands at the top of the screen, taking the status bar's place from the pages under it. */
+export function isConnectionLost(state: AuthStateEnum): boolean {
+	return state === AuthStateEnum.RECONNECTING_NO_PACKET_QUEUE || state === AuthStateEnum.RECONNECTING_PACKET_QUEUE;
+}
+
 export function ConnectionStatus({
 	state, topInset
 }: {
@@ -39,7 +44,7 @@ export function ConnectionStatus({
 }): ReactElement | null {
 	const styles = useStyles();
 	const colors = useColors();
-	if (state !== AuthStateEnum.RECONNECTING_NO_PACKET_QUEUE && state !== AuthStateEnum.RECONNECTING_PACKET_QUEUE) {
+	if (!isConnectionLost(state)) {
 		return null;
 	}
 	return <View style={[styles.banner, { paddingTop: topInset }]}>
