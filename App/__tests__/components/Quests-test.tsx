@@ -2,6 +2,7 @@ import {
 	fireEvent, render, screen
 } from "@testing-library/react-native";
 import { QuestProgress } from "ws-packets/src/objects/Quest";
+import { i18n } from "@/src/translations/i18n";
 import { Quests } from "@/src/components/Quests";
 
 jest.mock("@/src/translations/i18n", () => ({ i18n: {
@@ -59,6 +60,15 @@ describe("quests", () => {
 		await fireEvent.press(screen.getByText(`${LIST}.cookingRecipes.name`));
 		expect(screen.getByText(new RegExp(`${LIST}.cookingRecipes.categories.cookingLevel.hint`, "u"))).toBeTruthy();
 		expect(screen.queryByText(new RegExp(`${LIST}.cookingRecipes.categories.witch.hint`, "u"))).toBeNull();
+	});
+
+	it("draws the emphasis of a hint instead of showing its markers", async () => {
+		jest.spyOn(i18n, "t").mockImplementation(key => String(key).endsWith(".next") ? "Au **niveau 4**" : String(key));
+		await render(<Quests quests={[RECIPES]} />);
+		await fireEvent.press(screen.getByText(`${LIST}.cookingRecipes.name`));
+		expect(screen.getByText("niveau 4")).toBeTruthy();
+		expect(screen.queryByText(/\*\*/u)).toBeNull();
+		jest.restoreAllMocks();
 	});
 
 	it("keeps the quests already told under their own heading", async () => {

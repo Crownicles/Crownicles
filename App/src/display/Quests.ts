@@ -64,9 +64,12 @@ export function questStepHint(quest: StepQuest): string {
 	]);
 }
 
+export function questCategoryIcon(quest: CollectionQuest, category: QuestCategory): string {
+	return i18n.t(`${questKey(quest)}.categories.${category.categoryId}.icon`);
+}
+
 export function questCategoryLabel(quest: CollectionQuest, category: QuestCategory): string {
-	const key = `${questKey(quest)}.categories.${category.categoryId}`;
-	return `${i18n.t(`${key}.icon`)} ${i18n.t(`${key}.label`)}`;
+	return i18n.t(`${questKey(quest)}.categories.${category.categoryId}.label`);
 }
 
 /** Where to find the next items of a category, and what it takes when that depends on the player; nothing once it is complete. */

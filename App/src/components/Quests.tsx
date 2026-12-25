@@ -10,11 +10,13 @@ import {
 import {
 	EntryRow, ExpandableEntry, ExpandableList, useSectionStyles
 } from "@/src/design/Sections";
-import { Story } from "@/src/design/Story";
+import {
+	Story, StoryText
+} from "@/src/design/Story";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { useExpandedEntry } from "@/src/design/useExpandedEntry";
 import {
-	isQuestCompleted, questCategoryHint, questCategoryLabel, questCounts, questDescription, questIcon, questName, questStepHint, questStepLabel
+	isQuestCompleted, questCategoryHint, questCategoryIcon, questCategoryLabel, questCounts, questDescription, questIcon, questName, questStepHint, questStepLabel
 } from "@/src/display/Quests";
 import { i18n } from "@/src/translations/i18n";
 
@@ -62,12 +64,14 @@ function QuestSteps({ quest }: { quest: StepQuestProgress }): ReactNode {
 }
 
 function QuestCategories({ quest }: { quest: CollectionQuestProgress }): ReactNode {
+	const sectionStyles = useSectionStyles();
 	return <ExpandableList>{quest.categories.map(category => {
 		const hint = questCategoryHint(quest, category);
 		return <EntryRow
 			key={category.categoryId}
+			emblem={<TwemojiIcon emoji={questCategoryIcon(quest, category)} size={QUEST_EMBLEM_SIZE} />}
 			title={questCategoryLabel(quest, category)}
-			{...hint ? { subtitle: hint } : {}}
+			{...hint ? { subtitle: <StoryText style={sectionStyles.caption}>{hint}</StoryText> } : {}}
 			end={<Counts done={category.found} total={category.total} />}
 		/>;
 	})}</ExpandableList>;

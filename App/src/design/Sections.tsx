@@ -1307,7 +1307,9 @@ export function EntryRow({
 	title, subtitle, end, emblem, onPress, disabled = false, danger = false, testID
 }: {
 	title: string;
-	subtitle?: string;
+
+	/** Game prose with its own emphasis comes already drawn. */
+	subtitle?: ReactNode;
 	end?: ReactNode;
 	emblem?: ReactNode;
 	onPress?: () => void;
