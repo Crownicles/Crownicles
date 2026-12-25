@@ -221,8 +221,8 @@ describe("cooking screen", () => {
 		await fireEvent.press(screen.getByText("app:cooking.craft"));
 		await waitFor(() => expect(screen.getByText("app:cooking.success")).toBeTruthy());
 		expect(screen.getByText("models:materials.9")).toBeTruthy();
-		expect(screen.getByText("5")).toBeTruthy();
-		expect(screen.getByText("17")).toBeTruthy();
+		expect(screen.getByText("+5")).toBeTruthy();
+		expect(screen.getByText("+17")).toBeTruthy();
 		expect(screen.getByText("7 - models:cooking.grades.kitchenHelper")).toBeTruthy();
 	});
 	it("keeps the specialties out of sight until the cook's level unlocks them", async () => {

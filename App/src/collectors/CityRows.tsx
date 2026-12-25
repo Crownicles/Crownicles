@@ -89,7 +89,7 @@ type ReactionRowState = {
 
 function entryCaption(subtitle: string | undefined, lock: Lock | undefined, expanded: boolean): ReactNode {
 	if (lock && !expanded) {
-		return <LockHint lock={lock} />;
+		return <LockHint inRow lock={lock} />;
 	}
 	return subtitle === undefined ? undefined : plainStory(subtitle);
 }
@@ -101,7 +101,7 @@ function EntryEnd({ value }: { value: string | undefined }): ReactNode {
 
 function staticCaption(item: CityNavigationItem | CityInfoItem, now: number): ReactNode {
 	const lock = item.kind === "navigation" ? restLock(item.restsUntil, now) : item.lock;
-	return lock ? <LockHint lock={lock} /> : item.subtitle;
+	return lock ? <LockHint inRow lock={lock} /> : item.subtitle;
 }
 
 /** A row that leads to a submenu, or only states a fact: neither unfolds. */
@@ -258,7 +258,7 @@ function storyEntry(item: CityInfoItem, props: CityRowsProps, { unfolding }: Cit
 		key={item.key}
 		emblem={props.iconForPath(item.iconPath)}
 		label={item.title}
-		caption={item.lock ? <LockHint lock={item.lock} /> : item.subtitle}
+		caption={item.lock ? <LockHint inRow lock={item.lock} /> : item.subtitle}
 		expanded={unfolding.isExpanded(item.key)}
 		onToggle={(): void => unfolding.toggle(item.key)}
 	>{item.details}</ExpandableEntry>;

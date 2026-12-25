@@ -5,22 +5,29 @@ import {
 import {
 	Note, SectionHeader
 } from "@/src/design/Primitives";
-import { formatNumber } from "@/src/display/Amounts";
+import { formatSignedNumber } from "@/src/display/Amounts";
 import { materialName } from "@/src/display/Resources";
 import { i18n } from "@/src/translations/i18n";
 import {
 	ExpandableList, Fact
 } from "@/src/design/Sections";
 
+/** What did not fit in the reserve is only worth telling when it happens. */
+function foodGain(food: NonNullable<CraftResult["petFood"]>): string {
+	return food.storedQuantity === food.quantity
+		? formatSignedNumber(food.quantity)
+		: i18n.t("app:cooking.foodStored", {
+			quantity: food.quantity, stored: food.storedQuantity
+		});
+}
+
 function PetFoodResult({ food }: { food: NonNullable<CraftResult["petFood"]> }): ReactNode {
 	return <>
 		<Fact label={i18n.t(`models:foods.${food.type}`, {
 			count: food.quantity, context: "capitalized"
-		})} value={i18n.t("app:cooking.foodStored", {
-			quantity: food.quantity, stored: food.storedQuantity
-		})} />
+		})} value={foodGain(food)} />
 		{food.fedFromSurplus ? <Note>{i18n.t("app:cooking.petFed")}</Note> : null}
-		{food.surplusMaterialId ? <Fact label={materialName(food.surplusMaterialId)} value={formatNumber(food.surplusMaterialQuantity ?? 0)} /> : null}
+		{food.surplusMaterialId ? <Fact label={materialName(food.surplusMaterialId)} value={formatSignedNumber(food.surplusMaterialQuantity ?? 0)} /> : null}
 	</>;
 }
 
@@ -29,7 +36,7 @@ function CraftRewards({ result }: { result: CraftResult }): ReactNode {
 		{result.potionId ? <Fact label={i18n.t("app:cooking.potion")} value={i18n.t(`models:potions.${result.potionId}`)} /> : null}
 		{result.failedPotionId ? <Fact label={i18n.t("app:cooking.consolation")} value={i18n.t(`models:potions.${result.failedPotionId}`)} /> : null}
 		{result.petFood ? <PetFoodResult food={result.petFood} /> : null}
-		{result.material ? <Fact label={materialName(result.material.materialId)} value={formatNumber(result.material.quantity)} /> : null}
+		{result.material ? <Fact label={materialName(result.material.materialId)} value={formatSignedNumber(result.material.quantity)} /> : null}
 		{result.materialSaved ? <Note>{i18n.t("app:cooking.savedMaterial", { material: i18n.t(`models:materials.${result.materialSaved}`) })}</Note> : null}
 		{result.bonusOutput ? <Note>{i18n.t("app:cooking.bonusOutput")}</Note> : null}
 	</>;
@@ -56,7 +63,7 @@ function CraftedResult({ result }: { result: CraftResult }): ReactNode {
 	}
 	return <>
 		<SectionHeader>{i18n.t(result.success ? "app:cooking.success" : "app:cooking.failed")}</SectionHeader>
-		<ExpandableList><CraftRewards result={result} /><Fact label={i18n.t("app:cooking.xpGained")} value={formatNumber(result.cookingXpGained)} /></ExpandableList>
+		<ExpandableList><CraftRewards result={result} /><Fact label={i18n.t("app:cooking.xpGained")} value={formatSignedNumber(result.cookingXpGained)} /></ExpandableList>
 		<CookingProgress result={result} />
 	</>;
 }

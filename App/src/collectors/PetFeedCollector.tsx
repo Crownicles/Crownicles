@@ -127,7 +127,7 @@ function FeedEntry({
 	return <ExpandableEntry
 		emblem={<FoodEmblem food={option.food} />}
 		label={foodName(option.food)}
-		caption={lock && !expanded ? <LockHint lock={lock} /> : option.caption}
+		caption={lock && !expanded ? <LockHint inRow lock={lock} /> : option.caption}
 		dimmed={Boolean(lock)}
 		expanded={expanded}
 		{...lone ? { chevron: ENTRY_CHEVRONS.NONE } : {}}

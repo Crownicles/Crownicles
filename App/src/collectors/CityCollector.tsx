@@ -123,7 +123,8 @@ export type CitySubmenuSection = {
 const CITY_EMBLEM_SIZE = 34;
 
 const cityStyles = StyleSheet.create({
-	stack: { flex: 1 }
+	stack: { flex: 1 },
+	overview: { flex: 1 }
 });
 
 function citySectionDefinitions(): {
@@ -308,9 +309,9 @@ function cityCollectorView({
 
 	/** The city list keeps its place in the tree so an opening submenu never remounts it. */
 	return <View style={cityStyles.stack}>
-		{cityOverview({
+		<View style={cityStyles.overview} importantForAccessibility={submenu ? "no-hide-descendants" : "auto"}>{cityOverview({
 			collector, model, locationName, locationDescription, mapIcon, choose, navigate, locked, submitting
-		})}
+		})}</View>
 		{submenu
 			? renderSubmenuView({
 				submenu, innId, model, collector, snapshot, choose, navigate, back, locked

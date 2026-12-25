@@ -435,7 +435,7 @@ describe("Adventure screen", () => {
 		mockReport();
 		mockSearchParams.mockReturnValueOnce({ [ADVENTURE_TOOL_PARAM]: ADVENTURE_TOOL_NAMES.MISSIONS });
 		await render(<Adventure />);
-		expect(screen.getAllByText("app:profile.titles.missions").length).toBeGreaterThan(1);
+		expect(within(screen.getByTestId("swipe-back")).getByText("app:profile.titles.missions")).toBeTruthy();
 	});
 
 	it("puts the open tool away when another screen asks for the adventure itself", async () => {
@@ -444,7 +444,7 @@ describe("Adventure screen", () => {
 		const view = await render(<Adventure />);
 		mockSearchParams.mockReturnValueOnce({ [ADVENTURE_TOOL_PARAM]: NO_ADVENTURE_TOOL });
 		await view.rerender(<Adventure />);
-		expect(screen.getAllByText("app:profile.titles.missions")).toHaveLength(1);
+		expect(screen.queryByTestId("swipe-back")).toBeNull();
 	});
 
 	it("offers no way to advance while the road has no token to spend on it", async () => {
@@ -486,7 +486,7 @@ describe("Adventure screen", () => {
 		await render(<Adventure />);
 		expect(screen.queryByText("app:utilities.unlock")).toBeNull();
 		await fireEvent.press(screen.getByText("app:profile.titles.missions"));
-		expect(screen.getAllByText("app:profile.titles.missions").length).toBeGreaterThan(1);
+		expect(within(screen.getByTestId("swipe-back")).getByText("app:profile.titles.missions")).toBeTruthy();
 	});
 
 	it("opens the garden from the road once the Cœur sylvestre is owned, as /garden does on Discord", async () => {
@@ -509,9 +509,9 @@ describe("Adventure screen", () => {
 		mockReport();
 		await render(<Adventure />);
 		await fireEvent.press(screen.getByText("app:profile.titles.missions"));
-		expect(screen.getAllByText("app:profile.titles.missions").length).toBeGreaterThan(1);
+		expect(within(screen.getByTestId("swipe-back")).getByText("app:profile.titles.missions")).toBeTruthy();
 		await act(async () => mockTabPress.listener?.());
-		expect(screen.getAllByText("app:profile.titles.missions")).toHaveLength(1);
+		expect(screen.queryByTestId("swipe-back")).toBeNull();
 	});
 
 	it("shows a passive city and sends a city action only when the player chooses to leave", async () => {

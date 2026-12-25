@@ -95,20 +95,18 @@ function GardenPlotRow({
 	if (!garden.eligibility.canPlantSeed) {
 		return <EntryRow
 			title={i18n.t("app:city.garden.plot", { slot: plot.slot + 1 })}
-			subtitle={i18n.t(garden.accessMode === GARDEN_ACCESS.FULL ? "app:garden.errors.noSeed" : "app:city.garden.empty")}
+			subtitle={i18n.t("app:city.garden.empty")}
 		/>;
 	}
 	return <GardenChoice
 		entryKey={`plot-${plot.slot}`}
 		label={i18n.t("app:city.garden.plot", { slot: plot.slot + 1 })}
-		caption={i18n.t("app:garden.confirmPlant", {
-			plant: plantName(garden.seedPlantId), slot: plot.slot + 1
-		})}
+		caption={i18n.t("app:city.garden.empty")}
 		operation={{
 			type: GARDEN_OPERATIONS.PLANT, gardenSlot: plot.slot
 		}}
 		actions={actions}
-		action={i18n.t("app:garden.plant")}
+		action={`${i18n.t("app:garden.plant")} · ${plantName(garden.seedPlantId)}`}
 	/>;
 }
 
@@ -174,6 +172,22 @@ function GardenResult({ outcome }: { outcome: GardenOutcome | null }): ReactNode
 	}
 }
 
+/** Harvesting and watering are pressed below the plots, composting at the very end: each answer shows where the player is looking. */
+const ANSWERED_BY_THE_BUTTONS = new Set<GardenOutcome["kind"]>(["harvest", "water"]);
+const ANSWERED_BY_THE_COMPOST = new Set<GardenOutcome["kind"]>(["compost", "notEnoughPlants"]);
+
+type GardenAnswers = {
+	top: GardenOutcome | null; buttons: GardenOutcome | null; compost: GardenOutcome | null;
+};
+
+function answersByPlace(outcome: GardenOutcome | null): GardenAnswers {
+	const buttons = outcome !== null && ANSWERED_BY_THE_BUTTONS.has(outcome.kind);
+	const compost = outcome !== null && ANSWERED_BY_THE_COMPOST.has(outcome.kind);
+	return {
+		top: buttons || compost ? null : outcome, buttons: buttons ? outcome : null, compost: compost ? outcome : null
+	};
+}
+
 /** Watering waits for its cooldown, or for a plant that needs it. */
 function waterLock(garden: GardenSnapshot, now: number): Lock | undefined {
 	if (garden.eligibility.canWaterGarden) {
@@ -200,9 +214,9 @@ function GardenFigures({ garden }: { garden: GardenSnapshot }): ReactNode {
 }
 
 function GardenPlots({
-	garden, actions
+	garden, actions, answer
 }: {
-	garden: GardenSnapshot; actions: GardenActions;
+	garden: GardenSnapshot; actions: GardenActions; answer: GardenOutcome | null;
 }): ReactNode {
 	const lockFor = (lock: Lock | undefined): { lock?: Lock } => lock ? { lock } : {};
 	const now = useCurrentTime(CLOCK_INTERVALS.MINUTE_MS);
@@ -234,14 +248,15 @@ function GardenPlots({
 					/>
 					: null}
 			</ActionStack>}
+		<GardenResult outcome={answer} />
 	</>;
 }
 
 function GardenStorage({ plants }: { plants: GardenSnapshot["plantStorage"] }): ReactNode {
 	return <>
 		<SectionHeader>{i18n.t("app:garden.storage")}</SectionHeader>
-		<ExpandableList>{plants.map(plant => <Fact key={plant.plantId} label={plantName(plant.plantId)} value={i18n.t("app:equipment.capacity", {
-			count: plant.quantity, max: plant.maxCapacity
+		<ExpandableList>{plants.map(plant => <Fact key={plant.plantId} label={plantName(plant.plantId)} value={i18n.t("app:profile.formats.progress", {
+			value: plant.quantity, max: plant.maxCapacity
 		})} />)}{!plants.length ? <Note>{i18n.t("app:homeChest.noStoredPlants")}</Note> : null}</ExpandableList>
 	</>;
 }
@@ -258,14 +273,16 @@ function GardenContent({
 	const actions = {
 		pending, unfolding, submit
 	};
+	const answers = answersByPlace(outcome);
 	return <>
 		{garden.accessMode === GARDEN_ACCESS.READ_ONLY ? <Note>{i18n.t("app:garden.remote")}</Note> : null}
 		{garden.accessMode === GARDEN_ACCESS.VIEW_ONLY ? <Note>{i18n.t("commands:garden.viewOnly")}</Note> : null}
 		{message ? <Note>{message}</Note> : null}
-		<GardenResult outcome={outcome} />
-		<GardenPlots garden={garden} actions={actions} />
+		<GardenResult outcome={answers.top} />
+		<GardenPlots garden={garden} actions={actions} answer={answers.buttons} />
 		<GardenStorage plants={garden.plantStorage} />
 		<CompostOffers offers={offers} actions={actions} />
+		<GardenResult outcome={answers.compost} />
 	</>;
 }
 

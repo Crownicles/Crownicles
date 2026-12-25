@@ -93,8 +93,11 @@ const bannerStylesOf = styleGroup(colors => ({
 		flexDirection: "row", alignItems: "center", gap: 4
 	},
 	figureAmount: {
-		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.title, color: colors.ink, fontVariant: ["tabular-nums"]
+		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.title, color: colors.ink
 	},
+
+	/** Kept off words: it would spread their hyphens as wide as a digit. */
+	figureDigits: { fontVariant: ["tabular-nums"] },
 	banner: {
 		minHeight: 52, paddingHorizontal: Theme.spacing.xl, paddingVertical: Theme.spacing.md, borderRadius: Theme.pillRadius, backgroundColor: colors.ink, flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
 	},
@@ -123,6 +126,7 @@ const bannerStylesOf = styleGroup(colors => ({
 	lock: {
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm, paddingTop: Theme.spacing.md
 	},
+	lockInRow: { paddingTop: 0 },
 	lockText: {
 		flex: 1, fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted
 	},
@@ -760,15 +764,20 @@ export function ModalSurface({
 }
 
 export function LockHint({
-	lock, tone = HINT_TONES.HINT, testID
+	lock, tone = HINT_TONES.HINT, inRow = false, testID
 }: {
-	lock: Lock; tone?: HintTone; testID?: string;
+	lock: Lock;
+	tone?: HintTone;
+
+	/** As the caption of a row, right under its title, where the row already sets the spacing. */
+	inRow?: boolean;
+	testID?: string;
 }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
 	const Icon = lock.icon ?? CircleAlert;
 	const refusal = tone === HINT_TONES.REFUSAL;
-	return <View style={styles.lock} testID={testID}>
+	return <View style={[styles.lock, inRow && styles.lockInRow]} testID={testID}>
 		<Icon size={15} color={refusal ? colors.red : colors.muted} />
 		<StoryText style={[styles.lockText, refusal && styles.lockRefusal]}>{lock.reason}</StoryText>
 	</View>;
@@ -934,10 +943,12 @@ export type Figure = {
 	caption: string; value: string; unit?: string;
 };
 
+const FIGURE_DIGIT = /\d/u;
+
 function FigureValue({ figure }: { figure: Figure }): ReactNode {
 	const styles = useStyles();
 	return <View style={styles.figureValue}>
-		<Text style={styles.figureAmount}>{figure.value}</Text>
+		<TwemojiText textStyle={[styles.figureAmount, FIGURE_DIGIT.test(figure.value) && styles.figureDigits]}>{figure.value}</TwemojiText>
 		{figure.unit ? <UnitIcon unit={figure.unit} size={15} /> : null}
 	</View>;
 }

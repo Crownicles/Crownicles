@@ -97,7 +97,7 @@ describe("garden screen", () => {
 		await render(<HomeGarden />, { wrapper: provider(initial) });
 		await fireEvent.press(screen.getByText("plot 5"));
 		expect(GameClient.request).not.toHaveBeenCalled();
-		await fireEvent.press(screen.getByText("app:garden.plant"));
+		await fireEvent.press(screen.getByText(/^app:garden\.plant ·/));
 		await waitFor(() => expect(screen.getByText("planted models:plants.3 5")).toBeTruthy());
 		expect(jest.mocked(GameClient.request).mock.calls[0][0]).toMatchObject({ operation: {
 			type: "plant", gardenSlot: 4

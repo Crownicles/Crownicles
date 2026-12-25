@@ -41,6 +41,8 @@ import {
 import {
 	isSpecialtyStation, recipeName, SlotRecipe, specialtyRotation, specialtyStationIcon, specialtyStationName, timePotionsNotice
 } from "@/src/display/CookingDisplay";
+import { AppIcons } from "@/src/AppIcons";
+import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { i18n } from "@/src/translations/i18n";
 
 const useStyles = createStyles(colors => ({
@@ -103,6 +105,12 @@ function recipeLock(recipe: SlotRecipe, isIgnited: boolean): string | undefined 
 
 function slotRecipeName(recipe: SlotRecipe): string {
 	return recipe.isSecret ? i18n.t("app:cooking.secretRecipe") : recipeName(recipe.id);
+}
+
+/** What the recipe gives, at a glance; a secret one keeps it to itself. */
+function RecipeEmblem({ recipe }: { recipe: SlotRecipe }): ReactNode {
+	const icon = AppIcons.getIconOrNull(recipe.isSecret ? "collectors.question" : `cookingRecipeTypes.${recipe.recipeType}`);
+	return icon ? <TwemojiIcon emoji={icon} size={Theme.dimensions.headerIcon} /> : null;
 }
 
 /** A full set of specialties is said under the button that would add one more. */
@@ -193,8 +201,11 @@ function RecipeSlot({
 	}
 	const lock = recipeLock(recipe, menu.isIgnited);
 	const notice = timePotionsNotice(recipe, menu);
-	const caption = lock ?? notice;
+
+	// Unfolded, the button below already says what is missing.
+	const caption = expanded ? undefined : lock ?? notice;
 	return <ExpandableEntry
+		emblem={<RecipeEmblem recipe={recipe} />}
 		label={slotRecipeName(recipe)}
 		{...caption ? { caption } : {}}
 		end={<Text style={sectionStyles.caption}>{i18n.t("app:cooking.recipeLevelShort", { level: recipe.level })}</Text>}
@@ -269,7 +280,7 @@ function FurnaceActions({
 			}}
 		/>;
 	}
-	return <ExpandableList><ExpandableEntry
+	return <><SectionHeader>{i18n.t("app:cooking.furnace")}</SectionHeader><ExpandableList><ExpandableEntry
 		label={i18n.t("app:cooking.revive")}
 		caption={i18n.t("app:cooking.confirmRevive")}
 		dimmed={actions.pending}
@@ -285,7 +296,7 @@ function FurnaceActions({
 				actions.submit(makeFromClientPacket(CookingReviveReq, {})).catch(console.error);
 			}}
 		/>
-	</ExpandableEntry></ExpandableList>;
+	</ExpandableEntry></ExpandableList></>;
 }
 
 /** The furnace asks the player whether a rare wood may burn: both answers are a real reply to Core. */
@@ -314,6 +325,7 @@ function CookingContent({ menu }: { menu: CookingMenu }): ReactNode {
 	const actions = useCookingActions();
 	const [openSlot, setOpenSlot] = useState<number>();
 	const station = menu.currentSlots.find(slot => isSpecialtyStation(slot, menu));
+	const rotating = menu.currentSlots.filter(slot => !isSpecialtyStation(slot, menu));
 	const slotEntry = (slot: CookingSlot): ReactNode => <RecipeSlot
 		key={slot.slotIndex}
 		slot={slot}
@@ -337,7 +349,8 @@ function CookingContent({ menu }: { menu: CookingMenu }): ReactNode {
 		{actions.message ? <Note>{actions.message}</Note> : null}
 		<HomeCookingResults outcome={actions.outcome} />
 		<PinnedRecipe menu={menu} actions={actions} />
-		<ExpandableList>{menu.currentSlots.filter(slot => !isSpecialtyStation(slot, menu)).map(slotEntry)}</ExpandableList>
+		{rotating.length ? <SectionHeader>{i18n.t("app:cooking.recipes")}</SectionHeader> : null}
+		{rotating.length ? <ExpandableList>{rotating.map(slotEntry)}</ExpandableList> : null}
 		{station ? <SpecialtyStation slot={station} menu={menu}>{slotEntry(station)}</SpecialtyStation> : null}
 		<FurnaceActions isIgnited={menu.isIgnited} actions={actions} />
 		<WoodConfirmation outcome={actions.outcome} actions={actions} />
