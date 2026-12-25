@@ -293,7 +293,7 @@
     "staff_member": [
       "{{playerDisplay}}, qui fait partie du staff de Crownicles, vous donne un conseil pour la suite de votre aventure :\n\n{{advice}}\n\nVous reprenez ensuite votre chemin.",
       "\"{{advice}}\". C'est ce que vous a dit {{playerDisplay}}, un des célèbres membres du staff du bot, que vous croisez au détour d'un chemin !",
-      "Vous discutez avec {{playerDisplay}} qui fait partie de l'équipe Crownicles, et qui a de bons conseils pour la suite de votre aventure:\n\n{{advice}}"
+      "Vous discutez avec {{playerDisplay}} qui fait partie de l'équipe Crownicles, et qui a de bons conseils pour la suite de votre aventure :\n\n{{advice}}"
     ],
     "top_week": [
       "Vous voyez sur votre route {{playerDisplay}}, essoufflé. Il ne se repose pas : en effet, il est dans le top 5 de la semaine !",
@@ -332,7 +332,7 @@
     ],
     "poor": [
       "À la vue des vêtements que porte {{playerDisplay}}, celui-ci semble avoir des problèmes d'argent... Vous pensez qu'il serait heureux si vous lui donniez une pièce.\n\n{emote:collectors.interactPoorCoin} Lui donner une pièce\n{emote:collectors.refuse} Ne pas lui donner une pièce",
-      "En marchant, vous rencontrez ce pauvre vagabond de {{playerDisplay}}. Celui-ci vous demande quelques pièces:\n\n{emote:collectors.interactPoorCoin} Donner une pièce, car vous en avez déjà assez\n{emote:collectors.refuse} Ne pas lui donner une pièce",
+      "En marchant, vous rencontrez ce pauvre vagabond de {{playerDisplay}}. Celui-ci vous demande quelques pièces :\n\n{emote:collectors.interactPoorCoin} Donner une pièce, car vous en avez déjà assez\n{emote:collectors.refuse} Ne pas lui donner une pièce",
       "La misère touche tout le monde un jour, et aujourd'hui c'est {{playerDisplay}} qui peut à peine se payer un repas.\n\n{emote:collectors.interactPoorCoin} Lui donner une pièce\n{emote:collectors.refuse} Ne pas lui donner une pièce"
     ],
     "poor_give_money": [
@@ -762,7 +762,7 @@
       "Aiko": "une patate sauvage faisant de tous ses ennemis de la purée, visant les plus hautes étoiles de cet univers",
       "Ntalcme": "Un voyageur infatigable, porté par un idéal plus grand que lui, parcourant sans relâche les terres de ce royaume, en quête de ce qui semble manquer à son âme. Nul ne sait ce qu'il espère trouver au bout de son périple, cependant il marche vers un rêve insaisissable",
       "BananePlantain": "une simple banane qui a mûri par les différentes rencontres et aventures qu'elle a pu avoir en ce monde. Adepte de défis à relever, de combats et toujours prête à aider, elle mène tranquillement sa petite troupe",
-      "aureochocob0n": "Un riche marchand qui, croyant les dires d'un alchimiste reconnu, se plongea dans un bain d'or en fusion afin d'en ressortir doré. Cette action discutable ne le laissa pas indemne: seuls ses os, nouvellement dorés, furent épargnés",
+      "aureochocob0n": "Un riche marchand qui, croyant les dires d'un alchimiste reconnu, se plongea dans un bain d'or en fusion afin d'en ressortir doré. Cette action discutable ne le laissa pas indemne : seuls ses os, nouvellement dorés, furent épargnés",
       "Ravenclaw": "une sentinelle discrète, toujours accompagnée d’un corbeau. On raconte qu’elle apparaît quand il faut prêter main forte puis s’efface avec le vent",
       "GabrieLre": "Un guerrier avide de connaissances, qui a consigné l’entièreté de son immense savoir afin d’aider quiconque désire progresser. On raconte qu’il en saurait autant sur ce monde que le créateur lui-même"
     }
