@@ -1674,7 +1674,7 @@
         "label": "Guild Supply",
         "description": "Buy food for pets of **{{guildName}}**.",
         "menuTitle": "{{pseudo}}, {{guildName}} supplies",
-        "menuDescription": "{emote:city.guildDomain.shop} A traveling merchant offers pet food, paid from your guild's treasury.\n\n{emote:unitValues.money} **Your money** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Guild Treasury** : {{treasury, number}} {emote:unitValues.money}"
+        "menuDescription": "{emote:city.guildDomain.shop} A traveling merchant offers pet food, paid from your guild's treasury.\n\n{emote:unitValues.money} **Your money**: {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Guild Treasury**: {{treasury, number}} {emote:unitValues.money}"
       },
       "frozen": "Settle your debt at the notary's office to spend your coins."
     },
@@ -3139,8 +3139,8 @@
       "points": "{emote:unitValues.score} Points earned: **{{count, number}}**",
       "money": "{emote:unitValues.money} Money earned: **{{count, number}}**",
       "gloryField": "Glory changes",
-      "gloryNegative": "**{{player}} :** - {{count}} {emote:unitValues.glory}\n",
-      "gloryPositive": "**{{player}} :** + {{count}} {emote:unitValues.glory}\n",
+      "gloryNegative": "**{{player}}:** - {{count}} {emote:unitValues.glory}\n",
+      "gloryPositive": "**{{player}}:** + {{count}} {emote:unitValues.glory}\n",
       "leagueField": "League changes",
       "leagueChangeUp": "{emote:other.leagueUp} **{{player}}:** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
       "leagueChangeDown": "{emote:other.leagueDown} **{{player}}:** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
@@ -3495,7 +3495,7 @@
     },
     "food": {
       "title": "{emote:foods.{{foodId}}} $t(models:foods.{{foodId}}, {\"context\": \"capitalized\"})",
-      "description": "**Stock** : {{amount, number}}/{{maxAmount, number}}\n"
+      "description": "**Stock**: {{amount, number}}/{{maxAmount, number}}\n"
     }
   },
   "joinBoat": {

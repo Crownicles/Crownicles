@@ -6,7 +6,7 @@
     "description": "> {{description}}",
     "stepDone": "{emote:quests.stepDone} Tahap selesai",
     "nextStep": "{emote:quests.stepCurrent} Tahap berikutnya",
-    "nextStepValue": "**Tahap {{stepNumber}}** : {{label}}\n{{hint}}",
+    "nextStepValue": "**Tahap {{stepNumber}}**: {{label}}\n{{hint}}",
     "categoriesCompleted_one": "{emote:quests.stepDone} Sumber lengkap",
     "categoriesCompleted_other": "{emote:quests.stepDone} Sumber lengkap",
     "completed": "{emote:quests.completed} Misi besar selesai",
@@ -20,7 +20,7 @@
     "rewards": "{emote:kingChallenge.icon} Raja memberimu hadiah ({{rewards}}).",
     "nextTier": "Tingkat berikutnya dalam **{{points, number}}** {emote:unitValues.score}.",
     "completed": "Kamu sudah menuntaskan tantangan raja sampai tingkat terakhir!",
-    "useTokens": "Kamu punya **{{tokens, number}}** {emote:unitValues.token} : gunakan lewat perintah {command:report} agar lebih cepat mencapai tingkat berikutnya."
+    "useTokens": "Kamu punya **{{tokens, number}}** {emote:unitValues.token}: gunakan lewat perintah {command:report} agar lebih cepat mencapai tingkat berikutnya."
   },
   "missions": {
     "expired": {
