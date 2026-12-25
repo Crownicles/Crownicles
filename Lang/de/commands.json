@@ -1972,7 +1972,7 @@
         "give": "{emote:shopItems.regen} Sie wurden vollständig geheilt."
       },
       "moneyMouthBadge": {
-        "name": "{emote:shopItems.moneyMouthBadge} Abzeichen \"Money Mouth\"",
+        "name": "{emote:shopItems.moneyMouthBadge} Abzeichen „Vermögen des Königreichs“",
         "info": "Sie erhalten das Abzeichen automatisch nach der Bezahlung. Weitere Informationen zu Abzeichen erhalten Sie über {command:badges}.\n\n{emote:unitValues.gem} **Heutiger Edelsteinkurs**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} pro Edelstein auf dem Königlichen Markt."
       },
       "slotExtension": {

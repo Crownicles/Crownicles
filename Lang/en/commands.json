@@ -1972,7 +1972,7 @@
         "give": "{emote:shopItems.regen} You are fully healed."
       },
       "moneyMouthBadge": {
-        "name": "{emote:shopItems.moneyMouthBadge} \"Money Mouth\" Badge",
+        "name": "{emote:shopItems.moneyMouthBadge} \"Fortune of the kingdom\" Badge",
         "info": "You will receive the badge automatically after payment. For more information on badges, see {command:badges}.\n\n{emote:unitValues.gem} **Today's gem rate**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per gem at the Royal Market."
       },
       "slotExtension": {

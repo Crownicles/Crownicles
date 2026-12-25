@@ -1979,7 +1979,7 @@
         "give": "{emote:shopItems.regen} Kamu telah disembuhkan sepenuhnya."
       },
       "moneyMouthBadge": {
-        "name": "{emote:shopItems.moneyMouthBadge} Lencana \"Money Mouth\"",
+        "name": "{emote:shopItems.moneyMouthBadge} Lencana \"Hartawan kerajaan\"",
         "info": "Kamu akan menerima lencana ini secara otomatis setelah membayar. Untuk informasi lebih lanjut tentang lencana, lihat {command:badges}.\n\n{emote:unitValues.gem} **Kurs permata hari ini**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per permata di Pasar Kerajaan."
       },
       "slotExtension": {

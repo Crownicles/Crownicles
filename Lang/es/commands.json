@@ -1972,7 +1972,7 @@
         "give": "{emote:shopItems.regen} Te has curado por completo."
       },
       "moneyMouthBadge": {
-        "name": "{emote:shopItems.moneyMouthBadge} Insignia \"Money Mouth\"",
+        "name": "{emote:shopItems.moneyMouthBadge} Insignia \"Fortuna del reino\"",
         "info": "Recibirás la insignia automáticamente tras el pago. Para más información sobre las insignias, consulta {command:badges}.\n\n{emote:unitValues.gem} **Cotización de las gemas de hoy**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} por gema en el Mercado real."
       },
       "slotExtension": {
