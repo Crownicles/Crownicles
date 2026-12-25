@@ -5,7 +5,7 @@ import {
 	Text, View
 } from "react-native";
 import {
-	Coins, Flag, Medal, Trophy, Swords
+	Trophy, Swords
 } from "@/src/design/FightIcons";
 import {
 	FightEnd, FightReward, MonsterReward
@@ -18,8 +18,9 @@ import {
 	Sound, Sounds
 } from "@/src/audio/Sounds";
 import {
-	formatGlory, formatMoney, formatNumber, formatSignedNumber
+	AMOUNT_UNITS, formatGlory, formatMoney, formatNumber, formatSignedNumber
 } from "@/src/display/Amounts";
+import { UnitIcon } from "@/src/components/UnitIcon";
 import { leagueName } from "@/src/display/Leagues";
 import { fighterName } from "@/src/display/Fight";
 import { i18n } from "@/src/translations/i18n";
@@ -36,6 +37,8 @@ import { usePlayerPseudo } from "@/src/collectors/EventOutcomeScreen";
 import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
+
+const REWARD_ICON_SIZE = 24;
 
 const useStyles = createStyles(colors => ({
 	result: {
@@ -67,12 +70,29 @@ const useStyles = createStyles(colors => ({
 
 type FightRanking = NonNullable<FightReward["player1"]>;
 
-function GloryReward({ ranking }: { ranking: FightRanking }): ReactNode {
+/** What the fight changed for the player, with the emoji that amount has everywhere else. */
+function Reward({
+	unit, label, amount, color
+}: {
+	unit: string; label: string; amount: number; color?: string;
+}): ReactNode {
 	const styles = useStyles();
+	return <View style={styles.reward}>
+		<UnitIcon unit={unit} size={REWARD_ICON_SIZE} />
+		<Text style={[styles.rewardValue, color ? { color } : undefined]}>{formatSignedNumber(amount)}</Text>
+		<Text style={styles.rewardLabel}>{label}</Text>
+	</View>;
+}
+
+function GloryReward({ ranking }: { ranking: FightRanking }): ReactNode {
 	const colors = useColors();
-	const gloryChange = ranking.newGlory - ranking.oldGlory;
-	const color = gloryChange < 0 ? colors.redInk : colors.greenInk;
-	return <View style={styles.reward}><Medal size={23} color={colors.gold} /><Text style={[styles.rewardValue, gloryChange !== 0 && { color }]}>{formatSignedNumber(gloryChange)}</Text><Text style={styles.rewardLabel}>{i18n.t("app:arena.glory")}</Text></View>;
+	const change = ranking.newGlory - ranking.oldGlory;
+	return <Reward
+		unit={AMOUNT_UNITS.GLORY}
+		label={i18n.t("app:arena.glory")}
+		amount={change}
+		{...change === 0 ? {} : { color: change < 0 ? colors.redInk : colors.greenInk }}
+	/>;
 }
 
 function ownRanking(reward: FightReward | null): FightRanking | undefined {
@@ -91,13 +111,12 @@ function GloryDetails({ ranking }: { ranking: FightRanking }): ReactNode {
 /** A fight against a king guard carries no ranking: no glory was at stake. */
 function FightRewards({ reward }: { reward: FightReward }): ReactNode {
 	const styles = useStyles();
-	const colors = useColors();
 	const ranking = ownRanking(reward);
 	return <>
 		<View style={styles.rewards}>
 			{ranking ? <GloryReward ranking={ranking} /> : null}
-			<View style={styles.reward}><Coins size={23} color={colors.gold} /><Text style={styles.rewardValue}>{formatSignedNumber(reward.money)}</Text><Text style={styles.rewardLabel}>{i18n.t("app:profile.fields.money")}</Text></View>
-			<View style={styles.reward}><Flag size={23} color={colors.blue} /><Text style={styles.rewardValue}>{formatSignedNumber(reward.points)}</Text><Text style={styles.rewardLabel}>{i18n.t("app:profile.fields.score")}</Text></View>
+			<Reward unit={AMOUNT_UNITS.MONEY} label={i18n.t("app:profile.fields.money")} amount={reward.money} />
+			<Reward unit="score" label={i18n.t("app:profile.fields.score")} amount={reward.points} />
 		</View>
 		{ranking ? null : <Note>{i18n.t("app:arena.kingGuardNoGlory")}</Note>}
 		{reward.moneyBlessingBonus ? <StoryNote>{i18n.t("app:inventoryActions.blessingBonus", { bonus: formatMoney(reward.moneyBlessingBonus) })}</StoryNote> : null}
@@ -183,7 +202,7 @@ export function FightResult({
 			{ranking ? <GloryDetails ranking={ranking} /> : null}
 			{[result.winner, result.loser].map(fighter => <Fact key={fighter.isSelf ? "self" : "opponent"} label={fighterName(fighter)} value={i18n.t("app:profile.formats.progress", {
 				value: fighter.finalEnergy, max: fighter.maxEnergy
-			})} />)}
+			})} unit="energy" />)}
 		</ExpandableList>
 	</>;
 }

@@ -29,13 +29,13 @@ function renderInnSummary(snapshot: CityMobileSnapshot, colors: Palette): ReactN
 	return <ExpandableList>
 		<Gauge
 			label={i18n.t("app:city.summary.energy")}
-			value={`${snapshot.energy.current} / ${snapshot.energy.max} ${AppIcons.getIcon("unitValues.energy")}`}
+			value={`${formatNumber(snapshot.energy.current)} / ${formatNumber(snapshot.energy.max)} ${AppIcons.getIcon("unitValues.energy")}`}
 			ratio={snapshot.energy.max > 0 ? snapshot.energy.current / snapshot.energy.max : 0}
 			color={colors.green}
 		/>
 		<Gauge
 			label={i18n.t("app:city.summary.health")}
-			value={`${snapshot.health.current} / ${snapshot.health.max} ${AppIcons.getIcon("unitValues.health")}`}
+			value={`${formatNumber(snapshot.health.current)} / ${formatNumber(snapshot.health.max)} ${AppIcons.getIcon("unitValues.health")}`}
 			ratio={snapshot.health.max > 0 ? snapshot.health.current / snapshot.health.max : 0}
 			color={colors.red}
 		/>
