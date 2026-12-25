@@ -1108,7 +1108,7 @@
       "plotPlant": "Appezzamento {{slot}} · {{plant}}",
       "empty": "Libero · vi si può piantare un seme",
       "ready": "Pronta da raccogliere",
-      "growing": "Crescita · {{progress}} %"
+      "readyIn": "Pronta tra {{time}}"
     },
     "station": {
       "homeLevel": "Il vostro banco di lavoro si ferma al livello {{max}}",

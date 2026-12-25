@@ -1108,7 +1108,7 @@
       "plotPlant": "Parzelle {{slot}} · {{plant}}",
       "empty": "Frei · hier kann ein Samen gepflanzt werden",
       "ready": "Erntereif",
-      "growing": "Wachstum · {{progress}} %"
+      "readyIn": "Reif in {{time}}"
     },
     "station": {
       "homeLevel": "Ihre Werkbank reicht nur bis Level {{max}}",

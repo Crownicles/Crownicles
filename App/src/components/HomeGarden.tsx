@@ -28,6 +28,9 @@ import {
 } from "@/src/design/useExpandedEntry";
 import { plantName } from "@/src/display/Resources";
 import { formatTimeUntil } from "@/src/display/ItemEffects";
+import {
+	plotGrowth, withRipenedPlots
+} from "@/src/display/GardenGrowth";
 import { AppIcons } from "@/src/AppIcons";
 import { i18n } from "@/src/translations/i18n";
 import { useColors } from "@/src/design/ThemeContext";
@@ -35,7 +38,6 @@ import {
 	CLOCK_INTERVALS, useCurrentTime
 } from "@/src/store/useCurrentTime";
 
-const PERCENTAGE_SCALE = 100;
 type GardenActions = {
 	pending: boolean;
 	unfolding: ExpandedEntry<string>;
@@ -77,9 +79,9 @@ function GardenChoice({
 }
 
 function GardenPlotRow({
-	plot, garden, actions
+	plot, garden, actions, now
 }: {
-	plot: GardenPlot; garden: GardenSnapshot; actions: GardenActions;
+	plot: GardenPlot; garden: GardenSnapshot; actions: GardenActions; now: number;
 }): ReactNode {
 	const colors = useColors();
 	if (plot.plantId !== 0) {
@@ -87,7 +89,7 @@ function GardenPlotRow({
 			label={i18n.t("app:city.garden.plotPlant", {
 				slot: plot.slot + 1, plant: plantName(plot.plantId)
 			})}
-			value={i18n.t(plot.isReady ? "app:city.garden.ready" : "app:city.garden.growing", { progress: Math.round(plot.growthProgress * PERCENTAGE_SCALE) })}
+			value={plotGrowth(plot, now)}
 			ratio={plot.growthProgress}
 			color={colors.green}
 		/>;
@@ -214,16 +216,17 @@ function GardenFigures({ garden }: { garden: GardenSnapshot }): ReactNode {
 }
 
 function GardenPlots({
-	garden, actions, answer
+	garden: described, actions, answer
 }: {
 	garden: GardenSnapshot; actions: GardenActions; answer: GardenOutcome | null;
 }): ReactNode {
 	const lockFor = (lock: Lock | undefined): { lock?: Lock } => lock ? { lock } : {};
 	const now = useCurrentTime(CLOCK_INTERVALS.MINUTE_MS);
+	const garden = withRipenedPlots(described, now);
 	return <>
 		<GardenFigures garden={garden} />
 		<SectionHeader>{i18n.t("app:garden.plots")}</SectionHeader>
-		<ExpandableList>{garden.plots.map(plot => <GardenPlotRow key={plot.slot} plot={plot} garden={garden} actions={actions} />)}</ExpandableList>
+		<ExpandableList>{garden.plots.map(plot => <GardenPlotRow key={plot.slot} plot={plot} garden={garden} actions={actions} now={now} />)}</ExpandableList>
 		{garden.accessMode === GARDEN_ACCESS.VIEW_ONLY
 			? null
 			: <ActionStack>

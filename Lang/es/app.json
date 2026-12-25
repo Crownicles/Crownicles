@@ -1108,7 +1108,7 @@
       "plotPlant": "Parcela {{slot}} · {{plant}}",
       "empty": "Libre · puedes plantar una semilla",
       "ready": "Lista para cosechar",
-      "growing": "Crecimiento · {{progress}} %"
+      "readyIn": "Lista en {{time}}"
     },
     "station": {
       "homeLevel": "Tu banco de trabajo solo llega al nivel {{max}}",
