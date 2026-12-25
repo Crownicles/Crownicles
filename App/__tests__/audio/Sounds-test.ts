@@ -70,6 +70,44 @@ describe("sounds", () => {
 		expect(lastPlayer().pause).toHaveBeenCalledTimes(1);
 	});
 
+	it("lowers a little what is heard again and again, never to nothing, and forgets it once left alone", async () => {
+		jest.setSystemTime(Date.now() + 3_600_000);
+		const heard = async (sound: Parameters<typeof Sounds.play>[0]): Promise<number> => {
+			Sounds.play(sound);
+			await jest.advanceTimersByTimeAsync(LATER_MS);
+			return lastPlayer().volume;
+		};
+		const row: number[] = [];
+		for (let step = 0; step < 30; step++) {
+			row.push(await heard("token"));
+		}
+
+		expect(row.slice(0, 3)).toEqual([
+			1,
+			1,
+			1
+		]);
+		expect(row[4]).toBeLessThan(row[3]);
+		expect(row[3]).toBeGreaterThan(0.85);
+		expect(Math.min(...row)).toBe(row.at(-1));
+		expect(row.at(-1)).toBeGreaterThan(0.5);
+		expect(await heard("dashSand")).toBeLessThan(1);
+
+		await jest.advanceTimersByTimeAsync(120_000);
+		Sounds.play("dashSand");
+		await jest.advanceTimersByTimeAsync(LATER_MS);
+		expect(lastPlayer().volume).toBe(1);
+	});
+
+	it("never softens the blows of a fight", async () => {
+		for (let blow = 0; blow < 10; blow++) {
+			Sounds.play("blade");
+			await jest.advanceTimersByTimeAsync(LATER_MS);
+		}
+		expect(lastPlayer().volume).toBe(1);
+		Sounds.endFight();
+	});
+
 	it("is heard once when two parts of a screen ask for it together", async () => {
 		Sounds.play("page");
 		Sounds.play("page");
