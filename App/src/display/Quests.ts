@@ -1,6 +1,7 @@
 import {
 	QuestProgress, QuestStepObjective
 } from "ws-packets/src/objects/Quest";
+import { plainStory } from "@/src/display/Markdown";
 import { joinLines } from "@/src/display/Paragraphs";
 import { i18n } from "@/src/translations/i18n";
 
@@ -45,8 +46,9 @@ export function isQuestCompleted(quest: QuestProgress): boolean {
 	return done >= total;
 }
 
+/** A row title or a caption, already set in its own weight: the emphasis of what it names is dropped, not shown as marks. */
 export function questStepLabel(quest: StepQuest, stepIndex: number): string {
-	return i18n.t(`${questKey(quest)}.steps.${quest.steps[stepIndex]}.label`, quest.hintValues);
+	return plainStory(i18n.t(`${questKey(quest)}.steps.${quest.steps[stepIndex]}.label`, quest.hintValues));
 }
 
 /** How far the player is in the current step: a line for each material to gather, or for what the step counts. */
