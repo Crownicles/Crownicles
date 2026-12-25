@@ -40,3 +40,11 @@ test("theme: the mail announces the real duration of its link, which ends before
 		for (const body of [magicLinkContinuationBody, magicLinkContinuationBodyHtml]) assert.match(body, new RegExp(`\\b${minutes}\\b`, "u"), locale);
 	}
 });
+
+test("theme: the plain page covers the photo Keycloak paints on the body, seen beside the column of a wide screen", () => {
+	const css = readFileSync(new URL("../theme/login/resources/css/crownicles.css", import.meta.url), "utf8");
+	const [, selectors] = css.match(/^html,\n([^{]+)\{\n\tbackground: var\(--crownicles-paper\) !important;/mu);
+
+	// Keycloak puts `login-pf` on the html element, not on the body.
+	assert.ok(selectors.split(",").map(selector => selector.trim()).includes("body"));
+});

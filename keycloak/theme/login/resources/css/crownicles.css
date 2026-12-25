@@ -37,7 +37,7 @@
 
 /* PatternFly paints a photo background and a dark page: both are replaced by plain paper. */
 html,
-body.login-pf,
+body,
 .login-pf-page,
 #kc-container,
 #kc-container-wrapper {
@@ -46,7 +46,7 @@ body.login-pf,
 	font-family: var(--crownicles-font);
 }
 
-body.login-pf {
+body {
 	-webkit-font-smoothing: antialiased;
 }
 
