@@ -7,13 +7,37 @@ import {
 import {
 	ITEM_UPGRADE_ARTISANS, ItemUpgradeRes
 } from "ws-packets/src/fromServer/report/ItemUpgradeRes";
+import { ItemUpgradeGain } from "ws-packets/src/fromServer/collectors/families/CityCollectors";
+import { MainItem } from "ws-packets/src/objects/MainItem";
+import { gainOf } from "@/src/store/AnnouncedUpgrade";
+import { ItemUpgrade } from "@/src/store/useItemUpgradeOutcome";
 import { ItemUpgradeOutcome } from "@/src/collectors/ItemUpgradeOutcome";
 import { BeyondReachStory } from "@/src/collectors/CityItemStories";
 
-function outcome(overrides: Partial<ItemUpgradeRes>): ItemUpgradeRes {
-	return {
+function outcome(overrides: Partial<ItemUpgradeRes>, gain?: ItemUpgradeGain): ItemUpgrade {
+	const packet = {
 		artisan: ITEM_UPGRADE_ARTISANS.BLACKSMITH, itemId: 10, itemCategory: 0, itemLevel: 3, moneySpent: 5_775, ...overrides
 	} as ItemUpgradeRes;
+	return {
+		packet, ...gain ? { gain } : {}
+	};
+}
+
+function mainItem(itemLevel: number, attack: number): MainItem {
+	const none = {
+		baseValue: 0, upgradeValue: 0, maxValue: 999
+	};
+	return {
+		id: 10,
+		rarity: 2,
+		itemCategory: 0,
+		itemLevel,
+		attack: {
+			baseValue: 24, upgradeValue: attack - 24, maxValue: 999
+		},
+		defense: none,
+		speed: none
+	};
 }
 
 describe("item upgrade celebration", () => {
@@ -25,6 +49,30 @@ describe("item upgrade celebration", () => {
 		expect(screen.getByText(/^Niveau 3 atteint pour 5\s775/u)).toBeTruthy();
 		fireEvent.press(screen.getByText("Continuer"));
 		expect(onContinue).toHaveBeenCalled();
+	});
+
+	it("reminds what the item gained, when the craftsman announced it", async () => {
+		const gain = {
+			current: mainItem(2, 24), upgraded: mainItem(3, 27)
+		};
+		const { rerender } = await render(<ItemUpgradeOutcome outcome={outcome({}, gain)} onContinue={jest.fn()} />);
+		expect(screen.getByText("24")).toBeTruthy();
+		expect(screen.getByText("27")).toBeTruthy();
+		expect(screen.getByText("+3")).toBeTruthy();
+
+		await rerender(<ItemUpgradeOutcome outcome={outcome({})} onContinue={jest.fn()} />);
+		expect(screen.queryByTestId("item-details")).toBeNull();
+	});
+
+	it("never tells the gain announced for another item or another level", () => {
+		const gain = {
+			current: mainItem(2, 24), upgraded: mainItem(3, 27)
+		};
+		expect(gainOf(outcome({}).packet, gain)).toBe(gain);
+		expect(gainOf(outcome({ itemLevel: 4 }).packet, gain)).toBeUndefined();
+		expect(gainOf(outcome({ itemId: 11 }).packet, gain)).toBeUndefined();
+		expect(gainOf(outcome({ itemCategory: 1 }).packet, gain)).toBeUndefined();
+		expect(gainOf(outcome({}).packet, undefined)).toBeUndefined();
 	});
 
 	it("names the gems the royal blacksmith asked for, and no price at home", async () => {

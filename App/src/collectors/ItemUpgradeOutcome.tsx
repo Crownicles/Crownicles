@@ -6,6 +6,8 @@ import {
 	cityItemIconPath, cityItemName
 } from "@/src/collectors/CityItemPresentation";
 import { CelebrationModal } from "@/src/components/UnlockCelebration";
+import { UpgradeGain } from "@/src/components/UpgradeGain";
+import { ItemUpgrade } from "@/src/store/useItemUpgradeOutcome";
 import { ActionBanner } from "@/src/design/Sections";
 import { Check } from "@/src/design/FightIcons";
 import {
@@ -29,9 +31,11 @@ function upgradeDescription(outcome: ItemUpgradeRes): string {
 
 /** A level gained is celebrated like a new home: the item rises over its halo, then the player moves on. */
 export function ItemUpgradeOutcome({
-	outcome, onContinue
+	outcome: {
+		packet: outcome, gain
+	}, onContinue
 }: {
-	outcome: ItemUpgradeRes; onContinue: () => void;
+	outcome: ItemUpgrade; onContinue: () => void;
 }): ReactNode {
 	return <CelebrationModal
 		onClose={onContinue}
@@ -41,6 +45,7 @@ export function ItemUpgradeOutcome({
 		description={upgradeDescription(outcome)}
 		testID="item-upgraded"
 	>
+		{gain ? <UpgradeGain gain={gain} /> : null}
 		<ActionBanner icon={Check} label={i18n.t("app:common.continue")} onPress={onContinue} />
 	</CelebrationModal>;
 }

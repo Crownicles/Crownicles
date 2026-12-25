@@ -30,7 +30,11 @@ import { CityTools } from "@/src/components/CityTools";
 import {
 	CityWithWayOut, StayScoreNote
 } from "@/src/collectors/CityWayOut";
-import { rememberPromisedHome } from "@/src/store/PromisedHome";
+import { promisedHome } from "@/src/store/PromisedHome";
+import { announcedUpgrade } from "@/src/store/AnnouncedUpgrade";
+import {
+	isUpgradeReaction, upgradeForReaction
+} from "@/src/collectors/CityUpgrades";
 import {
 	Note, Screen
 } from "@/src/design/Primitives";
@@ -365,6 +369,21 @@ export function useCityNavigation(careNeeded = true): CityNavigation {
 	};
 }
 
+/** What the page says an action brings is told again with its result, which comes without it. */
+function rememberPromises(collector: CityMenuData, index: number): void {
+	const reaction = collector.reactions[index];
+	if (!reaction || collector.data.type !== CITY_DATA_KINDS.CITY) {
+		return;
+	}
+	const { snapshot } = collector.data.data;
+	if (reaction.type === CITY_REACTION_KINDS.APARTMENT_BUY) {
+		promisedHome.remember(snapshot?.home?.elsewhere);
+	}
+	if (isUpgradeReaction(reaction)) {
+		announcedUpgrade.remember(upgradeForReaction(reaction, snapshot)?.gain);
+	}
+}
+
 export function CityMenu({
 	collector, onChoose, submitting
 }: CityMenuProps): ReactNode {
@@ -385,9 +404,7 @@ export function CityMenu({
 		if (collector.reactions[index]?.type !== CITY_REACTION_KINDS.EXIT) {
 			scroll.keep();
 		}
-		if (collector.reactions[index]?.type === CITY_REACTION_KINDS.APARTMENT_BUY && collector.data.type === CITY_DATA_KINDS.CITY) {
-			rememberPromisedHome(collector.data.data.snapshot?.home?.elsewhere);
-		}
+		rememberPromises(collector, index);
 		onChoose(index);
 	};
 	if (collector.data.type !== CITY_DATA_KINDS.CITY) {

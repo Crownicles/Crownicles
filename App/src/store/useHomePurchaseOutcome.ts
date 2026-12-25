@@ -8,7 +8,7 @@ import {
 	GAME_ENTITIES, gameKey
 } from "@/src/store/GameEntities";
 import {
-	PromisedHome, takePromisedHome
+	PromisedHome, promisedHome
 } from "@/src/store/PromisedHome";
 
 export type HomePurchase = {
@@ -26,7 +26,7 @@ export function useHomePurchaseOutcome(): HomePurchaseState {
 	const [outcome, setOutcome] = useState<HomePurchase | null>(null);
 	const queryClient = useQueryClient();
 	useEffect(() => WebSocketClient.getInstance().registerPushedPacketHandler<HomePurchaseRes>(HomePurchaseRes.wireName, packet => {
-		const home = takePromisedHome();
+		const home = promisedHome.take();
 		setOutcome({
 			packet, ...home ? { home } : {}
 		});
