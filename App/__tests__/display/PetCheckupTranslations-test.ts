@@ -84,9 +84,18 @@ describe("vet checkup in French", () => {
 		const { expeditions } = petCheckupSummary(checkup({
 			likedExpeditionTypes: ["coast"], dislikedExpeditionTypes: ["swamp"]
 		}));
-		expect(expeditions.liked).toContain(frenchModels.biomes.coast);
-		expect(expeditions.disliked).toContain(frenchModels.biomes.swamp);
+		expect(expeditions?.liked).toContain(frenchModels.biomes.coast);
+		expect(expeditions?.disliked).toContain(frenchModels.biomes.swamp);
 		expect(JSON.stringify(expeditions)).not.toContain("models:");
+	});
+
+	it("leaves out the biomes of a newer server instead of showing their identifier", () => {
+		const { expeditions } = petCheckupSummary(checkup({
+			likedExpeditionTypes: ["volcano", "coast"], dislikedExpeditionTypes: ["volcano"]
+		}));
+		expect(expeditions?.liked).toContain(frenchModels.biomes.coast);
+		expect(JSON.stringify(expeditions)).not.toContain("volcano");
+		expect(expeditions?.disliked).toBeUndefined();
 	});
 
 	it("starts the advice with the pet's name, as the vet's sentence goes on from it", () => {

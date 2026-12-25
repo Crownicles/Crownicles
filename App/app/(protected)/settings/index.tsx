@@ -378,6 +378,7 @@ function AboutSettings(): ReactNode {
 			<SwitchRow label={i18n.t("app:settings.developerMode")} value={preferences.getDevMode()} onChange={preferences.setDevMode} />
 			{preferences.getDevMode() ? <DeveloperTools /> : null}
 		</ExpandableList>
+		<Note>{i18n.t("app:settings.legal.illustrations")}</Note>
 		{legalLinkFailed ? <Refusal>{i18n.t("app:settings.legal.openFailed")}</Refusal> : null}
 	</>;
 }

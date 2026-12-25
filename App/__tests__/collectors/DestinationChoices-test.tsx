@@ -24,7 +24,7 @@ jest.mock("@/src/translations/i18n", () => ({
 				case "app:collector.choices.destinationBiomes":
 					return `${options?.destination}\n${options?.duration} · ${options?.biomes}`;
 				case "app:collector.choices.destination":
-					return `${options?.destination} (${options?.duration})`;
+					return `${options?.destination}\n${options?.duration}`;
 				case "app:expedition.locationName":
 					return `${options?.icon} ${options?.name}`;
 				default:
@@ -95,20 +95,23 @@ describe("destination choices", () => {
 		expect(onChoose).toHaveBeenCalledWith(0);
 	});
 
-	it("keeps the emoji and the duration when no biome is sent", async () => {
-		await renderDestination([]);
-		expect(screen.queryByTestId(/^biome-/)).toBeNull();
-		expect(screen.getByText(`${PLACE} (120 min)`)).toBeTruthy();
+	it("leaves out a biome this version does not know, on screen and aloud, and shows the others", async () => {
+		await renderDestination(["volcano", "forest"]);
+		expect(screen.getByTestId("biome-forest")).toBeTruthy();
+		expect(screen.queryByTestId("biome-split")).toBeNull();
+		expect(screen.getByRole("button", { name: /models:biomes\.forest/ }).props.accessibilityLabel).not.toContain("volcano");
 	});
 
 	it.each([
-		["a biome this version does not know", ["forest", "volcano"]],
-		["a name every object carries", ["toString"]]
-	])("keeps the emoji and the written terrains for %s", async (_case, biomes) => {
+		["the only biome is unknown", ["volcano"]],
+		["the biome has a name every object carries", ["toString"]],
+		["no biome is sent", []]
+	])("keeps the emoji, the place and how far it is when %s", async (_case, biomes) => {
 		await renderDestination(biomes);
 		expect(screen.queryByTestId(/^biome-/)).toBeNull();
 		expect(screen.getByText(PLACE)).toBeTruthy();
-		expect(screen.getByText(/^120 min · /)).toBeTruthy();
+		expect(screen.getByText("120 min")).toBeTruthy();
+		expect(screen.getByRole("button", { name: new RegExp(PLACE) }).props.accessibilityLabel).toBe(`🌲 ${PLACE}\n120 min`);
 	});
 
 	it("dims the landscape in the dark theme only", async () => {

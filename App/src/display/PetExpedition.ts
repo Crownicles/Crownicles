@@ -23,17 +23,46 @@ export function expeditionPetLabel(pet: PetBasicInfo): string {
 	});
 }
 
-/** The destination's own name, without its landscape emoji: a location mixing several biomes names each of its expeditions after the explored one. */
-export function expeditionLocationTitle(location: ExpeditionLocation): string {
-	const name = location.mapLocationId === undefined
-		? i18n.t(`models:biomes.${location.locationType}`)
-		: i18n.t(`commands:petExpedition.mapLocationExpeditions.${location.mapLocationId}`, { context: location.locationType });
-	return location.isDistantExpedition ? i18n.t("commands:petExpedition.distantExpeditionPrefix", { location: name }) : name;
-}
-
 /** Some packets carry a biome as a plain string: only a biome this app knows can be named. */
 export function isExpeditionLocationType(value: string): value is ExpeditionLocationType {
 	return Object.values<string>(EXPEDITION_LOCATION_TYPES).includes(value);
+}
+
+function mapLocationExpeditionKey(mapLocationId: number): string {
+	return `commands:petExpedition.mapLocationExpeditions.${mapLocationId}`;
+}
+
+function knownBiomeTitle({
+	mapLocationId, locationType
+}: ExpeditionLocation): string {
+	return mapLocationId === undefined
+		? i18n.t(`models:biomes.${locationType}`)
+		: i18n.t(mapLocationExpeditionKey(mapLocationId), { context: locationType });
+}
+
+/** A newer server may send a biome this app does not know: the place is then named by the most precise text there is. */
+function unknownBiomeTitle({
+	mapLocationId, locationType
+}: ExpeditionLocation): string {
+	const keys = mapLocationId === undefined
+		? [`models:biomes.${locationType}`]
+		: [
+			`${mapLocationExpeditionKey(mapLocationId)}_${locationType}`,
+			mapLocationExpeditionKey(mapLocationId),
+			`models:map_locations.${mapLocationId}.name`
+		];
+	return i18n.t(keys.find(key => i18n.exists(key)) ?? "app:expedition.destination");
+}
+
+/** The destination's own name, without its landscape emoji: a location mixing several biomes names each of its expeditions after the explored one. */
+export function expeditionLocationTitle(location: ExpeditionLocation): string {
+	const name = isExpeditionLocationType(location.locationType) ? knownBiomeTitle(location) : unknownBiomeTitle(location);
+	return location.isDistantExpedition ? i18n.t("commands:petExpedition.distantExpeditionPrefix", { location: name }) : name;
+}
+
+/** What is left of a list of biomes once those of a newer server are left out: they have no name nor image here. */
+export function knownBiomes(biomes: readonly string[]): ExpeditionLocationType[] {
+	return biomes.filter(isExpeditionLocationType);
 }
 
 /** A biome with its landscape emoji, as the expedition screens name it. */
@@ -44,7 +73,7 @@ export function biomeName(biome: ExpeditionLocationType): string {
 }
 
 export function expeditionLocationIcon(location: ExpeditionLocation): string {
-	return AppIcons.getIcon(`expedition.locations.${location.locationType}`);
+	return AppIcons.getIconOrNull(`expedition.locations.${location.locationType}`) ?? AppIcons.getIcon("expedition.map");
 }
 
 export function expeditionLocationName(location: ExpeditionLocation): string {

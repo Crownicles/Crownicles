@@ -114,8 +114,12 @@ function CheckupReport({ packet }: { packet: ShopPetCheckupRes }): ReactNode {
 			<SectionHeader>{i18n.t("app:city.checkup.headers.combat")}</SectionHeader>
 			<View style={styles.paragraphs}>{summary.fightEffects.map(effect => <Story key={effect}>{effect}</Story>)}</View>
 
-			<SectionHeader>{i18n.t("app:city.checkup.headers.expeditions")}</SectionHeader>
-			<CheckupAffinities affinities={summary.expeditions} />
+			{summary.expeditions && (
+				<>
+					<SectionHeader>{i18n.t("app:city.checkup.headers.expeditions")}</SectionHeader>
+					<CheckupAffinities affinities={summary.expeditions} />
+				</>
+			)}
 			{summary.dwarfAside !== "" && (
 				<>
 					<SectionHeader>{i18n.t("app:city.checkup.headers.dwarf")}</SectionHeader>

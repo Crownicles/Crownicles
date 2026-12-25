@@ -168,6 +168,9 @@ export type FightEnd = {
 	loser: FightParticipant & {
 		finalEnergy: number; maxEnergy: number;
 	};
+
+	/** The player lost by not choosing an action in time. Absent from an older server, and never said of the opponent. */
+	outOfTime?: true;
 	draw: boolean;
 	turns: number;
 };

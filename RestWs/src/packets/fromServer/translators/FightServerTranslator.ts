@@ -125,6 +125,7 @@ export default class FightServerTranslator {
 			loser: {
 				...await fightParticipant(context, packet.looser), finalEnergy: packet.looser.finalEnergy, maxEnergy: packet.looser.maxEnergy
 			},
+			...packet.looser.outOfTime && packet.looser.keycloakId === context.keycloakId ? { outOfTime: true } : {},
 			draw: packet.draw,
 			turns: packet.turns
 		} });

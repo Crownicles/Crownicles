@@ -462,7 +462,7 @@ export class FightView {
 		const endCallback: EndCallback = async (collector, response) => {
 			const reaction = collector.getFirstReaction();
 			if (!reaction) {
-				playerFighter.kill();
+				playerFighter.forfeitOutOfTime();
 				await this.fightController.endFight(response, false);
 			}
 			else {
@@ -525,7 +525,8 @@ export class FightView {
 				keycloakId: loser instanceof MonsterFighter ? undefined : loser.player.keycloakId,
 				monsterId: loser instanceof MonsterFighter ? loser.monster.id : undefined,
 				finalEnergy: loser.getEnergy(),
-				maxEnergy: loser.getMaxEnergy()
+				maxEnergy: loser.getMaxEnergy(),
+				...loser instanceof PlayerFighter && loser.isOutOfTime() ? { outOfTime: true } : {}
 			},
 			draw,
 			turns: this.fightController.turn,

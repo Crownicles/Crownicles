@@ -72,6 +72,15 @@ export function useCompactFight(): boolean {
 	return (measured ?? window) < ROOMY_BATTLE_HEIGHT;
 }
 
+/** The space kept on both sides of the battle, which the result crosses to draw its line from edge to edge. */
+export const BATTLE_INSET = {
+	ROOMY: Theme.spacing.xl, COMPACT: 12
+} as const;
+
+export function useBattleInset(): number {
+	return useCompactFight() ? BATTLE_INSET.COMPACT : BATTLE_INSET.ROOMY;
+}
+
 const URGENT_REMAINING_SECONDS = 10;
 
 /** The time left to act, in red once it runs out. */

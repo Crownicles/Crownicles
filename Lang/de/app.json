@@ -450,6 +450,7 @@
     "legal": {
       "privacy": "Datenschutzerklärung",
       "terms": "Nutzungsbedingungen",
+      "illustrations": "Illustrationen am Kampfende: macrovector (Freepik)",
       "openFailed": "Das Dokument konnte nicht geöffnet werden. Tippen Sie erneut auf den Link."
     },
     "ping": "Ping",
@@ -642,7 +643,7 @@
       "lotteryEasy": "Kleine Belohnung",
       "lotteryMedium": "Mittlere Belohnung",
       "lotteryHard": "Große Belohnung",
-      "destination": "{{destination}} ({{duration}})",
+      "destination": "{{destination}}\n{{duration}}",
       "destinationBiomes": "{{destination}}\n{{duration}} · {{biomes}}",
       "stayInCity": "In der Stadt bleiben"
     },
@@ -1703,7 +1704,15 @@
     "critical": "Kritisch",
     "missed": "Verfehlt",
     "noEffect": "Wirkungslos",
-    "finishedAgainst": "Gegen {{opponent}} · {{turns}}",
+    "summary": {
+      "victory_one": "Sie haben {{opponent}} in {{count}} Runde besiegt.",
+      "victory_other": "Sie haben {{opponent}} in {{count}} Runden besiegt.",
+      "draw_one": "Niemand hat in {{count}} Runde nachgegeben.",
+      "draw_other": "Niemand hat in {{count}} Runden nachgegeben.",
+      "defeat_one": "{{opponent}} gewinnt in {{count}} Runde.",
+      "defeat_other": "{{opponent}} gewinnt in {{count}} Runden.",
+      "outOfTime": "Sie haben nicht gespielt, bevor die Zeit abgelaufen war."
+    },
     "returnToArena": "Zurück zur Arena",
     "monsterReward": {
       "experience": "Erfahrung",

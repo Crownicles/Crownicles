@@ -25,9 +25,8 @@ import { Theme } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 import { clockTime } from "@/src/display/Clock";
 import { TwemojiText } from "@/src/design/TwemojiText";
-import {
-	BiomeScenery, hasBiomeScenery
-} from "@/src/components/BiomeScenery";
+import { BiomeScenery } from "@/src/components/BiomeScenery";
+import { knownBiomes } from "@/src/display/PetExpedition";
 import {
 	destinationDuration, destinationName, isDestinationReaction
 } from "@/src/display/Destinations";
@@ -131,14 +130,17 @@ export function countdownLabel(secondsLeft: number, submitting: boolean): string
 
 /** A place shows the landscapes its label names, so only its name and how far it is are left to read. */
 function choiceScenery(reaction: IndexedChoice["reaction"]): ChoiceScenery | undefined {
-	if (!isDestinationReaction(reaction) || !hasBiomeScenery(reaction.data.biomes)) {
+	if (!isDestinationReaction(reaction)) {
 		return undefined;
 	}
-	return {
-		picture: <BiomeScenery biomes={reaction.data.biomes} />,
-		name: destinationName(reaction.data),
-		detail: destinationDuration(reaction.data)
-	};
+	const biomes = knownBiomes(reaction.data.biomes);
+	return biomes.length > 0
+		? {
+			picture: <BiomeScenery biomes={biomes} />,
+			name: destinationName(reaction.data),
+			detail: destinationDuration(reaction.data)
+		}
+		: undefined;
 }
 
 function CollectorChoiceRow({

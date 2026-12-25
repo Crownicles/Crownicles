@@ -81,8 +81,8 @@ describe("petCheckupSummary", () => {
 			likedExpeditionTypes: ["forest"],
 			dislikedExpeditionTypes: ["desert"]
 		}));
-		expect(summary.expeditions.liked).toContain("icon:expedition.locations.forest");
-		expect(summary.expeditions.disliked).toContain("icon:expedition.locations.desert");
+		expect(summary.expeditions?.liked).toContain("icon:expedition.locations.forest");
+		expect(summary.expeditions?.disliked).toContain("icon:expedition.locations.desert");
 	});
 
 	it("leaves the dwarf aside empty when no dwarf is around", () => {

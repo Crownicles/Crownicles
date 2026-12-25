@@ -450,6 +450,7 @@
     "legal": {
       "privacy": "Kebijakan privasi",
       "terms": "Ketentuan penggunaan",
+      "illustrations": "Ilustrasi akhir pertarungan: macrovector (Freepik)",
       "openFailed": "Dokumen tidak dapat dibuka. Coba lagi dengan memilih tautannya."
     },
     "ping": "Ping",
@@ -642,7 +643,7 @@
       "lotteryEasy": "Hadiah kecil",
       "lotteryMedium": "Hadiah sedang",
       "lotteryHard": "Hadiah besar",
-      "destination": "{{destination}} ({{duration}})",
+      "destination": "{{destination}}\n{{duration}}",
       "destinationBiomes": "{{destination}}\n{{duration}} · {{biomes}}",
       "stayInCity": "Tetap di kota"
     },
@@ -1703,7 +1704,15 @@
     "critical": "Kritis",
     "missed": "Meleset",
     "noEffect": "Tanpa efek",
-    "finishedAgainst": "Melawan {{opponent}} · {{turns}}",
+    "summary": {
+      "victory_one": "Kamu mengalahkan {{opponent}} dalam {{count}} giliran.",
+      "victory_other": "Kamu mengalahkan {{opponent}} dalam {{count}} giliran.",
+      "draw_one": "Tidak ada yang menyerah dalam {{count}} giliran.",
+      "draw_other": "Tidak ada yang menyerah dalam {{count}} giliran.",
+      "defeat_one": "{{opponent}} menang dalam {{count}} giliran.",
+      "defeat_other": "{{opponent}} menang dalam {{count}} giliran.",
+      "outOfTime": "Kamu tidak bermain sebelum waktu habis."
+    },
     "returnToArena": "Kembali ke arena",
     "monsterReward": {
       "experience": "Pengalaman",
