@@ -368,8 +368,8 @@ a theme living in `keycloak/theme` and mounted into the container as a single th
 white paper, ink text, pill buttons, no relief. It overrides the pages that wait for a mailed link, so that they carry on
 by themselves (`js/crownicles.js`), and those whose wording is Keycloak's jargon. The same script takes away the
 space phone keyboards add after a suggested name, which Keycloak refuses and nobody sees.
-`email` inherits from `base` and replaces the layout and the wordings. Both come in the six languages of the game: a key
-added in French is added in the five others, or a German player reads French in the middle of a German page.
+`email` inherits from `base` and replaces the layout and the wordings. Both come in the seven languages of the game: a key
+added in French is added in the six others, or a German player reads French in the middle of a German page.
 
 Four things to know before editing it:
 
@@ -383,7 +383,7 @@ Four things to know before editing it:
   resources with a long `Cache-Control`, so a plain reload keeps the old CSS. Force it, or check what
   is actually served with `curl`.
 
-Pages and mails follow the player's language: the realm declares the game's six locales and defaults
+Pages and mails follow the player's language: the realm declares the game's seven locales and defaults
 to French, and the app passes `ui_locales` on every authorisation request. Mails are the exception —
 they are sent outside of any request, so Keycloak reads the user's `locale` attribute. Accounts
 created by the Discord bot carry `language` instead, so their mails fall back to French until the
