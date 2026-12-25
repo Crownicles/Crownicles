@@ -56,9 +56,10 @@ import {
 	QUEST_IDS, QuestConstants
 } from "../../../../Lib/src/constants/QuestConstants";
 import { VeilTalismanConstants } from "../../../../Lib/src/constants/VeilTalismanConstants";
+import { AlterationConstants } from "../../../../Lib/src/constants/AlterationConstants";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
-import { FIGHT_STARTING_STATE_OUTCOMES } from "../../../../Lib/src/types/FightAffection";
+import { FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES } from "../../../../Lib/src/types/FightAffection";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
 	ReactionCollectorAcceptReaction, ReactionCollectorRefuseReaction
@@ -133,7 +134,9 @@ describe("duel of the veil talisman", () => {
 				startingState: {
 					alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
 				},
-				backgroundEffects: []
+				backgroundEffects: [{
+					effect: FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN, multiplier: AlterationConstants.FRAGILE_FIGHT_DAMAGE_TAKEN_MULTIPLIER
+				}]
 			},
 			rivalIntroduced: false,
 			alreadyWounded: false
