@@ -226,6 +226,9 @@ const quickActionStylesOf = styleGroup(colors => StyleSheet.create({
 		marginTop: Theme.spacing.lg,
 		marginBottom: Theme.spacing.xs
 	},
+	quickActionHighlighted: {
+		borderColor: colors.gold, backgroundColor: colors.goldWash
+	},
 	quickAction: {
 		flex: 1,
 		minHeight: Theme.dimensions.quickActionHeight,
@@ -304,6 +307,9 @@ type QuickActionProps = {
 
 	/** How many rewards wait behind the tile, drawn as a pill on its corner. */
 	badge?: number;
+
+	/** In gold, when the game sends the player to this very button. */
+	highlighted?: boolean;
 };
 
 const buttonVariantStyles = {
@@ -603,7 +609,7 @@ function QuickActionContent({
 }
 
 function PressableQuickAction({
-	icon, children, onPress, disabled, badge
+	icon, children, onPress, disabled, badge, highlighted
 }: Required<Omit<QuickActionProps, "badge">> & Pick<QuickActionProps, "badge">): ReactNode {
 	const styles = useStyles();
 	const {
@@ -619,6 +625,7 @@ function PressableQuickAction({
 		>
 			{({ pressed }): ReactNode => <Animated.View style={[
 				styles.quickAction,
+				highlighted && styles.quickActionHighlighted,
 				pressed && styles.quickActionPressed,
 				disabled && styles.rowDisabled,
 				{ transform: [{ scale }] }
@@ -630,7 +637,7 @@ function PressableQuickAction({
 }
 
 export function QuickAction({
-	icon, children, onPress, disabled = false, badge
+	icon, children, onPress, disabled = false, badge, highlighted = false
 }: QuickActionProps): ReactNode {
 	const styles = useStyles();
 	if (!onPress) {
@@ -638,7 +645,7 @@ export function QuickAction({
 			<QuickActionContent icon={icon} label={children} {...badge ? { badge } : {}} />
 		</View>;
 	}
-	return <PressableQuickAction icon={icon} onPress={onPress} disabled={disabled} {...badge ? { badge } : {}}>{children}</PressableQuickAction>;
+	return <PressableQuickAction icon={icon} onPress={onPress} disabled={disabled} highlighted={highlighted} {...badge ? { badge } : {}}>{children}</PressableQuickAction>;
 }
 
 export function EmptyState({ children }: { children: string }): ReactNode {

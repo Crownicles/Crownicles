@@ -1558,8 +1558,7 @@
       "occupied": "Algunas peripecias llevan tiempo. Puedes acortarlas con fichas o aprovechar este momento para echar un vistazo a tus misiones y tu inventario.",
       "understood": "Entendido",
       "stayInCity": "La guía te aconseja quedarte en la ciudad por ahora: la tienda general te espera, y siempre habrá tiempo para emprender un nuevo camino.",
-      "help": "La guía del viajero responde a las preguntas que se hacen todos los candidatos. Ábrela: también es la próxima misión del rey.",
-      "openGuide": "Abrir la guía"
+      "help": "La guía del viajero responde a las preguntas que se hacen todos los candidatos. Para encontrarla, abre la pestaña $t(app:tabs.profile) en la parte inferior de la pantalla y toca $t(app:profile.titles.guide). También es la próxima misión del rey."
     },
     "fork": {
       "eyebrow": "En el camino",

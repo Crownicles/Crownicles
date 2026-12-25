@@ -2,7 +2,7 @@ import {
 	ReactElement, ReactNode, useEffect, useState
 } from "react";
 import {
-	usePathname, useRouter
+	type Href, usePathname, useRouter
 } from "expo-router";
 
 /** Expo Router no longer accepts react-navigation directly since SDK 57, so the top tabs come from its own copy. */
@@ -77,6 +77,7 @@ import {
 } from "@/src/onboarding/OnboardingStage";
 import { RoyalLetter } from "@/src/onboarding/RoyalLetter";
 import { useRoyalLetter } from "@/src/store/RoyalLetterStore";
+import { ONBOARDING_MISSION_IDS } from "ws-packets/src/objects/Onboarding";
 import { ReportViewRes } from "ws-packets/src/fromServer/report/ReportViewRes";
 import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
 import { RequestState } from "@/src/store/useGameQuery";
@@ -102,6 +103,11 @@ const TABS: readonly {
 		name: JOURNEY_TABS.ARENA, title: "app:tabs.arena", icon: Swords
 	}
 ];
+
+/** The page a tab opens on. */
+function tabHome(name: string): Href {
+	return name === JOURNEY_TABS.ADVENTURE ? "/" : `/${name}` as Href;
+}
 
 /** How much of the wait for the next report has gone by; full once it can be opened, or while tokens rush there. */
 function travelProgress(report: RequestState<ReportViewRes>, currentTime: number, dashing: boolean): number | undefined {
@@ -149,7 +155,7 @@ function useEnergyProgress(followed: boolean): number | undefined {
 }
 
 function NavigatorTabBar({
-	state, position, emitter, navigateToTab, journey, hidden
+	state, position, emitter, journey, hidden
 }: MaterialTopTabBarProps & {
 	journey: Journey; hidden: boolean;
 }): ReactNode {
@@ -160,6 +166,10 @@ function NavigatorTabBar({
 		[JOURNEY_TABS.ARENA]: useEnergyProgress(state.routes.some(route => route.name === JOURNEY_TABS.ARENA))
 	};
 	const claimables = useTabClaimables();
+	const router = useRouter();
+
+	// The mission that sends to the guide marks the tab holding it, as a new page would.
+	const seeksGuide = useContest()?.missionId === ONBOARDING_MISSION_IDS.COMMAND_HELP;
 	const tabs = state.routes.flatMap(route => {
 		const tab = TABS.find(candidate => candidate.name === route.name);
 		if (!tab) {
@@ -172,7 +182,7 @@ function NavigatorTabBar({
 				name: tab.name,
 				title: i18n.t(tab.title),
 				Icon: tab.icon,
-				isNew: journey.isNew(tab.name),
+				isNew: journey.isNew(tab.name) || seeksGuide && tab.name === JOURNEY_TABS.PROFILE,
 				...ring === undefined ? {} : { progress: ring },
 				...badge > 0 ? { badge } : {}
 			}
@@ -186,8 +196,10 @@ function NavigatorTabBar({
 		const event = emitter.emit({
 			type: "tabPress", target: route.key, canPreventDefault: true
 		});
+
+		// Not `navigateToTab`: it repeats the last way in, so a sub-page once opened by a shortcut would come back at every press.
 		if (!event.defaultPrevented) {
-			navigateToTab(route.key);
+			router.navigate(tabHome(name));
 		}
 	};
 	return <CapsuleTabBar tabs={tabs} focused={state.routes[state.index].name} position={position} onSelect={select} hidden={hidden} />;

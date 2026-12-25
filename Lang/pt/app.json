@@ -1558,8 +1558,7 @@
       "occupied": "Certos contratempos levam tempo. Você pode encurtá-los com fichas ou aproveitar este momento para consultar suas missões e seu inventário.",
       "understood": "Entendi",
       "stayInCity": "A guia aconselha você a ficar na cidade por enquanto: a loja geral espera por você, e sempre haverá tempo para seguir uma nova estrada mais tarde.",
-      "help": "O guia do viajante responde às perguntas que todos os candidatos fazem. Abra-o: é também a próxima missão do rei.",
-      "openGuide": "Abrir o guia"
+      "help": "O guia do viajante responde às perguntas que todos os candidatos fazem. Para encontrá-lo, abra a aba $t(app:tabs.profile) na parte inferior da tela e toque em $t(app:profile.titles.guide). É também a próxima missão do rei."
     },
     "fork": {
       "eyebrow": "Na estrada",

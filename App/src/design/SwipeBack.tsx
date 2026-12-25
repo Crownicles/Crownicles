@@ -107,8 +107,11 @@ export function SwipeBack({
 	// A sub-page left open in another tab must not hold the paging of the tab on screen.
 	useFocusEffect(useCallback(() => {
 		reportDepth?.(1);
+
+		// Closed by a drag, a page some tab still holds was left off the screen: coming back to it would show nothing.
+		translateX.setValue(0);
 		return (): void => reportDepth?.(-1);
-	}, [reportDepth]));
+	}, [reportDepth, translateX]));
 	useFocusEffect(useCallback(() => {
 		const listener = BackHandler.addEventListener("hardwareBackPress", () => {
 			onClose();

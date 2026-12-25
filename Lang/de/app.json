@@ -1558,8 +1558,7 @@
       "occupied": "Manche Zwischenfälle brauchen Zeit. Sie können sie mit Token abkürzen oder die Gelegenheit nutzen, um Ihre Missionen und Ihr Inventar durchzusehen.",
       "understood": "Verstanden",
       "stayInCity": "Die Reiseführerin rät Ihnen, vorerst in der Stadt zu bleiben: Der Gemischtwarenladen wartet auf Sie, und eine neue Straße können Sie später immer noch einschlagen.",
-      "help": "Der Reiseführer beantwortet die Fragen, die sich alle Teilnehmer stellen. Öffnen Sie ihn: Das ist auch die nächste Mission des Königs.",
-      "openGuide": "Reiseführer öffnen"
+      "help": "Der Reiseführer beantwortet die Fragen, die sich alle Teilnehmer stellen. Sie finden ihn, indem Sie unten auf dem Bildschirm den Reiter $t(app:tabs.profile) öffnen und dann auf $t(app:profile.titles.guide) tippen. Das ist auch die nächste Mission des Königs."
     },
     "fork": {
       "eyebrow": "Unterwegs",

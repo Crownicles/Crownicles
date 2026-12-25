@@ -1558,8 +1558,7 @@
       "occupied": "Some mishaps take time. You can cut them short with tokens, or use this moment to look through your missions and inventory.",
       "understood": "Got it",
       "stayInCity": "The guide advises you to stay in the city for now: the general store awaits you, and there will always be time for a new road later.",
-      "help": "The traveler's guide answers the questions every contestant asks. Open it: it's also the king's next mission.",
-      "openGuide": "Open the guide"
+      "help": "The traveler's guide answers the questions every contestant asks. To find it, open the $t(app:tabs.profile) tab at the bottom of the screen, then tap $t(app:profile.titles.guide). It's also the king's next mission."
     },
     "fork": {
       "eyebrow": "On the road",

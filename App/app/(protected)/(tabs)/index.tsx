@@ -943,7 +943,7 @@ function unseen(moments: OnboardingMoments, moment: OnboardingMoment): boolean {
 }
 
 /**
- * While the contest runs, the guide leads to the first mission and to the help, then explains once what a token does,
+ * While the contest runs, the guide leads to the first mission and says where the help is, then explains once what a token does,
  * and once why a mishap holds the traveller back.
  */
 function ContestTips({
@@ -968,13 +968,7 @@ function ContestTips({
 			/>
 			: null}
 		{missionId === ONBOARDING_MISSION_IDS.COMMAND_HELP
-			? <GuideTip
-				text={i18n.t("app:contest.tips.help")}
-				action={{
-					label: i18n.t("app:contest.tips.openGuide"), onPress: (): void => router.navigate("/profile/guide")
-				}}
-				testID="guide-tip-help"
-			/>
+			? <GuideTip text={i18n.t("app:contest.tips.help")} testID="guide-tip-help" />
 			: null}
 		{tokenTip ? <GuideTip text={i18n.t("app:contest.tips.tokens")} testID="guide-tip-tokens" /> : null}
 		{occupiedTip

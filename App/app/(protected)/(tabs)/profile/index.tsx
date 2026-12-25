@@ -8,6 +8,7 @@ import {
 	ActivityIndicator, View
 } from "react-native";
 import { RequestState } from "@/src/store/useGameQuery";
+import { ONBOARDING_MISSION_IDS } from "ws-packets/src/objects/Onboarding";
 import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
 import {
 	ProfilePage, ProfileView
@@ -81,6 +82,7 @@ function ProfileDetails({
 	const beginner = useJourney().nextStep !== null;
 	const pages = beginner ? PROFILE_PAGES.filter(entry => entry.page !== "unlock") : PROFILE_PAGES;
 	const dailyBonusToClaim = useDailyBonusToClaim();
+	const seeksGuide = useContest()?.missionId === ONBOARDING_MISSION_IDS.COMMAND_HELP;
 	return <ProfileView profile={profile} onPage={onPage} lead={<>
 		<ProfileGuide />
 		<QuickActions>
@@ -88,6 +90,7 @@ function ProfileDetails({
 				key={entry.page}
 				icon={AppIcons.getIcon(entry.icon)}
 				badge={entry.page === "inventory" ? dailyBonusToClaim : 0}
+				highlighted={seeksGuide && entry.page === "guide"}
 				onPress={(): void => onPage(entry.page)}
 			>{i18n.t(`app:profile.titles.${entry.page}`)}</QuickAction>)}
 		</QuickActions>

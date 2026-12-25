@@ -1558,8 +1558,7 @@
       "occupied": "Certe peripezie richiedono tempo. Potete abbreviarle con dei gettoni, oppure approfittarne per dare un'occhiata alle vostre missioni e al vostro inventario.",
       "understood": "Capito",
       "stayInCity": "La guida vi consiglia di restare in città per ora: l'emporio vi aspetta, e ci sarà sempre tempo per una nuova strada.",
-      "help": "La guida del viaggiatore risponde alle domande che si pongono tutti i candidati. Apritela: è anche la prossima missione del re.",
-      "openGuide": "Apri la guida"
+      "help": "La guida del viaggiatore risponde alle domande che si pongono tutti i candidati. Per trovarla, aprite la scheda $t(app:tabs.profile) in fondo allo schermo, poi toccate $t(app:profile.titles.guide). È anche la prossima missione del re."
     },
     "fork": {
       "eyebrow": "Sulla strada",

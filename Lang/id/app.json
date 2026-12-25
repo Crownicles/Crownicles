@@ -1558,8 +1558,7 @@
       "occupied": "Beberapa kejadian butuh waktu. Kamu bisa mempersingkatnya dengan token, atau memanfaatkan saat ini untuk melihat misi dan inventarismu.",
       "understood": "Mengerti",
       "stayInCity": "Sang pemandu menyarankanmu tetap di kota untuk saat ini: toko serba ada menantimu, dan jalan baru selalu bisa ditempuh nanti.",
-      "help": "Panduan pengelana menjawab pertanyaan yang ada di benak semua peserta. Bukalah: itu juga misi raja berikutnya.",
-      "openGuide": "Buka panduan"
+      "help": "Panduan pengelana menjawab pertanyaan yang ada di benak semua peserta. Untuk menemukannya, buka tab $t(app:tabs.profile) di bagian bawah layar, lalu sentuh $t(app:profile.titles.guide). Itu juga misi raja berikutnya."
     },
     "fork": {
       "eyebrow": "Di perjalanan",

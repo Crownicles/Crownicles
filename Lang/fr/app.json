@@ -1558,8 +1558,7 @@
       "occupied": "Certaines péripéties prennent du temps. Vous pouvez les écourter avec des jetons, ou profiter de ce moment pour parcourir vos missions et votre inventaire.",
       "understood": "Compris",
       "stayInCity": "La guide vous conseille de rester en ville pour l'instant : le magasin général vous attend, et une nouvelle route se prendra toujours plus tard.",
-      "help": "Le guide du voyageur répond aux questions que se posent tous les candidats. Ouvrez-le : c'est aussi la prochaine mission du roi.",
-      "openGuide": "Ouvrir le guide"
+      "help": "Le guide du voyageur répond aux questions que se posent tous les candidats. Pour le trouver, ouvrez l'onglet $t(app:tabs.profile) en bas de l'écran, puis touchez $t(app:profile.titles.guide). C'est aussi la prochaine mission du roi."
     },
     "fork": {
       "eyebrow": "Sur la route",
