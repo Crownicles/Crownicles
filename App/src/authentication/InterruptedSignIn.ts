@@ -34,6 +34,7 @@ const LIFETIME_MS = 30 * 60_000;
 /** The sign-in this very process started: its answer goes to whoever awaits it, never through here. */
 let ownState: string | null = null;
 let lastReturn: SignInReturn | null = null;
+const returnListeners = new Set<() => void>();
 
 function parsed(stored: string | null): StoredSignIn | null {
 	if (!stored) {
@@ -70,33 +71,43 @@ export async function forgetSignIn(): Promise<void> {
 
 /** Keeps the answer the app was opened with, for the login screen to finish the sign-in. */
 export function signInReturned(answer: SignInReturn): void {
-	if (answer.state && answer.state !== ownState) {
-		lastReturn = answer;
+	if (!answer.state || answer.state === ownState) {
+		return;
+	}
+	lastReturn = answer;
+	for (const listener of returnListeners) {
+		listener();
 	}
 }
 
+/** The answer can also come once the login screen is there: the player opened the app first, then went back to the browser. */
+export function onSignInReturned(listener: () => void): () => void {
+	returnListeners.add(listener);
+	return (): void => {
+		returnListeners.delete(listener);
+	};
+}
+
 /**
- * The sign-in a previous start of the app left unfinished, handed over once: whatever comes of it, nothing is kept.
- * An answer to another request than the one kept is no answer.
+ * The sign-in a previous start of the app left unfinished. It is handed over with its code once, then forgotten; without its
+ * code it waits until it gets too old or another one starts. An answer to another request than the one kept is no answer.
  */
-export async function takeInterruptedSignIn(): Promise<InterruptedSignIn | null> {
+export async function interruptedSignIn(): Promise<InterruptedSignIn | null> {
 	const answer = lastReturn;
 	lastReturn = null;
 	const kept = parsed(await readStoredToken(STORAGE_KEY).catch((): null => null));
-	if (kept?.state === ownState && kept !== null) {
+	if (!kept || kept.state === ownState) {
 		return null;
 	}
-	if (kept) {
+	if (!isLive(kept)) {
 		await forgetSignIn();
-	}
-	if (!kept || !isLive(kept)) {
 		return null;
 	}
-	return {
-		resume: answer?.code && answer.state === kept.state
-			? {
-				code: answer.code, codeVerifier: kept.codeVerifier
-			}
-			: null
-	};
+	if (!answer?.code || answer.state !== kept.state) {
+		return { resume: null };
+	}
+	await forgetSignIn();
+	return { resume: {
+		code: answer.code, codeVerifier: kept.codeVerifier
+	} };
 }

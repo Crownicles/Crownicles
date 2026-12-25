@@ -36,11 +36,11 @@ describe("a sign-in the phone closed the app on", () => {
 		app.signInReturned({
 			state: "state", code: "code"
 		});
-		await expect(app.takeInterruptedSignIn()).resolves.toEqual({ resume: {
+		await expect(app.interruptedSignIn()).resolves.toEqual({ resume: {
 			code: "code", codeVerifier: "verifier"
 		} });
 		expect(mockStored.size).toBe(0);
-		await expect(app.takeInterruptedSignIn()).resolves.toBeNull();
+		await expect(app.interruptedSignIn()).resolves.toBeNull();
 	});
 
 	it("never trades the code of another request", async () => {
@@ -49,13 +49,23 @@ describe("a sign-in the phone closed the app on", () => {
 		app.signInReturned({
 			state: "forged", code: "code"
 		});
-		await expect(app.takeInterruptedSignIn()).resolves.toEqual({ resume: null });
-		expect(mockStored.size).toBe(0);
+		await expect(app.interruptedSignIn()).resolves.toEqual({ resume: null });
 	});
 
-	it("is known as interrupted when the player opens the app by themselves", async () => {
+	it("waits for its answer when the player opens the app before going back to the browser", async () => {
 		await startApp().rememberSignIn(KEY);
-		await expect(startApp().takeInterruptedSignIn()).resolves.toEqual({ resume: null });
+		const app = startApp();
+		await expect(app.interruptedSignIn()).resolves.toEqual({ resume: null });
+		const returned = jest.fn();
+		app.onSignInReturned(returned);
+		app.signInReturned({
+			state: "state", code: "code"
+		});
+		expect(returned).toHaveBeenCalledTimes(1);
+		await expect(app.interruptedSignIn()).resolves.toEqual({ resume: {
+			code: "code", codeVerifier: "verifier"
+		} });
+		expect(mockStored.size).toBe(0);
 	});
 
 	it("is forgotten once its link can no longer be valid", async () => {
@@ -65,7 +75,7 @@ describe("a sign-in the phone closed the app on", () => {
 		app.signInReturned({
 			state: "state", code: "code"
 		});
-		await expect(app.takeInterruptedSignIn()).resolves.toBeNull();
+		await expect(app.interruptedSignIn()).resolves.toBeNull();
 		expect(mockStored.size).toBe(0);
 	});
 
@@ -75,7 +85,7 @@ describe("a sign-in the phone closed the app on", () => {
 		app.signInReturned({
 			state: "state", code: "code"
 		});
-		await expect(app.takeInterruptedSignIn()).resolves.toBeNull();
+		await expect(app.interruptedSignIn()).resolves.toBeNull();
 		expect(mockStored.size).toBe(1);
 	});
 });

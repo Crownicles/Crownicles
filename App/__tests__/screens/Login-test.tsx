@@ -11,7 +11,7 @@ import { KeycloakOAuth2Token } from "@/src/authentication/KeycloakOAuth2Token";
 import {
 	AUTH_FAILURES, AuthFailure
 } from "@/src/authentication/AuthFailure";
-import { takeInterruptedSignIn } from "@/src/authentication/InterruptedSignIn";
+import { interruptedSignIn } from "@/src/authentication/InterruptedSignIn";
 import { accountDeletedStore } from "@/src/store/AccountDeletedStore";
 import { fakeAuthState } from "@/src/testing/fakeAuthState";
 import { AppIncompatibilityFailure } from "@/src/networking/RestApi";
@@ -29,7 +29,9 @@ jest.mock("@/src/authentication/TokenStorage", () => ({
 	writeStoredToken: jest.fn().mockResolvedValue(undefined),
 	deleteStoredToken: jest.fn().mockResolvedValue(undefined)
 }));
-jest.mock("@/src/authentication/InterruptedSignIn", () => ({ takeInterruptedSignIn: jest.fn().mockResolvedValue(null) }));
+jest.mock("@/src/authentication/InterruptedSignIn", () => ({
+	interruptedSignIn: jest.fn().mockResolvedValue(null), onSignInReturned: jest.fn(() => (): void => undefined)
+}));
 jest.mock("@/src/authentication/KeycloakAuth", () => ({
 	IDENTITY_PROVIDERS: { DISCORD: "discord" },
 	KeycloakAuth: {
@@ -67,7 +69,7 @@ describe("login screen", () => {
 	});
 
 	it("finishes the sign-in the phone closed the app on", async () => {
-		jest.mocked(takeInterruptedSignIn).mockResolvedValueOnce({ resume: {
+		jest.mocked(interruptedSignIn).mockResolvedValueOnce({ resume: {
 			code: "code", codeVerifier: "verifier"
 		} });
 		jest.mocked(KeycloakAuth.exchangeCode).mockResolvedValue({
@@ -80,7 +82,7 @@ describe("login screen", () => {
 	});
 
 	it("explains an interrupted sign-in and leads to the account that already exists", async () => {
-		jest.mocked(takeInterruptedSignIn).mockResolvedValueOnce({ resume: null });
+		jest.mocked(interruptedSignIn).mockResolvedValueOnce({ resume: null });
 		await renderLogin();
 		await waitFor(() => expect(screen.getByText("app:auth.interrupted.title")).toBeTruthy());
 		expect(screen.getByText("app:auth.withAccount")).toBeTruthy();
@@ -88,7 +90,7 @@ describe("login screen", () => {
 	});
 
 	it("explains it too when its code no longer serves", async () => {
-		jest.mocked(takeInterruptedSignIn).mockResolvedValueOnce({ resume: {
+		jest.mocked(interruptedSignIn).mockResolvedValueOnce({ resume: {
 			code: "old", codeVerifier: "verifier"
 		} });
 		jest.mocked(KeycloakAuth.exchangeCode).mockRejectedValue(new AuthFailure(AUTH_FAILURES.UNREACHABLE, "400"));

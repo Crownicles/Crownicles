@@ -10,7 +10,9 @@ import { AuthContext } from "@/src/authentication/AuthContext";
 import {
 	IDENTITY_PROVIDERS, KeycloakAuth
 } from "@/src/authentication/KeycloakAuth";
-import { takeInterruptedSignIn } from "@/src/authentication/InterruptedSignIn";
+import {
+	interruptedSignIn, onSignInReturned
+} from "@/src/authentication/InterruptedSignIn";
 import { KeycloakOAuth2Token } from "@/src/authentication/KeycloakOAuth2Token";
 import {
 	AUTH_FAILURES, AuthFailure, reasonOfUnknownError
@@ -97,7 +99,7 @@ const IDLE_STATES: ReadonlySet<AuthStateEnum> = new Set([AuthStateEnum.NO_TOKEN,
  */
 function useInterruptedSignIn({ state }: LoginAuthState, start: (authorize: Authorize) => void, onInterrupted: (notice: LoginNotice) => void): void {
 	const pickUp = useEffectEvent(async (): Promise<void> => {
-		const interrupted = await takeInterruptedSignIn();
+		const interrupted = await interruptedSignIn();
 		if (!interrupted) {
 			return;
 		}
@@ -118,9 +120,14 @@ function useInterruptedSignIn({ state }: LoginAuthState, start: (authorize: Auth
 		}));
 	});
 	useEffect(() => {
-		if (IDLE_STATES.has(state)) {
-			pickUp().catch((error: unknown) => console.error("The interrupted sign-in could not be picked up:", error));
+		if (!IDLE_STATES.has(state)) {
+			return undefined;
 		}
+		const pickUpNow = (): void => {
+			pickUp().catch((error: unknown) => console.error("The interrupted sign-in could not be picked up:", error));
+		};
+		pickUpNow();
+		return onSignInReturned(pickUpNow);
 	}, [state]);
 }
 
