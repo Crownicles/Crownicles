@@ -126,6 +126,7 @@
     "noStoredPlants": "No hay plantas en el cofre.",
     "locks": {
       "chestFull": "El cofre está lleno para esta categoría: intercambia con un objeto de los de abajo.",
+      "noRoomYet": "Tu cofre aún no tiene sitio para este tipo de objeto: mejora tu casa.",
       "inventoryFull": "Tu inventario está lleno para esta categoría: intercambia con un objeto de los de abajo."
     },
     "plantCapacity_one": "Capacidad por planta: {{count}}",
@@ -1026,6 +1027,8 @@
       "homeScreen": "Un remanso de paz para preparar tus próximas aventuras",
       "bed": "Recupera tu vida gratis en tu cama",
       "chest": "Guardar tu equipamiento y tus plantas",
+      "chestItems": "{{count}} objeto",
+      "chestItems_other": "{{count}} objetos",
       "garden": "Cultivar, regar y cosechar tus plantas",
       "upgradeStation": "Mejorar tu equipamiento con los recursos de la casa",
       "cookingScreen": "Preparar recetas y gestionar tus fogones",

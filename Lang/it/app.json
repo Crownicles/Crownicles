@@ -126,6 +126,7 @@
     "noStoredPlants": "Nessuna pianta nel forziere.",
     "locks": {
       "chestFull": "Il forziere è pieno per questa categoria: scambiate piuttosto con un oggetto qui sotto.",
+      "noRoomYet": "Il vostro forziere non ha ancora posto per questo tipo di oggetto: migliorate la vostra casa.",
       "inventoryFull": "Il vostro inventario è pieno per questa categoria: scambiate piuttosto con un oggetto qui sotto."
     },
     "plantCapacity_one": "Capienza per pianta: {{count}}",
@@ -1026,6 +1027,8 @@
       "homeScreen": "Un'oasi di pace per preparare le vostre prossime avventure",
       "bed": "Recuperate vita gratis nel vostro letto",
       "chest": "Conservare i vostri equipaggiamenti e le vostre piante",
+      "chestItems": "{{count}} oggetto",
+      "chestItems_other": "{{count}} oggetti",
       "garden": "Coltivare, annaffiare e raccogliere le vostre piante",
       "upgradeStation": "Migliorare i vostri equipaggiamenti con le risorse della casa",
       "cookingScreen": "Preparare ricette e gestire la vostra stufa",

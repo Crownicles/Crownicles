@@ -61,6 +61,9 @@ export type CityNavigationItem = {
 	iconPath: string;
 	title: string;
 	subtitle?: string;
+
+	/** Until when what waits behind the row is on hold: the row still opens, and says how long is left. */
+	restsUntil?: number;
 };
 
 export type CityInfoItem = {

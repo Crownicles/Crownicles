@@ -16,7 +16,9 @@ const TILE_SIZE = 40;
 const TILE_EMOJI_SIZE = 22;
 
 const useStyles = createStyles(colors => ({
-	list: { gap: Theme.spacing.md },
+	list: {
+		gap: Theme.spacing.md, marginBottom: Theme.spacing.md
+	},
 	row: {
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
 	},

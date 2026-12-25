@@ -126,6 +126,7 @@
     "noStoredPlants": "Keine Pflanzen in der Truhe.",
     "locks": {
       "chestFull": "Die Truhe ist in dieser Kategorie voll: Tauschen Sie lieber mit einem Gegenstand weiter unten.",
+      "noRoomYet": "Ihre Truhe hat noch keinen Platz für diese Art von Gegenstand: Verbessern Sie Ihr Haus.",
       "inventoryFull": "Ihr Inventar ist in dieser Kategorie voll: Tauschen Sie lieber mit einem Gegenstand weiter unten."
     },
     "plantCapacity_one": "Kapazität pro Pflanze: {{count}}",
@@ -1026,6 +1027,8 @@
       "homeScreen": "Ein friedlicher Ort, um Ihre nächsten Abenteuer vorzubereiten",
       "bed": "Erholen Sie sich gratis in Ihrem Bett",
       "chest": "Ausrüstung und Pflanzen lagern",
+      "chestItems": "{{count}} Gegenstand",
+      "chestItems_other": "{{count}} Gegenstände",
       "garden": "Pflanzen anbauen, gießen und ernten",
       "upgradeStation": "Ausrüstung mit den Mitteln des Hauses verbessern",
       "cookingScreen": "Rezepte zubereiten und Ihren Herd verwalten",

@@ -31,6 +31,11 @@ const waiting = (key: string, availableAt: number | undefined, now: number): Loc
 	reason: i18n.t(key, { time: formatTimeUntil(availableAt ?? now, now) }), icon: Clock3
 });
 
+/** How long until the next night, nothing once it is due. */
+export function restLock(availableAt: number | undefined, now: number): Lock | undefined {
+	return availableAt !== undefined && availableAt > now ? waiting("app:city.locks.roomCooldown", availableAt, now) : undefined;
+}
+
 type LockResolver = (snapshot: CityMobileSnapshot | undefined, now: number) => Lock | undefined;
 
 function homeLock(snapshot: CityMobileSnapshot | undefined, price: number | undefined): Lock | undefined {

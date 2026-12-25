@@ -126,6 +126,7 @@
     "noStoredPlants": "No plants in the chest.",
     "locks": {
       "chestFull": "The chest is full for this category: swap with one of the items below instead.",
+      "noRoomYet": "Your chest has no room for this kind of item yet: upgrade your house.",
       "inventoryFull": "Your inventory is full for this category: swap with one of the items below instead."
     },
     "plantCapacity_one": "Capacity per plant: {{count}}",
@@ -1026,6 +1027,8 @@
       "homeScreen": "A haven of peace to prepare for your next adventures",
       "bed": "Recover your health for free in your own bed",
       "chest": "Store your equipment and plants",
+      "chestItems": "{{count}} item",
+      "chestItems_other": "{{count}} items",
       "garden": "Grow, water and harvest your plants",
       "upgradeStation": "Upgrade your equipment with your home's resources",
       "cookingScreen": "Prepare recipes and manage your stove",

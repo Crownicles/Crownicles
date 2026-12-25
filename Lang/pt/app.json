@@ -126,6 +126,7 @@
     "noStoredPlants": "Nenhuma planta no baú.",
     "locks": {
       "chestFull": "O baú está cheio para esta categoria: em vez disso, troque com um objeto abaixo.",
+      "noRoomYet": "Seu baú ainda não tem espaço para este tipo de objeto: melhore sua casa.",
       "inventoryFull": "Seu inventário está cheio para esta categoria: em vez disso, troque com um objeto abaixo."
     },
     "plantCapacity_one": "Capacidade por planta: {{count}}",
@@ -1026,6 +1027,8 @@
       "homeScreen": "Um refúgio de paz para preparar suas próximas aventuras",
       "bed": "Recupere sua vida gratuitamente na sua cama",
       "chest": "Armazenar seus equipamentos e suas plantas",
+      "chestItems": "{{count}} objeto",
+      "chestItems_other": "{{count}} objetos",
       "garden": "Cultivar, regar e colher suas plantas",
       "upgradeStation": "Melhorar seus equipamentos com os recursos da casa",
       "cookingScreen": "Preparar receitas e gerenciar seu fogão",

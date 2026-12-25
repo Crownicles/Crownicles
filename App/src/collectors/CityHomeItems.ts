@@ -9,14 +9,21 @@ export function homeIconPath(level: number | undefined): string {
 
 type OwnedHome = NonNullable<NonNullable<CityMobileSnapshot["home"]>["owned"]>;
 
-function bedItem(home: OwnedHome): CityListItem {
+function bedItem(home: OwnedHome, snapshot: CityMobileSnapshot): CityListItem {
+	const restsUntil = snapshot.innCooldowns?.roomAvailableAt;
 	return {
-		kind: "navigation", key: "home-bed", view: "homeBed", iconPath: "city.homeUpgrades.bed", title: i18n.t("app:city.labels.bed"), subtitle: i18n.t("commands:report.city.homes.bed.menuDescription", { health: home.bedHealthRegeneration })
+		kind: "navigation",
+		key: "home-bed",
+		view: "homeBed",
+		iconPath: "city.homeUpgrades.bed",
+		title: i18n.t("app:city.labels.bed"),
+		subtitle: i18n.t("commands:report.city.homes.bed.menuDescription", { health: home.bedHealthRegeneration }),
+		...restsUntil === undefined ? {} : { restsUntil }
 	};
 }
 
 function chestItem(home: OwnedHome): CityListItem {
-	const stored = home.chestItemCount === undefined ? "" : ` · ${i18n.t("items:object", { count: home.chestItemCount })}`;
+	const stored = home.chestItemCount ? ` · ${i18n.t("app:city.subtitles.chestItems", { count: home.chestItemCount })}` : "";
 	return {
 		kind: "navigation", key: "home-chest", view: "homeChest", iconPath: "city.homeUpgrades.chest", title: i18n.t("commands:report.city.homes.chest.menuLabel"), subtitle: `${i18n.t("commands:report.city.homes.chest.menuDescription")}${stored}`
 	};
@@ -56,7 +63,7 @@ function notaryItem(): CityListItem {
 type HomeFeatureBuilder = (home: OwnedHome, snapshot: CityMobileSnapshot) => CityListItem | undefined;
 
 const HOME_FEATURE_BUILDERS: HomeFeatureBuilder[] = [
-	(home): CityListItem | undefined => home.hasBed ? bedItem(home) : undefined,
+	(home, snapshot): CityListItem | undefined => home.hasBed ? bedItem(home, snapshot) : undefined,
 	(home): CityListItem | undefined => home.hasChest ? chestItem(home) : undefined,
 	(home): CityListItem | undefined => home.hasGarden ? gardenItem(home) : undefined,
 	(home): CityListItem | undefined => home.hasCooking ? cookingItem(home) : undefined,

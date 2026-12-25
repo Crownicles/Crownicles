@@ -76,6 +76,11 @@ function transferLock(item: HomeItemSlot, source: ChestSource, data: HomeChestDa
 	if (!key) {
 		return undefined;
 	}
+	if (source === "inventory" && data.slotsPerCategory[key] === 0) {
+		return {
+			reason: i18n.t("app:homeChest.locks.noRoomYet"), icon: CircleAlert
+		};
+	}
 	const fitsRemedyPocket = "nature" in item.details && item.details.nature === ItemNature.REMEDY && data.inventoryCapacity.remedyPocketFree;
 	const full = source === "chest"
 		? !fitsRemedyPocket && countOf(data.depositableItems, item.category) >= data.inventoryCapacity[key]
@@ -279,23 +284,37 @@ function ChestPlants({
 	</>;
 }
 
-function ChestContent({ data }: { data: HomeChestData }): ReactNode {
-	const [view, setView] = useState<ChestView>("equipment");
+const CHEST_LISTS = {
+	equipment: ChestEquipment, plants: ChestPlants
+} satisfies Record<ChestView, (props: {
+	data: HomeChestData; actions: ChestActions;
+}) => ReactNode>;
+
+/** One tab of the chest, with the word about its own last transfer: the other tab does not repeat it. */
+function ChestTab({
+	view, data
+}: {
+	view: ChestView; data: HomeChestData;
+}): ReactNode {
 	const {
 		pending, message, submit
 	} = useHomeActions();
+	const List = CHEST_LISTS[view];
+	return <>
+		{message ? <Note>{message}</Note> : null}
+		<List data={data} actions={{
+			pending, submit
+		}} />
+	</>;
+}
+
+function ChestContent({ data }: { data: HomeChestData }): ReactNode {
+	const [view, setView] = useState<ChestView>("equipment");
 	return <>
 		<SegmentedControl options={CHEST_VIEWS.map(value => ({
 			value, label: i18n.t(`app:homeChest.views.${value}`)
 		}))} value={view} onChange={setView} label={i18n.t("app:homeChest.title")} />
-		{message ? <Note>{message}</Note> : null}
-		{view === "equipment"
-			? <ChestEquipment data={data} actions={{
-				pending, submit
-			}} />
-			: <ChestPlants data={data} actions={{
-				pending, submit
-			}} />}
+		<ChestTab key={view} view={view} data={data} />
 	</>;
 }
 

@@ -36,10 +36,15 @@ function apartmentRentEnd(reaction: ReactionCollectorReaction, snapshot: CityMob
 	return apartment?.isRented && apartment.accumulatedRent > 0 ? formatMoney(apartment.accumulatedRent) : undefined;
 }
 
+/** The first domain costs nothing. */
+function domainPrice(cost: number): string {
+	return cost > 0 ? formatMoney(cost) : i18n.t("app:city.free");
+}
+
 type EndResolver = (reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined, item?: CityMobileItem) => string | undefined;
 
 const END_RESOLVERS: Partial<Record<ReactionCollectorReaction["type"], EndResolver>> = {
-	[CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY]: (_reaction, snapshot) => snapshot?.guildDomainNotary ? formatMoney(snapshot.guildDomainNotary.cost) : undefined,
+	[CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY]: (_reaction, snapshot) => snapshot?.guildDomainNotary ? domainPrice(snapshot.guildDomainNotary.cost) : undefined,
 	[CITY_REACTION_KINDS.INN_MEAL]: reaction => formatMoney((reaction.data as { price: number }).price),
 	[CITY_REACTION_KINDS.INN_ROOM]: reaction => formatMoney((reaction.data as { price: number }).price),
 	[CITY_REACTION_KINDS.UPGRADE_ITEM]: upgradeEnd,

@@ -216,4 +216,14 @@ describe("home chest actions", () => {
 		expect(screen.getByText("app:homeChest.locks.chestFull")).toBeTruthy();
 		expect(screen.getByText("app:homeChest.actions.swap")).toBeTruthy();
 	});
+
+	it("does not call full a chest that has no room yet for that kind of item", async () => {
+		const packet = fixture();
+		packet.data.slotsPerCategory.potion = 0;
+		await render(<HomeChest />, { wrapper: provider(packet) });
+		await fireEvent.press(screen.getByText("models:potions.44"));
+
+		expect(screen.getByText("app:homeChest.locks.noRoomYet")).toBeTruthy();
+		expect(screen.queryByText("app:homeChest.locks.chestFull")).toBeNull();
+	});
 });

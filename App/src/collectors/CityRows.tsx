@@ -9,7 +9,9 @@ import {
 	ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
 import { isChoosable } from "@/src/collectors/CollectorLabels";
-import { cityReactionLock } from "@/src/collectors/CityReactionLocks";
+import {
+	cityReactionLock, restLock
+} from "@/src/collectors/CityReactionLocks";
 import { plainStory } from "@/src/display/Markdown";
 import { SectionHeader } from "@/src/design/Primitives";
 import { TwemojiText } from "@/src/design/TwemojiText";
@@ -97,14 +99,19 @@ function EntryEnd({ value }: { value: string | undefined }): ReactNode {
 	return value ? <TwemojiText textStyle={sectionStyles.caption}>{plainStory(value)}</TwemojiText> : null;
 }
 
+function staticCaption(item: CityNavigationItem | CityInfoItem, now: number): ReactNode {
+	const lock = item.kind === "navigation" ? restLock(item.restsUntil, now) : item.lock;
+	return lock ? <LockHint lock={lock} /> : item.subtitle;
+}
+
 /** A row that leads to a submenu, or only states a fact: neither unfolds. */
-function staticEntry(item: CityNavigationItem | CityInfoItem, props: CityRowsProps): ReactNode {
+function staticEntry(item: CityNavigationItem | CityInfoItem, props: CityRowsProps, now: number): ReactNode {
 	const navigation = item.kind === "navigation";
 	return <ExpandableEntry
 		key={item.key}
 		emblem={props.iconForPath(item.iconPath)}
 		label={item.title}
-		caption={item.kind === "info" && item.lock ? <LockHint lock={item.lock} /> : item.subtitle}
+		caption={staticCaption(item, now)}
 		chevron={navigation ? ENTRY_CHEVRONS.FORWARD : ENTRY_CHEVRONS.NONE}
 		{...navigation ? { dimmed: props.locked } : { dimmed: Boolean(item.lock) }}
 		expanded={false}
@@ -261,7 +268,7 @@ function cityEntry(item: CityListItem, props: CityRowsProps, sheet: CitySheet): 
 	if (item.kind === "reaction") {
 		return reactionEntry(item, props, sheet);
 	}
-	return item.kind === "info" && item.details ? storyEntry(item, props, sheet) : staticEntry(item, props);
+	return item.kind === "info" && item.details ? storyEntry(item, props, sheet) : staticEntry(item, props, sheet.now);
 }
 
 export function CityRows(props: CityRowsProps): ReactNode {
