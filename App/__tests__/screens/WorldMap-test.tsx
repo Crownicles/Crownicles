@@ -3,7 +3,7 @@ import {
 	act, fireEvent, render, screen
 } from "@testing-library/react-native";
 import {
-	Image, StyleSheet
+	Dimensions, Image, StyleSheet
 } from "react-native";
 import { State } from "react-native-gesture-handler";
 import {
@@ -149,6 +149,17 @@ describe("world map", () => {
 		expect(Image.getSize).toHaveBeenCalledWith(MAP.imageUrl, expect.any(Function), expect.any(Function));
 		expect(StyleSheet.flatten(screen.getByLabelText("app:map.image").props.style).aspectRatio).toBe(4096 / 2744);
 	});
+	it("leaves room for the destinations on a tablet held sideways", async () => {
+		const portrait = Dimensions.get("window");
+		Dimensions.set({ window: {
+			width: 1280, height: 800, scale: 2, fontScale: 1
+		} });
+		await render(<WorldMapContent packet={MAP} />);
+		Dimensions.set({ window: portrait });
+		const { maxWidth } = StyleSheet.flatten(screen.getByRole("button", { name: "app:map.expand" }).props.style);
+		expect(maxWidth / (8192 / 5488)).toBeLessThan(400);
+	});
+
 	it("renders the server map and names the place, without listing cities", async () => {
 		await render(<WorldMapContent packet={MAP} />);
 		expect(screen.getByLabelText("app:map.image").props.source).toEqual({ uri: MAP.imageUrl });

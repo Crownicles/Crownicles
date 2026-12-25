@@ -2,7 +2,7 @@ import {
 	ReactNode, useEffect, useState
 } from "react";
 import {
-	ActivityIndicator, Image, Pressable, StyleSheet, View
+	ActivityIndicator, Image, Pressable, StyleSheet, useWindowDimensions, View
 } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { makeFromClientPacket } from "ws-packets/src/MakePackets";
@@ -34,12 +34,16 @@ import {
 
 /** The shape of the kingdom's map: the frame has it before the picture comes, so the choices below stay where they are. */
 const KINGDOM_MAP_RATIO = 8192 / 5488;
+
+/** On a tablet held sideways, a map as wide as the page would push the destinations out of the screen. */
+const MAX_HEIGHT_SHARE = 0.42;
+
 const useStyles = createStyles(colors => ({
 	map: {
 		width: "100%", backgroundColor: colors.wash
 	},
 	frame: {
-		borderRadius: 12, borderWidth: 1, borderColor: colors.line, overflow: "hidden", backgroundColor: colors.wash
+		width: "100%", alignSelf: "center", borderRadius: 12, borderWidth: 1, borderColor: colors.line, overflow: "hidden", backgroundColor: colors.wash
 	},
 	loading: {
 		...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "center"
@@ -54,6 +58,7 @@ export function MapImage({ packet }: { packet: MapRes }): ReactNode {
 	const [failed, setFailed] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [ratio, setRatio] = useState(KINGDOM_MAP_RATIO);
+	const { height } = useWindowDimensions();
 	useEffect(() => {
 		let active = true;
 		Image.getSize(uri, (width, height): void => {
@@ -86,7 +91,7 @@ export function MapImage({ packet }: { packet: MapRes }): ReactNode {
 		</>;
 	}
 	return <>
-		<Pressable style={styles.frame} accessibilityRole="button" accessibilityLabel={i18n.t("app:map.expand")} onPress={(): void => setExpanded(true)}>
+		<Pressable style={[styles.frame, { maxWidth: height * MAX_HEIGHT_SHARE * ratio }]} accessibilityRole="button" accessibilityLabel={i18n.t("app:map.expand")} onPress={(): void => setExpanded(true)}>
 			<Image accessibilityLabel={i18n.t("app:map.image")} source={{ uri }} style={[styles.map, { aspectRatio: ratio }]} resizeMode="contain" onError={fail} onLoadEnd={(): void => setLoadedUri(uri)} />
 			{loadedUri === uri ? null : <View style={styles.loading}><ActivityIndicator size="large" color={colors.muted} /></View>}
 		</Pressable>
