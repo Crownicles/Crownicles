@@ -2477,6 +2477,8 @@
     "collection": "Sammlung zum Vervollständigen",
     "currentStep": "Nächster Schritt",
     "steps": "Schritte",
+    "remaining_one": "Noch {{count}} Schritt zu entdecken",
+    "remaining_other": "Noch {{count}} Schritte zu entdecken",
     "toast": {
       "obtained": "Neue Quest: {{quest}}",
       "progressed": "{{quest}}",

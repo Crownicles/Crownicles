@@ -2477,6 +2477,8 @@
     "collection": "Colección por completar",
     "currentStep": "Siguiente paso",
     "steps": "Pasos",
+    "remaining_one": "Queda {{count}} paso por descubrir",
+    "remaining_other": "Quedan {{count}} pasos por descubrir",
     "toast": {
       "obtained": "Nueva gran misión: {{quest}}",
       "progressed": "{{quest}}",

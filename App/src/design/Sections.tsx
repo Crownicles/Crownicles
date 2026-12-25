@@ -1307,9 +1307,7 @@ export function EntryRow({
 	title, subtitle, end, emblem, onPress, disabled = false, danger = false, testID
 }: {
 	title: string;
-
-	/** Game prose with its own emphasis comes already drawn. */
-	subtitle?: ReactNode;
+	subtitle?: string;
 	end?: ReactNode;
 	emblem?: ReactNode;
 	onPress?: () => void;
@@ -1400,6 +1398,22 @@ export function SwitchRow({
 	/>;
 }
 
+/** The bar alone, for a value already told beside it. */
+export function GaugeBar({
+	ratio, color
+}: {
+	ratio: number; color: string;
+}): ReactNode {
+	const styles = useStyles();
+	return <View style={styles.gaugeTrack}>
+		<View style={[
+			styles.gaugeFill, {
+				width: `${Math.min(100, Math.max(0, ratio * 100))}%`, backgroundColor: color
+			}
+		]} />
+	</View>;
+}
+
 /** A bounded value, told as a sentence and drawn as a bar. */
 export function Gauge({
 	label, value, ratio, color
@@ -1415,13 +1429,7 @@ export function Gauge({
 			<TwemojiText containerStyle={styles.factLabelBox} textStyle={styles.factLabel}>{label}</TwemojiText>
 			<TwemojiText textStyle={styles.gaugeValue}>{value}</TwemojiText>
 		</View>
-		<View style={styles.gaugeTrack}>
-			<View style={[
-				styles.gaugeFill, {
-					width: `${Math.min(100, Math.max(0, ratio * 100))}%`, backgroundColor: color
-				}
-			]} />
-		</View>
+		<GaugeBar ratio={ratio} color={color} />
 	</View>;
 }
 

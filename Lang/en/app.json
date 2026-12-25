@@ -2477,6 +2477,8 @@
     "collection": "Collection to complete",
     "currentStep": "Next step",
     "steps": "Steps",
+    "remaining_one": "{{count}} more step to discover",
+    "remaining_other": "{{count}} more steps to discover",
     "toast": {
       "obtained": "New quest: {{quest}}",
       "progressed": "{{quest}}",

@@ -2477,6 +2477,8 @@
     "collection": "Koleksi untuk dilengkapi",
     "currentStep": "Tahap berikutnya",
     "steps": "Tahap",
+    "remaining_one": "{{count}} tahap lagi untuk ditemukan",
+    "remaining_other": "{{count}} tahap lagi untuk ditemukan",
     "toast": {
       "obtained": "Misi besar baru: {{quest}}",
       "progressed": "{{quest}}",
