@@ -1924,8 +1924,8 @@
         "give": "{emote:shopItems.regen} Vous avez été complètement soigné."
       },
       "moneyMouthBadge": {
-        "name": "{emote:shopItems.moneyMouthBadge} Badge \"Money Mouth\"",
-        "info": "Vous recevrez le badge automatiquement après le paiement. Pour plus d'informations sur les badges, utilisez la commande {command:help}.\n\n{emote:unitValues.gem} **Cours du jour des gemmes** : `{{kingsMoneyAmount, number}}` {emote:unitValues.money} par gemme au Marché royal."
+        "name": "{emote:shopItems.moneyMouthBadge} Badge « Fortune du royaume »",
+        "info": "Vous recevrez le badge automatiquement après le paiement. Pour plus d'informations sur les badges, consultez {command:badges}.\n\n{emote:unitValues.gem} **Cours du jour des gemmes** : `{{kingsMoneyAmount, number}}` {emote:unitValues.money} par gemme au Marché royal."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Nouvel emplacement d'inventaire",
