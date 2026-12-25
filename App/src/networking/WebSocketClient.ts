@@ -83,6 +83,9 @@ export class WebSocketClient {
 
 	private reconnectTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
+	/** Nothing is trying to connect any more, until the session owner opens the connection again. */
+	private stopped = false;
+
 	private constructor() {
 		// Singleton construction is restricted to getInstance().
 	}
@@ -107,13 +110,14 @@ export class WebSocketClient {
 		this.connectionAttempts = 0;
 		this.packetQueue = [];
 		this.responseHandlers.clear();
-		this.clearIntervals();
+		this.stop();
 	}
 
 	public async init(accessTokenProvider: () => Promise<string | null>, setState: (newState: AuthStateEnum) => void): Promise<void> {
 		const connectionVersion = ++this.connectionVersion;
 		this.accessTokenProvider = accessTokenProvider;
 		this.setState = setState;
+		this.stopped = false;
 
 		this.setState?.(AuthStateEnum.CONNECTING);
 		await this.connect(true);
@@ -151,7 +155,11 @@ export class WebSocketClient {
 
 		if (!this.socket || this.socket.readyState !== WebSocket.OPEN) {
 			console.warn("WebSocket is not open. Packet will be queued.");
-			this.setState?.(AuthStateEnum.RECONNECTING_PACKET_QUEUE);
+
+			// Once stopped, the state says why and offers what the player can do: a request must not cover it with a reconnection nobody attempts.
+			if (!this.stopped) {
+				this.setState?.(AuthStateEnum.RECONNECTING_PACKET_QUEUE);
+			}
 			return;
 		}
 		this.processPacketQueue();
@@ -381,7 +389,7 @@ export class WebSocketClient {
 	private handleUnauthorizedClose(): void {
 		console.error("WebSocket authentication failed.");
 		this.setState?.(AuthStateEnum.TOKEN_INVALID_OR_EXPIRED);
-		this.clearIntervals();
+		this.stop();
 	}
 
 	private handleReconnectFailure(firstConnection: boolean): void {
@@ -392,7 +400,7 @@ export class WebSocketClient {
 		this.socket = null;
 		this.packetQueue = [];
 		this.setState?.(AuthStateEnum.CONNECTION_ERROR);
-		this.clearIntervals();
+		this.stop();
 	}
 
 	private setReconnectingState(): void {
@@ -479,6 +487,11 @@ export class WebSocketClient {
 		else {
 			console.warn(`No response handlers found for packet ID: ${packetId}`);
 		}
+	}
+
+	private stop(): void {
+		this.stopped = true;
+		this.clearIntervals();
 	}
 
 	private clearIntervals(): void {

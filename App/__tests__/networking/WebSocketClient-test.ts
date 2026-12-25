@@ -142,6 +142,28 @@ describe("WebSocketClient", () => {
 		}
 	});
 
+	it("keeps saying the server is out of reach when a screen asks for something after the attempts are spent", async () => {
+		const { client } = clientWithSocket();
+		const state = jest.fn();
+		Reflect.set(client, "socket", null);
+		Reflect.set(client, "setState", state);
+
+		client.sendPacket(new TestRequest(), {});
+		expect(state).toHaveBeenLastCalledWith(AuthStateEnum.RECONNECTING_PACKET_QUEUE);
+
+		(Reflect.get(client, "handleReconnectFailure") as (first: boolean) => void).call(client, true);
+		client.sendPacket(new TestRequest(), {});
+		expect(state).toHaveBeenLastCalledWith(AuthStateEnum.CONNECTION_ERROR);
+
+		const previousUrl = process.env.EXPO_PUBLIC_WEBSOCKET_URL;
+		process.env.EXPO_PUBLIC_WEBSOCKET_URL = "ws://localhost";
+		await client.init(() => Promise.resolve(null), state);
+		process.env.EXPO_PUBLIC_WEBSOCKET_URL = previousUrl;
+		client.sendPacket(new TestRequest(), {});
+		expect(state).toHaveBeenLastCalledWith(AuthStateEnum.RECONNECTING_PACKET_QUEUE);
+		client.disconnect();
+	});
+
 	it("correlates a response with the request packet id", () => {
 		const {
 			client, socket
