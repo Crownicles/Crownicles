@@ -1820,6 +1820,7 @@
     },
     "foodShopDescription": "Food for {{guild}}'s pets",
     "upgrade": "Upgrade the building",
+    "build": "Build it",
     "cost": "Paid by the treasury",
     "requiredLevel": "Required guild level",
     "maxLevel": "This building has reached its maximum level.",

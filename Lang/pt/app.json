@@ -1820,6 +1820,7 @@
     },
     "foodShopDescription": "Comida para as mascotes de {{guild}}",
     "upgrade": "Melhorar o edifício",
+    "build": "Construir o edifício",
     "cost": "Pago pela tesouraria",
     "requiredLevel": "Nível de guilda exigido",
     "maxLevel": "Este edifício alcançou o nível máximo.",

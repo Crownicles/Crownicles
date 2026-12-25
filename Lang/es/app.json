@@ -1820,6 +1820,7 @@
     },
     "foodShopDescription": "Comida para las mascotas de {{guild}}",
     "upgrade": "Mejorar el edificio",
+    "build": "Construir el edificio",
     "cost": "Pagado por la tesorería",
     "requiredLevel": "Nivel de gremio requerido",
     "maxLevel": "Este edificio ha alcanzado su nivel máximo.",

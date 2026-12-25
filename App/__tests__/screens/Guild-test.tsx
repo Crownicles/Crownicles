@@ -350,7 +350,7 @@ describe("guild screens", () => {
 			expected: {
 				building: "pantry", expectedLevel: 0
 			},
-			confirm: /^app:guildDomain\.upgrade ·/
+			confirm: /^app:guildDomain\.build ·/
 		}
 	])("unfolds the row before submitting the server $kind offer", async scenario => {
 		jest.mocked(GameClient.request).mockResolvedValue({

@@ -88,14 +88,20 @@ function firstLock(reasons: {
 }
 
 function BuildingUpgrade({
-	domain, building, actions
+	domain, building, actions, onStarted
 }: {
-	domain: GuildDomainSnapshot; building: GuildBuilding; actions: DomainActions;
+	domain: GuildDomainSnapshot;
+	building: GuildBuilding;
+	actions: DomainActions;
+
+	/** The works begin: the sheet makes way for the news of the finished building. */
+	onStarted: () => void;
 }): ReactNode {
 	const upgrade = domain.canUpgradeBuildings[building];
 	if (!upgrade) {
 		return <Note>{i18n.t("app:guildDomain.maxLevel")}</Note>;
 	}
+	const action = i18n.t(domain[BUILDING_LEVEL_FIELDS[building]] === 0 ? "app:guildDomain.build" : "app:guildDomain.upgrade");
 	const lock = firstLock([
 		{
 			blocked: !domain.isInCity, key: "notInCity"
@@ -111,22 +117,25 @@ function BuildingUpgrade({
 		}
 	]);
 	return <>
-		<SectionHeader>{i18n.t("app:guildDomain.upgrade")}</SectionHeader>
+		<SectionHeader>{action}</SectionHeader>
 		<ExpandableList>
 			<Fact label={i18n.t("app:guildDomain.cost")} value={formatMoney(upgrade.cost)} />
 			<Fact label={i18n.t("app:guildDomain.requiredLevel")} value={formatNumber(upgrade.requiredGuildLevel)} />
 		</ExpandableList>
 		<ActionBanner
 			icon={Check}
-			label={`${i18n.t("app:guildDomain.upgrade")} · ${formatMoney(upgrade.cost)}`}
+			label={`${action} · ${formatMoney(upgrade.cost)}`}
 			pending={actions.pending}
 			{...lock ? { lock } : {}}
-			onPress={(): void => actions.run({
-				kind: "upgrade",
-				request: makeFromClientPacket(GuildDomainUpgradeReq, {
-					building, expectedLevel: domain[BUILDING_LEVEL_FIELDS[building]]
-				})
-			})}
+			onPress={(): void => {
+				onStarted();
+				actions.run({
+					kind: "upgrade",
+					request: makeFromClientPacket(GuildDomainUpgradeReq, {
+						building, expectedLevel: domain[BUILDING_LEVEL_FIELDS[building]]
+					})
+				});
+			}}
 		/>
 	</>;
 }
@@ -297,10 +306,14 @@ function BuildingContents({
 	const colors = useColors();
 	switch (building) {
 		case GuildBuilding.SHOP:
-			return <>
-				<ReimburseOffer />
-				<GuildFoodLines shop={domain} actions={actions} />
-			</>;
+
+			// Not built yet, every food would only repeat it: what matters is building it.
+			return domain.shopLevel === 0
+				? null
+				: <>
+					<ReimburseOffer />
+					<GuildFoodLines shop={domain} actions={actions} />
+				</>;
 		case GuildBuilding.SHELTER:
 			return <ExpandableList>
 				<Fact label={i18n.t("app:guildDomain.capacity")} value={i18n.t("app:profile.formats.progress", {
@@ -378,7 +391,7 @@ function BuildingEntry({
 				onSelect(building);
 			}}>{i18n.t("app:pet.management.shelter")}</Button></ButtonRow>
 			: null}
-		<BuildingUpgrade domain={domain} building={building} actions={actions} />
+		<BuildingUpgrade domain={domain} building={building} actions={actions} onStarted={(): void => onSelect(building)} />
 	</ExpandableEntry>;
 }
 

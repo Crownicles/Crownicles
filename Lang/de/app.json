@@ -1820,6 +1820,7 @@
     },
     "foodShopDescription": "Nahrung für die Vertrauten von {{guild}}",
     "upgrade": "Gebäude verbessern",
+    "build": "Gebäude errichten",
     "cost": "Aus der Gildenkasse",
     "requiredLevel": "Erforderliches Gildenlevel",
     "maxLevel": "Dieses Gebäude hat sein maximales Level erreicht.",

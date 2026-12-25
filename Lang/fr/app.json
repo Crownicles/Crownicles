@@ -1820,6 +1820,7 @@
     },
     "foodShopDescription": "Nourriture pour les familiers de {{guild}}",
     "upgrade": "Améliorer le bâtiment",
+    "build": "Construire le bâtiment",
     "cost": "Payé par la trésorerie",
     "requiredLevel": "Niveau de guilde requis",
     "maxLevel": "Ce bâtiment a atteint son niveau maximal.",

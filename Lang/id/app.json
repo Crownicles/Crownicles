@@ -1820,6 +1820,7 @@
     },
     "foodShopDescription": "Makanan untuk peliharaan {{guild}}",
     "upgrade": "Tingkatkan bangunan",
+    "build": "Bangun bangunan ini",
     "cost": "Dibayar oleh kas guild",
     "requiredLevel": "Level guild yang dibutuhkan",
     "maxLevel": "Bangunan ini sudah mencapai level maksimum.",
