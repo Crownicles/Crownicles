@@ -280,6 +280,10 @@ the same artwork family used by Discord and by `mockups/mobile.html`. The graphi
 under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/); this attribution covers the
 Twemoji assets loaded by `src/design/TwemojiIcon.tsx`.
 
+The drawings of the game's emojis ship with the app, in `assets/twemoji/`. After adding an emoji to
+`Lib/src/CrowniclesIcons.ts`, run `node scripts/twemoji.mjs` from `App/`; any other emoji is
+downloaded when shown.
+
 When a reusable pattern is missing, add it to `src/design/` and use it from at least one screen
 before creating a second local variant. Keep route files focused on data and interaction; styles
 shared by several screens do not belong beside a route because Expo Router treats every file in

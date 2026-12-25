@@ -1,7 +1,13 @@
-import { render } from "@testing-library/react-native";
+import { readFileSync } from "fs";
+import { join } from "path";
+import {
+	act, fireEvent, render, screen
+} from "@testing-library/react-native";
 import { createElement } from "react";
 import { TextStyle } from "react-native";
-import { twemojiAssetUrl } from "@/src/design/TwemojiIcon";
+import {
+	TwemojiIcon, twemojiAssetUrl, twemojiSource
+} from "@/src/design/TwemojiIcon";
 import {
 	inlineEmoji, TwemojiText
 } from "@/src/design/TwemojiText";
@@ -72,6 +78,26 @@ describe("twemojiAssetUrl", () => {
 			})
 		);
 		expect(queryByText(femaleSymbol)).toBeNull();
+	});
+});
+
+describe("drawings that never go missing", () => {
+	it("ships every emoji of the game: run scripts/twemoji.mjs after adding one", () => {
+		const icons = readFileSync(join(__dirname, "../../../Lib/src/CrowniclesIcons.ts"), "utf8");
+		const emojis = [...icons.matchAll(/"([^"\n]*\p{Extended_Pictographic}[^"\n]*)"/gu)].map(([, emoji]) => emoji);
+		expect(emojis.length).toBeGreaterThan(500);
+		expect(emojis.filter(emoji => typeof twemojiSource(emoji) === "string")).toEqual([]);
+	});
+
+	it("tries again a drawing it had to download, instead of leaving a blank", async () => {
+		jest.useFakeTimers();
+		const unknown = "\u{1F9AB}\u{200D}\u{1F525}";
+		await render(<TwemojiIcon emoji={unknown} size={20} />);
+		const first = screen.getByLabelText(unknown);
+		await fireEvent(first, "error", { nativeEvent: { error: "offline" } });
+		await act(async () => jest.advanceTimersByTime(1_000));
+		expect(screen.getByLabelText(unknown)).not.toBe(first);
+		jest.useRealTimers();
 	});
 });
 
