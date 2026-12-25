@@ -855,7 +855,7 @@
       "points": "Pontos coletados"
     },
     "duration": {
-      "hoursMinutes": "{{hours}} h {{minutes}}",
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
       "hours": "{{count}} h",
       "daysHours": "{{days}} d {{hours}} h",
       "days_one": "{{count}} dia",

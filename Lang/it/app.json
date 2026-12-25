@@ -76,7 +76,7 @@
     "potion": "Pozione ottenuta",
     "consolation": "Pozione di consolazione",
     "foodStored": "{{stored}} in riserva su {{quantity}} preparati",
-    "petFed": "Il vostro animale ha approfittato del cibo in eccesso.",
+    "petFed": "Il vostro famiglio ha approfittato del cibo in eccesso.",
     "savedMaterial": "Materiale risparmiato: {{material}}.",
     "bonusOutput": "Avete ottenuto una produzione bonus.",
     "xpGained": "Esperienza di cucina guadagnata",
@@ -527,7 +527,7 @@
       "groups": {
         "adventure": "Avventura",
         "arena": "Arena",
-        "pet": "Animale e giardino",
+        "pet": "Famiglio e giardino",
         "guild": "Gilda"
       },
       "types": {
@@ -554,7 +554,7 @@
         "guildStatusChange": "Promozione, retrocessione o nuovo capo",
         "playerFreedFromJail": "Quando un giocatore vi fa uscire di prigione",
         "fightChallenge": "Quando un giocatore vi attacca nell'arena",
-        "petExpedition": "Quando il vostro animale torna da una spedizione",
+        "petExpedition": "Quando il vostro famiglio torna da una spedizione",
         "gardenPlantReady": "Quando una pianta del vostro giardino può essere raccolta",
         "gardenAllPlantsReady": "Quando tutte le vostre piante possono essere raccolte",
         "royalLetter": "Quando il re vi scrive",
@@ -566,7 +566,7 @@
       "title": "Elimina il mio account",
       "warning": "Questa azione è definitiva e non può essere annullata.",
       "removed": "Il vostro account e le vostre credenziali vengono eliminati. Non potrete più accedere, né dall'applicazione né da Discord.",
-      "kept": "Il vostro personaggio resta visibile nelle classifiche con un nome anonimo. I nomi che avete scelto per i vostri animali e per la vostra gilda vengono conservati.",
+      "kept": "Il vostro personaggio resta visibile nelle classifiche con un nome anonimo. I nomi che avete scelto per i vostri famigli e per la vostra gilda vengono conservati.",
       "requestStep": "Passo 1: richiedere l'eliminazione",
       "requestExplanation": "La vostra richiesta viene inoltrata alla squadra, che verifica che provenga davvero da voi. Un codice di conferma vi viene poi inviato all'indirizzo associato al vostro account.",
       "ask": "Richiedi l'eliminazione",
@@ -602,15 +602,15 @@
       "drink": "Quale pozione bere?",
       "bigEvent": "Evento in corso",
       "altar": "L'altare delle benedizioni",
-      "badPet": "Un animale infuriato",
+      "badPet": "Un famiglio infuriato",
       "cart": "Un carretto sulla strada",
-      "fightPet": "Un animale selvatico",
+      "fightPet": "Un famiglio selvatico",
       "gardener": "Il giardiniere",
       "gobletsGame": "Il gioco dei bicchieri",
       "interactOtherPlayers": "Un altro avventuriero",
       "limoges": "Il cantastorie di Limoges",
       "lottery": "La lotteria",
-      "petFood": "Una scoperta per l'animale",
+      "petFood": "Una scoperta per il famiglio",
       "shopSmallEvent": "Un mercante ambulante",
       "epicShopSmallEvent": "Aldéric l'antiquario",
       "recipeShopSmallEvent": "Una ricetta da scoprire",
@@ -625,7 +625,7 @@
     "descriptions": {
       "unknownItem": "questo oggetto",
       "destination": "Scegliete la prossima tappa della vostra avventura.",
-      "destinationBiomes": "Scegliete la prossima tappa della vostra avventura. L'immagine mostra i terreni che il vostro animale potrà esplorarvi in spedizione.",
+      "destinationBiomes": "Scegliete la prossima tappa della vostra avventura. L'immagine mostra i terreni che il vostro famiglio potrà esplorarvi in spedizione.",
       "unknownDuration": "Durata sconosciuta"
     },
     "shop": {
@@ -678,7 +678,7 @@
     "guild": "Gilda",
     "adventure": "Avventura",
     "profile": "Profilo",
-    "pet": "Animale"
+    "pet": "Famiglio"
   },
   "commandMentions": {
     "badges": "la scheda $t(app:tabs.profile), sezione $t(app:profile.titles.badges)",
@@ -766,7 +766,7 @@
         "experience": "Esperienza",
         "timeLost": "Tempo perso",
         "blessingBonus": "Benedizione",
-        "petLove": "Legame con l'animale",
+        "petLove": "Legame con il famiglio",
         "petLoveUp": "rafforzato",
         "petLoveDown": "indebolito",
         "karma": "Karma",
@@ -825,7 +825,7 @@
         "description": "Per ora il mercante non può più cedervi nulla. Riparte a riempire le sue bisacce, con il sorriso sulle labbra: le vostre strade si incroceranno presto di nuovo.",
         "meanwhile": "Nel frattempo",
         "dailyGift": "Ogni giorno vi vengono offerti nuovi gettoni.",
-        "expeditions": "Anche le spedizioni del vostro animale ne portano.",
+        "expeditions": "Anche le spedizioni del vostro famiglio ne portano.",
         "continue": "Riprendi il cammino"
       },
       "fields": {
@@ -855,7 +855,7 @@
       "points": "Punti raccolti"
     },
     "duration": {
-      "hoursMinutes": "{{hours}} h {{minutes}}",
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
       "hours": "{{count}} h",
       "daysHours": "{{days}} g {{hours}} h",
       "days_one": "{{count}} giorno",
@@ -1026,7 +1026,7 @@
       },
       "cookingStation": {
         "title": "Una stufa",
-        "description": "Per preparare pozioni e cibo per animali"
+        "description": "Per preparare pozioni e cibo per famigli"
       },
       "betterCookingStation": {
         "title": "Una stufa migliore",
@@ -1282,7 +1282,7 @@
       "garden": "Si può annaffiare ogni {{hours}} ore. A distanza, il giardino permette solo la raccolta.",
       "notary": "Ogni città applica il proprio coefficiente di prezzo alle abitazioni.",
       "guildDomain": "Il dominio riunisce il negozio, il rifugio, il magazzino e il serraglio della vostra gilda.",
-      "guildFoodShop": "Un mercante itinerante propone cibo per animali, a spese della tesoreria della vostra gilda."
+      "guildFoodShop": "Un mercante itinerante propone cibo per famigli, a spese della tesoreria della vostra gilda."
     },
     "reactions": {
       "enchant": "Vai dall'incantatore",
@@ -1375,12 +1375,12 @@
     },
     "checkup": {
       "eyebrow": "Visita dal veterinario",
-      "noPet": "Nessun animale da visitare",
+      "noPet": "Nessun famiglio da visitare",
       "noPetDescription": "Il veterinario richiude la sua borsa: non avete alcun compagno da presentargli.",
       "continue": "Continua",
       "fedFor": "sazio per {{duration}}",
       "secondFightEffect": "**Secondo effetto di combattimento**: {{comment}}",
-      "noPreferences": "Il veterinario nota nel vostro animale una notevole capacità di adattamento: si acclimata a tutti i terreni senza particolari difficoltà.",
+      "noPreferences": "Il veterinario nota nel vostro famiglio una notevole capacità di adattamento: si acclimata a tutti i terreni senza particolari difficoltà.",
       "headers": {
         "diagnosis": "Diagnosi",
         "vitals": "Parametri vitali",
@@ -1427,21 +1427,21 @@
   "pet": {
     "name": "{{icon}} {{name}}",
     "management": {
-      "title": "Gestione dell'animale",
+      "title": "Gestione del famiglio",
       "transfer": "Trasferisci",
-      "free": "Libera un animale",
+      "free": "Libera un famiglio",
       "shelter": "Rifugio della gilda",
-      "emptyShelter": "Il rifugio non ospita alcun animale.",
+      "emptyShelter": "Il rifugio non ospita alcun famiglio.",
       "boardersTitle": "Ospiti",
       "shelterFull": "Il rifugio è al completo.",
-      "noOwnPet": "Non avete alcun animale",
+      "noOwnPet": "Non avete alcun famiglio",
       "boarders": "{{count}} ospite nel rifugio",
       "boarders_other": "{{count}} ospiti nel rifugio",
-      "transferHint": "Un animale lasciato nel rifugio resta accessibile a tutta la gilda.",
+      "transferHint": "Un famiglio lasciato nel rifugio resta accessibile a tutta la gilda.",
       "confirmTransfer": "Conferma questo trasferimento",
-      "irreversible": "Questa liberazione è definitiva. L'animale non potrà essere recuperato.",
+      "irreversible": "Questa liberazione è definitiva. Il famiglio non potrà essere recuperato.",
       "origin": "Provenienza",
-      "ownPet": "Il vostro animale",
+      "ownPet": "Il vostro famiglio",
       "deposit": "Lascia {{pet}} nel rifugio",
       "withdraw": "Adotta {{pet}}",
       "switch": "Scambia con {{pet}}",
@@ -1452,13 +1452,13 @@
       "freedShelter": "{{pet}} ha lasciato per sempre il rifugio.",
       "meat": "Della carne è stata aggiunta al magazzino della gilda.",
       "cooldown": "Una nuova liberazione sarà possibile tra {{duration}}.",
-      "probation": "Vi siete uniti alla gilda di recente: potrete adottare o scambiare un animale del rifugio tra {{duration}}.",
+      "probation": "Vi siete uniti alla gilda di recente: potrete adottare o scambiare un famiglio del rifugio tra {{duration}}.",
       "missingMoney": "Vi mancano {{money}} per questa liberazione.",
-      "available": "Il vostro animale può essere liberato.",
+      "available": "Il vostro famiglio può essere liberato.",
       "outcomes": {
         "transfer": "Trasferimento concluso",
         "probation": "Periodo di prova",
-        "freed": "Animale liberato",
+        "freed": "Famiglio liberato",
         "freeStatus": "Liberazione non disponibile",
         "error": "Azione interrotta",
         "sold": "Vendita conclusa",
@@ -1468,31 +1468,31 @@
       "errors": {
         "busy": "Un altro membro sta già usando il rifugio.",
         "cancelled": "L'azione è stata annullata.",
-        "changed": "La situazione dell'animale o di un partecipante è cambiata. Riprovate.",
-        "noPet": "Nessun animale è disponibile per questa azione.",
-        "feisty": "Questa azione è impossibile con un animale ribelle.",
-        "expedition": "Questo animale è attualmente in spedizione.",
-        "noGuild": "Bisogna appartenere a una gilda per vendere un animale.",
-        "self": "Non potete acquistare il vostro stesso animale.",
+        "changed": "La situazione del famiglio o di un partecipante è cambiata. Riprovate.",
+        "noPet": "Nessun famiglio è disponibile per questa azione.",
+        "feisty": "Questa azione è impossibile con un famiglio ribelle.",
+        "expedition": "Questo famiglio è attualmente in spedizione.",
+        "noGuild": "Bisogna appartenere a una gilda per vendere un famiglio.",
+        "self": "Non potete acquistare il vostro stesso famiglio.",
         "sameGuild": "L'acquirente appartiene alla stessa gilda del venditore.",
-        "hasPet": "L'acquirente possiede già un animale.",
+        "hasPet": "L'acquirente possiede già un famiglio.",
         "ownerOnly": "Solo il venditore può annullare questa offerta.",
         "noBuyer": "Nessun acquirente ha potuto rispondere a questa offerta."
       }
     },
     "powers": {
-      "expedition": "Un animale in spedizione non partecipa ai combattimenti."
+      "expedition": "Un famiglio in spedizione non partecipa ai combattimenti."
     },
     "sale": {
-      "title": "Vendi l'animale",
-      "offerTitle": "Vendita di un animale",
+      "title": "Vendi il famiglio",
+      "offerTitle": "Vendita di un famiglio",
       "rank": "Classifica dell'acquirente",
       "price": "Prezzo di vendita",
       "offer": "Proponi la vendita",
       "seller": "Venditore",
       "buyer": "Acquirente",
       "waiting": "Si attende la risposta dell'acquirente.",
-      "buy": "Acquista l'animale",
+      "buy": "Acquista il famiglio",
       "cancel": "Annulla la vendita",
       "refuse": "Rifiuta l'offerta",
       "badPrice": "Il prezzo deve essere compreso tra {{min}} e {{max}}.",
@@ -1512,33 +1512,33 @@
       "save": "Salva",
       "clear": "Cancella il soprannome",
       "invalidNickname": "Questo soprannome non è valido. Deve contenere delle lettere e non usare caratteri speciali né spazi ripetuti.",
-      "renamed": "Il vostro animale ora si chiama {{nickname}}.",
-      "cleared": "Il soprannome del vostro animale è stato cancellato."
+      "renamed": "Il vostro famiglio ora si chiama {{nickname}}.",
+      "cleared": "Il soprannome del vostro famiglio è stato cancellato."
     },
     "feed": {
       "food": "{{food}} · Magazzino: {{amount}} / {{max}}",
       "storage": "Magazzino della gilda: {{amount}} / {{max}}",
       "unavailable": "Pasto interrotto",
-      "continue": "Torna al mio animale",
+      "continue": "Torna al mio famiglio",
       "empty": {
         "title": "La ciotola resta vuota",
         "description": "{{pet}} annusa la sua ciotola, poi alza verso di voi uno sguardo deluso: il magazzino della gilda non ha più una sola razione da offrire.",
         "refill": "Il magazzino si riempie grazie alla dispensa del dominio, che una volta costruita produce razioni ogni giorno, e al mercante della gilda, che ne vende in città."
       },
       "errors": {
-        "expedition": "Il vostro animale è attualmente in spedizione.",
+        "expedition": "Il vostro famiglio è attualmente in spedizione.",
         "emptyStorage": "Questo cibo non è più disponibile nel magazzino della gilda."
       }
     },
-    "eyebrow": "Il vostro animale",
-    "noPet": "Per il momento nessun animale vi accompagna",
+    "eyebrow": "Il vostro famiglio",
+    "noPet": "Per il momento nessun famiglio vi accompagna",
     "absent": {
       "title": "Nessuno al vostro fianco… per ora",
       "description": "Nessun compagno condivide ancora il vostro cammino. Eppure le strade del regno pullulano di creature in cerca di un padrone.",
       "where": "Dove trovare un compagno",
       "roadHint": "A volte un animale randagio incrocia il cammino dei viaggiatori e decide di seguirli.",
-      "shelterHint": "Gli animali accolti nel rifugio della vostra gilda aspettano solo una famiglia.",
-      "shelterNoGuild": "Le gilde accolgono animali nel loro rifugio: unitevi a una di esse per adottarne uno.",
+      "shelterHint": "I famigli accolti nel rifugio della vostra gilda aspettano solo una famiglia.",
+      "shelterNoGuild": "Le gilde accolgono famigli nel loro rifugio: unitevi a una di esse per adottarne uno.",
       "visitShelter": "Visita il rifugio",
       "continue": "Riprendi il cammino"
     },
@@ -1610,7 +1610,7 @@
         "unlocked": "Unitevi a una gilda o fondate la vostra: insieme costruirete un dominio e affronterete sfide ogni giorno."
       },
       "pet": {
-        "title": "Il vostro animale",
+        "title": "Il vostro famiglio",
         "unlocked": "Il vostro primo compagno si è unito a voi: prendetevene cura, combatte al vostro fianco e parte in spedizione."
       }
     }
@@ -1832,7 +1832,7 @@
     "breath": "Respiro",
     "glory": "Gloria",
     "league": "Lega",
-    "pet": "Animale",
+    "pet": "Famiglio",
     "turn": "Turno {{turn}} / {{max}}",
     "waiting": "L'avversario sceglie la sua azione…",
     "action": "Azione di combattimento",
@@ -1842,8 +1842,8 @@
     "defeat": "Sconfitta",
     "draw": "Pareggio",
     "gloryChange": "{{before}} → {{after}}",
-    "petLove_one": "Il vostro animale guadagna {{count}} punto amore.",
-    "petLove_other": "Il vostro animale guadagna {{count}} punti amore.",
+    "petLove_one": "Il vostro famiglio guadagna {{count}} punto amore.",
+    "petLove_other": "Il vostro famiglio guadagna {{count}} punti amore.",
     "kingGuardNoGlory": "Nessun avversario era disponibile: in questo combattimento contro una guardia del re non c'era in palio alcuna gloria.",
     "friendlyFightHint": "Un combattimento amichevole, senza alcuna conseguenza, si avvia dal profilo di un altro giocatore, aperto dalle classifiche o da una gilda.",
     "friendlyNoConsequence": "Questo combattimento amichevole non ha avuto alcuna conseguenza: né gloria, né ricompensa, né energia persa.",
@@ -1879,7 +1879,7 @@
       "open": "Il banditore annuncia che la gilda recluta ogni avventuriero con almeno {{minScore}} punti.",
       "closed": "Il banditore si riposa: per il momento la gilda non recluta."
     },
-    "foodShopDescription": "Cibo per gli animali di {{guild}}",
+    "foodShopDescription": "Cibo per i famigli di {{guild}}",
     "upgrade": "Migliora l'edificio",
     "build": "Costruire l'edificio",
     "cost": "Pagato dalla tesoreria",
@@ -1892,10 +1892,10 @@
     "unitPrice": "Prezzo unitario",
     "buyFood": "×{{amount}} · {{cost}}",
     "foodDescriptions": {
-      "commonFood": "Cibo di base, apprezzato da tutti gli animali.",
-      "herbivorousFood": "Cibo avanzato, per gli animali erbivori e onnivori.",
-      "carnivorousFood": "Cibo avanzato, per gli animali carnivori e onnivori.",
-      "ultimateFood": "Cibo eccellente, apprezzato da tutti gli animali."
+      "commonFood": "Cibo di base, apprezzato da tutti i famigli.",
+      "herbivorousFood": "Cibo avanzato, per i famigli erbivori e onnivori.",
+      "carnivorousFood": "Cibo avanzato, per i famigli carnivori e onnivori.",
+      "ultimateFood": "Cibo eccellente, apprezzato da tutti i famigli."
     },
     "deposit": "Deposita denaro",
     "depositNet": "{{net}} versati alla gilda",
@@ -1997,11 +1997,11 @@
     "create": "Crea una gilda",
     "absent": {
       "title": "Nessuno stendardo sotto cui marciare",
-      "description": "Una gilda riunisce avventurieri: insieme costruiscono un dominio, danno riparo ad animali e raccolgono ogni giorno i frutti della loro intesa.",
+      "description": "Una gilda riunisce avventurieri: insieme costruiscono un dominio, danno riparo a famigli e raccolgono ogni giorno i frutti della loro intesa.",
       "perks": "Che cosa offre una gilda",
       "dailyBonus": "Un bonus giornaliero di cui godono tutti i membri.",
       "domain": "Un dominio da costruire insieme, con il suo negozio e la sua dispensa.",
-      "shelter": "Un rifugio in cui accogliere e adottare animali.",
+      "shelter": "Un rifugio in cui accogliere e adottare famigli.",
       "createWithCost": "Fonda una gilda · {{price}}",
       "join": "Unisciti a una gilda"
     },
@@ -2054,7 +2054,7 @@
     "dailyCooldown": "Prossimo bonus tra {{duration}}. Intervallo tra due bonus: {{total}}.",
     "members": "Membri",
     "noMembers": "Questa gilda non ha più alcun membro.",
-    "storageHint": "Queste provviste nutrono gli animali dei membri. Si comprano nel negozio del dominio o si trovano lungo la strada.",
+    "storageHint": "Queste provviste nutrono i famigli dei membri. Si comprano nel negozio del dominio o si trovano lungo la strada.",
     "you": "Voi",
     "yourMoney": "Il vostro denaro",
     "memberRank": "Classifica generale: {{rank}}",
@@ -2105,7 +2105,7 @@
       "superBadge": "Avete ottenuto il badge di gilda eccezionale.",
       "advanceTime": "Il viaggio dei membri è avanzato di {{duration}}.",
       "alteration": "Le alterazioni sono state curate. Vita ripristinata: {{health}}.",
-      "pet": "Un animale ha raggiunto il rifugio: {{pet}}."
+      "pet": "Un famiglio ha raggiunto il rifugio: {{pet}}."
     }
   },
   "expedition": {
@@ -2126,17 +2126,17 @@
     "returnAt": "Ritorno previsto",
     "remaining": "Tempo restante",
     "start": "Parti in spedizione",
-    "recall": "Richiama l'animale",
+    "recall": "Richiama il famiglio",
     "claim": "Ritira le ricompense",
-    "ready": "Il vostro animale può partire in spedizione.",
-    "confirmRecall": "Richiamare il vostro animale?",
-    "recallWarning": "Il richiamo mette fine alla spedizione e può abbassare il morale del vostro animale.",
+    "ready": "Il vostro famiglio può partire in spedizione.",
+    "confirmRecall": "Richiamare il vostro famiglio?",
+    "recallWarning": "Il richiamo mette fine alla spedizione e può abbassare il morale del vostro famiglio.",
     "cloneFound": "Talismano di clonazione ottenuto",
     "itemFound": "Equipaggiamento trovato",
     "seeItem": "Vedi l'equipaggiamento trovato",
     "plannedDuration": "Durata annunciata prima della partenza: {{duration}}",
-    "fasterThanPlanned": "Animale veloce: {{duration}} invece di {{planned}}",
-    "slowerThanPlanned": "Animale lento: {{duration}} invece di {{planned}}",
+    "fasterThanPlanned": "Famiglio veloce: {{duration}} invece di {{planned}}",
+    "slowerThanPlanned": "Famiglio lento: {{duration}} invece di {{planned}}",
     "away": {
       "exploring": "{{pet}} esplora la regione · ritorno previsto il {{date}}",
       "back": "{{pet}} è di ritorno",
@@ -2167,16 +2167,16 @@
       "guildNoFood": "Le provviste della gilda erano insufficienti. I rischi di questa spedizione aumentano."
     },
     "errors": {
-      "noPet": "Nessun animale può partire in spedizione.",
+      "noPet": "Nessun famiglio può partire in spedizione.",
       "noExpedition": "Nessuna spedizione è in corso.",
       "expeditionNotComplete": "Questa spedizione non è ancora conclusa.",
-      "invalidState": "La situazione del vostro animale è cambiata. Consultate di nuovo le sue spedizioni.",
-      "expeditionInProgress": "Il vostro animale è già in spedizione.",
-      "noTalisman": "Il talismano di ancoraggio è necessario per mandare il vostro animale in spedizione.",
-      "insufficientLove": "Il vostro animale non si fida ancora abbastanza di voi per partire.",
-      "petHungry": "Il vostro animale deve essere nutrito prima di partire.",
+      "invalidState": "La situazione del vostro famiglio è cambiata. Consultate di nuovo le sue spedizioni.",
+      "expeditionInProgress": "Il vostro famiglio è già in spedizione.",
+      "noTalisman": "Il talismano di ancoraggio è necessario per mandare il vostro famiglio in spedizione.",
+      "insufficientLove": "Il vostro famiglio non si fida ancora abbastanza di voi per partire.",
+      "petHungry": "Il vostro famiglio deve essere nutrito prima di partire.",
       "notOnContinent": "Il vostro personaggio deve essere sul continente per iniziare una spedizione.",
-      "cannotRecallOnIsland": "Il vostro animale non può essere richiamato mentre esplorate l'isola."
+      "cannotRecallOnIsland": "Il vostro famiglio non può essere richiamato mentre esplorate l'isola."
     }
   },
   "levelUp": {
@@ -2248,7 +2248,7 @@
       "claim_other": "Apri le mie {{count}} ricompense",
       "title": "Ricompense ottenute",
       "none": "Questa missione non dava alcuna ricompensa.",
-      "pet": "Animale",
+      "pet": "Famiglio",
       "recipe": "Ricetta",
       "nextCampaign": "Prossima missione della campagna: {{mission}}",
       "continue": "Continua",
@@ -2308,10 +2308,10 @@
         "very_powerful_guild": "Gilda eccezionale",
         "tournament_winner": "Vincitore di un torneo",
         "early_class_adopter": "Pioniere delle classi",
-        "legendary_pet": "Animale leggendario",
+        "legendary_pet": "Famiglio leggendario",
         "mission_completer": "Campagna compiuta",
         "good_bug_reporter": "Segnalazioni utili",
-        "animal_lover": "Amico degli animali",
+        "animal_lover": "Amico dei famigli",
         "expert_expediteur": "Esperto delle spedizioni",
         "oracle_patron": "Mecenate dell'Oracolo",
         "sentimental_crafter": "Artigiano sentimentale",
@@ -2386,7 +2386,7 @@
       "cooking": "Cucina",
       "guild": "Gilda",
       "destination": "Destinazione",
-      "pet": "Animale",
+      "pet": "Famiglio",
       "inventory": "Inventario",
       "rankings": "$t(app:arena.pages.rankings)"
     },
@@ -2412,7 +2412,7 @@
       "cooking": "Grado",
       "guild": "Gilda",
       "location": "Posizione",
-      "pet": "Animale"
+      "pet": "Famiglio"
     },
     "formats": {
       "number": "{{value, number}}",
@@ -2444,7 +2444,7 @@
       "guildStatusChange": "Ruolo nella gilda",
       "playerFreedFromJail": "Liberazione dalla prigione",
       "fightChallenge": "Attacchi nell'arena",
-      "petExpedition": "Spedizioni dell'animale",
+      "petExpedition": "Spedizioni del famiglio",
       "gardenPlantReady": "Piante pronte da raccogliere",
       "gardenAllPlantsReady": "Giardino tutto pronto",
       "royalLetter": "Lettera del re",
@@ -2591,7 +2591,7 @@
     "closed": "Le classifiche si consultano dall'archivista, nella corte del castello."
   },
   "notices": {
-    "petReceived": "Un nuovo animale",
+    "petReceived": "Un nuovo famiglio",
     "guildLevelUp": "La vostra gilda sale di livello",
     "missionsExpired_one": "Una missione è scaduta",
     "missionsExpired_other": "{{count}} missioni sono scadute",

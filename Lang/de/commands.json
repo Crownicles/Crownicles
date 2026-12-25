@@ -3499,8 +3499,8 @@
     "selectMenuPetDetails": "{{rarity}} | {{sex}} | {{loveLevel}}",
     "feistyError": "Sie können einen boshaften Begleiter nicht verlegen.",
     "petOnExpedition": "Ihr Begleiter befindet sich derzeit auf einer Expedition und kann nicht verlegt werden.",
-    "probationNote": "\n\nSie sind der Gilde erst kürzlich beigetreten: Einen Vertrauten aus der Zuflucht entnehmen oder tauschen können Sie {{time}}.",
-    "probationError": "Sie sind der Gilde erst kürzlich beigetreten: Einen Vertrauten aus der Zuflucht entnehmen oder tauschen können Sie {{time}}."
+    "probationNote": "\n\nSie sind der Gilde erst kürzlich beigetreten: Einen Begleiter aus der Unterkunft entnehmen oder tauschen können Sie {{time}}.",
+    "probationError": "Sie sind der Gilde erst kürzlich beigetreten: Einen Begleiter aus der Unterkunft entnehmen oder tauschen können Sie {{time}}."
   },
   "petFeed": {
     "noPet": "Sie haben keinen Begleiter!",

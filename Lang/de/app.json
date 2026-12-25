@@ -76,7 +76,7 @@
     "potion": "Trank erhalten",
     "consolation": "Trosttrank",
     "foodStored": "{{stored}} von {{quantity}} zubereiteten eingelagert",
-    "petFed": "Ihr Vertrauter hat sich über die überschüssige Nahrung hergemacht.",
+    "petFed": "Ihr Begleiter hat sich über die überschüssige Nahrung hergemacht.",
     "savedMaterial": "Eingespartes Material: {{material}}.",
     "bonusOutput": "Sie haben eine Bonusportion erhalten.",
     "xpGained": "Gewonnene Kocherfahrung",
@@ -527,7 +527,7 @@
       "groups": {
         "adventure": "Abenteuer",
         "arena": "Arena",
-        "pet": "Vertrauter und Garten",
+        "pet": "Begleiter und Garten",
         "guild": "Gilde"
       },
       "types": {
@@ -554,7 +554,7 @@
         "guildStatusChange": "Beförderung, Degradierung oder neuer Leiter",
         "playerFreedFromJail": "Wenn ein Spieler Sie aus dem Gefängnis holt",
         "fightChallenge": "Wenn ein Spieler Sie in der Arena angreift",
-        "petExpedition": "Wenn Ihr Vertrauter von der Expedition zurückkehrt",
+        "petExpedition": "Wenn Ihr Begleiter von der Expedition zurückkehrt",
         "gardenPlantReady": "Wenn eine Pflanze in Ihrem Garten geerntet werden kann",
         "gardenAllPlantsReady": "Wenn alle Ihre Pflanzen geerntet werden können",
         "royalLetter": "Wenn der König Ihnen schreibt",
@@ -566,7 +566,7 @@
       "title": "Mein Konto löschen",
       "warning": "Diese Aktion ist endgültig und kann nicht rückgängig gemacht werden.",
       "removed": "Ihr Konto und Ihre Zugangsdaten werden gelöscht. Sie können sich danach weder über die App noch über Discord anmelden.",
-      "kept": "Ihr Charakter bleibt unter einem anonymen Namen in den Ranglisten sichtbar. Die Namen, die Sie Ihren Vertrauten und Ihrer Gilde gegeben haben, bleiben erhalten.",
+      "kept": "Ihr Charakter bleibt unter einem anonymen Namen in den Ranglisten sichtbar. Die Namen, die Sie Ihren Begleitern und Ihrer Gilde gegeben haben, bleiben erhalten.",
       "requestStep": "Schritt 1: Löschung beantragen",
       "requestExplanation": "Ihr Antrag geht an das Team, das prüft, ob er wirklich von Ihnen stammt. Danach erhalten Sie einen Bestätigungscode an die mit Ihrem Konto verknüpfte Adresse.",
       "ask": "Löschung beantragen",
@@ -602,15 +602,15 @@
       "drink": "Welchen Trank trinken?",
       "bigEvent": "Laufendes Ereignis",
       "altar": "Der Altar der Segnungen",
-      "badPet": "Ein wütender Vertrauter",
+      "badPet": "Ein wütender Begleiter",
       "cart": "Ein Karren auf der Straße",
-      "fightPet": "Ein wilder Vertrauter",
+      "fightPet": "Ein wilder Begleiter",
       "gardener": "Der Gärtner",
       "gobletsGame": "Das Becherspiel",
       "interactOtherPlayers": "Ein anderer Abenteurer",
       "limoges": "Der Erzähler aus Limoges",
       "lottery": "Die Lotterie",
-      "petFood": "Ein Fund für den Vertrauten",
+      "petFood": "Ein Fund für den Begleiter",
       "shopSmallEvent": "Ein fahrender Händler",
       "epicShopSmallEvent": "Alderic, der Antiquitätenhändler",
       "recipeShopSmallEvent": "Ein Rezept zu entdecken",
@@ -625,7 +625,7 @@
     "descriptions": {
       "unknownItem": "diesen Gegenstand",
       "destination": "Wählen Sie die nächste Etappe Ihres Abenteuers.",
-      "destinationBiomes": "Wählen Sie die nächste Etappe Ihres Abenteuers. Das Bild zeigt die Gelände, die Ihr Vertrauter dort auf Expeditionen erkunden kann.",
+      "destinationBiomes": "Wählen Sie die nächste Etappe Ihres Abenteuers. Das Bild zeigt die Gelände, die Ihr Begleiter dort auf Expeditionen erkunden kann.",
       "unknownDuration": "Unbekannte Dauer"
     },
     "shop": {
@@ -678,7 +678,7 @@
     "guild": "Gilde",
     "adventure": "Abenteuer",
     "profile": "Profil",
-    "pet": "Vertrauter"
+    "pet": "Begleiter"
   },
   "commandMentions": {
     "badges": "Reiter $t(app:tabs.profile), Bereich $t(app:profile.titles.badges)",
@@ -766,7 +766,7 @@
         "experience": "Erfahrung",
         "timeLost": "Verlorene Zeit",
         "blessingBonus": "Segen",
-        "petLove": "Bindung zum Vertrauten",
+        "petLove": "Bindung zum Begleiter",
         "petLoveUp": "gestärkt",
         "petLoveDown": "geschwächt",
         "karma": "Karma",
@@ -825,7 +825,7 @@
         "description": "Der Händler kann Ihnen im Moment nichts mehr überlassen. Mit einem Lächeln auf den Lippen zieht er los, um seine Taschen wieder zu füllen: Ihre Wege werden sich bald wieder kreuzen.",
         "meanwhile": "Bis dahin",
         "dailyGift": "Jeden Tag erhalten Sie neue Token geschenkt.",
-        "expeditions": "Auch die Expeditionen Ihres Vertrauten bringen welche ein.",
+        "expeditions": "Auch die Expeditionen Ihres Begleiters bringen welche ein.",
         "continue": "Weiterziehen"
       },
       "fields": {
@@ -855,7 +855,7 @@
       "points": "Gesammelte Punkte"
     },
     "duration": {
-      "hoursMinutes": "{{hours}} Std. {{minutes}}",
+      "hoursMinutes": "{{hours}} Std. {{minutes}} Min.",
       "hours": "{{count}} Std.",
       "daysHours": "{{days}} T. {{hours}} Std.",
       "days_one": "{{count}} Tag",
@@ -1026,7 +1026,7 @@
       },
       "cookingStation": {
         "title": "Ein Herd",
-        "description": "Um Tränke und Nahrung für Vertraute zuzubereiten"
+        "description": "Um Tränke und Nahrung für Begleiter zuzubereiten"
       },
       "betterCookingStation": {
         "title": "Ein besserer Herd",
@@ -1282,7 +1282,7 @@
       "garden": "Gießen ist alle {{hours}} Stunden möglich. Aus der Ferne können Sie im Garten nur ernten.",
       "notary": "Jede Stadt hat ihren eigenen Preisfaktor für Unterkünfte.",
       "guildDomain": "Die Domäne vereint Shop, Zuflucht, Lager und Menagerie Ihrer Gilde.",
-      "guildFoodShop": "Ein fahrender Händler bietet Nahrung für Vertraute an, bezahlt aus der Schatzkammer Ihrer Gilde."
+      "guildFoodShop": "Ein fahrender Händler bietet Nahrung für Begleiter an, bezahlt aus der Schatzkammer Ihrer Gilde."
     },
     "reactions": {
       "enchant": "Zum Verzauberer gehen",
@@ -1375,12 +1375,12 @@
     },
     "checkup": {
       "eyebrow": "Untersuchung beim Tierarzt",
-      "noPet": "Kein Vertrauter zum Untersuchen",
+      "noPet": "Kein Begleiter zum Untersuchen",
       "noPetDescription": "Der Tierarzt klappt seine Tasche wieder zu: Sie haben keinen Begleiter, den Sie ihm vorstellen könnten.",
       "continue": "Weiter",
       "fedFor": "satt für {{duration}}",
       "secondFightEffect": "**Zweiter Kampfeffekt**: {{comment}}",
-      "noPreferences": "Der Tierarzt bescheinigt Ihrem Vertrauten eine bemerkenswerte Anpassungsfähigkeit: Er kommt auf jedem Gelände ohne besondere Mühe zurecht.",
+      "noPreferences": "Der Tierarzt bescheinigt Ihrem Begleiter eine bemerkenswerte Anpassungsfähigkeit: Er kommt auf jedem Gelände ohne besondere Mühe zurecht.",
       "headers": {
         "diagnosis": "Diagnose",
         "vitals": "Vitalwerte",
@@ -1427,21 +1427,21 @@
   "pet": {
     "name": "{{icon}} {{name}}",
     "management": {
-      "title": "Vertrauten verwalten",
+      "title": "Begleiter verwalten",
       "transfer": "Übergeben",
-      "free": "Vertrauten freilassen",
+      "free": "Begleiter freilassen",
       "shelter": "Zuflucht der Gilde",
-      "emptyShelter": "Die Zuflucht beherbergt keine Vertrauten.",
+      "emptyShelter": "Die Zuflucht beherbergt keine Begleiter.",
       "boardersTitle": "Bewohner",
       "shelterFull": "Die Zuflucht ist voll.",
-      "noOwnPet": "Sie haben keinen Vertrauten",
+      "noOwnPet": "Sie haben keinen Begleiter",
       "boarders": "{{count}} Bewohner in der Zuflucht",
       "boarders_other": "{{count}} Bewohner in der Zuflucht",
-      "transferHint": "Ein Vertrauter in der Zuflucht bleibt für die ganze Gilde zugänglich.",
+      "transferHint": "Ein Begleiter in der Zuflucht bleibt für die ganze Gilde zugänglich.",
       "confirmTransfer": "Übergabe bestätigen",
-      "irreversible": "Diese Freilassung ist endgültig. Der Vertraute kann nicht zurückgeholt werden.",
+      "irreversible": "Diese Freilassung ist endgültig. Der Begleiter kann nicht zurückgeholt werden.",
       "origin": "Herkunft",
-      "ownPet": "Ihr Vertrauter",
+      "ownPet": "Ihr Begleiter",
       "deposit": "{{pet}} in die Zuflucht geben",
       "withdraw": "{{pet}} adoptieren",
       "switch": "Gegen {{pet}} tauschen",
@@ -1452,13 +1452,13 @@
       "freedShelter": "{{pet}} hat die Zuflucht endgültig verlassen.",
       "meat": "Dem Lager der Gilde wurde Fleisch hinzugefügt.",
       "cooldown": "Eine weitere Freilassung ist in {{duration}} möglich.",
-      "probation": "Sie sind der Gilde erst kürzlich beigetreten: In {{duration}} können Sie einen Vertrauten aus der Zuflucht adoptieren oder tauschen.",
+      "probation": "Sie sind der Gilde erst kürzlich beigetreten: In {{duration}} können Sie einen Begleiter aus der Zuflucht adoptieren oder tauschen.",
       "missingMoney": "Ihnen fehlen {{money}} für diese Freilassung.",
-      "available": "Ihr Vertrauter kann freigelassen werden.",
+      "available": "Ihr Begleiter kann freigelassen werden.",
       "outcomes": {
         "transfer": "Übergabe abgeschlossen",
         "probation": "Probezeit",
-        "freed": "Vertrauter freigelassen",
+        "freed": "Begleiter freigelassen",
         "freeStatus": "Freilassung nicht möglich",
         "error": "Aktion unterbrochen",
         "sold": "Verkauf abgeschlossen",
@@ -1468,31 +1468,31 @@
       "errors": {
         "busy": "Ein anderes Mitglied benutzt die Zuflucht gerade.",
         "cancelled": "Die Aktion wurde abgebrochen.",
-        "changed": "Die Lage des Vertrauten oder eines Beteiligten hat sich geändert. Bitte versuchen Sie es erneut.",
-        "noPet": "Für diese Aktion ist kein Vertrauter verfügbar.",
-        "feisty": "Mit einem boshaften Vertrauten ist diese Aktion nicht möglich.",
-        "expedition": "Dieser Vertraute ist gerade auf Expedition.",
-        "noGuild": "Um einen Vertrauten zu verkaufen, müssen Sie einer Gilde angehören.",
-        "self": "Sie können Ihren eigenen Vertrauten nicht kaufen.",
+        "changed": "Die Lage des Begleiters oder eines Beteiligten hat sich geändert. Bitte versuchen Sie es erneut.",
+        "noPet": "Für diese Aktion ist kein Begleiter verfügbar.",
+        "feisty": "Mit einem boshaften Begleiter ist diese Aktion nicht möglich.",
+        "expedition": "Dieser Begleiter ist gerade auf Expedition.",
+        "noGuild": "Um einen Begleiter zu verkaufen, müssen Sie einer Gilde angehören.",
+        "self": "Sie können Ihren eigenen Begleiter nicht kaufen.",
         "sameGuild": "Der Käufer gehört derselben Gilde an wie der Verkäufer.",
-        "hasPet": "Der Käufer besitzt bereits einen Vertrauten.",
+        "hasPet": "Der Käufer besitzt bereits einen Begleiter.",
         "ownerOnly": "Nur der Verkäufer kann dieses Angebot zurückziehen.",
         "noBuyer": "Kein Käufer konnte auf dieses Angebot antworten."
       }
     },
     "powers": {
-      "expedition": "Ein Vertrauter auf Expedition nimmt nicht an Kämpfen teil."
+      "expedition": "Ein Begleiter auf Expedition nimmt nicht an Kämpfen teil."
     },
     "sale": {
-      "title": "Vertrauten verkaufen",
-      "offerTitle": "Verkauf eines Vertrauten",
+      "title": "Begleiter verkaufen",
+      "offerTitle": "Verkauf eines Begleiters",
       "rank": "Rang des Käufers",
       "price": "Verkaufspreis",
       "offer": "Zum Verkauf anbieten",
       "seller": "Verkäufer",
       "buyer": "Käufer",
       "waiting": "Die Antwort des Käufers steht noch aus.",
-      "buy": "Vertrauten kaufen",
+      "buy": "Begleiter kaufen",
       "cancel": "Verkauf abbrechen",
       "refuse": "Angebot ablehnen",
       "badPrice": "Der Preis muss zwischen {{min}} und {{max}} liegen.",
@@ -1512,33 +1512,33 @@
       "save": "Speichern",
       "clear": "Spitznamen löschen",
       "invalidNickname": "Dieser Spitzname ist ungültig. Er muss Buchstaben enthalten und darf weder Sonderzeichen noch mehrere Leerzeichen hintereinander verwenden.",
-      "renamed": "Ihr Vertrauter heißt jetzt {{nickname}}.",
-      "cleared": "Der Spitzname Ihres Vertrauten wurde gelöscht."
+      "renamed": "Ihr Begleiter heißt jetzt {{nickname}}.",
+      "cleared": "Der Spitzname Ihres Begleiters wurde gelöscht."
     },
     "feed": {
       "food": "{{food}} · Lager: {{amount}} / {{max}}",
       "storage": "Lager der Gilde: {{amount}} / {{max}}",
       "unavailable": "Fütterung unterbrochen",
-      "continue": "Zurück zu meinem Vertrauten",
+      "continue": "Zurück zu meinem Begleiter",
       "empty": {
         "title": "Der Napf bleibt leer",
         "description": "{{pet}} beschnuppert den Napf und blickt dann enttäuscht zu Ihnen auf: Das Lager der Gilde hat keine einzige Ration mehr zu bieten.",
         "refill": "Das Lager füllt sich durch sein Gebäude in der Domäne, das nach dem Bau jeden Tag Rationen produziert, und durch den Gildenhändler, der in der Stadt welche verkauft."
       },
       "errors": {
-        "expedition": "Ihr Vertrauter ist gerade auf Expedition.",
+        "expedition": "Ihr Begleiter ist gerade auf Expedition.",
         "emptyStorage": "Diese Nahrung ist im Lager der Gilde nicht mehr verfügbar."
       }
     },
-    "eyebrow": "Ihr Vertrauter",
-    "noPet": "Derzeit begleitet Sie kein Vertrauter",
+    "eyebrow": "Ihr Begleiter",
+    "noPet": "Derzeit ist kein Begleiter an Ihrer Seite",
     "absent": {
       "title": "Niemand an Ihrer Seite… noch nicht",
       "description": "Noch teilt kein Begleiter Ihren Weg. Dabei wimmelt es auf den Pfaden des Königreichs von Geschöpfen, die einen Herrn suchen.",
       "where": "Wo Sie einen Begleiter finden",
       "roadHint": "Manchmal kreuzt ein streunendes Tier den Weg der Reisenden und beschließt, ihnen zu folgen.",
-      "shelterHint": "Die Vertrauten in der Zuflucht Ihrer Gilde warten nur auf eine Familie.",
-      "shelterNoGuild": "Gilden nehmen Vertraute in ihrer Zuflucht auf: Treten Sie einer bei, um einen zu adoptieren.",
+      "shelterHint": "Die Begleiter in der Zuflucht Ihrer Gilde warten nur auf eine Familie.",
+      "shelterNoGuild": "Gilden nehmen Begleiter in ihrer Zuflucht auf: Treten Sie einer bei, um einen zu adoptieren.",
       "visitShelter": "Zuflucht besuchen",
       "continue": "Weiterziehen"
     },
@@ -1610,7 +1610,7 @@
         "unlocked": "Treten Sie einer Gilde bei oder gründen Sie Ihre eigene: Gemeinsam errichten Sie eine Domäne und meistern jeden Tag Herausforderungen."
       },
       "pet": {
-        "title": "Ihr Vertrauter",
+        "title": "Ihr Begleiter",
         "unlocked": "Ihr erster Begleiter ist zu Ihnen gestoßen: Kümmern Sie sich gut um ihn, er kämpft an Ihrer Seite und zieht auf Expedition."
       }
     }
@@ -1832,7 +1832,7 @@
     "breath": "Atem",
     "glory": "Ruhm",
     "league": "Liga",
-    "pet": "Vertrauter",
+    "pet": "Begleiter",
     "turn": "Runde {{turn}} / {{max}}",
     "waiting": "Der Gegner wählt seine Aktion…",
     "action": "Kampfaktion",
@@ -1842,8 +1842,8 @@
     "defeat": "Niederlage",
     "draw": "Unentschieden",
     "gloryChange": "{{before}} → {{after}}",
-    "petLove_one": "Ihr Vertrauter erhält {{count}} Liebespunkt.",
-    "petLove_other": "Ihr Vertrauter erhält {{count}} Liebespunkte.",
+    "petLove_one": "Ihr Begleiter erhält {{count}} Liebespunkt.",
+    "petLove_other": "Ihr Begleiter erhält {{count}} Liebespunkte.",
     "kingGuardNoGlory": "Es war kein Gegner verfügbar: Bei diesem Kampf gegen einen Königswächter stand kein Ruhm auf dem Spiel.",
     "friendlyFightHint": "Einen Freundschaftskampf ganz ohne Folgen starten Sie über das Profil eines anderen Spielers, das Sie aus den Ranglisten oder aus einer Gilde öffnen.",
     "friendlyNoConsequence": "Dieser Freundschaftskampf hatte keine Folgen: kein Ruhm, keine Belohnung, kein Energieverlust.",
@@ -1879,7 +1879,7 @@
       "open": "Der Ausrufer verkündet, dass die Gilde jeden Abenteurer mit mindestens {{minScore}} Punkten aufnimmt.",
       "closed": "Der Ausrufer ruht sich aus: Die Gilde nimmt derzeit niemanden auf."
     },
-    "foodShopDescription": "Nahrung für die Vertrauten von {{guild}}",
+    "foodShopDescription": "Nahrung für die Begleiter von {{guild}}",
     "upgrade": "Gebäude verbessern",
     "build": "Gebäude errichten",
     "cost": "Aus der Gildenkasse",
@@ -1892,10 +1892,10 @@
     "unitPrice": "Stückpreis",
     "buyFood": "×{{amount}} · {{cost}}",
     "foodDescriptions": {
-      "commonFood": "Einfache Nahrung, die alle Vertrauten mögen.",
+      "commonFood": "Einfache Nahrung, die alle Begleiter mögen.",
       "herbivorousFood": "Hochwertige Nahrung für Pflanzen- und Allesfresser.",
       "carnivorousFood": "Hochwertige Nahrung für Fleisch- und Allesfresser.",
-      "ultimateFood": "Vorzügliche Nahrung, die alle Vertrauten mögen."
+      "ultimateFood": "Vorzügliche Nahrung, die alle Begleiter mögen."
     },
     "deposit": "Geld einzahlen",
     "depositNet": "{{net}} gehen an die Gilde",
@@ -1997,11 +1997,11 @@
     "create": "Gilde gründen",
     "absent": {
       "title": "Kein Banner, unter dem Sie ziehen",
-      "description": "Eine Gilde vereint Abenteurer: Gemeinsam errichten sie eine Domäne, beherbergen Vertraute und ernten jeden Tag die Früchte ihres Zusammenhalts.",
+      "description": "Eine Gilde vereint Abenteurer: Gemeinsam errichten sie eine Domäne, beherbergen Begleiter und ernten jeden Tag die Früchte ihres Zusammenhalts.",
       "perks": "Was eine Gilde bietet",
       "dailyBonus": "Ein täglicher Bonus kommt allen Mitgliedern zugute.",
       "domain": "Eine Domäne zum gemeinsamen Aufbau, mit Shop und Lager.",
-      "shelter": "Eine Zuflucht, um Vertraute aufzunehmen und zu adoptieren.",
+      "shelter": "Eine Zuflucht, um Begleiter aufzunehmen und zu adoptieren.",
       "createWithCost": "Gilde gründen · {{price}}",
       "join": "Einer Gilde beitreten"
     },
@@ -2054,7 +2054,7 @@
     "dailyCooldown": "Nächster Bonus in {{duration}}. Zeit zwischen zwei Boni: {{total}}.",
     "members": "Mitglieder",
     "noMembers": "Diese Gilde hat keine Mitglieder mehr.",
-    "storageHint": "Diese Vorräte ernähren die Vertrauten der Mitglieder. Man kauft sie im Laden der Domäne oder findet sie unterwegs.",
+    "storageHint": "Diese Vorräte ernähren die Begleiter der Mitglieder. Man kauft sie im Laden der Domäne oder findet sie unterwegs.",
     "you": "Sie",
     "yourMoney": "Ihr Geld",
     "memberRank": "Gesamtrang: {{rank}}",
@@ -2105,7 +2105,7 @@
       "superBadge": "Sie haben das Abzeichen der außergewöhnlichen Gilde erhalten.",
       "advanceTime": "Die Reise der Mitglieder ist um {{duration}} vorangekommen.",
       "alteration": "Die Zustandsveränderungen wurden geheilt. Leben wiederhergestellt: {{health}}.",
-      "pet": "Ein Vertrauter ist in die Zuflucht eingezogen: {{pet}}."
+      "pet": "Ein Begleiter ist in die Zuflucht eingezogen: {{pet}}."
     }
   },
   "expedition": {
@@ -2126,17 +2126,17 @@
     "returnAt": "Rückkehr geplant",
     "remaining": "Verbleibende Zeit",
     "start": "Auf Expedition gehen",
-    "recall": "Vertrauten zurückrufen",
+    "recall": "Begleiter zurückrufen",
     "claim": "Belohnungen abholen",
-    "ready": "Ihr Vertrauter kann auf Expedition gehen.",
-    "confirmRecall": "Ihren Vertrauten zurückrufen?",
-    "recallWarning": "Der Rückruf beendet die Expedition und kann die Moral Ihres Vertrauten senken.",
+    "ready": "Ihr Begleiter kann auf Expedition gehen.",
+    "confirmRecall": "Ihren Begleiter zurückrufen?",
+    "recallWarning": "Der Rückruf beendet die Expedition und kann die Moral Ihres Begleiters senken.",
     "cloneFound": "Klon-Talisman erhalten",
     "itemFound": "Ausrüstung gefunden",
     "seeItem": "Gefundene Ausrüstung ansehen",
     "plannedDuration": "Vor dem Aufbruch angegebene Dauer: {{duration}}",
-    "fasterThanPlanned": "Ein schneller Vertrauter: {{duration}} statt {{planned}}",
-    "slowerThanPlanned": "Ein langsamer Vertrauter: {{duration}} statt {{planned}}",
+    "fasterThanPlanned": "Ein schneller Begleiter: {{duration}} statt {{planned}}",
+    "slowerThanPlanned": "Ein langsamer Begleiter: {{duration}} statt {{planned}}",
     "away": {
       "exploring": "{{pet}} erkundet die Gegend · Rückkehr voraussichtlich am {{date}}",
       "back": "{{pet}} ist zurück",
@@ -2167,16 +2167,16 @@
       "guildNoFood": "Der Proviant der Gilde reichte nicht aus. Diese Expedition ist riskanter."
     },
     "errors": {
-      "noPet": "Kein Vertrauter kann auf Expedition gehen.",
+      "noPet": "Kein Begleiter kann auf Expedition gehen.",
       "noExpedition": "Es läuft keine Expedition.",
       "expeditionNotComplete": "Diese Expedition ist noch nicht beendet.",
-      "invalidState": "Die Lage Ihres Vertrauten hat sich geändert. Sehen Sie sich seine Expeditionen erneut an.",
-      "expeditionInProgress": "Ihr Vertrauter ist bereits auf Expedition.",
-      "noTalisman": "Um Ihren Vertrauten auf Expedition zu schicken, brauchen Sie den Ankertalisman.",
-      "insufficientLove": "Ihr Vertrauter vertraut Ihnen noch nicht genug, um aufzubrechen.",
-      "petHungry": "Ihr Vertrauter muss vor dem Aufbruch gefüttert werden.",
+      "invalidState": "Die Lage Ihres Begleiters hat sich geändert. Sehen Sie sich seine Expeditionen erneut an.",
+      "expeditionInProgress": "Ihr Begleiter ist bereits auf Expedition.",
+      "noTalisman": "Um Ihren Begleiter auf Expedition zu schicken, brauchen Sie den Ankertalisman.",
+      "insufficientLove": "Ihr Begleiter vertraut Ihnen noch nicht genug, um aufzubrechen.",
+      "petHungry": "Ihr Begleiter muss vor dem Aufbruch gefüttert werden.",
       "notOnContinent": "Ihr Charakter muss auf dem Festland sein, um eine Expedition zu beginnen.",
-      "cannotRecallOnIsland": "Während Sie die Insel erkunden, können Sie Ihren Vertrauten nicht zurückrufen."
+      "cannotRecallOnIsland": "Während Sie die Insel erkunden, können Sie Ihren Begleiter nicht zurückrufen."
     }
   },
   "levelUp": {
@@ -2248,7 +2248,7 @@
       "claim_other": "Meine {{count}} Belohnungen öffnen",
       "title": "Erhaltene Belohnungen",
       "none": "Für diese Mission gab es keine Belohnung.",
-      "pet": "Vertrauter",
+      "pet": "Begleiter",
       "recipe": "Rezept",
       "nextCampaign": "Nächste Kampagnenmission: {{mission}}",
       "continue": "Weiter",
@@ -2308,10 +2308,10 @@
         "very_powerful_guild": "Außergewöhnliche Gilde",
         "tournament_winner": "Turniersieger",
         "early_class_adopter": "Pionier der Klassen",
-        "legendary_pet": "Legendärer Vertrauter",
+        "legendary_pet": "Legendärer Begleiter",
         "mission_completer": "Kampagne abgeschlossen",
         "good_bug_reporter": "Hilfreiche Meldungen",
-        "animal_lover": "Freund der Vertrauten",
+        "animal_lover": "Freund der Begleiter",
         "expert_expediteur": "Expeditionsexperte",
         "oracle_patron": "Gönner des Orakels",
         "sentimental_crafter": "Sentimentaler Handwerker",
@@ -2386,7 +2386,7 @@
       "cooking": "Küche",
       "guild": "Gilde",
       "destination": "Reiseziel",
-      "pet": "Vertrauter",
+      "pet": "Begleiter",
       "inventory": "Inventar",
       "rankings": "$t(app:arena.pages.rankings)"
     },
@@ -2412,7 +2412,7 @@
       "cooking": "Rang",
       "guild": "Gilde",
       "location": "Standort",
-      "pet": "Vertrauter"
+      "pet": "Begleiter"
     },
     "formats": {
       "number": "{{value, number}}",
@@ -2444,7 +2444,7 @@
       "guildStatusChange": "Rolle in der Gilde",
       "playerFreedFromJail": "Entlassung aus dem Gefängnis",
       "fightChallenge": "Angriffe in der Arena",
-      "petExpedition": "Expeditionen des Vertrauten",
+      "petExpedition": "Expeditionen des Begleiters",
       "gardenPlantReady": "Erntereife Pflanzen",
       "gardenAllPlantsReady": "Ganzer Garten erntereif",
       "royalLetter": "Brief des Königs",
@@ -2591,7 +2591,7 @@
     "closed": "Die Ranglisten liegen beim Archivar im Schlosshof aus."
   },
   "notices": {
-    "petReceived": "Ein neuer Vertrauter",
+    "petReceived": "Ein neuer Begleiter",
     "guildLevelUp": "Ihre Gilde steigt ein Level auf",
     "missionsExpired_one": "Eine Mission ist abgelaufen",
     "missionsExpired_other": "{{count}} Missionen sind abgelaufen",
