@@ -344,7 +344,7 @@ function addCareService(state: CityGroupingState, care: CityGroupingOptions["car
 			? {
 				iconPath: `effects.${affectionSheet.affectionId}`, subtitle: affectionName(affectionSheet.affectionId)
 			}
-			: { subtitle: i18n.t("app:city.care.missingHealth", { missing: missingHealth(care) }) }
+			: { subtitle: i18n.t("app:city.care.missingHealth", { count: missingHealth(care) }) }
 	});
 }
 

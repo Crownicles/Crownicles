@@ -53,7 +53,7 @@ export function LeagueRewardOutcome({
 		return <Toast title={i18n.t("app:arena.leagues.reward")} subtitle={refusal(outcome)} onDismiss={onContinue} />;
 	}
 	return <CelebrationModal onClose={onContinue} icon={`leagues.${outcome.oldLeagueId}`} eyebrow={i18n.t("app:arena.leagues.reward")} title={i18n.t(`models:leagues.${outcome.oldLeagueId}`)} testID="league-reward">
-		<View style={styles.rewards}><Effects items={rewardEffects(outcome)} /></View>
+		<View style={styles.rewards}><Effects centered items={rewardEffects(outcome)} /></View>
 		<ActionBanner icon={Check} label={i18n.t("app:common.continue")} onPress={onContinue} />
 	</CelebrationModal>;
 }

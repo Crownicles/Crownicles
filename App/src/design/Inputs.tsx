@@ -3,7 +3,9 @@ import {
 	Text, TextInput, TextInputProps, View
 } from "react-native";
 import { Theme } from "@/src/design/Theme";
-import { createStyles } from "@/src/design/ThemeContext";
+import {
+	createStyles, useColors
+} from "@/src/design/ThemeContext";
 import {
 	HINT_TONES, Lock, LockHint
 } from "@/src/design/Sections";
@@ -53,6 +55,7 @@ export function TextField({
 	label, hint, lock, refusal, ...props
 }: TextFieldProps): ReactNode {
 	const styles = useStyles();
+	const colors = useColors();
 	const {
 		inputRef, rootRef, onFocus
 	} = useRevealOnFocus();
@@ -64,11 +67,20 @@ export function TextField({
 	const refused = shown !== null && typed;
 	return <View ref={rootRef} style={styles.root}>
 		<Text style={styles.label}>{label}</Text>
-		<TextInput {...props} ref={inputRef} onFocus={onFocus} accessibilityLabel={label} style={[
-			styles.input,
-			refused && styles.inputRefused,
-			props.multiline && styles.paragraph
-		]} />
+		{/* Android draws the caret and its handles in its own teal when they are not given a colour. */}
+		<TextInput
+			{...props}
+			ref={inputRef}
+			onFocus={onFocus}
+			accessibilityLabel={label}
+			cursorColor={colors.goldInk}
+			selectionHandleColor={colors.goldInk}
+			style={[
+				styles.input,
+				refused && styles.inputRefused,
+				props.multiline && styles.paragraph
+			]}
+		/>
 		{shown ? <LockHint lock={shown} tone={refused ? HINT_TONES.REFUSAL : HINT_TONES.HINT} /> : null}
 	</View>;
 }

@@ -264,6 +264,7 @@ const effectStylesOf = styleGroup(colors => ({
 	effects: {
 		flexDirection: "row", flexWrap: "wrap", gap: Theme.spacing.sm
 	},
+	effectsCentered: { justifyContent: "center" },
 	effect: {
 		maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 6, paddingLeft: Theme.spacing.sm, paddingRight: Theme.spacing.md, borderRadius: Theme.pillRadius
 	},
@@ -573,10 +574,17 @@ function EffectRows({ items }: { items: Effect[] }): ReactNode {
 }
 
 /** What an event did to the player, one tinted chip per change: green when it helps, red when it hurts. */
-export function Effects({ items }: { items: Effect[] }): ReactNode {
+export function Effects({
+	items, centered = false
+}: {
+	items: Effect[];
+
+	/** Under a title that is itself centred, in a celebration. */
+	centered?: boolean;
+}): ReactNode {
 	const styles = useStyles();
 	const still = useReducedMotion();
-	return <View style={styles.effects}>{items.map((effect, order) => <EffectChip key={effect.label} effect={effect} order={order} still={still} />)}</View>;
+	return <View style={[styles.effects, centered && styles.effectsCentered]}>{items.map((effect, order) => <EffectChip key={effect.label} effect={effect} order={order} still={still} />)}</View>;
 }
 
 /**

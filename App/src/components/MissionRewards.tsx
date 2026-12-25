@@ -85,7 +85,7 @@ function MissionRewardsReveal({
 		testID="mission-rewards-reveal"
 	>
 		<View style={styles.rewards}>
-			{effects.length > 0 ? <Effects items={effects} /> : <Note centered>{i18n.t("app:missions.rewards.none")}</Note>}
+			{effects.length > 0 ? <Effects centered items={effects} /> : <Note centered>{i18n.t("app:missions.rewards.none")}</Note>}
 		</View>
 		{rewards.nextCampaignMission
 			? <Note centered>{i18n.t("app:missions.rewards.nextCampaign", { mission: missionDescription(rewards.nextCampaignMission, now) })}</Note>

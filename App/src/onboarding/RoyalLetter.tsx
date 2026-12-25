@@ -47,7 +47,7 @@ export function RoyalLetter({ unread }: { unread: UnreadRoyalLetter }): ReactNod
 		})}
 		testID="royal-letter"
 	>
-		{gifts.length > 0 ? <View style={styles.gifts}><Effects items={gifts} /></View> : null}
+		{gifts.length > 0 ? <View style={styles.gifts}><Effects centered items={gifts} /></View> : null}
 		{letter.ranking
 			? <Note centered>{i18n.t("app:contest.letter.rank", letter.ranking)}</Note>
 			: null}
