@@ -2089,6 +2089,11 @@
     "destination": "Destino",
     "duration": "Duración",
     "risk": "Riesgo",
+    "stats": {
+      "risk": "Riesgo: {{value}}",
+      "terrain": "Terreno: {{value}}",
+      "reward": "Recompensas: {{value}}"
+    },
     "provisions": "{{pet}} · {{rations}} en el gremio",
     "noProvisions": "{{pet}} · sin provisiones del gremio",
     "cloneBonus": "Artefacto legendario",

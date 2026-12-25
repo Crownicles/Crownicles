@@ -2089,6 +2089,11 @@
     "destination": "Destinazione",
     "duration": "Durata",
     "risk": "Rischio",
+    "stats": {
+      "risk": "Rischio: {{value}}",
+      "terrain": "Terreno: {{value}}",
+      "reward": "Ricompense: {{value}}"
+    },
     "provisions": "{{pet}} · {{rations}} nella gilda",
     "noProvisions": "{{pet}} · nessuna provvista di gilda",
     "cloneBonus": "Artefatto leggendario",

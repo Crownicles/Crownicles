@@ -43,6 +43,11 @@ export function capitalized(text: string): string {
 	return text.charAt(0).toLocaleUpperCase(i18n.language) + text.slice(1);
 }
 
+/** For a word translated to stand alone that now follows a colon. */
+export function uncapitalized(text: string): string {
+	return text.charAt(0).toLocaleLowerCase(i18n.language) + text.slice(1);
+}
+
 function cureResult(cure: NonNullable<RemedyAvailability["cure"]>): string {
 	return cure.remainingAffectionId
 		? i18n.t("app:affection.partialCure", { affection: affectionName(cure.remainingAffectionId) })

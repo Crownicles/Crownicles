@@ -2089,6 +2089,11 @@
     "destination": "Destino",
     "duration": "Duração",
     "risk": "Risco",
+    "stats": {
+      "risk": "Risco: {{value}}",
+      "terrain": "Terreno: {{value}}",
+      "reward": "Recompensas: {{value}}"
+    },
     "provisions": "{{pet}} · {{rations}} na guilda",
     "noProvisions": "{{pet}} · nenhuma provisão de guilda",
     "cloneBonus": "Artefato lendário",

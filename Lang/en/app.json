@@ -2089,6 +2089,11 @@
     "destination": "Destination",
     "duration": "Duration",
     "risk": "Risk",
+    "stats": {
+      "risk": "Risk: {{value}}",
+      "terrain": "Terrain: {{value}}",
+      "reward": "Rewards: {{value}}"
+    },
     "provisions": "{{pet}} · {{rations}} in the guild",
     "noProvisions": "{{pet}} · no guild provisions",
     "cloneBonus": "Legendary artifact",

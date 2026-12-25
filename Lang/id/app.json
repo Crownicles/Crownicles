@@ -2089,6 +2089,11 @@
     "destination": "Tujuan",
     "duration": "Durasi",
     "risk": "Risiko",
+    "stats": {
+      "risk": "Risiko: {{value}}",
+      "terrain": "Medan: {{value}}",
+      "reward": "Hadiah: {{value}}"
+    },
     "provisions": "{{pet}} · {{rations}} di guild",
     "noProvisions": "{{pet}} · tidak ada bekal guild",
     "cloneBonus": "Artefak legendaris",

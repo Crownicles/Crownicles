@@ -2089,6 +2089,11 @@
     "destination": "Reiseziel",
     "duration": "Dauer",
     "risk": "Risiko",
+    "stats": {
+      "risk": "Risiko: {{value}}",
+      "terrain": "Gelände: {{value}}",
+      "reward": "Belohnungen: {{value}}"
+    },
     "provisions": "{{pet}} · {{rations}} in der Gilde",
     "noProvisions": "{{pet}} · kein Proviant in der Gilde",
     "cloneBonus": "Legendäres Artefakt",

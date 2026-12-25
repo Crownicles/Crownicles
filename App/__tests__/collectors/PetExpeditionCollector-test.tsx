@@ -12,7 +12,14 @@ jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 	getIcon: (): string => "", getIconOrNull: (): null => null
 } }));
 jest.mock("@/src/translations/i18n", () => ({ i18n: {
-	language: "fr", tArray: (): string[] => [], t: (key: string, options?: Record<string, unknown>): string => key === "app:expedition.locationName" ? String(options?.name) : key
+	language: "fr",
+	tArray: (): string[] => [],
+	t: (key: string, options?: Record<string, unknown>): string => {
+		if (key.startsWith("app:expedition.stats.")) {
+			return `${key}: ${options?.value}`;
+		}
+		return key.startsWith("commands:petExpedition.riskCategories.") ? "Mortel" : key === "app:expedition.locationName" ? String(options?.name) : key;
+	}
 } }));
 
 const PET = {
@@ -58,7 +65,9 @@ describe("expedition collectors", () => {
 		const onChoose = jest.fn();
 		await render(<PetExpeditionCollector collector={collector} onChoose={onChoose} submitting={false} />);
 		expect(screen.getByText("Commands:petExpedition.mapLocationExpeditions.12")).toBeTruthy();
-		expect(screen.getByText("commands:petExpedition.riskCategories.extreme")).toBeTruthy();
+		expect(screen.getAllByText("app:expedition.stats.risk: mortel")).toHaveLength(2);
+		expect(screen.getAllByText("app:expedition.stats.terrain: commands:petExpedition.terrainCategories.easy")).toHaveLength(2);
+		expect(screen.getAllByText("app:expedition.stats.reward: commands:petExpedition.rewardCategories.meager")).toHaveLength(2);
 		expect(screen.getByText("app:expedition.cloneBonus")).toBeTruthy();
 		expect(screen.getByText("commands:petExpedition.expeditionOption.bonusTokens")).toBeTruthy();
 		expect(screen.getByText("app:adventure.duration.hours")).toBeTruthy();
