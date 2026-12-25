@@ -13,20 +13,23 @@ import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
 import {
 	GuildData, GuildMember
 } from "ws-packets/src/objects/Guild";
+import { PLAYER_SEARCH_PURPOSES } from "ws-packets/src/objects/PlayerSearch";
 import {
 	CommandMenu, useCommandMenus
 } from "@/src/store/useInventoryMenus";
 import { useOwnGuild } from "@/src/store/useGuild";
 import { gameRules } from "@/src/rules/GameRules";
 import {
-	Button, ButtonRow, Note, SectionHeader
+	Button, ButtonRow, Note
 } from "@/src/design/Primitives";
 import {
-	ActionBanner, Lock, Refusal
+	ActionBanner, ActionStack, EntryRow, ExpandableList, Lock, Refusal
 } from "@/src/design/Sections";
 import {
-	UserPlus, Waves
+	Plus, UserPlus, Waves
 } from "@/src/design/FightIcons";
+import { useColors } from "@/src/design/ThemeContext";
+import { PlayerSearch } from "@/src/components/PlayerSearch";
 import { TextField } from "@/src/design/Inputs";
 import { FormBlock } from "@/src/design/KeyboardAvoidance";
 import { guildPacketRefusal } from "@/src/collectors/GuildOutcome";
@@ -75,49 +78,105 @@ export function GuildBoatBoarding({ member }: { member: GuildMember }): ReactNod
 	</>;
 }
 
-export function GuildInvitation({ lock }: { lock?: Lock }): ReactNode {
+function playerIsChief(guild: GuildData): boolean {
+	return guild.members.some(entry => entry.isSelf && entry.id === guild.chiefId);
+}
+
+/** Core lets the chief and the elder invite. */
+function mayInvite(guild: GuildData): boolean {
+	return guild.members.some(entry => entry.isSelf && (entry.id === guild.chiefId || entry.id === guild.elderId));
+}
+
+function guildIsFull(guild: GuildData): boolean {
+	return guild.members.length >= gameRules().guild.maxMembers;
+}
+
+/** On a server that cannot find a player by name, they are named by their rank. */
+function GuildInvitationByRank(): ReactNode {
 	const [rank, setRank] = useState("");
 	const {
 		pending, message, open, clearMessage
 	} = useCommandMenus();
 	const rankValue = Number(rank);
 	const missingRank = !Number.isSafeInteger(rankValue) || rankValue <= 0;
-	const blocked = lock ?? (missingRank ? { reason: i18n.t("app:guild.inviteRankMissing") } : undefined);
+	return <FormBlock>
+		<TextField label={i18n.t("app:guild.inviteRank")} value={rank} onChangeText={(value): void => {
+			setRank(value);
+			clearMessage();
+		}} keyboardType="number-pad" editable={!pending} refusal={message} />
+		<ActionBanner
+			icon={UserPlus}
+			label={i18n.t("app:guild.sendInvitation")}
+			pending={pending}
+			{...missingRank ? { lock: { reason: i18n.t("app:guild.inviteRankMissing") } } : {}}
+			onPress={(): void => {
+				open(MEMBER_MENUS.INVITE, makeFromClientPacket(GuildInviteReq, { rank: rankValue })).catch(console.error);
+			}}
+			testID="guild-invite"
+		/>
+	</FormBlock>;
+}
+
+function GuildInvitationByName({ minLength }: { minLength: number }): ReactNode {
+	const {
+		pending, message, open
+	} = useCommandMenus();
 	return <>
-		<SectionHeader>{i18n.t("app:guild.invite")}</SectionHeader>
-		<FormBlock>
-			<TextField label={i18n.t("app:guild.inviteRank")} value={rank} onChangeText={(value): void => {
-				setRank(value);
-				clearMessage();
-			}} keyboardType="number-pad" editable={!pending && !lock} refusal={message} />
-			<Note>{i18n.t("app:guild.inviteHint")}</Note>
-			<ActionBanner
-				icon={UserPlus}
-				label={i18n.t("app:guild.sendInvitation")}
-				pending={pending}
-				{...blocked ? { lock: blocked } : {}}
-				onPress={(): void => {
-					open(MEMBER_MENUS.INVITE, makeFromClientPacket(GuildInviteReq, { rank: rankValue })).catch(console.error);
-				}}
-				testID="guild-invite"
-			/>
-		</FormBlock>
+		{message ? <Refusal>{message}</Refusal> : null}
+		<PlayerSearch
+			purpose={PLAYER_SEARCH_PURPOSES.GUILD_INVITE}
+			minLength={minLength}
+			action={i18n.t("app:guild.inviteAction")}
+			pending={pending}
+			onChoose={({ playerRef }): void => {
+				open(MEMBER_MENUS.INVITE, makeFromClientPacket(GuildInvitePlayerReq, { playerRef })).catch(console.error);
+			}}
+		/>
 	</>;
 }
 
-function playerIsChief(guild: GuildData): boolean {
-	return guild.members.some(entry => entry.isSelf && entry.id === guild.chiefId);
-}
-
-/** A chief with room left may invite; anyone else, or a full guild, has nothing to offer. */
-function canInviteInto(guild: GuildData | undefined): guild is GuildData {
-	if (!guild || !playerIsChief(guild)) {
-		return false;
+/** Why the player invites no one into their guild, or null when they may. */
+function invitationRefusal(guild: GuildData): string | null {
+	if (!mayInvite(guild)) {
+		return i18n.t("app:guild.forbidden");
 	}
-	return guild.members.length < gameRules().guild.maxMembers;
+	return guildIsFull(guild) ? i18n.t("app:guild.memberErrors.full") : null;
 }
 
-/** A chief with room left invites, straight from their profile, a player met in a ranking. */
+/** Looking for the players to invite, on a page of its own. */
+export function GuildInvitation({ guild }: { guild: GuildData }): ReactNode {
+	const refusal = invitationRefusal(guild);
+	if (refusal) {
+		return <Note>{refusal}</Note>;
+	}
+	const { playerSearch } = gameRules();
+	return <>
+		{playerSearch ? <GuildInvitationByName minLength={playerSearch.minLength} /> : <GuildInvitationByRank />}
+		<Note>{i18n.t("app:guild.inviteHint")}</Note>
+	</>;
+}
+
+/** Under the members, the way to make them more numerous; a full guild says so instead of opening the search. */
+export function GuildInvitationLink({
+	guild, onOpen
+}: {
+	guild: GuildData; onOpen: () => void;
+}): ReactNode {
+	const colors = useColors();
+	if (!mayInvite(guild)) {
+		return null;
+	}
+	const full = guildIsFull(guild);
+	return <ActionStack><ExpandableList><EntryRow
+		emblem={<Plus size={20} color={colors.ink} />}
+		title={i18n.t("app:guild.invite")}
+		{...full ? { subtitle: i18n.t("app:guild.memberErrors.full") } : {}}
+		disabled={full}
+		onPress={onOpen}
+	/></ExpandableList></ActionStack>;
+}
+
+/** A chief or an elder with room left invites, straight from their profile, a player met in a ranking. */
 export function GuildInvitePlayer({
 	playerRef, profile
 }: {
@@ -128,7 +187,7 @@ export function GuildInvitePlayer({
 		pending, message, open
 	} = useCommandMenus();
 	const guild = state.status === "ready" ? state.data.data : undefined;
-	if (!canInviteInto(guild)) {
+	if (!guild || !mayInvite(guild) || guildIsFull(guild)) {
 		return null;
 	}
 	const lock: Lock | undefined = profile.guild ? { reason: i18n.t("app:guild.memberErrors.alreadyMember") } : undefined;

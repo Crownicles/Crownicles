@@ -9,6 +9,7 @@ import {
 } from "../../../../Lib/src/constants/ItemConstants";
 import { BlacksmithConstants } from "../../../../Lib/src/constants/BlacksmithConstants";
 import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
+import { StatValues } from "../../../../Lib/src/types/StatValues";
 import { MaterialRarity } from "../../../../Lib/src/types/MaterialRarity";
 import {
 	makeCityPlayer, makeInventorySlot
@@ -87,6 +88,19 @@ describe("buildBlacksmithData upgrades", () => {
 				materialId: 77, rarity: MaterialRarity.COMMON, quantity: 1, playerQuantity: 0
 			}
 		]);
+	});
+
+	it.each([0, BlacksmithConstants.MAX_UPGRADE_LEVEL - 1])("announces from level %i the values the item really has once upgraded", itemLevel => {
+		const player = makeCityPlayer(RICH);
+		player.getMaxStatsValue = (): StatValues => ({
+			attack: 1_000, defense: 1_000, speed: 1_000
+		});
+		const slot = rareWeapon(itemLevel);
+		const [item] = buildBlacksmithData([slot], new Map(), player).upgradeableItems;
+		slot.itemLevel = item.nextLevel;
+
+		expect(item.nextDetails).toEqual(slot.itemWithDetails(player));
+		expect(item.nextDetails!.attack.upgradeValue).toBeGreaterThan(item.details.attack.upgradeValue);
 	});
 
 	it("refuses buying the missing materials when one coin is missing", () => {

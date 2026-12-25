@@ -7,9 +7,16 @@ import { CommandPetFreePacketReq } from "../../../../../Lib/src/packets/commands
 import { CommandPetSellPacketReq } from "../../../../../Lib/src/packets/commands/CommandPetSellPacket";
 import { CommandGuildShelterPacketReq } from "../../../../../Lib/src/packets/commands/CommandGuildShelterPacket";
 import {
-	PetTransferReq, PetFreeReq, PetSellReq, GuildShelterReq
+	PetTransferReq, PetFreeReq, PetSellReq, PetSellToPlayerReq, GuildShelterReq
 } from "../../../../../WsPackets/src/fromClient/PetManagementReq";
 import { InvalidClientPacketError } from "../InvalidClientPacketError";
+import { referencedKeycloakId } from "../../../services/PlayerReference";
+
+function validatePrice(price: number): void {
+	if (!Number.isSafeInteger(price)) {
+		throw new InvalidClientPacketError("Invalid pet sale request");
+	}
+}
 
 export default class PetManagementClientTranslator {
 	@fromClientTranslator(PetSellReq)
@@ -17,11 +24,17 @@ export default class PetManagementClientTranslator {
 		if (!Number.isSafeInteger(packet.rank) || packet.rank < 1) {
 			throw new InvalidClientPacketError("Invalid pet sale request");
 		}
-		if (!Number.isSafeInteger(packet.price)) {
-			throw new InvalidClientPacketError("Invalid pet sale request");
-		}
+		validatePrice(packet.price);
 		return asyncMakePacket(CommandPetSellPacketReq, {
 			price: packet.price, askedPlayer: { rank: packet.rank }
+		});
+	}
+
+	@fromClientTranslator(PetSellToPlayerReq)
+	public static sellToPlayer(_context: PacketContext, packet: PetSellToPlayerReq): Promise<CommandPetSellPacketReq> {
+		validatePrice(packet.price);
+		return asyncMakePacket(CommandPetSellPacketReq, {
+			price: packet.price, askedPlayer: { keycloakId: referencedKeycloakId(packet.playerRef) }
 		});
 	}
 

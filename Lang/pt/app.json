@@ -273,6 +273,10 @@
     },
     "accountDeleted": "Sua conta foi excluída.",
     "sessionExpired": "Sua sessão expirou. Entre novamente para retomar sua aventura.",
+    "interrupted": {
+      "title": "Seu login foi interrompido",
+      "detail": "Entre novamente para continuar. Se você tinha acabado de criar uma conta, ela está esperando por você: o link recebido por e-mail a confirmou."
+    },
     "loginFailed": "Não é possível continuar",
     "failures": {
       "denied": "A autorização foi recusada. Aceite compartilhar sua identidade para entrar no reino.",
@@ -410,6 +414,12 @@
       "system": "Sistema",
       "light": "Dia",
       "dark": "Noite"
+    },
+    "language": {
+      "label": "Idioma",
+      "phone": "Idioma do telefone",
+      "independent": "Esta escolha vale apenas para o aplicativo: o idioma do Discord não muda.",
+      "failed": "Não foi possível baixar este idioma. Verifique sua conexão e tente novamente."
     },
     "travelAdvices": {
       "label": "Conselhos de viagem",
@@ -585,10 +595,9 @@
     "pending": "Há uma ação pendente",
     "answering": "Enviando sua escolha…",
     "yourAction": "Sua ação",
-    "replyBefore": "Responder antes de {{time}}",
-    "timeLeft": "Tempo para responder: {{seconds}} s",
+    "timeLeft": "Tempo restante: {{time}}",
     "expired": "O tempo acabou",
-    "skipCountdown": "{emote:messages.notReplied} Não reagir e pular a contagem",
+    "skipCountdown": "Não fazer nada",
     "titles": {
       "drink": "Qual poção beber?",
       "bigEvent": "Evento em andamento",
@@ -696,6 +705,7 @@
     "leaguebonus": "a aba $t(app:tabs.arena), seção $t(app:arena.pages.leagues)",
     "map": "a aba $t(app:tabs.adventure), seção $t(app:map.title)",
     "missions": "a aba $t(app:tabs.adventure), seção $t(app:profile.titles.missions)",
+    "missionsClosed": "o botão $t(app:profile.titles.missions), na página da sua viagem",
     "pet": "a aba $t(app:tabs.pet)",
     "pettransfer": "a aba $t(app:tabs.guild), seção $t(app:guild.pages.shelter)",
     "report": "a aba $t(app:tabs.adventure)",
@@ -845,11 +855,12 @@
       "points": "Pontos coletados"
     },
     "duration": {
-      "hoursMinutes": "{{hours}} h {{minutes}}",
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
       "hours": "{{count}} h",
       "daysHours": "{{days}} d {{hours}} h",
       "days_one": "{{count}} dia",
       "days_other": "{{count}} dias",
+      "shortMinutes": "{{count}} min",
       "minutes_one": "{{count}} minuto",
       "minutes_other": "{{count}} minutos",
       "seconds_one": "{{count}} segundo",
@@ -1022,6 +1033,7 @@
         "description": "Com mais espaços para cozinhar"
       }
     },
+    "resumeRoad": "Retomar a estrada",
     "titles": {
       "eyebrow": "Você está na cidade",
       "housing": "Sua moradia",
@@ -1029,7 +1041,6 @@
       "shops": "Lojas",
       "missions": "Missões",
       "guild": "Guilda",
-      "quit": "Sair",
       "meals": "Refeições",
       "rooms": "Quartos",
       "actions": "Ações",
@@ -1160,14 +1171,16 @@
       "subtitleMissing_one": "Nível {{from}} → {{to}} · {{count}} material faltando",
       "subtitleMissing_other": "Nível {{from}} → {{to}} · {{count}} materiais faltando",
       "levels": "Nível",
+      "before": "Antes",
+      "after": "Depois",
       "fee": "Preço do ferreiro",
       "gemFee": "Adicional em gemas",
       "materialsOffer_one": "Falta {{count}} material: reúna-o ou deixe que o ferreiro venda para você por {{price}}.",
       "materialsOffer_other": "Faltam {{count}} materiais: reúna-os ou deixe que o ferreiro venda para você por {{price}}.",
       "materialsMissing_one": "Falta {{count}} material: reúna-o para esta melhoria.",
       "materialsMissing_other": "Faltam {{count}} materiais: reúna-os para esta melhoria.",
-      "upgrade": "Melhorar para o nível {{level}}",
-      "upgradeFor": "Melhorar para o nível {{level}} · {{price}}",
+      "upgrade": "Melhorar",
+      "upgradeFor": "Melhorar · {{price}}",
       "buyAndUpgrade": "Comprar os materiais e melhorar · {{price}}",
       "royalOnlyStory": {
         "eyebrow": "Nível {{level}} alcançado",
@@ -1319,6 +1332,8 @@
         "money": "Seu dinheiro",
         "gem": "Suas gemas"
       },
+      "gemRate": "Cotação de uma gema hoje",
+      "moneyMouthBadgeInfo": "Você receberá o emblema automaticamente após o pagamento. Para mais informações sobre os emblemas, consulte {command:badges}.",
       "stock_zero": "Esgotado",
       "stock_one": "{{count}} em estoque",
       "stock_other": "{{count}} em estoque",
@@ -1471,7 +1486,7 @@
     "sale": {
       "title": "Vender a mascote",
       "offerTitle": "Venda de mascote",
-      "rank": "Classificação do comprador",
+      "rank": "Posição do comprador",
       "price": "Preço de venda",
       "offer": "Propor a venda",
       "seller": "Vendedor",
@@ -1640,7 +1655,7 @@
     "title": "Serviços ao jogador",
     "unlock": "Libertar um jogador",
     "prisoner": "Jogador a libertar",
-    "prisonerRank": "Classificação do jogador a libertar",
+    "prisonerRank": "Posição do jogador a libertar",
     "boat": "Embarcar no barco",
     "result": "Resultado da ação",
     "moneyError": "Seu saldo de {{money}} não é suficiente para pagar esta fiança.",
@@ -1662,7 +1677,8 @@
     },
     "respawnedAlteration": "{{alteration}}: ainda {{time}}.",
     "respawnTitle": "De volta à aventura",
-    "unlockHint": "Pague a fiança de um jogador preso para devolver a liberdade a ele. O valor é informado antes da confirmação."
+    "unlockHint": "Pague a fiança de um jogador preso para devolver a liberdade a ele. O valor é informado antes da confirmação.",
+    "free": "Libertar"
   },
   "battle": {
     "story": {
@@ -1922,7 +1938,7 @@
     "invite": "Convidar um jogador",
     "sendInvitation": "Enviar o convite",
     "inviteInto": "Convidar para {{guild}}",
-    "inviteRank": "Classificação do jogador",
+    "inviteRank": "Posição do jogador",
     "inviteRankMissing": "Indique a classificação geral do jogador que você quer convidar.",
     "inviteHint": "O jogador recebe um convite que ele mesmo precisa aceitar.",
     "invitation": "Convite de guilda",
@@ -2057,7 +2073,8 @@
       "domain": "Domínio",
       "rankings": "Classificação",
       "leave": "Sair",
-      "join": "Entrar em uma guilda"
+      "join": "Entrar em uma guilda",
+      "invite": "Convidar um jogador"
     },
     "domainLocks": {
       "none": "Sua guilda ainda não tem domínio. Instale-o com um notário, na cidade."
@@ -2091,7 +2108,8 @@
       "advanceTime": "A viagem dos membros avançou {{duration}}.",
       "alteration": "As alterações de estado foram curadas. Vida restaurada: {{health}}.",
       "pet": "Uma mascote entrou no abrigo: {{pet}}."
-    }
+    },
+    "inviteAction": "Convidar"
   },
   "expedition": {
     "open": "Expedição",
@@ -2388,7 +2406,7 @@
       "breathRegen": "Recup. fôlego",
       "gems": "Gemas",
       "campaign": "Campanha",
-      "rank": "Classificação",
+      "rank": "Posição",
       "score": "Pontuação",
       "gloryRank": "Classificação de glória",
       "glory": "Pontos de glória",
@@ -2585,5 +2603,27 @@
     "islandFaintedLoss": "Dinheiro perdido: {{money}}.",
     "islandFaintedGuildLoss": "Dinheiro perdido: {{money}}. Pontos de guilda perdidos: {{points, number}}.",
     "guildFoodLost": "O armazém da guilda está cheio"
+  },
+  "playerSearch": {
+    "label": "Nome do jogador",
+    "hint_one": "Digite pelo menos {{count}} letra do nome.",
+    "hint_other": "Digite pelo menos {{count}} letras do nome.",
+    "searching": "Pesquisando…",
+    "noMatch": "Nenhum aventureiro tem esse nome.",
+    "tooMany": "Muitas pesquisas seguidas. Tente novamente em alguns instantes.",
+    "unavailable": "A pesquisa está indisponível no momento. Tente novamente em alguns instantes.",
+    "caption": "{{class}} · nível {{level}}",
+    "actionOn": "{{action}}: {{player}}",
+    "choose": "Escolher",
+    "change": "Trocar",
+    "obstacles": {
+      "levelTooLow": "Nível baixo demais para uma guilda",
+      "alreadyInGuild": "Já está em uma guilda",
+      "sameGuild": "Membro da sua guilda",
+      "dead": "Atualmente nocauteado",
+      "onIsland": "Viajando na ilha",
+      "notJailed": "Não está na prisão",
+      "hasPet": "Já tem uma mascote"
+    }
   }
 }

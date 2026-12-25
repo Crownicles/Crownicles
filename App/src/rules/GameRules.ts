@@ -2,8 +2,11 @@ import type { GameRules } from "ws-packets/src/objects/GameRules";
 
 let current: GameRules | null = null;
 
+/** What a server may not know yet: the app does without rather than refuse its bundle. */
+type OptionalSection = "playerSearch";
+
 /** Every section the app reads: a bundle cached before a section was added must be fetched again, not trusted. */
-const GAME_RULES_SECTIONS: Record<keyof GameRules, true> = {
+const GAME_RULES_SECTIONS: Record<Exclude<keyof GameRules, OptionalSection>, true> = {
 	textRules: true,
 	guild: true,
 	journeyLevels: true,

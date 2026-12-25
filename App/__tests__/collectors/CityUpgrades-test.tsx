@@ -4,6 +4,7 @@ import {
 import {
 	CITY_REACTION_KINDS, CityMobileSnapshot, CityMobileUpgradeItem, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
+import { MainItem } from "ws-packets/src/objects/MainItem";
 import { submenuSections } from "@/src/collectors/CitySubmenuSections";
 import { cityReactionLock } from "@/src/collectors/CityReactionLocks";
 import { cityRowSubtitle } from "@/src/collectors/CityRowSubtitle";
@@ -95,14 +96,36 @@ describe("blacksmith upgrade", () => {
 		expect(cityUpgradeConfirm(upgradeReaction(true), snapshot)?.label).toMatch(/^Acheter les matériaux et améliorer · 1\s400/u);
 	});
 
-	it("names the plain upgrade after the level it reaches, without any offer", async () => {
+	it("names the plain upgrade with its price, without any offer: the row already tells the levels", async () => {
 		const snapshot = forge(upgrade({
 			hasAllMaterials: true, missingMaterialsCost: 0
 		}), 5_000);
 		await render(<>{cityUpgradeDetails(upgradeReaction(false), snapshot)}</>);
 
 		expect(screen.queryByText(/Il vous manque/u)).toBeNull();
-		expect(cityUpgradeConfirm(upgradeReaction(false), snapshot)?.label).toMatch(/^Améliorer au niveau 3 · 1\s000/u);
+		expect(cityUpgradeConfirm(upgradeReaction(false), snapshot)?.label).toMatch(/^Améliorer · 1\s000/u);
+	});
+
+	it("shows what the upgrade brings instead of repeating the levels, once the server says it", async () => {
+		const stat = (value: number): MainItem["attack"] => ({
+			baseValue: value === 0 ? 0 : 24, upgradeValue: value === 0 ? 0 : value - 24, maxValue: 999
+		});
+		const item = (itemLevel: number, attack: number): MainItem => ({
+			id: 10, rarity: 2, itemCategory: 0, itemLevel, attack: stat(attack), defense: stat(0), speed: stat(0)
+		});
+		const snapshot = forge(upgrade({
+			upgradeCost: 0, gain: {
+				current: item(2, 24), upgraded: item(3, 27)
+			}
+		}), 5_000);
+		await render(<>{cityUpgradeDetails(upgradeReaction(true), snapshot)}</>);
+
+		expect(screen.getByText("Attaque")).toBeTruthy();
+		expect(screen.getByText("24")).toBeTruthy();
+		expect(screen.getByText("27")).toBeTruthy();
+		expect(screen.getByText("+3")).toBeTruthy();
+		expect(screen.queryByText("Défense")).toBeNull();
+		expect(screen.queryByText("2 → 3")).toBeNull();
 	});
 
 	it("announces the gems the royal blacksmith asks for, and names them when they are what is missing", async () => {

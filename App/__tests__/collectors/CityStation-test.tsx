@@ -106,7 +106,7 @@ describe("home upgrade station", () => {
 		expect(screen.getByText("1 → 2")).toBeTruthy();
 		expect(screen.queryByText("Prix du forgeron")).toBeNull();
 		expect(screen.getByText("Il vous manque 2 matériaux : rassemblez-les pour cette amélioration.")).toBeTruthy();
-		expect(cityUpgradeConfirm(upgradeReaction, home({}))?.label).toBe("Améliorer au niveau 2");
+		expect(cityUpgradeConfirm(upgradeReaction, home({}))?.label).toBe("Améliorer");
 	});
 
 	it("explains that a bigger home or a city blacksmith goes further", async () => {

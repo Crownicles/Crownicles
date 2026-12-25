@@ -273,6 +273,10 @@
     },
     "accountDeleted": "Votre compte a été supprimé.",
     "sessionExpired": "Votre session a expiré. Reconnectez-vous pour reprendre votre aventure.",
+    "interrupted": {
+      "title": "Votre connexion a été interrompue",
+      "detail": "Reconnectez-vous pour continuer. Si vous veniez de créer un compte, il vous attend : le lien reçu par email l'a confirmé."
+    },
     "loginFailed": "Impossible de continuer",
     "failures": {
       "denied": "L'autorisation a été refusée. Acceptez de partager votre identité pour rejoindre le royaume.",
@@ -410,6 +414,12 @@
       "system": "Système",
       "light": "Jour",
       "dark": "Nuit"
+    },
+    "language": {
+      "label": "Langue",
+      "phone": "Langue du téléphone",
+      "independent": "Ce choix ne concerne que l'application : la langue de Discord reste inchangée.",
+      "failed": "Cette langue n'a pas pu être téléchargée. Vérifiez votre connexion, puis réessayez."
     },
     "travelAdvices": {
       "label": "Conseils de voyage",
@@ -585,10 +595,9 @@
     "pending": "Une action est en attente",
     "answering": "Votre choix est envoyé…",
     "yourAction": "Votre action",
-    "replyBefore": "Répondre avant {{time}}",
-    "timeLeft": "Délai pour répondre : {{seconds}} s",
+    "timeLeft": "Encore {{time}}",
     "expired": "Le temps imparti est écoulé",
-    "skipCountdown": "{emote:messages.notReplied} Ne pas réagir et passer le décompte",
+    "skipCountdown": "Ne rien faire",
     "titles": {
       "drink": "Quelle potion boire ?",
       "bigEvent": "Événement en cours",
@@ -696,6 +705,7 @@
     "leaguebonus": "l'onglet $t(app:tabs.arena), rubrique $t(app:arena.pages.leagues)",
     "map": "l'onglet $t(app:tabs.adventure), rubrique $t(app:map.title)",
     "missions": "l'onglet $t(app:tabs.adventure), rubrique $t(app:profile.titles.missions)",
+    "missionsClosed": "la tuile $t(app:profile.titles.missions), sur la page de votre voyage",
     "pet": "l'onglet $t(app:tabs.pet)",
     "pettransfer": "l'onglet $t(app:tabs.guild), rubrique $t(app:guild.pages.shelter)",
     "report": "l'onglet $t(app:tabs.adventure)",
@@ -850,6 +860,7 @@
       "daysHours": "{{days}} j {{hours}} h",
       "days_one": "{{count}} jour",
       "days_other": "{{count}} jours",
+      "shortMinutes": "{{count}} min",
       "minutes_one": "{{count}} minute",
       "minutes_other": "{{count}} minutes",
       "seconds_one": "{{count}} seconde",
@@ -1022,6 +1033,7 @@
         "description": "Avec plus d'emplacements de cuisson"
       }
     },
+    "resumeRoad": "Reprendre la route",
     "titles": {
       "eyebrow": "Vous êtes en ville",
       "housing": "Votre logement",
@@ -1029,7 +1041,6 @@
       "shops": "Commerces",
       "missions": "Missions",
       "guild": "Guilde",
-      "quit": "Quitter",
       "meals": "Repas",
       "rooms": "Chambres",
       "actions": "Actions",
@@ -1160,14 +1171,16 @@
       "subtitleMissing_one": "Niveau {{from}} → {{to}} · {{count}} matériau manquant",
       "subtitleMissing_other": "Niveau {{from}} → {{to}} · {{count}} matériaux manquants",
       "levels": "Niveau",
+      "before": "Avant",
+      "after": "Après",
       "fee": "Prix du forgeron",
       "gemFee": "Supplément en gemmes",
       "materialsOffer_one": "Il vous manque {{count}} matériau : rassemblez-le, ou laissez le forgeron vous le vendre pour {{price}}.",
       "materialsOffer_other": "Il vous manque {{count}} matériaux : rassemblez-les, ou laissez le forgeron vous les vendre pour {{price}}.",
       "materialsMissing_one": "Il vous manque {{count}} matériau : rassemblez-le pour cette amélioration.",
       "materialsMissing_other": "Il vous manque {{count}} matériaux : rassemblez-les pour cette amélioration.",
-      "upgrade": "Améliorer au niveau {{level}}",
-      "upgradeFor": "Améliorer au niveau {{level}} · {{price}}",
+      "upgrade": "Améliorer",
+      "upgradeFor": "Améliorer · {{price}}",
       "buyAndUpgrade": "Acheter les matériaux et améliorer · {{price}}",
       "royalOnlyStory": {
         "eyebrow": "Niveau {{level}} atteint",
@@ -1319,6 +1332,8 @@
         "money": "Votre argent",
         "gem": "Vos gemmes"
       },
+      "gemRate": "Cours du jour d'une gemme",
+      "moneyMouthBadgeInfo": "Vous recevrez le badge automatiquement après le paiement. Pour plus d'informations sur les badges, consultez {command:badges}.",
       "stock_zero": "Épuisé",
       "stock_one": "{{count}} en stock",
       "stock_other": "{{count}} en stock",
@@ -1662,7 +1677,8 @@
     },
     "respawnedAlteration": "{{alteration}} : encore {{time}}.",
     "respawnTitle": "De retour dans l'aventure",
-    "unlockHint": "Payez la caution d'un joueur emprisonné pour lui rendre sa liberté. Son montant vous est annoncé avant de confirmer."
+    "unlockHint": "Payez la caution d'un joueur emprisonné pour lui rendre sa liberté. Son montant vous est annoncé avant de confirmer.",
+    "free": "Libérer"
   },
   "battle": {
     "story": {
@@ -2057,7 +2073,8 @@
       "domain": "Domaine",
       "rankings": "Classement",
       "leave": "Quitter",
-      "join": "Rejoindre une guilde"
+      "join": "Rejoindre une guilde",
+      "invite": "Inviter un joueur"
     },
     "domainLocks": {
       "none": "Votre guilde n'a pas encore de domaine. Implantez-le chez un notaire, en ville."
@@ -2091,7 +2108,8 @@
       "advanceTime": "Le voyage des membres a avancé de {{duration}}.",
       "alteration": "Les altérations ont été soignées. Vie restaurée : {{health}}.",
       "pet": "Un familier a rejoint le refuge : {{pet}}."
-    }
+    },
+    "inviteAction": "Inviter"
   },
   "expedition": {
     "open": "Expédition",
@@ -2585,5 +2603,27 @@
     "islandFaintedLoss": "Argent perdu : {{money}}.",
     "islandFaintedGuildLoss": "Argent perdu : {{money}}. Points de guilde perdus : {{points, number}}.",
     "guildFoodLost": "Le garde-manger de la guilde est plein"
+  },
+  "playerSearch": {
+    "label": "Pseudo du joueur",
+    "hint_one": "Saisissez au moins {{count}} lettre de son pseudo.",
+    "hint_other": "Saisissez au moins {{count}} lettres de son pseudo.",
+    "searching": "Recherche en cours…",
+    "noMatch": "Aucun aventurier ne porte ce pseudo.",
+    "tooMany": "Trop de recherches à la suite. Réessayez dans quelques instants.",
+    "unavailable": "La recherche est indisponible pour le moment. Réessayez dans quelques instants.",
+    "caption": "{{class}} · niveau {{level}}",
+    "actionOn": "{{action}} : {{player}}",
+    "choose": "Choisir",
+    "change": "Changer",
+    "obstacles": {
+      "levelTooLow": "Niveau trop bas pour une guilde",
+      "alreadyInGuild": "Déjà dans une guilde",
+      "sameGuild": "Membre de votre guilde",
+      "dead": "Actuellement K.O.",
+      "onIsland": "Parti sur l'île",
+      "notJailed": "N'est pas en prison",
+      "hasPet": "A déjà un familier"
+    }
   }
 }

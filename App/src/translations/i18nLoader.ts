@@ -3,13 +3,19 @@ import { AppIcons } from "@/src/AppIcons";
 import { loadGameRules } from "@/src/rules/GameRules";
 import type { AssetsBundle } from "../../../WsPackets/src/objects/AssetsBundle";
 import { embeddedTranslations } from "@/src/translations/embeddedTranslations";
+import {
+	languageOf, languagePreference
+} from "@/src/translations/AppLanguage";
+import {
+	Language, LANGUAGE
+} from "@/src/translations/Language";
 
 const warnedMissingKeys = new Set<string>();
 
 i18next.init({
-	lng: "fr",
-	fallbackLng: "fr",
-	resources: { fr: embeddedTranslations },
+	lng: languageOf(languagePreference.getSnapshot()),
+	fallbackLng: [LANGUAGE.DEFAULT_LANGUAGE, LANGUAGE.FRENCH],
+	resources: embeddedTranslations,
 	interpolation: { escapeValue: false },
 	initAsync: false,
 	saveMissing: true,
@@ -20,7 +26,7 @@ i18next.init({
 		return "";
 	},
 	missingKeyHandler: (languages, namespace, key): void => {
-		const language = languages[0] ?? "fr";
+		const language = languages[0] ?? LANGUAGE.DEFAULT_LANGUAGE;
 		if (__DEV__) {
 			console.warn("Missing translation", language, namespace, key);
 			return;
@@ -42,12 +48,23 @@ export function applyServerBundle(bundle: AssetsBundle): void {
 	loadGameRules(bundle.rules);
 }
 
+export async function switchLanguage(language: Language): Promise<void> {
+	if (language !== i18next.language) {
+		await i18next.changeLanguage(language);
+	}
+}
+
+export function subscribeToLanguage(listener: () => void): () => void {
+	i18next.on("languageChanged", listener);
+	return (): void => i18next.off("languageChanged", listener);
+}
+
 /**
  * Language i18next currently resolves keys in. Read through the module that owns the instance so
  * callers do not have to know how i18next is imported.
  */
-export function currentLanguage(): string {
-	return i18next.language;
+export function currentLanguage(): Language {
+	return i18next.language as Language;
 }
 
 /** The suffix i18next gives the variant of a text for a count in the current language, such as "_one". */

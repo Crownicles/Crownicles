@@ -17,7 +17,9 @@ jest.mock("@/src/assets/AssetsManager", () => ({ AssetsManager: {
 	syncBundle: jest.fn(),
 	isUpToApp: jest.fn()
 } }));
-jest.mock("@/src/translations/i18nLoader", () => ({ applyServerBundle: jest.fn() }));
+jest.mock("@/src/translations/i18nLoader", () => ({
+	applyServerBundle: jest.fn(), currentLanguage: (): string => "fr"
+}));
 jest.mock("@/src/networking/RestApi", () => ({ RestApi: {
 	getCompatibility: jest.fn(),
 	knownIncompatibility: jest.fn()

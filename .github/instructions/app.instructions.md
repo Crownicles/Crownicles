@@ -106,6 +106,9 @@ Rules that make this safe, do not work around them:
 - **French is the reference, every locale follows.** A key added, edited or removed in `Lang/fr/` is
   added, edited or removed in every other locale in the same pull request, with the same placeholders
   (see `Lang/README.md`, checked by the `Translations` workflow).
+- **A language change redraws the screens.** The React Compiler keeps what `i18n.t` returned: whoever draws texts
+  outside `AuthenticatedContent` or the login screen takes `useLanguage()` as its key. Providers (session, cache, open
+  questions) stay above that key, or the game under way would be lost; they hold data, never translated texts.
 - Screens must not call `WebSocketClient.getInstance()` directly. Go through the data layer, so a
   screen can be rendered and tested without a socket.
 - `App/.env` is gitignored and machine-specific. On a physical device, use the LAN IP, not

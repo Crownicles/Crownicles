@@ -273,6 +273,10 @@
     },
     "accountDeleted": "Akunmu telah dihapus.",
     "sessionExpired": "Sesimu telah berakhir. Masuk lagi untuk melanjutkan petualanganmu.",
+    "interrupted": {
+      "title": "Proses masukmu terputus",
+      "detail": "Masuk lagi untuk melanjutkan. Jika kamu baru saja membuat akun, akun itu menunggumu: tautan yang diterima lewat email telah mengonfirmasinya."
+    },
     "loginFailed": "Tidak dapat melanjutkan",
     "failures": {
       "denied": "Izin ditolak. Setujui berbagi identitasmu untuk memasuki kerajaan.",
@@ -410,6 +414,12 @@
       "system": "Sistem",
       "light": "Siang",
       "dark": "Malam"
+    },
+    "language": {
+      "label": "Bahasa",
+      "phone": "Bahasa ponsel",
+      "independent": "Pilihan ini hanya berlaku untuk aplikasi: bahasa di Discord tidak berubah.",
+      "failed": "Bahasa ini tidak dapat diunduh. Periksa koneksimu, lalu coba lagi."
     },
     "travelAdvices": {
       "label": "Saran perjalanan",
@@ -585,10 +595,9 @@
     "pending": "Ada aksi yang menunggu",
     "answering": "Mengirim pilihanmu…",
     "yourAction": "Aksimu",
-    "replyBefore": "Jawab sebelum {{time}}",
-    "timeLeft": "Waktu untuk menjawab: {{seconds}} dtk",
+    "timeLeft": "Sisa {{time}}",
     "expired": "Waktu habis",
-    "skipCountdown": "{emote:messages.notReplied} Diam saja dan lewati hitungan mundur",
+    "skipCountdown": "Tidak melakukan apa-apa",
     "titles": {
       "drink": "Ramuan mana yang ingin diminum?",
       "bigEvent": "Peristiwa sedang berlangsung",
@@ -696,6 +705,7 @@
     "leaguebonus": "tab $t(app:tabs.arena), bagian $t(app:arena.pages.leagues)",
     "map": "tab $t(app:tabs.adventure), bagian $t(app:map.title)",
     "missions": "tab $t(app:tabs.adventure), bagian $t(app:profile.titles.missions)",
+    "missionsClosed": "tombol $t(app:profile.titles.missions) di halaman perjalananmu",
     "pet": "tab $t(app:tabs.pet)",
     "pettransfer": "tab $t(app:tabs.guild), bagian $t(app:guild.pages.shelter)",
     "report": "tab $t(app:tabs.adventure)",
@@ -850,6 +860,7 @@
       "daysHours": "{{days}} h {{hours}} j",
       "days_one": "{{count}} hari",
       "days_other": "{{count}} hari",
+      "shortMinutes": "{{count}} mnt",
       "minutes_one": "{{count}} menit",
       "minutes_other": "{{count}} menit",
       "seconds_one": "{{count}} detik",
@@ -1022,6 +1033,7 @@
         "description": "Dengan lebih banyak slot memasak"
       }
     },
+    "resumeRoad": "Lanjutkan perjalanan",
     "titles": {
       "eyebrow": "Kamu sedang di kota",
       "housing": "Tempat tinggalmu",
@@ -1029,7 +1041,6 @@
       "shops": "Toko",
       "missions": "Misi",
       "guild": "Guild",
-      "quit": "Keluar",
       "meals": "Makanan",
       "rooms": "Kamar",
       "actions": "Tindakan",
@@ -1160,14 +1171,16 @@
       "subtitleMissing_one": "Level {{from}} → {{to}} · kurang {{count}} material",
       "subtitleMissing_other": "Level {{from}} → {{to}} · kurang {{count}} material",
       "levels": "Level",
+      "before": "Sebelum",
+      "after": "Sesudah",
       "fee": "Biaya pandai besi",
       "gemFee": "Tambahan permata",
       "materialsOffer_one": "Kamu kekurangan {{count}} material: kumpulkan sendiri, atau biarkan pandai besi menjualnya kepadamu seharga {{price}}.",
       "materialsOffer_other": "Kamu kekurangan {{count}} material: kumpulkan sendiri, atau biarkan pandai besi menjualnya kepadamu seharga {{price}}.",
       "materialsMissing_one": "Kamu kekurangan {{count}} material: kumpulkan dulu untuk peningkatan ini.",
       "materialsMissing_other": "Kamu kekurangan {{count}} material: kumpulkan dulu untuk peningkatan ini.",
-      "upgrade": "Tingkatkan ke level {{level}}",
-      "upgradeFor": "Tingkatkan ke level {{level}} · {{price}}",
+      "upgrade": "Tingkatkan",
+      "upgradeFor": "Tingkatkan · {{price}}",
       "buyAndUpgrade": "Beli material dan tingkatkan · {{price}}",
       "royalOnlyStory": {
         "eyebrow": "Level {{level}} tercapai",
@@ -1319,6 +1332,8 @@
         "money": "Uangmu",
         "gem": "Permatamu"
       },
+      "gemRate": "Kurs satu permata hari ini",
+      "moneyMouthBadgeInfo": "Kamu akan menerima lencana ini secara otomatis setelah membayar. Untuk informasi lebih lanjut tentang lencana, lihat {command:badges}.",
       "stock_zero": "Habis",
       "stock_one": "Stok {{count}}",
       "stock_other": "Stok {{count}}",
@@ -1662,7 +1677,8 @@
     },
     "respawnedAlteration": "{{alteration}}: masih {{time}}.",
     "respawnTitle": "Kembali bertualang",
-    "unlockHint": "Bayar jaminan pemain yang dipenjara untuk mengembalikan kebebasannya. Jumlahnya ditampilkan sebelum kamu mengonfirmasi."
+    "unlockHint": "Bayar jaminan pemain yang dipenjara untuk mengembalikan kebebasannya. Jumlahnya ditampilkan sebelum kamu mengonfirmasi.",
+    "free": "Bebaskan"
   },
   "battle": {
     "story": {
@@ -2039,7 +2055,7 @@
     "dailyCooldown": "Bonus berikutnya dalam {{duration}}. Jeda antara dua bonus: {{total}}.",
     "members": "Anggota",
     "noMembers": "Guild ini tidak punya anggota lagi.",
-    "storageHint": "Persediaan ini memberi makan peliharaan para anggota. Persediaan dibeli di toko domain atau ditemukan di perjalanan.",
+    "storageHint": "Persediaan ini memberi makan peliharaan para anggota. Persediaan dibeli di toko wilayah atau ditemukan di perjalanan.",
     "you": "Kamu",
     "yourMoney": "Uangmu",
     "memberRank": "Peringkat umum: {{rank}}",
@@ -2057,7 +2073,8 @@
       "domain": "Wilayah",
       "rankings": "Peringkat",
       "leave": "Keluar",
-      "join": "Bergabung dengan guild"
+      "join": "Bergabung dengan guild",
+      "invite": "Undang pemain"
     },
     "domainLocks": {
       "none": "Guild-mu belum punya wilayah. Dirikan lewat notaris, di kota."
@@ -2091,7 +2108,8 @@
       "advanceTime": "Perjalanan para anggota maju {{duration}}.",
       "alteration": "Gangguan telah disembuhkan. Nyawa pulih: {{health}}.",
       "pet": "Seekor peliharaan bergabung ke penampungan: {{pet}}."
-    }
+    },
+    "inviteAction": "Undang"
   },
   "expedition": {
     "open": "Ekspedisi",
@@ -2585,5 +2603,27 @@
     "islandFaintedLoss": "Uang yang hilang: {{money}}.",
     "islandFaintedGuildLoss": "Uang yang hilang: {{money}}. Poin guild yang hilang: {{points, number}}.",
     "guildFoodLost": "Gudang makanan guild sudah penuh"
+  },
+  "playerSearch": {
+    "label": "Nama pemain",
+    "hint_one": "Ketik setidaknya {{count}} huruf dari namanya.",
+    "hint_other": "Ketik setidaknya {{count}} huruf dari namanya.",
+    "searching": "Mencari…",
+    "noMatch": "Tidak ada petualang dengan nama ini.",
+    "tooMany": "Terlalu banyak pencarian berturut-turut. Coba lagi sebentar lagi.",
+    "unavailable": "Pencarian belum tersedia untuk saat ini. Coba lagi sebentar lagi.",
+    "caption": "{{class}} · level {{level}}",
+    "actionOn": "{{action}}: {{player}}",
+    "choose": "Pilih",
+    "change": "Ganti",
+    "obstacles": {
+      "levelTooLow": "Level terlalu rendah untuk guild",
+      "alreadyInGuild": "Sudah tergabung dalam guild",
+      "sameGuild": "Anggota guild kamu",
+      "dead": "Sedang K.O.",
+      "onIsland": "Sedang di pulau",
+      "notJailed": "Tidak dipenjara",
+      "hasPet": "Sudah punya peliharaan"
+    }
   }
 }

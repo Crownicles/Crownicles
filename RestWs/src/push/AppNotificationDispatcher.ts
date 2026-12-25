@@ -16,6 +16,9 @@ export type AppNotificationDispatch = {
 	push: (device: PushDevice, message: PushMessage) => Promise<PushResult>;
 	playerName: PlayerNameResolver;
 	playerLanguage: (keycloakId: string) => Promise<Language>;
+
+	/** The language of the app the player has open, which an app allowed no notification only tells this way. */
+	appLanguage: (keycloakId: string) => Language | undefined;
 	isConnected: (keycloakId: string) => boolean;
 	isInForeground: (keycloakId: string) => boolean;
 	showLive: (keycloakId: string, packet: AppNotificationRes) => void;
@@ -37,7 +40,7 @@ export async function dispatchAppNotification(delivery: AppNotificationDelivery,
 	};
 
 	if (dispatch.isConnected(keycloakId)) {
-		const lng = delivery.devices[0]?.language ?? await dispatch.playerLanguage(keycloakId);
+		const lng = dispatch.appLanguage(keycloakId) ?? delivery.devices[0]?.language ?? await dispatch.playerLanguage(keycloakId);
 		dispatch.showLive(keycloakId, makeFromServerPacket(AppNotificationRes, {
 			notificationType: delivery.notificationType,
 			...await textIn(lng)

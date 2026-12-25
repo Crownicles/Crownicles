@@ -18,6 +18,7 @@ import {
 	petIcon, petTitle
 } from "@/src/display/PetDisplay";
 import { formatNumber } from "@/src/display/Amounts";
+import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
 import { i18n } from "@/src/translations/i18n";
 
 function SaleParties({ offer }: { offer: PetSaleOffer }): ReactNode {
@@ -98,7 +99,7 @@ export function PetSellCollector({
 				onAnswer={answer}
 				onClose={close}
 			/>
-			<Note>{i18n.t("app:collector.timeLeft", { seconds: secondsLeft })}</Note>
+			<ReplyCountdown secondsLeft={secondsLeft} />
 		</Screen>
 	</FullScreen>;
 }

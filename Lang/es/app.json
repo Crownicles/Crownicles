@@ -273,6 +273,10 @@
     },
     "accountDeleted": "Tu cuenta ha sido eliminada.",
     "sessionExpired": "Tu sesión ha caducado. Vuelve a iniciar sesión para retomar tu aventura.",
+    "interrupted": {
+      "title": "Tu inicio de sesión se ha interrumpido",
+      "detail": "Vuelve a iniciar sesión para continuar. Si acababas de crear una cuenta, te está esperando: el enlace recibido por correo la ha confirmado."
+    },
     "loginFailed": "No se puede continuar",
     "failures": {
       "denied": "Se ha denegado la autorización. Acepta compartir tu identidad para entrar en el reino.",
@@ -410,6 +414,12 @@
       "system": "Sistema",
       "light": "Día",
       "dark": "Noche"
+    },
+    "language": {
+      "label": "Idioma",
+      "phone": "Idioma del teléfono",
+      "independent": "Esta elección solo afecta a la aplicación: el idioma de Discord no cambia.",
+      "failed": "No se ha podido descargar este idioma. Comprueba tu conexión e inténtalo de nuevo."
     },
     "travelAdvices": {
       "label": "Consejos de viaje",
@@ -585,10 +595,9 @@
     "pending": "Hay una acción pendiente",
     "answering": "Enviando tu elección…",
     "yourAction": "Tu acción",
-    "replyBefore": "Responde antes de {{time}}",
-    "timeLeft": "Tiempo para responder: {{seconds}} s",
+    "timeLeft": "Tiempo restante: {{time}}",
     "expired": "Se ha agotado el tiempo",
-    "skipCountdown": "{emote:messages.notReplied} No reaccionar y saltar la cuenta atrás",
+    "skipCountdown": "No hacer nada",
     "titles": {
       "drink": "¿Qué poción beber?",
       "bigEvent": "Evento en curso",
@@ -696,6 +705,7 @@
     "leaguebonus": "la pestaña $t(app:tabs.arena), sección $t(app:arena.pages.leagues)",
     "map": "la pestaña $t(app:tabs.adventure), sección $t(app:map.title)",
     "missions": "la pestaña $t(app:tabs.adventure), sección $t(app:profile.titles.missions)",
+    "missionsClosed": "el botón $t(app:profile.titles.missions), en la página de tu viaje",
     "pet": "la pestaña $t(app:tabs.pet)",
     "pettransfer": "la pestaña $t(app:tabs.guild), sección $t(app:guild.pages.shelter)",
     "report": "la pestaña $t(app:tabs.adventure)",
@@ -845,11 +855,12 @@
       "points": "Puntos obtenidos"
     },
     "duration": {
-      "hoursMinutes": "{{hours}} h {{minutes}}",
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
       "hours": "{{count}} h",
       "daysHours": "{{days}} d {{hours}} h",
       "days_one": "{{count}} día",
       "days_other": "{{count}} días",
+      "shortMinutes": "{{count}} min",
       "minutes_one": "{{count}} minuto",
       "minutes_other": "{{count}} minutos",
       "seconds_one": "{{count}} segundo",
@@ -1022,6 +1033,7 @@
         "description": "Con más puestos de cocción"
       }
     },
+    "resumeRoad": "Volver al camino",
     "titles": {
       "eyebrow": "Estás en la ciudad",
       "housing": "Tu alojamiento",
@@ -1029,7 +1041,6 @@
       "shops": "Tiendas",
       "missions": "Misiones",
       "guild": "Gremio",
-      "quit": "Salir",
       "meals": "Comidas",
       "rooms": "Habitaciones",
       "actions": "Acciones",
@@ -1160,14 +1171,16 @@
       "subtitleMissing_one": "Nivel {{from}} → {{to}} · falta {{count}} material",
       "subtitleMissing_other": "Nivel {{from}} → {{to}} · faltan {{count}} materiales",
       "levels": "Nivel",
+      "before": "Antes",
+      "after": "Después",
       "fee": "Precio del herrero",
       "gemFee": "Suplemento en gemas",
       "materialsOffer_one": "Te falta {{count}} material: consíguelo o deja que el herrero te lo venda por {{price}}.",
       "materialsOffer_other": "Te faltan {{count}} materiales: reúnelos o deja que el herrero te los venda por {{price}}.",
       "materialsMissing_one": "Te falta {{count}} material: consíguelo para esta mejora.",
       "materialsMissing_other": "Te faltan {{count}} materiales: reúnelos para esta mejora.",
-      "upgrade": "Mejorar al nivel {{level}}",
-      "upgradeFor": "Mejorar al nivel {{level}} · {{price}}",
+      "upgrade": "Mejorar",
+      "upgradeFor": "Mejorar · {{price}}",
       "buyAndUpgrade": "Comprar los materiales y mejorar · {{price}}",
       "royalOnlyStory": {
         "eyebrow": "Nivel {{level}} alcanzado",
@@ -1319,6 +1332,8 @@
         "money": "Tu dinero",
         "gem": "Tus gemas"
       },
+      "gemRate": "Cotización de una gema hoy",
+      "moneyMouthBadgeInfo": "Recibirás la insignia automáticamente tras el pago. Para más información sobre las insignias, consulta {command:badges}.",
       "stock_zero": "Agotado",
       "stock_one": "{{count}} disponible",
       "stock_other": "{{count}} disponibles",
@@ -1471,7 +1486,7 @@
     "sale": {
       "title": "Vender la mascota",
       "offerTitle": "Venta de mascota",
-      "rank": "Clasificación del comprador",
+      "rank": "Puesto del comprador",
       "price": "Precio de venta",
       "offer": "Proponer la venta",
       "seller": "Vendedor",
@@ -1640,7 +1655,7 @@
     "title": "Servicios al jugador",
     "unlock": "Liberar a un jugador",
     "prisoner": "Jugador que liberar",
-    "prisonerRank": "Clasificación del jugador que liberar",
+    "prisonerRank": "Puesto del jugador que quieres liberar",
     "boat": "Unirse al barco",
     "result": "Resultado de la acción",
     "moneyError": "Tu saldo de {{money}} no alcanza para pagar esta fianza.",
@@ -1662,7 +1677,8 @@
     },
     "respawnedAlteration": "{{alteration}}: quedan {{time}}.",
     "respawnTitle": "De vuelta a la aventura",
-    "unlockHint": "Paga la fianza de un jugador encarcelado para devolverle la libertad. Se te indica el importe antes de confirmar."
+    "unlockHint": "Paga la fianza de un jugador encarcelado para devolverle la libertad. Se te indica el importe antes de confirmar.",
+    "free": "Liberar"
   },
   "battle": {
     "story": {
@@ -1922,7 +1938,7 @@
     "invite": "Invitar a un jugador",
     "sendInvitation": "Enviar la invitación",
     "inviteInto": "Invitar a {{guild}}",
-    "inviteRank": "Clasificación del jugador",
+    "inviteRank": "Puesto del jugador",
     "inviteRankMissing": "Indica la clasificación general del jugador al que quieres invitar.",
     "inviteHint": "El jugador recibe una invitación que debe aceptar él mismo.",
     "invitation": "Invitación de gremio",
@@ -2057,7 +2073,8 @@
       "domain": "Dominio",
       "rankings": "Clasificación",
       "leave": "Abandonar",
-      "join": "Unirse a un gremio"
+      "join": "Unirse a un gremio",
+      "invite": "Invitar a un jugador"
     },
     "domainLocks": {
       "none": "Tu gremio aún no tiene dominio. Instálalo con un notario, en una ciudad."
@@ -2091,7 +2108,8 @@
       "advanceTime": "El viaje de los miembros ha avanzado {{duration}}.",
       "alteration": "Se han curado las alteraciones. Vida recuperada: {{health}}.",
       "pet": "Una mascota ha llegado al refugio: {{pet}}."
-    }
+    },
+    "inviteAction": "Invitar"
   },
   "expedition": {
     "open": "Expedición",
@@ -2388,7 +2406,7 @@
       "breathRegen": "Recup. aliento",
       "gems": "Gemas",
       "campaign": "Campaña",
-      "rank": "Clasificación",
+      "rank": "Puesto",
       "score": "Puntuación",
       "gloryRank": "Clasificación de gloria",
       "glory": "Puntos de gloria",
@@ -2585,5 +2603,27 @@
     "islandFaintedLoss": "Dinero perdido: {{money}}.",
     "islandFaintedGuildLoss": "Dinero perdido: {{money}}. Puntos de gremio perdidos: {{points, number}}.",
     "guildFoodLost": "La despensa del gremio está llena"
+  },
+  "playerSearch": {
+    "label": "Nombre del jugador",
+    "hint_one": "Escribe al menos {{count}} letra de su nombre.",
+    "hint_other": "Escribe al menos {{count}} letras de su nombre.",
+    "searching": "Buscando…",
+    "noMatch": "Ningún aventurero lleva ese nombre.",
+    "tooMany": "Demasiadas búsquedas seguidas. Inténtalo de nuevo en unos instantes.",
+    "unavailable": "La búsqueda no está disponible por ahora. Inténtalo de nuevo en unos instantes.",
+    "caption": "{{class}} · nivel {{level}}",
+    "actionOn": "{{action}}: {{player}}",
+    "choose": "Elegir",
+    "change": "Cambiar",
+    "obstacles": {
+      "levelTooLow": "Nivel demasiado bajo para un gremio",
+      "alreadyInGuild": "Ya está en un gremio",
+      "sameGuild": "Miembro de tu gremio",
+      "dead": "Actualmente K.O.",
+      "onIsland": "De viaje en la isla",
+      "notJailed": "No está en prisión",
+      "hasPet": "Ya tiene una mascota"
+    }
   }
 }

@@ -23,6 +23,9 @@ import { announcedCompatibility } from "./AppProtocol";
 import { FromClientPacket } from "../../../WsPackets/src/fromClient/FromClientPacket";
 import { AppPresenceReq } from "../../../WsPackets/src/fromClient/AppPresenceReq";
 import {
+	isLanguage, Language
+} from "../../../Lib/src/Language";
+import {
 	Server, WebSocket
 } from "ws";
 
@@ -135,7 +138,7 @@ async function handleClientMessage(ws: WebSocket, {
 		return;
 	}
 	if (parsedMessage.name === AppPresenceReq.wireName) {
-		WebSocketServer.recordPresence(ws, (parsedMessage.data as Partial<AppPresenceReq>).foreground === true);
+		WebSocketServer.recordPresence(ws, parsedMessage.data as Partial<AppPresenceReq>);
 		return;
 	}
 
@@ -167,7 +170,7 @@ async function handleClientMessage(ws: WebSocket, {
 
 		// todo verify that all properties are present in the message
 		const packet = await translator(context, parsedMessage.data);
-		if (WebSocketServer.isActiveConnection(keycloakId, ws)) {
+		if (packet && WebSocketServer.isActiveConnection(keycloakId, ws)) {
 			MqttManager.globalMqttClient.sendToBackEnd(context, packet);
 		}
 	}
@@ -199,6 +202,9 @@ export class WebSocketServer {
 
 	/** Sockets whose app said it is in front of the player; any other one, older apps included, is in the background. */
 	private static readonly foregroundSockets = new WeakSet<WebSocket>();
+
+	/** The language each app said it is shown in. */
+	private static readonly socketLanguages = new WeakMap<WebSocket, Language>();
 
 	/** Sockets pinged without a pong since: a dead connection must not keep passing for an open app. */
 	private static readonly unansweredSockets = new WeakSet<WebSocket>();
@@ -292,8 +298,13 @@ export class WebSocketServer {
 		return ws.readyState === WebSocket.OPEN && WebSocketServer.keycloakIdToClients.get(keycloakId) === ws;
 	}
 
-	static recordPresence(ws: WebSocket, foreground: boolean): void {
-		if (foreground) {
+	static recordPresence(ws: WebSocket, {
+		foreground, language
+	}: Partial<AppPresenceReq>): void {
+		if (isLanguage(language)) {
+			WebSocketServer.socketLanguages.set(ws, language);
+		}
+		if (foreground === true) {
 			WebSocketServer.foregroundSockets.add(ws);
 		}
 		else {
@@ -447,6 +458,12 @@ export class WebSocketServer {
 	static isInForeground(keycloakId: string): boolean {
 		const client = WebSocketServer.keycloakIdToClients.get(keycloakId);
 		return client?.readyState === WebSocket.OPEN && WebSocketServer.foregroundSockets.has(client);
+	}
+
+	/** The language of the app the player has open, unless it is too old to say. */
+	static languageOf(keycloakId: string): Language | undefined {
+		const client = WebSocketServer.keycloakIdToClients.get(keycloakId);
+		return client && WebSocketServer.socketLanguages.get(client);
 	}
 
 	/**

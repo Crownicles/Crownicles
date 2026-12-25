@@ -4,15 +4,14 @@ import {
 import {
 	Animated, Easing, LayoutChangeEvent, Pressable, StyleSheet, View
 } from "react-native";
-import Svg, {
-	Defs, LinearGradient, Rect, Stop
-} from "react-native-svg";
 import { Haptics } from "@/src/design/Haptics";
 import { Sounds } from "@/src/audio/Sounds";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LucideIcon } from "@/src/design/FightIcons";
 import { CountBadge } from "@/src/design/Primitives";
 import { ProgressRing } from "@/src/design/ProgressRing";
+import { PageFade } from "@/src/design/PageFade";
+import { TAB_BAR_FADE_RISE } from "@/src/design/TabBarSpace";
 import { Theme } from "@/src/design/Theme";
 import {
 	createStyles, useColors
@@ -64,8 +63,8 @@ const LABEL = {
 	gap: 8, padding: 14, room: 66
 } as const;
 
-/** Its share alone cuts the longest name on most phones: whatever the screen, the open tab keeps room to say it whole. */
-const FOCUSED_MINIMUM = RING.size + LABEL.gap + LABEL.room + LABEL.padding * 2;
+/** What the open tab needs around its name. */
+const LABEL_SURROUNDINGS = RING.size + LABEL.gap + LABEL.padding * 2;
 const CAPSULE_SHADOW = {
 	opacity: 0.14, radius: 15, offsetY: 10, elevation: 8
 } as const;
@@ -79,7 +78,7 @@ const FILL = {
 
 /** The page thins out as it slides under the bar: from nothing, a little above it, to the plain ground at the middle of the capsule. */
 const FADE = {
-	rise: 24, solidFrom: 0.5, gradientId: "capsule-bar-fade"
+	rise: TAB_BAR_FADE_RISE, solidFrom: 0.5
 } as const;
 
 /** How much of the foot of the page the bar covers, on a phone whose own bottom inset is `insetBottom`. */
@@ -90,9 +89,6 @@ export function capsuleBarSpace(insetBottom: number): number {
 const useStyles = createStyles(colors => ({
 	bar: {
 		position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: CAPSULE.sideInset, paddingTop: CAPSULE.gapAbove
-	},
-	fade: {
-		...FILL, top: -FADE.rise
 	},
 	capsule: {
 		height: CAPSULE.height,
@@ -159,31 +155,20 @@ const useStyles = createStyles(colors => ({
 	}
 }));
 
-function BarFade(): ReactElement {
-	const styles = useStyles();
-	const colors = useColors();
-	return <View pointerEvents="none" style={styles.fade}>
-		<Svg width="100%" height="100%">
-			<Defs>
-				<LinearGradient id={FADE.gradientId} x1="0" y1="0" x2="0" y2="1">
-					<Stop offset={0} stopColor={colors.wash} stopOpacity={0} />
-					<Stop offset={FADE.solidFrom} stopColor={colors.wash} stopOpacity={1} />
-				</LinearGradient>
-			</Defs>
-			<Rect width="100%" height="100%" fill={`url(#${FADE.gradientId})`} />
-		</Svg>
-	</View>;
-}
-
 /** How wide an idle tab and the focused one are, sharing the capsule's inner width. */
 type Slots = {
 	idle: number; focused: number;
 };
 
-export function slotsOf(width: number, count: number): Slots {
+/**
+ * Its share alone cuts the longest name on most phones: the open tab keeps room to say it whole, in any language, as long as
+ * the other icons do not touch.
+ */
+export function slotsOf(width: number, count: number, longestLabel: number = LABEL.room): Slots {
 	const others = count - 1;
 	const share = width / (others + FOCUSED_SHARE);
-	const focused = Math.min(width, Math.max(share * FOCUSED_SHARE, FOCUSED_MINIMUM));
+	const needed = Math.max(share * FOCUSED_SHARE, LABEL_SURROUNDINGS + Math.max(longestLabel, LABEL.room));
+	const focused = Math.max(Math.min(needed, width - others * RING.size), 0);
 	return {
 		idle: others > 0 ? (width - focused) / others : share, focused
 	};
@@ -256,11 +241,14 @@ type TabContentProps = {
 	slots: Slots;
 	position: Animated.AnimatedInterpolation<number>;
 	focused: boolean;
+
+	/** Told once how wide the whole name is, before anything cuts it. */
+	onMeasured: (labelWidth: number) => void;
 };
 
 /** Icon and name of one tab; only transforms and opacity move, so the whole bar runs on the native thread. */
 function TabContent({
-	tab, index, count, slots, position, focused
+	tab, index, count, slots, position, focused, onMeasured
 }: TabContentProps): ReactElement {
 	const styles = useStyles();
 	const colors = useColors();
@@ -296,7 +284,14 @@ function TabContent({
 		position,
 		slots
 	]);
-	const measure = (event: LayoutChangeEvent): void => setLabelWidth(event.nativeEvent.layout.width);
+	const measured = labelWidth > 0;
+	const measure = (event: LayoutChangeEvent): void => {
+		const { width } = event.nativeEvent.layout;
+		setLabelWidth(width);
+		if (!measured) {
+			onMeasured(width);
+		}
+	};
 
 	// The native driver may keep the place computed before the name was measured or a tab opened: a new key attaches the new one.
 	const place = `${labelWidth}-${slots.idle}`;
@@ -314,7 +309,7 @@ function TabContent({
 			onLayout={measure}
 			style={[
 				styles.label, {
-					maxWidth: slots.focused - RING.size - LABEL.gap - LABEL.padding * 2, opacity: motion.shown, transform: [{ translateX: motion.labelX }]
+					...measured ? { maxWidth: slots.focused - LABEL_SURROUNDINGS } : {}, opacity: motion.shown, transform: [{ translateX: motion.labelX }]
 				}
 			]}
 		>
@@ -333,12 +328,18 @@ export function CapsuleTabBar({
 	const styles = useStyles();
 	const insets = useSafeAreaInsets();
 	const [width, setWidth] = useState(0);
-	const slots = useMemo(() => slotsOf(width, tabs.length), [tabs.length, width]);
+	const [longestLabel, setLongestLabel] = useState(0);
+	const slots = useMemo(() => slotsOf(width, tabs.length, longestLabel), [
+		longestLabel,
+		tabs.length,
+		width
+	]);
 	const pillX = useMemo(() => alongTabs(position, tabs.length, focus => focus * slots.idle), [
 		position,
 		slots,
 		tabs.length
 	]);
+	const keepLongest = (labelWidth: number): void => setLongestLabel(longest => Math.max(longest, labelWidth));
 	const focusIndex = Math.max(tabs.findIndex(tab => tab.name === focused), 0);
 	const select = (tab: CapsuleTab): void => {
 		Haptics.selection();
@@ -350,7 +351,7 @@ export function CapsuleTabBar({
 		{ paddingBottom: Math.max(insets.bottom, CAPSULE.minBottom) },
 		hidden && styles.hidden
 	]} testID="capsule-bar">
-		<BarFade />
+		<PageFade rise={FADE.rise} solidFrom={FADE.solidFrom} />
 		{/* Reads the position whatever the width, while the pill's nodes come and go with the layout. */}
 		<Animated.View pointerEvents="none" style={[styles.anchor, { transform: [{ translateX: position }] }]} />
 		<View style={styles.capsule}>
@@ -363,7 +364,16 @@ export function CapsuleTabBar({
 							}
 						]} />
 						<View style={FILL} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-							{tabs.map((tab, index) => <TabContent key={tab.name} tab={tab} index={index} count={tabs.length} slots={slots} position={position} focused={tab.name === focused} />)}
+							{tabs.map((tab, index) => <TabContent
+								key={tab.name}
+								tab={tab}
+								index={index}
+								count={tabs.length}
+								slots={slots}
+								position={position}
+								focused={tab.name === focused}
+								onMeasured={keepLongest}
+							/>)}
 						</View>
 					</>
 					: null}

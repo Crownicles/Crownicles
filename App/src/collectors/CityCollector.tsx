@@ -23,6 +23,15 @@ import {
 import { groupCityEntries } from "@/src/collectors/CityMenuModel";
 import { CitySection } from "@/src/collectors/CityRows";
 import { CityMissionBoard } from "@/src/components/CityMissionBoard";
+import { CityTools } from "@/src/components/CityTools";
+import {
+	CityWithWayOut, StayScoreNote
+} from "@/src/collectors/CityWayOut";
+import { promisedHome } from "@/src/store/PromisedHome";
+import { announcedUpgrade } from "@/src/store/AnnouncedUpgrade";
+import {
+	isUpgradeReaction, upgradeForReaction
+} from "@/src/collectors/CityUpgrades";
 import {
 	Note, Screen
 } from "@/src/design/Primitives";
@@ -89,7 +98,7 @@ export type CityReactionItem = {
 	kind: "reaction"; entry: CityEntry;
 };
 export type CityListItem = CityNavigationItem | CityInfoItem | CityReactionItem;
-export type CityGroup = "housing" | "services" | "shops" | "guild" | "quit";
+export type CityGroup = "housing" | "services" | "shops" | "guild";
 export type CityMenuModel = {
 	groups: Record<CityGroup, CityListItem[]>; submenus: Record<CitySubmenu, CityEntry[]>;
 };
@@ -142,9 +151,6 @@ function citySectionDefinitions(): {
 		},
 		{
 			key: "guild", title: i18n.t("app:city.titles.guild")
-		},
-		{
-			key: "quit", title: i18n.t("app:city.titles.quit")
 		}
 	];
 }
@@ -164,8 +170,9 @@ function cityOverview({
 	submitting: boolean;
 }): ReactNode {
 	const sections = citySectionDefinitions().filter(section => model.groups[section.key].length > 0);
-	return <Screen scroll={scroll}>
+	return <CityWithWayOut collector={collector} pending={submitting} onChoose={choose}><Screen scroll={scroll}>
 		<Standing {...mapIcon ? { emblem: mapIcon } : {}} caption={i18n.t("app:city.titles.eyebrow")} title={locationName} subtitle={locationDescription} />
+		<CityTools />
 		<CityMissionBoard />
 		{sections.map(section => <CitySection
 			key={section.key}
@@ -183,8 +190,9 @@ function cityOverview({
 			rowEnd={renderCityRowEnd}
 			reactionAvailable={cityReactionAvailable}
 		/>)}
+		<StayScoreNote collector={collector} />
 		{submitting ? <Note>{i18n.t("app:collector.answering")}</Note> : null}
-	</Screen>;
+	</Screen></CityWithWayOut>;
 }
 
 function cityServiceOptions(data: CityCollectorData): Pick<CityGroupingOptions, "availableServices" | "innIds" | "shops" | "guildFoodShop"> {
@@ -380,6 +388,21 @@ export function useCityNavigation(careNeeded = true): CityNavigation {
 	};
 }
 
+/** What the page says an action brings is told again with its result, which comes without it. */
+function rememberPromises(collector: CityMenuData, index: number): void {
+	const reaction = collector.reactions[index];
+	if (!reaction || collector.data.type !== CITY_DATA_KINDS.CITY) {
+		return;
+	}
+	const { snapshot } = collector.data.data;
+	if (reaction.type === CITY_REACTION_KINDS.APARTMENT_BUY) {
+		promisedHome.remember(snapshot?.home?.elsewhere);
+	}
+	if (isUpgradeReaction(reaction)) {
+		announcedUpgrade.remember(upgradeForReaction(reaction, snapshot)?.gain);
+	}
+}
+
 export function CityMenu({
 	collector, onChoose, submitting, tool = null, onLeaveTool
 }: CityMenuProps & {
@@ -405,6 +428,7 @@ export function CityMenu({
 		if (collector.reactions[index]?.type !== CITY_REACTION_KINDS.EXIT) {
 			scroll.keep();
 		}
+		rememberPromises(collector, index);
 		onChoose(index);
 	};
 	if (collector.data.type !== CITY_DATA_KINDS.CITY) {

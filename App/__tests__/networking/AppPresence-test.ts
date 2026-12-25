@@ -37,7 +37,7 @@ describe("app presence", () => {
 	}
 
 	it("tells the server the app is in front of the player once connected, then follows the app state", async () => {
-		await renderHook(() => useAppPresence(AuthStateEnum.LOGGED_IN));
+		await renderHook(() => useAppPresence(AuthStateEnum.LOGGED_IN, "fr"));
 		listeners.forEach(listener => listener("background"));
 		listeners.forEach(listener => listener("active"));
 		expect(announced()).toEqual([
@@ -48,11 +48,17 @@ describe("app presence", () => {
 	});
 
 	it("says nothing while disconnected, and tells the current state again on reconnection", async () => {
-		const hook = await renderHook(({ authState }: { authState: AuthStateEnum }) => useAppPresence(authState), { initialProps: { authState: AuthStateEnum.LOGGED_IN } });
+		const hook = await renderHook(({ authState }: { authState: AuthStateEnum }) => useAppPresence(authState, "fr"), { initialProps: { authState: AuthStateEnum.LOGGED_IN } });
 		await hook.rerender({ authState: AuthStateEnum.RECONNECTING_NO_PACKET_QUEUE });
 		expect(removed).toHaveBeenCalledTimes(1);
 		Reflect.set(AppState, "currentState", "background");
 		await hook.rerender({ authState: AuthStateEnum.LOGGED_IN });
 		expect(announced()).toEqual([true, false]);
+	});
+
+	it("tells the server the language it speaks, and again when it changes", async () => {
+		const hook = await renderHook(({ language }: { language: string }) => useAppPresence(AuthStateEnum.LOGGED_IN, language), { initialProps: { language: "fr" } });
+		await hook.rerender({ language: "de" });
+		expect(sent.mock.calls.map(([packet]) => (packet as AppPresenceReq).language)).toEqual(["fr", "de"]);
 	});
 });

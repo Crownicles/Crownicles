@@ -13,7 +13,7 @@ import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
 import { Mission } from "ws-packets/src/objects/Mission";
 import { AppIcons } from "@/src/AppIcons";
 import {
-	AmountUnit, formatAmount, formatNumber
+	AMOUNT_UNITS, AmountUnit, formatAmount, formatNumber
 } from "@/src/display/Amounts";
 import { plainStory } from "@/src/display/Markdown";
 import {
@@ -276,6 +276,9 @@ function purchaseLockProps(lock: Lock | undefined, rowLock: Lock | undefined): {
 	return lock.reason === rowLock?.reason ? { disabled: true } : { lock };
 }
 
+/** Discord also gives the rate of the gems with this badge: here the shop says it beside the purse. */
+const APP_ARTICLE_INFO: Partial<Record<string, string>> = { moneyMouthBadge: "app:city.shop.moneyMouthBadgeInfo" };
+
 function ArticleInfo({
 	article, data
 }: {
@@ -285,7 +288,8 @@ function ArticleInfo({
 	if (remedy) {
 		return <Story>{curedByRemedy(remedy) ?? ""}</Story>;
 	}
-	return <Story>{i18n.t(`commands:shop.shopItems.${shopItemKey({ shopItemId: article.shopItemId })}.info`, {
+	const key = shopItemKey({ shopItemId: article.shopItemId });
+	return <Story>{i18n.t(APP_ARTICLE_INFO[key] ?? `commands:shop.shopItems.${key}.info`, {
 		kingsMoneyAmount: data.additionalShopData?.gemToMoneyRatio ?? 0,
 		thousandPoints: data.additionalShopData?.thousandPoints ?? 0,
 		careThreshold: gameRules().pet.tamedLoveThreshold
@@ -418,6 +422,7 @@ function ShopShelves({
 
 /** The commerce's name and what it sells, then the purse the shelves are measured against. */
 function ShopStanding({ data }: { data: ShopData }): ReactNode {
+	const gemRate = data.additionalShopData?.gemToMoneyRatio;
 	const place = data.shopId ? `commands:report.city.shops.${data.shopId}` : null;
 	const emoji = AppIcons.getIconOrNull(data.shopId ? `city.shops.${data.shopId}` : "commands.shop");
 	return <Standing
@@ -429,7 +434,14 @@ function ShopStanding({ data }: { data: ShopData }): ReactNode {
 		<Figures items={[
 			{
 				caption: i18n.t(`app:city.shop.balance.${data.currency}`), value: formatNumber(data.availableCurrency), unit: data.currency
-			}
+			},
+			...gemRate === undefined
+				? []
+				: [
+					{
+						caption: i18n.t("app:city.shop.gemRate"), value: formatNumber(gemRate), unit: AMOUNT_UNITS.MONEY
+					}
+				]
 		]} />
 	</Standing>;
 }

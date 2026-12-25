@@ -12,6 +12,8 @@ import { ActionBanner } from "@/src/design/Sections";
 import { Check } from "@/src/design/FightIcons";
 import { formatMoney } from "@/src/display/Amounts";
 import { i18n } from "@/src/translations/i18n";
+import { PromisedHome } from "@/src/store/PromisedHome";
+import { HomePurchase } from "@/src/store/useHomePurchaseOutcome";
 
 function purchaseIcon(outcome: HomePurchaseRes): string {
 	return outcome.purchase === HOME_PURCHASES.APARTMENT ? "city.apartmentNotary.menu" : `city.home.${outcome.homeLevel}`;
@@ -23,21 +25,25 @@ function purchaseTitle(outcome: HomePurchaseRes): string {
 		: i18n.t("app:city.purchases.homeLevel", { level: outcome.homeLevel });
 }
 
-function purchaseBenefits(outcome: HomePurchaseRes): Benefit[] {
+function purchaseBenefits(outcome: HomePurchaseRes, home: PromisedHome | undefined): Benefit[] {
 	if (outcome.purchase === HOME_PURCHASES.APARTMENT) {
-		return apartmentBenefits(Boolean(outcome.isRented), { price: outcome.cost });
+		return apartmentBenefits(Boolean(outcome.isRented), {
+			price: outcome.cost, ...home ? { home } : {}
+		});
 	}
 	return outcome.purchase === HOME_PURCHASES.HOME ? firstHomeBenefits() : [];
 }
 
 /** A new roof is a moment of its own, celebrated like a new class; an apartment shows the role it takes. */
 export function HomePurchaseOutcome({
-	outcome, onContinue
+	outcome: {
+		packet: outcome, home
+	}, onContinue
 }: {
-	outcome: HomePurchaseRes; onContinue: () => void;
+	outcome: HomePurchase; onContinue: () => void;
 }): ReactNode {
 	const apartment = outcome.purchase === HOME_PURCHASES.APARTMENT;
-	const benefits = purchaseBenefits(outcome);
+	const benefits = purchaseBenefits(outcome, home);
 	return <CelebrationModal
 		onClose={onContinue}
 		icon={purchaseIcon(outcome)}

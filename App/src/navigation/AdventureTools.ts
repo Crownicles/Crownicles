@@ -19,6 +19,14 @@ export const ADVENTURE_MISSIONS: Href = {
 	pathname: "/", params: { [ADVENTURE_TOOL_PARAM]: ADVENTURE_TOOL_NAMES.MISSIONS }
 };
 
+/** The map and the memories also open over a city, where the journey page that holds them is not drawn. */
+export const ADVENTURE_MAP: Href = {
+	pathname: "/", params: { [ADVENTURE_TOOL_PARAM]: ADVENTURE_TOOL_NAMES.MAP }
+};
+export const ADVENTURE_JOURNAL: Href = {
+	pathname: "/", params: { [ADVENTURE_TOOL_PARAM]: ADVENTURE_TOOL_NAMES.JOURNAL }
+};
+
 /** The search parameter through which another screen asks the missions to open on one of their views. */
 export const MISSIONS_VIEW_PARAM = "missionsView";
 

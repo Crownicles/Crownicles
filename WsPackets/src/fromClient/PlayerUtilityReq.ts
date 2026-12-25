@@ -8,6 +8,13 @@ export class UnlockReq extends FromClientPacket {
 
 	rank!: number;
 }
+
+/** Frees a player found by their name, through the opaque handle the search sent with them. */
+export class UnlockPlayerReq extends FromClientPacket {
+	public static readonly wireName = "UnlockPlayerReq";
+
+	public playerRef!: string;
+}
 export class JoinBoatReq extends FromClientPacket {
 	public static readonly wireName = "JoinBoatReq";
 }

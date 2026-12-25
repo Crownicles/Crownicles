@@ -59,9 +59,7 @@ import {
 import {
 	isAtGuildDomain, isAtLodging, isInOpenCity
 } from "../../report/CityPresence";
-import {
-	isFurnaceLit, keepFurnaceLit
-} from "../../cooking/LitFurnaces";
+import { isFurnaceLit } from "../../cooking/LitFurnaces";
 import { HomeConstants } from "../../../../../Lib/src/constants/HomeConstants";
 import { GUILD_DOMAIN_ERROR } from "../../../../../Lib/src/constants/GuildDomainConstants";
 import {
@@ -95,13 +93,9 @@ async function cook(response: CrowniclesPacket[], context: PacketContext, action
 
 /** Cooking takes a furnace that burns, and the wood is only paid when lighting it. */
 async function cookOnLitFurnace(response: CrowniclesPacket[], context: PacketContext, action: CookingAction): Promise<void> {
-	await cook(response, context, keycloakId => {
-		if (!isFurnaceLit(keycloakId)) {
-			return Promise.resolve([makePacket(CommandReportCookingUnavailableRes, {})]);
-		}
-		keepFurnaceLit(keycloakId);
-		return action(keycloakId);
-	});
+	await cook(response, context, keycloakId => isFurnaceLit(keycloakId)
+		? action(keycloakId)
+		: Promise.resolve([makePacket(CommandReportCookingUnavailableRes, {})]));
 }
 
 /** The recipes of the stations only show on a burning furnace, whatever the front end says of its own view. */

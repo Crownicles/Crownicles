@@ -273,6 +273,10 @@
     },
     "accountDeleted": "Your account has been deleted.",
     "sessionExpired": "Your session has expired. Log back in to resume your adventure.",
+    "interrupted": {
+      "title": "Your sign-in was interrupted",
+      "detail": "Sign in again to continue. If you had just created an account, it is waiting for you: the link you received by email confirmed it."
+    },
     "loginFailed": "Unable to continue",
     "failures": {
       "denied": "Authorization was denied. Agree to share your identity to join the kingdom.",
@@ -410,6 +414,12 @@
       "system": "System",
       "light": "Day",
       "dark": "Night"
+    },
+    "language": {
+      "label": "Language",
+      "phone": "Phone language",
+      "independent": "This choice only applies to the app: the language used on Discord stays the same.",
+      "failed": "This language could not be downloaded. Check your connection, then try again."
     },
     "travelAdvices": {
       "label": "Travel tips",
@@ -585,10 +595,9 @@
     "pending": "An action is pending",
     "answering": "Sending your choice…",
     "yourAction": "Your action",
-    "replyBefore": "Reply before {{time}}",
-    "timeLeft": "Time left to reply: {{seconds}}s",
+    "timeLeft": "{{time}} left",
     "expired": "Time's up",
-    "skipCountdown": "{emote:messages.notReplied} Don't react and skip the countdown",
+    "skipCountdown": "Do nothing",
     "titles": {
       "drink": "Which potion to drink?",
       "bigEvent": "Event in progress",
@@ -696,6 +705,7 @@
     "leaguebonus": "the $t(app:tabs.arena) tab, $t(app:arena.pages.leagues) section",
     "map": "the $t(app:tabs.adventure) tab, $t(app:map.title) section",
     "missions": "the $t(app:tabs.adventure) tab, $t(app:profile.titles.missions) section",
+    "missionsClosed": "the $t(app:profile.titles.missions) tile, on your journey page",
     "pet": "the $t(app:tabs.pet) tab",
     "pettransfer": "the $t(app:tabs.guild) tab, $t(app:guild.pages.shelter) section",
     "report": "the $t(app:tabs.adventure) tab",
@@ -850,6 +860,7 @@
       "daysHours": "{{days}}d {{hours}}h",
       "days_one": "{{count}} day",
       "days_other": "{{count}} days",
+      "shortMinutes": "{{count}}min",
       "minutes_one": "{{count}} minute",
       "minutes_other": "{{count}} minutes",
       "seconds_one": "{{count}} second",
@@ -1022,6 +1033,7 @@
         "description": "With more cooking slots"
       }
     },
+    "resumeRoad": "Back on the road",
     "titles": {
       "eyebrow": "You are in a city",
       "housing": "Your housing",
@@ -1029,7 +1041,6 @@
       "shops": "Shops",
       "missions": "Missions",
       "guild": "Guild",
-      "quit": "Leave",
       "meals": "Meals",
       "rooms": "Rooms",
       "actions": "Actions",
@@ -1160,14 +1171,16 @@
       "subtitleMissing_one": "Level {{from}} → {{to}} · {{count}} material missing",
       "subtitleMissing_other": "Level {{from}} → {{to}} · {{count}} materials missing",
       "levels": "Level",
+      "before": "Before",
+      "after": "After",
       "fee": "Blacksmith's fee",
       "gemFee": "Extra gems",
       "materialsOffer_one": "You are missing {{count}} material: gather it, or let the blacksmith sell it to you for {{price}}.",
       "materialsOffer_other": "You are missing {{count}} materials: gather them, or let the blacksmith sell them to you for {{price}}.",
       "materialsMissing_one": "You are missing {{count}} material: gather it for this upgrade.",
       "materialsMissing_other": "You are missing {{count}} materials: gather them for this upgrade.",
-      "upgrade": "Upgrade to level {{level}}",
-      "upgradeFor": "Upgrade to level {{level}} · {{price}}",
+      "upgrade": "Upgrade",
+      "upgradeFor": "Upgrade · {{price}}",
       "buyAndUpgrade": "Buy the materials and upgrade · {{price}}",
       "royalOnlyStory": {
         "eyebrow": "Level {{level}} reached",
@@ -1319,6 +1332,8 @@
         "money": "Your money",
         "gem": "Your gems"
       },
+      "gemRate": "Today's rate for a gem",
+      "moneyMouthBadgeInfo": "You will receive the badge automatically after payment. For more information on badges, see {command:badges}.",
       "stock_zero": "Sold out",
       "stock_one": "{{count}} in stock",
       "stock_other": "{{count}} in stock",
@@ -1662,7 +1677,8 @@
     },
     "respawnedAlteration": "{{alteration}}: {{time}} left.",
     "respawnTitle": "Back to your adventure",
-    "unlockHint": "Pay the bail of an imprisoned player to set them free. You are told how much before confirming."
+    "unlockHint": "Pay the bail of an imprisoned player to set them free. You are told how much before confirming.",
+    "free": "Free"
   },
   "battle": {
     "story": {
@@ -2057,7 +2073,8 @@
       "domain": "Domain",
       "rankings": "Ranking",
       "leave": "Leave",
-      "join": "Join a guild"
+      "join": "Join a guild",
+      "invite": "Invite a player"
     },
     "domainLocks": {
       "none": "Your guild doesn't have a domain yet. Set one up at a notary's office, in town."
@@ -2091,7 +2108,8 @@
       "advanceTime": "The members' journey has moved forward by {{duration}}.",
       "alteration": "Status effects have been cured. Health restored: {{health}}.",
       "pet": "A pet has joined the shelter: {{pet}}."
-    }
+    },
+    "inviteAction": "Invite"
   },
   "expedition": {
     "open": "Expedition",
@@ -2585,5 +2603,27 @@
     "islandFaintedLoss": "Money lost: {{money}}.",
     "islandFaintedGuildLoss": "Money lost: {{money}}. Guild points lost: {{points, number}}.",
     "guildFoodLost": "The guild pantry is full"
+  },
+  "playerSearch": {
+    "label": "Player's name",
+    "hint_one": "Type at least {{count}} letter of their name.",
+    "hint_other": "Type at least {{count}} letters of their name.",
+    "searching": "Searching…",
+    "noMatch": "No adventurer goes by this name.",
+    "tooMany": "Too many searches in a row. Try again in a moment.",
+    "unavailable": "The search is unavailable for now. Try again in a moment.",
+    "caption": "{{class}} · level {{level}}",
+    "actionOn": "{{action}}: {{player}}",
+    "choose": "Choose",
+    "change": "Change",
+    "obstacles": {
+      "levelTooLow": "Level too low for a guild",
+      "alreadyInGuild": "Already in a guild",
+      "sameGuild": "Member of your guild",
+      "dead": "Currently knocked out",
+      "onIsland": "Away on the island",
+      "notJailed": "Not in prison",
+      "hasPet": "Already has a pet"
+    }
   }
 }

@@ -116,16 +116,19 @@ function answer(outcome: CookingOutcome): {
 		kind: "answer", packet: Object.assign(new CookingRes(), { outcome })
 	};
 }
-function provider(initial: CookingMenu): (props: { children: ReactNode }) => ReactNode {
+function providerOf(opening: CookingOutcome): (props: { children: ReactNode }) => ReactNode {
 	const client = new QueryClient({ defaultOptions: { queries: {
 		retry: false, gcTime: Infinity, staleTime: Infinity
 	} } });
-	client.setQueryData(gameKey(GAME_ENTITIES.COOKING), answer({
-		kind: "menu", menu: initial
-	}));
+	client.setQueryData(gameKey(GAME_ENTITIES.COOKING), answer(opening));
 	return function Wrapper({ children }: { children: ReactNode }): ReactNode {
 		return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
 	};
+}
+function provider(initial: CookingMenu): ReturnType<typeof providerOf> {
+	return providerOf({
+		kind: "menu", menu: initial
+	});
 }
 
 describe("cooking screen", () => {
@@ -152,6 +155,15 @@ describe("cooking screen", () => {
 		cold.currentSlots[0].recipe!.canCraft = false;
 		await render(<HomeCooking />, { wrapper: provider(cold) });
 		expect(screen.getByText("app:cooking.locks.unlit")).toBeTruthy();
+	});
+	it("opens lit on a furnace still burning, with its recipes and its wood", async () => {
+		await render(<HomeCooking />, { wrapper: providerOf({
+			kind: "furnace", menu: menu(), woodConsumed: true, woodMaterialId: 58
+		}) });
+		expect(screen.getByText("app:cooking.lit")).toBeTruthy();
+		expect(screen.getByText("app:cooking.woodConsumed")).toBeTruthy();
+		expect(screen.getByText("models:cooking.recipes.potion_health_1")).toBeTruthy();
+		expect(screen.queryByText("app:cooking.ignite")).toBeNull();
 	});
 	it("binds confirmation to the displayed recipe and updates stale menus after a refusal", async () => {
 		const updated = menu();

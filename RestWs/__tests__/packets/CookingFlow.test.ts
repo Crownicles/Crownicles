@@ -41,6 +41,10 @@ describe("cooking protocol", () => {
 		expect(await CookingServerTranslator.noWood(CONTEXT, makePacket(CommandReportCookingNoWoodRes, {}))).toMatchObject({outcome: {kind: "noWood"}});
 		expect(await CookingServerTranslator.menu(CONTEXT, makePacket(CommandReportCookingMenuRes, {menu: MENU}))).toMatchObject({outcome: {kind: "menu", menu: MENU}});
 	});
+	it("tells the wood of a furnace found still burning like that of one just lit", async () => {
+		const answer = await CookingServerTranslator.menu(CONTEXT, makePacket(CommandReportCookingMenuRes, {menu: MENU, litWith: {woodConsumed: true, woodMaterialId: 58}}));
+		expect(answer.outcome).toMatchObject({kind: "furnace", menu: MENU, woodConsumed: true, woodMaterialId: 58});
+	});
 	it("forwards a specialty choice with the station that offered it, and a removal with the view it came from", async () => {
 		const choice = Object.assign(new CookingSetSpecialtyReq(), {slotIndex: 1, recipeId: "potion_time_2", keycloakId: "other"});
 		expect(await CookingClientTranslator.setSpecialty(CONTEXT, choice)).toEqual({slotIndex: 1, recipeId: "potion_time_2"});

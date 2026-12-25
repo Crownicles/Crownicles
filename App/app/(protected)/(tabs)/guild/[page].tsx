@@ -8,6 +8,7 @@ import { GameQueryContent } from "@/src/components/GameQueryContent";
 import {
 	GuildDeparture, GuildDepartureLink, GuildManagement, GuildStorage
 } from "@/src/components/Guild";
+import { GuildInvitation } from "@/src/components/GuildMembers";
 import { GuildDomain } from "@/src/components/GuildDomain";
 import { GuildShelter } from "@/src/components/PetManagement";
 import { GuildRankings } from "@/src/components/Rankings";
@@ -27,6 +28,13 @@ function Domain(): ReactNode {
 	</>;
 }
 
+function Invitation(): ReactNode {
+	const state = useOwnGuild();
+	return <GameQueryContent state={state} entity={GAME_ENTITIES.GUILD}>{data => data.data
+		? <GuildInvitation guild={data.data} />
+		: <Note>{i18n.t("app:guild.joinHint")}</Note>}</GameQueryContent>;
+}
+
 function Departure(): ReactNode {
 	const state = useOwnGuild();
 	return <GameQueryContent state={state} entity={GAME_ENTITIES.GUILD}>{data => data.data
@@ -35,7 +43,7 @@ function Departure(): ReactNode {
 }
 
 const GUILD_PAGES = {
-	storage: GuildStorage, shelter: GuildShelter, domain: Domain, rankings: GuildRankings, leave: Departure, join: GuildJoin
+	storage: GuildStorage, shelter: GuildShelter, domain: Domain, rankings: GuildRankings, leave: Departure, invite: Invitation, join: GuildJoin
 } as const;
 type GuildPageName = keyof typeof GUILD_PAGES;
 

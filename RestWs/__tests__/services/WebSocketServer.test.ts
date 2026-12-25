@@ -94,6 +94,15 @@ describe("WebSocket session ownership", () => {
 		expect(WebSocketServer.isConnected(PLAYER)).toBe(false);
 	});
 
+	it("asks Core nothing when the request was already answered", async (): Promise<void> => {
+		const socket = new SocketStub();
+		await connect(socket);
+		mocks.translator.mockResolvedValueOnce(null);
+		await send(socket);
+		expect(mocks.translator).toHaveBeenCalled();
+		expect(mocks.publish).not.toHaveBeenCalled();
+	});
+
 	it("closes a socket that floods the game", async (): Promise<void> => {
 		const socket = new SocketStub();
 		await connect(socket);
@@ -291,5 +300,14 @@ describe("WebSocket session ownership", () => {
 		expect(socket.terminate).not.toHaveBeenCalled();
 		expect(socket.ping).toHaveBeenCalledTimes(2);
 		expect(WebSocketServer.isConnected(PLAYER)).toBe(true);
+	});
+
+	it("knows the language of the open app, once it said one the game is written in", async () => {
+		const socket = new SocketStub();
+		await connect(socket);
+		expect(WebSocketServer.languageOf(PLAYER)).toBeUndefined();
+		await send(socket, JSON.stringify({name: AppPresenceReq.wireName, data: {foreground: true, language: "de"}}));
+		await send(socket, JSON.stringify({name: AppPresenceReq.wireName, data: {foreground: true, language: "xx"}}));
+		expect(WebSocketServer.languageOf(PLAYER)).toBe("de");
 	});
 });

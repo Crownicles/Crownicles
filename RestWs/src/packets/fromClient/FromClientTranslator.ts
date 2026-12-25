@@ -9,21 +9,21 @@ import { FromClientPacketLike } from "../../../../WsPackets/src/MakePackets";
 /**
  * Map of all client translators
  */
-const clientTranslators = new Map<string, ClientTranslatorFunction<FromClientPacket, CrowniclesPacket>>();
+const clientTranslators = new Map<string, ClientTranslatorFunction<FromClientPacket, CrowniclesPacket | null>>();
 
 /**
- * Function type of client translator
+ * Function type of client translator. It resolves to null when it answered the app itself, leaving nothing to ask Core.
  */
-type ClientTranslatorFunction<T extends FromClientPacket, U extends CrowniclesPacket> = (context: PacketContext, packet: T) => Promise<U>;
+type ClientTranslatorFunction<T extends FromClientPacket, U extends CrowniclesPacket | null> = (context: PacketContext, packet: T) => Promise<U>;
 
 /**
  * Decorator to register a client translator
  * @param packet The packet type to translate from
  */
-export const fromClientTranslator = <T extends FromClientPacket, U extends CrowniclesPacket>(packet: FromClientPacketLike<T>) =>
+export const fromClientTranslator = <T extends FromClientPacket, U extends CrowniclesPacket | null>(packet: FromClientPacketLike<T>) =>
 	<V>(_target: V, _prop: string, descriptor: TypedPropertyDescriptor<ClientTranslatorFunction<T, U>>): void => {
 		// A translator only accepts its own packet type: the map cannot express the pairing between the wire name and T
-		clientTranslators.set(packet.wireName, descriptor.value! as unknown as ClientTranslatorFunction<FromClientPacket, CrowniclesPacket>);
+		clientTranslators.set(packet.wireName, descriptor.value! as unknown as ClientTranslatorFunction<FromClientPacket, CrowniclesPacket | null>);
 		CrowniclesLogger.info(`[ClientTranslator] Registered ${packet.wireName}`);
 	};
 
@@ -46,6 +46,6 @@ export async function registerAllClientTranslators(): Promise<void> {
  * Get a client translator by name
  * @param protoName The name of the protobuf type
  */
-export function getClientTranslator(protoName: string): ClientTranslatorFunction<FromClientPacket, CrowniclesPacket> | undefined {
+export function getClientTranslator(protoName: string): ClientTranslatorFunction<FromClientPacket, CrowniclesPacket | null> | undefined {
 	return clientTranslators.get(protoName);
 }

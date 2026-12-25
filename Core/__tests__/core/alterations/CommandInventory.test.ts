@@ -81,6 +81,7 @@ type Row = [packetName: string, asleep: boolean, jailed: boolean, busy: boolean]
  */
 const INVENTORY: Row[] = [
 	["CommandProfilePacketReq", false, false, false],
+	["CommandPlayerSearchPacketReq", false, false, false],
 	["CommandTopPacketReq", false, false, false],
 	["CommandInventoryPacketReq", false, false, false],
 	["CommandSkyObservePacketReq", true, true, false],

@@ -27,6 +27,7 @@ import { KingChallengeConstants } from "../../../Lib/src/constants/KingChallenge
 import { TokensConstants } from "../../../Lib/src/constants/TokensConstants";
 import { EnchantmentConstants } from "../../../Lib/src/constants/EnchantmentConstants";
 import { ItemEnchantment } from "../../../Lib/src/types/ItemEnchantment";
+import { PlayerSearchConstants } from "../../../Lib/src/constants/PlayerSearchConstants";
 import { SailConstants } from "../../../Lib/src/constants/SailConstants";
 import { RoyalBlacksmithConstants } from "../../../Lib/src/constants/BlacksmithConstants";
 
@@ -109,6 +110,7 @@ export function buildGameRules(): GameRules {
 			},
 			tamedLoveThreshold: PetConstants.TAMED_LOVE_THRESHOLD
 		},
+		playerSearch: { minLength: PlayerSearchConstants.MIN_LENGTH },
 		friendlyFight: {
 			levelCap: FightConstants.FRIENDLY_FIGHT_LEVEL_CAP
 		},

@@ -40,6 +40,9 @@ function makeSlot(itemCategory: ItemCategory, slot: number, itemLevel: number, i
 		isWeapon: () => itemCategory === ItemCategory.WEAPON,
 		itemWithDetails: () => ({
 			id: itemId, itemLevel
+		}),
+		itemWithDetailsAtLevel: (_player: Player, level: number) => ({
+			id: itemId, itemLevel: level
 		})
 	} as never;
 }

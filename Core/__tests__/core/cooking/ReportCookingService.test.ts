@@ -364,6 +364,74 @@ describe("furnace ignition", () => {
 		expect(Materials.consumeMaterial).toHaveBeenCalledOnce();
 	});
 
+	it("should reopen on the lit furnace with the wood it burnt, without taking any again", async () => {
+		const slots = [slotFor("potion_health_1", 0)];
+		vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(commonWood);
+		vi.mocked(CookingService.getSlotRecipes).mockResolvedValue(slots);
+		await handleCookingIgnite(KEYCLOAK_ID, {});
+
+		const packet = packetOf(await handleCookingMenu(KEYCLOAK_ID, {}), CommandReportCookingMenuRes);
+
+		expect(packet).toMatchObject({
+			litWith: {
+				woodConsumed: true, woodMaterialId: commonWood.materialId
+			},
+			menu: {
+				isIgnited: true, currentSlots: slots
+			}
+		});
+		expect(Materials.consumeMaterial).toHaveBeenCalledOnce();
+		expect(lockedCook.furnacePosition).toBe(5);
+	});
+
+	it("should reopen on a cold furnace once it burnt out, however often the kitchen was visited meanwhile", async () => {
+		vi.useFakeTimers();
+		try {
+			vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(commonWood);
+			await handleCookingIgnite(KEYCLOAK_ID, {});
+			vi.advanceTimersByTime(29 * 60 * 1000);
+			expect(packetOf(await handleCookingMenu(KEYCLOAK_ID, {}), CommandReportCookingMenuRes).menu.isIgnited).toBe(true);
+			vi.advanceTimersByTime(60 * 1000);
+
+			const packet = packetOf(await handleCookingMenu(KEYCLOAK_ID, {}), CommandReportCookingMenuRes);
+			expect(packet.menu).toMatchObject({
+				isIgnited: false, currentSlots: []
+			});
+			expect(packet.litWith).toBeUndefined();
+		}
+		finally {
+			vi.useRealTimers();
+		}
+	});
+
+	it("should burn for half an hour more each time it is used", async () => {
+		vi.useFakeTimers();
+		try {
+			vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(commonWood);
+			await handleCookingIgnite(KEYCLOAK_ID, {});
+			const choice = {
+				slotIndex: 0, recipeId: "potion_health_1"
+			};
+			for (const use of [(): Promise<CrowniclesPacket[]> => handleCookingCraft(KEYCLOAK_ID, choice, context), (): Promise<CrowniclesPacket[]> => handleCookingSetSpecialty(KEYCLOAK_ID, choice)]) {
+				vi.advanceTimersByTime(29 * 60 * 1000);
+				await use();
+			}
+			vi.advanceTimersByTime(29 * 60 * 1000);
+			expect(packetOf(await handleCookingMenu(KEYCLOAK_ID, {}), CommandReportCookingMenuRes).menu.isIgnited).toBe(true);
+		}
+		finally {
+			vi.useRealTimers();
+		}
+	});
+
+	it("should answer unavailable when the home of a lit furnace is gone", async () => {
+		vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(commonWood);
+		await handleCookingIgnite(KEYCLOAK_ID, {});
+		vi.mocked(Homes.getOfPlayer).mockResolvedValueOnce(null);
+
+		expect(await handleCookingMenu(KEYCLOAK_ID, {})).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
+	});
+
 	describe("rare wood confirmation", () => {
 		it("should ask before burning a rare wood, then burn exactly that wood once on confirmation", async () => {
 			vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(rareWood);

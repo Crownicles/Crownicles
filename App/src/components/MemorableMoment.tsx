@@ -400,6 +400,8 @@ function useAppearance(sound: Sound): {
 		Haptics.notification(NotificationFeedbackType.Success);
 		Sounds.play(sound);
 		if (reducedMotion) {
+			// The preference is only known after the first render, which left the card invisible over a page it blocks.
+			shown.setValue(1);
 			return;
 		}
 		Animated.timing(shown, {
@@ -452,7 +454,7 @@ function MemorableMomentWindow({
 	return <NativeWindow transparent animationType="none" statusBarTranslucent onShow={appear} onRequestClose={onClose}>
 		<View style={styles.layer} accessibilityViewIsModal testID="memorable-moment">
 			<Animated.View style={[styles.backdrop, { opacity: shown }]} />
-			<Animated.View style={appearing}>
+			<Animated.View style={appearing} testID="moment-card">
 				{shared}
 				<MomentActions {...sharing} onClose={onClose} />
 			</Animated.View>

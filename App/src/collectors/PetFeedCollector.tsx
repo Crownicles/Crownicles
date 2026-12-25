@@ -8,9 +8,8 @@ import {
 } from "ws-packets/src/fromServer/collectors";
 import { OwnedPet } from "ws-packets/src/objects/OwnedPet";
 import { PetFood } from "ws-packets/src/objects/PetFood";
-import {
-	countdownLabel, useSecondsLeft
-} from "@/src/collectors/CollectorPrompt";
+import { useSecondsLeft } from "@/src/collectors/CollectorPrompt";
+import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
 import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import { formatMoney } from "@/src/display/Amounts";
 import {
@@ -20,7 +19,7 @@ import {
 	CircleAlert, Clock3, Utensils
 } from "@/src/design/FightIcons";
 import {
-	Note, Screen, StoryNote
+	Screen, StoryNote
 } from "@/src/design/Primitives";
 import {
 	ActionBanner, BackButton, ENTRY_CHEVRONS, ExpandableEntry, ExpandableList, FullScreen, Lock, LockHint, Standing
@@ -173,7 +172,7 @@ function FeedMenu({
 			<FeedAction lock={feedLock(option, secondsLeft === 0)} pending={pending} onPress={(): void => choose(option.index)} />
 		</FeedEntry>)}</ExpandableList>
 		{lone ? <View style={styles.decision}><FeedAction lock={feedLock(lone, secondsLeft === 0)} pending={pending} onPress={(): void => choose(lone.index)} /></View> : null}
-		<Note>{countdownLabel(secondsLeft, pending)}</Note>
+		<ReplyCountdown secondsLeft={secondsLeft} pending={pending} />
 	</Screen>;
 }
 

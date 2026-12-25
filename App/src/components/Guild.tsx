@@ -33,7 +33,7 @@ import {
 import { GameQueryContent } from "@/src/components/GameQueryContent";
 import { FightGauge } from "@/src/components/FightGauge";
 import {
-	GuildBoatBoarding, GuildInvitation, GuildMemberControls
+	GuildBoatBoarding, GuildInvitationLink, GuildMemberControls
 } from "@/src/components/GuildMembers";
 import { UnitIcon } from "@/src/components/UnitIcon";
 import {
@@ -64,7 +64,7 @@ import {
 	GuildJoinOffer, RecruitmentSettings
 } from "@/src/components/GuildRecruitment";
 
-export type GuildPage = "storage" | "shelter" | "domain" | "rankings" | "leave";
+export type GuildPage = "storage" | "shelter" | "domain" | "rankings" | "leave" | "invite";
 const CREATE_MENU: CommandMenu = {
 	request: GuildCreateReq, emptyPacket: PlayerNotFound, emptyMessage: "app:profile.notFound", outcomePackets: [GuildCommandRes], refusal: guildPacketRefusal
 };
@@ -310,7 +310,6 @@ export function GuildManagement({ guild }: { guild: GuildData }): ReactNode {
 	const lock = self && memberRole(self, guild) !== "member" ? undefined : { reason: i18n.t("app:guild.forbidden") };
 	return <>
 		<GuildDescriptionForm guild={guild} {...lock ? { lock } : {}} />
-		<GuildInvitation {...lock ? { lock } : {}} />
 		{lock ? null : <RecruitmentSettings />}
 	</>;
 }
@@ -437,5 +436,6 @@ export function GuildOverview({
 		{guild.membership && onPage ? <GuildMemberTools guild={guild} membership={guild.membership} onPage={onPage} /> : null}
 		<SectionHeader action={{ hint: formatNumber(guild.members.length) }}>{i18n.t("app:guild.members")}</SectionHeader>
 		{guild.members.length ? <GuildMemberList guild={guild} /> : <ExpandableList><EmptyState>{i18n.t("app:guild.noMembers")}</EmptyState></ExpandableList>}
+		{guild.membership && onPage ? <GuildInvitationLink guild={guild} onOpen={(): void => onPage("invite")} /> : null}
 	</>;
 }

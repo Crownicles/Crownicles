@@ -3,16 +3,19 @@ import {
 } from "react-native";
 import { Image } from "expo-image";
 import React, {
-	useEffect, useRef, useState
+	useEffect, useEffectEvent, useRef, useState
 } from "react";
 import crowniclesLogo from "@/assets/images/icon.png";
 import { AuthContext } from "@/src/authentication/AuthContext";
 import {
 	IDENTITY_PROVIDERS, KeycloakAuth
 } from "@/src/authentication/KeycloakAuth";
+import {
+	interruptedSignIn, onSignInReturned
+} from "@/src/authentication/InterruptedSignIn";
 import { KeycloakOAuth2Token } from "@/src/authentication/KeycloakOAuth2Token";
 import {
-	AUTH_FAILURES, reasonOfUnknownError
+	AUTH_FAILURES, AuthFailure, reasonOfUnknownError
 } from "@/src/authentication/AuthFailure";
 import { AuthToken } from "@/src/authentication/AuthToken";
 import { AuthStateEnum } from "@/src/authentication/AuthStateEnum";
@@ -27,6 +30,7 @@ import {
 	AtSign, Check, MessageCircle, UserPlus
 } from "@/src/design/FightIcons";
 import { i18n } from "@/src/translations/i18n";
+import { useLanguage } from "@/src/translations/LanguageChange";
 import {
 	accountDeletedStore, useAccountDeleted
 } from "@/src/store/AccountDeletedStore";
@@ -84,6 +88,47 @@ function useExpiredSession(authState: LoginAuthState, onExpired: (notice: LoginN
 		state,
 		onExpired
 	]);
+}
+
+/** States of a login screen nobody is signing in from. */
+const IDLE_STATES: ReadonlySet<AuthStateEnum> = new Set([AuthStateEnum.NO_TOKEN, AuthStateEnum.TOKEN_INVALID_OR_EXPIRED]);
+
+/**
+ * Picks up the sign-in the phone closed the app on: finished when its answer opened the app, otherwise explained. An account just
+ * created exists by then, so starting the adventure again would lead nowhere.
+ */
+function useInterruptedSignIn({ state }: LoginAuthState, start: (authorize: Authorize) => void, onInterrupted: (notice: LoginNotice) => void): void {
+	const pickUp = useEffectEvent(async (): Promise<void> => {
+		const interrupted = await interruptedSignIn();
+		if (!interrupted) {
+			return;
+		}
+		const explain = (): void => onInterrupted({
+			title: i18n.t("app:auth.interrupted.title"), detail: i18n.t("app:auth.interrupted.detail")
+		});
+		const { resume } = interrupted;
+		if (!resume) {
+			explain();
+			return;
+		}
+		start(() => KeycloakAuth.exchangeCode(resume.code, resume.codeVerifier).catch((error: unknown): never => {
+			console.warn("The interrupted sign-in could not be finished:", error);
+			explain();
+
+			// Already explained on the screen: nothing more to announce.
+			throw new AuthFailure(AUTH_FAILURES.CANCELLED, "The interrupted sign-in could not be finished.");
+		}));
+	});
+	useEffect(() => {
+		if (!IDLE_STATES.has(state)) {
+			return undefined;
+		}
+		const pickUpNow = (): void => {
+			pickUp().catch((error: unknown) => console.error("The interrupted sign-in could not be picked up:", error));
+		};
+		pickUpNow();
+		return onSignInReturned(pickUpNow);
+	}, [state]);
 }
 
 async function handleLogin(authState: LoginAuthState, authorize: Authorize, onRefused: (notice: LoginNotice) => void): Promise<void> {
@@ -181,7 +226,7 @@ function LoginNoticeView({ notice }: { notice: LoginNotice | null }): React.Reac
 	</>;
 }
 
-export default function LoginScreen(): React.ReactElement {
+function LoginScreen(): React.ReactElement {
 	const authState = React.useContext(AuthContext);
 	const [notice, setNotice] = useState<LoginNotice | null>(null);
 	const [entry, setEntry] = useState<LoginEntry>(authState.state === AuthStateEnum.TOKEN_INVALID_OR_EXPIRED ? LOGIN_ENTRIES.ACCOUNT : LOGIN_ENTRIES.WELCOME);
@@ -192,6 +237,10 @@ export default function LoginScreen(): React.ReactElement {
 	} = useAuthorization(authState, setNotice);
 
 	useExpiredSession(authState, setNotice);
+	useInterruptedSignIn(authState, start, interruption => {
+		setEntry(LOGIN_ENTRIES.ACCOUNT);
+		setNotice(interruption);
+	});
 
 	const chooseEntry = (chosenEntry: LoginEntry): void => {
 		setEntry(chosenEntry);
@@ -229,4 +278,9 @@ export default function LoginScreen(): React.ReactElement {
 			</View>
 		</Screen>
 	);
+}
+
+/** Drawn again when the language changes, the phone's included. */
+export default function Login(): React.ReactElement {
+	return <LoginScreen key={useLanguage()} />;
 }

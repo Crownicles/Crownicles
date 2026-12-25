@@ -51,8 +51,7 @@ const CITY_REACTION_ORDER: Partial<Record<ReactionCollectorReaction["type"], num
 	[CITY_REACTION_KINDS.GARDEN_WATER]: 1,
 	[CITY_REACTION_KINDS.GARDEN_COMPOST]: 2,
 	[CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY]: 0,
-	[CITY_REACTION_KINDS.SHOP]: 0,
-	[CITY_REACTION_KINDS.EXIT]: 0
+	[CITY_REACTION_KINDS.SHOP]: 0
 };
 
 const CITY_SUBMENU_ORDER: Record<CitySubmenu, number> = {
@@ -217,7 +216,7 @@ function sortCityItems(left: CityListItem, right: CityListItem): number {
 
 function emptyCityGroups(): Record<CityGroup, CityListItem[]> {
 	return {
-		housing: [], services: [], shops: [], guild: [], quit: []
+		housing: [], services: [], shops: [], guild: []
 	};
 }
 
@@ -251,13 +250,7 @@ function addNavigationEntry(state: CityGroupingState, entry: CityEntry, options:
 	return true;
 }
 
-function addTerminalEntry(state: CityGroupingState, entry: CityEntry): boolean {
-	if (entry.reaction.type === CITY_REACTION_KINDS.EXIT) {
-		state.groups.quit.push({
-			kind: "reaction", entry
-		});
-		return true;
-	}
+function addShopEntry(state: CityGroupingState, entry: CityEntry): boolean {
 	if (entry.reaction.type === CITY_REACTION_KINDS.SHOP) {
 		state.groups.shops.push({
 			kind: "reaction", entry
@@ -291,13 +284,17 @@ type CityEntryHandler = (state: CityGroupingState, entry: CityEntry, options: Ci
 
 const CITY_ENTRY_HANDLERS: CityEntryHandler[] = [
 	addNavigationEntry,
-	(state, entry): boolean => addTerminalEntry(state, entry),
+	(state, entry): boolean => addShopEntry(state, entry),
 	(state, entry): boolean => addInnEntry(state, entry),
 	(state, entry): boolean => addSubmenuEntry(state, entry)
 ];
 
-/** Choices the app never shows: refusing the city, or closing a chest the app manages through its own requests. */
-const HIDDEN_CITY_REACTIONS = new Set<ReactionCollectorReaction["type"]>([GENERIC_REACTION_KINDS.REFUSE, CITY_REACTION_KINDS.HOME_CHEST_CLOSE]);
+/** Never a row: refusing the city, closing a chest the app manages through its own requests, and the way out, which has its own button. */
+const HIDDEN_CITY_REACTIONS = new Set<ReactionCollectorReaction["type"]>([
+	GENERIC_REACTION_KINDS.REFUSE,
+	CITY_REACTION_KINDS.HOME_CHEST_CLOSE,
+	CITY_REACTION_KINDS.EXIT
+]);
 
 function addCityEntry(state: CityGroupingState, entry: CityEntry, options: CityGroupingOptions): void {
 	if (HIDDEN_CITY_REACTIONS.has(entry.reaction.type)) {

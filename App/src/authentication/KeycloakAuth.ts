@@ -17,6 +17,9 @@ import {
 import { PALETTES } from "@/src/design/Theme";
 import { resolveScheme } from "@/src/design/ThemeContext";
 import { storedThemePreference } from "@/src/design/ThemePreference";
+import {
+	forgetSignIn, rememberSignIn
+} from "@/src/authentication/InterruptedSignIn";
 import { currentLanguage } from "@/src/translations/i18nLoader";
 
 /**
@@ -282,9 +285,7 @@ export class KeycloakAuth {
 		if (!code) {
 			throw new AuthFailure(AUTH_FAILURES.INVALID_TOKEN, "Account action did not return an authorization code.");
 		}
-		const token = await KeycloakAuth.requestToken({
-			grant_type: "authorization_code", code, redirect_uri: getRedirectUri(), code_verifier: request.codeVerifier ?? ""
-		});
+		const token = await KeycloakAuth.exchangeCode(code, request.codeVerifier ?? "");
 		if ((await KeycloakAuth.accountIdentity(token.access_token)).keycloakId !== target.keycloakId) {
 			throw new AuthFailure(AUTH_FAILURES.INVALID_TOKEN, "The account action ran on another account.");
 		}
@@ -319,11 +320,6 @@ export class KeycloakAuth {
 	}
 
 	private static authRequest(entryParams: AuthorizationParameters, scopes: string[]): AuthRequest {
-		/*
-		 * Typed as a string, but i18next answers nothing until it has loaded its resources, and
-		 * login is reachable before that.
-		 */
-		const language = currentLanguage() as string | undefined;
 		return new AuthRequest({
 			clientId: getClientId(),
 			redirectUri: getRedirectUri(),
@@ -335,7 +331,7 @@ export class KeycloakAuth {
 				 * Keycloak falls back to the realm default without this, so its pages would ignore
 				 * the language the player already chose in the app.
 				 */
-				...language ? { ui_locales: language } : {},
+				ui_locales: currentLanguage(),
 				...entryParams
 			}
 		});
@@ -343,17 +339,27 @@ export class KeycloakAuth {
 
 	private static async authorize(entryParams: AuthorizationParameters): Promise<KeycloakOAuth2Token> {
 		const request = KeycloakAuth.authRequest(entryParams, SESSION_SCOPES);
-		const result = await request.promptAsync(getDiscovery(), browserPresentation());
+		const discovery = getDiscovery();
+		await request.makeAuthUrlAsync(discovery);
+		await rememberSignIn({
+			state: request.state, codeVerifier: request.codeVerifier ?? ""
+		});
+		const result = await request.promptAsync(discovery, browserPresentation()).finally(forgetSignIn);
 
 		if (result.type !== "success") {
 			throw failureOfAuthResult(result);
 		}
 
+		return KeycloakAuth.exchangeCode(result.params.code, request.codeVerifier ?? "");
+	}
+
+	/** Trades the code of a sign-in for its session; only who holds the PKCE verifier of that sign-in can. */
+	public static exchangeCode(code: string, codeVerifier: string): Promise<KeycloakOAuth2Token> {
 		return KeycloakAuth.requestToken({
 			grant_type: "authorization_code",
-			code: result.params.code,
+			code,
 			redirect_uri: getRedirectUri(),
-			code_verifier: request.codeVerifier ?? ""
+			code_verifier: codeVerifier
 		});
 	}
 

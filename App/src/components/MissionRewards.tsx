@@ -146,7 +146,7 @@ export function UnclaimedMissions(): ReactNode {
 	</>;
 }
 
-/** On the adventure, the way to the rewards waiting in the missions. */
+/** On the adventure, the way to the rewards waiting in the missions: drawn light, the dark banner being the way on. */
 export function MissionRewardsBanner(): ReactNode {
 	const router = useRouter();
 	const count = useMissionRewards().rewards.missions.length;
@@ -157,6 +157,7 @@ export function MissionRewardsBanner(): ReactNode {
 		icon={Gift}
 		emoji={AppIcons.getIcon("missions.rewards")}
 		label={i18n.t("app:missions.rewards.waiting", { count })}
+		quiet
 		onPress={(): void => router.navigate(ADVENTURE_MISSIONS)}
 		testID="mission-rewards-banner"
 	/>;

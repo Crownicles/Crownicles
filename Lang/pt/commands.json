@@ -2084,11 +2084,11 @@
       },
       "woodCommonBundle": {
         "name": "{emote:shopItems.woodCommonBundle} Lenha",
-        "info": "Madeira comum, perfeita para alimentar o fogão da sua cozinha."
+        "info": "Madeira comum escolhida ao acaso, perfeita para alimentar o fogão da sua cozinha."
       },
       "woodUncommonBundle": {
         "name": "{emote:shopItems.woodUncommonBundle} Madeira trabalhada",
-        "info": "Madeira de qualidade intermediária, útil como ingrediente em algumas receitas."
+        "info": "Madeira de qualidade intermediária escolhida ao acaso, útil como ingrediente em algumas receitas."
       },
       "randomMaterialPack": {
         "name": "{emote:shopItems.randomMaterialPack} Lote de materiais",

@@ -13,7 +13,7 @@ import { useRevealOnFocus } from "@/src/design/KeyboardAvoidance";
 
 type TextFieldProps = Pick<TextInputProps,
 	"value" | "onChangeText" | "keyboardType" | "multiline" | "editable" | "autoFocus" | "onSubmitEditing" | "submitBehavior"
-	| "secureTextEntry" | "autoCapitalize" | "autoComplete" | "autoCorrect" | "textContentType" | "returnKeyType"
+	| "secureTextEntry" | "autoCapitalize" | "autoComplete" | "autoCorrect" | "textContentType" | "returnKeyType" | "maxLength"
 > & {
 	label: string;
 

@@ -1060,7 +1060,7 @@ function AdventureActions({
 			advance={actions.advance}
 		/>
 		<ActivityExits packet={packet} quiet={!exitReplacesReport(packet, actions.reportReady) || tokensOffered} />
-		{packet.sail && !actions.reportReady ? <SailBanner sail={packet.sail} quiet={tokensOffered} /> : null}
+		{packet.sail && !actions.reportReady ? <SailBanner sail={packet.sail} /> : null}
 	</View>;
 }
 

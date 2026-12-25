@@ -31,6 +31,7 @@ import {
 import { formatNumber } from "@/src/display/Amounts";
 import { missionDate } from "@/src/display/Missions";
 import { AppIcons } from "@/src/AppIcons";
+import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
 import { i18n } from "@/src/translations/i18n";
 
 const PET_EMBLEM_SIZE = 34;
@@ -183,7 +184,7 @@ function ExpeditionOptions({
 function ExpeditionMenu({
 	secondsLeft, ...props
 }: MenuProps & { secondsLeft: number }): ReactNode {
-	const timeLeft = props.data.type !== EXPEDITION_DATA_KINDS.FINISHED ? <Note>{i18n.t("app:collector.timeLeft", { seconds: secondsLeft })}</Note> : null;
+	const timeLeft = props.data.type !== EXPEDITION_DATA_KINDS.FINISHED ? <ReplyCountdown secondsLeft={secondsLeft} /> : null;
 	return <Screen>
 		<Standing
 			emblem={props.data.type === EXPEDITION_DATA_KINDS.CHOICE
@@ -220,7 +221,7 @@ export function PetExpeditionCollector({
 	if (collector.data.type === EXPEDITION_DATA_KINDS.PROGRESS) {
 		return <BottomSheet onClose={close}>
 			<ExpeditionInProgress collector={collector} data={collector.data.data} locked={locked} onChoose={choose} />
-			<Note>{i18n.t("app:collector.timeLeft", { seconds: secondsLeft })}</Note>
+			<ReplyCountdown secondsLeft={secondsLeft} />
 		</BottomSheet>;
 	}
 	return <FullScreen onClose={close}>

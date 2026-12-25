@@ -67,6 +67,10 @@ import { AppConstants } from "@/src/AppConstants";
 import { Theme } from "@/src/design/Theme";
 import { AppIcons } from "@/src/AppIcons";
 import { i18n } from "@/src/translations/i18n";
+import {
+	LANGUAGE_NAMES, languagePreference, PHONE_LANGUAGE
+} from "@/src/translations/AppLanguage";
+import { useDevicePreference } from "@/src/preferences/DevicePreference";
 import { GameServicesSettings } from "@/src/gameServices/GameServicesSettings";
 import { useLastFatalError } from "@/src/store/FatalErrorStore";
 import { shareFatalError } from "@/src/components/FatalErrorScreen";
@@ -161,6 +165,17 @@ function GameSettings(): ReactNode {
 	</>;
 }
 
+function LanguageEntry(): ReactNode {
+	const router = useRouter();
+	const choice = useDevicePreference(languagePreference);
+	return <EntryRow
+		title={i18n.t("app:settings.language.label")}
+		end={choice === PHONE_LANGUAGE ? i18n.t("app:settings.language.phone") : `${AppIcons.getIcon(`languages.${choice}`)} ${LANGUAGE_NAMES[choice]}`}
+		onPress={(): void => router.push("/settings/language")}
+		testID="settings-language"
+	/>;
+}
+
 function DisplaySettings(): ReactNode {
 	const theme = useTheme();
 	const changeTheme = useThemeChange();
@@ -187,6 +202,7 @@ function DisplaySettings(): ReactNode {
 					]} />
 				</View>
 			</ChoiceRow>
+			<LanguageEntry />
 		</ExpandableList>
 	</>;
 }

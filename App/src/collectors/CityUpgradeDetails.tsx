@@ -15,8 +15,9 @@ import { plainStory } from "@/src/display/Markdown";
 import { Hammer } from "@/src/design/FightIcons";
 import type { RowConfirm } from "@/src/collectors/CityRows";
 import {
-	Figures, Gauge
+	Figure, Figures, Gauge
 } from "@/src/design/Sections";
+import { UpgradeGain } from "@/src/components/UpgradeGain";
 import { Theme } from "@/src/design/Theme";
 import {
 	createStyles, useColors
@@ -53,29 +54,40 @@ function missingMaterialsNote(upgrade: CityMobileUpgradeItem): string {
 		: i18n.t("app:city.anvil.materialsMissing", { count });
 }
 
-/** The work order laid out before the player commits: levels, the craftsman's fee when there is one and, above all, the materials. */
+/** The craftsman's fee when there is one, and the levels when nothing better can be said of what the upgrade brings. */
+function workOrderFigures(upgrade: CityMobileUpgradeItem): Figure[] {
+	return [
+		...upgrade.gain
+			? []
+			: [
+				{
+					caption: i18n.t("app:city.anvil.levels"), value: `${formatNumber(upgrade.itemLevel)} → ${formatNumber(upgrade.nextLevel)}`
+				}
+			],
+		...upgrade.upgradeCost > 0
+			? [
+				{
+					caption: i18n.t("app:city.anvil.fee"), value: formatNumber(upgrade.upgradeCost), unit: AMOUNT_UNITS.MONEY
+				}
+			]
+			: [],
+		...upgrade.gemCost
+			? [
+				{
+					caption: i18n.t("app:city.anvil.gemFee"), value: formatNumber(upgrade.gemCost), unit: AMOUNT_UNITS.GEM
+				}
+			]
+			: []
+	];
+}
+
+/** The work order laid out before the player commits: what the item gains, the craftsman's fee and the materials. */
 function UpgradeWorkOrder({ upgrade }: { upgrade: CityMobileUpgradeItem }): ReactNode {
 	const styles = useStyles();
+	const figures = workOrderFigures(upgrade);
 	return <>
-		<Figures items={[
-			{
-				caption: i18n.t("app:city.anvil.levels"), value: `${formatNumber(upgrade.itemLevel)} → ${formatNumber(upgrade.nextLevel)}`
-			},
-			...upgrade.upgradeCost > 0
-				? [
-					{
-						caption: i18n.t("app:city.anvil.fee"), value: formatNumber(upgrade.upgradeCost), unit: AMOUNT_UNITS.MONEY
-					}
-				]
-				: [],
-			...upgrade.gemCost
-				? [
-					{
-						caption: i18n.t("app:city.anvil.gemFee"), value: formatNumber(upgrade.gemCost), unit: AMOUNT_UNITS.GEM
-					}
-				]
-				: []
-		]} />
+		{upgrade.gain ? <UpgradeGain gain={upgrade.gain} /> : null}
+		{figures.length > 0 ? <Figures items={figures} /> : null}
 		{upgrade.materials.length > 0
 			? <View style={styles.materials} testID="upgrade-materials">
 				{upgrade.materials.map(material => <MaterialGauge key={material.materialId} material={material} />)}
@@ -97,9 +109,7 @@ export function cityUpgradeConfirm(reaction: ReactionCollectorReaction, snapshot
 	}
 	const buying = buysMaterials(reaction);
 	const bill = upgradePrice(upgrade, buying);
-	const wording = {
-		level: upgrade.nextLevel, price: plainStory(bill ?? "")
-	};
+	const wording = { price: plainStory(bill ?? "") };
 	return {
 		icon: Hammer,
 		label: buying
