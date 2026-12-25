@@ -14,7 +14,7 @@ Les **activités** bloquent le joueur et mettent le trajet en pause : `occupied`
 | Affection | Ce qu'elle fait |
 |---|---|
 | `hurt` | perd plus de vie à chaque perte |
-| `injured` | soins plafonnés à la moitié de la vie, commence ses combats en saignant |
+| `injured` | perd plus de vie à chaque perte, soins plafonnés à la moitié de la vie, commence ses combats en saignant |
 | `sick` | soins réduits de moitié |
 | `drunk` | un choix d'event sur trois part au hasard, combat moins bien |
 | `confounded` | les libellés des choix sont masqués |
