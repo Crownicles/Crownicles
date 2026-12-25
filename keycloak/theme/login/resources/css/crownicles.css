@@ -446,6 +446,14 @@ a:hover {
 	display: none;
 }
 
+/* On a wide screen, PatternFly draws the way to the other form as a grey band wider than the card. */
+.login-pf-page .login-pf-signup,
+#kc-info.login-pf-signup {
+	margin-left: 0;
+	margin-right: 0;
+	background: transparent;
+}
+
 /* PatternFly's display rules would otherwise show the elements the scripts hide. */
 [hidden] {
 	display: none !important;
