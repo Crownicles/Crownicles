@@ -1124,10 +1124,17 @@ function BannerLabel({
 	</View>;
 }
 
+function bannerGlyph(emoji: string | undefined, Icon: LucideIcon | undefined, color: string): ReactNode {
+	if (emoji) {
+		return <TwemojiIcon emoji={emoji} size={BANNER_EMOJI_SIZE} />;
+	}
+	return Icon ? <Icon size={20} color={color} /> : null;
+}
+
 export function ActionBanner({
 	icon: Icon, emoji, label, detail, onPress, pending = false, disabled = false, lock, hint, badge = 0, quiet = false, testID
 }: {
-	icon: LucideIcon;
+	icon?: LucideIcon;
 
 	/** A game emoji drawn instead of `icon`, when the action spends or earns something the game draws. */
 	emoji?: string;
@@ -1162,7 +1169,7 @@ export function ActionBanner({
 	const {
 		offset, shake
 	} = useRefusalShake();
-	const glyph = emoji ? <TwemojiIcon emoji={emoji} size={BANNER_EMOJI_SIZE} /> : <Icon size={20} color={glyphColor} />;
+	const glyph = bannerGlyph(emoji, Icon, glyphColor);
 	const notice = lock ?? hint;
 	return <View>
 		{/* A locked banner stays disabled for assistive tech; the press it ignores reaches this wrapper, which shakes it. */}
@@ -1183,7 +1190,7 @@ export function ActionBanner({
 					pressed && styles.pressed,
 					{ transform: [{ scale }, { translateX: offset }] }
 				]}>
-					<BannerGlyph glyph={glyph} pending={pending} iconScale={iconScale} />
+					{glyph || pending ? <BannerGlyph glyph={glyph} pending={pending} iconScale={iconScale} /> : null}
 					<BannerLabel label={label} detail={detail} quiet={quiet} />
 					<CountBadge count={badge} />
 					<ArrowRight size={18} color={glyphColor} />

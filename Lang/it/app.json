@@ -450,6 +450,7 @@
     "legal": {
       "privacy": "Informativa sulla privacy",
       "terms": "Condizioni d'uso",
+      "illustrations": "Illustrazioni di fine combattimento: macrovector (Freepik)",
       "openFailed": "Impossibile aprire il documento. Riprovate selezionando il link."
     },
     "ping": "Ping",
@@ -1703,7 +1704,15 @@
     "critical": "Critico",
     "missed": "Mancato",
     "noEffect": "Nessun effetto",
-    "finishedAgainst": "Contro {{opponent}} · {{turns}}",
+    "summary": {
+      "victory_one": "Avete sconfitto {{opponent}} in {{count}} turno.",
+      "victory_other": "Avete sconfitto {{opponent}} in {{count}} turni.",
+      "draw_one": "Nessuno ha ceduto in {{count}} turno.",
+      "draw_other": "Nessuno ha ceduto in {{count}} turni.",
+      "defeat_one": "{{opponent}} vince in {{count}} turno.",
+      "defeat_other": "{{opponent}} vince in {{count}} turni.",
+      "outOfTime": "Non avete giocato prima dello scadere del tempo."
+    },
     "returnToArena": "Torna all'arena",
     "monsterReward": {
       "experience": "Esperienza",

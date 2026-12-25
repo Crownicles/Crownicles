@@ -12,7 +12,9 @@ import {
 import {
 	Button, ButtonRow, Note
 } from "@/src/design/Primitives";
-import { QuestionSheet } from "@/src/design/Sections";
+import {
+	ActionBanner, QuestionSheet
+} from "@/src/design/Sections";
 import { SheetScrollView } from "@/src/design/BottomSheet";
 import { Theme } from "@/src/design/Theme";
 import {
@@ -25,7 +27,7 @@ import { FightLog } from "@/src/components/FightDetails";
 import { FightResult } from "@/src/components/FightResult";
 import { FightStage } from "@/src/components/FightStage";
 import {
-	FIGHT_PHASES, BattleHeightProvider, FightHeader, FightNavigation, FightPhase, useCompactFight
+	BATTLE_INSET, FIGHT_PHASES, BattleHeightProvider, FightHeader, FightNavigation, FightPhase, useBattleInset, useCompactFight
 } from "@/src/components/FightControls";
 import { FightScene } from "@/src/components/FightScene";
 import {
@@ -41,7 +43,7 @@ import {
 
 const useStyles = createStyles(colors => ({
 	content: {
-		flex: 1, width: "100%", maxWidth: 600, alignSelf: "center", paddingHorizontal: Theme.spacing.xl, paddingBottom: 12, overflow: "hidden"
+		flex: 1, width: "100%", maxWidth: 600, alignSelf: "center", paddingHorizontal: BATTLE_INSET.ROOMY, paddingBottom: 12, overflow: "hidden"
 	},
 	body: {
 		flex: 1, minHeight: 0
@@ -57,13 +59,13 @@ const useStyles = createStyles(colors => ({
 		flex: 1, minHeight: 0
 	},
 	resultActions: {
-		flexShrink: 0, paddingTop: 12
+		flexShrink: 0, gap: Theme.spacing.xs, paddingTop: Theme.spacing.md
 	},
 	loading: {
 		flex: 1, alignItems: "center", justifyContent: "center", gap: 14
 	},
 	compactContent: {
-		paddingHorizontal: 12, paddingBottom: 8
+		paddingHorizontal: BATTLE_INSET.COMPACT, paddingBottom: 8
 	}
 }));
 
@@ -148,10 +150,15 @@ function FinishedFight({
 }: FightContentProps & { result: FightEnd }): ReactNode {
 	const styles = useStyles();
 
+	const inset = useBattleInset();
+
 	// A boss leaves long rewards behind: they scroll, and the way out stays in reach under them.
 	return <View style={styles.body}>
-		<ScrollView style={styles.resultScroll} testID="fight-result-scroll"><FightResult result={result} reward={fight.reward} monsterReward={fight.monsterReward} friendly={Boolean(fight.introduction?.friendly)} /></ScrollView>
-		<View style={styles.resultActions}><ButtonRow><Button variant="primary" onPress={navigation.onClose}>{closeLabel(fight.introduction)}</Button><Button onPress={navigation.onJournal}>{i18n.t("app:arena.log")}</Button></ButtonRow></View>
+		<ScrollView style={[styles.resultScroll, { marginHorizontal: -inset }]} contentContainerStyle={{ paddingHorizontal: inset }} testID="fight-result-scroll"><FightResult result={result} reward={fight.reward} monsterReward={fight.monsterReward} friendly={Boolean(fight.introduction?.friendly)} /></ScrollView>
+		<View style={styles.resultActions}>
+			<ActionBanner label={closeLabel(fight.introduction)} onPress={navigation.onClose} />
+			<ButtonRow><Button onPress={navigation.onJournal}>{i18n.t("app:arena.log")}</Button></ButtonRow>
+		</View>
 	</View>;
 }
 
@@ -213,13 +220,16 @@ export function FightLiveView(props: FightLiveProps): ReactNode {
 	const phase = fightPhase(props, playback);
 	return <BattleHeightProvider height={height}>
 		<BattleFrame height={height} onHeight={setHeight}>
-			<FightHeader
-				fight={props.fight}
-				playback={playback}
-				phase={phase}
-				{...playback.logs.length > 0 && !props.fight.result ? { onJournal: navigation.onJournal } : {}}
-				{...phase === FIGHT_PHASES.SELF && props.collector ? { endTime: props.collector.endTime } : {}}
-			/>
+			{/* The result opens on its own heading. */}
+			{phase === FIGHT_PHASES.FINISHED
+				? null
+				: <FightHeader
+					fight={props.fight}
+					playback={playback}
+					phase={phase}
+					{...playback.logs.length > 0 && !props.fight.result ? { onJournal: navigation.onJournal } : {}}
+					{...phase === FIGHT_PHASES.SELF && props.collector ? { endTime: props.collector.endTime } : {}}
+				/>}
 			<FightContent {...props} playback={playback} navigation={navigation} speed={speedSetting.speed} />
 			{journal ? <FightJournal entries={playback.logs} onClose={(): void => setJournal(false)} /> : null}
 		</BattleFrame>

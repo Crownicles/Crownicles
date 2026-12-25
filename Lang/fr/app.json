@@ -450,6 +450,7 @@
     "legal": {
       "privacy": "Politique de confidentialité",
       "terms": "Conditions d'utilisation",
+      "illustrations": "Illustrations de fin de combat : macrovector (Freepik)",
       "openFailed": "Impossible d'ouvrir le document. Réessayez en sélectionnant le lien."
     },
     "ping": "Ping",
@@ -1703,7 +1704,15 @@
     "critical": "Critique",
     "missed": "Manqué",
     "noEffect": "Sans effet",
-    "finishedAgainst": "Face à {{opponent}} · {{turns}}",
+    "summary": {
+      "victory_one": "Vous avez vaincu {{opponent}} en {{count}} tour.",
+      "victory_other": "Vous avez vaincu {{opponent}} en {{count}} tours.",
+      "draw_one": "Personne n'a cédé en {{count}} tour.",
+      "draw_other": "Personne n'a cédé en {{count}} tours.",
+      "defeat_one": "{{opponent}} l'emporte en {{count}} tour.",
+      "defeat_other": "{{opponent}} l'emporte en {{count}} tours.",
+      "outOfTime": "Vous n'avez pas joué avant la fin du temps."
+    },
     "returnToArena": "Retour à l'arène",
     "monsterReward": {
       "experience": "Expérience",

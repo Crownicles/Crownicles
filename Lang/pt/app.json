@@ -450,6 +450,7 @@
     "legal": {
       "privacy": "Política de privacidade",
       "terms": "Termos de uso",
+      "illustrations": "Ilustrações de fim de combate: macrovector (Freepik)",
       "openFailed": "Não foi possível abrir o documento. Tente novamente selecionando o link."
     },
     "ping": "Ping",
@@ -1703,7 +1704,15 @@
     "critical": "Crítico",
     "missed": "Errou",
     "noEffect": "Sem efeito",
-    "finishedAgainst": "Contra {{opponent}} · {{turns}}",
+    "summary": {
+      "victory_one": "Você venceu {{opponent}} em {{count}} turno.",
+      "victory_other": "Você venceu {{opponent}} em {{count}} turnos.",
+      "draw_one": "Ninguém cedeu em {{count}} turno.",
+      "draw_other": "Ninguém cedeu em {{count}} turnos.",
+      "defeat_one": "{{opponent}} venceu em {{count}} turno.",
+      "defeat_other": "{{opponent}} venceu em {{count}} turnos.",
+      "outOfTime": "Você não jogou antes do fim do tempo."
+    },
     "returnToArena": "Voltar à arena",
     "monsterReward": {
       "experience": "Experiência",
