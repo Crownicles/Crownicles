@@ -25,6 +25,6 @@ export function GameNoticeToast(): ReactNode {
 		title={title}
 		subtitle={subtitle}
 		sound={soundOfNotice(notice)}
-		onDismiss={gameNoticeStore.dismiss}
+		onDismiss={(): void => gameNoticeStore.settle([notice])}
 	/>;
 }

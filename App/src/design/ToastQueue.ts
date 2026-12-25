@@ -1,5 +1,5 @@
 import {
-	useEffect, useState, useSyncExternalStore
+	createContext, useContext, useEffect, useState, useSyncExternalStore
 } from "react";
 
 type Turn = number;
@@ -51,4 +51,15 @@ export function useToastQueue(): {
 	return {
 		turn, shown: current === turn, next: () => setTurn(toastQueue.take())
 	};
+}
+
+/** How whatever shows a message learns that it leaves by itself, and may give way to a window that has to be closed. */
+export const PassingMessageContext = createContext<((passing: boolean) => void) | null>(null);
+
+export function useDeclarePassingMessage(): void {
+	const declare = useContext(PassingMessageContext);
+	useEffect(() => {
+		declare?.(true);
+		return (): void => declare?.(false);
+	}, [declare]);
 }

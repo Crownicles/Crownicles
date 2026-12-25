@@ -1,4 +1,6 @@
-import { ReactNode } from "react";
+import {
+	Fragment, ReactNode, useLayoutEffect, useRef, useState
+} from "react";
 import { View } from "react-native";
 import { useCollectors } from "@/src/collectors/CollectorsContext";
 import { CollectorPrompt } from "@/src/collectors/CollectorPrompt";
@@ -13,6 +15,7 @@ import {
 	FULL_SCREEN_KINDS, FullScreen
 } from "@/src/design/Sections";
 import { BottomSheet } from "@/src/design/BottomSheet";
+import { PassingMessageContext } from "@/src/design/ToastQueue";
 import { Theme } from "@/src/design/Theme";
 import {
 	CLASSES_DATA_KINDS, DAILY_BONUS_DATA_KINDS, DEFENSE_DATA_KINDS, DRINK_DATA_KINDS, EQUIP_DATA_KINDS, EXPEDITION_DATA_KINDS, ITEM_DATA_KINDS, PET_FEED_DATA_KINDS,
@@ -149,7 +152,19 @@ function PendingOutcome<Outcome>({
 		outcome: Outcome; onContinue: () => void;
 	}) => ReactNode;
 }): ReactNode {
-	return state.outcome === null ? null : <Content outcome={state.outcome} onContinue={state.clear} />;
+	const { outcome } = state;
+	const latest = useRef(outcome);
+	useLayoutEffect(() => {
+		latest.current = outcome;
+	}, [outcome]);
+
+	// A message that leaves as a newer result takes its place must not take that one away.
+	const settle = (): void => {
+		if (latest.current === outcome) {
+			state.clear();
+		}
+	};
+	return outcome === null ? null : <Content outcome={outcome} onContinue={settle} />;
 }
 
 /**
@@ -173,6 +188,29 @@ function FoundItemCollector({ waiting }: { waiting: boolean }): ReactNode {
 	return <FullScreen onClose={(): void => undefined} kind={FULL_SCREEN_KINDS.BLOCKING}>
 		<Component collector={collector} onChoose={(reactionIndex): void => react(collector.id, reactionIndex)} submitting={isAnswerPending(collector.id)} />
 	</FullScreen>;
+}
+
+type OutcomeEntry = {
+	state: { outcome: unknown }; node: ReactNode;
+};
+
+/**
+ * The result to read now: the first of the list, unless a window is already open, which stays until it is closed.
+ * A message that leaves by itself gives way instead.
+ */
+function useCurrentOutcome(outcomes: OutcomeEntry[]): {
+	current: OutcomeEntry | undefined; index: number; setPassing: (passing: boolean) => void;
+} {
+	const [shown, setShown] = useState(-1);
+	const [passing, setPassing] = useState(false);
+	const held = !passing && outcomes[shown]?.state.outcome != null;
+	const next = held ? shown : outcomes.findIndex(entry => entry.state.outcome !== null);
+	if (next !== shown) {
+		setShown(next);
+	}
+	return {
+		current: outcomes[next], index: next, setPassing
+	};
 }
 
 function PendingOutcomes(): ReactNode {
@@ -200,9 +238,7 @@ function PendingOutcomes(): ReactNode {
 	const utilityOutcome = usePlayerUtilityOutcome();
 
 	// iOS presents one modal at a time: when an action yields several results, they are read one after the other.
-	const outcomes: {
-		state: { outcome: unknown }; node: ReactNode;
-	}[] = [
+	const outcomes: OutcomeEntry[] = [
 		{
 			state: utilityOutcome, node: <PendingOutcome state={utilityOutcome} Content={PlayerUtilityOutcome} />
 		},
@@ -267,12 +303,17 @@ function PendingOutcomes(): ReactNode {
 			state: foundItem, node: <PendingOutcome state={foundItem} Content={InventoryOutcome} />
 		}
 	];
-	const current = outcomes.find(entry => entry.state.outcome !== null);
+	const {
+		current, index, setPassing
+	} = useCurrentOutcome(outcomes);
 	useDeclareOutcomeShown(current !== undefined);
 
 	// A small or big event that brought the item is told first: the player learns why before choosing.
 	return <>
-		{current?.node ?? null}
+		<PassingMessageContext.Provider value={setPassing}>
+			{/* Two results are never one component showing something else: the first one has to know it left. */}
+			<Fragment key={index}>{current?.node ?? null}</Fragment>
+		</PassingMessageContext.Provider>
 		<FoundItemCollector waiting={current !== undefined || telling} />
 	</>;
 }

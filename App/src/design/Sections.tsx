@@ -14,7 +14,9 @@ import {
 import { soundOfStory } from "@/src/audio/StorySounds";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
-import { useToastQueue } from "@/src/design/ToastQueue";
+import {
+	useDeclarePassingMessage, useToastQueue
+} from "@/src/design/ToastQueue";
 import { UnitIcon } from "@/src/components/UnitIcon";
 import {
 	Check, ArrowRight, ChevronDown, ChevronRight, CircleAlert, LucideIcon
@@ -688,6 +690,9 @@ export function Card({ children }: { children: ReactNode }): ReactNode {
 }
 
 const TOAST_DURATION_MS = 4_000;
+
+/** Long enough on screen to have been read: taken away from there on, a toast has been told and never comes back. */
+const TOAST_READ_MS = 1_000;
 const TOAST_ENTRANCE_MS = 220;
 const TOAST_ENTRANCE_OFFSET = -24;
 const TOAST_UNIT_SIZE = 18;
@@ -761,9 +766,28 @@ function ShownToast({
 				toValue: 1, friction: TOAST_EMBLEM_POP.friction, tension: TOAST_EMBLEM_POP.tension, useNativeDriver: true
 			})
 		]).start();
-		const timer = setTimeout(() => leave(), TOAST_DURATION_MS);
-		return (): void => clearTimeout(timer);
 	}, [entrance, emblemPop]);
+
+	// Whatever covers it, a tap or its time, it is dismissed once: a second time would dismiss what waits behind it.
+	const read = useRef(false);
+	const dismissed = useRef(false);
+	useEffect(() => {
+		const readTimer = setTimeout(() => {
+			read.current = true;
+		}, TOAST_READ_MS);
+		const timer = setTimeout(() => {
+			dismissed.current = true;
+			leave();
+		}, TOAST_DURATION_MS);
+		return (): void => {
+			clearTimeout(readTimer);
+			clearTimeout(timer);
+			if (read.current && !dismissed.current) {
+				dismissed.current = true;
+				leave();
+			}
+		};
+	}, []);
 	return <View pointerEvents="box-none" style={[styles.toastLayer, { paddingTop: insets.top + Theme.spacing.sm }]}>
 		<Animated.View style={[
 			styles.toastPlace, {
@@ -778,7 +802,10 @@ function ShownToast({
 			<Pressable
 				accessibilityRole="alert"
 				accessibilityLiveRegion="polite"
-				onPress={onPress ?? onDismiss}
+				onPress={(): void => {
+					dismissed.current = true;
+					(onPress ?? onDismiss)();
+				}}
 				style={styles.toast}
 			>
 				<ToastContent emblem={emblem} emblemPop={emblemPop} title={title} {...subtitle ? { subtitle } : {}} {...value ? { value } : {}} />
@@ -789,11 +816,13 @@ function ShownToast({
 
 /**
  * A short acknowledgement floating over the screen, which leaves by itself; a tap sends it away sooner,
- * or where `onPress` leads. Asked for while another one is shown, it waits for its turn.
+ * or where `onPress` leads. Asked for while another one is shown, it waits for its turn. Taken off the screen
+ * once read, by a window or a story, it is dismissed too: a message already told does not come back.
  */
 export function Toast({
 	onDismiss, onPress, ...content
 }: ToastProps): ReactNode {
+	useDeclarePassingMessage();
 	const {
 		turn, shown, next
 	} = useToastQueue();

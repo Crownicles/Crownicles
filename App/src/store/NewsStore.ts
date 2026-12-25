@@ -91,7 +91,7 @@ class NewsStore {
 
 	public readonly getSnapshot = (): QueuedNews | null => this.queue[0] ?? null;
 
-	public readonly told = (): void => this.set(this.queue.slice(1));
+	public readonly told = (id: QueuedNews["id"]): void => this.set(this.queue.filter(queued => queued.id !== id));
 
 	/** The news of a session are not those of the next one. */
 	public readonly reset = (): void => this.set([]);

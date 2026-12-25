@@ -180,10 +180,10 @@ export function NewsToast(): ReactNode {
 		{...subtitle ? { subtitle } : {}}
 		{...value ? { value } : {}}
 		sound="notice"
-		onDismiss={newsStore.told}
+		onDismiss={(): void => newsStore.told(queued.id)}
 		{...route
 			? { onPress: (): void => {
-				newsStore.told();
+				newsStore.told(queued.id);
 				router.navigate(route);
 			} }
 			: {}}

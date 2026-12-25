@@ -39,9 +39,7 @@ function Reading({ shown }: { shown: boolean }): null {
 describe("NewsToast", () => {
 	afterEach(async () => {
 		await act(async () => {
-			while (newsStore.getSnapshot()) {
-				newsStore.told();
-			}
+			newsStore.reset();
 		});
 		mockNavigate.mockClear();
 	});
@@ -142,7 +140,7 @@ describe("NewsToast", () => {
 			}
 		});
 		expect(screen.queryByText("app:affection.partialCure")).toBeNull();
-		await act(async () => newsStore.told());
+		await act(async () => newsStore.told(newsStore.getSnapshot()!.id));
 		await push(AffectionNewsRes.wireName, {
 			self: true,
 			news: {

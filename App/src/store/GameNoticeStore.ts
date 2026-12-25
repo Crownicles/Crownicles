@@ -25,10 +25,8 @@ class GameNoticeStore {
 
 	public readonly getAll = (): readonly GameNotice[] => this.queue;
 
-	/** Drops the notices already told elsewhere. */
+	/** Drops the notices already told, by their toast or elsewhere. */
 	public readonly settle = (told: readonly GameNotice[]): void => this.set(this.queue.filter(notice => !told.includes(notice)));
-
-	public readonly dismiss = (): void => this.set(this.queue.slice(1));
 
 	public readonly reset = (): void => this.set([]);
 
