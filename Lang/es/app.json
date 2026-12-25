@@ -188,6 +188,7 @@
     "updating": "Preparando el reino…",
     "error": "No se han podido cargar las traducciones. Comprueba tu conexión e inténtalo de nuevo.",
     "retry": "Reintentar",
+    "update": "Actualizar",
     "appOutdated": "Hay una nueva versión de la aplicación. Actualízala desde tu tienda de aplicaciones para continuar la aventura.",
     "serverOutdated": "El reino se está actualizando. Inténtalo de nuevo en unos instantes.",
     "notices": {
@@ -2114,7 +2115,8 @@
     "slowerThanPlanned": "Mascota lenta: {{duration}} en vez de {{planned}}",
     "away": {
       "exploring": "{{pet}} explora la región · regreso previsto el {{date}}",
-      "back": "{{pet}} está de vuelta: sus hallazgos solo te esperan a ti."
+      "back": "{{pet}} está de vuelta",
+      "findings": "Sus hallazgos solo te esperan a ti."
     },
     "love": "Puntos de amor",
     "badge": "Insignia obtenida: {{badge}}",

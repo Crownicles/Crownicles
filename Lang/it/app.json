@@ -188,6 +188,7 @@
     "updating": "Preparazione del regno…",
     "error": "Impossibile caricare le traduzioni. Controllate la connessione e riprovate.",
     "retry": "Riprova",
+    "update": "Aggiorna",
     "appOutdated": "È disponibile una nuova versione dell'applicazione. Aggiornatela dal vostro negozio di app per continuare l'avventura.",
     "serverOutdated": "Il regno è in fase di aggiornamento. Riprovate tra qualche istante.",
     "notices": {
@@ -2114,7 +2115,8 @@
     "slowerThanPlanned": "Animale lento: {{duration}} invece di {{planned}}",
     "away": {
       "exploring": "{{pet}} esplora la regione · ritorno previsto il {{date}}",
-      "back": "{{pet}} è di ritorno: le sue scoperte aspettano solo voi."
+      "back": "{{pet}} è di ritorno",
+      "findings": "Le sue scoperte aspettano solo voi."
     },
     "love": "Punti amore",
     "badge": "Badge ottenuto: {{badge}}",

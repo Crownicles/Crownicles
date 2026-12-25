@@ -112,26 +112,72 @@ function ExpeditionTrail({
 	</View>;
 }
 
-function expeditionFigures(expedition: PetExpedition, secondsLeft: number): Figure[] {
-	return [
-		...secondsLeft > 0
-			? [
-				{
-					caption: i18n.t("app:expedition.remaining"), value: formatLongDurationMinutes(secondsLeft / SECONDS_PER_MINUTE)
-				}
-			]
-			: [],
-		{
-			caption: i18n.t("app:expedition.risk"), value: i18n.t(`commands:petExpedition.riskCategories.${expedition.riskCategory}`)
-		},
-		...expedition.foodConsumed > 0
-			? [
-				{
-					caption: i18n.t("app:expedition.foodConsumed"), value: formatNumber(expedition.foodConsumed)
-				}
-			]
-			: []
-	];
+function foodFigures(expedition: PetExpedition): Figure[] {
+	return expedition.foodConsumed > 0
+		? [
+			{
+				caption: i18n.t("app:expedition.foodConsumed"), value: formatNumber(expedition.foodConsumed)
+			}
+		]
+		: [];
+}
+
+function destinationTitle(expedition: PetExpedition): string {
+	return capitalized(expeditionLocationTitle(expedition));
+}
+
+function ExpeditionUnderWay({
+	pet, expedition, secondsLeft
+}: {
+	pet: OwnedPet; expedition: PetExpedition; secondsLeft: number;
+}): ReactNode {
+	const duration = expedition.endTime - expedition.startTime;
+	const progress = duration > 0 ? Math.min(1, Math.max(0, 1 - secondsLeft * MILLISECONDS_PER_SECOND / duration)) : 1;
+	return <>
+		<Standing
+			testID="pet-expedition-journey"
+			emblem={<TwemojiIcon emoji={expeditionLocationIcon(expedition)} size={Theme.dimensions.headerIcon} />}
+			caption={i18n.t("app:expedition.titles.expeditionProgress")}
+			title={destinationTitle(expedition)}
+			subtitle={i18n.t("app:expedition.away.exploring", {
+				pet: petName(pet), date: missionDate(expedition.endTime)
+			})}
+		>
+			<ExpeditionTrail pet={pet} expedition={expedition} progress={progress} />
+		</Standing>
+		<Figures items={[
+			{
+				caption: i18n.t("app:expedition.remaining"), value: formatLongDurationMinutes(secondsLeft / SECONDS_PER_MINUTE)
+			},
+			{
+				caption: i18n.t("app:expedition.risk"), value: i18n.t(`commands:petExpedition.riskCategories.${expedition.riskCategory}`)
+			},
+			...foodFigures(expedition)
+		]} />
+	</>;
+}
+
+/** The trip is behind the pet: the page is about its return, and only recalls where it went. */
+function ExpeditionReturn({
+	pet, expedition
+}: {
+	pet: OwnedPet; expedition: PetExpedition;
+}): ReactNode {
+	return <>
+		<Standing
+			testID="pet-expedition-return"
+			emblem={<TwemojiIcon emoji={petIcon(pet)} size={Theme.dimensions.headerIcon} />}
+			caption={i18n.t("app:expedition.titles.expeditionFinished")}
+			title={i18n.t("app:expedition.away.back", { pet: petName(pet) })}
+			subtitle={i18n.t("app:expedition.away.findings")}
+		/>
+		<Figures topAligned items={[
+			{
+				caption: i18n.t("app:expedition.destination"), value: destinationTitle(expedition)
+			},
+			...foodFigures(expedition)
+		]} />
+	</>;
 }
 
 /** A pet away is followed like the adventure itself: where it is headed, how far along it is, what the trip costs. */
@@ -141,23 +187,7 @@ export function PetExpeditionJourney({
 	pet: OwnedPet; expedition: PetExpedition;
 }): ReactNode {
 	const secondsLeft = useSecondsLeft(expedition.endTime);
-	const duration = expedition.endTime - expedition.startTime;
-	const progress = duration > 0 ? Math.min(1, Math.max(0, 1 - secondsLeft * MILLISECONDS_PER_SECOND / duration)) : 1;
-	const back = secondsLeft === 0;
-	return <>
-		<Standing
-			testID="pet-expedition-journey"
-			emblem={<TwemojiIcon emoji={expeditionLocationIcon(expedition)} size={Theme.dimensions.headerIcon} />}
-			caption={i18n.t(back ? "app:expedition.titles.expeditionFinished" : "app:expedition.titles.expeditionProgress")}
-			title={capitalized(expeditionLocationTitle(expedition))}
-			subtitle={back
-				? i18n.t("app:expedition.away.back", { pet: petName(pet) })
-				: i18n.t("app:expedition.away.exploring", {
-					pet: petName(pet), date: missionDate(expedition.endTime)
-				})}
-		>
-			<ExpeditionTrail pet={pet} expedition={expedition} progress={progress} />
-		</Standing>
-		<Figures items={expeditionFigures(expedition, secondsLeft)} />
-	</>;
+	return secondsLeft === 0
+		? <ExpeditionReturn pet={pet} expedition={expedition} />
+		: <ExpeditionUnderWay pet={pet} expedition={expedition} secondsLeft={secondsLeft} />;
 }

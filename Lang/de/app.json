@@ -188,6 +188,7 @@
     "updating": "Das Königreich wird vorbereitet…",
     "error": "Die Übersetzungen konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "retry": "Erneut versuchen",
+    "update": "Aktualisieren",
     "appOutdated": "Eine neue Version der App ist verfügbar. Aktualisieren Sie sie in Ihrem App-Store, um das Abenteuer fortzusetzen.",
     "serverOutdated": "Das Königreich wird gerade aktualisiert. Versuchen Sie es in wenigen Augenblicken erneut.",
     "notices": {
@@ -2114,7 +2115,8 @@
     "slowerThanPlanned": "Ein langsamer Vertrauter: {{duration}} statt {{planned}}",
     "away": {
       "exploring": "{{pet}} erkundet die Gegend · Rückkehr voraussichtlich am {{date}}",
-      "back": "{{pet}} ist zurück: Die Fundstücke warten nur noch auf Sie."
+      "back": "{{pet}} ist zurück",
+      "findings": "Die Fundstücke warten nur noch auf Sie."
     },
     "love": "Liebespunkte",
     "badge": "Abzeichen erhalten: {{badge}}",

@@ -188,6 +188,7 @@
     "updating": "Preparing the kingdom…",
     "error": "The translations couldn't be loaded. Check your connection and try again.",
     "retry": "Try again",
+    "update": "Update",
     "appOutdated": "A new version of the app is available. Update it from your app store to continue the adventure.",
     "serverOutdated": "The kingdom is being updated. Try again in a few moments.",
     "notices": {
@@ -2114,7 +2115,8 @@
     "slowerThanPlanned": "A slow pet: {{duration}} instead of {{planned}}",
     "away": {
       "exploring": "{{pet}} is exploring the area · expected back on {{date}}",
-      "back": "{{pet}} is back: the spoils are just waiting for you."
+      "back": "{{pet}} is back",
+      "findings": "The spoils are just waiting for you."
     },
     "love": "Love points",
     "badge": "Badge earned: {{badge}}",

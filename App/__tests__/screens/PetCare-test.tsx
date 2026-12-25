@@ -145,6 +145,9 @@ describe("pet care screens", () => {
 		const onPage = await renderOverview({ expeditionInProgress: expedition });
 		expect(screen.getByTestId("pet-expedition-journey")).toBeTruthy();
 		expect(screen.getByText("app:expedition.away.exploring")).toBeTruthy();
+		expect(screen.getByLabelText(/^app:expedition\.remaining/)).toBeTruthy();
+		expect(screen.getByText("app:expedition.risk")).toBeTruthy();
+		expect(screen.queryByTestId("pet-expedition-return")).toBeNull();
 		expect(screen.queryByTestId("pet-standing")).toBeNull();
 		expect(screen.queryByText("app:pet.care.feedPet")).toBeNull();
 		expect(screen.queryByText("app:pet.care.caress")).toBeNull();
@@ -199,6 +202,10 @@ describe("pet care screens", () => {
 		});
 		await renderOverview({ expeditionInProgress: expeditionBetween(Date.now() - 120_000, Date.now() - 1_000) });
 		expect(screen.getByText("app:expedition.away.back")).toBeTruthy();
+		expect(screen.getByText("app:expedition.away.findings")).toBeTruthy();
+		expect(screen.getByText("app:expedition.destination")).toBeTruthy();
+		expect(screen.queryByText("app:expedition.risk")).toBeNull();
+		expect(screen.queryByLabelText(/^app:expedition\.remaining/)).toBeNull();
 		expect(screen.queryByText("app:expedition.recall")).toBeNull();
 		await fireEvent.press(screen.getByText("app:expedition.claim"));
 		await waitFor(() => expect(mockAnswerWithoutShowing).toHaveBeenCalledWith("finished", 1));

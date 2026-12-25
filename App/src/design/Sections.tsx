@@ -87,12 +87,13 @@ const bannerStylesOf = styleGroup(colors => ({
 		flex: 1, minWidth: 0, gap: 6
 	},
 	figureSingle: {
-		alignItems: "center", justifyContent: "space-between"
+		alignItems: "center", justifyContent: "space-between", gap: Theme.spacing.md
 	},
 	figureEnd: { alignItems: "flex-end" },
 	figureEndCaption: { textAlign: "right" },
+	figuresTopAligned: { alignItems: "flex-start" },
 	figureValue: {
-		flexDirection: "row", alignItems: "center", gap: 4
+		flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 4
 	},
 	figureAmount: {
 		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.title, color: colors.ink
@@ -999,7 +1000,14 @@ function FigureValue({ figure }: { figure: Figure }): ReactNode {
 }
 
 /** Side by side when there are several; a lone figure spans the line instead of sitting in a corner. */
-export function Figures({ items }: { items: Figure[] }): ReactNode {
+export function Figures({
+	items, topAligned = false
+}: {
+	items: Figure[];
+
+	/** For a value that may take several lines: the captions stay level. */
+	topAligned?: boolean;
+}): ReactNode {
 	const styles = useStyles();
 	const inCard = useSurface() === SURFACES.CARD;
 	if (items.length === 1) {
@@ -1012,13 +1020,17 @@ export function Figures({ items }: { items: Figure[] }): ReactNode {
 			<FigureValue figure={items[0]} />
 		</View>;
 	}
-	return <View style={[styles.figures, inCard && styles.figuresInCard]}>{items.map((figure, index) => {
-		const last = index === items.length - 1 && index > 0;
-		return <View key={figure.caption} style={[styles.figure, last && styles.figureEnd]}>
-			<Text style={[styles.caption, last && styles.figureEndCaption]}>{figure.caption}</Text>
-			<FigureValue figure={figure} />
-		</View>;
-	})}</View>;
+	return <View style={[
+		styles.figures,
+		inCard && styles.figuresInCard,
+		topAligned && styles.figuresTopAligned
+	]}>{items.map((figure, index) => {
+			const last = index === items.length - 1 && index > 0;
+			return <View key={figure.caption} style={[styles.figure, last && styles.figureEnd]}>
+				<Text style={[styles.caption, last && styles.figureEndCaption]}>{figure.caption}</Text>
+				<FigureValue figure={figure} />
+			</View>;
+		})}</View>;
 }
 
 /** A locked button shakes its head when pressed anyway, instead of ignoring the finger. */

@@ -188,6 +188,7 @@
     "updating": "Menyiapkan kerajaan…",
     "error": "Terjemahan tidak dapat dimuat. Periksa koneksimu lalu coba lagi.",
     "retry": "Coba lagi",
+    "update": "Perbarui",
     "appOutdated": "Versi baru aplikasi sudah tersedia. Perbarui lewat toko aplikasimu untuk melanjutkan petualangan.",
     "serverOutdated": "Kerajaan sedang diperbarui. Coba lagi beberapa saat lagi.",
     "notices": {
@@ -2114,7 +2115,8 @@
     "slowerThanPlanned": "Peliharaan lambat: {{duration}}, bukan {{planned}}",
     "away": {
       "exploring": "{{pet}} sedang menjelajahi daerah ini · perkiraan kembali {{date}}",
-      "back": "{{pet}} sudah kembali: temuannya tinggal menunggumu."
+      "back": "{{pet}} sudah kembali",
+      "findings": "Temuannya tinggal menunggumu."
     },
     "love": "Poin cinta",
     "badge": "Lencana diperoleh: {{badge}}",
