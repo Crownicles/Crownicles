@@ -1027,6 +1027,8 @@
       "homeScreen": "Ein friedlicher Ort, um Ihre nächsten Abenteuer vorzubereiten",
       "bed": "Erholen Sie sich gratis in Ihrem Bett",
       "chest": "Ausrüstung und Pflanzen lagern",
+      "guildDomainNew": "Ein Laden, eine Unterkunft und ein Lager für die ganze Gilde",
+      "guildDomainMove": "Die Gildenkasse bezahlt den Umzug in diese Stadt",
       "chestItems": "{{count}} Gegenstand",
       "chestItems_other": "{{count}} Gegenstände",
       "garden": "Pflanzen anbauen, gießen und ernten",

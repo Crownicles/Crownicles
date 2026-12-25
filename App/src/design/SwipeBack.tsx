@@ -156,7 +156,7 @@ export function SwipeBack({
 		translateX,
 		width
 	]);
-	return <Animated.View testID="swipe-back" accessibilityViewIsModal={overlay ?? false} style={[overlay ? styles.overlay : styles.sheet, { transform: [{ translateX }] }]} {...responder.panHandlers}>
+	return <Animated.View testID="swipe-back" style={[overlay ? styles.overlay : styles.sheet, { transform: [{ translateX }] }]} {...responder.panHandlers}>
 		<SwipeBackSuspension.Provider value={suspensions.add}>{children}</SwipeBackSuspension.Provider>
 	</Animated.View>;
 }

@@ -29,6 +29,19 @@ describe("home upgrade details", () => {
 	});
 });
 
+describe("guild domain details", () => {
+	it("tell what the treasury pays before the domain moves", async () => {
+		const snapshot = { guildDomainNotary: {
+			hasDomain: true, cost: 5_000, treasury: 12_345, canAfford: true
+		} } as CityMobileSnapshot;
+		await render(<>{cityRowDetails({
+			type: CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY, data: {}
+		} as ReactionCollectorReaction, snapshot)}</>);
+		expect(screen.getByText(/5\s?000/)).toBeTruthy();
+		expect(screen.getByText(/12\s?345/)).toBeTruthy();
+	});
+});
+
 describe("apartment details", () => {
 	const buy = {
 		type: CITY_REACTION_KINDS.APARTMENT_BUY, data: {}

@@ -39,7 +39,6 @@ const CITY_SUBTITLE_KEYS: Partial<Record<ReactionCollectorReaction["type"], stri
 	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_MENU]: "commands:report.city.royalBlacksmith.menuDescription",
 	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_UPGRADE]: "commands:report.city.royalBlacksmith.menuDescription",
 	[CITY_REACTION_KINDS.GUILD_DOMAIN_MENU]: "commands:report.city.guildDomain.description",
-	[CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY]: "commands:report.city.guildDomain.notaryDescription",
 	[CITY_REACTION_KINDS.BUY_HOME]: "app:city.subtitles.buyHome",
 	[CITY_REACTION_KINDS.UPGRADE_HOME]: "app:city.subtitles.upgradeHome",
 	[CITY_REACTION_KINDS.MOVE_HOME]: "app:city.subtitles.moveHome",
@@ -151,6 +150,7 @@ const CONTEXTUAL_RESOLVERS: Partial<Record<ReactionCollectorReaction["type"], Co
 	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING]: () => i18n.t("app:city.subtitles.veilSetting"),
 	[CITY_REACTION_KINDS.HOME_BED]: (reaction, snapshot) => homeBedSubtitle(snapshot, reaction),
 	[CITY_REACTION_KINDS.APARTMENT_CLAIM_RENT]: (reaction, snapshot) => apartmentRentSubtitle(reaction, snapshot),
+	[CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY]: (_, snapshot) => i18n.t(snapshot?.guildDomainNotary?.hasDomain ? "app:city.subtitles.guildDomainMove" : "app:city.subtitles.guildDomainNew"),
 	[CITY_REACTION_KINDS.APARTMENT_BUY]: (_, snapshot) => i18n.t(apartmentRentedHere(snapshot) ? "app:city.subtitles.buyApartmentRented" : "app:city.subtitles.buyApartmentFoothold")
 };
 

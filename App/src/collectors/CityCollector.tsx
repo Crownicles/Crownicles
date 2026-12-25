@@ -32,6 +32,7 @@ import {
 	Lock, Standing
 } from "@/src/design/Sections";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
+import { CoveredPage } from "@/src/design/CoveredPage";
 import { i18n } from "@/src/translations/i18n";
 import {
 	HOME_SERVICE_DESTINATIONS, homeServiceHref
@@ -123,8 +124,7 @@ export type CitySubmenuSection = {
 const CITY_EMBLEM_SIZE = 34;
 
 const cityStyles = StyleSheet.create({
-	stack: { flex: 1 },
-	overview: { flex: 1 }
+	stack: { flex: 1 }
 });
 
 function citySectionDefinitions(): {
@@ -309,9 +309,9 @@ function cityCollectorView({
 
 	/** The city list keeps its place in the tree so an opening submenu never remounts it. */
 	return <View style={cityStyles.stack}>
-		<View style={cityStyles.overview} importantForAccessibility={submenu ? "no-hide-descendants" : "auto"}>{cityOverview({
+		<CoveredPage covered={submenu !== null}>{cityOverview({
 			collector, model, locationName, locationDescription, mapIcon, choose, navigate, locked, submitting
-		})}</View>
+		})}</CoveredPage>
 		{submenu
 			? renderSubmenuView({
 				submenu, innId, model, collector, snapshot, choose, navigate, back, locked

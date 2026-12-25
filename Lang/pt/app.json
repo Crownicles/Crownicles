@@ -1027,6 +1027,8 @@
       "homeScreen": "Um refúgio de paz para preparar suas próximas aventuras",
       "bed": "Recupere sua vida gratuitamente na sua cama",
       "chest": "Armazenar seus equipamentos e suas plantas",
+      "guildDomainNew": "Uma loja, um abrigo e um armazém para toda a guilda",
+      "guildDomainMove": "A tesouraria da guilda paga a mudança para esta cidade",
       "chestItems": "{{count}} objeto",
       "chestItems_other": "{{count}} objetos",
       "garden": "Cultivar, regar e colher suas plantas",

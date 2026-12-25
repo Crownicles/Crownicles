@@ -3,6 +3,7 @@ import {
 	HOME_PURCHASES, HomePurchaseRes
 } from "ws-packets/src/fromServer/home/HomePurchaseRes";
 import { apartmentBenefits } from "@/src/collectors/ApartmentBenefits";
+import { firstHomeBenefits } from "@/src/collectors/FirstHomeBenefits";
 import {
 	Benefit, Benefits
 } from "@/src/components/Benefits";
@@ -20,20 +21,6 @@ function purchaseTitle(outcome: HomePurchaseRes): string {
 	return outcome.purchase === HOME_PURCHASES.APARTMENT
 		? i18n.t(`models:map_locations.${outcome.mapLocationId}.name`)
 		: i18n.t("app:city.purchases.homeLevel", { level: outcome.homeLevel });
-}
-
-/** A first home opens the apartments too: the moment to tell they exist, while the player looks at what they own. */
-function firstHomeBenefits(): Benefit[] {
-	return [
-		"bed",
-		"chest",
-		"apartments"
-	].map(key => ({
-		key,
-		iconPath: key === "apartments" ? "city.apartmentNotary.buy" : `city.homeUpgrades.${key}`,
-		title: i18n.t(`app:city.firstHome.${key}.title`),
-		description: i18n.t(`app:city.firstHome.${key}.description`)
-	}));
 }
 
 function purchaseBenefits(outcome: HomePurchaseRes): Benefit[] {

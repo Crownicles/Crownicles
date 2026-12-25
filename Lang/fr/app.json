@@ -1027,6 +1027,8 @@
       "homeScreen": "Un havre de paix pour préparer vos prochaines aventures",
       "bed": "Récupérez votre vie gratuitement dans votre lit",
       "chest": "Stocker vos équipements et vos plantes",
+      "guildDomainNew": "Une boutique, un refuge et un garde-manger pour toute la guilde",
+      "guildDomainMove": "La trésorerie de la guilde paie le déménagement dans cette ville",
       "chestItems": "{{count}} objet",
       "chestItems_other": "{{count}} objets",
       "garden": "Cultiver, arroser et récolter vos plantes",

@@ -11,6 +11,8 @@ import {
 import {
 	Benefit, Benefits
 } from "@/src/components/Benefits";
+import { firstHomeBenefits } from "@/src/collectors/FirstHomeBenefits";
+import { Story } from "@/src/design/Story";
 import { i18n } from "@/src/translations/i18n";
 import { isUpgradeReaction } from "@/src/collectors/CityUpgrades";
 import {
@@ -54,12 +56,23 @@ function apartmentBuyBenefits(snapshot: CityMobileSnapshot | undefined): Benefit
 }
 
 const ROW_BENEFITS: Partial<Record<string, (snapshot: CityMobileSnapshot | undefined) => Benefit[]>> = {
+	[CITY_REACTION_KINDS.BUY_HOME]: firstHomeBenefits,
 	[CITY_REACTION_KINDS.UPGRADE_HOME]: snapshot => upgradeBenefits(snapshot?.home?.manage?.upgradeChanges ?? []),
 	[CITY_REACTION_KINDS.APARTMENT_BUY]: apartmentBuyBenefits
 };
 
 function rowBenefits(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): Benefit[] {
 	return ROW_BENEFITS[reaction.type]?.(snapshot) ?? [];
+}
+
+/** The notary's own words: the guild's treasury pays for a move, so its cost and what is left are read before confirming. */
+function guildDomainDetails(snapshot: CityMobileSnapshot | undefined): ReactNode {
+	const notary = snapshot?.guildDomainNotary;
+	return notary
+		? <Story>{i18n.t(`commands:report.city.guildDomain.${notary.hasDomain ? "notaryRelocateDescription" : "notaryPurchaseDescription"}`, {
+			cost: notary.cost, treasury: notary.treasury
+		})}</Story>
+		: null;
 }
 
 /** What the player weighs before confirming: everything a home upgrade or an apartment brings, or the craftsman's work order. */
@@ -69,6 +82,9 @@ export function cityRowDetails(reaction: ReactionCollectorReaction, snapshot: Ci
 	}
 	if (reaction.type === CITY_REACTION_KINDS.SCRAP_DEALER_RECYCLE) {
 		return cityRecycleDetails(reaction, snapshot);
+	}
+	if (reaction.type === CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY) {
+		return guildDomainDetails(snapshot);
 	}
 	const benefits = rowBenefits(reaction, snapshot);
 	return benefits.length > 0 ? <Benefits items={benefits} /> : null;

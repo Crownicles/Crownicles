@@ -1027,6 +1027,8 @@
       "homeScreen": "Tempat yang damai untuk menyiapkan petualangan berikutnya",
       "bed": "Pulihkan nyawamu gratis di tempat tidurmu",
       "chest": "Simpan perlengkapan dan tanamanmu",
+      "guildDomainNew": "Toko, penampungan, dan gudang untuk seluruh guild",
+      "guildDomainMove": "Kas guild membayar kepindahan ke kota ini",
       "chestItems": "{{count}} objek",
       "chestItems_other": "{{count}} objek",
       "garden": "Tanam, siram, dan panen tanamanmu",

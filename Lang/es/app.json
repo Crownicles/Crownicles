@@ -1027,6 +1027,8 @@
       "homeScreen": "Un remanso de paz para preparar tus próximas aventuras",
       "bed": "Recupera tu vida gratis en tu cama",
       "chest": "Guardar tu equipamiento y tus plantas",
+      "guildDomainNew": "Una tienda, un refugio y un almacén para todo el gremio",
+      "guildDomainMove": "La tesorería del gremio paga la mudanza a esta ciudad",
       "chestItems": "{{count}} objeto",
       "chestItems_other": "{{count}} objetos",
       "garden": "Cultivar, regar y cosechar tus plantas",

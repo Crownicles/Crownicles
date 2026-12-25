@@ -120,6 +120,7 @@ import {
 	TRAVEL_ADVICE_LEVEL, useTravelAdvicesShown
 } from "@/src/preferences/TravelAdvicePreference";
 import { WorldMap } from "@/src/components/WorldMap";
+import { CoveredPage } from "@/src/design/CoveredPage";
 import { DetailScreen } from "@/src/design/DetailScreen";
 import { Missions } from "@/src/components/Missions";
 import { AdventureJournal } from "@/src/components/AdventureJournal";
@@ -1334,7 +1335,7 @@ export default function Index(): ReactNode {
 	return (
 		<View style={styles.adventureRoot}>
 			<PlayerVitals />
-			<AdventureBody tools={<AdventureTools onOpen={setTool} />} />
+			<CoveredPage covered={tool !== null}><AdventureBody tools={<AdventureTools onOpen={setTool} />} /></CoveredPage>
 			{tool ? <AdventureToolScreen tool={tool} onClose={(): void => setTool(null)} /> : null}
 		</View>
 	);
