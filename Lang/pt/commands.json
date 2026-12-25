@@ -2027,7 +2027,7 @@
         },
         "plantsTitle": "{emote:shopItems.plantSlotExtension} **Mercado de plantas:**",
         "plantHeader": "{emote:plants.{{plantId}}} $t(models:plants.{{plantId}})",
-        "plantHeader_bold": "{emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})** :",
+        "plantHeader_bold": "{emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})**:",
         "plants": {
           "tomorrow": {
             "bigDrop": "• **Amanhã**: Estoques enormes vão chegar às bancas, os preços vão desabar.",
@@ -3194,11 +3194,11 @@
       "points": "{emote:unitValues.score} Pontos ganhos: **{{count, number}}**",
       "money": "{emote:unitValues.money} Dinheiro ganho: **{{count, number}}**",
       "gloryField": "Mudanças de glória",
-      "gloryNegative": "**{{player}} :** - {{count}} {emote:unitValues.glory}\n",
-      "gloryPositive": "**{{player}} :** + {{count}} {emote:unitValues.glory}\n",
+      "gloryNegative": "**{{player}}:** - {{count}} {emote:unitValues.glory}\n",
+      "gloryPositive": "**{{player}}:** + {{count}} {emote:unitValues.glory}\n",
       "leagueField": "Mudanças de ligas",
-      "leagueChangeUp": "{emote:other.leagueUp} **{{player}} :** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
-      "leagueChangeDown": "{emote:other.leagueDown} **{{player}} :** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
+      "leagueChangeUp": "{emote:other.leagueUp} **{{player}}:** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
+      "leagueChangeDown": "{emote:other.leagueDown} **{{player}}:** {{oldLeagueEmoji}} {{oldLeague}} -> {{newLeagueEmoji}} {{newLeague}}\n",
       "higherEloWins": [
         "{{winner}} se impõe em campo com um desempenho marcante.",
         "{{loser}} deu tudo o que tinha, mas {{winner}} mostrou um domínio maior do próprio jogo.",

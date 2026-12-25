@@ -233,8 +233,9 @@ export class Effect {
 		// Two wounds, or a wound and a burn: it combines like a wound with the other affections
 		fusion: true,
 
-		// Not fragile: for its long duration, the heals capped at half the health are enough, so that it can be played through
+		// Fragile like a wound: two wounds must never be lighter than a single one
 		effects: {
+			fragile: true,
 			maxHealthRatio: AlterationConstants.INJURED_MAX_HEALTH_RATIO,
 			fight: { startingAlteration: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING }
 		},
