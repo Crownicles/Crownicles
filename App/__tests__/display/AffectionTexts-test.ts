@@ -54,8 +54,8 @@ describe("affections written with the French translations", () => {
 	});
 
 	it("counts the time, then waits for the moment of the journey that ends the affection", () => {
-		expect(affectionTimeLeft(FEVER, NOW)).toBe("Au moins 3 h, puis jusqu'à la fin d'un évènement");
-		expect(affectionTimeLeft(FEVER, FEVER.endTime)).toBe("Jusqu'à la fin du prochain évènement");
+		expect(affectionTimeLeft(FEVER, NOW)).toBe("Au moins 3 h, puis jusqu'à la fin d'un événement");
+		expect(affectionTimeLeft(FEVER, FEVER.endTime)).toBe("Jusqu'à la fin du prochain événement");
 		expect(affectionTimeLeft({ endTime: NOW + HOUR_MS }, NOW)).toBe("Encore 1 h");
 	});
 

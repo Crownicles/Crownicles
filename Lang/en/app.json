@@ -1668,7 +1668,7 @@
     "critical": "Critical",
     "missed": "Missed",
     "noEffect": "No effect",
-    "finishedAgainst": "Against {{opponent}} · {{turns}} turns",
+    "finishedAgainst": "Against {{opponent}} · {{turns}}",
     "returnToArena": "Back to the arena",
     "monsterReward": {
       "experience": "Experience",

@@ -1668,7 +1668,7 @@
     "critical": "Critique",
     "missed": "Manqué",
     "noEffect": "Sans effet",
-    "finishedAgainst": "Face à {{opponent}} · {{turns}} tours",
+    "finishedAgainst": "Face à {{opponent}} · {{turns}}",
     "returnToArena": "Retour à l'arène",
     "monsterReward": {
       "experience": "Expérience",
@@ -2450,11 +2450,11 @@
     "timeLeft": "Encore {{time}}",
     "ending": "Sur le point de se terminer",
     "atLeast": {
-      "eventEnd": "Au moins {{time}}, puis jusqu'à la fin d'un évènement",
+      "eventEnd": "Au moins {{time}}, puis jusqu'à la fin d'un événement",
       "destinationChoice": "Au moins {{time}}, puis jusqu'au prochain choix de destination"
     },
     "until": {
-      "eventEnd": "Jusqu'à la fin du prochain évènement",
+      "eventEnd": "Jusqu'à la fin du prochain événement",
       "destinationChoice": "Jusqu'au prochain choix de destination"
     },
     "inherited": "Garde aussi les effets de : {{affection}}.",

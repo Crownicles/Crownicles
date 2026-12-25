@@ -1668,7 +1668,7 @@
     "critical": "Kritis",
     "missed": "Meleset",
     "noEffect": "Tanpa efek",
-    "finishedAgainst": "Melawan {{opponent}} · {{turns}} giliran",
+    "finishedAgainst": "Melawan {{opponent}} · {{turns}}",
     "returnToArena": "Kembali ke arena",
     "monsterReward": {
       "experience": "Pengalaman",

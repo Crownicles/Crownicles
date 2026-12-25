@@ -163,7 +163,7 @@ function ResultBanner({ result }: { result: FightEnd }): ReactNode {
 		<View style={styles.emblem}>{won ? <Trophy size={43} color={colors.gold} /> : <Swords size={43} color={colors.muted} />}</View>
 		<Text style={styles.resultTitle}>{i18n.t(resultTitleKey(result))}</Text>
 		<Text style={styles.resultSubtitle}>{i18n.t("app:battle.finishedAgainst", {
-			opponent: fighterName(opponent), turns: result.turns
+			opponent: fighterName(opponent), turns: i18n.t("app:archivist.turns", { count: result.turns })
 		})}</Text>
 	</View>;
 }

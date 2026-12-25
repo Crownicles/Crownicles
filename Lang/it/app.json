@@ -1668,7 +1668,7 @@
     "critical": "Critico",
     "missed": "Mancato",
     "noEffect": "Nessun effetto",
-    "finishedAgainst": "Contro {{opponent}} · {{turns}} turni",
+    "finishedAgainst": "Contro {{opponent}} · {{turns}}",
     "returnToArena": "Torna all'arena",
     "monsterReward": {
       "experience": "Esperienza",
