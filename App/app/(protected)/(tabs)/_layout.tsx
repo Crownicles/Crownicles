@@ -377,7 +377,7 @@ export default function TabLayout(): ReactNode {
 	const dead = useDeathShown();
 	const journey = useJourney();
 	const colors = useColors();
-	useNotificationNavigation();
+	useNotificationNavigation(journey.progress !== null);
 	usePushRegistration();
 	useAppNotificationRefresh();
 	useNewsRefresh();

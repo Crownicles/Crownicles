@@ -8,13 +8,17 @@ import {
 	isNotificationType, NOTIFICATION_TYPE_KEY, openNotificationRoute
 } from "@/src/notifications/NotificationRoutes";
 
-/** Tapping a notification opens the screen it is about, once per notification, once the app is in the foreground. */
-export function useNotificationNavigation(): void {
+/**
+ * Tapping a notification opens the screen it is about, once per notification, once the app is in the foreground.
+ * A notification that starts the app comes before the tabs of the player are known: their screens do not exist yet, and going
+ * there would be silently ignored.
+ */
+export function useNotificationNavigation(tabsKnown: boolean): void {
 	const router = useRouter();
 	const response = useLastNotificationResponse();
 	const handled = useRef<string | null>(null);
 	useEffect(() => {
-		if (!response) {
+		if (!response || !tabsKnown) {
 			return undefined;
 		}
 		const id = response.notification.request.identifier + response.notification.date;
@@ -42,5 +46,9 @@ export function useNotificationNavigation(): void {
 			open();
 		});
 		return (): void => subscription.remove();
-	}, [response, router]);
+	}, [
+		response,
+		router,
+		tabsKnown
+	]);
 }
