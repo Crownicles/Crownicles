@@ -1591,7 +1591,7 @@
     "letter": {
       "eyebrow": "Königliche Post · Brief {{letter}} von {{letters}}",
       "title": "Ein Brief des Königs",
-      "rank": "Platz im Wettbewerb: {{rank}} von {{rankedPlayers}}",
+      "rank": "Platz im Wettbewerb: {{rank, number}} von {{rankedPlayers, number}}",
       "continue": "Brief weglegen"
     },
     "stopArrived": {

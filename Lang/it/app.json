@@ -1591,7 +1591,7 @@
     "letter": {
       "eyebrow": "Posta reale · lettera {{letter}} di {{letters}}",
       "title": "Una lettera del re",
-      "rank": "Posizione nel concorso: {{rank}} su {{rankedPlayers}}",
+      "rank": "Posizione nel concorso: {{rank, number}} su {{rankedPlayers, number}}",
       "continue": "Riponi la lettera"
     },
     "stopArrived": {

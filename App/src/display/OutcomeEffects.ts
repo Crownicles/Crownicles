@@ -1,12 +1,12 @@
 import {
 	Effect, EFFECT_TONES
 } from "@/src/design/Sections";
-import { formatNumber } from "@/src/display/Amounts";
+import { formatSignedNumber } from "@/src/display/Amounts";
 import { i18n } from "@/src/translations/i18n";
 
 /** A change of a counter, signed so the player reads a gain or a loss rather than a bare number. */
 export function signedAmount(amount: number): Effect["value"] {
-	return amount > 0 ? `+${formatNumber(amount)}` : formatNumber(amount);
+	return formatSignedNumber(amount);
 }
 
 /** The emoji a counter wears when it goes up, and the one it may wear instead when it goes down. */

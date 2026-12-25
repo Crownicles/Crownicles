@@ -1591,7 +1591,7 @@
     "letter": {
       "eyebrow": "Courrier royal · lettre {{letter}} sur {{letters}}",
       "title": "Une lettre du roi",
-      "rank": "Place au concours : {{rank}} sur {{rankedPlayers}}",
+      "rank": "Place au concours : {{rank, number}} sur {{rankedPlayers, number}}",
       "continue": "Ranger la lettre"
     },
     "stopArrived": {

@@ -20,7 +20,7 @@ describe("event outcome effects", () => {
 		expect(amountEffect("money", -20, {
 			gain: "money", loss: "lostMoney"
 		})).toEqual({
-			label: "money", value: "-20", tone: EFFECT_TONES.LOSS, unit: "lostMoney"
+			label: "money", value: "−20", tone: EFFECT_TONES.LOSS, unit: "lostMoney"
 		});
 	});
 
@@ -30,7 +30,7 @@ describe("event outcome effects", () => {
 
 	it("turns a quantity taken away into a loss", () => {
 		expect(lostAmountEffect("health", 7, "lostHealth")).toEqual({
-			label: "health", value: "-7", tone: EFFECT_TONES.LOSS, unit: "lostHealth"
+			label: "health", value: "−7", tone: EFFECT_TONES.LOSS, unit: "lostHealth"
 		});
 	});
 });

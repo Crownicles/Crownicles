@@ -206,13 +206,18 @@ const EXPEDITION_STORIES: Record<string, StoryBuilder> = {
 	})
 };
 
+/** Materials have three rarities of their own, drawn with the icon of the item rarity of the same name. */
+const MATERIAL_RARITY_ICONS: Record<number, number> = {
+	1: 1, 2: 2, 3: 4
+};
+
 function findMaterialStory(data: Data): string {
 	const materialId = str(data, "materialId");
 	const rarity = num(data, "materialRarity") ?? 1;
 	return joinParagraphs([
 		`${intro(data)}${any(data, `findMaterial.typesStories.${str(data, "materialType")}`)}`,
 		t(`findMaterial.foundStories.${rarity}`, {
-			materialId, materialEmote: icon(`materials.${materialId}`), rarityEmote: icon(`rarity.${rarity - 1}`), quantity: num(data, "quantity")
+			materialId, materialEmote: icon(`materials.${materialId}`), rarityEmote: icon(`rarity.${MATERIAL_RARITY_ICONS[rarity] ?? rarity}`), quantity: num(data, "quantity")
 		})
 	]);
 }

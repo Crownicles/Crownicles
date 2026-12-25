@@ -118,7 +118,7 @@ describe("expedition collectors", () => {
 		}} onContinue={jest.fn()} />);
 		expect(screen.getByTestId("pet-let-down", { includeHiddenElements: true })).toBeTruthy();
 		expect(screen.getByText("commands:petExpedition.cancelled")).toBeTruthy();
-		expect(screen.getByText("-5")).toBeTruthy();
+		expect(screen.getByText("−5")).toBeTruthy();
 	});
 
 	it("only warns about the next cancellations when this one was free", async () => {

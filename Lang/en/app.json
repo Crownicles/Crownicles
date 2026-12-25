@@ -1591,7 +1591,7 @@
     "letter": {
       "eyebrow": "Royal mail · letter {{letter}} of {{letters}}",
       "title": "A letter from the king",
-      "rank": "Contest rank: {{rank}} of {{rankedPlayers}}",
+      "rank": "Contest rank: {{rank, number}} of {{rankedPlayers, number}}",
       "continue": "Put the letter away"
     },
     "stopArrived": {

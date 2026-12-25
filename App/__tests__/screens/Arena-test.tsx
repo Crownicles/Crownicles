@@ -264,7 +264,7 @@ describe("arena references", () => {
 		]} />);
 		expect(screen.getByText("Arsene")).toBeTruthy();
 		expect(screen.getByText("app:arena.defeat")).toBeTruthy();
-		expect(screen.getByText("-10")).toBeTruthy();
+		expect(screen.getByText("−10")).toBeTruthy();
 		expect(screen.getByText("models:leagues.1")).toBeTruthy();
 	});
 	it("opens the opponent's profile from a fight of the history", async () => {

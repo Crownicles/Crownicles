@@ -1591,7 +1591,7 @@
     "letter": {
       "eyebrow": "Surat kerajaan · surat {{letter}} dari {{letters}}",
       "title": "Sepucuk surat dari raja",
-      "rank": "Posisi di sayembara: {{rank}} dari {{rankedPlayers}}",
+      "rank": "Posisi di sayembara: {{rank, number}} dari {{rankedPlayers, number}}",
       "continue": "Simpan surat"
     },
     "stopArrived": {

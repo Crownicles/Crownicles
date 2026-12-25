@@ -30,7 +30,9 @@ import {
 import {
 	expeditionLocationName, expeditionPetIcon, expeditionPetName
 } from "@/src/display/PetExpedition";
-import { formatNumber } from "@/src/display/Amounts";
+import {
+	formatNumber, formatSignedNumber
+} from "@/src/display/Amounts";
 import { materialName } from "@/src/display/Resources";
 import { randomTranslation } from "@/src/translations/RandomTranslation";
 import { AppIcons } from "@/src/AppIcons";
@@ -176,7 +178,7 @@ function ExpeditionLetDown({
 	const effects: Effect[] = loveLost > 0
 		? [
 			{
-				label: i18n.t("app:expedition.love"), value: `-${formatNumber(loveLost)}`, tone: EFFECT_TONES.LOSS, emoji: AppIcons.getIcon("expedition.disliked")
+				label: i18n.t("app:expedition.love"), value: formatSignedNumber(-loveLost), tone: EFFECT_TONES.LOSS, emoji: AppIcons.getIcon("expedition.disliked")
 			}
 		]
 		: [];

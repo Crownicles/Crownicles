@@ -116,7 +116,7 @@ describe("item details before a decision", () => {
 		}} reference={worn} />);
 		expect(screen.getByText("+5")).toBeTruthy();
 		expect(screen.getByText("Défense")).toBeTruthy();
-		expect(screen.getByText("-3")).toBeTruthy();
+		expect(screen.getByText("−3")).toBeTruthy();
 		expect(screen.getByText("Vitesse")).toBeTruthy();
 	});
 

@@ -125,7 +125,7 @@ const EFFECTS: Record<string, EffectsBuilder> = {
 	],
 	winHealth: healthGain,
 	winPersonalXP: data => [amountEffect(field("experience"), num(data, "amount"), { gain: "xp" })],
-	winGuildXP: data => [amountEffect(field("experience"), num(data, "amount"), { gain: "xp" })],
+	winGuildXP: data => [amountEffect(i18n.t("app:battle.monsterReward.guildXp"), num(data, "amount"), { gain: "xp" })],
 	winEnergyOnIsland: data => [amountEffect(field("energy"), num(data, "amount"), { gain: "energy" })]
 };
 

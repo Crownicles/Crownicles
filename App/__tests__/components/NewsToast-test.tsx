@@ -55,7 +55,7 @@ describe("NewsToast", () => {
 			}
 		});
 		expect(screen.getByText("models:alterations.names.weakened")).toBeTruthy();
-		expect(screen.getByText("-5")).toBeTruthy();
+		expect(screen.getByText("−5")).toBeTruthy();
 	});
 
 	it("tells what wet clothes gave the player who left them on", async () => {

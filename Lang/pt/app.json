@@ -1591,7 +1591,7 @@
     "letter": {
       "eyebrow": "Correio real · carta {{letter}} de {{letters}}",
       "title": "Uma carta do rei",
-      "rank": "Lugar no concurso: {{rank}} de {{rankedPlayers}}",
+      "rank": "Lugar no concurso: {{rank, number}} de {{rankedPlayers, number}}",
       "continue": "Guardar a carta"
     },
     "stopArrived": {

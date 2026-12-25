@@ -7,7 +7,9 @@ import {
 import { RecipeDisplay } from "ws-packets/src/objects/RecipeDisplay";
 import { AppIcons } from "@/src/AppIcons";
 import { EventOutcomeScreen } from "@/src/collectors/EventOutcomeScreen";
-import { AMOUNT_UNITS } from "@/src/display/Amounts";
+import {
+	AMOUNT_UNITS, formatSignedNumber
+} from "@/src/display/Amounts";
 import { extraDamageStory } from "@/src/display/Affections";
 import { formatDurationMinutes } from "@/src/display/ItemEffects";
 import {
@@ -134,7 +136,9 @@ function badPetDetails(result: Result<"badPet">, sceneries: Sceneries, gear: Gea
 			context: sexContext(result.sex === "f"),
 			...gearParams(gear)
 		}),
-		effects: []
+		effects: result.loveLost > 0
+			? [lossEffect(i18n.t("app:expedition.love"), formatSignedNumber(-result.loveLost), { emoji: AppIcons.getIcon("expedition.disliked") })]
+			: []
 	};
 }
 

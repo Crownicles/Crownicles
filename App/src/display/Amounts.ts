@@ -20,9 +20,12 @@ export function formatNumber(value: number): string {
 	return value.toLocaleString(i18n.language);
 }
 
+/** As wide as a plus sign, where a hyphen would float in the space a digit takes. */
+export const MINUS_SIGN = "\u2212";
+
 /** Keeps a gain explicitly signed, so it never reads like a loss at a glance. */
 export function formatSignedNumber(value: number): string {
-	return value > 0 ? `+${formatNumber(value)}` : formatNumber(value);
+	return value > 0 ? `+${formatNumber(value)}` : formatNumber(value).replace("-", MINUS_SIGN);
 }
 
 export function formatAmount(value: number, unit: AmountUnit): string {

@@ -164,7 +164,7 @@ describe("classes screen", () => {
 		expect(screen.getByText("+41")).toBeTruthy();
 		await fireEvent.press(screen.getByLabelText("app:profile.fields.attack"));
 		expect(rowOrder()).toEqual(["models:classes.7", "models:classes.8"]);
-		expect(screen.getByText("-15")).toBeTruthy();
+		expect(screen.getByText("−15")).toBeTruthy();
 	});
 
 	it("still ranks and measures against the player's class when it belongs to a lower tier", async () => {
@@ -183,7 +183,7 @@ describe("classes screen", () => {
 		]);
 		expect(screen.getByText("app:classes.current")).toBeTruthy();
 		expect(screen.getByText("+20")).toBeTruthy();
-		expect(screen.getByText("-21")).toBeTruthy();
+		expect(screen.getByText("−21")).toBeTruthy();
 	});
 
 	it("holds the choice back while the sheet is still leaving", async () => {
