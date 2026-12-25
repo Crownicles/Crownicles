@@ -1439,7 +1439,7 @@
         },
         "chest": {
           "menuLabel": "Cofre de almacenamiento",
-          "menuDescription": "Guarda tus repuestos",
+          "menuDescription": "Guarda tus objetos de reserva",
           "buttonLabel": "Abrir",
           "title": "{{pseudo}}, cofre de almacenamiento",
           "placeholder": "Elige una categoría",
