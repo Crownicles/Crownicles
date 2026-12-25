@@ -1764,7 +1764,7 @@
     "start": "Find an opponent",
     "resume": "Resume the fight",
     "locked": "Fights unlock at level {{level}}.",
-    "lowEnergy": "You need {{required}} energy to fight, you have {{value}}. It comes back over time, and a meal at the inn restores some at once.",
+    "lowEnergy": "You need {{required, number}} energy to fight, you have {{value, number}}. It comes back over time, and a meal at the inn restores some at once.",
     "island": "You are exploring a mysterious island: arena duels will resume when you return to the continent.",
     "you": "You",
     "opponent": "Opponent",

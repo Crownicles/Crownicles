@@ -1764,7 +1764,7 @@
     "start": "Chercher un adversaire",
     "resume": "Reprendre le combat",
     "locked": "Les combats se débloquent au niveau {{level}}.",
-    "lowEnergy": "Il faut {{required}} d'énergie pour se battre, vous en avez {{value}}. Elle remonte avec le temps, et un repas à l'auberge en rend aussitôt.",
+    "lowEnergy": "Il faut {{required, number}} d'énergie pour se battre, vous en avez {{value, number}}. Elle remonte avec le temps, et un repas à l'auberge en rend aussitôt.",
     "island": "Vous explorez une île mystérieuse : les duels de l'arène reprendront à votre retour sur le continent.",
     "you": "Vous",
     "opponent": "Adversaire",

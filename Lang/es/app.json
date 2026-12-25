@@ -1764,7 +1764,7 @@
     "start": "Buscar un adversario",
     "resume": "Reanudar el combate",
     "locked": "Los combates se desbloquean en el nivel {{level}}.",
-    "lowEnergy": "Hacen falta {{required}} de energía para combatir y tienes {{value}}. Vuelve con el tiempo, y una comida en la posada la recupera al instante.",
+    "lowEnergy": "Hacen falta {{required, number}} de energía para combatir y tienes {{value, number}}. Vuelve con el tiempo, y una comida en la posada la recupera al instante.",
     "island": "Estás explorando una isla misteriosa: los duelos de la arena se reanudarán cuando vuelvas al continente.",
     "you": "Tú",
     "opponent": "Adversario",

@@ -1764,7 +1764,7 @@
     "start": "Gegner suchen",
     "resume": "Kampf fortsetzen",
     "locked": "Kämpfe werden auf Level {{level}} freigeschaltet.",
-    "lowEnergy": "Zum Kämpfen brauchen Sie {{required}} Energie, Sie haben {{value}}. Sie kehrt mit der Zeit zurück, und eine Mahlzeit im Gasthaus gibt sofort welche.",
+    "lowEnergy": "Zum Kämpfen brauchen Sie {{required, number}} Energie, Sie haben {{value, number}}. Sie kehrt mit der Zeit zurück, und eine Mahlzeit im Gasthaus gibt sofort welche.",
     "island": "Sie erkunden eine geheimnisvolle Insel: Die Duelle in der Arena gehen nach Ihrer Rückkehr aufs Festland weiter.",
     "you": "Sie",
     "opponent": "Gegner",

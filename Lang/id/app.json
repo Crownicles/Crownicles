@@ -1764,7 +1764,7 @@
     "start": "Cari lawan",
     "resume": "Lanjutkan pertarungan",
     "locked": "Pertarungan terbuka di level {{level}}.",
-    "lowEnergy": "Kamu butuh {{required}} energi untuk bertarung, tapi hanya punya {{value}}. Energi pulih seiring waktu, dan makan di penginapan langsung memulihkannya.",
+    "lowEnergy": "Kamu butuh {{required, number}} energi untuk bertarung, tapi hanya punya {{value, number}}. Energi pulih seiring waktu, dan makan di penginapan langsung memulihkannya.",
     "island": "Kamu sedang menjelajahi pulau misterius: duel arena akan dilanjutkan saat kamu kembali ke benua utama.",
     "you": "Kamu",
     "opponent": "Lawan",

@@ -1764,7 +1764,7 @@
     "start": "Cerca un avversario",
     "resume": "Riprendi il combattimento",
     "locked": "I combattimenti si sbloccano al livello {{level}}.",
-    "lowEnergy": "Servono {{required}} punti di energia per combattere, voi ne avete {{value}}. Torna col tempo, e un pasto alla locanda ne ridà subito.",
+    "lowEnergy": "Servono {{required, number}} punti di energia per combattere, voi ne avete {{value, number}}. Torna col tempo, e un pasto alla locanda ne ridà subito.",
     "island": "State esplorando un'isola misteriosa: i duelli dell'arena riprenderanno al vostro ritorno sul continente.",
     "you": "Voi",
     "opponent": "Avversario",
