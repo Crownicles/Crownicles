@@ -1,5 +1,8 @@
 import { OwnedPet } from "ws-packets/src/objects/OwnedPet";
-import { playCaress } from "@/src/audio/PetSounds";
+import { PET_FEED_RESULTS } from "ws-packets/src/objects/PetFood";
+import {
+	playCaress, playMeal, soundOfDeparture
+} from "@/src/audio/PetSounds";
 import { Sounds } from "@/src/audio/Sounds";
 import takes from "../../assets/audio/takes.json";
 import { PET_PATIENCE } from "@/src/store/usePetPatience";
@@ -33,5 +36,30 @@ describe("sound of a caress", () => {
 		playCaress(pet(DOG), 1);
 
 		expect(playTake.mock.calls.map(([sound]) => sound)).toEqual(["caressPurr", "caressWag"]);
+	});
+});
+
+describe("sound of a trip and of a meal", () => {
+	const PARROT = 54;
+
+	it("trots away on the ground of the place, unless it has no paws to be heard", () => {
+		expect(soundOfDeparture(DOG, "forest")).toBe("trotGrass");
+		expect(soundOfDeparture(DOG, "cave")).toBe("trotStone");
+		expect(soundOfDeparture(DOG, "coast")).toBe("trotSand");
+		expect(soundOfDeparture(PARROT, "cave")).toBe("petSlips");
+	});
+
+	it("tells a meal for as many turns as the pet dances, and sulks at one it does not like", () => {
+		const playTake = jest.spyOn(Sounds, "playTake").mockImplementation(() => undefined);
+		const play = jest.spyOn(Sounds, "play").mockImplementation(() => undefined);
+		playTake.mockClear();
+
+		playMeal(PET_FEED_RESULTS.HAPPY);
+		playMeal(PET_FEED_RESULTS.VERY_VERY_HAPPY);
+		playMeal(PET_FEED_RESULTS.DISLIKE);
+
+		expect(playTake.mock.calls).toEqual([["petMeal", 0], ["petMeal", 2]]);
+		expect(play).toHaveBeenCalledWith("caressSulk");
+		expect(takes.petMeal).toHaveLength(3);
 	});
 });

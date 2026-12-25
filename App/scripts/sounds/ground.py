@@ -42,6 +42,22 @@ def footstep(ground, take):
     return unit(sound) / np.sqrt(np.mean(sound[:int(.12 * RATE)] ** 2) / np.max(np.abs(sound)) ** 2) * .2
 
 
+# A small beast weighs little: the same steps, quicker, thinner, and four of them where a man takes one.
+PAW = 1.75
+TROT = (0, .075, .19, .265)
+
+
+def paws(ground, strides=3, pace=.36):
+    """Off it trots, two by two, and is soon out of hearing."""
+    trot = []
+    for k in range(strides):
+        for beat in TROT:
+            whole = footstep(ground, int(DICE.integers(TAKES)))
+            quick = np.interp(np.arange(0, len(whole) - 1, PAW * DICE.uniform(.95, 1.06)), np.arange(len(whole)), whole)
+            trot.append((k * pace + beat + DICE.uniform(0, .008), .42 ** (k + beat / pace) * DICE.uniform(.8, 1), fade_out(quick, .03)))
+    return trot
+
+
 def feet(ground, count, pace, far):
     """Left, right, the first one stride away, never the same foot twice in a row; at the last one, `far` is what remains of the first."""
     order = DICE.permutation(TAKES)

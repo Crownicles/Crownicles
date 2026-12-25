@@ -59,8 +59,17 @@ const DASH_FILES = {
 	dashSnow: require("../../assets/audio/dashSnow.wav")
 } as const;
 
-/** How each species answers a stroke, one step higher each time, then one too many; loaded with the first stroke. */
-const CARESS_FILES = {
+/** The life of a pet: a stroke, one step higher each time, then one too many, a meal, a trip. Each is loaded when it is first called for. */
+const PET_FILES = {
+	trotGrass: require("../../assets/audio/trotGrass.wav"),
+	trotStone: require("../../assets/audio/trotStone.wav"),
+	trotSand: require("../../assets/audio/trotSand.wav"),
+	petSlips: require("../../assets/audio/petSlips.wav"),
+	petTriumph: require("../../assets/audio/petTriumph.wav"),
+	petPuzzled: require("../../assets/audio/petPuzzled.wav"),
+	petLetDown: require("../../assets/audio/petLetDown.wav"),
+	petMeal: require("../../assets/audio/petMeal.wav"),
+	petEmptyBowl: require("../../assets/audio/petEmptyBowl.wav"),
 	caressNuzzle: require("../../assets/audio/caressNuzzle.wav"),
 	caressPurr: require("../../assets/audio/caressPurr.wav"),
 	caressWag: require("../../assets/audio/caressWag.wav"),
@@ -77,7 +86,7 @@ const RARE_FILES = {
 	foundMythical: require("../../assets/audio/foundMythical.wav")
 } as const;
 const SOUND_FILES = {
-	...EVERYDAY_FILES, ...FIGHT_FILES, ...DASH_FILES, ...CARESS_FILES, ...RARE_FILES
+	...EVERYDAY_FILES, ...FIGHT_FILES, ...DASH_FILES, ...PET_FILES, ...RARE_FILES
 } as const;
 export type Sound = keyof typeof SOUND_FILES;
 
@@ -94,7 +103,10 @@ const MUSIC_SHARES: Partial<Record<Sound, number>> = {
 	heavyBlow: 0.5,
 	seal: 0.55,
 	success: 0.6,
-	wound: 0.6
+	wound: 0.6,
+	petTriumph: 0.6,
+	petLetDown: 0.6,
+	petMeal: 0.6
 };
 
 /** The music comes back under the end of the sound, not after it. */

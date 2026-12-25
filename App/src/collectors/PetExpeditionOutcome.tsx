@@ -3,6 +3,10 @@ import {
 } from "react";
 import { PetExpeditionResolveRes } from "ws-packets/src/fromServer/pet/PetExpeditionRes";
 import { ExpeditionRewards } from "ws-packets/src/objects/PetExpedition";
+import {
+	PET_MOODS, PetMood, SOUND_OF_MOOD, soundOfDeparture
+} from "@/src/audio/PetSounds";
+import { Sounds } from "@/src/audio/Sounds";
 import { ExpeditionOutcome } from "@/src/store/useExpeditionOutcome";
 import {
 	Note, Screen
@@ -42,6 +46,11 @@ const EXPEDITION_RESULTS = {
 	SUCCESS: "success", PARTIAL: "partial", FAILURE: "failure"
 } as const;
 type ExpeditionResult = typeof EXPEDITION_RESULTS[keyof typeof EXPEDITION_RESULTS];
+const MOOD_OF_RESULT: Readonly<Record<ExpeditionResult, PetMood>> = {
+	[EXPEDITION_RESULTS.SUCCESS]: PET_MOODS.TRIUMPHANT,
+	[EXPEDITION_RESULTS.PARTIAL]: PET_MOODS.PUZZLED,
+	[EXPEDITION_RESULTS.FAILURE]: PET_MOODS.LET_DOWN
+};
 
 /** Discord tells each result with its own set of stories, and its own word on the bond with the pet. */
 const RESULT_STORIES = {
@@ -141,7 +150,7 @@ function ExpeditionResolved({
 }): ReactNode {
 	const result = expeditionResult(packet);
 	return <>
-		<JournalEntry plain={plain} emblem={emblem} title={i18n.t(`app:expedition.resolvedTitles.${result}`)} effects={resolvedEffects(packet)}>
+		<JournalEntry plain={plain} emblem={emblem} title={i18n.t(`app:expedition.resolvedTitles.${result}`)} effects={resolvedEffects(packet)} sound="page">
 			<Story>{resolvedStory(packet, result)}</Story>
 		</JournalEntry>
 		{packet.badgeEarned ? <Note>{i18n.t("app:expedition.badge", { badge: i18n.t(`app:reference.badges.names.${packet.badgeEarned}`) })}</Note> : null}
@@ -190,16 +199,20 @@ function InfoContent({ outcome }: { outcome: InfoOutcome }): ReactNode {
 }
 
 /** The pet cheers when the trip went well, sulks otherwise, and forgives a free cancellation or a half success. */
+function petMood(outcome: JournalOutcome): PetMood {
+	if (outcome.kind !== "resolved") {
+		return isForgiven(outcome) ? PET_MOODS.PUZZLED : PET_MOODS.LET_DOWN;
+	}
+	return MOOD_OF_RESULT[expeditionResult(outcome.packet)];
+}
+
 function outcomeEmblem(outcome: JournalOutcome, play: number): ReactNode {
 	const size = Theme.dimensions.headerIcon;
 	const emoji = expeditionPetIcon(outcome.packet.pet);
-	if (outcome.kind !== "resolved") {
-		return <LetDownPet emoji={emoji} size={size} play={play} forgiving={isForgiven(outcome)} />;
-	}
-	const result = expeditionResult(outcome.packet);
-	return result === EXPEDITION_RESULTS.SUCCESS
+	const mood = petMood(outcome);
+	return mood === PET_MOODS.TRIUMPHANT
 		? <TriumphantPet emoji={emoji} size={size} play={play} />
-		: <LetDownPet emoji={emoji} size={size} play={play} forgiving={result === EXPEDITION_RESULTS.PARTIAL} />;
+		: <LetDownPet emoji={emoji} size={size} play={play} forgiving={mood === PET_MOODS.PUZZLED} />;
 }
 
 /**
@@ -213,20 +226,24 @@ function OutcomeJournal({
 }): ReactNode {
 	// The pet's reaction waits for the window to settle rather than play while it rises.
 	const [play, setPlay] = useState(0);
+	const react = (): void => {
+		setPlay(1);
+		Sounds.play(SOUND_OF_MOOD[petMood(outcome)]);
+	};
 	const emblem = outcomeEmblem(outcome, play);
 	const loot = outcome.kind === "resolved" && outcome.packet.rewards?.itemGiven === true;
 	const story = outcome.kind === "resolved"
 		? <ExpeditionResolved packet={outcome.packet} emblem={emblem} plain={!loot} />
 		: <ExpeditionLetDown outcome={outcome} emblem={emblem} />;
 	if (loot) {
-		return <FullScreen onClose={onContinue} onShow={(): void => setPlay(1)} kind={FULL_SCREEN_KINDS.BLOCKING}>
+		return <FullScreen onClose={onContinue} onShow={react} kind={FULL_SCREEN_KINDS.BLOCKING}>
 			<Screen>
 				{story}
 				<ActionBanner icon={ArrowRight} emoji={AppIcons.getIcon("commands.inventory")} label={i18n.t("app:expedition.seeItem")} onPress={onContinue} />
 			</Screen>
 		</FullScreen>;
 	}
-	return <BottomSheet onClose={onContinue} onShown={(): void => setPlay(1)}>
+	return <BottomSheet onClose={onContinue} onShown={react}>
 		{story}
 		<ActionBanner icon={BookOpen} label={i18n.t("app:common.continue")} onPress={onContinue} />
 	</BottomSheet>;
@@ -247,6 +264,7 @@ function DepartureToast({
 	return <Toast
 		{...pet ? { emblem: <TwemojiIcon emoji={expeditionPetIcon(pet)} size={TOAST_EMBLEM_SIZE} /> } : {}}
 		title={i18n.t("app:expedition.outcomes.started")}
+		{...packet.expedition ? { sound: soundOfDeparture(packet.expedition.pet.petTypeId, packet.expedition.locationType) } : {}}
 		{...subtitle ? { subtitle } : {}}
 		onDismiss={onContinue}
 	/>;

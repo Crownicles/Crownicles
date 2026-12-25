@@ -128,6 +128,30 @@ CARESSES = {
 SULK = [(0, 1, "A2", .8), (.02, 2, "D3", .4), (.2, 1, "E3", .45), (.36, 1, "D3", .75)]
 
 
+# Home again: it bounds twice, and each note is a paw touching the ground (`TRIUMPH_FRAMES`, 760 ms a hop).
+HOP = .76
+TRIUMPHS = (
+    [(0, 3, "A3", .5), (.3, 4, "D4", .7), (.61, 4, "E4", .6), (HOP, 3, "A3", .5), (HOP + .3, 5, "A4", .8), (HOP + .61, 5, "D5", .9), (HOP + .61, 2, "D3", .45)],
+    [(0, 2, "D3", .5), (.3, 4, "E4", .7), (.61, 5, "A4", .6), (HOP, 2, "D3", .5), (HOP + .3, 5, "D5", .8), (HOP + .61, 5, "E5", .85), (HOP + .61, 3, "A3", .45)],
+    [(0, 3, "A3", .5), (.3, 5, "A4", .7), (.61, 4, "D4", .55), (HOP, 3, "A3", .5), (HOP + .3, 5, "E5", .8), (HOP + .61, 5, "D5", .9), (HOP + .61, 2, "D3", .45)],
+)
+
+# Neither good nor bad: it tilts its head, and so does the last note.
+PUZZLED = ([(0, 4, "D4", .6), (.2, 4, "E4", .55), (.62, 5, "A4", .5)], [(0, 3, "A3", .6), (.2, 4, "D4", .55), (.62, 4, "E4", .5)])
+
+# Let down: the head goes lower and lower, for as long as the heart breaks over it.
+LET_DOWN = ([(0, 5, "A4", .6), (.28, 4, "E4", .55), (.62, 4, "D4", .5), (1.05, 3, "A3", .55)], [(0, 4, "E4", .6), (.28, 4, "D4", .55), (.62, 3, "A3", .5), (1.05, 2, "D3", .55)])
+
+# Those who have no feet to be heard: they slip away, higher and fainter.
+SLIPPING = ([(0, 2, "D3", .6), (.13, 3, "A3", .55), (.26, 4, "D4", .48), (.41, 5, "A4", .4), (.6, 5, "D5", .3), (.84, 5, "E5", .2)],
+            [(0, 1, "A2", .6), (.13, 2, "E3", .55), (.26, 3, "A3", .48), (.41, 4, "E4", .4), (.6, 5, "A4", .3), (.84, 5, "D5", .2)])
+
+
+def feast(encores):
+    """Each turn of the dance is told again one step higher: the better the meal, the longer it goes."""
+    return [(turn * HOP + moment, *rung(turn, above), loudness * (1 + .08 * turn)) for turn in range(encores) for moment, above, loudness in ((.3, 1, .6), (.42, 2, .5), (.61, 3, .7))]
+
+
 def play(tune, seconds, distance=.16):
     """The same dice as the other sounds: the same bag always gives the same files."""
     orchestra.RANDOM.bit_generator.state = np.random.default_rng(int(DICE.integers(1 << 32))).bit_generator.state
