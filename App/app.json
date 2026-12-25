@@ -26,7 +26,7 @@
         "backgroundColor": "#B95E4B"
       },
       "package": "com.crownicles.app",
-      "versionCode": 14
+      "versionCode": 15
     },
     "web": {
       "bundler": "metro",
