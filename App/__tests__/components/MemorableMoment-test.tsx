@@ -1,6 +1,9 @@
 import {
 	act, fireEvent, render, screen, waitFor
 } from "@testing-library/react-native";
+import {
+	AccessibilityInfo, StyleSheet
+} from "react-native";
 import { captureRef } from "react-native-view-shot";
 import {
 	isAvailableAsync, shareAsync
@@ -177,6 +180,17 @@ describe("memorable moments", () => {
 		await fireEvent.press(screen.getByTestId("moment-continue"));
 
 		expect(mockAppStateChange).toHaveBeenCalledWith({ acknowledged: [id] });
+	});
+
+	it("shows itself to a player who asked for fewer animations, instead of blocking the page unseen", async () => {
+		jest.spyOn(AccessibilityInfo, "isReduceMotionEnabled").mockResolvedValue(true);
+		keptRecord();
+		await render(<MemorableMomentOverlay />);
+		await act(async () => Promise.resolve());
+		await fireEvent(screen.getByTestId("memorable-moment"), "show");
+
+		const card = screen.getByTestId("moment-card");
+		expect(StyleSheet.flatten(card.props.style)).toMatchObject({ opacity: 1 });
 	});
 
 	it("says so when the device cannot share, and lets the player move on", async () => {
