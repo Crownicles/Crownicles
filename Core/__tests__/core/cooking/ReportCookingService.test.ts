@@ -404,6 +404,26 @@ describe("furnace ignition", () => {
 		}
 	});
 
+	it("should burn for half an hour more each time it is used", async () => {
+		vi.useFakeTimers();
+		try {
+			vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(commonWood);
+			await handleCookingIgnite(KEYCLOAK_ID, {});
+			const choice = {
+				slotIndex: 0, recipeId: "potion_health_1"
+			};
+			for (const use of [(): Promise<CrowniclesPacket[]> => handleCookingCraft(KEYCLOAK_ID, choice, context), (): Promise<CrowniclesPacket[]> => handleCookingSetSpecialty(KEYCLOAK_ID, choice)]) {
+				vi.advanceTimersByTime(29 * 60 * 1000);
+				await use();
+			}
+			vi.advanceTimersByTime(29 * 60 * 1000);
+			expect(packetOf(await handleCookingMenu(KEYCLOAK_ID, {}), CommandReportCookingMenuRes).menu.isIgnited).toBe(true);
+		}
+		finally {
+			vi.useRealTimers();
+		}
+	});
+
 	it("should answer unavailable when the home of a lit furnace is gone", async () => {
 		vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(commonWood);
 		await handleCookingIgnite(KEYCLOAK_ID, {});
