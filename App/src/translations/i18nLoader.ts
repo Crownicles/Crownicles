@@ -13,6 +13,12 @@ i18next.init({
 	interpolation: { escapeValue: false },
 	initAsync: false,
 	saveMissing: true,
+
+	// A value the app forgot to give must not leave its marker in front of the player.
+	missingInterpolationHandler: (text, match): string => {
+		console.warn("Missing value", match[1], text);
+		return "";
+	},
 	missingKeyHandler: (languages, namespace, key): void => {
 		const language = languages[0] ?? "fr";
 		if (__DEV__) {

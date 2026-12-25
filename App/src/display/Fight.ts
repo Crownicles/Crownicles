@@ -192,19 +192,23 @@ function narrativeActor(entry: FightLogEntry): string {
 	return i18n.t(entry.fighter.isSelf ? "app:battle.story.self" : "app:battle.story.opponent");
 }
 
+/** The Core reports the effects of the substituted action, so its name is the one the story must use. */
+function executedActionId(entry: FightLogEntry): string {
+	return entry.usedFightActionId ?? entry.fightActionId;
+}
+
 /** Discord picks a random variant; the app keeps the one drawn for a given action so it never changes while read. */
-function attackResult(entry: FightLogEntry, seed: number, attack: string): string {
+function attackResult(entry: FightLogEntry, seed: number): string {
+	const actionId = executedActionId(entry);
+	const attack = fightActionName(actionId);
 	const status = entry.status ?? "normal";
 	const variants = i18n.tArray(`commands:fight.actions.attacksResults.${status}`);
 	if (!variants.length) {
 		return i18n.t("app:battle.story.generic", { attack });
 	}
-	return i18n.t(`commands:fight.actions.attacksResults.${status}.${Math.abs(seed) % variants.length}`, { attack });
-}
-
-/** The Core reports the effects of the substituted action, so its name is the one the story must use. */
-function executedActionId(entry: FightLogEntry): string {
-	return entry.usedFightActionId ?? entry.fightActionId;
+	return i18n.t(`commands:fight.actions.attacksResults.${status}.${Math.abs(seed) % variants.length}`, {
+		attack, article: i18n.t(`models:fight_actions.${actionId}.article`, { defaultValue: "" })
+	});
 }
 
 /** What the game has to say about this action beyond its name and outcome; empty for a plain hit or miss. */
@@ -228,7 +232,7 @@ function descriptiveAction(entry: FightLogEntry): string {
 }
 
 function narrativeAction(entry: FightLogEntry, seed: number): string {
-	return descriptiveAction(entry) || attackResult(entry, seed, fightActionName(executedActionId(entry)));
+	return descriptiveAction(entry) || attackResult(entry, seed);
 }
 
 export function fightEntryTitle(entry: FightLogEntry): string {
