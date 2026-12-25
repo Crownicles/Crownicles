@@ -549,7 +549,9 @@ describe("guild shelter", () => {
 		const client = new QueryClient({ defaultOptions: { queries: {
 			retry: false, gcTime: Infinity, staleTime: Infinity
 		} } });
-		client.setQueryData(gameKey(GAME_ENTITIES.SHELTER), { kind: "empty" });
+		client.setQueryData(gameKey(GAME_ENTITIES.SHELTER), {
+			kind: "alternative", packetName: "GuildShelterEmptyRes"
+		});
 		client.setQueryData(gameKey(GAME_ENTITIES.GUILD), {
 			kind: "answer", packet: { data: { name: "Les Veilleurs" } }
 		});
