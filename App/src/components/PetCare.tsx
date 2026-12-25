@@ -63,6 +63,7 @@ import { formatTimeUntil } from "@/src/display/ItemEffects";
 import {
 	CLOCK_INTERVALS, useCurrentTime
 } from "@/src/store/useCurrentTime";
+import { joinFacts } from "@/src/display/Facts";
 import { i18n } from "@/src/translations/i18n";
 
 export type PetPage = "rename" | "sell";
@@ -116,7 +117,11 @@ function PetStanding({
 		emblem={<PetCaress pet={pet} size={PET_EMBLEM_SIZE} strokes={strokes} hadEnough={hadEnough} />}
 		caption={i18n.t("app:pet.eyebrow")}
 		title={petTitle(pet)}
-		subtitle={`${petTypeName(pet)} · ${petRarity(pet)} · ${petSex(pet)}`}
+		subtitle={joinFacts([
+			pet.nickname && petTypeName(pet),
+			petRarity(pet),
+			petSex(pet)
+		])}
 	>
 		<FightGauge label={petMood(pet)} value={pet.loveLevel} max={MOOD_STEPS} icon={mood.icon} color={colors[mood.color]} />
 	</Standing>;

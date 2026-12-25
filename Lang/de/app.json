@@ -725,7 +725,7 @@
       "fields": {
         "points": "Punkte",
         "money": "Geld",
-        "health": "Gesundheit",
+        "health": "Leben",
         "energy": "Energie",
         "gems": "Edelsteine",
         "tokens": "Token",

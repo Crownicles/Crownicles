@@ -58,10 +58,34 @@ const SMALL_BAD_EFFECTS: Record<string, EffectsBuilder> = {
 	timeLost: data => [timeLost(num(data, "amount"))]
 };
 
-/** Stories already telling their own reward only leave out the coins a blessing added to it. */
-function blessingEffect(data: SmallEventResultData): (Effect | null)[] {
-	return moneyEffects(field("money"), num(data, "moneyBlessingBonus"), num(data, "moneyBlessingBonus"));
+function moneyGain(data: SmallEventResultData): (Effect | null)[] {
+	return moneyEffects(field("money"), num(data, "amount"), num(data, "moneyBlessingBonus"));
 }
+
+function healthGain(data: SmallEventResultData): (Effect | null)[] {
+	return [amountEffect(field("health"), num(data, "amount"), { gain: "health" })];
+}
+
+function timeGain(data: SmallEventResultData): (Effect | null)[] {
+	return [gainEffect(i18n.t("app:adventure.automaticResults.fields.timeGained"), formatDurationMinutes(num(data, "amount")), { unit: "timeGain" })];
+}
+
+/** What the pet of the player did for them, or to them. */
+const PET_EFFECTS: Record<string, EffectsBuilder> = {
+	money: moneyGain,
+	gainLife: healthGain,
+	gainEnergy: data => [amountEffect(field("energy"), num(data, "amount"), { gain: "energy" })],
+	points: data => [amountEffect(field("points"), num(data, "amount"), { gain: "score" })],
+	gainTime: timeGain,
+	loseLife: SMALL_BAD_EFFECTS.healthLost,
+	loseMoney: SMALL_BAD_EFFECTS.moneyLost,
+	loseTime: SMALL_BAD_EFFECTS.timeLost
+};
+
+const CLASS_EFFECTS: Record<string, EffectsBuilder> = {
+	winMoney: moneyGain,
+	winHealth: healthGain
+};
 
 function consolationTokens(data: SmallEventResultData): number {
 	const { levelTooLow } = data;
@@ -76,16 +100,17 @@ function materialGain({
 
 /** What each automatic small event did to the player, read from the fields its own packet defines. */
 const EFFECTS: Record<string, EffectsBuilder> = {
-	advanceTime: data => [gainEffect(i18n.t("app:adventure.automaticResults.fields.timeGained"), formatDurationMinutes(num(data, "amount")), { unit: "timeGain" })],
+	advanceTime: timeGain,
 	bigBad: data => BIG_BAD_EFFECTS[String(data.kind)]?.(data) ?? [],
 	smallBad: data => SMALL_BAD_EFFECTS[String(data.issue)]?.(data) ?? [],
 	dwarfPetFan: data => data.isGemReward === true
 		? [amountEffect(field("gems"), num(data, "amount"), { gain: "gem" })]
-		: moneyEffects(field("money"), num(data, "amount"), num(data, "moneyBlessingBonus")),
-	class: blessingEffect,
-	pet: blessingEffect,
-	ultimateFoodMerchant: blessingEffect,
-	outcomeTimeGain: data => [gainEffect(i18n.t("app:adventure.automaticResults.fields.timeGained"), formatDurationMinutes(num(data, "amount")), { unit: "timeGain" })],
+		: moneyGain(data),
+	class: data => CLASS_EFFECTS[String(data.interactionName)]?.(data) ?? [],
+	pet: data => PET_EFFECTS[String(data.interactionName)]?.(data) ?? [],
+	petDropToken: () => [amountEffect(field("tokens"), 1, { gain: "token" })],
+	ultimateFoodMerchant: data => data.interactionName === "money" ? moneyGain(data) : [],
+	outcomeTimeGain: timeGain,
 	arenaVeteran: data => [amountEffect(field("tokens"), consolationTokens(data), { gain: "token" })],
 	expeditionAdvice: data => [
 		amountEffect(field("points"), num(data, "bonusPoints"), { gain: "score" }),
@@ -98,7 +123,7 @@ const EFFECTS: Record<string, EffectsBuilder> = {
 			materialId: Number(data.materialId), quantity: num(data, "quantity")
 		})
 	],
-	winHealth: data => [amountEffect(field("health"), num(data, "amount"), { gain: "health" })],
+	winHealth: healthGain,
 	winPersonalXP: data => [amountEffect(field("experience"), num(data, "amount"), { gain: "xp" })],
 	winGuildXP: data => [amountEffect(field("experience"), num(data, "amount"), { gain: "xp" })],
 	winEnergyOnIsland: data => [amountEffect(field("energy"), num(data, "amount"), { gain: "energy" })]

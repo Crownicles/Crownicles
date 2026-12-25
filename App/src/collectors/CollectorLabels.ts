@@ -26,6 +26,7 @@ import { gameRules } from "@/src/rules/GameRules";
 import { Item } from "ws-packets/src/objects/Item";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
 import { PetSex } from "ws-packets/src/objects/OwnedPet";
+import { capitalized } from "@/src/display/Affections";
 import { i18n } from "@/src/translations/i18n";
 import { joinParagraphs } from "@/src/display/Paragraphs";
 import { defenseStyleName } from "@/src/display/DefenseStyles";
@@ -526,7 +527,7 @@ const REACTION_LABEL_HANDLERS: Record<ReactionCollectorReaction["type"], Reactio
 		if (!isDataOfType(data, SMALL_EVENT_DATA_KINDS.GOBLETS_GAME) || !isKnownGoblet(reaction.data.id, reaction.data.strategy)) {
 			return i18n.t("app:collector.unknownChoice");
 		}
-		return withIcon(`goblets.${reaction.data.id}`, i18n.t(`smallEvents:gobletsGame.goblets.${reaction.data.id}.name`));
+		return withIcon(`goblets.${reaction.data.id}`, capitalized(i18n.t(`smallEvents:gobletsGame.goblets.${reaction.data.id}.name`)));
 	}),
 	[SMALL_EVENT_REACTION_KINDS.LOTTERY_EASY]: () => withIcon("collectors.lottery.easy", i18n.t("app:collector.choices.lotteryEasy")),
 	[SMALL_EVENT_REACTION_KINDS.LOTTERY_MEDIUM]: () => withIcon("collectors.lottery.medium", i18n.t("app:collector.choices.lotteryMedium")),

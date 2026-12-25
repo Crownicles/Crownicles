@@ -144,12 +144,13 @@ describe("SmallEventChoiceOutcome", () => {
 		expect(screen.queryByText(/plantSentToHomeStorage/u) !== null).toBe(sentToHomeStorage);
 	});
 
-	it("adds the score to the cart story only once the trip was paid", async () => {
+	it("tells the score of the cart once, under its story", async () => {
 		await render(<SmallEventChoiceOutcome outcome={{ result: {
 			event: "cart", outcome: "resolved", accepted: true, canAfford: true, isScam: false, isDisplayed: true, pointsWon: 20
 		} } as SmallEventChoiceResultRes} onContinue={jest.fn()} />);
 
-		expect(screen.getByText("smallEvents:cart.normalTravelDonesmallEvents:cart.confirmedScore")).toBeTruthy();
+		expect(screen.getByText("smallEvents:cart.normalTravelDone")).toBeTruthy();
+		expect(screen.getByText("+20")).toBeTruthy();
 	});
 
 	it("shows every reward granted when an altar blessing is triggered", async () => {

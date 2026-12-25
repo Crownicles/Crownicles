@@ -153,9 +153,8 @@ function cartStoryKey(result: Result<"cart">): string {
 
 function cartDetails(result: Result<"cart">, sceneries: Sceneries): OutcomeDetails {
 	const story = cartStoryKey(result);
-	const scored = result.accepted && result.canAfford && result.pointsWon > 0;
 	return {
-		story: any(sceneries, `cart.${story}`) + (scored ? t("cart.confirmedScore", { score: result.pointsWon }) : ""),
+		story: any(sceneries, `cart.${story}`),
 		effects: presentEffects([pointsEffect(result.pointsWon)])
 	};
 }
@@ -234,9 +233,8 @@ function pveIslandDetails(result: Result<"pveIsland">): OutcomeDetails {
 		};
 	}
 	return {
-		story: t(`goToPVEIsland.endStoryAccept${result.alone ? "" : "WithMember"}`, {
-			gainScore: result.pointsWon > 0 ? t("goToPVEIsland.confirmedScore", { score: result.pointsWon }) : ""
-		}),
+		// The points have their own row under the story.
+		story: t(`goToPVEIsland.endStoryAccept${result.alone ? "" : "WithMember"}`, { gainScore: "" }).trimStart(),
 		effects: presentEffects([pointsEffect(result.pointsWon)])
 	};
 }

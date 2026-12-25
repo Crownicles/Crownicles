@@ -725,7 +725,7 @@
       "fields": {
         "points": "Punti",
         "money": "Denaro",
-        "health": "Salute",
+        "health": "Vita",
         "energy": "Energia",
         "gems": "Gemme",
         "tokens": "Gettoni",

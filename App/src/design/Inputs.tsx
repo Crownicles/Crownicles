@@ -38,7 +38,7 @@ const useStyles = createStyles(colors => ({
 		borderWidth: 1,
 		borderColor: colors.line,
 		borderRadius: Theme.radius,
-		backgroundColor: colors.wash,
+		backgroundColor: colors.paper,
 		color: colors.ink,
 		fontFamily: Theme.fonts.regular,
 		fontSize: Theme.fontSize.body

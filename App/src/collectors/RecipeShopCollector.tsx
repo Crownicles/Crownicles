@@ -39,7 +39,7 @@ export function RecipeShopCollector({
 	const leave = (): void => choose(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE));
 
 	return (
-		<Page onClose={leave} backLabel={i18n.t("app:collector.refuse")} heading={<EventJournal emoji={eventPromptIcon(collector.data)} story={collectorDescription(collector) ?? ""} />}>
+		<Page reading onClose={leave} backLabel={i18n.t("app:collector.refuse")} heading={<EventJournal reading emoji={eventPromptIcon(collector.data)} story={collectorDescription(collector) ?? ""} />}>
 			<MerchantOfferActions
 				item={recipeName}
 				locked={locked}

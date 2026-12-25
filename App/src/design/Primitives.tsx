@@ -366,7 +366,7 @@ export function Screen({
 		onScroll={onScroll}
 		scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS}
 	>
-		<KeyboardRevealProvider reveal={reveal}><SurfaceProvider surface={SURFACES.PAGE}>{children}</SurfaceProvider></KeyboardRevealProvider>
+		<KeyboardRevealProvider reveal={reveal}><SurfaceProvider surface={reading ? SURFACES.SHEET : SURFACES.PAGE}>{children}</SurfaceProvider></KeyboardRevealProvider>
 	</ScrollView>;
 }
 

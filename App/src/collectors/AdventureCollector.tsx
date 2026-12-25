@@ -213,8 +213,9 @@ function TokenMerchantCollector({
 	const refuseIndex = reactionIndex(collector, GENERIC_REACTION_KINDS.REFUSE);
 
 	return (
-		<Screen>
+		<Screen reading>
 			<EventJournal
+				reading
 				emoji={AppIcons.getIconOrNull("unitValues.token") ?? undefined}
 				title={plainStory(i18n.t("commands:report.tokenMerchant.title", { pseudo }))}
 				story={i18n.t("commands:report.tokenMerchant.description", data)}

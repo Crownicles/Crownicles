@@ -750,6 +750,9 @@ function adventureEmblem(packet: ReportTravelSummaryRes): ReactNode {
 		if (packet.affectionSheet) {
 			return <AffectionEmblem affectionId={packet.affectionSheet.affectionId} />;
 		}
+		if (packet.healthAlert) {
+			return <TwemojiIcon emoji={AppIcons.getIcon("unitValues.lostHealth")} size={Theme.dimensions.headerIcon} />;
+		}
 		const healthy = AppIcons.getIconOrNull("effects.none");
 		return healthy ? <HappyEmblem emoji={healthy} /> : null;
 	}

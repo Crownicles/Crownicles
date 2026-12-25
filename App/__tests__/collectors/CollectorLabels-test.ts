@@ -159,7 +159,7 @@ describe("CollectorLabels", () => {
 				data: {
 					id: goblet.id, strategy: goblet.strategy
 				}
-			}, data)).toBe(`${goblet.icon} smallEvents:gobletsGame.goblets.${goblet.id}.name`);
+			}, data)).toBe(`${goblet.icon} SmallEvents:gobletsGame.goblets.${goblet.id}.name`);
 		}
 	});
 

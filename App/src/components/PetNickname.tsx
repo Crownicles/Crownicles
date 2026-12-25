@@ -41,7 +41,7 @@ export function PetNickname({ pet }: { pet: OwnedPet }): ReactNode {
 						type: "rename", nickname: checked.value
 					}).catch(console.error);
 				}}>{i18n.t("app:pet.care.save")}</Button>
-				<Button disabled={pending} onPress={clear}>{i18n.t("app:pet.care.clear")}</Button>
+				{pet.nickname ? <Button disabled={pending} onPress={clear}>{i18n.t("app:pet.care.clear")}</Button> : null}
 			</ButtonRow>
 		</FormBlock>
 	</>;

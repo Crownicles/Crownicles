@@ -15,12 +15,12 @@ import {
 	FarewellEmblem, useMotionLoop
 } from "@/src/design/Farewell";
 import {
-	ArrowRight, Sparkles
+	Castle, Compass, LucideIcon, PawPrint, Sparkles, Swords, UserRound
 } from "@/src/design/FightIcons";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import {
-	journeyStepLevel, JourneyStep
+	JOURNEY_TABS, JourneyStep, journeyStepLevel, JourneyTab
 } from "@/src/journey/Journey";
 import { useCollectors } from "@/src/collectors/CollectorsContext";
 import { holdsAdventureTab } from "@/src/collectors/CollectorRouting";
@@ -288,6 +288,15 @@ export function CelebrationModal({
  * A part of the game opening is a moment of its own: it takes the screen over the tabs, says what it
  * holds, and leads there at once or lets the player come back to it through the tab's mark.
  */
+/** The way on wears the icon of the tab it opens, for the player to find it again in the bar. */
+const TAB_ICONS: Record<JourneyTab, LucideIcon> = {
+	[JOURNEY_TABS.ADVENTURE]: Compass,
+	[JOURNEY_TABS.PROFILE]: UserRound,
+	[JOURNEY_TABS.PET]: PawPrint,
+	[JOURNEY_TABS.GUILD]: Castle,
+	[JOURNEY_TABS.ARENA]: Swords
+};
+
 export function UnlockCelebration({
 	step, level, onDiscover, onLater
 }: {
@@ -301,7 +310,7 @@ export function UnlockCelebration({
 		description={i18n.t(`app:journey.features.${step.feature}.unlocked`)}
 		testID="unlock-celebration"
 	>
-		<ActionBanner icon={ArrowRight} emoji={AppIcons.getIcon(step.icon)} label={i18n.t("app:journey.discover")} onPress={onDiscover} testID="unlock-discover" />
+		<ActionBanner icon={TAB_ICONS[step.tab]} label={i18n.t("app:journey.discover")} onPress={onDiscover} testID="unlock-discover" />
 		<Pressable accessibilityRole="button" onPress={onLater} style={({ pressed }): object[] => [styles.later, pressed && styles.pressed].filter(Boolean) as object[]}>
 			<Text style={styles.laterLabel}>{i18n.t("app:journey.later")}</Text>
 		</Pressable>

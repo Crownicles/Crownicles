@@ -41,6 +41,26 @@ describe("AutomaticSmallEventOutcome", () => {
 			},
 			"smallEvents:introsmallEvents:bigBad.lifeLoss",
 			"app:adventure.event.fields.health"
+		],
+		[
+			{
+				eventName: "SmallEventClassPacket",
+				data: {
+					classKind: "basic", interactionName: "winMoney", amount: 96
+				}
+			},
+			"smallEvents:introsmallEvents:class.basic.winMoney",
+			"app:adventure.event.fields.money"
+		],
+		[
+			{
+				eventName: "SmallEventPetPacket",
+				data: {
+					interactionName: "loseTime", amount: 10, petTypeId: 1, petSex: "m"
+				}
+			},
+			"smallEvents:pet.stories.loseTime",
+			"app:adventure.event.fields.timeLost"
 		]
 	])("tells %s with the Discord story and its effect", async (packet, story, effect) => {
 		const onContinue = jest.fn();
