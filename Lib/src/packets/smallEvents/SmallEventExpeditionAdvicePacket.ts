@@ -57,6 +57,8 @@ export class SmallEventExpeditionAdvicePacket extends SmallEventPacket {
 	 */
 	bonusMoney?: number;
 
+	moneyBlessingBonus?: number;
+
 	/**
 	 * Bonus item given if pet was in expedition (20% chance when no money and no combat potion)
 	 */

@@ -36,11 +36,16 @@ import {
 } from "../../../../Lib/src/packets/commands/CommandLeagueRewardPacket";
 import { UnlockConstants } from "../../../../Lib/src/constants/UnlockConstants";
 import { PVEConstants } from "../../../../Lib/src/constants/PVEConstants";
+import { FIGHT_STARTING_STATE_OUTCOMES } from "../../../../Lib/src/types/FightAffection";
 import {
 	clickOn, collectorPacket, componentsOf, dispatch, embedsOf, ERROR_COLOR, FakeClick, fakeClick, fakeCommand,
 	FakeInteraction, fakeUser, lastMessage, sentPackets, setupRendering, singleMessage
 } from "../../mocks/DiscordRenderHarness";
 import { knownPlayers } from "../../mocks/DiscordRenderMocks";
+
+const BOAT_ENERGY = {
+	current: 40, max: 100
+};
 
 beforeAll(() => {
 	setupRendering();
@@ -138,6 +143,23 @@ describe("unlock", () => {
 });
 
 describe("join boat", () => {
+	it("warns of what the affection of the player will do in the fights of the island", async () => {
+		const {
+			interaction, context
+		} = fakeCommand();
+		await dispatch(context, collectorPacket(new ReactionCollectorJoinBoat(0, BOAT_ENERGY, {
+			affectionId: "freezing",
+			startingState: {
+				alterationId: "frozen", outcome: FIGHT_STARTING_STATE_OUTCOMES.AVOIDED, enchantmentId: "burnedDamage1"
+			},
+			backgroundEffects: []
+		})));
+
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.description).toContain("Votre affection pèsera sur vos combats de l'île");
+		expect(embed.description).toContain("**Gelé** : votre Aspect de feu vous en protège");
+	});
+
 	it.each([
 		[PVEConstants.TRAVEL_COST[0], "est gratuit"],
 		[PVEConstants.TRAVEL_COST[1], `coûtera ${PVEConstants.TRAVEL_COST[1]}`]
@@ -145,7 +167,7 @@ describe("join boat", () => {
 		const {
 			interaction, context
 		} = fakeCommand();
-		await dispatch(context, collectorPacket(new ReactionCollectorJoinBoat(price, 40, 100)));
+		await dispatch(context, collectorPacket(new ReactionCollectorJoinBoat(price, BOAT_ENERGY)));
 
 		const [embed] = embedsOf(singleMessage(interaction));
 		expect(embed.description).toContain(expected);
@@ -159,7 +181,7 @@ describe("join boat", () => {
 		const {
 			interaction, context
 		} = fakeCommand();
-		await dispatch(context, collectorPacket(new ReactionCollectorJoinBoat(0, 40, 100)));
+		await dispatch(context, collectorPacket(new ReactionCollectorJoinBoat(0, BOAT_ENERGY)));
 
 		const click = await answerClick(interaction, "accept", () => makePacket(CommandJoinBoatAcceptPacketRes, { score }));
 
@@ -172,7 +194,7 @@ describe("join boat", () => {
 		const {
 			interaction, context
 		} = fakeCommand();
-		await dispatch(context, collectorPacket(new ReactionCollectorJoinBoat(0, 40, 100)));
+		await dispatch(context, collectorPacket(new ReactionCollectorJoinBoat(0, BOAT_ENERGY)));
 
 		const click = await answerClick(interaction, "refuse", () => makePacket(CommandJoinBoatRefusePacketRes, {}));
 

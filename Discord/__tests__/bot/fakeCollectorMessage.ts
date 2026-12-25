@@ -1,4 +1,5 @@
 import { EventEmitter } from "node:events";
+import { checkMessageComponents } from "../mocks/DiscordComponentLimits";
 import {
 	Message, ReactionCollector
 } from "discord.js";
@@ -32,7 +33,10 @@ export function fakeCollectorMessage(createdCollectors: ReactionCollector[] = []
 	const message = {
 		id: "menu-message",
 		client: new FakeClient(),
-		edit: (): Promise<void> => Promise.resolve(),
+		edit: (payload: unknown): Promise<void> => {
+			checkMessageComponents("message.edit", payload);
+			return Promise.resolve();
+		},
 		createReactionCollector: createCollector,
 		createMessageComponentCollector: createCollector
 	};
@@ -44,7 +48,7 @@ export function wait(milliseconds: number): Promise<void> {
 }
 
 export type DeferredReply = {
-	editReply: () => Promise<Message>;
+	editReply: (payload?: unknown) => Promise<Message>;
 	resolve: () => void;
 };
 
@@ -58,7 +62,10 @@ export function deferredReply(createdCollectors: ReactionCollector[] = []): Defe
 		resolve = (): void => resolveReply(fakeCollectorMessage(createdCollectors));
 	});
 	return {
-		editReply: (): Promise<Message> => reply,
+		editReply: (payload): Promise<Message> => {
+			checkMessageComponents("editReply", payload);
+			return reply;
+		},
 		resolve
 	};
 }

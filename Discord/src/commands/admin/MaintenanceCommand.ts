@@ -11,7 +11,7 @@ import {
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import i18n from "../../translations/i18n";
 import { DiscordCache } from "../../bot/DiscordCache";
-import { SlashCommandBuilder } from "@discordjs/builders";
+import { SlashCommandBuilder } from "discord.js";
 
 function getPacket(interaction: CrowniclesInteraction): CommandMaintenancePacketReq {
 	const enable = interaction.options.getBoolean("enable");

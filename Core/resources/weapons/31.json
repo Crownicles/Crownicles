@@ -3,7 +3,8 @@
   "rawAttack": 6,
   "type": "metal",
   "tags": [
-    "metallic"
+    "metallic",
+    "fist"
   ],
   "materialCategory": 6
 }

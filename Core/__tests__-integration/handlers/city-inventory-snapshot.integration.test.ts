@@ -3,7 +3,7 @@ import {
 } from "vitest";
 import type { ModelStatic } from "sequelize";
 import {
-	CoreTestEnvironment, loadProductionModule, setupCoreForTests
+	CoreTestEnvironment, loadProductionModule, pinInertDailyMission, setupCoreForTests
 } from "../_coreSetup";
 import type { Player as PlayerType } from "../../src/core/database/game/models/Player";
 import type { Home as HomeType } from "../../src/core/database/game/models/Home";
@@ -132,6 +132,7 @@ describe("City services after a chest action (issue #4789)", () => {
 
 	beforeAll(async () => {
 		env = await setupCoreForTests("cityinventorysnapshot");
+		await pinInertDailyMission(env);
 		const models = env.crownicles.gameDatabase.sequelize.models;
 		Player = models.Player as ModelStatic<PlayerType>;
 		Home = models.Home as ModelStatic<HomeType>;

@@ -1,8 +1,11 @@
+import type {
+	ActionRowBuilder, ButtonBuilder, Message, User
+} from "discord.js";
 import { packetHandler } from "../PacketHandler";
 import { RequirementEffectPacket } from "../../../../Lib/src/packets/commands/requirements/RequirementEffectPacket";
 import { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	effectsErrorTextValue, replyEphemeralErrorMessage, replyEphemerally
+	ComponentsEdit, editEphemeralReply, effectsErrorTextValue, replyEphemeralErrorMessage, replyEphemerally
 } from "../../utils/ErrorUtils";
 import { RequirementGuildNeededPacket } from "../../../../Lib/src/packets/commands/requirements/RequirementGuildNeededPacket";
 import { DiscordCache } from "../../bot/DiscordCache";
@@ -16,6 +19,15 @@ import { RequirementOracleNotMetPacket } from "../../../../Lib/src/packets/comma
 import { MessagesUtils } from "../../utils/MessagesUtils";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
+import {
+	buildExitButtonsRow, collectExitButtons
+} from "../../utils/AlterationExitButtons";
+import { formatSheetDuration } from "../../utils/AlterationDisplayUtils";
+import {
+	collectRemedies, remediesRow
+} from "../../utils/AffectionDetails";
+import { StringUtils } from "../../utils/StringUtils";
+import { Language } from "../../../../Lib/src/Language";
 
 /**
  * Interaction answered with an effect error, and whether its deferred reply belongs to that answer and can be replaced
@@ -24,6 +36,53 @@ type EffectReplyTarget = {
 	interaction: CrowniclesInteraction | null;
 	ownsDeferredReply: boolean;
 };
+
+type RefusalAction = {
+	row: ActionRowBuilder<ButtonBuilder>;
+	collect: (message: Message, ownerId: string, edit: ComponentsEdit) => void;
+};
+
+function getRefusalAction(context: PacketContext, packet: RequirementEffectPacket, clickUser: User | null, lng: Language): RefusalAction | null {
+	// Exits act for the command author, not another player answering it (e.g. the buyer of a pet).
+	const exitsRow = !clickUser || clickUser.id === context.discord?.user ? buildExitButtonsRow(packet.exits, lng) : null;
+	if (exitsRow) {
+		return {
+			row: exitsRow,
+			collect: (message, _ownerId, edit) => collectExitButtons(message, exitsRow, {
+				context, lng
+			}, edit)
+		};
+	}
+	const { affectionSheet } = packet;
+	if (!packet.affectionRefusal || !affectionSheet) {
+		return null;
+	}
+	return {
+		row: remediesRow(affectionSheet, lng),
+		collect: (message, ownerId, edit) => collectRemedies(message, affectionSheet, {
+			ownerId, lng
+		}, edit)
+	};
+}
+
+/**
+ * Explain just the restriction relevant to the refused action.
+ * @param packet
+ * @param alterationDescription - The activity or the state and its remaining time
+ * @param lng
+ */
+function buildRefusalDescription(packet: RequirementEffectPacket, alterationDescription: string, lng: Language): string {
+	if (!packet.affectionRefusal) {
+		return alterationDescription;
+	}
+	return StringUtils.joinParagraphs([
+		i18n.t(`error:alterationRefusals.${packet.affectionRefusal.flag}.${packet.affectionRefusal.action}`, {
+			lng,
+			affectionId: packet.currentEffectId
+		}),
+		packet.affectionSheet && formatSheetDuration(packet.affectionSheet, lng)
+	]);
+}
 
 export default class CommandRequirementHandlers {
 	/**
@@ -76,14 +135,22 @@ export default class CommandRequirementHandlers {
 		if (!interaction) {
 			return;
 		}
-		await replyEphemerally(interaction, {
+
+		const clickUser = MessagesUtils.getClickUser(context);
+		const author = clickUser ?? interaction.user;
+		const action = getRefusalAction(context, packet, clickUser, lng);
+		const message = await replyEphemerally(interaction, {
 			embeds: [
 				new CrowniclesEmbed()
 					.setErrorColor()
-					.formatAuthor(effectsText.title, MessagesUtils.getClickUser(context) ?? interaction.user)
-					.setDescription(effectsText.description)
-			]
+					.formatAuthor(effectsText.title, author)
+					.setDescription(buildRefusalDescription(packet, effectsText.description, lng))
+			],
+			...action ? { components: [action.row] } : {}
 		}, ownsDeferredReply);
+		if (message) {
+			action?.collect(message, author.id, options => editEphemeralReply(interaction, message, options));
+		}
 	}
 
 	@packetHandler(RequirementGuildNeededPacket)

@@ -32,6 +32,7 @@ import { PacketUtils } from "../../core/utils/PacketUtils";
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Check if the kicked player is only blocked by this command
@@ -217,6 +218,7 @@ async function isNotEligible(player: Player, kickedPlayer: Player | null, respon
 
 export default class GuildKickCommand {
 	@commandRequires(CommandGuildKickPacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: GuildConstants.REQUIRED_LEVEL,
@@ -242,8 +244,6 @@ export default class GuildKickCommand {
 			return;
 		}
 
-		BlockingUtils.blockPlayer(validKickedPlayer.keycloakId, BlockingConstants.REASONS.GUILD_KICK);
-
 		// Send collector
 		const collector = new ReactionCollectorGuildKick(
 			guild.name,
@@ -251,17 +251,21 @@ export default class GuildKickCommand {
 		);
 
 		const endCallback: EndCallback = async (collector: ReactionCollectorInstance, response: CrowniclesPacket[]): Promise<void> => {
-			const reaction = collector.getFirstReaction();
-			if (reaction && reaction.reaction.type === ReactionCollectorAcceptReaction.name) {
-				await acceptGuildKick(player, validKickedPlayer, response);
+			try {
+				const reaction = collector.getFirstReaction();
+				if (reaction && reaction.reaction.type === ReactionCollectorAcceptReaction.name) {
+					await acceptGuildKick(player, validKickedPlayer, response);
+				}
+				else {
+					response.push(makePacket(CommandGuildKickRefusePacketRes, {
+						kickedKeycloakId: validKickedPlayer.keycloakId
+					}));
+				}
 			}
-			else {
-				response.push(makePacket(CommandGuildKickRefusePacketRes, {
-					kickedKeycloakId: validKickedPlayer.keycloakId
-				}));
+			finally {
+				BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.GUILD_KICK);
+				BlockingUtils.unblockPlayer(validKickedPlayer.keycloakId, BlockingConstants.REASONS.GUILD_KICK);
 			}
-			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.GUILD_KICK);
-			BlockingUtils.unblockPlayer(validKickedPlayer.keycloakId, BlockingConstants.REASONS.GUILD_KICK);
 		};
 
 		const collectorPacket = new ReactionCollectorInstance(
@@ -274,6 +278,7 @@ export default class GuildKickCommand {
 			endCallback
 		)
 			.block(player.keycloakId, BlockingConstants.REASONS.GUILD_KICK)
+			.block(validKickedPlayer.keycloakId, BlockingConstants.REASONS.GUILD_KICK)
 			.build();
 
 		response.push(collectorPacket);

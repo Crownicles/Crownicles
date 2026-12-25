@@ -12,6 +12,9 @@ import { FightConstants } from "../../../../../../Lib/src/constants/FightConstan
 import { RandomUtils } from "../../../../../../Lib/src/utils/RandomUtils";
 import { FightStatBuffed } from "../../../../../../Lib/src/types/FightActionResult";
 import { FightStatModifierOperation } from "../../../../../../Lib/src/types/FightStatModifierOperation";
+import {
+	FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES
+} from "../../../../../../Lib/src/types/FightAffection";
 import type { FightController } from "../../../../../src/core/fights/FightController";
 import { MonsterFighter } from "../../../../../src/core/fights/fighter/MonsterFighter";
 import {
@@ -118,6 +121,27 @@ describe("fight alterations", () => {
 	});
 
 	describe("stat alterations lasting two turns", () => {
+		it.each([
+			{ id: FightAlterations.WEAK, use: weak, affectionId: "starving" },
+			{ id: FightAlterations.SLOWED, use: slowed, affectionId: "tired" }
+		])("removes the $id starting penalty when an opponent replaces it after a turn", ({ id, use, affectionId }) => {
+			const fighter = new TestFighter(AFFECTED);
+			fighter.setAffection({
+				affectionId,
+				startingState: { alterationId: id, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET },
+				backgroundEffects: [{ effect: FIGHT_BACKGROUND_EFFECTS.SPEED, multiplier: 0.5 }]
+			});
+			const before = [fighter.getAttack(), fighter.getSpeed()];
+			fighter.applyAffectionStartingState();
+			fighter.alterationTurn = 1;
+			use(fighter, alteration(id), new TestFighter(OPPONENT), 1, NO_FIGHT);
+			expect([fighter.getAttack(), fighter.getSpeed()]).not.toEqual(before);
+
+			fighter.newAlteration(alteration(FightAlterations.PARALYZED), true);
+			expect(fighter.alteration?.id).toBe(FightAlterations.PARALYZED);
+			expect([fighter.getAttack(), fighter.getSpeed()]).toEqual(before);
+		});
+
 		const STAT_ALTERATIONS: [string, FightAlterationFunc, (fighter: TestFighter) => number, number][] = [
 			[FightAlterations.SLOWED, slowed, (fighter): number => fighter.getSpeed(), 32],
 			[FightAlterations.WEAK, weak, (fighter): number => fighter.getAttack(), 45],

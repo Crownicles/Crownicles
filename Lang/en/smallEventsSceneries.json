@@ -1,0 +1,1991 @@
+{
+  "intro": {
+    "forest": [
+      "During a short break against a tree, ",
+      "As you make your way through the trees, ",
+      "While the path leads you deeper into the woods, "
+    ],
+    "mountain": [
+      "As the path climbs between the rocks, ",
+      "While you catch your breath after a climb, "
+    ],
+    "desert": [
+      "As your feet sink into the sand, ",
+      "While the wind blows sand across the path, "
+    ],
+    "swamp": [
+      "As you tread carefully over the muddy ground, ",
+      "While you are walking around a pond, "
+    ],
+    "ruins": [
+      "As you walk along an old crumbling wall, ",
+      "While the path winds between old stones, "
+    ],
+    "plains": [
+      "As the path runs straight across the plain, ",
+      "While the wind flattens the tall grass, "
+    ],
+    "coast": [
+      "As you walk along the water's edge, ",
+      "While some birds are fishing not far from the path, "
+    ],
+    "settlement": [
+      "As you pass not far from a few houses, ",
+      "While you pass some of the locals, "
+    ]
+  },
+  "advanceTime": {
+    "stories": {
+      "forest": [
+        "a massive fawn-colored dog emerges from a large grove. It snarls, flashes sharp canines, and seems intent on biting your legs. Your legs would rather stay in one piece: they carry you off at full speed, gaining you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey!",
+        "a large wasp's nest detaches itself from the tree under which you were standing and falls at your feet. You run until your lungs beg you to start walking again. Not a wasp has managed to sting you. This mishap has gained you **{{timeDisplay}} {emote:unitValues.timeGain}** on your itinerary!",
+        "you enjoy the pleasant spring weather. Your break is short-lived, however: bandits armed with clubs and chipped swords tear through the bushes to your left, sneering as they calmly advance toward you. Before you even have time to think, your body carries you off in a headlong flight, so that you gain **{{timeDisplay}} {emote:unitValues.timeGain}** on your route."
+      ],
+      "mountain": [
+        "a stone rolls, then ten, then a whole slope. You race down the path without looking back. This scare has gained you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey."
+      ],
+      "desert": [
+        "a sandstorm rises behind you. You pull up your scarf and let the wind push you along, gaining you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey."
+      ],
+      "swamp": [
+        "a cloud of mosquitoes starts chasing you. You run until it gives up, and you have gained **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey."
+      ],
+      "ruins": [
+        "a moan rises from among the old stones. You bolt without asking questions. It was probably only the wind, but it has gained you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey."
+      ],
+      "plains": [
+        "a massive fawn-colored dog emerges from a large grove. It snarls, flashes sharp canines, and seems intent on biting your legs. Your legs would rather stay in one piece: they carry you off at full speed, gaining you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey!",
+        "a bull spots you in the middle of its field and doesn't like the look of you. You reach the gate just before it does. This race has gained you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey."
+      ],
+      "coast": [
+        "a fisherman takes you aboard his boat and drops you off a little further on, where he has set his nets. Your feet are grateful: you gain **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey."
+      ],
+      "settlement": [
+        "some children show you a shortcut between the houses. They are barely six years old, but they are right: you gain **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey."
+      ]
+    }
+  },
+  "bigBad": {
+    "lifeLoss": {
+      "forest": [
+        "you climb a tree to get your bearings. The branch gives way, and you are back on the ground sooner than expected. You lose **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "mountain": [
+        "while walking along a steep path, you slip and twist your right ankle. You lose **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "desert": [
+        "a snake hidden under the sand bites your ankle, then goes back to sleep. You lose **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "swamp": [
+        "you wade through a pond to save time. On the other side, you count seven leeches on your legs. You lose **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "ruins": [
+        "a stone slab tips under your foot, and you fall into an old cellar. You lose **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "plains": [
+        "a goose is guarding the path, and it takes its job very seriously. You get past, but your calves will remember it. You lose **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "coast": [
+        "you dip your feet in the water to cool them down. A claw immediately closes on your big toe. You lose **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "settlement": [
+        "a shutter swings open just as you walk by, and your nose is right in front of it. You lose **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ]
+    },
+    "alterationStories": {
+      "badBerries": {
+        "forest": [
+          "you spot some berries. Your stomach reminding you that you haven't eaten for several hours, you feel compelled to taste them. But you soon feel sick."
+        ],
+        "plains": [
+          "you spot some berries. Your stomach reminding you that you haven't eaten for several hours, you feel compelled to taste them. But you soon feel sick."
+        ]
+      },
+      "fallingBranch": {
+        "forest": [
+          "you are knocked unconscious by a huge branch falling from the dead tree under which you were standing. Wounded, you'll need some time before you can set off again."
+        ]
+      },
+      "precipiceFall": {
+        "mountain": [
+          "you are surprised by a deep precipice. Despite your best efforts to catch yourself, you can't avoid the fall."
+        ]
+      },
+      "cowStampede": {
+        "plains": [
+          "you're crossing a path when a herd of cows suddenly appears. Frightened by the mass of animals that has just brushed past you, it takes you a while to recover from your emotions."
+        ]
+      },
+      "trippedOverRoot": {
+        "forest": [
+          "you trip over a root and fall headfirst. Wounded, you'll need to heal."
+        ]
+      },
+      "encounterWithBearCub": {
+        "forest": [
+          "you spot a bear cub a few metres away. Afraid of being caught by its mother, you flee as fast as you can."
+        ],
+        "mountain": [
+          "you spot a bear cub a few metres away. Afraid of being caught by its mother, you flee as fast as you can."
+        ]
+      }
+    }
+  },
+  "limoges": {
+    "failureFallback": {
+      "settlement": [
+        "The stranger bows with disappointed stiffness before disappearing into the throng of passers-by, leaving you to meditate bitterly on your lack of enthusiasm."
+      ]
+    }
+  },
+  "interactOtherPlayers": {
+    "no_one": {
+      "forest": [
+        "You are alone among the trees. Even the birds seem to be busy elsewhere."
+      ],
+      "mountain": [
+        "Nobody going up, nobody going down. You have the mountain all to yourself."
+      ],
+      "desert": [
+        "Your footprints are the only ones in the sand. You continue on your way, with nobody to talk to."
+      ],
+      "swamp": [
+        "There is nobody but you in the mud. You can sort of understand people."
+      ],
+      "ruins": [
+        "All you hear is your own footsteps among the old stones. Nobody in sight."
+      ],
+      "plains": [
+        "You can see far in every direction, and there is nobody in any of them."
+      ],
+      "coast": [
+        "An empty boat is rocking on the water. Its owner is nowhere to be found, and you continue on your way alone."
+      ],
+      "settlement": [
+        "The shutters are closed and the path is empty. Everyone seems to be somewhere else, and you continue on your way."
+      ]
+    },
+    "effect": {
+      "sick": {
+        "forest": [
+          "{{playerDisplay}} vomits into a bush. So that's the noise you've been hearing for a while! You continue on your way, hoping you won't throw up after seeing this.",
+          "You hear a noise in the distance... It's {{playerDisplay}} throwing up in a bush... You continue on your way, distraught."
+        ],
+        "desert": [
+          "{{playerDisplay}} digs a hole in the sand, vomits into it, then carefully fills it back in. You make a point of remembering the spot so you don't step on it."
+        ],
+        "plains": [
+          "You hear a noise in the distance... It's {{playerDisplay}} throwing up in a bush... You continue on your way, distraught."
+        ],
+        "coast": [
+          "{{playerDisplay}} vomits into the water. The fish move away, and you do the same."
+        ],
+        "settlement": [
+          "{{playerDisplay}} vomits behind a house. The owner comes out with a broom, and you quicken your pace."
+        ]
+      },
+      "scared": {
+        "forest": [
+          "In the distance, you spot {{playerDisplay}} running at full speed to escape a pack of wolves. You rush to help and drive the wild beasts back."
+        ],
+        "mountain": [
+          "In the distance, you spot {{playerDisplay}} running at full speed to escape a pack of wolves. You rush to help and drive the wild beasts back."
+        ],
+        "plains": [
+          "In the distance, you spot {{playerDisplay}} running at full speed to escape a pack of wolves. You rush to help and drive the wild beasts back."
+        ]
+      },
+      "jailed": {
+        "mountain": [
+          "As you carefully make your way down a path, you come across a convoy of prisoners escorted by armed guards. As they trudge up the slope, you have time to take a good look at the poor souls, including {{playerDisplay}}, who is in tears. You feel a little sorry, but quickly forget this feeling, telling yourself that there is surely a reason for it."
+        ]
+      },
+      "lost": {
+        "forest": [
+          "{{playerDisplay}} carves a cross on every tree so as not to go around in circles. You already count four on this one."
+        ],
+        "desert": [
+          "{{playerDisplay}} is following footprints in the sand, convinced he is onto something. They are his own."
+        ],
+        "swamp": [
+          "{{playerDisplay}} asks a frog for directions and listens to its answer very carefully."
+        ]
+      },
+      "tired": {
+        "forest": [
+          "{{playerDisplay}} has sat down against a tree and is struggling to keep his eyes open. You walk past without a sound."
+        ],
+        "mountain": [
+          "{{playerDisplay}} has sat down halfway up the climb and is staring at the summit with a defeated look. You walk past without a sound."
+        ],
+        "plains": [
+          "A snore rises from the tall grass. It's {{playerDisplay}}, who only wanted to lie down for a minute."
+        ],
+        "coast": [
+          "{{playerDisplay}} is fishing by the water and nodding off. The fish takes the opportunity to finish the bait."
+        ]
+      },
+      "terrified": {
+        "forest": [
+          "{{playerDisplay}} bursts out of a bush, white as a sheet, and runs away as soon as he sees you."
+        ],
+        "swamp": [
+          "{{playerDisplay}} refuses to take another step: a light is dancing above the pond. You go and take a closer look, and it's a firefly."
+        ],
+        "ruins": [
+          "{{playerDisplay}} backs out from among the old stones and swears he heard a dead man blowing his nose. You don't go and check."
+        ],
+        "plains": [
+          "{{playerDisplay}} bursts out of a bush, white as a sheet, and runs away as soon as he sees you."
+        ]
+      },
+      "deadDrunk": {
+        "plains": [
+          "{{playerDisplay}} is sleeping in a ditch, still clutching a tankard. Nothing seems able to wake him."
+        ],
+        "coast": [
+          "{{playerDisplay}} is snoring in the bottom of a boat, an empty bottle in his hand. The boat is still tied up, luckily for him."
+        ],
+        "settlement": [
+          "{{playerDisplay}} tries to open the door of a house that isn't his, then falls asleep on the doorstep."
+        ]
+      },
+      "feverish": {
+        "forest": [
+          "You find {{playerDisplay}} lying under a tree, his cheeks red and his eyes glazed. He sneezes three times before going back to sleep."
+        ]
+      },
+      "weakened": {
+        "ruins": [
+          "You overtake {{playerDisplay}}, leaning against a low wall, his face a greenish color. He doesn't even have the strength to greet you anymore."
+        ],
+        "settlement": [
+          "You overtake {{playerDisplay}}, leaning against a low wall, his face a greenish color. He doesn't even have the strength to greet you anymore."
+        ]
+      },
+      "famished": {
+        "forest": [
+          "{{playerDisplay}} is searching the roadside for berries. He is so thin that his clothes flap around him."
+        ],
+        "desert": [
+          "{{playerDisplay}} is gazing at a lizard, wondering if it tastes good. The lizard seems to be asking itself the same question."
+        ],
+        "plains": [
+          "{{playerDisplay}} is searching the roadside for berries. He is so thin that his clothes flap around him."
+        ]
+      }
+    },
+    "good_karma": {
+      "plains": [
+        "A farmer stops her work to offer an apple to {{playerDisplay}}. She explains that he never passes by without lending a hand."
+      ]
+    }
+  },
+  "leagueReward": {
+    "intrigue": {
+      "forest": [
+        "you discover an old, abandoned wooden hut; you decide to explore it and find only an old grimoire that seems to have been lying around for years..."
+      ],
+      "mountain": [
+        "you discover an old, abandoned wooden hut; you decide to explore it and find only an old grimoire that seems to have been lying around for years..."
+      ],
+      "desert": [
+        "the wind sweeps the sand away and uncovers an old scroll at your feet..."
+      ],
+      "swamp": [
+        "a scroll is floating on a pond, barely wet..."
+      ],
+      "ruins": [
+        "you spot a scroll wedged between two old stones..."
+      ],
+      "plains": [
+        "a scarecrow is holding a scroll in its straw hand..."
+      ],
+      "coast": [
+        "a bottle is floating at the water's edge, a message inside..."
+      ],
+      "settlement": [
+        "a local is nailing a poster to his door..."
+      ]
+    }
+  },
+  "winGuildXP": {
+    "stories": {
+      "forest": [
+        "You carve the emblem of **{{guild}}** into the bark of an old tree. A lumberjack finds it so well done that he promises never to touch it."
+      ],
+      "mountain": [
+        "You shout the name of **{{guild}}** from the top of a rock, and the echo repeats it all over the mountain. Some travelers applaud you further down."
+      ],
+      "desert": [
+        "You draw the emblem of **{{guild}}** in giant letters in the sand. A caravan stops to admire it before the wind wipes it away."
+      ],
+      "swamp": [
+        "You lay a few planks over a muddy stretch and carve the name of **{{guild}}** into them. Travelers with dry boots will remember it."
+      ],
+      "ruins": [
+        "You draw the emblem of **{{guild}}** on an old wall. The next travelers will know who came through here."
+      ],
+      "plains": [
+        "You help a farmer bring in his hay. He promises to tell the whole market about **{{guild}}**."
+      ],
+      "coast": [
+        "You help some fishermen pull their boat ashore. They rename it **{{guild}}** in your honor."
+      ],
+      "settlement": [
+        "As you enter an inn, the innkeeper recognizes the emblem $t(smallEvents:gear.emblem.{{armorLook}}), the symbol of the **{{guild}}**. He decides to offer a round of drinks in your honor, to great effect with the other customers."
+      ]
+    }
+  },
+  "doNothing": {
+    "stories": {
+      "forest": [
+        "The trees go by, and they all look the same. Nothing to report.",
+        "A squirrel watches you pass, then goes back to its business. You go back to yours."
+      ],
+      "mountain": [
+        "The path goes up, then it goes down again. Nothing else to report.",
+        "You shout to hear the echo. It has nothing new to tell you, and you continue on your way."
+      ],
+      "desert": [
+        "Sand ahead, sand behind. At least you know where you are.",
+        "You empty the sand out of your boots. A hundred steps later, you have to start again. Nothing else to report."
+      ],
+      "swamp": [
+        "Your boot stays in the mud, but your foot doesn't. You retrieve the boot and continue on your way.",
+        "The frogs fall silent as you pass, then start up again. That's all there is to report."
+      ],
+      "ruins": [
+        "You search for treasure among the old stones. You find more stones.",
+        "One section of wall is still standing. You salute it for its perseverance and get back on your way."
+      ],
+      "plains": [
+        "The plain stretches as far as the eye can see, and nothing is happening on it.",
+        "A cow raises its head, watches you pass and goes back to grazing."
+      ],
+      "coast": [
+        "You skim a stone across the water: three bounces. It's the event of the day.",
+        "A fisherman waves at you. Nothing is biting, and nothing is happening on your side either."
+      ],
+      "settlement": [
+        "A dog barks behind a door, and someone shouts at it to be quiet. You continue on your way.",
+        "Some locals greet you, and you greet them back. Nothing else to report."
+      ]
+    }
+  },
+  "winHealth": {
+    "stories": {
+      "forest": [
+        "you come across a tree whose fruit looks appetizing. Curious, you eat a few and continue on your way. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "your gaze is drawn to what appears to be a narrow passageway between the bushes. You follow it and find some mushrooms on the ground. They don't look dangerous, so you take the risk of tasting them. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "you hear the babbling of a tiny stream. You decide to go there and drink some of the water, which turns out to be very cool. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "you see an abandoned hut. You decide to enter the hut, when a shiny bottle attracts you. Fearless, you drink the contents. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "you find some wild strawberries! After enjoying them, you continue on your way. You gain **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "mountain": [
+        "you hear the babbling of a tiny stream. You decide to go there and drink some of the water, which turns out to be very cool. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "you find a waterfall and decide to quench your thirst. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "a shepherd offers you a piece of his goats' cheese. It is very strong, and it puts you back on your feet. You gain **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "desert": [
+        "you discover a watering hole in the hollow of a dune, surrounded by a few palm trees. You take a long drink and fill your canteen. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "a date seller has you taste his wares, then insists that you taste some more. You gain **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "swamp": [
+        "you see an abandoned hut. You decide to enter the hut, when a shiny bottle attracts you. Fearless, you drink the contents. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "you rub your wounds with a plant said to be good for everything. It smells very bad, but it works. You gain **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "ruins": [
+        "you discover an abandoned building. You decide to explore it and quickly find some food. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "you find an old fountain still flowing among the stones. Its water is clear, and you take a long drink. You gain **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "plains": [
+        "you come across a tree whose fruit looks appetizing. Curious, you eat a few and continue on your way. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "you meet a group of children sharing the fruits of their harvest. They offer you some pears before you set off again. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "you find a small farmhouse with a recently extinguished open fire. You hurry to steal some vegetables before the owners return and eat them. You gain **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "coast": [
+        "some fishermen are grilling their catch by the water and hand you a share. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "you take off your boots and dip your feet in the cool water. You set off again with a spring in your step. You gain **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "settlement": [
+        "you meet a group of children sharing the fruits of their harvest. They offer you some pears before you set off again. You gain **{{health, number}} {emote:unitValues.health}**.",
+        "a local woman sees you walk by and finds you far too thin. She only lets you leave after two bowls of soup. You gain **{{health, number}} {emote:unitValues.health}**."
+      ]
+    }
+  },
+  "winPersonalXP": {
+    "stories": {
+      "forest": [
+        "At the bend in a grove, a man dressed entirely in black attacks you, probably to rob you of your money. $t(smallEvents:gear.draw.{{weaponLook}}) and manage to neutralize him.",
+        "As you walk along a small stream, a stray dog jumps out at you. After a few minutes' struggle, you manage to get rid of it."
+      ],
+      "mountain": [
+        "As you walk along a small stream, a stray dog jumps out at you. After a few minutes' struggle, you manage to get rid of it.",
+        "a goat blocks the path and lowers its horns. You stand up to it for a long while, and it finally lets you through."
+      ],
+      "desert": [
+        "a figure waves to you in the distance. You walk toward it for a long time before realizing it's a mirage. You learn not to trust your eyes."
+      ],
+      "swamp": [
+        "a slimy beast comes out of the mud and wraps itself around your leg. You send it back to its pond with a mighty kick of your boot."
+      ],
+      "ruins": [
+        "a looter jumps at you from the top of an old wall. You step aside, and the ground takes care of the rest."
+      ],
+      "plains": [
+        "At the bend in a grove, a man dressed entirely in black attacks you, probably to rob you of your money. $t(smallEvents:gear.draw.{{weaponLook}}) and manage to neutralize him."
+      ],
+      "coast": [
+        "As you walk along a small stream, a stray dog jumps out at you. After a few minutes' struggle, you manage to get rid of it."
+      ],
+      "settlement": [
+        "a thief is running away with an old lady's basket. You block his path, and the old lady gets her eggs back, only one of which is broken."
+      ]
+    }
+  },
+  "staffMember": {
+    "context": {
+      "forest": [
+        "Deep in the woods, you find a name carved into the bark of a tree: **{{pseudo}}**. Just below, another hand has added: \"{{sentence}}\"."
+      ],
+      "mountain": [
+        "Rounding a ravine, you meet a bard. As you walk, he tells you the story of **{{pseudo}}**, \"{{sentence}}\"."
+      ],
+      "desert": [
+        "On your journey, a cloud of dust appears in the distance. A few minutes later, a rider stops in front of you, saying he's looking for **{{pseudo}}**. To your inquisitive look, he adds: \"{{sentence}}\"."
+      ],
+      "ruins": [
+        "On an old wall, someone has written the name of **{{pseudo}}** in chalk, followed by a few words: \"{{sentence}}\"."
+      ],
+      "plains": [
+        "On your journey, a cloud of dust appears in the distance. A few minutes later, a rider stops in front of you, saying he's looking for **{{pseudo}}**. To your inquisitive look, he adds: \"{{sentence}}\"."
+      ],
+      "coast": [
+        "An old fisherman is mending his nets and talking to himself. Listening closely, you realize that he is telling the story of **{{pseudo}}**, \"{{sentence}}\"."
+      ],
+      "settlement": [
+        "Entering a building along the way, you chat for a while with the manager of the establishment. You ask him to tell you about the local legends. He describes **{{pseudo}}**, \"{{sentence}}\"."
+      ]
+    }
+  },
+  "witch": {
+    "situation": {
+      "forest": [
+        "You enter what seems to be her hut and discover that she is preparing a potion..."
+      ],
+      "mountain": [
+        "Her cauldron is wedged between two rocks, slightly crooked, and a potion is simmering in it..."
+      ],
+      "desert": [
+        "She has set her cauldron right on the sand and is preparing a potion in it, to which the wind is adding its share..."
+      ],
+      "swamp": [
+        "You enter what seems to be her hut and discover that she is preparing a potion..."
+      ],
+      "ruins": [
+        "Her cauldron is smoking between two old walls, and she is preparing a potion in it..."
+      ],
+      "plains": [
+        "She has set her cauldron in the middle of the grass and is preparing a potion in it, while a goat waits for a taste..."
+      ],
+      "coast": [
+        "She has set up her cauldron by the water and is preparing a potion in it, under the worried gaze of the fish..."
+      ],
+      "settlement": [
+        "She has set up her cauldron away from the houses, probably at the request of the neighbors, and is preparing a potion in it..."
+      ]
+    }
+  },
+  "space": {
+    "intro": {
+      "forest": [
+        "**Elzéar**, the astronomer of the roads, has spread his Celestrin charts on a tree stump."
+      ]
+    },
+    "search": {
+      "forest": [
+        "He sits against a tree and contemplates the sky."
+      ],
+      "mountain": [
+        "He climbs onto a rock to get closer to the sky."
+      ],
+      "desert": [
+        "He lies down in the sand and looks up at the sky."
+      ],
+      "swamp": [
+        "He wipes the mud off his telescope, then scans the sky."
+      ],
+      "ruins": [
+        "He climbs onto an old wall, nearly falls off it, then observes the sky."
+      ],
+      "plains": [
+        "He stretches out in the grass and contemplates the sky."
+      ],
+      "coast": [
+        "He leans over the water's edge and observes the reflection of the sky."
+      ],
+      "settlement": [
+        "He borrows a neighbor's ladder, climbs onto a roof and scans the sky."
+      ]
+    }
+  },
+  "findPet": {
+    "noFood_m": {
+      "forest": [
+        "you see an old lady trying to get a **{{pet}}** down from a tree. You agree to help her and soon manage to coax him down. Thinking the animal is hers, you hand him to her, but find out that he does not belong to her. With no more room in your shelter, you cannot take him with you."
+      ]
+    },
+    "noFood_f": {
+      "forest": [
+        "you see an old lady trying to get a **{{pet}}** down from a tree. You agree to help her and soon manage to coax her down. Thinking the animal is hers, you hand her to her, but find out that she does not belong to her. With no more room in your shelter, you cannot take her with you."
+      ]
+    },
+    "givePetPlayer_m": {
+      "forest": [
+        "you see an old lady trying to get a **{{pet}}** down from a tree. You agree to help her and soon manage to coax him down. Thinking the animal is hers, you hand him to her, but find out that he does not belong to her. So you decide to take him with you.",
+        "you hear a noise coming from a bush. Intrigued, you decide to take a look. You find a **{{pet}}** that stares straight into your eyes and then starts following you, so you decide to adopt him."
+      ],
+      "mountain": [
+        "a small cry rises from among the rocks. You discover a **{{pet}}** stuck in a crack and carefully pull him out. He then refuses to leave you, and you decide to adopt him."
+      ],
+      "desert": [
+        "you share your water with a thirsty **{{pet}}** lying in the sand. He empties the whole canteen, then starts following you. You decide to adopt him."
+      ],
+      "swamp": [
+        "a **{{pet}}** covered in mud is struggling at the edge of a pond. You pull him out, and he thanks you by shaking himself dry all over you. You decide to keep him."
+      ],
+      "ruins": [
+        "a **{{pet}}** is standing guard among some old stones, as if he were waiting for someone. You hold out a piece of bread, and he decides that it was you."
+      ],
+      "plains": [
+        "you hear a noise coming from a bush. Intrigued, you decide to take a look. You find a **{{pet}}** that stares straight into your eyes and then starts following you, so you decide to adopt him."
+      ],
+      "coast": [
+        "a soaking wet **{{pet}}** comes out of the water and dries himself against your legs. He doesn't seem to belong to anyone, and you decide to take him with you."
+      ],
+      "settlement": [
+        "a **{{pet}}** has been following you since the last houses. The locals swear that he belongs to nobody, a little too quickly for your liking. You decide to keep him."
+      ]
+    },
+    "givePetPlayer_f": {
+      "forest": [
+        "you see an old lady trying to get a **{{pet}}** down from a tree. You agree to help her and soon manage to coax her down. Thinking the animal is hers, you hand her to her, but find out that she does not belong to her. So you decide to take her with you.",
+        "you hear a noise coming from a bush. Intrigued, you decide to take a look. You find a **{{pet}}** that stares straight into your eyes and then starts following you, so you decide to adopt her."
+      ],
+      "mountain": [
+        "a small cry rises from among the rocks. You discover a **{{pet}}** stuck in a crack and carefully pull her out. She then refuses to leave you, and you decide to adopt her."
+      ],
+      "desert": [
+        "you share your water with a thirsty **{{pet}}** lying in the sand. She empties the whole canteen, then starts following you. You decide to adopt her."
+      ],
+      "swamp": [
+        "a **{{pet}}** covered in mud is struggling at the edge of a pond. You pull her out, and she thanks you by shaking herself dry all over you. You decide to keep her."
+      ],
+      "ruins": [
+        "a **{{pet}}** is standing guard among some old stones, as if she were waiting for someone. You hold out a piece of bread, and she decides that it was you."
+      ],
+      "plains": [
+        "you hear a noise coming from a bush. Intrigued, you decide to take a look. You find a **{{pet}}** that stares straight into your eyes and then starts following you, so you decide to adopt her."
+      ],
+      "coast": [
+        "a soaking wet **{{pet}}** comes out of the water and dries herself against your legs. She doesn't seem to belong to anyone, and you decide to take her with you."
+      ],
+      "settlement": [
+        "a **{{pet}}** has been following you since the last houses. The locals swear that she belongs to nobody, a little too quickly for your liking. You decide to keep her."
+      ]
+    },
+    "givePetGuild_m": {
+      "settlement": [
+        "you see a group of children in a circle. You come closer and find that they are mistreating a poor little **{{pet}}**. You chase them off, but he is in very bad shape. You manage to get him back on his feet and let him rest for a while in your shelter."
+      ]
+    },
+    "givePetGuild_f": {
+      "settlement": [
+        "you see a group of children in a circle. You come closer and find that they are mistreating a poor little **{{pet}}**. You chase them off, but she is in very bad shape. You manage to get her back on her feet and let her rest for a while in your shelter."
+      ]
+    }
+  },
+  "botFacts": {
+    "stories": {
+      "forest": [
+        "you see in the distance a beggar leaning against a tree trunk. As you approach him to give him a coin, you hear his strange words: he keeps repeating that {{botFact}} you get away from this suspicious individual as fast as you can."
+      ]
+    }
+  },
+  "smallBad": {
+    "healthLost": {
+      "stories": {
+        "forest": [
+          "your feet catch on a root. Wounded, you lose **{{amount, number}} {emote:unitValues.lostHealth}**.",
+          "you are violently struck by a herd of wild boars. You struggle back to your feet and set off again, having lost **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "mountain": [
+          "a stone rolls under your foot, and you slide down several meters on your backside. You lose **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "desert": [
+          "you sit down to empty your boots full of sand, but a scorpion had picked the same stone. You lose **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "swamp": [
+          "you slip on a wet plank and fall into the mud. Your elbow has found the only stone in the area. You lose **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "ruins": [
+          "you lean against an old wall, which collapses. You pull yourself out of the stones, covered in bruises. You lose **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "plains": [
+          "you step on a rake left in the grass, and the handle hits you square in the forehead. You lose **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "coast": [
+          "you slip on a wet stone and bang your knee. You lose **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "settlement": [
+          "a window opens, and a flowerpot lands on your shoulder. Nobody shows their face. You lose **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ]
+      }
+    },
+    "timeLost": {
+      "sleeping": {
+        "stories": {
+          "forest": [
+            "exhausted by your journey, you lie down against a tree to get some sleep. You wake up **{{amount}}** later. {emote:effects.sleeping}"
+          ],
+          "mountain": [
+            "the climb has got the better of your legs. You wedge yourself between two rocks and sleep for **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "desert": [
+            "walking in the sand has exhausted you. You lie down in the hollow of a dune and sleep for **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "swamp": [
+            "you finally find a patch of dry land. You lie down on it for a moment, and that moment lasts **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "ruins": [
+            "you sit down at the foot of an old wall to rest for a while. You wake up **{{amount}}** later. {emote:effects.sleeping}"
+          ],
+          "plains": [
+            "the grass looks so soft that you lie down in it for a minute. You wake up **{{amount}}** later, a blade of grass stuck to your cheek. {emote:effects.sleeping}"
+          ],
+          "coast": [
+            "the sound of the water lulls you. You close your eyes for a moment and sleep for **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "settlement": [
+            "you find a bale of straw in the shelter of a barn. You sleep there for **{{amount}}**, until its owner chases you out. {emote:effects.sleeping}"
+          ]
+        }
+      },
+      "occupied": {
+        "stories": {
+          "forest": [
+            "you're stepping on a trap. The next thing you know, you're hanging by your foot. Getting out of the trap may take a while... you lose **{{amount}}**. {emote:effects.occupied}",
+            "as you walk along, deep in thought, you don't notice the branch on the ground. You trip over it and your belongings scatter. You lose **{{amount}}**. {emote:effects.occupied}",
+            "you hear a loud crashing noise coming from undergrowth. Your curiosity has been piqued: you want to know what it's all about, and go to inspect the area. After **{{amount}}**, you give up without having found or understood the origin of the noise that startled you. {emote:effects.occupied}"
+          ],
+          "mountain": [
+            "a rockslide is blocking the path. It takes you **{{amount}}** to clear a way through the stones. {emote:effects.occupied}"
+          ],
+          "desert": [
+            "your boot sinks into the sand and doesn't come back out. You spend **{{amount}}** digging to find it. {emote:effects.occupied}"
+          ],
+          "swamp": [
+            "you sink into the mud up to your knees. It takes you **{{amount}}** to get out, one leg after the other. {emote:effects.occupied}"
+          ],
+          "ruins": [
+            "signs carved into an old stone catch your eye. You spend **{{amount}}** deciphering them: it's a shopping list. {emote:effects.occupied}"
+          ],
+          "plains": [
+            "it starts to rain. You're about to run to avoid getting soaked, but then you see a beautiful rainbow. You stop thinking about the rain and let yourself be absorbed by the spectacle for **{{amount}}**. {emote:effects.occupied}",
+            "a flock of sheep is crossing the path, one by one. You wait **{{amount}}** for the last one to make up its mind. {emote:effects.occupied}"
+          ],
+          "coast": [
+            "it starts to rain. You're about to run to avoid getting soaked, but then you see a beautiful rainbow. You stop thinking about the rain and let yourself be absorbed by the spectacle for **{{amount}}**. {emote:effects.occupied}",
+            "a fisherman has tangled his nets and asks you for a hand. You spend **{{amount}}** undoing the knots. {emote:effects.occupied}"
+          ],
+          "settlement": [
+            "a local woman asks you to help her catch her hens. You spend **{{amount}}** running after them. {emote:effects.occupied}"
+          ]
+        }
+      }
+    },
+    "moneyLost": {
+      "stories": {
+        "forest": [
+          "a magpie lands on your bag, grabs a few coins and flies off to perch at the top of a tree. You lose **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "mountain": [
+          "your purse comes loose from your belt and bounces all the way to the bottom of a ravine. You lose **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "desert": [
+          "a gust of wind whips up the sand and blinds you. When it dies down, someone is running off with some of your coins. You lose **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "swamp": [
+          "your purse slips out of your pocket and disappears into the mud with a funny noise. You lose **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "ruins": [
+          "you lean over a hole between two stones, and a few coins fall out of your pocket. You hear them bouncing for a long time. You lose **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "plains": [
+          "a goat chews on your bag while you retie your bootlace. It has swallowed a few coins by the time you push it away. You lose **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "coast": [
+          "you lean over the water to look at a fish, and your purse takes the opportunity to join it. You lose **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "settlement": [
+          "crossing a crowd, you feel a hand swiftly rummaging through and lightening your pockets. You don't have time to react before your pickpocket has disappeared. You lost **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ]
+      }
+    }
+  },
+  "findPotion": {
+    "stories": {
+      "forest": [
+        "you decide to make a small detour to avoid crossing a stream. That's when you discover...",
+        "you trip over a root. Furious, you give it a hard whack... It seems it is not a root...",
+        "a vial is hanging from a branch on a piece of string. You don't wonder for long who put it there..."
+      ],
+      "mountain": [
+        "you decide to make a small detour to avoid crossing a stream. That's when you discover...",
+        "a vial is wedged between two rocks, just within reach. You stretch out your arm..."
+      ],
+      "desert": [
+        "something is glinting, half buried in the sand. You dig a little...",
+        "a camel driver offers to trade you a vial for your spot in the shade. You leave him the shade..."
+      ],
+      "swamp": [
+        "your foot hits something at the bottom of a pond. You plunge your hand into the mud with a grimace...",
+        "a frog is sitting on a vial and has no intention of leaving. You negotiate for a while..."
+      ],
+      "ruins": [
+        "you lift an old slab, out of curiosity. Someone has hidden something underneath...",
+        "you search the remains of an old cupboard, under a section of wall..."
+      ],
+      "plains": [
+        "you decide to make a small detour to avoid crossing a stream. That's when you discover...",
+        "a scarecrow is wearing a vial around its neck. Nobody is looking, and neither is the scarecrow..."
+      ],
+      "coast": [
+        "a bottle is floating at the water's edge. You roll up your sleeves and grab it...",
+        "a fisherman reels in a vial on the end of his line. Disappointed with his catch, he gives it to you..."
+      ],
+      "settlement": [
+        "you discover a house that you quickly explore. You pick up a bottle and leave hastily...",
+        "a local woman is clearing out her attic and puts a vial in your hands before you can refuse..."
+      ]
+    }
+  },
+  "findItem": {
+    "stories": {
+      "forest": [
+        "you decide to make a small detour to avoid crossing a stream. That's when you discover...",
+        "you trip over a root. Furious, you give it a hard whack... It seems it is not a root...",
+        "you kick a pile of dead leaves, and your toe meets something hard..."
+      ],
+      "mountain": [
+        "you decide to make a small detour to avoid crossing a stream. That's when you discover...",
+        "an object is stuck in a crack in the rock. You pull on it with all your might..."
+      ],
+      "desert": [
+        "the wind blows away some sand and uncovers the tip of an object. You dig around it..."
+      ],
+      "swamp": [
+        "your boot catches on something at the bottom of the mud. You pull on it with both hands..."
+      ],
+      "ruins": [
+        "a hole in an old wall is just the right size to hide something in. You slip your hand inside..."
+      ],
+      "plains": [
+        "you decide to make a small detour to avoid crossing a stream. That's when you discover...",
+        "a farmer has just hit something with his plow. He only wants to finish his field, and leaves you the object..."
+      ],
+      "coast": [
+        "the water has washed an object ashore. You wipe it with your sleeve..."
+      ],
+      "settlement": [
+        "a local mistakes you for a delivery man and hands you a package. You try to explain, but his door is already closed..."
+      ]
+    }
+  },
+  "pet": {
+    "stories": {
+      "money_m": {
+        "forest": [
+          "You discover that **{{pet}}** is sniffing insistently in the direction of a bush. You decide to take a look, and seeing him return with **{{amount, number}}** {emote:unitValues.money} fills you with joy!"
+        ],
+        "mountain": [
+          "**{{pet}}** squeezes between two rocks and scratches around for a long while. He comes back out with **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "desert": [
+          "**{{pet}}** digs in the sand until he disappears completely. He reappears a little further on with **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "swamp": [
+          "You suddenly see **{{pet}}** jump into the water. What a surprise to see him emerge with a purse of **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "ruins": [
+          "**{{pet}}** sniffs an old wall, pushes a stone and uncovers a hiding place. Inside, you find **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "plains": [
+          "You see **{{pet}}** rummaging in some tall grass. He comes out with **{{amount, number}}** {emote:unitValues.money}, which you keep for the rest of your adventure.",
+          "You discover that **{{pet}}** is sniffing insistently in the direction of a bush. You decide to take a look, and seeing him return with **{{amount, number}}** {emote:unitValues.money} fills you with joy!"
+        ],
+        "coast": [
+          "You suddenly see **{{pet}}** jump into the water. What a surprise to see him emerge with a purse of **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "settlement": [
+          "**{{pet}}** sits up and begs in front of a house, and its residents can't resist. He comes back with **{{amount, number}}** {emote:unitValues.money}!"
+        ]
+      },
+      "money_f": {
+        "forest": [
+          "You discover that **{{pet}}** is sniffing insistently in the direction of a bush. You decide to take a look, and seeing her return with **{{amount, number}}** {emote:unitValues.money} fills you with joy!"
+        ],
+        "mountain": [
+          "**{{pet}}** squeezes between two rocks and scratches around for a long while. She comes back out with **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "desert": [
+          "**{{pet}}** digs in the sand until she disappears completely. She reappears a little further on with **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "swamp": [
+          "You suddenly see **{{pet}}** jump into the water. What a surprise to see her emerge with a purse of **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "ruins": [
+          "**{{pet}}** sniffs an old wall, pushes a stone and uncovers a hiding place. Inside, you find **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "plains": [
+          "You see **{{pet}}** rummaging in some tall grass. She comes out with **{{amount, number}}** {emote:unitValues.money}, which you keep for the rest of your adventure.",
+          "You discover that **{{pet}}** is sniffing insistently in the direction of a bush. You decide to take a look, and seeing her return with **{{amount, number}}** {emote:unitValues.money} fills you with joy!"
+        ],
+        "coast": [
+          "You suddenly see **{{pet}}** jump into the water. What a surprise to see her emerge with a purse of **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "settlement": [
+          "**{{pet}}** sits up and begs in front of a house, and its residents can't resist. She comes back with **{{amount, number}}** {emote:unitValues.money}!"
+        ]
+      },
+      "item_m": {
+        "forest": [
+          "You discover that **{{pet}}** is sniffing insistently in the direction of a bush. You decide to take a look, and seeing him return with an **item** fills you with joy!"
+        ],
+        "mountain": [
+          "**{{pet}}** squeezes between two rocks and scratches around for a long while. He comes back out with an **item**!"
+        ],
+        "desert": [
+          "**{{pet}}** digs in the sand until he disappears completely. He reappears a little further on with an **item**!"
+        ],
+        "swamp": [
+          "You suddenly see **{{pet}}** jump into the water. Imagine your surprise when you see him come out with an **item**!"
+        ],
+        "ruins": [
+          "**{{pet}}** sniffs an old wall, pushes a stone and uncovers a hiding place. Inside, you find an **item**!"
+        ],
+        "plains": [
+          "You see **{{pet}}** digging in some tall grass. He comes out with an **item** that you may keep for the rest of your adventure.",
+          "You discover that **{{pet}}** is sniffing insistently in the direction of a bush. You decide to take a look, and seeing him return with an **item** fills you with joy!"
+        ],
+        "coast": [
+          "You suddenly see **{{pet}}** jump into the water. Imagine your surprise when you see him come out with an **item**!"
+        ],
+        "settlement": [
+          "**{{pet}}** sits up and begs in front of a house, and its residents can't resist. He comes back with an **item**!"
+        ]
+      },
+      "item_f": {
+        "forest": [
+          "You discover that **{{pet}}** is sniffing insistently in the direction of a bush. You decide to take a look, and seeing her return with an **item** fills you with joy!"
+        ],
+        "mountain": [
+          "**{{pet}}** squeezes between two rocks and scratches around for a long while. She comes back out with an **item**!"
+        ],
+        "desert": [
+          "**{{pet}}** digs in the sand until she disappears completely. She reappears a little further on with an **item**!"
+        ],
+        "swamp": [
+          "You suddenly see **{{pet}}** jump into the water. Imagine your surprise when you see her come out with an **item**!"
+        ],
+        "ruins": [
+          "**{{pet}}** sniffs an old wall, pushes a stone and uncovers a hiding place. Inside, you find an **item**!"
+        ],
+        "plains": [
+          "You see **{{pet}}** digging in some tall grass. She comes out with an **item** that you may keep for the rest of your adventure.",
+          "You discover that **{{pet}}** is sniffing insistently in the direction of a bush. You decide to take a look, and seeing her return with an **item** fills you with joy!"
+        ],
+        "coast": [
+          "You suddenly see **{{pet}}** jump into the water. Imagine your surprise when you see her come out with an **item**!"
+        ],
+        "settlement": [
+          "**{{pet}}** sits up and begs in front of a house, and its residents can't resist. She comes back with an **item**!"
+        ]
+      },
+      "gainLove_m": {
+        "forest": [
+          "You throw a stick, and **{{pet}}** brings you back a branch twice as big as he is. This game strengthened your bonds."
+        ],
+        "desert": [
+          "You build a sandcastle, and **{{pet}}** jumps on it. You build another one, and he does it again. This game strengthened your bonds."
+        ],
+        "swamp": [
+          "**{{pet}}** rolls in the mud, then rubs up against you so that you can enjoy it too. This game strengthened your bonds."
+        ],
+        "coast": [
+          "**{{pet}}** jumps into the water, splashes you and does it again. You both end up soaked. This game strengthened your bonds."
+        ]
+      },
+      "gainLove_f": {
+        "forest": [
+          "You throw a stick, and **{{pet}}** brings you back a branch twice as big as she is. This game strengthened your bonds."
+        ],
+        "desert": [
+          "You build a sandcastle, and **{{pet}}** jumps on it. You build another one, and she does it again. This game strengthened your bonds."
+        ],
+        "swamp": [
+          "**{{pet}}** rolls in the mud, then rubs up against you so that you can enjoy it too. This game strengthened your bonds."
+        ],
+        "coast": [
+          "**{{pet}}** jumps into the water, splashes you and does it again. You both end up soaked. This game strengthened your bonds."
+        ]
+      },
+      "food_m": {
+        "forest": [
+          "You discover that **{{pet}}** is sniffing insistently in the direction of a bush. You decide to take a look and see him coming back with this in his mouth: **{{food}}**!"
+        ],
+        "mountain": [
+          "**{{pet}}** squeezes between two rocks and scratches around for a long while. He comes back out with something to eat: **{{food}}**!"
+        ],
+        "desert": [
+          "**{{pet}}** digs in the sand until he disappears completely. He reappears a little further on with something to eat: **{{food}}**!"
+        ],
+        "swamp": [
+          "You suddenly notice **{{pet}}** jumping into the water. You're surprised when you see him emerge with something to eat: **{{food}}**!"
+        ],
+        "ruins": [
+          "**{{pet}}** sniffs an old wall, pushes a stone and uncovers a hiding place. Inside, you find something to eat: **{{food}}**!"
+        ],
+        "plains": [
+          "You discover that **{{pet}}** is sniffing insistently in the direction of a bush. You decide to take a look and see him coming back with this in his mouth: **{{food}}**!"
+        ],
+        "coast": [
+          "You suddenly notice **{{pet}}** jumping into the water. You're surprised when you see him emerge with something to eat: **{{food}}**!"
+        ],
+        "settlement": [
+          "**{{pet}}** sits up and begs in front of a house, and its residents can't resist. He comes back with something to eat: **{{food}}**!"
+        ]
+      },
+      "food_f": {
+        "forest": [
+          "You discover that **{{pet}}** is sniffing insistently in the direction of a bush. You decide to take a look and see her coming back with this in her mouth: **{{food}}**!"
+        ],
+        "mountain": [
+          "**{{pet}}** squeezes between two rocks and scratches around for a long while. She comes back out with something to eat: **{{food}}**!"
+        ],
+        "desert": [
+          "**{{pet}}** digs in the sand until she disappears completely. She reappears a little further on with something to eat: **{{food}}**!"
+        ],
+        "swamp": [
+          "You suddenly notice **{{pet}}** jumping into the water. You're surprised when you see her emerge with something to eat: **{{food}}**!"
+        ],
+        "ruins": [
+          "**{{pet}}** sniffs an old wall, pushes a stone and uncovers a hiding place. Inside, you find something to eat: **{{food}}**!"
+        ],
+        "plains": [
+          "You discover that **{{pet}}** is sniffing insistently in the direction of a bush. You decide to take a look and see her coming back with this in her mouth: **{{food}}**!"
+        ],
+        "coast": [
+          "You suddenly notice **{{pet}}** jumping into the water. You're surprised when you see her emerge with something to eat: **{{food}}**!"
+        ],
+        "settlement": [
+          "**{{pet}}** sits up and begs in front of a house, and its residents can't resist. She comes back with something to eat: **{{food}}**!"
+        ]
+      },
+      "loseLife_m": {
+        "forest": [
+          "**{{pet}}** seems to want to play and throws himself from the top of a tree. Unfortunately, his weight breaks the branch and he falls on top of you. You lose **{{amount, number}}** {emote:unitValues.lostHealth}."
+        ]
+      },
+      "loseLife_f": {
+        "forest": [
+          "**{{pet}}** seems to want to play and throws herself from the top of a tree. Unfortunately, her weight breaks the branch and she falls on top of you. You lose **{{amount, number}}** {emote:unitValues.lostHealth}."
+        ]
+      },
+      "loseMoney_m": {
+        "mountain": [
+          "While you play with **{{pet}}**, he shoves you and drops your purse into a crevasse. There's no getting back those **{{amount, number}}** {emote:unitValues.lostMoney}!"
+        ],
+        "swamp": [
+          "While you play with **{{pet}}**, he shoves you and drops your purse into the mud. There's no getting back those **{{amount, number}}** {emote:unitValues.lostMoney}!"
+        ],
+        "coast": [
+          "While you play with **{{pet}}**, he shoves you and drops your purse into the water. There's no getting back those **{{amount, number}}** {emote:unitValues.lostMoney}!"
+        ]
+      },
+      "loseMoney_f": {
+        "mountain": [
+          "While you play with **{{pet}}**, she shoves you and drops your purse into a crevasse. There's no getting back those **{{amount, number}}** {emote:unitValues.lostMoney}!"
+        ],
+        "swamp": [
+          "While you play with **{{pet}}**, she shoves you and drops your purse into the mud. There's no getting back those **{{amount, number}}** {emote:unitValues.lostMoney}!"
+        ],
+        "coast": [
+          "While you play with **{{pet}}**, she shoves you and drops your purse into the water. There's no getting back those **{{amount, number}}** {emote:unitValues.lostMoney}!"
+        ]
+      },
+      "loseTime_m": {
+        "settlement": [
+          "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers are frightened of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** :clock2: along the way."
+        ]
+      },
+      "loseTime_f": {
+        "settlement": [
+          "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers are frightened of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** :clock2: along the way."
+        ]
+      },
+      "loseLove_m": {
+        "settlement": [
+          "As you approach a stall, **{{pet}}** stares insistently at the food laid out on a plank. Despite his request, you decide to continue on your way. **{{pet}}** holds a grudge, he loses a little faith in you."
+        ]
+      },
+      "loseLove_f": {
+        "settlement": [
+          "As you approach a stall, **{{pet}}** stares insistently at the food laid out on a plank. Despite her request, you decide to continue on your way. **{{pet}}** holds a grudge, she loses a little faith in you."
+        ]
+      }
+    }
+  },
+  "class": {
+    "attack": {
+      "winObject": {
+        "forest": [
+          "you decide to lean back against a tree. As you sit down, you feel a sharp pain piercing your back. You get up in the blink of an eye and find out what's scratched you:"
+        ]
+      },
+      "winWeapon": {
+        "ruins": [
+          "you find an ancient fort in ruins. Still looking for equipment, you decide to search it. After a quick visit, it seems that only the armory is still intact. Inside, among rusty and unusable objects, you find a weapon that still seems to be in good condition."
+        ]
+      }
+    },
+    "defense": {
+      "winPotion": {
+        "forest": [
+          "you hear a heavy thud behind you. You turn around sharply, and into your field of vision comes an old man flattened on the ground, under a tree. You notice with relief that he is still alive, as he is moaning weakly. You then see that a crate full of identical potions fell with him. Knowing that he could not have survived with such a frail build, you deduce that these must be potions that increase the human body's defensive abilities. Not wanting to miss such an opportunity, you grab the only intact vial and flee the scene, paying no attention to the old man's fading groans."
+        ]
+      },
+      "winArmor": {
+        "ruins": [
+          "you find an ancient fort in ruins. Still looking for equipment, you decide to search it. After a quick visit, it seems that only the armor room is still intact. Inside, among rusty and unusable objects, you find a suit of armor that still seems to be in good condition."
+        ]
+      }
+    },
+    "basic": {
+      "winItem": {
+        "forest": [
+          "you help a lumberjack load his wood. As a thank you, he gives you an item he found at the foot of a tree."
+        ],
+        "mountain": [
+          "you help a shepherd get a goat down from a rock. He thanks you with an item he found in the mountains."
+        ],
+        "desert": [
+          "you share your canteen with a thirsty traveler. He rummages through his bag and gives you an item in exchange."
+        ],
+        "swamp": [
+          "a cart is stuck in the mud, and you help its driver get it out. Relieved, he offers you an item from his load."
+        ],
+        "coast": [
+          "some fishermen ask you to help them haul up a net that is too heavy. There are no fish in it, only an item that they leave to you."
+        ],
+        "settlement": [
+          "you come across a group of children playing chase. One of them bumps into you and starts to cry. His parents come up and beg your forgiveness; you grant it, and they give you an item that may be useful to you.",
+          "you see a crowd of people gathered together. Wanting to see what's going on, you make your way through the group and discover a bloodied object that no one dares to touch. You leave as if nothing had happened, with the object in your possession."
+        ]
+      }
+    },
+    "other": {
+      "winItem": {
+        "forest": [
+          "you decide to lean back against a tree. As you sit down, you feel a sharp pain in your back. You get up quickly to discover... an item!"
+        ],
+        "plains": [
+          "you see a shape in a ditch. Intrigued, you get closer. The shape turns out to be an item that could be useful for the rest of your adventure..."
+        ]
+      },
+      "winHealth": {
+        "plains": [
+          "you are knocked aside by a plow. Its owner calls out to you and apologizes, saying he didn't see you because of your frail appearance, and offers you some food. You eat a little, then resume your journey. You gain **{{amount, number}} {emote:unitValues.health}**."
+        ]
+      }
+    }
+  },
+  "findMission": {
+    "intrigue": {
+      "forest": [
+        "you pass near a hut that looks abandoned and search in the pile of papers located in front of the door. There you discover a mission proposal. You pluck up your courage and rush off to complete it:"
+      ],
+      "mountain": [
+        "a sheet of paper is wedged under a stone, at the side of the path. It's a mission that nobody has claimed yet:"
+      ],
+      "desert": [
+        "a tent is pitched in the middle of the sand. Its occupant happens to be looking for someone for a mission:"
+      ],
+      "swamp": [
+        "a mission sheet is nailed to a post half sunk in the mud. Nobody seems to have dared come and take it down:"
+      ],
+      "ruins": [
+        "someone has carved a mission into an old wall. The stone is very old, but the carving is quite fresh:"
+      ],
+      "plains": [
+        "a farmer entrusts you with a mission, leaning on his pitchfork:"
+      ],
+      "coast": [
+        "a bottle floats up to your feet, a message inside. It's not a call for help, but a mission:"
+      ],
+      "settlement": [
+        "a poster is nailed to the door of a house. It offers a mission to anyone willing to take it on:"
+      ]
+    }
+  },
+  "shop": {
+    "intro_m": {
+      "forest": [
+        "During a short break against a tree, a man comes up to you and introduces himself as a traveling merchant. The man whose name is {{name}} seems to have a tempting offer."
+      ],
+      "mountain": [
+        "Halfway up the climb, {{name}} has set up a stall and is waiting for breathless travelers. This merchant knows how to pick his moment and offers you a special deal."
+      ],
+      "desert": [
+        "A colorful tent stands in the middle of the sand. {{name}}, a wandering merchant, invites you inside his tent and offers you a special deal."
+      ],
+      "swamp": [
+        "{{name}}'s cart is stuck in the mud up to the axles. While he waits for help, this wandering merchant offers you a special deal."
+      ],
+      "ruins": [
+        "{{name}} has set up his stall against an old wall, out of the wind. This wandering merchant offers you a special deal."
+      ],
+      "plains": [
+        "{{name}} is letting his donkey graze next to his cart. This wandering merchant waves to you and offers you a special deal."
+      ],
+      "coast": [
+        "A boat loaded with goods is tied up at the water's edge. {{name}}, a wandering merchant, beckons you over to his boat and offers you a special deal."
+      ],
+      "settlement": [
+        "Locals are crowding around {{name}}'s cart. As soon as he spots you, this wandering merchant offers you a special deal."
+      ]
+    },
+    "intro_f": {
+      "forest": [
+        "During a short break against a tree, a woman comes up to you and introduces herself as a traveling merchant. The woman whose name is {{name}} seems to have a tempting offer."
+      ],
+      "mountain": [
+        "Halfway up the climb, {{name}} has set up a stall and is waiting for breathless travelers. This merchant knows how to pick her moment and offers you a special deal."
+      ],
+      "desert": [
+        "A colorful tent stands in the middle of the sand. {{name}}, a wandering merchant, invites you inside her tent and offers you a special deal."
+      ],
+      "swamp": [
+        "{{name}}'s cart is stuck in the mud up to the axles. While she waits for help, this wandering merchant offers you a special deal."
+      ],
+      "ruins": [
+        "{{name}} has set up her stall against an old wall, out of the wind. This wandering merchant offers you a special deal."
+      ],
+      "plains": [
+        "{{name}} is letting her donkey graze next to her cart. This wandering merchant waves to you and offers you a special deal."
+      ],
+      "coast": [
+        "A boat loaded with goods is tied up at the water's edge. {{name}}, a wandering merchant, beckons you over to her boat and offers you a special deal."
+      ],
+      "settlement": [
+        "Locals are crowding around {{name}}'s cart. As soon as she spots you, this wandering merchant offers you a special deal."
+      ]
+    }
+  },
+  "epicItemShop": {
+    "intro": {
+      "forest": [
+        "During a short break under a tree, a mysterious character appears. It is Aldéric the antique dealer, the vagabond of the unusual, ready to immerse you in a tempting offer.",
+        "During a break in the shade of a big tree, a distinguished man approaches you with a friendly smile. It's Aldéric the antique dealer, a renowned merchant. His costume evokes a bygone era and he carefully shows you his collection of antiques displayed in his cart."
+      ],
+      "mountain": [
+        "Aldéric the antique dealer has wedged his cart with a stone, halfway up the slope. He asks you not to touch the stone under any circumstances, then shows you one of his treasures."
+      ],
+      "desert": [
+        "A shadow stretches across the sand and stops in front of you. It belongs to Aldéric the antique dealer, who has been pushing his cart for hours and would be delighted to lighten it."
+      ],
+      "ruins": [
+        "Aldéric the antique dealer is examining an old wall with a magnifying glass. He reluctantly turns away from it when he sees you, then shows you a much better preserved piece."
+      ],
+      "coast": [
+        "Aldéric the antique dealer is drying his treasures by the water, after a slightly damp crossing. One of them might well interest you."
+      ]
+    }
+  },
+  "dwarfPetFan": {
+    "intro": {
+      "forest": [
+        "The wind blows gently across the plateaus surrounding Mount Celestrum when suddenly, a gravelly voice calls out to you. Talvar the Protector emerges from a grove, his worn leather pouch bulging with seeds and remedies for wounded creatures. His wrinkled face lights up as you approach.",
+        "In the woods near Mount Celestrum, about ten squirrels are following an old dwarf in single file. Talvar the Friend of Beasts stops beside you, and so do the squirrels."
+      ],
+      "mountain": [
+        "The pure mountain air fills your lungs as you make your way through the protective shadow of Mount Celestrum. Suddenly, a melodious whistle attracts your attention: Talvar the Wise emerges from a small valley, accompanied by a swarm of multicolored butterflies dancing around his silver beard.",
+        "An old dwarf is coming down the slope, a kid goat in his arms and its mother at his heels. Talvar the Protector sets the little one down on its feet, watches it scamper off, then greets you with a big smile."
+      ],
+      "plains": [
+        "The wind blows gently across the plateaus surrounding Mount Celestrum when suddenly, a gravelly voice calls out to you. Talvar the Protector emerges from a grove, his worn leather pouch bulging with seeds and remedies for wounded creatures. His wrinkled face lights up as you approach.",
+        "In the rolling plain on the outskirts of Mount Celestrum, you make out a stooped figure hobbling toward you with a slight limp. Talvar the Benevolent, famous throughout the region for his devotion to animals, greets you with a friendly gesture of his gnarled hand."
+      ]
+    }
+  },
+  "petFood": {
+    "intro": {
+      "badSmell_male": {
+        "forest": [
+          "Your faithful companion suddenly stops, nostrils flaring. His ears perk up as he picks up a nauseating odor wafting from a dark copse. Something foul is stagnating there, abandoned for days perhaps, and your pet seems fascinated by the stench that would make many a creature recoil."
+        ],
+        "mountain": [
+          "Your faithful companion stops, nostrils flaring. A dreadful smell is wafting from a crack between two rocks. Where you would recoil, your pet seems fascinated."
+        ],
+        "desert": [
+          "Your faithful companion stops, nostrils flaring. A dreadful smell is rising from the sand, where someone has buried something, but not deep enough. Where you would recoil, your pet seems fascinated."
+        ],
+        "swamp": [
+          "Your faithful companion stops, nostrils flaring. A dreadful smell is rising from a pond, far worse than that of the pond itself. Where you would recoil, your pet seems fascinated."
+        ],
+        "ruins": [
+          "Your faithful companion stops, nostrils flaring. A dreadful smell is wafting from an old collapsed cellar. Where you would recoil, your pet seems fascinated."
+        ],
+        "plains": [
+          "Your faithful companion stops, nostrils flaring. A dreadful smell is wafting from a haystack. Where you would recoil, your pet seems fascinated."
+        ],
+        "coast": [
+          "Your faithful companion stops, nostrils flaring. A dreadful smell is wafting from a net left at the water's edge. Where you would recoil, your pet seems fascinated."
+        ],
+        "settlement": [
+          "Your faithful companion stops, nostrils flaring. A dreadful smell is wafting from a barrel, behind a house. Where you would recoil, your pet seems fascinated."
+        ]
+      },
+      "badSmell_female": {
+        "forest": [
+          "Your faithful friend suddenly stops, nostrils flaring. Her ears perk up as she picks up a nauseating odor wafting from a dark copse. Something foul is stagnating there, abandoned for days perhaps, and the beast seems fascinated by the stench that would make many a creature recoil."
+        ],
+        "mountain": [
+          "Your faithful friend stops, nostrils flaring. A dreadful smell is wafting from a crack between two rocks. Where you would recoil, the beast seems fascinated."
+        ],
+        "desert": [
+          "Your faithful friend stops, nostrils flaring. A dreadful smell is rising from the sand, where someone has buried something, but not deep enough. Where you would recoil, the beast seems fascinated."
+        ],
+        "swamp": [
+          "Your faithful friend stops, nostrils flaring. A dreadful smell is rising from a pond, far worse than that of the pond itself. Where you would recoil, the beast seems fascinated."
+        ],
+        "ruins": [
+          "Your faithful friend stops, nostrils flaring. A dreadful smell is wafting from an old collapsed cellar. Where you would recoil, the beast seems fascinated."
+        ],
+        "plains": [
+          "Your faithful friend stops, nostrils flaring. A dreadful smell is wafting from a haystack. Where you would recoil, the beast seems fascinated."
+        ],
+        "coast": [
+          "Your faithful friend stops, nostrils flaring. A dreadful smell is wafting from a net left at the water's edge. Where you would recoil, the beast seems fascinated."
+        ],
+        "settlement": [
+          "Your faithful friend stops, nostrils flaring. A dreadful smell is wafting from a barrel, behind a house. Where you would recoil, the beast seems fascinated."
+        ]
+      },
+      "vegetarian_male": {
+        "forest": [
+          "Your faithful pet slows his pace and tilts his head to one side, intrigued by a bushy grove lining the path. Between the wild grasses and silvery ferns, he seems to have discerned something edible through the vegetation."
+        ],
+        "mountain": [
+          "Your faithful pet slows his pace and tilts his head to one side, intrigued by a few plants clinging to the rock. He seems to have spotted something to eat there."
+        ],
+        "desert": [
+          "Your faithful pet slows his pace and tilts his head to one side, intrigued by a green tuft sticking out of the sand. He seems to have spotted something to eat there."
+        ],
+        "swamp": [
+          "Your faithful pet slows his pace and tilts his head to one side, intrigued by some plants growing at the edge of a pond. He seems to have spotted something to eat there."
+        ],
+        "ruins": [
+          "Your faithful pet slows his pace and tilts his head to one side, intrigued by an old garden between two crumbling walls. He seems to have spotted something to eat there."
+        ],
+        "plains": [
+          "Your faithful pet slows his pace and tilts his head to one side, intrigued by a vegetable patch that nobody is watching. He seems to have spotted something to eat there."
+        ],
+        "coast": [
+          "Your faithful pet slows his pace and tilts his head to one side, intrigued by a few plants growing at the water's edge. He seems to have spotted something to eat there."
+        ],
+        "settlement": [
+          "Your faithful pet slows his pace and tilts his head to one side, intrigued by a vegetable garden, just behind a fence. He seems to have spotted something to eat there."
+        ]
+      },
+      "vegetarian_female": {
+        "forest": [
+          "Your pet slows her pace and tilts her head to one side, intrigued by a bushy grove lining the path. Between the wild grasses and silvery ferns, she seems to have discerned something edible through the vegetation."
+        ],
+        "mountain": [
+          "Your pet slows her pace and tilts her head to one side, intrigued by a few plants clinging to the rock. She seems to have spotted something to eat there."
+        ],
+        "desert": [
+          "Your pet slows her pace and tilts her head to one side, intrigued by a green tuft sticking out of the sand. She seems to have spotted something to eat there."
+        ],
+        "swamp": [
+          "Your pet slows her pace and tilts her head to one side, intrigued by some plants growing at the edge of a pond. She seems to have spotted something to eat there."
+        ],
+        "ruins": [
+          "Your pet slows her pace and tilts her head to one side, intrigued by an old garden between two crumbling walls. She seems to have spotted something to eat there."
+        ],
+        "plains": [
+          "Your pet slows her pace and tilts her head to one side, intrigued by a vegetable patch that nobody is watching. She seems to have spotted something to eat there."
+        ],
+        "coast": [
+          "Your pet slows her pace and tilts her head to one side, intrigued by a few plants growing at the water's edge. She seems to have spotted something to eat there."
+        ],
+        "settlement": [
+          "Your pet slows her pace and tilts her head to one side, intrigued by a vegetable garden, just behind a fence. She seems to have spotted something to eat there."
+        ]
+      },
+      "meat_male": {
+        "forest": [
+          "Your companion stops dead in his tracks, muscles tense, eyes fixed on a bush that has just moved. His lips curl up slightly. He's obviously spotted something appetizing..."
+        ],
+        "mountain": [
+          "Your companion stops dead in his tracks, muscles tense, eyes fixed on a shadow between two rocks. His lips curl up slightly. He's obviously spotted something appetizing..."
+        ],
+        "desert": [
+          "Your companion stops dead in his tracks, muscles tense, eyes fixed on a hole in the sand. His lips curl up slightly. He's obviously spotted something appetizing..."
+        ],
+        "swamp": [
+          "Your companion stops dead in his tracks, muscles tense, staring with an intense, predatory gaze at a body of water shimmering under the setting sun. His lips curl up slightly, revealing sharp fangs, as he sniffs the air with absolute concentration. He's obviously spotted prey..."
+        ],
+        "ruins": [
+          "Your companion stops dead in his tracks, muscles tense, eyes fixed on a hole at the foot of an old wall. His lips curl up slightly. He's obviously spotted something appetizing..."
+        ],
+        "plains": [
+          "Your companion stops dead in his tracks, muscles tense, eyes fixed on the tall grass, which has just moved. His lips curl up slightly. He's obviously spotted something appetizing..."
+        ],
+        "coast": [
+          "Your companion stops dead in his tracks, muscles tense, staring with an intense, predatory gaze at a body of water shimmering under the setting sun. His lips curl up slightly, revealing sharp fangs, as he sniffs the air with absolute concentration. He's obviously spotted prey..."
+        ],
+        "settlement": [
+          "Your companion stops dead in his tracks, muscles tense, eyes fixed on the open window of a kitchen. His lips curl up slightly. He's obviously spotted something appetizing..."
+        ]
+      },
+      "meat_female": {
+        "forest": [
+          "Your faithful beast stops dead in her tracks, muscles tense, eyes fixed on a bush that has just moved. Her lips curl up slightly. She's obviously spotted something appetizing..."
+        ],
+        "mountain": [
+          "Your faithful beast stops dead in her tracks, muscles tense, eyes fixed on a shadow between two rocks. Her lips curl up slightly. She's obviously spotted something appetizing..."
+        ],
+        "desert": [
+          "Your faithful beast stops dead in her tracks, muscles tense, eyes fixed on a hole in the sand. Her lips curl up slightly. She's obviously spotted something appetizing..."
+        ],
+        "swamp": [
+          "Your faithful beast stops dead in her tracks, muscles taut, staring with an intense, predatory gaze at a body of water shimmering under the setting sun. Her lips curl up slightly, revealing sharp fangs, as she sniffs the air with absolute concentration. She's obviously spotted prey..."
+        ],
+        "ruins": [
+          "Your faithful beast stops dead in her tracks, muscles tense, eyes fixed on a hole at the foot of an old wall. Her lips curl up slightly. She's obviously spotted something appetizing..."
+        ],
+        "plains": [
+          "Your faithful beast stops dead in her tracks, muscles tense, eyes fixed on the tall grass, which has just moved. Her lips curl up slightly. She's obviously spotted something appetizing..."
+        ],
+        "coast": [
+          "Your faithful beast stops dead in her tracks, muscles taut, staring with an intense, predatory gaze at a body of water shimmering under the setting sun. Her lips curl up slightly, revealing sharp fangs, as she sniffs the air with absolute concentration. She's obviously spotted prey..."
+        ],
+        "settlement": [
+          "Your faithful beast stops dead in her tracks, muscles tense, eyes fixed on the open window of a kitchen. Her lips curl up slightly. She's obviously spotted something appetizing..."
+        ]
+      }
+    },
+    "outcomes": {
+      "found_by_player_male": {
+        "forest": [
+          "You cautiously approach and, after pushing aside the branches and meticulously searching every nook and cranny for **{{time}}** {emote:effects.occupied}, you finally get your hands on **{{foodName}}**. You offer it to your companion, who accepts it gratefully and devours the gift with satisfied growls."
+        ]
+      },
+      "found_by_player_female": {
+        "forest": [
+          "You approach cautiously and, after pushing aside the branches and meticulously searching the nooks and crannies for **{{time}}** {emote:effects.occupied}, you finally lay your hands on **{{foodName}}**. You offer it to your faithful friend, who accepts it gratefully, devouring her gift with grunts of satisfaction."
+        ]
+      },
+      "found_by_pet_male": {
+        "forest": [
+          "Your pet takes off with a nimble leap and disappears for a moment into the thicket. He soon returns to you with a proud, triumphant trot, holding **{{foodName}}** delicately between his fangs. His eyes shine with pride as he settles down to savor his find with enthusiastic chewing noises."
+        ]
+      },
+      "found_by_pet_female": {
+        "forest": [
+          "Your creature takes off with a nimble leap and disappears for a moment into the thicket. She soon returns to you with a proud, triumphant trot, holding **{{foodName}}** delicately between her fangs. Her eyes sparkle with pride as she settles down to savor her find with enthusiastic chewing noises."
+        ]
+      },
+      "found_anyway_male": {
+        "forest": [
+          "Just as you're about to set off on your merry way, your faithful companion suddenly leaps into the surrounding bushes. He emerges victoriously with **{{foodName}}** which he gobbles up on the spot with a voracious appetite, his tail wagging with contentment."
+        ],
+        "plains": [
+          "Just as you're about to set off on your merry way, your faithful companion suddenly leaps into the surrounding bushes. He emerges victoriously with **{{foodName}}** which he gobbles up on the spot with a voracious appetite, his tail wagging with contentment."
+        ]
+      },
+      "found_anyway_female": {
+        "forest": [
+          "Just as you're about to set off on your way with no further concern for this distraction, your faithful friend suddenly leaps into the surrounding bushes. She emerges victoriously with **{{foodName}}** which she gobbles up on the spot with a voracious appetite, her tail wagging with contentment."
+        ],
+        "plains": [
+          "Just as you're about to set off on your way with no further concern for this distraction, your faithful friend suddenly leaps into the surrounding bushes. She emerges victoriously with **{{foodName}}** which she gobbles up on the spot with a voracious appetite, her tail wagging with contentment."
+        ]
+      },
+      "player_failed": {
+        "forest": [
+          "You spend **{{time}}** {emote:effects.occupied} of grueling effort meticulously scouring the surroundings, pushing aside brambles and thorns, turning over stones and rotten stumps, but despite all your relentless efforts, you find nothing of any worth. The time invested proves as futile as a treasure hunt in an empty chest."
+        ]
+      },
+      "pet_failed_male": {
+        "forest": [
+          "Your companion dashes off determinedly into the thicket, only to return a few moments later with a ponderous gait, ears low and tail hanging low. His disappointed look and plaintive whimpers betray his failure: the trail has proved fruitless and his efforts have produced nothing but bitterness."
+        ]
+      },
+      "pet_failed_female": {
+        "forest": [
+          "Your friend bolts determinedly into the thicket, only to return a few moments later with a ponderous gait, ears low and tail hanging low. Her disappointed look and plaintive whimpers betray her failure: the trail has proved fruitless and her efforts have produced nothing but bitterness."
+        ]
+      }
+    },
+    "foodNames": {
+      "badSmell": {
+        "swamp": [
+          "a dead fish with greenish scales floating in a stagnant pond"
+        ]
+      },
+      "goodSmell": {
+        "ruins": [
+          "a chocolate éclair abandoned on a low stone wall"
+        ],
+        "plains": [
+          "a sweet, juicy pear from an abandoned orchard"
+        ],
+        "settlement": [
+          "a chocolate éclair abandoned on a low stone wall"
+        ]
+      },
+      "vegetarian": {
+        "forest": [
+          "a handful of wild berries bursting with sweet juice",
+          "a coppery forest mushroom growing under an old oak tree",
+          "a vermilion apple fallen from a solitary apple tree",
+          "hazelnuts freshly fallen from their spiny husks",
+          "edible fern shoots in spring"
+        ],
+        "mountain": [
+          "a handful of blueberries that were growing between two rocks"
+        ],
+        "desert": [
+          "a handful of perfectly ripe dates",
+          "a piece of juicy cactus, without a single spine"
+        ],
+        "swamp": [
+          "a tender, sweet reed stalk"
+        ],
+        "ruins": [
+          "a ripe fig, fallen from a tree growing among the old stones"
+        ],
+        "plains": [
+          "a handful of wild berries bursting with sweet juice",
+          "a vermilion apple fallen from a solitary apple tree",
+          "a golden corncob left in a field after harvesting",
+          "crisp lettuce leaves torn from a vegetable garden"
+        ],
+        "coast": [
+          "a clump of very fresh seaweed"
+        ],
+        "settlement": [
+          "crisp lettuce leaves torn from a vegetable garden"
+        ]
+      },
+      "meat": {
+        "forest": [
+          "a silver fish still wriggling in the clear waters of a stream"
+        ],
+        "desert": [
+          "a lizard dozing on a warm stone"
+        ],
+        "swamp": [
+          "a nice plump frog"
+        ],
+        "coast": [
+          "a silver fish still wriggling in the clear waters of a stream",
+          "a handful of mussels, still closed"
+        ],
+        "settlement": [
+          "a slice of smoked ham hanging in an open storeroom"
+        ]
+      }
+    }
+  },
+  "badPet": {
+    "intro_male": {
+      "forest": [
+        "A tree grumbles as you walk by. A dwarf with a beard full of leaves climbs down from it as soon as he spots **{{pet}}**. Moltiar picks up a big branch and weighs it in his hand, staring at your companion."
+      ],
+      "mountain": [
+        "Emerging from behind a rock formation, a crazy-looking dwarf plants himself in front of you, blocking your path. His right hand bears the scars of an ancient bite. He stares at **{{pet}}** with burning hatred and draws a chipped dagger. Moltiar grumbles that, unlike his brother Talvar, he knows a nuisance when he sees one.",
+        "A guttural growl startles you. A burly dwarf emerges from a crevice, his braided beard rattling with bone beads. As soon as he spots **{{pet}}**, his face twists in disgust. He points an accusing finger at you, his other hand firmly gripping a rusty axe.",
+        "The clatter of a rolling stone alerts you to a presence. A massive dwarf emerges from the shadows of a rocky overhang, immediately scrutinizing **{{pet}}** with palpable animosity. The scars on his forearms bear witness to past painful encounters. He brandishes a club with a gesture heavy with menace.",
+        "The smell of earth and rancid sweat reaches you before you even see the assailant. A dwarf emerges from a crevice, his skin tanned by the sun, his calloused hands clasped around a pickaxe. His gaze falls on **{{pet}}** and a cold rage distorts his features. He spits that his idiot brother should see what those critters have done to him.",
+        "The ground trembles slightly beneath your feet, announcing the approach of a massive presence. An imposing dwarf, wider than he is tall, emerges from a rockslide. His gaze sweeps along the path, settling on **{{pet}}** with incandescent hatred. His arm muscles twitch as he lifts a heavy blacksmith's mallet."
+      ],
+      "desert": [
+        "A dune shakes itself in front of you: a dwarf was resting in it, buried up to his beard. Moltiar spits out some sand, discovers **{{pet}}** and immediately loses his good mood. He grabs his shovel and marches straight toward your companion."
+      ],
+      "swamp": [
+        "A dwarf covered in mud up to the waist wades toward you, cursing. Moltiar is already blaming the frogs for all his misfortunes, and the sight of **{{pet}}** doesn't help. He brandishes an oar, but there is no boat in sight."
+      ],
+      "ruins": [
+        "Sitting on an old wall, a dwarf is throwing its stones away one by one. On spotting **{{pet}}**, Moltiar keeps the next one in his hand and weighs it with a nasty smile. Your companion cowers behind you."
+      ],
+      "plains": [
+        "A dwarf is striding across the plain, chased by three sheep that seem to like him a lot. Moltiar escapes them, comes face to face with **{{pet}}** and explodes: that's one beast too many. He raises his stick at your companion."
+      ],
+      "coast": [
+        "A dwarf is fishing by the water, an empty bucket beside him. Moltiar turns around, spots **{{pet}}** and finally has his culprit: this is the beast that is scaring the fish away. He puts down his rod and picks up his club."
+      ],
+      "settlement": [
+        "A dwarf is going from house to house demanding a ban on animals, and nobody is listening to him. Moltiar turns around, spots **{{pet}}** and finally has someone to talk to. He rolls up his sleeves."
+      ]
+    },
+    "intro_female": {
+      "forest": [
+        "A tree grumbles as you walk by. A dwarf with a beard full of leaves climbs down from it as soon as he spots **{{pet}}**. Moltiar picks up a big branch and weighs it in his hand, staring at your friend."
+      ],
+      "mountain": [
+        "Emerging from behind a rock formation, a crazy-looking dwarf plants himself in front of you, blocking your path. His right hand bears the scars of an ancient bite. He stares at **{{pet}}** with burning hatred and draws a chipped dagger. Moltiar grumbles that, unlike his brother Talvar, he knows a nuisance when he sees one.",
+        "A guttural growl startles you. A burly dwarf emerges from a crevice, his braided beard rattling with bone beads. As soon as he spots **{{pet}}**, his face twists in disgust. He points an accusing finger at you, his other hand firmly gripping a rusty axe.",
+        "The clatter of a rolling stone alerts you to a presence. A massive dwarf emerges from the shadows of a rocky overhang, immediately scrutinizing **{{pet}}** with palpable animosity. The scars on his forearms bear witness to past painful encounters. He brandishes a club with a gesture heavy with menace.",
+        "The smell of earth and rancid sweat reaches you before you even see the assailant. A dwarf emerges from a crevice, his skin tanned by the sun, his calloused hands clasped around a pickaxe. His gaze falls on **{{pet}}** and a cold rage distorts his features. He spits that his idiot brother should see what those critters have done to him.",
+        "The ground trembles slightly beneath your feet, announcing the approach of a massive presence. An imposing dwarf, wider than he is tall, emerges from a rockslide. His gaze sweeps along the path, settling on **{{pet}}** with incandescent hatred. His arm muscles twitch as he lifts a heavy blacksmith's mallet."
+      ],
+      "desert": [
+        "A dune shakes itself in front of you: a dwarf was resting in it, buried up to his beard. Moltiar spits out some sand, discovers **{{pet}}** and immediately loses his good mood. He grabs his shovel and marches straight toward your friend."
+      ],
+      "swamp": [
+        "A dwarf covered in mud up to the waist wades toward you, cursing. Moltiar is already blaming the frogs for all his misfortunes, and the sight of **{{pet}}** doesn't help. He brandishes an oar, but there is no boat in sight."
+      ],
+      "ruins": [
+        "Sitting on an old wall, a dwarf is throwing its stones away one by one. On spotting **{{pet}}**, Moltiar keeps the next one in his hand and weighs it with a nasty smile. Your friend cowers behind you."
+      ],
+      "plains": [
+        "A dwarf is striding across the plain, chased by three sheep that seem to like him a lot. Moltiar escapes them, comes face to face with **{{pet}}** and explodes: that's one beast too many. He raises his stick at your friend."
+      ],
+      "coast": [
+        "A dwarf is fishing by the water, an empty bucket beside him. Moltiar turns around, spots **{{pet}}** and finally has his culprit: this is the beast that is scaring the fish away. He puts down his rod and picks up his club."
+      ],
+      "settlement": [
+        "A dwarf is going from house to house demanding a ban on animals, and nobody is listening to him. Moltiar turns around, spots **{{pet}}** and finally has someone to talk to. He rolls up his sleeves."
+      ]
+    },
+    "outcomes": {
+      "hide": {
+        "success_male": {
+          "mountain": [
+            "You quickly spot an indentation in the rocks and conceal **{{pet}}** before the dwarf notices. The dwarf, no longer seeing the beast, loses interest and grumbles away. Your companion appreciates your discretion."
+          ]
+        },
+        "success_female": {
+          "mountain": [
+            "You quickly spot an indentation in the rocks and conceal **{{pet}}** before the dwarf notices her. The dwarf, no longer seeing the beast, loses interest and grumbles away. Your friend appreciates your discretion."
+          ]
+        }
+      }
+    }
+  },
+  "findMaterial": {
+    "typesStories": {
+      "wood": {
+        "forest": [
+          "you come across a grove of trees with sturdy trunks and supple branches, perfect for collecting wood. You take your axe and start cutting wood."
+        ],
+        "mountain": [
+          "a tree twisted by the wind has fallen across the path. You take your axe and chop up what you can carry."
+        ],
+        "desert": [
+          "you find the remains of a wagon half buried in the sand. Its wood is nice and dry, and you take off the best planks."
+        ],
+        "swamp": [
+          "an old jetty is sinking into the mud. You salvage its planks before it disappears altogether."
+        ],
+        "ruins": [
+          "an old roof has collapsed between the walls. You search the rubble and pull out a few beams that are still sound."
+        ],
+        "plains": [
+          "lightning has felled a tree in the middle of a field. The farmer lets you take what you want, and you get out your axe."
+        ],
+        "coast": [
+          "you find driftwood left by the water, dry and solid. You pick out the finest pieces."
+        ],
+        "settlement": [
+          "a local is demolishing his old barn and invites you to help yourself. You pick out the best planks."
+        ]
+      },
+      "metal": {
+        "forest": [
+          "an old rusty trap is still attached to a tree trunk. You set it off with a stick, then take it apart to keep the metal."
+        ],
+        "mountain": [
+          "you discover a sparkling mineral vein in a rocky wall, ideal for metal extraction. You pull out your pickaxe and start mining the ore from the rock wall."
+        ],
+        "desert": [
+          "an old suit of armor is sticking out of the sand. Its owner is no longer inside, and you salvage the metal."
+        ],
+        "swamp": [
+          "a cart wheel is sticking out of the mud. You remove its iron rim and keep the metal that can still be used."
+        ],
+        "ruins": [
+          "an old door is lying among the stones. You tear off its fittings and keep the metal that can still be used."
+        ],
+        "plains": [
+          "the blade of a broken plow is sticking out of the ground. You dig it out and keep the metal that can still be used."
+        ],
+        "coast": [
+          "a rusty anchor is lying at the water's edge. You break off the pieces you can carry."
+        ],
+        "settlement": [
+          "a local is getting rid of a pile of old rusty tools. You sort through the scrap and keep the metal that can still be used."
+        ]
+      },
+      "rope": {
+        "desert": [
+          "you find a tent buried in the sand, with nobody inside. You salvage its ropes and canvas."
+        ],
+        "coast": [
+          "you find an old net washed up at the water's edge. You untangle it and keep the strongest ropes."
+        ]
+      },
+      "magic": {
+        "ruins": [
+          "runes are glowing faintly on an old stone. You search the surrounding area for magical components."
+        ]
+      },
+      "poison": {
+        "forest": [
+          "you spot a ring of mushrooms in colors far too bright to be edible. You harvest them carefully."
+        ],
+        "desert": [
+          "you discover a nest of scorpions under a stone. You collect their venom extremely carefully."
+        ],
+        "swamp": [
+          "you spot poisonous plants with glossy leaves and colorful flowers, as well as a pool of water, perfect for harvesting toxic substances. You collect the poisoned elements with care."
+        ]
+      }
+    }
+  },
+  "expeditionAdvice": {
+    "expeditionBonus": {
+      "pointsAndItem": {
+        "forest": [
+          "Velanna emerges from the thicket and watches you approvingly. She senses the link between you and **{{pet}}** through the $t(models:talisman.anchor). She reaches into her bag and pulls out an object, which she hands to you: a memento of her own past expeditions, to thank you for your trust. You gain **{{bonusPoints}} {emote:unitValues.score}**!"
+        ]
+      }
+    },
+    "advice": {
+      "forest": [
+        "You discover Velanna sitting on a stump, sharpening her dagger with methodical gestures. Her gaze falls on you and she greets you nonchalantly. She deigns to explain that prolonged expeditions bring more rewards, but deplete your guild's food reserves more quickly. She tests the edge of her blade on her thumb, then disappears between the trees.",
+        "Velanna emerges from behind a tree, startling you. Her eyes scan yours intently as she reveals an essential truth: a pet's affection determines its resistance to danger. She explains that the stronger the bond between master and beast, the greater the chances of success. She dusts off her leather tunic and leaves without looking back, leaving you to assimilate this lesson.",
+        "Velanna appears at the bend in a path, holding a $t(models:talisman.clone) glittering faintly in her palm. She twirls it between her calloused fingers, her eyes lost in the void. She confides in you that some masters, after years of practice, manage to create a spectral double of their companion, allowing it to fight alongside them while exploring distant lands. She closes her fist on the artifact and disappears into the shadows of the trees.",
+        "You discover Velanna kneeling by a stream, tracing ancestral symbols in the damp mud. She looks up at you, surprised by your intrusion, but decides to share a rare secret. She tells you that the most accomplished adventurers have discovered the art of cloning: their pets can exist in two places simultaneously, exploring the world while protecting their master in battle. She briskly erases her drawings and silently walks away.",
+        "Velanna emerges from the thicket, her face grave. She approaches you and warns you that pets dream of adventure as soon as an expedition begins. She tells you that canceling preparations or calling the beast back mid-journey breaks this sacred promise. She sticks her finger in your chest and warns you that every betrayal leaves a scar on your companion's heart, and that the wound deepens with every disappointment."
+      ],
+      "mountain": [
+        "At the bend in a rocky path, you spot Velanna crouched atop a rock, scanning the horizon. Her sharp gaze settles on you, and she deigns to come down from her perch. She teaches you that terrain influences expedition rewards: mountains hold riches, forests forge experience, while exploring swamps will please the king. She walks away silently, leaving you to ponder her words."
+      ],
+      "swamp": [
+        "You discover Velanna kneeling by a stream, tracing ancestral symbols in the damp mud. She looks up at you, surprised by your intrusion, but decides to share a rare secret. She tells you that the most accomplished adventurers have discovered the art of cloning: their pets can exist in two places simultaneously, exploring the world while protecting their master in battle. She briskly erases her drawings and silently walks away."
+      ],
+      "plains": [
+        "Velanna emerges from the tall grass, looking serious, staring at the guild emblem on your tunic. She reminds you of its importance, as it gives you access to a stock of food to fill your pet's belly during expeditions. After all, your pet will need to refuel regularly to carry out its mission!"
+      ]
+    }
+  },
+  "altar": {
+    "intro": {
+      "forest": [
+        "at the bend in a mist-drenched path, a golden sheen draws your gaze to a stone altar crowned with runes pulsing with an ancient glow. An oracle with his face hidden beneath a dark linen veil stands there, motionless as a statue. The air crackles with ancient energy as he tells you that the travelers' pot amounts to **{{poolAmount, number}}** {{moneyEmote}} out of the **{{poolThreshold, number}}** {{moneyEmote}} needed for the invocation.",
+        "an unearthly glow filters through the foliage, guiding you to a forgotten clearing where stands an altar of gold-veined granite. The surrounding candles burn without flickering, as if the wind itself dared not disturb this sacred place. The oracle who watches over the altar makes a welcoming gesture and tells you that the collective pot has reached **{{poolAmount, number}}** {{moneyEmote}} out of the **{{poolThreshold, number}}** {{moneyEmote}} required to awaken a blessing."
+      ],
+      "mountain": [
+        "an altar carved into the rock awaits you at the end of a climb. The oracle who watches over it gives you time to catch your breath, then tells you that the travelers' pot amounts to **{{poolAmount, number}}** {{moneyEmote}} out of the **{{poolThreshold, number}}** {{moneyEmote}} needed for the invocation."
+      ],
+      "desert": [
+        "the wind blows the sand away and slowly uncovers a stone altar, whose runes are still glowing. A veiled oracle sweeps its steps without hurrying, used to starting over. He tells you that the travelers' pot amounts to **{{poolAmount, number}}** {{moneyEmote}} out of the **{{poolThreshold, number}}** {{moneyEmote}} needed for the invocation."
+      ],
+      "swamp": [
+        "at the bend in a mist-drenched path, a golden sheen draws your gaze to a stone altar crowned with runes pulsing with an ancient glow. An oracle with his face hidden beneath a dark linen veil stands there, motionless as a statue. The air crackles with ancient energy as he tells you that the travelers' pot amounts to **{{poolAmount, number}}** {{moneyEmote}} out of the **{{poolThreshold, number}}** {{moneyEmote}} needed for the invocation."
+      ],
+      "ruins": [
+        "ancient whispers seem to emanate from the stone itself as you discover a solitary altar, encircled by ivy and pale crystals. A veiled-eyed oracle stands before it, palms open to the sky. Without so much as a glance, he tells you that to date, **{{poolAmount, number}}** {{moneyEmote}} of the **{{poolThreshold, number}}** {{moneyEmote}} needed have been deposited in the hollow of the altar."
+      ],
+      "plains": [
+        "a stone altar stands alone in the middle of the grass, and no animal grazes around it. The oracle who watches over it tells you that the travelers' pot amounts to **{{poolAmount, number}}** {{moneyEmote}} out of the **{{poolThreshold, number}}** {{moneyEmote}} needed for the invocation."
+      ],
+      "coast": [
+        "a stone altar stands at the water's edge, its runes reflected on the surface. The veiled oracle who watches over it tells you that the travelers' pot amounts to **{{poolAmount, number}}** {{moneyEmote}} out of the **{{poolThreshold, number}}** {{moneyEmote}} needed for the invocation."
+      ],
+      "settlement": [
+        "a stone altar stands away from the houses, and the locals have covered it with flowers. The oracle who watches over it tells you that the travelers' pot amounts to **{{poolAmount, number}}** {{moneyEmote}} out of the **{{poolThreshold, number}}** {{moneyEmote}} needed for the invocation."
+      ]
+    }
+  },
+  "farmer": {
+    "stories": {
+      "forest": [
+        "a farmer comes out of the woods with a basket of vegetables, followed by a rabbit full of hope. She would rather you were the one to enjoy them. "
+      ],
+      "mountain": [
+        "a farmer is climbing the slope with a basket of vegetables on each arm. Her name is Mylène, and she would rather give you some than carry everything to the top. "
+      ],
+      "swamp": [
+        "a farmer is pushing her wheelbarrow through the mud, and the wheelbarrow won't go any further. You help her get it out, and she insists on thanking you. "
+      ],
+      "ruins": [
+        "a farmer is growing a few rows of vegetables between some old walls, out of the wind. She is so proud of her harvest that she insists on sharing it. "
+      ],
+      "plains": [
+        "you're crossing a lush green field when a sturdy farmer, with earthy hands and a broad smile, calls out to you from her plot. She introduces herself as Mylène and insists that you taste the fruit of her labor, categorically refusing to let you leave empty-handed. ",
+        "as you walk along a carefully tended vegetable garden, you catch sight of a farmer harvesting her crops. On seeing you, she wipes her forehead with the back of her hand and trots over to you, arms laden with provisions. ",
+        "you almost trip over a basket lying in the middle of the path. A farmer pops out from behind a hedge, laughing her head off, and explains that she always leaves baskets of vegetables for passing travelers. "
+      ],
+      "coast": [
+        "a farmer is rinsing her vegetables at the water's edge and beckons you over. She says her name is Mylène and that she got carried away with her planting this year. "
+      ],
+      "settlement": [
+        "a farmer is on her way back from the market with unsold vegetables. She would rather give them to you than take them back home. "
+      ]
+    }
+  },
+  "gardener": {
+    "stories": {
+      "first": {
+        "forest": [
+          "you spot a man kneeling at the foot of a tree, fingers plunged into the earth. He stands up when he sees you, brushes off his knees and greets you warmly. He says he is called Théobald and dedicates his life to the art of gardening. ",
+          "you almost step on seedlings carefully arranged at the edge of the path. An old man springs out of a nearby bush, pretending to be outraged, before bursting into laughter. He introduces himself as Théobald, master traveling gardener. "
+        ],
+        "mountain": [
+          "an old man is hanging from a rock, one hand reaching for a little flower. He climbs back down without it, but delighted to have seen it, and introduces himself as Théobald, a wandering gardener. "
+        ],
+        "desert": [
+          "an old man is watering a cactus drop by drop. He introduces himself as Théobald, a wandering gardener, and explains that desert plants are the most polite: they never ask for anything. "
+        ],
+        "swamp": [
+          "an old man is wading through the mud, pants rolled up, talking to some reeds. He introduces himself as Théobald, a wandering gardener, and advises you to lower your voice, because they are shy. "
+        ],
+        "ruins": [
+          "an old man is planting flowers in the cracks of an old wall. He introduces himself as Théobald, a wandering gardener, and assures you that the stones get less bored that way. "
+        ],
+        "plains": [
+          "you spot a man kneeling at the foot of a tree, fingers plunged into the earth. He stands up when he sees you, brushes off his knees and greets you warmly. He says he is called Théobald and dedicates his life to the art of gardening. ",
+          "you almost step on seedlings carefully arranged at the edge of the path. An old man springs out of a nearby bush, pretending to be outraged, before bursting into laughter. He introduces himself as Théobald, master traveling gardener. "
+        ],
+        "coast": [
+          "an old man fills his watering can at the water's edge, empties it over a plant and starts again. He introduces himself as Théobald, a wandering gardener, and takes advantage of your arrival to have a break. "
+        ],
+        "settlement": [
+          "an old man is pruning the rose bushes of a house that is clearly not his. He introduces himself as Théobald, a wandering gardener, and explains that he couldn't help himself. "
+        ]
+      },
+      "recurring": {
+        "forest": [
+          "you spot a man kneeling at the foot of a tree, fingers plunged into the earth. Théobald stands up when he sees you, brushes off his knees and greets you warmly. ",
+          "you almost step on seedlings carefully arranged at the edge of the path. Théobald springs out of a nearby bush, pretending to be outraged, before bursting into laughter when he recognizes you. "
+        ],
+        "mountain": [
+          "Théobald is hanging from a rock, one hand reaching for a little flower. The old gardener climbs back down without it, but delighted to have seen it, and greets you warmly. "
+        ],
+        "desert": [
+          "Théobald is watering a cactus drop by drop. The old gardener explains that desert plants are the most polite: they never ask for anything. "
+        ],
+        "swamp": [
+          "Théobald is wading through the mud, pants rolled up, talking to some reeds. The old gardener advises you to lower your voice, because they are shy. "
+        ],
+        "ruins": [
+          "Théobald is planting flowers in the cracks of an old wall. The old gardener assures you that the stones get less bored that way. "
+        ],
+        "plains": [
+          "you spot a man kneeling at the foot of a tree, fingers plunged into the earth. Théobald stands up when he sees you, brushes off his knees and greets you warmly. ",
+          "you almost step on seedlings carefully arranged at the edge of the path. Théobald springs out of a nearby bush, pretending to be outraged, before bursting into laughter when he recognizes you. "
+        ],
+        "coast": [
+          "Théobald fills his watering can at the water's edge, empties it over a plant and starts again. The old gardener takes advantage of your arrival to have a break. "
+        ],
+        "settlement": [
+          "Théobald is pruning the rose bushes of a house that is clearly not his. The old gardener explains that he couldn't help himself. "
+        ]
+      }
+    }
+  },
+  "reputation": {
+    "legendary": {
+      "settlement": [
+        "you pass an inn. A child recognizes you and runs to tell everyone. You are given the best table and something to drink, and nobody wants your money."
+      ]
+    },
+    "beloved": {
+      "forest": [
+        "some woodcutters raise a hand and call you by name. They squeeze together to make room for you by their fire while you take a break."
+      ]
+    },
+    "wellKnown": {
+      "coast": [
+        "two washerwomen follow you with their eyes. You catch a few words: they were told about a favor you did, and they give you a nod."
+      ]
+    },
+    "illFamed": {
+      "settlement": [
+        "a mother calls her children back when she sees you coming. She closes the gate and waits until you are far away before letting them out again."
+      ]
+    }
+  },
+  "crater": {
+    "stories": {
+      "forest": [
+        "between **{{startMap}}** and **{{endMap}}**, fallen trees lead you to a smoking hole. At the bottom, among the glassy stones, you find:"
+      ]
+    }
+  },
+  "arenaVeteran": {
+    "levelTooLow_zero": {
+      "forest": [
+        "Brann ties a ribbon to a branch and asks you to jump up and catch it. You catch the branch, and it drops you into a bush. At level {{playerLevel}}, the spirit is there, but the rest has yet to come: he will be waiting for you at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "mountain": [
+        "Brann sends you to touch a rock, at the very top of the slope, and come back. By the time you return, he has had time for a nap. At level {{playerLevel}}, you are still short of breath: he will give you a task at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "desert": [
+        "Brann has you hold your guard in soft sand. You do not move, but you sink, and he has to pull you out by the arms. At level {{playerLevel}}, your footing needs work, and he will be waiting for you at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "swamp": [
+        "Brann has you cross a pond by jumping from stone to stone. The third is not a stone: it is a turtle, and it dives. At level {{playerLevel}}, you still lack a sharp eye. He will give you a task at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "ruins": [
+        "Brann draws a target on an old wall and asks you to hit it with a pebble. You hit the wall next to it, then the one opposite. At level {{playerLevel}}, you aim with a lot of imagination, and he will be waiting for you at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "plains": [
+        "Brann asks you to catch a sheep. After a while, it is the sheep that is chasing you. At level {{playerLevel}}, you run fast, but in the wrong direction: he will give you a task at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "coast": [
+        "Brann asks you to stand up in a boat without holding on. He does not touch anything, a small wave is enough, and he fishes you out by the collar. At level {{playerLevel}}, you do better on dry land. He will be waiting for you at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "settlement": [
+        "Brann asks you to walk through a group of children at play without being touched. You come out with two handprints on your back. At level {{playerLevel}}, you are still an easy target: he will give you a task at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ]
+    },
+    "levelTooLow_one": {
+      "forest": [
+        "Brann ties a ribbon to a branch and asks you to jump up and catch it. You catch the branch, and it drops you into a bush. At level {{playerLevel}}, the spirit is there, but the rest has yet to come: he will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "mountain": [
+        "Brann sends you to touch a rock, at the very top of the slope, and come back. By the time you return, he has had time for a nap. At level {{playerLevel}}, you are still short of breath: he will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "desert": [
+        "Brann has you hold your guard in soft sand. You do not move, but you sink, and he has to pull you out by the arms. At level {{playerLevel}}, your footing needs work, and he will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "swamp": [
+        "Brann has you cross a pond by jumping from stone to stone. The third is not a stone: it is a turtle, and it dives. At level {{playerLevel}}, you still lack a sharp eye. He will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "ruins": [
+        "Brann draws a target on an old wall and asks you to hit it with a pebble. You hit the wall next to it, then the one opposite. At level {{playerLevel}}, you aim with a lot of imagination, and he will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "plains": [
+        "Brann asks you to catch a sheep. After a while, it is the sheep that is chasing you. At level {{playerLevel}}, you run fast, but in the wrong direction: he will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "coast": [
+        "Brann asks you to stand up in a boat without holding on. He does not touch anything, a small wave is enough, and he fishes you out by the collar. At level {{playerLevel}}, you do better on dry land. He will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "settlement": [
+        "Brann asks you to walk through a group of children at play without being touched. You come out with two handprints on your back. At level {{playerLevel}}, you are still an easy target: he will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ]
+    },
+    "levelTooLow_other": {
+      "forest": [
+        "Brann ties a ribbon to a branch and asks you to jump up and catch it. You catch the branch, and it drops you into a bush. At level {{playerLevel}}, the spirit is there, but the rest has yet to come: he will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "mountain": [
+        "Brann sends you to touch a rock, at the very top of the slope, and come back. By the time you return, he has had time for a nap. At level {{playerLevel}}, you are still short of breath: he will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "desert": [
+        "Brann has you hold your guard in soft sand. You do not move, but you sink, and he has to pull you out by the arms. At level {{playerLevel}}, your footing needs work, and he will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "swamp": [
+        "Brann has you cross a pond by jumping from stone to stone. The third is not a stone: it is a turtle, and it dives. At level {{playerLevel}}, you still lack a sharp eye. He will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "ruins": [
+        "Brann draws a target on an old wall and asks you to hit it with a pebble. You hit the wall next to it, then the one opposite. At level {{playerLevel}}, you aim with a lot of imagination, and he will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "plains": [
+        "Brann asks you to catch a sheep. After a while, it is the sheep that is chasing you. At level {{playerLevel}}, you run fast, but in the wrong direction: he will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "coast": [
+        "Brann asks you to stand up in a boat without holding on. He does not touch anything, a small wave is enough, and he fishes you out by the collar. At level {{playerLevel}}, you do better on dry land. He will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "settlement": [
+        "Brann asks you to walk through a group of children at play without being touched. You come out with two handprints on your back. At level {{playerLevel}}, you are still an easy target: he will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ]
+    },
+    "reminder": {
+      "forest": [
+        "Brann is counting the trees under his breath, finger outstretched: one of them has apparently moved since earlier. You count them again with him, and none is missing. Reassured, he takes the opportunity to go over your task.",
+        "A squirrel runs off with Brann's spool of thread. By the time the two of you get it back, it has been around three trees. Brann winds it up again while talking to you about what you still have to do."
+      ],
+      "mountain": [
+        "Brann shouts his name into the mountains, and the echo answers. He turns around all the same, to make sure that nobody is calling him. When he spots you, he comes over for news.",
+        "Brann has settled at the very top of a rock, from where he watches both sides of the path. He saw you coming from far away and has had plenty of time to prepare his questions about your task."
+      ],
+      "desert": [
+        "Brann sweeps away his footprints in the sand with a broom, so that nobody can follow him. Yet you walk straight up to him, guided by the marks of the broom. A little put out, he changes the subject and talks to you about your task.",
+        "Brann has stretched a sheet of canvas between two poles and makes room for you underneath. He shakes out his bag, his hat, then his flask, and each time sand falls out. You make the most of this halt to go over things."
+      ],
+      "swamp": [
+        "The frogs suddenly fall silent, and Brann freezes: someone is coming. It is only you. He throws them a bit of bread to thank them for keeping watch, then wants to know how your task is going.",
+        "Brann is trying to fish his boot out of a pond with a stick. You pull with him, and up it comes, with a frog inside. He puts one back in the water, the other back on his foot, and reminds you what he expects of you."
+      ],
+      "ruins": [
+        "Brann is sitting in a corner between two old walls: here, nobody can come up behind him. A stone falls on his shoulder. He looks up, sighs, and would rather talk about your task while walking.",
+        "Brann has found the name of a forgotten champion, carved into an old stone. He blows the dust away so that it can be read, and stays silent for a moment. Then he gets up and talks to you about the work ahead of you."
+      ],
+      "plains": [
+        "The plain is wide open, you can see everyone coming from far away, and it puts Brann in a good mood. He waves at you until you reach him, then you talk about your task side by side.",
+        "Brann is apologizing to a scarecrow, which he had taken for Sorren. The hat has suffered. He straightens it, steps back to judge the effect, then turns to you to find out what you still have to do."
+      ],
+      "coast": [
+        "Brann fishes with his back to the water, to keep an eye on the path. You point out that his line is moving, but too late: it is gone, and the rod with it. You watch it drift away while talking about your task.",
+        "Brann has rinsed a spool of thread and winds it around your arms to dry it. You are now stuck at the water's edge for a while, and he takes the opportunity to remind you what he expects of you."
+      ],
+      "settlement": [
+        "The local children are playing at following Brann without being seen, and Brann is playing at not hearing them. He winks at you, lowers his voice so as not to spoil the game, and talks to you about your task.",
+        "A shutter slams, and Brann finds himself behind a barrel. A local woman helps him out, with the air of someone who is used to it. He dusts off his cape and acts as if nothing had happened: how is your task going?"
+      ]
+    },
+    "advice": {
+      "forest": [
+        "Brann teaches you to recognize the plants at the foot of the trees: this one for medicinal tea, that one for healing balm. He hesitates for a long time over the third, then tosses it over his shoulder.",
+        "Brann has hung a hammock between two trees, but a squirrel settled in before him. He offers it a nut, then two. You leave him sitting at the foot of the tree, beaten and in a very good mood."
+      ],
+      "mountain": [
+        "Brann is admiring the view, sitting at the edge of the drop, his back to the path. A stone tumbles down the slope, and he does not even turn around. He shows you a tiny dot, far below: it is supposedly Sorren, climbing up to demand his rematch.",
+        "Brann lets you have the most comfortable stone, out of the wind. According to him, one recovers better from a wound in a good bed than at the top of a mountain, and he recommends the way down."
+      ],
+      "desert": [
+        "Brann has built an arena out of sand, with its stands and two fighters made of twigs. The one wearing a little scrap of cloth wins every time. He lets you play Sorren.",
+        "Brann hands you his flask before he even greets you. The veil hides your weaknesses from others, but it does not cure them: he advises you to stop as soon as you feel unwell, and never to set out without water."
+      ],
+      "swamp": [
+        "Brann is playing the flute at the edge of a pond, and the frogs accompany him. It is out of tune from start to finish, but nobody seems to mind. At the end of the piece, he bows to his audience, which dives.",
+        "Brann is filling a pot with mud, which he says is excellent for wounds. To convince you, he puts some on his nose, and he sneezes for a long time. All things considered, he recommends healing balm instead."
+      ],
+      "ruins": [
+        "Brann is putting the stones of a collapsed wall back one by one. He thinks that old, damaged things deserve to be repaired, and he looks at you as he says it. You prefer to believe that he means the wall.",
+        "Brann is showing some travelers around a few old walls and making everything up as he goes. You learn that Sorren supposedly lost a fight there against a hen. You do not correct him."
+      ],
+      "plains": [
+        "Brann is lying in the grass, arms outstretched, where anyone could take him by surprise. A cow breathes into his ear. He pushes it away with one hand, without opening his eyes, and thanks it for its visit.",
+        "Brann is teaching a scarecrow to hold its guard. He finds it more gifted than Sorren, and above all less talkative. Before letting you go, he reminds you that the veil hides nothing when you are the one starting the fight."
+      ],
+      "coast": [
+        "Brann is floating on his back, his ears under water, hearing nothing of what goes on around him. You wave, he waves back and drifts along peacefully. Someone should tell him about the boat that is coming.",
+        "Brann has caught a tiny fish and invites you to share it. He cuts it in two, hesitates, and very seriously gives you the bigger half. You leave with an empty stomach, but a smile on your face."
+      ],
+      "settlement": [
+        "Brann is telling the local children about his fights. In his story, Sorren is as tall as a house and breathes fire. You are the one who defeats him, and not one of the children recognizes you.",
+        "Brann is back from the doctor's, in great shape and without a coin left. He recommends the address for serious cases, and a good bed for all the others."
+      ]
+    }
+  }
+}

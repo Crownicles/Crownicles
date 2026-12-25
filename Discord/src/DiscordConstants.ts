@@ -3,9 +3,16 @@ import {
 } from "../../Lib/src/types/TimeTypes";
 
 export abstract class DiscordConstants {
+	static readonly MAX_MESSAGE_COMPONENTS = 40;
+
+	/** Time the astronomer spends watching the sky before telling what they see */
+	static readonly ASTRONOMER_SEARCH_DELAY_MS = 5000;
+
 	static MAX_BUTTONS_PER_ROW = 5;
 
 	static MAX_BUTTON_LABEL_LENGTH = 80;
+
+	static MAX_SELECT_OPTION_LABEL_LENGTH = 100;
 
 	static MAX_SELECT_MENU_OPTIONS = 25;
 
@@ -134,7 +141,8 @@ export abstract class DiscordConstants {
 			es: "CONFIRMAR QUE DESEO ELIMINAR MI CUENTA Y QUE NO PODRÉ RECUPERARLA",
 			de: "BESTÄTIGEN DASS ICH MEIN KONTO LÖSCHEN MÖCHTE UND DASS ICH ES NICHT WIEDERHERSTELLEN KANN",
 			it: "CONFERMARE CHE DESIDERO ELIMINARE IL MIO ACCOUNT E CHE NON POTRÒ RECUPERARLO",
-			pt: "CONFIRMAR QUE DESEJO EXCLUIR MINHA CONTA E QUE NÃO PODEREI RECUPERÁ-LA"
+			pt: "CONFIRMAR QUE DESEJO EXCLUIR MINHA CONTA E QUE NÃO PODEREI RECUPERÁ-LA",
+			id: "KONFIRMASI BAHWA SAYA INGIN MENGHAPUS AKUN SAYA DAN BAHWA SAYA TIDAK AKAN BISA MEMULIHKANNYA"
 		} as Record<string, string>
 	};
 

@@ -12,6 +12,7 @@ import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { MainItemDetails } from "../../../Lib/src/types/MainItemDetails";
 import { SupportItemDetails } from "../../../Lib/src/types/SupportItemDetails";
 import { ItemWithDetails } from "../../../Lib/src/types/ItemWithDetails";
+import { formatAffectionsCuredBy } from "./AlterationDisplayUtils";
 
 type ValueStatParam = {
 	baseValue: number;
@@ -87,10 +88,7 @@ export class DiscordItemUtils {
 	}
 
 	static getPotionField(displayPacket: SupportItemDetails, lng: Language): EmbedField {
-		const natureValue = i18n.t(`items:potionsNatures.${displayPacket.nature}`, {
-			lng,
-			power: displayPacket.nature === ItemNature.TIME_SPEEDUP ? minutesDisplayIntl(displayPacket.power, lng) : displayPacket.power
-		});
+		const natureValue = DiscordItemUtils.getPotionNatureDisplay(displayPacket, lng);
 		return DiscordItemUtils.getClassicItemField(
 			"potions",
 			DisplayUtils.getItemIcon({
@@ -139,12 +137,16 @@ export class DiscordItemUtils {
 			: powerDisplay;
 	}
 
-	static getPotionNatureDisplay(nature: ItemNature, power: number, lng: Language): string {
-		return i18n.t(`items:potionsNatures.${nature}`, {
+	/**
+	 * What the potion does: its power, or the affections a remedy cures
+	 */
+	static getPotionNatureDisplay(potion: Pick<SupportItemDetails, "nature" | "power" | "remedy">, lng: Language): string {
+		return i18n.t(`items:potionsNatures.${potion.nature}`, {
 			lng,
-			power: nature === ItemNature.TIME_SPEEDUP
-				? minutesDisplayIntl(power, lng)
-				: power
+			power: potion.nature === ItemNature.TIME_SPEEDUP
+				? minutesDisplayIntl(potion.power, lng)
+				: potion.power,
+			...potion.remedy ? { affections: formatAffectionsCuredBy(potion.remedy, lng) } : {}
 		});
 	}
 

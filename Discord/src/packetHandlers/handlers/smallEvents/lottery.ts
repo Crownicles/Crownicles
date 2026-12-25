@@ -3,7 +3,11 @@ import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { MessagesUtils } from "../../../utils/MessagesUtils";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../../utils/MoneyDisplayUtils";
 import i18n from "../../../translations/i18n";
+import { withKarmaTrend } from "../../../utils/KarmaDisplayUtils";
 import {
 	SmallEventLotteryLosePacket,
 	SmallEventLotteryNoAnswerPacket,
@@ -26,7 +30,7 @@ export default class LotterySmallEventHandler {
 
 
 	@packetHandler(SmallEventLotteryPoorPacket)
-	async smallEventLotteryPoor(context: PacketContext, _packet: SmallEventLotteryPoorPacket): Promise<void> {
+	async smallEventLotteryPoor(context: PacketContext, packet: SmallEventLotteryPoorPacket): Promise<void> {
 		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 		if (!interaction) {
 			return;
@@ -36,7 +40,7 @@ export default class LotterySmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"lottery",
-					i18n.t("smallEvents:lottery.poor", { lng }),
+					withKarmaTrend(i18n.t("smallEvents:lottery.poor", { lng }), packet.karma, lng),
 					MessagesUtils.getClickUser(context) ?? interaction.user,
 					lng
 				)
@@ -79,6 +83,10 @@ export default class LotterySmallEventHandler {
 		}
 		const lng = context.discord!.language;
 		const lostTimeDisplay = i18n.formatDuration(packet.lostTime, lng);
+		const reward = i18n.t(`smallEvents:lottery.rewardTypeText.${packet.winReward}`, {
+			lng,
+			reward: baseMoney(packet.winAmount, packet.moneyBlessingBonus)
+		});
 		await MessagesUtils.editClickReply(context, {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
@@ -87,10 +95,7 @@ export default class LotterySmallEventHandler {
 						lng,
 						lostTime: packet.lostTime,
 						lostTimeDisplay
-					}) + i18n.t(`smallEvents:lottery.rewardTypeText.${packet.winReward}`, {
-						lng,
-						reward: packet.winAmount
-					}),
+					}) + withMoneyBlessing(reward, packet.moneyBlessingBonus, lng),
 					MessagesUtils.getClickUser(context) ?? interaction.user,
 					lng
 				)

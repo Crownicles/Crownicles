@@ -1,6 +1,7 @@
 import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
+import { FightAffectedStats } from "../../types/FightAffection";
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandFightStatusPacket extends CrowniclesPacket {
@@ -23,6 +24,9 @@ export class CommandFightStatusPacket extends CrowniclesPacket {
 			maxBreath: number;
 			breathRegen: number;
 		};
+
+		// Stats modified by the affection of the fighter during the whole fight
+		affectedStats?: FightAffectedStats;
 	};
 
 	defendingFighter!: {
@@ -38,5 +42,8 @@ export class CommandFightStatusPacket extends CrowniclesPacket {
 			maxBreath: number;
 			breathRegen: number;
 		};
+
+		// Stats modified by the affection of the fighter during the whole fight
+		affectedStats?: FightAffectedStats;
 	};
 }

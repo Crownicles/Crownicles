@@ -6,6 +6,7 @@ import {
 	ErrorBannedPacket,
 	ErrorInternalPacket,
 	ErrorMaintenancePacket,
+	ErrorMoneyFrozenByDebtPacket,
 	ErrorResetIsNow,
 	ErrorSeasonEndIsNow
 } from "../../../../Lib/src/packets/commands/ErrorPacket";
@@ -89,6 +90,11 @@ export default class ErrorHandler {
 	@packetHandler(ErrorResetIsNow)
 	async resetIsNowHandler(context: PacketContext, _packet: ErrorResetIsNow): Promise<void> {
 		await handleClassicError(context, "error:resetIsNow");
+	}
+
+	@packetHandler(ErrorMoneyFrozenByDebtPacket)
+	async moneyFrozenByDebtHandler(context: PacketContext, packet: ErrorMoneyFrozenByDebtPacket): Promise<void> {
+		await handleClassicError(context, "error:moneyFrozenByDebt", { debt: packet.debt });
 	}
 
 	@packetHandler(ErrorSeasonEndIsNow)

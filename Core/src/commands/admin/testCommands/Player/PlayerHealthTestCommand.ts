@@ -23,6 +23,7 @@ const playerHealthTestCommand: ExecuteTestCommandLike = async (player, args, res
 		amount: parseInt(args[0], 10) - player.getHealthValue(),
 		response,
 		reason: NumberChangeReason.TEST,
+		uncappedLoss: true,
 		missionHealthParameter: {
 			overHealCountsForMission: false,
 			shouldPokeMission: false

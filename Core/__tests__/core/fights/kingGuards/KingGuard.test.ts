@@ -45,7 +45,9 @@ function buildGuardPlayer(): Player {
 		getBaseBreath: vi.fn().mockReturnValue(2),
 		getMaxBreath: vi.fn().mockReturnValue(6),
 		getBreathRegen: vi.fn().mockReturnValue(2),
-		getGloryPoints: vi.fn().mockReturnValue(0)
+		getGloryPoints: vi.fn().mockReturnValue(0),
+		getAffection: vi.fn().mockReturnValue(null),
+		affectionRemainingTime: vi.fn().mockReturnValue(0)
 	} as unknown as Player;
 }
 

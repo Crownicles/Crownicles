@@ -2,6 +2,7 @@ import { PacketContext } from "../../../../../../Lib/src/packets/CrowniclesPacke
 import {
 	CommandReportApartmentBuyRes,
 	CommandReportApartmentClaimRentRes,
+	CommandReportNotaryDebtRepaidRes,
 	CommandReportBuyHomeRes,
 	CommandReportHomeBedRes,
 	CommandReportMoveHomeRes,
@@ -83,6 +84,18 @@ export const HOME_REPORT_DESCRIPTORS = {
 			rent: packet.rentClaimed, mapLocationId: packet.mapLocationId
 		})
 	} satisfies HomeReportDescriptor<CommandReportApartmentClaimRentRes>,
+	notaryDebtRepaid: {
+		titleKey: "commands:report.city.homes.notaryDebt.repaidTitle",
+		descriptionKey: "commands:report.city.homes.notaryDebt.repaidDescription",
+		descriptionParams: (packet: CommandReportNotaryDebtRepaidRes): Record<string, number | string> => ({ repaid: packet.repaid })
+	} satisfies HomeReportDescriptor<CommandReportNotaryDebtRepaidRes>,
+	notaryDebtPartlyRepaid: {
+		titleKey: "commands:report.city.homes.notaryDebt.partlyRepaidTitle",
+		descriptionKey: "commands:report.city.homes.notaryDebt.partlyRepaidDescription",
+		descriptionParams: (packet: CommandReportNotaryDebtRepaidRes): Record<string, number | string> => ({
+			repaid: packet.repaid, debt: packet.debt
+		})
+	} satisfies HomeReportDescriptor<CommandReportNotaryDebtRepaidRes>,
 	homeBed: {
 		titleKey: "commands:report.city.homes.bed.restTitle",
 		descriptionKey: "commands:report.city.homes.bed.restDescription",

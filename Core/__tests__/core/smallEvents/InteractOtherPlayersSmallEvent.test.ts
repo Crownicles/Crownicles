@@ -17,10 +17,13 @@ import { InventorySlots } from "../../../src/core/database/game/models/Inventory
 import { LogsDatabase } from "../../../src/core/database/logs/LogsDatabase";
 import { LogsPveFightsResults } from "../../../src/core/database/logs/models/LogsPveFightsResults";
 import { withLockedEntities } from "../../../../Lib/src/locks/withLockedEntities";
+import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
+import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import {
 	InteractOtherPlayerInteraction,
@@ -34,6 +37,7 @@ import {
 import {
 	createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, reactWith, runSmallEvent, SmallEventRun, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
+import { Effect } from "../../../../Lib/src/types/Effect";
 
 const { lockedRows } = vi.hoisted(() => ({ lockedRows: { rows: [] as unknown[] } }));
 
@@ -49,9 +53,9 @@ const I = InteractOtherPlayerInteraction;
 
 type OtherPlayer = TestPlayer & {
 	effectId: string;
-	underEffect: boolean;
+	shownAlteration: Effect | null;
 	leagueId: number;
-	isUnderEffect: () => boolean;
+	getShownAlteration: () => Effect | null;
 	getHealth: () => number;
 	getLeague: () => { id: number };
 };
@@ -90,9 +94,9 @@ function createOtherPlayer(): OtherPlayer {
 		id: 2, keycloakId: "other-player", level: 50, class: 3, money: 5000, health: 50
 	}), {
 		effectId: "none",
-		underEffect: false,
+		shownAlteration: null as Effect | null,
 		leagueId: 2,
-		isUnderEffect: (): boolean => otherPlayer.underEffect,
+		getShownAlteration: (): Effect | null => otherPlayer.shownAlteration,
 		getHealth: (): number => otherPlayer.health,
 		getLeague: (): { id: number } => ({ id: otherPlayer.leagueId })
 	});
@@ -358,8 +362,18 @@ describe("interact with other players small event", () => {
 		});
 
 		it("talks about an altered player", async () => {
-			otherPlayer.underEffect = true;
+			otherPlayer.shownAlteration = Effect.OCCUPIED;
 			expect(await availableInteractions()).toContain(I.EFFECT);
+		});
+
+		it("talks about the affection of a player", async () => {
+			otherPlayer.shownAlteration = Effect.HURT;
+			expect(await availableInteractions()).toContain(I.EFFECT);
+		});
+
+		it("does not talk about a knocked out player as an altered one", async () => {
+			otherPlayer.shownAlteration = Effect.DEAD;
+			expect(await availableInteractions()).not.toContain(I.EFFECT);
 		});
 
 		it("talks about the equipped items of the player", async () => {
@@ -411,6 +425,21 @@ describe("interact with other players small event", () => {
 
 			vi.spyOn(PlayerMissionsInfos, "getOfPlayer").mockResolvedValue({ gems: CONSTANTS.MANY_GEMS_MIN - 1 } as never);
 			otherPlayer.tokens = CONSTANTS.MANY_TOKENS_MIN - 1;
+			expect(await availableInteractions()).toEqual([I.CLASS]);
+		});
+
+		it.each([
+			[KarmaConstants.THRESHOLDS.WELL_KNOWN_MIN, [I.CLASS, I.GOOD_KARMA]],
+			[KarmaConstants.THRESHOLDS.WELL_KNOWN_MIN - 1, [I.CLASS]],
+			[KarmaConstants.THRESHOLDS.ILL_FAMED_MAX + 1, [I.CLASS]],
+			[KarmaConstants.THRESHOLDS.ILL_FAMED_MAX, [I.CLASS, I.BAD_KARMA]]
+		])("talks about what is known of a player with a karma of %i", async (karma, interactions) => {
+			otherPlayer.karma = karma;
+			expect(await availableInteractions()).toEqual(interactions);
+		});
+
+		it("does not talk about the karma of the player themselves", async () => {
+			player.karma = KarmaConstants.THRESHOLDS.WELL_KNOWN_MIN;
 			expect(await availableInteractions()).toEqual([I.CLASS]);
 		});
 
@@ -590,8 +619,11 @@ describe("interact with other players small event", () => {
 				keycloakId: otherPlayer.keycloakId, rank: 3
 			});
 			expect(run.response).toContain(run.collector?.creationPacket);
-			expect(isBlocked(player)).toBe(true);
 			expect(await ignoresOtherPlayers(run)).toBe(true);
+
+			// The end of /report frees the player for its own reason only
+			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.REPORT_COMMAND);
+			expect(isBlocked(player)).toBe(true);
 		});
 
 		it("transfers a coin when the player accepts", async () => {
@@ -606,6 +638,15 @@ describe("interact with other players small event", () => {
 			expect(otherPlayer.save).toHaveBeenCalled();
 			expect(PlayerMissionsInfos.getOfPlayer).toHaveBeenCalledWith(player.id);
 			expect(isBlocked(player)).toBe(false);
+		});
+
+		it("improves the karma of the giver only", async () => {
+			const response = await reactWith(await meetPoorPlayer(), ReactionCollectorAcceptReaction);
+
+			expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.COIN_GIVEN);
+			expect(player.addKarma).toHaveBeenCalledWith(KarmaConstants.SMALL_EVENT_CHANGES.COIN_GIVEN, response, NumberChangeReason.INTERACT_OTHER_PLAYERS_SMALL_EVENT);
+			expect(otherPlayer.addKarma).not.toHaveBeenCalled();
+			expect(packetOf(response, SmallEventInteractOtherPlayersAcceptToGivePoorPacket).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.COIN_GIVEN);
 		});
 
 		it("transfers the last coin of the player", async () => {
@@ -627,6 +668,7 @@ describe("interact with other players small event", () => {
 			expect(response.some(packet => packet instanceof SmallEventInteractOtherPlayersAcceptToGivePoorPacket)).toBe(true);
 			expect(otherPlayer.money).toBe(0);
 			expect(otherPlayer.save).not.toHaveBeenCalled();
+			expect(player.addKarma).not.toHaveBeenCalled();
 		});
 
 		it.each([
@@ -637,6 +679,7 @@ describe("interact with other players small event", () => {
 
 			expect(response.some(packet => packet instanceof SmallEventInteractOtherPlayersRefuseToGivePoorPacket)).toBe(true);
 			expect(player.money).toBe(1000);
+			expect(player.karma).toBe(0);
 			expect(otherPlayer.money).toBe(0);
 			expect(isBlocked(player)).toBe(false);
 		});

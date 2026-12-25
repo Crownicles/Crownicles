@@ -39,10 +39,11 @@ export abstract class BlockingConstants {
 		EQUIP: "equip",
 		TEST: "test",
 		UNLOCK: "unlock",
+		RESPAWN: "respawn",
 		START_BOSS_FIGHT: "startBossFight",
 		REPORT_COMMAND: "reportCommand",
 		REPORT_USE_TOKENS: "reportUseTokens",
-		REPORT_BUY_HEAL: "reportBuyHeal",
+		REPORT_REINFORCE_SAIL: "reportReinforceSail",
 		GARDEN_COMMAND: "gardenCommand",
 		CART_SMALL_EVENT: "cartSmallEvent",
 		GARDENER_SMALL_EVENT: "gardenerSmallEvent",
@@ -51,7 +52,9 @@ export abstract class BlockingConstants {
 		BAD_PET_SMALL_EVENT: "badPetSmallEvent",
 		SKIP_MISSION: "skipMission",
 		SLOT_EXTENSION: "slotExtension",
-		ALTAR_SMALL_EVENT: "altarSmallEvent"
+		ALTAR_SMALL_EVENT: "altarSmallEvent",
+		ARENA_VETERAN_SMALL_EVENT: "arenaVeteranSmallEvent",
+		INTERACT_OTHER_PLAYERS_SMALL_EVENT: "interactOtherPlayersSmallEvent"
 	} as const;
 }
 

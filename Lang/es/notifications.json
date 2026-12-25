@@ -1,52 +1,55 @@
 {
   "quests": {
-    "title_obtained": "{{pseudo}}, ¡recibes una nueva misión!",
-    "title_progressed": "{{pseudo}}, ¡tu misión avanza!",
-    "title_completed": "{{pseudo}}, ¡has completado una misión!",
+    "title_obtained": "{{pseudo}}, ¡recibes una nueva gesta!",
+    "title_progressed": "{{pseudo}}, ¡tu gesta avanza!",
+    "title_completed": "{{pseudo}}, ¡has completado una gesta!",
     "description": "> {{description}}",
-    "stepDone": "{emote:quests.stepDone} Paso completado",
-    "nextStep": "{emote:quests.stepCurrent} Siguiente paso",
+    "stepDone": "{emote:quests.stepDone} Etapa completada",
+    "nextStep": "{emote:quests.stepCurrent} Siguiente etapa",
     "nextStepValue": "**Etapa {{stepNumber}}**: {{label}}\n{{hint}}",
-    "completed": "{emote:quests.completed} Misión completada",
-    "completedValue": "Se han completado todos los pasos de esta misión: pasa a formar parte de tus misiones completadas.",
-    "journal": "{emote:quests.icon} Diario de misiones",
-    "journalValue": "Sigue el progreso de todas tus misiones con el comando {command:missions}."
+    "categoriesCompleted_one": "{emote:quests.stepDone} Fuente completada",
+    "categoriesCompleted_other": "{emote:quests.stepDone} Fuentes completadas",
+    "completed": "{emote:quests.completed} Gesta completada",
+    "completedValue": "Se han completado todas las etapas de esta gesta: pasa a formar parte de tus gestas completadas.",
+    "journal": "{emote:quests.icon} Diario de gestas",
+    "journalValue": "Sigue el progreso de todas tus gestas en la pestaña {emote:quests.icon} **Gestas** del comando {command:missions}."
   },
   "kingChallenge": {
-    "title_one": "{{pseudo}}, ¡habéis superado la fase {{tier}}/{{tierCount}} del desafío del rey!",
-    "title_other": "{{pseudo}}, ¡superas {{count}} los niveles del desafío del rey, hasta llegar al nivel {{tier}}/{{tierCount}}!",
+    "title_one": "{{pseudo}}, ¡superas el nivel {{tier}}/{{tierCount}} del desafío del rey!",
+    "title_other": "{{pseudo}}, ¡superas {{count}} niveles del desafío del rey, hasta el nivel {{tier}}/{{tierCount}}!",
     "rewards": "{emote:kingChallenge.icon} El rey te recompensa ({{rewards}}).",
     "nextTier": "Siguiente nivel en **{{points, number}}** {emote:unitValues.score}.",
-    "completed": "¡Has superado el reto del rey hasta el último nivel!",
-    "useTokens": "Tienes **{{tokens, number}}** {emote:unitValues.token}: utilízalos con el comando {command:report} para alcanzar el siguiente nivel más rápido."
+    "completed": "¡Has superado el desafío del rey hasta el último nivel!",
+    "useTokens": "Tienes **{{tokens, number}}** {emote:unitValues.token}: utilízalas con el comando {command:report} para alcanzar el siguiente nivel más rápido."
   },
   "missions": {
     "expired": {
-      "title_one": "{{pseudo}}una misión ha expirado",
-      "title_other": "{{pseudo}}las misiones han expirado",
-      "description_one": "{emote:missions.expired}\n{{missionsExpired}}**La siguiente asignación ha expirado:**",
-      "description_other": "{emote:missions.expired}\n{{missionsExpired}}**Las siguientes asignaciones han expirado:**"
+      "title_one": "{{pseudo}}, una misión ha expirado",
+      "title_other": "{{pseudo}}, algunas misiones han expirado",
+      "description_one": "{emote:missions.expired} **La siguiente misión ha expirado:**\n{{missionsExpired}}",
+      "description_other": "{emote:missions.expired} **Las siguientes misiones han expirado:**\n{{missionsExpired}}"
     },
     "completed": {
-      "title_one": "{{pseudo}}Se ha completado una misión.",
-      "title_other": "{{pseudo}}se han completado las misiones.",
+      "title_one": "{{pseudo}}, se ha completado una misión.",
+      "title_other": "{{pseudo}}, se han completado varias misiones.",
       "subcategories": {
-        "campaign_one": "{emote:missions.campaign} **Misión de la campaña",
-        "campaign_other": "{emote:missions.campaign} **Misiones de campaña",
-        "daily": "{emote:missions.daily} **Misión diaria",
-        "sideMission_one": "{emote:missions.sideMission} **Misión secundaria",
+        "campaign_one": "{emote:missions.campaign} **Misión de la campaña**",
+        "campaign_other": "{emote:missions.campaign} **Misiones de campaña**",
+        "daily": "{emote:missions.daily} **Misión diaria**",
+        "sideMission_one": "{emote:missions.sideMission} **Misión secundaria**",
         "sideMission_other": "{emote:missions.sideMission} **Misiones secundarias**"
       },
-      "totalRewards": "{emote:missions.total} Remuneración total",
+      "totalRewards": "{emote:missions.total} Total de recompensas",
       "totalDisplay": {
         "gems": "Gemas ganadas: {{count, number}} {emote:unitValues.gem}",
         "points": "Puntos ganados: {{count, number}} {emote:unitValues.score}",
         "money": "Dinero ganado: {{count, number}} {emote:unitValues.money}",
-        "xp": "Experiencia adquirida: {{count, number}} {emote:unitValues.xp}"
+        "xp": "Experiencia adquirida: {{count, number}} {emote:unitValues.xp}",
+        "tokens": "Fichas obtenidas: {{count, number}} {emote:unitValues.token}"
       },
       "noRewards": "Sin recompensa.",
       "nextCampaignMission": "{emote:missions.campaign} Próxima misión de campaña",
-      "missionDisplay": "{{missionDescription}}{{missionsReward}}-",
+      "missionDisplay": "- {{missionDescription}}{{missionsReward}}",
       "pointsDisplay": "+{{count, number}} {emote:unitValues.score}",
       "gemsDisplay": "+{{count, number}} {emote:unitValues.gem}",
       "moneyDisplay": "+{{count, number}} {emote:unitValues.money}",
@@ -59,15 +62,40 @@
     "receivedFoodDescription": "Tu gremio ha recibido **{{amount}} {{foodName}}** {emote:foods.{{foodId}}}."
   },
   "playerFreedFromJail": {
-    "description": "¡Has sido puesto en libertad por **{{freedByPlayer}}** !"
+    "description": "¡**{{freedByPlayer}}** te ha sacado de la cárcel!"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} ¡Has sido atacado por **{{attackerPseudo}}** ! Averigua el resultado de este combate usando el comando `/historyfight`."
+    "description": "{emote:fightCommand.crossedSwords} ¡**{{attackerPseudo}}** te ha atacado! Descubre el resultado de este combate con el comando `/historialcombates`.",
+    "veilHint": "\nCon un Talismán del Velo, esta afección no habría cambiado nada en tu defensa.",
+    "affection": "\n\nTu afección ha pesado en este combate:\n{{affection}}"
   },
   "gdprExport": {
     "title": "Exportación de RGPD completada",
     "success": "La exportación RGPD se ha generado correctamente.\n\n**ID del jugador anonimizado:** `{{anonymizedId}}`\n**Archivos generados:** {{fileCount}}\n\nEl archivo ZIP está disponible como archivo adjunto.",
     "error": "Se ha producido un error durante la exportación RGPD: {{error}}",
     "fileName": "export_rgpd_{{anonymizedId}}.zip"
+  },
+  "royalMail": {
+    "title": "{{pseudo}}, te espera una carta del rey",
+    "progress": "{emote:other.royalLetter} Carta {{letter}} de {{letters}}",
+    "letters": {
+      "1": "Un mensajero con los colores del reino te tiende una carta sellada. El rey Aubéric te da la bienvenida entre los aspirantes del Concurso y te recuerda que cada aventurero tiene una misión diaria: cumplirla cada día te hace progresar más rápido.",
+      "2": "El rey te escribe sobre la clasificación del Concurso: cada punto ganado por el camino te hace subir, y cada semana una hoja de la Gran Crónica del Concurso saluda a los mejores aspirantes.",
+      "3": "El rey ha oído hablar de tus primeros pasos. Te aconseja visitar las tiendas y los herreros de las ciudades: un buen equipo marca la diferencia en los caminos del reino.",
+      "4": "En su cuarta carta, el rey habla de la arena: a partir del nivel {{fightLevel}}, los aspirantes pueden enfrentarse en ella para ganar gloria.",
+      "5": "El rey te escribe sobre los gremios: a partir del nivel {{guildLevel}}, unirse a un gremio o fundar uno permite afrontar retos diarios con otros aventureros.",
+      "6": "La sexta carta del rey habla de los compañeros de viaje: una mascota encontrada por el camino puede compartir tu aventura, luchar a tu lado y salir de expedición.",
+      "7": "La última carta de la semana lleva el gran sello real. El rey elogia tu perseverancia y anuncia, una vez más, que entregará la Corona a quien se proclame campeón al final de la temporada."
+    },
+    "gifts": "El rey adjunta:",
+    "gift": {
+      "tokens_one": "{{count}} ficha {emote:unitValues.token}",
+      "tokens_other": "{{count}} fichas {emote:unitValues.token}",
+      "money_one": "{{count}} moneda {emote:unitValues.money}",
+      "money_other": "{{count}} monedas {emote:unitValues.money}",
+      "gems_one": "{{count}} gema {emote:unitValues.gem}",
+      "gems_other": "{{count}} gemas {emote:unitValues.gem}"
+    },
+    "rank": "{emote:unitValues.score} Tu puesto en la clasificación del Concurso: {{rank}} de {{rankedPlayers}}"
   }
 }

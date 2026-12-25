@@ -91,11 +91,12 @@ function checkInnMenu(_city: CityTranslations, locale: Locale, t: TFunction): vo
 	const buttonLabels = [
 		"commands:report.city.buttons.order",
 		"commands:report.city.buttons.rent",
-		"commands:report.city.exitInn",
+		"commands:report.city.buttons.backToCity",
 		"commands:report.city.reactions.stay.label"
 	];
 
 	for (const key of buttonLabels) {
+		expect(t(key), locale).not.toBe(key);
 		validateLength(t(key), locale, key);
 	}
 }

@@ -37,6 +37,8 @@ import { PlayerBadgesManager } from "../../core/database/game/models/PlayerBadge
 import { getCookingGrade } from "../../../../Lib/src/constants/CookingConstants";
 import { CookingService } from "../../core/cooking/CookingService";
 import Home, { Homes } from "../../core/database/game/models/Home";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { buildCurrentAffectionData } from "../../core/alterations/AffectionSheet";
 
 /**
  * Get the current campaign progression of the player
@@ -63,7 +65,8 @@ function buildPetData(petEntity: PetEntity, petModel: Pet): ProfilePetData {
 		typeId: petModel.id,
 		sex: petEntity.sex as SexTypeShort,
 		nickname: petEntity.nickname,
-		rarity: petModel.rarity
+		rarity: petModel.rarity,
+		...petEntity.iridescent ? { iridescent: true } : {}
 	};
 }
 
@@ -273,6 +276,7 @@ async function buildProfilePacket(
 			destinationId: destinationId ?? undefined,
 			mapTypeId: resolveMapTypeId(destinationId),
 			effect: buildEffectData(toCheckPlayer),
+			affection: buildCurrentAffectionData(toCheckPlayer),
 			fightRanking: await buildFightRankingData(toCheckPlayer, data.gloryRank) ?? undefined,
 			missions: {
 				gems: data.missionsInfo.gems,
@@ -288,6 +292,7 @@ async function buildProfilePacket(
 				max: toCheckPlayer.getMaxHealth()
 			},
 			money: toCheckPlayer.money,
+			...toCheckPlayer.isMoneyFrozen() ? { debt: toCheckPlayer.debt } : {},
 			tokens: tokenData,
 			kingChallengeTier: toCheckPlayer.kingChallengeTier,
 			cooking: cookingData
@@ -297,6 +302,7 @@ async function buildProfilePacket(
 
 export default class ProfileCommand {
 	@commandRequires(CommandProfilePacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

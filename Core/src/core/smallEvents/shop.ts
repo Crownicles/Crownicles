@@ -6,7 +6,6 @@ import { GenericItem } from "../../data/GenericItem";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { generateRandomItem } from "../utils/ItemUtils";
-import { ItemRarity } from "../../../../Lib/src/constants/ItemConstants";
 import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { SmallEventFuncs } from "../../data/SmallEvent";
 import {
@@ -20,7 +19,7 @@ class ShopSmallEvent extends Shop<SmallEventShopAcceptPacket, SmallEventShopRefu
 
 	getRandomItem(): GenericItem {
 		return generateRandomItem({
-			maxRarity: ItemRarity.SPECIAL
+			maxRarity: SmallEventConstants.SHOP.MAX_RARITY
 		});
 	}
 

@@ -17,6 +17,9 @@ import { formatMaterialLoot } from "../../../../utils/MaterialLootDisplayUtils";
 import { buildRecipeDiscoveryMessage } from "../../../../utils/CookingDisplayUtils";
 import { PetUtils } from "../../../../utils/PetUtils";
 import {
+	baseMoney, withMoneyBlessing
+} from "../../../../utils/MoneyDisplayUtils";
+import {
 	escapeUsername, StringUtils
 } from "../../../../utils/StringUtils";
 
@@ -76,11 +79,11 @@ export async function displayMonsterReward(
 	const descriptionParts: string[] = [];
 
 	descriptionParts.push(
-		i18n.t("commands:report.monsterRewardsDescription", {
+		withMoneyBlessing(i18n.t("commands:report.monsterRewardsDescription", {
 			lng,
-			money: packet.money,
+			money: baseMoney(packet.money, packet.moneyBlessingBonus),
 			experience: packet.experience
-		})
+		}), packet.moneyBlessingBonus, lng)
 	);
 
 	if (packet.guildXp > 0) {

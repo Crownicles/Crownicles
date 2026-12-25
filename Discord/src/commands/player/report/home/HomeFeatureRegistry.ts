@@ -65,13 +65,6 @@ class HomeFeatureRegistry {
 	}
 
 	/**
-	 * Get all description lines from available features
-	 */
-	public getDescriptionLines(ctx: HomeFeatureHandlerContext): string[] {
-		return this.handlers.flatMap(handler => handler.getDescriptionLines(ctx));
-	}
-
-	/**
 	 * Handle selection from main home menu
 	 */
 	public async handleMainMenuSelection(

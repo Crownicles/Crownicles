@@ -31,8 +31,10 @@ import { SexTypeShort } from "../../../../Lib/src/constants/StringConstants";
 import { PetFood } from "../../../../Lib/src/types/PetFood";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import { BlessingManager } from "../blessings/BlessingManager";
+import { creditSmallEventMoneyUnderLock } from "../blessings/MoneyReward";
 import { PetUtils } from "../utils/PetUtils";
 import { PlayerBadgesManager } from "../database/game/models/PlayerBadges";
+import { applySmallEventDamageUnderLock } from "./eventDamage";
 
 /**
  * Context object passed to interaction handlers
@@ -145,17 +147,13 @@ const INTERACTION_HANDLERS: Record<string, PetInteractionConfig> = {
 			player, amount, response, reason: NumberChangeReason.SMALL_EVENT
 		})
 	}),
-	[PetConstants.PET_INTERACTIONS_NAMES.WIN_MONEY]: createStatInteraction({
-		range: SmallEventConstants.PET.MONEY,
-		apply: ({
-			response, player
-		}, amount) => player.addMoney({
-			amount, response, reason: NumberChangeReason.SMALL_EVENT
-		}),
-		afterApply: ({ packet }) => {
-			packet.amount = BlessingManager.getInstance().applyMoneyBlessing(packet.amount!);
+	[PetConstants.PET_INTERACTIONS_NAMES.WIN_MONEY]: {
+		execute: async ({
+			player, response, packet
+		}) => {
+			Object.assign(packet, await creditSmallEventMoneyUnderLock(player, response, RandomUtils.rangedInt(SmallEventConstants.PET.MONEY)));
 		}
-	}),
+	},
 	[PetConstants.PET_INTERACTIONS_NAMES.WIN_TIME]: {
 		range: SmallEventConstants.PET.TIME,
 		execute: async ({
@@ -192,15 +190,13 @@ const INTERACTION_HANDLERS: Record<string, PetInteractionConfig> = {
 			await PlayerBadgesManager.addBadge(player.id, Badge.LEGENDARY_PET);
 		}
 	},
-	[PetConstants.PET_INTERACTIONS_NAMES.LOSE_HEALTH]: createStatInteraction({
-		range: SmallEventConstants.PET.HEALTH,
-		negateAmount: true,
-		apply: ({
-			response, player
-		}, amount) => player.addHealth({
-			amount, response, reason: NumberChangeReason.SMALL_EVENT
-		})
-	}),
+	[PetConstants.PET_INTERACTIONS_NAMES.LOSE_HEALTH]: {
+		execute: async ({
+			player, response, packet
+		}) => {
+			packet.amount = await applySmallEventDamageUnderLock(player, response, packet, RandomUtils.rangedInt(SmallEventConstants.PET.HEALTH));
+		}
+	},
 	[PetConstants.PET_INTERACTIONS_NAMES.LOSE_MONEY]: createStatInteraction({
 		range: SmallEventConstants.PET.MONEY,
 		negateAmount: true,
@@ -216,7 +212,7 @@ const INTERACTION_HANDLERS: Record<string, PetInteractionConfig> = {
 			packet, player
 		}, amount) => {
 			packet.amount = amount;
-			await TravelTime.applyEffect(player, Effect.OCCUPIED, amount!, new Date(), NumberChangeReason.SMALL_EVENT);
+			await TravelTime.applyEffect(player, Effect.OCCUPIED, amount!, { reason: NumberChangeReason.SMALL_EVENT });
 		}
 	},
 	[PetConstants.PET_INTERACTIONS_NAMES.LOSE_LOVE]: createStatInteraction({

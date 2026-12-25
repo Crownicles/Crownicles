@@ -19,6 +19,9 @@ import { ClassConstants } from "../../../../Lib/src/constants/ClassConstants";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import i18n from "../../../src/translations/i18n";
 import { LANGUAGE } from "../../../../Lib/src/Language";
+import {
+	FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES
+} from "../../../../Lib/src/types/FightAffection";
 
 function guardName(guardId: number): string {
 	return i18n.t(`kingGuards:names.${guardId}`, { lng: "fr" });
@@ -58,6 +61,74 @@ describe("buildPacketHistoryDescription", () => {
 
 		expect(description).toContain("**un garde du roi**");
 		expect(description).not.toMatch(/undefined|NaN|\{\{|kingGuards:/);
+	});
+
+	it("tells what the affection of the player did against the guard, and nothing without affection", async () => {
+		const withAffection = await buildPacketHistoryDescription([
+			{
+				...fight,
+				affections: {
+					me: {
+						affectionId: "burning",
+						startingState: {
+							alterationId: "burned", outcome: FIGHT_STARTING_STATE_OUTCOMES.AVOIDED, enchantmentId: "frozenDamage1"
+						},
+						backgroundEffects: []
+					}
+				}
+			}
+		], 0, 1, "fr");
+		const withoutAffection = await buildPacketHistoryDescription([fight], 0, 1, "fr");
+
+		expect(withAffection).toContain("**États :**\nVous — ");
+		expect(withAffection).toContain("**Brûlé** : son Aspect de givre l'en protège");
+		expect(withAffection).not.toContain("Adversaire");
+		expect(withoutAffection).not.toContain("États");
+	});
+
+	it("tells what the affection of each fighter did in a fight against another player", async () => {
+		const usernames = vi.spyOn(DisplayUtils, "getEscapedUsername").mockResolvedValue("Rival");
+		const description = await buildPacketHistoryDescription([
+			{
+				date: Date.now(),
+				result: EloGameResult.LOSS,
+				classes: {
+					me: ClassConstants.CLASSES_ID.KNIGHT,
+					opponent: ClassConstants.CLASSES_ID.PALADIN
+				},
+				initiator: false,
+				opponentKeycloakId: "rival",
+				glory: {
+					initial: {
+						me: 1000, opponent: 1000
+					},
+					change: {
+						me: -10, opponent: 10
+					},
+					leaguesChanges: {}
+				},
+				affections: {
+					me: {
+						affectionId: "hurt",
+						backgroundEffects: [{
+							effect: FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN, multiplier: 1.25
+						}]
+					},
+					opponent: {
+						affectionId: "drunk",
+						backgroundEffects: [{
+							effect: FIGHT_BACKGROUND_EFFECTS.ATTACK, multiplier: 1.05
+						}]
+					}
+				}
+			}
+		], 0, 1, "fr");
+
+		expect(description).toContain("Vous — ");
+		expect(description).toContain("**Blessé** : dégâts reçus +25 %");
+		expect(description).toContain("Adversaire — ");
+		expect(description).toContain("**Ivre** : attaque +5 %");
+		usernames.mockRestore();
 	});
 
 	it("names the guard in every language, the translations not synced yet falling back to French", async () => {

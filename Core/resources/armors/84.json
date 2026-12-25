@@ -3,5 +3,8 @@
   "rawDefense": 6,
   "speed": 5,
   "type": "wood",
-  "materialCategory": 5
+  "materialCategory": 5,
+  "tags": [
+    "shield"
+  ]
 }

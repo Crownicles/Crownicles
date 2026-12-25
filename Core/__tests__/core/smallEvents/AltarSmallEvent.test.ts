@@ -9,6 +9,7 @@ import { LogsReadRequests } from "../../../src/core/database/logs/LogsReadReques
 import { MissionsController } from "../../../src/core/missions/MissionsController";
 import { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { PlayerBadgesManager } from "../../../src/core/database/game/models/PlayerBadges";
+import { SkyEvents } from "../../../src/core/database/game/models/SkyEvent";
 import {
 	generateRandomItem, giveItemToPlayer
 } from "../../../src/core/utils/ItemUtils";
@@ -18,6 +19,7 @@ import {
 } from "../../../../Lib/src/constants/BlessingConstants";
 import { ItemRarity } from "../../../../Lib/src/constants/ItemConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import {
 	ReactionCollectorAltarContributeReaction
@@ -26,6 +28,7 @@ import { ReactionCollectorRefuseReaction } from "../../../../Lib/src/packets/int
 import {
 	SmallEventAltarContributedPacket, SmallEventAltarFirstEncounterPacket, SmallEventAltarNoContributionPacket
 } from "../../../../Lib/src/packets/smallEvents/SmallEventAltarPacket";
+import { ErrorMoneyFrozenByDebtPacket } from "../../../../Lib/src/packets/commands/ErrorPacket";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
 	asPlayer, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, react, reactWith, runSmallEvent, SmallEventRun, TEST_NOW, TestPlayer, useSmallEventHarness
@@ -91,6 +94,7 @@ describe("altar small event", () => {
 		getLifetimeContributions.mockReset().mockResolvedValue(0);
 		vi.mocked(generateRandomItem).mockClear();
 		vi.mocked(giveItemToPlayer).mockClear();
+		vi.spyOn(SkyEvents, "getActive").mockResolvedValue([]);
 	});
 
 	describe("availability", () => {
@@ -241,6 +245,7 @@ describe("altar small event", () => {
 			});
 			expect(player.money).toBe(50_000);
 			expect(blessingManager.contribute).not.toHaveBeenCalled();
+			expect(player.karma).toBe(0);
 			expect(isBlocked(player)).toBe(false);
 		});
 
@@ -253,8 +258,28 @@ describe("altar small event", () => {
 				amount: 1_000, hasEnoughMoney: false
 			});
 			expect(player.money).toBe(999);
+			expect(player.karma).toBe(0);
 			expect(blessingManager.contribute).not.toHaveBeenCalled();
 			expect(isBlocked(player)).toBe(false);
+		});
+
+		it("refuses the offering of a player whose money is frozen by a debt, and frees them for their next command", async () => {
+			player.isMoneyFrozen.mockReturnValue(true);
+
+			const response = await contribute(run, 1_000);
+
+			expect(packetOf(response, ErrorMoneyFrozenByDebtPacket)).toBeDefined();
+			expect(player.money).toBe(50_000);
+			expect(blessingManager.contribute).not.toHaveBeenCalled();
+			expect(isBlocked(player)).toBe(false);
+		});
+
+		it("does not announce a karma change to a player already at the bound", async () => {
+			player.addKarma.mockResolvedValue(0);
+
+			const response = await contribute(run, 1_000);
+
+			expect(packetOf(response, SmallEventAltarContributedPacket).karma).toBeUndefined();
 		});
 
 		it("adds the contribution of the player to the pool and to their missions", async () => {
@@ -263,7 +288,9 @@ describe("altar small event", () => {
 			const response = await contribute(run, 1_000);
 
 			expect(player.money).toBe(0);
-			expect(blessingManager.contribute).toHaveBeenCalledWith(1_000, player.keycloakId);
+			expect(blessingManager.contribute).toHaveBeenCalledWith({
+				amount: 1_000, contributor: player.keycloakId, weight: 1
+			});
 			expect(packetOf(response, SmallEventAltarContributedPacket)).toEqual(expect.objectContaining({
 				amount: 1_000,
 				blessingTriggered: false,
@@ -280,6 +307,14 @@ describe("altar small event", () => {
 			expect(giveItemToPlayer).not.toHaveBeenCalled();
 			expect(player.save).toHaveBeenCalled();
 			expect(isBlocked(player)).toBe(false);
+		});
+
+		it.each([BlessingConstants.FLAT_CONTRIBUTION, 1_000])("improves the karma of the player as much for %i coins", async amount => {
+			const response = await contribute(run, amount);
+
+			expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.ALTAR_CONTRIBUTION);
+			expect(player.addKarma).toHaveBeenCalledWith(KarmaConstants.SMALL_EVENT_CHANGES.ALTAR_CONTRIBUTION, response, NumberChangeReason.ALTAR_SMALL_EVENT);
+			expect(packetOf(response, SmallEventAltarContributedPacket).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.ALTAR_CONTRIBUTION);
 		});
 
 		it("announces the blessing the contribution triggers", async () => {

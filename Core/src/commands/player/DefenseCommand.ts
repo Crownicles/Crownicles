@@ -27,6 +27,7 @@ import {
 	AiPersonality, AiPersonalityConstants
 } from "../../../../Lib/src/constants/AiPersonalityConstants";
 import { LogsDefenseRequests } from "../../core/database/logs/requests/LogsDefenseRequests";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Save the defense personality picked by the player, or a random one at each fight when none is picked
@@ -66,8 +67,9 @@ function getEndCallback(player: Player): EndCallback {
 
 export default class DefenseCommand {
 	@commandRequires(CommandDefensePacketReq, {
+		action: BLOCKABLE_ACTIONS.SETTINGS,
 		notBlocked: true,
-		allowedEffects: CommandUtils.ALLOWED_EFFECTS.NO_EFFECT,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: FightConstants.REQUIRED_LEVEL,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})

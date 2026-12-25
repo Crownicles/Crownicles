@@ -41,6 +41,9 @@ import {
 import { PacketUtils } from "../../utils/PacketUtils";
 import { ReactionCollectorResetTimerPacketReq } from "../../../../Lib/src/packets/interaction/ReactionCollectorResetTimer";
 import { escapeUsername } from "../../utils/StringUtils";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../utils/MoneyDisplayUtils";
 
 /**
  * Get the packet
@@ -69,7 +72,7 @@ export async function handleCommandSellSuccessPacket(packet: CommandSellItemSucc
 		{
 			lng,
 			item: DisplayUtils.getSimpleItemDisplay(packet.item, lng),
-			value: packet.price
+			value: baseMoney(packet.price, packet.moneyBlessingBonus)
 		}
 	);
 
@@ -77,7 +80,7 @@ export async function handleCommandSellSuccessPacket(packet: CommandSellItemSucc
 		embeds: [
 			new CrowniclesEmbed()
 				.formatAuthor(title, interaction.user)
-				.setDescription(description)
+				.setDescription(withMoneyBlessing(description, packet.moneyBlessingBonus, lng))
 		]
 	});
 }
@@ -116,16 +119,20 @@ async function validateSell(
 		packet, context
 	} = sending;
 	const lng = context.discord!.language;
+	const {
+		item, price, moneyBlessingBonus
+	} = reactionsInfo.reaction;
+	const description = i18n.t(item.category === ItemCategory.POTION && price === 0 ? "commands:sell.confirmThrowAway" : "commands:sell.confirmSell", {
+		lng,
+		item: DisplayUtils.getSimpleItemDisplay(item, lng),
+		value: baseMoney(price, moneyBlessingBonus)
+	});
 	const validateClassChangeEmbed = new CrowniclesEmbed()
 		.formatAuthor(i18n.t("commands:sell.sellTitle", {
 			lng,
 			pseudo: escapeUsername(interaction.user.displayName)
 		}), interaction.user)
-		.setDescription(i18n.t(reactionsInfo.reaction.item.category === ItemCategory.POTION && reactionsInfo.reaction.price === 0 ? "commands:sell.confirmThrowAway" : "commands:sell.confirmSell", {
-			lng,
-			item: DisplayUtils.getSimpleItemDisplay(reactionsInfo.reaction.item, lng),
-			value: reactionsInfo.reaction.price
-		}));
+		.setDescription(withMoneyBlessing(description, moneyBlessingBonus, lng));
 
 	const refuseCustomId = "refuse";
 	const acceptCustomId = "validate";

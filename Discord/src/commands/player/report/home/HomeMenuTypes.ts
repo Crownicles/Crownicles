@@ -43,6 +43,7 @@ export interface HomeFeatureHandlerContext {
 export interface HomeFeatureMenuOption {
 	label: string;
 	description?: string;
+	disabled?: boolean;
 	emoji: string;
 	value: string;
 	buttonLabel: string;
@@ -69,11 +70,6 @@ export interface HomeFeatureHandler {
 	 * Returns null if the feature should not show an option.
 	 */
 	getMenuOption(ctx: HomeFeatureHandlerContext): HomeFeatureMenuOption | null;
-
-	/**
-	 * Get description lines to show in the main home menu
-	 */
-	getDescriptionLines(ctx: HomeFeatureHandlerContext): string[];
 
 	/**
 	 * Handle when the user selects this feature from the main menu.

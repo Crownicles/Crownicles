@@ -8,6 +8,8 @@ import { HomeFeatureHandlerContext } from "../../src/commands/player/report/home
 import { GardenEarthQuality } from "../../../Lib/src/types/GardenEarthQuality";
 import { GardenAccessMode } from "../../../Lib/src/types/GardenAccessMode";
 import { LANGUAGE } from "../../../Lib/src/Language";
+import type { CrowniclesNestedMenu } from "../../src/messages/CrowniclesNestedMenus";
+import { checkMessageComponents } from "../mocks/DiscordComponentLimits";
 
 /**
  * Create a mock Discord User object
@@ -51,10 +53,19 @@ export function createMockNestedMenus(): {
 	registerMenu: ReturnType<typeof vi.fn>;
 	stopCurrentCollector: ReturnType<typeof vi.fn>;
 } {
+	const menus = new Map<string, CrowniclesNestedMenu>();
 	return {
-		changeMenu: vi.fn().mockResolvedValue(undefined),
+		changeMenu: vi.fn((id: string) => {
+			const menu = menus.get(id);
+			if (menu && "containers" in menu) {
+				checkMessageComponents(id, { components: menu.containers });
+			}
+			return Promise.resolve();
+		}),
 		changeToMainMenu: vi.fn().mockResolvedValue(undefined),
-		registerMenu: vi.fn(),
+		registerMenu: vi.fn((id: string, menu: CrowniclesNestedMenu) => {
+			menus.set(id, menu);
+		}),
 		stopCurrentCollector: vi.fn().mockResolvedValue(undefined)
 	};
 }

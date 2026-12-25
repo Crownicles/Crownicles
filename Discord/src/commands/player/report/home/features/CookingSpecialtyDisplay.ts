@@ -33,8 +33,12 @@ interface SpecialtyOption {
 	emoji: string;
 }
 
-export function isSpecialtySlot(slot: CookingSlotData): boolean {
+function isSpecialtySlot(slot: CookingSlotData): boolean {
 	return slot.slotIndex === SPECIALTY_SLOT_INDEX;
+}
+
+export function isSpecialtyRecipe(specialties: CookingSpecialtyInfo[], recipeId: CookingRecipeId): boolean {
+	return specialties.some(specialty => specialty.recipeId === recipeId);
 }
 
 /**
@@ -134,7 +138,8 @@ function buildSpecialtyOption(option: SpecialtyOption, lng: Language): StringSel
 }
 
 /**
- * Options making a visible recipe of the rotating stations a specialty, while the limit is not reached
+ * Options making a visible recipe of the rotating stations a specialty, unless it is already one, while the
+ * limit is not reached
  */
 function buildSetSpecialtyOptions(state: CookingSpecialtyDisplayState, lng: Language): StringSelectMenuOptionBuilder[] {
 	if (state.specialties.length >= getCookingSpecialtiesLimit(state.cookingLevel)) {
@@ -142,6 +147,7 @@ function buildSetSpecialtyOptions(state: CookingSpecialtyDisplayState, lng: Lang
 	}
 	return state.currentSlots
 		.filter((slot): slot is CookingSlotData & { recipe: RecipeSlotData } => slot.recipe !== null && !slot.recipe.isSecret && !isSpecialtySlot(slot))
+		.filter(slot => !isSpecialtyRecipe(state.specialties, slot.recipe.id))
 		.map(slot => buildSpecialtyOption({
 			recipeId: slot.recipe.id,
 			level: slot.recipe.level,

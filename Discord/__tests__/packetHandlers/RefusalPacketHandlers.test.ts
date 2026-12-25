@@ -130,6 +130,7 @@ import {
 } from "../../../Lib/src/packets/commands/CommandUnlockPacket";
 import {
 	ErrorBannedPacket,
+	ErrorMoneyFrozenByDebtPacket,
 	ErrorResetIsNow,
 	ErrorSeasonEndIsNow
 } from "../../../Lib/src/packets/commands/ErrorPacket";
@@ -229,5 +230,17 @@ describe("refusal packets", () => {
 		expect(embed.color).toBe(ERROR_COLOR);
 		expect(embed.author?.name).toContain("Refused");
 		expect(embed.description).toContain(explanation);
+	});
+
+	it("tells a player in debt that their money is frozen, with the debt to repay at the notary", async () => {
+		const {
+			interaction, context
+		} = fakeCommand("Indebted");
+		await dispatch(context, makePacket(ErrorMoneyFrozenByDebtPacket, { debt: 4200 }));
+
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.color).toBe(ERROR_COLOR);
+		expect(embed.description).toContain("argent est gelé");
+		expect(embed.description).toMatch(/\*\*4\s200\*\*/u);
 	});
 });

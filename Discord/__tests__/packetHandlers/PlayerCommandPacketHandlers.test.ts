@@ -22,10 +22,17 @@ import {
 import { CommandDrinkPacketRes } from "../../../Lib/src/packets/commands/CommandDrinkPacket";
 import { CommandRarityPacketRes } from "../../../Lib/src/packets/commands/CommandRarityPacket";
 import { CommandBlessingPacketRes } from "../../../Lib/src/packets/commands/CommandBlessingPacket";
-import { ItemNature } from "../../../Lib/src/constants/ItemConstants";
+import {
+	ItemCategory, ItemNature
+} from "../../../Lib/src/constants/ItemConstants";
+import { COOKED_REMEDIES } from "../../../Lib/src/constants/AlterationConstants";
+import { LANGUAGE } from "../../../Lib/src/Language";
+import { ReactionCollectorDrink } from "../../../Lib/src/packets/interaction/ReactionCollectorDrink";
+import { drinkAcceptCollector } from "../../src/commands/player/DrinkCommand";
+import { asMinutes } from "../../../Lib/src/utils/TimeUtils";
 import { BlessingType } from "../../../Lib/src/constants/BlessingConstants";
 import {
-	dispatch, embedsOf, ERROR_COLOR, fakeCommand, setupRendering, RenderedEmbed, singleMessage
+	componentsOf, dispatch, embedsOf, ERROR_COLOR, fakeCommand, setupRendering, RenderedEmbed, singleMessage, supportItem
 } from "../mocks/DiscordRenderHarness";
 import { knownPlayers } from "../mocks/DiscordRenderMocks";
 
@@ -47,6 +54,15 @@ beforeAll(() => {
 });
 
 describe("daily bonus packets", () => {
+	it("shows the money from the object and the rounded blessing in the same daily reply", async () => {
+		const embed = await renderEmbed(makePacket(CommandDailyBonusPacketRes, {
+			value: 17, itemNature: ItemNature.MONEY, moneyBlessingBonus: 2
+		}));
+		expect(embed.description).toContain("**15**");
+		expect(embed.description).toContain("**Bourse dorée** : vous gagnez **2 ");
+		expect(embed.description).not.toContain("**17**");
+	});
+
 	it("displays the health won by the daily object", async () => {
 		const embed = await renderEmbed(makePacket(CommandDailyBonusPacketRes, {
 			value: 42,
@@ -79,6 +95,89 @@ describe("daily bonus packets", () => {
 });
 
 describe("drink packets", () => {
+	const balm = {
+		...supportItem(ItemCategory.POTION, 102, ItemNature.REMEDY), remedy: COOKED_REMEDIES.HEALING_BALM
+	};
+
+	it.each(LANGUAGE.LANGUAGES)("shows the two distinct balm doses before spending them in %s", async lng => {
+		const { interaction, context } = fakeCommand("Hero", lng);
+		const packet = new ReactionCollectorDrink([
+			{ potion: balm, cure: { doses: 1, affectionId: "injured", remainingAffectionId: "hurt" } },
+			{ potion: balm, cure: { doses: 2, affectionId: "injured" } }
+		]).creationPacket("dose-choice", Date.now() + 60000);
+		await drinkAcceptCollector(context, packet);
+		const options = componentsOf(singleMessage(interaction))[0].options;
+		expect(options?.[0].label).toContain("1");
+		expect(options?.[1].label).toContain("2");
+		expect(options?.[0].description).not.toEqual(options?.[1].description);
+		for (const option of options?.slice(0, 2) ?? []) {
+			expect(option.description?.length).toBeLessThanOrEqual(100);
+		}
+		if (lng === LANGUAGE.FRENCH) {
+			expect(options?.[0].description).toBe("Gravement blessé → il reste Blessé");
+			expect(options?.[1].description).toBe("Gravement blessé → guérison complète");
+		}
+	});
+
+	it("shows the remaining condition when the player has a single useful remedy", async () => {
+		const { interaction, context } = fakeCommand("Hero");
+		await drinkAcceptCollector(context, new ReactionCollectorDrink([{
+			potion: { ...supportItem(ItemCategory.POTION, 100, ItemNature.REMEDY), remedy: COOKED_REMEDIES.HOT_SOUP },
+			cure: { doses: 1, affectionId: "feverish", remainingAffectionId: "sick" }
+		}]).creationPacket("soup", Date.now() + 60000));
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.description).toContain("Soupe chaude · 1 dose");
+		expect(embed.description).toContain("Fiévreux → il reste Malade");
+	});
+
+	it("combines a reduced heal and its timer without repeating the affection or mission trigger", async () => {
+		const endTime = Date.now() + 3_600_000;
+		const embed = await renderEmbed(makePacket(CommandDrinkPacketRes, {
+			value: 27,
+			itemNature: ItemNature.HEALTH,
+			healthAffectionShare: { affectionId: "sick", nominal: 53 },
+			relief: { id: "sick", endTime, minutesSaved: asMinutes(53), pendingTrigger: "eventEnd" }
+		}));
+		expect(embed.description?.split("\n")).toEqual([
+			expect.stringContaining("Vie gagnée : **27** au lieu de **53**, car vous êtes 🤢 **Malade**."),
+			expect.stringMatching(/Durée réduite de \*\*53\sminutes\*\* · Fin <t:\d+:R>$/u)
+		]);
+	});
+
+	it("distinguishes a complete cure from a timer that still waits for the next event", async () => {
+		const base = { id: "infectedWound", minutesSaved: asMinutes(20) };
+		const packet = {
+			value: 27, itemNature: ItemNature.HEALTH,
+			healthAffectionShare: { affectionId: base.id, nominal: 53 }
+		};
+		const finished = await renderEmbed(makePacket(CommandDrinkPacketRes, {
+			...packet, relief: { ...base, ended: true }
+		}));
+		expect(finished.description).toContain("car vous avez une");
+		expect(finished.description).toContain("Guérison complète");
+		expect(finished.description).not.toContain("<t:");
+		const pending = await renderEmbed(makePacket(CommandDrinkPacketRes, {
+			...packet, relief: { ...base, endTime: Date.now() - 1000, pendingTrigger: "eventEnd" }
+		}));
+		expect(pending.description).toContain("fin du prochain évènement");
+		expect(pending.description).not.toContain("Guérison complète");
+		expect(pending.description).not.toContain("<t:");
+	});
+
+	it("shows a shorter injury even when no HP can be restored", async () => {
+		const endTime = Date.now() + 3_600_000;
+		const embed = await renderEmbed(makePacket(CommandDrinkPacketRes, {
+			value: 0,
+			itemNature: ItemNature.HEALTH,
+			relief: { id: "injured", endTime, minutesSaved: asMinutes(30), pendingTrigger: "eventEnd" }
+		}));
+		expect(embed.description).toMatch(/Durée réduite de \*\*30\smin/u);
+		expect(embed.description).toContain("Gravement blessé");
+		expect(embed.description).toContain(`<t:${Math.floor(endTime / 1000)}:R>`);
+		expect(embed.description).not.toContain("prochain événement");
+		expect(embed.description).not.toContain("pas très efficace");
+	});
+
 	it("displays the effect of the potion", async () => {
 		const embed = await renderEmbed(makePacket(CommandDrinkPacketRes, {
 			value: 30,

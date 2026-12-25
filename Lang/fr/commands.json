@@ -32,7 +32,7 @@
     "defaultPetName": "votre familier",
     "petPhrases": [
       "{emote:petCommand.pet} Votre main caresse **{{petName}}** qui se frotte contre vous avec la plus grande affection.",
-      "{emote:petCommand.pet} Sous votre toucher bienveillant, **{{petName}}** semble empli de contentement.",
+      "{emote:petCommand.pet} Sous votre toucher bienveillant, **{{petName}}** semble déborder de contentement.",
       "{emote:petCommand.pet} Vos caresses apaisent **{{petName}}** qui ronronne tel un doux murmure.",
       "{emote:petCommand.pet} Avec grande ferveur, **{{petName}}** vous lèche la main en signe de dévotion.",
       "{emote:petCommand.pet} La queue de **{{petName}}** frétille de joie pure sous vos attentions.",
@@ -60,10 +60,10 @@
   "petExpedition": {
     "title": "Expéditions de familier",
     "noTalisman_male": [
-      "Vous posez la main sur votre sacoche, espérant y trouver le $t(models:talisman.anchor), mais vos doigts ne rencontrent que le vide. Sans cet artefact ancestral, votre compagnon ne pourrait retrouver son chemin jusqu'à vous. Les anciens racontent qu'il se trouve quelque part sur les routes du royaume... Vous décidez de reporter cette expedition à un moment plus propice.",
-      "Sans le $t(models:talisman.anchor), votre familier errerait pour l'éternité dans les contrées lointaines. Cet artefact précieux vous attend quelque part sur les routes du royaume. Vous décidez de reporter cette expedition à un moment plus propice.",
-      "Votre familier vous fixe avec des yeux pleins d'espoir, prêt à partir à l'aventure. Hélas, vous ne possédez pas encore le $t(models:talisman.anchor), ce précieux artefact qui permet aux familiers de retrouver leur maître à travers les terres les plus hostiles. Vous décidez de reporter cette expedition à un moment plus propice.",
-      "Les légendes parlent d'un talisman magique, forgé par les premiers dresseurs, capable de créer un lien indéfectible entre un familier et son maître. Sans le $t(models:talisman.anchor), envoyer votre compagnon en expédition serait pure folie. Vous décidez de reporter cette expedition à un moment plus propice."
+      "Vous posez la main sur votre sacoche, espérant y trouver le $t(models:talisman.anchor), mais vos doigts ne rencontrent que le vide. Sans cet artefact ancestral, votre compagnon ne pourrait retrouver son chemin jusqu'à vous. Les anciens racontent qu'il se trouve quelque part sur les routes du royaume... Vous décidez de reporter cette expédition à un moment plus propice.",
+      "Sans le $t(models:talisman.anchor), votre familier errerait pour l'éternité dans les contrées lointaines. Cet artefact précieux vous attend quelque part sur les routes du royaume. Vous décidez de reporter cette expédition à un moment plus propice.",
+      "Votre familier vous fixe avec des yeux pleins d'espoir, prêt à partir à l'aventure. Hélas, vous ne possédez pas encore le $t(models:talisman.anchor), ce précieux artefact qui permet aux familiers de retrouver leur maître à travers les terres les plus hostiles. Vous décidez de reporter cette expédition à un moment plus propice.",
+      "Les légendes parlent d'un talisman magique, forgé par les premiers dresseurs, capable de créer un lien indéfectible entre un familier et son maître. Sans le $t(models:talisman.anchor), envoyer votre compagnon en expédition serait pure folie. Vous décidez de reporter cette expédition à un moment plus propice."
     ],
     "noTalisman_female": [
       "Vous posez la main sur votre sacoche, espérant y trouver le $t(models:talisman.anchor), mais vos doigts ne rencontrent que le vide. Sans cet artefact ancestral, votre compagne ne pourrait retrouver son chemin jusqu'à vous. Cet objet précieux se trouverait quelque part sur les routes du royaume. Il semble judicieux de reporter cette expédition à un moment plus propice.",
@@ -83,7 +83,7 @@
     ],
     "insufficientLove_female": [
       "{{petDisplay}} vous lance un regard méfiant et recule d'un pas. Le lien qui vous unit n'est pas encore assez fort pour qu'elle s'aventure seule dans les contrées sauvages. Prenez soin d'elle, nourrissez-la, et peut-être qu'un jour elle vous fera suffisamment confiance.",
-      "Votre familier se blottit contre votre jambe, tremblante légèrement. {{petDisplay}} n'est pas encore prête à partir seule en expédition. Son cœur a besoin de plus de temps pour vous faire entièrement confiance.",
+      "Votre familier se blottit contre votre jambe, tremblant légèrement. {{petDisplay}} n'est pas encore prête à partir seule en expédition. Son cœur a besoin de plus de temps pour vous faire entièrement confiance.",
       "Les yeux de {{petDisplay}} trahissent une inquiétude profonde. Partir en expédition demande un lien fort entre un familier et son maître. Continuez à prendre soin de votre compagne pour renforcer votre complicité."
     ],
     "insufficientLoveAdvice_male": [
@@ -140,14 +140,14 @@
       "risk": "{{riskEmoji}} **Dangerosité :** {{risk}}",
       "returnTime": "{emote:clocks.1} **Retour prévu :** {{returnTime}}",
       "warning_male": "{emote:collectors.warning} *Rappeler votre familier prématurément brisera le lien de confiance. Il reviendra sans butin et le cœur meurtri...*",
-      "warning_female": "{emote:collectors.warning} *Rappeler votre familier prématurément brisera le lien de confiance. Elle reviendra sans butin et le cœur meurtrie...*"
+      "warning_female": "{emote:collectors.warning} *Rappeler votre familier prématurément brisera le lien de confiance. Elle reviendra sans butin et le cœur meurtri...*"
     },
     "inProgressFoodInfo_one": "\n{emote:expedition.food} **Provisions emportées :** {{count, number}} ration",
     "inProgressFoodInfo_other": "\n{emote:expedition.food} **Provisions emportées :** {{count, number}} rations",
     "recallButton": "Rappeler",
     "closeButton": "Continuer l'exploration",
     "chooseExpeditionTitle": "{{pseudo}}, nouvelles expéditions disponibles",
-    "chooseExpedition": "Le $t(models:talisman.anchor) vibre doucement dans votre sacoche. Plusieurs destinations apparaissent dans votre esprit, révélées par la magie de l'artefact. {{petDisplay}} trépigne d'impatience, prêt à partir explorer l'une de ces contrées :",
+    "chooseExpedition": "Le $t(models:talisman.anchor) vibre doucement dans votre sacoche. Plusieurs destinations apparaissent dans votre esprit, révélées par la magie de l'artefact. {{petDisplay}} trépigne d'impatience à l'idée d'explorer l'une de ces contrées :",
     "selectPlaceholder": "Choisissez une destination...",
     "distantExpeditionPrefix": "Expédition lointaine : {{location}}",
     "expeditionOption": {
@@ -388,7 +388,7 @@
   },
   "guildKick": {
     "title": "Expulsion de la guilde",
-    "confirmDesc": "{emote:collectors.question} Êtes-vous sur de vouloir expulser {{kickedPseudo}} de la guilde `{{guildName}}`?",
+    "confirmDesc": "{emote:collectors.question} Êtes-vous sûr de vouloir expulser {{kickedPseudo}} de la guilde `{{guildName}}`?",
     "acceptedDesc": "{{kickedPseudo}} a bien été expulsé de la guilde !",
     "canceledTitle": "Expulsion annulée",
     "canceledDesc": "{{kickedPseudo}} n'a pas été expulsé de la guilde !",
@@ -485,7 +485,7 @@
         "description": "Permet d'affronter un autre joueur, choisi en le mentionnant ou grâce à son classement, dans un combat amical. Le joueur affronté est contrôlé par une IA. Ce combat n'a aucune conséquence : aucune gloire, aucune récompense, aucune énergie perdue et aucune progression de mission. Le niveau des deux combattants est plafonné à {{friendlyFightLevelCap}} : un joueur de niveau inférieur conserve son niveau."
       },
       "GARDEN": {
-        "description": "Permet de vous occuper du jardin de votre demeure lorsque vous vous trouvez dans sa ville : planter, arroser, composter et récolter vos plantes. Avec le Cœur Sylvestre, un talisman vendu chez l'Herboriste à Coco Village, il devient possible de consulter le jardin et d'y récolter à distance."
+        "description": "Permet de vous occuper du jardin de votre demeure lorsque vous vous trouvez dans sa ville : planter, arroser, composter et récolter vos plantes. Avec le Cœur Sylvestre, un talisman vendu chez l'Herboriste à Village Coco, il devient possible de consulter le jardin et d'y récolter à distance."
       },
       "GLORY_TOP": {
         "description": "Affiche le classement glorieux du jeu par tranche de 15 joueurs. La ligue des joueurs est également affichée. Les joueurs dans le même serveur que vous sont marqués par une pastille bleue."
@@ -539,7 +539,7 @@
         "description": "Permet de rejoindre un membre de la guilde dans un bateau allant vers une île mystérieuse."
       },
       "LANGUAGE": {
-        "description": "Permet de choisir la langue à utiliser pour vos intéractions avec le bot parmi 6 langues disponibles :\n\n- Français\n- Anglais\n- Espagnol\n- Allemand\n- Italien\n- Portugais"
+        "description": "Permet de choisir la langue à utiliser pour vos interactions avec le bot parmi 7 langues disponibles :\n\n- Français\n- Anglais\n- Espagnol\n- Allemand\n- Italien\n- Portugais\n- Indonésien"
       },
       "LEAGUE_BONUS": {
         "description": "Permet d'obtenir une récompense de ligue chaque dimanche."
@@ -566,13 +566,13 @@
         "description": "Change le surnom de votre familier. Si aucun nom n'est fourni, le nom actuel sera effacé."
       },
       "PET_SELL": {
-        "description": "Permet de vendre un familier. Les conditions suivantes s'appliquent : \n - le prix de vente doit être être supérieur à `{{petSellMinPrice}}{emote:unitValues.money}` et inférieur à `{{petSellMaxPrice}}{emote:unitValues.money}`. \n- Le vendeur ne gagnera pas d'argent lors de la transaction, mais de l'expérience de guilde. \n- Le vendeur et l'acheteur ne peuvent pas faire partie de la même guilde."
+        "description": "Permet de vendre un familier. Les conditions suivantes s'appliquent : \n - le prix de vente doit être supérieur à `{{petSellMinPrice}}{emote:unitValues.money}` et inférieur à `{{petSellMaxPrice}}{emote:unitValues.money}`. \n- Le vendeur ne gagnera pas d'argent lors de la transaction, mais de l'expérience de guilde. \n- Le vendeur et l'acheteur ne peuvent pas faire partie de la même guilde."
       },
       "PET_TRANSFER": {
-        "description": "Permet de transférer un familier depuis ou vers la guilde. Vous aurez le choix entre déposer le familier qui vous accompagne dans la refuge, l'échanger avec un autre ou en retirer un du refuge."
+        "description": "Permet de transférer un familier depuis ou vers la guilde. Vous aurez le choix entre déposer le familier qui vous accompagne dans le refuge, l'échanger avec un autre ou en retirer un du refuge."
       },
       "PING": {
-        "description": "Permet de savoir si le bot est en ligne.\n\n(Note : Le temps affiché est le temps de réponse du bot et non pas votre ping: un temps de réponse correct sera inférieur à 500ms. {emote:clocks.1}"
+        "description": "Permet de savoir si le bot est en ligne.\n\n(Note : Le temps affiché est le temps de réponse du bot et non pas votre ping : un temps de réponse correct sera inférieur à 500ms.) {emote:clocks.1}"
       },
       "PROFILE": {
         "description": "Affiche des informations sur votre personnage :\n\n{emote:effects.none} État de santé | Pseudo | Niveau\n\n឵឵឵Informations :\n{emote:unitValues.health} Vie | {emote:unitValues.xp} XP | {emote:unitValues.money} Argent\n\nStatistiques :\n{emote:unitValues.energy} Énergie | {emote:unitValues.attack} Attaque | {emote:unitValues.defense} Défense | {emote:unitValues.speed} Vitesse | {emote:unitValues.breath} Souffle | {emote:unitValues.breathRegen} Récupération\n\nMissions :\n{emote:unitValues.gem} Gemmes | {emote:missions.campaign} Avancée de la campagne en %\n\nClassement et score :\n{emote:top.congrats} Classement | {emote:unitValues.score} Score\n\nClasse :\nVoir {command:classes}\n\nGloire et Ligue :\n{emote:unitValues.glory} Gloire | Voir {command:top glory}\n\nGuilde :\n{emote:other.guild} Guilde\n\nDestination :\nVoir {command:map}\n\nFamilier :\nVoir {command:pet}\n\n{emote:other.advice}-Les badges sont affichés sur votre profil sous forme de réactions."
@@ -587,7 +587,7 @@
         "description": "Permet de recommencer à jouer après avoir été mis K.O."
       },
       "SELL": {
-        "description": "Permet de vendre l'objet qui se trouve dans votre réserve, la valeur de l'objet est déterminée en fonction de sa puissance. Les potions n'ont pas de valeur de revente, mais peuvent être jetées grace à cette commande."
+        "description": "Permet de vendre l'objet qui se trouve dans votre réserve, la valeur de l'objet est déterminée en fonction de sa puissance. Les potions n'ont pas de valeur de revente, mais peuvent être jetées grâce à cette commande."
       },
       "TOP": {
         "description": "Affiche le classement général du jeu par tranche de 15 joueurs. Les joueurs dans le même serveur que vous sont marqués par une pastille bleue."
@@ -605,12 +605,10 @@
         "description": "Cette commande vous permet d'obtenir un lien permettant de rejoindre le serveur d'aide !"
       }
     },
-    "forMoreHelp": "{emote:messages.item} Pour plus d'aide : ",
-    "forMoreHelpValue": "Vous pouvez vous rendre sur le [wiki](https://guide.crownicles.com/) du bot !",
     "dmNoticeTitle": "{emote:other.incoming} Jouer à Crownicles",
     "dmNoticeValue": "Crownicles se joue exclusivement sur des serveurs Discord. Pour utiliser les commandes ci-dessus, rejoignez un serveur où le bot est présent ou le serveur officiel du jeu : {{inviteLink}}",
     "guildCommands": "{emote:guild.icon} Guilde :",
-    "helpEmbedDescription": "{emote:messages.item} Si vous voulez plus d'informations sur une commande en particulier, cliquez ici : {command:help}, et donnez la commande qui vous pose problème en paramètre. {emote:other.wink}",
+    "helpEmbedDescription": "{emote:missions.book} **Nouveau sur Crownicles ?** Le [guide du joueur]({{guideUrl}}) explique le jeu pas à pas.\n\n{emote:messages.item} Si vous voulez plus d'informations sur une commande en particulier, cliquez ici : {command:help}, et donnez la commande qui vous pose problème en paramètre. {emote:other.wink}",
     "helpEmbedTitle": "{{pseudo}}, voici la liste des commandes disponibles :",
     "missionCommands": "{emote:missions.sideMission} Mission :",
     "petCommands": "{emote:userKind.pet} Animaux :",
@@ -619,13 +617,18 @@
     "usageFieldTitle": "Utilisation",
     "utilCommands": "{emote:collectors.question} Utiles :",
     "needHelp": "Besoin d'aide ?",
-    "needHelpDescription": "{emote:fightCommand.crossedSwords} Bonjour ! Ce message est envoyé suite à une demande d'aide.\n\nPour toute assistance concernant l'utilisation du jeu, il est possible de rejoindre le serveur officiel du bot !\n\nVous pourrez participer au développement du jeu et obtenir toutes les informations nécessaires !\n\nIl est également recommandé de consulter le guide détaillé du bot : https://guide.crownicles.com/"
+    "needHelpDescription": "{emote:fightCommand.crossedSwords} Bonjour ! Ce message est envoyé suite à une demande d'aide.\n\nPour toute assistance concernant l'utilisation du jeu, il est possible de rejoindre le serveur officiel du bot !\n\nVous pourrez participer au développement du jeu et obtenir toutes les informations nécessaires !\n\nIl est également recommandé de consulter le guide détaillé du bot : https://guide.crownicles.com/",
+    "guideButton": "Guide du joueur"
   },
   "idea": {
-    "description": "Vous pouvez proposer des suggestions et voter pour vos idées préférées via ce lien:\nhttps://feedback.crownicles.com/",
+    "description": "Vous pouvez proposer des suggestions et voter pour vos idées préférées via ce lien :\nhttps://feedback.crownicles.com/",
     "title": "{emote:other.advice} Idées"
   },
   "inventory": {
+    "remedyPocket": "{emote:itemNatures.8} Poche réservée aux remèdes",
+    "emptyRemedyPocket": "Vide",
+    "pendingDoses": "Doses offertes en attente : **{{amount}}**. Libérez une place puis utilisez {command:drink} pour les récupérer.",
+    "firstDose": "Une première dose est offerte avec chaque nouvelle recette de remède. Si votre sac est plein, elle vous attend dans {command:drink} dès qu'une place se libère.",
     "armors_one": "Armure/Bouclier ({{count}}/{{max}}) :",
     "armors_other": "Armures/Boucliers ({{count}}/{{max}}) :",
     "emptySlot": "{emote:inventory.empty} **Emplacement vide**",
@@ -661,16 +664,21 @@
     "talismans": {
       "anchorTalisman": "$t(models:talisman.anchor) - Permet d'envoyer votre familier en expédition",
       "cloneTalisman": "$t(models:talisman.clone) - Votre familier vous assiste en défense et dans les petits événements même en expédition",
-      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Permet de récolter votre jardin à distance via {command:garden}"
+      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Permet de récolter votre jardin à distance via {command:garden}",
+      "veilTalisman": "$t(models:talisman.veil) - Votre affection ne compte plus quand un joueur vous attaque"
     },
     "talismanNotOwned": "{emote:inventory.empty} **Aucun artefact**",
     "randomItemTitle": "{{pseudo}}, vous avez trouvé quelque chose !",
     "randomItemAcceptTitle": "Vous avez déjà un équipement, souhaitez-vous le vendre ?",
     "randomItemAcceptTitlePotion": "Vous avez déjà une potion. Voulez-vous remplacer votre potion actuelle par la potion trouvée ?",
-    "randomItemFooterPotion": "Utilisez {emote:collectors.accept} pour garder la potion trouvée et remplacer votre potion actuelle, {emote:items.drinkPotion} pour consommer la potion trouvée, {emote:collectors.refuse} pour jeter la potion trouvée.",
-    "randomItemFooterPotionChoice": "Utilisez un numéro pour remplacer une potion par la potion trouvée, {emote:items.drinkPotion} pour consommer la potion trouvée, {emote:collectors.refuse} pour jeter la potion trouvée.",
+    "randomItemFooterPotion": "{emote:collectors.accept} Remplacer la potion actuelle · {emote:items.drinkPotion} Boire la nouvelle · {emote:collectors.refuse} Jeter la nouvelle",
+    "randomItemFooterPotionChoice": "Choisissez le numéro de la potion à remplacer · {emote:items.drinkPotion} Boire la nouvelle · {emote:collectors.refuse} Jeter la nouvelle",
     "acceptedTitle": "{{pseudo}}, vous avez reçu un équipement !",
-    "chooseItemToReplaceTitle": "Choisissez un objet à remplacer"
+    "chooseItemToReplaceTitle": "Choisissez un objet à remplacer",
+    "specialItems": {
+      "telescope": "{emote:other.telescope} Lunette de l'astronome - Permet d'observer le ciel"
+    },
+    "observeSky": "Observer le ciel"
   },
   "invite": {
     "discord": {
@@ -684,6 +692,7 @@
       "en": "Anglais",
       "es": "Espagnol",
       "fr": "Français",
+      "id": "Indonésien",
       "it": "Italien",
       "pt": "Portugais"
     },
@@ -739,6 +748,7 @@
       "animal_lover": "Personne ayant montré tous les familiers à Talvar le nain",
       "expert_expediteur": "Personne ayant réussi de nombreuses expéditions avec son familier",
       "oracle_patron": "Protecteur de l'Oracle, ayant contribué généreusement à de nombreuses bénédictions",
+      "sky_observer": "Observateur du ciel, ayant complété le Carnet du ciel",
       "sentimental_crafter": "Personne ayant tenu à faire améliorer une humble relique jusqu'au sommet par le forgeron royal",
       "master_chef": "Cuisinier émérite ayant atteint le niveau 100 de cuisine"
     },
@@ -802,15 +812,39 @@
       "fieldName": "Temps restant :",
       "fieldValue": "{emote:effects.{{effectId}}} {{timeLeft}}"
     },
-    "title": "{{pseudo}} | Niveau {{level, number}}"
+    "title": "{{pseudo}} | Niveau {{level, number}}",
+    "affection": {
+      "fieldName": "Affection :",
+      "fieldValue": "{{affection}}"
+    },
+    "debt": {
+      "fieldName": "Dette chez le notaire :",
+      "fieldValue": "{emote:unitValues.lostMoney} {{debt, number}} {emote:unitValues.money}, argent gelé jusqu'au remboursement"
+    }
   },
   "rarity": {
     "earlyAvailable": "Possédé en début de jeu",
     "rarityTemplate": "$t(items:rarities.{{rarity}}) | {{percentageOrDescription}}",
     "title": "{emote:commands.rarity} Rareté des équipements"
   },
+  "doctor": {
+    "title": "Médecin",
+    "healthOnly": "Il vous manque **{{missing}}** {emote:unitValues.health}.",
+    "seeCare": "Voir les soins",
+    "preview": "Vie : **{{current}} → {{max}}** {emote:unitValues.health} (+{{gain}}). Soin immédiat, sans délai entre deux visites.",
+    "cure": "Guérison complète : **{{affection}}**.",
+    "confirm": "Payer",
+    "frozen": "Réglez votre dette chez le notaire avant de consulter.",
+    "result": "Le médecin vous rend toute votre vie (**{{health}}** {emote:unitValues.health}) pour **{{price, number}}** {emote:unitValues.money}.",
+    "cured": "Affection guérie : **{{affection}}**."
+  },
   "report": {
     "adviceTitle": "Conseil :",
+    "onboardingAdvices": {
+      "commandMission": "Le roi vous a confié vos premières missions : ouvrez {command:missions} pour les découvrir et gagner vos premiers jetons.",
+      "spendTokens": "Appuyez sur **Avancer** : un jeton vous fera arriver plus vite à destination.",
+      "commandHelp": "{command:help} liste toutes les commandes du jeu, et son bouton mène au guide du joueur, qui explique tout pas à pas."
+    },
     "chooseDestinationIndications": "Choisissez une destination pour votre voyage. Les terrains indiqués sont ceux que votre familier pourra y explorer en expédition :",
     "choseMapMinutes_one": "Vous avez décidé de partir en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
     "choseMapMinutes_other": "Vous avez décidé de partir en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
@@ -857,15 +891,31 @@
     "remainingEnergyTitle": "Énergie restante :",
     "startPoint": "Point de départ :",
     "timeLost": "** | {emote:clocks.10} Temps perdu : **{{timeLost}}",
+    "petLove": "** | {emote:unitValues.petLove} Lien avec votre familier : **renforcé",
+    "petLoveLost": "** | {emote:unitValues.lostPetLove} Lien avec votre familier : **fragilisé",
+    "karmaUp": "** | {emote:unitValues.karma} Karma : **amélioré",
+    "karmaDown": "** | {emote:unitValues.karma} Karma : **dégradé",
+    "materialLost": "** | {emote:materials.{{materialId}}} Matériau utilisé : **$t(models:materials.{{materialId}}) x{{quantity, number}}",
+    "materialWon": "** | {emote:materials.{{materialId}}} Matériau obtenu : **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "travelPathTitle": "Voyage actuel :",
+    "status": {
+      "paused": "Reprise du voyage : {{time}}",
+      "extended": "Durée prolongée : {{state}}",
+      "changed": "{{pseudo}}, votre état évolue",
+      "healingRestored": "Vos soins retrouvent leur efficacité.",
+      "decision": "{emote:collectors.warning} {{effect}}",
+      "destination": "Si vous avez le choix de la route, le hasard décidera pour vous.",
+      "fight": "En cas de combat : {{effect}}",
+      "flee": "En cas de combat, vous prendrez la fuite sans combattre."
+    },
     "travellingDescription": "Tout se passe bien depuis votre dernière aventure {{smallEventEmoji}}. Prochain arrêt prévu {{time}}.",
     "travellingDescriptionEndTravel": "Tout se passe bien dans votre aventure, vous arriverez bientôt à destination.",
     "travellingDescriptionWithoutSmallEvent": "Tout se passe bien dans votre aventure. Prochain arrêt prévu {{time}}.",
     "travellingTitle": "Vous êtes actuellement en train d'avancer !",
     "city": {
       "placeholder": "Choisissez quelque chose à faire",
-      "title": "{{pseudo}}, vous êtes en ville !",
-      "description": "{emote:commands.report} Vous avez rejoint **{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name)**.\n\nLes rues pavées s'animent autour de vous : marchands, aventuriers et artisans vaquent à leurs occupations. De nombreux services s'offrent à vous, mais la route, elle, n'attend personne.",
+      "title": "{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name) · {{pseudo}}",
+      "description": "{emote:unitValues.health} Vie **{{health, number}}** / {{maxHealth, number}} · {emote:unitValues.energy} Énergie **{{energy, number}}** / {{maxEnergy, number}}",
       "minimumStayScore_one": "{emote:unitValues.score} Votre séjour en ville vous rapportera au moins **{{count, number}}** point à votre départ.",
       "minimumStayScore_other": "{emote:unitValues.score} Votre séjour en ville vous rapportera au moins **{{count, number}}** points à votre départ.",
       "buttons": {
@@ -880,19 +930,18 @@
         "disenchant": "Désenchanter",
         "transfer": "Transférer",
         "choose": "Choisir",
-        "goHome": "Rentrer chez soi",
-        "goToApartment": "Entrer dans le logis",
+        "goHome": "Maison",
+        "goToApartment": "Logis",
         "seeNotary": "Consulter",
         "enterForge": "Entrer dans la forge",
         "meetScrapDealer": "Rencontrer Gorim",
         "recycle": "Recycler",
         "talkToEnchanter": "Lui parler",
-        "browseShop": "Examiner l'étal",
         "sitDown": "S'attabler",
         "visitDomain": "Visiter le domaine",
         "seeGuildNotary": "Consulter le notaire",
         "visitFoodShop": "Ravitailler",
-        "backToCity": "Retourner en ville"
+        "backToCity": "Retour aux services"
       },
       "confirmation": {
         "title": "{{pseudo}}, confirmation",
@@ -901,27 +950,25 @@
       "stayTitle": "{{pseudo}}, vous êtes en ville",
       "stayDescription": "Utilisez la commande {command:report} pour profiter des services disponibles en ville ou reprendre votre aventure.",
       "stayInCityChoice": "{emote:mapTypes.ci} Entrer en ville",
-      "shopEmptyDescription": "Aucun service à proposer pour le moment.",
+      "shopLine": "{{emote}} **{{label}}** · {{description}}",
+      "shopEmptyDescription": "Indisponible pour le moment.",
       "equipmentChangedTitle": "{{pseudo}}, l'équipement a changé !",
       "equipmentChangedDescription": "L'équipement choisi n'est plus le même à cet emplacement de l'inventaire : il a été déplacé depuis l'ouverture du menu. Rien n'a été dépensé et le menu a été mis à jour avec votre inventaire actuel.",
       "offerChanged": "Cette offre n'est plus valable : la situation a changé depuis l'ouverture du menu. Rien n'a été dépensé.",
-      "exitInn": "Sortir de l'auberge",
       "reactions": {
         "exit": {
           "label": "Sortir de la ville",
           "description": "Sortez de la ville pour continuer votre aventure."
         },
         "inn": {
-          "label": "Aller à l'auberge $t(commands:report.city.inns.names.{{innId}})",
-          "description": "Une odeur alléchante et des éclats de rire s'échappent de l'établissement. L'endroit idéal pour reprendre des forces."
+          "description": "Un repas pour l'énergie, une chambre pour la vie."
         },
         "stay": {
-          "label": "Rester en ville",
-          "description": "Restez en ville et profitez des services disponibles."
+          "label": "Fermer le menu"
         },
         "enchanter": {
           "label": "Aller voir l'enchanteur",
-          "description": "Un voyageur aux mains couvertes d'enchantements lumineux attire votre attention. Il prétend pouvoir enchanter n'importe quelle arme ou pièce d'armure, et en effacer les enchantements sans rien demander en retour."
+          "description": "Enchanter une pièce ou retirer gratuitement un enchantement."
         },
         "blacksmith": {
           "label": "Aller chez le forgeron",
@@ -931,39 +978,43 @@
       "shops": {
         "royalMarket": {
           "label": "Marché royal",
-          "description": "La boutique privée du château regorge de trésors exclusifs. On y échange gemmes contre or et objets rares. Un érudit au regard perçant y tient les registres des quêtes du royaume, et peut troquer une quête qui vous échappe contre une autre, plus à votre goût."
+          "description": "Échanger des gemmes ou changer de mission."
         },
         "generalShop": {
           "label": "Boutique générale",
-          "description": "Un étalage coloré déborde de potions scintillantes et d'équipements singuliers. La sélection change chaque jour."
+          "description": "Découvrir la potion du jour."
         },
         "stockExchange": {
           "label": "La Bourse",
-          "description": "Des courtiers s'affairent devant de grands tableaux de cours en perpétuel mouvement. On peut y acquérir un prestigieux badge de fortune ou commander une étude de marché anticipant les tendances de l'argent du roi et des prix des plantes."
+          "description": "Consulter les prévisions du marché."
         },
         "tanner": {
           "label": "Le Tanneur",
-          "description": "L'odeur du cuir fraîchement tanné flotte dans l'air. Cet artisan fabrique des sacoches qui agrandissent votre inventaire."
+          "description": "Agrandir votre inventaire."
         },
         "herbalist": {
           "label": "L'Herboriste",
-          "description": "Des rangées de plantes soigneusement cultivées garnissent l'échoppe parfumée. La sélection est renouvelée chaque semaine."
+          "description": "Acheter les plantes de la semaine."
         },
         "lumberjack": {
           "label": "Le Bûcheron",
-          "description": "Un colosse taillé comme un chêne empile des bûches devant son étal. Son bois est réputé pour alimenter les fourneaux."
+          "description": "Acheter du bois pour le fourneau."
         },
         "veterinarian": {
           "label": "Le Vétérinaire",
-          "description": "Un praticien attentionné examine les familiers et peut leur redonner de l'affection s'ils en manquent."
+          "description": "Obtenir un bilan de votre familier."
         },
         "materialMerchant": {
           "label": "Le Marchand de matériaux",
-          "description": "Un négociant baroudeur étale des caisses de matériaux récupérés aux quatre coins du royaume. Ses lots sont variés mais le contenu reste une surprise."
+          "description": "Acheter un lot surprise."
         },
         "missionManager": {
           "label": "Le Maître des quêtes",
           "description": "Un érudit au regard perçant compulse de lourds registres reliés de cuir. Il connaît chaque quête en cours dans le royaume et peut vous proposer d'en troquer une qui vous échappe contre une autre, plus à votre goût."
+        },
+        "apothecary": {
+          "label": "L'Apothicaire",
+          "description": "Acheter des remèdes prêts à l'emploi."
         }
       },
       "inns": {
@@ -987,7 +1038,7 @@
         "meals": {
           "breadAndCheese": "Pain et fromage",
           "roastedFowl": "Volaille rôtie",
-          "roastedBeef": "Boeuf rôti",
+          "roastedBeef": "Bœuf rôti",
           "stew": "Ragoût",
           "lordPie": "Tourte du Seigneur",
           "potatoSoup": "Soupe de pommes de terre",
@@ -999,7 +1050,7 @@
           "coldVegetableStew": "Ragoût de légumes froid",
           "roastedPork": "Porc rôti",
           "oysterPlatter": "Plateau d'huîtres",
-          "tamale": "Tamale",
+          "tamale": "Tamal",
           "friedShrimp": "Crevettes frites",
           "clamChowder": "Chaudrée de palourdes",
           "grilledFish": "Poisson grillé",
@@ -1033,8 +1084,13 @@
         "mealDescription": "Énergie + {{energy}} {emote:unitValues.energy} | Prix : {{price}} {emote:unitValues.money}",
         "embedTitle": "{{pseudo}}, vous êtes à l'auberge !",
         "eatMealTitle": "{{pseudo}}, vous mangez à l'auberge !",
-        "eatMealDescription": "{emote:city.inn} Vous mangez le plat qui a vous a été servi avec appétit ! Cela vous rend **{{energy}}** {emote:unitValues.energy}. Vous n'oubliez pas de payer la note de **{{price}}** {emote:unitValues.lostMoney}.",
-        "eatMealCooldown": "Vous digérez encore le dernier repas que vous avez pris à l'auberge et vous n'avez pas vraiment faim pour le moment. Vous pourrez à nouveau manger <t:{{nextAvailableAt}}:R>."
+        "eatMealDescription": "{emote:city.inn} Vous mangez le plat qui vous a été servi avec appétit ! Cela vous rend **{{energy}}** {emote:unitValues.energy}. Vous n'oubliez pas de payer la note de **{{price}}** {emote:unitValues.lostMoney}.",
+        "eatMealCooldown": "Vous digérez encore le dernier repas que vous avez pris à l'auberge et vous n'avez pas vraiment faim pour le moment. Vous pourrez à nouveau manger <t:{{nextAvailableAt}}:R>.",
+        "roomCatchUpDescription": "Sommeil : {{time}}, sans soin immédiat | Prix : {{price}} {emote:unitValues.money}",
+        "benefit": {
+          "bed": "{emote:alterationRemedies.bed} **Toutes les chambres** · {{header}}",
+          "meal": "{emote:alterationRemedies.meal} **Tous les repas** · {{header}}"
+        }
       },
       "enchanter": {
         "title": "{{pseudo}}, vous rencontrez l'enchanteur",
@@ -1085,14 +1141,13 @@
       },
       "blacksmith": {
         "menuLabel": "Aller chez le forgeron",
-        "menuDescription": "Le son régulier de l'enclume résonne depuis la forge. Le forgeron peut renforcer vos équipements ou déplacer leurs enchantements de l'un à l'autre.",
+        "menuDescription": "Améliorer votre équipement ou transférer un enchantement.",
         "placeholder": "Choisissez un service",
         "title": "{{pseudo}}, vous rencontrez le forgeron",
         "upgradeLabel": "Améliorer un équipement",
         "upgradeDescription": "Améliorez le niveau de vos armes et armures contre de l'argent et des matériaux.",
         "enchantmentTransferLabel": "Transférer un enchantement",
         "enchantmentTransferDescription": "Détachez l'enchantement d'un équipement pour le fixer sur un autre équipement du même type.",
-        "backToCity": "Sortir de la forge",
         "descriptionBoth": "{emote:city.services.blacksmith} La chaleur du brasier vous enveloppe alors que vous pénétrez dans la forge. Le forgeron, un colosse aux bras marqués par des années de labeur, lève les yeux de son enclume et vous salue d'un hochement de tête. Il peut renforcer vos équipements ou détacher un enchantement pour le sceller sur un autre équipement.",
         "descriptionUpgradeOnly": "{emote:city.services.blacksmith} La chaleur du brasier vous enveloppe alors que vous pénétrez dans la forge. Le forgeron, un colosse aux bras marqués par des années de labeur, examine vos équipements d'un œil expert. Ses services ne sont pas donnés, mais la qualité de son travail parle d'elle-même.",
         "descriptionEnchantmentTransferOnly": "{emote:city.services.blacksmith} La chaleur du brasier vous enveloppe alors que vous pénétrez dans la forge. Le forgeron remarque les lueurs magiques émanant de vos équipements enchantés. Il sait détacher un enchantement sans le briser, puis le sceller sur un autre équipement du même type.",
@@ -1133,22 +1188,25 @@
         "confirmDescription": "{emote:city.services.scrapDealer} Gorim le Brise-Fer pose l'équipement sur son établi. Le démontage est définitif : l'équipement sera détruit et seuls les matériaux listés seront récupérés.\n\n{{itemDisplay}}\n\n{{materials}}\n{emote:unitValues.money} Pièces récupérées : **{{money, number}}**",
         "confirmRecycle": "Confirmer le démontage",
         "backToItems": "Retourner aux équipements",
-        "backToCity": "Quitter l'atelier",
         "recycleTitle": "{{pseudo}}, recyclage réussi !",
         "recycleSuccess": "{emote:city.services.scrapDealer} Gorim le Brise-Fer démonte l'équipement avec méthode. Les matériaux récupérés rejoignent votre réserve, et il vous rachète les chutes pour **{{money, number}}** {emote:unitValues.money}.\n\n{{materialLoot}}"
       },
       "royalBlacksmith": {
         "menuLabel": "Rencontrer le forgeron royal",
-        "menuDescription": "Une silhouette imposante travaille un métal brûlant sous les bannières du château. On murmure qu'il est le seul à savoir forger des pièces de niveau 5.",
+        "menuDescription": "Forger des équipements de niveau 5.",
         "enterButton": "Approcher le forgeron royal",
         "title": "{{pseudo}}, face au forgeron royal",
-        "backToCity": "Retourner au château",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} Le forgeron royal vous toise à peine, jauge votre allure de niveau {{playerLevel}} et retourne à son ouvrage. Son art n'est réservé qu'aux aventuriers ayant atteint le **niveau 100** : revenez quand vous serez digne de sa forge.",
+        "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} Le forgeron royal jette un œil à vos équipements : il n'a rien à y faire pour l'instant. Puis il aperçoit les cristaux de Brann dans votre main, et vous fait signe d'approcher.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} Le forgeron royal soupèse vos équipements, hausse un sourcil et les repose. Tant que vous ne lui apporterez pas une pièce déjà au **niveau 4**, il n'a rien à faire pour vous : revenez après avoir poussé un équipement à son maximum classique.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} Le forgeron royal observe votre arsenal et hoche la tête avec respect. Chacune de vos pièces est déjà au **niveau 5** : il n'a plus rien à vous offrir, si ce n'est ses félicitations.",
         "descriptionReady": "{emote:city.services.royalBlacksmith} Le forgeron royal vous reconnaît comme l'un des siens et déroule ses outils sertis d'or. Il accepte de porter vos équipements de niveau 4 jusqu'au **niveau 5**, en échange d'or, de matériaux **et** de gemmes.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "Voir les équipements éligibles",
         "upgradeDescription": "Le forgeron royal détaillera pour vous le coût, les matériaux et les gemmes nécessaires pour chacune de vos pièces de niveau 4.",
+        "veilSettingLabel": "Faire sertir les cristaux de Brann",
+        "veilSettingDescription": "Le forgeron royal reconnaît le travail de Brann. Il accepte de monter les cristaux pour **{{price, number}}** {emote:unitValues.money}. Vous avez **{{money, number}}** {emote:unitValues.money}.",
+        "veilSettingButton": "Faire sertir",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} Le forgeron royal monte les cristaux un par un sur une chaîne d'argent et vous la donne. Vous payez **{{price, number}}** {emote:unitValues.money}. Il ne vous reste plus qu'à la rapporter à Brann.",
         "upgradeTitle": "{{pseudo}}, atelier du forgeron royal",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} Le forgeron royal vous invite à désigner l'équipement à porter au niveau 5.\n\n{emote:unitValues.money} Vous avez **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "niv. {{currentLevel}} -> niv. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -1168,10 +1226,10 @@
       },
       "bossArchivist": {
         "serviceTitle": "Consulter l'archiviste des îles",
-        "serviceDescription": "Sous les voûtes du château, un archiviste rassemble les récits des aventuriers ayant triomphé des plus redoutables créatures des îles mystérieuses.",
+        "serviceDescription": "Consulter les records des combats contre les boss des îles.",
         "visit": "Consulter les archives",
         "title": "{{pseudo}}, archives des îles",
-        "introduction": "{emote:city.services.bossArchivist} De hauts rayonnages renferment les comptes rendus des combats menés contre les souverains des îles. L'archiviste peut retrouver vos plus grands exploits ou comparer les champions de chaque classe du dernier palier.",
+        "introduction": "{emote:city.services.bossArchivist} De hauts rayonnages renferment les comptes rendus des combats menés contre les boss des îles. L'archiviste peut retrouver vos plus grands exploits ou comparer les champions de chaque classe du dernier palier.",
         "examine": "Consulter",
         "backToBosses": "Retour aux créatures",
         "personal": {
@@ -1202,16 +1260,14 @@
       },
       "homes": {
         "goToOwnedHome": "Aller à votre maison",
-        "goToOwnedHomeDescription": "Un havre de paix vous attend derrière cette porte, avec tout le confort nécessaire pour préparer vos prochaines aventures.",
+        "goToOwnedHomeDescription": "Retrouver le confort de votre maison de niveau {{level}}.",
         "goToOwnedApartment": "Visiter votre logis",
-        "goToOwnedApartmentDescription": "Votre logis de rente vous tient lieu de pied à terre dans cette ville. Vous pourrez y dormir, y conserver vos affaires et y préparer un repas, comme si vous étiez à la maison.",
+        "goToOwnedApartmentDescription": "Profiter du confort de votre maison dans cette ville.",
         "homeTitle": "{{pseudo}}, bienvenue chez vous !",
         "homeIntroduction": "{emote:city.home.1} Vous entrez dans votre maison. Le calme et la sérénité de ce lieu vous apaisent.",
         "apartmentTitle": "{{pseudo}}, vous entrez dans votre logis",
         "apartmentIntroduction": "{emote:city.home.1} Vous poussez la porte de votre logis. L'endroit est modeste, mais on s'y sent comme chez soi : un lit douillet vous y attend, et un coursier achemine régulièrement vos affaires depuis votre maison.",
         "homePlaceholder": "Choisissez une action",
-        "leaveHome": "Quitter votre maison",
-        "leaveApartment": "Quitter le logis",
         "manageHome": "Aller voir le notaire",
         "manageHomeDescriptionNew": "Allez voir le notaire pour acheter une maison.",
         "manageHomeDescriptionUpgrade": "Allez voir le notaire pour améliorer votre maison.",
@@ -1250,7 +1306,7 @@
           "buyButtonLabel": "Acquérir ce logis",
           "ownedHeader": "{emote:city.apartmentNotary.menu} **Vos logis** ({{count}}) :",
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** — occupé, **{{rent}} {emote:unitValues.money}** de loyer accumulé.",
-          "ownedLineEmpty": "**$t(models:map_locations.{{mapLocationId}}.name)** — inoccupé pour vous permettre de profiter d'un pied à terre.",
+          "ownedLineEmpty": "**$t(models:map_locations.{{mapLocationId}}.name)** — inoccupé pour vous permettre de profiter d'un pied-à-terre.",
           "claimButtonLabel": "{emote:unitValues.money} Collecter le loyer",
           "buyTitle": "{{pseudo}}, nouveau logis acquis !",
           "buyDescription": "Le notaire vous remet les clés de votre nouveau logis $t(models:map_locations.{{mapLocationId}}.inParticle) **$t(models:map_locations.{{mapLocationId}}.name)** contre **{{cost}} {emote:unitValues.money}**.",
@@ -1268,14 +1324,12 @@
         "upgradeItemMaxLevelDescription": "Cet équipement ne peut plus être amélioré à la maison. Rendez-vous chez un forgeron pour des améliorations plus avancées !",
         "notEnoughMoney": "Vous n'avez pas assez d'argent pour cette transaction !",
         "refuseAndLeaveNotary": "Refuser et quitter le bureau du notaire",
-        "leaveNotary": "Quitter le bureau du notaire",
         "featurePlaceholder": "Choisissez une fonctionnalité de votre maison",
         "backToHome": "Retour à la maison",
         "upgradeStation": {
           "menuLabel": "Établi d'équipement",
           "menuDescription": "Améliorez vos armes et armures",
           "buttonLabel": "Forger",
-          "available": "{emote:city.homeUpgrades.upgradeEquipment} Votre établi d'équipement vous permet d'améliorer vos armes et armures.",
           "title": "{{pseudo}}, établi d'équipement",
           "itemDetails": "{{itemDisplay}}\n\n**Amélioration :** niv. {{currentLevel}} -> niv. {{nextLevel}}\n\n**Matériaux nécessaires :**\n{{materials}}",
           "confirmUpgrade": "Améliorer",
@@ -1293,17 +1347,16 @@
           "menuLabel": "Se reposer dans votre lit",
           "menuDescription": "Récupérez {{health}} {emote:unitValues.health} gratuitement",
           "buttonLabel": "Se reposer",
-          "available": "{emote:city.homeUpgrades.bed} Votre lit vous permet de récupérer **{{health}}** {emote:unitValues.health} gratuitement.",
           "restTitle": "{{pseudo}}, vous vous reposez !",
           "restDescription": "{emote:city.homeUpgrades.bed} Vous vous allongez dans votre lit et fermez les yeux quelques instants. Ce petit repos vous fait le plus grand bien ! Vous récupérez **{{health}}** {emote:unitValues.health}.",
           "alreadyFull": "Vous êtes déjà en pleine forme ! Votre lit ne vous sera utile que lorsque vous aurez besoin de vous reposer.",
-          "cooldown": "Vous avez déjà profité d'un lit aujourd'hui et n'avez pas vraiment sommeil pour le moment. Repassez vous reposer <t:{{nextAvailableAt}}:R>."
+          "cooldown": "Vous avez déjà profité d'un lit aujourd'hui et n'avez pas vraiment sommeil pour le moment. Repassez vous reposer <t:{{nextAvailableAt}}:R>.",
+          "catchUpMenuDescription": "Rattrapez {{time}} de sommeil sans soin immédiat."
         },
         "chest": {
           "menuLabel": "Coffre de rangement",
           "menuDescription": "Stockez vos objets de rechange",
           "buttonLabel": "Ouvrir",
-          "available": "{emote:city.homeUpgrades.chest} Votre coffre vous permet de stocker des objets de rechange.",
           "title": "{{pseudo}}, coffre de rangement",
           "placeholder": "Choisissez une catégorie",
           "descriptionWithItems": "{emote:city.homeUpgrades.chest} Votre coffre contient quelques objets. Sélectionnez une catégorie pour consulter son contenu ou y ranger de nouveaux objets.",
@@ -1334,7 +1387,6 @@
           "menuLabel": "Jardin",
           "menuDescription": "{{ready}}/{{total}} plantes prêtes à être récoltées",
           "buttonLabel": "Jardiner",
-          "available": "{emote:city.homeUpgrades.garden} Votre jardin vous permet de cultiver des plantes.",
           "title": "{{pseudo}}, jardin",
           "placeholder": "Gérer votre jardin",
           "description": "{emote:city.homeUpgrades.garden} Voici l'état de votre jardin :",
@@ -1381,7 +1433,6 @@
           "menuLabel": "Cuisine",
           "menuDescription": "Fourneau — Niveau {{level}} ({{grade}})",
           "buttonLabel": "Cuisiner",
-          "available": "{emote:city.homeUpgrades.cooking} Vous avez accès à un fourneau pour préparer des potions et de la nourriture pour familiers.",
           "title": "{{pseudo}}, cuisine",
           "placeholder": "Gérer votre fourneau",
           "description_one": "{emote:city.homeUpgrades.cooking} Votre fourneau dispose de **{{count}} emplacement** de cuisson.\nAllumez-le pour voir les recettes disponibles.",
@@ -1397,7 +1448,7 @@
             "5": "Sublimer"
           },
           "noWood": "{emote:messages.refuse} Vous n'avez pas de bois pour allumer le fourneau. Récoltez du bois lors de vos expéditions !",
-          "woodConfirm": "{emote:messages.info} Vous n'avez plus de bois commun. Du **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** sera utilisé pour allumer le fourneau. Confirmer ?",
+          "woodConfirm": "{emote:messages.info} Vous n'avez plus de bois commun. Ce matériau sera utilisé pour allumer le fourneau : **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**. Confirmer ?",
           "confirmButton": "Confirmer",
           "cancelButton": "Annuler",
           "levelInfo": "{emote:unitValues.xp} Niveau **{{level}}** ({{grade}}) — Préparez des recettes de niveau **{{maxLevel}}** ou moins pour de meilleurs résultats.",
@@ -1418,7 +1469,7 @@
           "levelUpWithGrade": "Vous êtes passé au **niveau {{level}}** de cuisine ! Nouveau grade : **{{grade}}**",
           "levelUpTitle": "{emote:city.homeUpgrades.cooking} {{pseudo}}, niveau de cuisine augmenté !",
           "masterChefBadgeEarned": "\n{emote:badges.master_chef} Vos efforts aux fourneaux sont enfin reconnus : un badge vous a été offert, **Chef cuisinier** !",
-          "materialSaved": "{emote:messages.validate} Grâce à votre expertise, un **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** a été économisé !",
+          "materialSaved": "{emote:messages.validate} Grâce à votre expertise, vous avez économisé ce matériau : **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** !",
           "bonusOutput": "{emote:city.homeUpgrades.cooking} **Super réussite !** Votre maîtrise vous a permis de doubler l'XP gagnée et d'améliorer le résultat de cette préparation !",
           "petFoodStored_one": "{emote:messages.validate} **{{count}} {{food}}** a été ajoutée au stockage de votre guilde.",
           "petFoodStored_other": "{emote:messages.validate} **{{count}} {{food}}** ont été ajoutées au stockage de votre guilde.",
@@ -1427,7 +1478,7 @@
           "petFedFromSurplus": "{emote:messages.validate} Votre familier a mangé une ration de **{{food}}** directement sortie du fourneau !",
           "surplusRecycled": "{emote:messages.info} L'excédent de nourriture a été recyclé en **{{quantity}} {emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**.",
           "materialCrafted": "{emote:messages.validate} Vous avez obtenu **{{quantity}} {emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** !",
-          "woodConsumed": "{emote:materials.{{woodId}}} $t(models:materials.{{woodId}}) consommé",
+          "woodConsumed": "Bois consommé : {emote:materials.{{woodId}}} $t(models:materials.{{woodId}})",
           "woodSaved": "{emote:messages.validate} Votre expertise vous a permis d'économiser du bois ! ({emote:materials.{{woodId}}} $t(models:materials.{{woodId}}))",
           "pinnedRecipeTitle": "{emote:messages.pin} **Recette épinglée** — {emote:cookingRecipeTypes.{{recipeType}}} $t(models:cooking.recipes.{{recipeId}}) (Niv. {{level}})",
           "pinnedReady": "\n{emote:messages.validate} Vous avez tous les ingrédients pour cette recette !",
@@ -1464,11 +1515,25 @@
           "inventoryBonus": "Des emplacements d'inventaire supplémentaires permanents {emote:city.homeUpgrades.chest}",
           "cookingStation": "Un fourneau pour préparer des potions et de la nourriture pour familiers {emote:city.homeUpgrades.cooking}",
           "betterCookingStation": "Un fourneau amélioré avec plus d'emplacements de cuisson {emote:city.homeUpgrades.cooking}"
+        },
+        "notaryDebt": {
+          "visitButtonLabel": "Voir le notaire",
+          "sectionTitle": "{emote:city.apartmentNotary.repayDebt} Le notaire ouvre le registre des dettes à votre nom.",
+          "shortcut": "Vous devez **{{debt, number}}** {emote:unitValues.money}. Achats bloqués jusqu’au remboursement complet. Versements partiels acceptés.",
+          "description": "Versement : **{{amount, number}}** {emote:unitValues.money} sur **{{money, number}}** {emote:unitValues.money} en poche.\nDette : **{{debt, number}} → {{remaining, number}}** {emote:unitValues.money}.\nVotre argent reste gelé jusqu'au remboursement complet.",
+          "noMoney": "Vous ne portez aucune pièce. Il vous reste **{{remaining, number}}** {emote:unitValues.money} à rembourser pour débloquer votre argent.",
+          "repayButtonLabel": "Verser",
+          "settleButtonLabel": "Solder",
+          "repaidTitle": "{{pseudo}}, dette remboursée !",
+          "repaidDescription": "{emote:city.apartmentNotary.repayDebt} Le notaire encaisse **{{repaid, number}}** {emote:unitValues.money} et raye votre nom du registre des dettes. Votre argent est de nouveau à vous.",
+          "partlyRepaidTitle": "{{pseudo}}, dette en partie remboursée",
+          "partlyRepaidDescription": "{emote:city.apartmentNotary.repayDebt} Le notaire encaisse **{{repaid, number}}** {emote:unitValues.money} et note le reste de votre dette : **{{debt, number}}** {emote:unitValues.money}. Votre argent reste gelé jusqu'au remboursement complet.",
+          "nothingRepaid": "Le notaire n'encaisse rien : vous ne portez aucune pièce. Votre dette reste de **{{debt, number}}** {emote:unitValues.money}."
         }
       },
       "guildDomain": {
         "label": "Domaine de guilde",
-        "description": "Les bannières de **{{guildName}}** flottent au-dessus des murs d'enceinte du domaine. L'activité y bat son plein.",
+        "description": "Retrouver votre guilde **{{guildName}}** dans son domaine.",
         "notaryLabel": "Notaire de guilde",
         "notaryDescription": "Un clerc en toge sombre vous fait signe depuis son étude. Il gère les titres de propriété des domaines de guilde.",
         "menuTitle": "{{pseudo}}, domaine de {{guildName}}",
@@ -1486,7 +1551,7 @@
           "trainingGround": "{emote:city.guildDomain.trainingGround} Ménagerie Niv.{{level}} ({{cost}} {emote:unitValues.money})"
         },
         "upgradeConfirmDescription": "{emote:collectors.warning} Cette validation améliorera **{{building}}** au **niveau {{level}}** pour **{{cost}} {emote:unitValues.money}** depuis la trésorerie.\n\nTrésorerie actuelle : **{{treasury}} {emote:unitValues.money}**",
-        "upgradeSuccess": "{emote:messages.info} Les ouvriers ont terminé les travaux ! **{{building}}** a été amélioré au **niveau {{level}}**.\n{emote:unitValues.xp} La guilde gagne **{{xpGained, number}}** points d'expérience.",
+        "upgradeSuccess": "{emote:messages.info} Les ouvriers ont terminé les travaux ! Le bâtiment **{{building}}** a été amélioré au **niveau {{level}}**.\n{emote:unitValues.xp} La guilde gagne **{{xpGained, number}}** points d'expérience.",
         "upgradeError": "L'amélioration a échoué : un autre membre vient peut-être d'effectuer une opération sur la guilde. Relancez {command:report} pour voir l'état actuel.",
         "buildings": {
           "shop": "Boutique",
@@ -1494,7 +1559,6 @@
           "pantry": "Entrepôt",
           "trainingGround": "Ménagerie"
         },
-        "leaveDomain": "Quitter le domaine",
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} Le notaire examine attentivement les registres de votre guilde et hoche la tête avec satisfaction. Il vous informe que la ville propose actuellement l'installation gratuite de domaines de guilde pour encourager le développement de la région. Il vous laisse le temps de réfléchir et attend votre décision.",
         "notaryRelocateDescription": "{emote:city.guildDomainNotary} Le notaire examine attentivement les registres de votre guilde et consulte les finances de la trésorerie. Après avoir consciencieusement analysé votre situation, il vous informe que le déménagement du domaine vers cette ville coûtera **{{cost}} {emote:unitValues.money}** depuis la trésorerie de guilde. Il vous laisse le temps de réfléchir à votre décision.\n\nTrésorerie actuelle : **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmPurchaseDescription": "{emote:collectors.warning} Cette validation installera le domaine de guilde dans cette ville. L'installation est gratuite pour cette opération.",
@@ -1582,9 +1646,19 @@
         "label": "Ravitaillement de guilde",
         "description": "Achetez de la nourriture pour les familiers de **{{guildName}}**.",
         "menuTitle": "{{pseudo}}, ravitaillement de {{guildName}}",
-        "menuDescription": "{emote:city.guildDomain.shop} Un marchand itinérant propose de la nourriture pour familiers, réglée sur la trésorerie de votre guilde.\n\n{emote:unitValues.money} **Votre argent** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Trésorerie de la guilde** : {{treasury, number}} {emote:unitValues.money}",
-        "leaveShop": "Quitter le marchand"
-      }
+        "menuDescription": "{emote:city.guildDomain.shop} Un marchand itinérant propose de la nourriture pour familiers, réglée sur la trésorerie de votre guilde.\n\n{emote:unitValues.money} **Votre argent** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Trésorerie de la guilde** : {{treasury, number}} {emote:unitValues.money}"
+      },
+      "heal": {
+        "label": "Se soigner",
+        "description": "Les remèdes, le médecin et les soins disponibles en ville.",
+        "button": "Voir les remèdes",
+        "title": "{{pseudo}}, le médecin vous examine",
+        "actions": "Soins en ville",
+        "freeBed": "Votre lit",
+        "effect": "**$t(models:alterations.names.{{affectionId}})** → {{result}}",
+        "availableAt": "Disponible {{time}}"
+      },
+      "frozen": "Réglez votre dette chez le notaire pour pouvoir dépenser vos pièces."
     },
     "tokenMerchantButton": "Acheter des jetons",
     "useTokensButton": "Avancer",
@@ -1593,12 +1667,35 @@
     "useTokensConfirmDescription_one": "Voulez-vous dépenser **{{count}} jeton** {emote:unitValues.token} pour avancer jusqu'à la prochaine étape de l'aventure ?\n\nVous avez actuellement **{{playerTokens, number}} jetons** {emote:unitValues.token}.",
     "useTokensConfirmDescription_other": "Voulez-vous dépenser **{{count}} jetons** {emote:unitValues.token} pour avancer jusqu'à la prochaine étape de l'aventure ?\n\nVous avez actuellement **{{playerTokens, number}} jetons** {emote:unitValues.token}.",
     "tokensUsedSuccessTitle": "{{pseudo}}, jetons utilisés !",
-    "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Vous avez dépensé **{{count}} jeton** pour avancer dans votre voyage.\n\n{{nextStep}}",
-    "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Vous avez dépensé **{{count}} jetons** pour avancer dans votre voyage.\n\n{{nextStep}}",
+    "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Vous avez dépensé **{{count}} jeton** pour avancer dans votre voyage.",
+    "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Vous avez dépensé **{{count}} jetons** pour avancer dans votre voyage.",
     "tokensNextStepArrived": "{emote:messages.info} Vous êtes arrivé à destination ! Utilisez {command:report} pour voir ce qui vous attend.",
     "tokensNextStepSmallEvent": "{emote:messages.info} Un événement vous attend sur la route. Utilisez {command:report} pour le découvrir.",
     "tokensUsedRefusedTitle": "{{pseudo}}, annulation",
     "tokensUsedRefusedDescription": "{emote:messages.refuse} Vous avez décidé de conserver vos jetons.",
+    "reinforceSail": {
+      "button": "Renforcer la voile",
+      "buttonMissingMaterials": "Tissu ou fil insuffisant ({{quantity}} requis)",
+      "offerTitle": "{{pseudo}}, une voile à bout",
+      "offerDescription": "{{damage}}\n\nDonner de quoi la renforcer, pour arriver plus vite ?\n{{materials}}",
+      "damages": {
+        "seam": "La grand-voile n'est hissée qu'à moitié. Morgat vous montre une couture qui lâche : par ce vent, toute la toile y passerait.",
+        "tear": "Une rafale a ouvert la voile sur une main de long. Morgat l'a fait réduire avant que la déchirure ne gagne le reste.",
+        "frayedEdge": "À force de battre contre le mât, le bord de la voile s'est effiloché. Morgat n'ose plus la tendre, et le bateau se traîne.",
+        "oldPatch": "La voile compte plus de pièces que de toile d'origine. L'une d'elles se décolle, et Morgat garde la toile à moitié roulée."
+      },
+      "acceptTitle": "{{pseudo}}, toute la toile dehors",
+      "accept": {
+        "seam": "Un matelot double la couture. Morgat tire dessus deux fois, grogne, et fait hisser toute la toile. Le bateau prend de la gîte et file vers la côte.",
+        "tear": "Un matelot referme la déchirure à grands points. C'est laid, mais ça tient. Morgat fait hisser toute la toile, et le bateau file vers la côte.",
+        "frayedEdge": "Un matelot borde la toile d'un ourlet neuf. Morgat la tend sans la quitter des yeux : rien ne bouge. Le bateau prend de la vitesse, et la côte est vite en vue.",
+        "oldPatch": "Un matelot recoud la pièce, puis en ajoute une autre par-dessus. Morgat a cessé de les compter depuis longtemps. Il fait hisser toute la toile, et le bateau file vers la côte."
+      },
+      "refuseTitle": "{{pseudo}}, à petite allure",
+      "refuseDescription": "Vous gardez vos affaires. Morgat hausse les épaules : la voile tiendra bien comme ça jusqu'à la côte.",
+      "unavailableTitle": "{{pseudo}}, trop tard",
+      "unavailableDescription": "Le temps de vous décider, l'occasion est passée. Vos matériaux restent dans votre sac."
+    },
     "tokenMerchant": {
       "title": "{{pseudo}}, un marchand de jetons",
       "description": "{emote:unitValues.token} Alors que vous fouillez vos poches à la recherche de jetons, un marchand ambulant surgit au détour du chemin. Il étale devant vous une bourse pleine de jetons scintillants, prêts à être échangés contre quelques pièces d'or.\n\n{emote:unitValues.money} **Votre or** : {{playerMoney, number}}\n{emote:unitValues.token} **Vos jetons** : {{playerTokens, number}}\n\nChaque jeton vous coûtera **{{pricePerToken, number}}** {emote:unitValues.money}.\n\n{emote:collectors.warning} Vous pouvez en acheter jusqu'à {{maxDaily, number}} par jour et {{maxWeekly, number}} par semaine.",
@@ -1622,19 +1719,63 @@
       "charityAlreadyUsedTitle": "{{pseudo}}, plus de charité",
       "charityAlreadyUsedDescription": "{emote:collectors.warning} Le marchand vous reconnaît : il vous a déjà fait l'aumône cette semaine et ne peut se permettre d'être plus généreux. Revenez la semaine prochaine."
     },
-    "buyHealButton": "Se soigner",
-    "notEnoughMoneyHealButton": "Argent insuffisant",
-    "buyHealLoading": "Chargement...",
-    "buyHealConfirmTitle": "{{pseudo}}, confirmation",
-    "buyHealConfirmDescription": "Voulez-vous dépenser **{{price, number}}** {emote:unitValues.money} pour guérir votre altération d'état et reprendre immédiatement votre route ?\n\nVous avez actuellement **{{playerMoney, number}}** {emote:unitValues.money}.",
-    "healSuccessTitle": "{{pseudo}}, soins terminés !",
-    "healSuccessDescription": "{emote:shopItems.healAlteration} Vous avez dépensé **{{price, number}}** {emote:unitValues.money} pour vous soigner.\n\n{{nextStep}}",
-    "healNextStepArrived": "{emote:messages.info} Vous êtes arrivé à destination ! Utilisez {command:report} pour voir ce qui vous attend.",
-    "healNextStepSmallEvent": "{emote:messages.info} Un événement vous attend sur la route. Utilisez {command:report} pour le découvrir.",
-    "healRefusedTitle": "{{pseudo}}, annulation",
-    "healRefusedDescription": "{emote:messages.refuse} Vous avez décidé de ne pas vous soigner.",
-    "healNoAlteration": "{emote:effects.none} Vous n'êtes victime d'aucune altération d'état.",
-    "healCannotHealOccupied": "{emote:effects.occupied} Vous êtes actuellement occupé. Cette altération ne peut pas être soignée."
+    "affectionTitle": "Affection :",
+    "affectionTimeLeft": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Fin {{time}}",
+    "affectionUntilEvent": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**, jusqu'à la fin du prochain évènement",
+    "affectionUntilDestination": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**, jusqu'au prochain choix de destination",
+    "randomChoice": {
+      "drunk": "{emote:effects.drunk} L'alcool vous monte à la tête : vous faites tout autre chose que ce que vous aviez décidé."
+    },
+    "fledFight": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** : la peur l'emporte, et vous prenez la fuite sans combattre.",
+    "randomMap_one": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{time}} heure**.",
+    "randomMap_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{time}} heures**.",
+    "randomMapMinutes_one": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
+    "randomMapMinutes_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
+    "healTitle": "{{pseudo}}, se soigner",
+    "activityExitsTitle": "Reprendre la route :",
+    "wakeUpButton": "Se réveiller",
+    "wakeUpHint": "{emote:effects.tired} Vous pouvez vous réveiller dès maintenant, mais vous serez **$t(models:alterations.names.tired)** pendant au moins {{time}}.",
+    "wakeUpHintProlonging": "{emote:effects.tired} Vous pouvez vous réveiller dès maintenant, mais votre affection **$t(models:alterations.names.{{affectionId}})** durera {{time}} de plus.",
+    "wakeUpTitle": "{{pseudo}}, vous vous levez",
+    "wakeUpDescription": "{emote:effects.tired} Vous vous forcez à vous lever et reprenez la route, les paupières lourdes.",
+    "wakeUpRefused": "Vous ne dormez plus : vous pouvez déjà reprendre la route.",
+    "setOffButton": "Repartir : {{health}} {emote:unitValues.lostHealth}",
+    "setOffButtonTooWeak": "Repartir : trop peu de vie",
+    "setOffHint": "{emote:effects.slow} Vous pouvez repartir dès maintenant : marcher jusqu'à destination sur vos pieds douloureux vous coûtera **{{health, number}}** {emote:unitValues.health}, et vous serez **$t(models:alterations.names.slow)** tant que la douleur durera.",
+    "setOffHintProlonging": "{emote:effects.slow} Vous pouvez repartir dès maintenant : marcher jusqu'à destination sur vos pieds douloureux vous coûtera **{{health, number}}** {emote:unitValues.health}, et votre affection **$t(models:alterations.names.{{affectionId}})** durera {{time}} de plus.",
+    "setOffHintTooWeak": "{emote:effects.slow} Marcher jusqu'à destination sur vos pieds douloureux vous coûterait **{{health, number}}** {emote:unitValues.health} : vous n'avez pas assez de vie pour repartir maintenant.",
+    "setOffTitle": "{{pseudo}}, vous repartez",
+    "setOffDescription": "{emote:effects.slow} Vous serrez les dents et reprenez la route en boitant. {emote:unitValues.lostHealth} Vie perdue : **{{health, number}}**",
+    "setOffRefused": {
+      "notSoreFeet": "Vos pieds ne vous font plus souffrir : vous pouvez déjà reprendre la route.",
+      "notEnoughHealth": "Vous n'avez plus assez de vie pour marcher jusqu'à destination sur vos pieds douloureux : il vous faudrait plus de **{{health, number}}** {emote:unitValues.health}."
+    },
+    "catchUpSleepTitle": "{{pseudo}}, vous rattrapez votre sommeil",
+    "catchUpSleepDescription": "{emote:effects.sleeping} Vous vous recouchez pour rattraper le sommeil que vous aviez sauté : vous dormirez **{{time}}**.",
+    "catchUpSleepPrice": "Vous avez dépensé **{{price}}** {emote:unitValues.lostMoney} pour la chambre.",
+    "affectionInherited": "Garde aussi les effets de {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+    "scoreLostByDeath": "** | {emote:unitValues.score} Points perdus avec le K.O. : **{{score, number}}",
+    "healthAlert": {
+      "lowHealthTitle": "{emote:unitValues.lostHealth} Il vous reste peu de vie",
+      "lowHealthWithHeals": "Un mauvais coup pourrait vous mettre K.O. Soignez-vous avant d'aller plus loin :\n{{heals}}",
+      "lowHealthWithoutHeals": "Un mauvais coup pourrait vous mettre K.O. Aucun soin n'est à votre portée : buvez une potion de soin dès que vous en trouvez une, ou dormez à l'auberge de la prochaine ville.",
+      "lowHealthWithoutHealsInDebt": "Un mauvais coup pourrait vous mettre K.O. Aucun soin n'est à votre portée, et l'auberge n'accepte pas l'argent gelé par votre dette : buvez une potion de soin dès que vous en trouvez une.",
+      "heals": {
+        "potion": "{emote:itemCategories.2} une potion de soin de votre inventaire",
+        "inn": "{emote:city.inn} une chambre d'auberge $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)",
+        "homeBed": "{emote:city.homeUpgrades.bed} votre lit $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+      },
+      "oneHitTitle": "Prudence",
+      "oneHit": "{emote:unitValues.lostHealth} Un seul coup violent pourrait vous mettre K.O."
+    },
+    "debt": {
+      "title": "Dette chez le notaire",
+      "nowRepayable": "Vous avez maintenant assez de pièces pour rembourser le notaire.",
+      "description": "{emote:unitValues.lostMoney} Votre dette de **{{debt, number}}** {emote:unitValues.money} gèle votre argent. Il vous manque **{{missing, number}}** {emote:unitValues.money} pour la solder chez le notaire de la prochaine ville.",
+      "enough": "{emote:unitValues.lostMoney} Vous avez de quoi solder votre dette de **{{debt, number}}** {emote:unitValues.money} chez le notaire de la prochaine ville et débloquer votre argent."
+    },
+    "affectionDetails": "Voir l'effet",
+    "affectionDetailsTitle": "{{pseudo}}, votre état"
   },
   "update": {
     "description": "La version actuelle du noyau du bot est la **{{coreVersion}}**. Celle du module Discord est la **{{discordModuleVersion}}**.\n\nToutes les informations concernant les mises à jour sont disponibles ici :\nhttps://guide.crownicles.com/lore/historique-des-mises-a-jour",
@@ -1659,8 +1800,9 @@
     "noAccess": {
       "noHome": "Vous n'avez pas encore de chez-vous, et donc aucun jardin à entretenir. Trouvez-vous d'abord une demeure dans l'une des villes du monde avant de songer à cultiver quoi que ce soit.",
       "noGarden": "Votre demeure actuelle ne dispose pas encore d'un coin de terre cultivable. Améliorez-la pour pouvoir un jour y faire pousser vos propres plantes.",
-      "noTalisman": "Vous êtes bien loin de votre jardin, et sans le Cœur Sylvestre vous ne pouvez pas y accéder à distance. Ce talisman est en vente chez l'Herboriste à Coco Village."
-    }
+      "noTalisman": "Vous êtes bien loin de votre jardin, et sans le Cœur Sylvestre vous ne pouvez pas y accéder à distance. Ce talisman est en vente chez l'Herboriste à Village Coco."
+    },
+    "viewOnly": "Dans votre état, vous ne pouvez que regarder votre jardin."
   },
   "petFree": {
     "title": "{{pseudo}}, libération d'un familier",
@@ -1688,11 +1830,8 @@
   "shop": {
     "closeShop": "Vous avez fermé le magasin.",
     "closeShopTitle": "{{pseudo}}, fermeture du magasin",
-    "noAlterationToHeal": "Vous n'êtes victime d'aucune altération d'état. {emote:effects.none}",
-    "cannotHealOccupied": "Vous êtes actuellement occupé. Cette altération ne peut pas être soignée au magasin. {emote:effects.occupied}",
     "success": "{{pseudo}}, transaction réussie !",
-    "healAlteration": "{emote:shopItems.healAlteration} Vos altérations d'état ont été supprimées.",
-    "fullRegen": "{emote:shopItems.regen} Vous avez été complétement soigné.",
+    "fullRegen": "{emote:shopItems.regen} Vous avez été complètement soigné.",
     "alreadyHaveBadge": "Vous possédez déjà ce badge.",
     "badgeBought": "Vous avez reçu un nouveau badge : {emote:badges.{{badgeName}}} !",
     "materialLine": "{emote:materials.{{materialId}}} **$t(models:materials.{{materialId}})** x{{quantity}}",
@@ -1702,6 +1841,7 @@
     "plantsSentToHomeStorage_other": "{emote:city.homeUpgrades.chest} **{{count}}** plantes ont été envoyées dans le coffre de votre maison.",
     "notEnoughMoney": "Vous n'avez pas assez d'argent pour acheter cet objet ! Il vous manque `{{missingCurrency, number}} {emote:unitValues.{{currency}}}`.",
     "boughtTooMuchDailyPotions": "Il n'y a plus aucune potion du jour disponible à la vente... Revenez demain !",
+    "boughtTooMuchRemedies": "L'apothicaire ne vous vendra plus de remède cette semaine.",
     "noPlantSlotAvailable": "Vous n'avez aucun emplacement de plante libre ! Libérez-en un ou améliorez votre équipement au tanneur.",
     "noPlantSpace": {
       "homeStorageFull": "Il n'y a plus assez de place pour ces plantes, ni dans le coffre de votre maison ni dans vos emplacements de plante ! Faites de la place en cuisinant ou en compostant vos plantes.",
@@ -1751,7 +1891,17 @@
       "utilitaries": "Utilitaires",
       "prestige": "Prestige",
       "services": "Services",
-      "remoteHarvestTalisman": "Talisman du Cœur Sylvestre"
+      "remoteHarvestTalisman": "Talisman du Cœur Sylvestre",
+      "remedies": "Remèdes, tarif des $t(commands:shop.apothecaryRanks.{{rank}}) (sans limite)",
+      "remedies_zero": "Remèdes, tarif des $t(commands:shop.apothecaryRanks.{{rank}}) (plus aucun avant la semaine prochaine)",
+      "remedies_one": "Remède, tarif des $t(commands:shop.apothecaryRanks.{{rank}}) ({{count}} disponible cette semaine)",
+      "remedies_other": "Remèdes, tarif des $t(commands:shop.apothecaryRanks.{{rank}}) ({{count}} disponibles cette semaine)"
+    },
+    "apothecaryRanks": {
+      "newcomer": "nouveaux venus",
+      "adventurer": "aventuriers",
+      "veteran": "vétérans",
+      "renowned": "aventuriers renommés"
     },
     "chooseSlotTitle": "{{pseudo}}, nouvel emplacement d'inventaire",
     "chooseSlotIndication": "Choisissez un nouvel emplacement d'inventaire ou annulez :",
@@ -1768,19 +1918,14 @@
         "name": "{emote:shopItems.randomItem} Un équipement aléatoire",
         "info": "Vous recevrez un équipement aléatoire (Arme / Armure / Objet ou Potion) parmi tous ceux présents dans le jeu."
       },
-      "alterationHeal": {
-        "name": "{emote:shopItems.healAlteration} Soin des altérations d'état",
-        "info": "Vos altérations d'état seront supprimées et vous reprendrez votre route immédiatement.",
-        "give": "{emote:shopItems.healAlteration} Vos altérations d'état ont été supprimées."
-      },
       "fullRegen": {
         "name": "{emote:shopItems.regen} Régen complète de la vie",
-        "info": "Vous serez immédiatement soigné complétement mais vous conserverez toutes vos altérations d'état.",
-        "give": "{emote:shopItems.regen} Vous avez été complétement soigné."
+        "info": "Vous serez immédiatement soigné complètement mais vous conserverez toutes vos altérations d'état.",
+        "give": "{emote:shopItems.regen} Vous avez été complètement soigné."
       },
       "moneyMouthBadge": {
-        "name": "{emote:shopItems.moneyMouthBadge} Badge \"Money Mouth\"",
-        "info": "Vous recevrez le badge automatiquement après le paiement. Pour plus d'informations sur les badges, utilisez la commande {command:help}.\n\n{emote:unitValues.gem} **Cours du jour des gemmes** : `{{kingsMoneyAmount, number}}` {emote:unitValues.money} par gemme au Marché royal."
+        "name": "{emote:shopItems.moneyMouthBadge} Badge « Fortune du royaume »",
+        "info": "Vous recevrez le badge automatiquement après le paiement. Pour plus d'informations sur les badges, consultez {command:badges}.\n\n{emote:unitValues.gem} **Cours du jour des gemmes** : `{{kingsMoneyAmount, number}}` {emote:unitValues.money} par gemme au Marché royal."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Nouvel emplacement d'inventaire",
@@ -1891,11 +2036,11 @@
       },
       "woodCommonBundle": {
         "name": "{emote:shopItems.woodCommonBundle} Bois de chauffage",
-        "info": "Du bois commun, parfait pour alimenter votre fourneau de cuisine."
+        "info": "Du bois commun tiré au hasard, parfait pour alimenter votre fourneau de cuisine."
       },
       "woodUncommonBundle": {
         "name": "{emote:shopItems.woodUncommonBundle} Bois travaillé",
-        "info": "Du bois de qualité intermédiaire, utile comme ingrédient dans certaines recettes."
+        "info": "Du bois de qualité intermédiaire tiré au hasard, utile comme ingrédient dans certaines recettes."
       },
       "randomMaterialPack": {
         "name": "{emote:shopItems.randomMaterialPack} Lot de matériaux",
@@ -1955,16 +2100,17 @@
       },
       "kingsFavor": {
         "name": "{emote:unitValues.score} Ferveur du roi",
-        "info": "Vous octroie {{thousandPoints, number}} points. Ne peut être utilisé qu'une fois par semaine.",
+        "info": "Vous octroie {{thousandPoints, number}} points, davantage si une bénédiction augmente les gains de score. Ne peut être utilisé qu'une fois par semaine.",
         "giveTitle": "{{pseudo}}, achat effectué !",
         "giveDescription": "Vous avez reçu {{thousandPoints, number}} {emote:unitValues.score}. À la semaine prochaine pour une nouvelle ferveur !"
       },
       "lovePointsValue": {
         "name": "{emote:shopItems.lovePointsValue} Vétérinaire de la cour",
-        "info": "Obtenir des informations détaillées sur votre familier.",
+        "info": "Vous recevez un bilan détaillé de votre familier. S'il a moins de **{{careThreshold}} points d'amour**, il en regagne aussi.",
         "giveTitle": "{{pseudo}}, achat effectué !",
-        "giveDesc": "Après avoir longuement étudié votre animal et son état de santé, le vétérinaire vous donne son rapport :\n\n**{{petName}}** {{commentOnResult}}\n{emote:petInformation.loveScore} **Score d'amour** : {{actualLP, number}} / {{maxLovePoints, number}}\n{emote:petInformation.diet} **Régime alimentaire** : {{diet}}\n{emote:petInformation.force} **Force** : {{force, number}}\n{emote:petInformation.speed} **Vitesse** : {{speed, number}}\n{emote:petInformation.feedDelay} **Intervalle entre repas** : {{feedDelay}}\n{emote:petInformation.nextFeed} **Prochaine faim** : {{nextFeed}}\n{emote:petInformation.age} **Âge** : {{commentOnPetAge}}\n\n{emote:petInformation.fightEffect} **Effet de combat** : {{commentOnFightEffect}}{{secondFightEffect}}{{expeditionSection}}\n\n {{dwarfPet}}",
+        "giveDesc": "Après avoir longuement étudié votre animal et son état de santé, le vétérinaire vous donne son rapport :\n\n**{{petName}}** {{commentOnResult}}\n{emote:petInformation.loveScore} **Score d'amour** : {{actualLP, number}} / {{maxLovePoints, number}}\n{emote:petInformation.diet} **Régime alimentaire** : {{diet}}\n{emote:petInformation.force} **Force** : {{force, number}}\n{emote:petInformation.speed} **Vitesse** : {{speed, number}}\n{emote:petInformation.feedDelay} **Intervalle entre repas** : {{feedDelay}}\n{emote:petInformation.nextFeed} **Prochaine faim** : {{nextFeed}}\n{emote:petInformation.age} **Âge** : {{commentOnPetAge}}{{abilitiesSection}}\n\n{emote:petInformation.fightEffect} **Effet de combat** : {{commentOnFightEffect}}{{secondFightEffect}}{{expeditionSection}}\n\n {{dwarfPet}}",
         "secondFightEffect": "\n{emote:petInformation.fightEffect} **Second effet de combat** : {{comment}}",
+        "abilities": "\n{emote:petInformation.abilities} **Aptitudes** : {{abilities}}",
         "expeditionPreferences": "\n\n{emote:expedition.map} **Affinités d'exploration** :\n{{likedLocations}}{{dislikedLocations}}",
         "likedLocations": "{emote:expedition.liked} Prospère dans : {{locations}}",
         "dislikedLocations": "\n{emote:expedition.disliked} Se méfie de : {{locations}}",
@@ -2073,7 +2219,7 @@
             "Sa biochimie unique lui permet de produire des agents paralysants. Vos opposants seront figés, incapables de riposter."
           ],
           "peck": [
-            "Le bec de votre familier est affûté comme une dague ! Il lui permettra d'harceler vos adversaires de coups précis et douloureux pendant les combats.",
+            "Le bec de votre familier est affûté comme une dague ! Il lui permettra de harceler vos adversaires de coups précis et douloureux pendant les combats.",
             "La structure osseuse de son bec est parfaitement adaptée pour frapper. Il piquera vos ennemis aux points sensibles avec précision.",
             "Ce familier maîtrise l'art d'être pénible avec son bec. Vos opposants seront affaiblis par ses attaques incessantes."
           ],
@@ -2173,7 +2319,7 @@
             "Les observations en laboratoire indiquent une production d'encre à haute viscosité, servant efficacement à désorienter l'opposant lors des confrontations."
           ],
           "stealWeapon": [
-            "Les examens comportementaux suggèrent que ce familier possède une aptitude remarquable à identifier et saisir des objets métalliques appartenant à l’adversaire.",
+            "Les examens comportementaux suggèrent que ce familier possède une aptitude remarquable à identifier et saisir des objets métalliques appartenant à l'adversaire.",
             "Son comportement de récupération d'arme témoigne d'une agilité fine, lui permettant d'extraire l'arme ennemie en un temps record.",
             "Les analyses comportementales indiquent que ses réflexes développés lui permettent de neutraliser l'équipement offensif adverse de manière efficace."
           ],
@@ -2203,17 +2349,17 @@
             "Ce spécimen produit une poussière enchantée aux vertus curatives remarquables. Au fil du combat, il vous enveloppera de ses particules dorées pour apaiser vos douleurs."
           ],
           "smallBite": [
-            "Ses petites dents sont discrètes mais redoutables. En mordant, il risque de provoquer une infection sournoise chez l’adversaire.",
-            "Ce familier possède une dentition fine mais perçante. Ses morsures, bien que modestes, peuvent s’aggraver avec le temps.",
+            "Ses petites dents sont discrètes mais redoutables. En mordant, il risque de provoquer une infection sournoise chez l'adversaire.",
+            "Ce familier possède une dentition fine mais perçante. Ses morsures, bien que modestes, peuvent s'aggraver avec le temps.",
             "Ne sous-estimez pas ses crocs minuscules ! Une simple morsure peut entraîner une infection lente mais redoutable."
           ],
           "crush": [
-            "Sa puissance physique est écrasante ! Si l’adversaire hésite, il se retrouvera broyé sous son poids.",
+            "Sa puissance physique est écrasante ! Si l'adversaire hésite, il se retrouvera broyé sous son poids.",
             "Ce familier attend le bon moment pour frapper. Il écrasera ses ennemis trop lents à fuir, les immobilisant définitivement.",
-            "Son attaque est simple mais impitoyable : il profite de la moindre erreur pour écraser l’adversaire sans pitié."
+            "Son attaque est simple mais impitoyable : il profite de la moindre erreur pour écraser l'adversaire sans pitié."
           ],
           "healOwnerInEnergyRange": [
-            "Dès qu’il perçoit une baisse d’énergie, ce familier transfère une partie de sa force vitale pour soutenir son maître.",
+            "Dès qu'il perçoit une baisse d'énergie, ce familier transfère une partie de sa force vitale pour soutenir son maître.",
             "Sa sensibilité à votre état énergétique est remarquable. Il intervient dès que votre énergie chute dangereusement.",
             "Ce compagnon veille sur vous sans relâche. Quand votre force faiblit, il vous revitalise immédiatement."
           ],
@@ -2233,14 +2379,14 @@
             "Les observations cliniques attestent d'un pouvoir de pétrification temporaire qui se manifeste à l'ouverture du combat, puis à nouveau à mi-combat. Son aura surnaturelle peut figer l'adversaire dans un état de paralysie totale, le laissant sans défense. Note importante : l'entraînement mental des mages les immunise contre cette pétrification."
           ]
         },
-        "ageComment_ancestor": "INCROYABLE ! S'exclame le vétérinaire les yeux écarquillés. Votre familier est un spécimen d'une rareté exceptionnelle ! Il compte parmi les plus anciens jamais répertoriés dans nos archives, seulement {{age}} autres familiers ont été découverts plus âgés ! Une véritable relique vivante !",
-        "ageComment_veryOld": "Fascinant ! Murmure le vétérinaire en ajustant ses lunettes. Votre familier a atteint un âge vénérable que peu de ses semblables connaissent. Nos registres indiquent que seulement {{age}} familiers ont vécu plus longtemps. Sa longévité est tout à fait remarquable !",
+        "ageComment_ancestor": "INCROYABLE ! s'exclame le vétérinaire les yeux écarquillés. Votre familier est un spécimen d'une rareté exceptionnelle ! Il compte parmi les plus anciens jamais répertoriés dans nos archives, seulement {{age}} autres familiers ont été découverts plus âgés ! Une véritable relique vivante !",
+        "ageComment_veryOld": "Fascinant ! murmure le vétérinaire en ajustant ses lunettes. Votre familier a atteint un âge vénérable que peu de ses semblables connaissent. Nos registres indiquent que seulement {{age}} familiers ont vécu plus longtemps. Sa longévité est tout à fait remarquable !",
         "ageComment_old": "Eh bien ! Votre compagnon a déjà parcouru un long chemin, note le vétérinaire avec un sourire bienveillant. Avec seulement {{age}} familiers plus âgés que lui dans nos archives, il a accumulé sagesse et expérience au fil des années. C'est un senior en pleine forme !",
         "ageComment_adult": "Votre familier est dans la fleur de l'âge, observe le vétérinaire en hochant la tête. Parmi tous nos patients, {{age}} ont plus d'années derrière eux. Il a atteint sa pleine maturité, alliant vigueur et équilibre. C'est la période idéale !",
-        "ageComment_other": "Votre familier est encore jeune constate le vétérinaire avec tendresse. {{age}} familiers dans nos registres sont plus âgés que lui. Il a toute la vie devant lui et déborde d'énergie ! Profitez bien de ces moments d'insouciance et de découverte.",
+        "ageComment_other": "Votre familier est encore jeune, constate le vétérinaire avec tendresse. {{age}} familiers dans nos registres sont plus âgés que lui. Il a toute la vie devant lui et déborde d'énergie ! Profitez bien de ces moments d'insouciance et de découverte.",
         "advice": {
           "1": [
-            "semble vous detester. Faites attention, ou vous pourriez être victime d'un mauvais coup lors de vos aventures !",
+            "semble vous détester. Faites attention, ou vous pourriez être victime d'un mauvais coup lors de vos aventures !",
             "semble ne vraiment pas vous apprécier. Vu comment vous vous occupez de votre familier, ce n'est pas une surprise !",
             "semble être dans un profond mal-être. Vous devriez essayer de nourrir votre familier."
           ],
@@ -2265,37 +2411,50 @@
           ]
         },
         "dwarf": [
-          "{emote:smallEvents.dwarfPetFan} Au fait, Talvar n'arrête pas de m'écrire au sujet d'un {{pet}} ces derniers temps... Je ne sais pas trop ce qu'il a en ce moment, mais il a l'air complètement obsédé ! Enfin bref, d'après mes notes, il lui reste {{numberOfPetsNotSeen}} créatures à découvrir si ça peut vous intéresser.",
-          "{emote:smallEvents.dwarfPetFan} Vous savez, j'ai reçu encore une lettre de ce cher Talvar hier. Il me raconte qu'il a vu un {{pet}} et depuis, impossible de lui faire parler d'autre chose ! Ce nain devient vraiment étrange avec l'âge... Ah, et au passage, {{numberOfPetsNotSeen}} espèces lui échappent encore selon mon registre.",
-          "{emote:smallEvents.dwarfPetFan} Dites-moi, vous connaissez Talvar des montagnes ? Ce brave nain m'envoie des lettres dithyrambiques sur un {{pet}} qu'il a croisé ! Franchement, je ne l'avais jamais vu dans cet état... Si vous voulez mon avis, il y a {{numberOfPetsNotSeen}} autres créatures qui pourraient le mettre dans le même émoi !",
-          "{emote:smallEvents.dwarfPetFan} Ah, ça me fait penser... Mon ami Talvar des cimes est devenu complètement fou d'un {{pet}} dernièrement. Il m'écrit des poèmes entiers dessus, vous vous rendez compte ? Enfin, si jamais vous cherchez à faire des affaires avec lui, mes archives indiquent {{numberOfPetsNotSeen}} espèces qu'il n'a jamais vues !",
-          "{emote:smallEvents.dwarfPetFan} Je ne sais pas si vous avez déjà rencontré Talvar, mais ce nain collectionneur devient de plus en plus excentrique ! Sa dernière lubie ? Un {{pet}} qu'il a aperçu et qu'il ne cesse de me décrire dans ses moindres détails... Entre nous, {{numberOfPetsNotSeen}} autres créatures attendent encore sa découverte.",
-          "{emote:smallEvents.dwarfPetFan} En parlant de choses étranges... Talvar des hauteurs m'a envoyé trois lettres cette semaine, toutes à propos du même {{pet}} ! Je commence à m'inquiéter pour sa santé mentale... Cela dit, si vous voulez lui faire plaisir, il ignore encore l'existence de {{numberOfPetsNotSeen}} espèces dans nos contrées.",
-          "{emote:smallEvents.dwarfPetFan} Oh, j'ai une anecdote amusante ! Ce vieux Talvar m'a écrit qu'il avait rêvé d'un {{pet}} trois nuits de suite après l'avoir croisé. Franchement, je ne sais plus quoi penser de lui ! Enfin, si ça peut vous servir, mes calculs montrent qu'il lui reste {{numberOfPetsNotSeen}} découvertes à faire.",
-          "{emote:smallEvents.dwarfPetFan} Vous ne devinerez jamais... Talvar des montagnes m'a envoyé un croquis détaillé d'un {{pet}} avec une lettre de quinze pages pour l'accompagner ! Ce nain a vraiment trop de temps libre... D'ailleurs, selon mon inventaire, {{numberOfPetsNotSeen}} créatures n'ont jamais eu droit à un tel traitement artistique de sa part !",
-          "{emote:smallEvents.dwarfPetFan} Je reçois des nouvelles bien curieuses de Talvar ces temps-ci. Il paraît qu'il s'est mis à imiter les cris d'un {{pet}} qu'il a rencontré ! Les autres nains des montagnes commencent à le regarder bizarrement... Si vous voulez changer ses idées, {{numberOfPetsNotSeen}} autres espèces pourraient occuper son esprit !",
-          "{emote:smallEvents.dwarfPetFan} Ah, avant que j'oublie... Mon correspondant Talvar traverse une phase pour le moins... particulière. Il a nommé un {{pet}} qu'il a vu et lui écrit des lettres ! Je ne sais vraiment pas quoi lui répondre... Bon, si jamais vous passez dans le coin, {{numberOfPetsNotSeen}} créatures restent inexplorées dans son petit monde personnel !",
-          "{emote:smallEvents.dwarfPetFan} Il y a quelques jours, j'ai reçu une lettre de mon ami Talvar. Ce nain m'a transmis sa passion des animaux, mais il manque parfois de rigueur... alors il me demande souvent des conseils sur certaines espèces. Cette fois-ci, il me demande le meilleur moyen d'approcher un {{pet}} : je me demande ce qu'il a encore derrière la tête. En compilant toutes nos correspondances, j'ai pu faire une liste des animaux qu'il souhaite observer, et ceux-ci sont nombreux : {{numberOfPetsNotSeen}} créatures restent à découvrir !",
-          "{emote:smallEvents.dwarfPetFan} Oh, histoire rigolote ! Talvar a essayé de dresser un {{pet}} sauvage la semaine dernière... Il a fini avec trois bosses sur le crâne et un sourire béat ! Ce nain est incorrigible. Je m'inquiète pour lui car il m'a parlé d'au moins {{numberOfPetsNotSeen}} autres espèces qu'il espère apprivoiser !",
-          "{emote:smallEvents.dwarfPetFan} Vous savez ce que m'a raconté un marchand qui revenait des montagnes ? Il a vu Talvar construire une petite maison pour un {{pet}} ! Apparemment, il lui a même tricoté une écharpe... Je ne sais plus quoi penser de ce nain. D'après mes registres, {{numberOfPetsNotSeen}} créatures pourraient bénéficier du même traitement de faveur !",
-          "{emote:smallEvents.dwarfPetFan} J'ai appris que Talvar s'est lancé dans la cuisine dernièrement... pour préparer des mets spéciaux à un {{pet}} qu'il a rencontré ! Sa soupe aux champignons des cavernes fait paraît-il fureur chez cette espèce. Entre nous, {{numberOfPetsNotSeen}} autres animaux mériteraient peut-être un menu personnalisé !",
-          "{emote:smallEvents.dwarfPetFan} Mon cousin forgeron m'a dit que Talvar lui a commandé une armure miniature... pour protéger un {{pet}} des intempéries ! L'amour qu'il porte aux créatures n'a vraiment plus de limites. Si ça continue, il va falloir équiper les {{numberOfPetsNotSeen}} espèces qu'il n'a pas encore rencontrées !",
-          "{emote:smallEvents.dwarfPetFan} Incroyable nouvelle des hauteurs ! Talvar aurait organisé une fête d'anniversaire pour un {{pet}} avec gâteau aux baies et tout le tralala. Les autres nains pensent qu'il a perdu la boule, mais moi je trouve ça touchant. Imaginez s'il découvrait les {{numberOfPetsNotSeen}} autres créatures qui traînent par ici !",
-          "{emote:smallEvents.dwarfPetFan} Alors là, vous n'allez pas me croire... Talvar écrit des ballades sur un {{pet}} qu'il a croisé ! Certains pleurent d'émotion, d'autres de rire... Peut-être que {{numberOfPetsNotSeen}} créatures supplémentaires inspireraient son génie artistique !",
-          "{emote:smallEvents.dwarfPetFan} Les nouvelles du clan de Talvar sont... particulières. Il semblerait qu'il ait peint un portrait géant d'un {{pet}} sur le mur de sa maison ! Sa femme n'est pas ravie, mais lui rayonne de fierté car il s'agit de son animal fétiche en ce moment. Si vous voulez mon avis, peut être qu'avoir {{numberOfPetsNotSeen}} autres modèles d'animaux l'aiderait à perfectionner sa technique !",
-          "{emote:smallEvents.dwarfPetFan} J'ai entendu dire que Talvar s'était mis à méditer avec un {{pet}} au sommet de la montagne... Ils restent assis ensemble pendant des heures, paraît-il ! Les anciens du village parlent d'une connexion spirituelle extraordinaire. Qui sait, {{numberOfPetsNotSeen}} autres guides spirituels l'attendent peut-être !",
-          "{emote:smallEvents.dwarfPetFan} Dernière rumeur en date : Talvar aurait appris le langage d'un {{pet}} et tiendrait de longues conversations avec lui ! Les autres nains l'entendent parler tout seul dans sa forge... enfin, pas tout seul apparemment ! {{numberOfPetsNotSeen}} interlocuteurs potentiels pourraient enrichir son vocabulaire animal !",
-          "{emote:smallEvents.dwarfPetFan} Selon mes derniers calculs, {{numberOfPetsNotSeen}} espèces restent à découvrir pour Talvar... Ce nain devient de plus en plus obsédé par un {{pet}} qu'il a croisé ! Il m'écrit des lettres enflammées à son sujet depuis des semaines maintenant.",
-          "{emote:smallEvents.dwarfPetFan} Mes archives montrent que {{numberOfPetsNotSeen}} créatures échappent encore à Talvar... et devinez quoi ? Il vient de tomber sous le charme d'un {{pet}} ! Depuis, impossible de le faire parler d'autre chose dans ses courriers.",
-          "{emote:smallEvents.dwarfPetFan} D'après mes registres, {{numberOfPetsNotSeen}} animaux attendent encore leur découverte par Talvar... Mais en attendant, il est complètement fasciné par un {{pet}} qu'il a rencontré ! Ce nain me surprendra toujours.",
-          "{emote:smallEvents.dwarfPetFan} Si vous voulez tout savoir, {{numberOfPetsNotSeen}} espèces restent inconnues de Talvar selon mes notes... Pourtant, il ne peut plus s'arrêter de me parler d'un {{pet}} qu'il a aperçu ! Son enthousiasme est vraiment contagieux."
+          "{emote:smallEvents.dwarfPetFan} Au fait, Talvar n'arrête pas de m'écrire au sujet d'un familier ({{pet}}) ces derniers temps... Je ne sais pas trop ce qu'il a en ce moment, mais il a l'air complètement obsédé ! Enfin bref, d'après mes notes, il lui reste {{numberOfPetsNotSeen}} créatures à découvrir si ça peut vous intéresser.",
+          "{emote:smallEvents.dwarfPetFan} Vous savez, j'ai reçu encore une lettre de ce cher Talvar hier. Il me raconte qu'il a vu un familier ({{pet}}) et depuis, impossible de lui faire parler d'autre chose ! Ce nain devient vraiment étrange avec l'âge... Ah, et au passage, {{numberOfPetsNotSeen}} espèces lui échappent encore selon mon registre.",
+          "{emote:smallEvents.dwarfPetFan} Dites-moi, vous connaissez Talvar des montagnes ? Ce brave nain m'envoie des lettres dithyrambiques sur un familier ({{pet}}) qu'il a croisé ! Franchement, je ne l'avais jamais vu dans cet état... Si vous voulez mon avis, il y a {{numberOfPetsNotSeen}} autres créatures qui pourraient le mettre dans le même émoi !",
+          "{emote:smallEvents.dwarfPetFan} Ah, ça me fait penser... Mon ami Talvar des cimes est devenu complètement fou d'un familier ({{pet}}) dernièrement. Il m'écrit des poèmes entiers dessus, vous vous rendez compte ? Enfin, si jamais vous cherchez à faire des affaires avec lui, mes archives indiquent {{numberOfPetsNotSeen}} espèces qu'il n'a jamais vues !",
+          "{emote:smallEvents.dwarfPetFan} Je ne sais pas si vous avez déjà rencontré Talvar, mais ce nain collectionneur devient de plus en plus excentrique ! Sa dernière lubie ? Un familier ({{pet}}) qu'il a aperçu et qu'il ne cesse de me décrire dans ses moindres détails... Entre nous, {{numberOfPetsNotSeen}} autres créatures attendent encore sa découverte.",
+          "{emote:smallEvents.dwarfPetFan} En parlant de choses étranges... Talvar des hauteurs m'a envoyé trois lettres cette semaine, toutes à propos du même familier ({{pet}}) ! Je commence à m'inquiéter pour sa santé mentale... Cela dit, si vous voulez lui faire plaisir, il ignore encore l'existence de {{numberOfPetsNotSeen}} espèces dans nos contrées.",
+          "{emote:smallEvents.dwarfPetFan} Oh, j'ai une anecdote amusante ! Ce vieux Talvar m'a écrit qu'il avait rêvé d'un familier ({{pet}}) trois nuits de suite après l'avoir croisé. Franchement, je ne sais plus quoi penser de lui ! Enfin, si ça peut vous servir, mes calculs montrent qu'il lui reste {{numberOfPetsNotSeen}} découvertes à faire.",
+          "{emote:smallEvents.dwarfPetFan} Vous ne devinerez jamais... Talvar des montagnes m'a envoyé un croquis détaillé d'un familier ({{pet}}) avec une lettre de quinze pages pour l'accompagner ! Ce nain a vraiment trop de temps libre... D'ailleurs, selon mon inventaire, {{numberOfPetsNotSeen}} créatures n'ont jamais eu droit à un tel traitement artistique de sa part !",
+          "{emote:smallEvents.dwarfPetFan} Je reçois des nouvelles bien curieuses de Talvar ces temps-ci. Il paraît qu'il s'est mis à imiter les cris d'un familier ({{pet}}) qu'il a rencontré ! Les autres nains des montagnes commencent à le regarder bizarrement... Si vous voulez changer ses idées, {{numberOfPetsNotSeen}} autres espèces pourraient occuper son esprit !",
+          "{emote:smallEvents.dwarfPetFan} Ah, avant que j'oublie... Mon correspondant Talvar traverse une phase pour le moins... particulière. Il a nommé un familier ({{pet}}) qu'il a vu et lui écrit des lettres ! Je ne sais vraiment pas quoi lui répondre... Bon, si jamais vous passez dans le coin, {{numberOfPetsNotSeen}} créatures restent inexplorées dans son petit monde personnel !",
+          "{emote:smallEvents.dwarfPetFan} Il y a quelques jours, j'ai reçu une lettre de mon ami Talvar. Ce nain m'a transmis sa passion des animaux, mais il manque parfois de rigueur... alors il me demande souvent des conseils sur certaines espèces. Cette fois-ci, il me demande le meilleur moyen d'approcher un familier ({{pet}}) : je me demande ce qu'il a encore derrière la tête. En compilant toutes nos correspondances, j'ai pu faire une liste des animaux qu'il souhaite observer, et ceux-ci sont nombreux : {{numberOfPetsNotSeen}} créatures restent à découvrir !",
+          "{emote:smallEvents.dwarfPetFan} Oh, histoire rigolote ! Talvar a essayé de dresser un familier sauvage ({{pet}}) la semaine dernière... Il a fini avec trois bosses sur le crâne et un sourire béat ! Ce nain est incorrigible. Je m'inquiète pour lui car il m'a parlé d'au moins {{numberOfPetsNotSeen}} autres espèces qu'il espère apprivoiser !",
+          "{emote:smallEvents.dwarfPetFan} Vous savez ce que m'a raconté un marchand qui revenait des montagnes ? Il a vu Talvar construire une petite maison pour un familier ({{pet}}) ! Apparemment, il lui a même tricoté une écharpe... Je ne sais plus quoi penser de ce nain. D'après mes registres, {{numberOfPetsNotSeen}} créatures pourraient bénéficier du même traitement de faveur !",
+          "{emote:smallEvents.dwarfPetFan} J'ai appris que Talvar s'est lancé dans la cuisine dernièrement... pour préparer des mets spéciaux à un familier ({{pet}}) qu'il a rencontré ! Sa soupe aux champignons des cavernes fait paraît-il fureur chez cette espèce. Entre nous, {{numberOfPetsNotSeen}} autres animaux mériteraient peut-être un menu personnalisé !",
+          "{emote:smallEvents.dwarfPetFan} Mon cousin forgeron m'a dit que Talvar lui a commandé une armure miniature... pour protéger un familier ({{pet}}) des intempéries ! L'amour qu'il porte aux créatures n'a vraiment plus de limites. Si ça continue, il va falloir équiper les {{numberOfPetsNotSeen}} espèces qu'il n'a pas encore rencontrées !",
+          "{emote:smallEvents.dwarfPetFan} Incroyable nouvelle des hauteurs ! Talvar aurait organisé une fête d'anniversaire pour un familier ({{pet}}) avec gâteau aux baies et tout le tralala. Les autres nains pensent qu'il a perdu la boule, mais moi je trouve ça touchant. Imaginez s'il découvrait les {{numberOfPetsNotSeen}} autres créatures qui traînent par ici !",
+          "{emote:smallEvents.dwarfPetFan} Alors là, vous n'allez pas me croire... Talvar écrit des ballades sur un familier ({{pet}}) qu'il a croisé ! Certains pleurent d'émotion, d'autres de rire... Peut-être que {{numberOfPetsNotSeen}} créatures supplémentaires inspireraient son génie artistique !",
+          "{emote:smallEvents.dwarfPetFan} Les nouvelles du clan de Talvar sont... particulières. Il semblerait qu'il ait peint un portrait géant d'un familier ({{pet}}) sur le mur de sa maison ! Sa femme n'est pas ravie, mais lui rayonne de fierté car il s'agit de son animal fétiche en ce moment. Si vous voulez mon avis, peut-être qu'avoir {{numberOfPetsNotSeen}} autres modèles d'animaux l'aiderait à perfectionner sa technique !",
+          "{emote:smallEvents.dwarfPetFan} J'ai entendu dire que Talvar s'était mis à méditer avec un familier ({{pet}}) au sommet de la montagne... Ils restent assis ensemble pendant des heures, paraît-il ! Les anciens du village parlent d'une connexion spirituelle extraordinaire. Qui sait, {{numberOfPetsNotSeen}} autres guides spirituels l'attendent peut-être !",
+          "{emote:smallEvents.dwarfPetFan} Dernière rumeur en date : Talvar aurait appris le langage d'un familier ({{pet}}) et tiendrait de longues conversations avec lui ! Les autres nains l'entendent parler tout seul dans sa forge... enfin, pas tout seul apparemment ! {{numberOfPetsNotSeen}} interlocuteurs potentiels pourraient enrichir son vocabulaire animal !",
+          "{emote:smallEvents.dwarfPetFan} Selon mes derniers calculs, {{numberOfPetsNotSeen}} espèces restent à découvrir pour Talvar... Ce nain devient de plus en plus obsédé par un familier ({{pet}}) qu'il a croisé ! Il m'écrit des lettres enflammées à son sujet depuis des semaines maintenant.",
+          "{emote:smallEvents.dwarfPetFan} Mes archives montrent que {{numberOfPetsNotSeen}} créatures échappent encore à Talvar... et devinez quoi ? Il vient de tomber sous le charme d'un familier ({{pet}}) ! Depuis, impossible de le faire parler d'autre chose dans ses courriers.",
+          "{emote:smallEvents.dwarfPetFan} D'après mes registres, {{numberOfPetsNotSeen}} animaux attendent encore leur découverte par Talvar... Mais en attendant, il est complètement fasciné par un familier ({{pet}}) qu'il a rencontré ! Ce nain me surprendra toujours.",
+          "{emote:smallEvents.dwarfPetFan} Si vous voulez tout savoir, {{numberOfPetsNotSeen}} espèces restent inconnues de Talvar selon mes notes... Pourtant, il ne peut plus s'arrêter de me parler d'un familier ({{pet}}) qu'il a aperçu ! Son enthousiasme est vraiment contagieux."
         ]
       },
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Badge \"Maître des quêtes\"",
         "info": "Vous recevrez le badge dans les heures qui suivront le paiement. Pour plus d'informations sur les badges utilisez la commande {command:help}."
+      },
+      "remedyHerbalTea": {
+        "name": "{emote:potions.98} $t(models:potions.98)"
+      },
+      "remedyMoonInfusion": {
+        "name": "{emote:potions.99} $t(models:potions.99)"
+      },
+      "remedyHotSoup": {
+        "name": "{emote:potions.100} $t(models:potions.100)"
+      },
+      "remedyHealingBalm": {
+        "name": "{emote:potions.102} $t(models:potions.102)"
       }
-    }
+    },
+    "remedyInfo": "{emote:itemNatures.8} Effet d’une dose : {{affections}}"
   },
   "classesInfo": {
     "title": {
@@ -2315,13 +2474,48 @@
     }
   },
   "respawn": {
-    "response_other": "{{respawnEmote}} | ** {{pseudo}} ** Nous vous avons ressuscité avec succès ! Cependant veuillez noter que {{count, number}} {{scoreEmote}} ont été retirés de votre score durant l'opération !",
-    "response_one": "{{respawnEmote}} | ** {{pseudo}} ** Nous vous avons ressuscité avec succès ! Cependant veuillez noter qu'1 {{scoreEmote}} a été retiré de votre score durant l'opération !",
-    "alreadyAlive": "Il semblerait que vous ne soyez pas K.O... Vous n'avez pas besoin de nos services."
+    "alreadyAlive": "Il semblerait que vous ne soyez pas K.O... Vous n'avez pas besoin de nos services.",
+    "title": "{{pseudo}}, vous reprenez connaissance",
+    "description": "{emote:commands.respawn} Vous rouvrez les yeux et reprenez votre voyage depuis son point de départ.",
+    "previewButton": "Voir les conditions du retour",
+    "health": "{emote:unitValues.health} Vie : **{{health, number}} / {{maxHealth, number}}**",
+    "healthWithRest": "{emote:unitValues.health} Vie : **{{health, number}} / {{maxHealth, number}}**, dont **{{rested, number}}** reprises au repos",
+    "confirm": {
+      "title": "{{pseudo}}, reprendre la route ?",
+      "health": "{emote:unitValues.health} Vie au retour : **{{health, number}} / {{maxHealth, number}}**",
+      "fullRecovery": "{emote:notifications.types.recovered} Vie complète <t:{{fullRecoveryAt}}:R> si vous restez à terre",
+      "ready": "{emote:notifications.types.recovered} Vous avez retrouvé toute votre vie.",
+      "restart": "Vous reprendrez votre voyage depuis son point de départ.",
+      "restHint": "Le repos vous rend de la vie, mais ne change pas le coût du retour.",
+      "costTitle": "Coût du retour",
+      "paid": "Prélevé à votre retour : **{{paid, number}}** {emote:unitValues.money}",
+      "debtTotal": "Dette après le retour : **{{debt, number}}** {emote:unitValues.money}",
+      "accept": "Repartir avec {{health, number}} {emote:unitValues.health}",
+      "refuse": "Continuer à se reposer",
+      "cancel": "Rester à terre",
+      "why": "Pourquoi ce montant ?",
+      "explanation": "Le coût des réparations dépend de votre arme, de votre armure et de votre objet, améliorations et enchantements compris. Le montant retenu est le plus élevé entre celui de votre équipement actuel et ceux des {{count, number}} derniers grands événements. Le plafond de votre dette dépend de votre niveau.",
+      "frozen": "Vous pourrez voyager et gagner de l'argent, mais pas le dépenser tant que votre dette ne sera pas remboursée.",
+      "changed": "Le coût du retour a changé. Rien n'a été prélevé. Relancez {command:respawn} pour voir les nouvelles conditions."
+    },
+    "wait": {
+      "title": "{{pseudo}}, vous restez à terre",
+      "description": "{emote:notifications.types.recovered} Vous reprenez des forces : vie complète <t:{{fullRecoveryAt}}:R>.",
+      "ready": "{emote:notifications.types.recovered} Vous avez retrouvé toute votre vie, mais vous restez à terre. Relancez {command:respawn} pour repartir."
+    },
+    "lostScore": "{emote:unitValues.score} Points perdus : **{{count, number}}**",
+    "alterationPreview": "Effet qui reprendra à votre retour : {emote:effects.{{effectId}}} $t(models:alterations.names.{{effectId}})",
+    "alteration": "{emote:effects.{{effectId}}} L'effet $t(models:alterations.names.{{effectId}}) reprend et prendra fin {{duration}}.",
+    "repairBill": "{emote:city.blacksmith.upgrade} Réparation de l'équipement : **{{bill, number}}** {emote:unitValues.money}",
+    "paidMoney": "{emote:unitValues.lostMoney} Payé avec votre argent : **{{paid, number}}** {emote:unitValues.money}",
+    "debtAdded": "{emote:city.apartmentNotary.menu} Ajouté à votre dette chez le notaire : **{{debtAdded, number}}** {emote:unitValues.money}",
+    "debtErased": "{emote:city.apartmentNotary.repayDebt} Effacé, au-delà de la dette maximale à votre niveau : **{{debtErased, number}}** {emote:unitValues.money}",
+    "debt": "{emote:city.apartmentNotary.menu} Dette totale : **{{debt, number}}** {emote:unitValues.money}. Vous pouvez voyager et gagner de l'argent, mais pas le dépenser. Pour débloquer vos dépenses, remboursez votre dette chez le notaire de n'importe quelle ville."
   },
   "notifications": {
     "types": {
       "report": "Rapports",
+      "alterationsEnded": "Fin des altérations et récupération après un K.O.",
       "guildDaily": "Récompenses de guilde",
       "playerFreedFromJail": "Libération de prison",
       "fightChallenge": "Attaqué par un autre joueur",
@@ -2331,19 +2525,25 @@
       "dailyBonus": "Bonus journalier",
       "petExpedition": "Expédition de familier terminée",
       "gardenPlantReady": "Plante du jardin prête à être récoltée",
-      "gardenAllPlantsReady": "Toutes les plantes du jardin prêtes à être récoltées"
+      "gardenAllPlantsReady": "Toutes les plantes du jardin prêtes à être récoltées",
+      "royalLetter": "Lettre du roi"
     },
-    "enableDisable": "Activer/Désactiver",
-    "sendLocationField": "Endroit d'envoi :",
-    "sendLocation": "Endroit d'envoi",
-    "embedTitle": "Gestion des notifications",
-    "enabledField": "Activées :",
-    "inDM": "En message privé",
-    "inChannel": "Dans le salon {{channel}}",
-    "footerEnableDisable": "Utilisez les boutons ci-dessous pour activer ou désactiver les notifications.",
-    "back": "Retour",
-    "footerSendLocation": "Utilisez les boutons ci-dessous pour choisir où vous souhaitez recevoir les notifications.",
-    "selectPlaceholder": "Sélectionnez une notification à modifier"
+    "enableAll": "Tout activer",
+    "disableAll": "Tout désactiver",
+    "title": "## {emote:notifications.bell} Gestion des notifications",
+    "categories": {
+      "adventure": "Aventure",
+      "guild": "Guilde",
+      "petAndGarden": "Familier et jardin"
+    },
+    "deliveries": {
+      "dm": "Message privé",
+      "here": "Ce salon",
+      "elsewhere": "Autre salon",
+      "off": "Désactivée"
+    },
+    "type": "{{emote}} **{{name}}**",
+    "typeElsewhere": "{{emote}} **{{name}}**\n-# Dans le salon {{channel}}"
   },
   "maintenance": {
     "title": "Maintenance",
@@ -2367,10 +2567,18 @@
     "quests": {
       "title": "Quêtes de {{pseudo}}",
       "description": "Les quêtes retracent les grandes découvertes qui attendent les aventuriers du royaume. Elles ne rapportent rien par elles-mêmes : chacune de leurs étapes est déjà récompensée en chemin.",
+      "openDetails": "Voir",
       "questHeader": "{{icon}} **{{name}}**",
+      "questSummary": "{{icon}} **{{name}}** {{progressionBar}} {{count}}/{{max}}",
       "progression_one": "{{progressionBar}} {{count}} étape accomplie sur {{max}}",
       "progression_other": "{{progressionBar}} {{count}} étapes accomplies sur {{max}}",
-      "currentStep": "{emote:quests.stepCurrent} **Étape {{stepNumber}}** : {{label}}\n{{hint}}",
+      "currentStep": "{emote:quests.stepCurrent} **Étape {{stepNumber}}** : {{label}}",
+      "objectives": {
+        "count": "• Avancement : **{{done}}/{{required}}**",
+        "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}) : **{{done}}/{{required}}**"
+      },
+      "categoryLine_completed": "{emote:quests.stepDone} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
+      "categoryLine_ongoing": "{emote:quests.stepCurrent} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "noOngoingQuest": "Vous n'avez aucune quête en cours. De nouvelles quêtes se découvrent au fil de vos aventures dans le royaume.",
       "options": {
         "quests": "Quêtes en cours ({{count}})",
@@ -2449,6 +2657,168 @@
               "hint": "• Niveau {{level}} minimum\n• Un **familier herbivore** dressé de rareté $t(items:rarities.{{rarity}}) ou supérieure"
             }
           }
+        },
+        "sealedLetter": {
+          "name": "Le pli scellé",
+          "icon": "{emote:other.sealedLetter}",
+          "description": "Sir Rowan, vieux compagnon d'armes du roi Aubéric, prend sous son aile les candidats du Concours qu'on lui adresse. Ses leçons mènent plus loin qu'il n'y paraît, et il ne s'entraîne pas toujours seul.",
+          "steps": {
+            "meetRowan": {
+              "label": "Rencontrer Sir Rowan",
+              "hint": "*Le roi adresse ses nouveaux candidats à Sir Rowan, à Boug-Coton. Le vieux chevalier parcourt aussi les routes du continent et s'arrête volontiers auprès des aventuriers.*"
+            },
+            "threeLessons": {
+              "label": "Recevoir trois leçons de Sir Rowan",
+              "hint": "*Sir Rowan glisse un conseil de combat aux aventuriers qu'il croise sur les routes. Il en a beaucoup à donner.*"
+            },
+            "winPvp": {
+              "label": "Gagner un combat contre un autre candidat",
+              "hint": "• Niveau {{level}} minimum\n• Lancer un combat avec {command:fight}"
+            },
+            "joinGuild": {
+              "label": "Rejoindre une guilde",
+              "hint": "• Niveau {{level}} minimum\n• Accepter une invitation ({command:guildinvite}) ou fonder sa propre guilde avec {command:guildcreate}"
+            },
+            "fightIslandMonster": {
+              "label": "Affronter un monstre de l'île",
+              "hint": "• Niveau {{level}} minimum\n• *Sur les routes, un capitaine propose parfois d'embarquer pour une île infestée de monstres.*"
+            },
+            "meetGuide": {
+              "label": "Découvrir l'élève de Sir Rowan",
+              "hint": "*Sir Rowan s'entraîne parfois à l'écart des routes, avec une élève encapuchonnée dont il ne dit rien.*"
+            }
+          }
+        },
+        "cookingRecipes": {
+          "name": "Les recettes du royaume",
+          "icon": "{emote:city.homeUpgrades.cooking}",
+          "description": "Le royaume regorge de recettes que ses cuisiniers ne transmettent qu'avec parcimonie. Certaines s'apprennent avec l'expérience, d'autres se monnayent auprès des marchands ambulants ou se méritent face aux boss des îles. Chaque recette découverte peut ensuite être préparée au fourneau de votre demeure.",
+          "progression_one": "{{progressionBar}} {{count}} recette découverte sur {{max}}",
+          "progression_other": "{{progressionBar}} {{count}} recettes découvertes sur {{max}}",
+          "completedQuest": "{{icon}} **{{name}}** — {emote:quests.completed} {{max}}/{{max}} recettes",
+          "completedValue": "Vous connaissez toutes les recettes que le royaume a à offrir : la quête rejoint vos quêtes terminées.",
+          "categoryCompleted": "{{icon}} **{{label}}** : vous en connaissez toutes les recettes.",
+          "nextPrice": "• Prochaine recette : **{{next, number}}** {emote:unitValues.money}, à avoir sur vous",
+          "categories": {
+            "PLAYER_LEVEL_MILESTONE": {
+              "label": "Niveau",
+              "icon": "{emote:unitValues.xp}",
+              "hint": "• Gagner de l'expérience au fil de vos aventures",
+              "next": "• Prochaine recette au **niveau {{next}}**"
+            },
+            "CAMPAIGN_MILESTONE": {
+              "label": "Campagne",
+              "icon": "{emote:missions.campaign}",
+              "hint": "• Accomplir les missions de votre campagne",
+              "next": "• Prochaine recette à **{{next}} missions de campagne** accomplies"
+            },
+            "COOKING_LEVEL": {
+              "label": "Niveau de cuisine",
+              "icon": "{emote:cookingGrades.kitchenMaster}",
+              "hint": "• Cuisiner au fourneau de votre demeure pour gagner de l'expérience de cuisine",
+              "next": "• Prochaine recette au **niveau de cuisine {{next}}**"
+            },
+            "WITCH": {
+              "label": "Sorcière",
+              "icon": "{emote:smallEvents.witch}",
+              "hint": "• Croiser la vieille sorcière sur le continent\n• Chaque potion qu'elle réussit à vous préparer vous en apprend la recette"
+            },
+            "FARMER": {
+              "label": "Fermière",
+              "icon": "{emote:smallEvents.farmer}",
+              "hint": "• Croiser Mylène, la fermière, sur une route bordant des plaines du continent\n• Elle ne vend ses recettes qu'aux membres d'une guilde dont l'entrepôt peut encore accueillir des salades",
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
+            },
+            "GASPARD_JO": {
+              "label": "Gaspard-Jo",
+              "icon": "{emote:smallEvents.ultimateFoodMerchant}",
+              "hint": "• Croiser Gaspard-Jo, le marchand de soupe, sur le continent",
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
+            },
+            "ISLAND_BOSS": {
+              "label": "Boss finaux des îles",
+              "icon": "{emote:other.island}",
+              "hint": "• Vaincre les boss finaux des îles : chacun vous enseigne une recette, une seule fois"
+            }
+          }
+        },
+        "veilTalisman": {
+          "name": "Le voile de Brann",
+          "icon": "{emote:expedition.veilTalisman}",
+          "description": "Un ancien champion de l'arène cherche à fabriquer un voile qui cache les faiblesses de celui qui le porte. Il a besoin d'aide pour le finir, et pour régler un vieux compte.",
+          "steps": {
+            "meetBrann": {
+              "label": "Rencontrer Brann",
+              "hint": "*Un ancien champion de l'arène parcourt les routes du continent en boitant, et se retourne au moindre bruit.*"
+            },
+            "arenaFights": {
+              "label": "Lancer des combats classés",
+              "hint": "• Niveau {{level}} minimum : Brann vous confie alors cette tâche quand vous le croisez\n• Lancer des combats avec {command:fight}, gardes royaux compris, puis retrouver Brann"
+            },
+            "weakenedFights": {
+              "label": "Lancer des combats classés pendant une affection",
+              "hint": "• Toutes les affections comptent, tant qu'elles vous laissent combattre\n• Retrouver ensuite Brann sur les routes du continent"
+            },
+            "veilWeave": {
+              "label": "Réunir de quoi tisser le voile",
+              "hint": "• $t(models:materials.75) : $t(models:monsters.spider.name), $t(models:monsters.mermaid.name), $t(models:monsters.yukiOnna.name) (sur les îles)\n• Retrouver ensuite Brann, qui prend les matériaux"
+            },
+            "islandBosses": {
+              "label": "Vaincre des boss des îles différents",
+              "hint": "• Chaque boss ne compte qu'une fois\n• Retrouver ensuite Brann sur les routes du continent"
+            },
+            "crystals": {
+              "label": "Réunir les cristaux du voile",
+              "hint": "• $t(models:materials.5), $t(models:materials.33) : $t(models:monsters.shinyElementary.name), $t(models:monsters.waterSpirit.name) (sur les îles)\n• Retrouver ensuite Brann, qui prend les matériaux"
+            },
+            "royalSetting": {
+              "label": "Faire sertir les cristaux",
+              "hint": "• Voir le forgeron royal, au château\n• Prix : **{{price, number}}** {emote:unitValues.money}"
+            },
+            "duel": {
+              "label": "Vaincre Sorren",
+              "hint": "*Brann vous attend sur les routes du continent avec son vieux rival.*\n• Avoir au moins {{energyPercent}} % de son énergie"
+            }
+          }
+        },
+        "skyNotebook": {
+          "name": "Le Carnet du ciel",
+          "icon": "{emote:sky.notebook}",
+          "description": "Elzéar tient depuis des années le relevé de ce qui passe dans le ciel. Il manque encore bien des pages, et il compte sur les yeux de ceux qui parcourent les routes.",
+          "steps": {
+            "meetAstronomer": {
+              "label": "Rencontrer l'astronome",
+              "hint": "*Un astronome parcourt les routes du continent avec ses vieilles cartes du ciel.*"
+            },
+            "observeAsteroid": {
+              "label": "Observer un astre à son rendez-vous",
+              "hint": "Regardez le ciel depuis {command:inventory} pendant le passage d'un astre, la nuit ({{nightStart}} h à {{nightEnd}} h)."
+            },
+            "observeHazardous": {
+              "label": "Observer un astre dangereux",
+              "hint": "*Certains astres sont surveillés de près. L'un d'eux finira par passer à votre rendez-vous.*"
+            },
+            "observeFullMoon": {
+              "label": "Observer la pleine lune",
+              "hint": "Regardez le ciel une nuit de pleine lune."
+            },
+            "collectFireball": {
+              "label": "Ramasser un fragment de boule de feu",
+              "hint": "*L'astronome sait sur quelle route elles tombent. Leur cratère ne reste chaud qu'un jour.*"
+            },
+            "observeAurora": {
+              "label": "Observer une aurore",
+              "hint": "*Les aurores se voient d'abord dans le nord, et plus loin quand le ciel est très agité.*"
+            },
+            "observeGrazer": {
+              "label": "Observer un astre qui frôle la Terre",
+              "hint": "*Quand un astre passe plus près que la Lune, les Pierres-Échos vibrent.*"
+            },
+            "observeEclipse": {
+              "label": "Observer une éclipse",
+              "hint": "*La Lune et le Soleil ne se cachent que rarement. L'astronome vous préviendra.*"
+            }
+          }
         }
       }
     },
@@ -2462,7 +2832,10 @@
     "dailyFinished": "Vous avez complété la mission du jour ! Revenez {{time}}.",
     "noCurrentMissions": "Vous pouvez occasionnellement trouver des missions supplémentaires à réaliser en demandant un rapport.",
     "missionDisplay_campaign": "{{mission}}\n{{progressionBar}} {{current, number}}/{{objective, number}}",
-    "missionDisplay_other": "{{mission}} (expire {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}"
+    "missionDisplay_other": "{{mission}} (expire {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}",
+    "onboardingAdvices": {
+      "spendTokens": "{emote:other.advice} Dans {command:report}, le bouton **Avancer** dépense un jeton pour vous faire arriver plus vite. Au bout de la route, une nouvelle rencontre vous attend."
+    }
   },
   "guildDaily": {
     "rewardTitle": "Récompense de la guilde {{guildName}} :",
@@ -2482,13 +2855,13 @@
       "alterationHeal": "{emote:shopItems.healAlteration} | Les altérations d'état des membres de la guilde ont été supprimées. Les membres en bonne santé ont été partiellement soignés. `+ {{quantity, number}} {emote:unitValues.health}`",
       "alterationNoHeal": "{emote:shopItems.healAlteration} | Les altérations d'état des membres de la guilde ont été supprimées.",
       "petFood": "{emote:foods.commonFood} {{quantity, number}} friandises ont été rajoutées à l'inventaire de votre guilde.",
-      "pet_male": "{emote:pets.{{petId}}.emoteMale} | Un familier a rejoint le refuge de la guilde: **{{pet}}**",
-      "pet_female": "{emote:pets.{{petId}}.emoteFemale} | Un familier a rejoint le refuge de la guilde: **{{pet}}**"
+      "pet_male": "{emote:pets.{{petId}}.emoteMale} | Un familier a rejoint le refuge de la guilde : **{{pet}}**",
+      "pet_female": "{emote:pets.{{petId}}.emoteFemale} | Un familier a rejoint le refuge de la guilde : **{{pet}}**"
     }
   },
   "daily": {
     "errors": {
-      "noAvailableObject": "Vous n'avez malheureusement aucun objet utilisable quotidiennement dans votre inventaire ! Les objects de combats ne peuvent pas être utilisés via cette commande.",
+      "noAvailableObject": "Vous n'avez malheureusement aucun objet utilisable quotidiennement dans votre inventaire ! Les objets de combat ne peuvent pas être utilisés via cette commande.",
       "cooldown": "Vous ne pouvez utiliser votre objet quotidien que toutes les {{cooldownTime}} heures. Revenez {{time}}.",
       "cancel": "Vous avez annulé l'utilisation de votre objet quotidien."
     },
@@ -2551,13 +2924,15 @@
     "yourRankNoneGuild": "{emote:top.error} | Votre guilde n'apparait malheureusement pas dans le top car elle n'a pas de points de guilde !",
     "noGuild": "{emote:top.error} | Vous n'apparaissez pas dans ce classement puisque vous ne faites pas partie d'une guilde !",
     "nobodyInTopPlayers": "Aucun joueur n'est actuellement classé !",
-    "nobodyInTopGlory": "Aucun joueur n'est actuellement classé ! Réalisez encore {{needFight}} combat classé pour apparaître dans le classement !",
+    "nobodyInTopGlory_one": "Aucun joueur n'est actuellement classé ! Réalisez encore {{needFight, number}} combat classé pour apparaître dans le classement !",
+    "nobodyInTopGlory_other": "Aucun joueur n'est actuellement classé ! Réalisez encore {{needFight, number}} combats classés pour apparaître dans le classement !",
     "nobodyInTopGuilds": "Il n'y a actuellement aucune guilde dans le classement !"
   },
   "fight": {
     "title": "{{pseudo}}, vous êtes sur le point de démarrer un combat",
     "canceledTitle": "{{pseudo}}, vous avez annulé la recherche",
     "confirmDesc": "{emote:fightCommand.crossedSwords} | **{{pseudo}}**{{confirmSubText}}\n\n{emote:fightCommand.crossedSwords} | **Combattant : {{pseudo}}** | {emote:unitValues.glory} {{glory, number}} | {{className}} {{pet}}\n\n{{stats}}",
+    "affectionWarning": "{emote:collectors.warning} **Votre affection pèsera sur ce combat :**\n{{affection}}",
     "pet": "| {{petInfo}}",
     "petOnExpedition": "| ~~{{petInfo}}~~",
     "confirmSubTexts": {
@@ -2577,6 +2952,7 @@
     "friendlyFightIntroTitle": "{emote:fightCommand.crossedSwords} | Un combat amical est lancé entre {{fightInitiator}} et {{opponent}} ! Les combattants sont ramenés au niveau {{levelCap}} au maximum et le combat n'aura aucune conséquence.",
     "actionsOf": "**Attaques de {{pseudo}} :**",
     "petOf": "**Familier de {{pseudo}} :**",
+    "affectionOf": "\n\n**Affection de {{pseudo}} :**\n{{affection}}",
     "fightActionNameDisplay": "{{fightActionEmote}} - {{fightActionName}} | {emote:unitValues.breath} {{breathCost, number}}",
     "summarize": {
       "title": "Résumé du combat",
@@ -2587,7 +2963,8 @@
       },
       "attacker": "{emote:unitValues.attack} | **Attaquant : {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Défenseur : {{pseudo}}**\n",
-      "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}"
+      "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}",
+      "affectedStat": " {emote:effects.{{affectionId}}}"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} et {{player2}} terminent leur combat sur une égalité !**\n\n",
@@ -2598,7 +2975,7 @@
     },
     "petReactions": {
       "loveGain": [
-        "{{pet}} exulte de joie après cette victoire ! Il sautille fièrement autour de {{player}}.",
+        "{{pet}} exulte de joie après cette victoire et sautille fièrement autour de {{player}} !",
         "{{pet}} rayonne de fierté et bondit joyeusement autour de {{player}} !",
         "{{pet}} jubile et affiche sa joie en tournoyant autour de {{player}}.",
         "{{pet}} éclate de bonheur et parade fièrement devant {{player}} !",
@@ -2620,26 +2997,26 @@
         "{{pet}} rayonne de bonheur et tournoie fièrement autour de {{player}} !"
       ],
       "trained": [
-        "{{pet}} reste calme et satisfait, preuve de son excellent dressage.",
+        "{{pet}} affiche un calme satisfait, preuve de son excellent dressage.",
         "{{pet}} affiche une assurance tranquille, témoignant de sa parfaite discipline.",
-        "{{pet}} se tient fièrement, comme le compagnon bien dressé qu'il est.",
+        "{{pet}} se tient fièrement, en compagnon bien dressé.",
         "{{pet}} conserve son sang-froid habituel, signe d'un dressage exemplaire.",
         "{{pet}} manifeste une satisfaction contenue, digne d'un animal bien éduqué.",
         "{{pet}} garde son calme légendaire, preuve de son dressage accompli.",
         "{{pet}} reste stoïque, à la manière d'un compagnon parfaitement discipliné.",
         "{{pet}} affiche une fierté mesurée, caractéristique d'un excellent dressage.",
         "{{pet}} maintient son attitude posée, signe d'une éducation impeccable.",
-        "{{pet}} demeure serein, comme tout familier admirablement dressé.",
+        "{{pet}} conserve toute sa sérénité, comme tout familier admirablement dressé.",
         "{{pet}} conserve sa prestance habituelle, fruit d'un dressage rigoureux.",
         "{{pet}} reste imperturbable, preuve de son parfait conditionnement.",
         "{{pet}} affiche une dignité tranquille, caractéristique d'un dressage de qualité.",
         "{{pet}} maintient son aplomb, témoignant de sa formation exemplaire.",
         "{{pet}} demeure impassible, signe d'un dressage accompli.",
         "{{pet}} conserve son attitude disciplinée, preuve d'une éducation réussie.",
-        "{{pet}} reste composé, à l'image d'un compagnon parfaitement formé.",
+        "{{pet}} garde contenance, à l'image d'un compagnon parfaitement formé.",
         "{{pet}} affiche une sérénité maîtrisée, fruit d'un excellent dressage.",
         "{{pet}} maintient sa contenance, signe d'une discipline irréprochable.",
-        "{{pet}} demeure posé, comme tout animal superbement dressé."
+        "{{pet}} reste calme, comme tout animal superbement dressé."
       ]
     },
     "fightActionChoose": {
@@ -2651,54 +3028,54 @@
       "intro": "{{emote}} | **{{fighter}}** ",
       "attacksResults": {
         "critical": [
-          "effectue une {{attack}} ! Parfaitement réalisée !",
-          "effectue une {{attack}} ! Elle est magnifique !",
-          "effectue une superbe {{attack}} ! Parfaitement réalisée !",
-          "effectue une {{attack}} ! Incroyablement réussie !",
-          "réalise une {{attack}} ! Totalement brutale !",
-          "effectue une {{attack}} ! C'était risqué mais ça passe !",
-          "lance une bonne {{attack}} !",
-          "utilise une {{attack}} ! Elle est PARFAITE !",
-          "utilise une {{attack}} ! Magistrale !",
-          "réalise une sublime {{attack}} !",
-          "effectue une {{attack}} ! Elle est parfaite !",
-          "réalise une {{attack}} ! L'assaut est absolument dingue !",
-          "assène à son adversaire une {{attack}} ! Sans pitié !",
-          "effectue une {{attack}} ! C'est un coup de foudre !",
-          "réalise une {{attack}} ! OH MON DIEU C'EST INCROYAAAAAAAAABLEEEE !",
-          "choisit une {{attack}} ! Très bonne initiative !",
-          "effectue une {{attack}} ! C'est une excellente {{attack}} !",
-          "effectue une {{attack}} ! Coup critique !",
-          "se déchaine sur son adversaire avec une {{attack}} !"
+          "effectue {{article}} {{attack}} ! C'est parfaitement réalisé !",
+          "effectue {{article}} {{attack}} ! C'est magnifique !",
+          "effectue {{article}} superbe {{attack}} ! C'est parfaitement réalisé !",
+          "effectue {{article}} {{attack}} ! C'est incroyablement réussi !",
+          "réalise {{article}} {{attack}} ! C'est totalement brutal !",
+          "effectue {{article}} {{attack}} ! C'était risqué mais ça passe !",
+          "lance {{article}} {{attack}} avec brio !",
+          "utilise {{article}} {{attack}} ! C'est PARFAIT !",
+          "utilise {{article}} {{attack}} ! C'est magistral !",
+          "réalise {{article}} sublime {{attack}} !",
+          "effectue {{article}} {{attack}} ! C'est parfait !",
+          "réalise {{article}} {{attack}} ! L'assaut est absolument dingue !",
+          "assène à son adversaire {{article}} {{attack}} ! Sans pitié !",
+          "effectue {{article}} {{attack}} ! C'est un coup de foudre !",
+          "réalise {{article}} {{attack}} ! OH MON DIEU C'EST INCROYAAAAAAAAABLEEEE !",
+          "choisit {{article}} {{attack}} ! Très bonne initiative !",
+          "effectue {{article}} {{attack}} ! Le résultat est excellent !",
+          "effectue {{article}} {{attack}} ! Coup critique !",
+          "se déchaine sur son adversaire avec {{article}} {{attack}} !"
         ],
         "normal": [
-          "effectue une {{attack}} !",
-          "lance une {{attack}} !",
-          "utilise une {{attack}} !",
-          "réalise une {{attack}} !"
+          "effectue {{article}} {{attack}} !",
+          "lance {{article}} {{attack}} !",
+          "utilise {{article}} {{attack}} !",
+          "réalise {{article}} {{attack}} !"
         ],
         "maxUses": [
-          "tente d'utiliser une {{attack}}, mais cela échoue !"
+          "tente d'utiliser {{article}} {{attack}}, mais cela échoue !"
         ],
         "charging": [
-          "se prépare à réaliser une {{attack}} !"
+          "se prépare à réaliser {{article}} {{attack}} !"
         ],
         "missed": [
-          "réalise une {{attack}} ! On a vu mieux...",
-          "lance une {{attack}} ! Médiocre.",
-          "effectue une {{attack}} ! C'est pas très réussi.",
-          "effectue une {{attack}} ! Ça n'est pas très efficace...",
-          "choisit une {{attack}} ! Le résultat est assez pitoyable.",
-          "réalise une {{attack}} ! Ça n'était pas le meilleur choix...",
-          "effectue une {{attack}} ! C'est raté !",
-          "effectue une {{attack}} ! L'attaque échoue lamentablement !",
-          "effectue une mauvaise {{attack}} ! Un manque cruel de technique pour le joueur français !",
-          "effectue une {{attack}} ! Quelle erreur !",
-          "effectue une {{attack}} ! C'était risqué et ça n'est pas passé !",
-          "lance une mauvaise {{attack}} !",
-          "utilise une {{attack}} ! Un choix peu judicieux !",
-          "choisit une {{attack}} ! Mauvaise initiative...",
-          "effectue une {{attack}} ! C'est une mauvaise {{attack}} !"
+          "réalise {{article}} {{attack}} ! On a vu mieux...",
+          "lance {{article}} {{attack}} ! Médiocre.",
+          "effectue {{article}} {{attack}} ! C'est pas très réussi.",
+          "effectue {{article}} {{attack}} ! Ça n'est pas très efficace...",
+          "choisit {{article}} {{attack}} ! Le résultat est assez pitoyable.",
+          "réalise {{article}} {{attack}} ! Ça n'était pas le meilleur choix...",
+          "effectue {{article}} {{attack}} ! C'est raté !",
+          "effectue {{article}} {{attack}} ! L'attaque échoue lamentablement !",
+          "effectue {{article}} médiocre {{attack}} ! Un manque cruel de technique pour le joueur français !",
+          "effectue {{article}} {{attack}} ! Quelle erreur !",
+          "effectue {{article}} {{attack}} ! C'était risqué et ça n'est pas passé !",
+          "lance {{article}} piètre {{attack}} !",
+          "utilise {{article}} {{attack}} ! Un choix peu judicieux !",
+          "choisit {{article}} {{attack}} ! Mauvaise initiative...",
+          "effectue {{article}} {{attack}} ! Le résultat est mauvais !"
         ]
       },
       "fightActionEffects": {
@@ -2724,7 +3101,37 @@
           "summoning": " `Invocation de {{amount, number}} alliés`"
         }
       },
-      "aiChoose": "{emote:fightCommand.aiThinking} L'adversaire choisit une attaque..."
+      "aiChoose": "{emote:fightCommand.aiThinking} L'adversaire choisit une attaque...",
+      "affectionShares": {
+        "damages": " (dont {{operator}}{{amount, number}} % {emote:effects.{{affectionId}}})",
+        "energy": " (soin {{operator}}{{amount, number}} % {emote:effects.{{affectionId}}})"
+      },
+      "affectionStartingState": {
+        "set": {
+          "injured": "{emote:effects.injured} | La plaie de **{{fighter}}** se rouvre au premier échange.",
+          "starving": "{emote:effects.starving} | Le ventre vide, **{{fighter}}** manque de force pour ses premiers coups.",
+          "burning": "{emote:effects.burning} | La brûlure de **{{fighter}}** se ravive.",
+          "freezing": "{emote:effects.freezing} | Les membres de **{{fighter}}** sont encore engourdis par le froid.",
+          "confounded": "{emote:effects.confounded} | **{{fighter}}** entre dans le combat encore sonné.",
+          "scared": "{emote:effects.scared} | Figé par la peur, **{{fighter}}** peine à réagir.",
+          "tired": "{emote:effects.tired} | Les jambes lourdes, **{{fighter}}** entre dans le combat au ralenti.",
+          "slow": "{emote:effects.slow} | **{{fighter}}** boite au premier échange.",
+          "famished": "{emote:effects.famished} | À bout de forces, **{{fighter}}** manque de vigueur pour ses premiers coups.",
+          "hypothermia": "{emote:effects.hypothermia} | Transi de froid, **{{fighter}}** a les membres gelés.",
+          "terrified": "{emote:effects.terrified} | Paralysé de terreur, **{{fighter}}** reste sans réaction.",
+          "deadDrunk": "{emote:effects.deadDrunk} | Assommé par l'alcool, **{{fighter}}** dort encore à moitié.",
+          "infectedWound": "{emote:effects.infectedWound} | La plaie infectée de **{{fighter}}** l'affaiblit dès le premier échange.",
+          "feverish": "{emote:effects.feverish} | Pris de fièvre, **{{fighter}}** délire et frappe au hasard.",
+          "weakened": "{emote:effects.weakened} | Malade et le ventre vide, **{{fighter}}** manque de force pour ses premiers coups.",
+          "astray": "{emote:effects.astray} | Encore sonné, **{{fighter}}** cherche ses repères.",
+          "soaked": "{emote:effects.soaked} | Alourdi par ses vêtements trempés, **{{fighter}}** entre dans le combat au ralenti."
+        },
+        "avoided": {
+          "burning": "{emote:effects.burning} | L'$t(items:enchantments.{{enchantmentId}}) de **{{fighter}}** apaise sa brûlure.",
+          "freezing": "{emote:effects.freezing} | L'$t(items:enchantments.{{enchantmentId}}) de **{{fighter}}** réchauffe ses membres engourdis.",
+          "infectedWound": "{emote:effects.infectedWound} | L'$t(items:enchantments.{{enchantmentId}}) de **{{fighter}}** contient l'infection de sa plaie."
+        }
+      }
     },
     "fightReward": {
       "title": "{emote:fightCommand.gloryChange} Récompenses de combat",
@@ -2742,7 +3149,7 @@
       "higherEloWins": [
         "{{winner}} s'impose sur le terrain avec une performance marquée.",
         "{{loser}} a donné tout ce qu'il avait, mais {{winner}} a montré une meilleure maîtrise de son jeu.",
-        "La différence de niveau entre les deux joueurs s'est faite sentir lors de ce combat.",
+        "La différence de niveau entre les deux joueurs s'est fait sentir lors de ce combat.",
         "{{winner}} a démontré son expertise en remportant cette rencontre difficile.",
         "{{loser}} peut être fier de sa performance malgré la défaite, mais {{winner}} est incontestablement le vainqueur de ce combat.",
         "{{winner}} a écrasé {{loser}} avec une performance dominante.",
@@ -2821,13 +3228,19 @@
     }
   },
   "drink": {
+    "relief": "Durée réduite de **{{duration}}** : {{affection}}",
+    "reliefTimer": "Durée réduite de **{{duration}}** · Fin {{time}}",
+    "reliefEnded": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Guérison complète avec **{{duration}}** d'avance.",
     "errors": {
-      "noAvailablePotions": "Vous n'avez malheureusement aucune potion consommable dans votre inventaire ! Les potions de combats ne peuvent pas être consommées via cette commande.",
-      "cancel": "Vous ne buvez pas de potion."
+      "noAvailablePotions": "Vous n'avez malheureusement aucune potion consommable dans votre inventaire ! Les potions de combat ne peuvent pas être consommées via cette commande.",
+      "cancel": "Vous ne buvez pas de potion.",
+      "uselessRemedy": "{emote:itemNatures.8} Aucun de vos remèdes ne soigne votre état actuel. Vous les conservez."
     },
     "title": "{{pseudo}}, vous avez bu une potion !",
     "descriptionNoBonus": "{emote:unitValues.{{nature}}} Vous consommez une potion... Ça ne semble pas très efficace",
     "description": "{emote:unitValues.{{nature}}} $t(commands:drink.natureText.{{nature}}) **{{value}}** !",
+    "titleRemedy": "{{pseudo}}, vous prenez un remède !",
+    "descriptionRemedy": "{emote:itemNatures.8} Doses utilisées : **{{count}}**",
     "natureText": {
       "health": "Vie gagnée :",
       "energy": "Énergie gagnée :",
@@ -2838,7 +3251,11 @@
     "collectorTitle": "{{pseudo}}, choix de votre potion !",
     "collectorDesc": "Choisissez une potion à boire dans la liste ci-dessous :",
     "collectorRefuseOption": "Annuler",
-    "menuPlaceholder": "Sélectionnez une potion"
+    "menuPlaceholder": "Sélectionnez une potion",
+    "previewFull": "{{affection}} → guérison complète",
+    "previewPartial": "{{affection}} → il reste {{remaining}}",
+    "doses_one": "{{name}} · {{count}} dose",
+    "doses_other": "{{name}} · {{count}} doses"
   },
   "petSell": {
     "noPet": "Vous n'avez aucun familier à vendre !",
@@ -2860,7 +3277,7 @@
     "petFieldName": "Familier vendu :",
     "sellFooter": "Pour plus d'informations à propos des ventes de familiers, utilisez la commande help petsell.",
     "successTitle": "{{pseudo}}, transaction réussie !",
-    "successDescription": "{{pet}} vous suit désormais. Occupez-vous en bien !\n\n{emote:unitValues.money} **{{treasury, number}}** ont été ajoutés à la trésorerie de la guilde **{{guildName}}**."
+    "successDescription": "{{pet}} vous suit désormais. Occupez-vous-en bien !\n\n{emote:unitValues.money} **{{treasury, number}}** ont été ajoutés à la trésorerie de la guilde **{{guildName}}**."
   },
   "defense": {
     "title": "Style de défense de {{pseudo}}",
@@ -2994,7 +3411,7 @@
     "soldMessage": "Vous avez vendu {{item}} pour **{{value, number}}** {emote:unitValues.money} !",
     "soldMessageTitle": "{{pseudo}}, vous avez vendu un équipement.",
     "potionDestroyedTitle": "Vous avez détruit une potion.",
-    "potionDestroyedMessage": "**{{item}}** a été versée dans un évier.",
+    "potionDestroyedMessage": "Vous avez versé **{{item}}** dans un évier.",
     "soldMessageAlreadyOwnTitle": "{{pseudo}}, vous avez reçu un équipement que vous possédiez déjà.",
     "titleChoiceEmbed": "{{pseudo}}, vente d'objet",
     "sellField": "{{name}} | {{value, number}} {emote:unitValues.money}",
@@ -3013,7 +3430,7 @@
     "noPet": "Vous n'avez aucun familier à transférer et le refuge de votre guilde est vide.",
     "confirmTransferTitle": "{{pseudo}}, le transfert a été effectué.",
     "confirmSwitch": "**{{oldPet}}** reste désormais dans le refuge et **{{newPet}}** vous suit !",
-    "confirmDeposit": "**{{oldPet}}** a été déposé dans le refuge de votre guilde !",
+    "confirmDeposit": "Vous avez déposé **{{oldPet}}** dans le refuge de votre guilde !",
     "confirmWithdraw": "**{{newPet}}** vous suit désormais !",
     "chooseActionTitle": "Transfert d'un familier",
     "chooseActionDesc": "Choisissez une action à effectuer :",
@@ -3047,7 +3464,16 @@
     "feedDescription": "Choisissez une nourriture pour **{{pet}}** :",
     "feedFoodBullet": "- **{{food}}** ({{amount, number}} / {{maxAmount, number}})",
     "cancelButton": "Annuler",
-    "feedWithoutGuildDesc": "Souhaitez-vous acheter une friandise pour {{pet}} ?\n\n{{food}} | `{{price, number}}{emote:unitValues.money}`"
+    "feedWithoutGuildDesc": "Souhaitez-vous acheter une friandise pour {{pet}} ?\n\n{{food}} | `{{price, number}}{emote:unitValues.money}`",
+    "rationEatenTitle": "{{pseudo}}, votre familier attend toujours sa ration",
+    "rationEaten": {
+      "sick_carnivorousFood": "Au moment de tendre la viande à **{{pet}}**, votre ventre gronde. Vous mordez dedans et l'engloutissez crue, sous le regard de votre familier. Peu après, votre estomac se tord.",
+      "sick_herbivorousFood": "Vous sortez la salade destinée à **{{pet}}**, mais votre ventre gronde : vous l'avalez feuille après feuille, terre comprise. Peu après, votre estomac se tord.",
+      "hungerCured": "Vous goûtez la soupe destinée à **{{pet}}**, puis vous ne pouvez plus vous arrêter et videz le bol jusqu'à la dernière goutte. Une douce chaleur se répand dans votre ventre.",
+      "stillHungry": "Vous goûtez la soupe destinée à **{{pet}}**, puis vous ne pouvez plus vous arrêter et videz le bol jusqu'à la dernière goutte. Votre ventre en réclame encore.",
+      "spatOut": "Vous croquez dans la friandise destinée à **{{pet}}** et la recrachez aussitôt. Votre familier renifle les miettes tombées au sol."
+    },
+    "rationEatenAffection": "Vous voilà {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**."
   },
   "leagueReward": {
     "errors": {
@@ -3090,7 +3516,8 @@
         "confirmation": {
           "text": "{emote:guild.isOnBoat} Êtes-vous sûr de vouloir rejoindre votre guilde sur le bateau ?\nLe capitaine vous indique que le voyage **{{priceText}}**.\n\nVoulez-vous partir sur l'île ? Vous avez {emote:unitValues.energy} **{{currentEnergy, number}}/{{maxEnergy, number}}**.",
           "priceText_zero": "est gratuit",
-          "priceText_other": "coûtera {{gemsCost}} {emote:unitValues.gem}"
+          "priceText_other": "coûtera {{gemsCost}} {emote:unitValues.gem}",
+          "affectionWarning": "{emote:collectors.warning} **Votre affection pèsera sur vos combats de l'île :**\n{{affection}}"
         },
         "confirmed": "{{gainScore}} Vous rejoignez votre guilde sur le bateau.",
         "confirmedScore": "**{emote:unitValues.score} Points gagnés :** {{score, number}}\n"
@@ -3114,13 +3541,18 @@
   },
   "setPlayerInfo": {
     "playerModifiedTitle": "{{pseudo}}, modification d'un joueur",
-    "playerModifiedDesc": "Le joueur a été modifié avec succès !\n\nID: **{{keycloakId}}**\nPseudo: **{{pseudo}}**"
+    "playerModifiedDesc": "Le joueur a été modifié avec succès !\n\nID : **{{keycloakId}}**\nPseudo : **{{pseudo}}**"
   },
   "fightHistory": {
     "noHistory": "Vous n'avez pas encore de combats dans votre historique.",
     "title": "{{pseudo}}, historique des combats",
     "historyLine": "{{date}}\n{{attackSentence}}\n**Résultat :** {{resultSentence}}\n**Votre gloire :** {emote:unitValues.glory} {{meInitialGlory, number}} -> {{meFinalGlory, number}}{{meLeagueChange}}\n**Gloire adverse :** {emote:unitValues.glory} {{opponentInitialGlory, number}} -> {{opponentFinalGlory, number}}",
     "kingGuardFightLine": "{{date}}\n{emote:fightCommand.crossedSwords} Aucun adversaire n'était disponible : vous avez affronté **{{guard}}** de niveau {{guardLevel}} ({emote:classes.{{guardClassId}}} $t(models:classes.{{guardClassId}}))\n**Résultat :** {{resultSentence}}\n**Gloire :** {emote:unitValues.glory} aucune gloire n'était en jeu",
+    "affections": "\n**États :**\n{{states}}",
+    "affectionOf": {
+      "me": "Vous — {{affection}}",
+      "opponent": "Adversaire — {{affection}}"
+    },
     "attackSentence": {
       "attacker": "{emote:fightCommand.crossedSwords} Vous avez attaqué **{{opponent}}** ({emote:classes.{{opponentClassId}}} $t(models:classes.{{opponentClassId}}))",
       "defender": "{emote:fightCommand.shield} Vous avez été attaqué par **{{opponent}}** ({emote:classes.{{opponentClassId}}} $t(models:classes.{{opponentClassId}}))"
@@ -3170,7 +3602,8 @@
     "active": "{emote:blessingCommand.active} **{{blessingName}}**\n\n{{blessingEffect}}\n\n{emote:blessingCommand.timeLeft} Temps restant : {{timeLeft}}\n{emote:blessingCommand.triggeredBy} Déclenchée par : **{{triggeredBy}}**",
     "collecting": "Les aventuriers se cotisent pour invoquer une bénédiction.\n\n{{moneyEmote}} Progression : **{{poolAmount, number}}** / **{{poolThreshold, number}}**\n{emote:blessingCommand.timeLeft} Expiration de la cagnotte : {{poolExpiresAt}}\n\nContribuez en rencontrant l'Oracle lors de vos voyages !",
     "contributors_one": "{emote:blessingCommand.topContributor} **Plus gros contributeur :** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** aventurier a contribué jusqu'à présent.",
-    "contributors_other": "{emote:blessingCommand.topContributor} **Plus gros contributeur :** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** aventuriers ont contribué jusqu'à présent."
+    "contributors_other": "{emote:blessingCommand.topContributor} **Plus gros contributeur :** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** aventuriers ont contribué jusqu'à présent.",
+    "skyTrigger": "un astre passé tout près de la Terre"
   },
   "guildDomain": {
     "buildingRequired": "Le bâtiment **{{building}}** doit être construit pour accéder à cette fonctionnalité. Rendez-vous dans le domaine de votre guilde pour le construire.",
@@ -3192,5 +3625,41 @@
         "description": "Niveau {{level, number}}/{{maxLevel, number}}\nLes familiers au refuge gagnent des points d'amour quotidiennement."
       }
     }
+  },
+  "sky": {
+    "title": "{{pseudo}} observe le ciel",
+    "noTelescope": "Vous n'avez pas encore de lunette. Un astronome parcourt les routes du continent : il en a peut-être une pour vous.",
+    "rendezvous": "Vous trouvez **{{name}}** dans votre lunette, un astre {{size}} qui file à {{distance, number}} fois la distance de la Lune.",
+    "hazardous": " Les astronomes le tiennent pour dangereux et le suivent de près.",
+    "grazer": "**{{name}}**, un petit astre {{size}}, passe juste au-dessus de vous, plus près que la Lune. Pendant qu'il file, les pierres du chemin bourdonnent sous vos pieds.",
+    "fullMoon": "La pleine lune remplit votre lunette. Vous y distinguez des mers grises et de grands cratères.",
+    "eclipse_moon": "La Lune entre dans l'ombre de la Terre et perd peu à peu son éclat.",
+    "eclipse_moon_day": "La Lune s'éclipse, mais il fait jour ici : vous suivez l'éclipse sur les calculs d'Elzéar, la lunette pointée vers l'horizon.",
+    "eclipse_moon_penumbral": "La Lune frôle le bord pâle de l'ombre de la Terre. Elle se voile si peu qu'il faut la lunette pour s'en apercevoir.",
+    "eclipse_sun": "La Lune passe devant le Soleil. Vous couvrez prudemment la lunette d'un verre noirci et voyez son disque s'échancrer peu à peu.",
+    "eclipse_sun_night": "La Lune passe devant le Soleil, mais il fait nuit ici : vous suivez l'éclipse sur les calculs d'Elzéar, la lunette pointée vers l'horizon.",
+    "aurora": "Des voiles verts et roses dansent au-dessus de l'horizon, et les pierres du chemin vibrent doucement.",
+    "auroraPet_new_m": "{{pet}} lève la tête vers les lumières et ses couleurs s'en imprègnent : **le voilà irisé** {emote:other.iridescentPet}",
+    "auroraPet_new_f": "{{pet}} lève la tête vers les lumières et ses couleurs s'en imprègnent : **la voilà irisée** {emote:other.iridescentPet}",
+    "auroraPet_already": "{{pet}}, déjà aux couleurs d'une aurore, regarde le ciel à vos côtés.",
+    "auroraPet_none": "{{pet}} regarde les lumières à vos côtés, sans en garder les couleurs.",
+    "auroraPet_away": "{{pet}} explore au loin et ne changera pas de couleur cette nuit.",
+    "reward": "Vous gagnez **{{money, number}}** {emote:unitValues.money} et **{{experience, number}}** {emote:unitValues.xp}.",
+    "questReward": "{emote:sky.notebook} Votre Carnet du ciel avance : **+{{money, number}}** {emote:unitValues.money} et **+{{experience, number}}** {emote:unitValues.xp}.",
+    "badge": "{emote:badges.sky_observer} Vous obtenez le badge **Observateur du ciel** !",
+    "idle": "Vous parcourez le ciel à la lunette, sans rien remarquer de nouveau. {{moon}} {{daytime}}",
+    "moonPhases": {
+      "newMoon": "{emote:sky.moonPhases.newMoon} La nouvelle lune reste invisible.",
+      "waxingCrescent": "{emote:sky.moonPhases.waxingCrescent} Un fin croissant de lune grandit de soir en soir.",
+      "firstQuarter": "{emote:sky.moonPhases.firstQuarter} La Lune en est à son premier quartier.",
+      "waxingGibbous": "{emote:sky.moonPhases.waxingGibbous} La Lune est presque pleine et grossit encore.",
+      "fullMoon": "{emote:sky.moonPhases.fullMoon} La Lune est pleine.",
+      "waningGibbous": "{emote:sky.moonPhases.waningGibbous} La Lune, encore presque ronde, commence à décroître.",
+      "lastQuarter": "{emote:sky.moonPhases.lastQuarter} La Lune en est à son dernier quartier.",
+      "waningCrescent": "{emote:sky.moonPhases.waningCrescent} Il ne reste de la Lune qu'un fin croissant."
+    },
+    "night": "Il fait nuit.",
+    "day": "Il fait jour.",
+    "nextRendezvous": "L'astronome vous a annoncé un rendez-vous : **{{name}}**, {{time}}, à observer jusqu'à {{end}}."
   }
 }

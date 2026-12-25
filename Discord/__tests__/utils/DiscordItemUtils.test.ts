@@ -4,6 +4,7 @@ import {
 import { DiscordItemUtils } from "../../src/utils/DiscordItemUtils";
 import { ItemNature } from "../../../Lib/src/constants/ItemConstants";
 import { LANGUAGE } from "../../../Lib/src/Language";
+import { COOKED_REMEDIES } from "../../../Lib/src/constants/AlterationConstants";
 
 describe("DiscordItemUtils.getObjectNatureDisplay", () => {
 	it("shows a fight object power capped by the player stats instead of NaN (#4843)", () => {
@@ -31,5 +32,33 @@ describe("DiscordItemUtils.getObjectNatureDisplay", () => {
 
 		expect(display).not.toContain("NaN");
 		expect(display).toContain(`+ ${expected} `);
+	});
+});
+
+describe("DiscordItemUtils.getPotionNatureDisplay", () => {
+	it.each(LANGUAGE.LANGUAGES)("keeps every remedy within the Discord drink menu description limit in %s", lng => {
+		for (const remedy of Object.values(COOKED_REMEDIES)) {
+			const display = DiscordItemUtils.getPotionNatureDisplay({
+				nature: ItemNature.REMEDY, power: 0, remedy
+			}, lng);
+			expect(display.length, display).toBeLessThanOrEqual(100);
+		}
+	});
+
+	it("tells the affections a remedy cures", () => {
+		const display = DiscordItemUtils.getPotionNatureDisplay({
+			nature: ItemNature.REMEDY, power: 0, remedy: COOKED_REMEDIES.MOON_INFUSION
+		}, LANGUAGE.FRENCH);
+
+		expect(display).toContain("Soigne :");
+		expect(display).toContain("Ivre");
+		expect(display).toContain("Étourdi");
+		expect(display).not.toContain("Malade");
+	});
+
+	it("keeps the power of an ordinary potion", () => {
+		expect(DiscordItemUtils.getPotionNatureDisplay({
+			nature: ItemNature.HEALTH, power: 25
+		}, LANGUAGE.FRENCH)).toContain("Vie + 25");
 	});
 });

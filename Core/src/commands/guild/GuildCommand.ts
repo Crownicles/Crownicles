@@ -15,12 +15,14 @@ import { MapCache } from "../../core/maps/MapCache";
 import {
 	commandRequires, CommandUtils
 } from "../../core/utils/CommandUtils";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class GuildCommand {
 	@commandRequires(CommandGuildPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE,
-		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD_OR_JAILED
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD
 	})
 	async execute(response: CrowniclesPacket[], player: Player, packet: CommandGuildPacketReq): Promise<void> {
 		let guild: Guild | null = null;

@@ -69,14 +69,6 @@ export class UpgradeStationFeatureHandler implements HomeFeatureHandler {
 		};
 	}
 
-	public getDescriptionLines(_ctx: HomeFeatureHandlerContext): string[] {
-		if (!this.isAvailable(_ctx)) {
-			return [];
-		}
-
-		return [i18n.t("commands:report.city.homes.upgradeStation.available", { lng: _ctx.lng })];
-	}
-
 	public async handleFeatureSelection(
 		_ctx: HomeFeatureHandlerContext,
 		componentInteraction: ComponentInteraction,

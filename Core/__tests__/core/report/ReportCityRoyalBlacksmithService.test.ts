@@ -30,6 +30,9 @@ vi.mock("../../../src/core/database/game/models/PlayerMissionsInfo", async impor
 	...await importOriginal<typeof import("../../../src/core/database/game/models/PlayerMissionsInfo")>(),
 	PlayerMissionsInfos: { getOfPlayer: vi.fn() }
 }));
+vi.mock("../../../src/core/database/game/models/PlayerTalismans", () => ({
+	PlayerTalismansManager: { getOfPlayer: vi.fn().mockResolvedValue({ veilQuestStep: 0 }) }
+}));
 vi.mock("../../../src/core/database/game/models/DailyMission", () => ({
 	DailyMissions: { getOrGenerate: vi.fn() }
 }));

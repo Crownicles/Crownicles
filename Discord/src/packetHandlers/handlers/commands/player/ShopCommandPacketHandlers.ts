@@ -3,10 +3,9 @@ import {
 	CommandShopAlreadyHaveBadge,
 	CommandShopBadgeBought,
 	CommandShopBoughtTooMuchDailyPotions,
+	CommandShopBoughtTooMuchRemedies,
 	CommandShopClosed,
 	CommandShopGenericPurchase,
-	CommandShopHealAlterationDone,
-	CommandShopNoAlterationToHeal,
 	CommandShopNoGardenForRemoteHarvestTalisman,
 	CommandShopNoPlantSlotAvailable,
 	CommandShopNotEnoughCurrency
@@ -16,10 +15,9 @@ import {
 	handleCommandShopAlreadyHaveBadge,
 	handleCommandShopBadgeBought,
 	handleCommandShopBoughtTooMuchDailyPotions,
+	handleCommandShopBoughtTooMuchRemedies,
 	handleCommandShopClosed,
 	handleCommandShopGenericPurchase,
-	handleCommandShopHealAlterationDone,
-	handleCommandShopNoAlterationToHeal,
 	handleCommandShopNoGardenForRemoteHarvestTalisman,
 	handleCommandShopNoPlantSlotAvailable,
 	handleCommandShopNotEnoughMoney,
@@ -31,16 +29,6 @@ export default class ShopCommandPacketHandlers {
 	@packetHandler(CommandShopClosed)
 	async shopClosed(context: PacketContext, _packet: CommandShopClosed): Promise<void> {
 		await handleCommandShopClosed(context);
-	}
-
-	@packetHandler(CommandShopNoAlterationToHeal)
-	async shopNoAlterationToHeal(context: PacketContext, _packet: CommandShopNoAlterationToHeal): Promise<void> {
-		await handleCommandShopNoAlterationToHeal(context);
-	}
-
-	@packetHandler(CommandShopHealAlterationDone)
-	async shopHealAlterationDone(context: PacketContext, _packet: CommandShopHealAlterationDone): Promise<void> {
-		await handleCommandShopHealAlterationDone(context);
 	}
 
 	@packetHandler(CommandShopAlreadyHaveBadge)
@@ -56,6 +44,11 @@ export default class ShopCommandPacketHandlers {
 	@packetHandler(CommandShopBoughtTooMuchDailyPotions)
 	async shopBoughtTooMuchDailyPotions(context: PacketContext, _packet: CommandShopBoughtTooMuchDailyPotions): Promise<void> {
 		await handleCommandShopBoughtTooMuchDailyPotions(context);
+	}
+
+	@packetHandler(CommandShopBoughtTooMuchRemedies)
+	async shopBoughtTooMuchRemedies(context: PacketContext, _packet: CommandShopBoughtTooMuchRemedies): Promise<void> {
+		await handleCommandShopBoughtTooMuchRemedies(context);
 	}
 
 	@packetHandler(CommandShopNoPlantSlotAvailable)

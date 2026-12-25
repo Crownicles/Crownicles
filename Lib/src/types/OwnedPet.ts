@@ -14,4 +14,7 @@ export interface OwnedPet {
 	force: number;
 
 	feedDelay: number;
+
+	/** The pet kept the colors of an aurora */
+	iridescent: boolean;
 }

@@ -174,6 +174,24 @@ describe("BedFeatureHandler", () => {
 		expect(option!.value).toBe("bed");
 	});
 
+	it("announces the sleep a tired player catches up during the cooldown instead of the health of a night", () => {
+		const bedHandler = homeFeatureRegistry.getHandler("bed")!;
+		const packet = createMockPacket();
+		(packet.data.data as ReactionCollectorCityData).catchUpSleepMinutes = 90;
+		const ctx = {
+			context: createMockContext(),
+			packet,
+			homeData: createHomeData({ garden: undefined }),
+			lng: LANGUAGE.FRENCH,
+			user: createMockUser(),
+			pseudo: "TestPlayer",
+			collectorTime: 60000
+		};
+
+		expect(bedHandler.getMenuOption(ctx)?.description).toContain("commands:report.city.homes.bed.catchUpMenuDescription");
+		expect(bedHandler.getSubMenuDescription(ctx)).toContain("commands:report.city.homes.bed.catchUpMenuDescription");
+	});
+
 	it("should have no sub-menu (handleSubMenuSelection returns false)", async () => {
 		const bedHandler = homeFeatureRegistry.getHandler("bed")!;
 		const homeData = createHomeData({ garden: undefined });

@@ -8,7 +8,7 @@ import { Language } from "../../../Lib/src/Language";
 import { ItemWithDetails } from "../../../Lib/src/types/ItemWithDetails";
 import { Item } from "../../../Lib/src/types/Item";
 import {
-	SexTypeShort, StringConstants
+	Sex, SexTypeShort, StringConstants
 } from "../../../Lib/src/constants/StringConstants";
 import { OwnedPet } from "../../../Lib/src/types/OwnedPet";
 import { PetFood } from "../../../Lib/src/types/PetFood";
@@ -204,6 +204,22 @@ export class DisplayUtils {
 	}
 
 	/**
+	 * Get the grammatical gender of the type name of a pet, which may differ from its sex ("une Tortue" for a male, "un Requin" for a female).
+	 * To use for the words that agree with the name: article, adjectives, pronouns
+	 * Only masculine and feminine: a language with a neuter gender (German) must use texts that do not depend on it
+	 * @param lng
+	 * @param typeId
+	 * @param sex
+	 */
+	static getPetNameGender(lng: Language, typeId: number, sex: SexTypeShort): Sex {
+		const nameGender = i18n.t(`models:petNameGenders.${typeId}`, {
+			lng,
+			context: sex === StringConstants.SEX.FEMALE.short ? StringConstants.SEX.FEMALE.long : StringConstants.SEX.MALE.long
+		});
+		return nameGender === StringConstants.SEX.FEMALE.long ? StringConstants.SEX.FEMALE : StringConstants.SEX.MALE;
+	}
+
+	/**
 	 * Display the emote of a pet + its name
 	 * @param petId
 	 * @param sex
@@ -228,7 +244,15 @@ export class DisplayUtils {
 	 * @param lng
 	 */
 	static getOwnedPetInlineDisplay(ownedPet: OwnedPet, lng: Language): string {
-		return `${DisplayUtils.getPetIcon(ownedPet.typeId, ownedPet.sex)} ${DisplayUtils.getPetNicknameOrTypeName(ownedPet.nickname, ownedPet.typeId, ownedPet.sex, lng)}`;
+		const name = DisplayUtils.getPetNicknameOrTypeName(ownedPet.nickname, ownedPet.typeId, ownedPet.sex, lng);
+		return `${DisplayUtils.getPetIcon(ownedPet.typeId, ownedPet.sex)} ${name}${DisplayUtils.getIridescentMark(ownedPet.iridescent)}`;
+	}
+
+	/**
+	 * Mark following a pet which kept the colors of an aurora
+	 */
+	static getIridescentMark(iridescent: boolean | undefined): string {
+		return iridescent ? ` ${CrowniclesIcons.other.iridescentPet}` : "";
 	}
 
 	/**
@@ -289,7 +313,7 @@ export class DisplayUtils {
 		return i18n.t("commands:pet.petField", {
 			lng,
 			emote: DisplayUtils.getPetIcon(ownedPet.typeId, ownedPet.sex),
-			typeName: DisplayUtils.getPetTypeName(lng, ownedPet.typeId, ownedPet.sex),
+			typeName: DisplayUtils.getPetTypeName(lng, ownedPet.typeId, ownedPet.sex) + DisplayUtils.getIridescentMark(ownedPet.iridescent),
 			nickname: DisplayUtils.getPetDisplayNickname(lng, ownedPet.nickname),
 			rarity: DisplayUtils.getPetRarityDisplay(ownedPet.rarity, lng),
 			sex: i18n.t("commands:pet.sexDisplay", {

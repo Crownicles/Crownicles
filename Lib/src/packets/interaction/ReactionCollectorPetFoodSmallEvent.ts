@@ -1,7 +1,8 @@
 import {
+	maskedChoicesData,
 	ReactionCollector,
 	ReactionCollectorCreationPacket,
-	ReactionCollectorData,
+	ReactionCollectorMaskableChoicesData,
 	ReactionCollectorReaction
 } from "./ReactionCollectorPacket";
 import { SexTypeShort } from "../../constants/StringConstants";
@@ -10,7 +11,7 @@ export class ReactionCollectorPetFoodInvestigateReaction extends ReactionCollect
 export class ReactionCollectorPetFoodSendPetReaction extends ReactionCollectorReaction {}
 export class ReactionCollectorPetFoodContinueReaction extends ReactionCollectorReaction {}
 
-export class ReactionCollectorPetFoodSmallEventData extends ReactionCollectorData {
+export class ReactionCollectorPetFoodSmallEventData extends ReactionCollectorMaskableChoicesData {
 	foodType!: string;
 
 	petSex!: SexTypeShort;
@@ -27,10 +28,13 @@ export class ReactionCollectorPetFoodSmallEvent extends ReactionCollector {
 
 	private readonly petSex: SexTypeShort;
 
-	constructor(foodType: string, petSex: SexTypeShort) {
+	private readonly choicesMasked: boolean;
+
+	constructor(foodType: string, petSex: SexTypeShort, choicesMasked = false) {
 		super();
 		this.foodType = foodType;
 		this.petSex = petSex;
+		this.choicesMasked = choicesMasked;
 	}
 
 	/**
@@ -50,7 +54,8 @@ export class ReactionCollectorPetFoodSmallEvent extends ReactionCollector {
 			],
 			data: this.buildData(ReactionCollectorPetFoodSmallEventData, {
 				foodType: this.foodType,
-				petSex: this.petSex
+				petSex: this.petSex,
+				...maskedChoicesData(this.choicesMasked)
 			})
 		};
 	}

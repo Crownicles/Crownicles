@@ -6,6 +6,7 @@ import {
 import { TravelTime } from "../../../../core/maps/TravelTime";
 import { MapLinkDataController } from "../../../../data/MapLink";
 import { PlayerBadgesManager } from "../../../../core/database/game/models/PlayerBadges";
+import { emptyAffectionSlot } from "../../../../core/alterations/PlayerAlterations";
 
 export const commandInfo: ITestCommand = {
 	name: "skiptutorial",
@@ -28,6 +29,7 @@ const skipTutorialTestCommand: ExecuteTestCommandLike = async player => {
 	await PlayerBadgesManager.setBadges(player.id, []);
 	player.effectEndDate = new Date();
 	player.effectDuration = 0;
+	emptyAffectionSlot(player);
 	player.setHealthNoCheck(player.getMaxHealth());
 	await Maps.startTravel(player, MapLinkDataController.instance.getRandomLinkOnMainContinent(), 0);
 	await TravelTime.removeEffect(player, NumberChangeReason.TEST);

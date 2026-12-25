@@ -11,18 +11,19 @@ import { notifyQuestStepCompleted } from "../../../../core/quests/Quests";
 
 export const commandInfo: ITestCommand = {
 	name: "talisman",
-	commandFormat: "<type = anchor/clone/harvest> <action = give/remove>",
+	commandFormat: "<type = anchor/clone/harvest/veil> <action = give/remove>",
 	typeWaited: {
 		type: TypeKey.STRING,
 		action: TypeKey.STRING
 	},
-	description: "Donne ou retire un talisman. Types: anchor (ancrage), clone (clonage), harvest (cœur sylvestre). Actions: give (donner), remove (retirer)"
+	description: "Donne ou retire un talisman. Types: anchor (ancrage), clone (clonage), harvest (cœur sylvestre), veil (voile). Actions: give (donner), remove (retirer)"
 };
 
 const TALISMAN_TYPES = {
 	ANCHOR: "anchor",
 	CLONE: "clone",
-	HARVEST: "harvest"
+	HARVEST: "harvest",
+	VEIL: "veil"
 } as const;
 
 const TALISMAN_ACTIONS = {
@@ -32,7 +33,7 @@ const TALISMAN_ACTIONS = {
 
 type TalismanType = typeof TALISMAN_TYPES[keyof typeof TALISMAN_TYPES];
 type TalismanAction = typeof TALISMAN_ACTIONS[keyof typeof TALISMAN_ACTIONS];
-type TalismanProperty = "hasTalisman" | "hasCloneTalisman" | "hasRemoteHarvestTalisman";
+type TalismanProperty = "hasTalisman" | "hasCloneTalisman" | "hasRemoteHarvestTalisman" | "hasVeilTalisman";
 
 interface TalismanConfig {
 	hasProperty: TalismanProperty;
@@ -68,6 +69,13 @@ const TALISMAN_CONFIGS: Record<TalismanType, TalismanConfig> = {
 		removeMessage: "Le **Cœur Sylvestre** a été retiré de votre inventaire.",
 		alreadyHasMessage: "Vous possédez déjà le Cœur Sylvestre !",
 		doesNotHaveMessage: "Vous ne possédez pas le Cœur Sylvestre !"
+	},
+	[TALISMAN_TYPES.VEIL]: {
+		hasProperty: "hasVeilTalisman",
+		giveMessage: "Vous avez reçu le **Talisman du Voile** ! Votre affection ne compte plus quand vous défendez. Sa quête se règle avec veilquest.",
+		removeMessage: "Le **Talisman du Voile** a été retiré de votre inventaire.",
+		alreadyHasMessage: "Vous possédez déjà le Talisman du Voile !",
+		doesNotHaveMessage: "Vous ne possédez pas le Talisman du Voile !"
 	}
 };
 
@@ -95,7 +103,7 @@ function validateTalismanArgs(args: string[]): ValidatedTalismanArgs {
 	const action = args[1]?.toLowerCase();
 
 	if (!isTalismanType(talismanType)) {
-		throw new Error(`Type de talisman invalide: "${talismanType}". Utilisez "anchor", "clone" ou "harvest".`);
+		throw new Error(`Type de talisman invalide: "${talismanType}". Utilisez "anchor", "clone", "harvest" ou "veil".`);
 	}
 
 	if (!isTalismanAction(action)) {

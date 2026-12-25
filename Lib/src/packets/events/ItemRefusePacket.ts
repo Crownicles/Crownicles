@@ -10,4 +10,6 @@ export class ItemRefusePacket extends CrowniclesPacket {
 	autoSell!: boolean;
 
 	soldMoney!: number;
+
+	moneyBlessingBonus?: number;
 }

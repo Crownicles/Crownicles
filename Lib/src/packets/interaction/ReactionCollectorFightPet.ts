@@ -1,7 +1,8 @@
 import {
+	maskedChoicesData,
 	ReactionCollector,
 	ReactionCollectorCreationPacket,
-	ReactionCollectorData,
+	ReactionCollectorMaskableChoicesData,
 	ReactionCollectorReaction
 } from "./ReactionCollectorPacket";
 
@@ -9,7 +10,7 @@ export class ReactionCollectorFightPetReaction extends ReactionCollectorReaction
 	actionId!: string;
 }
 
-export class ReactionCollectorFightPetData extends ReactionCollectorData {
+export class ReactionCollectorFightPetData extends ReactionCollectorMaskableChoicesData {
 	petId!: number;
 
 	isFemale!: boolean;
@@ -27,11 +28,14 @@ export class ReactionCollectorFightPet extends ReactionCollector {
 
 	private readonly isFemale: boolean;
 
-	constructor(petId: number, isFemale: boolean, actions: ReactionCollectorFightPetReaction[]) {
+	private readonly choicesMasked: boolean;
+
+	constructor(petId: number, isFemale: boolean, actions: ReactionCollectorFightPetReaction[], choicesMasked = false) {
 		super();
 		this.petId = petId;
 		this.isFemale = isFemale;
 		this.actions = actions;
+		this.choicesMasked = choicesMasked;
 	}
 
 	creationPacket(id: string, endTime: number): ReactionCollectorFightPetPacket {
@@ -45,7 +49,9 @@ export class ReactionCollectorFightPet extends ReactionCollector {
 			endTime,
 			reactions,
 			data: this.buildData(ReactionCollectorFightPetData, {
-				petId: this.petId, isFemale: this.isFemale
+				petId: this.petId,
+				isFemale: this.isFemale,
+				...maskedChoicesData(this.choicesMasked)
 			})
 		};
 	}

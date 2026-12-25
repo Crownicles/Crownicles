@@ -51,6 +51,8 @@ import { MissionsController } from "../../core/missions/MissionsController";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
 import { PetUtils } from "../../core/utils/PetUtils";
 import { withLockedEntities } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
 
 type SellerInformation = {
 	player: Player; pet: PetEntity; petModel: Pet; guild: Guild; petCost: number;
@@ -79,8 +81,11 @@ function missingRequirementsToSellPet(response: CrowniclesPacket[], sellerInform
 }
 
 async function verifyBuyerRequirements(response: CrowniclesPacket[], sellerInformation: SellerInformation, buyer: Player): Promise<boolean> {
-	// Check if the player has started the game
-	if (!await CommandUtils.verifyStartedAndNotDead(buyer, response)) {
+	// The buyer signs too: started, alive, and no alteration refusing a pet sale
+	if (!await CommandUtils.checkEffects(buyer, response, {
+		action: BLOCKABLE_ACTIONS.PET_SALE,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD
+	})) {
 		return false;
 	}
 
@@ -98,6 +103,10 @@ async function verifyBuyerRequirements(response: CrowniclesPacket[], sellerInfor
 	// Check if the buyer does not have a pet
 	if (buyer.petId !== null) {
 		response.push(makePacket(CommandPetSellAlreadyHavePetError, {}));
+		return false;
+	}
+
+	if (refuseSpendingWhileInDebt(buyer, response)) {
 		return false;
 	}
 
@@ -344,8 +353,9 @@ function createAndPushCollector(player: Player, packet: CommandPetSellPacketReq,
 
 export default class PetSellCommand {
 	@commandRequires(CommandPetSellPacketReq, {
+		action: BLOCKABLE_ACTIONS.PET_SALE,
 		notBlocked: true,
-		allowedEffects: CommandUtils.ALLOWED_EFFECTS.NO_EFFECT,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: [WhereAllowed.CONTINENT]
 	})
 	async execute(response: CrowniclesPacket[], player: Player, packet: CommandPetSellPacketReq, context: PacketContext): Promise<void> {

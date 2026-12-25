@@ -28,6 +28,7 @@ import { MainItemDetails } from "../../../Lib/src/types/MainItemDetails";
 import { SupportItemDetails } from "../../../Lib/src/types/SupportItemDetails";
 import { fakeCollectorMessage } from "../bot/fakeCollectorMessage";
 import { knownPlayers } from "./DiscordRenderMocks";
+import { checkMessageComponents } from "./DiscordComponentLimits";
 
 /**
  * Shared fixtures to render a Core packet through the Discord front-end and inspect what the player sees.
@@ -87,6 +88,11 @@ export type FakeInteraction = {
 	followUp: (payload: unknown) => Promise<Message>;
 	respond: (payload: unknown) => Promise<Message>;
 	replyWithMessage: (payload: unknown) => Promise<Message>;
+
+	/**
+	 * The only way to edit an ephemeral message
+	 */
+	webhook: { editMessage: (message: Message, payload: unknown) => Promise<void> };
 	deferReply: () => Promise<void>;
 	deleteReply: () => Promise<void>;
 	isButton: () => boolean;
@@ -113,24 +119,26 @@ export type FakeCommand = {
  */
 type MessageRecorder = (method: string) => (payload: unknown) => Promise<Message>;
 
+function recordMessage(messages: RenderedMessage[], method: string, payload: unknown): void {
+	checkMessageComponents(method, payload);
+	messages.push({
+		method, payload
+	});
+}
+
 /**
  * Recorder of the messages displayed through an interaction: each displayed message can be edited and reacted to
  */
 function messageRecorder(messages: RenderedMessage[], collectors: ReactionCollector[], reactions: string[]): MessageRecorder {
 	return method => (payload: unknown): Promise<Message> => {
-		messages.push({
-			method, payload
-		});
+		recordMessage(messages, method, payload);
 		return Promise.resolve(Object.assign(fakeCollectorMessage(collectors), {
 			react: (emoji: string): Promise<void> => {
 				reactions.push(emoji);
 				return Promise.resolve();
 			},
 			edit: (edition: unknown): Promise<void> => {
-				messages.push({
-					method: "message.edit",
-					payload: edition
-				});
+				recordMessage(messages, "message.edit", edition);
 				return Promise.resolve();
 			},
 			delete: (): Promise<void> => Promise.resolve()
@@ -166,6 +174,12 @@ function fakeInteraction(user: FakeUser, lng: Language): FakeInteraction {
 		followUp: record("followUp"),
 		respond: record("respond"),
 		replyWithMessage: record("replyWithMessage"),
+		webhook: {
+			editMessage: (_message, payload): Promise<void> => {
+				recordMessage(messages, "webhook.editMessage", payload);
+				return Promise.resolve();
+			}
+		},
 		deferReply: (): Promise<void> => Promise.resolve(),
 		deleteReply: (): Promise<void> => Promise.resolve(),
 		isButton: (): boolean => false,
@@ -219,9 +233,9 @@ export function latestCollector(interaction: FakeInteraction): ReactionCollector
 function recordCastClickAnswers(): void {
 	for (const method of ["reply", "editReply", "followUp"] as const) {
 		vi.spyOn(CommandInteraction.prototype, method).mockImplementation(function (this: { messages?: RenderedMessage[] }, payload: unknown) {
-			this.messages?.push({
-				method, payload
-			});
+			if (this.messages) {
+				recordMessage(this.messages, method, payload);
+			}
 			const message = fakeCollectorMessage();
 			return Promise.resolve(Object.assign(message, { resource: { message } }) as never);
 		});
@@ -465,9 +479,7 @@ let clickCount = 0;
 export function fakeClick(user: FakeUser, customId: string, values: string[] = []): FakeClick {
 	const messages: RenderedMessage[] = [];
 	const record = (method: string) => (payload: unknown): Promise<void> => {
-		messages.push({
-			method, payload
-		});
+		recordMessage(messages, method, payload);
 		return Promise.resolve();
 	};
 	clickCount++;

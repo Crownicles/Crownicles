@@ -5,6 +5,35 @@ import { CrowniclesEmbed } from "./CrowniclesEmbed";
 import i18n from "../translations/i18n";
 import { CommandFightStatusPacket } from "../../../Lib/src/packets/fights/FightStatusPacket";
 import { DisplayUtils } from "../utils/DisplayUtils";
+import { Language } from "../../../Lib/src/Language";
+import {
+	FIGHT_BACKGROUND_STATS, FightBackgroundStat
+} from "../../../Lib/src/types/FightAffection";
+
+type StatusFighter = CommandFightStatusPacket["activeFighter"];
+
+/**
+ * The stats of a fighter in the summary of a turn, those its affection modifies followed by the emoji of the affection
+ * @param fighter
+ * @param lng
+ */
+function formatFighterStats(fighter: StatusFighter, lng: Language): string {
+	const { affectedStats } = fighter;
+	const affectionMarks = Object.fromEntries(FIGHT_BACKGROUND_STATS.map((stat: FightBackgroundStat) => [
+		`${stat}Affection`,
+		affectedStats?.stats.includes(stat)
+			? i18n.t("commands:fight.summarize.affectedStat", {
+				lng,
+				affectionId: affectedStats.affectionId
+			})
+			: ""
+	]));
+	return i18n.t("commands:fight.summarize.stats", {
+		lng,
+		...fighter.stats,
+		...affectionMarks
+	});
+}
 
 export class CrowniclesFightStatusCachedMessage extends CrowniclesCachedMessage<CommandFightStatusPacket> {
 	private usernamesCache?: Map<string, string>;
@@ -43,18 +72,12 @@ export class CrowniclesFightStatusCachedMessage extends CrowniclesCachedMessage<
 				lng,
 				pseudo: attackerUsername
 			}),
-			i18n.t("commands:fight.summarize.stats", {
-				lng,
-				...packet.activeFighter.stats
-			}),
+			formatFighterStats(packet.activeFighter, lng),
 			i18n.t("commands:fight.summarize.defender", {
 				lng,
 				pseudo: defenderUsername
 			}),
-			i18n.t("commands:fight.summarize.stats", {
-				lng,
-				...packet.defendingFighter.stats
-			})
+			formatFighterStats(packet.defendingFighter, lng)
 		];
 
 		const embed = new CrowniclesEmbed()

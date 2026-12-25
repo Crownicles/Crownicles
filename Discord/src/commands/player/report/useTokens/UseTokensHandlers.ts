@@ -5,10 +5,15 @@ import { DiscordCache } from "../../../../bot/DiscordCache";
 import { CrowniclesEmbed } from "../../../../messages/CrowniclesEmbed";
 import i18n from "../../../../translations/i18n";
 import { ReactionCollectorReturnTypeOrNull } from "../../../../packetHandlers/handlers/ReactionCollectorHandlers";
-import { createConfirmationCollector } from "../../../../utils/ReportConfirmationCollector";
+import {
+	createConfirmationCollector, replaceConfirmationWithReport
+} from "../../../../utils/ReportConfirmationCollector";
 import { escapeUsername } from "../../../../utils/StringUtils";
 import { MessagesUtils } from "../../../../utils/MessagesUtils";
 
+/**
+ * The spent tokens replace the confirmation, and the report follows in the reply to the click
+ */
 export async function handleUseTokensAccept(packet: CommandReportUseTokensAcceptPacketRes, context: PacketContext): Promise<void> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction)!;
 	if (!interaction) {
@@ -20,16 +25,16 @@ export async function handleUseTokensAccept(packet: CommandReportUseTokensAccept
 		.formatAuthor(i18n.t("commands:report.tokensUsedSuccessTitle", {
 			lng,
 			pseudo: escapeUsername(interaction.user.displayName)
-		}), interaction.user)
-		.setDescription(i18n.t("commands:report.tokensUsedSuccessDescription", {
+		}), interaction.user);
+	await replaceConfirmationWithReport(
+		context,
+		embed,
+		i18n.t("commands:report.tokensUsedSuccessDescription", {
 			lng,
-			count: packet.tokensSpent,
-			nextStep: packet.isArrived
-				? i18n.t("commands:report.tokensNextStepArrived", { lng })
-				: i18n.t("commands:report.tokensNextStepSmallEvent", { lng })
-		}));
-
-	await MessagesUtils.editClickReply(context, { embeds: [embed] });
+			count: packet.tokensSpent
+		}),
+		i18n.t(packet.isArrived ? "commands:report.tokensNextStepArrived" : "commands:report.tokensNextStepSmallEvent", { lng })
+	);
 }
 
 export async function handleUseTokensRefuse(context: PacketContext): Promise<void> {

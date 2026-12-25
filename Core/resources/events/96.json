@@ -1,0 +1,66 @@
+{
+  "possibilities": {
+    "watchSilently": {
+      "outcomes": {
+        "0": {
+          "bonusExperience": 400,
+          "bonusPoints": 300
+        },
+        "1": {
+          "bonusExperience": 400,
+          "bonusPoints": 300
+        }
+      }
+    },
+    "greetRowan": {
+      "outcomes": {
+        "0": {
+          "randomItem": {
+            "category": 1,
+            "rarity": {
+              "min": 4,
+              "max": 6
+            }
+          },
+          "bonusPoints": 300
+        }
+      }
+    },
+    "sparStudent": {
+      "outcomes": {
+        "0": {
+          "bonusExperience": 300,
+          "gems": 3,
+          "bonusPoints": 300
+        },
+        "1": {
+          "bonusExperience": 300,
+          "gems": 3,
+          "bonusPoints": 300
+        }
+      }
+    },
+    "end": {
+      "outcomes": {
+        "0": {
+          "bonusPoints": 200
+        },
+        "1": {
+          "bonusPoints": 200
+        }
+      }
+    }
+  },
+  "triggers": [
+    {
+      "mapAttributes": [
+        "continent1"
+      ],
+      "questSteps": {
+        "questId": "sealedLetter",
+        "min": 5,
+        "max": 5
+      }
+    }
+  ]
+}

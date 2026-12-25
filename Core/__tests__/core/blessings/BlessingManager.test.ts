@@ -5,20 +5,32 @@ import { BlessingManager } from "../../../src/core/blessings/BlessingManager";
 import {
 	BlessingConstants, BlessingType
 } from "../../../../Lib/src/constants/BlessingConstants";
-import { GlobalBlessings } from "../../../src/core/database/game/models/GlobalBlessing";
+import {
+	GlobalBlessing, GlobalBlessings
+} from "../../../src/core/database/game/models/GlobalBlessing";
+import {
+	CLS_TRANSACTION_KEY, runInChildContext
+} from "../../../../Lib/src/locks/CLSNamespace";
 import { PacketUtils } from "../../../src/core/utils/PacketUtils";
 import { crowniclesInstance } from "../../../src/app";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
-import { PlayerMissionsInfo } from "../../../src/core/database/game/models/PlayerMissionsInfo";
+import {
+	PlayerMissionsInfo, PlayerMissionsInfos
+} from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { Players } from "../../../src/core/database/game/models/Player";
+import { withLockedPlayerAndMissions } from "../../../src/core/utils/withLockedPlayerAndMissions";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { runInFakeTransaction } from "../FakeTransaction";
 import { BlessingAnnouncementPacket } from "../../../../Lib/src/packets/announcements/BlessingAnnouncementPacket";
 import { DailyMissions } from "../../../src/core/database/game/models/DailyMission";
 import { Op } from "sequelize";
+import { SkyConstants } from "../../../../Lib/src/constants/SkyConstants";
+import { asDays } from "../../../../Lib/src/types/TimeTypes";
 
 // Mock dependencies
 vi.mock("../../../src/core/database/game/models/GlobalBlessing", () => ({
 	GlobalBlessings: { get: vi.fn() },
-	GlobalBlessing: class {}
+	GlobalBlessing: { withLocked: vi.fn() }
 }));
 
 vi.mock("../../../src/core/utils/PacketUtils", () => ({
@@ -48,7 +60,16 @@ vi.mock("../../../../Lib/src/utils/RandomUtils", () => ({
 }));
 
 vi.mock("../../../src/core/database/game/models/PlayerMissionsInfo", () => ({
-	PlayerMissionsInfo: { findAll: vi.fn().mockResolvedValue([]) }
+	PlayerMissionsInfo: { findAll: vi.fn().mockResolvedValue([]) },
+	PlayerMissionsInfos: { getOfPlayer: vi.fn() }
+}));
+
+vi.mock("../../../src/core/database/game/models/Player", () => ({
+	Players: { getByKeycloakId: vi.fn().mockResolvedValue(null) }
+}));
+
+vi.mock("../../../src/core/utils/withLockedPlayerAndMissions", () => ({
+	withLockedPlayerAndMissions: vi.fn()
 }));
 
 vi.mock("../../../src/core/database/game/models/DailyMission", () => ({
@@ -60,10 +81,6 @@ vi.mock("../../../src/core/database/game/models/DailyMission", () => ({
 			pointsToWin: 30
 		})
 	}
-}));
-
-vi.mock("../../../src/core/database/game/models/Player", () => ({
-	Players: { getById: vi.fn() }
 }));
 
 vi.mock("../../../../Lib/src/constants/Constants", () => ({
@@ -104,13 +121,28 @@ function createManager(mockBlessing: Record<string, unknown> | null = null): Ble
 	(BlessingManager as unknown as { instance: BlessingManager | null }).instance = null;
 	const manager = BlessingManager.getInstance();
 	// Inject the mock blessing directly into the private field
-	(manager as unknown as { cachedBlessing: unknown }).cachedBlessing = mockBlessing;
+	(manager as unknown as { committedBlessing: unknown }).committedBlessing = mockBlessing;
+	if (mockBlessing) {
+		vi.mocked(GlobalBlessings.get).mockResolvedValue(mockBlessing as never);
+	}
 	return manager;
+}
+
+/**
+ * Lock the mocked row in a transaction which commits when the change succeeds
+ */
+async function lockMockedRow<T>(change: (blessing: never) => Promise<T>): Promise<T> {
+	const commitHooks: (() => unknown)[] = [];
+	const transaction = { afterCommit: (hook: () => unknown): number => commitHooks.push(hook) };
+	const result = await runInChildContext({ [CLS_TRANSACTION_KEY]: transaction }, async () => change(await GlobalBlessings.get() as never));
+	commitHooks.forEach(hook => hook());
+	return result;
 }
 
 describe("BlessingManager", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+		vi.mocked(GlobalBlessing.withLocked).mockImplementation(lockMockedRow);
 	});
 
 	describe("isActive", () => {
@@ -345,7 +377,9 @@ describe("BlessingManager", () => {
 		it("should return false when no blessing is cached", async () => {
 			const manager = createManager(null);
 
-			const result = await manager.contribute(100, "test-keycloak");
+			const result = await manager.contribute({
+				amount: 100, contributor: "test-keycloak"
+			});
 
 			expect(result).toBe(false);
 		});
@@ -357,7 +391,9 @@ describe("BlessingManager", () => {
 			});
 			const manager = createManager(mockBlessing);
 
-			const result = await manager.contribute(200, "test-keycloak");
+			const result = await manager.contribute({
+				amount: 200, contributor: "test-keycloak"
+			});
 
 			expect(result).toBe(false);
 			expect(mockBlessing.poolAmount).toBe(300);
@@ -372,12 +408,61 @@ describe("BlessingManager", () => {
 			});
 			const manager = createManager(mockBlessing);
 
-			const result = await manager.contribute(200, "test-keycloak");
+			const result = await manager.contribute({
+				amount: 200, contributor: "test-keycloak"
+			});
 
 			expect(result).toBe(true);
 			expect(mockBlessing.activeBlessingType).not.toBe(BlessingType.NONE);
 			expect(mockBlessing.poolAmount).toBe(0);
 			expect(mockBlessing.lastTriggeredByKeycloakId).toBe("test-keycloak");
+		});
+	});
+
+	describe("feeding from the sky", () => {
+		const oneDayAgo = (): Date => new Date(Date.now() - 24 * 60 * 60 * 1000);
+		const grazer = {
+			name: "Velorine", distanceLunar: 1, diameterMeters: 5, hazardous: false, closeApproach: 0
+		};
+
+		it("only feeds a closed pool, on a day without any blessing yet", () => {
+			expect(createManager(null).canSkyFeedPool()).toBe(false);
+			expect(createManager(createMockBlessing()).canSkyFeedPool()).toBe(true);
+			expect(createManager(createMockBlessing({ lastBlessingTriggeredAt: oneDayAgo() })).canSkyFeedPool()).toBe(true);
+			expect(createManager(createMockBlessing({ lastBlessingTriggeredAt: new Date() })).canSkyFeedPool()).toBe(false);
+
+			// An ended blessing not closed yet would empty the pool when closing
+			expect(createManager(createMockBlessing({
+				activeBlessingType: BlessingType.MONEY_BOOST, blessingEndAt: oneDayAgo()
+			})).canSkyFeedPool()).toBe(false);
+		});
+
+		it("adds its share of the threshold without any contributor", async () => {
+			const mockBlessing = createMockBlessing({
+				poolAmount: 100, poolThreshold: 5000
+			});
+			const manager = createManager(mockBlessing);
+
+			// A grazer at the distance of the Moon brings the smallest share
+			expect(await manager.contributeFromSky(grazer)).toBe(false);
+			expect(mockBlessing.poolAmount).toBe(100 + 5000 * SkyConstants.GRAZER.POOL_SHARE.MIN);
+			expect(mockBlessing.save).toHaveBeenCalledOnce();
+			expect(manager.getTopContributor()).toBeNull();
+		});
+
+		it("triggers the blessing of the whole server when the pool overflows", async () => {
+			const mockBlessing = createMockBlessing({
+				poolAmount: 4900, poolThreshold: 5000, poolStartedAt: oneDayAgo()
+			});
+
+			expect(await createManager(mockBlessing).contributeFromSky(grazer)).toBe(true);
+			expect(mockBlessing.activeBlessingType).not.toBe(BlessingType.NONE);
+			expect(mockBlessing.lastTriggeredByKeycloakId).toBe(BlessingConstants.SKY_TRIGGER);
+			expect(mockBlessing.poolAmount).toBe(0);
+		});
+
+		it("does nothing without a pool", async () => {
+			expect(await createManager(null).contributeFromSky(grazer)).toBe(false);
 		});
 	});
 
@@ -455,7 +540,7 @@ describe("BlessingManager", () => {
 		it("should keep threshold unchanged when filled in exactly TARGET_FILL_DAYS", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 5000 }));
 
-			const result = manager.simulateNewThreshold(BlessingConstants.TARGET_FILL_DAYS);
+			const result = manager.simulateNewThreshold(asDays(BlessingConstants.TARGET_FILL_DAYS));
 
 			expect(result).toBe(5000);
 		});
@@ -463,7 +548,7 @@ describe("BlessingManager", () => {
 		it("should increase threshold when filled faster than target", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 5000 }));
 
-			const result = manager.simulateNewThreshold(1); // 1 day, target is 3
+			const result = manager.simulateNewThreshold(asDays(1)); // 1 day, target is 3
 
 			// ratio = 3/1 = 3, raw = 15000, delta = 10000 = MAX_THRESHOLD_STEP -> clamped to 15000
 			expect(result).toBe(5000 + BlessingConstants.MAX_THRESHOLD_STEP);
@@ -472,7 +557,7 @@ describe("BlessingManager", () => {
 		it("should decrease threshold when filled slower than target", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 5000 }));
 
-			const result = manager.simulateNewThreshold(6); // 6 days, target is 3
+			const result = manager.simulateNewThreshold(asDays(6)); // 6 days, target is 3
 
 			// ratio = 3/6 = 0.5, raw = 2500, delta = -2500
 			expect(result).toBe(2500);
@@ -481,7 +566,7 @@ describe("BlessingManager", () => {
 		it("should clamp delta to MAX_THRESHOLD_STEP for very fast fills", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 5000 }));
 
-			const result = manager.simulateNewThreshold(0.1); // very fast
+			const result = manager.simulateNewThreshold(asDays(0.1)); // very fast
 
 			// ratio = 3/0.1 = 30, raw = 150000, delta = 145000 > MAX_THRESHOLD_STEP -> 5000 + 10000
 			expect(result).toBe(5000 + BlessingConstants.MAX_THRESHOLD_STEP);
@@ -490,7 +575,7 @@ describe("BlessingManager", () => {
 		it("should not go below MIN_POOL_THRESHOLD", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 500 }));
 
-			const result = manager.simulateNewThreshold(100); // very slow
+			const result = manager.simulateNewThreshold(asDays(100)); // very slow
 
 			// Result should be clamped to MIN_POOL_THRESHOLD
 			expect(result).toBe(BlessingConstants.MIN_POOL_THRESHOLD);
@@ -499,7 +584,7 @@ describe("BlessingManager", () => {
 		it("should not go above MAX_POOL_THRESHOLD", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 495000 }));
 
-			const result = manager.simulateNewThreshold(1); // fast fill on high threshold
+			const result = manager.simulateNewThreshold(asDays(1)); // fast fill on high threshold
 
 			// ratio = 3, raw = 1485000, delta clamped -> 495000 + 10000 = 505000, then clamped to MAX
 			expect(result).toBe(BlessingConstants.MAX_POOL_THRESHOLD);
@@ -508,7 +593,7 @@ describe("BlessingManager", () => {
 		it("should handle fillDurationDays of 0 by using minimum 0.1", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 5000 }));
 
-			const result = manager.simulateNewThreshold(0);
+			const result = manager.simulateNewThreshold(asDays(0));
 
 			// Math.max(0, 0.1) = 0.1 -> same as very fast fill
 			expect(result).toBe(5000 + BlessingConstants.MAX_THRESHOLD_STEP);
@@ -578,9 +663,15 @@ describe("BlessingManager", () => {
 		it("should accumulate contributions per player and log the new pool amount", async () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 100000 }));
 
-			await manager.contribute(100, "a");
-			await manager.contribute(250, "b");
-			await manager.contribute(200, "a");
+			await manager.contribute({
+				amount: 100, contributor: "a"
+			});
+			await manager.contribute({
+				amount: 250, contributor: "b"
+			});
+			await manager.contribute({
+				amount: 200, contributor: "a"
+			});
 
 			expect(manager.getTopContributor()).toEqual({
 				keycloakId: "a", amount: 300
@@ -593,11 +684,28 @@ describe("BlessingManager", () => {
 			});
 		});
 
+		it("should weigh the offering in the pool, but only count the money given", async () => {
+			const manager = createManager(createMockBlessing({ poolThreshold: 100000 }));
+
+			await manager.contribute({
+				amount: 300, contributor: "a", weight: 2
+			});
+
+			expect(manager.getPoolAmount()).toBe(600);
+			expect(manager.getTopContributor()).toEqual({
+				keycloakId: "a", amount: 300
+			});
+		});
+
 		it("should keep the first contributor on a tie", async () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 100000 }));
 
-			await manager.contribute(2000, "a");
-			await manager.contribute(2000, "b");
+			await manager.contribute({
+				amount: 2000, contributor: "a"
+			});
+			await manager.contribute({
+				amount: 2000, contributor: "b"
+			});
 
 			expect(manager.getTopContributor()).toEqual({
 				keycloakId: "a", amount: 2000
@@ -614,7 +722,9 @@ describe("BlessingManager", () => {
 		it("should not log anything when no blessing is cached", async () => {
 			const manager = createManager(null);
 
-			await manager.contribute(100, "a");
+			await manager.contribute({
+				amount: 100, contributor: "a"
+			});
 
 			expect(crowniclesInstance.logsDatabase.logBlessingContribution).not.toHaveBeenCalled();
 			expect(manager.getTotalContributors()).toBe(0);
@@ -628,8 +738,93 @@ describe("BlessingManager", () => {
 			});
 			const manager = createManager(mockBlessing);
 
-			expect(await manager.contribute(200, "a")).toBe(true);
+			expect(await manager.contribute({
+				amount: 200, contributor: "a"
+			})).toBe(true);
 			expect(manager.hasActiveBlessing()).toBe(true);
+		});
+	});
+
+	describe("changing the pool under its lock", () => {
+		it("only shows the change to its own transaction until it commits", async () => {
+			const committed = createMockBlessing({ poolThreshold: 5000 });
+			const manager = createManager(committed);
+			vi.mocked(GlobalBlessings.get).mockResolvedValue({ ...committed } as never);
+			let endChange = (): void => undefined;
+			const commit = new Promise<void>(resolve => {
+				endChange = resolve;
+			});
+
+			const change = manager.withLockedPool(async () => {
+				await manager.contribute({
+					amount: 200, contributor: "a"
+				});
+				expect([manager.getPoolAmount(), manager.getTotalContributors()]).toEqual([200, 1]);
+				await commit;
+			});
+			await vi.waitFor(() => expect(crowniclesInstance.logsDatabase.logBlessingContribution).toHaveBeenCalled());
+			expect([manager.getPoolAmount(), manager.getTotalContributors()]).toEqual([0, 0]);
+
+			endChange();
+			await change;
+			expect([manager.getPoolAmount(), manager.getTotalContributors()]).toEqual([200, 1]);
+			expect(GlobalBlessing.withLocked).toHaveBeenCalledOnce();
+		});
+
+		it("forgets a change rolled back", async () => {
+			const committed = createMockBlessing({ poolThreshold: 5000 });
+			const manager = createManager(committed);
+			vi.mocked(GlobalBlessings.get).mockResolvedValue({
+				...committed, save: vi.fn().mockRejectedValue(new Error("database lost"))
+			} as never);
+
+			await expect(manager.contribute({
+				amount: 200, contributor: "a"
+			})).rejects.toThrow("database lost");
+			expect([manager.getPoolAmount(), manager.getTotalContributors()]).toEqual([0, 0]);
+		});
+
+		it("does not close a blessing another change already closed", async () => {
+			const manager = createManager(createMockBlessing({
+				activeBlessingType: BlessingType.FIGHT_LOOT, blessingEndAt: new Date(Date.now() - HOUR_MS)
+			}));
+			const closed = createMockBlessing({ poolAmount: 700 });
+			vi.mocked(GlobalBlessings.get).mockResolvedValueOnce(createMockBlessing({
+				activeBlessingType: BlessingType.FIGHT_LOOT, blessingEndAt: new Date(Date.now() - HOUR_MS)
+			}) as never).mockResolvedValue(closed as never);
+			vi.useFakeTimers({ now: Date.now() });
+			try {
+				await manager.init();
+			}
+			finally {
+				vi.clearAllTimers();
+				vi.useRealTimers();
+			}
+
+			expect(closed.save).not.toHaveBeenCalled();
+			expect(manager.getPoolAmount()).toBe(700);
+			expect(crowniclesInstance.logsDatabase.logBlessingExpiration).not.toHaveBeenCalled();
+		});
+
+		it("does not empty an expired pool an offering just filled", async () => {
+			const expired = createMockBlessing({ poolStartedAt: new Date(Date.now() - 5 * DAY_MS) });
+			const manager = createManager(expired);
+			const filled = createMockBlessing({
+				activeBlessingType: BlessingType.FIGHT_LOOT, blessingEndAt: new Date(Date.now() + HOUR_MS), poolStartedAt: new Date(Date.now() + HOUR_MS)
+			});
+			vi.mocked(GlobalBlessings.get).mockResolvedValueOnce(expired as never).mockResolvedValue(filled as never);
+			vi.useFakeTimers({ now: Date.now() });
+			try {
+				await manager.init();
+			}
+			finally {
+				vi.clearAllTimers();
+				vi.useRealTimers();
+			}
+
+			expect(filled.save).not.toHaveBeenCalled();
+			expect(manager.isActive(BlessingType.FIGHT_LOOT)).toBe(true);
+			expect(crowniclesInstance.logsDatabase.logBlessingPoolExpiration).not.toHaveBeenCalled();
 		});
 	});
 
@@ -650,9 +845,13 @@ describe("BlessingManager", () => {
 				poolStartedAt: new Date(Date.now() - poolAgeDays * DAY_MS)
 			});
 			const manager = createManager(mockBlessing);
-			await manager.contribute(1000, "a");
+			await manager.contribute({
+				amount: 1000, contributor: "a"
+			});
 			vi.mocked(RandomUtils.randInt).mockReturnValueOnce(blessingType).mockReturnValueOnce(durationHours);
-			await manager.contribute(4000, "b");
+			await manager.contribute({
+				amount: 4000, contributor: "b"
+			});
 			return {
 				manager, mockBlessing
 			};
@@ -763,41 +962,102 @@ describe("BlessingManager", () => {
 			await manager.forceActivateBlessing(BlessingType.DAILY_MISSION, "kc");
 
 			expect(PlayerMissionsInfo.findAll).toHaveBeenCalledWith({
-				where: { lastDailyMissionCompleted: { [Op.gte]: new Date(2026, 2, 10, 0, 0, 0) } }
+				where: {
+					lastDailyMissionCompleted: {
+						[Op.gte]: new Date(2026, 2, 10, 0, 0, 0), [Op.lt]: NOW
+					}
+				}
 			});
 			expect(DailyMissions.getOrGenerate).not.toHaveBeenCalled();
 		});
 
+		type PaidPlayer = {
+			player: Record<"addExperience" | "addMoney" | "addScore" | "save", ReturnType<typeof vi.fn>>;
+			missionInfo: {
+				addGems: ReturnType<typeof vi.fn>; hasCompletedDailyMission?: () => boolean;
+			};
+		};
+
+		/**
+		 * Players who completed their mission today, each handed by the lock helper
+		 */
+		function completedToday(playerIds: number[]): Map<number, PaidPlayer> {
+			const paid = new Map(playerIds.map(id => [id, {
+				player: {
+					id,
+					keycloakId: `kc${id}`,
+					addExperience: vi.fn().mockResolvedValue(undefined),
+					addMoney: vi.fn().mockResolvedValue(undefined),
+					addScore: vi.fn().mockResolvedValue(undefined),
+					save: vi.fn().mockResolvedValue(undefined)
+				},
+				missionInfo: { addGems: vi.fn().mockResolvedValue(undefined) }
+			}]));
+			vi.mocked(PlayerMissionsInfo.findAll).mockResolvedValue(playerIds.map(playerId => ({ playerId })) as never);
+			vi.mocked(PlayerMissionsInfos.getOfPlayer).mockImplementation(id => Promise.resolve(paid.get(id)?.missionInfo as never));
+			vi.mocked(withLockedPlayerAndMissions).mockImplementation((id, body) => body(paid.get(id)?.player as never));
+			return paid;
+		}
+
 		it("should give the daily mission rewards again to the players who already completed it", async () => {
-			const missionInfo = {
-				playerId: 7,
-				addGems: vi.fn().mockResolvedValue(undefined)
-			};
-			const player = {
-				keycloakId: "kc7",
-				addExperience: vi.fn().mockResolvedValue(undefined),
-				addMoney: vi.fn().mockResolvedValue(undefined),
-				addScore: vi.fn().mockResolvedValue(undefined),
-				save: vi.fn().mockResolvedValue(undefined)
-			};
-			vi.mocked(PlayerMissionsInfo.findAll).mockResolvedValue([missionInfo] as unknown as Awaited<ReturnType<typeof PlayerMissionsInfo.findAll>>); // Partial model fixture
-			vi.mocked(Players.getById).mockResolvedValue(player as unknown as Awaited<ReturnType<typeof Players.getById>>); // Partial model fixture
+			const paid = completedToday([7]).get(7);
+			const manager = createManager(createMockBlessing());
+
+			await manager.forceActivateBlessing(BlessingType.DAILY_MISSION, "kc");
+			await vi.waitFor(() => expect(paid?.player.save).toHaveBeenCalledOnce());
+
+			expect(paid?.missionInfo.addGems).toHaveBeenCalledWith(5, "kc7", "blessing");
+			expect(paid?.player.addExperience).toHaveBeenCalledWith({
+				amount: 100, response: [], reason: "blessing"
+			});
+			expect(paid?.player.addMoney).toHaveBeenCalledWith({
+				amount: 100, response: [], reason: "blessing"
+			});
+			expect(paid?.player.addScore).toHaveBeenCalledWith({
+				amount: 60, response: [], reason: "blessing"
+			});
+		});
+
+		it("should pay nobody before the blessing is committed, hence visible to the players completing their mission", async () => {
+			const paid = completedToday([7]).get(7);
+			const manager = createManager(createMockBlessing());
+
+			await runInFakeTransaction(async () => {
+				await manager.forceActivateBlessing(BlessingType.DAILY_MISSION, "kc");
+				expect(PlayerMissionsInfo.findAll).not.toHaveBeenCalled();
+			});
+
+			await vi.waitFor(() => expect(paid?.player.save).toHaveBeenCalledOnce());
+		});
+
+		it.each([
+			["before their offering triggered the blessing, paid again like the others", true, 1],
+			["after it, in the same transaction, already doubled", false, 0]
+		])("should tell apart the triggering player who completed their mission %s", async (_case, hadCompleted, payments) => {
+			const paid = completedToday([7, 8]);
+			const triggering = paid.get(7);
+			if (triggering) {
+				triggering.missionInfo.hasCompletedDailyMission = (): boolean => hadCompleted;
+			}
+			vi.mocked(Players.getByKeycloakId).mockResolvedValueOnce({ id: 7 } as never);
+			const manager = createManager(createMockBlessing());
+
+			await manager.forceActivateBlessing(BlessingType.DAILY_MISSION, "kc7");
+
+			await vi.waitFor(() => expect(paid.get(8)?.player.save).toHaveBeenCalledOnce());
+			expect(triggering?.missionInfo.addGems).toHaveBeenCalledTimes(payments);
+		});
+
+		it("should still pay the others when a player cannot be paid", async () => {
+			const logError = vi.spyOn(CrowniclesLogger, "errorWithObj").mockImplementation(() => undefined);
+			const paid = completedToday([7, 8]);
+			paid.get(7)?.player.addMoney.mockRejectedValue(new Error("deadlock"));
 			const manager = createManager(createMockBlessing());
 
 			await manager.forceActivateBlessing(BlessingType.DAILY_MISSION, "kc");
 
-			expect(Players.getById).toHaveBeenCalledWith(7);
-			expect(missionInfo.addGems).toHaveBeenCalledWith(5, "kc7", "blessing");
-			expect(player.addExperience).toHaveBeenCalledWith({
-				amount: 100, response: [], reason: "blessing"
-			});
-			expect(player.addMoney).toHaveBeenCalledWith({
-				amount: 100, response: [], reason: "blessing"
-			});
-			expect(player.addScore).toHaveBeenCalledWith({
-				amount: 60, response: [], reason: "blessing"
-			});
-			expect(player.save).toHaveBeenCalledOnce();
+			await vi.waitFor(() => expect(paid.get(8)?.player.save).toHaveBeenCalledOnce());
+			expect(logError).toHaveBeenCalledOnce();
 		});
 	});
 
@@ -1027,7 +1287,9 @@ describe("BlessingManager", () => {
 			vi.useFakeTimers({ now: NOW });
 			const mockBlessing = createMockBlessing({ poolThreshold: 100000 });
 			const manager = createManager(mockBlessing);
-			await manager.contribute(500, "someone");
+			await manager.contribute({
+				amount: 500, contributor: "someone"
+			});
 
 			await manager.forceActivateBlessing(BlessingType.PET_LOVE, "kc");
 
@@ -1054,7 +1316,9 @@ describe("BlessingManager", () => {
 				poolStartedAt: new Date(NOW.getTime() - DAY_MS)
 			});
 			const manager = createManager(mockBlessing);
-			await manager.contribute(500, "someone");
+			await manager.contribute({
+				amount: 500, contributor: "someone"
+			});
 
 			await manager.forceReset();
 
@@ -1089,7 +1353,7 @@ describe("BlessingManager", () => {
 		it("should limit a large decrease to MAX_THRESHOLD_STEP", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 30000 }));
 
-			expect(manager.simulateNewThreshold(30)).toBe(30000 - BlessingConstants.MAX_THRESHOLD_STEP);
+			expect(manager.simulateNewThreshold(asDays(30))).toBe(30000 - BlessingConstants.MAX_THRESHOLD_STEP);
 		});
 	});
 });

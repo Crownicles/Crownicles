@@ -53,6 +53,12 @@ test("added or edited translations must keep the French placeholders", () => {
 	]);
 });
 
+test("a locale can show its own flag instead of the French one", () => {
+	const translationsWith = icon => ({ fr: locale({ a: "{emote:languages.fr} Salut" }), de: locale({ a: `{emote:languages.${icon}} Hallo` }) });
+	assert.deepEqual(findSyncErrors({}, translationsWith("de")), []);
+	assert.deepEqual(findSyncErrors({}, translationsWith("it")).map(({ kind }) => kind), [SYNC_ERRORS.PLACEHOLDERS]);
+});
+
 test("untouched translations are not checked for placeholders", () => {
 	const base = { fr: locale({ "bot.a": "{{pseudo}}" }), en: locale({ "bot.a": "legacy" }) };
 	assert.deepEqual(findSyncErrors(base, base), []);

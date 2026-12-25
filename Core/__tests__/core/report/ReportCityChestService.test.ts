@@ -80,7 +80,9 @@ const REFRESHED_CHEST: Awaited<ReturnType<typeof buildChestData>> = {
 	chestItems: [],
 	depositableItems: [],
 	slotsPerCategory: HomeLevel.LEVEL_4.features.chestSlots,
-	inventoryCapacity: EMPTY_SLOTS_PER_CATEGORY
+	inventoryCapacity: {
+		...EMPTY_SLOTS_PER_CATEGORY, remedyPocketFree: true
+	}
 };
 
 type Saveable = {

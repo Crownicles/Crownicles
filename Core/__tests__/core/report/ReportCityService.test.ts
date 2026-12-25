@@ -76,6 +76,7 @@ import {
 import { HomeLevel } from "../../../../Lib/src/types/HomeLevel";
 import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
 import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
+import { InventoryConstants } from "../../../../Lib/src/constants/InventoryConstants";
 import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
 import { TimeConstants } from "../../../../Lib/src/constants/TimeConstants";
 import { EnchanterTomorrowData } from "../../../../Lib/src/packets/interaction/ReactionCollectorCity";
@@ -494,6 +495,9 @@ describe("buildChestData", () => {
 			}),
 			makeInventorySlot({
 				slot: 1, itemCategory: ItemCategory.WEAPON, itemId: 0
+			}),
+			makeInventorySlot({
+				slot: InventoryConstants.REMEDY_POCKET, itemCategory: ItemCategory.POTION, itemId: 98
 			})
 		], player);
 
@@ -503,7 +507,7 @@ describe("buildChestData", () => {
 		expect(chest.depositableItems.map(item => [item.category, item.slot])).toEqual([[ItemCategory.WEAPON, 0]]);
 		expect(chest.slotsPerCategory).toEqual(HomeLevel.LEVEL_4.features.chestSlots);
 		expect(chest.inventoryCapacity).toEqual({
-			weapon: 3, armor: 4, potion: 5, object: 6
+			weapon: 3, armor: 4, potion: 5, object: 6, remedyPocketFree: false
 		});
 		expect(chest.plantMaxCapacity).toBe(HomeLevel.LEVEL_4.features.gardenPlantStorageCapacity);
 		expect(chest.plantStorage).toEqual([
@@ -524,7 +528,7 @@ describe("buildChestData", () => {
 	}), HomeLevel.LEVEL_1, [], makeCityPlayer(0));
 
 		expect(chest.inventoryCapacity).toEqual({
-			weapon: 1, armor: 1, potion: 1, object: 1
+			weapon: 1, armor: 1, potion: 1, object: 1, remedyPocketFree: true
 		});
 		expect(chest.plantStorage).toBeUndefined();
 		expect(chest.playerPlantSlots).toBeUndefined();

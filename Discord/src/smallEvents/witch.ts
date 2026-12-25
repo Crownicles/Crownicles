@@ -9,13 +9,15 @@ import {
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { sendInteractionNotForYou } from "../utils/ErrorUtils";
 import { ReactionCollectorWitchPacket } from "../../../Lib/src/packets/interaction/ReactionCollectorWitch";
-import { getRandomSmallEventIntro } from "../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../utils/SmallEventUtils";
 import { buildRecipeDiscoveryMessage } from "../utils/CookingDisplayUtils";
-import { StringUtils } from "../utils/StringUtils";
 import { SmallEventWitchResultPacket } from "../../../Lib/src/packets/smallEvents/SmallEventWitchPacket";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { MessagesUtils } from "../utils/MessagesUtils";
 import { buildWitchResultDescription } from "./WitchResultDescription";
+import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
 
 export async function witchCollector(context: PacketContext, packet: ReactionCollectorWitchPacket): Promise<ReactionCollectorReturnTypeOrNull> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction)!;
@@ -26,17 +28,17 @@ export async function witchCollector(context: PacketContext, packet: ReactionCol
 	for (const reaction of packet.reactions) {
 		const ingredientId = reaction.data.id;
 		const emoji = CrowniclesIcons.witchSmallEvent[ingredientId];
-		witchIngredients += `${emoji} ${i18n.t(`smallEvents:witch.witchEventNames.${ingredientId}`, { lng })}\n`;
+		witchIngredients += `${emoji} ${getChoiceLabel(i18n.t(`smallEvents:witch.witchEventNames.${ingredientId}`, { lng }), packet.data.data.choicesMasked, lng)}\n`;
 		reactions.push([ingredientId, emoji]);
 	}
 
-	const intro = getRandomSmallEventIntro(lng);
+	const intro = getRandomSmallEventIntro(lng, packet.sceneries);
 	const embed = new CrowniclesSmallEventEmbed(
 		"witch",
 		intro
-		+ StringUtils.getRandomTranslation("smallEvents:witch.intro", lng)
-		+ StringUtils.getRandomTranslation("smallEvents:witch.description", lng)
-		+ StringUtils.getRandomTranslation("smallEvents:witch.situation", lng)
+		+ getRandomSmallEventText("smallEvents:witch.intro", lng, packet.sceneries)
+		+ getRandomSmallEventText("smallEvents:witch.description", lng, packet.sceneries)
+		+ getRandomSmallEventText("smallEvents:witch.situation", lng, packet.sceneries)
 		+ witchIngredients,
 		interaction.user,
 		lng

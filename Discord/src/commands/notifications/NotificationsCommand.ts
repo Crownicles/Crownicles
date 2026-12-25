@@ -1,321 +1,257 @@
 import { ICommand } from "../ICommand";
-import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
+import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
+import i18n from "../../translations/i18n";
 import {
-	NotificationsConfiguration,
-	NotificationsConfigurations
+	NotificationsConfiguration, NotificationsConfigurations
 } from "../../database/discord/models/NotificationsConfiguration";
 import {
-	ActionRowBuilder,
-	ButtonBuilder,
-	ButtonInteraction, ButtonStyle, Message, parseEmoji, StringSelectMenuBuilder,
-	StringSelectMenuInteraction, StringSelectMenuOptionBuilder, User
+	ActionRowBuilder, ButtonBuilder, ButtonStyle, ContainerBuilder, MessageComponentInteraction, MessageFlags,
+	SeparatorBuilder, SectionBuilder, SeparatorSpacingSize, TextDisplayBuilder
 } from "discord.js";
 import { Constants } from "../../../../Lib/src/constants/Constants";
-import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
-import { Language } from "../../../../Lib/src/Language";
-import i18n from "../../translations/i18n";
-import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
-import { NotificationsTypes } from "../../notifications/NotificationType";
-import {
-	NotificationSendType,
-	NotificationSendTypeEnum
-} from "../../notifications/NotificationSendType";
 import { sendInteractionNotForYou } from "../../utils/ErrorUtils";
 import {
-	NotificationsConstantsClass
-} from "../../../../Lib/src/constants/NotificationsConstants";
-import { disableRows } from "../../utils/DiscordCollectorUtils";
-
-/**
- * Map of the current notification configuration collectors
- *
- * Key: Discord user ID
- * Value: [Date of expiration of the collector, function to stop the collector]
- */
-// eslint bug here, it considers that "Date, " is a function name
+	NOTIFICATION_CATEGORIES, NotificationCategory, NotificationsTypes, NotificationType
+} from "../../notifications/NotificationType";
+import { NotificationSendTypeEnum } from "../../notifications/NotificationSendType";
+import { getChannelMention } from "../../../../Lib/src/utils/StringUtils";
+import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
+import { Language } from "../../../../Lib/src/Language";
 
 const currentCollectors = new Map<string, () => void>();
 
-function clearCurrentCollector(userId: string): void {
-	const currentCollector = currentCollectors.get(userId);
-	if (currentCollector) {
-		currentCollector();
+/**
+ * Last click being processed for each player, across all their /notifications messages
+ */
+const pendingClicks = new Map<string, Promise<void>>();
+
+const CUSTOM_IDS = {
+	TOGGLE_ALL: "toggleAll",
+	CATEGORY_PREFIX: "category:",
+	TYPE_PREFIX: "type:"
+} as const;
+
+/**
+ * What a notification does: the button of each notification shows it and switches to the next one
+ */
+const DELIVERIES = {
+	DM: "dm",
+	HERE: "here",
+	ELSEWHERE: "elsewhere",
+	OFF: "off"
+} as const;
+
+type Delivery = typeof DELIVERIES[keyof typeof DELIVERIES];
+
+const NEXT_DELIVERY: Record<Delivery, Delivery> = {
+	dm: DELIVERIES.HERE,
+	here: DELIVERIES.OFF,
+	elsewhere: DELIVERIES.HERE,
+	off: DELIVERIES.DM
+};
+
+const DELIVERY_EMOJIS: Record<Delivery, string> = {
+	dm: CrowniclesIcons.notifications.sendLocation,
+	here: CrowniclesIcons.notifications.here,
+	elsewhere: CrowniclesIcons.notifications.here,
+	off: CrowniclesIcons.notifications.disableAll
+};
+
+type NotificationsView = {
+	configuration: NotificationsConfiguration;
+	category: NotificationCategory;
+	channelId: string;
+	lng: Language;
+
+	/**
+	 * The collector ended: nothing listens to the buttons anymore
+	 */
+	ended: boolean;
+};
+
+function getDelivery(type: NotificationType, view: NotificationsView): Delivery {
+	const value = type.value(view.configuration);
+	if (!value.enabled) {
+		return DELIVERIES.OFF;
+	}
+	if (value.sendType === NotificationSendTypeEnum.DM) {
+		return DELIVERIES.DM;
+	}
+	return value.channelId === view.channelId ? DELIVERIES.HERE : DELIVERIES.ELSEWHERE;
+}
+
+function setDelivery(type: NotificationType, delivery: Delivery, view: NotificationsView): void {
+	type.setEnabledCallback(view.configuration, delivery !== DELIVERIES.OFF);
+	if (delivery !== DELIVERIES.OFF) {
+		type.changeSendTypeCallback(view.configuration, delivery === DELIVERIES.DM ? NotificationSendTypeEnum.DM : NotificationSendTypeEnum.CHANNEL, view.channelId);
 	}
 }
 
-const forceStopReason = "force";
+function getTypeSection(type: NotificationType, view: NotificationsView): SectionBuilder {
+	const delivery = getDelivery(type, view);
+	const value = type.value(view.configuration);
+	const name = i18n.t(type.i18nKey, { lng: view.lng });
+
+	// The button cannot mention a channel, so the text does it
+	const text = delivery === DELIVERIES.ELSEWHERE && value.channelId
+		? i18n.t("commands:notifications.typeElsewhere", {
+			lng: view.lng, emote: type.emote, name, channel: getChannelMention(value.channelId)
+		})
+		: i18n.t("commands:notifications.type", {
+			lng: view.lng, emote: type.emote, name
+		});
+
+	return new SectionBuilder()
+		.addTextDisplayComponents(new TextDisplayBuilder().setContent(text))
+		.setButtonAccessory(new ButtonBuilder()
+			.setCustomId(`${CUSTOM_IDS.TYPE_PREFIX}${type.customId}`)
+			.setEmoji(DELIVERY_EMOJIS[delivery])
+			.setLabel(i18n.t(`commands:notifications.deliveries.${delivery}`, { lng: view.lng }))
+			.setStyle(delivery === DELIVERIES.OFF ? ButtonStyle.Secondary : ButtonStyle.Success)
+			.setDisabled(view.ended));
+}
+
+function getCategoryRow(view: NotificationsView): ActionRowBuilder<ButtonBuilder> {
+	return new ActionRowBuilder<ButtonBuilder>().addComponents(Object.values(NOTIFICATION_CATEGORIES).map(category => new ButtonBuilder()
+		.setCustomId(`${CUSTOM_IDS.CATEGORY_PREFIX}${category}`)
+		.setLabel(i18n.t(`commands:notifications.categories.${category}`, { lng: view.lng }))
+		.setStyle(category === view.category ? ButtonStyle.Primary : ButtonStyle.Secondary)
+		.setDisabled(view.ended)));
+}
+
+function getContainer(view: NotificationsView): ContainerBuilder {
+	const { lng } = view;
+	const allTypesDisabled = NotificationsTypes.areAllDisabled(view.configuration);
+	const separator = (): SeparatorBuilder => new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small);
+
+	return new ContainerBuilder()
+		.addTextDisplayComponents(new TextDisplayBuilder().setContent(i18n.t("commands:notifications.title", { lng })))
+		.addActionRowComponents(getCategoryRow(view))
+		.addSeparatorComponents(separator())
+		.addSectionComponents(NotificationsTypes.ALL
+			.filter(type => type.category === view.category)
+			.map(type => getTypeSection(type, view)))
+		.addSeparatorComponents(separator())
+		.addActionRowComponents(new ActionRowBuilder<ButtonBuilder>().addComponents(new ButtonBuilder()
+			.setEmoji(allTypesDisabled ? CrowniclesIcons.notifications.enableAll : CrowniclesIcons.notifications.disableAll)
+			.setCustomId(CUSTOM_IDS.TOGGLE_ALL)
+			.setLabel(i18n.t(allTypesDisabled ? "commands:notifications.enableAll" : "commands:notifications.disableAll", { lng }))
+			.setStyle(ButtonStyle.Secondary)
+			.setDisabled(view.ended)));
+}
+
+/**
+ * Write a change to the settings. The change is chosen from what the message showed when the player clicked
+ */
+async function saveChange(view: NotificationsView, change: () => void): Promise<void> {
+	// Another /notifications message may have written since this one was loaded, and save() only writes what differs from the instance
+	await view.configuration.reload();
+	change();
+	await view.configuration.save();
+}
+
+/**
+ * What a click does, decided right away from what the message showed when the player clicked
+ */
+function getClickAction(customId: string, view: NotificationsView): () => Promise<void> {
+	const category = Object.values(NOTIFICATION_CATEGORIES).find(category => customId === `${CUSTOM_IDS.CATEGORY_PREFIX}${category}`);
+	if (category) {
+		return (): Promise<void> => {
+			view.category = category;
+			return Promise.resolve();
+		};
+	}
+
+	if (customId === CUSTOM_IDS.TOGGLE_ALL) {
+		const enable = NotificationsTypes.areAllDisabled(view.configuration);
+		return () => saveChange(view, () => NotificationsTypes.setAllEnabled(view.configuration, enable));
+	}
+
+	const type = NotificationsTypes.ALL.find(type => customId === `${CUSTOM_IDS.TYPE_PREFIX}${type.customId}`);
+	if (type) {
+		const delivery = NEXT_DELIVERY[getDelivery(type, view)];
+		return () => saveChange(view, () => setDelivery(type, delivery, view));
+	}
+	return (): Promise<void> => Promise.resolve();
+}
+
+/**
+ * Run the tasks of a player one after the other: they share the settings, and reloading them during a save loses its changes
+ */
+function enqueue(userId: string, task: () => Promise<void>): Promise<void> {
+	const run = (pendingClicks.get(userId) ?? Promise.resolve()).then(task);
+	const settled: Promise<void> = run
+		.catch(() => undefined) // The caller gets the error through run, the next task runs anyway
+		.then(() => {
+			if (pendingClicks.get(userId) === settled) {
+				pendingClicks.delete(userId);
+			}
+		});
+	pendingClicks.set(userId, settled);
+	return run;
+}
+
+async function handleClick(componentInteraction: MessageComponentInteraction, view: NotificationsView): Promise<void> {
+	const action = getClickAction(componentInteraction.customId, view);
+
+	// Saving may outlast the few seconds Discord leaves to acknowledge a click, so it does not wait for its turn
+	const acknowledgement = componentInteraction.deferUpdate();
+	await Promise.all([
+		acknowledgement,
+		enqueue(componentInteraction.user.id, async () => {
+			await acknowledgement;
+			await action();
+			await componentInteraction.editReply({ components: [getContainer(view)] });
+		})
+	]);
+}
 
 async function getPacket(interaction: CrowniclesInteraction): Promise<null> {
-	const notificationsConfiguration = await NotificationsConfigurations.getOrRegister(interaction.user.id);
-
-	await mainPage(interaction, notificationsConfiguration, interaction.userLanguage);
-
-	return null;
-}
-
-async function mainPage(interaction: CrowniclesInteraction | StringSelectMenuInteraction, notificationsConfiguration: NotificationsConfiguration, lng: Language): Promise<void> {
-	clearCurrentCollector(interaction.user.id);
-
-	// Build the rows and buttons
-	const chooseEnabledCustomId = "chooseEnabled";
-	const chooseSendTypeCustomId = "chooseSendType";
-	const chooseEnabledEmoji = CrowniclesIcons.notifications.bell;
-	const chooseSendTypeEmoji = CrowniclesIcons.notifications.sendLocation;
-
-	const row = new ActionRowBuilder<ButtonBuilder>();
-	row.addComponents(new ButtonBuilder()
-		.setEmoji(parseEmoji(chooseEnabledEmoji)!)
-		.setCustomId(chooseEnabledCustomId)
-		.setLabel(i18n.t("commands:notifications.enableDisable", { lng }))
-		.setStyle(ButtonStyle.Secondary));
-	const allTypesDisabled = NotificationsTypes.ALL.every(notificationType => !notificationType.value(notificationsConfiguration).enabled);
-	if (!allTypesDisabled) {
-		row.addComponents(new ButtonBuilder()
-			.setEmoji(parseEmoji(chooseSendTypeEmoji)!)
-			.setCustomId(chooseSendTypeCustomId)
-			.setLabel(i18n.t("commands:notifications.sendLocation", { lng }))
-			.setStyle(ButtonStyle.Secondary));
-	}
-
-	// Build and send the message
-	const messageOptions = {
-		embeds: [getNotificationsEmbed(notificationsConfiguration, interaction.user, lng)],
-		components: [row]
+	const view: NotificationsView = {
+		configuration: await NotificationsConfigurations.getOrRegister(interaction.user.id),
+		category: NOTIFICATION_CATEGORIES.ADVENTURE,
+		channelId: interaction.channel.id,
+		lng: interaction.userLanguage,
+		ended: false
 	};
-	let msg: Message | null | undefined;
-	if (!interaction.isStringSelectMenu()) {
-		msg = await interaction.replyWithMessage(messageOptions);
-	}
 
-	// Click on Buttons/Menu
-	else {
-		msg = (await (interaction as ButtonInteraction | StringSelectMenuInteraction).update({
-			...messageOptions,
-			withResponse: true
-		})).resource?.message;
-	}
+	currentCollectors.get(interaction.user.id)?.();
 
+	const msg = await interaction.replyWithMessage({
+		components: [getContainer(view)],
+		flags: MessageFlags.IsComponentsV2
+	});
 	if (!msg) {
-		return;
+		return null;
 	}
 
-	// Create the collector
-	const buttonCollector = msg.createMessageComponentCollector({
-		time: Constants.MESSAGES.COLLECTOR_TIME
-	});
+	const collector = msg.createMessageComponentCollector({ time: Constants.MESSAGES.COLLECTOR_TIME });
+	const stopCollector = (): void => collector.stop();
+	currentCollectors.set(interaction.user.id, stopCollector);
 
-	buttonCollector.on("collect", async (buttonInteraction: ButtonInteraction) => {
-		currentCollectors.set(interaction.user.id, (): void => buttonCollector.stop());
-		if (buttonInteraction.user.id !== interaction.user.id) {
-			await sendInteractionNotForYou(buttonInteraction.user, buttonInteraction, lng);
+	collector.on("collect", async (componentInteraction: MessageComponentInteraction) => {
+		if (componentInteraction.user.id !== interaction.user.id) {
+			await sendInteractionNotForYou(componentInteraction.user, componentInteraction, view.lng);
 			return;
 		}
 
-		if (buttonInteraction.customId === chooseEnabledCustomId) {
-			buttonCollector.stop(forceStopReason);
-			await chooseEnabled(buttonInteraction, notificationsConfiguration, lng);
-			return;
-		}
-
-		if (buttonInteraction.customId === chooseSendTypeCustomId) {
-			buttonCollector.stop(forceStopReason);
-			await chooseSendType(buttonInteraction, notificationsConfiguration, lng);
-		}
+		await handleClick(componentInteraction, view);
 	});
 
-	buttonCollector.on("end", async (_, reason) => {
-		currentCollectors.delete(interaction.user.id);
-
-		if (reason !== forceStopReason) {
-			disableRows([row]);
-
-			await msg.edit({ components: [row] });
+	collector.on("end", async () => {
+		if (currentCollectors.get(interaction.user.id) === stopCollector) {
+			currentCollectors.delete(interaction.user.id);
 		}
-	});
-}
+		view.ended = true;
 
-function getSettingsRows(notificationsConfiguration: NotificationsConfiguration, keepOnlyEnabled: boolean, lng: Language): ActionRowBuilder<StringSelectMenuBuilder>[] {
-	const notificationsOptions: StringSelectMenuOptionBuilder[] = [];
-
-	NotificationsTypes.ALL.forEach(notificationType => {
-		if (keepOnlyEnabled && !notificationType.value(notificationsConfiguration).enabled) {
-			return;
-		}
-		notificationsOptions.push(
-			new StringSelectMenuOptionBuilder()
-				.setLabel(i18n.t(notificationType.i18nKey, { lng }))
-				.setEmoji(parseEmoji(notificationType.emote)!)
-				.setValue(notificationType.customId)
-		);
-	});
-
-	notificationsOptions.push(
-		new StringSelectMenuOptionBuilder()
-			.setLabel(i18n.t("commands:notifications.back", { lng }))
-			.setEmoji(parseEmoji(CrowniclesIcons.notifications.back)!)
-			.setValue(NotificationsConstantsClass.MENU_IDS.BACK)
-	);
-
-	const rowNotificationsSelectionMenu = new StringSelectMenuBuilder()
-		.setCustomId(NotificationsConstantsClass.MENU_IDS.NOTIFICATIONS_SELECTION)
-		.setPlaceholder(i18n.t("commands:notifications.selectPlaceholder", { lng }))
-		.addOptions(notificationsOptions);
-
-	const rowNotifications = new ActionRowBuilder<StringSelectMenuBuilder>()
-		.addComponents(rowNotificationsSelectionMenu);
-
-	return [rowNotifications];
-}
-
-
-async function chooseEnabled(buttonInteraction: ButtonInteraction, notificationsConfiguration: NotificationsConfiguration, lng: Language): Promise<void> {
-	clearCurrentCollector(buttonInteraction.user.id);
-
-	// Build the menu
-	const menu = getSettingsRows(notificationsConfiguration, false, lng);
-
-	// Build and send the message
-	const embed = getNotificationsEmbed(notificationsConfiguration, buttonInteraction.user, lng, i18n.t("commands:notifications.footerEnableDisable", { lng }));
-	const msg = await buttonInteraction.update({
-		embeds: [embed], components: menu
-	});
-
-	// Create the collector
-	const menuCollector = msg.createMessageComponentCollector({
-		filter: menuInteraction => menuInteraction.customId === NotificationsConstantsClass.MENU_IDS.NOTIFICATIONS_SELECTION,
-		time: Constants.MESSAGES.COLLECTOR_TIME
-	});
-	currentCollectors.set(buttonInteraction.user.id, (): void => menuCollector.stop());
-
-	menuCollector.on("collect", async (collectorMenuInteraction: StringSelectMenuInteraction) => {
-		if (collectorMenuInteraction.user.id !== buttonInteraction.user.id) {
-			await sendInteractionNotForYou(collectorMenuInteraction.user, collectorMenuInteraction, lng);
-			return;
-		}
-
-		if (collectorMenuInteraction.values[0] === NotificationsConstantsClass.MENU_IDS.BACK) {
-			menuCollector.stop(forceStopReason);
-			await mainPage(collectorMenuInteraction, notificationsConfiguration, lng);
-			return;
-		}
-		const notificationType = NotificationsTypes.ALL.find(notificationType => notificationType.customId === collectorMenuInteraction.values[0]);
-		if (notificationType) {
-			notificationType.toggleCallback(notificationsConfiguration);
-			await notificationsConfiguration.save();
-			const embed = getNotificationsEmbed(notificationsConfiguration, collectorMenuInteraction.user, lng, i18n.t("commands:notifications.footerEnableDisable", { lng }));
-			await collectorMenuInteraction.update({
-				embeds: [embed],
-				components: menu
-			});
-		}
-	});
-
-	menuCollector.on("end", async (_, reason) => {
-		currentCollectors.delete(buttonInteraction.user.id);
-
-		await notificationsConfiguration.save();
-
-		if (reason !== forceStopReason) {
-			// Disable menu instead of removing components
-			disableRows(menu);
-
-			await msg.edit({ components: menu });
-		}
-	});
-}
-
-async function chooseSendType(buttonInteraction: ButtonInteraction, notificationsConfiguration: NotificationsConfiguration, lng: Language): Promise<void> {
-	clearCurrentCollector(buttonInteraction.user.id);
-
-	// Build the menu
-	const menu = getSettingsRows(notificationsConfiguration, false, lng);
-
-	// Build and send the message
-	const embed = getNotificationsEmbed(notificationsConfiguration, buttonInteraction.user, lng, i18n.t("commands:notifications.footerSendLocation", { lng }));
-	const msg = await buttonInteraction.update({
-		embeds: [embed], components: menu
-	});
-
-	// Create the collector
-	const menuCollector = msg.createMessageComponentCollector({
-		filter: menuInteraction => menuInteraction.customId === NotificationsConstantsClass.MENU_IDS.NOTIFICATIONS_SELECTION,
-		time: Constants.MESSAGES.COLLECTOR_TIME
-	});
-	currentCollectors.set(buttonInteraction.user.id, (): void => menuCollector.stop());
-
-	menuCollector.on("collect", async (collectorMenuInteraction: StringSelectMenuInteraction) => {
-		if (buttonInteraction.user.id !== collectorMenuInteraction.user.id) {
-			await sendInteractionNotForYou(collectorMenuInteraction.user, collectorMenuInteraction, lng);
-			return;
-		}
-
-		if (collectorMenuInteraction.values[0] === NotificationsConstantsClass.MENU_IDS.BACK) {
-			menuCollector.stop(forceStopReason);
-			await mainPage(collectorMenuInteraction, notificationsConfiguration, lng);
-			return;
-		}
-
-		const notificationType = NotificationsTypes.ALL.find(notificationType => notificationType.customId === collectorMenuInteraction.values[0]);
-		if (notificationType) {
-			notificationType.changeSendTypeCallback(
-				notificationsConfiguration,
-				(notificationType.value(notificationsConfiguration).sendType + 1) % (Object.keys(NotificationSendTypeEnum).length / 2),
-				buttonInteraction.channel!.id
-			);
-			await notificationsConfiguration.save();
-
-			const embed = getNotificationsEmbed(notificationsConfiguration, collectorMenuInteraction.user, lng, i18n.t("commands:notifications.footerSendLocation", { lng }));
-			await collectorMenuInteraction.update({
-				embeds: [embed],
-				components: menu
-			});
-		}
-	});
-
-	menuCollector.on("end", async (_, reason) => {
-		currentCollectors.delete(buttonInteraction.user.id);
-		await notificationsConfiguration.save();
-
-		if (reason !== forceStopReason) {
-			// Disable menu instead of removing components
-			disableRows(menu);
-
-			await msg.edit({ components: menu });
-		}
-	});
-}
-function getNotificationsEmbed(notificationsConfiguration: NotificationsConfiguration, user: User, lng: Language, footer?: string): CrowniclesEmbed {
-	const embed = new CrowniclesEmbed()
-		.formatAuthor(i18n.t("commands:notifications.embedTitle", { lng }), user);
-
-	NotificationsTypes.ALL.forEach(notificationType => {
-		const notificationTypeValue = notificationType.value(notificationsConfiguration);
-		const sendLocation = NotificationSendType.toString(
-			notificationTypeValue.sendType,
-			lng,
-			notificationTypeValue.channelId
-		);
-
-		let fieldValue = `**${i18n.t("commands:notifications.enabledField", { lng })}** `
-			+ `${notificationTypeValue.enabled ? CrowniclesIcons.collectors.accept : CrowniclesIcons.collectors.refuse}`;
-
-		if (notificationTypeValue.enabled) {
-			fieldValue += `\n**${i18n.t("commands:notifications.sendLocationField", { lng })}** ${sendLocation}`;
-		}
-
-		embed.addFields({
-			name: `${notificationType.emote} __${i18n.t(notificationType.i18nKey, { lng })}__`,
-			value: fieldValue,
-			inline: true
+		// After the clicks still being saved, whose edits would otherwise land last
+		await enqueue(interaction.user.id, async () => {
+			await msg.edit({ components: [getContainer(view)] });
 		});
 	});
 
-	if (footer) {
-		embed.setFooter({ text: footer });
-	}
-
-	return embed;
+	return null;
 }
 
 export const commandInfo: ICommand = {

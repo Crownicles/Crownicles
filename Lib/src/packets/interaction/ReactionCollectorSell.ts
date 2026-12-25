@@ -14,6 +14,8 @@ export class ReactionCollectorSellItemReaction extends ReactionCollectorReaction
 	slot!: number;
 
 	price!: number;
+
+	moneyBlessingBonus?: number;
 }
 
 type SellReaction = ReactionCollectorSellItemReaction | ReactionCollectorRefuseReaction;
@@ -23,13 +25,9 @@ export type ReactionCollectorSellPacket = ReactionCollectorCreationPacket<
 >;
 
 export class ReactionCollectorSell extends ReactionCollector {
-	private readonly sellItems: {
-		item: Item; slot: number; price: number;
-	}[];
+	private readonly sellItems: ReactionCollectorSellItemReaction[];
 
-	constructor(sellItems: {
-		item: Item; slot: number; price: number;
-	}[]) {
+	constructor(sellItems: ReactionCollectorSellItemReaction[]) {
 		super();
 		this.sellItems = sellItems;
 	}

@@ -9,9 +9,11 @@ import {
 	commandRequires, CommandUtils
 } from "../../core/utils/CommandUtils";
 import { MissionsController } from "../../core/missions/MissionsController";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class PetCaressCommand {
 	@commandRequires(CommandPetCaressPacketReq, {
+		action: BLOCKABLE_ACTIONS.PET_HANDLING,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

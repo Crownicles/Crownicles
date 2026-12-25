@@ -134,7 +134,7 @@ describe("cooking specialties and time potion weekly limit", () => {
 		await Player.update({ timePotionsCookedThisWeek: count }, { where: { id: player.id } });
 	}
 
-	it("offers a specialty on the specialty station at every furnace ignition, besides every rotating station, even once cooked", async () => {
+	it("offers a specialty on the specialty station at every furnace ignition, besides the rotating stations, even once cooked", async () => {
 		const cook = await createCook("specialty-keeper", ALL_SPECIALTIES_LEVEL);
 		const chosen = visibleSlots(await getSlots(cook))[0];
 
@@ -154,7 +154,6 @@ describe("cooking specialties and time potion weekly limit", () => {
 			expect(specialtySlotRecipeIds(slots)).toEqual([chosen.recipe.id]);
 			expect(slots.find(slot => slot.slotIndex === SPECIALTY_SLOT_INDEX)!.recipe!.isSecret).toBe(false);
 			expect(rotatingSlots(slots)).toHaveLength(cook.home.getLevel()!.features.cookingSlots);
-			expect(rotatingSlots(slots).every(slot => slot.recipe?.id !== chosen.recipe.id)).toBe(true);
 		}
 
 		// Cooking the specialty does not consume it, unlike a pinned recipe
@@ -175,9 +174,9 @@ describe("cooking specialties and time potion weekly limit", () => {
 	it("refuses a specialty beyond the limit and accepts a new one once a specialty is removed", async () => {
 		const cook = await createCook("specialty-limit", ALL_SPECIALTIES_LEVEL);
 
-		// Each new specialty leaves the rotation, so the next candidate is read from the refreshed stations
 		const chooseNextRecipe = async (): Promise<{ slotIndex: number; recipeId: string }> => {
-			const candidate = visibleSlots(rotatingSlots(await getSlots(cook)))[0];
+			const specialties = (await PlayerCookingSpecialty.findAll({ where: { playerId: cook.player.id } })).map(specialty => specialty.recipeId);
+			const candidate = visibleSlots(rotatingSlots(await getSlots(cook))).find(slot => !specialties.includes(slot.recipe.id))!;
 			return {
 				slotIndex: candidate.slotIndex,
 				recipeId: candidate.recipe.id
@@ -232,14 +231,38 @@ describe("cooking specialties and time potion weekly limit", () => {
 		});
 		expect(accepted).toMatchObject({ error: undefined });
 
-		// The new specialty leaves the rotation, so the next candidate is read from the refreshed stations
-		const second = visibleSlots(rotatingSlots(await getSlots(cook)))[0];
+		const second = visibleSlots(rotatingSlots(await getSlots(cook))).find(slot => slot.recipe.id !== first.recipe.id)!;
 		const [refused] = await reportCooking.handleCookingSetSpecialty(cook.keycloakId, {
 			slotIndex: second.slotIndex,
 			recipeId: second.recipe.id
 		});
 		expect(refused).toMatchObject({ error: CookingSpecialtyErrors.LIMIT_REACHED });
 		expect(await PlayerCookingSpecialty.count({ where: { playerId: cook.player.id } })).toBe(1);
+	});
+
+	it("reveals no other recipe when the specialties are changed without relighting the furnace", async () => {
+		const cook = await createCook("specialty-manipulation", CookingSpecialtyConstants.UNLOCK_COOKING_LEVELS[0]);
+		const rotatingRecipeIds = async (): Promise<string[]> => rotatingSlots(await getSlots(cook)).map(slot => slot.recipe!.id);
+
+		for (let furnacePosition = 0; furnacePosition < 5; furnacePosition++) {
+			await Player.update({ furnacePosition }, { where: { id: cook.player.id } });
+			const lit = [...await rotatingRecipeIds()].sort();
+
+			for (const {
+				slotIndex, recipe
+			} of visibleSlots(rotatingSlots(await getSlots(cook)))) {
+				const [added] = await reportCooking.handleCookingSetSpecialty(cook.keycloakId, {
+					slotIndex, recipeId: recipe.id
+				});
+				expect(added).toMatchObject({ error: undefined });
+				expect([...await rotatingRecipeIds()].sort()).toEqual(lit);
+
+				await reportCooking.handleCookingRemoveSpecialty(cook.keycloakId, {
+					recipeId: recipe.id, fromIgnitedView: true
+				});
+				expect([...await rotatingRecipeIds()].sort()).toEqual(lit);
+			}
+		}
 	});
 
 	it("refuses a specialty before the first unlock level or for a recipe the station no longer offers", async () => {

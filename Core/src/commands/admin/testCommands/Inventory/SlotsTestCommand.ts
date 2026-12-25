@@ -2,7 +2,11 @@ import {
 	ExecuteTestCommandLike, ITestCommand, TypeKey
 } from "../../../../core/CommandsTest";
 import { InventoryInfos } from "../../../../core/database/game/models/InventoryInfo";
-import { ItemCategory } from "../../../../../../Lib/src/constants/ItemConstants";
+import {
+	ItemCategory, ItemConstants
+} from "../../../../../../Lib/src/constants/ItemConstants";
+
+const MAX_SLOTS = Math.max(...ItemConstants.SLOTS.LIMITS);
 
 export const commandInfo: ITestCommand = {
 	name: "slots",
@@ -19,8 +23,8 @@ export const commandInfo: ITestCommand = {
  */
 const slotsTestCommand: ExecuteTestCommandLike = async (player, args) => {
 	const slots = parseInt(args[1], 10);
-	if (slots >= 5 || slots < 0) {
-		throw Error("Argument slots invalide. Doit être compris entre 0 et 5");
+	if (slots > MAX_SLOTS || slots < 0) {
+		throw Error(`Argument slots invalide. Doit être compris entre 0 et ${MAX_SLOTS}`);
 	}
 	let category;
 	const inventoryInfo = await InventoryInfos.getOfPlayer(player.id);

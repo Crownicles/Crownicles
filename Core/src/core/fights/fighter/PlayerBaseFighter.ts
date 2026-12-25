@@ -17,6 +17,7 @@ import {
 import { EnchantmentUtils } from "../../utils/EnchantmentUtils";
 import { EnchantmentConstants } from "../../../../../Lib/src/constants/EnchantmentConstants";
 import { StatValues } from "../../../../../Lib/src/types/StatValues";
+import { getFighterAffection } from "../../alterations/AffectionFight";
 
 /**
  * Base class for player fighters (human-controlled or AI)
@@ -126,6 +127,18 @@ export abstract class PlayerBaseFighter extends Fighter {
 		this.setEnchantmentDamageDealtMultiplier(EnchantmentUtils.getOutgoingDamageMultiplier(playerActiveObjects, isPvE));
 		this.setEnchantmentDamageTakenMultiplier(EnchantmentUtils.getIncomingDamageMultiplier(playerActiveObjects));
 		this.applyWeaponAlterationEnchantment(playerActiveObjects);
+	}
+
+	/**
+	 * Give the fighter the affection of its player counting in this fight, in attack or in defense, with what it does given
+	 * the enchantment of the equipped weapon. Never called for the friendly fights, which ignore the affections
+	 * @param playerActiveObjects
+	 */
+	protected loadAffection(playerActiveObjects: PlayerActiveObjects): void {
+		const affection = getFighterAffection(this.player, this.fightRole, playerActiveObjects.weapon.itemEnchantmentId);
+		if (affection) {
+			this.setAffection(affection);
+		}
 	}
 
 	/**

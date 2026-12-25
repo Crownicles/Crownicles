@@ -381,4 +381,38 @@ describe("InventorySlots", () => {
 			expect(findAll).toHaveBeenCalledWith({ where: { playerId: 7 } });
 		});
 	});
+
+	describe("removePotionIfHeld", () => {
+		const REMEDY_ID = 98;
+
+		it("should give the default potion back to the equipped slot, only while it holds the potion", async () => {
+			const update = vi.spyOn(InventorySlot, "update").mockResolvedValue([1]);
+
+			expect(await InventorySlots.removePotionIfHeld(7, 0, REMEDY_ID)).toBe(true);
+			expect(update).toHaveBeenCalledWith({ itemId: 0 }, {
+				where: {
+					playerId: 7, slot: 0, itemCategory: ItemCategory.POTION, itemId: REMEDY_ID
+				}
+			});
+		});
+
+		it("should free a reserve slot, only while it holds the potion", async () => {
+			const destroy = vi.spyOn(InventorySlot, "destroy").mockResolvedValue(1);
+
+			expect(await InventorySlots.removePotionIfHeld(7, 2, REMEDY_ID)).toBe(true);
+			expect(destroy).toHaveBeenCalledWith({
+				where: {
+					playerId: 7, slot: 2, itemCategory: ItemCategory.POTION, itemId: REMEDY_ID
+				}
+			});
+		});
+
+		it("should tell that nothing was removed from a slot no longer holding the potion", async () => {
+			vi.spyOn(InventorySlot, "update").mockResolvedValue([0]);
+			vi.spyOn(InventorySlot, "destroy").mockResolvedValue(0);
+
+			expect(await InventorySlots.removePotionIfHeld(7, 0, REMEDY_ID)).toBe(false);
+			expect(await InventorySlots.removePotionIfHeld(7, 2, REMEDY_ID)).toBe(false);
+		});
+	});
 });

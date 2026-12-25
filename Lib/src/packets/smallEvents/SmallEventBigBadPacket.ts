@@ -1,11 +1,11 @@
-import { SmallEventPacket } from "./SmallEventPacket";
+import { SmallEventWithDamage } from "./SmallEventPacket";
 import { SmallEventBigBadKind } from "../../types/SmallEventBigBadKind";
 import {
 	PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class SmallEventBigBadPacket extends SmallEventPacket {
+export class SmallEventBigBadPacket extends SmallEventWithDamage {
 	kind!: SmallEventBigBadKind;
 
 	lifeLost!: number;

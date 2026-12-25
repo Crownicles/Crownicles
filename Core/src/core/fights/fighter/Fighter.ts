@@ -1,13 +1,20 @@
+import { isWeakeningAlteration } from "../actions/WeakeningAlterations";
 import { FighterStatus } from "../FighterStatus";
 import { FightView } from "../FightView";
 import { RandomUtils } from "../../../../../Lib/src/utils/RandomUtils";
 import { PVEConstants } from "../../../../../Lib/src/constants/PVEConstants";
 import { FightStatModifierOperation } from "../../../../../Lib/src/types/FightStatModifierOperation";
-import { FightAlteration } from "../../../data/FightAlteration";
+import {
+	FightAlteration, FightAlterationDataController
+} from "../../../data/FightAlteration";
 import { FightAction } from "../../../data/FightAction";
 import { CrowniclesPacket } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { FightConstants } from "../../../../../Lib/src/constants/FightConstants";
 import { FightActionType } from "../../../../../Lib/src/types/FightActionType";
+import {
+	FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES, FightBackgroundEffect, FightBackgroundEffectId, FighterAffectionEffects
+} from "../../../../../Lib/src/types/FightAffection";
+import { getFightBackgroundMultiplier } from "../../../../../Lib/src/utils/FightAffectionUtils";
 
 type FighterStats = {
 	energy: number | null;
@@ -90,6 +97,18 @@ export abstract class Fighter {
 	 * A value below 1 reduces incoming damage. Defaults to 1 (no enchantment); set once at fight start for player fighters.
 	 */
 	private enchantmentDamageTakenMultiplier = 1;
+
+	/**
+	 * What the affection of the fighter does in this fight, null without affection (monsters, friendly fights)
+	 */
+	private affection: FighterAffectionEffects | null = null;
+
+	/**
+	 * Whether the current alteration is the starting state of the affection: an alteration inflicted by the opponent replaces it
+	 */
+	private alterationFromAffection = false;
+
+	private overconfident = false;
 
 	protected constructor(level: number, availableFightActions: FightAction[]) {
 		this.stats = {
@@ -398,6 +417,65 @@ export abstract class Fighter {
 		return this.enchantmentDamageTakenMultiplier;
 	}
 
+	/**
+	 * Give the fighter the affection counting in this fight: its background effects on the stats apply at once for the
+	 * whole fight, its starting state before the first turn
+	 * @param affection
+	 */
+	public setAffection(affection: FighterAffectionEffects): void {
+		this.affection = affection;
+		for (const backgroundEffect of affection.backgroundEffects) {
+			this.applyBackgroundStatModifier(backgroundEffect);
+		}
+	}
+
+	/**
+	 * What the affection of the fighter does in this fight, null without affection
+	 */
+	public getAffection(): FighterAffectionEffects | null {
+		return this.affection;
+	}
+
+	/**
+	 * The multiplier a background effect of the affection applies to a value of the fighter (damages taken, heals), 1 without it
+	 * @param effect
+	 */
+	public getAffectionMultiplier(effect: FightBackgroundEffectId): number {
+		return getFightBackgroundMultiplier(this.affection, effect);
+	}
+
+	/**
+	 * Start the fight with the starting state of the affection, by the same path as an inflicted alteration. It is marked as
+	 * coming from the affection: an alteration the opponent inflicts replaces it, one the fighter gives itself fails as during
+	 * any alteration
+	 * @returns Whether the fighter starts the fight with it
+	 */
+	public applyAffectionStartingState(): boolean {
+		const startingState = this.affection?.startingState;
+		const alteration = startingState?.outcome === FIGHT_STARTING_STATE_OUTCOMES.SET
+			? FightAlterationDataController.instance.getById(startingState.alterationId)
+			: null;
+		if (!alteration) {
+			return false;
+		}
+		this.alterationFromAffection = this.newAlteration(alteration) === alteration;
+		return this.alterationFromAffection;
+	}
+
+	private applyBackgroundStatModifier(backgroundEffect: FightBackgroundEffect): void {
+		const modifier: FightStatModifier = {
+			origin: null,
+			operation: FightStatModifierOperation.MULTIPLIER,
+			value: backgroundEffect.multiplier
+		};
+		const statModifiers: Partial<Record<FightBackgroundEffectId, () => void>> = {
+			[FIGHT_BACKGROUND_EFFECTS.ATTACK]: () => this.applyAttackModifier(modifier),
+			[FIGHT_BACKGROUND_EFFECTS.DEFENSE]: () => this.applyDefenseModifier(modifier),
+			[FIGHT_BACKGROUND_EFFECTS.SPEED]: () => this.applySpeedModifier(modifier)
+		};
+		statModifiers[backgroundEffect.effect]?.();
+	}
+
 	public getResistanceMultiplier(type: FightActionType): number {
 		let multiplier = 1;
 		for (const resistance of this.resistances) {
@@ -488,6 +566,40 @@ export abstract class Fighter {
 	}
 
 	/**
+	 * Whether the fighter thinks it has already won, and does not aim at the weaknesses of its opponent anymore
+	 */
+	isOverconfident(): boolean {
+		return this.overconfident;
+	}
+
+	/**
+	 * Make the fighter think it has already won, for the rest of the fight
+	 */
+	becomeOverconfident(): void {
+		this.overconfident = true;
+	}
+
+	/**
+	 * End the alteration weakening the fighter, with its effects. The ones the fighter gave itself to fight better stay
+	 */
+	recoverFromWeakness(): void {
+		if (this.alteration && isWeakeningAlteration(this.alteration)) {
+			this.removeAttackModifiers(this.alteration);
+			this.removeDefenseModifiers(this.alteration);
+			this.removeSpeedModifiers(this.alteration);
+			this.removeAlteration();
+		}
+	}
+
+	/**
+	 * Action the fighter plays at the start of the turn of its opponent, before the alteration of this one takes effect.
+	 * It is not one of its actions of the fight: it does not break a chain of two of them
+	 */
+	getReactionTo(_opponent: Fighter): FightAction | null {
+		return null;
+	}
+
+	/**
 	 * Check if the fighter has a fight alteration
 	 */
 	hasFightAlteration(): boolean {
@@ -495,11 +607,16 @@ export abstract class Fighter {
 	}
 
 	/**
-	 * Set a new fight alteration to the fighter
+	 * Set a new fight alteration to the fighter. A fighter keeps the alteration it has, except the starting state of its
+	 * affection, which an alteration inflicted by the opponent replaces
 	 * @param alteration - the new fight alteration
+	 * @param inflictedByOpponent - whether the opponent inflicts it, rather than the fighter giving it to itself
 	 * returns the FighterAlterationId of the fight alteration that was set or kept
 	 */
-	newAlteration(alteration: FightAlteration): FightAlteration {
+	newAlteration(alteration: FightAlteration, inflictedByOpponent = false): FightAlteration {
+		if (inflictedByOpponent && this.alterationFromAffection) {
+			this.removeAlteration();
+		}
 		if (this.alteration === null || this.alteration === alteration) {
 			this.alterationTurn = 0;
 		}
@@ -514,8 +631,23 @@ export abstract class Fighter {
 	 * Remove the player alteration
 	 */
 	removeAlteration(): void {
+		// An opponent or a pet can end the starting state before its last turn cleans up its modifiers.
+		if (this.alterationFromAffection && this.alteration) {
+			this.removeAttackModifiers(this.alteration);
+			this.removeDefenseModifiers(this.alteration);
+			this.removeSpeedModifiers(this.alteration);
+		}
 		this.alterationTurn = 0;
 		this.alteration = null;
+		this.alterationFromAffection = false;
+	}
+
+	/**
+	 * Weight of an action in the random choice of this fighter: 0 for all of them draws uniformly. It belongs to the
+	 * fighter, as the instances of the actions are shared between the fights
+	 */
+	protected getSelectionWeight(_action: FightAction): number {
+		return 0;
 	}
 
 	/**
@@ -528,11 +660,10 @@ export abstract class Fighter {
 
 		availableAttacks = availableAttacks.length === 0 ? attacks : availableAttacks;
 
-		// Calculate total weight
-		const totalWeight = availableAttacks.reduce((sum, attack) => sum + attack.getWeightForRandomSelection(), 0);
+		const totalWeight = availableAttacks.reduce((sum, attack) => sum + this.getSelectionWeight(attack), 0);
 
-		// If no weights are set (total weight is 0, NaN, or undefined), use uniform random selection
-		if (totalWeight === 0 || isNaN(totalWeight)) {
+		// Without any weight, use uniform random selection
+		if (totalWeight === 0) {
 			const randomIndex = RandomUtils.crowniclesRandom.integer(0, availableAttacks.length - 1);
 			return availableAttacks[randomIndex];
 		}
@@ -542,7 +673,7 @@ export abstract class Fighter {
 		let random = RandomUtils.crowniclesRandom.realZeroToOneInclusive() * totalWeight;
 
 		for (const attack of availableAttacks) {
-			random -= attack.getWeightForRandomSelection();
+			random -= this.getSelectionWeight(attack);
 			if (random <= 0) {
 				selectedAttack = attack;
 				break;

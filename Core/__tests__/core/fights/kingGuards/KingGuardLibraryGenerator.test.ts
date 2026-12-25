@@ -12,7 +12,11 @@ import {
 import {
 	KING_GUARD_PROFILES, KingGuardData
 } from "../../../../src/data/KingGuard";
-import { ItemConstants } from "../../../../../Lib/src/constants/ItemConstants";
+import {
+	ItemConstants, ItemRarity
+} from "../../../../../Lib/src/constants/ItemConstants";
+import { WeaponDataController } from "../../../../src/data/Weapon";
+import { ArmorDataController } from "../../../../src/data/Armor";
 import { FightConstants } from "../../../../../Lib/src/constants/FightConstants";
 import { InventoryConstants } from "../../../../../Lib/src/constants/InventoryConstants";
 
@@ -41,6 +45,23 @@ describe("generateKingGuardLibrary", () => {
 			expect(guard.potionId).not.toBe(InventoryConstants.POTION_DEFAULT_ID);
 			expect(guard.pet).not.toBeNull();
 		}
+	});
+
+	it("only gives mythical weapons and armors to optimized guards, each item having its own rarity", () => {
+		const highLevelGuards = library.filter(guard => guard.level >= 120).map(guard => ({
+			profile: guard.profile,
+			weapon: WeaponDataController.instance.getById(guard.weapon.id)?.rarity,
+			armor: ArmorDataController.instance.getById(guard.armor.id)?.rarity
+		}));
+		const raritiesOf = (profile: string): Set<number | undefined> => new Set(highLevelGuards
+			.filter(guard => guard.profile === profile)
+			.flatMap(guard => [guard.weapon, guard.armor]));
+
+		expect(raritiesOf(KING_GUARD_PROFILES.POORLY_EQUIPPED)).toEqual(new Set([ItemRarity.SPECIAL, ItemRarity.EPIC]));
+		expect(raritiesOf(KING_GUARD_PROFILES.AVERAGE)).toEqual(new Set([ItemRarity.LEGENDARY]));
+		expect(raritiesOf(KING_GUARD_PROFILES.WELL_EQUIPPED)).toEqual(new Set([ItemRarity.LEGENDARY]));
+		expect(raritiesOf(KING_GUARD_PROFILES.OPTIMIZED)).toEqual(new Set([ItemRarity.MYTHICAL]));
+		expect(highLevelGuards.some(guard => guard.weapon !== guard.armor)).toBe(true);
 	});
 
 	it("leaves the poorly equipped guards without fight potion and with barely upgraded items", () => {

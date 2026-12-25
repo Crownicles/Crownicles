@@ -44,6 +44,10 @@ import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { Effect } from "../../../../Lib/src/types/Effect";
+import { ALTERATION_SLOTS } from "../../../../Lib/src/constants/AlterationConstants";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
+import { applySmallEventKarmaUnderLock } from "./eventKarma";
 
 /**
  * Check top interactions
@@ -188,9 +192,16 @@ function checkMoney(otherPlayer: Player, interactionsList: InteractOtherPlayerIn
 	if (otherPlayer.money > SmallEventConstants.INTERACT_OTHER_PLAYERS.MONEY.RICH_MIN) {
 		interactionsList.push(InteractOtherPlayerInteraction.RICH);
 	}
-	else if (player.money > 0 && otherPlayer.money < SmallEventConstants.INTERACT_OTHER_PLAYERS.MONEY.POOR_MAX) {
+	else if (canGiveACoin(player) && otherPlayer.money < SmallEventConstants.INTERACT_OTHER_PLAYERS.MONEY.POOR_MAX) {
 		interactionsList.push(InteractOtherPlayerInteraction.POOR);
 	}
+}
+
+/**
+ * Whether the player has a coin they can give: their money is not frozen by a debt at the notary
+ */
+function canGiveACoin(player: Player): boolean {
+	return player.money > 0 && !player.isMoneyFrozen();
 }
 
 /**
@@ -248,9 +259,18 @@ async function checkGuildResponsibilities(otherPlayer: Player, guild: Guild | nu
  * @param interactionsList
  */
 function checkEffects(otherPlayer: Player, interactionsList: InteractOtherPlayerInteraction[]): void {
-	if (otherPlayer.isUnderEffect()) {
+	if (getMetAlteration(otherPlayer)) {
 		interactionsList.push(InteractOtherPlayerInteraction.EFFECT);
 	}
+}
+
+/**
+ * The activity or the affection of the other player the player sees on the road, if any
+ * @param otherPlayer
+ */
+function getMetAlteration(otherPlayer: Player): Effect | null {
+	const alteration = otherPlayer.getShownAlteration();
+	return alteration && alteration.slot !== ALTERATION_SLOTS.STATE ? alteration : null;
 }
 
 /**
@@ -323,6 +343,20 @@ function checkGems(gems: number, interactionsList: InteractOtherPlayerInteractio
 function checkTokens(otherPlayer: Player, interactionsList: InteractOtherPlayerInteraction[]): void {
 	if (otherPlayer.tokens >= SmallEventConstants.INTERACT_OTHER_PLAYERS.MANY_TOKENS_MIN) {
 		interactionsList.push(InteractOtherPlayerInteraction.MANY_TOKENS);
+	}
+}
+
+/**
+ * Check karma interactions: what the player has heard of the other one
+ * @param otherPlayer
+ * @param interactionsList
+ */
+function checkKarma(otherPlayer: Player, interactionsList: InteractOtherPlayerInteraction[]): void {
+	if (otherPlayer.karma >= KarmaConstants.THRESHOLDS.WELL_KNOWN_MIN) {
+		interactionsList.push(InteractOtherPlayerInteraction.GOOD_KARMA);
+	}
+	else if (otherPlayer.karma <= KarmaConstants.THRESHOLDS.ILL_FAMED_MAX) {
+		interactionsList.push(InteractOtherPlayerInteraction.BAD_KARMA);
 	}
 }
 
@@ -440,12 +474,9 @@ async function checkBossKills(otherPlayer: Player, interactionsList: InteractOth
 }
 
 /**
- * Get all available interactions, considering both entities
- * @param otherPlayer
- * @param player
- * @param numberOfPlayers
+ * The interactions the player can have with the other player, with what they show of them
  */
-async function getAvailableInteractions(otherPlayer: Player, player: Player, numberOfPlayers: number): Promise<{
+type AvailableInteractions = {
 	guild: Guild | null;
 	inventorySlots: InventorySlot[];
 	interactionsList: InteractOtherPlayerInteraction[];
@@ -453,7 +484,15 @@ async function getAvailableInteractions(otherPlayer: Player, player: Player, num
 	gloryRank: number;
 	gems: number;
 	bestBossKills: Map<string, number>;
-}> {
+};
+
+/**
+ * Get all available interactions, considering both entities
+ * @param otherPlayer
+ * @param player
+ * @param numberOfPlayers
+ */
+async function getAvailableInteractions(otherPlayer: Player, player: Player, numberOfPlayers: number): Promise<AvailableInteractions> {
 	let guild = null;
 	const interactionsList: InteractOtherPlayerInteraction[] = [];
 	const [
@@ -493,6 +532,7 @@ async function getAvailableInteractions(otherPlayer: Player, player: Player, num
 	checkGlory(otherPlayerGloryRank, interactionsList);
 	checkGems(otherPlayerMissionsInfo.gems, interactionsList);
 	checkTokens(otherPlayer, interactionsList);
+	checkKarma(otherPlayer, interactionsList);
 	checkTalismans(otherPlayerTalismans.hasTalisman, otherPlayerTalismans.hasCloneTalisman, interactionsList);
 	checkPetType(playerPet, otherPet, interactionsList);
 	const bestBossKills = await checkBossKills(otherPlayer, interactionsList);
@@ -525,14 +565,15 @@ function buildPoorInteractionResponse(
 		const reaction = collector.getFirstReaction();
 
 		if (reaction && reaction.reaction.type === ReactionCollectorAcceptReaction.name) {
-			await sendACoin(otherPlayer, player, response);
-			response.push(makePacket(SmallEventInteractOtherPlayersAcceptToGivePoorPacket, {}));
+			const packet = makePacket(SmallEventInteractOtherPlayersAcceptToGivePoorPacket, {});
+			await sendACoin(otherPlayer, player, response, packet);
+			response.push(packet);
 		}
 		else {
 			response.push(makePacket(SmallEventInteractOtherPlayersRefuseToGivePoorPacket, {}));
 		}
 
-		BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.REPORT_COMMAND);
+		BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.INTERACT_OTHER_PLAYERS_SMALL_EVENT);
 	};
 
 	return new ReactionCollectorInstance(
@@ -544,18 +585,18 @@ function buildPoorInteractionResponse(
 		},
 		endCallback
 	)
-		.block(player.keycloakId, BlockingConstants.REASONS.REPORT_COMMAND)
+		.block(player.keycloakId, BlockingConstants.REASONS.INTERACT_OTHER_PLAYERS_SMALL_EVENT)
 		.build();
 }
 
 /**
- * Send a coin from the current player to the interacted one.
+ * Send a coin from the current player to the interacted one. The giver wins karma.
  *
  * Critical section: lock both player rows so a concurrent money
  * sink can't drain `player.money` below zero, and a concurrent
  * deletion of `otherPlayer` can't strand the credit.
  */
-async function sendACoin(otherPlayer: Player, player: Player, response: CrowniclesPacket[]): Promise<void> {
+async function sendACoin(otherPlayer: Player, player: Player, response: CrowniclesPacket[], packet: SmallEventInteractOtherPlayersAcceptToGivePoorPacket): Promise<void> {
 	try {
 		await Promise.all([
 			PlayerMissionsInfos.getOfPlayer(otherPlayer.id),
@@ -572,9 +613,9 @@ async function sendACoin(otherPlayer: Player, player: Player, response: Crownicl
 				if (lockedSelf.money < 1) {
 					/*
 					 * Player no longer has a coin to give; silently
-					 * abort — the calling collector already pushed
+					 * abort — the calling collector still answers with
 					 * the AcceptToGivePoor packet, but no transfer
-					 * actually happens.
+					 * actually happens and no karma is won.
 					 */
 					return;
 				}
@@ -595,6 +636,10 @@ async function sendACoin(otherPlayer: Player, player: Player, response: Crownicl
 					lockedOther.save(),
 					lockedSelf.save()
 				]);
+				await applySmallEventKarmaUnderLock(lockedSelf, response, packet, {
+					amount: KarmaConstants.SMALL_EVENT_CHANGES.COIN_GIVEN,
+					reason: NumberChangeReason.INTERACT_OTHER_PLAYERS_SMALL_EVENT
+				});
 			}
 		);
 	}
@@ -605,6 +650,76 @@ async function sendACoin(otherPlayer: Player, player: Player, response: Crownicl
 		}
 		throw error;
 	}
+}
+
+type InteractionData = NonNullable<SmallEventInteractOtherPlayersPacket["data"]>;
+
+/**
+ * The pet of the other player the player sees, if any
+ * @param otherPlayer
+ * @param otherPet
+ */
+function getShownPet(otherPlayer: Player, otherPet: PetEntity | null): Pick<InteractionData, "petName" | "petId" | "petSex"> {
+	const shownPet = otherPlayer.petId && otherPet ? otherPet : null;
+	return {
+		petName: shownPet?.nickname,
+		petId: shownPet?.typeId,
+		petSex: shownPet?.sex as SexTypeShort
+	};
+}
+
+/**
+ * The id of the item of a category the other player has equipped, 0 without any
+ * @param inventorySlots
+ * @param isOfCategory
+ */
+function getEquippedItemId(inventorySlots: InventorySlot[], isOfCategory: (slot: InventorySlot) => boolean): number {
+	return inventorySlots.find(slot => isOfCategory(slot) && slot.isEquipped())?.itemId ?? 0;
+}
+
+/**
+ * The equipment of the other player the player sees
+ * @param inventorySlots
+ */
+function getShownEquipment(inventorySlots: InventorySlot[]): Pick<InteractionData, "weaponId" | "armorId" | "potionId" | "objectId"> {
+	return {
+		weaponId: getEquippedItemId(inventorySlots, slot => slot.isWeapon()),
+		armorId: getEquippedItemId(inventorySlots, slot => slot.isArmor()),
+		potionId: getEquippedItemId(inventorySlots, slot => slot.isPotion()),
+		objectId: getEquippedItemId(inventorySlots, slot => slot.isObject())
+	};
+}
+
+/**
+ * What the player sees of the other player they meet
+ * @param otherPlayer
+ * @param available - The interactions available with the other player, with what they show of them
+ * @param shown - The interaction drawn and the rank of the other player, if shown
+ */
+function buildInteractionData(
+	otherPlayer: Player,
+	available: AvailableInteractions,
+	shown: {
+		interaction: InteractOtherPlayerInteraction;
+		rank?: number;
+	}
+): InteractionData {
+	const bossId = FINAL_BOSS_IDS.find(id => BOSS_INTERACTION_MAP[id] === shown.interaction);
+	return {
+		rank: shown.rank,
+		level: otherPlayer.level,
+		classId: otherPlayer.class,
+		...getShownPet(otherPlayer, available.otherPet),
+		guildName: available.guild ? available.guild.name : undefined,
+		...getShownEquipment(available.inventorySlots),
+		effectId: getMetAlteration(otherPlayer)?.id ?? otherPlayer.effectId,
+		leagueId: otherPlayer.getLeague().id,
+		gloryRank: available.gloryRank,
+		gems: available.gems,
+		tokens: otherPlayer.tokens,
+		bossId,
+		bossLevel: bossId ? available.bestBossKills.get(bossId) : undefined
+	};
 }
 
 export const smallEventFuncs: SmallEventFuncs = {
@@ -634,16 +749,8 @@ export const smallEventFuncs: SmallEventFuncs = {
 			missionId: "meetDifferentPlayers",
 			params: { metPlayerKeycloakId: otherPlayer.keycloakId }
 		});
-		const {
-			guild,
-			inventorySlots,
-			interactionsList,
-			otherPet,
-			gloryRank,
-			gems,
-			bestBossKills
-		} = await getAvailableInteractions(otherPlayer, player, numberOfPlayers);
-		const interaction = RandomUtils.crowniclesRandom.pick(interactionsList);
+		const availableInteractions = await getAvailableInteractions(otherPlayer, player, numberOfPlayers);
+		const interaction = RandomUtils.crowniclesRandom.pick(availableInteractions.interactionsList);
 		const fetchedRank = await Players.getRankById(otherPlayer.id);
 		const otherPlayerRank = fetchedRank === null || fetchedRank > numberOfPlayers ? undefined : fetchedRank;
 
@@ -652,30 +759,13 @@ export const smallEventFuncs: SmallEventFuncs = {
 			return;
 		}
 
-		const bossId = FINAL_BOSS_IDS.find(id => BOSS_INTERACTION_MAP[id] === interaction);
 		response.push(makePacket(SmallEventInteractOtherPlayersPacket, {
 			keycloakId: otherPlayer.keycloakId,
 			playerInteraction: interaction,
-			data: {
-				rank: otherPlayerRank,
-				level: otherPlayer.level,
-				classId: otherPlayer.class,
-				petName: otherPlayer.petId && otherPet ? otherPet.nickname : undefined,
-				petId: otherPlayer.petId && otherPet ? otherPet.typeId : undefined,
-				petSex: (otherPlayer.petId && otherPet ? otherPet.sex : undefined) as SexTypeShort,
-				guildName: guild ? guild.name : undefined,
-				weaponId: inventorySlots.find(slot => slot.isWeapon() && slot.isEquipped())?.itemId ?? 0,
-				armorId: inventorySlots.find(slot => slot.isArmor() && slot.isEquipped())?.itemId ?? 0,
-				potionId: inventorySlots.find(slot => slot.isPotion() && slot.isEquipped())?.itemId ?? 0,
-				objectId: inventorySlots.find(slot => slot.isObject() && slot.isEquipped())?.itemId ?? 0,
-				effectId: otherPlayer.effectId,
-				leagueId: otherPlayer.getLeague().id,
-				gloryRank,
-				gems,
-				tokens: otherPlayer.tokens,
-				bossId,
-				bossLevel: bossId ? bestBossKills.get(bossId) : undefined
-			}
+			data: buildInteractionData(otherPlayer, availableInteractions, {
+				interaction,
+				rank: otherPlayerRank
+			})
 		}));
 	}
 };

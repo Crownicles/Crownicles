@@ -4,6 +4,7 @@ import {
 	SeparatorSpacingSize,
 	TextDisplayBuilder
 } from "discord.js";
+import { addCityServicesNavigation } from "../CityMenuLayout";
 import {
 	EnchanterCityData,
 	ReactionCollectorCityData,
@@ -328,20 +329,6 @@ function addDisenchantOfferSection(container: ContainerBuilder, data: EnchanterC
 	});
 }
 
-function addEnchanterNavigation(container: ContainerBuilder, lng: Language): void {
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-	container.addActionRowComponents(
-		new ActionRowBuilder<ButtonBuilder>().addComponents(
-			new ButtonBuilder()
-				.setCustomId(ReportCityMenuIds.BACK_TO_CITY)
-				.setLabel(i18n.t("commands:report.city.buttons.backToCity", { lng }))
-				.setEmoji(CrowniclesIcons.city.exit)
-				.setStyle(ButtonStyle.Secondary),
-			createStayInCityButton(lng)
-		)
-	);
-}
-
 export function getEnchanterMenu(params: CityMenuParams): CrowniclesNestedMenu {
 	const cityData = params.packet.data.data as ReactionCollectorCityData;
 	const data = cityData.enchanter!;
@@ -349,9 +336,14 @@ export function getEnchanterMenu(params: CityMenuParams): CrowniclesNestedMenu {
 
 	const container = new ContainerBuilder();
 	addEnchanterTitle(container, lng, params.pseudo);
-	addEnchantableItemsSection(container, data, lng, cityData.mapLocationId);
+	if (cityData.notaryDebt) {
+		container.addTextDisplayComponents(new TextDisplayBuilder().setContent(i18n.t("commands:report.city.frozen", { lng })));
+	}
+	else {
+		addEnchantableItemsSection(container, data, lng, cityData.mapLocationId);
+	}
 	addDisenchantOfferSection(container, data, lng);
-	addEnchanterNavigation(container, lng);
+	addCityServicesNavigation(container, lng);
 
 	return {
 		containers: [container],

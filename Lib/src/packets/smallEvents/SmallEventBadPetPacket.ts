@@ -1,10 +1,10 @@
 import {
 	PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
-import { SmallEventPacket } from "./SmallEventPacket";
+import { SmallEventWithKarma } from "./SmallEventPacket";
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class SmallEventBadPetPacket extends SmallEventPacket {
+export class SmallEventBadPetPacket extends SmallEventWithKarma {
 	loveLost!: number;
 
 	interactionType!: string;

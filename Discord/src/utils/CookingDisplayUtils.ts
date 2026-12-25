@@ -2,6 +2,7 @@ import { Language } from "../../../Lib/src/Language";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { RecipeDisplayInfo } from "../../../Lib/src/types/CookingTypes";
 import i18n from "../translations/i18n";
+import { StringUtils } from "./StringUtils";
 
 /**
  * Render a recipe the way the rest of the game renders obtained entities: its own icon,
@@ -30,17 +31,18 @@ export function buildRecipeDiscoveryMessage(recipes: RecipeDisplayInfo[], lng: L
 		return "";
 	}
 
-	if (recipes.length > 1) {
-		return i18n.t("commands:report.city.homes.cooking.recipesDiscovered", {
+	const discovery = recipes.length > 1
+		? i18n.t("commands:report.city.homes.cooking.recipesDiscovered", {
 			lng,
 			recipes: recipes.map(recipe => `**${formatRecipe(recipe, lng)}**`)
 				.join(", ")
+		})
+		: i18n.t("commands:report.city.homes.cooking.recipeDiscovered", {
+			lng,
+			recipe: formatRecipe(recipes[0], lng)
 		});
-	}
-
-	const recipeMsg = i18n.t("commands:report.city.homes.cooking.recipeDiscovered", {
-		lng,
-		recipe: formatRecipe(recipes[0], lng)
-	});
-	return recipeCost === undefined ? recipeMsg : `${recipeMsg} (${recipeCost} ${CrowniclesIcons.unitValues.money})`;
+	return StringUtils.joinLines([
+		recipeCost === undefined ? discovery : `${discovery} (${recipeCost} ${CrowniclesIcons.unitValues.money})`,
+		recipes.some(recipe => recipe.firstDose) && i18n.t("commands:inventory.firstDose", { lng })
+	]);
 }

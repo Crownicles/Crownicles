@@ -50,18 +50,17 @@ import {
 	RecipeIngredients
 } from "../../../../../../../Lib/src/packets/commands/CommandReportPacket";
 import { CrowniclesEmbed } from "../../../../../messages/CrowniclesEmbed";
-import { PacketUtils } from "../../../../../utils/PacketUtils";
 import { DiscordCollectorUtils } from "../../../../../utils/DiscordCollectorUtils";
 import { buildCustomId } from "../../../../../utils/CustomIdUtils";
 import { buildRecipeDiscoveryMessage } from "../../../../../utils/CookingDisplayUtils";
 import { ReactionCollectorRefuseReaction } from "../../../../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import type { CookingRecipeId } from "../../../../../../../Lib/src/types/CookingRecipe";
 import type {
-	CookingCraftError, CookingSlotRecipeRef
+	CookingCraftError, CookingSlotRecipeRef, FurnaceWood
 } from "../../../../../../../Lib/src/types/CookingTypes";
 import {
 	buildSlotRecipeCustomId, buildSpecialtiesDisplay, buildSpecialtyRotationLine, buildSpecialtySelectRow,
-	buildTimePotionLine, isSpecialtySlot
+	buildTimePotionLine, isSpecialtyRecipe
 } from "./CookingSpecialtyDisplay";
 
 /**
@@ -160,13 +159,6 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 			value: HomeMenuIds.COOKING_MENU,
 			buttonLabel: i18n.t("commands:report.city.homes.cooking.buttonLabel", { lng: ctx.lng })
 		};
-	}
-
-	public getDescriptionLines(ctx: HomeFeatureHandlerContext): string[] {
-		if (!this.isAvailable(ctx)) {
-			return [];
-		}
-		return [i18n.t("commands:report.city.homes.cooking.available", { lng: ctx.lng })];
 	}
 
 	public async handleFeatureSelection(
@@ -323,7 +315,7 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 	}
 
 	/**
-	 * Fetch cooking menu info (level, grade, pinned recipe) from Core and show the pre-ignite menu
+	 * Fetch the cooking menu from Core and show it, with its recipes if the furnace still burns
 	 */
 	private async fetchAndShowCookingMenu(ctx: HomeFeatureHandlerContext, nestedMenus: CrowniclesNestedMenus): Promise<void> {
 		await DiscordMQTT.asyncPacketSender.sendPacketAndHandleResponse(
@@ -334,7 +326,7 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 				if (packetName === CommandReportCookingMenuRes.name) {
 					const response = responsePacket as CommandReportCookingMenuRes;
 					this.applySnapshot(ctx, response.menu);
-					this.registerFromCurrentState(ctx, nestedMenus);
+					this.registerFromCurrentState(ctx, nestedMenus, response.litWith && this.buildWoodConsumedMessage(response.litWith, ctx));
 				}
 				else {
 					this.registerCookingMenu(ctx, nestedMenus);
@@ -468,14 +460,14 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 	 * Build a message indicating which wood was consumed (or saved)
 	 */
 	private buildWoodConsumedMessage(
-		response: CommandReportCookingIgniteRes | CommandReportCookingReviveRes,
+		wood: FurnaceWood,
 		ctx: HomeFeatureHandlerContext
 	): CookingMenuNotice {
-		const key = response.woodConsumed ? "woodConsumed" : "woodSaved";
+		const key = wood.woodConsumed ? "woodConsumed" : "woodSaved";
 		return {
 			text: i18n.t(`commands:report.city.homes.cooking.${key}`, {
 				lng: ctx.lng,
-				woodId: response.woodMaterialId
+				woodId: wood.woodMaterialId
 			})
 		};
 	}
@@ -764,13 +756,13 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 	 * The pin button replaces the craft button on a recipe the player can't cook yet, unless it is secret, a
 	 * specialty (already offered at every ignition) or a time potion blocked until next week
 	 */
-	private canShowPinButton(slot: CookingSlotData, allDisabled: boolean): boolean {
+	private canShowPinButton(slot: CookingSlotData, ctx: HomeFeatureHandlerContext, allDisabled: boolean): boolean {
 		const recipe = slot.recipe!;
 		return !recipe.canCraft
 			&& !recipe.isSecret
 			&& !allDisabled
 			&& recipe.timePotionsLeftThisWeek !== 0
-			&& !isSpecialtySlot(slot);
+			&& !isSpecialtyRecipe(this.getState(ctx).specialties, recipe.id);
 	}
 
 	/**
@@ -779,7 +771,7 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 	private buildSlotAccessoryButton(slot: CookingSlotData, ctx: HomeFeatureHandlerContext, allDisabled: boolean): ButtonBuilder {
 		const recipe = slot.recipe!;
 
-		if (this.canShowPinButton(slot, allDisabled)) {
+		if (this.canShowPinButton(slot, ctx, allDisabled)) {
 			return this.buildPinOrUnpinButton(slot, ctx);
 		}
 
@@ -959,10 +951,14 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 		nestedMenus: CrowniclesNestedMenus
 	): Promise<void> {
 		if (!accepted) {
-			// Fire-and-forget: Core returns no response on cancel, no callback needed
-			PacketUtils.sendPacketToBackend(ctx.context, makePacket(CommandReportCookingWoodConfirmRes, { accepted: false }));
-			this.registerFromCurrentState(ctx, nestedMenus);
-			await nestedMenus.changeMenu(HomeMenuIds.COOKING_MENU);
+			await DiscordMQTT.asyncPacketSender.sendPacketAndHandleResponse(
+				ctx.context,
+				makePacket(CommandReportCookingWoodConfirmRes, { accepted: false }),
+				async () => {
+					this.registerFromCurrentState(ctx, nestedMenus);
+					await nestedMenus.changeMenu(HomeMenuIds.COOKING_MENU);
+				}
+			);
 			return;
 		}
 

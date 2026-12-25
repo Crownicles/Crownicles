@@ -2,11 +2,14 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getGearReplacements, getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
+import {
+	formatDamage, withDamageCause
+} from "../../../utils/AlterationDisplayUtils";
 import { SmallEventBigBadPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventBigBadPacket";
 import { SmallEventBigBadKind } from "../../../../../Lib/src/types/SmallEventBigBadKind";
-import i18n from "../../../translations/i18n";
 import { CrowniclesIcons } from "../../../../../Lib/src/CrowniclesIcons";
 
 export default class BigBadSmallEventHandler {
@@ -20,18 +23,20 @@ export default class BigBadSmallEventHandler {
 		let story: string;
 		switch (packet.kind) {
 			case SmallEventBigBadKind.LIFE_LOSS:
-				story = StringUtils.getRandomTranslation("smallEvents:bigBad.lifeLoss", lng, { lifeLoss: packet.lifeLost });
+				story = getRandomSmallEventText("smallEvents:bigBad.lifeLoss", lng, packet.sceneries, {
+					lifeLoss: formatDamage(packet.lifeLost, packet.extraDamage, lng), ...getGearReplacements(packet.gear)
+				});
 				break;
 			case SmallEventBigBadKind.ALTERATION:
-				story = `${i18n.t(`smallEvents:bigBad.alterationStories.${packet.receivedStory}`, { lng })} ${CrowniclesIcons.effects[packet.effectId!]}`;
+				story = `${getRandomSmallEventText(`smallEvents:bigBad.alterationStories.${packet.receivedStory}`, lng, packet.sceneries, getGearReplacements(packet.gear))} ${CrowniclesIcons.effects[packet.effectId!]}`;
 				break;
 			case SmallEventBigBadKind.MONEY_LOSS:
-				story = StringUtils.getRandomTranslation("smallEvents:bigBad.moneyLoss", lng, { moneyLost: packet.moneyLost });
+				story = getRandomSmallEventText("smallEvents:bigBad.moneyLoss", lng, packet.sceneries, { moneyLost: packet.moneyLost });
 				break;
 			default:
 				story = "";
 		}
-		const description = getRandomSmallEventIntro(lng) + story;
+		const description = withDamageCause(getRandomSmallEventIntro(lng, packet.sceneries) + story, packet.extraDamage, lng);
 		await interaction.editReply({ embeds: [new CrowniclesSmallEventEmbed("bigBad", description, interaction.user, lng)] });
 	}
 }

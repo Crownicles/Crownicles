@@ -9,7 +9,6 @@ import {
 	CommandPetPacketReq, CommandPetPacketRes, CommandPetCaressPacketReq
 } from "../../../../Lib/src/packets/commands/CommandPetPacket";
 import { CommandPetExpeditionPacketReq } from "../../../../Lib/src/packets/commands/CommandPetExpeditionPacket";
-import { SlashCommandBuilder } from "@discordjs/builders";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import { DiscordCache } from "../../bot/DiscordCache";
 import { KeycloakUser } from "../../../../Lib/src/keycloak/KeycloakUser";
@@ -20,7 +19,7 @@ import {
 	escapeUsername, StringUtils
 } from "../../utils/StringUtils";
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, ComponentType, Message
+	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, ComponentType, Message, SlashCommandBuilder
 } from "discord.js";
 import { sendInteractionNotForYou } from "../../utils/ErrorUtils";
 import { Constants } from "../../../../Lib/src/constants/Constants";

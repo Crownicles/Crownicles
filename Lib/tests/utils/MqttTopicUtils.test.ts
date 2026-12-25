@@ -16,7 +16,6 @@ describe("MqttTopicUtils", () => {
 		["top week", (prefix: MqttPrefix): string => MqttTopicUtils.getDiscordTopWeekAnnouncementTopic(prefix), "prod/crownicles_discord_top_week_announcement"],
 		["top week fight", (prefix: MqttPrefix): string => MqttTopicUtils.getDiscordTopWeekFightAnnouncementTopic(prefix), "prod/crownicles_discord_top_week_fight_announcement"],
 		["christmas bonus", (prefix: MqttPrefix): string => MqttTopicUtils.getDiscordChristmasBonusAnnouncementTopic(prefix), "prod/crownicles_discord_christmas_bonus_announcement"],
-		["release gift", (prefix: MqttPrefix): string => MqttTopicUtils.getDiscordReleaseGiftAnnouncementTopic(prefix), "prod/crownicles_discord_release_gift_announcement"],
 		["blessing", (prefix: MqttPrefix): string => MqttTopicUtils.getDiscordBlessingAnnouncementTopic(prefix), "prod/crownicles_discord_blessing_announcement"],
 		["notifications", (prefix: MqttPrefix): string => MqttTopicUtils.getNotificationsTopic(prefix), "prod/crownicles_notifications"],
 		["notifications consumer", (prefix: MqttPrefix): string => MqttTopicUtils.getNotificationsConsumerId(prefix), "prod/notifications-consumer"],

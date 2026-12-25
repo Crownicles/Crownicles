@@ -1,0 +1,55 @@
+{
+  "baseEnergyValue": 300,
+  "attackRatio": 90,
+  "defenseRatio": 85,
+  "speedRatio": 90,
+  "breath": 5,
+  "maxBreath": 12,
+  "breathRegen": 3,
+  "rewardFactor": 0.3,
+  "materialLoot": [
+    16,
+    81,
+    85,
+    26,
+    29
+  ],
+  "attacks": [
+    {
+      "id": "simpleAttack",
+      "minLevel": 0,
+      "weight": 5
+    },
+    {
+      "id": "shieldAttack",
+      "minLevel": 0,
+      "weight": 3
+    },
+    {
+      "id": "quickAttack",
+      "minLevel": 0,
+      "weight": 3
+    },
+    {
+      "id": "concentration",
+      "minLevel": 40,
+      "weight": 2
+    },
+    {
+      "id": "heavyAttack",
+      "minLevel": 40,
+      "weight": 2
+    },
+    {
+      "id": "piercingAttack",
+      "minLevel": 80,
+      "weight": 2
+    },
+    {
+      "id": "powerfulAttack",
+      "minLevel": 100,
+      "weight": 2
+    }
+  ],
+  "maps": []
+}

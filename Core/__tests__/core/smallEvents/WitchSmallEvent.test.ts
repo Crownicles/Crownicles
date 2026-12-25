@@ -8,6 +8,8 @@ import {
 import { TravelTime } from "../../../src/core/maps/TravelTime";
 import { MissionsController } from "../../../src/core/missions/MissionsController";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
+import { buildRecipesQuestPackets } from "../../../src/core/quests/CookingRecipesQuest";
+import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import {
 	generateRandomItem, giveItemToPlayer
 } from "../../../src/core/utils/ItemUtils";
@@ -22,12 +24,27 @@ import { WitchActionOutcomeType } from "../../../../Lib/src/types/WitchActionOut
 import { ReactionCollectorWitchReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorWitch";
 import { SmallEventWitchResultPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventWitchPacket";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import {
-	createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, react, runSmallEvent, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, react, runSmallEvent, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
+import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCookingRecipe";
+
+// The sheet asks where to find the cooked remedies, which reads the inventory and the recipes: none known here
+vi.mock("../../../src/core/alterations/CookedRemedies", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/alterations/CookedRemedies")>(),
+	getCookedRemedyLocation: vi.fn((_player: unknown, remedy: string) => Promise.resolve({
+		remedy, potionId: 0, availability: "recipeUnknown"
+	}))
+}));
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
 	withLockedPlayerAndMissionsSafe: (await import("./SmallEventHarness")).lockedPlayerPassthrough
+}));
+
+vi.mock("../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/quests/CookingRecipesQuest")>(),
+	buildRecipesQuestPackets: vi.fn().mockResolvedValue([])
 }));
 
 vi.mock("../../../src/core/utils/ItemUtils", async importOriginal => {
@@ -76,6 +93,7 @@ describe("witch small event", () => {
 		vi.spyOn(RecipeDiscoveryService, "discoverWitchRecipe").mockResolvedValue(null);
 		vi.mocked(generateRandomItem).mockClear();
 		vi.mocked(giveItemToPlayer).mockClear();
+		vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
 	});
 
 	describe("offered actions", () => {
@@ -166,11 +184,34 @@ describe("witch small event", () => {
 			id: "recipe", level: 2
 		};
 		vi.spyOn(RecipeDiscoveryService, "discoverWitchRecipe").mockResolvedValue(recipe as never);
+		const recipesQuestPacket = new QuestUpdatedPacket();
+		vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
 
 		const response = await chooseIngredient(player, "rat");
 
 		expect(packetOf(response, SmallEventWitchResultPacket).discoveredRecipe).toEqual(RecipeDiscoveryService.toDisplayInfo(recipe as never));
+		expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, [], [RecipeDiscoveryService.toDisplayInfo(recipe as never)]);
+		expect(response.indexOf(recipesQuestPacket)).toBe(response.indexOf(packetOf(response, SmallEventWitchResultPacket)) + 1);
 		expect(player.save).toHaveBeenCalled();
+	});
+
+	it("reads the recipes known once the potion is given, which can complete a mission teaching another recipe", async () => {
+		const player = createTestPlayer();
+		mockDraws(WitchActionOutcomeType.POTION);
+		const known: string[] = [];
+		vi.mocked(PlayerCookingRecipe.getDiscoveredRecipeIds).mockImplementation(() => Promise.resolve([...known]));
+		vi.mocked(giveItemToPlayer).mockImplementationOnce(() => {
+			known.push("taught_by_a_mission");
+			return Promise.resolve();
+		});
+		const recipe = {
+			id: "recipe", level: 2
+		};
+		vi.spyOn(RecipeDiscoveryService, "discoverWitchRecipe").mockResolvedValue(recipe as never);
+
+		await chooseIngredient(player, "rat");
+
+		expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, ["taught_by_a_mission"], [RecipeDiscoveryService.toDisplayInfo(recipe as never)]);
 	});
 
 	it("gives a potion without effect when the ingredient has no potion of its own", async () => {
@@ -182,15 +223,24 @@ describe("witch small event", () => {
 		expect(RecipeDiscoveryService.discoverWitchRecipe).toHaveBeenCalledWith(expect.anything(), ItemNature.NONE);
 	});
 
-	it("applies the effect of the ingredient and its missions", async () => {
+	it("applies the effect of the ingredient and its missions, and tells the sheet of the affection that fell", async () => {
 		const player = createTestPlayer();
+		Object.assign(player, {
+			isDead: () => false,
+			getActivity: () => Effect.NO_EFFECT
+		});
+		player.getAffection.mockReturnValue(Effect.DRUNK);
 		mockDraws(WitchActionOutcomeType.EFFECT);
 
 		const response = await chooseIngredient(player, "beer");
 
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.DRUNK, undefined, expect.any(Date), expect.anything());
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.DRUNK, undefined, expect.objectContaining({ response: expect.any(Array) }));
 		expect(packetOf(response, SmallEventWitchResultPacket)).toMatchObject({
 			outcome: WitchActionOutcomeType.EFFECT, effectId: Effect.DRUNK.id
+		});
+		expect(packetOf(response, PlayerAffectionFallenPacket).sheet).toMatchObject({
+			affectionId: Effect.DRUNK.id,
+			effects: ["randomBigEventChoiceChance", "impairedJudgement"]
 		});
 		expect(missionUpdate).toHaveBeenCalledWith(player, response, {
 			missionId: "drinkAlcohol", params: { tags: ["drinkAlcohol"] }
@@ -203,7 +253,7 @@ describe("witch small event", () => {
 
 		const response = await chooseIngredient(player, "stir");
 
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.any(Date), expect.anything());
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.anything());
 		expect(packetOf(response, SmallEventWitchResultPacket)).toMatchObject({
 			outcome: WitchActionOutcomeType.NOTHING, forceEffect: true, timeLost: 5
 		});
@@ -233,7 +283,13 @@ describe("witch small event", () => {
 
 			await chooseIngredient(player, "stir");
 
-			expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.any(Date), expect.anything());
+			expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.anything());
 		});
+	});
+
+	it.each(AFFECTION_CASES)("masks the ingredients only during an affection that masks the choices (%s)", async (_id, affection) => {
+		const run = await runSmallEvent(smallEventFuncs, afflict(createTestPlayer(), affection));
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

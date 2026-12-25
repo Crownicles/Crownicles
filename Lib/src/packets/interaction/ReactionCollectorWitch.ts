@@ -1,7 +1,8 @@
 import {
+	maskedChoicesData,
 	ReactionCollector,
 	ReactionCollectorCreationPacket,
-	ReactionCollectorData,
+	ReactionCollectorMaskableChoicesData,
 	ReactionCollectorReaction
 } from "./ReactionCollectorPacket";
 
@@ -9,7 +10,7 @@ export class ReactionCollectorWitchReaction extends ReactionCollectorReaction {
 	id!: string;
 }
 
-export class ReactionCollectorWitchData extends ReactionCollectorData {
+export class ReactionCollectorWitchData extends ReactionCollectorMaskableChoicesData {
 
 }
 
@@ -21,9 +22,12 @@ export type ReactionCollectorWitchPacket = ReactionCollectorCreationPacket<
 export class ReactionCollectorWitch extends ReactionCollector {
 	private readonly ingredients: ReactionCollectorWitchReaction[];
 
-	constructor(ingredients: ReactionCollectorWitchReaction[]) {
+	private readonly choicesMasked: boolean;
+
+	constructor(ingredients: ReactionCollectorWitchReaction[], choicesMasked = false) {
 		super();
 		this.ingredients = ingredients;
+		this.choicesMasked = choicesMasked;
 	}
 
 	creationPacket(id: string, endTime: number): ReactionCollectorWitchPacket {
@@ -36,7 +40,7 @@ export class ReactionCollectorWitch extends ReactionCollector {
 			id,
 			endTime,
 			reactions,
-			data: this.buildData(ReactionCollectorWitchData, {})
+			data: this.buildData(ReactionCollectorWitchData, maskedChoicesData(this.choicesMasked))
 		};
 	}
 }

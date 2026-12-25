@@ -14,6 +14,11 @@ vi.mock("../../../src/core/missions/MissionsController", () => ({
 
 vi.mock("../../../src/core/utils/MaterialLootUtils", () => ({ updateCollectMaterialsMission: vi.fn().mockResolvedValue(undefined) }));
 
+vi.mock("../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/quests/CookingRecipesQuest")>(),
+	buildRecipesQuestPackets: vi.fn().mockResolvedValue([])
+}));
+
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissions", () => ({ withLockedPlayerAndMissions: vi.fn() }));
 
 vi.mock("../../../../Lib/src/locks/withLockedEntities", async importOriginal => ({
@@ -71,7 +76,12 @@ import {
 	CrowniclesPacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
+import { MissionsCompletedPacket } from "../../../../Lib/src/packets/events/MissionsCompletedPacket";
+import { CommandReportCookingUnavailableRes } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { asPlayer } from "../ModelStubs";
+import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
+import { buildRecipesQuestPackets } from "../../../src/core/quests/CookingRecipesQuest";
+import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 
 const KEYCLOAK_ID = "cook-keycloak-id";
 const HOME_ID = 12;
@@ -192,6 +202,7 @@ beforeEach(() => {
 	vi.spyOn(CookingService, "getSpecialtiesInfo").mockResolvedValue([]);
 	vi.spyOn(CookingService, "getPinnedRecipeInfo").mockResolvedValue(null);
 	vi.spyOn(ItemUtils, "giveItemToPlayer").mockResolvedValue(undefined);
+	vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
 });
 
 afterEach(() => {
@@ -205,17 +216,17 @@ afterEach(() => {
 describe("cooking access", () => {
 	it("should answer nothing to an unknown player or a home without furnace", async () => {
 		vi.mocked(Players.getByKeycloakId).mockResolvedValueOnce(null);
-		expect(await handleCookingMenu(KEYCLOAK_ID, {})).toEqual([]);
+		expect(await handleCookingMenu(KEYCLOAK_ID, {})).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 
 		vi.mocked(Homes.getOfPlayer).mockResolvedValueOnce(null);
-		expect(await handleCookingIgnite(KEYCLOAK_ID, {})).toEqual([]);
+		expect(await handleCookingIgnite(KEYCLOAK_ID, {})).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 
 		vi.mocked(Homes.getOfPlayer).mockResolvedValueOnce({
 			id: HOME_ID, getLevel: () => ({ features: { cookingSlots: 0 } })
 		} as unknown as Home); // Only the cooking slots of the home level are read
 		expect(await handleCookingCraft(KEYCLOAK_ID, {
 			slotIndex: 0, recipeId: "potion_health_1"
-		}, context)).toEqual([]);
+		}, context)).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 		expect(CookingService.getSlotRecipes).not.toHaveBeenCalled();
 	});
 });
@@ -353,6 +364,74 @@ describe("furnace ignition", () => {
 		expect(Materials.consumeMaterial).toHaveBeenCalledOnce();
 	});
 
+	it("should reopen on the lit furnace with the wood it burnt, without taking any again", async () => {
+		const slots = [slotFor("potion_health_1", 0)];
+		vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(commonWood);
+		vi.mocked(CookingService.getSlotRecipes).mockResolvedValue(slots);
+		await handleCookingIgnite(KEYCLOAK_ID, {});
+
+		const packet = packetOf(await handleCookingMenu(KEYCLOAK_ID, {}), CommandReportCookingMenuRes);
+
+		expect(packet).toMatchObject({
+			litWith: {
+				woodConsumed: true, woodMaterialId: commonWood.materialId
+			},
+			menu: {
+				isIgnited: true, currentSlots: slots
+			}
+		});
+		expect(Materials.consumeMaterial).toHaveBeenCalledOnce();
+		expect(lockedCook.furnacePosition).toBe(5);
+	});
+
+	it("should reopen on a cold furnace once it burnt out, however often the kitchen was visited meanwhile", async () => {
+		vi.useFakeTimers();
+		try {
+			vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(commonWood);
+			await handleCookingIgnite(KEYCLOAK_ID, {});
+			vi.advanceTimersByTime(29 * 60 * 1000);
+			expect(packetOf(await handleCookingMenu(KEYCLOAK_ID, {}), CommandReportCookingMenuRes).menu.isIgnited).toBe(true);
+			vi.advanceTimersByTime(60 * 1000);
+
+			const packet = packetOf(await handleCookingMenu(KEYCLOAK_ID, {}), CommandReportCookingMenuRes);
+			expect(packet.menu).toMatchObject({
+				isIgnited: false, currentSlots: []
+			});
+			expect(packet.litWith).toBeUndefined();
+		}
+		finally {
+			vi.useRealTimers();
+		}
+	});
+
+	it("should burn for half an hour more each time it is used", async () => {
+		vi.useFakeTimers();
+		try {
+			vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(commonWood);
+			await handleCookingIgnite(KEYCLOAK_ID, {});
+			const choice = {
+				slotIndex: 0, recipeId: "potion_health_1"
+			};
+			for (const use of [(): Promise<CrowniclesPacket[]> => handleCookingCraft(KEYCLOAK_ID, choice, context), (): Promise<CrowniclesPacket[]> => handleCookingSetSpecialty(KEYCLOAK_ID, choice)]) {
+				vi.advanceTimersByTime(29 * 60 * 1000);
+				await use();
+			}
+			vi.advanceTimersByTime(29 * 60 * 1000);
+			expect(packetOf(await handleCookingMenu(KEYCLOAK_ID, {}), CommandReportCookingMenuRes).menu.isIgnited).toBe(true);
+		}
+		finally {
+			vi.useRealTimers();
+		}
+	});
+
+	it("should answer unavailable when the home of a lit furnace is gone", async () => {
+		vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(commonWood);
+		await handleCookingIgnite(KEYCLOAK_ID, {});
+		vi.mocked(Homes.getOfPlayer).mockResolvedValueOnce(null);
+
+		expect(await handleCookingMenu(KEYCLOAK_ID, {})).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
+	});
+
 	describe("rare wood confirmation", () => {
 		it("should ask before burning a rare wood, then burn exactly that wood once on confirmation", async () => {
 			vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(rareWood);
@@ -375,7 +454,7 @@ describe("furnace ignition", () => {
 			expect(Materials.consumeMaterial).toHaveBeenCalledWith(lockedCook.id, rareWood.materialId, 1);
 			expect(lockedCook.furnacePosition).toBe(5);
 			expect(cook.furnacePosition).toBe(5);
-			expect(replayed).toEqual([]);
+			expect(replayed).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 		});
 
 		it("should answer a confirmed revive with a revive packet", async () => {
@@ -391,8 +470,8 @@ describe("furnace ignition", () => {
 			vi.spyOn(CookingService, "getWoodToConsume").mockResolvedValue(rareWood);
 			await handleCookingIgnite(KEYCLOAK_ID, {});
 
-			expect(await handleCookingWoodConfirm(KEYCLOAK_ID, { accepted: false })).toEqual([]);
-			expect(await handleCookingWoodConfirm(KEYCLOAK_ID, { accepted: true })).toEqual([]);
+			expect(await handleCookingWoodConfirm(KEYCLOAK_ID, { accepted: false })).toEqual([expect.any(CommandReportCookingMenuRes)]);
+			expect(await handleCookingWoodConfirm(KEYCLOAK_ID, { accepted: true })).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 			expect(Materials.consumeMaterial).not.toHaveBeenCalled();
 		});
 
@@ -409,7 +488,7 @@ describe("furnace ignition", () => {
 
 				await handleCookingIgnite(KEYCLOAK_ID, {});
 				vi.advanceTimersByTime(5 * 60 * 1000);
-				expect(await handleCookingWoodConfirm(KEYCLOAK_ID, { accepted: true })).toEqual([]);
+				expect(await handleCookingWoodConfirm(KEYCLOAK_ID, { accepted: true })).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 			}
 			finally {
 				vi.useRealTimers();
@@ -421,7 +500,7 @@ describe("furnace ignition", () => {
 			await handleCookingIgnite(KEYCLOAK_ID, {});
 			vi.mocked(Players.getByKeycloakId).mockResolvedValueOnce(null);
 
-			expect(await handleCookingWoodConfirm(KEYCLOAK_ID, { accepted: true })).toEqual([]);
+			expect(await handleCookingWoodConfirm(KEYCLOAK_ID, { accepted: true })).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 			expect(Materials.consumeMaterial).not.toHaveBeenCalled();
 		});
 	});
@@ -534,7 +613,7 @@ describe("craft validation", () => {
 
 		expect(await handleCookingCraft(KEYCLOAK_ID, {
 			slotIndex: 0, recipeId: "potion_health_1"
-		}, context)).toEqual([]);
+		}, context)).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 		expect(executeCraft).not.toHaveBeenCalled();
 	});
 
@@ -551,7 +630,7 @@ describe("craft validation", () => {
 
 		expect(await handleCookingCraft(KEYCLOAK_ID, {
 			slotIndex: 0, recipeId: "potion_health_1"
-		}, context)).toEqual([]);
+		}, context)).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 		expect(CookingService.getSlotRecipes).not.toHaveBeenCalled();
 		expect(executeCraft).not.toHaveBeenCalled();
 	});
@@ -609,7 +688,7 @@ describe("craft outputs", () => {
 			}));
 
 			expect(executeCraft).toHaveBeenCalledWith({
-				player: lockedCook, recipe: CookingRecipeDataController.instance.getById("potion_health_1"), homeId: HOME_ID
+				player: lockedCook, recipe: CookingRecipeDataController.instance.getById("potion_health_1"), homeId: HOME_ID, response: []
 			});
 
 			const packet = response[0] as CommandReportCookingCraftRes;
@@ -657,6 +736,33 @@ describe("craft outputs", () => {
 			expect(logCookingUse).toHaveBeenCalledWith(expect.objectContaining({ bonus: true }));
 		});
 
+		it("answers the craft before reporting a mission completed by a first dose", async () => {
+			const completion = new MissionsCompletedPacket();
+			vi.mocked(CookingService.executeCraft).mockImplementationOnce(({ response }) => {
+				response.push(completion);
+				return Promise.resolve(craftResult({ levelUp: true, newLevel: 11 }));
+			});
+
+			const response = await craft("potion_health_1", craftResult());
+			expect(response).toEqual([expect.any(CommandReportCookingCraftRes), completion]);
+		});
+
+		it("sends what a first dose completed before the recipes quest of the craft, whose progress is newer", async () => {
+			const completion = new MissionsCompletedPacket();
+			const recipesQuestPacket = new QuestUpdatedPacket();
+			vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
+			vi.mocked(CookingService.executeCraft).mockImplementationOnce(({ response }) => {
+				response.push(completion);
+				return Promise.resolve(craftResult({
+					levelUp: true, newLevel: 11
+				}));
+			});
+
+			const response = await craft("potion_health_1", craftResult());
+
+			expect(response).toEqual([expect.any(CommandReportCookingCraftRes), completion, recipesQuestPacket]);
+		});
+
 		it("should update the cooking level mission on a level up and relay the new grade and badge", async () => {
 			lockedCook.cookingLevel = 11;
 
@@ -670,6 +776,33 @@ describe("craft outputs", () => {
 			expect(MissionsController.update).toHaveBeenCalledWith(lockedCook, response, {
 				missionId: "reachCookingLevel", count: 11, set: true
 			});
+		});
+
+		it("should relay the recipes unlocked by the cooking level to the recipes quest, right after the craft result", async () => {
+			const discoveredRecipes = [RecipeDiscoveryService.toDisplayInfo(RecipeDiscoveryService.getCookingLevelRecipes()[0])];
+			const recipesQuestPacket = new QuestUpdatedPacket();
+			vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
+
+			const response = await craft("potion_health_1", craftResult({
+				levelUp: true, newLevel: 31, discoveredRecipes
+			}));
+
+			expect(response[0]).toMatchObject({ discoveredRecipes });
+			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(lockedCook, [], discoveredRecipes);
+			expect(response[1]).toBe(recipesQuestPacket);
+		});
+
+		it("should read the recipes known before the craft, which can teach some", async () => {
+			vi.mocked(buildRecipesQuestPackets).mockClear();
+			const known = vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue(["potion_energy_1"]);
+
+			await craft("potion_health_1", craftResult({
+				levelUp: true, newLevel: 31
+			}));
+
+			expect(known.mock.invocationCallOrder[0])
+				.toBeLessThan(vi.mocked(CookingService.executeCraft).mock.invocationCallOrder[0]);
+			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(lockedCook, ["potion_energy_1"], []);
 		});
 
 		it("should not mention the master chef badge when it was not earned", async () => {
@@ -788,7 +921,7 @@ describe("craft outputs", () => {
 			const [packet] = await craft("petfood_salad_1", craftResult({ bonusOutput: true }));
 
 			expect(lockedGuild.addFood).toHaveBeenCalledWith(PetConstants.PET_FOOD.HERBIVOROUS_FOOD, 1, NumberChangeReason.COOKING);
-			expect(CookingService.feedPetFromSurplus).toHaveBeenCalledWith(lockedCook, pet, PetConstants.PET_FOOD.HERBIVOROUS_FOOD);
+			expect(CookingService.feedPetFromSurplus).toHaveBeenCalledWith(lockedCook, pet, PetConstants.PET_FOOD.HERBIVOROUS_FOOD, expect.any(Array));
 			expect(Materials.giveMaterial).not.toHaveBeenCalled();
 			expect(packet).toMatchObject({
 				petFood: {
@@ -796,6 +929,28 @@ describe("craft outputs", () => {
 				},
 				bonusOutput: true
 			});
+		});
+
+		it("should announce the mission completed by the pet fed with the surplus, between the craft answer and the later missions (#5230)", async () => {
+			lockedGuild = guildWithPantry(saladCap() - 1);
+			const petCompletion = new MissionsCompletedPacket();
+			const cookCompletion = new MissionsCompletedPacket();
+			vi.mocked(CookingService.getHungryCompatiblePet).mockResolvedValue({} as PetEntity);
+			vi.mocked(CookingService.feedPetFromSurplus).mockImplementation((_player, _pet, _foodType, response) => {
+				response.push(petCompletion);
+				return Promise.resolve();
+			});
+			vi.mocked(MissionsController.update).mockImplementationOnce((player, response) => {
+				response.push(cookCompletion);
+				return Promise.resolve(player);
+			});
+
+			const response = await craft("petfood_salad_1", craftResult({ bonusOutput: true }));
+
+			expect(response).toHaveLength(3);
+			expect(response[0]).toBeInstanceOf(CommandReportCookingCraftRes);
+			expect(response[1]).toBe(petCompletion);
+			expect(response[2]).toBe(cookCompletion);
 		});
 
 		it("should recycle the whole surplus of a full pantry when no pet is hungry, counting it as collected materials", async () => {
@@ -948,7 +1103,7 @@ describe("pinning", () => {
 		for (const recipeId of ["removed_recipe", "material_wood_1", "petfood_salad_1"]) {
 			expect(await handleCookingPin(KEYCLOAK_ID, {
 				recipeId, fromIgnitedView: false
-			})).toEqual([]);
+			})).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 		}
 		expect(lockedCook.save).not.toHaveBeenCalled();
 	});
@@ -974,7 +1129,7 @@ describe("pinning", () => {
 	it("should not pin when the recipe info can't be built", async () => {
 		expect(await handleCookingPin(KEYCLOAK_ID, {
 			recipeId: "potion_health_1", fromIgnitedView: false
-		})).toEqual([]);
+		})).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 		expect(lockedCook.save).not.toHaveBeenCalled();
 	});
 
@@ -1099,10 +1254,10 @@ describe("specialties", () => {
 
 		expect(await handleCookingSetSpecialty(KEYCLOAK_ID, {
 			slotIndex: 1, recipeId: "potion_health_1"
-		})).toEqual([]);
+		})).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 		expect(await handleCookingRemoveSpecialty(KEYCLOAK_ID, {
 			recipeId: "potion_health_1", fromIgnitedView: true
-		})).toEqual([]);
+		})).toEqual([expect.any(CommandReportCookingUnavailableRes)]);
 	});
 
 	it("should remove a specialty of this player only", async () => {

@@ -283,6 +283,8 @@ export class CommandPetExpeditionResolvePacketReq extends CrowniclesPacket {
 export interface ExpeditionRewardData {
 	money: number;
 
+	moneyBlessingBonus?: number;
+
 	experience: number;
 
 	points: number;

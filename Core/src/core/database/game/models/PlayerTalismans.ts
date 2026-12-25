@@ -14,6 +14,14 @@ export class PlayerTalismans extends Model {
 
 	declare hasRemoteHarvestTalisman: boolean;
 
+	declare hasVeilTalisman: boolean;
+
+	// Number of steps of the veil talisman quest completed
+	declare veilQuestStep: number;
+
+	// When Brann entrusted the current step of the quest, which only counts what is done from then on. Null before the first one
+	declare veilQuestStepDate: Date | null;
+
 	declare updatedAt: Date;
 
 	declare createdAt: Date;
@@ -24,13 +32,17 @@ export class PlayerTalismans extends Model {
  */
 export class PlayerTalismansManager {
 	/**
-	 * Get the talismans of a player
+	 * Get the talismans of a player, created on their first read. Several quests read them together: the creation ignores a row
+	 * another read just inserted, where `findOrCreate` fails with ER_CHECKREAD under MariaDB snapshot isolation
 	 * @param playerId
 	 */
 	public static async getOfPlayer(playerId: number): Promise<PlayerTalismans> {
-		return (await PlayerTalismans.findOrCreate({
-			where: { playerId }
-		}))[0];
+		const talismans = await PlayerTalismans.findByPk(playerId);
+		if (talismans) {
+			return talismans;
+		}
+		await PlayerTalismans.bulkCreate([{ playerId }], { ignoreDuplicates: true });
+		return await PlayerTalismans.findByPk(playerId, { rejectOnEmpty: true });
 	}
 }
 
@@ -51,6 +63,19 @@ export function initModel(sequelize: Sequelize): void {
 		hasRemoteHarvestTalisman: {
 			type: DataTypes.BOOLEAN,
 			defaultValue: false
+		},
+		hasVeilTalisman: {
+			type: DataTypes.BOOLEAN,
+			defaultValue: false
+		},
+		veilQuestStep: {
+			type: DataTypes.TINYINT.UNSIGNED,
+			defaultValue: 0
+		},
+		veilQuestStepDate: {
+			type: DataTypes.DATE,
+			allowNull: true,
+			defaultValue: null
 		},
 		updatedAt: {
 			type: DataTypes.DATE,

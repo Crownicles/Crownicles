@@ -4,6 +4,7 @@ import Player from "../../../src/core/database/game/models/Player";
 import {NumberChangeReason} from "../../../../Lib/src/constants/LogsConstants";
 import type {CrowniclesPacket} from "@crownicles/lib";
 import {RecipeDiscoveryService} from "../../../src/core/cooking/RecipeDiscoveryService";
+import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCookingRecipe";
 
 // Mock crowniclesInstance with all required logsDatabase methods
 vi.mock("../../../src/app", () => ({
@@ -46,6 +47,7 @@ describe("Mission chain state synchronization", () => {
 	beforeEach(() => {
 		response = [];
 		vi.clearAllMocks();
+		vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
 	});
 
 	afterEach(() => {

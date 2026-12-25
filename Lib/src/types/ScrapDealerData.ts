@@ -9,6 +9,7 @@ export type ScrapDealerItem = {
 	details: MainItemDetails;
 	recoveredMaterials: MaterialQuantity[];
 	recoveredMoney: number;
+	moneyBlessingBonus?: number;
 };
 
 export type ScrapDealerData = {

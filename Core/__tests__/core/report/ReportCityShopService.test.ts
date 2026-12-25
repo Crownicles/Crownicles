@@ -56,6 +56,10 @@ vi.mock("../../../src/core/utils/MissionManagerShopItems", () => ({
 vi.mock("../../../src/core/utils/VeterinarianShopItems", () => ({
 	getVeterinarianShopItem: vi.fn()
 }));
+vi.mock("../../../src/core/utils/ApothecaryShopItems", () => ({
+	getApothecaryShopItems: vi.fn(),
+	getRemainingApothecaryRemedies: vi.fn()
+}));
 vi.mock("../../../src/core/utils/HerbalistShopItems", () => ({
 	getWeeklyPlantShopItems: vi.fn().mockResolvedValue([])
 }));
@@ -100,6 +104,9 @@ import {
 	getMissionSkipShopItem, getQuestMasterBadgeShopItem
 } from "../../../src/core/utils/MissionManagerShopItems";
 import { getVeterinarianShopItem } from "../../../src/core/utils/VeterinarianShopItems";
+import {
+	getApothecaryShopItems, getRemainingApothecaryRemedies
+} from "../../../src/core/utils/ApothecaryShopItems";
 import { PlayerTalismansManager } from "../../../src/core/database/game/models/PlayerTalismans";
 import { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import {
@@ -119,7 +126,7 @@ import {
 	BuyCallbackResult, ShopItem
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorShop";
 import {
-	ShopConstants, ShopCurrency
+	APOTHECARY_CUSTOMER_RANKS, ShopConstants, ShopCurrency
 } from "../../../../Lib/src/constants/ShopConstants";
 import { ShopItemType } from "../../../../Lib/src/constants/LogsConstants";
 import { GardenConstants } from "../../../../Lib/src/constants/GardenConstants";
@@ -427,5 +434,41 @@ describe("gem shops", () => {
 
 		expect(itemsOf(options)).toEqual([["services", [ShopItemType.LOVE_POINTS_VALUE]]]);
 		expect(options.additionalShopData).toEqual({ currency: ShopCurrency.GEM });
+	});
+});
+
+describe("apothecary", () => {
+	it("sells the remedies of Boug-Coton with the remedies left this week and the rank of the player, logged as a classical shop", async () => {
+		vi.mocked(getApothecaryShopItems).mockReturnValue([shopItem(ShopItemType.REMEDY_HERBAL_TEA), shopItem(ShopItemType.REMEDY_HEALING_BALM)]);
+		vi.mocked(getRemainingApothecaryRemedies).mockResolvedValue(1);
+
+		const options = await openShop("apothecary", getCity("boug_coton"));
+
+		expect(itemsOf(options)).toEqual([["remedies", [ShopItemType.REMEDY_HERBAL_TEA, ShopItemType.REMEDY_HEALING_BALM]]]);
+		expect(options.additionalShopData).toEqual({
+			apothecary: {
+				remainingRemedies: 1, customerRank: APOTHECARY_CUSTOMER_RANKS.NEWCOMER
+			}
+		});
+		await options.logger?.(player.keycloakId, ShopItemType.REMEDY_HERBAL_TEA);
+		expect(logs?.logClassicalShopBuyout).toHaveBeenCalled();
+	});
+
+	it("does not count the remedies of the renowned adventurers, who buy without limit", async () => {
+		vi.mocked(getApothecaryShopItems).mockReturnValue([shopItem(ShopItemType.REMEDY_HERBAL_TEA)]);
+		vi.mocked(getRemainingApothecaryRemedies).mockResolvedValue(Number.POSITIVE_INFINITY);
+
+		const options = await openShop("apothecary", getCity("boug_coton"));
+
+		expect(options.additionalShopData).toEqual({ apothecary: { customerRank: APOTHECARY_CUSTOMER_RANKS.NEWCOMER } });
+		expect(await isCityShopEmpty(asPlayer(player), "apothecary")).toBe(false);
+	});
+
+	it("is empty once the remedies of the week are bought", async () => {
+		vi.mocked(getRemainingApothecaryRemedies).mockResolvedValue(0);
+		expect(await isCityShopEmpty(asPlayer(player), "apothecary")).toBe(true);
+
+		vi.mocked(getRemainingApothecaryRemedies).mockResolvedValue(1);
+		expect(await isCityShopEmpty(asPlayer(player), "apothecary")).toBe(false);
 	});
 });

@@ -162,6 +162,8 @@ export const HomeMenuIds = {
 	/** Garden feature identifier */
 	FEATURE_GARDEN: "garden",
 
+	FEATURE_BED: "bed",
+
 	/** Chest feature identifier */
 	FEATURE_CHEST: "chest",
 

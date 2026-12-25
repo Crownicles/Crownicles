@@ -7,6 +7,7 @@ import {
 } from "discord.js";
 import i18n from "../../../../translations/i18n";
 import { addCitySection } from "../ReportCityMenu";
+import { addCityServicesNavigation } from "../CityMenuLayout";
 import {
 	ReportCityButtonStyles, ReportCityMenuIds
 } from "../ReportCityMenuConstants";
@@ -82,12 +83,7 @@ export function buildMainDomainContainer(ctx: GuildDomainMenuContext, statusMess
 
 	addStatusMessage(container, statusMessage);
 
-	addDomainNavigation(
-		container,
-		ctx,
-		i18n.t("commands:report.city.guildDomain.leaveDomain", { lng }),
-		ReportCityMenuIds.BACK_TO_CITY
-	);
+	addCityServicesNavigation(container, lng);
 
 	return container;
 }

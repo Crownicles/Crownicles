@@ -1,7 +1,7 @@
 import {
 	PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
-import { SmallEventPacket } from "./SmallEventPacket";
+import { SmallEventWithDamage } from "./SmallEventPacket";
 
 export enum SmallEventBadIssue {
 	HEALTH = "healthLost",
@@ -10,7 +10,7 @@ export enum SmallEventBadIssue {
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class SmallEventSmallBadPacket extends SmallEventPacket {
+export class SmallEventSmallBadPacket extends SmallEventWithDamage {
 	amount!: number;
 
 	issue!: SmallEventBadIssue;

@@ -2,18 +2,20 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
 import { SmallEventFarmerPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventFarmerPacket";
 import { Language } from "../../../../../Lib/src/Language";
 
 /**
  * Build the farmer small event description (intro + story + reward)
  */
-export function buildFarmerDescription(interactionName: string, amount: number | undefined, lng: Language): string {
-	return getRandomSmallEventIntro(lng)
-		+ StringUtils.getRandomTranslation("smallEvents:farmer.stories", lng)
-		+ StringUtils.getRandomTranslation(`smallEvents:farmer.rewards.${interactionName}`, lng, { count: amount });
+export function buildFarmerDescription(packet: Pick<SmallEventFarmerPacket, "interactionName" | "amount" | "sceneries">, lng: Language): string {
+	return getRandomSmallEventIntro(lng, packet.sceneries)
+		+ getRandomSmallEventText("smallEvents:farmer.stories", lng, packet.sceneries)
+		+ StringUtils.getRandomTranslation(`smallEvents:farmer.rewards.${packet.interactionName}`, lng, { count: packet.amount });
 }
 
 export default class FarmerSmallEventHandler {
@@ -26,7 +28,7 @@ export default class FarmerSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"farmer",
-					buildFarmerDescription(packet.interactionName, packet.amount, lng),
+					buildFarmerDescription(packet, lng),
 					interaction.user,
 					lng
 				)

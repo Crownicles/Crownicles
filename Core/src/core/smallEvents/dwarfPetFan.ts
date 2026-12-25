@@ -20,7 +20,7 @@ import { MissionsController } from "../missions/MissionsController";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { PetUtils } from "../utils/PetUtils";
 import { PlayerBadgesManager } from "../database/game/models/PlayerBadges";
-import { BlessingManager } from "../blessings/BlessingManager";
+import { creditSmallEventMoneyUnderLock } from "../blessings/MoneyReward";
 import { PlayerTalismansManager } from "../database/game/models/PlayerTalismans";
 
 /**
@@ -117,16 +117,11 @@ async function manageAllPetsAreSeen(response: CrowniclesPacket[], player: Player
 		return;
 	}
 
-	// Give money
-	await player.addMoney({
-		amount: SmallEventConstants.DWARF_PET_FAN.ALL_PETS_SEEN.MONEY_REWARD,
-		response,
-		reason: NumberChangeReason.SMALL_EVENT
-	});
+	const reward = await creditSmallEventMoneyUnderLock(player, response, SmallEventConstants.DWARF_PET_FAN.ALL_PETS_SEEN.MONEY_REWARD);
 	await player.save();
 	response.push(makePacket(SmallEventDwarfPetFanPacket, {
 		interactionName: SmallEventConstants.DWARF_PET_FAN.INTERACTIONS_NAMES.ALL_PETS_SEEN,
-		amount: BlessingManager.getInstance().applyMoneyBlessing(SmallEventConstants.DWARF_PET_FAN.ALL_PETS_SEEN.MONEY_REWARD)
+		...reward
 	}));
 }
 

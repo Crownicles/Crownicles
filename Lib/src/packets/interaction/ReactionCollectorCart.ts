@@ -6,10 +6,13 @@ import {
 	ReactionCollectorRefuseReaction
 } from "./ReactionCollectorPacket";
 
-type DisplayedDestination = {
+export type DisplayedDestination = {
 	isDisplayed: boolean;
 	id?: number;
 	type?: string;
+
+	// The cart driver names the destination, but the affection of the player keeps them from knowing where it is
+	hiddenByAffection?: boolean;
 };
 
 export class ReactionCollectorCartData extends ReactionCollectorData {

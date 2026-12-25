@@ -12,6 +12,9 @@ export class MissionsCompletedPacket extends CrowniclesPacket {
 
 	missions!: CompletedMission[];
 
+	// Applied once to the combined payout, not separately to each mission.
+	moneyBlessingBonus?: number;
+
 	/**
 	 * The next campaign mission to complete, if a campaign mission was just completed
 	 * and the campaign is not finished. Lets the player see what comes next without /mission.

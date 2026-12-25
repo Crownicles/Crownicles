@@ -19,6 +19,7 @@ import { AiPlayerFighter } from "../../core/fights/fighter/AiPlayerFighter";
 import { FightController } from "../../core/fights/FightController";
 import { FightOvertimeBehavior } from "../../core/fights/FightOvertimeBehavior";
 import { crowniclesInstance } from "../../app";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Log the friendly fight once it is over, without any reward nor glory change
@@ -48,9 +49,10 @@ function getOpponentError(player: Player, opponent: Player): FriendlyFightError 
 
 export default class FriendlyFightCommand {
 	@commandRequires(CommandFriendlyFightPacketReq, {
+		action: BLOCKABLE_ACTIONS.FRIENDLY_FIGHT,
 		notBlocked: true,
 		whereAllowed: [WhereAllowed.CONTINENT],
-		allowedEffects: CommandUtils.ALLOWED_EFFECTS.NO_EFFECT,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: FightConstants.REQUIRED_LEVEL
 	})
 	async execute(response: CrowniclesPacket[], player: Player, packet: CommandFriendlyFightPacketReq, context: PacketContext): Promise<void> {

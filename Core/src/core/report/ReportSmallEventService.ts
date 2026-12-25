@@ -13,7 +13,25 @@ import { PlayerSmallEvents } from "../database/game/models/PlayerSmallEvent";
 import { crowniclesInstance } from "../../app";
 import { InventorySlots } from "../database/game/models/InventorySlot";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import {
+	ReactionCollectorController, ReactionCollectorInstance
+} from "../utils/ReactionsCollector";
+import { SmallEventPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventPacket";
+import { Scenery } from "../../../../Lib/src/types/Biome";
+import { ShownGear } from "../../../../Lib/src/types/ShownGear";
+import { getShownGear } from "../utils/ShownGearUtils";
+import { Maps } from "../maps/Maps";
+import { ReactionCollectorCreationPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
+import {
+	applySpreadHealthLossUnderLock, onEventEndedUnderLock
+} from "../alterations/PlayerAlterations";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
+import {
+	PlayerMissionsInfo, PlayerMissionsInfos
+} from "../database/game/models/PlayerMissionsInfo";
+import {
+	hiddenSmallEvents, teachingSmallEvent
+} from "../onboarding/OnboardingSmallEvents";
 
 /**
  * Small event eligibility result
@@ -41,9 +59,10 @@ async function checkSmallEventEligibility(
 		return null;
 	}
 
+	const weightMultiplier = await smallEvent.getWeightMultiplier?.(player) ?? 1;
 	return {
 		key,
-		rarity: SmallEventDataController.instance.getById(key)!.rarity
+		rarity: SmallEventDataController.instance.getById(key)!.rarity * weightMultiplier
 	};
 }
 
@@ -52,9 +71,10 @@ async function checkSmallEventEligibility(
  */
 async function getEligibleSmallEvents(
 	player: Player,
-	execution: SmallEventExecutionContext
+	execution: SmallEventExecutionContext,
+	hidden: readonly string[]
 ): Promise<SmallEventEligibility[]> {
-	const keys = SmallEventDataController.instance.getKeys();
+	const keys = SmallEventDataController.instance.getKeys().filter(key => !hidden.includes(key));
 	const eligibleEvents: SmallEventEligibility[] = [];
 
 	for (const key of keys) {
@@ -118,9 +138,10 @@ export async function findGuaranteedSmallEvent(player: Player, eligibleEvents: S
  */
 async function getRandomSmallEvent(
 	player: Player,
-	execution: SmallEventExecutionContext
+	execution: SmallEventExecutionContext,
+	hidden: readonly string[]
 ): Promise<string | null> {
-	const eligibleEvents = await getEligibleSmallEvents(player, execution);
+	const eligibleEvents = await getEligibleSmallEvents(player, execution, hidden);
 
 	if (eligibleEvents.length === 0) {
 		return null;
@@ -183,12 +204,116 @@ async function runSmallEventUnderLock(
 		 * the body, so a concurrent racer never observes a half-applied
 		 * effect (record present but body not yet committed, or vice-versa).
 		 */
-		const smallEventRecord = PlayerSmallEvents.createPlayerSmallEvent(lockedPlayer.id, event, Date.now());
+		const eventStartDate = new Date();
+		const smallEventRecord = PlayerSmallEvents.createPlayerSmallEvent(lockedPlayer.id, event, eventStartDate.valueOf());
 		await smallEventRecord.save();
-		await smallEvent.executeSmallEvent(lockedPlayer, execution);
+		await applySpreadHealthLossUnderLock(lockedPlayer, execution.response, eventStartDate);
+		const packetsBefore = execution.response.length;
+
+		// Read before the small event runs: it may send the player elsewhere
+		const sceneries = Maps.getSceneriesAround(lockedPlayer);
+		const told: ToldContext = {
+			sceneries, gear: getShownGear(lockedPlayer, execution.playerActiveObjects)
+		};
+		await smallEvent.executeSmallEvent(lockedPlayer, {
+			...execution, sceneries
+		});
 		await lockedPlayer.save();
 		await MissionsController.update(lockedPlayer, execution.response, { missionId: "doReports" });
+
+		// An interactive small event plays its outcome once the player answers: the affection lives it before the event ends for it
+		const smallEventPackets = execution.response.slice(packetsBefore);
+		setToldContext(smallEventPackets, told);
+		const collector = getCollectorStartedBy(smallEventPackets);
+		if (collector) {
+			collector.afterEnd(async response => {
+				setToldContext(response, told);
+				await endInteractiveSmallEvent(lockedPlayer, eventStartDate, response);
+			});
+			return;
+		}
+		await onEventEndedUnderLock(lockedPlayer, eventStartDate, {
+			response: execution.response,
+			notify: true
+		});
 	}, additionalLockKeys);
+}
+
+/**
+ * What the texts of a small event adapt to: the place, and the equipment of the player
+ */
+type ToldContext = {
+	sceneries: Scenery[];
+	gear: ShownGear;
+};
+
+/**
+ * Tell the front-end what its small event texts adapt to, whether a packet or a collector tells them
+ * @param packets - The packets the small event pushed
+ * @param told
+ */
+function setToldContext(packets: CrowniclesPacket[], told: ToldContext): void {
+	for (const packet of packets) {
+		if (packet instanceof SmallEventPacket || packet instanceof ReactionCollectorCreationPacket) {
+			packet.gear = told.gear;
+			if (told.sceneries.length > 0) {
+				packet.sceneries = told.sceneries;
+			}
+		}
+	}
+}
+
+/**
+ * The collector a small event started to wait for the answer of the player, if any
+ * @param packets - The packets the small event pushed
+ */
+function getCollectorStartedBy(packets: CrowniclesPacket[]): ReactionCollectorInstance | null {
+	const creationPacket = packets.find(packet => packet instanceof ReactionCollectorCreationPacket);
+	return creationPacket ? ReactionCollectorController.getRunning(creationPacket) : null;
+}
+
+/**
+ * End an interactive small event for the affection of the player, once its outcome is played
+ * @param player
+ * @param eventStartDate
+ * @param response
+ */
+async function endInteractiveSmallEvent(player: Player, eventStartDate: Date, response: CrowniclesPacket[]): Promise<void> {
+	await withLockedPlayerAndMissionsSafe(player, "endInteractiveSmallEvent", async lockedPlayer => {
+		await onEventEndedUnderLock(lockedPlayer, eventStartDate, {
+			response,
+			notify: true
+		});
+	});
+}
+
+/**
+ * The small event to play now, whatever the wait between two small events: the one a test command forces, or the time
+ * gain of the big event outcome that started the trip, told at its first report once the player is free to move
+ * @param player
+ * @param forced - The small event a test command forces, if any
+ * @param currentEffectFinished - Whether the alteration of the player is over
+ */
+export function getSmallEventToForce(player: Player, forced: string | null, currentEffectFinished: boolean): string | null {
+	if (forced) {
+		return forced;
+	}
+	return player.pendingTimeGain && currentEffectFinished ? SmallEventConstants.OUTCOME_TIME_GAIN : null;
+}
+
+/**
+ * During the first campaign missions, the stop that teaches the current mission comes once per trip
+ */
+async function teachingStop(
+	player: Player,
+	missionInfo: PlayerMissionsInfo,
+	execution: SmallEventExecutionContext
+): Promise<string | null> {
+	const key = teachingSmallEvent(missionInfo, execution.playerActiveObjects);
+	if (!key || await PlayerSmallEvents.playerSmallEventCount(player.id, key) > 0) {
+		return null;
+	}
+	return await checkSmallEventEligibility(key, player, execution) ? key : null;
 }
 
 /**
@@ -206,8 +331,12 @@ export async function executeSmallEvent(
 		playerActiveObjects: await InventorySlots.getPlayerActiveObjects(player.id)
 	};
 
+	const missionInfo = await PlayerMissionsInfos.getOfPlayer(player.id);
+
 	// Pick a random event or use forced one
-	const event = forced ?? await getRandomSmallEvent(player, execution);
+	const event = forced
+		?? await teachingStop(player, missionInfo, execution)
+		?? await getRandomSmallEvent(player, execution, hiddenSmallEvents(player, missionInfo));
 
 	if (!event) {
 		PacketUtils.pushInternalError(response, "No small event can be executed", {

@@ -3,6 +3,9 @@ import {
 	CrowniclesPacket, makePacket, PacketContext, PacketLike
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { Effect } from "../../../../Lib/src/types/Effect";
+import { AlterationRequirement } from "../alterations/AlterationBlocking";
+import { refuseIfBlocked } from "../alterations/AlterationRefusal";
+import { BlockableAction } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { RightGroup } from "../../../../Lib/src/types/RightGroup";
 import { RequirementEffectPacket } from "../../../../Lib/src/packets/commands/requirements/RequirementEffectPacket";
 import { RequirementLevelPacket } from "../../../../Lib/src/packets/commands/requirements/RequirementLevelPacket";
@@ -20,8 +23,12 @@ import { RequirementWherePacket } from "../../../../Lib/src/packets/commands/req
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 
 type Requirements = {
+
+	// What the command does: the activities and the affections refusing this action refuse the command (#5194)
+	action: BlockableAction;
+
+	// The states (not started, dead) refusing the command, whatever it does
 	disallowedEffects?: Effect[];
-	allowedEffects?: Effect[];
 	level?: number;
 	rightGroup?: RightGroup;
 	guildNeeded?: boolean;
@@ -33,6 +40,16 @@ type Requirements = {
 type RequirementsWithoutBlocked = Omit<Requirements, "notBlocked">;
 
 type RequirementCheck = () => boolean | Promise<boolean>;
+
+/**
+ * Map links of each location a command can be allowed at, read lazily because the map cache is filled at startup
+ */
+const MAP_LINKS_BY_LOCATION: Record<WhereAllowed, () => number[]> = {
+	[WhereAllowed.CONTINENT]: () => MapCache.continentMapLinks,
+	[WhereAllowed.PVE_BOAT_ENTRY]: () => MapCache.boatEntryMapLinks,
+	[WhereAllowed.PVE_ISLAND]: () => MapCache.pveIslandMapLinks,
+	[WhereAllowed.PVE_BOAT_EXIT]: () => MapCache.boatExitMapLinks
+};
 
 /**
  * Check that the player reached the level required by the command
@@ -101,7 +118,10 @@ async function runRequirementChecks(
 	requirements: RequirementsWithoutBlocked
 ): Promise<boolean> {
 	const checks: RequirementCheck[] = [
-		CommandUtils.checkEffects.bind(CommandUtils, player, response, requirements.allowedEffects ?? [], requirements.disallowedEffects ?? []),
+		CommandUtils.checkEffects.bind(CommandUtils, player, response, {
+			action: requirements.action,
+			disallowedEffects: requirements.disallowedEffects
+		}),
 		verifyLevelRequirement.bind(undefined, player, response, requirements.level),
 		verifyRightGroupRequirement.bind(undefined, context, response, requirements.rightGroup),
 		verifyWhereRequirement.bind(undefined, player, response, requirements.whereAllowed),
@@ -116,19 +136,14 @@ async function runRequirementChecks(
 }
 
 export abstract class CommandUtils {
+	/**
+	 * The states refusing a command, whatever it does. The activities and the affections refuse by the action of the
+	 * command instead (BLOCKABLE_ACTIONS)
+	 */
 	static readonly DISALLOWED_EFFECTS = {
 		DEAD: [Effect.DEAD],
 		NOT_STARTED: [Effect.NOT_STARTED],
-		NOT_STARTED_OR_DEAD: [Effect.NOT_STARTED, Effect.DEAD],
-		NOT_STARTED_OR_DEAD_OR_JAILED: [
-			Effect.NOT_STARTED,
-			Effect.DEAD,
-			Effect.JAILED
-		]
-	};
-
-	static readonly ALLOWED_EFFECTS = {
-		NO_EFFECT: [Effect.NO_EFFECT]
+		NOT_STARTED_OR_DEAD: [Effect.NOT_STARTED, Effect.DEAD]
 	};
 
 	static readonly WHERE = {
@@ -141,32 +156,13 @@ export abstract class CommandUtils {
 	};
 
 	/**
-	 * Check if the player has the required effects
+	 * Check that no state, activity nor affection of the player refuses the command, telling why otherwise
 	 * @param player
 	 * @param response
-	 * @param allowedEffects
-	 * @param disallowedEffects
+	 * @param requirement
 	 */
-	static checkEffects(player: Player, response: CrowniclesPacket[], allowedEffects: Effect[], disallowedEffects: Effect[]): boolean {
-		const playerEffect = player.effectId === Effect.NOT_STARTED.id || player.effectRemainingTime() > 0 ? Effect.getById(player.effectId) : Effect.NO_EFFECT;
-
-		if (playerEffect && disallowedEffects.includes(playerEffect)) {
-			response.push(makePacket(RequirementEffectPacket, {
-				currentEffectId: player.effectId,
-				remainingTime: player.effectRemainingTime()
-			}));
-			return false;
-		}
-
-		if (allowedEffects.length !== 0 && (!playerEffect || !allowedEffects.includes(playerEffect))) {
-			response.push(makePacket(RequirementEffectPacket, {
-				currentEffectId: player.effectId,
-				remainingTime: player.effectRemainingTime()
-			}));
-			return false;
-		}
-
-		return true;
+	static async checkEffects(player: Player, response: CrowniclesPacket[], requirement: AlterationRequirement): Promise<boolean> {
+		return !await refuseIfBlocked(player, requirement, response);
 	}
 
 	/**
@@ -219,60 +215,6 @@ export abstract class CommandUtils {
 	}
 
 	/**
-	 * Verify if the player is started and not dead
-	 * @param player
-	 * @param response
-	 */
-	static verifyStartedAndNotDead(player: Player, response: CrowniclesPacket[]): Promise<boolean> {
-		return CommandUtils.verifyCommandRequirements(player, {
-			frontEndOrigin: "", frontEndSubOrigin: ""
-		}, response, {
-			disallowedEffects: [Effect.NOT_STARTED, Effect.DEAD],
-			whereAllowed: CommandUtils.WHERE.EVERYWHERE
-		});
-	}
-
-	/**
-	 * Verify if the player has no effect
-	 * @param player
-	 * @param response
-	 */
-	static verifyNoEffect(player: Player, response: CrowniclesPacket[]): Promise<boolean> {
-		return CommandUtils.verifyCommandRequirements(player, {
-			frontEndOrigin: "", frontEndSubOrigin: ""
-		}, response, {
-			allowedEffects: [Effect.NO_EFFECT],
-			whereAllowed: CommandUtils.WHERE.EVERYWHERE
-		});
-	}
-
-	/**
-	 * Verify if the player has started to play the game
-	 * @param player
-	 * @param response
-	 */
-	static verifyStarted(player: Player, response: CrowniclesPacket[]): Promise<boolean> {
-		return CommandUtils.verifyCommandRequirements(player, {
-			frontEndOrigin: "", frontEndSubOrigin: ""
-		}, response, {
-			disallowedEffects: [Effect.NOT_STARTED],
-			whereAllowed: CommandUtils.WHERE.EVERYWHERE
-		});
-	}
-
-	/**
-	 * Verify if the player is not dead (but can be not started)
-	 */
-	static verifyNotDead(player: Player, response: CrowniclesPacket[]): Promise<boolean> {
-		return CommandUtils.verifyCommandRequirements(player, {
-			frontEndOrigin: "", frontEndSubOrigin: ""
-		}, response, {
-			disallowedEffects: [Effect.DEAD],
-			whereAllowed: CommandUtils.WHERE.EVERYWHERE
-		});
-	}
-
-	/**
 	 * Verify if the command is allowed at the given location
 	 */
 	static verifyWhereAllowed(mapLinkId: number, response: CrowniclesPacket[], whereAllowed: WhereAllowed[]): boolean {
@@ -280,26 +222,7 @@ export abstract class CommandUtils {
 			return true;
 		}
 
-		let allowed = false;
-
-		for (const allowedLocation of whereAllowed) {
-			switch (allowedLocation) {
-				case WhereAllowed.CONTINENT:
-					allowed = allowed || MapCache.continentMapLinks.includes(mapLinkId);
-					break;
-				case WhereAllowed.PVE_BOAT_ENTRY:
-					allowed = allowed || MapCache.boatEntryMapLinks.includes(mapLinkId);
-					break;
-				case WhereAllowed.PVE_ISLAND:
-					allowed = allowed || MapCache.pveIslandMapLinks.includes(mapLinkId);
-					break;
-				case WhereAllowed.PVE_BOAT_EXIT:
-					allowed = allowed || MapCache.boatExitMapLinks.includes(mapLinkId);
-					break;
-				default:
-					break;
-			}
-		}
+		const allowed = whereAllowed.some(allowedLocation => MAP_LINKS_BY_LOCATION[allowedLocation]().includes(mapLinkId));
 
 		if (!allowed) {
 			response.push(makePacket(RequirementWherePacket, {}));
@@ -314,8 +237,7 @@ export abstract class CommandUtils {
 	 * @param response
 	 */
 	static verifyNotStartedWithoutPlayerInstance(requirements: Requirements, response: CrowniclesPacket[]): boolean {
-		if (requirements.disallowedEffects?.includes(Effect.NOT_STARTED) || (requirements.allowedEffects && !requirements.allowedEffects.includes(Effect.NOT_STARTED))
-		) {
+		if (requirements.disallowedEffects?.includes(Effect.NOT_STARTED)) {
 			response.push(makePacket(RequirementEffectPacket, {
 				currentEffectId: Effect.NOT_STARTED.id,
 				remainingTime: 0

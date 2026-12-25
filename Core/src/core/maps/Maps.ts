@@ -21,6 +21,8 @@ import {
 	asMinutes, minutesToMilliseconds
 } from "../../../../Lib/src/utils/TimeUtils";
 import { CityDataController } from "../../data/City";
+import { ExpeditionConstants } from "../../../../Lib/src/constants/ExpeditionConstants";
+import { Scenery } from "../../../../Lib/src/types/Biome";
 import { ScheduledReportNotifications } from "../database/game/models/ScheduledReportNotification";
 
 export type OptionsStartBoatTravel = {
@@ -58,6 +60,20 @@ export class Maps {
 	}
 
 	/**
+	 * Link sending the player back to the map they are coming from, or null when the U-turn is not allowed.
+	 * Travelling backwards is normally forbidden by `getNextPlayerAvailableMaps`: only a big event outcome
+	 * may grant this exception, and never towards a city, to keep the anti re-entry guard effective.
+	 */
+	static getGoBackMapLink(player: Player): MapLink | null {
+		const inverseLink = MapLinkDataController.instance.getInverseLinkOf(player.mapLinkId);
+		if (!inverseLink) {
+			return null;
+		}
+
+		return CityDataController.instance.getCityByMapId(inverseLink.endMap) ? null : inverseLink;
+	}
+
+	/**
 	 * Get connected map types. There can be duplicates if multiple maps have the same type
 	 * @param player
 	 * @param excludePlayerLink Exclude the player link from the types
@@ -82,6 +98,9 @@ export class Maps {
 		player.startTravelDate = new Date(time);
 		player.insideCity = false;
 		player.cityArrivalDate = null;
+
+		// A time gain belongs to the trip its outcome started: a new trip drops the one never told
+		player.pendingTimeGain = null;
 		await player.save();
 
 		const destinationId = player.getDestinationId();
@@ -135,6 +154,14 @@ export class Maps {
 	}
 
 	/**
+	 * Check if the player is on the road from the PVE island to the pier, before the boat going back to the continent
+	 * @param player
+	 */
+	static isLeavingPveIsland(player: Player): boolean {
+		return MapCache.pveIslandExitMapLinks.includes(player.mapLinkId);
+	}
+
+	/**
 	 * Check if the player is at a final PVE boss location (dead-end island location whose only exit leads to pve_exit)
 	 * @param player
 	 */
@@ -169,6 +196,14 @@ export class Maps {
 	}
 
 	/**
+	 * Check if the player is on the boat going back from the PVE island to the continent
+	 * @param player
+	 */
+	static isOnReturnBoat(player: Player): boolean {
+		return MapCache.boatExitMapLinks.includes(player.mapLinkId);
+	}
+
+	/**
 	 * Check if the player is on a haunted path
 	 * @param player
 	 */
@@ -182,6 +217,20 @@ export class Maps {
 	 */
 	static isOnContinent(player: Player): boolean {
 		return MapCache.continentMapLinks.includes(player.mapLinkId);
+	}
+
+	/**
+	 * Get the sceneries around the player: those of the closest end of their trip, or none outside the continent
+	 * @param player
+	 */
+	static getSceneriesAround(player: Player): Scenery[] {
+		if (!Maps.isOnContinent(player)) {
+			return [];
+		}
+		const closestLocation = TravelTime.getTravelProgress(player) < ExpeditionConstants.DESTINATION_CLOSER_TRAVEL_PROGRESS
+			? player.getPreviousMap()
+			: player.getDestination();
+		return closestLocation?.getSceneries() ?? [];
 	}
 
 	/**

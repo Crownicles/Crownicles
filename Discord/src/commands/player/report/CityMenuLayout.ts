@@ -13,7 +13,9 @@ import { Language } from "../../../../../Lib/src/Language";
 import {
 	addCitySection, AddCitySectionParams, createStayInCityButton
 } from "./ReportCityMenu";
-import { ReportCityButtonStyles } from "./ReportCityMenuConstants";
+import {
+	ReportCityButtonStyles, ReportCityMenuIds
+} from "./ReportCityMenuConstants";
 import { CityMenuParams } from "./ReportCityMenuTypes";
 
 /**
@@ -47,7 +49,7 @@ export function addSeparatedCitySection(section: AddCitySectionParams): void {
 }
 
 /**
- * Close a city sub-menu with a row of the given buttons followed by the "stay in city" one, below a separator
+ * Close a city sub-menu with the given actions and a button to end the report without travelling
  */
 export function addCityNavigationRow(container: ContainerBuilder, lng: Language, buttons: ButtonBuilder[]): void {
 	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
@@ -65,4 +67,11 @@ export function createCityBackButton(customId: string, label: string, emoji = Cr
 		.setLabel(label)
 		.setEmoji(emoji)
 		.setStyle(ReportCityButtonStyles.BACK);
+}
+
+export function addCityServicesNavigation(container: ContainerBuilder, lng: Language, backId: string = ReportCityMenuIds.BACK_TO_CITY): void {
+	addCityNavigationRow(container, lng, [
+		createCityBackButton(backId, i18n.t("commands:report.city.buttons.backToCity", { lng }))
+			.setStyle(ReportCityButtonStyles.NAVIGATE)
+	]);
 }

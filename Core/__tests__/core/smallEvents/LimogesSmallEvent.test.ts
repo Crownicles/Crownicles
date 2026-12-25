@@ -12,7 +12,7 @@ import {
 	SmallEventLimogesPacket, SmallEventLimogesPenaltyType
 } from "../../../../Lib/src/packets/smallEvents/SmallEventLimogesPacket";
 import {
-	createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, reactWith, runSmallEvent, SmallEventRun, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, reactWith, runSmallEvent, SmallEventRun, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
@@ -76,6 +76,20 @@ describe("limoges small event", () => {
 		expect(isBlocked(player)).toBe(false);
 	});
 
+	it("announces the points a blessing really gave (#5291)", async () => {
+		const player = createTestPlayer();
+
+		// As Player.addScore does during a blessing: the amount is raised on the parameters themselves
+		player.addScore.mockImplementation((parameters: { amount: number }) => {
+			parameters.amount *= 2;
+			return Promise.resolve();
+		});
+
+		const response = await reactWith(await meet(player, QUESTION_TO_ACCEPT), ReactionCollectorAcceptReaction);
+
+		expect(packetOf(response, SmallEventLimogesPacket).reward?.score).toBe(22);
+	});
+
 	it.each([
 		[QUESTION_TO_ACCEPT, ReactionCollectorRefuseReaction],
 		[QUESTION_TO_REFUSE, ReactionCollectorAcceptReaction]
@@ -118,7 +132,7 @@ describe("limoges small event", () => {
 		expect(packetOf(response, SmallEventLimogesPacket).penalty).toEqual({
 			type: SmallEventLimogesPenaltyType.TIME, amount: 9
 		});
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 9, expect.any(Date), expect.anything());
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 9, expect.anything());
 		expect(player.health).toBe(100);
 		expect(player.money).toBe(1000);
 	});
@@ -138,5 +152,11 @@ describe("limoges small event", () => {
 
 		expect(packetOf(response, SmallEventLimogesPacket).penalty?.type).not.toBe(SmallEventLimogesPenaltyType.MONEY);
 		expect(player.money).toBe(MONEY_PENALTY_MAX - 1);
+	});
+
+	it.each(AFFECTION_CASES)("masks the question only during an affection that masks the choices (%s)", async (_id, affection) => {
+		const run = await meet(afflict(createTestPlayer(), affection), QUESTION_TO_ACCEPT);
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

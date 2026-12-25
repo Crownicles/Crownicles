@@ -1,10 +1,10 @@
-import { SmallEventPacket } from "./SmallEventPacket";
+import { SmallEventWithKarma } from "./SmallEventPacket";
 import {
 	PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class SmallEventFightPetPacket extends SmallEventPacket {
+export class SmallEventFightPetPacket extends SmallEventWithKarma {
 	isSuccess!: boolean;
 
 	fightPetActionId!: string;

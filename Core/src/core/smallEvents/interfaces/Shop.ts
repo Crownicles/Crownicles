@@ -24,6 +24,8 @@ import {
 } from "../../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { ReactionCollectorAnyShopSmallEventData } from "../../../../../Lib/src/packets/interaction/ReactionCollectorAnyShopSmallEvent";
 import { withLockedPlayerAndMissionsSafe } from "../../utils/withLockedPlayerAndMissionsSafe";
+import { refuseSpendingWhileInDebt } from "../../death/FrozenMoney";
+import { getMerchantKarmaPrice } from "../../../../../Lib/src/utils/KarmaUtils";
 
 export type ShopSmallEventItem = {
 	item: GenericItem;
@@ -66,7 +68,8 @@ export abstract class Shop<
 	}) => {
 		const itemMultiplier = await this.getPriceMultiplier(player);
 		const randomItem = await this.getRandomItem();
-		const itemPrice = Math.round(getItemValue(randomItem) * itemMultiplier);
+		const karmaPrice = getMerchantKarmaPrice(player.karma);
+		const itemPrice = Math.round(getItemValue(randomItem) * itemMultiplier * karmaPrice.multiplier);
 		const shopItem = {
 			item: randomItem,
 			price: itemPrice,
@@ -75,7 +78,8 @@ export abstract class Shop<
 
 		const collector = this.getPopulatedReactionCollector({
 			item: toItemWithDetails(player, randomItem, 0, null),
-			price: itemPrice
+			price: itemPrice,
+			...karmaPrice.reaction ? { karmaReaction: karmaPrice.reaction } : {}
 		}, shopItem);
 
 		const packet = new ReactionCollectorInstance(
@@ -98,6 +102,9 @@ export abstract class Shop<
 			await withLockedPlayerAndMissionsSafe(player, "shop endCallback", async lockedPlayer => {
 				const reaction = collector.getFirstReaction();
 				const isValidated = reaction && reaction.reaction.type === ReactionCollectorAcceptReaction.name;
+				if (isValidated && refuseSpendingWhileInDebt(lockedPlayer, response)) {
+					return;
+				}
 				const canBuy = lockedPlayer.money >= shopItem.price;
 				response.push(!isValidated ? this.getRefusePacket() : !canBuy ? this.getCannotBuyPacket() : this.getAcceptPacket());
 				if (!isValidated || !canBuy) {

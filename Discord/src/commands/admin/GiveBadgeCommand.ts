@@ -1,7 +1,6 @@
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import { ICommand } from "../ICommand";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
-import { SlashCommandBuilder } from "@discordjs/builders";
 import { KeycloakUser } from "../../../../Lib/src/keycloak/KeycloakUser";
 import { RightGroup } from "../../../../Lib/src/types/RightGroup";
 import { DiscordMQTT } from "../../bot/DiscordMQTT";
@@ -30,7 +29,8 @@ import {
 	parseEmoji,
 	StringSelectMenuBuilder,
 	StringSelectMenuInteraction,
-	StringSelectMenuOptionBuilder
+	StringSelectMenuOptionBuilder,
+	SlashCommandBuilder
 } from "discord.js";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { DiscordConstants } from "../../DiscordConstants";

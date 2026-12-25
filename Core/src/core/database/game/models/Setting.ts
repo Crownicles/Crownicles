@@ -146,14 +146,6 @@ export abstract class Settings {
 	);
 
 	/**
-	 * Whether the one-time 6.0.0 release gift has already been applied (0 = not applied, 1 = applied)
-	 */
-	public static readonly RELEASE_GIFT_600_APPLIED = new SettingClassNumber(
-		"releaseGift600Applied",
-		(): Promise<number> => Promise.resolve(0)
-	);
-
-	/**
 	 * Weekly scores of the reference rank of the last weeks (comma separated), used to compute the king's challenge ladder
 	 */
 	public static readonly KING_CHALLENGE_REFERENCE_SCORES = new SettingClassString(
@@ -167,6 +159,31 @@ export abstract class Settings {
 	public static readonly KING_CHALLENGE_CHAMPION_SCORES = new SettingClassString(
 		"kingChallengeChampionScores",
 		(): Promise<string> => Promise.resolve(KingChallengeConstants.DEFAULT_REFERENCE_SCORES.champion.join(","))
+	);
+
+	/**
+	 * Fingerprint of the rules granting the cooking recipes of the progression sources and of the island bosses the last time
+	 * the players were caught up on them: they are caught up again at the start following a change
+	 */
+	public static readonly COOKING_RECIPE_ENTITLEMENT_RULES = new SettingClassString(
+		"cookingRecipeEntitlementRules",
+		(): Promise<string> => Promise.resolve("")
+	);
+
+	/**
+	 * When the sky calendar started to watch the fireballs, in milliseconds (0 = not started)
+	 */
+	public static readonly SKY_FIREBALL_WATCH_START = new SettingClassNumber(
+		"skyFireballWatchStart",
+		(): Promise<number> => Promise.resolve(0)
+	);
+
+	/**
+	 * Whether the fireballs which fell before the watch started were recorded (0 = not yet, 1 = done)
+	 */
+	public static readonly SKY_FIREBALL_HISTORY_RECORDED = new SettingClassNumber(
+		"skyFireballHistoryRecorded",
+		(): Promise<number> => Promise.resolve(0)
 	);
 
 	/**

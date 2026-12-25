@@ -4,7 +4,7 @@ import {
 import type { ModelStatic } from "sequelize";
 import { createConnection } from "mariadb";
 import {
-	CoreTestEnvironment, loadProductionModule, setupCoreForTests
+	CoreTestEnvironment, loadProductionModule, pinInertDailyMission, setupCoreForTests
 } from "../_coreSetup";
 import { getIntegrationDbConfig } from "../_setup";
 import type { Player as PlayerType } from "../../src/core/database/game/models/Player";
@@ -197,6 +197,7 @@ describe("Blacksmith enchantment transfer", () => {
 
 	beforeAll(async () => {
 		env = await setupCoreForTests("blacksmithenchanttransfer");
+		await pinInertDailyMission(env);
 		const models = env.crownicles.gameDatabase.sequelize.models;
 		Player = models.Player as ModelStatic<PlayerType>;
 		InventorySlot = models.InventorySlot as ModelStatic<InventorySlotType>;

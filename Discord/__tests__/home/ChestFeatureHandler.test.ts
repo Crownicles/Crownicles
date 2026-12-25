@@ -83,8 +83,11 @@ import {
 	ReactionCollectorHomeChestCloseReaction, ReactionCollectorHomeMenuReaction
 } from "../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import {
-	ItemCategory, ItemRarity
+	ItemCategory, ItemNature, ItemRarity
 } from "../../../Lib/src/constants/ItemConstants";
+import { COOKED_REMEDIES } from "../../../Lib/src/constants/AlterationConstants";
+import { InventoryCapacity } from "../../../Lib/src/types/HomeFeatures";
+import { supportItem } from "../mocks/DiscordRenderHarness";
 import { MainItemDetails } from "../../../Lib/src/types/MainItemDetails";
 import {
 	ActionRowBuilder, ContainerBuilder, TextDisplayBuilder
@@ -117,7 +120,7 @@ function createWeaponDetails(id: number, attack: number): MainItemDetails {
  */
 function createChestHomeData(options?: {
 	chestSlots?: { weapon: number; armor: number; object: number; potion: number };
-	inventoryCapacity?: { weapon: number; armor: number; object: number; potion: number };
+	inventoryCapacity?: InventoryCapacity;
 	chestItems?: { slot: number; category: ItemCategory; details: any }[];
 	depositableItems?: { slot: number; category: ItemCategory; details: any }[];
 	upgradeStation?: ReturnType<typeof createHomeData>["upgradeStation"];
@@ -136,7 +139,7 @@ function createChestHomeData(options?: {
 			depositableItems: options?.depositableItems ?? [],
 			slotsPerCategory: slots,
 			inventoryCapacity: options?.inventoryCapacity ?? {
-				weapon: 5, armor: 5, object: 5, potion: 5
+				weapon: 5, armor: 5, object: 5, potion: 5, remedyPocketFree: true
 			},
 			plantStorage: options?.plantStorage,
 			playerPlantSlots: options?.playerPlantSlots,
@@ -225,29 +228,6 @@ describe("ChestFeatureHandler", () => {
 			});
 			const option = handler.getMenuOption(ctx);
 			expect(option).toBeNull();
-		});
-	});
-
-	describe("getDescriptionLines", () => {
-		it("should return description when available", () => {
-			const ctx = createHandlerContext({
-				homeData: createChestHomeData()
-			});
-			const lines = handler.getDescriptionLines(ctx);
-			expect(lines).toHaveLength(1);
-			expect(lines[0]).toContain("commands:report.city.homes.chest.available");
-		});
-
-		it("should return empty array when not available", () => {
-			const ctx = createHandlerContext({
-				homeData: createChestHomeData({
-					chestSlots: {
-						weapon: 0, armor: 0, object: 0, potion: 0
-					}
-				})
-			});
-			const lines = handler.getDescriptionLines(ctx);
-			expect(lines).toHaveLength(0);
 		});
 	});
 
@@ -402,11 +382,41 @@ describe("ChestFeatureHandler", () => {
 			expect(menuId).toContain(HomeMenuIds.CHEST_CATEGORY_DETAIL_PREFIX);
 		});
 
+		it.each([false, true])("allows only remedies into the last free pocket, even at maximum capacity (full chest: %s)", async fullChest => {
+			const category = ItemCategory.POTION;
+			const potion = supportItem(category, 1, ItemNature.HEALTH, 10);
+			const remedy = {
+				...supportItem(category, 98, ItemNature.REMEDY), remedy: COOKED_REMEDIES.HERBAL_TEA
+			};
+			const ctx = createHandlerContext({
+				homeData: createChestHomeData({
+					chestSlots: { weapon: 3, armor: 3, object: 2, potion: 4 },
+					inventoryCapacity: { weapon: 3, armor: 3, object: 5, potion: 8, remedyPocketFree: true },
+					chestItems: Array.from({ length: fullChest ? 4 : 3 }, (_, index) => ({
+						slot: index + 1, category, details: index === 2 ? remedy : potion
+					})),
+					depositableItems: Array.from({ length: 8 }, (_, slot) => ({ slot, category, details: potion }))
+				})
+			});
+			const menus = createMockNestedMenus();
+			await handler.handleSubMenuSelection(ctx, `${HomeMenuIds.CHEST_CATEGORY_PREFIX}${category}`, createMockComponentInteraction() as never, menus as never);
+			const container: ContainerBuilder = menus.registerMenu.mock.calls[0][1].containers[0];
+			const buttons = container.components
+				.filter(component => component instanceof ActionRowBuilder)
+				.flatMap(row => row.components.map(button => button.data));
+			const withdrawals = buttons.filter(button => button.custom_id?.startsWith(HomeMenuIds.CHEST_WITHDRAW_PREFIX));
+			expect(withdrawals.filter(button => !button.disabled).map(button => button.custom_id))
+				.toEqual([`${HomeMenuIds.CHEST_WITHDRAW_PREFIX}${category}_3`]);
+			expect(withdrawals[2].label).toBe("11");
+			expect(buttons.some(button => button.custom_id?.startsWith(HomeMenuIds.CHEST_SWAP_SELECT_PREFIX))).toBe(fullChest);
+			expect(JSON.stringify(container.toJSON())).not.toContain("commands:report.city.homes.chest.inventoryFullLabel");
+		});
+
 		it("should offer a swap when the chest and inventory reserve are full", async () => {
 			const ctx = createHandlerContext({
 				homeData: createChestHomeData({
 					chestSlots: { weapon: 1, armor: 0, object: 0, potion: 0 },
-					inventoryCapacity: { weapon: 2, armor: 1, object: 1, potion: 1 },
+					inventoryCapacity: { weapon: 2, armor: 1, object: 1, potion: 1, remedyPocketFree: true },
 					chestItems: [{
 						slot: 1,
 						category: ItemCategory.WEAPON,
@@ -552,7 +562,7 @@ describe("ChestFeatureHandler", () => {
 					chestItems: [],
 					depositableItems: [],
 					slotsPerCategory: { weapon: 1, armor: 1, object: 1, potion: 1 },
-					inventoryCapacity: { weapon: 2, armor: 1, object: 1, potion: 1 }
+					inventoryCapacity: { weapon: 2, armor: 1, object: 1, potion: 1, remedyPocketFree: true }
 				} as never);
 			});
 			await handler.handleSubMenuSelection(ctx, `${HomeMenuIds.CHEST_WITHDRAW_PREFIX}${ItemCategory.WEAPON}_1`, createMockComponentInteraction() as never, menus as never);
