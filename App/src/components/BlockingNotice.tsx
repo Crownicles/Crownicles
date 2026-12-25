@@ -10,7 +10,9 @@ import { AuthStateEnum } from "@/src/authentication/AuthStateEnum";
 import {
 	FarewellEmblem, FarewellPage, useMotionLoop
 } from "@/src/design/Farewell";
-import { RotateCcw } from "@/src/design/FightIcons";
+import {
+	Download, RotateCcw
+} from "@/src/design/FightIcons";
 import {
 	Button, ButtonRow, Screen
 } from "@/src/design/Primitives";
@@ -20,6 +22,7 @@ import {
 } from "@/src/design/ThemeContext";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { i18n } from "@/src/translations/i18n";
+import { openAppUpdate } from "@/src/navigation/AppUpdate";
 
 const EMBLEM_EMOJI_SIZE = 56;
 const EMBLEM_BREATH_MS = 2_600;
@@ -29,19 +32,19 @@ const useStyles = createStyles(colors => ({ page: {
 } }));
 
 type Notice = {
-	icon: string; texts: string; description: string; canRetry: boolean; canLeave: boolean;
+	icon: string; texts: string; description: string; canRetry: boolean; canUpdate: boolean; canLeave: boolean;
 };
 
-/** A protocol mismatch cannot be retried away when the app is the one behind: the notice has no button then. */
+/** A protocol mismatch cannot be retried away when the app is the one behind: the notice leads to the store then. */
 const NOTICES: Partial<Record<AuthStateEnum, Notice>> = {
 	[AuthStateEnum.CONNECTION_ERROR]: {
-		icon: "quests.icon", texts: "unreachable", description: "app:common.connectionError", canRetry: true, canLeave: true
+		icon: "quests.icon", texts: "unreachable", description: "app:common.connectionError", canRetry: true, canUpdate: false, canLeave: true
 	},
 	[AuthStateEnum.APP_OUTDATED]: {
-		icon: "announcements.gift", texts: "appOutdated", description: "app:boot.appOutdated", canRetry: false, canLeave: false
+		icon: "announcements.gift", texts: "appOutdated", description: "app:boot.appOutdated", canRetry: false, canUpdate: true, canLeave: false
 	},
 	[AuthStateEnum.SERVER_OUTDATED]: {
-		icon: "other.gear", texts: "serverOutdated", description: "app:boot.serverOutdated", canRetry: true, canLeave: false
+		icon: "other.gear", texts: "serverOutdated", description: "app:boot.serverOutdated", canRetry: true, canUpdate: false, canLeave: false
 	}
 };
 
@@ -91,6 +94,7 @@ export function BlockingNotice({
 			description={i18n.t(notice.description)}
 		/>
 		{notice.canRetry ? <ActionBanner icon={RotateCcw} label={i18n.t("app:common.reconnect")} onPress={onRetry} /> : null}
+		{notice.canUpdate ? <ActionBanner icon={Download} label={i18n.t("app:boot.update")} onPress={openAppUpdate} /> : null}
 		{notice.canLeave ? <ButtonRow><Button onPress={onLeave}>{i18n.t("app:common.logout")}</Button></ButtonRow> : null}
 	</Screen></View>;
 }

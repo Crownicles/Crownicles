@@ -9,6 +9,7 @@ import {
 } from "@/src/assets/AssetsManager";
 import { applyServerBundle } from "@/src/translations/i18nLoader";
 import { RestApi } from "@/src/networking/RestApi";
+import { openAppUpdate } from "@/src/navigation/AppUpdate";
 import { fakeGameRules } from "@/src/testing/fakeGameRules";
 
 jest.mock("@/src/assets/AssetsManager", () => ({ AssetsManager: {
@@ -21,6 +22,7 @@ jest.mock("@/src/networking/RestApi", () => ({ RestApi: {
 	getCompatibility: jest.fn(),
 	knownIncompatibility: jest.fn()
 } }));
+jest.mock("@/src/navigation/AppUpdate", () => ({ openAppUpdate: jest.fn(() => Promise.resolve()) }));
 jest.mock("@/src/translations/i18n", () => ({ i18n: { t: (key: string): string => key } }));
 jest.mock("@/src/design/Primitives", () => {
 	const react = jest.requireActual("react");
@@ -68,6 +70,9 @@ describe("BootGate", () => {
 		await waitFor(() => expect(view.getByText("app:boot.appOutdated")).toBeTruthy());
 		expect(view.queryByText("route content")).toBeNull();
 		expect(view.queryByText("app:boot.retry")).toBeNull();
+		await fireEvent.press(view.getByText("app:boot.update"));
+		expect(openAppUpdate).toHaveBeenCalledTimes(1);
+		expect(view.getByText("app:boot.appOutdated")).toBeTruthy();
 	});
 
 	it("keeps a known refusal on screen when the root remounts, instead of starting the app again behind it", async () => {
@@ -88,6 +93,7 @@ describe("BootGate", () => {
 		const view = await renderGate();
 
 		await waitFor(() => expect(view.getByText("app:boot.serverOutdated")).toBeTruthy());
+		expect(view.queryByText("app:boot.update")).toBeNull();
 		fireEvent.press(view.getByText("app:boot.retry"));
 		await waitFor(() => expect(view.getByText("route content")).toBeTruthy());
 	});

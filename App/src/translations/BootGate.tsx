@@ -12,6 +12,7 @@ import { Theme } from "@/src/design/Theme";
 import { applyServerBundle } from "@/src/translations/i18nLoader";
 import { i18n } from "@/src/translations/i18n";
 import { RestApi } from "@/src/networking/RestApi";
+import { openAppUpdate } from "@/src/navigation/AppUpdate";
 import {
 	APP_COMPATIBILITY_STATUSES, AppOutdatedStatus
 } from "../../../WsPackets/src/AppCompatibility";
@@ -23,13 +24,13 @@ type BootState = "loading" | "ready" | "error" | AppOutdatedStatus;
 
 /** Only a server being updated can be waited out; an outdated app needs the store. */
 const OUTDATED_NOTICES: Record<AppOutdatedStatus, {
-	message: string; canRetry: boolean;
+	message: string; button: string; canRetry: boolean;
 }> = {
 	[APP_COMPATIBILITY_STATUSES.APP_OUTDATED]: {
-		message: "app:boot.appOutdated", canRetry: false
+		message: "app:boot.appOutdated", button: "app:boot.update", canRetry: false
 	},
 	[APP_COMPATIBILITY_STATUSES.SERVER_OUTDATED]: {
-		message: "app:boot.serverOutdated", canRetry: true
+		message: "app:boot.serverOutdated", button: "app:boot.retry", canRetry: true
 	}
 };
 
@@ -126,14 +127,14 @@ function useBoot(): {
 }
 
 function BootNotice({
-	message, onRetry, testID
+	message, button, onPress, testID
 }: {
-	message: string; onRetry?: () => void; testID?: string;
+	message: string; button: string; onPress: () => void; testID?: string;
 }): React.ReactNode {
 	const styles = useStyles();
 	return <View style={styles.container} testID={testID}>
 		<Text style={styles.text}>{i18n.t(message)}</Text>
-		{onRetry ? <Button variant="primary" onPress={onRetry}>{i18n.t("app:boot.retry")}</Button> : null}
+		<Button variant="primary" onPress={onPress}>{i18n.t(button)}</Button>
 	</View>;
 }
 
@@ -152,11 +153,11 @@ export function BootGate({ children }: PropsWithChildren): React.ReactNode {
 	} = useBoot();
 	if (isOutdated(state)) {
 		const notice = OUTDATED_NOTICES[state];
-		return <BootNotice message={notice.message} testID="boot-outdated" {...notice.canRetry ? { onRetry: retry } : {}} />;
+		return <BootNotice message={notice.message} button={notice.button} onPress={notice.canRetry ? retry : openAppUpdate} testID="boot-outdated" />;
 	}
 	switch (state) {
 		case "ready": return children;
-		case "error": return <BootNotice message="app:boot.error" onRetry={retry} />;
+		case "error": return <BootNotice message="app:boot.error" button="app:boot.retry" onPress={retry} />;
 		default: return <BootProgress />;
 	}
 }

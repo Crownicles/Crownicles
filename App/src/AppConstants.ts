@@ -6,6 +6,12 @@ export abstract class AppConstants {
 		TERMS: "https://crownicles.com/conditionsutilisation/"
 	} as const;
 
+	// Where the app is updated, tried in order: iOS only ships through TestFlight until it is on the App Store
+	static readonly UPDATE_URLS = {
+		IOS: ["itms-beta://beta.itunes.apple.com/v1/app/6817506959", "https://apps.apple.com/app/id6817506959"],
+		ANDROID: ["https://play.google.com/store/apps/details?id=com.crownicles.app"]
+	} as const;
+
 	// Signs the images players share outside the app
 	static readonly BRAND_NAME = "Crownicles";
 

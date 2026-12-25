@@ -18,6 +18,7 @@ import {
 	Coins as NativeCoins,
 	Compass as NativeCompass,
 	Crosshair as NativeCrosshair,
+	Download as NativeDownload,
 	Droplets as NativeDroplets,
 	Flag as NativeFlag,
 	Flame as NativeFlame,
@@ -112,6 +113,7 @@ export const Clock3 = iconComponent(NativeClock3);
 export const Coins = iconComponent(NativeCoins);
 export const Compass = iconComponent(NativeCompass);
 export const Crosshair = iconComponent(NativeCrosshair);
+export const Download = iconComponent(NativeDownload);
 export const KeyRound = iconComponent(NativeKeyRound);
 export const Droplets = iconComponent(NativeDroplets);
 export const Flame = iconComponent(NativeFlame);
