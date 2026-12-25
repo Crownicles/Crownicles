@@ -117,8 +117,9 @@ export function WorldMapContent({ packet }: { packet: MapRes }): ReactNode {
 	</Standing>;
 }
 
+/** The names are drawn on the picture: each language has its own. */
 function useMapQuery(): RequestState<MapRes> {
-	return useGameQuery(GAME_ENTITIES.MAP, () => GameClient.request(makeFromClientPacket(MapReq, { language: i18n.language }), MapRes));
+	return useGameQuery(GAME_ENTITIES.MAP, () => GameClient.request(makeFromClientPacket(MapReq, { language: i18n.language }), MapRes), i18n.language);
 }
 
 /**
@@ -128,7 +129,9 @@ function useMapQuery(): RequestState<MapRes> {
 function useConsultMap(): void {
 	const queryClient = useQueryClient();
 	useEffect(() => {
-		queryClient.refetchQueries({ queryKey: gameKey(GAME_ENTITIES.MAP) }, { cancelRefetch: false })
+		queryClient.refetchQueries({
+			queryKey: gameKey(GAME_ENTITIES.MAP), type: "active"
+		}, { cancelRefetch: false })
 			.catch(error => console.error("Failed to consult the map:", error));
 	}, [queryClient]);
 }

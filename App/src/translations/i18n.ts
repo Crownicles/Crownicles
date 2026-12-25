@@ -1,7 +1,6 @@
 // skipcq: JS-C1003 - i18next does not expose itself as an ES Module.
 import { mentionKeys } from "@/src/translations/ClosedMentions";
 import * as i18next from "i18next";
-import { Language } from "@/src/translations/Language";
 import { AppIcons } from "@/src/AppIcons";
 import { currentLanguage } from "@/src/translations/i18nLoader";
 
@@ -188,10 +187,6 @@ export class I18nCrownicles {
 			...options, returnObjects: true
 		});
 		return typeof value === "object" && value !== null && !Array.isArray(value) ? formatObjectTranslation(value) : {};
-	}
-
-	static async changeLanguage(language: Language): Promise<void> {
-		await i18next.changeLanguage(language);
 	}
 
 	/**

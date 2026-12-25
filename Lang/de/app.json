@@ -273,6 +273,10 @@
     },
     "accountDeleted": "Ihr Konto wurde gelöscht.",
     "sessionExpired": "Ihre Sitzung ist abgelaufen. Melden Sie sich wieder an, um Ihr Abenteuer fortzusetzen.",
+    "interrupted": {
+      "title": "Ihre Anmeldung wurde unterbrochen",
+      "detail": "Melden Sie sich erneut an, um fortzufahren. Falls Sie gerade ein Konto erstellt haben, wartet es auf Sie: Der Link aus der E-Mail hat es bestätigt."
+    },
     "loginFailed": "Fortfahren nicht möglich",
     "failures": {
       "denied": "Die Autorisierung wurde abgelehnt. Stimmen Sie der Freigabe Ihrer Identität zu, um das Königreich zu betreten.",
@@ -410,6 +414,12 @@
       "system": "System",
       "light": "Tag",
       "dark": "Nacht"
+    },
+    "language": {
+      "label": "Sprache",
+      "phone": "Sprache des Telefons",
+      "independent": "Diese Wahl gilt nur für die App: Die Sprache auf Discord bleibt unverändert.",
+      "failed": "Diese Sprache konnte nicht geladen werden. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
     },
     "travelAdvices": {
       "label": "Reisetipps",

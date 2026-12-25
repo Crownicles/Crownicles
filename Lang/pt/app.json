@@ -273,6 +273,10 @@
     },
     "accountDeleted": "Sua conta foi excluída.",
     "sessionExpired": "Sua sessão expirou. Entre novamente para retomar sua aventura.",
+    "interrupted": {
+      "title": "Seu login foi interrompido",
+      "detail": "Entre novamente para continuar. Se você tinha acabado de criar uma conta, ela está esperando por você: o link recebido por e-mail a confirmou."
+    },
     "loginFailed": "Não é possível continuar",
     "failures": {
       "denied": "A autorização foi recusada. Aceite compartilhar sua identidade para entrar no reino.",
@@ -410,6 +414,12 @@
       "system": "Sistema",
       "light": "Dia",
       "dark": "Noite"
+    },
+    "language": {
+      "label": "Idioma",
+      "phone": "Idioma do telefone",
+      "independent": "Esta escolha vale apenas para o aplicativo: o idioma do Discord não muda.",
+      "failed": "Não foi possível baixar este idioma. Verifique sua conexão e tente novamente."
     },
     "travelAdvices": {
       "label": "Conselhos de viagem",

@@ -17,7 +17,7 @@ import { useReducedMotion } from "@/src/store/useReducedMotion";
 import { useToastQueue } from "@/src/design/ToastQueue";
 import { UnitIcon } from "@/src/components/UnitIcon";
 import {
-	ArrowRight, ChevronDown, ChevronRight, CircleAlert, LucideIcon
+	Check, ArrowRight, ChevronDown, ChevronRight, CircleAlert, LucideIcon
 } from "@/src/design/FightIcons";
 import {
 	CountBadge, PendingMotion, Screen, usePressMotion
@@ -1462,6 +1462,35 @@ export function ChoiceRow({
 		</View>
 		{children}
 	</View>;
+}
+
+/** One of the answers to a single choice, too many for a segmented control: the one in force is ticked. */
+export function OptionRow({
+	label, emblem, selected, pending = false, onPress, testID
+}: {
+	label: string; emblem?: ReactNode; selected: boolean; pending?: boolean; onPress: () => void; testID?: string;
+}): ReactNode {
+	const styles = useStyles();
+	const colors = useColors();
+	return <Pressable
+		accessibilityRole="radio"
+		accessibilityLabel={label}
+		accessibilityState={{
+			checked: selected, busy: pending
+		}}
+		{...testID === undefined ? {} : { testID }}
+		onPress={(): void => {
+			Sounds.play("notch");
+			onPress();
+		}}
+		style={({ pressed }): object[] => entryHeaderStyle(styles, {
+			expanded: false, highlighted: false, dimmed: false, compact: true
+		}, pressed)}
+	>
+		<EntryHeading emblem={emblem} label={label} />
+		{pending ? <ActivityIndicator size="small" color={colors.muted} /> : null}
+		{selected && !pending ? <Check size={18} color={colors.ink} /> : null}
+	</Pressable>;
 }
 
 /** Android draws the knob in its own teal when it is not given a colour; iOS already draws it white, with its shadow. */

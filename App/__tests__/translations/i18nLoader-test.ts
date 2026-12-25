@@ -5,6 +5,7 @@ import { applyServerBundle } from "@/src/translations/i18nLoader";
 import { fakeGameRules } from "@/src/testing/fakeGameRules";
 import { gameRules } from "@/src/rules/GameRules";
 import frenchApp from "../../../Lang/fr/app.json";
+import germanApp from "../../../Lang/de/app.json";
 
 const rules = fakeGameRules;
 
@@ -25,14 +26,17 @@ describe("i18n loader", () => {
 		expect(i18n.t("app:auth.caption")).toBe(frenchApp.auth.caption);
 	});
 
-	it("falls back to the embedded French resource for a non-French bundle", async () => {
+	it("falls back to the app's own words in the same language, then to English for the game's", async () => {
 		applyServerBundle({
 			language: "en", namespaces: { app: { auth: { title: "The kingdom awaits" } } }, icons: {}, rules
 		});
-		await changeLanguage("en");
+		await changeLanguage("de");
 
-		expect(i18n.t("app:auth.title")).toBe("The kingdom awaits");
-		expect(i18n.t("app:auth.caption")).toBe(frenchApp.auth.caption);
+		expect(i18n.t("app:auth.caption")).toBe(germanApp.auth.caption);
+		applyServerBundle({
+			language: "en", namespaces: { models: { onlyInEnglish: "Only in English" } }, icons: {}, rules
+		});
+		expect(i18n.t("models:onlyInEnglish")).toBe("Only in English");
 	});
 
 	it("merges repeated server bundles without discarding earlier keys", () => {

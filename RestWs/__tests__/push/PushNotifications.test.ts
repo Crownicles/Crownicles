@@ -173,6 +173,7 @@ function fakeDispatch(connected: boolean, results: Record<string, string> = {}, 
 		}),
 		playerName: names,
 		playerLanguage: vi.fn(() => Promise.resolve("fr" as const)),
+		appLanguage: () => undefined,
 		isConnected: () => connected,
 		isInForeground: () => foreground,
 		showLive: vi.fn(),
@@ -211,6 +212,13 @@ describe("delivering a notification", () => {
 		expect(dispatch.playerLanguage).toHaveBeenCalledWith(PLAYER);
 		expect(dispatch.showLive).toHaveBeenCalledOnce();
 		expect(dispatch.pushed).toEqual([]);
+	});
+
+	it("shows it in the language of the open app, whatever the devices and the account speak", async () => {
+		const dispatch = {...fakeDispatch(true), appLanguage: () => "en" as const};
+		await dispatchAppNotification(delivery([IPHONE]), dispatch);
+		expect(dispatch.showLive).toHaveBeenCalledWith(PLAYER, expect.objectContaining({title: "Kicked out of the guild"}));
+		expect(dispatch.playerLanguage).not.toHaveBeenCalled();
 	});
 
 	it("keeps every device quiet while the player is looking at the app, which shows it", async () => {

@@ -273,6 +273,10 @@
     },
     "accountDeleted": "Your account has been deleted.",
     "sessionExpired": "Your session has expired. Log back in to resume your adventure.",
+    "interrupted": {
+      "title": "Your sign-in was interrupted",
+      "detail": "Sign in again to continue. If you had just created an account, it is waiting for you: the link you received by email confirmed it."
+    },
     "loginFailed": "Unable to continue",
     "failures": {
       "denied": "Authorization was denied. Agree to share your identity to join the kingdom.",
@@ -410,6 +414,12 @@
       "system": "System",
       "light": "Day",
       "dark": "Night"
+    },
+    "language": {
+      "label": "Language",
+      "phone": "Phone language",
+      "independent": "This choice only applies to the app: the language used on Discord stays the same.",
+      "failed": "This language could not be downloaded. Check your connection, then try again."
     },
     "travelAdvices": {
       "label": "Travel tips",

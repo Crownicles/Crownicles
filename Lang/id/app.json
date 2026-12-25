@@ -273,6 +273,10 @@
     },
     "accountDeleted": "Akunmu telah dihapus.",
     "sessionExpired": "Sesimu telah berakhir. Masuk lagi untuk melanjutkan petualanganmu.",
+    "interrupted": {
+      "title": "Proses masukmu terputus",
+      "detail": "Masuk lagi untuk melanjutkan. Jika kamu baru saja membuat akun, akun itu menunggumu: tautan yang diterima lewat email telah mengonfirmasinya."
+    },
     "loginFailed": "Tidak dapat melanjutkan",
     "failures": {
       "denied": "Izin ditolak. Setujui berbagi identitasmu untuk memasuki kerajaan.",
@@ -410,6 +414,12 @@
       "system": "Sistem",
       "light": "Siang",
       "dark": "Malam"
+    },
+    "language": {
+      "label": "Bahasa",
+      "phone": "Bahasa ponsel",
+      "independent": "Pilihan ini hanya berlaku untuk aplikasi: bahasa di Discord tidak berubah.",
+      "failed": "Bahasa ini tidak dapat diunduh. Periksa koneksimu, lalu coba lagi."
     },
     "travelAdvices": {
       "label": "Saran perjalanan",

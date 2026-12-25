@@ -80,6 +80,15 @@
           "color": "#B95E4B"
         }
       ],
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": ["fr", "en", "de", "es", "it", "pt-BR", "id"],
+            "android": ["fr", "en", "de", "es", "it", "pt-BR", "id"]
+          }
+        }
+      ],
       "./plugins/withAndroidReleaseSigning",
       "./plugins/withAndroidReleaseOptimizations",
       "./plugins/withGameServices"

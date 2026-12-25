@@ -4,12 +4,14 @@ import React, {
 import {
 	ActivityIndicator, Text, View
 } from "react-native";
-import {
-	AssetsManager, CachedBundle
-} from "@/src/assets/AssetsManager";
 import { Button } from "@/src/design/Primitives";
 import { Theme } from "@/src/design/Theme";
-import { applyServerBundle } from "@/src/translations/i18nLoader";
+import {
+	applyServerBundle, currentLanguage
+} from "@/src/translations/i18nLoader";
+import {
+	loadTexts, usePhoneLanguage
+} from "@/src/translations/LanguageChange";
 import { i18n } from "@/src/translations/i18n";
 import { RestApi } from "@/src/networking/RestApi";
 import { openAppUpdate } from "@/src/navigation/AppUpdate";
@@ -50,32 +52,6 @@ const useStyles = createStyles(colors => ({
 	}
 }));
 
-/** Right after an update the cached texts lack the new ones: they only serve when the server cannot be reached. */
-async function fetchTexts(cached: CachedBundle | null): Promise<CachedBundle> {
-	try {
-		return await AssetsManager.syncBundle("fr", cached);
-	}
-	catch (error) {
-		if (cached) {
-			return cached;
-		}
-		throw error;
-	}
-}
-
-/** Hands over the texts to start with, then the refreshed ones when it started from those already on the device. */
-async function loadTexts(onTexts: (texts: CachedBundle) => void): Promise<void> {
-	const cached = await AssetsManager.loadCachedBundle("fr");
-	if (!cached || !AssetsManager.isUpToApp(cached)) {
-		onTexts(await fetchTexts(cached));
-		return;
-	}
-	onTexts(cached);
-	AssetsManager.syncBundle("fr", cached)
-		.then(onTexts)
-		.catch(error => console.warn("Failed to revalidate cached translation bundle:", error));
-}
-
 function isOutdated(state: BootState): state is AppOutdatedStatus {
 	return state in OUTDATED_NOTICES;
 }
@@ -103,7 +79,7 @@ function useBoot(): {
 			}
 		};
 		const settle = (next: BootState): void => whileActive(() => setState(previous => isOutdated(previous) ? previous : next));
-		loadTexts(texts => whileActive(() => applyServerBundle(texts.bundle)))
+		loadTexts(currentLanguage(), texts => whileActive(() => applyServerBundle(texts.bundle)))
 			.then(() => settle("ready"))
 			.catch((error: unknown) => {
 				console.error("Failed to load translation bundle:", error);
@@ -151,6 +127,7 @@ export function BootGate({ children }: PropsWithChildren): React.ReactNode {
 	const {
 		state, retry
 	} = useBoot();
+	usePhoneLanguage();
 	if (isOutdated(state)) {
 		const notice = OUTDATED_NOTICES[state];
 		return <BootNotice message={notice.message} button={notice.button} onPress={notice.canRetry ? retry : openAppUpdate} testID="boot-outdated" />;

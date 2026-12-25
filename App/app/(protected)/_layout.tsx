@@ -26,6 +26,7 @@ import {
 } from "@/src/components/BlockingNotice";
 import { GameAudio } from "@/src/audio/GameAudio";
 import { GameServicesLifecycle } from "@/src/gameServices/GameServicesLifecycle";
+import { useLanguage } from "@/src/translations/LanguageChange";
 import { useAppPresence } from "@/src/networking/AppPresence";
 
 const useStyles = createStyles(colors => ({
@@ -107,15 +108,19 @@ function AuthenticatedContent({ state }: { state: AuthStateEnum }): React.ReactE
 	);
 }
 
-function AuthenticatedLayout({ state }: { state: AuthStateEnum }): React.ReactElement {
-	useAppPresence(state);
+function AuthenticatedLayout({
+	state, language
+}: {
+	state: AuthStateEnum; language: string;
+}): React.ReactElement {
+	useAppPresence(state, language);
 	return (
 		<SafeAreaProvider>
 			<GameQueryProvider authState={state}>
 				<GameServicesLifecycle authState={state} />
 				<GameAudio />
 				<CollectorsProvider authState={state}>
-					<AuthenticatedContent state={state} />
+					<AuthenticatedContent key={language} state={state} />
 				</CollectorsProvider>
 			</GameQueryProvider>
 		</SafeAreaProvider>
@@ -124,6 +129,7 @@ function AuthenticatedLayout({ state }: { state: AuthStateEnum }): React.ReactEl
 
 export default function RootLayout(): React.ReactElement | null {
 	const authState = React.useContext(AuthContext);
+	const language = useLanguage();
 
 	if (isAuthPending(authState.state)) {
 		return null;
@@ -131,6 +137,7 @@ export default function RootLayout(): React.ReactElement | null {
 
 	if (isBlocking(authState.state)) {
 		return <BlockingNotice
+			key={language}
 			state={authState.state}
 			onRetry={authState.retry}
 			onLeave={(): void => {
@@ -143,5 +150,5 @@ export default function RootLayout(): React.ReactElement | null {
 		return <Redirect href="/login" />;
 	}
 
-	return <AuthenticatedLayout state={authState.state} />;
+	return <AuthenticatedLayout state={authState.state} language={language} />;
 }

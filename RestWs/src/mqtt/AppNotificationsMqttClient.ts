@@ -49,6 +49,7 @@ export class AppNotificationsMqttClient extends RestWsMqttClient {
 			push: (device, message): Promise<PushResult> => pushServices.send(device, message),
 			playerName: async (keycloakId): Promise<string | undefined> => await resolvePlayerName(keycloakId) ?? undefined,
 			playerLanguage,
+			appLanguage: (keycloakId): Language | undefined => WebSocketServer.languageOf(keycloakId),
 			isConnected: (keycloakId): boolean => WebSocketServer.isConnected(keycloakId),
 			isInForeground: (keycloakId): boolean => WebSocketServer.isInForeground(keycloakId),
 			showLive,

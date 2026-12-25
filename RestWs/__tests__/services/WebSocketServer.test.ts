@@ -292,4 +292,13 @@ describe("WebSocket session ownership", () => {
 		expect(socket.ping).toHaveBeenCalledTimes(2);
 		expect(WebSocketServer.isConnected(PLAYER)).toBe(true);
 	});
+
+	it("knows the language of the open app, once it said one the game is written in", async () => {
+		const socket = new SocketStub();
+		await connect(socket);
+		expect(WebSocketServer.languageOf(PLAYER)).toBeUndefined();
+		await send(socket, JSON.stringify({name: AppPresenceReq.wireName, data: {foreground: true, language: "de"}}));
+		await send(socket, JSON.stringify({name: AppPresenceReq.wireName, data: {foreground: true, language: "xx"}}));
+		expect(WebSocketServer.languageOf(PLAYER)).toBe("de");
+	});
 });

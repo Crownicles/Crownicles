@@ -273,6 +273,10 @@
     },
     "accountDeleted": "Il vostro account è stato eliminato.",
     "sessionExpired": "La vostra sessione è scaduta. Accedete di nuovo per riprendere la vostra avventura.",
+    "interrupted": {
+      "title": "Il vostro accesso è stato interrotto",
+      "detail": "Accedete di nuovo per continuare. Se avevate appena creato un account, vi sta aspettando: il link ricevuto via email lo ha confermato."
+    },
     "loginFailed": "Impossibile continuare",
     "failures": {
       "denied": "L'autorizzazione è stata negata. Accettate di condividere la vostra identità per raggiungere il regno.",
@@ -410,6 +414,12 @@
       "system": "Sistema",
       "light": "Giorno",
       "dark": "Notte"
+    },
+    "language": {
+      "label": "Lingua",
+      "phone": "Lingua del telefono",
+      "independent": "Questa scelta riguarda solo l'app: la lingua di Discord resta invariata.",
+      "failed": "Non è stato possibile scaricare questa lingua. Controllate la connessione e riprovate."
     },
     "travelAdvices": {
       "label": "Consigli di viaggio",
