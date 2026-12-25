@@ -7,7 +7,7 @@ import {
 import { Note } from "@/src/design/Primitives";
 import { formatMoney } from "@/src/display/Amounts";
 import {
-	formatDurationMinutes, MILLISECONDS_PER_MINUTE
+	formatDurationMinutes, formatTimeUntil, MILLISECONDS_PER_MINUTE
 } from "@/src/display/ItemEffects";
 import {
 	petIcon, petName
@@ -50,7 +50,7 @@ function FreedPetResult({ outcome }: { outcome: Extract<Outcome, { type: "freed"
 
 /** How long a newcomer still waits before taking a pet out of the shelter. */
 export function probationMessage(probationEndsAt: number): string {
-	return i18n.t("app:pet.management.probation", { duration: formatDurationMinutes((probationEndsAt - Date.now()) / MILLISECONDS_PER_MINUTE) });
+	return i18n.t("app:pet.management.probation", { duration: formatTimeUntil(probationEndsAt) });
 }
 
 /** Why Core turned a request down, or null when the outcome is a result worth its own sheet. */

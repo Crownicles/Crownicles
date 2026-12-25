@@ -8,6 +8,7 @@ import {
 import { PetNickname } from "@/src/components/PetNickname";
 import { PetFeedCollector } from "@/src/collectors/PetFeedCollector";
 import { PetSellCollector } from "@/src/collectors/PetSellCollector";
+import { PetManagementCollector } from "@/src/collectors/PetManagementCollector";
 import { PetSale } from "@/src/components/PetSale";
 import { PetOverview } from "@/src/components/PetCare";
 import { PetCaress } from "@/src/components/PetReaction";
@@ -30,6 +31,8 @@ import { PlayerSearchReq } from "ws-packets/src/fromClient/PlayerSearchReq";
 import { PlayerSearchRes } from "ws-packets/src/fromServer/common/PlayerSearchRes";
 import { fakeGameRules } from "@/src/testing/fakeGameRules";
 import { loadGameRules } from "@/src/rules/GameRules";
+import { ShelterReleaseTerms } from "ws-packets/src/objects/PetManagement";
+import { PetFreeReq } from "ws-packets/src/fromClient/PetManagementReq";
 import { GuildShelterRes } from "ws-packets/src/fromServer/pet/PetManagementRes";
 import { PetExpeditionReq } from "ws-packets/src/fromClient/PetExpeditionReq";
 import { PetRes } from "ws-packets/src/fromServer/pet/PetRes";
@@ -44,16 +47,18 @@ import {
 import { GameClient } from "@/src/networking/GameClient";
 
 const mockAnswerWithoutShowing = jest.fn();
+const mockTrack = jest.fn();
 jest.mock("expo-router", () => ({ useFocusEffect: jest.fn() }));
 jest.mock("@/src/networking/GameClient", () => ({ GameClient: { request: jest.fn() } }));
 jest.mock("@/src/collectors/CollectorsContext", () => ({ useCollectors: () => ({
-	track: jest.fn(), answerWithoutShowing: mockAnswerWithoutShowing
+	track: mockTrack, answerWithoutShowing: mockAnswerWithoutShowing
 }) }));
 jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 	getIcon: (): string => "", getIconOrNull: (): null => null
 } }));
 jest.mock("@/src/translations/i18n", () => ({ i18n: {
-	t: (key: string): string => key, tArray: (key: string, options?: { petName?: string }): string[] => [`${key}:${options?.petName}`]
+	t: (key: string, options?: { pet?: string }): string => key === "app:pet.management.freePet" ? `${key} ${options?.pet}` : key,
+	tArray: (key: string, options?: { petName?: string }): string[] => [`${key}:${options?.petName}`]
 } }));
 
 const PET = {
@@ -528,17 +533,51 @@ const TRANSFER = Object.assign(new ReactionCollectorCreation(), {
 	]
 });
 
+/** What the server offers to free: the player's own pet first, then the shelter. */
+const RELEASE = Object.assign(new ReactionCollectorCreation(), {
+	id: "release",
+	endTime: Date.now() + 60_000,
+	data: {
+		type: "petFreeSelect",
+		data: {
+			ownPet: PET,
+			shelterPets: [
+				{
+					petEntityId: 3, pet: PET
+				},
+				{
+					petEntityId: 4, pet: BOARDER
+				}
+			]
+		}
+	},
+	reactions: [
+		{
+			type: "petFreeSelect", data: { petEntityId: 2 }
+		},
+		{
+			type: "petFreeSelect", data: { petEntityId: 3 }
+		},
+		{
+			type: "petFreeSelect", data: { petEntityId: 4 }
+		},
+		{
+			type: "refuse", data: {}
+		}
+	]
+});
+
 type ShelterPet = typeof PET | typeof BOARDER;
 
 type ShelterState = {
-	ownPet: ShelterPet; boarders: ShelterPet[];
+	ownPet: ShelterPet; boarders: ShelterPet[]; releaseTerms?: ShelterReleaseTerms;
 };
 
 function shelterAnswers(client: QueryClient, state: ShelterState): void {
 	client.setQueryData(gameKey(GAME_ENTITIES.SHELTER), {
 		kind: "answer",
 		packet: Object.assign(new GuildShelterRes(), {
-			guildName: "Les Veilleurs", pets: state.boarders, maxCount: 6
+			guildName: "Les Veilleurs", pets: state.boarders, maxCount: 6, releaseTerms: state.releaseTerms
 		})
 	});
 	client.setQueryData(gameKey(GAME_ENTITIES.PET), {
@@ -595,6 +634,97 @@ describe("guild shelter", () => {
 		await waitFor(() => expect(screen.getAllByText(/^(Aster|models:pets:8)$/).map(node => node.props.children)).toEqual(["models:pets:8", "Aster"]));
 		expect(screen.queryByTestId("shelter-boarder-0")).toBeNull();
 		expect(screen.queryByText("app:pet.management.switch")).toBeNull();
+	});
+
+	it("asks the server to confirm the release of the boarder pressed, and of no other", async () => {
+		await renderShelter({
+			ownPet: PET, boarders: [PET, BOARDER], releaseTerms: { pets: [{ cost: 0 }, { cost: 0 }] }
+		});
+		jest.mocked(GameClient.request).mockResolvedValue({
+			kind: "answer", packet: RELEASE
+		});
+		await fireEvent.press(screen.getByText("models:pets:8"));
+		await fireEvent.press(screen.getByText(/^app:pet.management.freePet/));
+		await waitFor(() => expect(mockAnswerWithoutShowing).toHaveBeenCalledWith("release", 2));
+		expect(jest.mocked(GameClient.request).mock.calls[0][0]).toBeInstanceOf(PetFreeReq);
+		expect(screen.queryByTestId("shelter-boarder-1")).toBeNull();
+	});
+
+	it("lets the player choose again when the shelter moved since it was read", async () => {
+		await renderShelter({
+			ownPet: PET, boarders: [BOARDER]
+		});
+		jest.mocked(GameClient.request).mockResolvedValue({
+			kind: "answer", packet: RELEASE
+		});
+		await fireEvent.press(screen.getByText("models:pets:8"));
+		await fireEvent.press(screen.getByText(/^app:pet.management.freePet/));
+		await waitFor(() => expect(mockTrack).toHaveBeenCalledWith(RELEASE));
+		expect(mockAnswerWithoutShowing).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		{
+			reason: "app:pet.management.freeProbation", terms: {
+				probationEndsAt: Date.now() + 3_600_000, cooldownEndsAt: Date.now() + 60_000, pets: [{ cost: 0 }]
+			}
+		},
+		{
+			reason: "app:pet.management.cooldown", terms: {
+				cooldownEndsAt: Date.now() + 3_600_000, pets: [
+					{
+						cost: 500, missingMoney: 20
+					}
+				]
+			}
+		},
+		{
+			reason: "app:pet.management.missingMoney", terms: { pets: [
+				{
+					cost: 500, missingMoney: 20
+				}
+			] }
+		}
+	])("writes why a boarder cannot be freed before anything is pressed: $reason", async ({
+		reason, terms
+	}) => {
+		await renderShelter({
+			ownPet: PET, boarders: [BOARDER], releaseTerms: terms
+		});
+		await fireEvent.press(screen.getByText("models:pets:8"));
+		expect(screen.getByText(reason)).toBeTruthy();
+		await fireEvent.press(screen.getByText(/^app:pet.management.freePet/));
+		expect(GameClient.request).not.toHaveBeenCalled();
+	});
+
+	it("names the pet, says the release is final and what it costs before confirming", async () => {
+		const confirmation = (freeCost: number): ReactionCollectorCreation => Object.assign(new ReactionCollectorCreation(), {
+			id: "confirm",
+			endTime: Date.now() + 60_000,
+			data: {
+				type: "petFreeConfirm", data: {
+					pet: {
+						petTypeId: 1, petSex: "m", petNickname: "Aster"
+					}, freeCost, isFromShelter: true
+				}
+			},
+			reactions: [
+				{
+					type: "accept", data: {}
+				}, {
+					type: "refuse", data: {}
+				}
+			]
+		});
+		const onChoose = jest.fn();
+		const view = await render(<PetManagementCollector collector={confirmation(500)} onChoose={onChoose} submitting={false} />);
+		expect(screen.getByText("app:pet.management.freePet Aster")).toBeTruthy();
+		expect(screen.getByText("app:pet.management.irreversible")).toBeTruthy();
+		expect(screen.getByText("500")).toBeTruthy();
+		await view.rerender(<PetManagementCollector collector={confirmation(0)} onChoose={onChoose} submitting={false} />);
+		expect(screen.getByText("app:city.free")).toBeTruthy();
+		await fireEvent.press(screen.getByText(/app:pet.management.confirmFree/));
+		expect(onChoose).toHaveBeenCalledWith(0);
 	});
 
 	it("names the guild of an empty shelter, which the server answers without", async () => {

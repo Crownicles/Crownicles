@@ -12,6 +12,9 @@ import {
 	PET_MANAGEMENT_DATA_KINDS, PET_MANAGEMENT_REACTION_KINDS, ReactionCollectorDataOf
 } from "ws-packets/src/fromServer/collectors";
 import { OwnedPet } from "ws-packets/src/objects/OwnedPet";
+import {
+	ShelterPet, ShelterReleaseTerms
+} from "ws-packets/src/objects/PetManagement";
 import { GameClient } from "@/src/networking/GameClient";
 import { useOwnGuild } from "@/src/store/useGuild";
 import { useGameQuery } from "@/src/store/useGameQuery";
@@ -22,12 +25,14 @@ import {
 } from "@/src/store/useInventoryMenus";
 import { GameQueryContent } from "@/src/components/GameQueryContent";
 import {
-	EmptyState, Note, SectionHeader
+	Button, ButtonRow, EmptyState, Note, SectionHeader
 } from "@/src/design/Primitives";
 import {
-	ActionBanner, ExpandableEntry, ExpandableList, Lock, Refusal, Standing
+	ActionBanner, ExpandableEntry, ExpandableList, Lock, LockHint, Refusal, Standing
 } from "@/src/design/Sections";
-import { ArrowRight } from "@/src/design/FightIcons";
+import {
+	ArrowRight, Clock3, LogOut
+} from "@/src/design/FightIcons";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import {
 	ExpandedEntry, useExpandedEntry
@@ -38,7 +43,13 @@ import {
 	petIcon, petMood, petName, petRarity, petTitle
 } from "@/src/display/PetDisplay";
 import { i18n } from "@/src/translations/i18n";
-import { petManagementPacketRefusal } from "@/src/collectors/PetManagementOutcome";
+import {
+	petManagementPacketRefusal, probationMessage
+} from "@/src/collectors/PetManagementOutcome";
+import { formatMoney } from "@/src/display/Amounts";
+import { formatTimeUntil } from "@/src/display/ItemEffects";
+import { CLAIMABLES_TICK_MS } from "@/src/store/useClaimables";
+import { useCurrentTime } from "@/src/store/useCurrentTime";
 
 export const PET_MANAGEMENT_MENUS = {
 	TRANSFER: {
@@ -49,10 +60,12 @@ export const PET_MANAGEMENT_MENUS = {
 	}
 } satisfies Record<string, CommandMenu>;
 
-/** What the player pressed, before the server says which reaction carries it out. */
-type Transfer = { kind: "deposit" } | {
-	kind: "boarder"; slot: number; pet: OwnedPet;
+type Boarder = {
+	slot: number; pet: OwnedPet;
 };
+
+/** What the player pressed, before the server says which reaction carries it out. */
+type Transfer = { kind: "deposit" } | { kind: "boarder" } & Boarder;
 
 type TransferData = ReactionCollectorDataOf<typeof PET_MANAGEMENT_DATA_KINDS.TRANSFER>["data"];
 
@@ -75,12 +88,26 @@ function takesBoarder(reaction: ReactionCollectorCreation["reactions"][number], 
 		&& reaction.data.petEntityId === petEntityId;
 }
 
-function boarderReaction(collector: ReactionCollectorCreation, shelter: TransferData, transfer: Extract<Transfer, { kind: "boarder" }>): number | null {
-	const boarder = shelter.shelterPets[transfer.slot];
-	if (!boarder || petSignature(transfer.pet) !== petSignature(boarder.pet)) {
+/** The identifier of the pressed boarder, unless another pet took its place meanwhile. */
+function boarderEntityId(shelterPets: ShelterPet[], pressed: Boarder): number | null {
+	const boarder = shelterPets[pressed.slot];
+	return boarder && petSignature(pressed.pet) === petSignature(boarder.pet) ? boarder.petEntityId : null;
+}
+
+function boarderReaction(collector: ReactionCollectorCreation, shelter: TransferData, pressed: Boarder): number | null {
+	const petEntityId = boarderEntityId(shelter.shelterPets, pressed);
+	return petEntityId === null ? null : reactionOrNull(collector.reactions.findIndex(reaction => takesBoarder(reaction, petEntityId)));
+}
+
+/** The reaction that asks to confirm the release of a boarder, or nothing when the shelter moved and the player must choose again. */
+function releaseReaction(collector: ReactionCollectorCreation, pressed: Boarder): number | null {
+	if (collector.data.type !== PET_MANAGEMENT_DATA_KINDS.FREE_SELECT) {
 		return null;
 	}
-	return reactionOrNull(collector.reactions.findIndex(reaction => takesBoarder(reaction, boarder.petEntityId)));
+	const petEntityId = boarderEntityId(collector.data.data.shelterPets, pressed);
+	return petEntityId === null
+		? null
+		: reactionOrNull(collector.reactions.findIndex(reaction => reaction.type === PET_MANAGEMENT_REACTION_KINDS.FREE_SELECT && reaction.data.petEntityId === petEntityId));
 }
 
 /** The reaction to answer with, or nothing when the shelter moved and the player must choose again. */
@@ -115,12 +142,12 @@ function PetEntry({
 }
 
 type ShelterProps = {
-	ownPet?: OwnedPet; boarders: OwnedPet[]; guildName?: string; maxCount?: number;
+	ownPet?: OwnedPet; boarders: OwnedPet[]; guildName?: string; maxCount?: number; releaseTerms?: ShelterReleaseTerms;
 };
 
 /** What the shelter rows share: which one is unfolded, and how a pet is moved from there. */
 type ShelterActions = {
-	unfolding: ExpandedEntry<string>; pending: boolean; transfer: (target: Transfer) => void; onDismissed: () => void;
+	unfolding: ExpandedEntry<string>; pending: boolean; transfer: (target: Transfer) => void; release: (boarder: Boarder) => void; onDismissed: () => void;
 };
 
 function shelterLock({
@@ -156,11 +183,44 @@ function OwnPetSection({
 	/></ExpandableList>;
 }
 
-function BoardersSection({
-	boarders, hasOwnPet, actions
+/** Why a boarder cannot be freed yet, in the order Core enforces it. */
+function releaseLock(terms: ShelterReleaseTerms, slot: number, now: number): Lock | undefined {
+	if (terms.probationEndsAt !== undefined && terms.probationEndsAt > now) {
+		return {
+			reason: i18n.t("app:pet.management.freeProbation", { duration: formatTimeUntil(terms.probationEndsAt) }), icon: Clock3
+		};
+	}
+	if (terms.cooldownEndsAt !== undefined && terms.cooldownEndsAt > now) {
+		return {
+			reason: i18n.t("app:pet.management.cooldown", { duration: formatTimeUntil(terms.cooldownEndsAt) }), icon: Clock3
+		};
+	}
+	const missingMoney = terms.pets[slot]?.missingMoney;
+	return missingMoney ? { reason: i18n.t("app:pet.management.missingMoney", { money: formatMoney(missingMoney) }) } : undefined;
+}
+
+/** Letting a boarder go for good, under what is done every day with it; the server then asks to confirm. */
+function BoarderRelease({
+	boarder, terms, actions
 }: {
-	boarders: OwnedPet[]; hasOwnPet: boolean; actions: ShelterActions;
+	boarder: Boarder; terms?: ShelterReleaseTerms; actions: ShelterActions;
 }): ReactNode {
+	const now = useCurrentTime(CLAIMABLES_TICK_MS);
+	const lock = terms && releaseLock(terms, boarder.slot, now);
+	return <>
+		<ButtonRow><Button variant="danger" icon={LogOut} disabled={actions.pending || lock !== undefined} onPress={(): void => actions.release(boarder)}>
+			{i18n.t("app:pet.management.freePet", { pet: petName(boarder.pet) })}
+		</Button></ButtonRow>
+		{lock ? <LockHint lock={lock} testID={`shelter-free-lock-${boarder.slot}`} /> : null}
+	</>;
+}
+
+function BoardersSection({
+	boarders, hasOwnPet, releaseTerms, actions
+}: Pick<ShelterProps, "boarders" | "releaseTerms"> & {
+	hasOwnPet: boolean; actions: ShelterActions;
+}): ReactNode {
+	const probation = releaseTerms?.probationEndsAt;
 	if (!boarders.length) {
 		return <ExpandableList><EmptyState>{i18n.t("app:pet.management.emptyShelter")}</EmptyState></ExpandableList>;
 	}
@@ -178,22 +238,30 @@ function BoardersSection({
 		onToggle={(): void => actions.unfolding.toggle(`boarder-${slot}`)}
 		onDismissed={actions.onDismissed}
 		testID={`shelter-boarder-${slot}`}
-		action={<ActionBanner
+		action={<><ActionBanner
 			icon={ArrowRight}
 			label={i18n.t(hasOwnPet ? "app:pet.management.switch" : "app:pet.management.withdraw", { pet: petName(pet) })}
 			pending={actions.pending}
+			{...probation === undefined ? {} : { lock: { reason: probationMessage(probation) } }}
 			onPress={(): void => actions.transfer({
 				kind: "boarder", slot, pet
 			})}
 			testID={`shelter-take-${slot}`}
-		/>}
+		/>
+		<BoarderRelease
+			boarder={{
+				slot, pet
+			}}
+			{...releaseTerms ? { terms: releaseTerms } : {}}
+			actions={actions}
+		/></>}
 	/>)}</ExpandableList>;
 }
 
 /** The shelter and the transfers it allows on one screen: a pet is moved from where it is shown. */
 function ShelterContent(props: ShelterProps): ReactNode {
 	const {
-		ownPet, boarders, guildName, maxCount
+		ownPet, boarders, guildName, maxCount, releaseTerms
 	} = props;
 	const unfolding = useExpandedEntry<string>();
 	const {
@@ -207,21 +275,23 @@ function ShelterContent(props: ShelterProps): ReactNode {
 		});
 	const full = shelterLock(props);
 	const confirmation = useAfterDismissal();
+
+	/*
+	 * The row folds back as soon as something is asked from it: once the shelter refreshes, its slot holds
+	 * another pet, and a sheet left open would offer to act on the wrong one. The request leaves once
+	 * the sheet is put away, so a window the server answers with is not lost behind it.
+	 */
+	const ask = (menu: CommandMenu, reactionOf: (collector: ReactionCollectorCreation) => number | null): void => {
+		confirmation.defer(() => {
+			open(menu, undefined, reactionOf).catch(console.error);
+		});
+		unfolding.collapse();
+	};
 	const actions: ShelterActions = {
 		unfolding,
 		pending,
-
-		/*
-		 * The row folds back as soon as the transfer is confirmed: once the shelter refreshes, its slot holds
-		 * another pet, and a sheet left open would offer to swap the pet just moved. The request leaves once
-		 * the sheet is put away, so a window the server answers with is not lost behind it.
-		 */
-		transfer: (target: Transfer): void => {
-			confirmation.defer(() => {
-				open(PET_MANAGEMENT_MENUS.TRANSFER, undefined, collector => transferReaction(collector, target)).catch(console.error);
-			});
-			unfolding.collapse();
-		},
+		transfer: (target): void => ask(PET_MANAGEMENT_MENUS.TRANSFER, collector => transferReaction(collector, target)),
+		release: (boarder): void => ask(PET_MANAGEMENT_MENUS.FREE, collector => releaseReaction(collector, boarder)),
 		onDismissed: confirmation.onDismissed
 	};
 	return <>
@@ -236,7 +306,7 @@ function ShelterContent(props: ShelterProps): ReactNode {
 		<SectionHeader first>{i18n.t("app:pet.management.ownPet")}</SectionHeader>
 		<OwnPetSection {...ownPet ? { ownPet } : {}} {...full ? { full } : {}} actions={actions} />
 		<SectionHeader action={{ hint: occupancy }}>{i18n.t("app:pet.management.boardersTitle")}</SectionHeader>
-		<BoardersSection boarders={boarders} hasOwnPet={ownPet !== undefined} actions={actions} />
+		<BoardersSection boarders={boarders} hasOwnPet={ownPet !== undefined} {...releaseTerms ? { releaseTerms } : {}} actions={actions} />
 		<Note>{i18n.t("app:pet.management.transferHint")}</Note>
 	</>;
 }
@@ -260,5 +330,6 @@ export function GuildShelter(): ReactNode {
 		boarders={data.pets}
 		guildName={data.guildName}
 		maxCount={data.maxCount}
+		{...data.releaseTerms ? { releaseTerms: data.releaseTerms } : {}}
 	/>}</GameQueryContent>;
 }

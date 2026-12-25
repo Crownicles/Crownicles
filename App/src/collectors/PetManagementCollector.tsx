@@ -20,7 +20,7 @@ type ManagementProps = {
 	collector: ReactionCollectorCreation; onChoose: (index: number) => void; submitting: boolean;
 };
 
-/** Letting a pet go is one irreversible question: its price and where the pet came from, then yes or no. */
+/** Letting a pet go is one irreversible question: which pet, from where and at what price, then yes or no. */
 function FreeConfirmation({
 	onClose, ...props
 }: ManagementProps & { onClose: () => void }): ReactNode {
@@ -28,15 +28,23 @@ function FreeConfirmation({
 	if (collector.data.type !== PET_MANAGEMENT_DATA_KINDS.FREE_CONFIRM) {
 		return null;
 	}
-	return <QuestionSheet caption={i18n.t("app:pet.eyebrow")} title={i18n.t("app:pet.management.free")} subtitle={expeditionPetName(collector.data.data.pet)} onClose={onClose}>
+	const {
+		pet, freeCost, isFromShelter
+	} = collector.data.data;
+	return <QuestionSheet
+		caption={i18n.t(isFromShelter ? "app:pet.management.shelter" : "app:pet.eyebrow")}
+		title={i18n.t("app:pet.management.freePet", { pet: expeditionPetName(pet) })}
+		onClose={onClose}
+	>
 		<Note>{i18n.t("app:pet.management.irreversible")}</Note>
 		<Figures items={[
 			{
-				caption: i18n.t("app:pet.management.origin"),
-				value: i18n.t(collector.data.data.isFromShelter ? "app:pet.management.shelter" : "app:pet.management.ownPet")
-			},
-			{
-				caption: i18n.t("app:pet.care.price"), value: formatNumber(collector.data.data.freeCost), unit: "money"
+				caption: i18n.t("app:pet.care.price"),
+				...freeCost > 0
+					? {
+						value: formatNumber(freeCost), unit: "money"
+					}
+					: { value: i18n.t("app:city.free") }
 			}
 		]} />
 		<CollectorChoices {...props} />

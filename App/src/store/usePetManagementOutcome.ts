@@ -34,6 +34,8 @@ export function usePetManagementOutcome(): OutcomeState {
 			GAME_ENTITIES.PROFILE,
 			GAME_ENTITIES.SHELTER,
 			GAME_ENTITIES.GUILD,
+			GAME_ENTITIES.GUILD_DOMAIN,
+			GAME_ENTITIES.GUILD_STORAGE,
 			GAME_ENTITIES.MISSIONS,
 			GAME_ENTITIES.REPORT
 		]) { queryClient.invalidateQueries({ queryKey: gameKey(entity) }).catch(console.error); }

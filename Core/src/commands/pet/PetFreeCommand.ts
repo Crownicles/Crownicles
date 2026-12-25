@@ -43,7 +43,9 @@ import {
 } from "../../core/utils/CommandUtils";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { SexTypeShort } from "../../../../Lib/src/constants/StringConstants";
-import { guildProbationEnd } from "../../core/utils/GuildJoinUtils";
+import {
+	getEffectiveCooldownRemainingTimeMs, getFreeCost, getMissingMoneyToFreePet, hasShelterAccess
+} from "../../core/utils/PetFreeUtils";
 import { PetUtils } from "../../core/utils/PetUtils";
 import {
 	GuildPet, GuildPets
@@ -56,49 +58,6 @@ import {
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
-
-
-/**
- * Send the number of milliseconds that remain before the player is allowed to free his pet
- * (a player cannot free pets too often)
- * @param player
- */
-function getCooldownRemainingTimeMs(player: Player): number {
-	return PetFreeConstants.FREE_COOLDOWN - (new Date().valueOf() - player.lastPetFree.valueOf());
-}
-
-/**
- * Whether the player is exempt from the pet free cooldown.
- * Guild chiefs and elders can free pets without waiting; base members keep the cooldown.
- * @param player
- * @param guild the player's guild (null if the player has no guild)
- */
-function isExemptFromPetFreeCooldown(player: Player, guild: Guild | null): boolean {
-	return guild !== null && guild.isChiefOrElder(player);
-}
-
-/**
- * Remaining pet free cooldown for the player, accounting for the chief/elder exemption.
- * @param player
- * @param guild the player's guild (null if the player has no guild)
- */
-function getEffectiveCooldownRemainingTimeMs(player: Player, guild: Guild | null): number {
-	return isExemptFromPetFreeCooldown(player, guild) ? 0 : getCooldownRemainingTimeMs(player);
-}
-
-/**
- * Returns the amount of money the player is missing to free his pet (0 if the player has enough money)
- * @param player
- * @param playerPet
- */
-function getMissingMoneyToFreePet(player: Player, playerPet: PetEntity): number {
-	if (!playerPet.isFeisty()) {
-		return 0;
-	}
-
-	// Money frozen by a debt at the notary cannot pay
-	return PetFreeConstants.FREE_FEISTY_COST - (player.isMoneyFrozen() ? 0 : player.money);
-}
 
 /**
  * Return true if the player is "lucky" and wins a meat piece for freeing his pet
@@ -157,7 +116,7 @@ async function commitFreedPet(
 
 	const snapshot: FreedPetSnapshot = {
 		luckyMeat,
-		freeCost: pet.isFeisty() ? PetFreeConstants.FREE_FEISTY_COST : 0,
+		freeCost: getFreeCost(pet),
 		petTypeId: pet.typeId,
 		petSex: pet.sex as SexTypeShort,
 		petNickname: pet.nickname
@@ -329,11 +288,6 @@ type ShelterFreeOutcome = ({ revalidated: true } & FreedPetSnapshot) | {
 	cooldownRemainingTimeMs?: number;
 	missingMoney?: number;
 };
-
-/** A member acts on the shelter of their guild once their probation is over */
-function hasShelterAccess(player: Player, guild: Guild): boolean {
-	return player.guildId === guild.id && guildProbationEnd(player, guild) === null;
-}
 
 /**
  * Inside-lock body for the "free a pet from the guild shelter" flow.
@@ -727,7 +681,7 @@ function handleSimplePetFreeFlow(
 		playerPet.typeId,
 		playerPet.sex as SexTypeShort,
 		playerPet.nickname,
-		playerPet.isFeisty() ? PetFreeConstants.FREE_FEISTY_COST : 0
+		getFreeCost(playerPet)
 	);
 
 	const endCallback = createSimplePetFreeEndCallback(player, playerPet);

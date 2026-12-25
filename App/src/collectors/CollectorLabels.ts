@@ -248,6 +248,9 @@ const ACCEPT_LABELS: Partial<Record<ReactionCollectorData["type"], ChoiceLabel>>
 	},
 	[REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT]: {
 		icon: "pveFights.startFight", key: "app:adventure.pveFight.start"
+	},
+	[PET_MANAGEMENT_DATA_KINDS.FREE_CONFIRM]: {
+		icon: "collectors.accept", key: "app:pet.management.confirmFree"
 	}
 };
 
