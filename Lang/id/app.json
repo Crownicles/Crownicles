@@ -642,7 +642,7 @@
       "lotteryEasy": "Hadiah kecil",
       "lotteryMedium": "Hadiah sedang",
       "lotteryHard": "Hadiah besar",
-      "destination": "{{destination}} ({{duration}})",
+      "destination": "{{destination}}\n{{duration}}",
       "destinationBiomes": "{{destination}}\n{{duration}} · {{biomes}}",
       "stayInCity": "Tetap di kota"
     },

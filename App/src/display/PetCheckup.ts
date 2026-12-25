@@ -7,7 +7,7 @@ import {
 	formatDurationMinutes, MILLISECONDS_PER_MINUTE
 } from "@/src/display/ItemEffects";
 import {
-	biomeName, isExpeditionLocationType
+	biomeName, knownBiomes
 } from "@/src/display/PetExpedition";
 import { i18n } from "@/src/translations/i18n";
 import { randomTranslation } from "@/src/translations/RandomTranslation";
@@ -26,24 +26,26 @@ function shortPet(typeId: number, sex: PetSex, nickname?: string): string {
 	});
 }
 
-/** The vet names the biomes as the expeditions do; one a newer server sends keeps its own name. */
-function locationType(type: string): string {
-	return isExpeditionLocationType(type) ? biomeName(type) : type;
-}
-
 /** The biomes the pet thrives in and the ones it distrusts, each named with its landscape emoji; neither when it adapts to every terrain. */
 export type ExpeditionAffinities = {
 	liked?: string;
 	disliked?: string;
 };
 
+/** The vet names the biomes as the expeditions do, and leaves out those of a newer server. */
 function locationList(types: string[] | undefined): string {
-	return (types ?? []).map(locationType).join(", ");
+	return knownBiomes(types ?? []).map(biomeName)
+		.join(", ");
 }
 
-function expeditionAffinities(pet: ShopPetCheckupRes): ExpeditionAffinities {
+/** Null when the pet has preferences this app cannot name: it must not be said to adapt to every terrain. */
+function expeditionAffinities(pet: ShopPetCheckupRes): ExpeditionAffinities | null {
 	const liked = locationList(pet.likedExpeditionTypes);
 	const disliked = locationList(pet.dislikedExpeditionTypes);
+	const hasPreferences = Boolean(pet.likedExpeditionTypes?.length || pet.dislikedExpeditionTypes?.length);
+	if (hasPreferences && !liked && !disliked) {
+		return null;
+	}
 	return {
 		...liked ? { liked } : {},
 		...disliked ? { disliked } : {}
@@ -89,7 +91,7 @@ export type PetCheckupSummary = {
 	feedInterval: string;
 	appetite: string;
 	fightEffects: string[];
-	expeditions: ExpeditionAffinities;
+	expeditions: ExpeditionAffinities | null;
 
 	/** What the pet can do on its own, which some events depend on. */
 	abilities: string;

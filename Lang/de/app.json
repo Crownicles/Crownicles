@@ -642,7 +642,7 @@
       "lotteryEasy": "Kleine Belohnung",
       "lotteryMedium": "Mittlere Belohnung",
       "lotteryHard": "Große Belohnung",
-      "destination": "{{destination}} ({{duration}})",
+      "destination": "{{destination}}\n{{duration}}",
       "destinationBiomes": "{{destination}}\n{{duration}} · {{biomes}}",
       "stayInCity": "In der Stadt bleiben"
     },

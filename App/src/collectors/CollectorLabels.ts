@@ -46,7 +46,9 @@ import {
 	petName, petShortField
 } from "@/src/display/PetDisplay";
 import { fightActionName } from "@/src/display/Fight";
-import { biomeName } from "@/src/display/PetExpedition";
+import {
+	biomeName, knownBiomes
+} from "@/src/display/PetExpedition";
 import {
 	destinationDuration, destinationName
 } from "@/src/display/Destinations";
@@ -555,10 +557,11 @@ const REACTION_LABEL_HANDLERS: Record<ReactionCollectorReaction["type"], Reactio
 	[REPORT_COLLECTOR_REACTION_KINDS.DESTINATION]: makeReactionHandler(REPORT_COLLECTOR_REACTION_KINDS.DESTINATION, reaction => {
 		const icon = AppIcons.getIconOrNull(`mapTypes.${reaction.data.mapTypeId}`);
 		const destination = destinationName(reaction.data);
-		return i18n.t(`app:collector.choices.${reaction.data.biomes.length > 0 ? "destinationBiomes" : "destination"}`, {
+		const biomes = knownBiomes(reaction.data.biomes);
+		return i18n.t(`app:collector.choices.${biomes.length > 0 ? "destinationBiomes" : "destination"}`, {
 			destination: icon ? `${icon} ${destination}` : destination,
 			duration: destinationDuration(reaction.data),
-			biomes: reaction.data.biomes.map(biomeName).join(", ")
+			biomes: biomes.map(biomeName).join(", ")
 		});
 	}),
 	[REPORT_COLLECTOR_REACTION_KINDS.STAY_IN_CITY]: () => withIcon("mapTypes.ci", i18n.t("app:collector.choices.stayInCity")),

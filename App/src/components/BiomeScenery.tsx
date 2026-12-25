@@ -44,11 +44,6 @@ const SPLIT = {
 const SECOND_BIOME_AREA = `${SPLIT.TOP},0 ${SCENE.WIDTH},0 ${SCENE.WIDTH},${SCENE.HEIGHT} ${SPLIT.BOTTOM},${SCENE.HEIGHT}`;
 const NIGHT_SHADE_OPACITY = 0.22;
 
-/** A newer server may name a biome this version has no image for: the choice then keeps its emoji. */
-export function hasBiomeScenery(biomes: readonly string[]): biomes is readonly ExpeditionLocationType[] {
-	return biomes.length > 0 && biomes.every(biome => Object.hasOwn(BIOME_IMAGES, biome));
-}
-
 /** The landscape of a place, filling its parent: two biomes share it along a diagonal, in the order received. */
 export function BiomeScenery({ biomes }: { biomes: readonly ExpeditionLocationType[] }): ReactNode {
 	const {

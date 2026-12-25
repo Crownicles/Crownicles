@@ -167,9 +167,7 @@ describe("what a commerce asks once an item is paid for", () => {
 				reactions: [
 					{
 						type: SHOP_REACTION_KINDS.SKIP_MISSION_ENTRY,
-						data: {
-							mission: MISSION
-						}
+						data: { mission: MISSION }
 					},
 					{
 						type: SHOP_REACTION_KINDS.CLOSE, data: {}
@@ -312,5 +310,13 @@ describe("vet checkup", () => {
 		}} onContinue={jest.fn()} />);
 		expect(screen.getByText(/remarquable capacité d'adaptation/u)).toBeTruthy();
 		expect(screen.queryByText(/Prospère dans/u)).toBeNull();
+	});
+
+	it("says nothing of the terrains when the pet only has preferences this version cannot name", async () => {
+		await render(<ShopResultScreen result={{
+			kind: "checkup", packet: checkup({ likedExpeditionTypes: ["volcano"] })
+		}} onContinue={jest.fn()} />);
+		expect(screen.queryByText(/volcano/u)).toBeNull();
+		expect(screen.queryByText(/remarquable capacité d'adaptation/u)).toBeNull();
 	});
 });
