@@ -4,6 +4,8 @@ import {CoreTestEnvironment, loadProductionModule, pinInertDailyMission, runAllO
 import type {Player as PlayerType} from "../../src/core/database/game/models/Player";
 import type {Home as HomeType} from "../../src/core/database/game/models/Home";
 import type {CrowniclesPacket, PacketContext} from "../../../Lib/src/packets/CrowniclesPacket";
+import {OnboardingConstants} from "../../../Lib/src/constants/OnboardingConstants";
+import {RoyalLetterPacket} from "../../../Lib/src/packets/events/RoyalLetterPacket";
 
 type ViewPackets = typeof import("../../../Lib/src/packets/commands/CommandReportViewPacket");
 type ReportPackets = typeof import("../../../Lib/src/packets/commands/CommandReportPacket");
@@ -67,6 +69,11 @@ describe("adventure consultation and explicit city actions", () => {
 		return player;
 	}
 
+	async function setRoyalMail(player: PlayerType, mail: {royalLettersReceived: number; lastRoyalLetterAt?: Date}): Promise<void> {
+		const {PlayerMissionsInfos} = loadProductionModule<typeof import("../../src/core/database/game/models/PlayerMissionsInfo")>("core/database/game/models/PlayerMissionsInfo");
+		await (await PlayerMissionsInfos.getOfPlayer(player.id)).update(mail);
+	}
+
 	async function dispatch(player: PlayerType, packet: CrowniclesPacket): Promise<CrowniclesPacket[]> {
 		const response: CrowniclesPacket[] = [];
 		const context: PacketContext = {keycloakId: player.keycloakId, frontEndOrigin: "websocket", frontEndSubOrigin: "", webSocket: {}};
@@ -124,6 +131,7 @@ describe("adventure consultation and explicit city actions", () => {
 
 	it("only exposes readiness when a travelling player's event or arrival becomes due", async () => {
 		const player = await createPlayer("report-view-traveller");
+		await setRoyalMail(player, {royalLettersReceived: OnboardingConstants.ROYAL_MAIL.LETTERS});
 		await Player.update({insideCity: false, startTravelDate: new Date()}, {where: {id: player.id}});
 		await player.reload();
 		const before = player.toJSON();
@@ -139,6 +147,23 @@ describe("adventure consultation and explicit city actions", () => {
 			expect(blocking.getPlayerBlockingReason(player.keycloakId)).toEqual([]);
 			expect(collectors.getCollectorsOfPlayer(player.keycloakId)).toEqual([]);
 		}
+	});
+
+	it("hands the king's due letter over with the view, once, without making a report", async () => {
+		const player = await createPlayer("report-view-letter");
+		await Player.update({insideCity: false, startTravelDate: new Date()}, {where: {id: player.id}});
+		await player.reload();
+		await setRoyalMail(player, {royalLettersReceived: 0, lastRoyalLetterAt: new Date(0)});
+		const isLetter = (packet: CrowniclesPacket): boolean => packet.constructor.name === RoyalLetterPacket.name;
+		const moneyBefore = player.money;
+		const opened = await dispatch(player, new views.CommandReportViewReq());
+		expect(opened.filter(isLetter)).toEqual([expect.objectContaining({letter: 1, money: OnboardingConstants.ROYAL_MAIL.MONEY})]);
+		expect(opened.filter(packet => packet instanceof views.CommandReportViewRes)).toHaveLength(1);
+		const reopened = await dispatch(player, new views.CommandReportViewReq());
+		expect(reopened.filter(isLetter)).toEqual([]);
+		await player.reload();
+		expect(player.money).toBe(moneyBefore + OnboardingConstants.ROYAL_MAIL.MONEY);
+		expect(blocking.getPlayerBlockingReason(player.keycloakId)).toEqual([]);
 	});
 
 	it("returns to a passive city after closing an explicitly opened shop", async () => {
