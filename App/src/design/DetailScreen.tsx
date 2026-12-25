@@ -25,7 +25,6 @@ export function Page({
 }): ReactNode {
 	const paneRoot = usePaneRoot();
 
-
 	// Beside the page it was opened from, there is nothing to uncover.
 	return <SwipeBack onClose={onClose} still={paneRoot} {...overlay ? { overlay } : {}}>
 		<Screen reading={reading}>
