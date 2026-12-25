@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
 import { MainItem } from "ws-packets/src/objects/MainItem";
 import {
-	givenStats, isMainItem, itemEmoji, MAIN_ITEM_STATS, MainItemStatName, statValue, uncappedStatValue
+	givenStats, isMainItem, MAIN_ITEM_STATS, MainItemStatName, statValue, uncappedStatValue
 } from "@/src/components/InventoryItemRow";
 import {
 	StatColumns, StatDelta, StatLine
@@ -49,9 +49,15 @@ function ItemStatLine({
  * full value the player's level holds back. Anything else is already in the caption, so nothing is drawn.
  */
 export function ItemDetails({
-	item, reference
+	item, reference, tags
 }: {
-	item: ItemWithDetails; reference?: ItemWithDetails;
+	item: ItemWithDetails;
+	reference?: ItemWithDetails;
+
+	/** Which one each column is, when a find is weighed against what the player has; else the item worn against one kept aside. */
+	tags?: {
+		compared: string; shown: string;
+	};
 }): ReactNode {
 	if (!isMainItem(item)) {
 		return null;
@@ -65,10 +71,10 @@ export function ItemDetails({
 		{compared
 			? <StatColumns
 				compared={{
-					emoji: itemEmoji(compared), name: itemDisplayName(compared)
+					tag: tags?.compared ?? i18n.t("app:equipment.equipped"), name: itemDisplayName(compared)
 				}}
 				shown={{
-					emoji: itemEmoji(item), name: itemDisplayName(item)
+					tag: tags?.shown ?? i18n.t("app:equipment.reserve"), name: itemDisplayName(item)
 				}}
 			/>
 			: null}

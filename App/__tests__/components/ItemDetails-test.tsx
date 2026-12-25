@@ -130,8 +130,8 @@ describe("item details before a decision", () => {
 		};
 		await render(<ItemDetails item={WEAPON} reference={worn} />);
 		const [wornColumn, foundColumn] = screen.getAllByLabelText(/.+/).filter(element => element.props.accessible);
-		expect(wornColumn.props.accessibilityLabel).toBe(itemDisplayName(worn));
-		expect(foundColumn.props.accessibilityLabel).toBe(itemDisplayName(WEAPON));
+		expect(wornColumn.props.accessibilityLabel).toBe(`Porté, ${itemDisplayName(worn)}`);
+		expect(foundColumn.props.accessibilityLabel).toBe(`Réserve, ${itemDisplayName(WEAPON)}`);
 		expect(screen.getByText("20")).toBeTruthy();
 		expect(screen.getByText("25")).toBeTruthy();
 	});

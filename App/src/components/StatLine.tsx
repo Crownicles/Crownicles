@@ -7,11 +7,9 @@ import { formatSignedNumber } from "@/src/display/Amounts";
 import { Theme } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 import { TwemojiText } from "@/src/design/TwemojiText";
-import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 
 const DELTA_WIDTH = 52;
 const VALUE_WIDTH = 64;
-const COLUMN_EMOJI_SIZE = 20;
 
 const useStyles = createStyles(colors => ({
 	line: {
@@ -48,18 +46,26 @@ const useStyles = createStyles(colors => ({
 	columnHead: {
 		width: VALUE_WIDTH, alignItems: "flex-end"
 	},
+	columnTag: {
+		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, color: colors.muted
+	},
+	columnTagFresh: { color: colors.goldInk },
 	deltaHead: { width: DELTA_WIDTH }
 }));
 
-/** One column per item compared: its emoji heads the column of its values, the gap column stays unnamed. */
+/** One column per item compared, headed by which one it is: two shields share an emoji. The gap column stays unnamed. */
 export type StatColumn = {
-	emoji: string | null; name: string;
+	tag: string; name: string;
 };
 
-function StatColumnHead({ column }: { column: StatColumn }): ReactNode {
+function StatColumnHead({
+	column, fresh = false
+}: {
+	column: StatColumn; fresh?: boolean;
+}): ReactNode {
 	const styles = useStyles();
-	return <View style={styles.columnHead} accessible accessibilityLabel={column.name}>
-		{column.emoji ? <TwemojiIcon emoji={column.emoji} size={COLUMN_EMOJI_SIZE} /> : <Text style={styles.label} numberOfLines={1}>{column.name}</Text>}
+	return <View style={styles.columnHead} accessible accessibilityLabel={`${column.tag}, ${column.name}`}>
+		<Text style={[styles.columnTag, fresh && styles.columnTagFresh]} numberOfLines={1} adjustsFontSizeToFit>{column.tag}</Text>
 	</View>;
 }
 
@@ -72,7 +78,7 @@ export function StatColumns({
 	return <View style={styles.columns}>
 		<View style={styles.columnsLabel} />
 		<StatColumnHead column={compared} />
-		<StatColumnHead column={shown} />
+		<StatColumnHead column={shown} fresh />
 		<View style={styles.deltaHead} />
 	</View>;
 }

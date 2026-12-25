@@ -81,7 +81,7 @@ describe("ItemChoiceCollector", () => {
 		expect(screen.getByTestId("item-details")).toBeTruthy();
 		expect(screen.getByText("app:collector.item.sold:models:weapons.4")).toBeTruthy();
 
-		await fireEvent.press(screen.getByText("app:collector.item.keep:models:weapons.9"));
+		await fireEvent.press(screen.getByText("app:collector.item.take"));
 		expect(onChoose).toHaveBeenCalledWith(1);
 	});
 
@@ -123,10 +123,13 @@ describe("ItemAcceptCollector", () => {
 		expect(screen.getByText("app:collector.item.sold:models:weapons.3")).toBeTruthy();
 		expect(screen.getByText("app:collector.item.sold:models:weapons.9")).toBeTruthy();
 
+		expect(screen.getAllByText("app:collector.item.newTag")).toHaveLength(2);
+		expect(screen.getAllByText("app:collector.item.currentTag")).toHaveLength(2);
+
 		// Each consequence sits inside the choice it belongs to, so it cannot be read as the next one's.
-		within(screen.getByRole("button", { name: "app:collector.item.keep:models:weapons.9" })).getByText("app:collector.item.sold:models:weapons.3");
-		within(screen.getByRole("button", { name: "app:collector.item.keep:models:weapons.3" })).getByText("app:collector.item.sold:models:weapons.9");
-		await fireEvent.press(screen.getByText("app:collector.item.keep:models:weapons.3"));
+		within(screen.getByRole("button", { name: "app:collector.item.take" })).getByText("app:collector.item.sold:models:weapons.3");
+		within(screen.getByRole("button", { name: "app:collector.item.keep" })).getByText("app:collector.item.sold:models:weapons.9");
+		await fireEvent.press(screen.getByText("app:collector.item.keep"));
 		expect(onChoose).toHaveBeenCalledWith(1);
 	});
 

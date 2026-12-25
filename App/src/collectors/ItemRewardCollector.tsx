@@ -2,7 +2,7 @@ import {
 	ReactNode, useState
 } from "react";
 import {
-	StyleSheet, View
+	Text, View
 } from "react-native";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
@@ -13,12 +13,10 @@ import { soundOfFoundItem } from "@/src/audio/FoundSounds";
 import {
 	isPotionCategory, itemDisplayName
 } from "@/src/collectors/CollectorLabels";
-import {
-	EventJournal, usePlayerPseudo
-} from "@/src/collectors/EventOutcomeScreen";
+import { usePlayerPseudo } from "@/src/collectors/EventOutcomeScreen";
 import { useChooseOnce } from "@/src/collectors/ShopCollector";
 import {
-	inventoryItemDetails, inventoryItemEmblem, InventoryItemRow, isMainItem, itemEmoji
+	inventoryItemDetails, inventoryItemEmblem, isMainItem
 } from "@/src/components/InventoryItemRow";
 import { ItemDetails } from "@/src/components/ItemDetails";
 import { plainStory } from "@/src/display/Markdown";
@@ -26,17 +24,47 @@ import {
 	Note, Screen, SectionHeader
 } from "@/src/design/Primitives";
 import {
-	ActionBanner, Card, ExpandableEntry
+	ActionBanner, Card, ExpandableEntry, JournalEntry
 } from "@/src/design/Sections";
 import {
 	Check, Droplets
 } from "@/src/design/FightIcons";
 import { Theme } from "@/src/design/Theme";
+import { createStyles } from "@/src/design/ThemeContext";
+import { TwemojiText } from "@/src/design/TwemojiText";
 import { i18n } from "@/src/translations/i18n";
 
-const styles = StyleSheet.create({
-	banners: { gap: Theme.spacing.sm }
-});
+const useStyles = createStyles(colors => ({
+	banners: { gap: Theme.spacing.sm },
+	comparison: { marginTop: Theme.spacing.xl },
+	question: {
+		fontFamily: Theme.fonts.extraBold, fontSize: Theme.fontSize.hero, lineHeight: Theme.lineHeight.hero, letterSpacing: Theme.letterSpacing.hero, color: colors.ink
+	},
+	itemHead: {
+		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
+	},
+	item: {
+		gap: Theme.spacing.lg, padding: Theme.spacing.lg, borderWidth: 1, borderColor: colors.line, borderRadius: Theme.radius
+	},
+	newItem: {
+		borderColor: colors.gold, backgroundColor: colors.goldWash
+	},
+	itemBody: {
+		flex: 1, minWidth: 0
+	},
+	itemName: {
+		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, lineHeight: Theme.lineHeight.body, color: colors.ink
+	},
+	itemDetails: {
+		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted
+	},
+	tag: {
+		overflow: "hidden", paddingVertical: Theme.spacing.xs, paddingHorizontal: Theme.spacing.chipHorizontal, borderRadius: Theme.pillRadius, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, color: colors.muted, backgroundColor: colors.wash
+	},
+	newTag: {
+		color: colors.goldInk, backgroundColor: colors.paper
+	}
+}));
 
 type ItemRewardProps = {
 	collector: ReactionCollectorCreation;
@@ -48,15 +76,43 @@ function reactionIndex(collector: ReactionCollectorCreation, type: string): numb
 	return collector.reactions.findIndex(reaction => reaction.type === type);
 }
 
+/**
+ * An item with which of the two it is written on it: a find often looks like what it would replace. The way to
+ * keep it sits in its own card, so the choice is read where the item is.
+ */
+function TaggedItem({
+	item, fresh = false, children
+}: {
+	item: ItemWithDetails; fresh?: boolean; children?: ReactNode;
+}): ReactNode {
+	const styles = useStyles();
+	return <View style={[styles.item, fresh && styles.newItem]}><View style={styles.itemHead}>
+		{inventoryItemEmblem(item)}
+		<View style={styles.itemBody}>
+			<Text style={styles.itemName}>{itemDisplayName(item)}</Text>
+			<TwemojiText textStyle={styles.itemDetails}>{inventoryItemDetails(item)}</TwemojiText>
+		</View>
+		<Text style={[styles.tag, fresh && styles.newTag]}>{i18n.t(fresh ? "app:collector.item.newTag" : "app:collector.item.currentTag")}</Text>
+	</View>{children}</View>;
+}
+
 /** Discord posts the find on its own before asking anything: the item, with the stats it comes with. */
-function FoundItemJournal({ item }: { item: ItemWithDetails }): ReactNode {
+function FoundItemJournal({
+	item, question, children
+}: {
+	item: ItemWithDetails; question?: string; children?: ReactNode;
+}): ReactNode {
+	const styles = useStyles();
 	const pseudo = usePlayerPseudo();
-	return <EventJournal
-		emoji={itemEmoji(item) ?? undefined}
+	return <JournalEntry
+		reading
 		title={plainStory(i18n.t("commands:inventory.randomItemTitle", { pseudo }))}
-		story={`**${itemDisplayName(item)}**\n${inventoryItemDetails(item)}`}
+		effects={[]}
 		sound={soundOfFoundItem(item.rarity)}
-	/>;
+	>
+		{question ? <Text style={styles.question} accessibilityRole="header">{question}</Text> : null}
+		<TaggedItem item={item} fresh>{children}</TaggedItem>
+	</JournalEntry>;
 }
 
 /** The find's figures, each with what it wins or loses against the item it would replace. */
@@ -65,86 +121,57 @@ function FoundAgainst({
 }: {
 	found: ItemWithDetails; current: ItemWithDetails;
 }): ReactNode {
-	if (!isMainItem(found) || !isMainItem(current)) {
-		return null;
-	}
-	return <>
-		<Note>{i18n.t("app:collector.item.comparedTo", {
-			found: itemDisplayName(found), item: itemDisplayName(current)
-		})}</Note>
-		<ItemDetails item={found} reference={current} />
-	</>;
+	const styles = useStyles();
+	return isMainItem(found) && isMainItem(current)
+		? <View style={styles.comparison}><ItemDetails item={found} reference={current} tags={{
+			compared: i18n.t("app:collector.item.currentTag"), shown: i18n.t("app:collector.item.newTag")
+		}} /></View>
+		: null;
 }
 
-/** One way out, named by the item the player keeps, with what goes in exchange written inside the same button. */
+/** One way out, with what goes in exchange written inside the same button; keeping things as they are is drawn light. */
 function KeepChoice({
-	kept, given, onPress, locked
+	label, given, onPress, locked, quiet = false
 }: {
-	kept: {
-		label: string; item?: ItemWithDetails;
-	};
+	label: string;
 	given: ItemWithDetails;
 	onPress: () => void;
 	locked: boolean;
+	quiet?: boolean;
 }): ReactNode {
 	const potion = isPotionCategory(given.itemCategory);
-	const emoji = kept.item ? itemEmoji(kept.item) : null;
 	return <ActionBanner
 		icon={Check}
-		{...emoji ? { emoji } : {}}
-		label={kept.label}
+		label={label}
 		detail={i18n.t(potion ? "app:collector.item.thrown" : "app:collector.item.sold", { item: itemDisplayName(given) })}
+		quiet={quiet}
 		pending={locked}
 		onPress={onPress}
 	/>;
 }
 
-/** Drinking the find on the spot, or leaving it: the two ways out that do not touch the inventory. */
-function FoundItemExits({
-	collector, foundItem, keepCurrent, drinkType, refuseType, choose, locked, children
+/** Drinking the find on the spot leaves the inventory as it is. */
+function DrinkFind({
+	index, choose, locked
 }: {
-	collector: ReactionCollectorCreation;
-	foundItem: ItemWithDetails;
-
-	/** The refusal, named by what the player keeps instead of the find. */
-	keepCurrent: {
-		label: string; item?: ItemWithDetails;
-	};
-	drinkType: string;
-	refuseType: string;
-	choose: (index: number) => void;
-	locked: boolean;
-
-	/** The choice keeping the find, shown first. */
-	children?: ReactNode;
+	index: number; choose: (index: number) => void; locked: boolean;
 }): ReactNode {
-	const drinkIndex = reactionIndex(collector, drinkType);
-	const refuseIndex = reactionIndex(collector, refuseType);
-	return <View style={styles.banners}>
-		{children}
-		{refuseIndex >= 0
-			? <KeepChoice
-				kept={keepCurrent}
-				given={foundItem}
-				locked={locked}
-				onPress={(): void => choose(refuseIndex)}
-			/>
-			: null}
-		{drinkIndex >= 0
-			? <ActionBanner
-				icon={Droplets}
-				label={i18n.t("app:collector.choices.drinkPotion")}
-				pending={locked}
-				onPress={(): void => choose(drinkIndex)}
-			/>
-			: null}
-	</View>;
+	return index >= 0
+		? <ActionBanner
+			icon={Droplets}
+			label={i18n.t("app:collector.choices.drinkPotion")}
+			quiet
+			pending={locked}
+			onPress={(): void => choose(index)}
+		/>
+		: null;
 }
 
 /** The inventory is full: every item of the same kind is listed, and the one given away is confirmed in place. */
 export function ItemChoiceCollector({
 	collector, onChoose, submitting
 }: ItemRewardProps): ReactNode {
+	const styles = useStyles();
 	const [openIndex, setOpenIndex] = useState<number>();
 	const {
 		locked, choose
@@ -154,9 +181,10 @@ export function ItemChoiceCollector({
 	}
 	const { foundItem } = collector.data.data;
 	const found = itemDisplayName(foundItem);
+	const refuseIndex = reactionIndex(collector, ITEM_REACTION_KINDS.CHOICE_REFUSE);
 
 	return (
-		<Screen>
+		<Screen reading>
 			<FoundItemJournal item={foundItem} />
 			<SectionHeader>{i18n.t("app:collector.item.chooseToSell", { item: found })}</SectionHeader>
 			<Card>{collector.reactions.map((reaction, index) => {
@@ -175,24 +203,17 @@ export function ItemChoiceCollector({
 				>
 					<FoundAgainst found={foundItem} current={item} />
 					<KeepChoice
-						kept={{
-							label: i18n.t("app:collector.item.keep", { item: found }), item: foundItem
-						}}
+						label={i18n.t("app:collector.item.take")}
 						given={item}
 						locked={locked}
 						onPress={(): void => choose(index)}
 					/>
 				</ExpandableEntry>;
 			})}</Card>
-			<FoundItemExits
-				collector={collector}
-				foundItem={foundItem}
-				keepCurrent={{ label: i18n.t("app:collector.item.keepAll") }}
-				drinkType={ITEM_REACTION_KINDS.CHOICE_DRINK_POTION}
-				refuseType={ITEM_REACTION_KINDS.CHOICE_REFUSE}
-				choose={choose}
-				locked={locked}
-			/>
+			<View style={styles.banners}>
+				{refuseIndex >= 0 ? <KeepChoice label={i18n.t("app:collector.item.keepAll")} given={foundItem} quiet locked={locked} onPress={(): void => choose(refuseIndex)} /> : null}
+				<DrinkFind index={reactionIndex(collector, ITEM_REACTION_KINDS.CHOICE_DRINK_POTION)} choose={choose} locked={locked} />
+			</View>
 			{submitting ? <Note>{i18n.t("app:collector.answering")}</Note> : null}
 		</Screen>
 	);
@@ -212,36 +233,19 @@ export function ItemAcceptCollector({
 		foundItem, itemWithDetails
 	} = collector.data.data;
 	const acceptIndex = reactionIndex(collector, GENERIC_REACTION_KINDS.ACCEPT);
+	const refuseIndex = reactionIndex(collector, GENERIC_REACTION_KINDS.REFUSE);
 
 	return (
-		<Screen>
-			<FoundItemJournal item={foundItem} />
+		<Screen reading>
+			<FoundItemJournal item={foundItem} question={i18n.t("app:collector.item.whichToKeep")}>
+				{acceptIndex >= 0 ? <KeepChoice label={i18n.t("app:collector.item.take")} given={itemWithDetails} locked={locked} onPress={(): void => choose(acceptIndex)} /> : null}
+				<DrinkFind index={reactionIndex(collector, ITEM_REACTION_KINDS.ACCEPT_DRINK_POTION)} choose={choose} locked={locked} />
+			</FoundItemJournal>
 			<SectionHeader>{i18n.t("app:collector.item.current")}</SectionHeader>
-			<Card><InventoryItemRow item={itemWithDetails} /></Card>
+			<TaggedItem item={itemWithDetails}>
+				{refuseIndex >= 0 ? <KeepChoice label={i18n.t("app:collector.item.keep")} given={foundItem} quiet locked={locked} onPress={(): void => choose(refuseIndex)} /> : null}
+			</TaggedItem>
 			<FoundAgainst found={foundItem} current={itemWithDetails} />
-			<SectionHeader>{i18n.t("app:collector.item.whichToKeep")}</SectionHeader>
-			<FoundItemExits
-				collector={collector}
-				foundItem={foundItem}
-				keepCurrent={{
-					label: i18n.t("app:collector.item.keep", { item: itemDisplayName(itemWithDetails) }), item: itemWithDetails
-				}}
-				drinkType={ITEM_REACTION_KINDS.ACCEPT_DRINK_POTION}
-				refuseType={GENERIC_REACTION_KINDS.REFUSE}
-				choose={choose}
-				locked={locked}
-			>
-				{acceptIndex >= 0
-					? <KeepChoice
-						kept={{
-							label: i18n.t("app:collector.item.keep", { item: itemDisplayName(foundItem) }), item: foundItem
-						}}
-						given={itemWithDetails}
-						locked={locked}
-						onPress={(): void => choose(acceptIndex)}
-					/>
-					: null}
-			</FoundItemExits>
 			{submitting ? <Note>{i18n.t("app:collector.answering")}</Note> : null}
 		</Screen>
 	);

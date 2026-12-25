@@ -603,14 +603,16 @@
       }
     },
     "item": {
-      "keep": "Simpan {{item}}",
+      "keep": "Simpan yang sekarang",
       "keepAll": "Simpan item yang kupunya sekarang",
       "sold": "dan jual {{item}}",
       "thrown": "dan buang {{item}}",
-      "current": "Itemmu saat ini",
+      "current": "Sudah ada di inventarismu",
+      "take": "Ambil yang baru",
+      "newTag": "Baru",
+      "currentTag": "Saat ini",
       "whichToKeep": "Item mana yang ingin disimpan?",
-      "chooseToSell": "Item mana yang dijual agar bisa menyimpan {{item}}?",
-      "comparedTo": "{{found}} dibandingkan dengan {{item}}"
+      "chooseToSell": "Item mana yang dijual agar bisa menyimpan {{item}}?"
     },
     "choices": {
       "altarContribute": "Persembahkan {{amount}}",

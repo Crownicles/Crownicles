@@ -603,14 +603,16 @@
       }
     },
     "item": {
-      "keep": "Keep {{item}}",
+      "keep": "Keep the current one",
       "keepAll": "Keep my current items",
       "sold": "and sell {{item}}",
       "thrown": "and discard {{item}}",
-      "current": "Your current item",
+      "current": "Already in your inventory",
+      "take": "Take the new one",
+      "newTag": "New",
+      "currentTag": "Current",
       "whichToKeep": "Which item to keep?",
-      "chooseToSell": "Which item to sell in order to keep {{item}}?",
-      "comparedTo": "{{found}} compared to {{item}}"
+      "chooseToSell": "Which item to sell in order to keep {{item}}?"
     },
     "choices": {
       "altarContribute": "Offer {{amount}}",

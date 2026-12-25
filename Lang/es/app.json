@@ -603,14 +603,16 @@
       }
     },
     "item": {
-      "keep": "Quedarse con {{item}}",
+      "keep": "Conservar el actual",
       "keepAll": "Conservar mis objetos actuales",
       "sold": "y vender {{item}}",
       "thrown": "y tirar {{item}}",
-      "current": "Tu objeto actual",
+      "current": "Ya en tu inventario",
+      "take": "Coger el nuevo",
+      "newTag": "Nuevo",
+      "currentTag": "Actual",
       "whichToKeep": "¿Con qué objeto te quedas?",
-      "chooseToSell": "¿Qué objeto vender para quedarte con {{item}}?",
-      "comparedTo": "{{found}} comparado con {{item}}"
+      "chooseToSell": "¿Qué objeto vender para quedarte con {{item}}?"
     },
     "choices": {
       "altarContribute": "Ofrecer {{amount}}",

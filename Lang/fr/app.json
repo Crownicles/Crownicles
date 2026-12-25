@@ -603,14 +603,16 @@
       }
     },
     "item": {
-      "keep": "Garder {{item}}",
+      "keep": "Garder l'actuel",
       "keepAll": "Garder mes objets actuels",
       "sold": "et vendre {{item}}",
       "thrown": "et jeter {{item}}",
-      "current": "Votre objet actuel",
+      "current": "Déjà dans votre inventaire",
+      "take": "Prendre le nouveau",
+      "newTag": "Nouveau",
+      "currentTag": "Actuel",
       "whichToKeep": "Quel objet garder ?",
-      "chooseToSell": "Quel objet vendre pour garder {{item}} ?",
-      "comparedTo": "{{found}} comparé à {{item}}"
+      "chooseToSell": "Quel objet vendre pour garder {{item}} ?"
     },
     "choices": {
       "altarContribute": "Offrir {{amount}}",
