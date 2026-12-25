@@ -1105,7 +1105,7 @@
       "plotPlant": "Parcelle {{slot}} · {{plant}}",
       "empty": "Libre · une graine peut y être plantée",
       "ready": "Prête à récolter",
-      "growing": "Croissance · {{progress}} %"
+      "readyIn": "Prête dans {{time}}"
     },
     "station": {
       "homeLevel": "Votre établi s'arrête au niveau {{max}}",

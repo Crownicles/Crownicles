@@ -1,5 +1,6 @@
 import { CityMobileSnapshot } from "ws-packets/src/fromServer/collectors";
 import type { CityListItem } from "@/src/collectors/CityCollector";
+import { plotGrowth } from "@/src/display/GardenGrowth";
 import { i18n } from "@/src/translations/i18n";
 
 export function homeIconPath(level: number | undefined): string {
@@ -95,6 +96,6 @@ export function gardenPlotItems(snapshot: CityMobileSnapshot | undefined): CityL
 			title: i18n.t("app:city.garden.plotPlant", {
 				slot: plot.slot + 1, plant: i18n.t(`models:plants.${plot.plantId}`)
 			}),
-			subtitle: plot.isReady ? i18n.t("app:city.garden.ready") : i18n.t("app:city.garden.growing", { progress: Math.round(plot.growthProgress * 100) })
+			subtitle: plotGrowth(plot)
 		});
 }

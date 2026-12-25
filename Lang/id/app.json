@@ -1105,7 +1105,7 @@
       "plotPlant": "Petak {{slot}} · {{plant}}",
       "empty": "Kosong · bisa ditanami benih",
       "ready": "Siap dipanen",
-      "growing": "Bertumbuh · {{progress}}%"
+      "readyIn": "Siap dalam {{time}}"
     },
     "station": {
       "homeLevel": "Meja kerjamu hanya sampai level {{max}}",
