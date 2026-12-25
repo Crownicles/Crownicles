@@ -42,6 +42,7 @@ import {
 import {
 	petIcon, petMood, petTitle
 } from "@/src/display/PetDisplay";
+import { plainStory } from "@/src/display/Markdown";
 import { i18n } from "@/src/translations/i18n";
 import { useColors } from "@/src/design/ThemeContext";
 import { domainPacketRefusal } from "@/src/collectors/GuildDomainOutcome";
@@ -117,9 +118,7 @@ function BuildingUpgrade({
 		</ExpandableList>
 		<ActionBanner
 			icon={Check}
-			label={i18n.t("app:guildDomain.confirmUpgrade", {
-				building: i18n.t(`commands:report.city.guildDomain.buildings.${building}`), cost: formatMoney(upgrade.cost)
-			})}
+			label={`${i18n.t("app:guildDomain.upgrade")} · ${formatMoney(upgrade.cost)}`}
 			pending={actions.pending}
 			{...lock ? { lock } : {}}
 			onPress={(): void => actions.run({
@@ -325,7 +324,24 @@ function BuildingContents({
 		case GuildBuilding.RECRUITMENT_OFFICE:
 			return <Note>{recruitmentOfficeNote(domain)}</Note>;
 		default:
-			return <Note>{i18n.t("app:guildDomain.training", { count: domain.dailyLovePoints })}</Note>;
+			return null;
+	}
+}
+
+/** What the building is for, in the game's own words: they change once it is built. */
+function buildingPurpose(domain: GuildDomainSnapshot, building: GuildBuilding): string {
+	const summary = "commands:report.city.guildDomain.buildingSummary";
+	switch (building) {
+		case GuildBuilding.SHOP:
+			return i18n.t(`${summary}.shop.${domain.shopLevel > 0 ? "built" : "locked"}`);
+		case GuildBuilding.SHELTER:
+			return i18n.t(`${summary}.shelter`, { slots: domain.shelterMaxCount });
+		case GuildBuilding.PANTRY:
+			return i18n.t(`${summary}.pantry`);
+		case GuildBuilding.RECRUITMENT_OFFICE:
+			return i18n.t(`${summary}.recruitmentOffice.${domain.recruitmentOfficeLevel > 0 ? "built" : "locked"}`);
+		default:
+			return i18n.t(`${summary}.trainingGround.${domain.dailyLovePoints > 0 ? "active" : "inactive"}`, { love: domain.dailyLovePoints });
 	}
 }
 
@@ -344,6 +360,7 @@ function BuildingEntry({
 	return <ExpandableEntry
 		emblem={icon ? <TwemojiIcon emoji={icon} size={22} /> : null}
 		label={i18n.t(`commands:report.city.guildDomain.buildings.${building}`)}
+		caption={plainStory(buildingPurpose(domain, building))}
 		end={<Text style={sectionStyles.caption}>{i18n.t("app:guild.level", { level: domain[BUILDING_LEVEL_FIELDS[building]] })}</Text>}
 		expanded={expanded}
 		onToggle={(): void => onSelect(building)}
@@ -382,11 +399,11 @@ function DomainStanding({ domain }: { domain: GuildDomainSnapshot }): ReactNode 
 	return <Standing
 		testID="domain-standing"
 		emblem={icon ? <TwemojiIcon emoji={icon} size={40} /> : null}
-		caption={i18n.t("app:guild.pages.domain")}
-		title={domain.guildName}
-		subtitle={domain.domainMapLocationId === undefined
-			? i18n.t("app:guild.level", { level: domain.guildLevel })
+		caption={domain.domainMapLocationId === undefined
+			? i18n.t("app:guild.pages.domain")
 			: i18n.t(`models:map_locations.${domain.domainMapLocationId}.name`)}
+		title={domain.guildName}
+		subtitle={i18n.t("app:guild.level", { level: domain.guildLevel })}
 	>
 		<TreasuryFigures shop={domain} />
 	</Standing>;
