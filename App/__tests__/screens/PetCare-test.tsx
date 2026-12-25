@@ -545,6 +545,18 @@ describe("guild shelter", () => {
 		expect(screen.queryByText("app:pet.management.switch")).toBeNull();
 	});
 
+	it("names the guild of an empty shelter, which the server answers without", async () => {
+		const client = new QueryClient({ defaultOptions: { queries: {
+			retry: false, gcTime: Infinity, staleTime: Infinity
+		} } });
+		client.setQueryData(gameKey(GAME_ENTITIES.SHELTER), { kind: "empty" });
+		client.setQueryData(gameKey(GAME_ENTITIES.GUILD), {
+			kind: "answer", packet: { data: { name: "Les Veilleurs" } }
+		});
+		await render(<QueryClientProvider client={client}><GuildShelter /></QueryClientProvider>);
+		expect(screen.getByText("Les Veilleurs")).toBeTruthy();
+	});
+
 	it("holds the transfer while the sheet is still leaving, so a window the server answers with is not lost behind it", async () => {
 		jest.replaceProperty(Platform, "OS", "ios");
 		await renderShelter({

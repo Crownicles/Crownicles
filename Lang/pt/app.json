@@ -1989,6 +1989,7 @@
     "dailyCooldown": "Próximo bônus em {{duration}}. Intervalo entre dois bônus: {{total}}.",
     "members": "Membros",
     "noMembers": "Esta guilda não tem mais nenhum membro.",
+    "storageHint": "Estas provisões alimentam as mascotes dos membros. Elas são compradas na loja do domínio ou encontradas pelo caminho.",
     "you": "Você",
     "yourMoney": "Seu dinheiro",
     "memberRank": "Classificação geral: {{rank}}",

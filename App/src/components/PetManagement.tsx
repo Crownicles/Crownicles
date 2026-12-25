@@ -13,6 +13,7 @@ import {
 } from "ws-packets/src/fromServer/collectors";
 import { OwnedPet } from "ws-packets/src/objects/OwnedPet";
 import { GameClient } from "@/src/networking/GameClient";
+import { useOwnGuild } from "@/src/store/useGuild";
 import { useGameQuery } from "@/src/store/useGameQuery";
 import { useOwnPet } from "@/src/store/useKnownPet";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
@@ -240,12 +241,19 @@ function ShelterContent(props: ShelterProps): ReactNode {
 	</>;
 }
 
+/** An empty shelter is answered without the guild's name: it is read from the guild itself. */
+function EmptyShelter({ ownPet }: Pick<ShelterProps, "ownPet">): ReactNode {
+	const guild = useOwnGuild();
+	const guildName = guild.status === "ready" ? guild.data.data?.name : undefined;
+	return <ShelterContent {...ownPet ? { ownPet } : {}} boarders={[]} {...guildName ? { guildName } : {}} />;
+}
+
 export function GuildShelter(): ReactNode {
 	const shelter = useGameQuery(GAME_ENTITIES.SHELTER, () => GameClient.request(makeFromClientPacket(GuildShelterReq, {}), GuildShelterRes, [GuildShelterEmptyRes]));
 	const own = useOwnPet();
 	const ownPet = own.status === "ready" ? { ownPet: own.data.pet } : {};
 	if (shelter.status === "empty") {
-		return <ShelterContent {...ownPet} boarders={[]} />;
+		return <EmptyShelter {...ownPet} />;
 	}
 	return <GameQueryContent state={shelter} entity={GAME_ENTITIES.SHELTER}>{data => <ShelterContent
 		{...ownPet}

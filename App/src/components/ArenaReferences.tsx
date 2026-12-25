@@ -92,11 +92,11 @@ const useStyles = createStyles(colors => ({
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowSubtitle, lineHeight: Theme.lineHeight.rowSubtitle
 	},
 	metaText: {
-		flex: 1, fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.rowSubtitle, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted
+		flexShrink: 1, fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.rowSubtitle, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted
 	},
 
 	// The date keeps its full width: only the class before it is shortened.
-	metaDate: { flex: 0 },
+	metaDate: { flexShrink: 0 },
 	leagueLabel: {
 		flex: 1, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowSubtitle, lineHeight: Theme.lineHeight.rowSubtitle
 	},
@@ -210,7 +210,7 @@ function PlayerHistoryEntry({ entry }: { entry: PlayerFightHistoryEntry }): Reac
 		</View>
 		<View style={styles.end}>
 			<View style={styles.glory}>
-				<Text style={[styles.gloryValue, { color: colors[RESULT_COLORS[entry.result]] }]}>{formatSignedNumber(entry.glory.change.me)}</Text>
+				<Text style={[styles.gloryValue, { color: entry.glory.change.me === 0 ? colors.muted : colors[RESULT_COLORS[entry.result]] }]}>{formatSignedNumber(entry.glory.change.me)}</Text>
 				{gloryIcon ? <TwemojiIcon emoji={gloryIcon} size={12} /> : null}
 			</View>
 		</View>

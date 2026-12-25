@@ -293,16 +293,17 @@ function TabContent({
 	]);
 	const measure = (event: LayoutChangeEvent): void => setLabelWidth(event.nativeEvent.layout.width);
 
-	// The native driver may keep the place computed before the name was measured: a new key attaches the new one.
+	// The native driver may keep the place computed before the name was measured or a tab opened: a new key attaches the new one.
+	const place = `${labelWidth}-${slots.idle}`;
 	return <>
-		<Animated.View key={`icon-${labelWidth}`} style={[styles.icon, { transform: [{ translateX: motion.iconX }] }]}>
+		<Animated.View key={`icon-${place}`} style={[styles.icon, { transform: [{ translateX: motion.iconX }] }]}>
 			<Animated.View style={[styles.iconLayer, { opacity: motion.hidden }]}><TabGlyph tab={tab} color={colors.muted} ring={ring} /></Animated.View>
 			<Animated.View style={[styles.iconLayer, { opacity: motion.shown }]}><TabGlyph tab={tab} color={colors.selectionInk} ring={ring} /></Animated.View>
 			{tab.badge ? <View style={styles.badge}><CountBadge count={tab.badge} testID={`tab-badge-${tab.name}`} /></View> : null}
 			{tab.isNew && !focused && !tab.badge ? <View style={styles.newMark} testID="tab-new-mark" /> : null}
 		</Animated.View>
 		<Animated.Text
-			key={`label-${labelWidth}`}
+			key={`label-${place}`}
 			numberOfLines={1}
 			onLayout={measure}
 			style={[
@@ -350,7 +351,7 @@ export function CapsuleTabBar({
 			<View style={styles.track} accessibilityRole="tablist" testID="capsule-track" onLayout={(event): void => setWidth(event.nativeEvent.layout.width)}>
 				{width > 0
 					? <>
-						<Animated.View style={[
+						<Animated.View key={slots.idle} style={[
 							styles.pill, {
 								width: slots.focused, transform: [{ translateX: pillX }]
 							}

@@ -1989,6 +1989,7 @@
     "dailyCooldown": "Next bonus in {{duration}}. Time between two bonuses: {{total}}.",
     "members": "Members",
     "noMembers": "This guild has no members left.",
+    "storageHint": "These supplies feed the members' pets. They are bought at the domain's shop or found along the way.",
     "you": "You",
     "yourMoney": "Your money",
     "memberRank": "Overall rank: {{rank}}",

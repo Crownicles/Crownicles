@@ -50,7 +50,7 @@ export function FriendlyFightPlayer({
 		{message ? <Refusal>{message}</Refusal> : null}
 		<ActionBanner
 			icon={Swords}
-			label={ongoing ? i18n.t("app:arena.resume") : i18n.t("app:friendlyFight.start", { pseudo: profile.pseudo })}
+			label={ongoing ? i18n.t("app:arena.resume") : i18n.t("app:friendlyFight.start", { pseudo: profile.pseudo || i18n.t("error:unknownPlayer") })}
 			{...ongoing ? {} : { detail: i18n.t("app:friendlyFight.detail", { levelCap: gameRules().friendlyFight.levelCap }) }}
 			pending={pending}
 			{...lock ? { lock } : {}}

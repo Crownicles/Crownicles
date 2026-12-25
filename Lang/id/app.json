@@ -1989,6 +1989,7 @@
     "dailyCooldown": "Bonus berikutnya dalam {{duration}}. Jeda antara dua bonus: {{total}}.",
     "members": "Anggota",
     "noMembers": "Guild ini tidak punya anggota lagi.",
+    "storageHint": "Persediaan ini memberi makan peliharaan para anggota. Persediaan dibeli di toko domain atau ditemukan di perjalanan.",
     "you": "Kamu",
     "yourMoney": "Uangmu",
     "memberRank": "Peringkat umum: {{rank}}",

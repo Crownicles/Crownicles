@@ -1989,6 +1989,7 @@
     "dailyCooldown": "Prossimo bonus tra {{duration}}. Intervallo tra due bonus: {{total}}.",
     "members": "Membri",
     "noMembers": "Questa gilda non ha più alcun membro.",
+    "storageHint": "Queste provviste nutrono gli animali dei membri. Si comprano nella bottega del dominio o si trovano lungo la strada.",
     "you": "Voi",
     "yourMoney": "Il vostro denaro",
     "memberRank": "Classifica generale: {{rank}}",

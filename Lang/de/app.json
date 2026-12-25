@@ -1989,6 +1989,7 @@
     "dailyCooldown": "Nächster Bonus in {{duration}}. Zeit zwischen zwei Boni: {{total}}.",
     "members": "Mitglieder",
     "noMembers": "Diese Gilde hat keine Mitglieder mehr.",
+    "storageHint": "Diese Vorräte ernähren die Vertrauten der Mitglieder. Man kauft sie im Laden der Domäne oder findet sie unterwegs.",
     "you": "Sie",
     "yourMoney": "Ihr Geld",
     "memberRank": "Gesamtrang: {{rank}}",

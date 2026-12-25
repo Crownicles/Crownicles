@@ -1989,6 +1989,7 @@
     "dailyCooldown": "Prochain bonus dans {{duration}}. Délai entre deux bonus : {{total}}.",
     "members": "Membres",
     "noMembers": "Cette guilde n'a plus aucun membre.",
+    "storageHint": "Ces provisions nourrissent les familiers des membres. Elles s'achètent à la boutique du domaine ou se trouvent en chemin.",
     "you": "Vous",
     "yourMoney": "Votre argent",
     "memberRank": "Classement général : {{rank}}",

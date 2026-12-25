@@ -113,7 +113,7 @@ export function GuildCreation(): ReactNode {
 	} = useCommandMenus();
 	const guildName = checkText(name, TEXT_RULE_IDS.GUILD_NAME);
 	return <FormBlock>
-		<TextField label={i18n.t("app:guild.name")} value={name} onChangeText={(value): void => {
+		<TextField autoFocus label={i18n.t("app:guild.name")} value={name} onChangeText={(value): void => {
 			setName(value);
 			clearMessage();
 		}} editable={!pending} autoCorrect={false} lock={guildName.lock} refusal={message} />
@@ -138,6 +138,7 @@ export function GuildStorage(): ReactNode {
 				{...gaugeEmoji(`foods.${food.id}`)}
 			/>
 		</View>)}
+		<Note>{i18n.t("app:guild.storageHint")}</Note>
 	</>}</GameQueryContent>;
 }
 

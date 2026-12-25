@@ -1989,6 +1989,7 @@
     "dailyCooldown": "Próxima bonificación en {{duration}}. Tiempo entre dos bonificaciones: {{total}}.",
     "members": "Miembros",
     "noMembers": "Este gremio ya no tiene ningún miembro.",
+    "storageHint": "Estas provisiones alimentan a las mascotas de los miembros. Se compran en la tienda del dominio o se encuentran por el camino.",
     "you": "Tú",
     "yourMoney": "Tu dinero",
     "memberRank": "Clasificación general: {{rank}}",

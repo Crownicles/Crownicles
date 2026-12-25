@@ -51,7 +51,7 @@ const useStyles = createStyles(colors => ({
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md, minHeight: 64, paddingVertical: Theme.spacing.md, paddingHorizontal: Theme.spacing.md, borderLeftWidth: 3, borderLeftColor: "transparent"
 	},
 	entrySelf: {
-		backgroundColor: colors.wash, borderLeftColor: colors.green
+		backgroundColor: colors.greenWash, borderLeftColor: colors.green
 	},
 	rankBadge: {
 		minWidth: 38, height: 30, flexShrink: 0, alignItems: "center", justifyContent: "center", paddingHorizontal: Theme.spacing.sm, backgroundColor: colors.wash, borderRadius: 10
