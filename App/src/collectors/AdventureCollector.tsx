@@ -34,7 +34,7 @@ import type {
 	TokenOutcomeRequiringAcknowledgement
 } from "@/src/collectors/ReportEventStore";
 import {
-	Button, ButtonRow, Screen, StoryNote
+	Button, ButtonRow, Footer, Screen, StoryNote
 } from "@/src/design/Primitives";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
@@ -289,7 +289,7 @@ function DestinationChoice(props: AdventureCollectorProps): ReactNode {
 				{panes ? null : <DestinationMap />}
 			</Standing>
 			<DestinationGuide collector={props.collector} />
-			<CollectorChoices {...props} />
+			<Footer><CollectorChoices {...props} /></Footer>
 		</Screen>}
 		detail={null}
 		placeholder={<KingdomMapPage />}
@@ -308,7 +308,7 @@ export function AdventureCollector(props: AdventureCollectorProps): ReactNode {
 			<Screen reading>
 				<EventJournal reading emoji={eventPromptIcon(props.collector.data)} story={description ?? ""} />
 				{choiceWarnings(props.collector.data).map(warning => <StoryNote key={warning}>{warning}</StoryNote>)}
-				<CollectorChoices {...props} />
+				<Footer><CollectorChoices {...props} /></Footer>
 			</Screen>
 		);
 	}
@@ -318,7 +318,7 @@ export function AdventureCollector(props: AdventureCollectorProps): ReactNode {
 	return (
 		<Screen>
 			<Standing caption={eventEyebrow(props.collector)} title={collectorTitle(props.collector.data)} subtitle={description} />
-			<CollectorChoices {...props} />
+			<Footer><CollectorChoices {...props} /></Footer>
 		</Screen>
 	);
 }
@@ -360,7 +360,7 @@ export function TokenOutcome({
 }): ReactNode {
 	const pseudo = usePlayerPseudo();
 	if (outcome.kind === "tooMuch") {
-		return <TokenMerchantAway onContinue={onContinue} />;
+		return <TokenMerchantAway nextPurchaseAt={outcome.packet.nextPurchaseAt} onContinue={onContinue} />;
 	}
 	const key = `commands:report.tokenMerchant.${TOKEN_OUTCOME_KEYS[outcome.kind]}`;
 	const received = tokensReceived(outcome);

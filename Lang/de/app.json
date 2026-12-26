@@ -823,6 +823,7 @@
         "eyebrow": "Token-Händler",
         "title": "Sie haben seinen ganzen Vorrat leergekauft!",
         "description": "Der Händler kann Ihnen im Moment nichts mehr überlassen. Mit einem Lächeln auf den Lippen zieht er los, um seine Taschen wieder zu füllen: Ihre Wege werden sich bald wieder kreuzen.",
+        "descriptionUntil": "Sie haben alle Token gekauft, die er Ihnen überlassen konnte. Mit einem Lächeln auf den Lippen zieht er los, um seine Taschen wieder zu füllen. Wartezeit bis zum nächsten Kauf: {{time}}.",
         "meanwhile": "Bis dahin",
         "dailyGift": "Jeden Tag erhalten Sie neue Token geschenkt.",
         "expeditions": "Auch die Expeditionen Ihres Begleiters bringen welche ein.",

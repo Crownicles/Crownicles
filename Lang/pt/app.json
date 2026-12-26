@@ -823,6 +823,7 @@
         "eyebrow": "Mercador de fichas",
         "title": "Você acabou com todo o estoque dele!",
         "description": "O mercador não tem mais nada para ceder a você por enquanto. Ele parte para encher de novo os alforjes, com um sorriso nos lábios: seus caminhos logo voltarão a se cruzar.",
+        "descriptionUntil": "Você comprou todas as fichas que ele podia ceder. Ele parte para encher de novo os alforjes, com um sorriso nos lábios. Próxima compra possível em {{time}}.",
         "meanwhile": "Enquanto isso",
         "dailyGift": "Novas fichas são oferecidas a você todos os dias.",
         "expeditions": "As expedições da sua mascote também rendem algumas.",

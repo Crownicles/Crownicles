@@ -10,6 +10,12 @@ import {
 	Footprints, Gift, PawPrint
 } from "@/src/design/FightIcons";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
+import {
+	formatLongDurationMinutes, MILLISECONDS_PER_MINUTE
+} from "@/src/display/ItemEffects";
+import {
+	CLOCK_INTERVALS, useCurrentTime
+} from "@/src/store/useCurrentTime";
 import { i18n } from "@/src/translations/i18n";
 import { useColors } from "@/src/design/ThemeContext";
 
@@ -50,16 +56,23 @@ function AwayEmblem(): ReactNode {
 	</FarewellEmblem>;
 }
 
-/** The merchant has sold every token the limits allow: a light-hearted farewell rather than a refusal. */
-export function TokenMerchantAway({ onContinue }: { onContinue: () => void }): ReactNode {
+/** The merchant has sold every token the limits allow: a light-hearted farewell rather than a refusal, that says when he sells again. */
+export function TokenMerchantAway({
+	nextPurchaseAt, onContinue
+}: {
+	nextPurchaseAt: number | undefined; onContinue: () => void;
+}): ReactNode {
 	const colors = useColors();
+	const now = useCurrentTime(CLOCK_INTERVALS.MINUTE_MS);
 	return <Screen>
 		<FarewellPage
 			emblem={<AwayEmblem />}
 			eyebrow={i18n.t("app:adventure.tokens.away.eyebrow")}
 			eyebrowColor={colors.goldInk}
 			title={i18n.t("app:adventure.tokens.away.title")}
-			description={i18n.t("app:adventure.tokens.away.description")}
+			description={nextPurchaseAt === undefined
+				? i18n.t("app:adventure.tokens.away.description")
+				: i18n.t("app:adventure.tokens.away.descriptionUntil", { time: formatLongDurationMinutes((nextPurchaseAt - now) / MILLISECONDS_PER_MINUTE) })}
 		/>
 		<FarewellTips title={i18n.t("app:adventure.tokens.away.meanwhile")} tips={tips()} />
 		<ActionBanner icon={Footprints} label={i18n.t("app:adventure.tokens.away.continue")} onPress={onContinue} />

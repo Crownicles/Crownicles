@@ -420,6 +420,8 @@ export class CommandReportTokenMerchantBoughtRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportTokenMerchantTooMuchRes extends CrowniclesPacket {
+	/** When the purchase limits allow buying again, as an absolute timestamp */
+	nextPurchaseAt?: number;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

@@ -627,6 +627,17 @@ const outcomeScenarios: OutcomeScenario[] = [
 		}
 	},
 	{
+		name: "says when tokens can be bought again once the server tells it",
+		renderOutcome: onContinue => <TokenOutcome outcome={{
+			kind: "tooMuch", packet: { nextPurchaseAt: Date.now() + 3_600_000 }
+		}} onContinue={onContinue} />,
+		continueText: "app:adventure.tokens.away.continue",
+		assertView: () => {
+			expect(screen.getByText("app:adventure.tokens.away.descriptionUntil")).toBeTruthy();
+			expect(screen.queryByText("app:adventure.tokens.away.description")).toBeNull();
+		}
+	},
+	{
 		name: "shows the reward and the lost time sent by the lottery",
 		renderOutcome: onContinue => <LotteryOutcome
 			outcome={{

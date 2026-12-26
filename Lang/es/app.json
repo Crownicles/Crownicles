@@ -823,6 +823,7 @@
         "eyebrow": "Vendedor de fichas",
         "title": "¡Has arrasado con todas sus existencias!",
         "description": "El vendedor no puede cederte nada más por ahora. Se marcha a llenar de nuevo sus alforjas con una sonrisa en los labios: vuestros caminos volverán a cruzarse pronto.",
+        "descriptionUntil": "Has comprado todas las fichas que podía cederte. Se marcha a llenar de nuevo sus alforjas con una sonrisa en los labios. Podrás volver a comprar dentro de {{time}}.",
         "meanwhile": "Mientras tanto",
         "dailyGift": "Cada día recibes nuevas fichas de regalo.",
         "expeditions": "Las expediciones de tu mascota también te las traen.",

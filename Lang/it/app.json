@@ -823,6 +823,7 @@
         "eyebrow": "Mercante di gettoni",
         "title": "Avete svuotato tutta la sua scorta!",
         "description": "Per ora il mercante non può più cedervi nulla. Riparte a riempire le sue bisacce, con il sorriso sulle labbra: le vostre strade si incroceranno presto di nuovo.",
+        "descriptionUntil": "Avete comprato tutti i gettoni che poteva cedervi. Riparte a riempire le sue bisacce, con il sorriso sulle labbra. Prossimo acquisto possibile tra {{time}}.",
         "meanwhile": "Nel frattempo",
         "dailyGift": "Ogni giorno vi vengono offerti nuovi gettoni.",
         "expeditions": "Anche le spedizioni del vostro famiglio ne portano.",

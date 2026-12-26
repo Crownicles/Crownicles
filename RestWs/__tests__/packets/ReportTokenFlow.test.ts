@@ -5,7 +5,7 @@ import {
 	makePacket, PacketContext
 } from "../../../Lib/src/packets/CrowniclesPacket";
 import {
-	CommandReportTokenMerchantBoughtRes,
+	CommandReportTokenMerchantBoughtRes, CommandReportTokenMerchantTooMuchRes,
 	CommandReportUseTokensAcceptPacketRes,
 	CommandReportUseTokensPacketReq
 } from "../../../Lib/src/packets/commands/CommandReportPacket";
@@ -70,6 +70,12 @@ describe("report token flow over the WebSocket protocol", () => {
 				{type: GENERIC_REACTION_KINDS.REFUSE, data: {}}
 			]
 		});
+	});
+
+	it("tells the app when the purchase limits allow buying again", async () => {
+		const tooMuch = await ReportTokenServerTranslator.translateMerchantTooMuch(context(), makePacket(CommandReportTokenMerchantTooMuchRes, {nextPurchaseAt: END_TIME}));
+
+		expect(tooMuch).toMatchObject({nextPurchaseAt: END_TIME});
 	});
 
 	it("tells the mobile result screens the tokens were used, and how many were bought", async () => {

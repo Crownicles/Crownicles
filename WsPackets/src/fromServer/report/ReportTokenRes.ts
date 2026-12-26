@@ -20,6 +20,9 @@ export class ReportTokenMerchantBoughtRes extends FromServerPacket {
 /** The merchant cannot sell more tokens under the current purchase limits. */
 export class ReportTokenMerchantTooMuchRes extends FromServerPacket {
 	public static readonly wireName = "ReportTokenMerchantTooMuchRes";
+
+	/** When the purchase limits allow buying again, as an absolute timestamp; an older server does not tell. */
+	nextPurchaseAt?: number;
 }
 
 /** The player's token pouch is already full. */

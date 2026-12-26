@@ -823,6 +823,7 @@
         "eyebrow": "Token merchant",
         "title": "You cleaned out his stock!",
         "description": "The merchant has nothing left to sell you for now. He heads off to refill his satchels, a smile on his face: your paths will cross again soon.",
+        "descriptionUntil": "You have bought every token he could sell you. He heads off to refill his satchels, a smile on his face. You can buy more in {{time}}.",
         "meanwhile": "In the meantime",
         "dailyGift": "You receive new free tokens every day.",
         "expeditions": "Your pet's expeditions bring some back too.",

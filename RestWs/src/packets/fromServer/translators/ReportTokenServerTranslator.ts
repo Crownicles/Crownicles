@@ -42,8 +42,8 @@ export default class ReportTokenServerTranslator {
 	}
 
 	@fromServerTranslator(CommandReportTokenMerchantTooMuchRes, ReportTokenMerchantTooMuchRes)
-	public static translateMerchantTooMuch(_context: PacketContext, _packet: CommandReportTokenMerchantTooMuchRes): Promise<ReportTokenMerchantTooMuchRes> {
-		return asyncMakeFromServerPacket(ReportTokenMerchantTooMuchRes, {});
+	public static translateMerchantTooMuch(_context: PacketContext, packet: CommandReportTokenMerchantTooMuchRes): Promise<ReportTokenMerchantTooMuchRes> {
+		return asyncMakeFromServerPacket(ReportTokenMerchantTooMuchRes, { nextPurchaseAt: packet.nextPurchaseAt });
 	}
 
 	@fromServerTranslator(CommandReportTokenMerchantFullRes, ReportTokenMerchantFullRes)

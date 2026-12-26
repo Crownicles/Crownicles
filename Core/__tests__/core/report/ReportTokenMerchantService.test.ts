@@ -154,6 +154,24 @@ describe("ReportTokenMerchantService", () => {
 		expect(player.addTokens).not.toHaveBeenCalled();
 	});
 
+	it.each([
+		["tomorrow after the daily limit", ShopConstants.MAX_DAILY_TOKEN_BUYOUTS, ShopConstants.MAX_DAILY_TOKEN_BUYOUTS, new Date(2026, 11, 25)],
+		["next week after the weekly limit", 0, ShopConstants.MAX_WEEKLY_TOKEN_BUYOUTS, new Date(2026, 11, 27, 23, 59, 59, 999)],
+		["next week when both limits are reached", ShopConstants.MAX_DAILY_TOKEN_BUYOUTS, ShopConstants.MAX_WEEKLY_TOKEN_BUYOUTS, new Date(2026, 11, 27, 23, 59, 59, 999)]
+	])("says tokens can be bought again %s", async (_case, today, thisWeek, expected) => {
+		vi.useFakeTimers({ now: new Date(2026, 11, 24, 12) });
+		try {
+			vi.mocked(LogsReadRequests.getAmountOfTokensBoughtByPlayerToday).mockResolvedValue(today);
+			vi.mocked(LogsReadRequests.getAmountOfTokensBoughtByPlayerThisWeek).mockResolvedValue(thisWeek);
+			const response: unknown[] = [];
+			await openTokenMerchant(asPlayer({ ...player, tokens: 1 }), {} as PacketContext, response as never);
+			expect(response).toEqual([{ nextPurchaseAt: expected.valueOf() }]);
+		}
+		finally {
+			vi.useRealTimers();
+		}
+	});
+
 	describe("charity", () => {
 		const brokePlayer = (tokens = 0): typeof player => ({
 			...player,

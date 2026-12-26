@@ -823,6 +823,7 @@
         "eyebrow": "Pedagang token",
         "title": "Kamu memborong semua stoknya!",
         "description": "Untuk saat ini pedagang itu tidak punya apa-apa lagi untuk dijual kepadamu. Dia pergi mengisi ulang tas selempangnya sambil tersenyum: jalan kalian akan segera bersilangan lagi.",
+        "descriptionUntil": "Kamu sudah membeli semua token yang bisa dia jual kepadamu. Dia pergi mengisi ulang tas selempangnya sambil tersenyum. Kamu bisa membeli lagi dalam {{time}}.",
         "meanwhile": "Sementara itu",
         "dailyGift": "Setiap hari kamu mendapat token baru secara gratis.",
         "expeditions": "Ekspedisi peliharaanmu juga membawa pulang token.",
