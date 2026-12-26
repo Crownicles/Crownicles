@@ -743,6 +743,7 @@
     },
     "alteration": {
       "eyebrow": "Laporan · gangguan",
+      "inCity": "Di kota · {{location}}",
       "title": "Gangguan",
       "description": "Gangguan ini masih memengaruhimu selama {{time}}.",
       "fields": {
@@ -1034,7 +1035,7 @@
         "description": "Dengan lebih banyak slot memasak"
       }
     },
-    "resumeRoad": "Lanjutkan perjalanan",
+    "resumeRoad": "Keluar dari kota",
     "titles": {
       "eyebrow": "Kamu sedang di kota",
       "housing": "Tempat tinggalmu",

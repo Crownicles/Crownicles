@@ -1087,6 +1087,19 @@ describe("Adventure screen", () => {
 		expect(screen.getByText("app:adventure.quick.advanceWithCost")).toBeTruthy();
 	});
 
+	it.each([
+		[true, "app:adventure.alteration.inCity"],
+		[false, "app:adventure.travel.heading"]
+	])("tells where the player is while an alteration holds them back (in a city: %s)", async (isInCity, caption) => {
+		mockReport({
+			...report(), effect: "occupied", effectDuration: 30 * 60_000, effectEndTime: Date.now() + 30 * 60_000, isInCity
+		});
+
+		await render(<Adventure />);
+
+		expect(screen.getByText(caption)).toBeTruthy();
+	});
+
 	it("greys the report until the stop, without repeating the countdown under it", async () => {
 		mockReport({
 			...report(), tokens: undefined

@@ -743,6 +743,7 @@
     },
     "alteration": {
       "eyebrow": "Report · status effect",
+      "inCity": "In the city · {{location}}",
       "title": "Status effect",
       "description": "This status effect will last another {{time}}.",
       "fields": {
@@ -1034,7 +1035,7 @@
         "description": "With more cooking slots"
       }
     },
-    "resumeRoad": "Back on the road",
+    "resumeRoad": "Exit the city",
     "titles": {
       "eyebrow": "You are in a city",
       "housing": "Your housing",

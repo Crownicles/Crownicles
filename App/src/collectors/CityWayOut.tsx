@@ -51,7 +51,10 @@ export function StayScoreNote({ collector }: { collector: CityMenuData }): React
 	return largeText && score ? <Note>{score}</Note> : null;
 }
 
-/** The page of the city, with the way back to the road always in sight above the tab bar. */
+/**
+ * The page of the city, with the way out always in sight above the tab bar. It stays quiet: the services are what the page
+ * is for, and a player coming from Discord took a dark button for the report that opens the city.
+ */
 export function CityWithWayOut({
 	collector, pending, onChoose, children
 }: {
@@ -75,6 +78,7 @@ export function CityWithWayOut({
 				setHeight(measuredHeight);
 			}}>
 				<ActionBanner
+					quiet
 					label={i18n.t("app:city.resumeRoad")}
 					{...detail ? { detail } : {}}
 					pending={pending}

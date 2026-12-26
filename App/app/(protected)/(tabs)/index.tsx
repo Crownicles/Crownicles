@@ -723,17 +723,23 @@ function adventureTitle(context: AdventureContext): string {
 	return travelTitle(context);
 }
 
-function travelSubtitle(context: AdventureContext): string {
-	const { destination } = context;
-	if (journeyStage(context) === JOURNEY_STAGES.ARRIVED) {
-		return i18n.t("app:adventure.travel.arrivedSubtitle", { destination });
-	}
-	const { id } = context.packet.endMap;
+function travelHeading({
+	packet, destination
+}: AdventureContext): string {
+	const { id } = packet.endMap;
 	return id > NO_PROGRESS
 		? i18n.t("app:adventure.travel.heading", {
 			destination, particle: i18n.t(`models:map_locations.${id}.particle`)
 		})
 		: destination;
+}
+
+function travelSubtitle(context: AdventureContext): string {
+	const { destination } = context;
+	if (journeyStage(context) === JOURNEY_STAGES.ARRIVED) {
+		return i18n.t("app:adventure.travel.arrivedSubtitle", { destination });
+	}
+	return travelHeading(context);
 }
 
 function adventureSubtitle(context: AdventureContext): string {
@@ -1010,8 +1016,10 @@ function showsAilmentOnly(packet: ReportTravelSummaryRes): boolean {
 
 function adventureCaption(context: AdventureContext): string {
 	const { packet } = context;
+
+	// An event may have made the player leave the city as it held them back: where they are is told before the wait.
 	if (isAlterationReport(packet)) {
-		return i18n.t("app:adventure.alteration.eyebrow");
+		return packet.isInCity ? i18n.t("app:adventure.alteration.inCity", { location: context.destination }) : travelHeading(context);
 	}
 	if (packet.isInCity) {
 		return i18n.t("app:adventure.eyebrow");

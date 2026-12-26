@@ -743,6 +743,7 @@
     },
     "alteration": {
       "eyebrow": "Rapporto · alterazione",
+      "inCity": "In città · {{location}}",
       "title": "Alterazione di stato",
       "description": "Questa alterazione vi colpisce ancora per {{time}}.",
       "fields": {
@@ -1034,7 +1035,7 @@
         "description": "Con più postazioni di cottura"
       }
     },
-    "resumeRoad": "Riprendere il cammino",
+    "resumeRoad": "Uscire dalla città",
     "titles": {
       "eyebrow": "Siete in città",
       "housing": "La vostra abitazione",
