@@ -17,15 +17,22 @@ import { useLeaveTabPage } from "@/src/navigation/TabPages";
 import { Note } from "@/src/design/Primitives";
 import { i18n } from "@/src/translations/i18n";
 
-/** The domain holds the chief's levers too; they need the guild itself, so they read the same query as the overview. */
+/** The chief leaves from the domain; the way out needs the guild itself, so it reads the same query as the overview. */
 function Domain(): ReactNode {
 	const state = useOwnGuild();
 	return <>
 		<GuildDomain />
 		<GameQueryContent state={state} entity={GAME_ENTITIES.GUILD}>{data => data.data
-			? <><GuildManagement guild={data.data} /><GuildDepartureLink /></>
+			? <GuildDepartureLink />
 			: <Note>{i18n.t("app:guild.joinHint")}</Note>}</GameQueryContent>
 	</>;
+}
+
+function Management(): ReactNode {
+	const state = useOwnGuild();
+	return <GameQueryContent state={state} entity={GAME_ENTITIES.GUILD}>{data => data.data
+		? <GuildManagement guild={data.data} />
+		: <Note>{i18n.t("app:guild.joinHint")}</Note>}</GameQueryContent>;
 }
 
 function Invitation(): ReactNode {
@@ -43,7 +50,7 @@ function Departure(): ReactNode {
 }
 
 const GUILD_PAGES = {
-	storage: GuildStorage, shelter: GuildShelter, domain: Domain, rankings: GuildRankings, leave: Departure, invite: Invitation, join: GuildJoin
+	storage: GuildStorage, shelter: GuildShelter, domain: Domain, manage: Management, rankings: GuildRankings, leave: Departure, invite: Invitation, join: GuildJoin
 } as const;
 type GuildPageName = keyof typeof GUILD_PAGES;
 

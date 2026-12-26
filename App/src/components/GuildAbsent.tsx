@@ -7,9 +7,6 @@ import { gameRules } from "@/src/rules/GameRules";
 import { GuildCreation } from "@/src/components/Guild";
 import { GuildBannerEmblem } from "@/src/components/GuildBanner";
 import {
-	Button, ButtonRow
-} from "@/src/design/Primitives";
-import {
 	ActionBanner, Lock
 } from "@/src/design/Sections";
 import {
@@ -73,18 +70,17 @@ export function GuildAbsent(): ReactNode {
 			title={i18n.t("app:guild.absent.title")}
 			description={i18n.t("app:guild.absent.description")}
 		/>
-		<FarewellTips title={i18n.t("app:guild.absent.perks")} tips={perks()} />
 		<View style={styles.actions}>
+			{panes ? null : <ActionBanner icon={UserPlus} label={i18n.t("app:guild.absent.join")} onPress={(): void => router.push("/guild/join")} />}
 			<ActionBanner
+				quiet={!panes}
 				icon={Flag}
 				label={i18n.t("app:guild.absent.createWithCost", { price: formatMoney(price) })}
 				onPress={(): void => setCreating(true)}
 				{...lock ? { lock } : {}}
 			/>
 			{creating ? <GuildCreation /> : null}
-			{panes
-				? null
-				: <ButtonRow><Button icon={UserPlus} onPress={(): void => router.push("/guild/join")}>{i18n.t("app:guild.absent.join")}</Button></ButtonRow>}
 		</View>
+		<FarewellTips title={i18n.t("app:guild.absent.perks")} tips={perks()} />
 	</>;
 }

@@ -524,6 +524,18 @@ describe("guild screens", () => {
 		await fireEvent.press(screen.getByText("app:guild.pages.leave"));
 		expect(onPage).toHaveBeenLastCalledWith("leave");
 	});
+	it("opens the management to the elder too, and to no other member", async () => {
+		const onPage = jest.fn();
+		const view = await render(<GuildOverview guild={guildData({
+			chiefId: 99, elderId: SELF.id, membership: MEMBERSHIP
+		})} onPage={onPage} />);
+		await fireEvent.press(screen.getByText("app:guild.pages.manage"));
+		expect(onPage).toHaveBeenCalledWith("manage");
+		await view.rerender(<GuildOverview guild={guildData({
+			chiefId: 99, elderId: null, membership: MEMBERSHIP
+		})} onPage={onPage} />);
+		expect(screen.queryByText("app:guild.pages.manage")).toBeNull();
+	});
 	it("warns before asking Core to leave, from the departure page", async () => {
 		jest.mocked(GameClient.request).mockResolvedValue({ kind: "timeout" });
 		await render(<GuildDeparture guild={guildData({ members: [SELF] })} />);

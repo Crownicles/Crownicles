@@ -64,7 +64,7 @@ import {
 	GuildJoinOffer, RecruitmentSettings
 } from "@/src/components/GuildRecruitment";
 
-export type GuildPage = "storage" | "shelter" | "domain" | "rankings" | "leave" | "invite";
+export type GuildPage = "storage" | "shelter" | "domain" | "manage" | "rankings" | "leave" | "invite";
 const CREATE_MENU: CommandMenu = {
 	request: GuildCreateReq, emptyPacket: PlayerNotFound, emptyMessage: "app:profile.notFound", outcomePackets: [GuildCommandRes], refusal: guildPacketRefusal
 };
@@ -84,11 +84,12 @@ const GUILD_PAGES = [
 	"storage",
 	"shelter",
 	"domain",
+	"manage",
 	"rankings",
 	"leave"
 ] as const;
 const PAGE_ICONS = {
-	storage: "foods.commonFood", shelter: "city.guildDomain.shelter", domain: "city.guildDomain.menu", rankings: "top.congrats", leave: "city.exit"
+	storage: "foods.commonFood", shelter: "city.guildDomain.shelter", domain: "city.guildDomain.menu", manage: "badges.redactor", rankings: "top.congrats", leave: "city.exit"
 } as const;
 
 const useStyles = createStyles(colors => ({
@@ -309,7 +310,7 @@ export function GuildDepartureLink(): ReactNode {
 	</>;
 }
 
-/** The chief's levers, found inside the domain since only the chief enters it. */
+/** What the chief and the elder decide for the guild: its description, and who may join it. */
 export function GuildManagement({ guild }: { guild: GuildData }): ReactNode {
 	const self = guild.members.find(entry => entry.isSelf);
 	const lock = self && memberRole(self, guild) !== "member" ? undefined : { reason: i18n.t("app:guild.forbidden") };
@@ -386,15 +387,18 @@ function dailyLock(membership: GuildMembership, now: number): Lock | undefined {
 }
 
 type GuildLinksProps = {
-	isChief: boolean; onPage: (page: GuildPage) => void;
+	isChief: boolean; isElder: boolean; onPage: (page: GuildPage) => void;
 };
 
-/** The domain is the chief's alone; the chief leaves from there, everyone else from here. */
+/** The domain is the chief's alone, who leaves from there, everyone else from here; the elder helps with the description and the recruitment. */
 function GuildLinks({
-	isChief, onPage
+	isChief, isElder, onPage
 }: GuildLinksProps): ReactNode {
+	const shown: Partial<Record<typeof GUILD_PAGES[number], boolean>> = {
+		domain: isChief, manage: isChief || isElder, leave: !isChief
+	};
 	return <QuickActions>
-		{GUILD_PAGES.filter(page => page === "domain" ? isChief : page !== "leave" || !isChief).map(page => <QuickAction
+		{GUILD_PAGES.filter(page => shown[page] ?? true).map(page => <QuickAction
 			key={page}
 			icon={AppIcons.getIcon(PAGE_ICONS[page])}
 			onPress={(): void => onPage(page)}
@@ -411,7 +415,9 @@ function GuildMemberTools({
 		pending, message, open
 	} = useCommandMenus();
 	const now = useCurrentTime(CLAIMABLES_TICK_MS);
-	const isChief = guild.members.some(member => member.isSelf && member.id === guild.chiefId);
+	const self = guild.members.find(member => member.isSelf);
+	const isChief = self !== undefined && self.id === guild.chiefId;
+	const isElder = self !== undefined && self.id === guild.elderId;
 	const daily = dailyLock(membership, now);
 	return <>
 		{message ? <Refusal>{message}</Refusal> : null}
@@ -426,7 +432,7 @@ function GuildMemberTools({
 			}}
 			testID="guild-daily-lock"
 		/>
-		<GuildLinks isChief={isChief} onPage={onPage} />
+		<GuildLinks isChief={isChief} isElder={isElder} onPage={onPage} />
 	</>;
 }
 
