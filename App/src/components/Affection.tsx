@@ -1,7 +1,6 @@
 import {
 	ReactNode, useState
 } from "react";
-import { useRouter } from "expo-router";
 import {
 	AffectionNotice, AffectionSheet, REMEDY_SOURCES
 } from "ws-packets/src/objects/Affection";
@@ -22,6 +21,7 @@ import { gameRules } from "@/src/rules/GameRules";
 import {
 	CLOCK_INTERVALS, useCurrentTime
 } from "@/src/store/useCurrentTime";
+import { useOpenOtherTabPage } from "@/src/navigation/TabPages";
 import { i18n } from "@/src/translations/i18n";
 
 export function AffectionEmblem({ affectionId }: { affectionId: string }): ReactNode {
@@ -73,8 +73,8 @@ export function AffectionDetails({
 
 /** A remedy the player carries is drunk from the inventory, wherever they are. */
 export function useInventoryRemedyRoute(): RemedyRoute {
-	const router = useRouter();
-	return remedy => remedy.at === REMEDY_SOURCES.INVENTORY ? (): void => router.navigate("/profile/inventory") : undefined;
+	const openOtherTabPage = useOpenOtherTabPage();
+	return remedy => remedy.at === REMEDY_SOURCES.INVENTORY ? (): void => openOtherTabPage("/profile/inventory") : undefined;
 }
 
 type AffectionRowProps = {

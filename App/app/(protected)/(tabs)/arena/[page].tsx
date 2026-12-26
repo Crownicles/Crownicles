@@ -1,13 +1,13 @@
 import { ReactNode } from "react";
-import {
-	useLocalSearchParams, useRouter
-} from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import {
 	FightHistory, Leagues
 } from "@/src/components/ArenaReferences";
 import { Classes } from "@/src/components/Classes";
 import { GloryRankings } from "@/src/components/Rankings";
 import { DetailScreen } from "@/src/design/DetailScreen";
+import { JOURNEY_TABS } from "@/src/journey/Journey";
+import { useLeaveTabPage } from "@/src/navigation/TabPages";
 import { Note } from "@/src/design/Primitives";
 import { i18n } from "@/src/translations/i18n";
 
@@ -31,13 +31,7 @@ export function ArenaPageView({
 
 export default function ArenaPageScreen(): ReactNode {
 	const { page } = useLocalSearchParams();
-	const router = useRouter();
-	const close = (): void => {
-		if (router.canGoBack()) {
-			router.back();
-		}
-		else { router.replace("/arena"); }
-	};
+	const close = useLeaveTabPage(JOURNEY_TABS.ARENA);
 	if (!isArenaPage(page)) {
 		return <DetailScreen title={i18n.t("app:arena.title")} eyebrow={i18n.t("app:arena.eyebrow")} onClose={close}><Note>{i18n.t("app:common.error")}</Note></DetailScreen>;
 	}

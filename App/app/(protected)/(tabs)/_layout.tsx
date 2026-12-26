@@ -2,7 +2,7 @@ import {
 	ReactElement, ReactNode, useEffect, useState
 } from "react";
 import {
-	type Href, usePathname, useRouter
+	usePathname, useRouter
 } from "expo-router";
 
 /** Expo Router no longer accepts react-navigation directly since SDK 57, so the top tabs come from its own copy. */
@@ -79,6 +79,8 @@ import {
 import {
 	ContestSeal, DepartureFork, forkDue, sealDue, stageMoment, StopArrivedToast
 } from "@/src/onboarding/OnboardingStage";
+import { tabHome } from "@/src/navigation/TabPages";
+import { useOutcomeShown } from "@/src/store/OutcomeShownStore";
 import { RoyalLetter } from "@/src/onboarding/RoyalLetter";
 import { useRoyalLetter } from "@/src/store/RoyalLetterStore";
 import { ONBOARDING_MISSION_IDS } from "ws-packets/src/objects/Onboarding";
@@ -107,11 +109,6 @@ const TABS: readonly {
 		name: JOURNEY_TABS.ARENA, title: "app:tabs.arena", icon: Swords
 	}
 ];
-
-/** The page a tab opens on. */
-function tabHome(name: string): Href {
-	return name === JOURNEY_TABS.ADVENTURE ? "/" : `/${name}` as Href;
-}
 
 /** How much of the wait for the next report has gone by; full once it can be opened, or while tokens rush there. */
 function travelProgress(report: RequestState<ReportViewRes>, currentTime: number, dashing: boolean): number | undefined {
@@ -192,9 +189,9 @@ const ProfileHeader = (): ReactNode => {
 };
 
 function NavigatorTabBar({
-	state, position, emitter, journey, hidden, held
+	state, position, emitter, journey, hidden, held, onSwitch
 }: MaterialTopTabBarProps & {
-	journey: Journey; hidden: boolean; held: boolean;
+	journey: Journey; hidden: boolean; held: boolean; onSwitch: () => void;
 }): ReactNode {
 	const { rail } = useLayout();
 	const currentTime = useCurrentTime(RING_TICK_MS);
@@ -237,6 +234,9 @@ function NavigatorTabBar({
 
 		// Not `navigateToTab`: it repeats the last way in, so a sub-page once opened by a shortcut would come back at every press.
 		if (!event.defaultPrevented) {
+			if (route.key !== state.routes[state.index].key) {
+				onSwitch();
+			}
 			router.navigate(tabHome(name));
 		}
 	};
@@ -284,11 +284,35 @@ function TabScene({
 	</TabBarSpaceProvider>;
 }
 
+/** Longer than the pages take to slide to the tab just pressed. */
+const TAB_SLIDE_MS = 600;
+
+/**
+ * Whether the pages are sliding to a tab just pressed. On iOS a finger laid on the pager stops the slide on the page being
+ * left, while the pager believes it reached the other one: pressing the tab again then changes nothing. It takes no swipe meanwhile.
+ */
+function useTabSlide(): {
+	sliding: boolean; start: () => void;
+} {
+	const [slide, setSlide] = useState(0);
+	useEffect(() => {
+		if (slide === 0) {
+			return undefined;
+		}
+		const settled = setTimeout(() => setSlide(0), TAB_SLIDE_MS);
+		return (): void => clearTimeout(settled);
+	}, [slide]);
+	return {
+		sliding: slide > 0, start: (): void => setSlide(current => current + 1)
+	};
+}
+
 function TabPager({ journey }: { journey: Journey }): ReactNode {
 	const { rail } = useLayout();
 	const detailOpen = useSwipeBackOpen();
 	const held = useAdventureHoldsTabs();
 	const insets = useSafeAreaInsets();
+	const slide = useTabSlide();
 
 	// A lone tab needs no bar: the newcomer only sees the adventure until something else opens.
 	const hasTabs = journey.tabs.length > 1;
@@ -301,7 +325,7 @@ function TabPager({ journey }: { journey: Journey }): ReactNode {
 			tabBarPosition="bottom"
 			tabBar={(props: MaterialTopTabBarProps) => {
 				const shown = props.state.routes[props.state.index].name;
-				return <NavigatorTabBar {...props} journey={journey} hidden={hidesBar(shown)} held={heldOn(shown)} />;
+				return <NavigatorTabBar {...props} journey={journey} hidden={hidesBar(shown)} held={heldOn(shown)} onSwitch={slide.start} />;
 			}}
 			screenLayout={({
 				route, children
@@ -311,7 +335,7 @@ function TabPager({ journey }: { journey: Journey }): ReactNode {
 
 			// A tab is drawn once it is reached or next to the one on screen, so a swipe never lands on a blank page.
 			screenOptions={({ route }: { route: { name: string } }) => ({
-				swipeEnabled: !rail && !detailOpen && hasTabs && !heldOn(route.name), lazy: true, lazyPreloadDistance: 1
+				swipeEnabled: !rail && !slide.sliding && !detailOpen && hasTabs && !heldOn(route.name), lazy: true, lazyPreloadDistance: 1
 			})}
 			screenListeners={({ route }: { route: { name: string } }) => ({ focus: (): void => {
 				if (isJourneyTab(route.name)) {
@@ -349,7 +373,9 @@ function useUnlockCelebration(journey: Journey, moment: string): ReactNode {
 		onDiscover={(): void => {
 			hold();
 			journey.visit(step.tab);
-			router.navigate(step.route);
+
+			// The home of its tab goes under it: back shows what else the tab holds.
+			router.navigate(step.route, { withAnchor: true });
 		}}
 		onLater={hold}
 	/>;
@@ -385,6 +411,9 @@ function ContestOverlay({
  */
 function OnboardingOverlays({ journey }: { journey: Journey }): ReactNode {
 	const busy = useAdventureBusy();
+
+	// A window opened over the result of an action would leave with it, and the empty layer left behind would hold every touch.
+	const outcomeShown = useOutcomeShown();
 	const report = useReportView();
 	const view = report.status === "ready" ? report.data : null;
 	const contest = useContest();
@@ -392,7 +421,7 @@ function OnboardingOverlays({ journey }: { journey: Journey }): ReactNode {
 	const letter = useRoyalLetter();
 	useContestPermissionPrompt(contest);
 	const unlock = useUnlockCelebration(journey, stageMoment(view));
-	if (busy) {
+	if (busy || outcomeShown) {
 		return null;
 	}
 	if (letter) {

@@ -13,6 +13,7 @@ import {
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import { ADVENTURE_HOME } from "@/src/navigation/AdventureTools";
+import { useOpenOtherTabPage } from "@/src/navigation/TabPages";
 import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
@@ -103,6 +104,7 @@ function AbsentEmblem(): ReactNode {
 /** No companion yet: where one can be met, and the way to the guild shelter when there is one. */
 export function PetAbsent(): ReactNode {
 	const router = useRouter();
+	const openOtherTabPage = useOpenOtherTabPage();
 	const colors = useColors();
 	const profile = usePlayerProfile();
 	const inGuild = profile.status === "ready" && profile.data.guild !== undefined;
@@ -116,7 +118,7 @@ export function PetAbsent(): ReactNode {
 		/>
 		<FarewellTips title={i18n.t("app:pet.absent.where")} tips={tips(inGuild)} />
 		{inGuild
-			? <ActionBanner icon={PawPrint} label={i18n.t("app:pet.absent.visitShelter")} onPress={(): void => router.push("/guild/shelter")} />
+			? <ActionBanner icon={PawPrint} label={i18n.t("app:pet.absent.visitShelter")} onPress={(): void => openOtherTabPage("/guild/shelter")} />
 			: <ActionBanner icon={Footprints} label={i18n.t("app:pet.absent.continue")} onPress={(): void => router.navigate(ADVENTURE_HOME)} />}
 	</Screen>;
 }

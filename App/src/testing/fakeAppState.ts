@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { AppStateRes } from "ws-packets/src/fromServer/appState/AppStateRes";
+import type { AppStateFlag } from "ws-packets/src/objects/AppState";
 import type {
 	useAppState, useAppStateChange, withChange
 } from "@/src/store/AppState";
@@ -34,6 +35,11 @@ class FakeAppState {
 
 	public reset(): void {
 		this.set(emptyState());
+	}
+
+	/** Core already kept this flag. */
+	public see(flag: AppStateFlag): void {
+		this.set(Object.assign(new AppStateRes(), this.state, { seen: [...this.state.seen, flag] }));
 	}
 
 	private readonly subscribe = (listener: () => void): () => void => {

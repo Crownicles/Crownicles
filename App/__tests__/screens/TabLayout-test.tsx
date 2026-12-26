@@ -8,6 +8,9 @@ import { ReportBigEventResultRes } from "ws-packets/src/fromServer/report/Report
 import { SmallEventResultRes } from "ws-packets/src/fromServer/smallEvents/SmallEventResultRes";
 import { PLAYER_EFFECTS } from "ws-packets/src/objects/PlayerUtility";
 import { reportEventStore } from "@/src/collectors/ReportEventStore";
+import { ContestView } from "@/src/onboarding/Contest";
+import { ONBOARDING_MOMENTS } from "@/src/onboarding/OnboardingStore";
+import { useDeclareOutcomeShown } from "@/src/store/OutcomeShownStore";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import { fakeAppState } from "@/src/testing/fakeAppState";
@@ -58,7 +61,8 @@ jest.mock("@/src/journey/useJourney", () => ({
 
 jest.mock("@/src/store/AppState", () => require("@/src/testing/fakeAppState").fakeAppState.hooks);
 jest.mock("@/src/store/useReportActions", () => ({ useReportView: (): object => ({ status: "loading" }) }));
-jest.mock("@/src/onboarding/Contest", () => ({ useContest: (): null => null }));
+let mockContest: ContestView | null = null;
+jest.mock("@/src/onboarding/Contest", () => ({ useContest: (): ContestView | null => mockContest }));
 jest.mock("@/src/store/RoyalLetterStore", () => ({ useRoyalLetter: (): null => null }));
 jest.mock("@/src/notifications/useNotifications", () => ({ useNotificationNavigation: (): void => undefined }));
 jest.mock("@/src/notifications/PushRegistration", () => ({ usePushRegistration: (): void => undefined }));
@@ -160,5 +164,26 @@ describe("death of the character", () => {
 		await render(<TabLayout />);
 
 		expect(screen.getByText("death")).toBeTruthy();
+	});
+});
+
+/** The result of an action, on screen or not. */
+function Reading({ shown }: { shown: boolean }): null {
+	useDeclareOutcomeShown(shown);
+	return null;
+}
+
+describe("end of the contest", () => {
+	it("keeps the royal seal for once the new class has been read, as closing one window would take the other away", async () => {
+		profileWithEffect(NO_EFFECT);
+		fakeAppState.reset();
+		fakeAppState.see(ONBOARDING_MOMENTS.CONTEST_JOINED);
+		mockContest = { running: false } as ContestView;
+		await render(<><TabLayout /><Reading shown /></>);
+		expect(screen.queryByTestId("contest-seal")).toBeNull();
+
+		await screen.rerender(<><TabLayout /><Reading shown={false} /></>);
+		expect(screen.getByTestId("contest-seal")).toBeTruthy();
+		mockContest = null;
 	});
 });

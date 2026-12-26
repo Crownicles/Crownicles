@@ -5,12 +5,17 @@ import { PetAbsent } from "@/src/components/PetAbsent";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import { ADVENTURE_HOME } from "@/src/navigation/AdventureTools";
 
-const mockPush = jest.fn();
 const mockNavigate = jest.fn();
 
-jest.mock("expo-router", () => ({ useRouter: (): object => ({
-	push: mockPush, navigate: mockNavigate
-}) }));
+jest.mock("expo-router", () => ({
+	useRouter: (): object => ({ navigate: mockNavigate }),
+	useSegments: (): string[] => [
+		"(protected)",
+		"(tabs)",
+		"pet"
+	],
+	useLocalSearchParams: (): object => ({})
+}));
 jest.mock("@/src/store/usePlayerProfile", () => ({ usePlayerProfile: jest.fn() }));
 jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 	getIcon: (): string => "", getIconOrNull: (): null => null
@@ -27,11 +32,13 @@ async function renderWith(guild: object | undefined): Promise<void> {
 describe("pet tab without a pet", () => {
 	afterEach(() => jest.clearAllMocks());
 
-	it("leads a guild member to the shelter", async () => {
+	it("leads a guild member to the shelter, and back to the pet", async () => {
 		await renderWith({ name: "Les Lions" });
 		expect(screen.getByText("app:pet.absent.shelterHint")).toBeTruthy();
 		await fireEvent.press(screen.getByRole("button", { name: "app:pet.absent.visitShelter" }));
-		expect(mockPush).toHaveBeenCalledWith("/guild/shelter");
+		expect(mockNavigate).toHaveBeenCalledWith({
+			pathname: "/guild/shelter", params: { fromTab: "pet" }
+		}, { withAnchor: true });
 	});
 
 	it("sends a player without a guild back on the road", async () => {

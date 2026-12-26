@@ -1,7 +1,5 @@
 import { ReactNode } from "react";
-import {
-	useLocalSearchParams, useRouter
-} from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { InventoryRes } from "ws-packets/src/fromServer/inventory/InventoryRes";
 import { RequestState } from "@/src/store/useGameQuery";
 import {
@@ -16,6 +14,8 @@ import {
 import { Rankings } from "@/src/components/Rankings";
 import { PrisonerRelease } from "@/src/components/Utilities";
 import { DetailScreen } from "@/src/design/DetailScreen";
+import { JOURNEY_TABS } from "@/src/journey/Journey";
+import { useLeaveTabPage } from "@/src/navigation/TabPages";
 import {
 	EmptyState, Note
 } from "@/src/design/Primitives";
@@ -83,13 +83,7 @@ export function ProfilePageView({
 
 export default function ProfilePageScreen(): ReactNode {
 	const { page } = useLocalSearchParams();
-	const router = useRouter();
-	const close = (): void => {
-		if (router.canGoBack()) {
-			router.back();
-		}
-		else { router.replace("/profile"); }
-	};
+	const close = useLeaveTabPage(JOURNEY_TABS.PROFILE);
 	if (!isProfilePage(page)) {
 		return <DetailScreen title={i18n.t("app:profile.eyebrow")} eyebrow={i18n.t("app:profile.eyebrow")} onClose={close}><Note>{i18n.t("app:common.error")}</Note></DetailScreen>;
 	}

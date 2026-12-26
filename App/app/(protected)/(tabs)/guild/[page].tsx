@@ -1,7 +1,5 @@
 import { ReactNode } from "react";
-import {
-	useLocalSearchParams, useRouter
-} from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import { useOwnGuild } from "@/src/store/useGuild";
 import { GameQueryContent } from "@/src/components/GameQueryContent";
@@ -14,6 +12,8 @@ import { GuildShelter } from "@/src/components/PetManagement";
 import { GuildRankings } from "@/src/components/Rankings";
 import { GuildJoin } from "@/src/components/GuildRecruitment";
 import { DetailScreen } from "@/src/design/DetailScreen";
+import { JOURNEY_TABS } from "@/src/journey/Journey";
+import { useLeaveTabPage } from "@/src/navigation/TabPages";
 import { Note } from "@/src/design/Primitives";
 import { i18n } from "@/src/translations/i18n";
 
@@ -62,13 +62,7 @@ export function GuildPageView({
 
 export default function GuildPageScreen(): ReactNode {
 	const { page } = useLocalSearchParams();
-	const router = useRouter();
-	const close = (): void => {
-		if (router.canGoBack()) {
-			router.back();
-		}
-		else { router.replace("/guild"); }
-	};
+	const close = useLeaveTabPage(JOURNEY_TABS.GUILD);
 	if (!isGuildPage(page)) {
 		return <DetailScreen title={i18n.t("app:guild.eyebrow")} eyebrow={i18n.t("app:guild.eyebrow")} onClose={close}><Note>{i18n.t("app:common.error")}</Note></DetailScreen>;
 	}
