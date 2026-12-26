@@ -110,7 +110,8 @@
       "specialtyLimitReached": "Vous maîtrisez déjà autant de spécialités que votre niveau de cuisine le permet ({{max}}). Retirez-en une avant d'en choisir une nouvelle.",
       "specialtyUnavailable": "Cette recette ne peut plus devenir une spécialité dans l'état actuel du fourneau. Les propositions ont été actualisées."
     },
-    "firstDose": "Une première dose du remède vous est offerte. Si votre sac est plein, elle vous attend dans l'inventaire."
+    "firstDose": "Une première dose du remède vous est offerte. Si votre sac est plein, elle vous attend dans l'inventaire.",
+    "igniteHint": "Consomme du bois et dévoile les recettes à préparer."
   },
   "homeChest": {
     "title": "Coffre de la maison",
@@ -663,7 +664,9 @@
     },
     "cart": {
       "accept": "Monter dans la charrette",
-      "refuse": "Continuer à pied"
+      "refuse": "Continuer à pied",
+      "paid": "Prix du trajet",
+      "arrival": "Déposé près de"
     },
     "gardener": {
       "accept": "Acheter la graine"
@@ -671,7 +674,8 @@
     "arenaVeteranDuel": {
       "refuse": "Reporter le duel"
     },
-    "acceptWithPrice": "Confirmer · {{price}}"
+    "acceptWithPrice": "Confirmer · {{price}}",
+    "silenceCounts": "Ne pas répondre est un choix à part, avec ses propres conséquences."
   },
   "tabs": {
     "arena": "Arène",
@@ -1289,7 +1293,8 @@
       "garden": "L'arrosage est possible toutes les {{hours}} heures. Le jardin à distance permet seulement la récolte.",
       "notary": "Chaque ville applique son propre coefficient de prix pour les logements.",
       "guildDomain": "Le domaine regroupe la boutique, le refuge, l'entrepôt et la ménagerie de votre guilde.",
-      "guildFoodShop": "Un marchand itinérant propose de la nourriture pour familiers, réglée sur la trésorerie de votre guilde."
+      "guildFoodShop": "Un marchand itinérant propose de la nourriture pour familiers, réglée sur la trésorerie de votre guilde.",
+      "homeBed": "Une seule nuit toutes les {{hours}} h, ici ou à l'auberge."
     },
     "reactions": {
       "enchant": "Aller voir l'enchanteur",
@@ -1430,6 +1435,13 @@
       "partlyRepaid": "Vous versez {{repaid}}",
       "unfrozen": "Votre argent est de nouveau à vous.",
       "left": "Il reste {{debt}} à rembourser pour débloquer votre argent."
+    },
+    "guildDomainRelocation": "Choisissez bien votre ville : déplacer ensuite le domaine coûtera {{cost}} à la trésorerie, et ses bâtiments ne se construisent que sur place.",
+    "disenchantDefinitive": "C'est définitif : l'enchantement sera perdu.",
+    "moveRent": {
+      "stops": "Votre appartement $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) ne sera plus loué : il ne rapportera plus rien.",
+      "deducted": "Son loyer en attente sera déduit du prix, à hauteur de {{amount}}.",
+      "lost": "Son loyer en attente, {{amount}}, sera perdu."
     }
   },
   "pet": {
@@ -1507,7 +1519,9 @@
       "refuse": "Refuser l'offre",
       "badPrice": "Le prix doit être compris entre {{min}} et {{max}}.",
       "missingMoney": "Il manque {{money}} à l'acheteur.",
-      "sold": "La vente de {{pet}} est terminée."
+      "sold": "La vente de {{pet}} est terminée.",
+      "terms": "L'argent de la vente va à la trésorerie de votre guilde, moins une commission. Vous ne touchez rien vous-même.",
+      "buyerTerms": "L'acheteur doit être sur le continent, sans familier ni dette, dans une autre guilde que la vôtre ou sans guilde, et avoir de quoi payer."
     },
     "care": {
       "caress": "Caresser",
@@ -1873,7 +1887,9 @@
       "energy": "Votre énergie est insuffisante pour lancer un duel.",
       "noOpponent": "Aucun adversaire n'est disponible pour le moment.",
       "bugged": "Le combat a été interrompu par une erreur. Votre état est en cours de rafraîchissement."
-    }
+    },
+    "launch": "Lancer le combat",
+    "stakes": "Une victoire vous rapporte de la gloire, une défaite vous en coûte. Si vous laissez votre temps s'écouler, le combat est perdu."
   },
   "friendlyFight": {
     "start": "Défier {{pseudo}} en combat amical",
@@ -1913,8 +1929,8 @@
     "depositNet": "{{net}} versés à la guilde",
     "reimburse": "Rembourser la guilde",
     "confirmReimburse": "La guilde a financé cet achat. Un versement de {{amount}} depuis votre solde personnel reconstitue sa trésorerie, sans commission.",
-    "reimburseAccept": "Rembourser {{amount}}",
-    "reimburseDecline": "Garder l'argent",
+    "reimburseAccept": "Payer {{amount}} de ma poche",
+    "reimburseDecline": "Laisser la guilde payer",
     "confirmDeposit": "Le dépôt coûte {{amount}}. La guilde reçoit {{net}} après commission.",
     "capacity": "Places au refuge",
     "production": "+{{count}} par jour",
@@ -1942,7 +1958,9 @@
       "invalidFood": "Cette nourriture n'est pas disponible.",
       "storageFull": "L'entrepôt est plein pour cette nourriture.",
       "cannotBuy": "La situation a changé ou cet achat n'est plus disponible."
-    }
+    },
+    "treasuryPays": "La trésorerie de la guilde paie ces achats.",
+    "depositAll": "Tout votre argent · {{amount}}"
   },
   "guild": {
     "notFound": "Cette guilde est introuvable.",
@@ -2194,7 +2212,8 @@
       "petHungry": "Votre familier doit être nourri avant de partir.",
       "notOnContinent": "Votre personnage doit être sur le continent pour commencer une expédition.",
       "cannotRecallOnIsland": "Votre familier ne peut pas être rappelé pendant votre exploration de l'île."
-    }
+    },
+    "missingRations": "Il manque des rations pour ce trajet : le risque d'échec sera multiplié par {{multiplier}}."
   },
   "levelUp": {
     "title": "Niveau {{level}} atteint",

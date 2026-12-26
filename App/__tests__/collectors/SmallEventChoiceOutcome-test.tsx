@@ -157,10 +157,12 @@ describe("SmallEventChoiceOutcome", () => {
 
 	it("tells the score of the cart once, under its story", async () => {
 		await render(<SmallEventChoiceOutcome outcome={{ result: {
-			event: "cart", outcome: "resolved", accepted: true, canAfford: true, isScam: false, isDisplayed: true, pointsWon: 20
+			event: "cart", outcome: "resolved", accepted: true, canAfford: true, isScam: false, isDisplayed: true, pointsWon: 20, price: 250, arrivalMapId: 4
 		} } as SmallEventChoiceResultRes} onContinue={jest.fn()} />);
 
 		expect(screen.getByText("smallEvents:cart.normalTravelDone")).toBeTruthy();
+		expect(screen.getByText("−250")).toBeTruthy();
+		expect(screen.getByText("models:map_locations.4.name")).toBeTruthy();
 		expect(screen.getByText("+20")).toBeTruthy();
 	});
 

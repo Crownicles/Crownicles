@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { View } from "react-native";
 import type {
 	CityInfoItem, CityListItem, CityMenuData, CityNavigationItem, CityReactionItem
 } from "@/src/collectors/CityCollector";
@@ -88,9 +89,30 @@ type ReactionRowState = {
 	snapshot: CityMobileSnapshot | undefined; choosable: boolean; lock: Lock | undefined;
 };
 
-function entryCaption(subtitle: string | undefined, lock: Lock | undefined, expanded: boolean): ReactNode {
+/** Offers compared by what they give: it stays in sight on a row that cannot be pressed. */
+const COMPARED_BY_VALUE = new Set<ReactionCollectorReaction["type"]>([
+	CITY_REACTION_KINDS.INN_MEAL,
+	CITY_REACTION_KINDS.INN_ROOM,
+	CITY_REACTION_KINDS.DOCTOR
+]);
+
+function LockedValue({
+	subtitle, lock
+}: {
+	subtitle: string; lock: Lock;
+}): ReactNode {
+	const sectionStyles = useSectionStyles();
+	return <View>
+		<TwemojiText textStyle={sectionStyles.caption}>{plainStory(subtitle)}</TwemojiText>
+		<LockHint inRow lock={lock} />
+	</View>;
+}
+
+function entryCaption(subtitle: string | undefined, {
+	lock, expanded
+}: Pick<ReactionRowLook, "lock" | "expanded">, keepsValue: boolean): ReactNode {
 	if (lock && !expanded) {
-		return <LockHint inRow lock={lock} />;
+		return keepsValue && subtitle !== undefined ? <LockedValue subtitle={subtitle} lock={lock} /> : <LockHint inRow lock={lock} />;
 	}
 	return subtitle === undefined ? undefined : plainStory(subtitle);
 }
@@ -157,7 +179,9 @@ function reactionEntryLook(reaction: ReactionCollectorReaction, props: CityRowsP
 	return {
 		emblem: props.rowIcon(reaction, snapshot),
 		label: plainStory(props.rowTitle(reaction, props.collector.data, snapshot)),
-		caption: entryCaption(props.rowSubtitle(reaction, snapshot), lock, expanded),
+		caption: entryCaption(props.rowSubtitle(reaction, snapshot), {
+			lock, expanded
+		}, COMPARED_BY_VALUE.has(reaction.type)),
 		end: <EntryEnd value={props.rowEnd(reaction, snapshot)} />,
 		dimmed
 	};

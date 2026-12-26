@@ -1,3 +1,4 @@
+import { GuildDomainConstants } from "../../../../../../Lib/src/constants/GuildDomainConstants";
 import {
 	EnchanterCityData, ReactionCollectorCityData
 } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
@@ -264,7 +265,11 @@ function mapGuildDomain(data: NonNullable<ReactionCollectorCityData["guildDomain
 function mapGuildSnapshots(data: ReactionCollectorCityData): Pick<CityMobileSnapshot, "guildDomain" | "guildDomainNotary" | "guildFoodShop"> {
 	return {
 		...data.guildDomain === undefined ? {} : { guildDomain: mapGuildDomain(data.guildDomain) },
-		...data.guildDomainNotary === undefined ? {} : { guildDomainNotary: { ...data.guildDomainNotary } satisfies CityMobileGuildDomainNotary },
+		...data.guildDomainNotary === undefined
+			? {}
+			: { guildDomainNotary: {
+				...data.guildDomainNotary, relocationCost: GuildDomainConstants.DOMAIN_RELOCATION_COST
+			} satisfies CityMobileGuildDomainNotary },
 		...data.guildFoodShop === undefined ? {} : { guildFoodShop: { ...data.guildFoodShop } satisfies CityMobileGuildFoodShop }
 	};
 }
@@ -312,6 +317,7 @@ export function mapCitySnapshot(data: ReactionCollectorCityData): CityMobileSnap
 	const snapshot: CityMobileSnapshot = {
 		energy: data.energy,
 		health: data.health,
+		...data.playerMoney === undefined ? {} : { playerMoney: data.playerMoney },
 		...data.minimumCityStayScore ? { minimumCityStayScore: data.minimumCityStayScore } : {},
 		shops: data.shops?.map(shop => ({
 			shopId: shop.shopId, isEmpty: Boolean(shop.isEmpty)

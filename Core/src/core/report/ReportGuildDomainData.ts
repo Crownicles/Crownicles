@@ -69,7 +69,7 @@ export function buildGuildDepositOffers(player: Player): GuildDepositOffer[] {
 			player.money
 		])
 	].filter(amount => amount > 0).map(amount => ({
-		amount, treasuryDeposited: GuildDomainConstants.computeTreasuryGain(amount), canAfford: player.money >= amount
+		amount, treasuryDeposited: GuildDomainConstants.computeTreasuryGain(amount), canAfford: player.money >= amount, ...amount === player.money ? { takesAll: true } : {}
 	}));
 }
 

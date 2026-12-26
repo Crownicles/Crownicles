@@ -110,7 +110,8 @@
       "specialtyLimitReached": "Padroneggiate già tante specialità quante ne consente il vostro livello di cucina ({{max}}). Toglietene una prima di sceglierne un'altra.",
       "specialtyUnavailable": "Questa ricetta non può più diventare una specialità nello stato attuale della stufa. Le proposte sono state aggiornate."
     },
-    "firstDose": "Una prima dose del rimedio vi viene offerta. Se la vostra borsa è piena, vi aspetta nell'inventario."
+    "firstDose": "Una prima dose del rimedio vi viene offerta. Se la vostra borsa è piena, vi aspetta nell'inventario.",
+    "igniteHint": "Consuma legna e svela le ricette da preparare."
   },
   "homeChest": {
     "title": "Forziere di casa",
@@ -663,7 +664,9 @@
     },
     "cart": {
       "accept": "Sali sul carretto",
-      "refuse": "Continua a piedi"
+      "refuse": "Continua a piedi",
+      "paid": "Prezzo del viaggio",
+      "arrival": "Lasciati vicino a"
     },
     "gardener": {
       "accept": "Comprare il seme"
@@ -671,7 +674,8 @@
     "arenaVeteranDuel": {
       "refuse": "Rimanda il duello"
     },
-    "acceptWithPrice": "Conferma · {{price}}"
+    "acceptWithPrice": "Conferma · {{price}}",
+    "silenceCounts": "Non rispondere è una scelta a sé, con le proprie conseguenze."
   },
   "tabs": {
     "arena": "Arena",
@@ -1289,7 +1293,8 @@
       "garden": "Si può annaffiare ogni {{hours}} ore. A distanza, il giardino permette solo la raccolta.",
       "notary": "Ogni città applica il proprio coefficiente di prezzo alle abitazioni.",
       "guildDomain": "Il dominio riunisce il negozio, il rifugio, il magazzino e il serraglio della vostra gilda.",
-      "guildFoodShop": "Un mercante itinerante propone cibo per famigli, a spese della tesoreria della vostra gilda."
+      "guildFoodShop": "Un mercante itinerante propone cibo per famigli, a spese della tesoreria della vostra gilda.",
+      "homeBed": "Una sola notte ogni {{hours}} h, qui o alla locanda."
     },
     "reactions": {
       "enchant": "Vai dall'incantatore",
@@ -1430,6 +1435,13 @@
       "partlyRepaid": "Versate {{repaid}}",
       "unfrozen": "Il vostro denaro è di nuovo vostro.",
       "left": "Restano {{debt}} da rimborsare per sbloccare il vostro denaro."
+    },
+    "guildDomainRelocation": "Scegliete bene la città: spostare poi il dominio costerà {{cost}} alla tesoreria, e i suoi edifici si costruiscono solo sul posto.",
+    "disenchantDefinitive": "È definitivo: l'incantesimo andrà perso.",
+    "moveRent": {
+      "stops": "Il vostro appartamento $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) non sarà più affittato: non renderà più nulla.",
+      "deducted": "Il suo affitto in attesa sarà detratto dal prezzo, fino a {{amount}}.",
+      "lost": "Il suo affitto in attesa, {{amount}}, andrà perso."
     }
   },
   "pet": {
@@ -1507,7 +1519,9 @@
       "refuse": "Rifiuta l'offerta",
       "badPrice": "Il prezzo deve essere compreso tra {{min}} e {{max}}.",
       "missingMoney": "All'acquirente mancano {{money}}.",
-      "sold": "La vendita di {{pet}} è conclusa."
+      "sold": "La vendita di {{pet}} è conclusa.",
+      "terms": "Il denaro della vendita va alla tesoreria della vostra gilda, meno una commissione. Voi non ricevete nulla.",
+      "buyerTerms": "L'acquirente deve trovarsi sul continente, senza famiglio né debiti, fuori dalla vostra gilda, e poter pagare."
     },
     "care": {
       "caress": "Accarezza",
@@ -1873,7 +1887,9 @@
       "energy": "La vostra energia è insufficiente per avviare un duello.",
       "noOpponent": "Nessun avversario è disponibile per il momento.",
       "bugged": "Il combattimento è stato interrotto da un errore. Il vostro stato è in fase di aggiornamento."
-    }
+    },
+    "launch": "Inizia il combattimento",
+    "stakes": "Una vittoria vi porta gloria, una sconfitta ve ne toglie. Se lasciate scadere il vostro tempo, il combattimento è perso."
   },
   "friendlyFight": {
     "start": "Sfida {{pseudo}} in amichevole",
@@ -1913,8 +1929,8 @@
     "depositNet": "{{net}} versati alla gilda",
     "reimburse": "Rimborsa la gilda",
     "confirmReimburse": "La gilda ha finanziato questo acquisto. Un versamento di {{amount}} dal vostro saldo personale ricostituisce la sua tesoreria, senza commissioni.",
-    "reimburseAccept": "Rimborsa {{amount}}",
-    "reimburseDecline": "Tieni il denaro",
+    "reimburseAccept": "Paga {{amount}} di tasca mia",
+    "reimburseDecline": "Lascia pagare la gilda",
     "confirmDeposit": "Il deposito costa {{amount}}. La gilda riceve {{net}} al netto della commissione.",
     "capacity": "Posti nel rifugio",
     "production": "+{{count}} al giorno",
@@ -1942,7 +1958,9 @@
       "invalidFood": "Questo cibo non è disponibile.",
       "storageFull": "Il magazzino è pieno per questo cibo.",
       "cannotBuy": "La situazione è cambiata o questo acquisto non è più disponibile."
-    }
+    },
+    "treasuryPays": "La tesoreria della gilda paga questi acquisti.",
+    "depositAll": "Tutto il vostro denaro · {{amount}}"
   },
   "guild": {
     "notFound": "Questa gilda è introvabile.",
@@ -2194,7 +2212,8 @@
       "petHungry": "Il vostro famiglio deve essere nutrito prima di partire.",
       "notOnContinent": "Il vostro personaggio deve essere sul continente per iniziare una spedizione.",
       "cannotRecallOnIsland": "Il vostro famiglio non può essere richiamato mentre esplorate l'isola."
-    }
+    },
+    "missingRations": "Mancano razioni per questo viaggio: il rischio di fallimento sarà moltiplicato per {{multiplier}}."
   },
   "levelUp": {
     "title": "Livello {{level}} raggiunto",

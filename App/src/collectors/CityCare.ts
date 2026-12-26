@@ -1,7 +1,9 @@
 import {
 	CITY_REACTION_KINDS, CityMobileSnapshot, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
-import { ALTERATION_REMEDIES } from "ws-packets/src/objects/Affection";
+import {
+	ALTERATION_REMEDIES, AlterationRemedy
+} from "ws-packets/src/objects/Affection";
 import { Lock } from "@/src/design/Sections";
 import {
 	CircleAlert, Coins
@@ -49,8 +51,12 @@ export function cityStateLock(reaction: ReactionCollectorReaction, snapshot: Cit
 		: undefined;
 }
 
+export function curesAffection(snapshot: CityMobileSnapshot | undefined, remedy: AlterationRemedy): boolean {
+	return snapshot?.affectionSheet?.remedies.some(candidate => candidate.remedy === remedy) ?? false;
+}
+
 export function bedCuresAffection(snapshot: CityMobileSnapshot | undefined): boolean {
-	return snapshot?.affectionSheet?.remedies.some(remedy => remedy.remedy === ALTERATION_REMEDIES.BED) ?? false;
+	return curesAffection(snapshot, ALTERATION_REMEDIES.BED);
 }
 
 /** Whether the city has something to treat: an affection, or a health the doctor can give back. */

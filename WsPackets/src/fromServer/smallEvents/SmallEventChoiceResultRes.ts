@@ -19,7 +19,17 @@ export type SmallEventChoiceResult =
 		event: "badPet"; outcome: "resolved"; loveLost: number; actionId: SmallEventBadPetActionId; petId: number; sex: PetSex; petNickname?: string;
 	}
 	| {
-		event: "cart"; outcome: "resolved"; accepted: boolean; canAfford: boolean; isScam: boolean; isDisplayed: boolean; pointsWon: number;
+		event: "cart";
+		outcome: "resolved";
+		accepted: boolean;
+		canAfford: boolean;
+		isScam: boolean;
+		isDisplayed: boolean;
+		pointsWon: number;
+
+		/** What the ride cost, and where it left the player unless an affection keeps them from knowing it. */
+		price?: number;
+		arrivalMapId?: number;
 	}
 	| {
 		event: "fightPet"; outcome: "success" | "failure"; actionId: string; isFemale: boolean;

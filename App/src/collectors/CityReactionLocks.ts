@@ -2,7 +2,9 @@ import {
 	CITY_REACTION_KINDS, CityMobileSnapshot, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
 import { cityStateLock } from "@/src/collectors/CityCare";
-import { bedHasNothingToGive } from "@/src/collectors/CityReactionAvailability";
+import {
+	bedHasNothingToGive, innPrice, mealHasNothingToGive, missingCoins
+} from "@/src/collectors/CityReactionAvailability";
 import {
 	enchantmentTransferForReaction, itemSnapshotForReaction
 } from "@/src/collectors/CityItemPresentation";
@@ -14,7 +16,7 @@ import {
 } from "@/src/display/Amounts";
 import { formatTimeUntil } from "@/src/display/ItemEffects";
 import {
-	CircleAlert, Clock3, Coins, HeartPulse
+	CircleAlert, Clock3, Coins, HeartPulse, Zap
 } from "@/src/design/FightIcons";
 import type { Lock } from "@/src/design/Sections";
 import { gameRules } from "@/src/rules/GameRules";
@@ -36,16 +38,30 @@ export function restLock(availableAt: number | undefined, now: number): Lock | u
 	return availableAt !== undefined && availableAt > now ? waiting("app:city.locks.roomCooldown", availableAt, now) : undefined;
 }
 
-type LockResolver = (snapshot: CityMobileSnapshot | undefined, now: number) => Lock | undefined;
+type LockResolver = (snapshot: CityMobileSnapshot | undefined, now: number, reaction: ReactionCollectorReaction) => Lock | undefined;
 
 function homeLock(snapshot: CityMobileSnapshot | undefined, price: number | undefined): Lock | undefined {
 	const manage = snapshot?.home?.manage;
 	return manage && price !== undefined ? missingMoney(price - manage.currentMoney) : blocked("app:city.locks.unavailable");
 }
 
+/** The wait first, then what makes the meal useless, and only then the coins. */
+function mealLock(snapshot: CityMobileSnapshot | undefined, now: number, reaction: ReactionCollectorReaction): Lock {
+	const servedAt = snapshot?.innCooldowns?.mealAvailableAt;
+	if (servedAt !== undefined && servedAt > now) {
+		return waiting("app:city.locks.mealCooldown", servedAt, now);
+	}
+	return mealHasNothingToGive(snapshot)
+		? {
+			reason: i18n.t("app:city.subtitles.mealUseless"), icon: Zap
+		}
+		: missingMoney(missingCoins(snapshot, innPrice(reaction)));
+}
+
 const DIRECT_LOCKS: Partial<Record<ReactionCollectorReaction["type"], LockResolver>> = {
-	[CITY_REACTION_KINDS.INN_MEAL]: (snapshot, now) => waiting("app:city.locks.mealCooldown", snapshot?.innCooldowns?.mealAvailableAt, now),
-	[CITY_REACTION_KINDS.INN_ROOM]: (snapshot, now) => waiting("app:city.locks.roomCooldown", snapshot?.innCooldowns?.roomAvailableAt, now),
+	[CITY_REACTION_KINDS.INN_MEAL]: mealLock,
+	[CITY_REACTION_KINDS.INN_ROOM]: (snapshot, now, reaction) => restLock(snapshot?.innCooldowns?.roomAvailableAt, now) ?? missingMoney(missingCoins(snapshot, innPrice(reaction))),
+	[CITY_REACTION_KINDS.DOCTOR]: snapshot => missingMoney(missingCoins(snapshot, snapshot?.doctorPrice)),
 	[CITY_REACTION_KINDS.HOME_BED]: (snapshot, now) => bedHasNothingToGive(snapshot)
 		? {
 			reason: i18n.t("app:city.locks.healthFull"), icon: HeartPulse
@@ -148,5 +164,5 @@ export function cityReactionLock(reaction: ReactionCollectorReaction, snapshot: 
 	if (reaction.type === CITY_REACTION_KINDS.APARTMENT_CLAIM_RENT) {
 		return rentLock(reaction, snapshot);
 	}
-	return DIRECT_LOCKS[reaction.type]?.(snapshot, now) ?? equipmentLock(reaction, snapshot);
+	return DIRECT_LOCKS[reaction.type]?.(snapshot, now, reaction) ?? equipmentLock(reaction, snapshot);
 }

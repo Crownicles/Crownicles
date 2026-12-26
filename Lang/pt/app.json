@@ -110,7 +110,8 @@
       "specialtyLimitReached": "Você já domina tantas especialidades quanto seu nível de cozinha permite ({{max}}). Retire uma antes de escolher outra.",
       "specialtyUnavailable": "Esta receita não pode mais se tornar uma especialidade no estado atual do fogão. As propostas foram atualizadas."
     },
-    "firstDose": "Uma primeira dose do remédio é oferecida a você. Se sua mochila estiver cheia, ela estará esperando no inventário."
+    "firstDose": "Uma primeira dose do remédio é oferecida a você. Se sua mochila estiver cheia, ela estará esperando no inventário.",
+    "igniteHint": "Consome lenha e revela as receitas a preparar."
   },
   "homeChest": {
     "title": "Baú da casa",
@@ -663,7 +664,9 @@
     },
     "cart": {
       "accept": "Subir na carroça",
-      "refuse": "Continuar a pé"
+      "refuse": "Continuar a pé",
+      "paid": "Preço da viagem",
+      "arrival": "Deixado perto de"
     },
     "gardener": {
       "accept": "Comprar a semente"
@@ -671,7 +674,8 @@
     "arenaVeteranDuel": {
       "refuse": "Adiar o duelo"
     },
-    "acceptWithPrice": "Confirmar · {{price}}"
+    "acceptWithPrice": "Confirmar · {{price}}",
+    "silenceCounts": "Não responder é uma escolha à parte, com suas próprias consequências."
   },
   "tabs": {
     "arena": "Arena",
@@ -1289,7 +1293,8 @@
       "garden": "É possível regar a cada {{hours}} horas. À distância, o jardim só permite a colheita.",
       "notary": "Cada cidade aplica seu próprio coeficiente de preço às moradias.",
       "guildDomain": "O domínio reúne a loja, o abrigo, o armazém e a coleção de animais da sua guilda.",
-      "guildFoodShop": "Um mercador ambulante oferece comida para mascotes, paga pela tesouraria da sua guilda."
+      "guildFoodShop": "Um mercador ambulante oferece comida para mascotes, paga pela tesouraria da sua guilda.",
+      "homeBed": "Uma única noite a cada {{hours}} h, aqui ou na estalagem."
     },
     "reactions": {
       "enchant": "Ir ver o encantador",
@@ -1430,6 +1435,13 @@
       "partlyRepaid": "Você paga {{repaid}}",
       "unfrozen": "Seu dinheiro volta a ser seu.",
       "left": "Ainda faltam {{debt}} para desbloquear seu dinheiro."
+    },
+    "guildDomainRelocation": "Escolha bem a cidade: mudar o domínio depois custará {{cost}} à tesouraria, e seus prédios só podem ser construídos no local.",
+    "disenchantDefinitive": "É definitivo: o encantamento será perdido.",
+    "moveRent": {
+      "stops": "Seu apartamento $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) deixará de ser alugado: não renderá mais nada.",
+      "deducted": "O aluguel pendente será descontado do preço, até {{amount}}.",
+      "lost": "O aluguel pendente, {{amount}}, será perdido."
     }
   },
   "pet": {
@@ -1507,7 +1519,9 @@
       "refuse": "Recusar a oferta",
       "badPrice": "O preço precisa estar entre {{min}} e {{max}}.",
       "missingMoney": "Faltam {{money}} para o comprador.",
-      "sold": "A venda de {{pet}} está concluída."
+      "sold": "A venda de {{pet}} está concluída.",
+      "terms": "O dinheiro da venda vai para a tesouraria da sua guilda, menos uma comissão. Você não recebe nada.",
+      "buyerTerms": "O comprador deve estar no continente, sem mascote nem dívida, fora da sua guilda, e ter como pagar."
     },
     "care": {
       "caress": "Acariciar",
@@ -1873,7 +1887,9 @@
       "energy": "Sua energia é insuficiente para iniciar um duelo.",
       "noOpponent": "Nenhum adversário está disponível no momento.",
       "bugged": "O combate foi interrompido por um erro. Seu estado está sendo atualizado."
-    }
+    },
+    "launch": "Começar o combate",
+    "stakes": "Uma vitória rende glória, uma derrota tira. Se você deixar seu tempo acabar, o combate está perdido."
   },
   "friendlyFight": {
     "start": "Desafiar {{pseudo}} para um combate amigável",
@@ -1913,8 +1929,8 @@
     "depositNet": "{{net}} entregues à guilda",
     "reimburse": "Reembolsar a guilda",
     "confirmReimburse": "A guilda financiou esta compra. Um pagamento de {{amount}} do seu saldo pessoal repõe a tesouraria, sem comissão.",
-    "reimburseAccept": "Reembolsar {{amount}}",
-    "reimburseDecline": "Guardar o dinheiro",
+    "reimburseAccept": "Pagar {{amount}} do meu bolso",
+    "reimburseDecline": "Deixar a guilda pagar",
     "confirmDeposit": "O depósito custa {{amount}}. A guilda recebe {{net}} após a comissão.",
     "capacity": "Vagas no abrigo",
     "production": "+{{count}} por dia",
@@ -1942,7 +1958,9 @@
       "invalidFood": "Esta comida não está disponível.",
       "storageFull": "O armazém está cheio para esta comida.",
       "cannotBuy": "A situação mudou ou esta compra não está mais disponível."
-    }
+    },
+    "treasuryPays": "A tesouraria da guilda paga estas compras.",
+    "depositAll": "Todo o seu dinheiro · {{amount}}"
   },
   "guild": {
     "notFound": "Esta guilda não foi encontrada.",
@@ -1997,7 +2015,7 @@
     "membership": "Vínculo com a guilda",
     "leave": "Sair da guilda",
     "leaveWarning": "Você vai sair da guilda {{name}}.",
-    "dissolveWarning": "Você é o último membro de {{name}}. Sua saída excluirá definitivamente a guilda, seu domínio, sua tesouraria e os mascotes do seu abrigo.",
+    "dissolveWarning": "Você é o último membro de {{name}}. Sua saída excluirá definitivamente a guilda, seu domínio, sua tesouraria e as mascotes do seu abrigo.",
     "left": "Você saiu da guilda {{name}}.",
     "dissolved": "A guilda {{name}} foi dissolvida.",
     "newChief": "{{name}} passará a ser líder da guilda.",
@@ -2122,7 +2140,7 @@
     },
     "inviteAction": "Convidar",
     "dissolve": "Dissolver a guilda",
-    "dissolveForAll": "{{name}} não tem um ancião para suceder você: sua saída dissolve a guilda para todos os membros. O domínio, a tesouraria, as provisões e os mascotes do abrigo são perdidos para sempre.",
+    "dissolveForAll": "{{name}} não tem um ancião para suceder você: sua saída dissolve a guilda para todos os membros. O domínio, a tesouraria, as provisões e as mascotes do abrigo são perdidos para sempre.",
     "confirmKick": "{{member}} deixará de fazer parte de {{guild}}."
   },
   "expedition": {
@@ -2194,7 +2212,8 @@
       "petHungry": "Sua mascote precisa ser alimentada antes de partir.",
       "notOnContinent": "Seu personagem precisa estar no continente para começar uma expedição.",
       "cannotRecallOnIsland": "Você não pode chamar sua mascote de volta enquanto explora a ilha."
-    }
+    },
+    "missingRations": "Faltam rações para esta viagem: o risco de fracasso será multiplicado por {{multiplier}}."
   },
   "levelUp": {
     "title": "Nível {{level}} alcançado",

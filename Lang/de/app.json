@@ -110,7 +110,8 @@
       "specialtyLimitReached": "Sie beherrschen bereits so viele Spezialitäten, wie Ihr Kochlevel erlaubt ({{max}}). Entfernen Sie eine, bevor Sie eine neue wählen.",
       "specialtyUnavailable": "Beim aktuellen Zustand des Herds kann dieses Rezept nicht mehr zur Spezialität werden. Die Vorschläge wurden aktualisiert."
     },
-    "firstDose": "Eine erste Dosis des Heilmittels ist für Sie gratis. Ist Ihr Beutel voll, wartet sie im Inventar auf Sie."
+    "firstDose": "Eine erste Dosis des Heilmittels ist für Sie gratis. Ist Ihr Beutel voll, wartet sie im Inventar auf Sie.",
+    "igniteHint": "Verbraucht Holz und zeigt, welche Rezepte Sie zubereiten können."
   },
   "homeChest": {
     "title": "Truhe des Hauses",
@@ -663,7 +664,9 @@
     },
     "cart": {
       "accept": "In den Karren steigen",
-      "refuse": "Zu Fuß weitergehen"
+      "refuse": "Zu Fuß weitergehen",
+      "paid": "Preis der Fahrt",
+      "arrival": "Abgesetzt in der Nähe von"
     },
     "gardener": {
       "accept": "Den Samen kaufen"
@@ -671,7 +674,8 @@
     "arenaVeteranDuel": {
       "refuse": "Duell verschieben"
     },
-    "acceptWithPrice": "Bestätigen · {{price}}"
+    "acceptWithPrice": "Bestätigen · {{price}}",
+    "silenceCounts": "Nicht zu antworten ist eine eigene Wahl mit eigenen Folgen."
   },
   "tabs": {
     "arena": "Arena",
@@ -1289,7 +1293,8 @@
       "garden": "Gießen ist alle {{hours}} Stunden möglich. Aus der Ferne können Sie im Garten nur ernten.",
       "notary": "Jede Stadt hat ihren eigenen Preisfaktor für Unterkünfte.",
       "guildDomain": "Die Domäne vereint Shop, Zuflucht, Lager und Menagerie Ihrer Gilde.",
-      "guildFoodShop": "Ein fahrender Händler bietet Nahrung für Begleiter an, bezahlt aus der Schatzkammer Ihrer Gilde."
+      "guildFoodShop": "Ein fahrender Händler bietet Nahrung für Begleiter an, bezahlt aus der Schatzkammer Ihrer Gilde.",
+      "homeBed": "Nur eine Nacht alle {{hours}} h, hier oder im Gasthaus."
     },
     "reactions": {
       "enchant": "Zum Verzauberer gehen",
@@ -1430,6 +1435,13 @@
       "partlyRepaid": "Sie zahlen {{repaid}}",
       "unfrozen": "Ihr Geld gehört wieder Ihnen.",
       "left": "Es bleiben {{debt}} zurückzuzahlen, um Ihr Geld freizugeben."
+    },
+    "guildDomainRelocation": "Wählen Sie die Stadt mit Bedacht: Ein späterer Umzug der Domäne kostet die Schatzkammer {{cost}}, und ihre Gebäude lassen sich nur vor Ort errichten.",
+    "disenchantDefinitive": "Das ist endgültig: Die Verzauberung geht verloren.",
+    "moveRent": {
+      "stops": "Ihre Wohnung $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) wird nicht mehr vermietet: Sie bringt nichts mehr ein.",
+      "deducted": "Ihre ausstehende Miete wird vom Preis abgezogen, bis zu {{amount}}.",
+      "lost": "Ihre ausstehende Miete von {{amount}} geht verloren."
     }
   },
   "pet": {
@@ -1507,7 +1519,9 @@
       "refuse": "Angebot ablehnen",
       "badPrice": "Der Preis muss zwischen {{min}} und {{max}} liegen.",
       "missingMoney": "Dem Käufer fehlen {{money}}.",
-      "sold": "Der Verkauf von {{pet}} ist abgeschlossen."
+      "sold": "Der Verkauf von {{pet}} ist abgeschlossen.",
+      "terms": "Der Erlös geht abzüglich einer Gebühr an die Schatzkammer Ihrer Gilde. Sie selbst erhalten nichts.",
+      "buyerTerms": "Der Käufer muss auf dem Festland sein, weder Begleiter noch Schulden haben, nicht zu Ihrer Gilde gehören und zahlen können."
     },
     "care": {
       "caress": "Streicheln",
@@ -1873,7 +1887,9 @@
       "energy": "Ihre Energie reicht nicht aus, um ein Duell zu beginnen.",
       "noOpponent": "Derzeit ist kein Gegner verfügbar.",
       "bugged": "Der Kampf wurde durch einen Fehler unterbrochen. Ihr Zustand wird gerade aktualisiert."
-    }
+    },
+    "launch": "Kampf beginnen",
+    "stakes": "Ein Sieg bringt Ihnen Ruhm, eine Niederlage kostet Sie welchen. Lassen Sie Ihre Zeit ablaufen, ist der Kampf verloren."
   },
   "friendlyFight": {
     "start": "{{pseudo}} zum Freundschaftskampf fordern",
@@ -1913,8 +1929,8 @@
     "depositNet": "{{net}} gehen an die Gilde",
     "reimburse": "Gilde entschädigen",
     "confirmReimburse": "Die Gilde hat diesen Kauf bezahlt. Mit einer Zahlung von {{amount}} aus Ihrem eigenen Guthaben füllen Sie ihre Schatzkammer wieder auf, ohne Gebühr.",
-    "reimburseAccept": "{{amount}} erstatten",
-    "reimburseDecline": "Geld behalten",
+    "reimburseAccept": "{{amount}} aus eigener Tasche zahlen",
+    "reimburseDecline": "Die Gilde zahlen lassen",
     "confirmDeposit": "Die Einzahlung kostet {{amount}}. Nach Abzug der Gebühr erhält die Gilde {{net}}.",
     "capacity": "Plätze in der Zuflucht",
     "production": "+{{count}} pro Tag",
@@ -1942,7 +1958,9 @@
       "invalidFood": "Diese Nahrung ist nicht verfügbar.",
       "storageFull": "Das Lager ist für diese Nahrung voll.",
       "cannotBuy": "Die Lage hat sich geändert, oder dieser Kauf ist nicht mehr möglich."
-    }
+    },
+    "treasuryPays": "Die Schatzkammer der Gilde bezahlt diese Einkäufe.",
+    "depositAll": "Ihr ganzes Geld · {{amount}}"
   },
   "guild": {
     "notFound": "Diese Gilde wurde nicht gefunden.",
@@ -2194,7 +2212,8 @@
       "petHungry": "Ihr Begleiter muss vor dem Aufbruch gefüttert werden.",
       "notOnContinent": "Ihr Charakter muss auf dem Festland sein, um eine Expedition zu beginnen.",
       "cannotRecallOnIsland": "Während Sie die Insel erkunden, können Sie Ihren Begleiter nicht zurückrufen."
-    }
+    },
+    "missingRations": "Für diese Reise fehlen Rationen: Das Risiko eines Fehlschlags wird mit {{multiplier}} multipliziert."
   },
   "levelUp": {
     "title": "Level {{level}} erreicht",

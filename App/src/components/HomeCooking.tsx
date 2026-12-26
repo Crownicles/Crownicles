@@ -28,7 +28,7 @@ import {
 	ActionBanner, ExpandableEntry, ExpandableList, Fact, Figures, Gauge, Lock, LockHint, useSectionStyles
 } from "@/src/design/Sections";
 import {
-	Check, Flame
+	Check, CircleAlert, Flame
 } from "@/src/design/FightIcons";
 import { Theme } from "@/src/design/Theme";
 import {
@@ -274,6 +274,9 @@ function FurnaceActions({
 		return <ActionBanner
 			icon={Flame}
 			label={i18n.t("app:cooking.ignite")}
+			hint={{
+				reason: i18n.t("app:cooking.igniteHint"), icon: CircleAlert
+			}}
 			pending={actions.pending}
 			onPress={(): void => {
 				actions.submit(makeFromClientPacket(CookingIgniteReq, {})).catch(console.error);

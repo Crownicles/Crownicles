@@ -11,7 +11,11 @@ import {
 	collectorDescription, eventPromptIcon, itemDisplayName
 } from "@/src/collectors/CollectorLabels";
 import { EventJournal } from "@/src/collectors/EventOutcomeScreen";
-import { Button } from "@/src/design/Primitives";
+import {
+	Button, Screen
+} from "@/src/design/Primitives";
+import { useSecondsLeft } from "@/src/collectors/CollectorPrompt";
+import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
 import {
 	ActionBanner, Figure, Figures, Standing
 } from "@/src/design/Sections";
@@ -20,7 +24,6 @@ import {
 } from "@/src/components/InventoryItemRow";
 import { ItemDetails } from "@/src/components/ItemDetails";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
-import { Page } from "@/src/design/DetailScreen";
 import { ShoppingBag } from "@/src/design/FightIcons";
 import { Theme } from "@/src/design/Theme";
 import { useAnswerLock } from "@/src/collectors/useAnswerLock";
@@ -56,11 +59,15 @@ function OfferedItem({ item }: { item: ItemWithDetails }): ReactNode {
 	/>;
 }
 
-/** Buying or walking on, the same way for every travelling merchant. */
+/**
+ * Buying or walking on, the same way for every travelling merchant. The offer has no other way out: a back button would turn
+ * it down without saying so.
+ */
 export function MerchantOfferActions({
-	item, locked, onBuy, onLeave
+	item, endTime, locked, onBuy, onLeave
 }: {
 	item: string;
+	endTime: number;
 	locked: boolean;
 	onBuy: () => void;
 	onLeave: () => void;
@@ -68,6 +75,7 @@ export function MerchantOfferActions({
 	return <View style={styles.actions}>
 		<ActionBanner icon={ShoppingBag} label={i18n.t("app:city.shop.buyItem", { item })} pending={locked} onPress={onBuy} />
 		<Button disabled={locked} onPress={onLeave}>{i18n.t("app:collector.shop.refuse")}</Button>
+		<ReplyCountdown secondsLeft={useSecondsLeft(endTime)} pending={locked} />
 	</View>;
 }
 
@@ -96,16 +104,18 @@ export function SmallEventShopCollector({
 	const leave = (): void => choose(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE));
 
 	return (
-		<Page reading onClose={leave} backLabel={i18n.t("app:collector.refuse")} heading={<EventJournal reading emoji={eventPromptIcon(data)} story={collectorDescription(collector) ?? ""} />}>
+		<Screen reading>
+			<EventJournal reading emoji={eventPromptIcon(data)} story={collectorDescription(collector) ?? ""} />
 			<OfferedItem item={data.data.item} />
 			<ItemDetails item={data.data.item} />
 			<Figures items={itemFigures(data)} />
 			<MerchantOfferActions
 				item={itemDisplayName(data.data.item)}
+				endTime={collector.endTime}
 				locked={locked}
 				onBuy={(): void => choose(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.ACCEPT))}
 				onLeave={leave}
 			/>
-		</Page>
+		</Screen>
 	);
 }

@@ -89,6 +89,7 @@ function FightStakes({
 			<Fact label={i18n.t("app:arena.glory")} value={formatGlory(playerStats.fightRanking.glory)} />
 			{pet ? <Fact label={i18n.t("app:arena.pet")} value={expeditionPetLabel(pet)} struck={pet.isOnExpedition} /> : null}
 		</ExpandableList>
+		<Note>{i18n.t("app:arena.stakes")}</Note>
 		{pet?.isOnExpedition ? <Note>{i18n.t("app:pet.powers.expedition")}</Note> : null}
 		{affection ? <StoryNote>{i18n.t("commands:fight.affectionWarning", { affection: fightAffection(affection, AFFECTION_PERSPECTIVES.SELF) })}</StoryNote> : null}
 	</>;
@@ -119,7 +120,7 @@ export function FightConfirmCollector({
 		<FighterStats stats={stats} />
 		<FightStakes {...collector.data.data} />
 		<ButtonRow>
-			<Button variant="primary" icon={Swords} disabled={locked || accept < 0} onPress={(): void => answer(accept)}>{i18n.t("app:arena.start")}</Button>
+			<Button variant="primary" icon={Swords} disabled={locked || accept < 0} onPress={(): void => answer(accept)}>{i18n.t("app:arena.launch")}</Button>
 			<Button disabled={locked || refuse < 0} onPress={(): void => answer(refuse)}>{i18n.t("app:collector.refuse")}</Button>
 		</ButtonRow>
 	</QuestionSheet>;

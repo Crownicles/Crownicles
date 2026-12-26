@@ -110,7 +110,8 @@
       "specialtyLimitReached": "Ya dominas todas las especialidades que te permite tu nivel de cocina ({{max}}). Quita una antes de elegir otra.",
       "specialtyUnavailable": "Esta receta ya no puede convertirse en especialidad en el estado actual del fogón. Las propuestas se han actualizado."
     },
-    "firstDose": "Recibes gratis una primera dosis del remedio. Si tienes la bolsa llena, te espera en el inventario."
+    "firstDose": "Recibes gratis una primera dosis del remedio. Si tienes la bolsa llena, te espera en el inventario.",
+    "igniteHint": "Consume leña y revela las recetas que puedes preparar."
   },
   "homeChest": {
     "title": "Cofre de la casa",
@@ -663,7 +664,9 @@
     },
     "cart": {
       "accept": "Subir al carro",
-      "refuse": "Seguir a pie"
+      "refuse": "Seguir a pie",
+      "paid": "Precio del viaje",
+      "arrival": "Te deja cerca de"
     },
     "gardener": {
       "accept": "Comprar la semilla"
@@ -671,7 +674,8 @@
     "arenaVeteranDuel": {
       "refuse": "Aplazar el duelo"
     },
-    "acceptWithPrice": "Confirmar · {{price}}"
+    "acceptWithPrice": "Confirmar · {{price}}",
+    "silenceCounts": "No responder es una elección en sí misma, con sus propias consecuencias."
   },
   "tabs": {
     "arena": "Arena",
@@ -1289,7 +1293,8 @@
       "garden": "Se puede regar cada {{hours}} horas. A distancia, el jardín solo permite cosechar.",
       "notary": "Cada ciudad aplica su propio coeficiente al precio de los alojamientos.",
       "guildDomain": "El dominio reúne la tienda, el refugio, el almacén y la casa de fieras de tu gremio.",
-      "guildFoodShop": "Un vendedor ambulante ofrece comida para mascotas, que paga la tesorería de tu gremio."
+      "guildFoodShop": "Un vendedor ambulante ofrece comida para mascotas, que paga la tesorería de tu gremio.",
+      "homeBed": "Una sola noche cada {{hours}} h, aquí o en la posada."
     },
     "reactions": {
       "enchant": "Ir a ver al encantador",
@@ -1430,6 +1435,13 @@
       "partlyRepaid": "Pagas {{repaid}}",
       "unfrozen": "Tu dinero vuelve a ser tuyo.",
       "left": "Quedan {{debt}} por pagar para desbloquear tu dinero."
+    },
+    "guildDomainRelocation": "Elige bien la ciudad: trasladar después el dominio costará {{cost}} a la tesorería, y sus edificios solo se construyen allí mismo.",
+    "disenchantDefinitive": "Es definitivo: el encantamiento se perderá.",
+    "moveRent": {
+      "stops": "Tu apartamento $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) dejará de estar alquilado: ya no dará nada.",
+      "deducted": "Su alquiler pendiente se descontará del precio, hasta {{amount}}.",
+      "lost": "Su alquiler pendiente, {{amount}}, se perderá."
     }
   },
   "pet": {
@@ -1507,7 +1519,9 @@
       "refuse": "Rechazar la oferta",
       "badPrice": "El precio debe estar entre {{min}} y {{max}}.",
       "missingMoney": "Al comprador le faltan {{money}}.",
-      "sold": "La venta de {{pet}} se ha completado."
+      "sold": "La venta de {{pet}} se ha completado.",
+      "terms": "El dinero de la venta va a la tesorería de tu gremio, menos una comisión. Tú no recibes nada.",
+      "buyerTerms": "El comprador debe estar en el continente, sin mascota ni deudas, fuera de tu gremio, y poder pagar."
     },
     "care": {
       "caress": "Acariciar",
@@ -1873,7 +1887,9 @@
       "energy": "No tienes suficiente energía para lanzar un duelo.",
       "noOpponent": "No hay ningún adversario disponible por el momento.",
       "bugged": "Un error ha interrumpido el combate. Tu estado se está actualizando."
-    }
+    },
+    "launch": "Empezar el combate",
+    "stakes": "Una victoria te da gloria, una derrota te la quita. Si dejas que se agote tu tiempo, pierdes el combate."
   },
   "friendlyFight": {
     "start": "Desafiar a {{pseudo}} a un combate amistoso",
@@ -1913,8 +1929,8 @@
     "depositNet": "{{net}} para el gremio",
     "reimburse": "Reembolsar al gremio",
     "confirmReimburse": "El gremio ha financiado esta compra. Un pago de {{amount}} de tu saldo personal repone su tesorería, sin comisión.",
-    "reimburseAccept": "Reembolsar {{amount}}",
-    "reimburseDecline": "Quedarse el dinero",
+    "reimburseAccept": "Pagar {{amount}} de mi bolsillo",
+    "reimburseDecline": "Dejar que pague el gremio",
     "confirmDeposit": "El depósito cuesta {{amount}}. El gremio recibe {{net}} tras la comisión.",
     "capacity": "Plazas en el refugio",
     "production": "+{{count}} al día",
@@ -1942,7 +1958,9 @@
       "invalidFood": "Esta comida no está disponible.",
       "storageFull": "El almacén está lleno para esta comida.",
       "cannotBuy": "La situación ha cambiado o esta compra ya no está disponible."
-    }
+    },
+    "treasuryPays": "La tesorería del gremio paga estas compras.",
+    "depositAll": "Todo tu dinero · {{amount}}"
   },
   "guild": {
     "notFound": "No se encuentra este gremio.",
@@ -2194,7 +2212,8 @@
       "petHungry": "Tienes que alimentar a tu mascota antes de que parta.",
       "notOnContinent": "Tu personaje debe estar en el continente para comenzar una expedición.",
       "cannotRecallOnIsland": "No puedes llamar a tu mascota mientras exploras la isla."
-    }
+    },
+    "missingRations": "Faltan raciones para este viaje: el riesgo de fracaso se multiplicará por {{multiplier}}."
   },
   "levelUp": {
     "title": "Nivel {{level}} alcanzado",

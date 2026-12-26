@@ -110,7 +110,8 @@
       "specialtyLimitReached": "You already have as many specialties as your cooking level allows ({{max}}). Remove one before choosing a new one.",
       "specialtyUnavailable": "This recipe can no longer become a specialty given the current state of the stove. The suggestions have been refreshed."
     },
-    "firstDose": "You get a free first dose of the remedy. If your bag is full, it will be waiting for you in the inventory."
+    "firstDose": "You get a free first dose of the remedy. If your bag is full, it will be waiting for you in the inventory.",
+    "igniteHint": "Burns wood and reveals the recipes to prepare."
   },
   "homeChest": {
     "title": "Home chest",
@@ -663,7 +664,9 @@
     },
     "cart": {
       "accept": "Get in the cart",
-      "refuse": "Continue on foot"
+      "refuse": "Continue on foot",
+      "paid": "Price of the ride",
+      "arrival": "Dropped off near"
     },
     "gardener": {
       "accept": "Buy the seed"
@@ -671,7 +674,8 @@
     "arenaVeteranDuel": {
       "refuse": "Postpone the duel"
     },
-    "acceptWithPrice": "Confirm · {{price}}"
+    "acceptWithPrice": "Confirm · {{price}}",
+    "silenceCounts": "Not answering is a choice of its own, with its own consequences."
   },
   "tabs": {
     "arena": "Arena",
@@ -1289,7 +1293,8 @@
       "garden": "You can water every {{hours}} hours. Away from home, you can only harvest the garden.",
       "notary": "Each city applies its own price multiplier to housing.",
       "guildDomain": "The domain brings together your guild's shop, shelter, warehouse and menagerie.",
-      "guildFoodShop": "A traveling merchant offers pet food, paid for from your guild's treasury."
+      "guildFoodShop": "A traveling merchant offers pet food, paid for from your guild's treasury.",
+      "homeBed": "Only one night every {{hours}} hours, here or at the inn."
     },
     "reactions": {
       "enchant": "Go see the enchanter",
@@ -1430,6 +1435,13 @@
       "partlyRepaid": "You pay {{repaid}}",
       "unfrozen": "Your money is yours again.",
       "left": "You still have {{debt}} to repay to unfreeze your money."
+    },
+    "guildDomainRelocation": "Choose your city carefully: moving the domain later will cost the treasury {{cost}}, and its buildings can only be built on site.",
+    "disenchantDefinitive": "This is permanent: the enchantment will be lost.",
+    "moveRent": {
+      "stops": "Your apartment $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) will no longer be let: it will stop earning rent.",
+      "deducted": "Its pending rent will be deducted from the price, up to {{amount}}.",
+      "lost": "Its pending rent, {{amount}}, will be lost."
     }
   },
   "pet": {
@@ -1507,7 +1519,9 @@
       "refuse": "Decline the offer",
       "badPrice": "The price must be between {{min}} and {{max}}.",
       "missingMoney": "The buyer is {{money}} short.",
-      "sold": "The sale of {{pet}} is complete."
+      "sold": "The sale of {{pet}} is complete.",
+      "terms": "The money from the sale goes to your guild's treasury, minus a commission. You receive nothing yourself.",
+      "buyerTerms": "The buyer must be on the continent, without a pet or a debt, outside your guild, and able to pay."
     },
     "care": {
       "caress": "Caress",
@@ -1873,7 +1887,9 @@
       "energy": "You don't have enough energy to start a duel.",
       "noOpponent": "No opponent is available right now.",
       "bugged": "The fight was interrupted by an error. Your status is being refreshed."
-    }
+    },
+    "launch": "Start the fight",
+    "stakes": "A victory earns you glory, a defeat costs you some. If you let your time run out, the fight is lost."
   },
   "friendlyFight": {
     "start": "Challenge {{pseudo}} to a friendly fight",
@@ -1913,8 +1929,8 @@
     "depositNet": "{{net}} paid to the guild",
     "reimburse": "Refund the guild",
     "confirmReimburse": "The guild paid for this purchase. A payment of {{amount}} from your personal balance replenishes its treasury, commission-free.",
-    "reimburseAccept": "Refund {{amount}}",
-    "reimburseDecline": "Keep the money",
+    "reimburseAccept": "Pay {{amount}} out of my own pocket",
+    "reimburseDecline": "Let the guild pay",
     "confirmDeposit": "The deposit costs {{amount}}. The guild receives {{net}} after commission.",
     "capacity": "Shelter spaces",
     "production": "+{{count}} per day",
@@ -1942,7 +1958,9 @@
       "invalidFood": "This food isn't available.",
       "storageFull": "The warehouse is full for this food.",
       "cannotBuy": "The situation has changed or this purchase is no longer available."
-    }
+    },
+    "treasuryPays": "The guild's treasury pays for these purchases.",
+    "depositAll": "All your money · {{amount}}"
   },
   "guild": {
     "notFound": "This guild can't be found.",
@@ -2194,7 +2212,8 @@
       "petHungry": "Your pet must be fed before leaving.",
       "notOnContinent": "Your character must be on the continent to start an expedition.",
       "cannotRecallOnIsland": "Your pet can't be recalled while you are exploring the island."
-    }
+    },
+    "missingRations": "There are not enough rations for this trip: the risk of failure will be multiplied by {{multiplier}}."
   },
   "levelUp": {
     "title": "Level {{level}} reached",

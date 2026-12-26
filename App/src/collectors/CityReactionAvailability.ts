@@ -2,8 +2,9 @@ import {
 	CITY_REACTION_KINDS, CityMobileSnapshot, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
 import {
-	bedCuresAffection, cityStateLock, debtRepayment
+	bedCuresAffection, cityStateLock, curesAffection, debtRepayment
 } from "@/src/collectors/CityCare";
+import { ALTERATION_REMEDIES } from "ws-packets/src/objects/Affection";
 import {
 	enchantmentTransferForReaction, itemSnapshotForReaction
 } from "@/src/collectors/CityItemPresentation";
@@ -11,7 +12,7 @@ import {
 	buysMaterials, isUpgradeReaction, upgradeForReaction
 } from "@/src/collectors/CityUpgrades";
 
-type AvailabilityResolver = (snapshot: CityMobileSnapshot | undefined, now: number) => boolean;
+type AvailabilityResolver = (snapshot: CityMobileSnapshot | undefined, now: number, reaction: ReactionCollectorReaction) => boolean;
 
 type HomeManage = NonNullable<NonNullable<CityMobileSnapshot["home"]>["manage"]>;
 
@@ -30,14 +31,32 @@ function healthFull(snapshot: CityMobileSnapshot | undefined): boolean {
 	return snapshot?.health !== undefined && snapshot.health.current >= snapshot.health.max;
 }
 
+/** Full of energy, a meal gives nothing, unless it cures the player. */
+export function mealHasNothingToGive(snapshot: CityMobileSnapshot | undefined): boolean {
+	return snapshot?.energy !== undefined && snapshot.energy.current >= snapshot.energy.max && !curesAffection(snapshot, ALTERATION_REMEDIES.MEAL);
+}
+
+/** What the player lacks to pay a price; nothing when the city does not tell their purse. */
+export function missingCoins(snapshot: CityMobileSnapshot | undefined, price: number | undefined): number {
+	return snapshot?.playerMoney === undefined || price === undefined ? 0 : Math.max(0, price - snapshot.playerMoney);
+}
+
+/** The price an inn asks, carried by the choice itself. */
+export function innPrice(reaction: ReactionCollectorReaction): number | undefined {
+	return (reaction.data as { price?: number }).price;
+}
+
 /** A player in full health still has a use for their bed when it cures them, or makes up for the sleep they skipped. */
 export function bedHasNothingToGive(snapshot: CityMobileSnapshot | undefined): boolean {
 	return healthFull(snapshot) && !bedCuresAffection(snapshot) && !snapshot?.catchUpSleepMinutes;
 }
 
 const DIRECT_AVAILABILITY: Partial<Record<ReactionCollectorReaction["type"], AvailabilityResolver>> = {
-	[CITY_REACTION_KINDS.INN_MEAL]: (snapshot, now) => servedNow(snapshot?.innCooldowns?.mealAvailableAt, now),
-	[CITY_REACTION_KINDS.INN_ROOM]: (snapshot, now) => servedNow(snapshot?.innCooldowns?.roomAvailableAt, now),
+	[CITY_REACTION_KINDS.INN_MEAL]: (snapshot, now, reaction) => servedNow(snapshot?.innCooldowns?.mealAvailableAt, now)
+		&& !mealHasNothingToGive(snapshot)
+		&& missingCoins(snapshot, innPrice(reaction)) === 0,
+	[CITY_REACTION_KINDS.INN_ROOM]: (snapshot, now, reaction) => servedNow(snapshot?.innCooldowns?.roomAvailableAt, now) && missingCoins(snapshot, innPrice(reaction)) === 0,
+	[CITY_REACTION_KINDS.DOCTOR]: snapshot => missingCoins(snapshot, snapshot?.doctorPrice) === 0,
 	[CITY_REACTION_KINDS.HOME_BED]: (snapshot, now) => servedNow(snapshot?.innCooldowns?.roomAvailableAt, now) && !bedHasNothingToGive(snapshot),
 	[CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY]: snapshot => snapshot?.guildDomainNotary?.canAfford ?? true,
 	[CITY_REACTION_KINDS.APARTMENT_BUY]: snapshot => snapshot?.apartmentNotary?.forSale?.canAfford ?? true,
@@ -52,7 +71,7 @@ const DIRECT_AVAILABILITY: Partial<Record<ReactionCollectorReaction["type"], Ava
 };
 
 function directAvailability(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined, now: number): boolean | undefined {
-	return DIRECT_AVAILABILITY[reaction.type]?.(snapshot, now);
+	return DIRECT_AVAILABILITY[reaction.type]?.(snapshot, now, reaction);
 }
 
 function apartmentRentAvailability(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): boolean | undefined {

@@ -1,3 +1,4 @@
+import { presentFields } from "../PresentFields";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import {
 	SmallEventAltarContributedPacket, SmallEventAltarNoContributionPacket
@@ -146,7 +147,14 @@ export default class SmallEventChoiceResultServerTranslator {
 	@fromServerTranslator(SmallEventCartPacket, SmallEventChoiceResultRes)
 	public static cart(_context: PacketContext, packet: SmallEventCartPacket): Promise<SmallEventChoiceResultRes> {
 		return makeResult(packet, {
-			event: "cart", outcome: "resolved", accepted: packet.travelDone.isAccepted, canAfford: packet.travelDone.hasEnoughMoney, isScam: packet.isScam, isDisplayed: packet.isDisplayed, pointsWon: packet.pointsWon
+			event: "cart",
+			outcome: "resolved",
+			accepted: packet.travelDone.isAccepted,
+			canAfford: packet.travelDone.hasEnoughMoney,
+			isScam: packet.isScam,
+			isDisplayed: packet.isDisplayed,
+			pointsWon: packet.pointsWon,
+			...presentFields(packet, ["price", "arrivalMapId"])
 		});
 	}
 

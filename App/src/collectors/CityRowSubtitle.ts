@@ -71,12 +71,10 @@ function catchUpSleep(minutes: number): string {
 	return i18n.t("app:city.subtitles.catchUpSleep", { time: formatDurationMinutes(minutes) });
 }
 
-/** What the meal really gives back: a player already full of energy must not pay for nothing unknowingly. */
+/** What the meal really gives back, or what it is worth to a player already full of energy, whose row says it is useless for now. */
 function mealEnergy(energy: number, snapshot: CityMobileSnapshot | undefined): string {
 	const missing = snapshot?.energy ? Math.max(0, snapshot.energy.max - snapshot.energy.current) : energy;
-	return missing === 0
-		? i18n.t("app:city.subtitles.mealUseless")
-		: i18n.t("app:city.subtitles.mealDetails", { energy: Math.min(energy, missing) });
+	return i18n.t("app:city.subtitles.mealDetails", { energy: missing === 0 ? energy : Math.min(energy, missing) });
 }
 
 function mealSubtitle(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): string {

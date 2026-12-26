@@ -14,6 +14,7 @@ const NOTE_RESOLVERS: Record<string, NoteResolver> = {
 			mealHours: gameRules().cooldownHours.innMeal, roomHours: gameRules().cooldownHours.innRoom
 		})
 		: undefined,
+	homeBed: snapshot => snapshot.home?.owned?.hasBed ? i18n.t("app:city.notes.homeBed", { hours: gameRules().cooldownHours.innRoom }) : undefined,
 	enchanter: snapshot => snapshot.enchanter ? i18n.t("app:city.notes.enchanter") : undefined,
 	homeGarden: snapshot => snapshot.home?.owned?.garden ? i18n.t("app:city.notes.garden", { hours: gameRules().cooldownHours.gardenWatering }) : undefined,
 	notary: snapshot => snapshot.home?.manage || snapshot.apartmentNotary || snapshot.guildDomainNotary ? i18n.t("app:city.notes.notary") : undefined,

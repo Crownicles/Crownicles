@@ -23,6 +23,9 @@ export type CityMobileSnapshot = {
 	health?: {
 		current: number; max: number;
 	};
+
+	/** What the player can spend in the city. */
+	playerMoney?: number;
 	inns?: {
 		innId: string;
 
@@ -172,6 +175,9 @@ export type CityMobileSnapshot = {
 		cost: number;
 		treasury: number;
 		canAfford: boolean;
+
+		/** What moving the domain costs once it is installed. */
+		relocationCost?: number;
 	};
 	guildFoodShop?: GuildFoodShop;
 	apartmentNotary?: {

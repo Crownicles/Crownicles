@@ -117,7 +117,10 @@ export function buildGameRules(): GameRules {
 		cooldownHours: {
 			innMeal: PlayersConstants.MEAL_COOLDOWN / TimeConstants.MS_TIME.HOUR,
 			innRoom: HomeConstants.BED_COOLDOWN_MS / TimeConstants.MS_TIME.HOUR,
-			gardenWatering: GardenConstants.WATERING_COOLDOWN_MS / TimeConstants.MS_TIME.HOUR
+			gardenWatering: GardenConstants.WATERING_COOLDOWN_MS / TimeConstants.MS_TIME.HOUR,
+
+			// The same for every tier: the longest, were it to change for some of them
+			classChange: Math.max(...ClassConstants.TIME_BEFORE_CHANGE_CLASS) / TimeConstants.S_TIME.HOUR
 		},
 		apartment: {
 			dailyRent: HomeConstants.DAILY_RENT,

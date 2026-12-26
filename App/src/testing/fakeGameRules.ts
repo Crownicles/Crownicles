@@ -62,7 +62,10 @@ export const fakeGameRules: GameRules = {
 	friendlyFight: { levelCap: 100 },
 	sailMaterialQuantity: 2,
 	cooldownHours: {
-		innMeal: 12, innRoom: 24, gardenWatering: 12
+		classChange: 168,
+		innMeal: 12,
+		innRoom: 24,
+		gardenWatering: 12
 	},
 	apartment: {
 		dailyRent: 212, minRentToClaim: 100, bedLevelCap: 4

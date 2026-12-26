@@ -134,6 +134,11 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 		max: number;
 	};
 
+	/**
+	 * What the player can spend in the city
+	 */
+	playerMoney?: number;
+
 	enchanter?: {
 		enchantableItems: {
 			slot: number;

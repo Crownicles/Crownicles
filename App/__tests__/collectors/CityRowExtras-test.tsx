@@ -4,7 +4,9 @@ import {
 import {
 	CITY_REACTION_KINDS, CityMobileSnapshot, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
-import { cityRowDetails } from "@/src/collectors/CityRowExtras";
+import {
+	cityRowConfirm, cityRowDetails
+} from "@/src/collectors/CityRowExtras";
 
 const notary = { home: { manage: {
 	currentMoney: 99_999, upgradePrice: 19_800, upgradeChanges: ["chest", "betterBed"]
@@ -39,6 +41,52 @@ describe("guild domain details", () => {
 		} as ReactionCollectorReaction, snapshot)}</>);
 		expect(screen.getByText(/5\s?000/)).toBeTruthy();
 		expect(screen.getByText(/12\s?345/)).toBeTruthy();
+	});
+
+	it("tell what moving a first, free domain will cost later", async () => {
+		const snapshot = { guildDomainNotary: {
+			hasDomain: false, cost: 0, treasury: 10, canAfford: true, relocationCost: 100_000
+		} } as CityMobileSnapshot;
+		await render(<>{cityRowDetails({
+			type: CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY, data: {}
+		} as ReactionCollectorReaction, snapshot)}</>);
+		expect(screen.getByText(/100\s?000/)).toBeTruthy();
+	});
+});
+
+describe("moving home", () => {
+	const move = (accumulatedRent: number): ReturnType<typeof cityRowDetails> => cityRowDetails({
+		type: CITY_REACTION_KINDS.MOVE_HOME, data: {}
+	} as ReactionCollectorReaction, {
+		home: { manage: {
+			currentMoney: 99_999, movePrice: 8_000
+		} },
+		apartmentNotary: {
+			ownedApartments: [
+				{
+					apartmentId: 1, mapLocationId: 4, accumulatedRent, isRented: true, canClaim: accumulatedRent >= 100
+				}
+			],
+			ownedCount: 1,
+			accumulatedRent
+		}
+	} as CityMobileSnapshot);
+
+	it.each([
+		[40, /en attente, 40 .*sera perdu/u],
+		[600, /déduit du prix, à hauteur de 600 /u]
+	])("tells the apartment left behind is let no more, and what becomes of its %s of rent", async (rent, fate) => {
+		await render(<>{move(rent)}</>);
+		expect(screen.getByText(/ne sera plus loué/u)).toBeTruthy();
+		expect(screen.getByText(fate)).toBeTruthy();
+	});
+});
+
+describe("disenchanting", () => {
+	it("says the enchantment is lost for good on the button", () => {
+		expect(cityRowConfirm({
+			type: CITY_REACTION_KINDS.ENCHANTER_DISENCHANT, data: {}
+		} as ReactionCollectorReaction, undefined)?.hint?.reason).toMatch(/définitif/u);
 	});
 });
 

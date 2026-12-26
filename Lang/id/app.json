@@ -110,7 +110,8 @@
       "specialtyLimitReached": "Kamu sudah menguasai spesialisasi sebanyak yang diizinkan level memasakmu ({{max}}). Hapus satu sebelum memilih yang baru.",
       "specialtyUnavailable": "Resep ini tidak bisa lagi dijadikan spesialisasi dengan keadaan tungku saat ini. Pilihan resep telah diperbarui."
     },
-    "firstDose": "Kamu mendapat dosis pertama obat ini secara gratis. Jika tasmu penuh, dosis itu menunggumu di inventaris."
+    "firstDose": "Kamu mendapat dosis pertama obat ini secara gratis. Jika tasmu penuh, dosis itu menunggumu di inventaris.",
+    "igniteHint": "Menghabiskan kayu dan menampilkan resep yang bisa dimasak."
   },
   "homeChest": {
     "title": "Peti rumah",
@@ -663,7 +664,9 @@
     },
     "cart": {
       "accept": "Naik ke gerobak",
-      "refuse": "Lanjut berjalan kaki"
+      "refuse": "Lanjut berjalan kaki",
+      "paid": "Harga perjalanan",
+      "arrival": "Diturunkan di dekat"
     },
     "gardener": {
       "accept": "Beli benihnya"
@@ -671,7 +674,8 @@
     "arenaVeteranDuel": {
       "refuse": "Tunda duel"
     },
-    "acceptWithPrice": "Konfirmasi · {{price}}"
+    "acceptWithPrice": "Konfirmasi · {{price}}",
+    "silenceCounts": "Tidak menjawab adalah pilihan tersendiri, dengan akibatnya sendiri."
   },
   "tabs": {
     "arena": "Arena",
@@ -1289,7 +1293,8 @@
       "garden": "Kebun bisa disiram setiap {{hours}} jam. Dari jauh, kebun hanya bisa dipanen.",
       "notary": "Setiap kota menerapkan koefisien harganya sendiri untuk tempat tinggal.",
       "guildDomain": "Wilayah ini menaungi toko, penampungan, gudang, dan menageri guild-mu.",
-      "guildFoodShop": "Seorang pedagang keliling menawarkan makanan peliharaan, dibayar dari perbendaharaan guild-mu."
+      "guildFoodShop": "Seorang pedagang keliling menawarkan makanan peliharaan, dibayar dari perbendaharaan guild-mu.",
+      "homeBed": "Hanya satu malam setiap {{hours}} jam, di sini atau di penginapan."
     },
     "reactions": {
       "enchant": "Temui juru mantra",
@@ -1430,6 +1435,13 @@
       "partlyRepaid": "Kamu membayar {{repaid}}",
       "unfrozen": "Uangmu kembali menjadi milikmu.",
       "left": "Masih tersisa {{debt}} yang harus dilunasi agar uangmu cair."
+    },
+    "guildDomainRelocation": "Pilih kotamu dengan cermat: memindahkan wilayah nanti menghabiskan {{cost}} dari perbendaharaan, dan bangunannya hanya bisa dibangun di tempat.",
+    "disenchantDefinitive": "Ini permanen: mantranya akan hilang.",
+    "moveRent": {
+      "stops": "Apartemenmu $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) tidak lagi disewakan: tidak akan menghasilkan apa-apa lagi.",
+      "deducted": "Uang sewanya yang tertunda akan dipotong dari harga, hingga {{amount}}.",
+      "lost": "Uang sewanya yang tertunda, {{amount}}, akan hangus."
     }
   },
   "pet": {
@@ -1507,7 +1519,9 @@
       "refuse": "Tolak penawaran",
       "badPrice": "Harga harus antara {{min}} dan {{max}}.",
       "missingMoney": "Pembeli kekurangan {{money}}.",
-      "sold": "Penjualan {{pet}} selesai."
+      "sold": "Penjualan {{pet}} selesai.",
+      "terms": "Uang hasil penjualan masuk ke perbendaharaan guild-mu, dikurangi komisi. Kamu sendiri tidak mendapat apa-apa.",
+      "buyerTerms": "Pembeli harus berada di benua, tanpa peliharaan maupun utang, di luar guild-mu, dan mampu membayar."
     },
     "care": {
       "caress": "Belai",
@@ -1873,7 +1887,9 @@
       "energy": "Energimu tidak cukup untuk memulai duel.",
       "noOpponent": "Tidak ada lawan yang tersedia saat ini.",
       "bugged": "Pertarungan terhenti karena kesalahan. Keadaanmu sedang diperbarui."
-    }
+    },
+    "launch": "Mulai pertarungan",
+    "stakes": "Kemenangan memberimu kejayaan, kekalahan menguranginya. Kalau waktumu habis, pertarungan dianggap kalah."
   },
   "friendlyFight": {
     "start": "Tantang {{pseudo}} bertarung persahabatan",
@@ -1913,8 +1929,8 @@
     "depositNet": "{{net}} disetorkan ke guild",
     "reimburse": "Ganti uang guild",
     "confirmReimburse": "Guild membiayai pembelian ini. Setoran {{amount}} dari uang pribadimu akan mengisi kembali perbendaharaannya, tanpa komisi.",
-    "reimburseAccept": "Ganti {{amount}}",
-    "reimburseDecline": "Simpan uangnya",
+    "reimburseAccept": "Bayar {{amount}} dari kantongku",
+    "reimburseDecline": "Biarkan guild yang membayar",
     "confirmDeposit": "Setoran ini menghabiskan {{amount}}. Guild menerima {{net}} setelah komisi.",
     "capacity": "Tempat di penampungan",
     "production": "+{{count}} per hari",
@@ -1942,7 +1958,9 @@
       "invalidFood": "Makanan ini tidak tersedia.",
       "storageFull": "Gudang sudah penuh untuk makanan ini.",
       "cannotBuy": "Keadaan telah berubah atau pembelian ini tidak lagi tersedia."
-    }
+    },
+    "treasuryPays": "Perbendaharaan guild membayar pembelian ini.",
+    "depositAll": "Semua uangmu · {{amount}}"
   },
   "guild": {
     "notFound": "Guild ini tidak ditemukan.",
@@ -2194,7 +2212,8 @@
       "petHungry": "Peliharaanmu harus diberi makan sebelum berangkat.",
       "notOnContinent": "Karaktermu harus berada di benua utama untuk memulai ekspedisi.",
       "cannotRecallOnIsland": "Peliharaanmu tidak bisa dipanggil pulang selama kamu menjelajahi pulau."
-    }
+    },
+    "missingRations": "Ransum untuk perjalanan ini kurang: risiko gagal akan dikalikan {{multiplier}}."
   },
   "levelUp": {
     "title": "Level {{level}} tercapai",

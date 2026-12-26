@@ -912,6 +912,7 @@ export async function buildCitySnapshot(
 			current: player.getHealth(),
 			max: player.getMaxHealth()
 		},
+		playerMoney: player.money,
 		...await buildCityGuildServices(player, city),
 		apartmentNotary,
 		minimumCityStayScore: getRewardedCityStayMinutes(player, new Date()),

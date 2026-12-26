@@ -212,7 +212,12 @@ export function CollectorChoices({
 				locked={locked}
 				onChoose={choose}
 			/>)}</View>
-			{endChoice ? <SkipCountdown choice={endChoice} locked={locked} onChoose={choose} /> : null}
+			{endChoice
+				? <>
+					<Note>{i18n.t("app:collector.silenceCounts")}</Note>
+					<SkipCountdown choice={endChoice} locked={locked} onChoose={choose} />
+				</>
+				: null}
 		</View>
 	);
 }

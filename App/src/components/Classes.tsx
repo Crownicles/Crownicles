@@ -47,6 +47,7 @@ import {
 	activeEffect, effectLock, PlayerEffect
 } from "@/src/display/CommandRejection";
 import { formatNumber } from "@/src/display/Amounts";
+import { formatDurationMinutes } from "@/src/display/ItemEffects";
 import { DefenseStyleEntry } from "@/src/components/DefenseStyleEntry";
 import { gameRules } from "@/src/rules/GameRules";
 import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
@@ -62,6 +63,7 @@ const CHANGE_CLASS_MENU: CommandMenu = {
 
 const MILLISECONDS_PER_HOUR = 3_600_000;
 const HOURS_PER_DAY = 24;
+const MINUTES_PER_HOUR = 60;
 const FIGURE_WIDTH = 116;
 
 /**
@@ -240,14 +242,25 @@ function ClassFigure({
 	</View>;
 }
 
+/** The choice binds the player for a while: said on the button, before it is pressed. */
+function changeHint(): Lock | undefined {
+	const hours = gameRules().cooldownHours.classChange;
+	return hours === undefined
+		? undefined
+		: {
+			reason: i18n.t("app:classes.cooldownAfter", { duration: formatDurationMinutes(hours * MINUTES_PER_HOUR) }), icon: Clock3
+		};
+}
+
 function ClassDetailsPanel({
 	details, reference, change, onChoose
 }: {
 	details: ClassDetails; reference?: ClassDetails; change?: ClassChange; onChoose: () => void;
 }): ReactNode {
 	const styles = useStyles();
+	const hint = changeHint();
 	return <View style={styles.panel} testID={`class-details-${details.id}`}>
-		{change ? <ActionBanner icon={Check} label={i18n.t("app:classes.choose")} pending={change.pending} onPress={onChoose} {...change.lock ? { lock: change.lock } : {}} /> : null}
+		{change ? <ActionBanner icon={Check} label={i18n.t("app:classes.choose")} pending={change.pending} onPress={onChoose} {...change.lock ? { lock: change.lock } : {}} {...hint ? { hint } : {}} /> : null}
 		<Text style={styles.description}>{i18n.t(`models:class_descriptions.${details.id}`)}</Text>
 		<Text style={styles.subheading}>{i18n.t("app:profile.titles.statistics")}</Text>
 		<ClassStatistics stats={details.stats} {...reference ? { reference: reference.stats } : {}} />

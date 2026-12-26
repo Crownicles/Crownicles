@@ -10,7 +10,7 @@ import {
 } from "@/src/collectors/CollectorLabels";
 import { EventJournal } from "@/src/collectors/EventOutcomeScreen";
 import { MerchantOfferActions } from "@/src/collectors/SmallEventShopCollector";
-import { Page } from "@/src/design/DetailScreen";
+import { Screen } from "@/src/design/Primitives";
 import { plainStory } from "@/src/display/Markdown";
 import { i18n } from "@/src/translations/i18n";
 
@@ -39,13 +39,15 @@ export function RecipeShopCollector({
 	const leave = (): void => choose(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE));
 
 	return (
-		<Page reading onClose={leave} backLabel={i18n.t("app:collector.refuse")} heading={<EventJournal reading emoji={eventPromptIcon(collector.data)} story={collectorDescription(collector) ?? ""} />}>
+		<Screen reading>
+			<EventJournal reading emoji={eventPromptIcon(collector.data)} story={collectorDescription(collector) ?? ""} />
 			<MerchantOfferActions
 				item={recipeName}
+				endTime={collector.endTime}
 				locked={locked}
 				onBuy={(): void => choose(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.ACCEPT))}
 				onLeave={leave}
 			/>
-		</Page>
+		</Screen>
 	);
 }

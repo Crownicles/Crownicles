@@ -18,7 +18,12 @@ export type GuildFoodShopSnapshot = {
 	canUseShop: boolean;
 };
 export type GuildDepositOffer = {
-	amount: number; treasuryDeposited: number; canAfford: boolean;
+	amount: number;
+	treasuryDeposited: number;
+	canAfford: boolean;
+
+	/** The whole purse of the player. */
+	takesAll?: boolean;
 };
 export type GuildDomainPet = OwnedPet & { petEntityId: number };
 

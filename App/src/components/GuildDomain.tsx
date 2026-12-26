@@ -205,7 +205,10 @@ function GuildFoodLines({
 }: {
 	shop: GuildFoodShop; actions: DomainActions;
 }): ReactNode {
-	return Object.values(PetFood).map((foodType, index) => <GuildFoodLine key={foodType} data={shop} foodType={foodType} index={index} actions={actions} />);
+	return <>
+		<Note>{i18n.t("app:guildDomain.treasuryPays")}</Note>
+		{Object.values(PetFood).map((foodType, index) => <GuildFoodLine key={foodType} data={shop} foodType={foodType} index={index} actions={actions} />)}
+	</>;
 }
 
 /**
@@ -247,7 +250,7 @@ function DepositOffer({
 		}
 	]);
 	return <ExpandableEntry
-		label={formatMoney(offer.amount)}
+		label={offer.takesAll ? i18n.t("app:guildDomain.depositAll", { amount: formatMoney(offer.amount) }) : formatMoney(offer.amount)}
 		caption={lock?.reason ?? i18n.t("app:guildDomain.depositNet", { net: formatMoney(offer.treasuryDeposited) })}
 		dimmed={actions.pending || Boolean(lock)}
 		expanded={expanded}

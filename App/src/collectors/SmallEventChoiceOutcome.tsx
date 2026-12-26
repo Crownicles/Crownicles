@@ -162,7 +162,13 @@ function cartDetails(result: Result<"cart">, sceneries: Sceneries): OutcomeDetai
 	const story = cartStoryKey(result);
 	return {
 		story: any(sceneries, `cart.${story}`),
-		effects: presentEffects([pointsEffect(result.pointsWon)])
+		effects: presentEffects([
+			pointsEffect(result.pointsWon),
+			result.price ? lossEffect(i18n.t("app:collector.cart.paid"), formatSignedNumber(-result.price), { unit: UNITS.lostMoney }) : null,
+			result.arrivalMapId === undefined
+				? null
+				: infoEffect(i18n.t("app:collector.cart.arrival"), i18n.t(`models:map_locations.${result.arrivalMapId}.name`))
+		])
 	};
 }
 

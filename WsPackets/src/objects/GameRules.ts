@@ -95,6 +95,9 @@ export type GameRules = {
 		innMeal: number;
 		innRoom: number;
 		gardenWatering: number;
+
+		/** Missing from the bundles of older servers: the app then says nothing of it before the choice. */
+		classChange?: number;
 	};
 
 	/** What an apartment yields: a rent where the home stands, a capped bed elsewhere. */
