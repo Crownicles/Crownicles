@@ -359,7 +359,9 @@
     "relief": "{{affection}}: Dauer um {{time}} verkürzt.",
     "reliefEnded": "{{affection}}: {{time}} früher geheilt.",
     "blessingBonus": "Davon {{bonus}} dank eines Segens.",
-    "thisRemedyUseless": "Dieses Heilmittel hilft nicht gegen Ihren jetzigen Zustand."
+    "thisRemedyUseless": "Dieses Heilmittel hilft nicht gegen Ihren jetzigen Zustand.",
+    "equipped": "Angelegt: {{item}}",
+    "sameStats": "Dieselben Werte wie zuvor"
   },
   "dailyBonus": {
     "title": "Tagesbonus",
@@ -472,7 +474,8 @@
     "email": {
       "entry": "E-Mail-Adresse",
       "awaitingLink": "An die neue Adresse wurde ein Bestätigungslink geschickt: Die Änderung gilt, sobald Sie ihn öffnen.",
-      "failed": "Die Adressänderung konnte nicht geöffnet werden. Versuchen Sie es gleich noch einmal."
+      "failed": "Die Adressänderung konnte nicht geöffnet werden. Versuchen Sie es gleich noch einmal.",
+      "hint": "Zuerst müssen Sie sich mit Ihrer aktuellen Adresse erneut anmelden."
     },
     "password": {
       "entry": "Passwort",
@@ -645,7 +648,8 @@
       "newTag": "Neu",
       "currentTag": "Aktuell",
       "whichToKeep": "Welchen Gegenstand behalten?",
-      "chooseToSell": "Welchen Gegenstand verkaufen, um {{item}} zu behalten?"
+      "chooseToSell": "Welchen Gegenstand verkaufen, um {{item}} zu behalten?",
+      "swapGap": "Beim Tausch: {{gap}}"
     },
     "choices": {
       "altarContribute": "{{amount}} opfern",
@@ -832,7 +836,7 @@
         "meanwhile": "Bis dahin",
         "dailyGift": "Jeden Tag erhalten Sie neue Token geschenkt.",
         "expeditions": "Auch die Expeditionen Ihres Begleiters bringen welche ein.",
-        "continue": "Weiterziehen"
+        "continue": "Zurück zum Abenteuer"
       },
       "fields": {
         "costMoney": "Gesamtkosten",
@@ -905,7 +909,13 @@
       "title": "Sie haben nicht rechtzeitig gewählt",
       "towards": "Sie nehmen irgendeinen Weg. Ziel: {{destination}}."
     },
-    "adviceIntro": "Wussten Sie schon?"
+    "adviceIntro": "Wussten Sie schon?",
+    "waiting": {
+      "jailed": "Im Gefängnis hilft nur Warten: Token nützen dort nichts.",
+      "boat": "Das Schiff folgt seinem Kurs: Beim nächsten Halt geht es weiter.",
+      "island": "Auf der Insel geht es Schritt für Schritt voran: Beim nächsten Halt geht es weiter."
+    },
+    "healsInReach": "Heilung ist in Ihrer Reichweite:"
   },
   "city": {
     "staleAction": "Die Lage hat sich geändert. Die Aktionen in der Stadt wurden aktualisiert.",
@@ -1133,7 +1143,8 @@
       "plotPlant": "Parzelle {{slot}} · {{plant}}",
       "empty": "Frei · hier kann ein Samen gepflanzt werden",
       "ready": "Erntereif",
-      "readyIn": "Reif in {{time}}"
+      "readyIn": "Reif in {{time}}",
+      "emptyNeedsSeed": "Freies Beet. Zum Pflanzen brauchen Sie einen Samen: Der Gärtner verkauft unterwegs manchmal welche."
     },
     "station": {
       "homeLevel": "Ihre Werkbank reicht nur bis Level {{max}}",
@@ -1564,7 +1575,7 @@
       "shelterHint": "Die Begleiter in der Zuflucht Ihrer Gilde warten nur auf eine Familie.",
       "shelterNoGuild": "Gilden nehmen Begleiter in ihrer Zuflucht auf: Treten Sie einer bei, um einen zu adoptieren.",
       "visitShelter": "Zuflucht besuchen",
-      "continue": "Weiterziehen"
+      "continue": "Zurück zum Abenteuer"
     },
     "fields": {
       "nickname": "Spitzname"
@@ -1810,7 +1821,7 @@
       "seasonMoney": "Geld am Saisonende",
       "seasonXp": "Erfahrung am Saisonende",
       "winMoney": "Geld pro gewonnenem Kampf",
-      "nextClaim": "Die Belohnung kann am {{date}} abgeholt werden.",
+      "nextClaim": "Die Belohnung kann am Sonntag, dem {{date}}, abgeholt werden, und nur an diesem Tag.",
       "noPoints": "In der vergangenen Saison wurde kein Ruhm errungen.",
       "alreadyClaimed": "Die Belohnung dieser Saison wurde bereits abgeholt."
     },
@@ -1889,7 +1900,8 @@
       "bugged": "Der Kampf wurde durch einen Fehler unterbrochen. Ihr Zustand wird gerade aktualisiert."
     },
     "launch": "Kampf beginnen",
-    "stakes": "Ein Sieg bringt Ihnen Ruhm, eine Niederlage kostet Sie welchen. Lassen Sie Ihre Zeit ablaufen, ist der Kampf verloren."
+    "stakes": "Ein Sieg bringt Ihnen Ruhm, eine Niederlage kostet Sie welchen. Lassen Sie Ihre Zeit ablaufen, ist der Kampf verloren.",
+    "lowEnergyUntil": "Zum Kämpfen brauchen Sie {{required, number}} Energie, Sie haben {{value, number}}. In etwa {{time}} ist es so weit, oder früher mit einer Mahlzeit im Gasthaus."
   },
   "friendlyFight": {
     "start": "{{pseudo}} zum Freundschaftskampf fordern",
@@ -2294,7 +2306,8 @@
         "sideMission": "Nebenmission"
       }
     },
-    "resetsIn": "Erneuert sich in {{time}}"
+    "resetsIn": "Erneuert sich in {{time}}",
+    "chooseClass": "{{mission}}. Klassen werden ab Level {{level}} verfügbar."
   },
   "reference": {
     "empty": "Keine Informationen verfügbar.",
@@ -2314,7 +2327,7 @@
       "unmet": {
         "title": "Das Orakel hat Sie noch nicht empfangen",
         "description": "Manchmal steht sein Altar am Straßenrand. Begegnen Sie ihm auf Ihren Reisen, um eine Opfergabe darzubringen: Seine Segnungen kommen dem ganzen Königreich zugute, und hier können Sie die Opferkasse verfolgen.",
-        "continue": "Weiterziehen"
+        "continue": "Zurück zum Abenteuer"
       }
     },
     "badges": {
@@ -2404,7 +2417,8 @@
     "won_other": "{{count}} von {{total}} gelungen",
     "changed": "Verteidigungsstil geändert",
     "changedTo": "Ihr Charakter verteidigt sich von nun an mit dem Stil {{name}}.",
-    "changedToRandom": "Ihr Charakter wechselt bei jedem Kampf den Verteidigungsstil."
+    "changedToRandom": "Ihr Charakter wechselt bei jedem Kampf den Verteidigungsstil.",
+    "pickFirst": "Tippen Sie zuerst einen Stil in der Liste an."
   },
   "profile": {
     "eyebrow": "Profil",
@@ -2590,7 +2604,10 @@
       "lost": "Sie haben sich verirrt",
       "lostTowards": "Sie ziehen auf gut Glück los: {{destination}}."
     },
-    "choicesMasked": "Ihr Zustand verwischt die Auswahl: Sie können sie nicht lesen, aber trotzdem wählen."
+    "choicesMasked": "Ihr Zustand verwischt die Auswahl: Sie können sie nicht lesen, aber trotzdem wählen.",
+    "remedyCures": "Heilt: {{affections}}",
+    "remedyEases": "Lindert: {{affections}}",
+    "easedTo": "{{affection}} (es bleibt: {{remaining}})"
   },
   "quests": {
     "title": "Quests",

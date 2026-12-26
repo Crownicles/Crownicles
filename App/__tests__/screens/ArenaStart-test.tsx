@@ -121,7 +121,7 @@ describe("arena start", () => {
 		await renderArena(8, NO_EFFECT, undefined, {
 			value: 700, max: 1000
 		});
-		expect(screen.getByText("app:arena.lowEnergy")).toBeTruthy();
+		expect(screen.getByText("app:arena.lowEnergyUntil")).toBeTruthy();
 		const button = screen.getByRole("button", { name: "app:arena.start" });
 		expect(button).toBeDisabled();
 		await fireEvent.press(button);
@@ -151,7 +151,7 @@ describe("arena start", () => {
 		await renderArena(8, NO_EFFECT, undefined, {
 			value: 800, max: 1000
 		});
-		expect(screen.queryByText("app:arena.lowEnergy")).toBeNull();
+		expect(screen.queryByText("app:arena.lowEnergyUntil")).toBeNull();
 		await fireEvent.press(screen.getByRole("button", { name: "app:arena.start" }));
 		expect(mockOpen).toHaveBeenCalledTimes(1);
 	});

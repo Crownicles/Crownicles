@@ -50,7 +50,12 @@ export const fakeGameRules: GameRules = {
 	journeyLevels: {
 		classes: 4, fights: 8, guild: 10
 	},
-	fight: { minimalEnergyRatio: 0.8 },
+	fight: {
+		minimalEnergyRatio: 0.8,
+		energyRegeneration: {
+			minutes: 7, amount: 130
+		}
+	},
 	breathlessAttack: { failurePercent: 80 },
 	pet: {
 		sellPrice: {

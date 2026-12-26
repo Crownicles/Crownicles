@@ -97,7 +97,7 @@ function GardenPlotRow({
 	if (!garden.eligibility.canPlantSeed) {
 		return <EntryRow
 			title={i18n.t("app:city.garden.plot", { slot: plot.slot + 1 })}
-			subtitle={i18n.t("app:city.garden.empty")}
+			subtitle={i18n.t(garden.hasSeed ? "app:city.garden.empty" : "app:city.garden.emptyNeedsSeed")}
 		/>;
 	}
 	return <GardenChoice

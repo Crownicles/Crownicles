@@ -66,6 +66,7 @@ import {
 import { AppConstants } from "@/src/AppConstants";
 import { Theme } from "@/src/design/Theme";
 import { AppIcons } from "@/src/AppIcons";
+import { joinLines } from "@/src/display/Paragraphs";
 import { i18n } from "@/src/translations/i18n";
 import {
 	LANGUAGE_NAMES, languagePreference, PHONE_LANGUAGE
@@ -316,7 +317,7 @@ function AccountSettings(): ReactNode {
 			<EntryRow
 				emblem={<AtSign size={ROW_EMBLEM_SIZE} />}
 				title={i18n.t("app:settings.email.entry")}
-				{...emailChange.email ? { subtitle: emailChange.email } : {}}
+				subtitle={joinLines([emailChange.email, i18n.t("app:settings.email.hint")])}
 				disabled={emailChange.changing || sessionExit.pending}
 				onPress={emailChange.change}
 			/>

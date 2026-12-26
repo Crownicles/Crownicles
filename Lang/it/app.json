@@ -359,7 +359,9 @@
     "relief": "{{affection}}: durata ridotta di {{time}}.",
     "reliefEnded": "{{affection}}: guarigione con {{time}} di anticipo.",
     "blessingBonus": "Di cui {{bonus}} grazie a una benedizione.",
-    "thisRemedyUseless": "Questo rimedio non cura il vostro stato attuale."
+    "thisRemedyUseless": "Questo rimedio non cura il vostro stato attuale.",
+    "equipped": "Indossato: {{item}}",
+    "sameStats": "Le stesse statistiche di prima"
   },
   "dailyBonus": {
     "title": "Bonus giornaliero",
@@ -472,7 +474,8 @@
     "email": {
       "entry": "Indirizzo e-mail",
       "awaitingLink": "Un link di conferma attende al nuovo indirizzo: la modifica avrà effetto alla sua apertura.",
-      "failed": "Impossibile aprire la modifica dell'indirizzo. Riprovate tra un istante."
+      "failed": "Impossibile aprire la modifica dell'indirizzo. Riprovate tra un istante.",
+      "hint": "Dovrete prima accedere di nuovo con il vostro indirizzo attuale."
     },
     "password": {
       "entry": "Password",
@@ -645,7 +648,8 @@
       "newTag": "Nuovo",
       "currentTag": "Attuale",
       "whichToKeep": "Quale oggetto tenere?",
-      "chooseToSell": "Quale oggetto vendere per tenere {{item}}?"
+      "chooseToSell": "Quale oggetto vendere per tenere {{item}}?",
+      "swapGap": "Se lo scambiate: {{gap}}"
     },
     "choices": {
       "altarContribute": "Offri {{amount}}",
@@ -832,7 +836,7 @@
         "meanwhile": "Nel frattempo",
         "dailyGift": "Ogni giorno vi vengono offerti nuovi gettoni.",
         "expeditions": "Anche le spedizioni del vostro famiglio ne portano.",
-        "continue": "Riprendi il cammino"
+        "continue": "Torna all'avventura"
       },
       "fields": {
         "costMoney": "Costo totale",
@@ -905,7 +909,13 @@
       "title": "Non avete scelto in tempo",
       "towards": "Prendete una strada a caso. Destinazione: {{destination}}."
     },
-    "adviceIntro": "Lo sapevate?"
+    "adviceIntro": "Lo sapevate?",
+    "waiting": {
+      "jailed": "In prigione vi libera solo l'attesa: i gettoni non servono a nulla.",
+      "boat": "La nave segue la sua rotta: il seguito vi aspetta alla prossima fermata.",
+      "island": "Sull'isola si avanza passo dopo passo: il seguito vi aspetta alla prossima fermata."
+    },
+    "healsInReach": "Avete cure a portata di mano:"
   },
   "city": {
     "staleAction": "La situazione è cambiata. Le azioni della città sono state aggiornate.",
@@ -1133,7 +1143,8 @@
       "plotPlant": "Appezzamento {{slot}} · {{plant}}",
       "empty": "Libero · vi si può piantare un seme",
       "ready": "Pronta da raccogliere",
-      "readyIn": "Pronta tra {{time}}"
+      "readyIn": "Pronta tra {{time}}",
+      "emptyNeedsSeed": "Appezzamento libero. Per piantare vi serve un seme: il giardiniere a volte ne vende lungo la strada."
     },
     "station": {
       "homeLevel": "Il vostro banco di lavoro si ferma al livello {{max}}",
@@ -1564,7 +1575,7 @@
       "shelterHint": "I famigli accolti nel rifugio della vostra gilda aspettano solo una famiglia.",
       "shelterNoGuild": "Le gilde accolgono famigli nel loro rifugio: unitevi a una di esse per adottarne uno.",
       "visitShelter": "Visita il rifugio",
-      "continue": "Riprendi il cammino"
+      "continue": "Torna all'avventura"
     },
     "fields": {
       "nickname": "Soprannome"
@@ -1810,7 +1821,7 @@
       "seasonMoney": "Denaro di fine stagione",
       "seasonXp": "Esperienza di fine stagione",
       "winMoney": "Denaro guadagnato per ogni vittoria",
-      "nextClaim": "La ricompensa potrà essere riscossa il {{date}}.",
+      "nextClaim": "La ricompensa potrà essere riscossa domenica {{date}}, e solo quel giorno.",
       "noPoints": "Nessuna gloria ottenuta durante la stagione precedente.",
       "alreadyClaimed": "La ricompensa di questa stagione è già stata riscossa."
     },
@@ -1889,7 +1900,8 @@
       "bugged": "Il combattimento è stato interrotto da un errore. Il vostro stato è in fase di aggiornamento."
     },
     "launch": "Inizia il combattimento",
-    "stakes": "Una vittoria vi porta gloria, una sconfitta ve ne toglie. Se lasciate scadere il vostro tempo, il combattimento è perso."
+    "stakes": "Una vittoria vi porta gloria, una sconfitta ve ne toglie. Se lasciate scadere il vostro tempo, il combattimento è perso.",
+    "lowEnergyUntil": "Servono {{required, number}} punti di energia per combattere, voi ne avete {{value, number}}. Li avrete tra circa {{time}}, o prima con un pasto alla locanda."
   },
   "friendlyFight": {
     "start": "Sfida {{pseudo}} in amichevole",
@@ -2294,7 +2306,8 @@
         "sideMission": "Missione secondaria"
       }
     },
-    "resetsIn": "Si rinnova tra {{time}}"
+    "resetsIn": "Si rinnova tra {{time}}",
+    "chooseClass": "{{mission}}. Le classi si aprono al livello {{level}}."
   },
   "reference": {
     "empty": "Nessuna informazione disponibile.",
@@ -2314,7 +2327,7 @@
       "unmet": {
         "title": "L'Oracolo non vi ha ancora ricevuti",
         "description": "Il suo altare si erge a volte sul ciglio delle strade. Incrociatelo durante i vostri viaggi per deporvi un'offerta: le sue benedizioni giovano a tutto il regno, e qui potrete seguire la cassa.",
-        "continue": "Riprendi il cammino"
+        "continue": "Torna all'avventura"
       }
     },
     "badges": {
@@ -2404,7 +2417,8 @@
     "won_other": "{{count}} riuscite su {{total}}",
     "changed": "Stile di difesa modificato",
     "changedTo": "D'ora in poi il vostro personaggio si difenderà con lo stile {{name}}.",
-    "changedToRandom": "Il vostro personaggio cambierà stile di difesa a ogni combattimento."
+    "changedToRandom": "Il vostro personaggio cambierà stile di difesa a ogni combattimento.",
+    "pickFirst": "Toccate prima uno stile nell'elenco."
   },
   "profile": {
     "eyebrow": "Profilo",
@@ -2590,7 +2604,10 @@
       "lost": "Avete perso la strada",
       "lostTowards": "Vi incamminate a caso verso {{destination}}."
     },
-    "choicesMasked": "Il vostro stato confonde le scelte: non riuscite a leggerle, ma potete comunque scegliere."
+    "choicesMasked": "Il vostro stato confonde le scelte: non riuscite a leggerle, ma potete comunque scegliere.",
+    "remedyCures": "Cura: {{affections}}",
+    "remedyEases": "Allevia: {{affections}}",
+    "easedTo": "{{affection}} (resta: {{remaining}})"
   },
   "quests": {
     "title": "Quest",

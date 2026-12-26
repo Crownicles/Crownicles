@@ -26,7 +26,8 @@ export type RespawnResult = RespawnCharges & {
 export const PLAYER_EFFECTS = {
 	DEAD: "dead",
 	NOT_STARTED: "notStarted",
-	OCCUPIED: "occupied"
+	OCCUPIED: "occupied",
+	JAILED: "jailed"
 } as const;
 
 export const PLAYER_UTILITY_ERRORS = {

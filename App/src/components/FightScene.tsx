@@ -8,7 +8,9 @@ import { FightLogRecord } from "@/src/store/FightStore";
 import { Theme } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
-import { currentExchange } from "@/src/display/FightExchange";
+import {
+	currentExchange, isMinorEvent
+} from "@/src/display/FightExchange";
 import { FightBubbles } from "@/src/components/FightBubbles";
 import { i18n } from "@/src/translations/i18n";
 
@@ -80,11 +82,18 @@ type SceneProps = {
 function SceneContent({
 	records, landed, playing, opponentName, ownTurn, tight
 }: SceneProps & { tight: boolean }): ReactNode {
+	const styles = useStyles();
 	const exchange = currentExchange(records);
 	if (exchange.length === 0) {
 		return <SceneOpening ownTurn={ownTurn} />;
 	}
-	return <FightBubbles records={exchange} landed={landed} playing={playing} opponentName={opponentName} tight={tight} />;
+
+	// The opponent may have struck first: the hint is still new to a player who has not played yet.
+	const firstTurn = ownTurn && !playing && !records.some(record => record.entry.fighter.isSelf && !isMinorEvent(record));
+	return <>
+		<FightBubbles records={exchange} landed={landed} playing={playing} opponentName={opponentName} tight={tight} />
+		{firstTurn ? <Text style={styles.hint}>{i18n.t("app:battle.detailsHint")}</Text> : null}
+	</>;
 }
 
 /**

@@ -98,7 +98,10 @@ export function buildGameRules(): GameRules {
 			guild: GuildConstants.REQUIRED_LEVEL
 		},
 		fight: {
-			minimalEnergyRatio: PVEConstants.MINIMAL_ENERGY_RATIO
+			minimalEnergyRatio: PVEConstants.MINIMAL_ENERGY_RATIO,
+			energyRegeneration: {
+				minutes: FightConstants.POINTS_REGEN_MINUTES, amount: FightConstants.POINTS_REGEN_AMOUNT
+			}
 		},
 		breathlessAttack: {
 			failurePercent: Math.round(FightConstants.OUT_OF_BREATH_FAILURE_PROBABILITY * PERCENTAGE_SCALE)

@@ -359,7 +359,9 @@
     "relief": "{{affection}}: duração reduzida em {{time}}.",
     "reliefEnded": "{{affection}}: cura com {{time}} de antecedência.",
     "blessingBonus": "Sendo {{bonus}} graças a uma bênção.",
-    "thisRemedyUseless": "Este remédio não trata seu estado atual."
+    "thisRemedyUseless": "Este remédio não trata seu estado atual.",
+    "equipped": "Equipado: {{item}}",
+    "sameStats": "As mesmas estatísticas de antes"
   },
   "dailyBonus": {
     "title": "Bônus diário",
@@ -472,7 +474,8 @@
     "email": {
       "entry": "Endereço de e-mail",
       "awaitingLink": "Um link de confirmação está à espera no novo endereço: a mudança valerá assim que ele for aberto.",
-      "failed": "Não foi possível abrir a mudança de endereço. Tente novamente daqui a pouco."
+      "failed": "Não foi possível abrir a mudança de endereço. Tente novamente daqui a pouco.",
+      "hint": "Primeiro você precisará entrar de novo com seu endereço atual."
     },
     "password": {
       "entry": "Senha",
@@ -645,7 +648,8 @@
       "newTag": "Novo",
       "currentTag": "Atual",
       "whichToKeep": "Qual objeto manter?",
-      "chooseToSell": "Qual objeto vender para ficar com {{item}}?"
+      "chooseToSell": "Qual objeto vender para ficar com {{item}}?",
+      "swapGap": "Se você trocar: {{gap}}"
     },
     "choices": {
       "altarContribute": "Oferecer {{amount}}",
@@ -832,7 +836,7 @@
         "meanwhile": "Enquanto isso",
         "dailyGift": "Novas fichas são oferecidas a você todos os dias.",
         "expeditions": "As expedições da sua mascote também rendem algumas.",
-        "continue": "Voltar à estrada"
+        "continue": "Voltar à aventura"
       },
       "fields": {
         "costMoney": "Custo total",
@@ -905,7 +909,13 @@
       "title": "Você não escolheu a tempo",
       "towards": "Você pega uma estrada ao acaso. Destino: {{destination}}."
     },
-    "adviceIntro": "Você sabia?"
+    "adviceIntro": "Você sabia?",
+    "waiting": {
+      "jailed": "Na prisão, só a espera liberta você: as fichas não servem para nada.",
+      "boat": "O barco segue seu curso: a continuação espera você na próxima parada.",
+      "island": "Na ilha, avança-se passo a passo: a continuação espera você na próxima parada."
+    },
+    "healsInReach": "Há curas ao seu alcance:"
   },
   "city": {
     "staleAction": "A situação mudou. As ações da cidade foram atualizadas.",
@@ -1133,7 +1143,8 @@
       "plotPlant": "Canteiro {{slot}} · {{plant}}",
       "empty": "Livre · você pode plantar uma semente aqui",
       "ready": "Pronta para colher",
-      "readyIn": "Pronta em {{time}}"
+      "readyIn": "Pronta em {{time}}",
+      "emptyNeedsSeed": "Canteiro livre. Para plantar, você precisa de uma semente: o jardineiro às vezes vende uma na estrada."
     },
     "station": {
       "homeLevel": "Sua bancada só vai até o nível {{max}}",
@@ -1564,7 +1575,7 @@
       "shelterHint": "As mascotes acolhidas no abrigo da sua guilda só esperam por uma família.",
       "shelterNoGuild": "As guildas acolhem mascotes em seus abrigos: entre em uma para adotar uma delas.",
       "visitShelter": "Visitar o abrigo",
-      "continue": "Voltar à estrada"
+      "continue": "Voltar à aventura"
     },
     "fields": {
       "nickname": "Apelido"
@@ -1810,7 +1821,7 @@
       "seasonMoney": "Dinheiro de fim de temporada",
       "seasonXp": "Experiência de fim de temporada",
       "winMoney": "Dinheiro ganho por combate vencido",
-      "nextClaim": "A recompensa poderá ser resgatada em {{date}}.",
+      "nextClaim": "A recompensa poderá ser resgatada no domingo {{date}}, e somente nesse dia.",
       "noPoints": "Você não obteve nenhuma glória durante a temporada anterior.",
       "alreadyClaimed": "A recompensa desta temporada já foi resgatada."
     },
@@ -1889,7 +1900,8 @@
       "bugged": "O combate foi interrompido por um erro. Seu estado está sendo atualizado."
     },
     "launch": "Começar o combate",
-    "stakes": "Uma vitória rende glória, uma derrota tira. Se você deixar seu tempo acabar, o combate está perdido."
+    "stakes": "Uma vitória rende glória, uma derrota tira. Se você deixar seu tempo acabar, o combate está perdido.",
+    "lowEnergyUntil": "São necessários {{required, number}} de energia para combater, você tem {{value, number}}. Você a terá em cerca de {{time}}, ou antes com uma refeição na estalagem."
   },
   "friendlyFight": {
     "start": "Desafiar {{pseudo}} para um combate amigável",
@@ -2294,7 +2306,8 @@
         "sideMission": "Missão secundária"
       }
     },
-    "resetsIn": "Renova-se em {{time}}"
+    "resetsIn": "Renova-se em {{time}}",
+    "chooseClass": "{{mission}}. As classes abrem no nível {{level}}."
   },
   "reference": {
     "empty": "Nenhuma informação disponível.",
@@ -2314,7 +2327,7 @@
       "unmet": {
         "title": "O Oráculo ainda não recebeu você",
         "description": "O altar dele às vezes se ergue à beira das estradas. Encontre-o durante suas viagens para deixar uma oferenda: as bênçãos dele beneficiam todo o reino, e você poderá acompanhar o pote aqui.",
-        "continue": "Voltar à estrada"
+        "continue": "Voltar à aventura"
       }
     },
     "badges": {
@@ -2404,7 +2417,8 @@
     "won_other": "{{count}} bem-sucedidas em {{total}}",
     "changed": "Estilo de defesa alterado",
     "changedTo": "A partir de agora, seu personagem vai se defender com o estilo {{name}}.",
-    "changedToRandom": "Seu personagem mudará de estilo de defesa em cada combate."
+    "changedToRandom": "Seu personagem mudará de estilo de defesa em cada combate.",
+    "pickFirst": "Primeiro toque em um estilo da lista."
   },
   "profile": {
     "eyebrow": "Perfil",
@@ -2590,7 +2604,10 @@
       "lost": "Você se perdeu no caminho",
       "lostTowards": "Você parte ao acaso em direção a {{destination}}."
     },
-    "choicesMasked": "Seu estado embaralha as escolhas: você não consegue lê-las, mas ainda pode escolher."
+    "choicesMasked": "Seu estado embaralha as escolhas: você não consegue lê-las, mas ainda pode escolher.",
+    "remedyCures": "Cura: {{affections}}",
+    "remedyEases": "Alivia: {{affections}}",
+    "easedTo": "{{affection}} (resta: {{remaining}})"
   },
   "quests": {
     "title": "Jornadas",

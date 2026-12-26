@@ -885,8 +885,43 @@ describe("Adventure screen", () => {
 		await render(<Adventure />);
 
 		expect(within(screen.getByTestId("health-alert")).getByText("commands:report.healthAlert.oneHit")).toBeTruthy();
+		expect(screen.queryByText(/healsInReach/u)).toBeNull();
 		expect(screen.getByText("app:adventure.travel.titleThreatened")).toBeTruthy();
 		expect(screen.getByText("commands:report.debt.enough")).toBeTruthy();
+	});
+
+	it("offers the heals in reach to a player one blow away from death", async () => {
+		mockReport(Object.assign(report(), { healthAlert: {
+			alert: "oneHit",
+			heals: {
+				potion: true, inn: false, homeBed: false
+			}
+		} }));
+
+		await render(<Adventure />);
+
+		expect(within(screen.getByTestId("health-alert")).getByText(/healsInReach[^]*heals\.potion/u)).toBeTruthy();
+	});
+
+	it.each([
+		[
+			"jailed", {
+				effect: "jailed", effectDuration: 60_000, effectEndTime: Date.now() + 60_000
+			}
+		],
+		["boat", { isOnBoat: true }],
+		[
+			"island", { energy: {
+				show: true, current: 8, max: 10
+			} }
+		]
+	])("says why the button waits where tokens are of no use, without an advice about them (%s)", async (place, changes) => {
+		mockReport(Object.assign(report(), { tokens: undefined }, changes));
+
+		await render(<Adventure />);
+
+		expect(screen.getByText(`app:adventure.waiting.${place}`)).toBeTruthy();
+		expect(screen.queryByText("app:adventure.adviceIntro")).toBeNull();
 	});
 
 	it("no longer says all is well to a player an affection weighs on", async () => {

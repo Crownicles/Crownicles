@@ -6,6 +6,7 @@ import {
 import {
 	Notice, NOTICE_TONES
 } from "@/src/design/Sections";
+import { joinLines } from "@/src/display/Paragraphs";
 import { i18n } from "@/src/translations/i18n";
 
 const HEALS = [
@@ -14,9 +15,22 @@ const HEALS = [
 	"homeBed"
 ] as const satisfies readonly (keyof NonNullable<HealthAlert["heals"]>)[];
 
-/** Why the player should heal before going further, and the heals in reach: the inn and the bed are those of the destination. */
+/** The heals in reach, one by line: the inn and the bed are those of the destination. */
+function healsInReach(alert: HealthAlert, mapLocationId: number): string[] {
+	return HEALS.filter(heal => alert.heals?.[heal]).map(heal => `• ${i18n.t(`commands:report.healthAlert.heals.${heal}`, { mapLocationId })}`);
+}
+
+function oneHitStory(alert: HealthAlert, mapLocationId: number): string {
+	const heals = healsInReach(alert, mapLocationId);
+	return joinLines([
+		i18n.t("commands:report.healthAlert.oneHit"),
+		...heals.length > 0 ? [i18n.t("app:adventure.healsInReach"), ...heals] : []
+	]);
+}
+
+/** Why the player should heal before going further, and how. */
 function healthAlertStory(alert: HealthAlert, mapLocationId: number, inDebt: boolean): string {
-	const heals = HEALS.filter(heal => alert.heals?.[heal]).map(heal => `• ${i18n.t(`commands:report.healthAlert.heals.${heal}`, { mapLocationId })}`);
+	const heals = healsInReach(alert, mapLocationId);
 	return heals.length > 0
 		? i18n.t("commands:report.healthAlert.lowHealthWithHeals", { heals: heals.join("\n") })
 		: i18n.t(`commands:report.healthAlert.${inDebt ? "lowHealthWithoutHealsInDebt" : "lowHealthWithoutHeals"}`);
@@ -35,7 +49,7 @@ export function DeathThreat({ packet }: { packet: ReportTravelSummaryRes }): Rea
 		tone={NOTICE_TONES.DANGER}
 		title={i18n.t(`commands:report.healthAlert.${oneHit ? "oneHitTitle" : "lowHealthTitle"}`)}
 		testID="health-alert"
-	>{oneHit ? i18n.t("commands:report.healthAlert.oneHit") : healthAlertStory(healthAlert, endMap.id, Boolean(debt))}</Notice>;
+	>{oneHit ? oneHitStory(healthAlert, endMap.id) : healthAlertStory(healthAlert, endMap.id, Boolean(debt))}</Notice>;
 }
 
 /** What a former death still costs: coins frozen until the notary is paid. */

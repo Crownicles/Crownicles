@@ -359,7 +359,9 @@
     "relief": "{{affection}}: durasi berkurang {{time}}.",
     "reliefEnded": "{{affection}}: sembuh {{time}} lebih awal.",
     "blessingBonus": "Termasuk {{bonus}} berkat sebuah berkah.",
-    "thisRemedyUseless": "Obat ini tidak menyembuhkan keadaanmu saat ini."
+    "thisRemedyUseless": "Obat ini tidak menyembuhkan keadaanmu saat ini.",
+    "equipped": "Terpasang: {{item}}",
+    "sameStats": "Statistiknya sama seperti sebelumnya"
   },
   "dailyBonus": {
     "title": "Bonus harian",
@@ -472,7 +474,8 @@
     "email": {
       "entry": "Alamat email",
       "awaitingLink": "Tautan konfirmasi menunggu di alamat baru: perubahan berlaku setelah tautan itu dibuka.",
-      "failed": "Halaman penggantian alamat tidak dapat dibuka. Coba lagi sebentar lagi."
+      "failed": "Halaman penggantian alamat tidak dapat dibuka. Coba lagi sebentar lagi.",
+      "hint": "Kamu harus masuk lagi dulu dengan alamatmu saat ini."
     },
     "password": {
       "entry": "Kata sandi",
@@ -645,7 +648,8 @@
       "newTag": "Baru",
       "currentTag": "Saat ini",
       "whichToKeep": "Item mana yang ingin disimpan?",
-      "chooseToSell": "Item mana yang dijual agar bisa menyimpan {{item}}?"
+      "chooseToSell": "Item mana yang dijual agar bisa menyimpan {{item}}?",
+      "swapGap": "Kalau ditukar: {{gap}}"
     },
     "choices": {
       "altarContribute": "Persembahkan {{amount}}",
@@ -832,7 +836,7 @@
         "meanwhile": "Sementara itu",
         "dailyGift": "Setiap hari kamu mendapat token baru secara gratis.",
         "expeditions": "Ekspedisi peliharaanmu juga membawa pulang token.",
-        "continue": "Lanjutkan perjalanan"
+        "continue": "Kembali ke petualangan"
       },
       "fields": {
         "costMoney": "Total biaya",
@@ -905,7 +909,13 @@
       "title": "Kamu tidak memilih tepat waktu",
       "towards": "Kamu mengambil jalan secara acak. Tujuan: {{destination}}."
     },
-    "adviceIntro": "Tahukah kamu?"
+    "adviceIntro": "Tahukah kamu?",
+    "waiting": {
+      "jailed": "Di penjara, hanya menunggu yang membebaskanmu: token tidak berguna di sana.",
+      "boat": "Kapal mengikuti jalurnya: kelanjutannya menantimu di perhentian berikutnya.",
+      "island": "Di pulau, kamu maju selangkah demi selangkah: kelanjutannya menantimu di perhentian berikutnya."
+    },
+    "healsInReach": "Ada penyembuhan dalam jangkauanmu:"
   },
   "city": {
     "staleAction": "Situasinya sudah berubah. Pilihan tindakan di kota telah diperbarui.",
@@ -1133,7 +1143,8 @@
       "plotPlant": "Petak {{slot}} · {{plant}}",
       "empty": "Kosong · bisa ditanami benih",
       "ready": "Siap dipanen",
-      "readyIn": "Siap dalam {{time}}"
+      "readyIn": "Siap dalam {{time}}",
+      "emptyNeedsSeed": "Petak kosong. Untuk menanam, kamu butuh benih: tukang kebun kadang menjualnya di jalan."
     },
     "station": {
       "homeLevel": "Meja kerjamu hanya sampai level {{max}}",
@@ -1564,7 +1575,7 @@
       "shelterHint": "Peliharaan yang ditampung di penampungan guild-mu hanya menunggu sebuah keluarga.",
       "shelterNoGuild": "Guild menampung peliharaan di penampungannya: bergabunglah dengan salah satunya untuk mengadopsi.",
       "visitShelter": "Kunjungi penampungan",
-      "continue": "Lanjutkan perjalanan"
+      "continue": "Kembali ke petualangan"
     },
     "fields": {
       "nickname": "Nama panggilan"
@@ -1810,7 +1821,7 @@
       "seasonMoney": "Uang akhir musim",
       "seasonXp": "Pengalaman akhir musim",
       "winMoney": "Uang yang didapat per kemenangan",
-      "nextClaim": "Hadiah bisa diambil pada {{date}}.",
+      "nextClaim": "Hadiah bisa diambil pada hari Minggu {{date}}, dan hanya pada hari itu.",
       "noPoints": "Tidak ada kejayaan yang diraih pada musim sebelumnya.",
       "alreadyClaimed": "Hadiah musim ini sudah diambil."
     },
@@ -1889,7 +1900,8 @@
       "bugged": "Pertarungan terhenti karena kesalahan. Keadaanmu sedang diperbarui."
     },
     "launch": "Mulai pertarungan",
-    "stakes": "Kemenangan memberimu kejayaan, kekalahan menguranginya. Kalau waktumu habis, pertarungan dianggap kalah."
+    "stakes": "Kemenangan memberimu kejayaan, kekalahan menguranginya. Kalau waktumu habis, pertarungan dianggap kalah.",
+    "lowEnergyUntil": "Kamu butuh {{required, number}} energi untuk bertarung, tapi hanya punya {{value, number}}. Energimu cukup dalam sekitar {{time}}, atau lebih cepat dengan makan di penginapan."
   },
   "friendlyFight": {
     "start": "Tantang {{pseudo}} bertarung persahabatan",
@@ -2294,7 +2306,8 @@
         "sideMission": "Misi sampingan"
       }
     },
-    "resetsIn": "Diperbarui dalam {{time}}"
+    "resetsIn": "Diperbarui dalam {{time}}",
+    "chooseClass": "{{mission}}. Kelas terbuka di level {{level}}."
   },
   "reference": {
     "empty": "Tidak ada informasi yang tersedia.",
@@ -2314,7 +2327,7 @@
       "unmet": {
         "title": "Sang Peramal belum pernah menerimamu",
         "description": "Altarnya kadang berdiri di tepi jalan. Temui dia dalam perjalananmu untuk memberikan persembahan: berkahnya dinikmati seluruh kerajaan, dan kamu bisa memantau dana bersama di sini.",
-        "continue": "Lanjutkan perjalanan"
+        "continue": "Kembali ke petualangan"
       }
     },
     "badges": {
@@ -2404,7 +2417,8 @@
     "won_other": "{{count}} berhasil dari {{total}}",
     "changed": "Gaya bertahan diganti",
     "changedTo": "Karaktermu kini akan bertahan dengan gaya {{name}}.",
-    "changedToRandom": "Karaktermu akan berganti gaya bertahan di setiap pertarungan."
+    "changedToRandom": "Karaktermu akan berganti gaya bertahan di setiap pertarungan.",
+    "pickFirst": "Ketuk dulu salah satu gaya di daftar."
   },
   "profile": {
     "eyebrow": "Profil",
@@ -2590,7 +2604,10 @@
       "lost": "Kamu tersesat",
       "lostTowards": "Kamu berjalan tak tentu arah menuju {{destination}}."
     },
-    "choicesMasked": "Keadaanmu mengaburkan pilihan: tulisannya tak terbaca olehmu, tapi kamu tetap bisa memilih."
+    "choicesMasked": "Keadaanmu mengaburkan pilihan: tulisannya tak terbaca olehmu, tapi kamu tetap bisa memilih.",
+    "remedyCures": "Menyembuhkan: {{affections}}",
+    "remedyEases": "Meringankan: {{affections}}",
+    "easedTo": "{{affection}} (tersisa: {{remaining}})"
   },
   "quests": {
     "title": "Misi besar",

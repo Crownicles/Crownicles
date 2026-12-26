@@ -31,6 +31,8 @@ import {
 } from "@/src/design/Sections";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { AppIcons } from "@/src/AppIcons";
+import { ONBOARDING_MISSION_IDS } from "ws-packets/src/objects/Onboarding";
+import { gameRules } from "@/src/rules/GameRules";
 import { i18n } from "@/src/translations/i18n";
 import { joinFacts } from "@/src/display/Facts";
 import {
@@ -56,6 +58,16 @@ type MissionEntryData = {
 	key: string; mission: Mission; kind: string; deadline?: string;
 };
 
+/** The classes open later than the mission is given: it says when, rather than send the player looking for them. */
+function openMissionTitle(mission: Mission, now: number): string {
+	const title = missionDescription(mission, now);
+	return mission.missionId === ONBOARDING_MISSION_IDS.CHOOSE_CLASS
+		? i18n.t("app:missions.chooseClass", {
+			mission: title, level: gameRules().journeyLevels.classes
+		})
+		: title;
+}
+
 function MissionList({
 	entries, now
 }: {
@@ -66,7 +78,7 @@ function MissionList({
 		{entries.map(entry => <EntryRow
 			key={entry.key}
 			emblem={<TwemojiIcon emoji={AppIcons.getIcon(`missions.${entry.mission.missionType}`)} size={MISSION_EMBLEM_SIZE} />}
-			title={missionDescription(entry.mission, now)}
+			title={openMissionTitle(entry.mission, now)}
 			subtitle={joinFacts([entry.kind, entry.deadline])}
 			end={<Text style={sectionStyles.amount}>{i18n.t("app:profile.formats.progress", {
 				value: entry.mission.numberDone, max: entry.mission.missionObjective

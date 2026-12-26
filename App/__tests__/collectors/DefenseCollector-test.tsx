@@ -100,6 +100,7 @@ describe("defense style choice", () => {
 
 	it("adopts the picked style by its reaction index, the random one included", async () => {
 		const choose = await renderChoice(defenseCollector({ currentPersonality: FIERY }));
+		expect(screen.getByText("app:defense.pickFirst")).toBeTruthy();
 		await fireEvent.press(screen.getByRole("button", { name: "app:defense.choose" }));
 		expect(choose).not.toHaveBeenCalled();
 		await fireEvent.press(screen.getByRole("button", { name: styleName("random") }));

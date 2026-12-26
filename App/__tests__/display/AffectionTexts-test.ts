@@ -82,7 +82,7 @@ describe("affections written with the French translations", () => {
 	});
 
 	it("tells what a cooked remedy cures from the rules of the server", () => {
-		expect(curedByRemedy("hotSoup")).toBe("Soigne : Hypothermie, Fiévreux → Malade");
+		expect(curedByRemedy("hotSoup")).toBe("Soigne : Hypothermie · Soulage : Fiévreux (il reste : Malade)");
 		expect(curedByRemedy("unheardOf")).toBeNull();
 	});
 

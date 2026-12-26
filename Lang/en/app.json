@@ -359,7 +359,9 @@
     "relief": "{{affection}}: duration reduced by {{time}}.",
     "reliefEnded": "{{affection}}: cured {{time}} early.",
     "blessingBonus": "Including {{bonus}} thanks to a blessing.",
-    "thisRemedyUseless": "This remedy does not treat your current condition."
+    "thisRemedyUseless": "This remedy does not treat your current condition.",
+    "equipped": "Equipped: {{item}}",
+    "sameStats": "The same stats as before"
   },
   "dailyBonus": {
     "title": "Daily bonus",
@@ -472,7 +474,8 @@
     "email": {
       "entry": "Email address",
       "awaitingLink": "A confirmation link is waiting at the new address: the change will take effect once you open it.",
-      "failed": "The address change couldn't be opened. Try again in a moment."
+      "failed": "The address change couldn't be opened. Try again in a moment.",
+      "hint": "You will first need to log in again with your current address."
     },
     "password": {
       "entry": "Password",
@@ -645,7 +648,8 @@
       "newTag": "New",
       "currentTag": "Current",
       "whichToKeep": "Which item to keep?",
-      "chooseToSell": "Which item to sell in order to keep {{item}}?"
+      "chooseToSell": "Which item to sell in order to keep {{item}}?",
+      "swapGap": "If you swap it: {{gap}}"
     },
     "choices": {
       "altarContribute": "Offer {{amount}}",
@@ -832,7 +836,7 @@
         "meanwhile": "In the meantime",
         "dailyGift": "You receive new free tokens every day.",
         "expeditions": "Your pet's expeditions bring some back too.",
-        "continue": "Back on the road"
+        "continue": "Back to the adventure"
       },
       "fields": {
         "costMoney": "Total cost",
@@ -905,7 +909,13 @@
       "title": "You did not choose in time",
       "towards": "You take a road at random. Destination: {{destination}}."
     },
-    "adviceIntro": "Did you know?"
+    "adviceIntro": "Did you know?",
+    "waiting": {
+      "jailed": "In prison, only waiting sets you free: tokens are of no use there.",
+      "boat": "The boat keeps to its course: what comes next awaits you at the next stop.",
+      "island": "On the island, you go one step at a time: what comes next awaits you at the next stop."
+    },
+    "healsInReach": "Healing is within your reach:"
   },
   "city": {
     "staleAction": "The situation has changed. The city actions have been refreshed.",
@@ -1133,7 +1143,8 @@
       "plotPlant": "Plot {{slot}} · {{plant}}",
       "empty": "Empty · a seed can be planted here",
       "ready": "Ready to harvest",
-      "readyIn": "Ready in {{time}}"
+      "readyIn": "Ready in {{time}}",
+      "emptyNeedsSeed": "Free plot. To plant, you need a seed: the gardener sometimes sells one on the road."
     },
     "station": {
       "homeLevel": "Your workbench stops at level {{max}}",
@@ -1564,7 +1575,7 @@
       "shelterHint": "The pets taken in by your guild's shelter are just waiting for a family.",
       "shelterNoGuild": "Guilds take in pets in their shelter: join one to adopt a pet.",
       "visitShelter": "Visit the shelter",
-      "continue": "Back on the road"
+      "continue": "Back to the adventure"
     },
     "fields": {
       "nickname": "Nickname"
@@ -1810,7 +1821,7 @@
       "seasonMoney": "End-of-season money",
       "seasonXp": "End-of-season experience",
       "winMoney": "Money earned per fight won",
-      "nextClaim": "The reward can be claimed on {{date}}.",
+      "nextClaim": "The reward can be claimed on Sunday {{date}}, and on that day only.",
       "noPoints": "No glory was earned during the previous season.",
       "alreadyClaimed": "This season's reward has already been claimed."
     },
@@ -1889,7 +1900,8 @@
       "bugged": "The fight was interrupted by an error. Your status is being refreshed."
     },
     "launch": "Start the fight",
-    "stakes": "A victory earns you glory, a defeat costs you some. If you let your time run out, the fight is lost."
+    "stakes": "A victory earns you glory, a defeat costs you some. If you let your time run out, the fight is lost.",
+    "lowEnergyUntil": "You need {{required, number}} energy to fight, you have {{value, number}}. You will have it in about {{time}}, or sooner with a meal at the inn."
   },
   "friendlyFight": {
     "start": "Challenge {{pseudo}} to a friendly fight",
@@ -2294,7 +2306,8 @@
         "sideMission": "Secondary mission"
       }
     },
-    "resetsIn": "Renews in {{time}}"
+    "resetsIn": "Renews in {{time}}",
+    "chooseClass": "{{mission}}. Classes open at level {{level}}."
   },
   "reference": {
     "empty": "No information available.",
@@ -2314,7 +2327,7 @@
       "unmet": {
         "title": "The Oracle hasn't received you yet",
         "description": "Its altar sometimes stands by the roadside. Come across it on your travels to leave an offering: its blessings benefit the whole kingdom, and you will be able to follow the pot here.",
-        "continue": "Back on the road"
+        "continue": "Back to the adventure"
       }
     },
     "badges": {
@@ -2404,7 +2417,8 @@
     "won_other": "{{count}} successful out of {{total}}",
     "changed": "Defensive style changed",
     "changedTo": "Your character will now defend themselves using the {{name}} style.",
-    "changedToRandom": "Your character will change defensive style in every fight."
+    "changedToRandom": "Your character will change defensive style in every fight.",
+    "pickFirst": "First tap a style in the list."
   },
   "profile": {
     "eyebrow": "Profile",
@@ -2590,7 +2604,10 @@
       "lost": "You have lost your way",
       "lostTowards": "You wander off towards {{destination}}."
     },
-    "choicesMasked": "Your condition blurs the choices: you cannot read them, but you can still choose."
+    "choicesMasked": "Your condition blurs the choices: you cannot read them, but you can still choose.",
+    "remedyCures": "Cures: {{affections}}",
+    "remedyEases": "Eases: {{affections}}",
+    "easedTo": "{{affection}} (leaves: {{remaining}})"
   },
   "quests": {
     "title": "Quests",

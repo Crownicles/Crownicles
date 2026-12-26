@@ -6,6 +6,7 @@ import { AppIcons } from "@/src/AppIcons";
 import { formatTimeUntil } from "@/src/display/ItemEffects";
 import { joinLines } from "@/src/display/Paragraphs";
 import { gameRules } from "@/src/rules/GameRules";
+import { joinFacts } from "@/src/display/Facts";
 import { i18n } from "@/src/translations/i18n";
 
 export type AffectionTiming = Pick<AffectionSheet, "endTime" | "pendingTrigger">;
@@ -96,16 +97,27 @@ export function remedyOutcome(sheet: AffectionSheet | undefined, remedy: RemedyA
 	});
 }
 
-/** The affections a dose of a cooked remedy cures, with what it leaves of those it only eases. */
+function affectionList(names: string[]): string {
+	return names.join(", ");
+}
+
+/** The affections a dose of a cooked remedy cures, then those it only eases, with what it leaves of them. */
 export function curedByRemedy(remedy: string): string | null {
-	const cured = gameRules().affections.cookedRemedies[remedy];
-	return cured?.length
-		? i18n.t("app:affection.curedByRemedy", {
-			affections: cured.map(({
-				affectionId, remainingAffectionId
-			}) => remainingAffectionId ? `${affectionName(affectionId)} → ${affectionName(remainingAffectionId)}` : affectionName(affectionId)).join(", ")
-		})
-		: null;
+	const treated = gameRules().affections.cookedRemedies[remedy] ?? [];
+	const cured = treated.filter(({ remainingAffectionId }) => !remainingAffectionId).map(({ affectionId }) => affectionName(affectionId));
+	const eased = treated.flatMap(({
+		affectionId, remainingAffectionId
+	}) => remainingAffectionId
+		? [
+			i18n.t("app:affection.easedTo", {
+				affection: affectionName(affectionId), remaining: affectionName(remainingAffectionId)
+			})
+		]
+		: []);
+	return joinFacts([
+		cured.length > 0 ? i18n.t("app:affection.remedyCures", { affections: affectionList(cured) }) : null,
+		eased.length > 0 ? i18n.t("app:affection.remedyEases", { affections: affectionList(eased) }) : null
+	]) || null;
 }
 
 /** The damage an affection added is already in the health lost: this says how much of it is its doing. */

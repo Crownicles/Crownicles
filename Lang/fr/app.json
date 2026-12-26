@@ -359,7 +359,9 @@
     "relief": "{{affection}} : durée réduite de {{time}}.",
     "reliefEnded": "{{affection}} : guéri avec {{time}} d'avance.",
     "blessingBonus": "Dont {{bonus}} grâce à une bénédiction.",
-    "thisRemedyUseless": "Ce remède ne soigne pas votre état actuel."
+    "thisRemedyUseless": "Ce remède ne soigne pas votre état actuel.",
+    "equipped": "Équipé : {{item}}",
+    "sameStats": "Les mêmes statistiques qu'avant"
   },
   "dailyBonus": {
     "title": "Bonus journalier",
@@ -472,7 +474,8 @@
     "email": {
       "entry": "Adresse email",
       "awaitingLink": "Un lien de confirmation attend sur la nouvelle adresse : le changement prendra effet à son ouverture.",
-      "failed": "Le changement d'adresse n'a pas pu s'ouvrir. Réessayez dans un instant."
+      "failed": "Le changement d'adresse n'a pas pu s'ouvrir. Réessayez dans un instant.",
+      "hint": "Il faudra d'abord vous reconnecter avec votre adresse actuelle."
     },
     "password": {
       "entry": "Mot de passe",
@@ -645,7 +648,8 @@
       "newTag": "Nouveau",
       "currentTag": "Actuel",
       "whichToKeep": "Quel objet garder ?",
-      "chooseToSell": "Quel objet vendre pour garder {{item}} ?"
+      "chooseToSell": "Quel objet vendre pour garder {{item}} ?",
+      "swapGap": "Si vous l'échangez : {{gap}}"
     },
     "choices": {
       "altarContribute": "Offrir {{amount}}",
@@ -832,7 +836,7 @@
         "meanwhile": "En attendant",
         "dailyGift": "De nouveaux jetons vous sont offerts chaque jour.",
         "expeditions": "Les expéditions de votre familier en rapportent aussi.",
-        "continue": "Reprendre la route"
+        "continue": "Retour à l'aventure"
       },
       "fields": {
         "costMoney": "Coût total",
@@ -905,7 +909,13 @@
       "title": "Vous n'avez pas choisi à temps",
       "towards": "Vous prenez la route au hasard. Destination : {{destination}}."
     },
-    "adviceIntro": "Le saviez-vous ?"
+    "adviceIntro": "Le saviez-vous ?",
+    "waiting": {
+      "jailed": "En prison, seule l'attente vous libère : les jetons n'y servent à rien.",
+      "boat": "Le bateau suit son cours : la suite vous attend au prochain arrêt.",
+      "island": "Sur l'île, on avance pas à pas : la suite vous attend au prochain arrêt."
+    },
+    "healsInReach": "Des soins sont à votre portée :"
   },
   "city": {
     "staleAction": "La situation a changé. Les actions de la ville ont été actualisées.",
@@ -1133,7 +1143,8 @@
       "plotPlant": "Parcelle {{slot}} · {{plant}}",
       "empty": "Libre · une graine peut y être plantée",
       "ready": "Prête à récolter",
-      "readyIn": "Prête dans {{time}}"
+      "readyIn": "Prête dans {{time}}",
+      "emptyNeedsSeed": "Parcelle libre. Pour planter, il vous faut une graine : le jardinier en vend parfois sur la route."
     },
     "station": {
       "homeLevel": "Votre établi s'arrête au niveau {{max}}",
@@ -1564,7 +1575,7 @@
       "shelterHint": "Les familiers recueillis au refuge de votre guilde n'attendent qu'une famille.",
       "shelterNoGuild": "Les guildes recueillent des familiers dans leur refuge : rejoignez-en une pour en adopter.",
       "visitShelter": "Visiter le refuge",
-      "continue": "Reprendre la route"
+      "continue": "Retour à l'aventure"
     },
     "fields": {
       "nickname": "Surnom"
@@ -1810,7 +1821,7 @@
       "seasonMoney": "Argent de fin de saison",
       "seasonXp": "Expérience de fin de saison",
       "winMoney": "Argent gagné par combat remporté",
-      "nextClaim": "La récompense pourra être réclamée le {{date}}.",
+      "nextClaim": "La récompense pourra être réclamée le dimanche {{date}}, et seulement ce jour-là.",
       "noPoints": "Aucune gloire n'a été obtenue pendant la saison précédente.",
       "alreadyClaimed": "La récompense de cette saison a déjà été réclamée."
     },
@@ -1889,7 +1900,8 @@
       "bugged": "Le combat a été interrompu par une erreur. Votre état est en cours de rafraîchissement."
     },
     "launch": "Lancer le combat",
-    "stakes": "Une victoire vous rapporte de la gloire, une défaite vous en coûte. Si vous laissez votre temps s'écouler, le combat est perdu."
+    "stakes": "Une victoire vous rapporte de la gloire, une défaite vous en coûte. Si vous laissez votre temps s'écouler, le combat est perdu.",
+    "lowEnergyUntil": "Il faut {{required, number}} d'énergie pour se battre, vous en avez {{value, number}}. Vous les aurez dans {{time}} environ, ou plus tôt avec un repas à l'auberge."
   },
   "friendlyFight": {
     "start": "Défier {{pseudo}} en combat amical",
@@ -2294,7 +2306,8 @@
         "sideMission": "Mission secondaire"
       }
     },
-    "resetsIn": "Se renouvelle dans {{time}}"
+    "resetsIn": "Se renouvelle dans {{time}}",
+    "chooseClass": "{{mission}}. Les classes s'ouvrent au niveau {{level}}."
   },
   "reference": {
     "empty": "Aucune information disponible.",
@@ -2314,7 +2327,7 @@
       "unmet": {
         "title": "L'Oracle ne vous a pas encore reçu",
         "description": "Son autel se dresse parfois au bord des routes. Croisez-le pendant vos voyages pour y déposer une offrande : ses bénédictions profitent à tout le royaume, et vous suivrez ici la cagnotte.",
-        "continue": "Reprendre la route"
+        "continue": "Retour à l'aventure"
       }
     },
     "badges": {
@@ -2404,7 +2417,8 @@
     "won_other": "{{count}} réussies sur {{total}}",
     "changed": "Style de défense modifié",
     "changedTo": "Votre personnage se défendra désormais avec le style {{name}}.",
-    "changedToRandom": "Votre personnage changera de style de défense à chaque combat."
+    "changedToRandom": "Votre personnage changera de style de défense à chaque combat.",
+    "pickFirst": "Touchez d'abord un style dans la liste."
   },
   "profile": {
     "eyebrow": "Profil",
@@ -2590,7 +2604,10 @@
       "lost": "Vous avez perdu votre route",
       "lostTowards": "Vous partez au hasard vers {{destination}}."
     },
-    "choicesMasked": "Votre état brouille les choix : leur texte vous échappe, mais vous pouvez toujours choisir."
+    "choicesMasked": "Votre état brouille les choix : leur texte vous échappe, mais vous pouvez toujours choisir.",
+    "remedyCures": "Soigne : {{affections}}",
+    "remedyEases": "Soulage : {{affections}}",
+    "easedTo": "{{affection}} (il reste : {{remaining}})"
   },
   "quests": {
     "title": "Quêtes",

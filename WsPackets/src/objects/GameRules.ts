@@ -65,6 +65,11 @@ export type GameRules = {
 
 		/** The share of the maximum energy a fighter needs to start a fight. */
 		minimalEnergyRatio: number;
+
+		/** How fast energy comes back; missing from the bundles of older servers. */
+		energyRegeneration?: {
+			minutes: number; amount: number;
+		};
 	};
 
 	/** An attack played without the breath it costs. */

@@ -102,7 +102,9 @@ import { useReducedMotion } from "@/src/store/useReducedMotion";
 import {
 	SilentAnswer, useReportShortcut
 } from "@/src/store/useReportShortcut";
-import { BookOpen } from "@/src/design/FightIcons";
+import {
+	BookOpen, Clock3
+} from "@/src/design/FightIcons";
 import { PlayerVitals } from "@/src/components/PlayerVitals";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
@@ -804,11 +806,28 @@ function travelFigures(context: AdventureContext): Figure[] {
 	];
 }
 
-/** Greyed until the stop is reached: the countdown above already says when. */
+/** Where nothing but time brings the next stop, tokens included. */
+const WAITING_PLACES = {
+	JAILED: "jailed", BOAT: "boat", ISLAND: "island"
+} as const;
+type WaitingPlace = typeof WAITING_PLACES[keyof typeof WAITING_PLACES];
+
+/** The report shows the island energy for the whole exploration, boats included. */
+function waitingPlace(packet: ReportTravelSummaryRes): WaitingPlace | null {
+	if (packet.effect === PLAYER_EFFECTS.JAILED) {
+		return WAITING_PLACES.JAILED;
+	}
+	if (packet.isOnBoat) {
+		return WAITING_PLACES.BOAT;
+	}
+	return packet.energy.show ? WAITING_PLACES.ISLAND : null;
+}
+
+/** Greyed until the stop is reached: the countdown above already says when, and the place why nothing hastens it. */
 function ReportAdvance({
-	reportReady, reportAction
+	reportReady, reportAction, place
 }: {
-	reportReady: boolean; reportAction: GameMutation<void>;
+	reportReady: boolean; reportAction: GameMutation<void>; place: WaitingPlace | null;
 }): ReactNode {
 	return <>
 		{reportAction.message ? <Note>{reportAction.message}</Note> : null}
@@ -817,6 +836,11 @@ function ReportAdvance({
 			label={i18n.t("app:adventure.continueReport")}
 			pending={reportAction.pending}
 			disabled={!reportReady}
+			{...!reportReady && place
+				? { hint: {
+					reason: i18n.t(`app:adventure.waiting.${place}`), icon: Clock3
+				} }
+				: {}}
 			onPress={(): void => {
 				reportAction.submit().catch(console.error);
 			}}
@@ -902,7 +926,7 @@ function JourneyAction({
 		? <TokenAdvance tokens={tokens} reportAction={reportAction} advance={advance} />
 		: exitReplacesReport(packet, reportReady)
 			? null
-			: <ReportAdvance reportReady={reportReady} reportAction={reportAction} />;
+			: <ReportAdvance reportReady={reportReady} reportAction={reportAction} place={waitingPlace(packet)} />;
 	return action ? <ReportReadyPulse ready={reportReady}>{action}</ReportReadyPulse> : null;
 }
 
@@ -1083,7 +1107,10 @@ function AdventureSheet({
 	dash: TravelDash | null;
 }): ReactNode {
 	const contestRunning = useContest()?.running ?? false;
-	const advice = useTravelAdvice(packet.nextStopTime);
+	const roadAdvice = useTravelAdvice(packet.nextStopTime);
+
+	// The advices speak of the road, of tokens above all, which are of no use there.
+	const advice = waitingPlace(packet) ? "" : roadAdvice;
 
 	return (
 		<Screen>

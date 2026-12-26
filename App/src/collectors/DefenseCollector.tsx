@@ -113,7 +113,10 @@ function adoptionLock(expired: boolean, chosen: DefenseStyleChoice | undefined, 
 			reason: i18n.t("app:collector.expired"), icon: Clock3
 		};
 	}
-	return chosen && chosen.personality === current ? { reason: i18n.t("app:defense.alreadyCurrent") } : undefined;
+	if (!chosen) {
+		return { reason: i18n.t("app:defense.pickFirst") };
+	}
+	return chosen.personality === current ? { reason: i18n.t("app:defense.alreadyCurrent") } : undefined;
 }
 
 /** Leaving the sheet answers the refusal, which changes nothing; the shared answer guard sends a single reaction before the offer runs out. */
@@ -143,7 +146,6 @@ function DefenseMenu({
 			icon={Check}
 			label={i18n.t("app:defense.choose")}
 			pending={pending}
-			disabled={chosen === undefined}
 			onPress={(): void => {
 				if (chosen !== undefined && !lock) {
 					answer(chosen.index);

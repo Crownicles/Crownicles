@@ -45,6 +45,7 @@ import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { TwemojiText } from "@/src/design/TwemojiText";
 import { AppIcons } from "@/src/AppIcons";
 import { FightGauge } from "@/src/components/FightGauge";
+import { formatDurationMinutes } from "@/src/display/ItemEffects";
 import { formatGlory } from "@/src/display/Amounts";
 import { leagueName } from "@/src/display/Leagues";
 import { i18n } from "@/src/translations/i18n";
@@ -229,6 +230,18 @@ function ArenaHeader(): ReactNode {
 	return <Standing emblem={<Swords size={27} color={colors.ink} />} caption={i18n.t("app:arena.eyebrow")} title={i18n.t("app:arena.title")} />;
 }
 
+/** How long the missing energy takes to come back; an older server does not say how fast it does. */
+function lowEnergyReason(required: number, value: number): string {
+	const regeneration = gameRules().fight.energyRegeneration;
+	return regeneration
+		? i18n.t("app:arena.lowEnergyUntil", {
+			required, value, time: formatDurationMinutes(Math.ceil((required - value) / regeneration.amount) * regeneration.minutes)
+		})
+		: i18n.t("app:arena.lowEnergy", {
+			required, value
+		});
+}
+
 /** The server refuses a fight below this share of energy: the button says it, and how much is missing, before the tap. */
 function energyLock(profile: ProfileRes): Lock | undefined {
 	const energy = profile.stats?.energy;
@@ -238,9 +251,7 @@ function energyLock(profile: ProfileRes): Lock | undefined {
 	const required = Math.ceil(energy.max * gameRules().fight.minimalEnergyRatio);
 	return energy.value < required
 		? {
-			reason: i18n.t("app:arena.lowEnergy", {
-				required, value: energy.value
-			}),
+			reason: lowEnergyReason(required, energy.value),
 			icon: Zap
 		}
 		: undefined;

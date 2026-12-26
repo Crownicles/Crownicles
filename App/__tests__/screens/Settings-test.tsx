@@ -131,7 +131,7 @@ describe("settings", () => {
 	it("shows the account address, then waits for the link sent to the new one", async () => {
 		mockChangeEmail.mockResolvedValue(ACCOUNT_ACTION_OUTCOMES.PENDING);
 		await renderSettings();
-		await waitFor(() => expect(screen.getByText("player@example.com")).toBeTruthy());
+		await waitFor(() => expect(screen.getByText(/player@example\.com/u)).toBeTruthy());
 
 		await fireEvent.press(screen.getByText("app:settings.email.entry"));
 
@@ -156,7 +156,7 @@ describe("settings", () => {
 			await Promise.resolve();
 		});
 
-		await waitFor(() => expect(screen.getByText("new@example.com")).toBeTruthy());
+		await waitFor(() => expect(screen.getByText(/new@example\.com/u)).toBeTruthy());
 		expect(screen.queryByText("app:settings.email.awaitingLink")).toBeNull();
 	});
 
