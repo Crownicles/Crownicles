@@ -47,9 +47,7 @@ const useStyles = createStyles(colors => ({
 	card: {
 		flexBasis: "47%", flexGrow: 1, minWidth: 0, borderWidth: 1, borderColor: colors.line, borderRadius: Theme.radius, backgroundColor: colors.paper
 	},
-	rest: {
-		flexBasis: "100%", backgroundColor: colors.wash
-	},
+	rest: { flexBasis: "100%" },
 	button: {
 		minHeight: 68, flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: Theme.spacing.sm, paddingHorizontal: Theme.spacing.md, borderRadius: Theme.radius
 	},
