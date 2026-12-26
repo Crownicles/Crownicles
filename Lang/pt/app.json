@@ -911,7 +911,7 @@
     },
     "adviceIntro": "Você sabia?",
     "waiting": {
-      "jailed": "Na prisão, só a espera liberta você: as fichas não servem para nada.",
+      "jailed": "Na prisão, as fichas não servem para nada: espere, ou deixe outro jogador libertar você.",
       "boat": "O barco segue seu curso: a continuação espera você na próxima parada.",
       "island": "Na ilha, avança-se passo a passo: a continuação espera você na próxima parada."
     },

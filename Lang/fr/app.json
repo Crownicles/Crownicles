@@ -911,7 +911,7 @@
     },
     "adviceIntro": "Le saviez-vous ?",
     "waiting": {
-      "jailed": "En prison, seule l'attente vous libère : les jetons n'y servent à rien.",
+      "jailed": "En prison, les jetons ne servent à rien : patientez, ou laissez un autre joueur vous libérer.",
       "boat": "Le bateau suit son cours : la suite vous attend au prochain arrêt.",
       "island": "Sur l'île, on avance pas à pas : la suite vous attend au prochain arrêt."
     },

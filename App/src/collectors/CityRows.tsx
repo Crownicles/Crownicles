@@ -136,7 +136,11 @@ function staticEntry(item: CityNavigationItem | CityInfoItem, props: CityRowsPro
 		label={item.title}
 		caption={staticCaption(item, now)}
 		chevron={navigation ? ENTRY_CHEVRONS.FORWARD : ENTRY_CHEVRONS.NONE}
-		{...navigation ? { dimmed: props.locked } : { dimmed: Boolean(item.lock) }}
+		{...navigation
+			? { dimmed: props.locked }
+			: {
+				dimmed: Boolean(item.lock), role: { kind: "statement" }
+			}}
 		expanded={false}
 		onToggle={(): void => {
 			if (item.kind === "navigation" && !props.locked) {
@@ -201,6 +205,9 @@ function directReactionEntry(item: CityReactionItem, props: CityRowsProps, now: 
 	return <ExpandableEntry
 		key={JSON.stringify(reaction)}
 		{...look}
+		role={{
+			kind: "button", disabled: look.dimmed
+		}}
 		chevron={ENTRY_CHEVRONS.FORWARD}
 		expanded={false}
 		onToggle={(): void => {

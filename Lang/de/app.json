@@ -911,7 +911,7 @@
     },
     "adviceIntro": "Wussten Sie schon?",
     "waiting": {
-      "jailed": "Im Gefängnis hilft nur Warten: Token nützen dort nichts.",
+      "jailed": "Im Gefängnis nützen Token nichts: Warten Sie ab, oder lassen Sie sich von einem anderen Spieler befreien.",
       "boat": "Das Schiff folgt seinem Kurs: Beim nächsten Halt geht es weiter.",
       "island": "Auf der Insel geht es Schritt für Schritt voran: Beim nächsten Halt geht es weiter."
     },

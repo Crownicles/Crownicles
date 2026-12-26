@@ -911,7 +911,7 @@
     },
     "adviceIntro": "Did you know?",
     "waiting": {
-      "jailed": "In prison, only waiting sets you free: tokens are of no use there.",
+      "jailed": "Tokens are of no use in prison: wait it out, or let another player set you free.",
       "boat": "The boat keeps to its course: what comes next awaits you at the next stop.",
       "island": "On the island, you go one step at a time: what comes next awaits you at the next stop."
     },

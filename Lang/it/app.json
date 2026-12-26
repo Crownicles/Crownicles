@@ -911,7 +911,7 @@
     },
     "adviceIntro": "Lo sapevate?",
     "waiting": {
-      "jailed": "In prigione vi libera solo l'attesa: i gettoni non servono a nulla.",
+      "jailed": "In prigione i gettoni non servono a nulla: aspettate, o lasciate che un altro giocatore vi liberi.",
       "boat": "La nave segue la sua rotta: il seguito vi aspetta alla prossima fermata.",
       "island": "Sull'isola si avanza passo dopo passo: il seguito vi aspetta alla prossima fermata."
     },

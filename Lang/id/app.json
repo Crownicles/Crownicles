@@ -911,7 +911,7 @@
     },
     "adviceIntro": "Tahukah kamu?",
     "waiting": {
-      "jailed": "Di penjara, hanya menunggu yang membebaskanmu: token tidak berguna di sana.",
+      "jailed": "Token tidak berguna di penjara: tunggu saja, atau biarkan pemain lain membebaskanmu.",
       "boat": "Kapal mengikuti jalurnya: kelanjutannya menantimu di perhentian berikutnya.",
       "island": "Di pulau, kamu maju selangkah demi selangkah: kelanjutannya menantimu di perhentian berikutnya."
     },
