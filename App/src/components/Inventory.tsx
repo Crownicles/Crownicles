@@ -154,7 +154,12 @@ function InventoryReserve({
 			<ExpandableList>{items.length > 0
 				? items.map(item => <Fragment key={item.slot}>{rows.render(
 					{
-						item: item.display, kind: category.equipped, slot: item.slot, equipped: false, ..."sellPrice" in item ? { sellPrice: item.sellPrice } : {}
+						item: item.display,
+						kind: category.equipped,
+						slot: item.slot,
+						equipped: false,
+						...data[category.equipped].id === 0 ? {} : { worn: data[category.equipped] },
+						..."sellPrice" in item ? { sellPrice: item.sellPrice } : {}
 					},
 					category
 				)}</Fragment>)

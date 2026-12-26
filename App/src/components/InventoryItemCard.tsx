@@ -196,7 +196,7 @@ export function InventoryItemCard({
 		onToggle={(): void => unfolding.toggle(key)}
 		testID={`inventory-item-${key}`}
 	>
-		<ItemDetails item={entry.item} />
+		<ItemDetails item={entry.item} {...entry.worn ? { reference: entry.worn } : {}} />
 		{enchantmentId ? <Note>{enchantmentEffect(enchantmentId)}</Note> : null}
 		{choices.length > 0 ? <ItemActions entry={entry} choices={choices} actions={actions} onDone={unfolding.collapse} badge={badge} /> : null}
 	</ExpandableEntry>;

@@ -21,6 +21,7 @@ import { PlantId } from "ws-packets/src/objects/PlantId";
 import { renderWithGameQuery } from "@/src/testing/testUtils";
 import { CommandRejected } from "ws-packets/src/fromServer/common/CommandRejected";
 import { COMMAND_REJECTIONS } from "ws-packets/src/objects/CommandRejection";
+import { equippedItemStore } from "@/src/store/EquippedItemStore";
 import { GameQueryProvider } from "@/src/store/GameQueryProvider";
 
 const mockTrack = jest.fn();
@@ -254,6 +255,9 @@ describe("inventory views", () => {
 		await renderWithGameQuery(<Inventory inventoryData={inventory()} />);
 		await fireEvent.press(screen.getByRole("tab", { name: "app:inventory.views.reserve" }));
 		await fireEvent.press(screen.getByRole("button", { name: "models:weapons.7" }));
+
+		// Weighed against the item worn before it takes its place.
+		expect(screen.getByText("app:equipment.equipped")).toBeTruthy();
 		await fireEvent.press(screen.getByRole("button", { name: "app:inventory.actions.equip" }));
 
 		await waitFor(() => expect(request).toHaveBeenCalledTimes(1));
@@ -262,6 +266,10 @@ describe("inventory views", () => {
 		expect(sent).toMatchObject({
 			action: EQUIP_ACTIONS.EQUIP, itemCategory: 0, slot: 2
 		});
+		await waitFor(() => expect(equippedItemStore.getSnapshot()).toMatchObject({
+			item: { id: 7 }, replaced: { id: 7 }
+		}));
+		equippedItemStore.dismiss();
 	});
 
 	it("sells the tapped item only after a second tap, answering the server menu with it", async () => {

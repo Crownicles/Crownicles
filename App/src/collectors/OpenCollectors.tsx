@@ -24,7 +24,7 @@ import {
 import { EquipCollector } from "@/src/collectors/EquipCollector";
 import { SellCollector } from "@/src/collectors/SellCollector";
 import {
-	useFoundItemOutcome, useInventoryOutcome
+	useEquippedItemOutcome, useFoundItemOutcome, useInventoryOutcome
 } from "@/src/store/useInventoryOutcome";
 import { InventoryOutcome } from "@/src/collectors/InventoryOutcome";
 import { ConsumableCollector } from "@/src/collectors/ConsumableCollector";
@@ -215,6 +215,7 @@ function useCurrentOutcome(outcomes: OutcomeEntry[]): {
 
 function PendingOutcomes(): ReactNode {
 	const inventoryOutcome = useInventoryOutcome();
+	const equippedItem = useEquippedItemOutcome();
 	const telling = useAdventureTelling();
 	const foundItem = useFoundItemOutcome(telling);
 	const classOutcome = useClassOutcome();
@@ -298,6 +299,9 @@ function PendingOutcomes(): ReactNode {
 		},
 		{
 			state: inventoryOutcome, node: <PendingOutcome state={inventoryOutcome} Content={InventoryOutcome} />
+		},
+		{
+			state: equippedItem, node: <PendingOutcome state={equippedItem} Content={InventoryOutcome} />
 		},
 		{
 			state: foundItem, node: <PendingOutcome state={foundItem} Content={InventoryOutcome} />

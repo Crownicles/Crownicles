@@ -14,7 +14,9 @@ import { i18n } from "@/src/translations/i18n";
 import { joinFacts } from "@/src/display/Facts";
 import { EmptyState } from "@/src/design/Primitives";
 import { EntryRow } from "@/src/design/Sections";
-import { formatNumber } from "@/src/display/Amounts";
+import {
+	formatNumber, formatSignedNumber
+} from "@/src/display/Amounts";
 
 export const MAIN_ITEM_STATS = [
 	"attack",
@@ -46,6 +48,22 @@ function mainItemStats(item: MainItem): string {
 	return givenStats(item).map(stat => i18n.t("app:inventory.stat", {
 		emoji: AppIcons.getIcon(`unitValues.${stat}`), value: formatNumber(statValue(item[stat]))
 	}))
+		.join(" ");
+}
+
+/** What an item wins or loses on each figure against the one it would replace; null for what cannot be compared, empty when nothing changes. */
+export function itemGap(item: ItemWithDetails, reference: ItemWithDetails | undefined): string | null {
+	if (!isMainItem(item) || !reference || !isMainItem(reference)) {
+		return null;
+	}
+	return MAIN_ITEM_STATS.map(stat => ({
+		stat, gap: statValue(item[stat]) - statValue(reference[stat])
+	})).filter(({ gap }) => gap !== 0)
+		.map(({
+			stat, gap
+		}) => i18n.t("app:inventory.stat", {
+			emoji: AppIcons.getIcon(`unitValues.${stat}`), value: formatSignedNumber(gap)
+		}))
 		.join(" ");
 }
 

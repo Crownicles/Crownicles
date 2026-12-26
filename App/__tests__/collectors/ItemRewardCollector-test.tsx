@@ -124,7 +124,7 @@ describe("ItemAcceptCollector", () => {
 		expect(screen.getByText("app:collector.item.sold:models:weapons.9")).toBeTruthy();
 
 		expect(screen.getAllByText("app:collector.item.newTag")).toHaveLength(2);
-		expect(screen.getAllByText("app:collector.item.currentTag")).toHaveLength(2);
+		expect(screen.getAllByText("app:equipment.equipped")).toHaveLength(2);
 
 		// Each consequence sits inside the choice it belongs to, so it cannot be read as the next one's.
 		within(screen.getByRole("button", { name: "app:collector.item.take" })).getByText("app:collector.item.sold:models:weapons.3");

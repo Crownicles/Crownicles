@@ -16,8 +16,10 @@ import {
 import { usePlayerPseudo } from "@/src/collectors/EventOutcomeScreen";
 import { useChooseOnce } from "@/src/collectors/ShopCollector";
 import {
-	inventoryItemDetails, inventoryItemEmblem, isMainItem
+	inventoryItemDetails, inventoryItemEmblem, isMainItem, itemGap
 } from "@/src/components/InventoryItemRow";
+import { EQUIPPED_SLOT } from "@/src/store/useInventoryItemActions";
+import { joinLines } from "@/src/display/Paragraphs";
 import { ItemDetails } from "@/src/components/ItemDetails";
 import { plainStory } from "@/src/display/Markdown";
 import {
@@ -92,7 +94,7 @@ function TaggedItem({
 			<Text style={styles.itemName}>{itemDisplayName(item)}</Text>
 			<TwemojiText textStyle={styles.itemDetails}>{inventoryItemDetails(item)}</TwemojiText>
 		</View>
-		<Text style={[styles.tag, fresh && styles.newTag]}>{i18n.t(fresh ? "app:collector.item.newTag" : "app:collector.item.currentTag")}</Text>
+		<Text style={[styles.tag, fresh && styles.newTag]}>{i18n.t(fresh ? "app:collector.item.newTag" : "app:equipment.equipped")}</Text>
 	</View>{children}</View>;
 }
 
@@ -117,16 +119,26 @@ function FoundItemJournal({
 
 /** The find's figures, each with what it wins or loses against the item it would replace. */
 function FoundAgainst({
-	found, current
+	found, current, worn = true
 }: {
-	found: ItemWithDetails; current: ItemWithDetails;
+	found: ItemWithDetails;
+	current: ItemWithDetails;
+
+	/** Whether the item it would replace is worn, rather than kept in reserve. */
+	worn?: boolean;
 }): ReactNode {
 	const styles = useStyles();
 	return isMainItem(found) && isMainItem(current)
 		? <View style={styles.comparison}><ItemDetails item={found} reference={current} tags={{
-			compared: i18n.t("app:collector.item.currentTag"), shown: i18n.t("app:collector.item.newTag")
+			compared: i18n.t(worn ? "app:equipment.equipped" : "app:equipment.reserve"), shown: i18n.t("app:collector.item.newTag")
 		}} /></View>
 		: null;
+}
+
+/** What taking the find in place of an item changes, on the closed row of that item. */
+function swapGap(found: ItemWithDetails, replaced: ItemWithDetails): string | null {
+	const gap = itemGap(found, replaced);
+	return gap ? i18n.t("app:collector.item.swapGap", { gap }) : null;
 }
 
 /** One way out, with what goes in exchange written inside the same button; keeping things as they are is drawn light. */
@@ -192,16 +204,18 @@ export function ItemChoiceCollector({
 					return null;
 				}
 				const item = reaction.data.itemWithDetails;
+				const worn = reaction.data.slot === EQUIPPED_SLOT;
 				return <ExpandableEntry
 					key={reaction.data.slot}
 					emblem={inventoryItemEmblem(item)}
 					label={itemDisplayName(item)}
-					caption={inventoryItemDetails(item)}
+					caption={joinLines([inventoryItemDetails(item), swapGap(foundItem, item)])}
+					{...worn ? { end: <Text style={styles.tag}>{i18n.t("app:equipment.equipped")}</Text> } : {}}
 					dimmed={locked}
 					expanded={openIndex === index}
 					onToggle={(): void => setOpenIndex(openIndex === index ? undefined : index)}
 				>
-					<FoundAgainst found={foundItem} current={item} />
+					<FoundAgainst found={foundItem} current={item} worn={worn} />
 					<KeepChoice
 						label={i18n.t("app:collector.item.take")}
 						given={item}
@@ -238,6 +252,7 @@ export function ItemAcceptCollector({
 	return (
 		<Screen reading>
 			<FoundItemJournal item={foundItem} question={i18n.t("app:collector.item.whichToKeep")}>
+				<FoundAgainst found={foundItem} current={itemWithDetails} />
 				{acceptIndex >= 0 ? <KeepChoice label={i18n.t("app:collector.item.take")} given={itemWithDetails} locked={locked} onPress={(): void => choose(acceptIndex)} /> : null}
 				<DrinkFind index={reactionIndex(collector, ITEM_REACTION_KINDS.ACCEPT_DRINK_POTION)} choose={choose} locked={locked} />
 			</FoundItemJournal>
@@ -245,7 +260,6 @@ export function ItemAcceptCollector({
 			<TaggedItem item={itemWithDetails}>
 				{refuseIndex >= 0 ? <KeepChoice label={i18n.t("app:collector.item.keep")} given={foundItem} quiet locked={locked} onPress={(): void => choose(refuseIndex)} /> : null}
 			</TaggedItem>
-			<FoundAgainst found={foundItem} current={itemWithDetails} />
 			{submitting ? <Note>{i18n.t("app:collector.answering")}</Note> : null}
 		</Screen>
 	);

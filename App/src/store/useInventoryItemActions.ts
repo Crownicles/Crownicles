@@ -14,6 +14,7 @@ import {
 import {
 	CommandMenu, INVENTORY_MENUS, MenuDismissal, useCommandMenus
 } from "@/src/store/useInventoryMenus";
+import { equippedItemStore } from "@/src/store/EquippedItemStore";
 import { useEquipmentActions } from "@/src/store/useEquipmentActions";
 import type { Lock } from "@/src/design/Sections";
 import { i18n } from "@/src/translations/i18n";
@@ -42,6 +43,9 @@ export type InventoryItem = {
 
 	/** What selling it pays, told before the second tap that sells it. */
 	sellPrice?: number;
+
+	/** For an item kept in reserve, the one it would replace. */
+	worn?: ItemWithDetails;
 };
 
 /** What the rest of the inventory decides about an item: whether it can be put away, whether the daily bonus is ready. */
@@ -167,7 +171,15 @@ export function useInventoryItemActions(): InventoryItemActions {
 				itemCategory: entry.item.itemCategory,
 				slot: entry.slot
 			}));
-			return error ? i18n.t(error) : null;
+			if (error) {
+				return i18n.t(error);
+			}
+			if (action === ITEM_ACTIONS.EQUIP) {
+				equippedItemStore.announce({
+					item: entry.item, ...entry.worn ? { replaced: entry.worn } : {}
+				});
+			}
+			return null;
 		}
 		return menus.attempt(ACTION_MENUS[action], undefined, collector => reactionFor(action, entry, collector));
 	};

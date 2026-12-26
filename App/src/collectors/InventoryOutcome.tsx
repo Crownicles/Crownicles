@@ -26,7 +26,9 @@ import {
 	effectAmount, formatDurationMinutes, itemEffect, MILLISECONDS_PER_MINUTE, natureUnit
 } from "@/src/display/ItemEffects";
 import { i18n } from "@/src/translations/i18n";
-import { inventoryItemDetails } from "@/src/components/InventoryItemRow";
+import {
+	inventoryItemDetails, itemGap
+} from "@/src/components/InventoryItemRow";
 
 const MILLISECONDS_PER_HOUR = 60 * MILLISECONDS_PER_MINUTE;
 const EMBLEM_SIZE = 22;
@@ -130,6 +132,20 @@ function foundToast({ item }: OutcomeOf<"found">["packet"]): OutcomeToast {
 	};
 }
 
+/** The item now worn, and what the swap changed when it replaced another. */
+function equippedToast({
+	item, replaced
+}: OutcomeOf<"equipped">["packet"]): OutcomeToast {
+	const iconPath = itemIconPath(item);
+	const gap = itemGap(item, replaced);
+	return {
+		unit: NO_GAIN_UNIT,
+		title: i18n.t("app:inventoryActions.equipped", { item: itemDisplayName(item) }),
+		subtitle: gap === "" ? i18n.t("app:inventoryActions.sameStats") : gap ?? inventoryItemDetails(item),
+		...iconPath ? { icon: AppIcons.getIconOrNull(iconPath) ?? undefined } : {}
+	};
+}
+
 function cooldownToast({
 	lastDailyTimestamp, cooldownHours
 }: OutcomeOf<"cooldown">["packet"]): OutcomeToast {
@@ -159,6 +175,7 @@ function outcomeToast(outcome: Outcome): OutcomeToast {
 		case "sale": return saleToast(outcome.packet);
 		case "refused": return refusedToast(outcome.packet);
 		case "found": return foundToast(outcome.packet);
+		case "equipped": return equippedToast(outcome.packet);
 		case "cooldown": return cooldownToast(outcome.packet);
 		case "drink": return drinkToast(outcome.packet);
 		case "uselessRemedy": return {

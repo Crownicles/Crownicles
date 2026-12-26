@@ -17,6 +17,9 @@ import { ItemFoundRes } from "ws-packets/src/fromServer/inventory/ItemFoundRes";
 import {
 	foundItemStore, useFoundItems
 } from "@/src/store/FoundItemStore";
+import {
+	EquippedItem, equippedItemStore, useEquippedItem
+} from "@/src/store/EquippedItemStore";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import {
 	GAME_ENTITIES, gameKey
@@ -40,6 +43,9 @@ export type InventoryOutcome =
 	}
 	| {
 		kind: "cooldown"; packet: DailyBonusCooldownRes;
+	}
+	| {
+		kind: "equipped"; packet: EquippedItem;
 	}
 	| { kind: "uselessRemedy" };
 
@@ -123,5 +129,18 @@ export function useFoundItemOutcome(telling: boolean): InventoryOutcomeState {
 			}
 			: null,
 		clear: foundItemStore.dismiss
+	};
+}
+
+/** An item put on from the reserve: what it changed is said in passing. */
+export function useEquippedItemOutcome(): InventoryOutcomeState {
+	const equipped = useEquippedItem();
+	return {
+		outcome: equipped
+			? {
+				kind: "equipped", packet: equipped
+			}
+			: null,
+		clear: equippedItemStore.dismiss
 	};
 }
