@@ -323,10 +323,7 @@ function pickAdvice(packet: CommandReportTravelSummaryRes, lng: Language): strin
 	if (onboardingAdvice) {
 		return onboardingAdvice;
 	}
-	const advices = i18n.tArray("advices:advices", {
-		lng
-	});
-	return advices[Math.floor(Math.random() * advices.length)];
+	return StringUtils.getRandomAdvice(lng);
 }
 
 function addAdviceField(travelEmbed: CrowniclesEmbed, packet: CommandReportTravelSummaryRes, lng: Language): void {
