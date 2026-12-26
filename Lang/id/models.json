@@ -755,10 +755,12 @@
       "name_other": "Pemberontakan"
     },
     "none": {
-      "customMessage": "tidak bisa menyerang."
+      "customMessage": "tidak bisa menyerang.",
+      "name": "tanpa serangan"
     },
     "outOfBreath": {
-      "active": "terlalu kehabisan napas untuk menyerang dan harus menarik napas dulu."
+      "active": "terlalu kehabisan napas untuk menyerang dan harus menarik napas dulu.",
+      "name": "kehabisan napas"
     },
     "outrage": {
       "name": "marah",

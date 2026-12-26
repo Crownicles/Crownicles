@@ -969,10 +969,12 @@
       "name_other": "Motines"
     },
     "none": {
-      "customMessage": "no puede atacar."
+      "customMessage": "no puede atacar.",
+      "name": "ningún ataque"
     },
     "outOfBreath": {
-      "active": "está demasiado agotado para atacar y tiene que recuperar el aliento."
+      "active": "está demasiado agotado para atacar y tiene que recuperar el aliento.",
+      "name": "sin aliento"
     },
     "outrage": {
       "name": "enfadado",

@@ -969,10 +969,12 @@
       "name_other": "Mutinies"
     },
     "none": {
-      "customMessage": "cannot attack."
+      "customMessage": "cannot attack.",
+      "name": "no attack"
     },
     "outOfBreath": {
-      "active": "is too out of breath to attack and has to rest for a moment."
+      "active": "is too out of breath to attack and has to rest for a moment.",
+      "name": "out of breath"
     },
     "outrage": {
       "name": "angry",

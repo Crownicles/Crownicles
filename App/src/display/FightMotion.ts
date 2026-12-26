@@ -310,15 +310,15 @@ export const FIGHT_OUTCOMES = {
 export type FightOutcome = typeof FIGHT_OUTCOMES[keyof typeof FIGHT_OUTCOMES];
 const STATUS_OUTCOMES: Readonly<Partial<Record<string, FightOutcome>>> = {
 	critical: FIGHT_OUTCOMES.CRITICAL,
-	missed: FIGHT_OUTCOMES.MISSED,
 	charging: FIGHT_OUTCOMES.CHARGING,
 	maxUses: FIGHT_OUTCOMES.FIZZLED,
 	afraid: FIGHT_OUTCOMES.FIZZLED,
 	noAction: FIGHT_OUTCOMES.FIZZLED
 };
 
-/** Pet statuses whose look depends on what the Core actually applied rather than on the status alone. */
+/** Statuses whose look depends on what the Core actually applied: it also calls missed an attack that merely went badly. */
 const EFFECT_DEPENDENT_OUTCOMES: Readonly<Record<string, FightOutcome>> = {
+	missed: FIGHT_OUTCOMES.MISSED,
 	failure: FIGHT_OUTCOMES.MISSED,
 	generalEffect: FIGHT_OUTCOMES.PREPARED
 };
@@ -329,6 +329,12 @@ const ALTERATION_STATUSES = new Set([
 	"randomAction",
 	"noAction"
 ]);
+
+/** What a state does to the fighter who bears it, rather than what a fighter does to the other. */
+export function isAlterationEntry(entry: FightLogEntry): boolean {
+	return ALTERATION_STATUSES.has(entry.status ?? "");
+}
+
 const MOTION_COLORS: Partial<Record<FightMotion, Tint>> = {
 	flame: "#D96B32",
 	frost: "#3F9CAE",
@@ -403,7 +409,7 @@ function hasEffect(effect: FightEffect | undefined): boolean {
 	return Object.values(effect ?? {}).some(Boolean);
 }
 
-/** A failed or general pet action still lands when the Core transmits an effect: only an empty one is a miss or a preparation. */
+/** A missed attack, a failed or a general pet action still lands when the Core transmits an effect: only an empty one is a miss or a preparation. */
 function entryOutcome(entry: FightLogEntry): FightOutcome {
 	const status = entry.status ?? "";
 	const dependent = EFFECT_DEPENDENT_OUTCOMES[status];
@@ -447,7 +453,7 @@ export function fightCue(entry: FightLogEntry): FightCue {
 	const actionId = entry.usedFightActionId ?? entry.fightActionId;
 	const motion = entry.status === "charging" ? FIGHT_MOTIONS.CHARGE : FIGHT_ACTION_MOTIONS.get(actionId) ?? FIGHT_MOTIONS.SLASH;
 	const actor: FightSide = entry.fighter.isSelf ? "self" : "opponent";
-	const periodic = ALTERATION_STATUSES.has(entry.status ?? "");
+	const periodic = isAlterationEntry(entry);
 	const outcome = entryOutcome(entry);
 	const target = outcome === FIGHT_OUTCOMES.PREPARED ? actor : animationTarget(entry, motion, actor, periodic);
 	return {

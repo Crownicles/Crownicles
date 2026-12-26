@@ -3,6 +3,7 @@ import { FightLogEntry } from "ws-packets/src/objects/Fight";
 import {
 	fightBlow, fightVictim
 } from "@/src/display/FightExchange";
+import { fightConsequences } from "@/src/display/Fight";
 import { fightCue } from "@/src/display/FightMotion";
 
 jest.mock("@/src/translations/i18n", () => ({ i18n: {
@@ -52,6 +53,22 @@ describe("what a blow is told as", () => {
 		expect(fightBlow(record({ status: "missed" }))).toMatchObject({
 			figure: null, outcome: "app:battle.missed"
 		});
+	});
+	it("does not call missed an attack that merely went badly", () => {
+		const weak = record({
+			status: "missed", fightActionEffectDealt: { damages: 23 }
+		});
+		expect(fightBlow(weak)).toMatchObject({
+			figure: { amount: 23 }, outcome: null
+		});
+		expect(fightCue(weak.entry).missed).toBe(false);
+	});
+	it("tells the damage of a state as suffered by the player who bears it", () => {
+		const damageOf = (isSelf: boolean): string | undefined => fightConsequences(record({
+			fighter: { isSelf }, fightActionId: "cursed", status: "stop", fightActionEffectDealt: { damages: 244 }
+		}).entry)[0]?.text;
+		expect(damageOf(true)).toBe("commands:fight.actions.fightActionEffects.self.damages");
+		expect(damageOf(false)).toBe("app:battle.opponentRecoil");
 	});
 	it("lays the damage of a state at the door of the fighter across", () => {
 		const poison = record({

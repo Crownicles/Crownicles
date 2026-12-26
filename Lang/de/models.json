@@ -969,10 +969,12 @@
       "name_other": "Meutereien"
     },
     "none": {
-      "customMessage": "kann nicht angreifen."
+      "customMessage": "kann nicht angreifen.",
+      "name": "kein Angriff"
     },
     "outOfBreath": {
-      "active": "ist zu kurzatmig, um anzugreifen, und muss erst wieder zu Atem kommen."
+      "active": "ist zu kurzatmig, um anzugreifen, und muss erst wieder zu Atem kommen.",
+      "name": "außer Atem"
     },
     "outrage": {
       "name": "wütend",

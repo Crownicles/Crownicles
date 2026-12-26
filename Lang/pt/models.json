@@ -969,10 +969,12 @@
       "name_other": "Motins"
     },
     "none": {
-      "customMessage": "não pode atacar."
+      "customMessage": "não pode atacar.",
+      "name": "nenhum ataque"
     },
     "outOfBreath": {
-      "active": "está sem fôlego demais para atacar e precisa recuperá-lo."
+      "active": "está sem fôlego demais para atacar e precisa recuperá-lo.",
+      "name": "sem fôlego"
     },
     "outrage": {
       "name": "com raiva",

@@ -755,10 +755,12 @@
       "name_other": "Mutineries"
     },
     "none": {
-      "customMessage": "ne peut pas attaquer."
+      "customMessage": "ne peut pas attaquer.",
+      "name": "aucune attaque"
     },
     "outOfBreath": {
-      "active": "est trop essoufflé pour attaquer et doit reprendre son souffle."
+      "active": "est trop essoufflé pour attaquer et doit reprendre son souffle.",
+      "name": "essoufflé"
     },
     "outrage": {
       "name": "en colère",

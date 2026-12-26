@@ -2,7 +2,9 @@ import {
 	FightParticipant, FightLogEntry, FightEffect
 } from "ws-packets/src/objects/Fight";
 import { i18n } from "@/src/translations/i18n";
-import { FightImpact } from "@/src/display/FightMotion";
+import {
+	FightImpact, isAlterationEntry
+} from "@/src/display/FightMotion";
 import type { FightEffectTone } from "@/src/components/FightNarrative";
 import { formatNumber } from "@/src/display/Amounts";
 import {
@@ -178,10 +180,20 @@ function withAffectionShare(consequence: FightConsequence, shares: AffectionShar
 		: consequence;
 }
 
+/** The damage of an alteration is suffered by the fighter it is told of, although Core lists it among what they deal. */
+function alterationLines(entry: FightLogEntry, ownAction: boolean): FightConsequence[] {
+	const damages = entry.fightActionEffectDealt?.damages;
+	return effectLines(entry.fightActionEffectDealt, "opponent", ownAction).map(consequence => damages && consequence.id === "opponent-damages"
+		? {
+			...consequence, text: effectText("self", "damages", ownAction, { amount: damages })
+		}
+		: consequence);
+}
+
 /** In the order of the Discord history: effects received by the actor, then effects dealt to its target. */
 export function fightConsequences(entry: FightLogEntry): FightConsequence[] {
 	const ownAction = entry.fighter.isSelf;
-	return [...effectLines(entry.fightActionEffectReceived, "self", ownAction), ...effectLines(entry.fightActionEffectDealt, "opponent", ownAction)]
+	return [...effectLines(entry.fightActionEffectReceived, "self", ownAction), ...isAlterationEntry(entry) ? alterationLines(entry, ownAction) : effectLines(entry.fightActionEffectDealt, "opponent", ownAction)]
 		.map(consequence => withAffectionShare(consequence, entry.affectionShares));
 }
 
