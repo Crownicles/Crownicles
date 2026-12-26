@@ -2,6 +2,7 @@ import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
 import { OwnedPet } from "../../types/OwnedPet";
+import { FightStatusSnapshot } from "../../types/FightStatusSnapshot";
 import {
 	FightAffectionShares, FightAffectionStartingState
 } from "../../types/FightAffection";
@@ -25,6 +26,8 @@ export class CommandFightHistoryItemPacket extends CrowniclesPacket {
 	status?: string; // See constants in FightAlterationResult or FightActionStatus for values
 
 	pet?: OwnedPet;
+
+	stateAfter?: FightStatusSnapshot;
 
 	fightActionEffectDealt?: { // Stat change for the opponent in % (10 = 10%) can be negative
 		newAlteration?: string;

@@ -1027,12 +1027,12 @@
       },
       "loseTime_m": {
         "settlement": [
-          "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers are frightened of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** :clock2: along the way."
+          "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers are frightened of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** {emote:clocks.10} along the way."
         ]
       },
       "loseTime_f": {
         "settlement": [
-          "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers are frightened of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** :clock2: along the way."
+          "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers are frightened of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** {emote:clocks.10} along the way."
         ]
       },
       "loseLove_m": {

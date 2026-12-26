@@ -227,6 +227,9 @@ describe("buildHomeData manage options", () => {
 		const empty = await buildHomeData(playerData(HomeConstants.MOVE_HOME_PRICE_LEAST_POPULATED - 1), homeData(home), getCity(HOME_CITY_ID));
 
 		expect(crowded).toEqual({
+			elsewhere: {
+				hasCooking: false, level: 1, mapLocationId: 10
+			},
 			manage: {
 				upgrade: undefined, movePrice: HomeConstants.MOVE_HOME_PRICE_DEFAULT, currentMoney: HomeConstants.MOVE_HOME_PRICE_DEFAULT, canMove: true
 			}

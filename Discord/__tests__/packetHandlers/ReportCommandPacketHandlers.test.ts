@@ -127,7 +127,7 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	}, ["plus de **45**"]],
 	["CommandReportSetOffRefusedRes", { reason: "notSoreFeet" }, ["ne vous font plus souffrir"]],
 	["CommandReportTokenMerchantBoughtRes", { amount: 4 }, ["**4 jetons**"]],
-	["CommandReportTokenMerchantTooMuchRes", {}, ["déjà acquis tous les jetons"]],
+	["CommandReportTokenMerchantTooMuchRes", {}, ["ne peut plus rien vous céder"]],
 	["CommandReportTokenMerchantFullRes", {}, ["poches débordent"]],
 	["CommandReportTokenMerchantRefuseRes", {}, ["déclinez l'offre"]],
 	["CommandReportTokenMerchantCannotAffordRes", {}, ["pas assez d'or"]],

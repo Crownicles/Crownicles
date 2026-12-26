@@ -44,6 +44,12 @@ function runHooks(hook: string, ...args: unknown[]): Promise<void> {
 	return (InventoryInfo as unknown as { runHooks: (hook: string, ...args: unknown[]) => Promise<void> }).runHooks(hook, ...args);
 }
 
+describe("InventoryInfo of a player who just joined", () => {
+	it("has a daily bonus nobody claimed yet, however recently the server started", () => {
+		expect(InventoryInfo.build({ playerId: 7 }).getLastDailyAtTimestamp()).toBe(0);
+	});
+});
+
 describe("InventoryInfo", () => {
 	afterEach(() => {
 		vi.useRealTimers();

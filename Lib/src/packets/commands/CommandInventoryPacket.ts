@@ -15,6 +15,11 @@ export class CommandInventoryPacketReq extends CrowniclesPacket {
 	};
 }
 
+/** An item kept in reserve, with what selling it pays right now. */
+export type SellableItem<Details> = {
+	display: Details; slot: number; sellPrice: number;
+};
+
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandInventoryPacketRes extends CrowniclesPacket {
 	foundPlayer!: boolean;
@@ -28,18 +33,12 @@ export class CommandInventoryPacketRes extends CrowniclesPacket {
 		remedyPocket?: SupportItemDetails;
 		pendingDoses: number;
 		object: SupportItemDetails;
-		backupWeapons: {
-			display: MainItemDetails; slot: number;
-		}[];
-		backupArmors: {
-			display: MainItemDetails; slot: number;
-		}[];
+		backupWeapons: SellableItem<MainItemDetails>[];
+		backupArmors: SellableItem<MainItemDetails>[];
 		backupPotions: {
 			display: SupportItemDetails; slot: number;
 		}[];
-		backupObjects: {
-			display: SupportItemDetails; slot: number;
-		}[];
+		backupObjects: SellableItem<SupportItemDetails>[];
 		slots: {
 			weapons: number;
 			armors: number;
@@ -86,4 +85,10 @@ export class CommandInventoryPacketRes extends CrowniclesPacket {
 	 * Whether the player has the veil talisman (the affection is ignored in the defense fights)
 	 */
 	hasVeilTalisman?: boolean;
+
+	/**
+	 * When the daily bonus may be claimed again, so a front end can say beforehand why it cannot be
+	 * claimed right now instead of letting the player find out by asking for it
+	 */
+	dailyBonusAvailableAt?: number;
 }

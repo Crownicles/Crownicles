@@ -125,18 +125,18 @@
       "Sebuah pulau terdiri dari sejumlah tempat yang terbatas. Setelah tempat terakhir dikunjungi, kamu akan dibawa kembali ke benua utama",
       "Pulau misterius berubah setiap minggu",
       "Dalam pertarungan melawan monster, jika batas giliran terlampaui, monster akan cepat menjadi sangat kuat",
-      "Kalau anggota guild-mu ingin menyusulmu di kapal, ia bisa menjalankan {command:joinboat}",
+      "Kalau anggota guild-mu ingin menyusulmu di kapal, ia bisa melakukannya lewat {command:joinboat}",
       "Aksi yang tersedia saat bertarung melawan hewan bergantung pada statistik, item, peliharaanmu, dan sebagainya",
       "Keganasan pulau tidak akan memberimu ampun soal kejadian tak terduga. Tapi kalau pergi ramai-ramai bersama anggota guild-mu, kalian akan jauh lebih kuat",
-      "Perintah {command:map} menampilkan peta pulau",
+      "Peta pulau bisa dilihat lewat {command:map}",
       "Kamu bisa memilih meninggalkan pulau setelah setiap pertarungan melawan monster. Kalau energimu rendah, lebih baik pergi selagi masih sadar",
       "Beberapa aksi seperti minum ramuan, membuka toko, atau mengambil bonus harian tidak tersedia di pulau",
       "Levelmu tidak memengaruhi jumlah poin guild, tapi memengaruhi hadiah lainnya",
       "Menang melawan monster yang lebih jauh di dalam pulau memberi lebih banyak poin guild daripada yang di awal",
       "Konon, jika beberapa anggota dari satu guild berada di pulau pada saat yang sama, kekuatan mereka bisa digabungkan untuk melancarkan serangan dahsyat",
       "Anggota guild-mu bisa membantumu melawan monster saat kamu pergi ke pulau misterius",
-      "Kamu bisa melihat anggota guild-mu yang berada di pulau misterius dengan perintah {command:guild}",
-      "Perintah {command:guild} menampilkan jumlah sekutu yang akan membantumu di pulau misterius",
+      "Kamu bisa melihat anggota guild-mu yang berada di pulau misterius lewat {command:guild}",
+      "Jumlah sekutu yang akan membantumu di pulau misterius bisa dilihat lewat {command:guild}",
       "\"Sekutu\" adalah anggota guild-mu yang sedang berada di pulau misterius atau belum lama meninggalkannya"
     ]
   },
@@ -169,13 +169,13 @@
       "fail": "Kamu kalah dalam permainan pria itu. Namun, ikutnya gratis. Jadi kamu memutuskan untuk melanjutkan perjalanan."
     },
     "medium": {
-      "success": "Kamu mencoba peruntungan dan memenangkan permainan. Pria itu memberimu hadiah sebagaimana mestinya. Namun, kamu kehilangan **{{lostTimeDisplay}} :clock2:**.",
-      "fail": "Kamu ikut permainan pria itu. Namun, kamu tidak menang, lalu pergi sambil berharap lebih beruntung lain kali. Ikut undian ini membuatmu kehilangan **{{lostTimeDisplay}} :clock2:**."
+      "success": "Kamu mencoba peruntungan dan memenangkan permainan. Pria itu memberimu hadiah sebagaimana mestinya. Namun, kamu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "Kamu ikut permainan pria itu. Namun, kamu tidak menang, lalu pergi sambil berharap lebih beruntung lain kali. Ikut undian ini membuatmu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
     "hard": {
-      "success": "Kamu memenangkan permainan pria itu. Maka ia memberimu hadiah dengan murah hati. Namun, kamu kehilangan **{{lostTimeDisplay}} :clock2:**.",
-      "fail": "Kamu mengambil kesempatan itu. Sayangnya, kamu tidak menang, mungkin lain kali kamu lebih beruntung. Ikut undian ini membuatmu kehilangan **{{lostTimeDisplay}} :clock2:**.",
-      "failWithMalus": "Kamu mempertaruhkan sekitar seratus koin dalam permainan pria itu. Namun kamu kalah dan pergi dengan kesal karena kehilangan **{{money, number}}** {emote:unitValues.lostMoney}. Ikut undian ini juga membuatmu kehilangan **{{lostTimeDisplay}} :clock2:**."
+      "success": "Kamu memenangkan permainan pria itu. Maka ia memberimu hadiah dengan murah hati. Namun, kamu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "Kamu mengambil kesempatan itu. Sayangnya, kamu tidak menang, mungkin lain kali kamu lebih beruntung. Ikut undian ini membuatmu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "failWithMalus": "Kamu mempertaruhkan sekitar seratus koin dalam permainan pria itu. Namun kamu kalah dan pergi dengan kesal karena kehilangan **{{money, number}}** {emote:unitValues.lostMoney}. Ikut undian ini juga membuatmu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
     "poor": "Kamu mencoba mengakali perhatian pria itu dan mempertaruhkan jumlah yang besar. Sayangnya, si pedagang meragukan niat baikmu, dan karena tak bisa membuktikan bahwa kamu punya harta apa pun, kamu diusir tanpa basa-basi.",
     "end": "Tanpa menghiraukan orang itu lagi, kamu melanjutkan perjalanan.",
@@ -232,7 +232,7 @@
     "penalties": {
       "health": "Jawabanmu yang sedingin air sumur seketika memadamkan antusiasmenya. Kecewa, ia memunggungimu dengan gerakan kasar. Saat kamu sendiri berbalik, kamu tersandung batu dan terluka **{{amount, number}} {emote:unitValues.lostHealth}**.",
       "money": "Tersinggung karena kamu kurang takjub, ia meminta sumbangan \"demi perawatan tungku-tungku suci dan kejayaan para perajin\". Supaya bisa lepas dari si pengganggu ini, akhirnya dengan berat hati kamu memberinya **{{amount, number}} {emote:unitValues.lostMoney}**.",
-      "time": "Orang asing itu bersikeras tak mau membiarkanmu pergi sebelum membuatmu membayangkan lagi setiap keajaiban kota itu secara rinci. Ocehannya yang tak habis-habis membuatmu terlambat **{{amountDisplay}} :clock2:**."
+      "time": "Orang asing itu bersikeras tak mau membiarkanmu pergi sebelum membuatmu membayangkan lagi setiap keajaiban kota itu secara rinci. Ocehannya yang tak habis-habis membuatmu terlambat **{{amountDisplay}} {emote:clocks.10}**."
     },
     "failureFallback": "Orang asing itu membungkuk kaku dengan kecewa lalu pergi tanpa sepatah kata, meninggalkanmu merenungi dengan getir kurangnya antusiasmemu."
   },
@@ -652,8 +652,8 @@
     ],
     "reward": "{emote:unitValues.money} Uang: **{{money, number}}**\n{emote:unitValues.xp} XP: **{{xp, number}}**\n{emote:unitValues.score} Poin: **Jumlah poin tergantung pada peringkat akhirmu.**\n{emote:rewards.item} Satu perlengkapan acak.",
     "endMessage": "\n\n{emote:commands.report} \"Kepada petualang dari {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) yang menemukan tulisan ini, **jika kamu mempertahankan kejayaanmu sampai akhir musim**, kamu bisa memenangkan hadiah berikut:\n\n{{rewards}}\"\n\nKamu melanjutkan perjalanan dengan gembira karena bisa mengambil bonusmu {{time}}.",
-    "notEnoughFight": "\n\n{emote:commands.report} \"Kepada petualang dari {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) yang menemukan tulisan ini, **jika kamu menjalani beberapa pertarungan dengan perintah {command:fight}**, kamu bisa memenangkan hadiah berikut:\n\n{{rewards}}\"\n\nKamu segera melanjutkan perjalanan, khawatir tidak sempat melawan cukup banyak pemain sebelum musim berakhir {{time}}.",
-    "rewardToday": "\n\n{emote:commands.report} \"**Hadiah liga sudah tersedia!** Ambil hadiahmu sebelum akhir pekan dengan perintah {command:leaguebonus}!\"\n\nKamu melanjutkan perjalanan dengan gembira karena bisa mengambil bonusmu."
+    "notEnoughFight": "\n\n{emote:commands.report} \"Kepada petualang dari {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) yang menemukan tulisan ini, **jika kamu menjalani beberapa pertarungan lewat {command:fight}**, kamu bisa memenangkan hadiah berikut:\n\n{{rewards}}\"\n\nKamu segera melanjutkan perjalanan, khawatir tidak sempat melawan cukup banyak pemain sebelum musim berakhir {{time}}.",
+    "rewardToday": "\n\n{emote:commands.report} \"**Hadiah liga sudah tersedia!** Ambil hadiahmu sebelum akhir pekan lewat {command:leaguebonus}!\"\n\nKamu melanjutkan perjalanan dengan gembira karena bisa mengambil bonusmu."
   },
   "winGuildXP": {
     "stories": [
@@ -815,9 +815,9 @@
         ],
         "2": {
           "time": [
-            "Saat melanjutkan perjalanan, kamu sadar persinggahan ini lebih lama dari perkiraanmu. Kamu kehilangan **{{lostTimeDisplay}} :clock2:**",
-            "Saat berangkat lagi, kamu sadar betapa banyak waktu yang terbuang untuk racikan itu. Kamu kehilangan **{{lostTimeDisplay}} :clock2:**",
-            "Saat kembali ke jalanmu, kamu mulai menyesali waktu yang terbuang untuk menunggu racikan itu. Kamu kehilangan **{{lostTimeDisplay}} :clock2:**"
+            "Saat melanjutkan perjalanan, kamu sadar persinggahan ini lebih lama dari perkiraanmu. Kamu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**",
+            "Saat berangkat lagi, kamu sadar betapa banyak waktu yang terbuang untuk racikan itu. Kamu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**",
+            "Saat kembali ke jalanmu, kamu mulai menyesali waktu yang terbuang untuk menunggu racikan itu. Kamu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
             "Setelah ramuannya jadi, kamu memutuskan meminum seteguk kecil. Seketika, kamu terseret ke dalam halusinasi yang hebat. Masa depanmu sepertinya tidak terlalu cerah... {emote:effects.scared}",
@@ -1202,16 +1202,16 @@
         "Saat ingin bermain dengan **{{pet}}**, kamu tidak sengaja memukulnya keras. Karena ia terluka, kamu membawanya ke tabib untuk diobati. Setelah merawatnya, sang tabib menguras **{{amount, number}}** {emote:unitValues.lostMoney} darimu."
       ],
       "loseTime_m": [
-        "Karena terus-menerus memanggil **{{pet}}** agar tetap di dekatmu, kamu kehilangan **{{amountDisplay}}** :clock2:.",
-        "Kamu merasa **{{pet}}** sepertinya tidak mau bergerak. Kamu tetap memutuskan menariknya paksa. Gara-gara ia, kamu kehilangan **{{amountDisplay}}** :clock2:.",
-        "Kamu melihat **{{pet}}** berlari ke arahmu sambil dikejar {{randomAnimal}} liar! Kamu pun kabur bersamanya. Kejar-kejaran ini membuatmu kehilangan **{{amountDisplay}}** :clock2: dalam perjalananmu.",
-        "Kamu mendapati **{{pet}}** menatap tanah lekat-lekat lalu memutuskan menggali lubang di situ. Ia mengeluarkan sebuah peti terkunci. Setelah beberapa kali mencoba, kamu berhasil membukanya, tetapi ternyata kosong. Kesialan ini membuatmu kehilangan **{{amountDisplay}}** :clock2:."
+        "Karena terus-menerus memanggil **{{pet}}** agar tetap di dekatmu, kamu kehilangan **{{amountDisplay}}** {emote:clocks.10}.",
+        "Kamu merasa **{{pet}}** sepertinya tidak mau bergerak. Kamu tetap memutuskan menariknya paksa. Gara-gara ia, kamu kehilangan **{{amountDisplay}}** {emote:clocks.10}.",
+        "Kamu melihat **{{pet}}** berlari ke arahmu sambil dikejar {{randomAnimal}} liar! Kamu pun kabur bersamanya. Kejar-kejaran ini membuatmu kehilangan **{{amountDisplay}}** {emote:clocks.10} dalam perjalananmu.",
+        "Kamu mendapati **{{pet}}** menatap tanah lekat-lekat lalu memutuskan menggali lubang di situ. Ia mengeluarkan sebuah peti terkunci. Setelah beberapa kali mencoba, kamu berhasil membukanya, tetapi ternyata kosong. Kesialan ini membuatmu kehilangan **{{amountDisplay}}** {emote:clocks.10}."
       ],
       "loseTime_f": [
-        "Karena terus-menerus memanggil **{{pet}}** agar tetap di dekatmu, kamu kehilangan **{{amountDisplay}}** :clock2:.",
-        "Kamu merasa **{{pet}}** sepertinya tidak mau bergerak. Kamu tetap memutuskan menariknya paksa. Gara-gara ia, kamu kehilangan **{{amountDisplay}}** :clock2:.",
-        "Kamu melihat **{{pet}}** berlari ke arahmu sambil dikejar {{randomAnimal}} liar! Kamu pun kabur bersamanya. Kejar-kejaran ini membuatmu kehilangan **{{amountDisplay}}** :clock2: dalam perjalananmu.",
-        "Kamu mendapati **{{pet}}** menatap tanah lekat-lekat lalu memutuskan menggali lubang di situ. Ia mengeluarkan sebuah peti terkunci. Setelah beberapa kali mencoba, kamu berhasil membukanya, tetapi ternyata kosong. Kesialan ini membuatmu kehilangan **{{amountDisplay}}** :clock2:."
+        "Karena terus-menerus memanggil **{{pet}}** agar tetap di dekatmu, kamu kehilangan **{{amountDisplay}}** {emote:clocks.10}.",
+        "Kamu merasa **{{pet}}** sepertinya tidak mau bergerak. Kamu tetap memutuskan menariknya paksa. Gara-gara ia, kamu kehilangan **{{amountDisplay}}** {emote:clocks.10}.",
+        "Kamu melihat **{{pet}}** berlari ke arahmu sambil dikejar {{randomAnimal}} liar! Kamu pun kabur bersamanya. Kejar-kejaran ini membuatmu kehilangan **{{amountDisplay}}** {emote:clocks.10} dalam perjalananmu.",
+        "Kamu mendapati **{{pet}}** menatap tanah lekat-lekat lalu memutuskan menggali lubang di situ. Ia mengeluarkan sebuah peti terkunci. Setelah beberapa kali mencoba, kamu berhasil membukanya, tetapi ternyata kosong. Kesialan ini membuatmu kehilangan **{{amountDisplay}}** {emote:clocks.10}."
       ],
       "petFlee_m": [
         "Setelah begitu banyak perlakuan buruk, ini tak terelakkan. **{{pet}}** tidak menghormatimu lagi, jadi ia lari jauh. Kamu tidak berhasil menemukannya dan kehilangannya untuk selamanya...",
@@ -2624,7 +2624,7 @@
       ]
     },
     "talismanReceived": [
-      "Velanna mengamatimu dalam diam selama beberapa saat. Lalu perlahan dia mengeluarkan dari tasnya sebuah liontin batu hitam berurat emas. $t(models:talisman.anchor) berdenyut dengan cahaya lembut. Kamu sudah membuktikan diri: jagalah **{{pet}}**, karena ikatan antara majikan dan hewannya itu suci. Dia meletakkan jimat itu di tanganmu dan mengatupkan jarimu di atasnya, lalu mengajakmu menjelajahi dunia.\n\nKamu menerima $t(models:talisman.anchor)! Mulai sekarang kamu bisa mengirim peliharaanmu berekspedisi lewat perintah {command:pet}."
+      "Velanna mengamatimu dalam diam selama beberapa saat. Lalu perlahan dia mengeluarkan dari tasnya sebuah liontin batu hitam berurat emas. $t(models:talisman.anchor) berdenyut dengan cahaya lembut. Kamu sudah membuktikan diri: jagalah **{{pet}}**, karena ikatan antara majikan dan hewannya itu suci. Dia meletakkan jimat itu di tanganmu dan mengatupkan jarimu di atasnya, lalu mengajakmu menjelajahi dunia.\n\nKamu menerima $t(models:talisman.anchor)! Mulai sekarang kamu bisa mengirim peliharaanmu berekspedisi lewat {command:pet}."
     ],
     "expeditionBonus": {
       "points": "Velanna muncul dari bayang-bayang dan meletakkan tangan di bahumu. Dia bisa merasakan kehadiran **{{pet}}** dari jarak berpuluh-puluh kilometer lalu tersenyum, pemandangan yang langka. Peliharaanmu menjelajah dengan berani dan $t(models:talisman.anchor) memperkuat ikatan kalian. Kegigihanmu membuahkan hasil. Kamu mendapat **{{bonusPoints}} {emote:unitValues.score}**!",
@@ -2692,7 +2692,7 @@
       "Kamu berdiri diam, tenggelam dalam pikiran. Sang peramal menunggu dengan sabar, lalu, melihat kamu tak bereaksi, berpaling ke altar dan meneruskan penjagaannya dalam diam.",
       "Keheningan memanjang di antara kamu dan sang peramal. Akhirnya ia menurunkan tangannya dan kembali merenungi rune, membiarkanmu melanjutkan perjalanan."
     ],
-    "firstEncounter": "cahaya keemasan di tepi jalan menarikmu ke sebuah altar batu yang dipenuhi rune kuno. Seorang peramal berkerudung berdiri diam di depan bangunan itu.\n\nDengan gerakan lambat, ia menunjuk altar: rune-rune itu mengisahkan berkah, kekuatan leluhur yang bisa dibangkitkan para pengelana dengan menyatukan persembahan mereka. Saat dana bersama mencapai ambangnya, sebuah berkah menyebar ke semua petualang di dunia dan memberi mereka kekuatan sementara.\n\nSang peramal mendekat dan dengan ujung jarinya menggambar tanda rune di pergelangan tanganmu. Kulitmu terasa menggelitik di tempat garis-garis membara itu terukir, lalu rasanya mereda. Tanda ini kini mengikatmu pada rahasia altar. Kamu bisa melihat keadaan berkah kapan saja lewat perintah {command:blessing}.",
+    "firstEncounter": "cahaya keemasan di tepi jalan menarikmu ke sebuah altar batu yang dipenuhi rune kuno. Seorang peramal berkerudung berdiri diam di depan bangunan itu.\n\nDengan gerakan lambat, ia menunjuk altar: rune-rune itu mengisahkan berkah, kekuatan leluhur yang bisa dibangkitkan para pengelana dengan menyatukan persembahan mereka. Saat dana bersama mencapai ambangnya, sebuah berkah menyebar ke semua petualang di dunia dan memberi mereka kekuatan sementara.\n\nSang peramal mendekat dan dengan ujung jarinya menggambar tanda rune di pergelangan tanganmu. Kulitmu terasa menggelitik di tempat garis-garis membara itu terukir, lalu rasanya mereda. Tanda ini kini mengikatmu pada rahasia altar. Kamu bisa melihat keadaan berkah kapan saja lewat {command:blessing}.",
     "vibration": "\n\n{emote:sky.grazer} Batu altar bergetar karena sebuah benda langit melintas sangat dekat: setiap koin yang dipersembahkan dihitung dua kali lipat ke dana bersama.",
     "vibrationContribution": " Berkat getaran itu, persembahanmu dihitung dua kali lipat."
   },

@@ -10,8 +10,11 @@ import {
 } from "../../../../../../Lib/src/packets/commands/CommandReportPacket";
 import { makePacket } from "../../../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	FinalPveBossId, PveBossLeaderboardEntry, PveBossPersonalRecord, PveBossRecordAction
+	FinalPveBossId, PveBossLeaderboardEntry, PveBossPersonalRecord
 } from "../../../../../../Lib/src/types/PveBossRecord";
+import {
+	dominantBossRecordAction, pveBossRecordStory
+} from "../../../../../../Lib/src/utils/PveBossRecordUtils";
 import { Language } from "../../../../../../Lib/src/Language";
 import { KeycloakUtils } from "../../../../../../Lib/src/keycloak/KeycloakUtils";
 import { DiscordMQTT } from "../../../../bot/DiscordMQTT";
@@ -36,8 +39,6 @@ import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 const BOSS_IDS = Object.values(FightConstants.FINAL_BOSS_MONSTER_IDS);
 const BOSS_ID_SET = new Set<string>(BOSS_IDS);
 const ARCHIVIST_REQUEST_TIMEOUT_MS = 10_000;
-const SWIFT_VICTORY_MAX_TURNS = 10;
-const LONG_VICTORY_MIN_TURNS = 20;
 
 type ArchivistMenuAction = typeof ReportCityMenuIds[keyof Pick<typeof ReportCityMenuIds,
 	"BACK_TO_CITY"
@@ -247,23 +248,11 @@ function addBossButtons(container: ContainerBuilder, prefix: BossSelectionPrefix
 	}
 }
 
-function getDominantAction(record: PveBossPersonalRecord): PveBossRecordAction | undefined {
-	let dominantAction = record.actions[0];
-	for (const action of record.actions.slice(1)) {
-		if (action.count > dominantAction.count) {
-			dominantAction = action;
-		}
-	}
-	return dominantAction;
-}
-
 function buildPersonalRecordText(record: PveBossPersonalRecord, lng: Language): string {
-	const dominantAction = getDominantAction(record);
+	const dominantAction = dominantBossRecordAction(record);
 	const story = i18n.t("commands:report.city.bossArchivist.personal.story", {
 		lng,
-		context: record.turns <= SWIFT_VICTORY_MAX_TURNS
-			? "swift"
-			: record.turns >= LONG_VICTORY_MIN_TURNS ? "long" : "standard"
+		context: pveBossRecordStory(record.turns)
 	});
 	return i18n.t("commands:report.city.bossArchivist.personal.record", {
 		lng,

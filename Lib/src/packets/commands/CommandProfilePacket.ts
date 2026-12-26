@@ -68,6 +68,9 @@ export class CommandProfilePacketRes extends CrowniclesPacket {
 		guild?: string;
 		destinationId?: number;
 		mapTypeId?: string;
+
+		/** Several map types exist both on the continent and on the PvE island */
+		isOnPveIsland?: boolean;
 		pet?: {
 			typeId: number;
 			sex: SexTypeShort;

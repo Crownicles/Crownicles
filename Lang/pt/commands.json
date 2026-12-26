@@ -446,6 +446,41 @@
     "noGuild": "Parece que você não faz mais parte de uma guilda.",
     "notAnElder": "Você não tem mais as permissões necessárias para usar este comando."
   },
+  "guildRecruitment": {
+    "title": "Recrutamento da guilda",
+    "statusOpen": "{emote:city.guildDomain.recruitmentOffice} O recrutamento está **aberto**: qualquer aventureiro com pelo menos **{{minScore, number}}** {emote:unitValues.score} pode entrar na guilda com {command:guildjoin}.",
+    "statusClosed": "{emote:city.guildDomain.recruitmentOffice} O recrutamento está **fechado**: a guilda não aparece para os aventureiros em busca de um estandarte.",
+    "updated": "{emote:messages.info} O pregoeiro recebeu suas novas instruções.",
+    "howToChange": "{emote:messages.info} Informe um estado ou uma pontuação mínima com {command:guildrecruitment} para alterar o recrutamento.",
+    "errors": {
+      "noOffice": "A guilda precisa primeiro construir um escritório de recrutamento no domínio dela.",
+      "invalidMinScore": "Esta pontuação mínima não faz parte das opções propostas."
+    }
+  },
+  "guildJoin": {
+    "title": "Guildas recrutando",
+    "suggestionIntro": "Estas são as guildas que abrem as portas para você, começando pelas mais adequadas aos seus **{{score, number}}** {emote:unitValues.score}.",
+    "searchIntro": "Guildas que estão recrutando e cujo nome contém **{{search}}**:",
+    "noSuggestion": "No momento, nenhuma guilda está recrutando aventureiros do seu calibre. Volte mais tarde ou procure uma guilda pelo nome.",
+    "noMatch": "Nenhuma guilda que esteja recrutando tem um nome que contenha **{{search}}**.",
+    "guildLine": "**{{name}}** · Nív. {{level}} · {{members}}/{{maxMembers}} membros · mínimo {{minScore, number}} {emote:unitValues.score}",
+    "blockers": {
+      "full": "{emote:collectors.refuse} A guilda está cheia.",
+      "minScore": "{emote:collectors.refuse} Sua pontuação ainda é baixa demais."
+    },
+    "placeholder": "Escolher a guilda em que você quer entrar",
+    "optionDescription": "Nív. {{level}} · {{members}}/{{maxMembers}} membros",
+    "joinedTitle": "Boas-vindas à guilda!",
+    "joined": "Agora você faz parte da guilda **{{guildName}}**.",
+    "errors": {
+      "full": "Esta guilda está cheia.",
+      "minScore": "Esta guilda exige pelo menos {{minScore, number}} pontos.",
+      "closed": "Esta guilda não está mais recrutando.",
+      "notFound": "Esta guilda não existe mais.",
+      "alreadyInGuild": "Você já faz parte de uma guilda.",
+      "onIsland": "Não é possível entrar em uma guilda estando na ilha misteriosa ou no barco que leva até ela."
+    }
+  },
   "help": {
     "aliasFieldTitle": "Atalho",
     "aliasesFieldTitle": "Atalhos",
@@ -522,6 +557,12 @@
       },
       "GUILD_STORAGE": {
         "description": "Mostra o conteúdo do armazém da guilda."
+      },
+      "GUILD_RECRUITMENT": {
+        "description": "Abre ou fecha o recrutamento da guilda e define a pontuação mínima exigida. Requer um escritório de recrutamento no domínio e ser líder ou ancião da guilda."
+      },
+      "GUILD_JOIN": {
+        "description": "Mostra as guildas que abrem as portas para você, ou procura pelo nome uma guilda que esteja recrutando, para entrar nela sem convite."
       },
       "GUILD_TOP": {
         "description": "Mostra a classificação das guildas, em faixas de 15 guildas. As guildas são classificadas de acordo com os pontos coletados nas ilhas misteriosas."
@@ -628,7 +669,7 @@
     "remedyPocket": "{emote:itemNatures.8} Bolso reservado para remédios",
     "emptyRemedyPocket": "Vazio",
     "pendingDoses": "Doses grátis pendentes: **{{amount}}**. Libere um espaço e depois use {command:drink} para resgatá-las.",
-    "firstDose": "Uma primeira dose é oferecida com cada nova receita de remédio. Se sua bolsa estiver cheia, ela espera por você em {command:drink} até que um espaço seja liberado.",
+    "firstDose": "Uma primeira dose é oferecida com cada nova receita de remédio. Se sua bolsa estiver cheia, ela espera por você até que um espaço seja liberado: use {command:drink}.",
     "armors_one": "Armadura/Escudo ({{count}}/{{max}}):",
     "armors_other": "Armaduras/Escudos ({{count}}/{{max}}):",
     "emptySlot": "{emote:inventory.empty} **Espaço vazio**",
@@ -905,7 +946,8 @@
     "noFight": "{emote:commands.report} **Diário de {{pseudo}}:** {emote:pveFights.waitABit} | Você foge depressa e encontra um pequeno esconderijo! O monstro espera pacientemente por você lá fora...",
     "points": ":** {emote:unitValues.score} Pontos ganhos: **{{score, number}}",
     "pveEvent": "{emote:commands.report} **Diário de {{pseudo}}:** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Começar o combate\n{emote:pveFights.waitABit} Esperar um pouco antes de começar o combate\n\n*- Use os botões para realizar uma ação*",
-    "pveFightRefused": "{emote:commands.report} **Diário de {{pseudo}}:** {emote:pveFights.waitABit} | Você decide não entrar em combate por enquanto e vai se refugiar em um esconderijo ali perto. No fim, será preciso enfrentar a fera, pois você não encontra outra saída.",
+    "pveFightRefused": "{emote:commands.report} **Diário de {{pseudo}}:** {emote:pveFights.waitABit} | $t(commands:report.pveFightRefusedStory)",
+    "pveFightRefusedStory": "Você decide não entrar em combate por enquanto e vai se refugiar em um esconderijo ali perto. No fim, será preciso enfrentar a fera, pois você não encontra outra saída.",
     "remainingEnergyTitle": "Energia restante:",
     "startPoint": "Ponto de partida:",
     "timeLost": "** | {emote:clocks.10} Tempo perdido: **{{timeLost}}",
@@ -1342,9 +1384,9 @@
         "moveHomeDescriptionWithRent": "Parabéns! Você se mudou com sucesso para uma casa nova nesta cidade. Você gastou **{{cost}} {emote:unitValues.money}** na mudança, com **{{rentDeducted}} {emote:unitValues.money}** abatidos graças ao aluguel do seu antigo imóvel. Aproveite seu novo lar!",
         "apartmentNotary": {
           "sectionTitle": "{emote:city.apartmentNotary.menu} O notário folheia o grande registro de imóveis.",
-          "forSaleDescription": "{emote:city.apartmentNotary.buy} Há um imóvel à venda nesta cidade por **{{price}} {emote:unitValues.money}**. Quando for seu, ele servirá de ponto de apoio se sua casa ficar longe, ou renderá um aluguel se você já tiver uma morada por perto.",
+          "forSaleDescription": "{emote:city.apartmentNotary.buy} Há um imóvel à venda nesta cidade por **{{price}} {emote:unitValues.money}**. Quando for seu, ele servirá de ponto de apoio se sua casa ficar em outra cidade, ou será alugado e renderá um aluguel se sua casa ficar nesta cidade.",
           "buyNotEnoughMoney": "{emote:city.apartmentNotary.buy} Há um imóvel à venda nesta cidade por **{{cost}} {emote:unitValues.money}**, mas faltam **{{missingMoney}} {emote:unitValues.money}** na sua bolsa.",
-          "buyConfirmDescription": "{emote:collectors.warning} Esta confirmação comprará este imóvel por **{{price}} {emote:unitValues.money}**. Ele servirá de ponto de apoio nesta cidade ou renderá um aluguel se sua casa já estiver por perto.",
+          "buyConfirmDescription": "{emote:collectors.warning} Esta confirmação comprará este imóvel por **{{price}} {emote:unitValues.money}**. Ele servirá de ponto de apoio se sua casa ficar em outra cidade, ou renderá um aluguel se sua casa ficar nesta cidade.",
           "buyButtonLabel": "Adquirir este imóvel",
           "ownedHeader": "{emote:city.apartmentNotary.menu} **Seus imóveis** ({{count}}):",
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** — ocupado, **{{rent}} {emote:unitValues.money}** de aluguel acumulado.",
@@ -1576,7 +1618,8 @@
           "shop": "{emote:city.guildDomain.shop} Loja Nív.{{level}} ({{cost}} {emote:unitValues.money})",
           "shelter": "{emote:city.guildDomain.shelter} Abrigo Nív.{{level}} ({{cost}} {emote:unitValues.money})",
           "pantry": "{emote:city.guildDomain.pantry} Armazém Nív.{{level}} ({{cost}} {emote:unitValues.money})",
-          "trainingGround": "{emote:city.guildDomain.trainingGround} Viveiro Nív.{{level}} ({{cost}} {emote:unitValues.money})"
+          "trainingGround": "{emote:city.guildDomain.trainingGround} Viveiro Nív.{{level}} ({{cost}} {emote:unitValues.money})",
+          "recruitmentOffice": "{emote:city.guildDomain.recruitmentOffice} Escritório de recrutamento Nív.{{level}} ({{cost}} {emote:unitValues.money})"
         },
         "upgradeConfirmDescription": "{emote:collectors.warning} Esta confirmação melhorará **{{building}}** para o **nível {{level}}** por **{{cost}} {emote:unitValues.money}** da tesouraria.\n\nTesouraria atual: **{{treasury}} {emote:unitValues.money}**",
         "upgradeSuccess": "{emote:messages.info} Os operários terminaram as obras! O prédio **{{building}}** foi melhorado para o **nível {{level}}**.\n{emote:unitValues.xp} A guilda ganha **{{xpGained, number}}** pontos de experiência.",
@@ -1585,7 +1628,8 @@
           "shop": "Loja",
           "shelter": "Abrigo",
           "pantry": "Armazém",
-          "trainingGround": "Viveiro"
+          "trainingGround": "Viveiro",
+          "recruitmentOffice": "Escritório de recrutamento"
         },
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} O notário examina atentamente os registros da sua guilda e acena com a cabeça, satisfeito. Ele informa que a cidade está oferecendo a instalação gratuita de domínios de guilda para incentivar o desenvolvimento da região. Ele dá um tempo para você pensar e aguarda sua decisão.",
         "notaryRelocateDescription": "{emote:city.guildDomainNotary} O notário examina atentamente os registros da sua guilda e consulta as finanças da tesouraria. Depois de analisar cuidadosamente sua situação, ele informa que a mudança do domínio para esta cidade custará **{{cost}} {emote:unitValues.money}** da tesouraria da guilda. Ele dá um tempo para você pensar na decisão.\n\nTesouraria atual: **{{treasury}} {emote:unitValues.money}**",
@@ -1604,7 +1648,8 @@
           "shop": "Comprar",
           "shelter": "Visitar",
           "pantry": "Inspecionar",
-          "trainingGround": "Observar"
+          "trainingGround": "Observar",
+          "recruitmentOffice": "Consultar"
         },
         "backToDomain": "Voltar ao domínio",
         "buildingSummary": {
@@ -1617,6 +1662,10 @@
           "trainingGround": {
             "inactive": "O cercado está abandonado. As mascotes não podem treinar ali.",
             "active": "As mascotes treinam todos os dias e ganham **+{{love}}** {emote:expedition.love} por dia."
+          },
+          "recruitmentOffice": {
+            "locked": "Um painel em branco espera que alguém afixe nele o chamado da guilda.",
+            "built": "Um pregoeiro divulga a guilda a todos os aventureiros em busca de um estandarte."
           }
         },
         "subMenus": {
@@ -1667,6 +1716,12 @@
             "title": "{emote:city.guildDomain.trainingGround} Viveiro",
             "descriptionInactive": "{emote:city.guildDomain.trainingGround} O viveiro é um vasto espaço cercado, com paliçadas bambas e palha rançosa. Os bebedouros estão secos e os percursos de agilidade, cobertos de musgo. As mascotes não podem treinar ali nessas condições.",
             "descriptionActive": "{emote:city.guildDomain.trainingGround} O viveiro fervilha de atividade. Um antigo adestrador real supervisiona os exercícios diários das mascotes, entre percursos de obstáculos de madeira e alvos acolchoados. O ar se enche de gritos entusiasmados e bater de asas.\n\nAs mascotes no abrigo ganham **+{{love}}** {emote:expedition.love} pontos de amor por dia."
+          },
+          "recruitmentOffice": {
+            "title": "{emote:city.guildDomain.recruitmentOffice} Escritório de recrutamento",
+            "descriptionLocked": "{emote:city.guildDomain.recruitmentOffice} Uma lojinha vazia dá para a praça. Depois de arrumada, ela permitirá que o líder ou o ancião divulgue a guilda a todos os aventureiros em busca de um estandarte.",
+            "descriptionOpen": "{emote:city.guildDomain.recruitmentOffice} Um pregoeiro anuncia na praça que a guilda acolhe novos membros. Qualquer aventureiro com pelo menos **{{minScore, number}}** {emote:unitValues.score} pode entrar nela com {command:guildjoin}.\n\n{emote:messages.info} O líder ou o ancião define o recrutamento com {command:guildrecruitment}.",
+            "descriptionClosed": "{emote:city.guildDomain.recruitmentOffice} O pregoeiro descansa: no momento, a guilda não está recrutando.\n\n{emote:messages.info} O líder ou o ancião pode abrir o recrutamento com {command:guildrecruitment}."
           }
         }
       },
@@ -1723,8 +1778,8 @@
       "boughtTitle": "{{pseudo}}, compra concluída!",
       "boughtDescription_one": "{emote:unitValues.token} O mercador entrega **{{count}} ficha** a você e embolsa seu ouro com um sorriso satisfeito.\n\nUse {command:report} para retomar seu caminho.",
       "boughtDescription_other": "{emote:unitValues.token} O mercador entrega **{{count}} fichas** a você e embolsa seu ouro com um sorriso satisfeito.\n\nUse {command:report} para retomar seu caminho.",
-      "tooMuchTitle": "{{pseudo}}, o mercador lamenta",
-      "tooMuchDescription": "{emote:collectors.warning} O mercador dá de ombros: você já adquiriu todas as fichas que ele podia vender por enquanto. Volte mais tarde.",
+      "tooMuchTitle": "{{pseudo}}, estoque esgotado!",
+      "tooMuchDescription": "{emote:unitValues.token} O mercador não tem mais nada para ceder a você por enquanto. Ele parte para encher de novo os alforjes, com um sorriso nos lábios: seus caminhos logo voltarão a se cruzar.",
       "fullTitle": "{{pseudo}}, bolsa cheia",
       "fullDescription": "{emote:unitValues.token} Seus bolsos já transbordam de fichas: o mercador se recusa a vender mais.",
       "refuseTitle": "{{pseudo}}, negócio recusado",
@@ -1918,7 +1973,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} Emblema \"Fortuna do reino\"",
-        "info": "Você receberá o emblema automaticamente após o pagamento. Para mais informações sobre os emblemas, consulte {command:badges}.\n\n{emote:unitValues.gem} **Cotação das gemas hoje**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} por gema no Mercado Real."
+        "info": "Você receberá o emblema automaticamente após o pagamento. Para mais informações sobre os emblemas, consulte {command:badges}.\n\n{emote:unitValues.gem} **Cotação das gemas hoje**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} por {{gemsAmount, number}} gemas no Mercado Real."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Novo espaço de inventário",
@@ -2432,7 +2487,7 @@
       },
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Emblema \"Mestre das missões\"",
-        "info": "Você receberá o emblema nas horas seguintes ao pagamento. Para mais informações sobre os emblemas, use o comando {command:help}."
+        "info": "Você receberá o emblema nas horas seguintes ao pagamento. Para mais informações sobre os emblemas, consulte {command:badges}."
       },
       "remedyHerbalTea": {
         "name": "{emote:potions.98} $t(models:potions.98)"
@@ -2603,7 +2658,7 @@
             },
             "successfulExpedition": {
               "label": "Ter sucesso em uma expedição",
-              "hint": "*O $t(models:talisman.anchor) permite enviar sua mascote para explorar terras distantes a partir de {command:pet}.*"
+              "hint": "*O $t(models:talisman.anchor) permite enviar sua mascote para explorar terras distantes com {command:pet}.*"
             },
             "cloneTalisman": {
               "label": "Obter o $t(models:talisman.clone)",
@@ -2761,7 +2816,7 @@
             },
             "observeAsteroid": {
               "label": "Observar um astro no encontro marcado",
-              "hint": "Olhe o céu a partir de {command:inventory} durante a passagem de um astro, à noite (das {{nightStart}} h às {{nightEnd}} h)."
+              "hint": "Olhe o céu com {command:inventory} durante a passagem de um astro, à noite (das {{nightStart}} h às {{nightEnd}} h)."
             },
             "observeHazardous": {
               "label": "Observar um astro perigoso",
@@ -3443,17 +3498,19 @@
     "switchPlaceholder": "Escolha uma mascote para trocar por {{pet}}",
     "selectMenuPetDetails": "{{rarity}} | {{sex}} | {{loveLevel}}",
     "feistyError": "Você não pode transferir uma mascote rabugenta.",
-    "petOnExpedition": "Sua mascote está em expedição e não pode ser transferida."
+    "petOnExpedition": "Sua mascote está em expedição e não pode ser transferida.",
+    "probationNote": "\n\nVocê entrou na guilda recentemente: poderá retirar ou trocar uma mascote do abrigo {{time}}.",
+    "probationError": "Você entrou na guilda recentemente: poderá retirar ou trocar uma mascote do abrigo {{time}}."
   },
   "petFeed": {
     "noPet": "Você não tem nenhuma mascote!",
     "petOnExpedition": "Sua mascote está em expedição e não pode ser alimentada.",
     "noMoney": "Você não tem dinheiro suficiente para fazer esta compra...",
     "notHungry": "Parece que **{{pet}}** não está com fome...",
-    "guildStorageEmpty": "O armazém de comida da sua guilda está vazio. Reabasteça sua guilda na cidade com {command:report}.",
+    "guildStorageEmpty": "O armazém de comida da sua guilda está vazio. Reabasteça sua guilda na cidade usando {command:report}.",
     "situationChanged": "Sua mascote mudou enquanto você a alimentava. Tente novamente.",
     "cancelled": "Alimentação cancelada!",
-    "resultTitle": "{{pseudo}}, mascote alimentada!",
+    "resultTitle": "{{pseudo}}, refeição servida!",
     "result": {
       "happy": "Sua mascote está saciada e parece feliz!",
       "veryHappy": "Sua mascote está saciada e parece muito feliz!",

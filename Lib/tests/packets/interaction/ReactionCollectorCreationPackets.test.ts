@@ -959,12 +959,12 @@ describe("ReactionCollector creation packets with optional reactions", () => {
 	});
 
 	it("offers to drink the accepted item only when it can be drunk", () => {
-		expectPacket(new ReactionCollectorItemAccept(SWORD, true).creationPacket(ID, END_TIME), [ReactionCollectorItemAcceptData, { itemWithDetails: SWORD }], [
+		expectPacket(new ReactionCollectorItemAccept({ itemWithDetails: SWORD, foundItem: SWORD }, true).creationPacket(ID, END_TIME), [ReactionCollectorItemAcceptData, { itemWithDetails: SWORD, foundItem: SWORD }], [
 			reaction(ReactionCollectorAcceptReaction),
 			reaction(ReactionCollectorItemAcceptDrinkPotionReaction),
 			reaction(ReactionCollectorRefuseReaction)
 		]);
-		expect(reactionTypes(new ReactionCollectorItemAccept(SWORD, false).creationPacket(ID, END_TIME)))
+		expect(reactionTypes(new ReactionCollectorItemAccept({ itemWithDetails: SWORD, foundItem: SWORD }, false).creationPacket(ID, END_TIME)))
 			.toEqual([ReactionCollectorAcceptReaction.name, ReactionCollectorRefuseReaction.name]);
 	});
 
@@ -1035,7 +1035,7 @@ describe("ReactionCollector creation packets with a main packet flag", () => {
 	it.each([
 		["UseTokens", (): ReactionCollector => new ReactionCollectorUseTokens(2, 5)],
 		["TokenMerchant", (): ReactionCollector => new ReactionCollectorTokenMerchant(100, 1_000, 3, [1, 5])],
-		["ItemAccept", (): ReactionCollector => new ReactionCollectorItemAccept(SWORD, false)],
+		["ItemAccept", (): ReactionCollector => new ReactionCollectorItemAccept({ itemWithDetails: SWORD, foundItem: SWORD }, false)],
 		["ItemChoice", (): ReactionCollector => new ReactionCollectorItemChoice(ITEM_CHOICE_DATA, [], false)],
 		["Limoges", (): ReactionCollector => new ReactionCollectorLimoges("question1")]
 	])("%s forwards the main packet flag", (_name, collectorOf) => {
@@ -1044,7 +1044,7 @@ describe("ReactionCollector creation packets with a main packet flag", () => {
 	});
 
 	it("sends the item accept, item choice and limoges collectors as main packets by default", () => {
-		expect(new ReactionCollectorItemAccept(SWORD, false).creationPacket(ID, END_TIME).mainPacket).toBe(true);
+		expect(new ReactionCollectorItemAccept({ itemWithDetails: SWORD, foundItem: SWORD }, false).creationPacket(ID, END_TIME).mainPacket).toBe(true);
 		expect(new ReactionCollectorItemChoice(ITEM_CHOICE_DATA, [], false).creationPacket(ID, END_TIME).mainPacket).toBe(true);
 		expect(new ReactionCollectorLimoges("question1").creationPacket(ID, END_TIME).mainPacket).toBe(true);
 	});

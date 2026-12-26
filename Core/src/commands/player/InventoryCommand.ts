@@ -30,9 +30,12 @@ import {
 	PlantId, PLANT_SLOT_TYPE
 } from "../../../../Lib/src/constants/PlantConstants";
 import { buildPotionDisplayPacket } from "./InventoryPotionUtils";
+import { DailyConstants } from "../../../../Lib/src/constants/DailyConstants";
+import { hoursToMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
 import { isPlantInventoryLinkedToHome } from "../../core/utils/PlantDeliveryUtils";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { splitInventorySlots } from "../../core/utils/ItemSlotUtils";
+import { getSellPrice } from "../../core/utils/ItemSalePrice";
 import PlayerCookingRecipe from "../../core/database/game/models/PlayerCookingRecipe";
 import { PlayerSpecialItems } from "../../core/database/game/models/PlayerSpecialItem";
 
@@ -42,10 +45,12 @@ function buildMainItemBackups(
 ): {
 	display: ReturnType<MainItem["getDisplayPacket"]>;
 	slot: number;
+	sellPrice: number;
 }[] {
 	return items.map(item => ({
 		display: (item.getItem() as MainItem).getDisplayPacket(item.itemLevel, item.itemEnchantmentId ?? undefined, maxStats),
-		slot: item.slot
+		slot: item.slot,
+		sellPrice: getSellPrice(item).price
 	}));
 }
 
@@ -67,10 +72,12 @@ function buildObjectBackups(
 ): {
 	display: ReturnType<ObjectItem["getDisplayPacket"]>;
 	slot: number;
+	sellPrice: number;
 }[] {
 	return items.map(item => ({
 		display: (item.getItem() as ObjectItem).getDisplayPacket(maxStats),
-		slot: item.slot
+		slot: item.slot,
+		sellPrice: getSellPrice(item).price
 	}));
 }
 
@@ -101,6 +108,11 @@ function buildPlantsData(
 	};
 }
 
+/**
+ * This command can return the following packets:
+ * - CommandInventoryPacketRes
+ * - CommandInventoryPlayerNotFound
+ */
 export default class InventoryCommand {
 	@commandRequires(CommandInventoryPacketReq, {
 		action: BLOCKABLE_ACTIONS.CONSULT,
@@ -139,12 +151,15 @@ async function buildInventoryData(toCheckPlayer: Player): Promise<CommandInvento
 	const potion = items.find(item => item.isPotion() && item.isEquipped())!;
 	const object = items.find(item => item.isObject() && item.isEquipped())!;
 
+	const dailyBonusAvailableAt = invInfo.getLastDailyAtTimestamp() + hoursToMilliseconds(DailyConstants.TIME_BETWEEN_DAILIES);
+
 	return {
 		foundPlayer: true,
 		keycloakId: toCheckPlayer.keycloakId,
 		hasTalisman: talismans.hasTalisman,
 		hasCloneTalisman: talismans.hasCloneTalisman,
 		hasRemoteHarvestTalisman: talismans.hasRemoteHarvestTalisman,
+		dailyBonusAvailableAt,
 		specialItems: await PlayerSpecialItems.getOfPlayer(toCheckPlayer.id),
 		hasVeilTalisman: talismans.hasVeilTalisman,
 		data: {

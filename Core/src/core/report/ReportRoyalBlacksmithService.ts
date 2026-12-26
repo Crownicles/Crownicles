@@ -104,6 +104,7 @@ function buildUpgradeableItems(
 			slot: inventorySlot.slot,
 			category: inventorySlot.itemCategory,
 			details: inventorySlot.itemWithDetails(player) as MainItemDetails,
+			nextDetails: inventorySlot.itemWithDetailsAtLevel(player, targetLevel) as MainItemDetails,
 			upgradeCost,
 			gemCost,
 			itemRarity: itemData.rarity,
@@ -225,6 +226,7 @@ async function buildRoyalUpgradeData(
 		return {
 			status: "not_worthy",
 			playerLevel,
+			requiredPlayerLevel: RoyalBlacksmithConstants.MIN_PLAYER_LEVEL,
 			upgradeableItems: [],
 			playerMoney: player.money,
 			playerGems
@@ -240,6 +242,7 @@ async function buildRoyalUpgradeData(
 			return {
 				status: "all_maxed",
 				playerLevel,
+				requiredPlayerLevel: RoyalBlacksmithConstants.MIN_PLAYER_LEVEL,
 				upgradeableItems: [],
 				playerMoney: player.money,
 				playerGems
@@ -248,6 +251,7 @@ async function buildRoyalUpgradeData(
 		return {
 			status: "items_too_low",
 			playerLevel,
+			requiredPlayerLevel: RoyalBlacksmithConstants.MIN_PLAYER_LEVEL,
 			upgradeableItems: [],
 			playerMoney: player.money,
 			playerGems
@@ -257,6 +261,7 @@ async function buildRoyalUpgradeData(
 	return {
 		status: "ready",
 		playerLevel,
+		requiredPlayerLevel: RoyalBlacksmithConstants.MIN_PLAYER_LEVEL,
 		upgradeableItems,
 		playerMoney: player.money,
 		playerGems

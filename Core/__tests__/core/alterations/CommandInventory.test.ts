@@ -81,6 +81,7 @@ type Row = [packetName: string, asleep: boolean, jailed: boolean, busy: boolean]
  */
 const INVENTORY: Row[] = [
 	["CommandProfilePacketReq", false, false, false],
+	["CommandPlayerSearchPacketReq", false, false, false],
 	["CommandTopPacketReq", false, false, false],
 	["CommandInventoryPacketReq", false, false, false],
 	["CommandSkyObservePacketReq", true, true, false],
@@ -102,6 +103,12 @@ const INVENTORY: Row[] = [
 	["CommandPetExpeditionResolvePacketReq", false, false, false],
 	["CommandPetExpeditionPacketReq", false, false, false],
 	["CommandGardenPacketReq", false, false, false],
+	["CommandGardenInfoReq", false, false, false],
+	["CommandAdventureHistoryReq", false, false, false],
+	["CommandFightResumeReq", false, false, false],
+	["CommandLeagueInfoReq", false, false, false],
+	["CommandGuildRecruitmentListPacketReq", false, false, false],
+	["CommandReportViewReq", false, false, false],
 	["CommandReportPacketReq", false, false, false],
 	["CommandReportUseTokensPacketReq", false, false, false],
 	["CommandReportReinforceSailPacketReq", false, false, false],
@@ -116,6 +123,9 @@ const INVENTORY: Row[] = [
 	["CommandGuildDescriptionPacketReq", true, false, false],
 	["CommandGuildLeavePacketReq", true, false, false],
 	["CommandGuildDailyPacketReq", true, false, false],
+	["CommandGuildRecruitmentPacketReq", true, false, false],
+	["CommandGuildJoinPacketReq", true, false, false],
+	["CommandGardenActionReq", true, true, false],
 	["CommandDrinkPacketReq", true, true, false],
 	["CommandEquipPacketReq", true, true, false],
 	["CommandSellPacketReq", true, true, false],
@@ -130,7 +140,8 @@ const INVENTORY: Row[] = [
 	["CommandUnlockPacketReq", true, true, true],
 	["CommandFightPacketReq", true, true, true],
 	["CommandFriendlyFightPacketReq", true, true, true],
-	["CommandJoinBoatPacketReq", true, true, true]
+	["CommandJoinBoatPacketReq", true, true, true],
+	["CommandReportCityActionReq", true, true, true]
 ];
 
 /**
@@ -160,7 +171,10 @@ const ALLOWED_WHILE_DEAD = [
 	"CommandRarityPacketReq",
 	"CommandUpdatePacketReq",
 	"CommandPingPacketReq",
-	"CommandTestPacketReq"
+	"CommandTestPacketReq",
+	"CommandAdventureHistoryReq",
+	"CommandFightResumeReq",
+	"CommandLeagueInfoReq"
 ];
 
 const BUSY = [

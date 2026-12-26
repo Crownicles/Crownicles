@@ -755,10 +755,12 @@
       "name_other": "Pemberontakan"
     },
     "none": {
-      "customMessage": "tidak bisa menyerang."
+      "customMessage": "tidak bisa menyerang.",
+      "name": "tanpa serangan"
     },
     "outOfBreath": {
-      "active": "terlalu kehabisan napas untuk menyerang dan harus menarik napas dulu."
+      "active": "terlalu kehabisan napas untuk menyerang dan harus menarik napas dulu.",
+      "name": "kehabisan napas"
     },
     "outrage": {
       "name": "marah",
@@ -1696,8 +1698,11 @@
     "commandFightHistory": "Lihat riwayat pertarungan",
     "commandHelp": "Gunakan perintah {command:help}",
     "commandMap": "Gunakan perintah {command:map}",
+    "commandMap_app": "Lihat peta",
     "commandMission": "Gunakan perintah {command:missions}",
+    "commandMission_app": "Lihat misi",
     "commandReport": "Gunakan perintah {command:report}",
+    "commandReport_app": "Lihat laporan perjalanan",
     "cookPotionRarity": "Masak ramuan dengan kelangkaan {{variantText}} atau lebih tinggi",
     "cookRecipes_one": "Buat {{count}} resep",
     "cookRecipes_other": "Buat {{count}} resep",
@@ -1824,7 +1829,8 @@
     "winAnyBossWithDifferentClasses_one": "Kalahkan {{count}} bos",
     "winAnyBossWithDifferentClasses_other": "Kalahkan bos dengan menggunakan {{count}} kelas berbeda",
     "winBossWithDifferentClasses_one": "Kalahkan bos terakhir sebuah pulau (hanya bos terakhir di setiap pulau yang dihitung)",
-    "winBossWithDifferentClasses_other": "Kalahkan bos terakhir pulau dengan menggunakan {{count}} kelas berbeda (hanya bos terakhir di setiap pulau yang dihitung)"
+    "winBossWithDifferentClasses_other": "Kalahkan bos terakhir pulau dengan menggunakan {{count}} kelas berbeda (hanya bos terakhir di setiap pulau yang dihitung)",
+    "commandHelp_app": "Lihat panduan"
   },
   "missionVariants": {
     "default": "{{variant}}",

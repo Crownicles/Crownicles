@@ -43,6 +43,9 @@ import {
 } from "../../core/utils/CommandUtils";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { SexTypeShort } from "../../../../Lib/src/constants/StringConstants";
+import {
+	getEffectiveCooldownRemainingTimeMs, getFreeCost, getMissingMoneyToFreePet, hasShelterAccess
+} from "../../core/utils/PetFreeUtils";
 import { PetUtils } from "../../core/utils/PetUtils";
 import {
 	GuildPet, GuildPets
@@ -55,49 +58,6 @@ import {
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
-
-
-/**
- * Send the number of milliseconds that remain before the player is allowed to free his pet
- * (a player cannot free pets too often)
- * @param player
- */
-function getCooldownRemainingTimeMs(player: Player): number {
-	return PetFreeConstants.FREE_COOLDOWN - (new Date().valueOf() - player.lastPetFree.valueOf());
-}
-
-/**
- * Whether the player is exempt from the pet free cooldown.
- * Guild chiefs and elders can free pets without waiting; base members keep the cooldown.
- * @param player
- * @param guild the player's guild (null if the player has no guild)
- */
-function isExemptFromPetFreeCooldown(player: Player, guild: Guild | null): boolean {
-	return guild !== null && guild.isChiefOrElder(player);
-}
-
-/**
- * Remaining pet free cooldown for the player, accounting for the chief/elder exemption.
- * @param player
- * @param guild the player's guild (null if the player has no guild)
- */
-function getEffectiveCooldownRemainingTimeMs(player: Player, guild: Guild | null): number {
-	return isExemptFromPetFreeCooldown(player, guild) ? 0 : getCooldownRemainingTimeMs(player);
-}
-
-/**
- * Returns the amount of money the player is missing to free his pet (0 if the player has enough money)
- * @param player
- * @param playerPet
- */
-function getMissingMoneyToFreePet(player: Player, playerPet: PetEntity): number {
-	if (!playerPet.isFeisty()) {
-		return 0;
-	}
-
-	// Money frozen by a debt at the notary cannot pay
-	return PetFreeConstants.FREE_FEISTY_COST - (player.isMoneyFrozen() ? 0 : player.money);
-}
 
 /**
  * Return true if the player is "lucky" and wins a meat piece for freeing his pet
@@ -156,7 +116,7 @@ async function commitFreedPet(
 
 	const snapshot: FreedPetSnapshot = {
 		luckyMeat,
-		freeCost: pet.isFeisty() ? PetFreeConstants.FREE_FEISTY_COST : 0,
+		freeCost: getFreeCost(pet),
 		petTypeId: pet.typeId,
 		petSex: pet.sex as SexTypeShort,
 		petNickname: pet.nickname
@@ -346,7 +306,7 @@ async function applyLockedShelterFree(
 	const {
 		player, pet, guildPet, guild
 	} = locked;
-	if (guildPet.petEntityId !== expectedPetEntityId) {
+	if (guildPet.petEntityId !== expectedPetEntityId || !hasShelterAccess(player, guild)) {
 		return { revalidated: false };
 	}
 
@@ -721,7 +681,7 @@ function handleSimplePetFreeFlow(
 		playerPet.typeId,
 		playerPet.sex as SexTypeShort,
 		playerPet.nickname,
-		playerPet.isFeisty() ? PetFreeConstants.FREE_FEISTY_COST : 0
+		getFreeCost(playerPet)
 	);
 
 	const endCallback = createSimplePetFreeEndCallback(player, playerPet);
@@ -774,6 +734,17 @@ async function isPetBlockedOnExpeditionWithNoAlternatives(
 		&& shelterPetsCount === 0;
 }
 
+/**
+ * The pets of the shelter the player may free: none during the probation of a newcomer, who could otherwise empty the
+ * shelter of a guild anyone can join
+ */
+async function getFreeableShelterPets(player: Player): ReturnType<typeof buildShelterPetsEntities> {
+	const guild = player.guildId ? await Guilds.getById(player.guildId) : null;
+	return guild && hasShelterAccess(player, guild)
+		? await buildShelterPetsEntities(await GuildPets.getOfGuild(guild.id))
+		: [];
+}
+
 export default class PetFreeCommand {
 	@commandRequires(CommandPetFreePacketReq, {
 		action: BLOCKABLE_ACTIONS.PET_HANDLING,
@@ -783,9 +754,7 @@ export default class PetFreeCommand {
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandPetFreePacketReq, context: PacketContext): Promise<void> {
 		const playerPet = await PetEntities.getById(player.petId);
-		const shelterPets = player.guildId
-			? await buildShelterPetsEntities(await GuildPets.getOfGuild(player.guildId))
-			: [];
+		const shelterPets = await getFreeableShelterPets(player);
 
 		if (hasNoPetsToFree(playerPet, shelterPets.length)) {
 			response.push(makePacket(CommandPetFreePacketRes, { foundPet: false }));

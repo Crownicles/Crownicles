@@ -969,10 +969,12 @@
       "name_other": "Meutereien"
     },
     "none": {
-      "customMessage": "kann nicht angreifen."
+      "customMessage": "kann nicht angreifen.",
+      "name": "kein Angriff"
     },
     "outOfBreath": {
-      "active": "ist zu kurzatmig, um anzugreifen, und muss erst wieder zu Atem kommen."
+      "active": "ist zu kurzatmig, um anzugreifen, und muss erst wieder zu Atem kommen.",
+      "name": "außer Atem"
     },
     "outrage": {
       "name": "wütend",
@@ -1909,8 +1911,11 @@
     "collectRent": "Die Miete für eine Wohnung einziehen",
     "commandFightHistory": "Kampfverlauf anzeigen",
     "commandMap": "Den Befehl {command:map} ausführen",
+    "commandMap_app": "Die Karte ansehen",
     "commandMission": "Den Befehl {command:missions} ausführen",
+    "commandMission_app": "Die Missionen ansehen",
     "commandReport": "Den Befehl {command:report} ausführen",
+    "commandReport_app": "Den Reisebericht ansehen",
     "cookPotionRarity": "Einen Trank der Seltenheit {{variantText}} oder höher zubereiten",
     "cookRecipes_one": "{{count}} Rezept zubereiten",
     "cookRecipes_other": "{{count}} Rezepte zubereiten",
@@ -2038,6 +2043,7 @@
     "winAnyBossWithDifferentClasses_other": "Bosse mit {{count}} verschiedenen Klassen besiegen",
     "winBossWithDifferentClasses_one": "Einen Insel-Endboss besiegen (nur der letzte Boss jeder Insel zählt)",
     "winBossWithDifferentClasses_other": "Insel-Endbosse mit {{count}} verschiedenen Klassen besiegen (nur der letzte Boss jeder Insel zählt)",
+    "commandHelp_app": "Die Anleitung ansehen",
     "commandHelp": "Den Befehl {command:help} ausführen"
   },
   "missionVariants": {

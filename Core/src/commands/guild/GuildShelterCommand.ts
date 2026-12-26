@@ -12,6 +12,7 @@ import {
 import { GuildPets } from "../../core/database/game/models/GuildPet";
 import { PetEntities } from "../../core/database/game/models/PetEntity";
 import { Guilds } from "../../core/database/game/models/Guild";
+import { getShelterReleaseTerms } from "../../core/utils/PetFreeUtils";
 import { GuildDomainConstants } from "../../../../Lib/src/constants/GuildDomainConstants";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
@@ -32,15 +33,16 @@ export default class GuildShelterCommand {
 			return;
 		}
 
-		const ownedPets = [];
+		const petEntities = [];
 		for (const pet of pets) {
-			ownedPets.push((await PetEntities.getById(pet.petEntityId))!.asOwnedPet());
+			petEntities.push((await PetEntities.getById(pet.petEntityId))!);
 		}
 
 		response.push(makePacket(CommandGuildShelterPacketRes, {
-			pets: ownedPets,
+			pets: petEntities.map(pet => pet.asOwnedPet()),
 			guildName: guild.name,
-			maxCount: GuildDomainConstants.getShelterSlots(guild.shelterLevel)
+			maxCount: GuildDomainConstants.getShelterSlots(guild.shelterLevel),
+			releaseTerms: getShelterReleaseTerms(player, guild, petEntities)
 		}));
 	}
 }

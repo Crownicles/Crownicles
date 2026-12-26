@@ -370,7 +370,7 @@ describe("handleRoyalBlacksmithUpgradeReaction", () => {
 		expect(slot.save).toHaveBeenCalled();
 		expect(player.save).toHaveBeenCalled();
 		expect(describePackets(response)).toEqual([["CommandReportRoyalBlacksmithUpgradeRes", {
-			itemCategory: ItemCategory.WEAPON, upgradeCost: UPGRADE_PRICE, materialsCost: 0, gemCost: GEM_PRICE, boughtMaterials: false
+			itemId: slot.itemId, itemCategory: ItemCategory.WEAPON, upgradeCost: UPGRADE_PRICE, materialsCost: 0, gemCost: GEM_PRICE, boughtMaterials: false
 		}]]);
 		expect(MissionsController.update).toHaveBeenCalledWith(player, response, {
 			missionId: "upgradeEpicItemLevel5", params: {

@@ -969,10 +969,12 @@
       "name_other": "Ammutinamenti"
     },
     "none": {
-      "customMessage": "non può attaccare."
+      "customMessage": "non può attaccare.",
+      "name": "nessun attacco"
     },
     "outOfBreath": {
-      "active": "è troppo a corto di fiato per attaccare e deve riprendersi."
+      "active": "è troppo a corto di fiato per attaccare e deve riprendersi.",
+      "name": "senza fiato"
     },
     "outrage": {
       "name": "arrabbiato",
@@ -1909,8 +1911,11 @@
     "collectRent": "Incassare l'affitto di un alloggio",
     "commandFightHistory": "Consultare la cronologia dei combattimenti",
     "commandMap": "Usare il comando {command:map}",
+    "commandMap_app": "Consultare la mappa",
     "commandMission": "Usare il comando {command:missions}",
+    "commandMission_app": "Consultare le missioni",
     "commandReport": "Usare il comando {command:report}",
+    "commandReport_app": "Consultare il rapporto di viaggio",
     "cookPotionRarity": "Cucinare una pozione di rarità {{variantText}} o superiore",
     "cookRecipes_one": "Realizzare {{count}} ricetta",
     "cookRecipes_other": "Realizzare {{count}} ricette",
@@ -2038,6 +2043,7 @@
     "winAnyBossWithDifferentClasses_other": "Sconfiggere dei boss utilizzando {{count}} classi diverse",
     "winBossWithDifferentClasses_one": "Sconfiggere un boss finale di isola (conta solo l'ultimo boss di ogni isola)",
     "winBossWithDifferentClasses_other": "Sconfiggere dei boss finali di isola utilizzando {{count}} classi diverse (conta solo l'ultimo boss di ogni isola)",
+    "commandHelp_app": "Consultare la guida",
     "commandHelp": "Usare il comando {command:help}"
   },
   "missionVariants": {

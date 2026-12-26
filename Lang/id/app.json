@@ -1,0 +1,2683 @@
+{
+  "garden": {
+    "plots": "Petak",
+    "plant": "Tanam",
+    "water": "Siram",
+    "harvest": "Panen",
+    "compost": "Buat kompos",
+    "storage": "Cadangan tanaman",
+    "ready": "Siap dipanen",
+    "locks": {
+      "watering": "Bisa disiram lagi dalam {{time}}."
+    },
+    "refresh": "Perbarui kebun",
+    "remote": "Panen jarak jauh. Untuk aksi lainnya, kamu harus pulang ke rumah.",
+    "quantity_one": "×{{count}}",
+    "quantity_other": "×{{count}}",
+    "confirmCompost_one": "Ubah {{count}} {{plant}} menjadi material?",
+    "confirmCompost_other": "Ubah {{count}} {{plant}} menjadi material?",
+    "planted": "{{plant}} telah ditanam di petak {{slot}}.",
+    "watered_one": "{{count}} petak disiram, {{ready}} kini siap dipanen.",
+    "watered_other": "{{count}} petak disiram, {{ready}} kini siap dipanen.",
+    "harvested": "Tanaman disimpan: {{stored}}. Tanaman dijadikan kompos karena tidak ada tempat: {{composted}}.",
+    "composted_one": "{{count}} tanaman dijadikan kompos.",
+    "composted_other": "{{count}} tanaman dijadikan kompos.",
+    "notEnoughPlants": "Cadangan tanaman sudah tidak cukup untuk pengomposan ini.",
+    "noAccess": {
+      "noHome": "Kamu tidak punya rumah.",
+      "noGarden": "Rumahmu belum punya kebun.",
+      "noTalisman": "Pulanglah ke rumah atau dapatkan Jantung Rimba untuk melihat kebunmu."
+    },
+    "errors": {
+      "notAtHome": "Kamu harus berada di rumah untuk melakukan ini.",
+      "invalidAction": "Aksi ini sudah tidak tersedia.",
+      "noReadyPlants": "Tidak ada tanaman yang siap dipanen.",
+      "noSeed": "Kamu tidak membawa benih untuk ditanam.",
+      "noEmptyPlot": "Tidak ada petak kosong yang tersedia.",
+      "seedAlreadyPlanted": "Tanaman ini sudah tumbuh di kebunmu.",
+      "wateringOnCooldown": "Kamu belum bisa menyiram lagi.",
+      "noPlantsToWater": "Tidak ada tanaman yang perlu disiram."
+    },
+    "noSeed": "Tidak ada"
+  },
+  "cooking": {
+    "level": "Level memasak",
+    "grade": "Pangkat",
+    "furnace": "Tungku",
+    "lit": "Menyala",
+    "unlit": "Padam",
+    "ignite": "Nyalakan tungku",
+    "revive": "Kobarkan lagi tungku",
+    "craft": "Masak",
+    "pin": "Sematkan",
+    "unpin": "Lepas sematan",
+    "pinned": "Resep disematkan",
+    "recipeLevelShort": "Lv. {{level}}",
+    "recipes": "Resep",
+    "locks": {
+      "unlit": "Tungku padam: nyalakan dulu untuk memasak.",
+      "missingIngredients": "Bahan untuk resep ini belum lengkap.",
+      "timePotionsExhausted": "Waktu sudah cukup diacak-acak minggu ini: tidak ada lagi ramuan waktu sampai minggu depan."
+    },
+    "secretRecipe": "Resep misterius",
+    "emptySlot": "Slot {{slot}} kosong.",
+    "ingredientQuantity": "{{owned}} / {{required}}",
+    "notReady": "Syarat resep ini belum terpenuhi.",
+    "noWood": "Kamu tidak punya kayu untuk tungku.",
+    "unavailable": "Aksi memasak ini sudah tidak tersedia.",
+    "confirmCraft": "Masak {{recipe}}? Bahan tetap terpakai meskipun gagal.",
+    "confirmRevive": "Tambahkan kayu ke tungku untuk memperbarui resep yang tersedia?",
+    "rareWood": "Gunakan kayu langka",
+    "confirmWood": "Gunakan satu material {{material}} dengan kelangkaan {{rarity}}?",
+    "woodConsumed": "Kayu terpakai: {{material}}.",
+    "woodSaved": "Kayu {{material}} berhasil dihemat.",
+    "success": "Masakan berhasil",
+    "failed": "Masakan gagal",
+    "potion": "Ramuan didapat",
+    "consolation": "Ramuan hiburan",
+    "foodStored": "{{stored}} disimpan dari {{quantity}} yang dibuat",
+    "petFed": "Peliharaanmu menikmati kelebihan makanan.",
+    "savedMaterial": "Material dihemat: {{material}}.",
+    "bonusOutput": "Kamu mendapatkan hasil masakan bonus.",
+    "xpGained": "Pengalaman memasak didapat",
+    "levelUp": "Kamu mencapai level memasak {{level}}: {{grade}}!",
+    "discovered": "Resep ditemukan: {{recipe}} · level {{level}}",
+    "badge": "Lencana didapat: {{badge}}",
+    "timePotionsLeft_one": "Mengutak-atik waktu itu melelahkan: masih bisa membuat {{count}} ramuan waktu minggu ini.",
+    "timePotionsLeft_other": "Mengutak-atik waktu itu melelahkan: masih bisa membuat {{count}} ramuan waktu minggu ini.",
+    "specialties": {
+      "title": "Spesialisasimu",
+      "none_one": "Kemahiranmu di tungku memberimu {{count}} spesialisasi: setiap kali dinyalakan, tungku akan menawarkannya di slot {{station}}, selain resep biasa. Nyalakan tungku untuk memilihnya dari resep yang ditawarkan.",
+      "none_other": "Kemahiranmu di tungku memberimu hingga {{count}} spesialisasi: setiap kali dinyalakan, tungku akan menawarkan salah satunya di slot {{station}}, selain resep biasa. Nyalakan tungku untuk memilihnya dari resep yang ditawarkan.",
+      "noneLit_one": "Kemahiranmu di tungku memberimu {{count}} spesialisasi: pilihlah dari resep yang ditawarkan tungku, dan setelah itu tungku akan menyajikannya di slot {{station}} setiap kali dinyalakan, selain resep biasa.",
+      "noneLit_other": "Kemahiranmu di tungku memberimu hingga {{count}} spesialisasi: pilihlah dari resep yang ditawarkan tungku, dan setelah itu tungku akan menyajikan salah satunya di slot {{station}} setiap kali dinyalakan, selain resep biasa.",
+      "ready": "Semua bahan sudah lengkap",
+      "nextUnlock": "Satu spesialisasi tambahan akan terbuka di level {{level}} memasak.",
+      "rotation": "Spesialisasi {{current}}/{{total}}: kobarkan lagi tungku untuk beralih ke berikutnya.",
+      "add": "Jadikan spesialisasi",
+      "remove": "Hapus dari spesialisasimu",
+      "full_one": "Spesialisasimu sudah dipilih: hapus dulu untuk memberi tempat bagi resep ini.",
+      "full_other": "{{count}} spesialisasimu sudah dipilih: hapus salah satu untuk memberi tempat bagi resep ini.",
+      "added": "{{recipe}} masuk ke spesialisasimu: tungku akan menawarkannya di slot {{station}}.",
+      "removed": "{{recipe}} tidak lagi menjadi spesialisasimu."
+    },
+    "errors": {
+      "craftUnavailable": "Resep atau bahannya telah berubah. Daftar sudah diperbarui.",
+      "inventoryFull": "Tidak ada tempat di inventarismu untuk masakan ini.",
+      "guildRequired": "Resep ini membutuhkan guild.",
+      "guildStorageFull": "Gudang makanan guild-mu penuh.",
+      "timePotionWeeklyLimit": "Semua ramuan waktu yang diizinkan minggu ini sudah dibuat.",
+      "specialtyLimitReached": "Kamu sudah menguasai spesialisasi sebanyak yang diizinkan level memasakmu ({{max}}). Hapus satu sebelum memilih yang baru.",
+      "specialtyUnavailable": "Resep ini tidak bisa lagi dijadikan spesialisasi dengan keadaan tungku saat ini. Pilihan resep telah diperbarui."
+    },
+    "firstDose": "Kamu mendapat dosis pertama obat ini secara gratis. Jika tasmu penuh, dosis itu menunggumu di inventaris.",
+    "igniteHint": "Menghabiskan kayu dan menampilkan resep yang bisa dimasak."
+  },
+  "homeChest": {
+    "title": "Peti rumah",
+    "views": {
+      "equipment": "Perlengkapan",
+      "plants": "Tanaman"
+    },
+    "chest": "Di dalam peti",
+    "inventory": "Di inventaris",
+    "slot": "Slot {{slot}}",
+    "emptyChest": "Tidak ada perlengkapan di dalam peti.",
+    "emptyInventory": "Tidak ada perlengkapan untuk disimpan.",
+    "noStoredPlants": "Tidak ada tanaman di dalam peti.",
+    "locks": {
+      "chestFull": "Peti penuh untuk kategori ini: tukar saja dengan salah satu item di bawah.",
+      "noRoomYet": "Petimu belum punya tempat untuk jenis item ini: tingkatkan rumahmu.",
+      "inventoryFull": "Inventarismu penuh untuk kategori ini: tukar saja dengan salah satu item di bawah."
+    },
+    "plantCapacity_one": "Kapasitas per tanaman: {{count}}",
+    "plantCapacity_other": "Kapasitas per tanaman: {{count}}",
+    "swapWith": "Tukar dengan",
+    "unavailable": "Tidak ada peti yang bisa kamu akses.",
+    "actions": {
+      "deposit": "Simpan",
+      "withdraw": "Ambil",
+      "swap": "Tukar",
+      "plantDeposit": "Simpan tanaman",
+      "plantWithdraw": "Ambil tanaman"
+    },
+    "done": {
+      "deposit": "Perlengkapan disimpan di peti.",
+      "withdraw": "Perlengkapan diambil dari peti.",
+      "swap": "Perlengkapan ditukar.",
+      "plantDeposit": "Tanaman disimpan di peti.",
+      "plantWithdraw": "Tanaman diambil dari peti."
+    },
+    "errors": {
+      "invalid": "Pemindahan ini sudah tidak tersedia. Perbarui peti lalu coba lagi.",
+      "chestFull": "Peti penuh untuk kategori ini.",
+      "inventoryFull": "Inventarismu penuh untuk kategori ini.",
+      "storageFull": "Tempat penyimpanan tanaman ini penuh.",
+      "noEmptySlot": "Kamu tidak punya slot kosong untuk tanaman ini.",
+      "notFound": "Tanaman ini sudah tidak tersedia."
+    }
+  },
+  "common": {
+    "loading": "Memuat",
+    "error": "Informasi tidak dapat diambil",
+    "retry": "Coba lagi",
+    "back": "Kembali",
+    "continue": "Lanjut",
+    "yes": "Ya",
+    "no": "Tidak",
+    "connectionError": "Server tidak dapat dihubungi. Periksa koneksimu lalu coba lagi.",
+    "reconnect": "Masuk lagi",
+    "logout": "Keluar",
+    "reconnecting": "Luring · menyambungkan kembali",
+    "waitingForConnection": "Koneksi terputus. Menunggu server.",
+    "toCollect": "{{count}} bisa diambil",
+    "moneyAndGems": "{{money}} dan {{gems}}"
+  },
+  "inputIssues": {
+    "forbiddenCharacter": "Karakter {{character}} tidak diizinkan.",
+    "doublePunctuation": "Dua tanda baca tidak boleh berurutan.",
+    "digitsOnly": "Harus ada setidaknya satu huruf.",
+    "doubleSpace": "Dua spasi tidak boleh berurutan.",
+    "tripleAccent": "Tiga huruf beraksen tidak boleh berurutan.",
+    "tooLong": "Maksimal {{max}} karakter.",
+    "tooShort": "Minimal {{min}} karakter.",
+    "notWholeNumber": "Masukkan bilangan bulat.",
+    "belowMin": "Nilai minimumnya {{min}}.",
+    "aboveMax": "Nilai maksimumnya {{max}}."
+  },
+  "boot": {
+    "updating": "Menyiapkan kerajaan…",
+    "error": "Terjemahan tidak dapat dimuat. Periksa koneksimu lalu coba lagi.",
+    "retry": "Coba lagi",
+    "update": "Perbarui",
+    "appOutdated": "Versi baru aplikasi sudah tersedia. Perbarui lewat toko aplikasimu untuk melanjutkan petualangan.",
+    "serverOutdated": "Kerajaan sedang diperbarui. Coba lagi beberapa saat lagi.",
+    "notices": {
+      "unreachable": {
+        "eyebrow": "Luring",
+        "title": "Kerajaan di luar jangkauan"
+      },
+      "appOutdated": {
+        "eyebrow": "Pembaruan",
+        "title": "Versi baru menantimu"
+      },
+      "serverOutdated": {
+        "eyebrow": "Pembaruan",
+        "title": "Kerajaan sedang bersiap"
+      }
+    }
+  },
+  "crash": {
+    "eyebrow": "Insiden",
+    "title": "Aplikasi terhenti",
+    "description": "Kesalahan tak terduga menghentikan layar ini. Tenang, petualanganmu tersimpan di server: mulai ulang aplikasi untuk melanjutkannya dari titik terakhir.",
+    "restart": "Mulai ulang aplikasi",
+    "report": "Laporan kesalahan",
+    "share": "Bagikan laporan",
+    "reportText": "Crownicles {{version}} · {{platform}} · {{date}}\n\n{{message}}\n\n{{stack}}\n{{componentStack}}"
+  },
+  "auth": {
+    "caption": "Selamat datang",
+    "title": "Crownicles",
+    "welcome": "Kerajaan menantimu.",
+    "alreadyHaveAccount": "Aku sudah punya akun",
+    "loginTitle": "Masuk",
+    "chooseAccount": "Lanjutkan petualanganmu dengan akunmu.",
+    "withDiscord": "Lanjutkan dengan Discord",
+    "withAccount": "Masuk dengan email",
+    "createAccount": "Mulai petualangan",
+    "connecting": "Sedang masuk",
+    "collision": {
+      "caption": "Pilihan akun",
+      "title": "Dua akun, satu alamat",
+      "intro": {
+        "discord": "Kamu masuk dengan Discord, tetapi ada juga akun Crownicles yang dibuat dengan alamat email akun Discord-mu. Satu alamat hanya bisa dimiliki satu akun.",
+        "email": "Kamu masuk dengan alamat emailmu, tetapi alamat itu juga dipakai akun Discord-mu, yang sudah punya akun Crownicles sendiri. Satu alamat hanya bisa dimiliki satu akun."
+      },
+      "choose": "Akun mana yang ingin disimpan?",
+      "deletion": "Akun yang tidak kamu simpan akan dihapus: kamu tidak akan bisa masuk lagi ke akun itu, dan progresnya tidak akan dipindahkan.",
+      "accounts": {
+        "discord": "Akun Discord",
+        "email": "Akun email"
+      },
+      "current": "Sedang dipakai",
+      "fields": {
+        "level": "Level",
+        "class": "Kelas",
+        "score": "Skor",
+        "createdAt": "Dibuat pada"
+      },
+      "noAdventure": "Tidak ada progres yang ditemukan di akun ini.",
+      "progressionUnavailable": "Progres akun ini sedang tidak tersedia.",
+      "keep": "Simpan akun ini",
+      "confirmKeep": "Konfirmasi dan hapus akun lainnya",
+      "proveEmail": "Kamu harus masuk ke akun email untuk mengonfirmasi",
+      "proveDiscord": "Kamu harus masuk ke Discord untuk melanjutkan dengan akun ini",
+      "pending": "Sedang memeriksa dan menyelesaikan…",
+      "keepBoth": {
+        "title": "Simpan kedua akun",
+        "explanation": "Masuk ke akun email dan ganti alamatnya dengan yang lain. Dengan begitu, setiap akun punya alamat sendiri dan keduanya tetap disimpan.",
+        "action": "Ganti alamat akun email",
+        "awaitingLink": "Tautan konfirmasi telah dikirim ke alamat baru. Buka tautan itu, lalu kembali ke sini untuk melanjutkan petualangan.",
+        "failed": "Alamat tidak dapat diganti. Coba lagi sebentar lagi."
+      },
+      "resumeTitle": "Selesaikan pilihan akun",
+      "resumeNote": "Pilihanmu sudah tersimpan. Tinggal selesaikan untuk memasuki kerajaan.",
+      "resume": "Selesaikan pilihan",
+      "errors": {
+        "unauthorized": "Masuk ke akun yang diminta untuk mengonfirmasi bahwa kedua akun itu milikmu.",
+        "unverifiedEmail": "Alamat harus diverifikasi sebelum konflik ini bisa diselesaikan.",
+        "accountChanged": "Akun-akun ini telah berubah sementara itu. Pilih lagi akun yang ingin disimpan.",
+        "conflict": "Ada tautan akun lain yang menghalangi penyelesaian ini. Jika pilihanmu sudah dikonfirmasi, kamu bisa melanjutkannya; jika belum, hubungi dukungan.",
+        "unavailable": "Proses ini tidak dapat diselesaikan. Coba lagi; tidak ada identitas lain yang akan dipilih secara otomatis."
+      }
+    },
+    "accountDeleted": "Akunmu telah dihapus.",
+    "sessionExpired": "Sesimu telah berakhir. Masuk lagi untuk melanjutkan petualanganmu.",
+    "interrupted": {
+      "title": "Proses masukmu terputus",
+      "detail": "Masuk lagi untuk melanjutkan. Jika kamu baru saja membuat akun, akun itu menunggumu: tautan yang diterima lewat email telah mengonfirmasinya."
+    },
+    "loginFailed": "Tidak dapat melanjutkan",
+    "failures": {
+      "denied": "Izin ditolak. Setujui berbagi identitasmu untuk memasuki kerajaan.",
+      "unreachable": "Kerajaan tidak dapat dihubungi. Periksa koneksimu, lalu coba lagi.",
+      "invalidToken": "Respons yang diterima tidak dapat digunakan. Coba lagi sebentar lagi.",
+      "unknown": "Gagal masuk. Coba lagi sebentar lagi."
+    }
+  },
+  "requirements": {
+    "guildRole": "Aksi ini membutuhkan peran {{role}} di guild.",
+    "guild": "Kamu harus tergabung dalam guild untuk melakukan ini.",
+    "oracle": "Kamu harus bertemu sang Peramal dulu dalam perjalananmu.",
+    "level": "Aksi ini tersedia mulai level {{level}}.",
+    "location": "Aksi ini tidak tersedia di lokasimu saat ini.",
+    "effect": "{{effect}} Sisa waktu: {{duration}}.",
+    "exits": "Kamu bisa keluar lebih cepat dari halaman petualanganmu.",
+    "internal": "Permainan mengalami masalah. Coba lagi sebentar lagi."
+  },
+  "inventory": {
+    "views": {
+      "equipped": "Perlengkapan",
+      "reserve": "Cadangan",
+      "materials": "Material",
+      "plants": "Tanaman"
+    },
+    "actions": {
+      "equip": "Pakai",
+      "deposit": "Simpan",
+      "drink": "Minum",
+      "daily": "Bonus harian",
+      "sell": "Jual",
+      "discard": "Buang",
+      "confirm": "Konfirmasi"
+    },
+    "stat": "{{emoji}} {{value}}",
+    "level": "Level {{level}}",
+    "usages": "{{usages}}/{{max}} pemakaian",
+    "noMaterials": "Kamu tidak membawa material apa pun.",
+    "noPlants": "Kamu tidak membawa tanaman maupun benih.",
+    "noSeed": "Kamu tidak membawa benih.",
+    "noCarriedPlants": "Kamu tidak membawa tanaman.",
+    "seed": "Benih",
+    "plantSlot": "Slot {{slot}}",
+    "owned": "Dimiliki",
+    "absent": "Belum ada",
+    "artifacts": {
+      "title": "Artefak",
+      "expedition": "Jimat Jangkar",
+      "clone": "Jimat Kloning",
+      "harvest": "Jantung Rimba",
+      "veil": "Jimat Selubung",
+      "telescope": "Teropong sang ahli astronomi"
+    },
+    "remedyPocket": "Kantong obat",
+    "emptyRemedyPocket": "Tidak ada obat di kantong",
+    "pendingDoses_one": "{{count}} dosis gratis menunggumu: kosongkan satu tempat, lalu minum ramuan untuk mengambilnya.",
+    "pendingDoses_other": "{{count}} dosis gratis menunggumu: kosongkan satu tempat, lalu minum ramuan untuk mengambilnya."
+  },
+  "sky": {
+    "searching": "Kamu mengarahkan teropongmu ke langit…",
+    "putAway": "Simpan teropong",
+    "shortcut": "Langit"
+  },
+  "inventoryActions": {
+    "foundDetails": "{{item}}: {{details}}",
+    "gain": "+{{amount}}",
+    "noPotion": "Kamu tidak punya ramuan yang bisa dipakai di luar pertarungan.",
+    "drinkTitle": "Minum ramuan",
+    "drunk": "Ramuan diminum",
+    "sold": "Perlengkapan terjual",
+    "duplicateSold": "Sudah dimiliki, jadi dijual",
+    "destroyed": "Ramuan dibuang",
+    "found": "Item baru di inventaris",
+    "uselessRemedyTitle": "Obat tetap disimpan",
+    "uselessRemedy": "Tidak ada obatmu yang bisa menyembuhkan keadaanmu saat ini.",
+    "doses_one": "{{count}} dosis",
+    "doses_other": "{{count}} dosis",
+    "remedyTaken": "Kamu memakai obat",
+    "relief": "{{affection}}: durasi berkurang {{time}}.",
+    "reliefEnded": "{{affection}}: sembuh {{time}} lebih awal.",
+    "blessingBonus": "Termasuk {{bonus}} berkat sebuah berkah.",
+    "thisRemedyUseless": "Obat ini tidak menyembuhkan keadaanmu saat ini.",
+    "equipped": "Terpasang: {{item}}",
+    "sameStats": "Statistiknya sama seperti sebelumnya"
+  },
+  "dailyBonus": {
+    "title": "Bonus harian",
+    "claim": "Aktifkan bonus harian",
+    "received": "Bonus harian diaktifkan",
+    "noObject": "Kamu tidak punya objek dengan efek harian.",
+    "cooldown": "Bonus sudah dipakai",
+    "availableIn": "Bonus berikutnya tersedia dalam {{time}}.",
+    "locked": "Bonus harian sudah dipakai: tersedia lagi dalam {{time}}."
+  },
+  "sale": {
+    "eyebrow": "Inventaris · cadangan",
+    "title": "Jual perlengkapan",
+    "noItems": "Tidak ada item di cadanganmu untuk dijual atau dibuang.",
+    "itemSlot": "{{category}} · cadangan {{slot}}",
+    "discard": "Buang",
+    "confirmSell": "Jual item ini?",
+    "confirmSellFor": "Jual item ini seharga {{price}}?",
+    "confirmDiscard": "Buang item ini?",
+    "losesEnchantment": "Sihirnya, {{enchantment}}, akan hilang."
+  },
+  "equipment": {
+    "eyebrow": "Inventaris",
+    "title": "Pengelolaan perlengkapan",
+    "equipped": "Terpasang",
+    "worn": "Perlengkapan terpasang",
+    "reserve": "Cadangan",
+    "slot": "Cadangan {{slot}}",
+    "stats": {
+      "attack": "Serangan",
+      "defense": "Pertahanan",
+      "speed": "Kecepatan"
+    },
+    "noEquippedItem": "Tidak ada item terpasang di kategori ini.",
+    "emptyReserve": "Tidak ada item di cadangan.",
+    "noReserve": "Belum ada tempat cadangan: seorang pedagang menjualnya di kota.",
+    "capacity": "Cadangan: {{count}} / {{max}}",
+    "close": "Selesai",
+    "confirm": {
+      "equip": "Pakai item ini?",
+      "deposit": "Simpan item ini?"
+    },
+    "errors": {
+      "invalid": "Item ini sudah tidak tersedia. Tutup menu ini lalu coba lagi.",
+      "noItem": "Tidak ada item untuk disimpan.",
+      "reserveFull": "Cadangan penuh.",
+      "noReserve": "Kamu belum punya cadangan untuk menyimpannya."
+    }
+  },
+  "settings": {
+    "theme": {
+      "label": "Tema",
+      "system": "Sistem",
+      "light": "Siang",
+      "dark": "Malam"
+    },
+    "language": {
+      "label": "Bahasa",
+      "phone": "Bahasa ponsel",
+      "independent": "Pilihan ini hanya berlaku untuk aplikasi: bahasa di Discord tidak berubah.",
+      "failed": "Bahasa ini tidak dapat diunduh. Periksa koneksimu, lalu coba lagi."
+    },
+    "travelAdvices": {
+      "label": "Saran perjalanan",
+      "hint": "Tips tentang permainan muncul di halaman Petualangan mulai level {{level}}."
+    },
+    "sounds": {
+      "label": "Suara",
+      "hint": "Beberapa nada dan bunyi halus, sesuai dengan yang terjadi."
+    },
+    "music": {
+      "label": "Musik",
+      "hint": "Sesuai tempat dan selama pertarungan, tidak pernah menimpa suara aplikasi lain."
+    },
+    "haptics": {
+      "label": "Getaran",
+      "hint": "Dengan suara, perangkat hanya bergetar jika volumenya tidak nol.",
+      "always": "Selalu",
+      "withSound": "Dengan suara",
+      "never": "Tidak pernah"
+    },
+    "developerMode": "Mode pengembang",
+    "testCommands": {
+      "title": "Perintah tes",
+      "hint": "Perintah yang sama dengan /test di Discord. Beberapa perintah bisa dirangkai dengan &&.",
+      "command": "Perintah dan argumen",
+      "run": "Jalankan",
+      "results": "Hasil",
+      "clear": "Hapus",
+      "disabled": "Server ini tidak dalam mode tes: perintah tes dinonaktifkan di sini."
+    },
+    "appVersion": "Versi aplikasi",
+    "appVersionValue": "{{version}} ({{build}})",
+    "lastCrash": {
+      "title": "Crash terakhir",
+      "subtitle": "Pada {{date}}. Ketuk untuk membagikan laporan kesalahan."
+    },
+    "coreVersion": "Versi mesin",
+    "legal": {
+      "privacy": "Kebijakan privasi",
+      "terms": "Ketentuan penggunaan",
+      "illustrations": "Ilustrasi akhir pertarungan: macrovector (Freepik)",
+      "openFailed": "Dokumen tidak dapat dibuka. Coba lagi dengan memilih tautannya."
+    },
+    "ping": "Ping",
+    "pingValue": "{{value}} ms",
+    "logoutHint": "Kembali ke layar masuk, untuk melanjutkan akun ini atau memakai akun lain.",
+    "leavingAccount": "Menutup sesi saat ini…",
+    "changeAccountFailed": "Sesi tidak dapat ditutup. Coba lagi sebentar lagi.",
+    "email": {
+      "entry": "Alamat email",
+      "awaitingLink": "Tautan konfirmasi menunggu di alamat baru: perubahan berlaku setelah tautan itu dibuka.",
+      "failed": "Halaman penggantian alamat tidak dapat dibuka. Coba lagi sebentar lagi.",
+      "hint": "Kamu harus masuk lagi dulu dengan alamatmu saat ini."
+    },
+    "password": {
+      "entry": "Kata sandi",
+      "hint": "Opsional: untuk masuk tanpa menunggu tautan lewat email",
+      "saved": "Kata sandi disimpan: bisa dipakai mulai kamu masuk berikutnya.",
+      "failed": "Halaman kata sandi tidak dapat dibuka. Coba lagi sebentar lagi."
+    },
+    "title": "Pengaturan",
+    "eyebrow": "Aplikasi",
+    "sections": {
+      "game": "Permainan",
+      "display": "Tampilan",
+      "notifications": "Notifikasi",
+      "account": "Akun",
+      "about": "Tentang"
+    },
+    "gameServices": {
+      "providers": {
+        "gameCenter": "Game Center",
+        "playGames": "Google Play Games"
+      },
+      "connect": "Masuk ke {{provider}}",
+      "profile": "Profil",
+      "record": "Rekor topweek",
+      "achievements": "Pencapaian",
+      "leaderboard": "Peringkat rekor topweek",
+      "pending": "Sedang menyinkronkan...",
+      "localTest": "Profil tes lokal",
+      "resetLocal": "Hapus data tes lokal",
+      "failed": "Sinkronisasi gagal. Pencapaian dan rekormu tetap tersimpan di perangkat ini.",
+      "retry": "Coba sinkronkan lagi",
+      "unavailable": {
+        "nativeUnavailable": "Layanan game tidak tersedia di versi aplikasi ini."
+      }
+    },
+    "logoutConfirm": {
+      "title": "Keluar?",
+      "subtitle": "Progresmu tetap tersimpan: cukup masuk lagi untuk melanjutkan petualangan."
+    },
+    "notifications": {
+      "label": "Notifikasi",
+      "entry": "Hal yang diberitahukan kepadamu",
+      "independent": "Pengaturan ini hanya berlaku untuk aplikasi: pengaturan di Discord tidak berubah.",
+      "summary": {
+        "count": "{{enabled}} dari {{total}} aktif",
+        "off": "Diblokir oleh ponsel"
+      },
+      "permission": {
+        "off": "Ponselmu tidak mengizinkan aplikasi mengirim notifikasi: kamu tidak akan diberi tahu apa pun selama aplikasi ditutup.",
+        "allow": "Izinkan notifikasi",
+        "openSettings": "Buka pengaturan ponsel"
+      },
+      "groups": {
+        "adventure": "Petualangan",
+        "arena": "Arena",
+        "pet": "Peliharaan dan kebun",
+        "guild": "Guild"
+      },
+      "types": {
+        "report": "Tiba di tujuan",
+        "dailyBonus": "Bonus harian",
+        "energy": "Energi penuh",
+        "guildDaily": "Bonus guild",
+        "guildKick": "Dikeluarkan dari guild",
+        "guildStatusChange": "Peran di guild",
+        "playerFreedFromJail": "Pembebasan dari penjara",
+        "fightChallenge": "Serangan",
+        "petExpedition": "Pulang dari ekspedisi",
+        "gardenPlantReady": "Tanaman siap",
+        "gardenAllPlantsReady": "Seluruh kebun siap",
+        "royalLetter": "Surat dari raja",
+        "alterationsEnded": "Pemulihan"
+      },
+      "captions": {
+        "report": "Saat perjalananmu sampai di tujuan",
+        "dailyBonus": "Saat kamu bisa mengambilnya lagi",
+        "energy": "Saat energimu penuh kembali",
+        "guildDaily": "Saat seorang anggota mengambil bonus guild",
+        "guildKick": "Saat kamu dikeluarkan dari guild-mu",
+        "guildStatusChange": "Kenaikan jabatan, penurunan jabatan, atau ketua baru",
+        "playerFreedFromJail": "Saat seorang pemain membebaskanmu dari penjara",
+        "fightChallenge": "Saat seorang pemain menyerangmu di arena",
+        "petExpedition": "Saat peliharaanmu pulang dari ekspedisi",
+        "gardenPlantReady": "Saat satu tanaman di kebunmu bisa dipanen",
+        "gardenAllPlantsReady": "Saat semua tanamanmu bisa dipanen",
+        "royalLetter": "Saat raja menulis surat untukmu",
+        "alterationsEnded": "Saat gangguan berakhir, atau saat kamu pulih dari K.O."
+      }
+    },
+    "deleteAccount": {
+      "entry": "Hapus akunku",
+      "title": "Hapus akunku",
+      "warning": "Tindakan ini permanen dan tidak bisa dibatalkan.",
+      "removed": "Akun dan data masukmu akan dihapus. Kamu tidak akan bisa masuk lagi, baik dari aplikasi maupun dari Discord.",
+      "kept": "Karaktermu tetap terlihat di peringkat dengan nama anonim. Nama yang kamu pilih untuk peliharaan dan guild-mu tetap disimpan.",
+      "requestStep": "Langkah 1: minta penghapusan",
+      "requestExplanation": "Permintaanmu diteruskan ke tim, yang memeriksa bahwa permintaan itu benar-benar darimu. Setelah itu, kode konfirmasi dikirim ke alamat yang terhubung dengan akunmu.",
+      "ask": "Minta penghapusan",
+      "requested": "Permintaanmu telah diteruskan ke tim. Setelah pemeriksaan manual, kode konfirmasi akan dikirim kepadamu lewat email.",
+      "sessionExpired": "Sesimu telah berakhir. Masuk lagi sebelum mencoba kembali.",
+      "unavailable": "Layanan penghapusan sedang tidak tersedia. Coba lagi nanti.",
+      "deleted": "Akunmu telah dihapus. Sesi sedang ditutup.",
+      "cleanupError": "Akunmu telah dihapus, tetapi sesi di perangkat ini tidak dapat ditutup. Coba keluar lagi.",
+      "finishLogout": "Selesaikan proses keluar",
+      "confirmStep": "Langkah 2: konfirmasi dengan kode",
+      "confirmExplanation": "Setelah menerima kode, masukkan di bawah ini untuk menghapus akunmu secara permanen.",
+      "codeLabel": "Kode konfirmasi",
+      "confirm": "Hapus akunku secara permanen",
+      "codeError": "Kode ini tidak valid. Periksa lagi, atau minta kode baru."
+    }
+  },
+  "vitals": {
+    "health": "Nyawa",
+    "energy": "Energi",
+    "points": "Poin"
+  },
+  "collector": {
+    "accept": "Konfirmasi",
+    "refuse": "Batal",
+    "unknownChoice": "Pilihan tidak tersedia di versi ini",
+    "pending": "Ada aksi yang menunggu",
+    "answering": "Mengirim pilihanmu…",
+    "yourAction": "Aksimu",
+    "timeLeft": "Sisa {{time}}",
+    "expired": "Waktu habis",
+    "skipCountdown": "Tidak melakukan apa-apa",
+    "titles": {
+      "drink": "Ramuan mana yang ingin diminum?",
+      "bigEvent": "Peristiwa sedang berlangsung",
+      "altar": "Altar berkah",
+      "badPet": "Peliharaan yang marah",
+      "cart": "Gerobak di jalan",
+      "fightPet": "Peliharaan liar",
+      "gardener": "Si tukang kebun",
+      "gobletsGame": "Permainan cawan",
+      "interactOtherPlayers": "Petualang lain",
+      "limoges": "Pendongeng dari Limoges",
+      "lottery": "Lotre",
+      "petFood": "Temuan untuk peliharaanmu",
+      "shopSmallEvent": "Pedagang keliling",
+      "epicShopSmallEvent": "Aldéric si pedagang antik",
+      "recipeShopSmallEvent": "Resep untuk ditemukan",
+      "witch": "Sang penyihir",
+      "itemChoice": "Pilih dari inventaris",
+      "itemAccept": "Kelola item yang diterima",
+      "destination": "Ke mana kamu ingin pergi?",
+      "city": "Kota",
+      "unknown": "Ada aksi yang menunggu",
+      "arenaVeteranDuel": "Duel Sorren"
+    },
+    "descriptions": {
+      "unknownItem": "item ini",
+      "destination": "Pilih tahap berikutnya dari petualanganmu.",
+      "destinationBiomes": "Pilih tahap berikutnya dari petualanganmu. Gambarnya menunjukkan medan yang bisa dijelajahi peliharaanmu di sana saat ekspedisi.",
+      "unknownDuration": "Durasi tidak diketahui"
+    },
+    "shop": {
+      "refuse": "Lewati saja",
+      "fields": {
+        "price": "Harga"
+      }
+    },
+    "item": {
+      "keep": "Simpan yang sekarang",
+      "keepAll": "Simpan item yang kupunya sekarang",
+      "sold": "dan jual {{item}}",
+      "thrown": "dan buang {{item}}",
+      "current": "Sudah ada di inventarismu",
+      "take": "Ambil yang baru",
+      "newTag": "Baru",
+      "currentTag": "Saat ini",
+      "whichToKeep": "Item mana yang ingin disimpan?",
+      "chooseToSell": "Item mana yang dijual agar bisa menyimpan {{item}}?",
+      "swapGap": "Kalau ditukar: {{gap}}"
+    },
+    "choices": {
+      "altarContribute": "Persembahkan {{amount}}",
+      "drinkPotion": "Minum ramuan yang ditemukan",
+      "lotteryEasy": "Hadiah kecil",
+      "lotteryMedium": "Hadiah sedang",
+      "lotteryHard": "Hadiah besar",
+      "destination": "{{destination}}\n{{duration}}",
+      "destinationBiomes": "{{destination}}\n{{duration}} · {{biomes}}",
+      "stayInCity": "Tetap di kota"
+    },
+    "pveIsland": {
+      "title": "Berlayar ke pulau misterius",
+      "embark": "Naik kapal",
+      "continueJourney": "Lanjutkan perjalananku"
+    },
+    "cart": {
+      "accept": "Naik ke gerobak",
+      "refuse": "Lanjut berjalan kaki",
+      "paid": "Harga perjalanan",
+      "arrival": "Diturunkan di dekat"
+    },
+    "gardener": {
+      "accept": "Beli benihnya"
+    },
+    "arenaVeteranDuel": {
+      "refuse": "Tunda duel"
+    },
+    "acceptWithPrice": "Konfirmasi · {{price}}",
+    "silenceCounts": "Tidak menjawab adalah pilihan tersendiri, dengan akibatnya sendiri."
+  },
+  "tabs": {
+    "arena": "Arena",
+    "guild": "Guild",
+    "adventure": "Petualangan",
+    "profile": "Profil",
+    "pet": "Peliharaan"
+  },
+  "commandMentions": {
+    "badges": "tab $t(app:tabs.profile), bagian $t(app:profile.titles.badges)",
+    "blessing": "tab $t(app:tabs.profile), bagian $t(app:profile.titles.blessing)",
+    "classes": "tab $t(app:tabs.arena), bagian $t(app:arena.pages.classes)",
+    "classesinfo": "tab $t(app:tabs.arena), bagian $t(app:arena.pages.classes)",
+    "fight": "tab $t(app:tabs.arena)",
+    "fighthistory": "tab $t(app:tabs.arena), bagian $t(app:arena.pages.history)",
+    "garden": "kebun di rumahmu",
+    "guild": "tab $t(app:tabs.guild)",
+    "guildcreate": "tab $t(app:tabs.guild)",
+    "guilddailybonus": "tab $t(app:tabs.guild)",
+    "guildelder": "tab $t(app:tabs.guild)",
+    "guildelderremove": "tab $t(app:tabs.guild)",
+    "guildinvite": "tab $t(app:tabs.guild)",
+    "guildjoin": "tab $t(app:tabs.guild), bagian $t(app:guild.pages.join)",
+    "guildkick": "tab $t(app:tabs.guild)",
+    "guildleave": "tab $t(app:tabs.guild), bagian $t(app:guild.pages.leave)",
+    "guildrecruitment": "tab $t(app:tabs.guild)",
+    "help": "tab $t(app:tabs.profile), bagian $t(app:profile.titles.guide)",
+    "helpClosed": "tab $t(app:tabs.profile), yang terbuka bersama barang pertamamu,",
+    "inventory": "tab $t(app:tabs.profile), bagian $t(app:profile.titles.inventory)",
+    "joinboat": "tab $t(app:tabs.guild)",
+    "leaguebonus": "tab $t(app:tabs.arena), bagian $t(app:arena.pages.leagues)",
+    "map": "tab $t(app:tabs.adventure), bagian $t(app:map.title)",
+    "missions": "tab $t(app:tabs.adventure), bagian $t(app:profile.titles.missions)",
+    "missionsClosed": "tombol $t(app:profile.titles.missions) di halaman perjalananmu",
+    "pet": "tab $t(app:tabs.pet)",
+    "pettransfer": "tab $t(app:tabs.guild), bagian $t(app:guild.pages.shelter)",
+    "report": "tab $t(app:tabs.adventure)",
+    "respawn": "tombol $t(app:death.seeTerms)",
+    "top glory": "tab $t(app:tabs.arena), bagian $t(app:arena.pages.rankings)",
+    "drink": "tab $t(app:tabs.profile), bagian $t(app:profile.titles.inventory)",
+    "defense": "tab $t(app:tabs.arena), bagian $t(app:arena.pages.classes)"
+  },
+  "adventure": {
+    "continueReport": "Lanjutkan petualangan",
+    "pveFight": {
+      "title": "Pertarungan melawan bos",
+      "start": "Mulai pertarungan",
+      "wait": "Tunggu sebentar",
+      "stats": {
+        "energy": "Energi",
+        "attack": "Serangan",
+        "defense": "Pertahanan",
+        "speed": "Kecepatan"
+      }
+    },
+    "eyebrow": "Petualanganmu",
+    "cityTitle": "Tiba di kota",
+    "citySubtitle": "Lokasi saat ini: {{location}}",
+    "travel": {
+      "eyebrow": "Laporan · dalam perjalanan",
+      "title": "Semuanya lancar dalam petualanganmu",
+      "titleWithLastEvent": "Semuanya lancar sejak petualangan terakhirmu {{smallEvent}}",
+      "heading": "Dalam perjalanan {{particle}} {{destination}}",
+      "arrivedEyebrow": "Laporan · kedatangan",
+      "arrivedTitle": "Kamu sudah sampai di tujuan",
+      "arrivedSubtitle": "Tujuanmu sudah terlihat: {{destination}}. Lanjutkan petualangan untuk mengetahui apa yang menantimu di sana.",
+      "titleThreatened": "Berhati-hatilah",
+      "titleAffected": "Kamu terus maju meski sedang tidak sehat"
+    },
+    "alteration": {
+      "eyebrow": "Laporan · gangguan",
+      "inCity": "Di kota · {{location}}",
+      "title": "Gangguan",
+      "description": "Gangguan ini masih memengaruhimu selama {{time}}.",
+      "fields": {
+        "timeRemaining": "Sisa waktu"
+      }
+    },
+    "smallEvent": {
+      "eyebrow": "Laporan · peristiwa kecil",
+      "continue": "Lanjut"
+    },
+    "event": {
+      "eyebrow": "Petualanganmu",
+      "continue": "Lanjutkan petualangan",
+      "fields": {
+        "points": "Poin",
+        "money": "Uang",
+        "health": "Nyawa",
+        "energy": "Energi",
+        "gems": "Permata",
+        "tokens": "Token",
+        "experience": "Pengalaman",
+        "timeLost": "Waktu terbuang",
+        "blessingBonus": "Berkah",
+        "petLove": "Ikatan dengan peliharaan",
+        "petLoveUp": "menguat",
+        "petLoveDown": "merenggang",
+        "karma": "Karma",
+        "karmaUp": "membaik",
+        "karmaDown": "memburuk"
+      }
+    },
+    "destination": {
+      "eyebrow": "Laporan · tujuan"
+    },
+    "lottery": {
+      "rewards": {
+        "money": "Uang didapat",
+        "xp": "Pengalaman didapat",
+        "points": "Poin didapat",
+        "guildXp": "Pengalaman guild didapat"
+      },
+      "fields": {
+        "moneyLost": "Uang hilang"
+      }
+    },
+    "witch": {
+      "fields": {
+        "effect": "Gangguan",
+        "recipe": "Resep ditemukan"
+      }
+    },
+    "choiceResults": {
+      "fields": {
+        "pool": "Dana bersama altar",
+        "contribution": "Persembahan",
+        "gems": "Permata diterima",
+        "blessing": "Berkah aktif",
+        "bonusItem": "Item bonus didapat",
+        "badge": "Lencana sang Peramal didapat",
+        "plant": "Tanaman",
+        "material": "Material",
+        "cost": "Harga yang dibayar",
+        "health": "Nyawa hilang",
+        "money": "Uang hilang",
+        "affection": "Gangguan",
+        "recipe": "Resep dipelajari"
+      }
+    },
+    "automaticResults": {
+      "description": "Peristiwa ini telah mengubah jalan petualanganmu.",
+      "fields": {
+        "timeGained": "Waktu yang dihemat"
+      }
+    },
+    "tokens": {
+      "continue": "Lanjut",
+      "away": {
+        "eyebrow": "Pedagang token",
+        "title": "Kamu memborong semua stoknya!",
+        "description": "Untuk saat ini pedagang itu tidak punya apa-apa lagi untuk dijual kepadamu. Dia pergi mengisi ulang tas selempangnya sambil tersenyum: jalan kalian akan segera bersilangan lagi.",
+        "descriptionUntil": "Kamu sudah membeli semua token yang bisa dia jual kepadamu. Dia pergi mengisi ulang tas selempangnya sambil tersenyum. Kamu bisa membeli lagi dalam {{time}}.",
+        "meanwhile": "Sementara itu",
+        "dailyGift": "Setiap hari kamu mendapat token baru secara gratis.",
+        "expeditions": "Ekspedisi peliharaanmu juga membawa pulang token.",
+        "continue": "Kembali ke petualangan"
+      },
+      "fields": {
+        "costMoney": "Total biaya",
+        "remainingMoney": "Sisa uang",
+        "received": "Token diterima"
+      },
+      "use": {
+        "title": "Langsung ke pemberhentian berikutnya?",
+        "description_one": "Kamu akan langsung sampai di pemberhentian berikutnya dengan {{count}} token.",
+        "description_other": "Kamu akan langsung sampai di pemberhentian berikutnya dengan {{count}} token.",
+        "confirm": "Maju",
+        "cancel": "Batal"
+      },
+      "merchant": {
+        "eyebrow": "Laporan · pedagang token",
+        "title": "{emote:unitValues.token} Pedagang token",
+        "description": "Dengan token, kamu bisa maju ke pemberhentian berikutnya. Pedagang ini menawarkan paket yang saat ini bisa kamu beli.",
+        "buyOne": "Beli {{amount}} token — {{price}} {emote:unitValues.money}",
+        "buyMany": "Beli {{amount}} token — {{price}} {emote:unitValues.money}",
+        "confirm": "Konfirmasi pembelian"
+      }
+    },
+    "fields": {
+      "timeRemaining": "Sisa waktu",
+      "nextStop": "Pemberhentian berikutnya",
+      "points": "Poin yang dikumpulkan"
+    },
+    "duration": {
+      "hoursMinutes": "{{hours}} j {{minutes}} mnt",
+      "hours": "{{count}} j",
+      "daysHours": "{{days}} h {{hours}} j",
+      "days_one": "{{count}} hari",
+      "days_other": "{{count}} hari",
+      "shortMinutes": "{{count}} mnt",
+      "minutes_one": "{{count}} menit",
+      "minutes_other": "{{count}} menit",
+      "seconds_one": "{{count}} detik",
+      "seconds_other": "{{count}} detik"
+    },
+    "now": "Sekarang",
+    "quick": {
+      "advanceWithCost_one": "Maju · {{count}} token",
+      "advanceWithCost_other": "Maju · {{count}} token",
+      "getTokens": "Dapatkan token"
+    },
+    "onTheRoad": "Kemajuan di jalan",
+    "unknownLocation": "Tempat tidak dikenal",
+    "skyNow": "Saat ini",
+    "empty": "Tidak ada laporan perjalanan",
+    "ownJournal": "Jurnalmu",
+    "journal": {
+      "title": "Kenangan",
+      "window": "Petualanganmu selama {{count}} hari terakhir.",
+      "empty": "Belum ada kenangan: petualanganmu berikutnya akan tercatat di sini.",
+      "noAnswer": "Tidak ada jawaban",
+      "situation": "Situasinya",
+      "outcome": "Yang terjadi",
+      "more": "Lihat kenangan yang lebih lama",
+      "unavailable": "Kenanganmu tidak dapat diambil."
+    },
+    "exits": {
+      "wakeUpPrice": "Kamu akan lelah selama setidaknya {{time}}.",
+      "prolongs": "Gangguanmu akan berlangsung {{time}} lebih lama: {{affection}}.",
+      "setOffPrice": "Berjalan dengan kaki yang sakit akan menghabiskan {{health, number}} poin nyawamu dan memperlambatmu.",
+      "setOffProlongs": "Kamu akan kehilangan {{health, number}} poin nyawa, dan gangguanmu akan berlangsung {{time}} lebih lama: {{affection}}.",
+      "tooWeak": "Kamu butuh lebih dari {{health, number}} poin nyawa untuk berangkat lagi sekarang.",
+      "setOffStory": "Kamu mengertakkan gigi dan melanjutkan perjalanan dengan tertatih."
+    },
+    "unanswered": {
+      "title": "Kamu tidak memilih tepat waktu",
+      "towards": "Kamu mengambil jalan secara acak. Tujuan: {{destination}}."
+    },
+    "adviceIntro": "Tahukah kamu?",
+    "waiting": {
+      "jailed": "Token tidak berguna di penjara: tunggu saja, atau biarkan pemain lain membebaskanmu.",
+      "boat": "Kapal mengikuti jalurnya: kelanjutannya menantimu di perhentian berikutnya.",
+      "island": "Di pulau, kamu maju selangkah demi selangkah: kelanjutannya menantimu di perhentian berikutnya."
+    },
+    "healsInReach": "Ada penyembuhan dalam jangkauanmu:"
+  },
+  "city": {
+    "staleAction": "Situasinya sudah berubah. Pilihan tindakan di kota telah diperbarui.",
+    "notEnoughMoney": "Uang tidak cukup",
+    "free": "Gratis",
+    "enchantFor": "Sihir · {{cost}}",
+    "disenchanted": {
+      "title": "Mantra dihapus",
+      "description": "Mernil melepas {{enchantment}} tanpa meminta imbalan apa pun."
+    },
+    "enchantmentTransferred": {
+      "title": "Mantra dipindahkan",
+      "description": "Pandai besi menyegel {{enchantment}} pada perlengkapan pilihanmu seharga {{cost}}."
+    },
+    "stayScore": {
+      "title": "Persinggahan di kota berbuah hadiah",
+      "description": "Poinmu diberikan saat kamu meninggalkan kota."
+    },
+    "inn": {
+      "meal": "Santapan dinikmati",
+      "room": "Malam yang memulihkan",
+      "roomDetails": "{{room}} · seharga {{cost}}",
+      "mealCooldown": "Belum waktunya makan",
+      "bedCooldown": "Belum waktunya istirahat",
+      "availableIn": "Bisa lagi dalam {{time}}.",
+      "catchUpSleep": "Kamu menebus kurang tidurmu",
+      "catchUpSleepTime": "Kamu akan tidur selama {{time}}."
+    },
+    "bed": {
+      "rested": "Istirahat di tempat tidurmu",
+      "restedDetails": "Di rumah sendiri, tanpa keluar sekeping koin pun",
+      "alreadyFull": "Tidak perlu istirahat",
+      "alreadyFullDetails": "Nyawamu sudah maksimal.",
+      "afterRest": "Setelah istirahat"
+    },
+    "rent": {
+      "title": "Uang sewa diterima",
+      "details": "Hunian $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+    },
+    "missionBoard": {
+      "title": "Papan misi",
+      "description": "Misi yang sedang berjalan dan hadiahnya"
+    },
+    "purchases": {
+      "home": "Rumah baru",
+      "upgrade": "Rumah ditingkatkan",
+      "move": "Pindah rumah berhasil",
+      "apartment": "Tempat singgah baru",
+      "apartmentRented": "Hunian baru disewakan",
+      "homeLevel": "Rumah level {{level}}",
+      "cost": "Seharga {{cost}}"
+    },
+    "firstHome": {
+      "bed": {
+        "title": "Tempat tidur",
+        "description": "Untuk memulihkan diri di rumah"
+      },
+      "chest": {
+        "title": "Peti",
+        "description": "Untuk menyimpan barangmu dengan aman"
+      },
+      "apartments": {
+        "title": "Hunian di kota lain",
+        "description": "Dijual oleh notaris: petimu dan tempat tidur, di setiap kota tempat kamu memilikinya"
+      }
+    },
+    "apartmentBenefits": {
+      "rent": {
+        "title": "Uang sewa {{rent}} per hari",
+        "description": "Notaris membayarkannya begitu terkumpul {{min}}"
+      },
+      "payback": {
+        "title": "Balik modal dalam {{days}} hari",
+        "description": "Setelah itu, setiap uang sewa adalah untung bersih"
+      },
+      "chest": {
+        "title": "Peti rumahmu",
+        "description": "Simpan dan ambil barangmu di sini juga"
+      },
+      "cooking": {
+        "title": "Tungkumu",
+        "description": "Memasak di sini seperti di rumah"
+      },
+      "bed": {
+        "title": "Tempat tidur untuk memulihkan diri",
+        "description": "Senyaman tempat tidur di rumah level {{level}} paling tinggi"
+      },
+      "laterRent": {
+        "title": "Uang sewa jika kamu pindah ke sini",
+        "description": "{{rent}} per hari begitu rumahmu ada di kota ini"
+      }
+    },
+    "upgradeChanges": {
+      "chest": {
+        "title": "Peti",
+        "description": "Untuk menyimpan barang-barangmu"
+      },
+      "biggerChest": {
+        "title": "Peti lebih besar",
+        "description": "Lebih banyak tempat untuk barangmu"
+      },
+      "inventoryBonus": {
+        "title": "Inventaris lebih besar",
+        "description": "Slot tambahan, untuk selamanya"
+      },
+      "upgradeItemStation": {
+        "title": "Meja kerja",
+        "description": "Untuk meningkatkan senjata dan zirahmu"
+      },
+      "betterUpgradeItemStation": {
+        "title": "Meja kerja lebih baik",
+        "description": "Untuk meningkatkan senjata dan zirah yang lebih kuat"
+      },
+      "betterBed": {
+        "title": "Tempat tidur lebih baik",
+        "description": "Untuk tidur yang lebih memulihkan"
+      },
+      "garden": {
+        "title": "Kebun",
+        "description": "Untuk menanam tanaman"
+      },
+      "biggerGarden": {
+        "title": "Kebun lebih besar",
+        "description": "Untuk menanam lebih banyak tanaman"
+      },
+      "betterGardenEarth": {
+        "title": "Tanah lebih subur",
+        "description": "Agar tanaman tumbuh lebih cepat"
+      },
+      "cookingStation": {
+        "title": "Tungku",
+        "description": "Untuk membuat ramuan dan makanan peliharaan"
+      },
+      "betterCookingStation": {
+        "title": "Tungku lebih baik",
+        "description": "Dengan lebih banyak slot memasak"
+      }
+    },
+    "resumeRoad": "Keluar dari kota",
+    "titles": {
+      "eyebrow": "Kamu sedang di kota",
+      "housing": "Tempat tinggalmu",
+      "services": "Layanan",
+      "shops": "Toko",
+      "missions": "Misi",
+      "guild": "Guild",
+      "meals": "Makanan",
+      "rooms": "Kamar",
+      "actions": "Tindakan",
+      "yourHome": "Rumahmu",
+      "apartments": "Hunian",
+      "homeServices": "Layanan di rumahmu",
+      "garden": "Kebun",
+      "enchantmentTransfer": "Pindahkan mantra",
+      "freeDisenchant": "Hapus mantra gratis",
+      "anvil": "Di atas landasan",
+      "station": "Di atas meja kerja",
+      "recycling": "Untuk dibongkar",
+      "eligibleEquipment": "Perlengkapanmu yang memenuhi syarat"
+    },
+    "subtitles": {
+      "homeScreen": "Tempat yang damai untuk menyiapkan petualangan berikutnya",
+      "bed": "Pulihkan nyawamu gratis di tempat tidurmu",
+      "chest": "Simpan perlengkapan dan tanamanmu",
+      "guildDomainNew": "Toko, penampungan, dan gudang untuk seluruh guild",
+      "guildDomainMove": "Kas guild membayar kepindahan ke kota ini",
+      "chestItems": "{{count}} objek",
+      "chestItems_other": "{{count}} objek",
+      "garden": "Tanam, siram, dan panen tanamanmu",
+      "upgradeStation": "Tingkatkan perlengkapanmu dengan sumber daya di rumah",
+      "cookingScreen": "Siapkan resep dan kelola tungkumu",
+      "cooking": "Tungku level {{level}}",
+      "homeDetails": "Rumah level {{level}} · {{services}}",
+      "apartmentDetails": "Apartemen · {{services}}",
+      "mealDetails": "Energi +{{energy}} {emote:unitValues.energy}",
+      "mealUseless": "Energimu sudah penuh",
+      "roomDetails": "Nyawa +{{health}} {emote:unitValues.health}",
+      "notary": "Beli, tingkatkan, atau pindahkan tempat tinggal",
+      "buyHome": "Rumah pertamamu, di kota ini",
+      "upgradeHome": "Lebih nyaman, dengan layanan baru di rumahmu",
+      "moveHome": "Rumahmu berpindah ke kota ini",
+      "buyApartmentRented": "Langsung disewakan: memberimu uang setiap hari",
+      "buyApartmentFoothold": "Tempat singgah: petimu dan tempat tidur, di sini juga",
+      "notaryRent": "Uang sewa {{amount}} menantimu",
+      "noActions": "Tidak ada tindakan yang tersedia saat ini.",
+      "disenchantDetails": "{{enchantment}} · hapus mantra",
+      "enchantmentTransferDetails": "{{enchantment}} · ke {{target}}",
+      "exitStayScore_one": "Setidaknya {{count}} poin terjamin saat kamu berangkat",
+      "exitStayScore_other": "Setidaknya {{count}} poin terjamin saat kamu berangkat",
+      "catchUpSleep": "Menebus kurang tidur selama {{time}}",
+      "veilSetting": "Selubung Brann menunggu kristalnya"
+    },
+    "enchantmentEffects": {
+      "pvpAttack": "Seranganmu lebih kuat terhadap pemain lain, hingga +{{targetedAttackPercent, number}}% di level III. Tidak berpengaruh pada monster.",
+      "pveAttack": "Seranganmu lebih kuat terhadap monster, hingga +{{targetedAttackPercent, number}}% di level III. Tidak berpengaruh pada pemain lain.",
+      "allAttack": "Semua seranganmu lebih kuat, hingga +{{attackPercent, number}}% di level III.",
+      "defense": "Kamu menerima lebih sedikit kerusakan, hingga −{{damageTakenPercent, number}}% di level III.",
+      "speed": "Kecepatanmu bertambah, hingga +{{speedPercent, number}}% di level III.",
+      "maxEnergy": "Energi maksimummu bertambah, hingga +{{energyPercent, number}}% di level III.",
+      "baseBreath": "Kamu memulai pertarungan dengan lebih banyak napas, hingga +{{baseBreath, number}} di level II.",
+      "maxBreath": "Napas maksimummu bertambah {{maxBreath, number}}.",
+      "burnedDamage": "Luka bakarmu {{alterationDamagePercent, number}}% lebih kuat, dan kamu menahan {{alterationResistancePercent, number}}% kerusakan beku.",
+      "frozenDamage": "Bekumu {{alterationDamagePercent, number}}% lebih kuat, dan kamu menahan {{alterationResistancePercent, number}}% kerusakan luka bakar.",
+      "poisonedDamage": "Racunmu {{alterationDamagePercent, number}}% lebih kuat, dan kamu menahan {{alterationResistancePercent, number}}% kerusakan racun."
+    },
+    "enchantmentCatalog": {
+      "title": "Katalog mantra",
+      "attack": "Serangan I sampai III",
+      "attackDetails": "Hingga +{{attackPercent, number}}% kerusakan · senjata",
+      "pvpPveAttack": "Serangan PvP dan PvE I sampai III",
+      "pvpPveAttackDetails": "Hingga +{{targetedAttackPercent, number}}% terhadap pemain atau monster · senjata",
+      "defense": "Pertahanan I sampai III",
+      "defenseDetails": "Hingga −{{damageTakenPercent, number}}% kerusakan yang diterima · zirah",
+      "speed": "Kecepatan I sampai III",
+      "speedDetails": "Hingga +{{speedPercent, number}}% kecepatan · zirah",
+      "energy": "Energi maks I sampai III",
+      "energyDetails": "Hingga +{{energyPercent, number}}% energi · zirah",
+      "breath": "Napas awal I sampai II dan napas maks",
+      "breathDetails": "+{{baseBreath, number}} napas awal, +{{maxBreath, number}} napas maksimum",
+      "elemental": "Aspek api, es, atau bisa",
+      "elementalDetails": "+{{alterationDamagePercent, number}}% kerusakan dari efek status dan +{{alterationResistancePercent, number}}% ketahanan"
+    },
+    "garden": {
+      "plot": "Petak {{slot}}",
+      "plotPlant": "Petak {{slot}} · {{plant}}",
+      "empty": "Kosong · bisa ditanami benih",
+      "ready": "Siap dipanen",
+      "readyIn": "Siap dalam {{time}}",
+      "emptyNeedsSeed": "Petak kosong. Untuk menanam, kamu butuh benih: tukang kebun kadang menjualnya di jalan."
+    },
+    "station": {
+      "homeLevel": "Meja kerjamu hanya sampai level {{max}}",
+      "rarity": "Terlalu berharga untuk meja kerjamu",
+      "homeLevelStory": {
+        "eyebrow": "Level {{level}} tercapai",
+        "title": "Di luar kemampuan meja kerjamu",
+        "description": "Meja kerjamu tidak bisa melampaui level {{max}}. Rumah yang lebih besar bisa berbuat lebih banyak, dan pandai besi di kota-kota sanggup melangkah lebih jauh."
+      },
+      "rarityStory": {
+        "eyebrow": "Perlengkapan terlalu berharga",
+        "title": "Di luar jangkauan meja kerjamu",
+        "description": "Meja kerjamu hanya menangani perlengkapan hingga kelangkaan {{rarity}}. Rumah yang lebih besar bisa menerima lebih banyak, dan pandai besi di kota-kota menerima semua perlengkapan."
+      },
+      "empty": "Meja kerja menunggu perlengkapanmu",
+      "nothingHeld": "Kamu tidak punya senjata atau zirah untuk ditingkatkan.",
+      "maxLevel": "Hingga level",
+      "maxRarity": "Kelangkaan maksimum"
+    },
+    "scrap": {
+      "subtitle_one": "Level {{level}} · menghasilkan {{count}} material",
+      "subtitle_other": "Level {{level}} · menghasilkan {{count}} material",
+      "dismantle": "Bongkar perlengkapan",
+      "definitive": "Pembongkaran bersifat permanen: perlengkapan akan hancur.",
+      "enchanted": "Bermantra: hapus mantranya dulu",
+      "enchantedStory": {
+        "eyebrow": "Perlengkapan bermantra",
+        "title": "Gorim menolak menyentuhnya",
+        "description": "Membongkarnya akan menghancurkan mantranya. Minta dulu pandai besi melepasnya, atau gratis lewat Mernil, juru mantra keliling, lalu bawa kembali ke Gorim."
+      },
+      "empty": "Meja kerja Gorim tetap kosong",
+      "nothingRecyclable": "Hanya senjata dan zirah cadangan tanpa mantra yang bisa dibongkar.",
+      "recycled": {
+        "eyebrow": "Gorim telah membongkar perlengkapanmu",
+        "description_one": "{{count}} material masuk ke cadanganmu",
+        "description_other": "{{count}} material masuk ke cadanganmu"
+      }
+    },
+    "anvil": {
+      "itemLevel": "Level {{level}}",
+      "royalOnly": "Level {{level}}: pandai besi tidak bisa melangkah lebih jauh, hanya pandai besi kerajaan yang mampu.",
+      "maxed": "Level maksimum",
+      "empty": "Landasan tetap dingin",
+      "nothingHeld": "Kamu tidak punya senjata atau zirah untuk dipercayakan kepada pandai besi.",
+      "subtitleReady": "Level {{from}} → {{to}} · material lengkap",
+      "subtitleMissing_one": "Level {{from}} → {{to}} · kurang {{count}} material",
+      "subtitleMissing_other": "Level {{from}} → {{to}} · kurang {{count}} material",
+      "levels": "Level",
+      "before": "Sebelum",
+      "after": "Sesudah",
+      "fee": "Biaya pandai besi",
+      "gemFee": "Tambahan permata",
+      "materialsOffer_one": "Kamu kekurangan {{count}} material: kumpulkan sendiri, atau biarkan pandai besi menjualnya kepadamu seharga {{price}}.",
+      "materialsOffer_other": "Kamu kekurangan {{count}} material: kumpulkan sendiri, atau biarkan pandai besi menjualnya kepadamu seharga {{price}}.",
+      "materialsMissing_one": "Kamu kekurangan {{count}} material: kumpulkan dulu untuk peningkatan ini.",
+      "materialsMissing_other": "Kamu kekurangan {{count}} material: kumpulkan dulu untuk peningkatan ini.",
+      "upgrade": "Tingkatkan",
+      "upgradeFor": "Tingkatkan · {{price}}",
+      "buyAndUpgrade": "Beli material dan tingkatkan · {{price}}",
+      "royalOnlyStory": {
+        "eyebrow": "Level {{level}} tercapai",
+        "title": "Di luar keahlian pandai besi",
+        "description": "Pandai besi telah membawa perlengkapan ini sejauh kemampuannya. Hanya pandai besi kerajaan, di kastel, yang bisa membawanya ke level {{nextLevel}}, dengan imbalan beberapa permata."
+      },
+      "maxedStory": {
+        "eyebrow": "Level maksimum",
+        "title": "Perlengkapan di puncak kejayaannya",
+        "description": "Tak ada perajin di kerajaan ini yang bisa membuatnya lebih kuat: tinggal membuatnya bersinar dalam pertarungan."
+      }
+    },
+    "upgraded": {
+      "home": "Perlengkapan ditingkatkan",
+      "blacksmith": "Pandai besi telah menuntaskan karyanya",
+      "royalBlacksmith": "Mahakarya pandai besi kerajaan",
+      "level": "Level {{level}} tercapai",
+      "levelForCost": "Level {{level}} tercapai seharga {{cost}}",
+      "levelForCostAndGems": "Level {{level}} tercapai seharga {{cost}} dan {{gems}}"
+    },
+    "labels": {
+      "home": "Rumahmu",
+      "apartment": "Hunianmu",
+      "bed": "Tempat tidur",
+      "manageHome": "Kelola rumah",
+      "chest": "Peti",
+      "cooking": "Dapur",
+      "garden": "Kebun",
+      "upgradeStation": "Meja kerja perlengkapan",
+      "enchanter": "Juru mantra",
+      "blacksmith": "Pandai besi",
+      "scrapDealer": "Tukang rongsok",
+      "royalBlacksmith": "Pandai besi kerajaan",
+      "guildDomain": "Wilayah guild",
+      "inn": "{{name}}"
+    },
+    "summary": {
+      "energy": "Energi",
+      "health": "Nyawa",
+      "level": "Level saat ini",
+      "homeType": "Jenis tempat tinggal",
+      "apartment": "Hunian",
+      "mainHome": "Rumah utama",
+      "cooking": "dapur",
+      "upgradeableItems": "Perlengkapan yang bisa ditingkatkan",
+      "bed": "tempat tidur",
+      "chest": "peti",
+      "garden": "kebun",
+      "forge": "bengkel",
+      "apartments": "Hunian yang dimiliki",
+      "rents": "Uang sewa",
+      "enchantment": "Mantra hari ini",
+      "compatibleWith": "Cocok untuk",
+      "price": "Biaya",
+      "discount": "Diskon penyihir",
+      "money": "Uangmu",
+      "status": "Status",
+      "playerLevel": "Levelmu",
+      "gems": "Permata",
+      "guild": "Guild",
+      "guildLevel": "Level guild",
+      "treasury": "Perbendaharaan",
+      "buildings": "Bangunan",
+      "buildingLevels": "Toko {{shop}} · penampungan {{shelter}} · gudang {{pantry}} · menageri {{training}} · perekrutan {{recruitment}}",
+      "foodStock": "Persediaan makanan",
+      "foodStockDetails": "Camilan {{common}} · daging {{carnivorous}} · salad {{herbivorous}} · sup pamungkas {{ultimate}}",
+      "domain": "Wilayah didirikan",
+      "domainCost": "Biaya wilayah"
+    },
+    "status": {
+      "not_worthy": "Level yang dibutuhkan belum tercapai",
+      "items_too_low": "Tidak ada perlengkapan yang memenuhi syarat",
+      "all_maxed": "Perlengkapan sudah maksimal",
+      "ready": "Peningkatan tersedia"
+    },
+    "locks": {
+      "missingMoney": "Kamu kekurangan {{amount}}.",
+      "guildTreasury": "Perbendaharaan guild tidak cukup untuk {{amount}} yang diminta.",
+      "missingMaterials": "Materialmu kurang untuk peningkatan ini.",
+      "nothingToHarvest": "Tidak ada tanaman yang siap dipanen.",
+      "alreadyWatered": "Kebun baru saja disiram.",
+      "nothingToCompost": "Tidak ada tanaman untuk dikompos.",
+      "notRented": "Tidak menghasilkan apa-apa: ini tempat singgahmu selama rumahmu ada di kota lain.",
+      "rentTooLow": "Uang sewa terkumpul {{current}}, butuh {{min}} untuk mengambilnya.",
+      "apartmentRequiresHome": "Kamu harus punya rumah lebih dulu.",
+      "homeElsewhere": "Rumahmu ada $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name).",
+      "homeElsewhereApartment": "Rumahmu ada $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). Dengan hunian di sini, kamu bisa memakai petinya dan sebuah tempat tidur.",
+      "playerLevel": "Kamu harus mencapai level {{level}} untuk peningkatan ini.",
+      "homeMaxLevel": "Rumahmu sudah di level maksimum.",
+      "mealCooldown": "Makan berikutnya dalam {{time}}.",
+      "roomCooldown": "Malam berikutnya dalam {{time}}.",
+      "healthFull": "Nyawamu sudah maksimal.",
+      "unavailable": "Tindakan ini tidak tersedia untuk saat ini."
+    },
+    "notes": {
+      "royalBlacksmith": "Pandai besi kerajaan adalah satu-satunya perajin yang mampu membawa perlengkapan ke level {{level}}.",
+      "enchanter": "Mernil berpindah kota setiap hari dan hanya menawarkan satu mantra per hari. Dia juga menghapus mantra dari perlengkapanmu secara gratis.",
+      "inn": "Makanan tersedia setiap {{mealHours}} jam dan kamar setiap {{roomHours}} jam.",
+      "garden": "Kebun bisa disiram setiap {{hours}} jam. Dari jauh, kebun hanya bisa dipanen.",
+      "notary": "Setiap kota menerapkan koefisien harganya sendiri untuk tempat tinggal.",
+      "guildDomain": "Wilayah ini menaungi toko, penampungan, gudang, dan menageri guild-mu.",
+      "guildFoodShop": "Seorang pedagang keliling menawarkan makanan peliharaan, dibayar dari perbendaharaan guild-mu.",
+      "homeBed": "Hanya satu malam setiap {{hours}} jam, di sini atau di penginapan."
+    },
+    "reactions": {
+      "enchant": "Temui juru mantra",
+      "buyHome": "Beli rumah",
+      "upgradeHome": "Tingkatkan rumah",
+      "moveHome": "Pindahkan rumah",
+      "home": "Pulang ke rumah",
+      "bed": "Istirahat di rumah",
+      "closeChest": "Tutup peti",
+      "upgradeItem": "Tingkatkan perlengkapan",
+      "blacksmith": "Pergi ke pandai besi",
+      "blacksmithUpgrade": "Tingkatkan perlengkapan",
+      "enchantmentTransfer": "Pindahkan mantra",
+      "enchanterDisenchant": "Minta hapus mantra",
+      "scrapDealer": "Pergi ke tukang rongsok",
+      "recycle": "Daur ulang perlengkapan",
+      "royalBlacksmith": "Pergi ke pandai besi kerajaan",
+      "royalBlacksmithUpgrade": "Tingkatkan perlengkapan ke level {{level}}",
+      "gardenHarvest": "Panen kebun",
+      "gardenWater": "Siram kebun",
+      "gardenCompost": "Komposkan tanaman ({{quantity}})",
+      "guildDomain": "Kunjungi wilayah guild",
+      "guildNotary": "Temui notaris guild",
+      "apartmentBuy": "Beli hunian",
+      "claimRent": "Ambil uang sewa",
+      "veilSetting": "Minta pasang kristal selubung",
+      "doctor": "Temui dokter",
+      "repayDebt": "Lunasi utangmu"
+    },
+    "actions": {
+      "home": "Pergi ke rumahmu",
+      "notary": "Temui notaris",
+      "back": "Kembali",
+      "close": "Tutup"
+    },
+    "shop": {
+      "title": "Toko",
+      "description": "Pilih barang. Harga dan jumlahnya ditampilkan sebelum konfirmasi.",
+      "item": "Beli {{amount}} × {{item}} seharga {{price}}",
+      "dailyPotion": "Ramuan hari ini",
+      "buyItem": "Beli {{item}}",
+      "close": "Tutup toko",
+      "slotsLeft": "Masih ada {{count}} slot tersedia dari {{limit}}",
+      "slotsLeft_other": "Masih ada {{count}} slot tersedia dari {{limit}}",
+      "tokens": "Token",
+      "balance": {
+        "money": "Uangmu",
+        "gem": "Permatamu"
+      },
+      "gemRate": "Kurs permata hari ini",
+      "moneyMouthBadgeInfo": "Kamu akan menerima lencana ini secara otomatis setelah membayar. Untuk informasi lebih lanjut tentang lencana, lihat {command:badges}.",
+      "stock_zero": "Habis",
+      "stock_one": "Stok {{count}}",
+      "stock_other": "Stok {{count}}",
+      "soldOut": "Habis untuk hari ini, kembalilah besok.",
+      "perUnit": "per buah",
+      "amount": "×{{amount, number}}",
+      "bundles": "Per paket: {{amounts}}",
+      "quantity": "Jumlah",
+      "fields": {
+        "price": "Harga",
+        "lotPrice": "Harga paket",
+        "after": "Setelah pembelian"
+      },
+      "buyFor": "Beli seharga {{price}}",
+      "takeFree": "Ambil gratis",
+      "skipMission": {
+        "eyebrow": "Ganti misi",
+        "title": "Misi mana yang diganti?",
+        "description": "Misi yang dipilih akan ditinggalkan, dan misi baru yang diundi acak menggantikannya.",
+        "list": "Misi yang sedang berjalan",
+        "warning": "Kemajuannya akan hilang, dan misi penggantinya tidak bisa dipilih.",
+        "confirm": "Ganti misi ini"
+      },
+      "buySlot": {
+        "eyebrow": "Slot baru",
+        "title": "Cadangan mana yang diperbesar?",
+        "description": "Slot dibayar lalu ditambahkan ke kategori yang dipilih.",
+        "list": "Kategori inventaris",
+        "confirm": "Tambahkan slot di sini"
+      },
+      "result": {
+        "eyebrow": "Di meja kasir",
+        "done": "Transaksi berhasil",
+        "refused": "Transaksi ditolak"
+      },
+      "remedies": "Obat",
+      "remediesSoldOut": "Apoteker tidak akan menjualnya lagi kepadamu minggu ini.",
+      "customerRank": "Tarif {{rank}}",
+      "gemLotRate": "Kurs hari ini · {{gems}} permata"
+    },
+    "checkup": {
+      "eyebrow": "Konsultasi dokter hewan",
+      "noPet": "Tidak ada peliharaan untuk diperiksa",
+      "noPetDescription": "Dokter hewan menutup tasnya: kamu tidak punya teman untuk diperiksakan.",
+      "continue": "Lanjutkan",
+      "fedFor": "kenyang selama {{duration}}",
+      "secondFightEffect": "**Efek pertarungan kedua**: {{comment}}",
+      "noPreferences": "Dokter hewan menemukan daya adaptasi yang luar biasa pada peliharaanmu: dia bisa menyesuaikan diri dengan segala medan tanpa kesulitan berarti.",
+      "headers": {
+        "diagnosis": "Diagnosis",
+        "vitals": "Tanda vital",
+        "feeding": "Makanan",
+        "combat": "Pertarungan",
+        "expeditions": "Ekspedisi",
+        "dwarf": "Pertemuan"
+      },
+      "labels": {
+        "lovePoints": "Kasih sayang",
+        "lovePointsGained": "Kasih sayang didapat",
+        "force": "Kekuatan",
+        "speed": "Kecepatan",
+        "diet": "Pola makan",
+        "feedInterval": "Jeda antar makan",
+        "appetite": "Nafsu makan",
+        "liked": "{emote:expedition.liked} Betah di",
+        "disliked": "{emote:expedition.disliked} Waspada di",
+        "abilities": "Kemampuan"
+      },
+      "advice": "**{{pet}}** {{advice}}"
+    },
+    "care": {
+      "missingHealth_one": "Nyawamu kurang {{count, number}} poin.",
+      "missingHealth_other": "Nyawamu kurang {{count, number}} poin.",
+      "healed": "Nyawamu pulih sepenuhnya",
+      "paid": "Konsultasi dibayar {{price}}.",
+      "offerChanged": "Penawaran ini sudah tidak berlaku",
+      "inventoryFull": "Inventarismu penuh",
+      "nothingSpent": "Tidak ada yang dibelanjakan.",
+      "enchanted": "Mantra terpasang"
+    },
+    "debt": {
+      "owed": "Utang {{debt}}: uangmu dibekukan.",
+      "settles": "Melunasi utangmu dan mencairkan uangmu",
+      "leaves": "Masih akan tersisa {{debt}} untuk dilunasi",
+      "noMoney": "Kamu tidak membawa sekeping koin pun.",
+      "settled": "Utang lunas",
+      "partlyRepaid": "Kamu membayar {{repaid}}",
+      "unfrozen": "Uangmu kembali menjadi milikmu.",
+      "left": "Masih tersisa {{debt}} yang harus dilunasi agar uangmu cair."
+    },
+    "guildDomainRelocation": "Pilih kotamu dengan cermat: memindahkan wilayah nanti menghabiskan {{cost}} dari perbendaharaan, dan bangunannya hanya bisa dibangun di tempat.",
+    "disenchantDefinitive": "Ini permanen: mantranya akan hilang.",
+    "moveRent": {
+      "stops": "Apartemenmu $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) tidak lagi disewakan: tidak akan menghasilkan apa-apa lagi.",
+      "deducted": "Uang sewanya yang tertunda akan dipotong dari harga, hingga {{amount}}.",
+      "lost": "Uang sewanya yang tertunda, {{amount}}, akan hangus."
+    }
+  },
+  "pet": {
+    "name": "{{icon}} {{name}}",
+    "management": {
+      "title": "Kelola peliharaan",
+      "transfer": "Pindahkan",
+      "free": "Lepas peliharaan",
+      "shelter": "Penampungan guild",
+      "emptyShelter": "Tidak ada peliharaan di penampungan.",
+      "boardersTitle": "Penghuni",
+      "shelterFull": "Penampungan sudah penuh.",
+      "noOwnPet": "Kamu tidak punya peliharaan",
+      "boarders": "{{count}} penghuni di penampungan",
+      "boarders_other": "{{count}} penghuni di penampungan",
+      "transferHint": "Peliharaan yang dititipkan di penampungan tetap bisa diambil oleh seluruh anggota guild.",
+      "confirmTransfer": "Konfirmasi pemindahan ini",
+      "irreversible": "Pelepasan ini permanen. Peliharaan tidak akan bisa diambil kembali.",
+      "ownPet": "Peliharaanmu",
+      "deposit": "Titipkan {{pet}} di penampungan",
+      "withdraw": "Adopsi {{pet}}",
+      "switch": "Tukar dengan {{pet}}",
+      "freePet": "Lepas {{pet}}",
+      "confirmFree": "Lepas selamanya",
+      "depositedToast": "{{pet}} masuk ke penampungan.",
+      "withdrawnToast": "{{pet}} kini mengikutimu.",
+      "switched": "{{oldPet}} tinggal di penampungan, {{newPet}} mengikutimu.",
+      "freed": "{{pet}} kembali bebas.",
+      "freedShelter": "{{pet}} telah meninggalkan penampungan untuk selamanya.",
+      "meat": "Daging telah ditambahkan ke gudang guild.",
+      "cooldown": "Kamu bisa melepas peliharaan lagi dalam {{duration}}.",
+      "probation": "Kamu baru saja bergabung dengan guild: kamu bisa mengadopsi atau menukar peliharaan penampungan dalam {{duration}}.",
+      "freeProbation": "Kamu baru saja bergabung dengan guild: kamu bisa melepas peliharaan penampungan dalam {{duration}}.",
+      "missingMoney": "Kamu kekurangan {{money}} untuk pelepasan ini.",
+      "available": "Peliharaanmu bisa dilepas.",
+      "outcomes": {
+        "transfer": "Pemindahan selesai",
+        "probation": "Masa percobaan",
+        "freed": "Peliharaan dilepas",
+        "freeStatus": "Pelepasan tidak tersedia",
+        "error": "Tindakan terhenti",
+        "sold": "Penjualan selesai",
+        "salePrice": "Harga tidak valid",
+        "saleFunds": "Dana tidak cukup"
+      },
+      "errors": {
+        "busy": "Anggota lain sedang menggunakan penampungan.",
+        "cancelled": "Tindakan dibatalkan.",
+        "changed": "Keadaan peliharaan atau salah satu peserta telah berubah. Silakan coba lagi.",
+        "noPet": "Tidak ada peliharaan yang tersedia untuk tindakan ini.",
+        "feisty": "Tindakan ini tidak bisa dilakukan dengan peliharaan yang galak.",
+        "expedition": "Peliharaan ini sedang berekspedisi.",
+        "noGuild": "Kamu harus menjadi anggota guild untuk menjual peliharaan.",
+        "self": "Kamu tidak bisa membeli peliharaanmu sendiri.",
+        "sameGuild": "Pembeli berada di guild yang sama dengan penjual.",
+        "hasPet": "Pembeli sudah punya peliharaan.",
+        "ownerOnly": "Hanya penjual yang bisa membatalkan penawaran ini.",
+        "noBuyer": "Tidak ada pembeli yang bisa menanggapi penawaran ini."
+      }
+    },
+    "powers": {
+      "expedition": "Peliharaan yang sedang berekspedisi tidak ikut bertarung."
+    },
+    "sale": {
+      "title": "Jual peliharaan",
+      "offerTitle": "Penjualan peliharaan",
+      "rank": "Peringkat pembeli",
+      "price": "Harga jual",
+      "offer": "Tawarkan penjualan",
+      "seller": "Penjual",
+      "buyer": "Pembeli",
+      "waiting": "Menunggu jawaban pembeli.",
+      "buy": "Beli peliharaan",
+      "cancel": "Batalkan penjualan",
+      "refuse": "Tolak penawaran",
+      "badPrice": "Harga harus antara {{min}} dan {{max}}.",
+      "missingMoney": "Pembeli kekurangan {{money}}.",
+      "sold": "Penjualan {{pet}} selesai.",
+      "terms": "Uang hasil penjualan masuk ke perbendaharaan guild-mu, dikurangi komisi. Kamu sendiri tidak mendapat apa-apa.",
+      "buyerTerms": "Pembeli harus berada di benua, tanpa peliharaan maupun utang, di luar guild-mu, dan mampu membayar."
+    },
+    "care": {
+      "caress": "Belai",
+      "feed": "Beri makan",
+      "rename": "Ganti nama",
+      "sell": "Jual",
+      "feedPet": "Beri makan {{pet}}",
+      "notHungryUntil": "{{pet}} belum lapar, dia bisa makan lagi dalam {{time}}.",
+      "price": "Harga",
+      "enough": "{{pet}} sudah cukup dimanja dan menjauh sejenak.",
+      "newNickname": "Nama panggilan baru",
+      "save": "Simpan",
+      "clear": "Hapus nama panggilan",
+      "invalidNickname": "Nama panggilan ini tidak valid. Nama harus mengandung huruf, tanpa karakter khusus maupun spasi berulang.",
+      "renamed": "Peliharaanmu kini bernama {{nickname}}.",
+      "cleared": "Nama panggilan peliharaanmu telah dihapus."
+    },
+    "feed": {
+      "food": "{{food}} · Gudang: {{amount}} / {{max}}",
+      "storage": "Gudang guild: {{amount}} / {{max}}",
+      "unavailable": "Pemberian makan terhenti",
+      "continue": "Kembali ke peliharaanku",
+      "empty": {
+        "title": "Mangkuknya tetap kosong",
+        "description": "{{pet}} mengendus mangkuknya, lalu menatapmu dengan kecewa: gudang guild tak punya satu porsi pun lagi untuk diberikan.",
+        "refill": "Gudang terisi berkat gudang makanan di wilayah guild, yang menghasilkan porsi makanan setiap hari setelah dibangun, dan berkat pedagang guild, yang menjualnya di kota."
+      },
+      "errors": {
+        "expedition": "Peliharaanmu sedang berekspedisi.",
+        "emptyStorage": "Makanan ini sudah tidak tersedia di gudang guild."
+      }
+    },
+    "eyebrow": "Peliharaanmu",
+    "noPet": "Belum ada peliharaan yang menemanimu saat ini",
+    "absent": {
+      "title": "Belum ada siapa pun di sisimu… untuk saat ini",
+      "description": "Belum ada teman yang berbagi perjalanan denganmu. Padahal jalan-jalan kerajaan penuh dengan makhluk yang mencari tuan.",
+      "where": "Di mana menemukan teman",
+      "roadHint": "Kadang seekor hewan liar berpapasan dengan pengelana dan memutuskan untuk mengikutinya.",
+      "shelterHint": "Peliharaan yang ditampung di penampungan guild-mu hanya menunggu sebuah keluarga.",
+      "shelterNoGuild": "Guild menampung peliharaan di penampungannya: bergabunglah dengan salah satunya untuk mengadopsi.",
+      "visitShelter": "Kunjungi penampungan",
+      "continue": "Kembali ke petualangan"
+    },
+    "fields": {
+      "nickname": "Nama panggilan"
+    }
+  },
+  "map": {
+    "title": "Peta",
+    "image": "Peta dunia dan posisi karakter",
+    "expand": "Perbesar peta",
+    "expandHint": "Sentuh peta untuk membukanya, lalu cubit untuk memperbesar.",
+    "imageError": "Peta gagal dimuat.",
+    "position": "Posisi",
+    "destination": "Tujuan"
+  },
+  "death": {
+    "eyebrow": "Petualangan terhenti",
+    "description": "Kamu bisa berangkat lagi sekarang, atau tetap beristirahat untuk memulihkan tenaga.",
+    "comeback": "Saat kembali",
+    "journey": "Perjalanan yang sedang ditempuh harus diulang dari titik awalnya.",
+    "rest": "Makin lama kamu beristirahat, makin banyak nyawa yang pulih.",
+    "cost": "Kembali berpetualang membutuhkan poin dan biaya perbaikan perlengkapanmu.",
+    "seeTerms": "Lihat syarat untuk kembali",
+    "terms": {
+      "title": "Lanjutkan perjalanan?",
+      "health": "Nyawa saat kembali",
+      "fullRecoveryIn": "Nyawa penuh dalam {{time}} jika kamu tetap beristirahat.",
+      "recovered": "Nyawamu sudah pulih sepenuhnya.",
+      "lostScore": "Poin hilang",
+      "repairBill": "Perbaikan perlengkapan",
+      "paidMoney": "Diambil dari uangmu",
+      "debtAdded": "Ditambahkan ke utangmu pada notaris",
+      "debtErased": "Dihapus, melebihi utang maksimum",
+      "debt": "Utang setelah kembali",
+      "alteration": "Efek yang akan berlanjut saat kamu kembali: {{alteration}}.",
+      "accept": "Berangkat sekarang",
+      "changed": "Biaya untuk kembali telah berubah, tidak ada yang diambil. Lihat syarat yang baru.",
+      "frozenTitle": "Uangmu akan dibekukan"
+    }
+  },
+  "welcome": {
+    "eyebrow": "Petualangan baru",
+    "title": "Selamat datang di Crownicles",
+    "description": "Karaktermu berangkat bertualang dan mengembara dari kota ke kota. Di jalan, pertemuan, harta karun, dan bahaya menantinya, dan membuatnya makin kuat seiring waktu.",
+    "rhythm": "Perjalanan terus berlanjut meski aplikasi ditutup: kembalilah secara rutin untuk membuat laporan dan mengetahui apa yang terjadi.",
+    "road": "Jalan dari desa menuju kastel",
+    "depart": "Berangkat bertualang"
+  },
+  "journey": {
+    "unlocked": "Baru",
+    "unlockedAtLevel": "Level {{level}} tercapai",
+    "discover": "Lihat",
+    "later": "Nanti saja",
+    "features": {
+      "profile": {
+        "title": "Karaktermu",
+        "unlocked": "Statistik, kemajuan, dan inventaris: semua yang dibawa karaktermu kini menantimu di tab baru ini."
+      },
+      "classes": {
+        "title": "Kelas",
+        "unlocked": "Setiap kelas membentuk caramu bertarung. Pilih yang paling cocok denganmu."
+      },
+      "fights": {
+        "title": "Arena",
+        "unlocked": "Tantang petualang lain, raih kejayaan, dan naiki tangga liga. Kemenangan pertamamu sudah menanti."
+      },
+      "guild": {
+        "title": "Guild",
+        "unlocked": "Bergabunglah dengan guild atau dirikan guild-mu sendiri: bersama-sama, kalian akan membangun wilayah dan menghadapi tantangan setiap hari."
+      },
+      "pet": {
+        "title": "Peliharaanmu",
+        "unlocked": "Teman pertamamu telah bergabung: rawatlah dia baik-baik, dia bertarung di sisimu dan pergi berekspedisi."
+      }
+    }
+  },
+  "contest": {
+    "tips": {
+      "missions": "Raja memberikan misi kepada setiap peserta sayembara. Buka untuk melihat misi pertama dan hadiah yang menyertainya.",
+      "openMissions": "Lihat misiku",
+      "profile": "Tab baru ini menampilkan statistik, kemajuan, dan inventaris karaktermu. Di inventarislah kamu memasang item yang ditemukan di jalan dan meminum ramuanmu.",
+      "tokens": "Misi pertamamu memberimu beberapa token. Perjalanan berlangsung dalam waktu nyata, tetapi satu token bisa mempercepatmu menuju kelanjutan cerita: sentuh tombol Maju tepat di atas untuk langsung mencapai pemberhentian berikutnya.",
+      "occupied": "Beberapa kejadian butuh waktu. Kamu bisa mempersingkatnya dengan token, atau memanfaatkan saat ini untuk melihat misi dan inventarismu.",
+      "understood": "Mengerti",
+      "stayInCity": "Sang pemandu menyarankanmu tetap di kota untuk saat ini: toko serba ada menantimu, dan jalan baru selalu bisa ditempuh nanti.",
+      "help": "Panduan pengelana menjawab pertanyaan yang ada di benak semua peserta. Untuk menemukannya, buka tab $t(app:tabs.profile) di bagian bawah layar, lalu sentuh $t(app:profile.titles.guide). Itu juga misi raja berikutnya."
+    },
+    "fork": {
+      "eyebrow": "Di perjalanan",
+      "title": "Karaktermu terus berjalan tanpamu",
+      "description": "Dia akan tiba di {{destination}} sekitar {{arrival}}. Setiap pemberhentian siap kamu jelajahi, meski aplikasi ditutup.",
+      "continue": "Lanjutkan perjalanan",
+      "notify": "Beri tahu aku di setiap pemberhentian",
+      "notified": "Kamu akan diberi tahu begitu ada pemberhentian yang menantimu."
+    },
+    "seal": {
+      "eyebrow": "Segel kerajaan",
+      "title": "Ujian sayembara berhasil dilalui",
+      "description": "Raja memuji langkah pertamamu. Perjalanan yang sesungguhnya dimulai: setiap tujuan kini membutuhkan berjam-jam perjalanan, dan raja akan menyuratimu sepanjang minggu.",
+      "continue": "Lanjutkan petualangan"
+    },
+    "letter": {
+      "eyebrow": "Surat kerajaan · surat {{letter}} dari {{letters}}",
+      "title": "Sepucuk surat dari raja",
+      "rank": "Posisi di sayembara: {{rank, number}} dari {{rankedPlayers, number}}",
+      "continue": "Simpan surat"
+    },
+    "stopArrived": {
+      "title": "Sesuatu telah terjadi",
+      "subtitle": "Karaktermu melanjutkan perjalanan selama kamu pergi."
+    }
+  },
+  "utilities": {
+    "title": "Layanan pemain",
+    "unlock": "Bebaskan pemain",
+    "prisoner": "Pemain yang akan dibebaskan",
+    "prisonerRank": "Peringkat pemain yang akan dibebaskan",
+    "boat": "Naik ke kapal",
+    "result": "Hasil tindakan",
+    "moneyError": "Saldomu {{money}} tidak cukup untuk membayar jaminan ini.",
+    "respawned": "Kamu melanjutkan perjalanan dengan {{health, number}} / {{maxHealth, number}} poin nyawa.",
+    "boatJoined": "Kamu telah naik ke kapal. Perjalananmu menghasilkan {{score}} poin.",
+    "unlocked": "{{name}} telah dibebaskan.",
+    "errors": {
+      "alreadyAlive": "Karaktermu masih hidup.",
+      "noPlayer": "Pemain ini tidak ditemukan.",
+      "notJailed": "Pemain ini tidak sedang dipenjara.",
+      "self": "Kamu tidak bisa membayar jaminanmu sendiri.",
+      "cancelled": "Tindakan dibatalkan.",
+      "noGuild": "Kamu harus menjadi anggota guild.",
+      "tooManyRuns": "Kamu sudah mencapai batas perjalanan ke pulau minggu ini.",
+      "noMemberOnBoat": "Tidak ada anggota guild-mu yang tersedia di kapal.",
+      "notTravelling": "Kamu harus sedang dalam perjalanan untuk naik ke kapal.",
+      "noEnergy": "Energimu tidak cukup.",
+      "noGems": "Permatamu tidak cukup untuk penyeberangan ini."
+    },
+    "respawnedAlteration": "{{alteration}}: masih {{time}}.",
+    "respawnTitle": "Kembali bertualang",
+    "unlockHint": "Bayar jaminan pemain yang dipenjara untuk mengembalikan kebebasannya. Jumlahnya ditampilkan sebelum kamu mengonfirmasi.",
+    "free": "Bebaskan"
+  },
+  "battle": {
+    "story": {
+      "self": "Karaktermu",
+      "opponent": "Lawan",
+      "sentence": "**{{fighter}}** {{action}}",
+      "generic": "menggunakan {{attack}}.",
+      "petAction": "Bantuan dari {{pet}}",
+      "substitution": "{{selected}} → {{used}}"
+    },
+    "speed": {
+      "label": "Kecepatan animasi pertarungan",
+      "normal": "Normal (1×)",
+      "fast": "Cepat (2×)"
+    },
+    "duel": "Pertarungan · arena",
+    "friendly": "Pertarungan · persahabatan",
+    "friendlyLevelCap": "Pertarungan · persahabatan · maks. level {{levelCap}}",
+    "encounter": "Pertemuan · pertarungan",
+    "yourTurn": "Giliranmu",
+    "opponentTurn": "Giliran lawan",
+    "resolving": "Tindakan berlangsung",
+    "finished": "Pertarungan selesai",
+    "level": "Lv. {{level}}",
+    "shortTurn": "Giliran {{turn}}",
+    "seconds": "{{seconds}} dtk",
+    "availableBreath": "Tersedia",
+    "breathRegen_one": "+{{count}} di giliran berikutnya",
+    "breathRegen_other": "+{{count}} di giliran berikutnya",
+    "actions": "Tindakanmu",
+    "ready": "Pilih tindakanmu",
+    "opening": "Pertarungan dimulai",
+    "preparing": "Para petarung bersiap…",
+    "unavailable": "Tidak tersedia",
+    "actionDetails": "Detail: {{action}}",
+    "failureRisk": "{{percent}}% gagal",
+    "detailsHint": "Tekan lama sebuah serangan untuk membaca detailnya",
+    "powerMultiplier": "×{{multiplier, number}} kekuatan",
+    "critical": "Kritis",
+    "missed": "Meleset",
+    "noEffect": "Tanpa efek",
+    "summary": {
+      "victory_one": "Kamu mengalahkan {{opponent}} dalam {{count}} giliran.",
+      "victory_other": "Kamu mengalahkan {{opponent}} dalam {{count}} giliran.",
+      "draw_one": "Tidak ada yang menyerah dalam {{count}} giliran.",
+      "draw_other": "Tidak ada yang menyerah dalam {{count}} giliran.",
+      "defeat_one": "{{opponent}} menang dalam {{count}} giliran.",
+      "defeat_other": "{{opponent}} menang dalam {{count}} giliran.",
+      "outOfTime": "Kamu tidak bermain sebelum waktu habis."
+    },
+    "returnToArena": "Kembali ke arena",
+    "monsterReward": {
+      "experience": "Pengalaman",
+      "guildXp": "Pengalaman guild",
+      "guildPoints": "Poin guild"
+    },
+    "opponentRecoil": "Kerusakan yang diterima lawan: {{amount, number}}",
+    "acting": {
+      "selfAttacks": "Kamu menyerang",
+      "opponentAttacks": "{{name}} menyerang",
+      "selfActs": "Kamu bertindak",
+      "opponentActs": "{{name}} bertindak"
+    },
+    "target": {
+      "self": "pada dirimu",
+      "opponent": "pada {{name}}"
+    },
+    "criticalHit": "Kritis!",
+    "knockout": "K.O.!"
+  },
+  "arena": {
+    "pages": {
+      "classes": "Kelas",
+      "history": "Riwayat",
+      "leagues": "Liga",
+      "rankings": "Peringkat"
+    },
+    "history": {
+      "empty": "Belum ada pertarungan yang tercatat.",
+      "noGloryAtStake": "Tanpa taruhan kejayaan",
+      "fights": "Pertarungan"
+    },
+    "kingGuards": {
+      "record": "Rekormu",
+      "beaten": "{{guard}} dikalahkan, lv. {{level}}",
+      "noRecord": "Belum ada garda yang dikalahkan",
+      "aboveLevel_one": "{{count}} level di atasmu",
+      "aboveLevel_other": "{{count}} level di atasmu",
+      "rankOf": "{{rank}} / {{challengers}}",
+      "tally": "Hasil melawan para garda",
+      "won": "Menang",
+      "lost": "Kalah",
+      "draw": "Seri",
+      "roll": "Papan kehormatan garda",
+      "rollHint": "Garda terkuat yang dikalahkan",
+      "unnamed": "Seorang garda raja"
+    },
+    "leagues": {
+      "name": "{{icon}} {{name}}",
+      "reward": "Hadiah liga",
+      "claim": "Ambil hadiah",
+      "catalog": "Daftar liga",
+      "threshold": "Kejayaan minimum",
+      "seasonMoney": "Uang akhir musim",
+      "seasonXp": "Pengalaman akhir musim",
+      "winMoney": "Uang yang didapat per kemenangan",
+      "nextClaim": "Hadiah bisa diambil pada hari Minggu {{date}}, dan hanya pada hari itu.",
+      "noPoints": "Tidak ada kejayaan yang diraih pada musim sebelumnya.",
+      "alreadyClaimed": "Hadiah musim ini sudah diambil."
+    },
+    "rankings": {
+      "title": "Peringkat",
+      "types": {
+        "Score": "Skor",
+        "Glory": "Kejayaan",
+        "Guild": "Guild"
+      },
+      "period": "Periode",
+      "timings": {
+        "AllTime": "Umum",
+        "Week": "Minggu ini"
+      },
+      "positions": "Peringkat",
+      "yourPlace": "Posisimu",
+      "ofTotal": "dari {{total}} yang masuk peringkat",
+      "unavailable": "Kamu belum bisa masuk peringkat ini untuk saat ini.",
+      "needFight_one": "Satu pertarungan lagi sebelum masuk peringkat.",
+      "needFight_other": "{{count}} pertarungan lagi sebelum masuk peringkat.",
+      "empty": "Peringkat ini masih kosong.",
+      "page": "Halaman {{page}} / {{total}}",
+      "pageWithReset": "Halaman {{page}} / {{total}} · Awal",
+      "backToFirst": "Kembali ke halaman pertama",
+      "goToMyPage": "Ke halaman peringkatmu",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "inactive": "Tidak aktif",
+      "openProfile": "Lihat profil {{name}}",
+      "openGuild": "Lihat guild {{name}}"
+    },
+    "details": "Statistik",
+    "eyebrow": "Pertarungan",
+    "title": "Arena",
+    "confirm": "Siapkan duel",
+    "start": "Cari lawan",
+    "resume": "Lanjutkan pertarungan",
+    "locked": "Pertarungan terbuka di level {{level}}.",
+    "lowEnergy": "Kamu butuh {{required, number}} energi untuk bertarung, tapi hanya punya {{value, number}}. Energi pulih seiring waktu, dan makan di penginapan langsung memulihkannya.",
+    "island": "Kamu sedang menjelajahi pulau misterius: duel arena akan dilanjutkan saat kamu kembali ke benua utama.",
+    "you": "Kamu",
+    "opponent": "Lawan",
+    "energy": "Energi",
+    "breath": "Napas",
+    "glory": "Kejayaan",
+    "league": "Liga",
+    "pet": "Peliharaan",
+    "turn": "Giliran {{turn}} / {{max}}",
+    "waiting": "Lawan sedang memilih aksinya…",
+    "action": "Aksi pertarungan",
+    "actionBreath": "{{value}} napas",
+    "log": "Catatan pertarungan",
+    "victory": "Menang",
+    "defeat": "Kalah",
+    "draw": "Seri",
+    "gloryChange": "{{before}} → {{after}}",
+    "petLove_one": "Peliharaanmu mendapat {{count}} poin cinta.",
+    "petLove_other": "Peliharaanmu mendapat {{count}} poin cinta.",
+    "kingGuardNoGlory": "Tidak ada lawan yang tersedia: pertarungan melawan garda raja ini tidak mempertaruhkan kejayaan.",
+    "friendlyFightHint": "Pertarungan persahabatan, tanpa konsekuensi apa pun, dimulai dari profil pemain lain yang dibuka lewat peringkat atau guild.",
+    "friendlyNoConsequence": "Pertarungan persahabatan ini tidak membawa konsekuensi: tanpa kejayaan, tanpa hadiah, dan tanpa kehilangan energi.",
+    "stats": {
+      "attack": "Serangan",
+      "defense": "Pertahanan",
+      "speed": "Kecepatan",
+      "breathRegen": "Pemulihan napas"
+    },
+    "attacks": "Serangan",
+    "effects": {
+      "newAlteration": "Gangguan"
+    },
+    "errors": {
+      "energy": "Energimu tidak cukup untuk memulai duel.",
+      "noOpponent": "Tidak ada lawan yang tersedia saat ini.",
+      "bugged": "Pertarungan terhenti karena kesalahan. Keadaanmu sedang diperbarui."
+    },
+    "launch": "Mulai pertarungan",
+    "stakes": "Kemenangan memberimu kejayaan, kekalahan menguranginya. Kalau waktumu habis, pertarungan dianggap kalah.",
+    "lowEnergyUntil": "Kamu butuh {{required, number}} energi untuk bertarung, tapi hanya punya {{value, number}}. Energimu cukup dalam sekitar {{time}}, atau lebih cepat dengan makan di penginapan."
+  },
+  "friendlyFight": {
+    "start": "Tantang {{pseudo}} bertarung persahabatan",
+    "detail": "Tanpa kejayaan, tanpa hadiah, tanpa kehilangan energi · maksimal level {{levelCap}}",
+    "errors": {
+      "opponentNotFound": "Pemain ini tidak ditemukan atau belum memulai petualangannya.",
+      "selfFight": "Kamu tidak bisa memulai pertarungan persahabatan melawan dirimu sendiri.",
+      "opponentLevelTooLow": "Pemain ini belum membuka pertarungan."
+    }
+  },
+  "guildDomain": {
+    "buildings": "Bangunan",
+    "recruitment": {
+      "locked": "Sebuah kios kosong menghadap ke alun-alun. Setelah ditata, kios ini akan memperkenalkan guild kepada semua petualang yang mencari panji.",
+      "open": "Juru warta mengumumkan bahwa guild merekrut setiap petualang yang memiliki setidaknya {{minScore}} poin.",
+      "closed": "Juru warta sedang beristirahat: guild tidak merekrut untuk saat ini."
+    },
+    "foodShopDescription": "Makanan untuk peliharaan {{guild}}",
+    "upgrade": "Tingkatkan bangunan",
+    "build": "Bangun bangunan ini",
+    "cost": "Dibayar oleh kas guild",
+    "requiredLevel": "Level guild yang dibutuhkan",
+    "maxLevel": "Bangunan ini sudah mencapai level maksimum.",
+    "installed": "Wilayah telah didirikan di kota ini.",
+    "relocated": "Wilayah telah dipindahkan ke kota ini.",
+    "missingTreasury": "Perbendaharaan guild kekurangan {{amount}}.",
+    "stock": "Stok",
+    "unitPrice": "Harga satuan",
+    "buyFood": "×{{amount}} · {{cost}}",
+    "foodDescriptions": {
+      "commonFood": "Makanan dasar, disukai semua peliharaan.",
+      "herbivorousFood": "Makanan lanjutan, untuk peliharaan herbivora dan omnivora.",
+      "carnivorousFood": "Makanan lanjutan, untuk peliharaan karnivora dan omnivora.",
+      "ultimateFood": "Makanan istimewa, disukai semua peliharaan."
+    },
+    "deposit": "Setor uang",
+    "depositNet": "{{net}} disetorkan ke guild",
+    "reimburse": "Ganti uang guild",
+    "confirmReimburse": "Guild membiayai pembelian ini. Setoran {{amount}} dari uang pribadimu akan mengisi kembali perbendaharaannya, tanpa komisi.",
+    "reimburseAccept": "Bayar {{amount}} dari kantongku",
+    "reimburseDecline": "Biarkan guild yang membayar",
+    "confirmDeposit": "Setoran ini menghabiskan {{amount}}. Guild menerima {{net}} setelah komisi.",
+    "capacity": "Tempat di penampungan",
+    "production": "+{{count}} per hari",
+    "outcomes": {
+      "upgrade": "Bangunan ditingkatkan",
+      "food": "Makanan dibeli",
+      "deposit": "Setoran berhasil",
+      "error": "Tindakan tidak bisa dilakukan",
+      "notary": "Wilayah guild",
+      "treasuryMissing": "Perbendaharaan tidak cukup"
+    },
+    "errors": {
+      "noGuild": "Kamu tidak lagi tergabung dalam guild.",
+      "noDomain": "Guild ini tidak punya wilayah.",
+      "notInCity": "Pergilah ke wilayah guild untuk bertindak di sini.",
+      "noShop": "Toko belum dibangun.",
+      "notAuthorized": "Tindakan ini hanya untuk ketua guild.",
+      "invalidBuilding": "Bangunan ini tidak tersedia.",
+      "maxLevel": "Bangunan sudah mencapai level maksimum.",
+      "guildLevelTooLow": "Level guild tidak cukup.",
+      "notEnoughTreasury": "Perbendaharaan tidak cukup.",
+      "notEnoughMoney": "Uangmu tidak cukup.",
+      "invalidTier": "Tingkat ini tidak tersedia.",
+      "invalidAmount": "Jumlah yang diminta tidak valid.",
+      "invalidFood": "Makanan ini tidak tersedia.",
+      "storageFull": "Gudang sudah penuh untuk makanan ini.",
+      "cannotBuy": "Keadaan telah berubah atau pembelian ini tidak lagi tersedia."
+    },
+    "treasuryPays": "Perbendaharaan guild membayar pembelian ini.",
+    "depositAll": "Semua uangmu · {{amount}}"
+  },
+  "guild": {
+    "notFound": "Guild ini tidak ditemukan.",
+    "invite": "Undang pemain",
+    "sendInvitation": "Kirim undangan",
+    "inviteInto": "Undang ke {{guild}}",
+    "inviteRank": "Peringkat pemain",
+    "inviteRankMissing": "Masukkan peringkat umum pemain yang ingin diundang.",
+    "inviteHint": "Pemain akan menerima undangan yang harus dia terima sendiri.",
+    "invitation": "Undangan guild",
+    "confirmInvitation": "Kamu menerima undangan untuk bergabung dengan guild {{guild}}.",
+    "confirmMember": "Tindakan ini menyangkut {{member}}, anggota {{guild}}.",
+    "requiredRoles": {
+      "0": "anggota",
+      "1": "tetua",
+      "2": "ketua"
+    },
+    "memberControls": {
+      "promote": "Angkat jadi tetua",
+      "demote": "Copot peran tetua",
+      "kick": "Keluarkan anggota"
+    },
+    "memberResults": {
+      "invited": "Undangan telah dikirim ke {{member}}. Jawabannya sedang ditunggu.",
+      "joined": "{{member}} telah bergabung dengan guild.",
+      "refused": "Undangan untuk {{member}} ditolak atau sudah kedaluwarsa.",
+      "promoted": "{{member}} telah diangkat menjadi tetua.",
+      "demoted": "{{member}} bukan lagi tetua.",
+      "kicked": "{{member}} telah dikeluarkan dari guild."
+    },
+    "memberErrors": {
+      "notFound": "Pemain ini tidak ditemukan.",
+      "noGuild": "Kamu tidak lagi tergabung dalam guild.",
+      "level": "Level pemain ini belum cukup untuk bergabung dengan guild.",
+      "full": "Guild sudah penuh.",
+      "dead": "Pemain ini sedang K.O.",
+      "island": "Pemain ini tidak bisa bergabung dengan guild dari pulau.",
+      "alreadyMember": "Pemain ini sudah tergabung dalam guild.",
+      "sameGuild": "Pemain ini bukan anggota guild-mu.",
+      "self": "Tindakan ini tidak bisa ditujukan pada dirimu sendiri.",
+      "alreadyElder": "Anggota ini sudah menjadi tetua.",
+      "noElder": "Guild ini tidak punya tetua.",
+      "blocked": "Pemain ini sedang melakukan tindakan lain."
+    },
+    "description": "Deskripsi guild",
+    "identity": "Identitas",
+    "descriptionUnchanged": "Deskripsi tidak berubah.",
+    "confirmDescription": "Deskripsi baru",
+    "descriptionPreview": "Seperti yang dilihat petualang lain",
+    "descriptionUpdated": "Deskripsi guild disimpan",
+    "descriptionInvalid": "Deskripsi harus terdiri dari {{min}} hingga {{max}} karakter dan mematuhi aturan penamaan.",
+    "membership": "Keanggotaan guild",
+    "leave": "Keluar dari guild",
+    "leaveWarning": "Kamu akan keluar dari guild {{name}}.",
+    "dissolveWarning": "Kamu anggota terakhir {{name}}. Kepergianmu akan menghapus guild ini, wilayahnya, perbendaharaannya, dan peliharaan di penampungannya selamanya.",
+    "left": "Kamu telah keluar dari guild {{name}}.",
+    "dissolved": "Guild {{name}} telah dibubarkan.",
+    "newChief": "{{name}} akan menjadi ketua guild.",
+    "forbidden": "Peranmu di guild tidak mengizinkan tindakan ini.",
+    "eyebrow": "Guild",
+    "name": "Nama guild",
+    "noGuild": "Tidak ada guild",
+    "joinHint": "Karaktermu belum tergabung dalam guild. Dengan sebuah undangan, kamu bisa bergabung dengan salah satunya.",
+    "create": "Buat guild",
+    "absent": {
+      "title": "Tak ada panji untuk diikuti",
+      "description": "Guild menyatukan para petualang: bersama-sama, mereka membangun wilayah, menampung peliharaan, dan setiap hari memetik buah kebersamaan mereka.",
+      "perks": "Manfaat sebuah guild",
+      "dailyBonus": "Bonus harian yang dinikmati semua anggota.",
+      "domain": "Wilayah untuk dibangun bersama, lengkap dengan toko dan gudang makanannya.",
+      "shelter": "Penampungan untuk merawat dan mengadopsi peliharaan.",
+      "createWithCost": "Dirikan guild · {{price}}",
+      "join": "Bergabung dengan guild"
+    },
+    "founding": {
+      "eyebrow": "Pendirian guild",
+      "description": "Panji baru akan segera berkibar di kerajaan. Pendirinya menjadi ketua dan memilih para petualang yang akan berjalan di bawah panjinya.",
+      "cost": "Biaya pendirian",
+      "remaining": "Sisa uang",
+      "confirm": "Kibarkan panji",
+      "cancel": "Belum sekarang"
+    },
+    "founded": {
+      "eyebrow": "Guild didirikan",
+      "description": "Panji kini berkibar ditiup angin. Tinggal mengumpulkan para petualang di bawahnya.",
+      "enter": "Lihat guild"
+    },
+    "recruitment": {
+      "title": "Perekrutan",
+      "statuses": {
+        "open": "Dibuka",
+        "closed": "Ditutup"
+      },
+      "openHint": "Guild terlihat oleh para petualang yang mencari panji: mereka yang mencapai skor minimum bisa bergabung tanpa undangan.",
+      "closedHint": "Guild tetap tersembunyi: hanya undangan yang memungkinkan seseorang bergabung.",
+      "minScore": "Skor minimum",
+      "lower": "Turunkan",
+      "raise": "Naikkan",
+      "noOffice": "Bangun kantor perekrutan di wilayah guild untuk memperkenalkannya kepada semua petualang."
+    },
+    "join": {
+      "searchLabel": "Nama guild",
+      "search": "Cari",
+      "suggestions": "Saran",
+      "suggested": "Guild yang membuka pintunya untukmu",
+      "results": "Guild yang namanya mengandung \"{{search}}\"",
+      "yourScore": "Skormu: {{score}} poin.",
+      "caption": "Level {{level}} · {{members}}/{{max}} anggota · minimal {{minScore}}",
+      "join": "Gabung dengan {{name}}",
+      "blockers": {
+        "full": "Guild ini sudah penuh.",
+        "minScore": "Skormu masih terlalu rendah untuk guild ini."
+      },
+      "noSuggestion": "Saat ini tidak ada guild yang merekrut petualang sekelasmu. Kembalilah nanti, atau cari guild berdasarkan namanya.",
+      "noMatch": "Tidak ada guild perekrut dengan nama ini.",
+      "invitation": "Guild juga bisa mengundangmu: undangannya akan muncul di sini."
+    },
+    "level": "Level {{level}}",
+    "maxLevel": "Level {{level}} · Maksimum tercapai",
+    "daily": "Bonus guild",
+    "dailyCooldown": "Bonus berikutnya dalam {{duration}}. Jeda antara dua bonus: {{total}}.",
+    "members": "Anggota",
+    "noMembers": "Guild ini tidak punya anggota lagi.",
+    "storageHint": "Persediaan ini memberi makan peliharaan para anggota. Persediaan dibeli di toko wilayah atau ditemukan di perjalanan.",
+    "you": "Kamu",
+    "yourMoney": "Uangmu",
+    "memberRank": "Peringkat umum: {{rank}}",
+    "onProbation": "masa percobaan",
+    "openProfile": "Lihat profil",
+    "roles": {
+      "chief": "Ketua",
+      "elder": "Tetua",
+      "member": "Anggota"
+    },
+    "pages": {
+      "storage": "Gudang",
+      "shelter": "Penampungan",
+      "manage": "Pengelolaan",
+      "domain": "Wilayah",
+      "rankings": "Peringkat",
+      "leave": "Keluar",
+      "join": "Bergabung dengan guild",
+      "invite": "Undang pemain"
+    },
+    "domainLocks": {
+      "none": "Guild-mu belum punya wilayah. Dirikan lewat notaris, di kota."
+    },
+    "dailyLocks": {
+      "cooldown": "Bonus berikutnya dalam {{duration}}.",
+      "island": "Seorang anggota sedang menjelajahi pulau misterius: bonus terkunci sampai dia kembali."
+    },
+    "island": {
+      "isOnPveIsland": "Di pulau misterius",
+      "isOnBoat": "Di kapal"
+    },
+    "boatLock": "Anggota ini sudah menunggu terlalu lama untuk bisa disusul.",
+    "errors": {
+      "alreadyMember": "Kamu sudah tergabung dalam guild.",
+      "nameTaken": "Nama guild ini sudah dipakai.",
+      "invalidName": "Nama guild ini tidak valid.",
+      "missingMoney": "Kamu kekurangan {{money}} untuk membuat guild ini.",
+      "dailyIsland": "Bonus guild tidak bisa digunakan dari pulau."
+    },
+    "rewards": {
+      "money": "Uang",
+      "heal": "Nyawa pulih",
+      "personalXp": "Pengalaman pribadi",
+      "guildXp": "Pengalaman guild",
+      "guildPoints": "Poin guild",
+      "commonFood": "Camilan",
+      "fullHeal": "Para anggota telah sembuh sepenuhnya.",
+      "badge": "Lencana guild kuat telah diperoleh.",
+      "superBadge": "Lencana guild luar biasa telah diperoleh.",
+      "advanceTime": "Perjalanan para anggota maju {{duration}}.",
+      "alteration": "Gangguan telah disembuhkan. Nyawa pulih: {{health}}.",
+      "pet": "Seekor peliharaan bergabung ke penampungan: {{pet}}."
+    },
+    "inviteAction": "Undang",
+    "dissolve": "Bubarkan guild",
+    "dissolveForAll": "{{name}} tidak punya tetua untuk menggantikanmu: kepergianmu membubarkan guild ini bagi semua anggotanya. Wilayah, perbendaharaan, persediaan, dan peliharaan di penampungannya hilang selamanya.",
+    "confirmKick": "{{member}} tidak lagi menjadi bagian dari {{guild}}."
+  },
+  "expedition": {
+    "open": "Ekspedisi",
+    "locationName": "{{icon}} {{name}}",
+    "destination": "Tujuan",
+    "duration": "Durasi",
+    "risk": "Risiko",
+    "stats": {
+      "risk": "Risiko: {{value}}",
+      "terrain": "Medan: {{value}}",
+      "reward": "Hadiah: {{value}}"
+    },
+    "provisions": "{{pet}} · {{rations}} di guild",
+    "noProvisions": "{{pet}} · tidak ada bekal guild",
+    "cloneBonus": "Artefak legendaris",
+    "foodConsumed": "Ransum",
+    "returnAt": "Perkiraan kembali",
+    "remaining": "Sisa waktu",
+    "start": "Berangkat ekspedisi",
+    "recall": "Panggil pulang peliharaan",
+    "claim": "Ambil hadiah",
+    "ready": "Peliharaanmu siap berangkat ekspedisi.",
+    "confirmRecall": "Panggil pulang peliharaanmu?",
+    "recallWarning": "Memanggilnya pulang akan mengakhiri ekspedisi dan bisa menurunkan semangat peliharaanmu.",
+    "cloneFound": "Jimat Kloning diperoleh",
+    "itemFound": "Perlengkapan ditemukan",
+    "seeItem": "Lihat perlengkapan yang ditemukan",
+    "plannedDuration": "Durasi yang diumumkan sebelum berangkat: {{duration}}",
+    "fasterThanPlanned": "Peliharaan cepat: {{duration}}, bukan {{planned}}",
+    "slowerThanPlanned": "Peliharaan lambat: {{duration}}, bukan {{planned}}",
+    "away": {
+      "exploring": "{{pet}} sedang menjelajahi daerah ini · perkiraan kembali {{date}}",
+      "back": "{{pet}} sudah kembali",
+      "findings": "Temuannya tinggal menunggumu."
+    },
+    "love": "Poin cinta",
+    "badge": "Lencana diperoleh: {{badge}}",
+    "titles": {
+      "expeditionChoice": "Pilih ekspedisi",
+      "expeditionProgress": "Ekspedisi berlangsung",
+      "expeditionFinished": "Ekspedisi selesai"
+    },
+    "outcomes": {
+      "status": "Ekspedisi",
+      "started": "Berangkat ekspedisi",
+      "cancelled": "Keberangkatan dibatalkan",
+      "recalled": "Ekspedisi dihentikan",
+      "resolved": "Hasil ekspedisi",
+      "error": "Ekspedisi tidak tersedia"
+    },
+    "resolvedTitles": {
+      "success": "Kembali dengan gemilang",
+      "partial": "Kembali dengan hasil beragam",
+      "failure": "Ekspedisi gagal"
+    },
+    "insufficientFood": {
+      "noGuild": "Tanpa bekal guild, risiko ekspedisi ini meningkat.",
+      "guildNoFood": "Bekal guild tidak cukup. Risiko ekspedisi ini meningkat."
+    },
+    "errors": {
+      "noPet": "Tidak ada peliharaan yang bisa berangkat ekspedisi.",
+      "noExpedition": "Tidak ada ekspedisi yang sedang berlangsung.",
+      "expeditionNotComplete": "Ekspedisi ini belum selesai.",
+      "invalidState": "Keadaan peliharaanmu telah berubah. Lihat lagi ekspedisinya.",
+      "expeditionInProgress": "Peliharaanmu sudah dalam ekspedisi.",
+      "noTalisman": "Kamu memerlukan Jimat Jangkar untuk mengirim peliharaanmu berekspedisi.",
+      "insufficientLove": "Peliharaanmu belum cukup percaya padamu untuk berangkat.",
+      "petHungry": "Peliharaanmu harus diberi makan sebelum berangkat.",
+      "notOnContinent": "Karaktermu harus berada di benua utama untuk memulai ekspedisi.",
+      "cannotRecallOnIsland": "Peliharaanmu tidak bisa dipanggil pulang selama kamu menjelajahi pulau."
+    },
+    "missingRations": "Ransum untuk perjalanan ini kurang: risiko gagal akan dikalikan {{multiplier}}."
+  },
+  "levelUp": {
+    "title": "Level {{level}} tercapai",
+    "healthRestored": "Nyawa pulih",
+    "statsIncreased": "Statistik meningkat",
+    "missionSlot": "Slot misi baru",
+    "stronger": "Karaktermu makin berpengalaman."
+  },
+  "kingChallenge": {
+    "weeklyScore": "Skor minggu ini",
+    "tiersReached": "Tingkat dituntaskan",
+    "scoreProgress": "{{value, number}} / {{max, number}} {emote:unitValues.score}",
+    "reset": "Tantangan baru",
+    "resetIn": "dalam {{duration}}",
+    "tiers": "Tingkat",
+    "tier": "Tingkat {{tier}}",
+    "championTier": "Tingkat sang juara",
+    "championNote": "Tingkat sang juara menanti skor yang setara dengan para petualang terbaik di minggu-minggu lalu.",
+    "tokenRule": "Token dari suatu tingkat hanya diberikan jika kamu memiliki kurang dari {{tokenCap}} token.",
+    "tokensHeld": "Kamu sudah punya {{tokens}} token: turunkan hingga di bawah {{tokenCap}} untuk menerima token dari tingkat berikutnya.",
+    "profileTiers": "Tingkat yang dituntaskan minggu ini",
+    "toast": {
+      "title_one": "Tingkat {{tier}} / {{tierCount}} tantangan raja dituntaskan",
+      "title_other": "{{count}} tingkat tantangan raja dituntaskan ({{tier}} / {{tierCount}})",
+      "money": "Uang +{{amount}}",
+      "tokens": "Token +{{amount}}",
+      "gems": "Permata +{{amount}}",
+      "tokensWithheld": "Token tidak diberikan: kamu sudah punya {{tokens}}"
+    },
+    "title": "Tantangan raja"
+  },
+  "moments": {
+    "eyebrows": {
+      "badge": "Lencana baru",
+      "mythicItem": "Item mistis",
+      "bossRecord": "Rekor baru"
+    },
+    "badgeProgress": "Lencana {{owned}} dari {{total}}",
+    "previousRecord": "Rekor lama: level {{level}}",
+    "firstWin": "Kemenangan pertama dengan kelas ini",
+    "share": "Bagikan momen ini",
+    "shareFailed": "Menu berbagi tidak bisa dibuka di perangkat ini."
+  },
+  "missions": {
+    "todo": "Harus dikerjakan",
+    "done": "Sudah selesai",
+    "kinds": {
+      "campaign": "Kampanye · tahap {{value}} / {{max}}",
+      "daily": "Misi harian",
+      "side": "Misi sampingan"
+    },
+    "progress": "Kemajuan",
+    "nothingToDo": "Tidak ada misi yang harus dikerjakan saat ini.",
+    "dailyDone": "Misi harian selesai · misi baru dalam {{time}}",
+    "campaignCompleted": "Kamu telah menyelesaikan kampanye.",
+    "empty": "Tidak ada misi yang tersedia.",
+    "expiresAt": "Selesaikan sebelum {{date}}",
+    "risk": "{{icon}} {{risk}}",
+    "rewards": {
+      "section": "Hadiah untuk dibuka",
+      "completed_one": "Misi selesai",
+      "completed_other": "{{count}} misi selesai",
+      "toast_one": "Sebuah hadiah menantimu di daftar misimu.",
+      "toast_other": "Hadiahmu menunggu di misimu.",
+      "waiting_one": "Sebuah hadiah misi menantimu",
+      "waiting_other": "{{count}} hadiah misi menantimu",
+      "claim_one": "Buka hadiahku",
+      "claim_other": "Buka {{count}} hadiahku",
+      "title": "Hadiah yang diperoleh",
+      "none": "Misi ini tidak memberikan hadiah.",
+      "pet": "Peliharaan",
+      "recipe": "Resep",
+      "nextCampaign": "Misi kampanye berikutnya: {{mission}}",
+      "continue": "Lanjutkan",
+      "types": {
+        "campaign": "Misi kampanye",
+        "daily": "Misi harian",
+        "sideMission": "Misi sampingan"
+      }
+    },
+    "resetsIn": "Diperbarui dalam {{time}}",
+    "chooseClass": "{{mission}}. Kelas terbuka di level {{level}}."
+  },
+  "reference": {
+    "empty": "Tidak ada informasi yang tersedia.",
+    "percentage": "{{value, number}}%",
+    "guide": "Buka panduan daring",
+    "blessing": {
+      "activated": "Berkah diaktifkan: {{name}}",
+      "active": "Berkah yang aktif",
+      "next": "Berkah berikutnya",
+      "contributors": "Penyumbang",
+      "triggeredBy": "Dipicu oleh",
+      "topContributor": "Penyumbang terbesar",
+      "topAmount": "Sumbangan",
+      "endsAt": "Berkah berakhir",
+      "expiresAt": "Dana bersama berakhir",
+      "pool": "Dana bersama sang Peramal",
+      "unmet": {
+        "title": "Sang Peramal belum pernah menerimamu",
+        "description": "Altarnya kadang berdiri di tepi jalan. Temui dia dalam perjalananmu untuk memberikan persembahan: berkahnya dinikmati seluruh kerajaan, dan kamu bisa memantau dana bersama di sini.",
+        "continue": "Kembali ke petualangan"
+      }
+    },
+    "badges": {
+      "total": "Lencana diperoleh: {{count}} / {{total}}",
+      "none": "Belum ada lencana: ketuk di sini untuk melihat yang bisa diraih.",
+      "noneOther": "Belum ada lencana yang diperoleh.",
+      "names": {
+        "top_v1_player": "Pemain terbaik musim pertama",
+        "top_10_v1": "10 besar musim pertama",
+        "bot_owner": "Pencipta Crownicles",
+        "technical_team": "Tim teknis",
+        "top_glory": "Puncak peringkat kejayaan",
+        "support": "Tim dukungan",
+        "contest": "Kontes komunitas",
+        "major_bug_reporter": "Pelapor bug besar",
+        "random": "Penghargaan kejutan",
+        "first_20_members": "Anggota pertama",
+        "top_1_before_reset": "Peringkat satu sebelum reset",
+        "rich": "Hartawan kerajaan",
+        "advertiser": "Duta",
+        "redactor": "Tim penulis",
+        "translator": "Tim penerjemah",
+        "top_week": "Juara mingguan",
+        "christmas": "Perayaan akhir tahun",
+        "funny": "Humor luar biasa",
+        "powerful_guild": "Guild kuat",
+        "very_powerful_guild": "Guild luar biasa",
+        "tournament_winner": "Pemenang turnamen",
+        "early_class_adopter": "Perintis kelas",
+        "legendary_pet": "Peliharaan legendaris",
+        "mission_completer": "Kampanye tuntas",
+        "good_bug_reporter": "Laporan berguna",
+        "animal_lover": "Sahabat peliharaan",
+        "expert_expediteur": "Ahli ekspedisi",
+        "oracle_patron": "Pelindung sang Peramal",
+        "sentimental_crafter": "Perajin sentimental",
+        "master_chef": "Juru masak ulung",
+        "sky_observer": "Pengamat langit"
+      }
+    }
+  },
+  "classes": {
+    "name": "{{icon}} {{name}}",
+    "yours": "Kelasmu",
+    "change": "Ganti kelas",
+    "comparison": "Bandingkan kelas",
+    "attacks": "Serangan kelas",
+    "breathCost": "{{cost}} {emote:unitValues.breath}",
+    "tierKind": "Tingkat {{tier}} · {{kind}}",
+    "current": "Saat ini",
+    "empty": "Tidak ada kelas yang tersedia.",
+    "cancelled": "Penggantian kelas dibatalkan.",
+    "availableInDays_one": "Tersedia dalam {{count}} hari",
+    "availableInDays_other": "Tersedia dalam {{count}} hari",
+    "availableInHours_one": "Tersedia dalam {{count}} jam",
+    "availableInHours_other": "Tersedia dalam {{count}} jam",
+    "cooldownAfter": "Setelah mengganti kelas, penggantian berikutnya tersedia dalam {{duration}}.",
+    "confirm": "Pilih kelas {{name}}?",
+    "choose": "Pilih kelas ini",
+    "availableAt": "Kamu bisa mengganti kelas lagi pada {{date}}.",
+    "outcomes": {
+      "success": "Kelas diganti",
+      "cooldown": "Penggantian tidak tersedia",
+      "lostDefenseStyle": "Kelas barumu tidak mengenal gaya bertahanmu, {{style}}: gaya itu telah ditinggalkan."
+    },
+    "kinds": {
+      "basic": "Serbaguna",
+      "attack": "Serangan",
+      "defense": "Pertahanan",
+      "other": "Khusus"
+    },
+    "changeInDays_one": "Kamu bisa mengganti kelas dalam {{count}} hari",
+    "changeInDays_other": "Kamu bisa mengganti kelas dalam {{count}} hari",
+    "changeInHours_one": "Kamu bisa mengganti kelas dalam {{count}} jam",
+    "changeInHours_other": "Kamu bisa mengganti kelas dalam {{count}} jam"
+  },
+  "defense": {
+    "section": "Saat diserang",
+    "title": "Gaya bertahan",
+    "entry": "Cara karaktermu bertarung saat diserang pemain lain.",
+    "currentStyle": "Gaya saat ini: {{name}}",
+    "styles": "Gaya untuk kelasmu",
+    "current": "Saat ini",
+    "choose": "Pakai gaya ini",
+    "alreadyCurrent": "Gaya ini sudah melindungimu.",
+    "won_one": "{{count}} berhasil dari {{total}}",
+    "won_other": "{{count}} berhasil dari {{total}}",
+    "changed": "Gaya bertahan diganti",
+    "changedTo": "Karaktermu kini akan bertahan dengan gaya {{name}}.",
+    "changedToRandom": "Karaktermu akan berganti gaya bertahan di setiap pertarungan.",
+    "pickFirst": "Ketuk dulu salah satu gaya di daftar."
+  },
+  "profile": {
+    "eyebrow": "Profil",
+    "subtitle": "{{className}} · level {{level, number}} · {{location}}",
+    "level": "Level {{level}}",
+    "titles": {
+      "information": "Informasi",
+      "scoreAndRank": "Skor dan Peringkat",
+      "statistics": "Statistik",
+      "missions": "Misi",
+      "unlock": "$t(app:utilities.unlock)",
+      "classes": "Kelas",
+      "badges": "Lencana",
+      "rarity": "Kelangkaan",
+      "guide": "Panduan",
+      "blessing": "Berkah",
+      "gloryAndLeague": "Kejayaan dan liga",
+      "status": "Sisa waktu",
+      "cooking": "Memasak",
+      "guild": "Guild",
+      "destination": "Tujuan",
+      "pet": "Peliharaan",
+      "inventory": "Inventaris",
+      "rankings": "$t(app:arena.pages.rankings)"
+    },
+    "fields": {
+      "health": "Nyawa",
+      "experience": "Pengalaman",
+      "money": "Uang",
+      "tokens": "Token",
+      "energy": "Energi",
+      "attack": "Serangan",
+      "defense": "Pertahanan",
+      "speed": "Kecepatan",
+      "breath": "Napas",
+      "breathRegen": "Pemul. napas",
+      "gems": "Permata",
+      "campaign": "Kampanye",
+      "rank": "Peringkat",
+      "score": "Skor",
+      "gloryRank": "Peringkat kejayaan",
+      "glory": "Poin kejayaan",
+      "league": "Liga",
+      "effect": "Keadaan",
+      "cooking": "Gelar",
+      "guild": "Guild",
+      "location": "Lokasi",
+      "pet": "Peliharaan"
+    },
+    "formats": {
+      "number": "{{value, number}}",
+      "progress": "{{value, number}} / {{max, number}}",
+      "rank": "{{rank, number}} / {{players, number}}",
+      "cooking": "Level {{level, number}} · {{grade}}"
+    },
+    "values": {
+      "none": "Tidak ada",
+      "unknown": "Kelas tidak dikenal",
+      "unknownLocation": "Tempat tidak dikenal",
+      "unranked": "Tanpa peringkat",
+      "affection": "{{icon}} {{affection}} · {{timeLeft}}",
+      "debt": "Utang di notaris: {{debt}}. Uangmu dibekukan sampai utang itu dilunasi."
+    },
+    "inventory": {
+      "empty": "Tidak ada item untuk ditampilkan",
+      "emptySlot": "Slot kosong"
+    },
+    "notFound": "Profil tidak ditemukan"
+  },
+  "notifications": {
+    "channels": {
+      "report": "Laporan perjalanan",
+      "dailyBonus": "Bonus harian",
+      "energy": "Energi",
+      "guildDaily": "Bonus guild",
+      "guildKick": "Dikeluarkan dari guild",
+      "guildStatusChange": "Peran di guild",
+      "playerFreedFromJail": "Pembebasan dari penjara",
+      "fightChallenge": "Serangan di arena",
+      "petExpedition": "Ekspedisi peliharaan",
+      "gardenPlantReady": "Tanaman siap dipanen",
+      "gardenAllPlantsReady": "Seluruh kebun siap",
+      "royalLetter": "Surat dari raja",
+      "alterationsEnded": "Berakhirnya gangguan dan pemulihan"
+    },
+    "push": {
+      "report": {
+        "title": "Tiba di tujuan",
+        "body": "Kamu telah tiba di {{destination}}, kelanjutan petualanganmu menanti."
+      },
+      "dailyBonus": {
+        "title": "Bonus harian",
+        "body": "Bonus harianmu tersedia lagi."
+      },
+      "energy": {
+        "title": "Energi penuh",
+        "body": "Seluruh energimu telah pulih: arena menantimu."
+      },
+      "guildDaily": {
+        "title": "Bonus guild",
+        "body": "{{pseudo}} telah mengambil bonus harian guild-mu."
+      },
+      "guildKick": {
+        "title": "Dikeluarkan dari guild",
+        "body": "{{pseudo}} mengeluarkanmu dari guild {{guildName}}."
+      },
+      "guildStatusChange": {
+        "title": "Guild {{guildName}}",
+        "body": {
+          "becomeChief": "Kamu kini menjadi ketua guild {{guildName}}.",
+          "becomeElder": "Kamu telah diangkat menjadi tetua guild {{guildName}}.",
+          "becomeMember": "Kamu bukan lagi tetua guild {{guildName}}."
+        }
+      },
+      "playerFreedFromJail": {
+        "title": "Bebas dari penjara",
+        "body": "{{pseudo}} telah membebaskanmu dari penjara, kamu bisa melanjutkan perjalanan."
+      },
+      "fightChallenge": {
+        "title": "Diserang di arena",
+        "body": "{{pseudo}} menyerangmu. Hasil pertarungan menantimu di riwayatmu."
+      },
+      "petExpedition": {
+        "title": "Kembali dari ekspedisi",
+        "body": "{{pet}} telah kembali dari ekspedisi dan mungkin membawa pulang harta karun."
+      },
+      "gardenPlantReady": {
+        "title": "Di kebun",
+        "body_one": "Sebuah tanaman di kebunmu siap dipanen: {{plants}}.",
+        "body_other": "Beberapa tanaman di kebunmu siap dipanen: {{plants}}."
+      },
+      "gardenAllPlantsReady": {
+        "title": "Di kebun",
+        "body": "Semua tanaman di kebunmu siap dipanen, saatnya mampir ke rumah!"
+      },
+      "royalLetter": {
+        "title": "Surat dari raja",
+        "body": "Sepucuk surat dari raja menantimu."
+      },
+      "alterationsEnded": {
+        "title": "Pemulihan",
+        "body": {
+          "ended": "Berakhir dengan sendirinya: {{alterations}}.",
+          "recovered": "Tenagamu sudah pulih sepenuhnya! Lanjutkan perjalanan dengan 100% nyawamu."
+        }
+      }
+    }
+  },
+  "affection": {
+    "title": "Gangguan",
+    "timeLeft": "{{time}} lagi",
+    "ending": "Hampir berakhir",
+    "atLeast": {
+      "eventEnd": "Setidaknya {{time}}, lalu sampai akhir sebuah peristiwa",
+      "destinationChoice": "Setidaknya {{time}}, lalu sampai pilihan tujuan berikutnya"
+    },
+    "until": {
+      "eventEnd": "Sampai akhir peristiwa berikutnya",
+      "destinationChoice": "Sampai pilihan tujuan berikutnya"
+    },
+    "inherited": "Juga menyimpan efek dari: {{affection}}.",
+    "remedies": "Obat",
+    "atHand": "Dalam jangkauan",
+    "availableIn": "Tersedia dalam {{time}}.",
+    "fullCure": "Menyembuhkan gangguan sepenuhnya.",
+    "partialCure": "Penyembuhan sebagian, akan tersisa: {{affection}}.",
+    "cures": "Menyembuhkan: {{affection}}",
+    "curesPartly": "Menyembuhkan sebagian: {{affection}} → {{remaining}}",
+    "curedByRemedy": "Menyembuhkan: {{affections}}",
+    "healthPotions_one": "Ramuan penyembuh mengurangi {{count}} menit per poin nyawa yang tertera, meski nyawamu sudah penuh.",
+    "healthPotions_other": "Ramuan penyembuh mengurangi {{count}} menit per poin nyawa yang tertera, meski nyawamu sudah penuh.",
+    "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** memperparah kerusakan yang kamu terima sebesar **{{amount, number}}** {emote:unitValues.lostHealth}.",
+    "prolonged": "Durasi diperpanjang. {{timeLeft}}",
+    "replaces": "Menggantikan: {{affection}}",
+    "activity": "{{activity}}: {{time}} lagi sebelum berangkat",
+    "news": {
+      "fallen": "Gangguan baru: {{affection}}",
+      "prolonged": "Gangguan diperpanjang: {{affection}}",
+      "seeRemedies": "Lihat obatnya dari petualanganmu.",
+      "ended": "Berakhir: {{affection}}",
+      "healthLost": "Keadaanmu menguras nyawamu di perjalanan.",
+      "healthAffected": "Keadaanmu membebani kesehatanmu",
+      "lost": "Kamu tersesat",
+      "lostTowards": "Kamu berjalan tak tentu arah menuju {{destination}}."
+    },
+    "choicesMasked": "Keadaanmu mengaburkan pilihan: tulisannya tak terbaca olehmu, tapi kamu tetap bisa memilih.",
+    "remedyCures": "Menyembuhkan: {{affections}}",
+    "remedyEases": "Meringankan: {{affections}}",
+    "easedTo": "{{affection}} (tersisa: {{remaining}})"
+  },
+  "quests": {
+    "title": "Misi besar",
+    "ongoing": "Berjalan",
+    "done": "Selesai",
+    "completed": "Misi besar tuntas",
+    "collection": "Koleksi untuk dilengkapi",
+    "currentStep": "Tahap berikutnya",
+    "steps": "Tahap",
+    "remaining_one": "{{count}} tahap lagi untuk ditemukan",
+    "remaining_other": "{{count}} tahap lagi untuk ditemukan",
+    "toast": {
+      "obtained": "Misi besar baru: {{quest}}",
+      "progressed": "{{quest}}",
+      "completed": "Misi besar tuntas: {{quest}}",
+      "nextStep": "Tahap berikutnya: {{step}}",
+      "found": "{{done}} / {{total}}"
+    }
+  },
+  "inputHints": {
+    "rank": "Posisinya di peringkat skor.",
+    "range": "Antara {{min}} dan {{max}}."
+  },
+  "archivist": {
+    "views": {
+      "personal": "Prestasimu",
+      "leaderboards": "Peringkat"
+    },
+    "class": "Kelas",
+    "boss": "Makhluk",
+    "champions": "Juara",
+    "date": "Dikalahkan pada",
+    "favouriteAction": "Teknik favorit",
+    "actionUses": "{{action}} · ×{{uses}}",
+    "noVictory": "Belum ada kemenangan",
+    "turns_one": "{{count}} giliran",
+    "turns_other": "{{count}} giliran",
+    "closed": "Peringkat bisa dilihat di tempat juru arsip, di pelataran kastel."
+  },
+  "notices": {
+    "petReceived": "Peliharaan baru",
+    "guildLevelUp": "Guild-mu naik level",
+    "missionsExpired_one": "Sebuah misi telah kedaluwarsa",
+    "missionsExpired_other": "{{count}} misi telah kedaluwarsa",
+    "missionsExpiredHint": "Misi yang kedaluwarsa tidak lagi muncul di daftar misimu.",
+    "islandFainted": "Kamu pingsan di pulau",
+    "islandFaintedLoss": "Uang yang hilang: {{money}}.",
+    "islandFaintedGuildLoss": "Uang yang hilang: {{money}}. Poin guild yang hilang: {{points, number}}.",
+    "guildFoodLost": "Gudang makanan guild sudah penuh"
+  },
+  "playerSearch": {
+    "label": "Nama pemain",
+    "hint_one": "Ketik setidaknya {{count}} huruf dari namanya.",
+    "hint_other": "Ketik setidaknya {{count}} huruf dari namanya.",
+    "searching": "Mencari…",
+    "noMatch": "Tidak ada petualang dengan nama ini.",
+    "tooMany": "Terlalu banyak pencarian berturut-turut. Coba lagi sebentar lagi.",
+    "unavailable": "Pencarian belum tersedia untuk saat ini. Coba lagi sebentar lagi.",
+    "caption": "{{class}} · level {{level}}",
+    "actionOn": "{{action}}: {{player}}",
+    "choose": "Pilih",
+    "change": "Ganti",
+    "obstacles": {
+      "levelTooLow": "Level terlalu rendah untuk guild",
+      "alreadyInGuild": "Sudah tergabung dalam guild",
+      "sameGuild": "Anggota guild kamu",
+      "dead": "Sedang K.O.",
+      "onIsland": "Sedang di pulau",
+      "notJailed": "Tidak dipenjara",
+      "hasPet": "Sudah punya peliharaan"
+    }
+  }
+}

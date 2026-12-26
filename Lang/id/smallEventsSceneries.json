@@ -1027,12 +1027,12 @@
       },
       "loseTime_m": {
         "settlement": [
-          "Saat memasuki sebuah desa, kamu mendengar kabar burung tentang peliharaan mirip **{{pet}}** yang katanya menyerang warga. Begitu melihatmu, para penduduk jadi takut kepadamu dan peliharaanmu, dan kamu pun langsung diusir dari desa. Kejadian sial ini membuatmu kehilangan **{{amountDisplay}}** :clock2: dalam perjalananmu."
+          "Saat memasuki sebuah desa, kamu mendengar kabar burung tentang peliharaan mirip **{{pet}}** yang katanya menyerang warga. Begitu melihatmu, para penduduk jadi takut kepadamu dan peliharaanmu, dan kamu pun langsung diusir dari desa. Kejadian sial ini membuatmu kehilangan **{{amountDisplay}}** {emote:clocks.10} dalam perjalananmu."
         ]
       },
       "loseTime_f": {
         "settlement": [
-          "Saat memasuki sebuah desa, kamu mendengar kabar burung tentang peliharaan mirip **{{pet}}** yang katanya menyerang warga. Begitu melihatmu, para penduduk jadi takut kepadamu dan peliharaanmu, dan kamu pun langsung diusir dari desa. Kejadian sial ini membuatmu kehilangan **{{amountDisplay}}** :clock2: dalam perjalananmu."
+          "Saat memasuki sebuah desa, kamu mendengar kabar burung tentang peliharaan mirip **{{pet}}** yang katanya menyerang warga. Begitu melihatmu, para penduduk jadi takut kepadamu dan peliharaanmu, dan kamu pun langsung diusir dari desa. Kejadian sial ini membuatmu kehilangan **{{amountDisplay}}** {emote:clocks.10} dalam perjalananmu."
         ]
       },
       "loseLove_m": {

@@ -1027,12 +1027,12 @@
       },
       "loseTime_m": {
         "settlement": [
-          "Ao entrar em uma aldeia, você ouve um boato sobre uma mascote parecida com **{{pet}}** que estaria atacando os aldeões. Ao ver você, os moradores ficam com medo de você e da sua mascote, e expulsam você imediatamente da aldeia. Esse contratempo fez você perder **{{amountDisplay}}** :clock2: no seu trajeto."
+          "Ao entrar em uma aldeia, você ouve um boato sobre uma mascote parecida com **{{pet}}** que estaria atacando os aldeões. Ao ver você, os moradores ficam com medo de você e da sua mascote, e expulsam você imediatamente da aldeia. Esse contratempo fez você perder **{{amountDisplay}}** {emote:clocks.10} no seu trajeto."
         ]
       },
       "loseTime_f": {
         "settlement": [
-          "Ao entrar em uma aldeia, você ouve um boato sobre uma mascote parecida com **{{pet}}** que estaria atacando os aldeões. Ao ver você, os moradores ficam com medo de você e da sua mascote, e expulsam você imediatamente da aldeia. Esse contratempo fez você perder **{{amountDisplay}}** :clock2: no seu trajeto."
+          "Ao entrar em uma aldeia, você ouve um boato sobre uma mascote parecida com **{{pet}}** que estaria atacando os aldeões. Ao ver você, os moradores ficam com medo de você e da sua mascote, e expulsam você imediatamente da aldeia. Esse contratempo fez você perder **{{amountDisplay}}** {emote:clocks.10} no seu trajeto."
         ]
       },
       "loseLove_m": {

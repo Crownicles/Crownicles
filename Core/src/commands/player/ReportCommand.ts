@@ -73,12 +73,10 @@ import {
 import {
 	Guild, Guilds
 } from "../../core/database/game/models/Guild";
+import { GuildDomainConstants } from "../../../../Lib/src/constants/GuildDomainConstants";
 import {
-	GuildBuilding, GuildDomainConstants
-} from "../../../../Lib/src/constants/GuildDomainConstants";
-import { BuildingUpgradeEligibilityMap } from "../../../../Lib/src/types/GuildDomainEligibility";
-import { GuildPets } from "../../core/database/game/models/GuildPet";
-import { PetEntities } from "../../core/database/game/models/PetEntity";
+	buildGuildDomainSnapshot, buildGuildFoodShopSnapshot
+} from "../../core/report/ReportGuildDomainData";
 import {
 	InventorySlot, InventorySlots
 } from "../../core/database/game/models/InventorySlot";
@@ -484,29 +482,33 @@ type CityReactionParams = {
 	response: CrowniclesPacket[];
 	reactionData: unknown;
 	collectorData: unknown;
-	collectorId: string;
+	collectorId?: string;
+	onReturnToCity?: (response: CrowniclesPacket[]) => Promise<void>;
 };
 
 async function handleCityShopReactionWithDeferredStop(params: CityReactionParams): Promise<void> {
-	await runWithDeferredCollectorStop(params.response, params.collectorId, async () => {
-		await handleCityShopReaction({
-			player: params.player,
-			city: params.city,
-			shopId: (params.reactionData as ReactionCollectorCityShopReaction).shopId,
-			context: params.context,
-			response: params.response,
-			onClose: async (closeResponse): Promise<void> => {
-				await params.player.reload();
-				await sendCityCollector(
-					params.context,
-					closeResponse,
-					params.player,
-					params.city,
-					{ forceSpecificEvent: params.forceSpecificEvent }
-				);
-			}
-		});
+	const openShop = (): Promise<void> => handleCityShopReaction({
+		player: params.player,
+		city: params.city,
+		shopId: (params.reactionData as ReactionCollectorCityShopReaction).shopId,
+		context: params.context,
+		response: params.response,
+		onClose: params.onReturnToCity ?? (async (closeResponse): Promise<void> => {
+			await params.player.reload();
+			await sendCityCollector(
+				params.context,
+				closeResponse,
+				params.player,
+				params.city,
+				{ forceSpecificEvent: params.forceSpecificEvent }
+			);
+		})
 	});
+	if (params.collectorId) {
+		await runWithDeferredCollectorStop(params.response, params.collectorId, openShop);
+		return;
+	}
+	await openShop();
 }
 
 const NOOP_REACTION = (): Promise<void> => Promise.resolve();
@@ -515,7 +517,12 @@ const NOOP_REACTION = (): Promise<void> => Promise.resolve();
  * Send the city again, rebuilt from the current inventory, on the given menu
  */
 async function reopenCity(params: CityReactionParams, initialMenu: HomeNestedMenuId | CityNestedMenuId): Promise<void> {
-	await runWithDeferredCollectorStop(params.response, params.collectorId, () => sendCityCollector(
+	// The app has no collector to reopen: it is sent its refreshed view instead
+	if (params.onReturnToCity) {
+		await params.onReturnToCity(params.response);
+		return;
+	}
+	const sendCity = (): Promise<void> => sendCityCollector(
 		params.context,
 		params.response,
 		params.player,
@@ -524,7 +531,12 @@ async function reopenCity(params: CityReactionParams, initialMenu: HomeNestedMen
 			forceSpecificEvent: params.forceSpecificEvent,
 			initialMenu
 		}
-	));
+	);
+	if (params.collectorId) {
+		await runWithDeferredCollectorStop(params.response, params.collectorId, sendCity);
+		return;
+	}
+	await sendCity();
 }
 
 /**
@@ -738,7 +750,7 @@ const MONEY_SPENDING_CITY_REACTIONS: ReadonlySet<string> = new Set([
 	ReactionCollectorApartmentBuyReaction.name
 ]);
 
-async function handleCityReaction(reactionType: string, params: CityReactionParams): Promise<void> {
+export async function handleCityReaction(reactionType: string, params: CityReactionParams): Promise<void> {
 	const handler = CITY_REACTION_HANDLERS.get(reactionType);
 	if (!handler) {
 		CrowniclesLogger.error(`Unknown city reaction: ${reactionType}`);
@@ -753,114 +765,35 @@ async function handleCityReaction(reactionType: string, params: CityReactionPara
 	await handler(params);
 }
 
-const GUILD_BUILDING_LEVEL_FIELDS: Record<GuildBuilding, "shopLevel" | "shelterLevel" | "pantryLevel" | "trainingGroundLevel"> = {
-	[GuildBuilding.SHOP]: "shopLevel",
-	[GuildBuilding.SHELTER]: "shelterLevel",
-	[GuildBuilding.PANTRY]: "pantryLevel",
-	[GuildBuilding.TRAINING_GROUND]: "trainingGroundLevel"
+type CitySnapshotPlayerData = {
+	player: Player; inventory: InventorySlot[]; materialMap: Map<number, number>;
 };
 
-function buildCanUpgradeBuildings(guild: Guild): BuildingUpgradeEligibilityMap {
-	const result = {} as BuildingUpgradeEligibilityMap;
-	for (const building of Object.values(GuildBuilding)) {
-		const currentLevel = guild[GUILD_BUILDING_LEVEL_FIELDS[building]];
-		const upgradeCost = GuildDomainConstants.getBuildingUpgradeCost(building, currentLevel);
-		if (upgradeCost === null) {
-			result[building] = null;
-			continue;
-		}
-		const requiredGuildLevel = GuildDomainConstants.getBuildingRequiredGuildLevel(building, currentLevel);
-		result[building] = {
-			canAfford: guild.treasury >= upgradeCost,
-			meetsLevel: requiredGuildLevel === null || guild.level >= requiredGuildLevel
-		};
-	}
-	return result;
-}
+type CityCraftServices = Pick<ReactionCollectorCityData, "blacksmith" | "scrapDealer" | "royalBlacksmith">;
 
-type GuildFoodSnapshot = {
-	food: {
-		common: number;
-		carnivorous: number;
-		herbivorous: number;
-		ultimate: number;
-	};
-	foodCaps: ReturnType<typeof GuildDomainConstants.getFoodCaps>;
-	maxBuyableFood: ReturnType<typeof GuildDomainConstants.getMaxBuyableFood>;
-};
-
-type GuildCityContext = {
-	player: Player;
-	city: City;
-};
-
-function buildGuildFoodSnapshot(guild: Guild): GuildFoodSnapshot {
-	const foodArray = [
-		guild.commonFood,
-		guild.herbivorousFood,
-		guild.carnivorousFood,
-		guild.ultimateFood
-	] as const;
-	const foodCaps = GuildDomainConstants.getFoodCaps(guild.pantryLevel);
+async function buildCityCraftServices(playerData: CitySnapshotPlayerData, city: City): Promise<CityCraftServices> {
+	const {
+		player, inventory, materialMap
+	} = playerData;
 	return {
-		food: {
-			common: guild.commonFood,
-			carnivorous: guild.carnivorousFood,
-			herbivorous: guild.herbivorousFood,
-			ultimate: guild.ultimateFood
-		},
-		foodCaps,
-		maxBuyableFood: GuildDomainConstants.getMaxBuyableFood(guild.treasury, foodArray, foodCaps)
+		blacksmith: city.hasService(CITY_SERVICES.BLACKSMITH)
+			? buildBlacksmithData(inventory, materialMap, player)
+			: undefined,
+		scrapDealer: city.hasService(CITY_SERVICES.SCRAP_DEALER)
+			? buildScrapDealerData(inventory, player)
+			: undefined,
+		royalBlacksmith: city.hasService(CITY_SERVICES.ROYAL_BLACKSMITH)
+			? await buildRoyalBlacksmithData(inventory, materialMap, player)
+			: undefined
 	};
 }
 
-async function getGuildShelterPets(guild: Guild): Promise<NonNullable<ReactionCollectorCityData["guildDomain"]>["shelterPets"]> {
-	const guildPetEntries = await GuildPets.getOfGuild(guild.id);
-	const shelterPets = await Promise.all(guildPetEntries.map(gp => PetEntities.getById(gp.petEntityId)));
-	return shelterPets.filter(pe => pe !== null).map(pe => pe!.asOwnedPet());
-}
-
-async function buildGuildDomainData(
-	{
-		player, city
-	}: GuildCityContext,
-	guild: Guild,
-	foodSnapshot: GuildFoodSnapshot
-): Promise<ReactionCollectorCityData["guildDomain"]> {
-	if (guild.domainCityId !== city.id) {
-		return undefined;
-	}
-	return {
-		isInCity: true,
-		guildName: guild.name,
-		shopLevel: guild.shopLevel,
-		shelterLevel: guild.shelterLevel,
-		pantryLevel: guild.pantryLevel,
-		trainingGroundLevel: guild.trainingGroundLevel,
-		guildLevel: guild.level,
-		treasury: guild.treasury,
-		playerMoney: player.money,
-		isChief: guild.chiefId === player.id,
-		isElder: guild.elderId === player.id,
-		...foodSnapshot,
-		shelterPets: await getGuildShelterPets(guild),
-		shelterMaxCount: GuildDomainConstants.getShelterSlots(guild.shelterLevel),
-		canUpgradeBuildings: buildCanUpgradeBuildings(guild),
-		canDeposit: {
-			small: player.money >= GuildDomainConstants.SHOP_PRICES.SMALL_DEPOSIT,
-			big: player.money >= GuildDomainConstants.SHOP_PRICES.BIG_DEPOSIT,
-			huge: player.money >= GuildDomainConstants.SHOP_PRICES.HUGE_DEPOSIT
-		}
-	};
-}
-
-function buildGuildDomainNotaryData(
-	{
-		player, city
-	}: GuildCityContext,
-	guild: Guild
-): ReactionCollectorCityData["guildDomainNotary"] {
-	if (guild.chiefId !== player.id || guild.domainCityId === city.id) {
+/**
+ * The domain notary only shows up for a chief standing outside of their own domain city,
+ * to buy a first domain or to relocate the existing one.
+ */
+function buildGuildDomainNotaryData(player: Player, guild: Guild | null, city: City): ReactionCollectorCityData["guildDomainNotary"] {
+	if (!guild || guild.chiefId !== player.id || guild.domainCityId === city.id) {
 		return undefined;
 	}
 	const cost = guild.domainCityId
@@ -875,123 +808,77 @@ function buildGuildDomainNotaryData(
 	};
 }
 
-/**
- * Guild food shop: available when the guild has a shop but is NOT in the domain city (where the full shop is available via the domain entrance)
- */
-function buildGuildFoodShopData(
-	{
-		player, city
-	}: GuildCityContext,
-	guild: Guild,
-	foodSnapshot: GuildFoodSnapshot
-): ReactionCollectorCityData["guildFoodShop"] {
-	if (guild.shopLevel < 1 || guild.domainCityId === city.id) {
-		return undefined;
-	}
-	return {
-		guildName: guild.name,
-		...foodSnapshot,
-		playerMoney: player.money,
-		treasury: guild.treasury
-	};
-}
-
-type GuildCityData = Pick<ReactionCollectorCityData, "guildDomain" | "guildDomainNotary" | "guildFoodShop">;
-
-async function buildGuildCityData(guildContext: GuildCityContext): Promise<GuildCityData> {
-	const guild = guildContext.player.guildId ? await Guilds.getById(guildContext.player.guildId) : null;
-	if (!guild) {
-		return {};
-	}
-	const foodSnapshot = buildGuildFoodSnapshot(guild);
-	return {
-		guildDomain: await buildGuildDomainData(guildContext, guild, foodSnapshot),
-		guildDomainNotary: buildGuildDomainNotaryData(guildContext, guild),
-		guildFoodShop: buildGuildFoodShopData(guildContext, guild, foodSnapshot)
-	};
-}
-
-type CityPlayerData = {
-	player: Player;
-	inventory: InventorySlot[];
-	materialMap: Map<number, number>;
-};
-
 type CityServicesData = Pick<ReactionCollectorCityData, "availableServices" | "enchanter" | "blacksmith" | "scrapDealer" | "royalBlacksmith">;
 
 /**
  * The services of the city with what the player can do at each of them
  */
-async function buildCityServicesData(
-	{
-		player, inventory, materialMap
-	}: CityPlayerData,
-	city: City
-): Promise<CityServicesData> {
+async function buildCityServicesData(playerData: CitySnapshotPlayerData, city: City): Promise<CityServicesData> {
 	const enchanter = await buildAvailableEnchanterData({
-		inventory, player
+		inventory: playerData.inventory, player: playerData.player
 	}, city.id);
-
-	// Build blacksmith data if city has a blacksmith
-	const blacksmith = city.hasService(CITY_SERVICES.BLACKSMITH)
-		? buildBlacksmithData(inventory, materialMap, player)
-		: undefined;
-
-	const scrapDealer = city.hasService(CITY_SERVICES.SCRAP_DEALER)
-		? buildScrapDealerData(inventory, player)
-		: undefined;
-
-	// Build royal blacksmith data if city has a royal blacksmith (e.g. royal castle)
-	const royalBlacksmith = city.hasService(CITY_SERVICES.ROYAL_BLACKSMITH)
-		? await buildRoyalBlacksmithData(inventory, materialMap, player)
-		: undefined;
-
+	const craftServices = await buildCityCraftServices(playerData, city);
 	return {
-		availableServices: getAvailableCityServices({
-			[CITY_SERVICES.BLACKSMITH]: blacksmith !== undefined,
-			[CITY_SERVICES.SCRAP_DEALER]: scrapDealer !== undefined,
-			[CITY_SERVICES.ROYAL_BLACKSMITH]: royalBlacksmith !== undefined,
-			[CITY_SERVICES.ENCHANTER]: enchanter !== undefined,
-			[CITY_SERVICES.BOSS_ARCHIVIST]: city.hasService(CITY_SERVICES.BOSS_ARCHIVIST)
-		}),
+		availableServices: buildCityAvailableServices(city, craftServices, enchanter),
 		enchanter,
-		blacksmith,
-		scrapDealer,
-		royalBlacksmith
+		...craftServices
 	};
 }
 
-function buildCityShopsData(player: Player, city: City): Promise<ReactionCollectorCityData["shops"]> {
+type CityGuildServices = Pick<ReactionCollectorCityData, "guildDomain" | "guildFoodShop" | "guildDomainNotary">;
+
+async function buildCityGuildServices(player: Player, city: City): Promise<CityGuildServices> {
+	const guild = player.guildId ? await Guilds.getById(player.guildId) : null;
+	const inDomainCity = guild?.domainCityId === city.id;
+	return {
+		guildDomain: guild && inDomainCity
+			? await buildGuildDomainSnapshot(player, guild)
+			: undefined,
+
+		// Outside the domain city only: there, the full shop is reached through the domain entrance.
+		guildFoodShop: guild && guild.shopLevel >= 1 && !inDomainCity
+			? buildGuildFoodShopSnapshot(player, guild)
+			: undefined,
+		guildDomainNotary: buildGuildDomainNotaryData(player, guild, city)
+	};
+}
+
+function buildCityAvailableServices(
+	city: City,
+	craftServices: CityCraftServices,
+	enchanter: ReactionCollectorCityData["enchanter"]
+): ReactionCollectorCityData["availableServices"] {
+	return getAvailableCityServices({
+		[CITY_SERVICES.BLACKSMITH]: craftServices.blacksmith !== undefined,
+		[CITY_SERVICES.SCRAP_DEALER]: craftServices.scrapDealer !== undefined,
+		[CITY_SERVICES.ROYAL_BLACKSMITH]: craftServices.royalBlacksmith !== undefined,
+		[CITY_SERVICES.ENCHANTER]: enchanter !== undefined,
+		[CITY_SERVICES.BOSS_ARCHIVIST]: city.hasService(CITY_SERVICES.BOSS_ARCHIVIST)
+	});
+}
+
+function buildCityShops(player: Player, city: City): Promise<ReactionCollectorCityData["shops"]> {
 	return Promise.all((city.shops || []).map(async shopId => ({
 		shopId,
 		isEmpty: await isCityShopEmpty(player, shopId)
 	})));
 }
 
-async function sendCityCollector(
-	context: PacketContext,
-	response: CrowniclesPacket[],
+export async function buildCitySnapshot(
 	player: Player,
-	city: City,
-	options: {
-		forceSpecificEvent: number; initialMenu?: string;
-	} = { forceSpecificEvent: 0 }
-): Promise<void> {
+	city: City
+): Promise<ReactionCollectorCityData> {
 	const playerInventory = await InventorySlots.getOfPlayer(player.id, true);
 	const playerActiveObjects = InventorySlots.slotsToActiveObjects(playerInventory);
 	const home = await Homes.getOfPlayer(player.id);
 	const homeLevel = home?.getLevel() ?? null;
 	const playerMaterials = await Materials.getPlayerMaterials(player.id);
-	const playerData: CityPlayerData = {
+	const playerData: CitySnapshotPlayerData = {
 		player, inventory: playerInventory, materialMap: new Map(playerMaterials.map(m => [m.materialId, m.quantity]))
 	};
 	const services = await buildCityServicesData({
 		...playerData, inventory: splitInventorySlots(playerInventory).standardSlots
 	}, city);
-
-	const guildData = await buildGuildCityData({
-		player, city
-	});
 
 	/*
 	 * Apartment notary: present in every city. Lets the player buy an apartment
@@ -1011,12 +898,12 @@ async function sendCityCollector(
 		}, now)
 	};
 
-	const collectorData: ReactionCollectorCityData = {
+	const snapshot: ReactionCollectorCityData = {
 		mapTypeId: MapLocationDataController.instance.getById(player.getDestinationId()!)!.type,
 		mapLocationId: player.getDestinationId()!,
 		...services,
 		...care,
-		shops: await buildCityShopsData(player, city),
+		shops: await buildCityShops(player, city),
 		energy: {
 			current: player.getCumulativeEnergy(playerActiveObjects),
 			max: player.getMaxCumulativeEnergy(playerActiveObjects)
@@ -1025,16 +912,32 @@ async function sendCityCollector(
 			current: player.getHealth(),
 			max: player.getMaxHealth()
 		},
-		...guildData,
+		playerMoney: player.money,
+		...await buildCityGuildServices(player, city),
 		apartmentNotary,
 		minimumCityStayScore: getRewardedCityStayMinutes(player, new Date()),
-		initialMenu: options.initialMenu,
 		...await buildCityAlterationData(player, now, care)
 	};
 
-	if (collectorData.affectionSheet || collectorData.health.current < collectorData.health.max) {
-		collectorData.doctorPrice = getDoctorPrice(player.level, city);
+	if (snapshot.affectionSheet || snapshot.health.current < snapshot.health.max) {
+		snapshot.doctorPrice = getDoctorPrice(player.level, city);
 	}
+	return snapshot;
+}
+
+async function sendCityCollector(
+	context: PacketContext,
+	response: CrowniclesPacket[],
+	player: Player,
+	city: City,
+	options: {
+		forceSpecificEvent: number; initialMenu?: string;
+	} = { forceSpecificEvent: 0 }
+): Promise<void> {
+	const collectorData = {
+		...await buildCitySnapshot(player, city),
+		initialMenu: options.initialMenu
+	};
 	const collector = new ReactionCollectorCity(collectorData);
 
 	const collectorPacket = new ReactionCollectorInstance(

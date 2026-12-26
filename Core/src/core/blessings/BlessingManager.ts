@@ -85,6 +85,9 @@ type ChangingPool = {
 	blessing: Locked<GlobalBlessing>;
 	contributions: Contributions;
 	contributionsChanges: ContributionsChange[];
+
+	/** Who filled the pool, once this change completed it or ended its blessing */
+	completedPoolContributions?: Contributions;
 };
 
 /**
@@ -111,6 +114,9 @@ export class BlessingManager {
 
 	private readonly changingPools = new WeakMap<Transaction, ChangingPool>();
 
+	/** Who filled the pool of the running blessing: no one can contribute while it runs, so this is what is shown meanwhile. */
+	private committedCompletedPool: Contributions = new Map();
+
 	private expiryInterval: ReturnType<typeof setInterval> | null = null;
 
 	static getInstance(): BlessingManager {
@@ -134,6 +140,10 @@ export class BlessingManager {
 
 	private get contributionsTracker(): Contributions {
 		return this.changingPool?.contributions ?? this.committedContributions;
+	}
+
+	private get completedPoolContributions(): Contributions {
+		return this.changingPool?.completedPoolContributions ?? this.committedCompletedPool;
 	}
 
 	/**
@@ -170,19 +180,31 @@ export class BlessingManager {
 			this.committedBlessing = pool.blessing;
 		}
 		pool.contributionsChanges.forEach(change => change(this.committedContributions));
+		this.committedCompletedPool = pool.completedPoolContributions ?? this.committedCompletedPool;
+	}
+
+	/** The pool being changed, which every change must have locked first */
+	private getChangingPoolUnderLock(): ChangingPool {
+		const pool = this.changingPool;
+		if (!pool) {
+			throw new MissingLockContextError("getChangingPoolUnderLock");
+		}
+		return pool;
 	}
 
 	private changeContributionsUnderLock(change: ContributionsChange): void {
-		const pool = this.changingPool;
-		if (!pool) {
-			throw new MissingLockContextError("changeContributionsUnderLock");
-		}
+		const pool = this.getChangingPoolUnderLock();
 		change(pool.contributions);
 		pool.contributionsChanges.push(change);
 	}
 
-	private clearContributionsUnderLock(): void {
+	/**
+	 * Start a new cycle of offerings
+	 * @param completedPool - Who filled the pool of the blessing which starts, nobody when none does
+	 */
+	private clearContributionsUnderLock(completedPool: Contributions = new Map()): void {
 		this.changeContributionsUnderLock(contributions => contributions.clear());
+		this.getChangingPoolUnderLock().completedPoolContributions = completedPool;
 	}
 
 	/**
@@ -212,6 +234,10 @@ export class BlessingManager {
 	 * This ensures contributions are not lost across Core restarts.
 	 */
 	private async rebuildContributionsTracker(): Promise<void> {
+		const lastBlessingTriggeredAt = this.cachedBlessing?.lastBlessingTriggeredAt;
+		if (this.hasActiveBlessing() && lastBlessingTriggeredAt) {
+			this.committedCompletedPool = await crowniclesInstance.logsDatabase.getContributionsOfCompletedPool(lastBlessingTriggeredAt);
+		}
 		if (!this.cachedBlessing?.poolStartedAt) {
 			return;
 		}
@@ -422,8 +448,8 @@ export class BlessingManager {
 		blessing.poolStartedAt = blessingEnd; // Next pool starts when blessing ends
 		await blessing.save();
 
-		// Clear contributions for the new cycle
-		this.clearContributionsUnderLock();
+		// The completed pool's contributors stay on display while its blessing runs
+		this.clearContributionsUnderLock(new Map(this.contributionsTracker));
 
 		// Announced once the pool is committed: a rolled back change announces nothing
 		const announcement = makePacket(BlessingAnnouncementPacket, {
@@ -435,7 +461,7 @@ export class BlessingManager {
 			totalContributors
 		});
 		scheduleAfterCommit(() => {
-			PacketUtils.announce(announcement, MqttTopicUtils.getDiscordBlessingAnnouncementTopic(botConfig.PREFIX));
+			this.announceBlessing(announcement);
 			return Promise.resolve();
 		}, error => CrowniclesLogger.errorWithObj("Blessing announcement failed", error));
 
@@ -720,17 +746,25 @@ export class BlessingManager {
 	}
 
 	/**
-	 * Get the top contributor for the current pool cycle
+	 * Contributions shown for the blessing: the pool being filled, or the one that triggered the running blessing
+	 */
+	private shownContributions(): Map<string, number> {
+		return this.hasActiveBlessing() ? this.completedPoolContributions : this.contributionsTracker;
+	}
+
+	/**
+	 * Get the top contributor for the current pool cycle, or of the pool that triggered the running blessing
 	 */
 	getTopContributor(): {
 		keycloakId: string; amount: number;
 	} | null {
-		if (this.contributionsTracker.size === 0) {
+		const contributions = this.shownContributions();
+		if (contributions.size === 0) {
 			return null;
 		}
 		let topKeycloakId = "";
 		let topAmount = 0;
-		for (const [keycloakId, amount] of this.contributionsTracker) {
+		for (const [keycloakId, amount] of contributions) {
 			if (amount > topAmount) {
 				topKeycloakId = keycloakId;
 				topAmount = amount;
@@ -742,10 +776,18 @@ export class BlessingManager {
 	}
 
 	/**
-	 * Get the total number of unique contributors for the current pool cycle
+	 * Get the total number of unique contributors for the current pool cycle, or of the pool that triggered the running blessing
 	 */
 	getTotalContributors(): number {
-		return this.contributionsTracker.size;
+		return this.shownContributions().size;
+	}
+
+	/**
+	 * Discord posts the announcement in its channels; app players connected right now see it live.
+	 */
+	private announceBlessing(packet: BlessingAnnouncementPacket): void {
+		PacketUtils.announce(packet, MqttTopicUtils.getDiscordBlessingAnnouncementTopic(botConfig.PREFIX));
+		PacketUtils.broadcast(packet, MqttTopicUtils.getWebSocketBlessingAnnouncementTopic(botConfig.PREFIX));
 	}
 
 	// ==================== TEST COMMANDS ====================
@@ -771,17 +813,14 @@ export class BlessingManager {
 			await blessing.save();
 		});
 
-		PacketUtils.announce(
-			makePacket(BlessingAnnouncementPacket, {
-				blessingType: type,
-				triggeredByKeycloakId: keycloakId,
-				durationHours: FORCED_BLESSING_DURATION_HOURS,
-				topContributorKeycloakId: keycloakId,
-				topContributorAmount: 0,
-				totalContributors: 0
-			}),
-			MqttTopicUtils.getDiscordBlessingAnnouncementTopic(botConfig.PREFIX)
-		);
+		this.announceBlessing(makePacket(BlessingAnnouncementPacket, {
+			blessingType: type,
+			triggeredByKeycloakId: keycloakId,
+			durationHours: FORCED_BLESSING_DURATION_HOURS,
+			topContributorKeycloakId: keycloakId,
+			topContributorAmount: 0,
+			totalContributors: 0
+		}));
 
 		// Apply one-time effects
 		if (type === BlessingType.DAILY_MISSION) {

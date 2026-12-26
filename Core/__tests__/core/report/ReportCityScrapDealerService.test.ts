@@ -283,7 +283,7 @@ describe("scrap dealer menu and recycling", () => {
 		expect(player.money).toBe(listed?.recoveredMoney);
 		expect(player.save).toHaveBeenCalled();
 		expect(describePackets(response)).toEqual([["CommandReportScrapDealerRecycleRes", {
-			materialLoot: listed?.recoveredMaterials, moneyGained: listed?.recoveredMoney, moneyBlessingBonus: listed?.moneyBlessingBonus
+			itemId: RARE_WEAPON_ID, itemCategory: ItemCategory.WEAPON, itemLevel: 0, materialLoot: listed?.recoveredMaterials, moneyGained: listed?.recoveredMoney, moneyBlessingBonus: listed?.moneyBlessingBonus
 		}]]);
 		expect(logs?.logScrapDealerRecycle).toHaveBeenCalledWith({
 			keycloakId: player.keycloakId, cityId: "boug_coton", itemCategory: ItemCategory.WEAPON, itemId: RARE_WEAPON_ID, itemLevel: 0, slot: 1

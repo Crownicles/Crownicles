@@ -755,10 +755,12 @@
       "name_other": "Mutineries"
     },
     "none": {
-      "customMessage": "ne peut pas attaquer."
+      "customMessage": "ne peut pas attaquer.",
+      "name": "aucune attaque"
     },
     "outOfBreath": {
-      "active": "est trop essoufflé pour attaquer et doit reprendre son souffle."
+      "active": "est trop essoufflé pour attaquer et doit reprendre son souffle.",
+      "name": "essoufflé"
     },
     "outrage": {
       "name": "en colère",
@@ -1696,8 +1698,11 @@
     "commandFightHistory": "Consulter l'historique des combats",
     "commandHelp": "Faire la commande {command:help}",
     "commandMap": "Faire la commande {command:map}",
+    "commandMap_app": "Consulter la carte",
     "commandMission": "Faire la commande {command:missions}",
+    "commandMission_app": "Consulter les missions",
     "commandReport": "Faire la commande {command:report}",
+    "commandReport_app": "Consulter le rapport de voyage",
     "cookPotionRarity": "Cuisiner une potion de rareté {{variantText}} ou supérieure",
     "cookRecipes_one": "Réaliser {{count}} recette",
     "cookRecipes_other": "Réaliser {{count}} recettes",
@@ -1824,7 +1829,8 @@
     "winAnyBossWithDifferentClasses_one": "Vaincre {{count}} boss",
     "winAnyBossWithDifferentClasses_other": "Vaincre des boss en utilisant {{count}} classes différentes",
     "winBossWithDifferentClasses_one": "Vaincre un boss final d'île (seul le dernier boss de chaque île compte)",
-    "winBossWithDifferentClasses_other": "Vaincre des boss finaux d'îles en utilisant {{count}} classes différentes (seul le dernier boss de chaque île compte)"
+    "winBossWithDifferentClasses_other": "Vaincre des boss finaux d'îles en utilisant {{count}} classes différentes (seul le dernier boss de chaque île compte)",
+    "commandHelp_app": "Consulter le guide"
   },
   "missionVariants": {
     "default": "{{variant}}",

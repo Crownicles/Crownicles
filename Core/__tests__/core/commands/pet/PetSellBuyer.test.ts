@@ -68,6 +68,7 @@ vi.mock("../../../../src/core/utils/BlockingUtils", () => ({
 
 const PRICE = 500;
 const pet = {
+	id: 10,
 	typeId: 1,
 	isFeisty: (): boolean => false,
 	asOwnedPet: (): object => ({})

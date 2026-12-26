@@ -3,6 +3,9 @@ import {
 } from "vitest";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { Constants } from "../../../../Lib/src/constants/Constants";
+import { MapLocationConstants } from "../../../../Lib/src/constants/MapLocationConstants";
+import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
+import type { ReactionCollectorChooseDestination } from "../../../../Lib/src/packets/interaction/ReactionCollectorChooseDestination";
 import type { Player } from "../../../src/core/database/game/models/Player";
 import type { MapLink } from "../../../src/data/MapLink";
 import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
@@ -79,11 +82,11 @@ vi.mock("../../../src/core/alterations/PlayerAlterations", () => ({
 }));
 
 let capturedEndCallback: ((collector: { getFirstReaction: () => unknown }, response: unknown[]) => Promise<void>) | undefined;
-let capturedCollector: { creationPacket: (id: string, endTime: number) => { reactions: { data: unknown }[] } } | undefined;
+let capturedDestinationCollector: ReactionCollectorChooseDestination | undefined;
 vi.mock("../../../src/core/utils/ReactionsCollector", () => ({
 	ReactionCollectorInstance: class {
-		constructor(collector: typeof capturedCollector, _context: unknown, _options: unknown, endCallback: typeof capturedEndCallback) {
-			capturedCollector = collector;
+		constructor(collector: ReactionCollectorChooseDestination, _context: unknown, _options: unknown, endCallback: typeof capturedEndCallback) {
+			capturedDestinationCollector = collector;
 			capturedEndCallback = endCallback;
 		}
 
@@ -217,7 +220,7 @@ const makeTravellingPlayer = (): Player =>
 
 describe("chooseDestination of a player drawing the destination at random", () => {
 	it("starts a trip to a destination drawn at random without asking, tells why, then the affection has played", async () => {
-		capturedCollector = undefined;
+		capturedDestinationCollector = undefined;
 		vi.clearAllMocks();
 		isOnPveIslandMock.mockReturnValue(false);
 		getCityByMapIdMock.mockReturnValue(undefined);
@@ -235,7 +238,7 @@ describe("chooseDestination of a player drawing the destination at random", () =
 
 		await chooseDestination({} as never, player, null, response);
 
-		expect(capturedCollector).toBeUndefined();
+		expect(capturedDestinationCollector).toBeUndefined();
 		expect(RandomUtils.crowniclesRandom.pick).toHaveBeenCalledWith([2, 3]);
 		expect(startTravelMock).toHaveBeenCalledWith(player, expect.objectContaining({ endMap: 3 }), expect.any(Number));
 		expect(response).toEqual([
@@ -273,8 +276,41 @@ describe("chooseDestination of a player drawing the destination at random", () =
 });
 
 describe("chooseDestination collector", () => {
+	it("shows all royal departure durations, but keeps ordinary journey durations uncertain", async () => {
+		vi.clearAllMocks();
+		getCityByMapIdMock.mockReturnValue(undefined);
+		isOnPveIslandMock.mockReturnValue(false);
+		getNextPlayerAvailableMapsMock.mockReturnValue([6, 10]);
+		getMapLinkByLocationsMock.mockImplementation((_start: number, end: number) => ({id: end + 80, endMap: end, tripDuration: 60}));
+		getMapLocationByIdMock.mockImplementation((mapId: number) => ({
+			type: mapId === 29 ? MapLocationConstants.TYPES.CASTLE_THRONE : MapLocationConstants.TYPES.VILLAGE
+		}));
+		const randomDuration = vi.spyOn(RandomUtils.crowniclesRandom, "bool").mockReturnValue(false);
+		try {
+			const audiencePlayer = {
+				...makePlayer(75, 29), keycloakId: "newcomer", effectRemainingTime: (): number => 0, getAffection: (): null => null, getAffectionEffects: (): null => null
+			} as unknown as Player;
+			await chooseDestination({} as never, audiencePlayer, null, [], {allowStayInCity: false});
+			const firstChoices = capturedDestinationCollector!.creationPacket("first", 0).reactions;
+			expect(firstChoices).toEqual(expect.arrayContaining([
+				expect.objectContaining({data: expect.objectContaining({mapId: 6, tripDuration: 60})}),
+				expect.objectContaining({data: expect.objectContaining({mapId: 10, tripDuration: 60})})
+			]));
+
+			const otherPlayer = {
+				...makePlayer(81, 23), keycloakId: "veteran", effectRemainingTime: (): number => 0, getAffection: (): null => null, getAffectionEffects: (): null => null
+			} as unknown as Player;
+			await chooseDestination({} as never, otherPlayer, null, [], {allowStayInCity: false});
+			const laterChoices = capturedDestinationCollector!.creationPacket("later", 0).reactions;
+			expect(laterChoices.map(choice => Reflect.get(choice.data, "tripDuration"))).toEqual([undefined, undefined]);
+		}
+		finally {
+			randomDuration.mockRestore();
+		}
+	});
+
 	it("tells for each destination the biomes the pet can explore there", async () => {
-		capturedCollector = undefined;
+		capturedDestinationCollector = undefined;
 		vi.clearAllMocks();
 		isOnPveIslandMock.mockReturnValue(true);
 		getNextPlayerAvailableMapsMock.mockReturnValue([2, 3]);
@@ -294,7 +330,7 @@ describe("chooseDestination collector", () => {
 
 		await chooseDestination({} as never, player, null, [], { allowStayInCity: false });
 
-		expect(capturedCollector?.creationPacket("id", 0).reactions.map(reaction => reaction.data)).toEqual([
+		expect(capturedDestinationCollector?.creationPacket("id", 0).reactions.map(reaction => reaction.data)).toEqual([
 			expect.objectContaining({
 				mapId: 2,
 				biomes: biomes[2]
@@ -349,6 +385,33 @@ describe("chooseDestination collector", () => {
 			player.keycloakId,
 			BlockingConstants.REASONS.CHOOSE_DESTINATION
 		);
+	});
+
+	it("draws the road of a player who did not answer, and says so", async () => {
+		capturedEndCallback = undefined;
+		vi.clearAllMocks();
+		isOnPveIslandMock.mockReturnValue(true);
+		getNextPlayerAvailableMapsMock.mockReturnValue([2, 3]);
+		getMapLinkByLocationsMock.mockReturnValue({
+			id: 12, endMap: 2, tripDuration: 10
+		});
+		getMapLocationByIdMock.mockReturnValue(cavernLocation);
+		startTravelMock.mockResolvedValue(undefined);
+		await chooseDestination({} as never, makeTravellingPlayer(), null, [], { allowStayInCity: false });
+
+		const unanswered: unknown[] = [];
+		await capturedEndCallback?.({ getFirstReaction: () => null }, unanswered);
+		expect(unanswered).toEqual([expect.objectContaining({ mapId: 2, isUnanswered: true })]);
+
+		const answered: unknown[] = [];
+		await capturedEndCallback?.({
+			getFirstReaction: () => ({
+				reaction: {
+					type: "chooseDestination", data: { mapId: 2 }
+				}
+			})
+		}, answered);
+		expect(answered).toEqual([expect.not.objectContaining({ isUnanswered: expect.anything() })]);
 	});
 
 	it("does not retry travel persistence when a query may have been sent", async () => {

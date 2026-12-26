@@ -1,0 +1,105 @@
+import { FightLogRecord } from "@/src/store/FightStore";
+import { FightLogEntry } from "ws-packets/src/objects/Fight";
+import {
+	fightBlow, fightVictim
+} from "@/src/display/FightExchange";
+import { fightConsequences } from "@/src/display/Fight";
+import { fightCue } from "@/src/display/FightMotion";
+
+jest.mock("@/src/translations/i18n", () => ({ i18n: {
+	t: (key: string): string => key, tArray: (key: string): string[] => [key]
+} }));
+
+function record(entry: Partial<FightLogEntry>, powers?: {
+	before: number; after: number;
+}): FightLogRecord {
+	const fighter = (isSelf: boolean, power: number): NonNullable<FightLogRecord["before"]>["activeFighter"] => ({
+		isSelf,
+		stats: {
+			power, maxEnergy: 100, attack: 1, defense: 1, speed: 1, breath: 1, maxBreath: 1, breathRegen: 1
+		}
+	});
+	const status = (power: number): NonNullable<FightLogRecord["before"]> => ({
+		fightId: "exchange", numberOfTurn: 1, maxNumberOfTurn: 26, activeFighter: fighter(true, 50), defendingFighter: fighter(false, power)
+	});
+	return {
+		sequence: 1,
+		...powers
+			? {
+				before: status(powers.before), after: status(powers.after)
+			}
+			: {},
+		entry: {
+			fightId: "exchange", fighter: { isSelf: true }, fightActionId: "simpleAttack", status: "normal", ...entry
+		}
+	};
+}
+
+describe("what a blow is told as", () => {
+	it("writes the energy a heal gives back on the side of whoever is healed, and rings nobody", () => {
+		const heal = record({
+			fightActionId: "benediction", fightActionEffectReceived: { energy: 60 }
+		});
+		expect(fightBlow(heal)).toMatchObject({
+			side: "self",
+			figure: {
+				side: "self", amount: 60, gain: true
+			},
+			emphasis: null
+		});
+		expect(fightVictim(fightCue(heal.entry))).toBeNull();
+	});
+	it("says a miss in a word, with no number", () => {
+		expect(fightBlow(record({ status: "missed" }))).toMatchObject({
+			figure: null, outcome: "app:battle.missed"
+		});
+	});
+	it("does not call missed an attack that merely went badly", () => {
+		const weak = record({
+			status: "missed", fightActionEffectDealt: { damages: 23 }
+		});
+		expect(fightBlow(weak)).toMatchObject({
+			figure: { amount: 23 }, outcome: null
+		});
+		expect(fightCue(weak.entry).missed).toBe(false);
+	});
+	it("tells the damage of a state as suffered by the player who bears it", () => {
+		const damageOf = (isSelf: boolean): string | undefined => fightConsequences(record({
+			fighter: { isSelf }, fightActionId: "cursed", status: "stop", fightActionEffectDealt: { damages: 244 }
+		}).entry)[0]?.text;
+		expect(damageOf(true)).toBe("commands:fight.actions.fightActionEffects.self.damages");
+		expect(damageOf(false)).toBe("app:battle.opponentRecoil");
+	});
+	it("lays the damage of a state at the door of the fighter across", () => {
+		const poison = record({
+			fighter: { isSelf: false }, fightActionId: "poisoned", status: "active", fightActionEffectDealt: { damages: 17 }
+		});
+		expect(fightBlow(poison)).toMatchObject({
+			side: "self",
+			minor: true,
+			figure: {
+				side: "opponent", amount: 17, gain: false
+			}
+		});
+		expect(fightVictim(fightCue(poison.entry))).toBe("opponent");
+	});
+	it("keeps a state that costs nothing on the side of its bearer", () => {
+		expect(fightBlow(record({
+			fightActionId: "paralyzed", status: "noAction"
+		})).side).toBe("self");
+	});
+	it("tells a knockout over a critical, and only for the blow that brings a fighter down", () => {
+		const critical = {
+			status: "critical", fightActionEffectDealt: { damages: 30 }
+		};
+		expect(fightBlow(record(critical, {
+			before: 30, after: 0
+		})).emphasis).toBe("knockout");
+		expect(fightBlow(record(critical, {
+			before: 80, after: 50
+		})).emphasis).toBe("critical");
+		expect(fightBlow(record(critical, {
+			before: 0, after: 0
+		})).emphasis).toBe("critical");
+	});
+});

@@ -446,6 +446,41 @@
     "noGuild": "Sepertinya kamu sudah bukan anggota guild mana pun.",
     "notAnElder": "Kamu sudah tidak punya izin yang diperlukan untuk menjalankan perintah ini."
   },
+  "guildRecruitment": {
+    "title": "Perekrutan guild",
+    "statusOpen": "{emote:city.guildDomain.recruitmentOffice} Perekrutan **dibuka**: setiap petualang yang memiliki setidaknya **{{minScore, number}}** {emote:unitValues.score} bisa bergabung dengan guild lewat {command:guildjoin}.",
+    "statusClosed": "{emote:city.guildDomain.recruitmentOffice} Perekrutan **ditutup**: guild tidak terlihat oleh para petualang yang mencari panji.",
+    "updated": "{emote:messages.info} Juru warta telah menerima arahan barunya.",
+    "howToChange": "{emote:messages.info} Tentukan status atau skor minimum di {command:guildrecruitment} untuk mengubah perekrutan.",
+    "errors": {
+      "noOffice": "Guild harus membangun kantor perekrutan di wilayahnya terlebih dahulu.",
+      "invalidMinScore": "Skor minimum ini tidak termasuk dalam pilihan yang tersedia."
+    }
+  },
+  "guildJoin": {
+    "title": "Guild yang merekrut",
+    "suggestionIntro": "Inilah guild yang membuka pintunya untukmu, dimulai dari yang paling cocok dengan **{{score, number}}** {emote:unitValues.score} milikmu.",
+    "searchIntro": "Guild yang merekrut dan namanya mengandung **{{search}}**:",
+    "noSuggestion": "Saat ini tidak ada guild yang merekrut petualang sekelasmu. Kembalilah nanti, atau cari guild berdasarkan namanya.",
+    "noMatch": "Tidak ada guild perekrut yang namanya mengandung **{{search}}**.",
+    "guildLine": "**{{name}}** · Lv. {{level}} · {{members}}/{{maxMembers}} anggota · minimal {{minScore, number}} {emote:unitValues.score}",
+    "blockers": {
+      "full": "{emote:collectors.refuse} Guild sudah penuh.",
+      "minScore": "{emote:collectors.refuse} Skormu masih terlalu rendah."
+    },
+    "placeholder": "Pilih guild yang ingin kamu masuki",
+    "optionDescription": "Lv. {{level}} · {{members}}/{{maxMembers}} anggota",
+    "joinedTitle": "Selamat datang di guild!",
+    "joined": "Kamu kini menjadi anggota guild **{{guildName}}**.",
+    "errors": {
+      "full": "Guild ini sudah penuh.",
+      "minScore": "Guild ini mensyaratkan setidaknya {{minScore, number}} poin.",
+      "closed": "Guild ini tidak lagi merekrut.",
+      "notFound": "Guild ini sudah tidak ada.",
+      "alreadyInGuild": "Kamu sudah tergabung dalam guild.",
+      "onIsland": "Kamu tidak bisa bergabung dengan guild dari pulau misterius atau dari kapal yang menuju ke sana."
+    }
+  },
   "help": {
     "aliasFieldTitle": "Alias",
     "aliasesFieldTitle": "Alias",
@@ -522,6 +557,12 @@
       },
       "GUILD_STORAGE": {
         "description": "Menampilkan isi gudang guild."
+      },
+      "GUILD_RECRUITMENT": {
+        "description": "Membuka atau menutup perekrutan guild dan mengatur skor minimum yang disyaratkan. Memerlukan kantor perekrutan di wilayah guild, dan kamu harus menjadi ketua atau tetua guild."
+      },
+      "GUILD_JOIN": {
+        "description": "Menampilkan guild yang membuka pintunya untukmu, atau mencari guild yang merekrut berdasarkan namanya, untuk bergabung tanpa undangan."
       },
       "GUILD_TOP": {
         "description": "Menampilkan peringkat guild per 15 guild. Guild diperingkatkan berdasarkan poin yang dikumpulkan di pulau-pulau misterius."
@@ -887,7 +928,8 @@
     "noFight": "{emote:commands.report} **Jurnal {{pseudo}}:** {emote:pveFights.waitABit} | Kamu cepat-cepat kabur dan menemukan tempat persembunyian kecil! Monster itu menunggumu dengan sabar di luar...",
     "points": ":** {emote:unitValues.score} Poin didapat: **{{score, number}}",
     "pveEvent": "{emote:commands.report} **Jurnal {{pseudo}}:** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Mulai pertarungan\n{emote:pveFights.waitABit} Tunggu sebentar sebelum memulai pertarungan\n\n*- Gunakan tombol untuk melakukan aksi*",
-    "pveFightRefused": "{emote:commands.report} **Jurnal {{pseudo}}:** {emote:pveFights.waitABit} | Kamu memutuskan untuk tidak bertarung dulu dan pergi berlindung di persembunyian tak jauh dari sana. Pada akhirnya kamu harus menghadapi makhluk buas itu, karena kamu tidak menemukan jalan keluar lain.",
+    "pveFightRefused": "{emote:commands.report} **Jurnal {{pseudo}}:** {emote:pveFights.waitABit} | $t(commands:report.pveFightRefusedStory)",
+    "pveFightRefusedStory": "Kamu memutuskan untuk tidak bertarung dulu dan berlindung di persembunyian tak jauh dari sana. Pada akhirnya kamu harus menghadapi makhluk buas itu, karena kamu tidak menemukan jalan keluar lain.",
     "remainingEnergyTitle": "Sisa energi:",
     "startPoint": "Titik awal:",
     "timeLost": "** | {emote:clocks.10} Waktu terbuang: **{{timeLost}}",
@@ -1300,9 +1342,9 @@
         "moveHomeDescriptionWithRent": "Selamat! Kamu berhasil pindah ke rumah baru di kota ini. Kamu menghabiskan **{{cost}} {emote:unitValues.money}** untuk kepindahan ini, dengan **{{rentDeducted}} {emote:unitValues.money}** sudah dipotong berkat sewa dari hunian lamamu. Nikmati rumah barumu!",
         "apartmentNotary": {
           "sectionTitle": "{emote:city.apartmentNotary.menu} Notaris membolak-balik buku besar daftar huniannya.",
-          "forSaleDescription": "{emote:city.apartmentNotary.buy} Ada hunian dijual di kota ini seharga **{{price}} {emote:unitValues.money}**. Setelah menjadi milikmu, hunian itu bisa jadi tempat singgahmu kalau rumahmu jauh, atau kamu bisa memungut pemasukan sewa kalau sudah punya kediaman di dekatnya.",
+          "forSaleDescription": "{emote:city.apartmentNotary.buy} Ada hunian dijual di kota ini seharga **{{price}} {emote:unitValues.money}**. Setelah menjadi milikmu, hunian itu akan jadi tempat singgahmu kalau rumahmu ada di kota lain, atau disewakan dan memberimu uang sewa kalau rumahmu ada di kota ini.",
           "buyNotEnoughMoney": "{emote:city.apartmentNotary.buy} Ada hunian dijual di kota ini seharga **{{cost}} {emote:unitValues.money}**, tetapi isi kantongmu kurang **{{missingMoney}} {emote:unitValues.money}**.",
-          "buyConfirmDescription": "{emote:collectors.warning} Konfirmasi ini akan membeli hunian ini seharga **{{price}} {emote:unitValues.money}**. Hunian ini akan jadi tempat singgah di kota ini atau menghasilkan pemasukan sewa kalau rumahmu sudah dekat.",
+          "buyConfirmDescription": "{emote:collectors.warning} Konfirmasi ini akan membeli hunian ini seharga **{{price}} {emote:unitValues.money}**. Hunian ini akan jadi tempat singgah kalau rumahmu ada di kota lain, atau menghasilkan uang sewa kalau rumahmu ada di kota ini.",
           "buyButtonLabel": "Beli hunian ini",
           "ownedHeader": "{emote:city.apartmentNotary.menu} **Hunianmu** ({{count}}):",
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** — dihuni penyewa, sewa terkumpul **{{rent}} {emote:unitValues.money}**.",
@@ -1548,7 +1590,8 @@
           "shop": "{emote:city.guildDomain.shop} Toko Lv.{{level}} ({{cost}} {emote:unitValues.money})",
           "shelter": "{emote:city.guildDomain.shelter} Penampungan Lv.{{level}} ({{cost}} {emote:unitValues.money})",
           "pantry": "{emote:city.guildDomain.pantry} Gudang Lv.{{level}} ({{cost}} {emote:unitValues.money})",
-          "trainingGround": "{emote:city.guildDomain.trainingGround} Menageri Lv.{{level}} ({{cost}} {emote:unitValues.money})"
+          "trainingGround": "{emote:city.guildDomain.trainingGround} Menageri Lv.{{level}} ({{cost}} {emote:unitValues.money})",
+          "recruitmentOffice": "{emote:city.guildDomain.recruitmentOffice} Kantor perekrutan Lv.{{level}} ({{cost}} {emote:unitValues.money})"
         },
         "upgradeConfirmDescription": "{emote:collectors.warning} Konfirmasi ini akan meningkatkan **{{building}}** ke **level {{level}}** seharga **{{cost}} {emote:unitValues.money}** dari perbendaharaan.\n\nPerbendaharaan saat ini: **{{treasury}} {emote:unitValues.money}**",
         "upgradeSuccess": "{emote:messages.info} Para pekerja telah menyelesaikan pembangunan! Bangunan **{{building}}** ditingkatkan ke **level {{level}}**.\n{emote:unitValues.xp} Guild mendapat **{{xpGained, number}}** poin pengalaman.",
@@ -1557,7 +1600,8 @@
           "shop": "Toko",
           "shelter": "Penampungan",
           "pantry": "Gudang",
-          "trainingGround": "Menageri"
+          "trainingGround": "Menageri",
+          "recruitmentOffice": "Kantor perekrutan"
         },
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} Notaris memeriksa catatan guild-mu dengan saksama lalu mengangguk puas. Dia memberitahumu bahwa kota sedang menawarkan pendirian wilayah guild secara gratis untuk mendorong perkembangan daerah. Dia memberimu waktu untuk berpikir dan menunggu keputusanmu.",
         "notaryRelocateDescription": "{emote:city.guildDomainNotary} Notaris memeriksa catatan guild-mu dengan saksama dan melihat keuangan perbendaharaan. Setelah menganalisis keadaanmu dengan teliti, dia memberitahumu bahwa memindahkan wilayah guild ke kota ini akan memakan biaya **{{cost}} {emote:unitValues.money}** dari perbendaharaan guild. Dia memberimu waktu untuk memikirkan keputusanmu.\n\nPerbendaharaan saat ini: **{{treasury}} {emote:unitValues.money}**",
@@ -1576,7 +1620,8 @@
           "shop": "Belanja",
           "shelter": "Kunjungi",
           "pantry": "Periksa",
-          "trainingGround": "Amati"
+          "trainingGround": "Amati",
+          "recruitmentOffice": "Lihat"
         },
         "backToDomain": "Kembali ke wilayah",
         "buildingSummary": {
@@ -1589,6 +1634,10 @@
           "trainingGround": {
             "inactive": "Arena latihannya terbengkalai. Peliharaan tidak bisa berlatih di sana.",
             "active": "Para peliharaan berlatih setiap hari dan mendapat **+{{love}}** {emote:expedition.love} per hari."
+          },
+          "recruitmentOffice": {
+            "locked": "Sebuah papan kosong menunggu ditempeli seruan guild.",
+            "built": "Seorang juru warta memperkenalkan guild kepada semua petualang yang mencari panji."
           }
         },
         "subMenus": {
@@ -1639,6 +1688,12 @@
             "title": "{emote:city.guildDomain.trainingGround} Menageri",
             "descriptionInactive": "{emote:city.guildDomain.trainingGround} Menageri ini berupa lahan luas tertutup dengan pagar kayu reyot dan jerami apak. Tempat minumnya kering dan lintasan ketangkasannya berlumut. Dalam keadaan seperti ini, peliharaan tidak bisa berlatih di sana.",
             "descriptionActive": "{emote:city.guildDomain.trainingGround} Menageri ramai dengan kegiatan. Seorang mantan pelatih kerajaan mengawasi latihan harian para peliharaan, di antara rintangan kayu dan sasaran berisi bantalan. Udara dipenuhi seruan riang dan kepakan sayap.\n\nPeliharaan di penampungan mendapat **+{{love}}** {emote:expedition.love} poin cinta per hari."
+          },
+          "recruitmentOffice": {
+            "title": "{emote:city.guildDomain.recruitmentOffice} Kantor perekrutan",
+            "descriptionLocked": "{emote:city.guildDomain.recruitmentOffice} Sebuah kios kosong menghadap ke alun-alun. Setelah ditata, kios ini akan memungkinkan ketua atau tetua memperkenalkan guild kepada semua petualang yang mencari panji.",
+            "descriptionOpen": "{emote:city.guildDomain.recruitmentOffice} Seorang juru warta mengumumkan di alun-alun bahwa guild menerima anggota baru. Setiap petualang yang memiliki setidaknya **{{minScore, number}}** {emote:unitValues.score} bisa bergabung lewat {command:guildjoin}.\n\n{emote:messages.info} Ketua atau tetua mengatur perekrutan dengan {command:guildrecruitment}.",
+            "descriptionClosed": "{emote:city.guildDomain.recruitmentOffice} Juru warta sedang beristirahat: guild tidak merekrut untuk saat ini.\n\n{emote:messages.info} Ketua atau tetua bisa membuka perekrutan dengan {command:guildrecruitment}."
           }
         }
       },
@@ -1705,8 +1760,8 @@
       "boughtTitle": "{{pseudo}}, pembelian berhasil!",
       "boughtDescription_one": "{emote:unitValues.token} Pedagang itu menyerahkan **{{count}} token** kepadamu dan mengantongi emasmu dengan senyum puas.\n\nGunakan {command:report} untuk melanjutkan perjalanan.",
       "boughtDescription_other": "{emote:unitValues.token} Pedagang itu menyerahkan **{{count}} token** kepadamu dan mengantongi emasmu dengan senyum puas.\n\nGunakan {command:report} untuk melanjutkan perjalanan.",
-      "tooMuchTitle": "{{pseudo}}, pedagang minta maaf",
-      "tooMuchDescription": "{emote:collectors.warning} Pedagang itu mengangkat bahu: kamu sudah mendapatkan semua token yang bisa dia jual untuk saat ini. Kembalilah nanti.",
+      "tooMuchTitle": "{{pseudo}}, stok diborong!",
+      "tooMuchDescription": "{emote:unitValues.token} Untuk saat ini pedagang itu tidak punya apa-apa lagi untuk dijual kepadamu. Dia pergi mengisi ulang tas selempangnya sambil tersenyum: jalan kalian akan segera bersilangan lagi.",
       "fullTitle": "{{pseudo}}, pundi penuh",
       "fullDescription": "{emote:unitValues.token} Sakumu sudah dipenuhi token: pedagang itu menolak menjual lebih banyak kepadamu.",
       "refuseTitle": "{{pseudo}}, tawaran ditolak",
@@ -1925,7 +1980,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} Lencana \"Hartawan kerajaan\"",
-        "info": "Kamu akan menerima lencana ini secara otomatis setelah membayar. Untuk informasi lebih lanjut tentang lencana, lihat {command:badges}.\n\n{emote:unitValues.gem} **Kurs permata hari ini**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per permata di Pasar Kerajaan."
+        "info": "Kamu akan menerima lencana ini secara otomatis setelah membayar. Untuk informasi lebih lanjut tentang lencana, lihat {command:badges}.\n\n{emote:unitValues.gem} **Kurs permata hari ini**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} untuk {{gemsAmount, number}} permata di Pasar Kerajaan."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Slot inventaris baru",
@@ -2439,7 +2494,7 @@
       },
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Lencana \"Juru Misi\"",
-        "info": "Kamu akan menerima lencana ini dalam beberapa jam setelah pembayaran. Untuk informasi lebih lanjut tentang lencana, gunakan perintah {command:help}."
+        "info": "Kamu akan menerima lencana ini dalam beberapa jam setelah pembayaran. Untuk informasi lebih lanjut tentang lencana, lihat {command:badges}."
       },
       "remedyHerbalTea": {
         "name": "{emote:potions.98} $t(models:potions.98)"
@@ -3443,17 +3498,19 @@
     "switchPlaceholder": "Pilih peliharaan untuk ditukar dengan {{pet}}",
     "selectMenuPetDetails": "{{rarity}} | {{sex}} | {{loveLevel}}",
     "feistyError": "Kamu tidak bisa memindahkan peliharaan yang galak.",
-    "petOnExpedition": "Peliharaanmu sedang dalam ekspedisi dan tidak bisa dipindahkan."
+    "petOnExpedition": "Peliharaanmu sedang dalam ekspedisi dan tidak bisa dipindahkan.",
+    "probationNote": "\n\nKamu baru saja bergabung dengan guild: kamu bisa mengambil atau menukar peliharaan dari penampungan {{time}}.",
+    "probationError": "Kamu baru saja bergabung dengan guild: kamu bisa mengambil atau menukar peliharaan dari penampungan {{time}}."
   },
   "petFeed": {
     "noPet": "Kamu tidak punya peliharaan!",
     "petOnExpedition": "Peliharaanmu sedang dalam ekspedisi dan tidak bisa diberi makan.",
     "noMoney": "Uangmu tidak cukup untuk membeli ini...",
     "notHungry": "Sepertinya **{{pet}}** tidak lapar...",
-    "guildStorageEmpty": "Gudang makanan guild-mu kosong. Isi kembali persediaan guild-mu di kota lewat {command:report}.",
+    "guildStorageEmpty": "Gudang makanan guild-mu kosong. Isi ulang persediaan guild-mu di kota lewat {command:report}.",
     "situationChanged": "Peliharaanmu berganti saat kamu sedang memberinya makan. Silakan coba lagi.",
     "cancelled": "Pemberian makan dibatalkan!",
-    "resultTitle": "{{pseudo}}, pemberian makan selesai!",
+    "resultTitle": "{{pseudo}}, makanan sudah tersaji!",
     "result": {
       "happy": "Peliharaanmu sudah kenyang dan tampak senang!",
       "veryHappy": "Peliharaanmu sudah kenyang dan tampak sangat senang!",

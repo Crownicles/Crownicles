@@ -152,7 +152,7 @@ describe("handleBlacksmithUpgradeReaction", () => {
 		expect(weapon.save).toHaveBeenCalled();
 		expect(player.save).toHaveBeenCalled();
 		expect(describePackets(response)).toEqual([["CommandReportBlacksmithUpgradeRes", {
-			itemCategory: ItemCategory.WEAPON, newItemLevel: 1, totalCost: FIRST_UPGRADE_PRICE, boughtMaterials: false
+			itemId: 2, itemCategory: ItemCategory.WEAPON, newItemLevel: 1, totalCost: FIRST_UPGRADE_PRICE, boughtMaterials: false
 		}]]);
 		expect(MissionsController.update).toHaveBeenCalledWith(player, response, { missionId: "upgradeItem" });
 		expect(MissionsController.update).toHaveBeenCalledWith(player, response, {
@@ -554,7 +554,7 @@ describe("home upgrade station", () => {
 			expect(weapon.itemLevel).toBe(1);
 			expect(weapon.save).toHaveBeenCalled();
 			expect(describePackets(response)).toEqual([["CommandReportUpgradeItemRes", {
-				itemCategory: ItemCategory.WEAPON, newItemLevel: 1
+				itemId: 2, itemCategory: ItemCategory.WEAPON, newItemLevel: 1
 			}]]);
 			expect(MissionsController.update).toHaveBeenCalledWith(player, response, { missionId: "upgradeItem" });
 		});

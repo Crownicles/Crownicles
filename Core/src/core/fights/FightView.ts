@@ -29,6 +29,7 @@ import { CommandFightEndOfFightPacket } from "../../../../Lib/src/packets/fights
 import { BuggedFightPacket } from "../../../../Lib/src/packets/fights/BuggedFightPacket";
 import { PetAssistanceResult } from "../../../../Lib/src/types/PetAssistanceResult";
 import { OwnedPet } from "../../../../Lib/src/types/OwnedPet";
+import { FightStatusSnapshot } from "../../../../Lib/src/types/FightStatusSnapshot";
 import { getDarkAttackPowerMultiplier } from "./actions/DarkAttackWear";
 import {
 	FIGHT_BACKGROUND_EFFECTS, FightAffectionShares, FightBackgroundEffectId, FighterAffectionEffects
@@ -118,6 +119,19 @@ function historyStatus(result: HistoryActionResult): string {
 		return result.attackStatus;
 	}
 	return "state" in result ? result.state : result.assistanceStatus;
+}
+
+/** The action really played, when it is not the one the fighter picked. */
+function substitutedAction(result: HistoryActionResult): FightActionResult["usedAction"] {
+	return "usedAction" in result ? result.usedAction : undefined;
+}
+
+/** Whether the action is told by a text of its own, on a hit or on a failure. */
+function customMessages(result: HistoryActionResult): Pick<CommandFightHistoryItemPacket, "customMessage" | "customMessageFail"> {
+	return {
+		customMessage: "customMessage" in result ? result.customMessage : false,
+		customMessageFail: "customMessageFail" in result ? result.customMessageFail : false
+	};
 }
 
 function newAlterationOf(result: HistoryActionResult, selfTarget: boolean): string | undefined {
@@ -281,9 +295,16 @@ export class FightView {
 		const affectedStats = getFightAffectedStats(fighter.getAffection());
 		return {
 			...fighterIdentity(fighter),
-			glory: fighter instanceof MonsterFighter ? undefined : fighter.getDisplayedGloryPoints(),
+			...fighter instanceof MonsterFighter
+				? {}
+				: {
+					classId: fighter.player.class, glory: fighter.getDisplayedGloryPoints()
+				},
+			level: fighter.level,
+			...fighter.alteration ? { alteration: fighter.alteration.id } : {},
 			stats: {
-				power: fighter.getEnergy(),
+				power: Math.max(0, fighter.getEnergy()),
+				maxEnergy: fighter.getMaxEnergy(),
 				attack: fighter.getAttack(),
 				defense: fighter.getDefense(),
 				speed: fighter.getSpeed(),
@@ -325,22 +346,29 @@ export class FightView {
 	/**
 	 * Summarize current fight status, displaying fighter's stats
 	 */
-	displayFightStatus(response: CrowniclesPacket[]): void {
-		if (this.fightController.isSilentMode()) {
-			return;
-		}
+	private statusSnapshot(): FightStatusSnapshot | undefined {
 		const playingFighter = this.fightController.getPlayingFighter();
 		const defendingFighter = this.fightController.getDefendingFighter();
 		if (!playingFighter || !defendingFighter) {
-			return;
+			return undefined;
 		}
-		response.push(makePacket(CommandFightStatusPacket, {
+		return {
 			fightId: this.fightController.id,
 			numberOfTurn: this.fightController.turn,
 			maxNumberOfTurn: FightConstants.MAX_TURNS,
 			activeFighter: FightView.buildStatusFighter(playingFighter),
 			defendingFighter: FightView.buildStatusFighter(defendingFighter)
-		}));
+		};
+	}
+
+	displayFightStatus(response: CrowniclesPacket[]): void {
+		if (this.fightController.isSilentMode()) {
+			return;
+		}
+		const snapshot = this.statusSnapshot();
+		if (snapshot) {
+			response.push(makePacket(CommandFightStatusPacket, snapshot));
+		}
 	}
 
 	/**
@@ -359,8 +387,9 @@ export class FightView {
 		if (this.fightController.isSilentMode()) {
 			return;
 		}
-		const usedAction = Object.prototype.hasOwnProperty.call(fightActionResult, "usedAction") ? (fightActionResult as FightActionResult).usedAction : undefined;
+		const usedAction = substitutedAction(fightActionResult);
 		const result = usedAction?.result ?? fightActionResult;
+		const identity = fighterIdentity(fighter);
 		const dealt = buildEffectDealt(result);
 		const received = buildEffectReceived(result);
 		const affectionShares = buildFightAffectionShares({
@@ -369,10 +398,12 @@ export class FightView {
 		}, result, {
 			dealt, received
 		});
+		const stateAfter = this.statusSnapshot();
 		response.push(makePacket(CommandFightHistoryItemPacket, {
 			fightId: this.fightController.id,
-			fighterKeycloakId: fighter instanceof MonsterFighter ? undefined : fighter.player.keycloakId,
-			monsterId: fighter instanceof MonsterFighter ? fighter.monster.id : undefined,
+			...stateAfter ? { stateAfter } : {},
+			fighterKeycloakId: identity.keycloakId,
+			monsterId: identity.monsterId,
 
 			/*
 			 * Sometimes fightActionResult.usedAction is not the same
@@ -381,8 +412,7 @@ export class FightView {
 			 */
 			fightActionId: fightAction.id,
 			usedFightActionId: usedAction?.id,
-			customMessage: "customMessage" in result ? result.customMessage : false,
-			customMessageFail: "customMessageFail" in result ? result.customMessageFail : false,
+			...customMessages(result),
 			status: historyStatus(result),
 			pet: getPetIfRelevant(fighter, result),
 			fightActionEffectDealt: dealt,
@@ -432,7 +462,7 @@ export class FightView {
 		const endCallback: EndCallback = async (collector, response) => {
 			const reaction = collector.getFirstReaction();
 			if (!reaction) {
-				playerFighter.kill();
+				playerFighter.forfeitOutOfTime();
 				await this.fightController.endFight(response, false);
 			}
 			else {
@@ -495,7 +525,8 @@ export class FightView {
 				keycloakId: loser instanceof MonsterFighter ? undefined : loser.player.keycloakId,
 				monsterId: loser instanceof MonsterFighter ? loser.monster.id : undefined,
 				finalEnergy: loser.getEnergy(),
-				maxEnergy: loser.getMaxEnergy()
+				maxEnergy: loser.getMaxEnergy(),
+				...loser instanceof PlayerFighter && loser.isOutOfTime() ? { outOfTime: true } : {}
 			},
 			draw,
 			turns: this.fightController.turn,

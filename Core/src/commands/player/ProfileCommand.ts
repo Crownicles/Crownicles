@@ -26,6 +26,7 @@ import {
 	Pet, PetDataController
 } from "../../data/Pet";
 import { MapLocationDataController } from "../../data/MapLocation";
+import { Maps } from "../../core/maps/Maps";
 import {
 	commandRequires, CommandUtils
 } from "../../core/utils/CommandUtils";
@@ -107,12 +108,7 @@ function resolveMapTypeId(destinationId: number | null): string | undefined {
 /**
  * Build effect data for profile
  */
-function buildEffectData(player: Player): {
-	effect: string;
-	timeLeft: number;
-	healed: boolean;
-	hasTimeDisplay: boolean;
-} {
+function buildEffectData(player: Player): CommandProfilePacketRes["playerData"]["effect"] {
 	return {
 		effect: player.effectId,
 		timeLeft: player.effectEndDate.valueOf() - Date.now(),
@@ -275,6 +271,7 @@ async function buildProfilePacket(
 			pet: petData,
 			destinationId: destinationId ?? undefined,
 			mapTypeId: resolveMapTypeId(destinationId),
+			isOnPveIsland: Maps.isOnPveIsland(toCheckPlayer),
 			effect: buildEffectData(toCheckPlayer),
 			affection: buildCurrentAffectionData(toCheckPlayer),
 			fightRanking: await buildFightRankingData(toCheckPlayer, data.gloryRank) ?? undefined,
@@ -288,7 +285,7 @@ async function buildProfilePacket(
 				max: toCheckPlayer.getExperienceNeededToLevelUp()
 			},
 			health: {
-				value: toCheckPlayer.getHealthValue(),
+				value: toCheckPlayer.getHealth(),
 				max: toCheckPlayer.getMaxHealth()
 			},
 			money: toCheckPlayer.money,
@@ -300,6 +297,11 @@ async function buildProfilePacket(
 	});
 }
 
+/**
+ * This command can return the following packets:
+ * - CommandProfilePacketRes
+ * - CommandProfilePlayerNotFound
+ */
 export default class ProfileCommand {
 	@commandRequires(CommandProfilePacketReq, {
 		action: BLOCKABLE_ACTIONS.CONSULT,

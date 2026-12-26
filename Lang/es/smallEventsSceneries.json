@@ -1027,12 +1027,12 @@
       },
       "loseTime_m": {
         "settlement": [
-          "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes **{{amountDisplay}}** :clock2: por el camino."
+          "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes **{{amountDisplay}}** {emote:clocks.10} por el camino."
         ]
       },
       "loseTime_f": {
         "settlement": [
-          "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes **{{amountDisplay}}** :clock2: por el camino."
+          "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes **{{amountDisplay}}** {emote:clocks.10} por el camino."
         ]
       },
       "loseLove_m": {

@@ -615,7 +615,7 @@ async function buildPlantTransferResponseData(params: {
 /**
  * Handle a plant transfer (deposit/withdraw) between player inventory and home storage.
  */
-function makeTransferErrorPacket(error: PlantTransferError): CrowniclesPacket {
+export function makeTransferErrorPacket(error: PlantTransferError): CrowniclesPacket {
 	return makePacket(CommandReportPlantTransferRes, {
 		success: false,
 		error,

@@ -1027,12 +1027,12 @@
       },
       "loseTime_m": {
         "settlement": [
-          "Entrando in un villaggio, sentite girare la voce che un famiglio simile a **{{pet}}** aggredisca gli abitanti. Vedendovi, la gente si spaventa di voi e del vostro famiglio, e venite subito cacciati dal villaggio. Questa disavventura vi ha fatto perdere **{{amountDisplay}}** :clock2: sul vostro percorso."
+          "Entrando in un villaggio, sentite girare la voce che un famiglio simile a **{{pet}}** aggredisca gli abitanti. Vedendovi, la gente si spaventa di voi e del vostro famiglio, e venite subito cacciati dal villaggio. Questa disavventura vi ha fatto perdere **{{amountDisplay}}** {emote:clocks.10} sul vostro percorso."
         ]
       },
       "loseTime_f": {
         "settlement": [
-          "Entrando in un villaggio, sentite girare la voce che un famiglio simile a **{{pet}}** aggredisca gli abitanti. Vedendovi, la gente si spaventa di voi e del vostro famiglio, e venite subito cacciati dal villaggio. Questa disavventura vi ha fatto perdere **{{amountDisplay}}** :clock2: sul vostro percorso."
+          "Entrando in un villaggio, sentite girare la voce che un famiglio simile a **{{pet}}** aggredisca gli abitanti. Vedendovi, la gente si spaventa di voi e del vostro famiglio, e venite subito cacciati dal villaggio. Questa disavventura vi ha fatto perdere **{{amountDisplay}}** {emote:clocks.10} sul vostro percorso."
         ]
       },
       "loseLove_m": {

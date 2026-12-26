@@ -969,10 +969,12 @@
       "name_other": "Motines"
     },
     "none": {
-      "customMessage": "no puede atacar."
+      "customMessage": "no puede atacar.",
+      "name": "ningún ataque"
     },
     "outOfBreath": {
-      "active": "está demasiado agotado para atacar y tiene que recuperar el aliento."
+      "active": "está demasiado agotado para atacar y tiene que recuperar el aliento.",
+      "name": "sin aliento"
     },
     "outrage": {
       "name": "enfadado",
@@ -1909,8 +1911,11 @@
     "collectRent": "Cobrar el alquiler de una vivienda",
     "commandFightHistory": "Consultar el historial de combates",
     "commandMap": "Usar el comando {command:map}",
+    "commandMap_app": "Consultar el mapa",
     "commandMission": "Usar el comando {command:missions}",
+    "commandMission_app": "Consultar las misiones",
     "commandReport": "Usar el comando {command:report}",
+    "commandReport_app": "Consultar el informe de viaje",
     "cookPotionRarity": "Preparar una poción de rareza {{variantText}} o superior",
     "cookRecipes_one": "Preparar {{count}} receta",
     "cookRecipes_other": "Preparar {{count}} recetas",
@@ -2038,6 +2043,7 @@
     "winAnyBossWithDifferentClasses_other": "Derrotar a jefes usando {{count}} clases diferentes",
     "winBossWithDifferentClasses_one": "Derrotar a un jefe final de isla (solo cuenta el último jefe de cada isla)",
     "winBossWithDifferentClasses_other": "Derrotar a jefes finales de isla usando {{count}} clases diferentes (solo cuenta el último jefe de cada isla)",
+    "commandHelp_app": "Consultar la guía",
     "commandHelp": "Usar el comando {command:help}"
   },
   "missionVariants": {

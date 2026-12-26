@@ -124,8 +124,10 @@ export function initModel(sequelize: Sequelize): void {
 		},
 		lastDailyAt: {
 			type: DataTypes.DATE,
-			defaultValue: moment()
-				.format("YYYY-MM-DD HH:mm:ss")
+
+
+			// Never claimed: the time the server started would close the bonus to whoever joins in the following hours
+			defaultValue: new Date(0)
 		},
 		weaponSlots: {
 			type: DataTypes.INTEGER,

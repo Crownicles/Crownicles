@@ -165,11 +165,11 @@
       "other": "¡{{pseudo}} está pescando ahora mismo!"
     },
     "notStartedHint": {
-      "self": "¡Utiliza el comando {command:report} para comenzar tu aventura!",
+      "self": "¡Utiliza {command:report} para comenzar tu aventura!",
       "other": "Imposible realizar esta acción."
     },
     "deadHint": {
-      "self": "Puedes revivir utilizando el comando {command:respawn} para seguir jugando.",
+      "self": "Puedes revivir gracias a {command:respawn} para seguir jugando.",
       "other": "Imposible realizar esta acción."
     },
     "soaked": {

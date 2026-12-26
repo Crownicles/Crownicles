@@ -91,6 +91,35 @@
       }
     }
   },
+  "guildRecruitment": {
+    "description": "Abrir ou fechar o recrutamento da guilda e escolher a pontuação mínima exigida.",
+    "name": "recrutamentoguilda",
+    "options": {
+      "status": {
+        "description": "Abrir ou fechar o recrutamento.",
+        "name": "estado"
+      },
+      "minimum": {
+        "description": "A pontuação mínima para entrar na guilda.",
+        "name": "minimo"
+      }
+    },
+    "statuses": {
+      "open": "Aberto",
+      "closed": "Fechado"
+    },
+    "minimumChoice": "{{score, number}} pontos"
+  },
+  "guildJoin": {
+    "description": "Entrar em uma guilda que esteja recrutando.",
+    "name": "entrarguilda",
+    "options": {
+      "name": {
+        "description": "Procurar uma guilda pelo nome.",
+        "name": "nome"
+      }
+    }
+  },
   "guildInvite": {
     "description": "Recrutar um novo membro para a sua guilda.",
     "name": "conviteguilda",

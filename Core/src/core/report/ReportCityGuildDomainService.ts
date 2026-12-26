@@ -33,7 +33,8 @@ const BUILDING_LEVEL_FIELDS: Record<GuildBuilding, keyof Guild> = {
 	[GuildBuilding.SHOP]: "shopLevel",
 	[GuildBuilding.SHELTER]: "shelterLevel",
 	[GuildBuilding.PANTRY]: "pantryLevel",
-	[GuildBuilding.TRAINING_GROUND]: "trainingGroundLevel"
+	[GuildBuilding.TRAINING_GROUND]: "trainingGroundLevel",
+	[GuildBuilding.RECRUITMENT_OFFICE]: "recruitmentOfficeLevel"
 };
 
 function logGuildDomainPurchase(params: GuildDomainPurchaseLogParams): void {
@@ -56,6 +57,10 @@ type GuildDomainNotaryOutcome =
 		kind: "ok"; guild: Guild; isRelocation: boolean; fromCityId: string | null; cost: number;
 	};
 
+function domainCost(isRelocation: boolean): number {
+	return isRelocation ? GuildDomainConstants.DOMAIN_RELOCATION_COST : GuildDomainConstants.DOMAIN_PURCHASE_COST;
+}
+
 /**
  * Validate and pay the purchase or relocation of the domain, on the locked guild row
  */
@@ -70,11 +75,9 @@ async function applyGuildDomainNotaryUnderLock(guild: Locked<Guild>, player: Pla
 		return { kind: "alreadyHere" };
 	}
 
-	const isRelocation = guild.domainCityId !== null;
 	const fromCityId = guild.domainCityId;
-	const cost = isRelocation
-		? GuildDomainConstants.DOMAIN_RELOCATION_COST
-		: GuildDomainConstants.DOMAIN_PURCHASE_COST;
+	const isRelocation = fromCityId !== null;
+	const cost = domainCost(isRelocation);
 
 	if (guild.treasury < cost) {
 		return {
@@ -109,6 +112,12 @@ function pushGuildDomainNotaryRefusal(outcome: GuildDomainNotaryOutcome, respons
 	return true;
 }
 
+function domainBoughtPacket(isRelocation: boolean, cost: number): CrowniclesPacket {
+	return isRelocation
+		? makePacket(CommandReportGuildDomainRelocateRes, { cost })
+		: makePacket(CommandReportGuildDomainPurchaseRes, { cost });
+}
+
 export async function handleGuildDomainNotaryReaction(player: Player, city: City, response: CrowniclesPacket[]): Promise<void> {
 	await player.reload();
 
@@ -131,9 +140,7 @@ export async function handleGuildDomainNotaryReaction(player: Player, city: City
 		return;
 	}
 
-	response.push(outcome.isRelocation
-		? makePacket(CommandReportGuildDomainRelocateRes, { cost: outcome.cost })
-		: makePacket(CommandReportGuildDomainPurchaseRes, { cost: outcome.cost }));
+	response.push(domainBoughtPacket(outcome.isRelocation, outcome.cost));
 
 	logGuildDomainPurchase({
 		keycloakId: player.keycloakId,
@@ -171,24 +178,41 @@ async function loadAuthorizedGuild(
 	return { guild };
 }
 
-function validateBuildingUpgrade(guild: Guild, building: GuildBuilding): ResolvedUpgrade | GuildDomainError {
+function buildingLevel(guild: Guild, building: GuildBuilding): number {
+	return guild.getDataValue(BUILDING_LEVEL_FIELDS[building]) as number;
+}
+
+/**
+ * What the guild still lacks to pay for the next level of a building
+ */
+function missingForUpgrade(guild: Guild, {
+	building, currentLevel, upgradeCost
+}: Omit<ResolvedUpgrade, "guild">): GuildDomainError | null {
+	const requiredGuildLevel = GuildDomainConstants.getBuildingRequiredGuildLevel(building, currentLevel);
+	if (requiredGuildLevel !== null && guild.level < requiredGuildLevel) {
+		return GUILD_DOMAIN_ERROR.GUILD_LEVEL_TOO_LOW;
+	}
+	return guild.treasury < upgradeCost ? GUILD_DOMAIN_ERROR.NOT_ENOUGH_TREASURY : null;
+}
+
+function validateBuildingUpgrade(guild: Guild, packet: CommandReportGuildDomainUpgradeReq): ResolvedUpgrade | GuildDomainError {
+	const { building } = packet;
 	if (!Object.values(GuildBuilding).includes(building)) {
 		return GUILD_DOMAIN_ERROR.INVALID_BUILDING;
 	}
-	const currentLevel = guild.getDataValue(BUILDING_LEVEL_FIELDS[building]) as number;
+	const currentLevel = buildingLevel(guild, building);
+	if (packet.expectedLevel !== undefined && currentLevel !== packet.expectedLevel) {
+		return GUILD_DOMAIN_ERROR.CANNOT_BUY;
+	}
 	const upgradeCost = GuildDomainConstants.getBuildingUpgradeCost(building, currentLevel);
 	if (upgradeCost === null) {
 		return GUILD_DOMAIN_ERROR.MAX_LEVEL;
 	}
-	const requiredGuildLevel = GuildDomainConstants.getBuildingRequiredGuildLevel(building, currentLevel)!;
-	if (guild.level < requiredGuildLevel) {
-		return GUILD_DOMAIN_ERROR.GUILD_LEVEL_TOO_LOW;
-	}
-	if (guild.treasury < upgradeCost) {
-		return GUILD_DOMAIN_ERROR.NOT_ENOUGH_TREASURY;
-	}
-	return {
-		guild, building, currentLevel, upgradeCost
+	const upgrade = {
+		building, currentLevel, upgradeCost
+	};
+	return missingForUpgrade(guild, upgrade) ?? {
+		guild, ...upgrade
 	};
 }
 
@@ -199,13 +223,54 @@ async function resolveUpgrade(
 	if (typeof authResult === "string") {
 		return authResult;
 	}
-	return validateBuildingUpgrade(authResult.guild, packet.building);
+	return validateBuildingUpgrade(authResult.guild, packet);
+}
+
+function pushUpgradeError(response: CrowniclesPacket[], error: GuildDomainError): null {
+	response.push(makePacket(CommandReportGuildDomainUpgradeErrorRes, { error }));
+	return null;
+}
+
+/**
+ * Pay the next level of the building and give the guild the experience it is worth, on the locked guild row.
+ * The answer is pushed before the level-up `addExperience` may tell, so the front-end resolves its request on it.
+ */
+async function applyUpgradeUnderLock(guild: Locked<Guild>, upgrade: ResolvedUpgrade, response: CrowniclesPacket[]): Promise<Omit<GuildDomainUpgradeLogParams, "keycloakId" | "cityId">> {
+	const {
+		building, currentLevel, upgradeCost
+	} = upgrade;
+	const newLevel = currentLevel + 1;
+	guild.treasury -= upgradeCost;
+	guild.setDataValue(BUILDING_LEVEL_FIELDS[building] as string, newLevel);
+
+	/*
+	 * Spending treasury on a building upgrade also grants guild experience.
+	 * We use the regular XP formula but on only 10% of the cost (upgrades are expensive
+	 * and would otherwise grant disproportionately large amounts of XP).
+	 */
+	const xpGained = GuildUtils.calculateAmountOfXPToAdd(Math.round(upgradeCost * GuildDomainConstants.UPGRADE_XP_RATIO));
+	response.push(makePacket(CommandReportGuildDomainUpgradeRes, {
+		building,
+		newLevel,
+		cost: upgradeCost,
+		newTreasury: guild.treasury,
+		xpGained
+	}));
+	await guild.addExperience({
+		amount: xpGained,
+		response,
+		reason: NumberChangeReason.GUILD_DOMAIN_UPGRADE
+	});
+	await guild.save();
+	return {
+		guild, building, newLevel, cost: upgradeCost, xpGained
+	};
 }
 
 export async function handleGuildDomainUpgrade(keycloakId: string, packet: CommandReportGuildDomainUpgradeReq, response: CrowniclesPacket[]): Promise<void> {
 	const fastResolved = await resolveUpgrade(keycloakId, packet);
 	if (typeof fastResolved === "string") {
-		response.push(makePacket(CommandReportGuildDomainUpgradeErrorRes, { error: fastResolved }));
+		pushUpgradeError(response, fastResolved);
 		return;
 	}
 
@@ -213,60 +278,22 @@ export async function handleGuildDomainUpgrade(keycloakId: string, packet: Comma
 	 * Re-validate against the locked guild row before mutating: another
 	 * concurrent upgrade or treasury-spending handler may have changed
 	 * `treasury` / building level / guild level between our fast-fail
-	 * and the lock acquisition. The packet ordering (Upgrade response
-	 * pushed BEFORE GuildLevelUpPacket from addExperience) is preserved
-	 * inside the lock so the front-end correlation callback still
-	 * resolves on the upgrade packet.
+	 * and the lock acquisition.
 	 */
 	const logParams = await Guild.withLocked(fastResolved.guild.id, async guild => {
-		const revalidated = validateBuildingUpgrade(guild, packet.building);
+		if (guild.chiefId !== fastResolved.guild.chiefId) {
+			return pushUpgradeError(response, GUILD_DOMAIN_ERROR.NOT_AUTHORIZED);
+		}
+		const revalidated = validateBuildingUpgrade(guild, packet);
 		if (typeof revalidated === "string") {
-			response.push(makePacket(CommandReportGuildDomainUpgradeErrorRes, { error: revalidated }));
-			return null;
+			return pushUpgradeError(response, revalidated);
 		}
-
-		const {
-			building, currentLevel, upgradeCost
-		} = revalidated;
-		guild.treasury -= upgradeCost;
-		guild.setDataValue(BUILDING_LEVEL_FIELDS[building] as string, currentLevel + 1);
-
-		const xpGained = GuildUtils.calculateAmountOfXPToAdd(Math.round(upgradeCost * GuildDomainConstants.UPGRADE_XP_RATIO));
-
-		response.push(makePacket(CommandReportGuildDomainUpgradeRes, {
-			building,
-			newLevel: currentLevel + 1,
-			cost: upgradeCost,
-			newTreasury: guild.treasury,
-			xpGained
-		}));
-
-		/*
-		 * Spending treasury on a building upgrade also grants guild experience.
-		 * We use the regular XP formula but on only 10% of the cost (upgrades are expensive
-		 * and would otherwise grant disproportionately large amounts of XP).
-		 */
-		await guild.addExperience({
-			amount: xpGained,
-			response,
-			reason: NumberChangeReason.GUILD_DOMAIN_UPGRADE
-		});
-
-		await guild.save();
-
-		const domainCityId = guild.domainCityId;
-		if (domainCityId === null) {
-			return null;
-		}
-		return {
-			keycloakId,
-			guild,
-			cityId: domainCityId,
-			building,
-			newLevel: currentLevel + 1,
-			cost: upgradeCost,
-			xpGained
-		};
+		const applied = await applyUpgradeUnderLock(guild, revalidated, response);
+		return guild.domainCityId === null
+			? null
+			: {
+				keycloakId, cityId: guild.domainCityId, ...applied
+			};
 	});
 	logGuildDomainUpgrade(logParams);
 }

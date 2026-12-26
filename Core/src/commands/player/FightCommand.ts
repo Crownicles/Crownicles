@@ -14,6 +14,8 @@ import { ReactionCollectorAcceptReaction } from "../../../../Lib/src/packets/int
 import {
 	CommandFightNotEnoughEnergyPacketRes,
 	CommandFightPacketReq,
+	CommandFightResumeReq,
+	CommandFightResumeRes,
 	CommandFightRefusePacketRes
 } from "../../../../Lib/src/packets/commands/CommandFightPacket";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
@@ -47,6 +49,7 @@ import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { FightsManager } from "../../core/fights/FightsManager";
 import { getPlayerStats } from "./FightPlayerStats";
 import {
 	calculateMoneyReward, calculateScoreReward, FightInitiatorInformation, getGameResultFromFight, handlePostFightPetLove
@@ -443,6 +446,17 @@ function fightValidationEndCallback(player: Player, context: PacketContext): End
 }
 
 export default class FightCommand {
+	@commandRequires(CommandFightResumeReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
+		notBlocked: false,
+		whereAllowed: CommandUtils.WHERE.EVERYWHERE
+	})
+	public resume(response: CrowniclesPacket[], player: Player): void {
+		const fight = FightsManager.getActiveFightOf(player.keycloakId);
+		fight?.sendCurrentState(response);
+		response.push(makePacket(CommandFightResumeRes, { active: Boolean(fight) }));
+	}
+
 	@commandRequires(CommandFightPacketReq, {
 		action: BLOCKABLE_ACTIONS.RANKED_FIGHT,
 		notBlocked: true,

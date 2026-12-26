@@ -198,11 +198,11 @@
       "other": "{{pseudo}} sedang hilang arah!"
     },
     "notStartedHint": {
-      "self": "Gunakan perintah {command:report} untuk memulai petualanganmu!",
+      "self": "Gunakan {command:report} untuk memulai petualanganmu!",
       "other": "Tindakan ini tidak bisa dilakukan."
     },
     "deadHint": {
-      "self": "Kamu bisa hidup lagi dengan perintah {command:respawn} agar bisa terus bermain.",
+      "self": "Kamu bisa hidup lagi lewat {command:respawn} agar bisa terus bermain.",
       "other": "Tindakan ini tidak bisa dilakukan."
     },
     "soaked": {

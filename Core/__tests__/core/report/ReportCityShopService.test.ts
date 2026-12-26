@@ -136,6 +136,7 @@ import {
 	asPlayer, makeHandlerPlayer
 } from "./CityHandlerFixture";
 import { makeHome } from "../ModelStubs";
+import { Constants } from "../../../../Lib/src/constants/Constants";
 
 const player = makeHandlerPlayer(0);
 const context = {} as PacketContext;
@@ -397,7 +398,7 @@ describe("gem shops", () => {
 			["prestige", [ShopItemType.KINGS_FAVOR, ShopItemType.QUEST_MASTER_BADGE]]
 		]);
 		expect(options.additionalShopData).toEqual({
-			gemToMoneyRatio: 42, currency: ShopCurrency.GEM
+			gemToMoneyRatio: 42, currency: ShopCurrency.GEM, thousandPoints: Constants.MISSION_SHOP.THOUSAND_POINTS
 		});
 		await options.logger?.(player.keycloakId, ShopItemType.MONEY);
 		expect(logs?.logMissionShopBuyout).toHaveBeenCalled();
@@ -424,7 +425,7 @@ describe("gem shops", () => {
 
 		expect(itemsOf(withBadge)).toEqual([["permanentItem", [ShopItemType.MONEY_MOUTH_BADGE]], ["services", [ShopItemType.MARKET_ANALYSIS]]]);
 		expect(itemsOf(withoutBadge)).toEqual([["permanentItem", []], ["services", [ShopItemType.MARKET_ANALYSIS]]]);
-		expect(withBadge.additionalShopData).toEqual({ gemToMoneyRatio: 42 });
+		expect(withBadge.additionalShopData).toEqual({ gemToMoneyRatio: 42, thousandPoints: Constants.MISSION_SHOP.THOUSAND_POINTS });
 	});
 
 	it("sells the veterinarian services for gems", async () => {

@@ -54,6 +54,9 @@ import {
 } from "../utils/MaterialLootUtils";
 import { MaterialQuantity } from "../../../../Lib/src/types/MaterialQuantity";
 import { LogsPveFightProgressionRequests } from "../database/logs/requests/LogsPveFightProgressionRequests";
+import { LogsPveBossRecordsRequests } from "../database/logs/requests/LogsPveBossRecordsRequests";
+import { PveBossNewRecord } from "../../../../Lib/src/types/PveBossRecord";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import {
 	getLowLevelPveMonsterLevel, getPveBossRole, isLowLevelPlayer
 } from "./PveMonsterLevel";
@@ -80,6 +83,10 @@ interface GuildRewardsResult {
 	guildPoints: number;
 }
 
+type PveBossOpponent = {
+	id: string;
+	level: number;
+};
 type CreditedPveRewards = GuildRewardsResult & MoneyReward;
 
 /**
@@ -209,9 +216,10 @@ function sendMonsterRewardPacket(
 	rewards: PveFightRewards,
 	credited: CreditedPveRewards,
 	fight: FightController,
-	loot: {
+	extras: {
 		materialLoot?: MaterialQuantity[];
 		discoveredRecipe?: RecipeDisplayInfo;
+		bossRecord?: PveBossNewRecord;
 	}
 ): void {
 	endFightResponse.push(makePacket(CommandReportMonsterRewardRes, {
@@ -226,9 +234,37 @@ function sendMonsterRewardPacket(
 				petNickname: fight.petReactionData.petNickname
 			}
 			: undefined,
-		...loot.materialLoot && loot.materialLoot.length > 0 ? { materialLoot: loot.materialLoot } : {},
-		...loot.discoveredRecipe ? { discoveredRecipe: loot.discoveredRecipe } : {}
+		...extras
 	}));
+}
+
+/**
+ * The record a final boss win sets, or null if this class already beat the boss as high; a failed lookup only skips sharing.
+ */
+export async function finalBossNewRecord(player: Player, monster: PveBossOpponent): Promise<PveBossNewRecord | null> {
+	if (!LogsPveBossRecordsRequests.isFinalBossId(monster.id)) {
+		return null;
+	}
+	try {
+		const previousLevel = await LogsPveBossRecordsRequests.getBestWinLevel({
+			playerKeycloakId: player.keycloakId,
+			monsterId: monster.id,
+			classId: player.class
+		});
+		if (previousLevel !== null && previousLevel >= monster.level) {
+			return null;
+		}
+		return {
+			monsterId: monster.id,
+			monsterLevel: monster.level,
+			classId: player.class,
+			...previousLevel === null ? {} : { previousLevel }
+		};
+	}
+	catch (error) {
+		CrowniclesLogger.errorWithObj("Failed to compare the final boss win with the player's record", error);
+		return null;
+	}
 }
 
 /**
@@ -250,11 +286,30 @@ type ApplyPveBossWinRewardsCtx = {
 	endFightResponse: CrowniclesPacket[];
 	mapId: number;
 	monster: Monster;
+	monsterLevel: number;
 };
+
+/** What a boss win adds to the reward packet: its loot, and on a final boss a recipe and maybe a record. */
+async function bossRewardExtras(ctx: ApplyPveBossWinRewardsCtx, materialLoot: MaterialQuantity[], isFinalBoss: boolean): Promise<Parameters<typeof sendMonsterRewardPacket>[4]> {
+	const {
+		fight, player, mapId, monster, monsterLevel
+	} = ctx;
+	const bossRecipe = isFinalBoss ? await RecipeDiscoveryService.discoverFromBoss(player, mapId) : null;
+	const bossRecord = isFinalBoss && !fight.isADraw()
+		? await finalBossNewRecord(player, {
+			id: monster.id, level: monsterLevel
+		})
+		: null;
+	return {
+		...materialLoot.length > 0 ? { materialLoot } : {},
+		...bossRecipe ? { discoveredRecipe: RecipeDiscoveryService.toDisplayInfo(bossRecipe) } : {},
+		...bossRecord ? { bossRecord } : {}
+	};
+}
 
 async function applyPveBossWinRewards(ctx: ApplyPveBossWinRewardsCtx): Promise<void> {
 	const {
-		fight, player, rewards, endFightResponse, mapId, monster
+		fight, player, rewards, endFightResponse, monster
 	} = ctx;
 	const result = await handlePveFightRewards(fight, player, rewards, endFightResponse);
 
@@ -267,14 +322,9 @@ async function applyPveBossWinRewards(ctx: ApplyPveBossWinRewardsCtx): Promise<v
 
 	const isFinalBoss = Maps.isAtFinalPveBoss(player);
 	const recipesKnownBefore = isFinalBoss ? await PlayerCookingRecipe.getDiscoveredRecipeIds(player) : [];
-	const bossRecipe = isFinalBoss ? await RecipeDiscoveryService.discoverFromBoss(player, mapId) : null;
-	const discoveredRecipe = bossRecipe ? RecipeDiscoveryService.toDisplayInfo(bossRecipe) : null;
-
-	sendMonsterRewardPacket(endFightResponse, rewards, result, fight, {
-		materialLoot,
-		...discoveredRecipe ? { discoveredRecipe } : {}
-	});
-	endFightResponse.push(...await buildRecipesQuestPackets(player, recipesKnownBefore, discoveredRecipe ? [discoveredRecipe] : []));
+	const extras = await bossRewardExtras(ctx, materialLoot, isFinalBoss);
+	sendMonsterRewardPacket(endFightResponse, rewards, result, fight, extras);
+	endFightResponse.push(...await buildRecipesQuestPackets(player, recipesKnownBefore, extras.discoveredRecipe ? [extras.discoveredRecipe] : []));
 	await MissionsController.update(player, endFightResponse, {
 		missionId: PVE_BOSS_MISSION_IDS.WIN_BOSS satisfies PveBossMissionId
 	});
@@ -431,7 +481,13 @@ export async function doPVEBoss(
 
 			if (isWinOrDraw) {
 				await applyPveBossWinRewards({
-					fight, player, rewards, endFightResponse, mapId, monster: monsterObj
+					fight,
+					player,
+					rewards,
+					endFightResponse,
+					mapId,
+					monster: monsterObj,
+					monsterLevel: randomLevel
 				});
 			}
 

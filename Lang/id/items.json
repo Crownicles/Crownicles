@@ -2,10 +2,14 @@
   "armorsFieldName": "Zirah/Perisai:",
   "stat": "{{value}}",
   "statNerf": "~~{{oldDisplay}}~~ {{max}}",
+  "armor_one": "Zirah",
+  "armor_other": "Zirah",
   "attack": "{emote:unitValues.attack} {{value, number}}",
   "defense": "{emote:unitValues.defense} {{value, number}}",
   "nameDisplay": "{emote:{{itemCategory}}.{{itemId}}} **$t(models:{{itemCategory}}.{{itemId}})**",
   "objectsFieldName": "Objek:",
+  "object_one": "Objek",
+  "object_other": "Objek",
   "objectsNatures": [
     "{emote:itemNatures.0} Tanpa efek",
     "{emote:itemNatures.1} Nyawa + {{power, number}} per hari",
@@ -17,6 +21,8 @@
     "{emote:itemNatures.7} Energi + {{power, number}} per hari"
   ],
   "potionsFieldName": "Ramuan:",
+  "potion_one": "Ramuan",
+  "potion_other": "Ramuan",
   "potionsNatures": [
     "{emote:itemNatures.0} Tanpa efek",
     "{emote:itemNatures.1} Nyawa + {{power, number}}",
@@ -27,6 +33,16 @@
     "{emote:itemNatures.6} Uang + {{power, number}}",
     "{emote:itemNatures.7} Energi + {{power, number}}",
     "{emote:itemNatures.8} Menyembuhkan: {{affections}}"
+  ],
+  "potionsNaturesWithoutEmote": [
+    "Tanpa efek",
+    "Nyawa + {{power}}",
+    "Kecepatan + {{power}} selama pertarungan berikutnya",
+    "Serangan + {{power}} selama pertarungan berikutnya",
+    "Pertahanan + {{power}} selama pertarungan berikutnya",
+    "Memajukan waktu {{power}}",
+    "Uang + {{power}}",
+    "Energi + {{power}}"
   ],
   "rarities": [
     "{emote:rarity.0} Dasar",
@@ -39,8 +55,21 @@
     "{emote:rarity.7} Legendaris",
     "{emote:rarity.8} Mistis"
   ],
+  "raritiesWithoutEmote": [
+    "Dasar",
+    "Umum",
+    "Tak umum",
+    "Eksotis",
+    "Langka",
+    "Spesial",
+    "Epik",
+    "Legendaris",
+    "Mistis"
+  ],
   "speed": "{emote:unitValues.speed} {{value, number}}",
   "weaponsFieldName": "Senjata:",
+  "weapon_one": "Senjata",
+  "weapon_other": "Senjata",
   "mainItemsFieldNoUpgradeNoEnchant": "**{{emote}} {{name}}** | {{rarity}} | {{values}}",
   "mainItemsFieldNoUpgradeEnchant": "**{{emote}} {{name}}** | {{rarity}} | {{values}} | {{enchantEmote}} {{enchant}}",
   "mainItemsFieldUpgrade": "**{{emote}} {{name}} (lv. {{level}})** | {{rarity}} | {{values}}",

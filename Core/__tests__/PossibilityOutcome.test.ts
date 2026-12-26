@@ -67,6 +67,9 @@ vi.mock("../src/core/blessings/BlessingManager", () => ({
 	}
 }));
 
+vi.mock("../src/core/onboarding/OnboardingExperience", () => ({
+	reportExperience: (_player: unknown, amount: number): number => amount
+}));
 const blessing = vi.hoisted(() => ({ scoreMultiplier: 1 }));
 
 describe("applyPossibilityOutcome", () => {
