@@ -25,14 +25,14 @@ import {
 	PET_FEED_ERRORS, PET_FEED_RESULTS
 } from "ws-packets/src/objects/PetFood";
 import {
-	PetSellReq, PetSellToPlayerReq
+	PetSellReq, PetSellToPlayerReq,
+	PetFreeReq
 } from "ws-packets/src/fromClient/PetManagementReq";
 import { PlayerSearchReq } from "ws-packets/src/fromClient/PlayerSearchReq";
 import { PlayerSearchRes } from "ws-packets/src/fromServer/common/PlayerSearchRes";
 import { fakeGameRules } from "@/src/testing/fakeGameRules";
 import { loadGameRules } from "@/src/rules/GameRules";
 import { ShelterReleaseTerms } from "ws-packets/src/objects/PetManagement";
-import { PetFreeReq } from "ws-packets/src/fromClient/PetManagementReq";
 import { GuildShelterRes } from "ws-packets/src/fromServer/pet/PetManagementRes";
 import { PetExpeditionReq } from "ws-packets/src/fromClient/PetExpeditionReq";
 import { PetRes } from "ws-packets/src/fromServer/pet/PetRes";
@@ -138,6 +138,53 @@ describe("pet care screens", () => {
 		await fireEvent.press(screen.getByText("app:pet.care.sell"));
 		expect(GameClient.request).not.toHaveBeenCalled();
 		expect(onPage).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		{
+			case: "the player has no guild", pet: PET, reason: "noGuild"
+		},
+		{
+			case: "the pet is hostile",
+			pet: {
+				...PET, loveLevel: 1
+			},
+			reason: "feisty"
+		}
+	])("keeps the sale closed and says why when $case", async ({
+		pet, reason
+	}) => {
+		const onPage = await renderOverview({ pet });
+		expect(screen.getByText(`app:pet.management.errors.${reason}`)).toBeTruthy();
+		await fireEvent.press(screen.getByText("app:pet.care.sell"));
+		expect(onPage).not.toHaveBeenCalled();
+	});
+
+	it("frees the player's own pet from its page, never one of the shelter", async () => {
+		jest.mocked(GameClient.request).mockResolvedValue({
+			kind: "answer",
+			packet: expeditionCollector("free", {
+				type: "petFreeSelect",
+				data: {
+					ownPet: PET,
+					shelterPets: [
+						{
+							petEntityId: 8, pet: BOARDER
+						}
+					]
+				}
+			}, [
+				{
+					type: "petFreeSelect", data: { petEntityId: 8 }
+				},
+				{
+					type: "petFreeSelect", data: { petEntityId: 5 }
+				}
+			])
+		});
+		await renderOverview({});
+		await fireEvent.press(screen.getByText("app:pet.management.freePet Aster"));
+		await waitFor(() => expect(mockAnswerWithoutShowing).toHaveBeenCalledWith("free", 1));
 	});
 
 	it("opens the expedition once nothing keeps the pet home", async () => {
@@ -665,13 +712,16 @@ describe("guild shelter", () => {
 
 	it.each([
 		{
-			reason: "app:pet.management.freeProbation", terms: {
+			reason: "app:pet.management.freeProbation",
+			terms: {
 				probationEndsAt: Date.now() + 3_600_000, cooldownEndsAt: Date.now() + 60_000, pets: [{ cost: 0 }]
 			}
 		},
 		{
-			reason: "app:pet.management.cooldown", terms: {
-				cooldownEndsAt: Date.now() + 3_600_000, pets: [
+			reason: "app:pet.management.cooldown",
+			terms: {
+				cooldownEndsAt: Date.now() + 3_600_000,
+				pets: [
 					{
 						cost: 500, missingMoney: 20
 					}
@@ -679,7 +729,8 @@ describe("guild shelter", () => {
 			}
 		},
 		{
-			reason: "app:pet.management.missingMoney", terms: { pets: [
+			reason: "app:pet.management.missingMoney",
+			terms: { pets: [
 				{
 					cost: 500, missingMoney: 20
 				}
@@ -702,10 +753,13 @@ describe("guild shelter", () => {
 			id: "confirm",
 			endTime: Date.now() + 60_000,
 			data: {
-				type: "petFreeConfirm", data: {
+				type: "petFreeConfirm",
+				data: {
 					pet: {
 						petTypeId: 1, petSex: "m", petNickname: "Aster"
-					}, freeCost, isFromShelter: true
+					},
+					freeCost,
+					isFromShelter: true
 				}
 			},
 			reactions: [

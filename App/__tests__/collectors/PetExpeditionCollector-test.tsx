@@ -84,6 +84,39 @@ describe("expedition collectors", () => {
 		expect(onChoose).toHaveBeenCalledWith(2);
 	});
 
+	it.each([
+		{
+			case: "the guild is short of food", hasGuild: true, guildFoodAmount: 2, warned: true
+		},
+		{
+			case: "there is no guild", hasGuild: false, warned: true
+		},
+		{
+			case: "the guild has enough", hasGuild: true, guildFoodAmount: 3, warned: false
+		}
+	])("warns before the departure when rations are missing: $case", async ({
+		hasGuild, guildFoodAmount, warned
+	}) => {
+		await render(<PetExpeditionCollector collector={Object.assign(new ReactionCollectorCreation(), {
+			id: "trip",
+			endTime: Date.now() + 60_000,
+			data: {
+				type: "expeditionChoice",
+				data: {
+					pet: PET, expeditions: [OPTION], hasGuild, guildFoodAmount, noFoodRiskMultiplier: 3
+				}
+			},
+			reactions: [
+				{
+					type: "expeditionSelect", data: { expeditionId: "trip" }
+				}
+			]
+		})} onChoose={jest.fn()} submitting={false} />);
+		expect(screen.queryByText("app:expedition.missingRations")).toBeNull();
+		await fireEvent.press(screen.getByText("Commands:petExpedition.mapLocationExpeditions.12"));
+		expect(screen.queryByText("app:expedition.missingRations") !== null).toBe(warned);
+	});
+
 	it("requires confirmation before recalling a travelling pet", async () => {
 		const collector = Object.assign(new ReactionCollectorCreation(), {
 			id: "trip",

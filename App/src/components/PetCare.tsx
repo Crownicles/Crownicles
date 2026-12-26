@@ -15,7 +15,7 @@ import {
 } from "ws-packets/src/fromServer/pet/PetExpeditionRes";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
-	EXPEDITION_DATA_KINDS, EXPEDITION_REACTION_KINDS
+	EXPEDITION_DATA_KINDS, EXPEDITION_REACTION_KINDS, PET_MANAGEMENT_DATA_KINDS, PET_MANAGEMENT_REACTION_KINDS
 } from "ws-packets/src/fromServer/collectors";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import { useGameDeadline } from "@/src/store/useGameDeadline";
@@ -77,6 +77,7 @@ const EXPEDITION_MENU: CommandMenu = {
 
 /** The moral ladder Core walks a pet up, from feisty to trained. */
 const MOOD_STEPS = 5;
+const FEISTY_LOVE_LEVEL = 1;
 const PET_EMBLEM_SIZE = 40;
 
 const useStyles = createStyles(() => ({
@@ -214,7 +215,7 @@ function PetHomeActions({
 	patience: PetPatience;
 	menus: CommandMenuState;
 	locks: {
-		expedition: boolean; alteration: boolean;
+		expedition: boolean; sale: boolean;
 	};
 	onPage: (page: PetPage) => void;
 }): ReactNode {
@@ -231,7 +232,7 @@ function PetHomeActions({
 		}}>{i18n.t("app:pet.care.caress")}</QuickAction>
 		<QuickAction icon={AppIcons.getIcon("expedition.map")} disabled={menus.pending || locks.expedition} onPress={(): void => openExpeditionMenu(menus)}>{i18n.t("app:expedition.open")}</QuickAction>
 		<RenameAction onPage={onPage} />
-		<QuickAction icon={AppIcons.getIcon("unitValues.money")} disabled={locks.alteration} onPress={(): void => onPage("sell")}>{i18n.t("app:pet.care.sell")}</QuickAction>
+		<QuickAction icon={AppIcons.getIcon("unitValues.money")} disabled={locks.sale} onPress={(): void => onPage("sell")}>{i18n.t("app:pet.care.sell")}</QuickAction>
 	</>;
 }
 
@@ -277,12 +278,13 @@ function expeditionLock(packet: PetRes): Lock | undefined {
 }
 
 function PetLocks({
-	expedition, hadEnough, pet
+	expedition, sale, hadEnough, pet
 }: {
-	expedition: Lock | undefined; hadEnough: boolean; pet: PetRes["pet"];
+	expedition: Lock | undefined; sale: Lock | undefined; hadEnough: boolean; pet: PetRes["pet"];
 }): ReactNode {
 	return <>
 		{expedition ? <LockHint lock={expedition} testID="pet-expedition-lock" /> : null}
+		{sale ? <LockHint lock={sale} testID="pet-sale-lock" /> : null}
 		{hadEnough
 			? <LockHint lock={{
 				reason: i18n.t("app:pet.care.enough", { pet: petName(pet) }), icon: Clock3
@@ -291,11 +293,25 @@ function PetLocks({
 	</>;
 }
 
-function PetRelease({ menus }: { menus: CommandMenuState }): ReactNode {
+/** The page speaks of the player's own pet: among the pets Core lists with those of the shelter, it is the one the shelter does not hold. */
+function ownPetReaction(collector: ReactionCollectorCreation): number | null {
+	if (collector.data.type !== PET_MANAGEMENT_DATA_KINDS.FREE_SELECT) {
+		return null;
+	}
+	const boarders = new Set(collector.data.data.shelterPets.map(({ petEntityId }) => petEntityId));
+	const index = collector.reactions.findIndex(reaction => reaction.type === PET_MANAGEMENT_REACTION_KINDS.FREE_SELECT && !boarders.has(reaction.data.petEntityId));
+	return index < 0 ? null : index;
+}
+
+function PetRelease({
+	pet, menus
+}: {
+	pet: OwnedPet; menus: CommandMenuState;
+}): ReactNode {
 	return <>
 		<SectionHeader>{i18n.t("app:pet.management.title")}</SectionHeader>
 		<Note>{i18n.t("app:pet.management.irreversible")}</Note>
-		<ButtonRow><Button variant="danger" icon={LogOut} disabled={menus.pending} onPress={(): Promise<void> => menus.open(PET_MANAGEMENT_MENUS.FREE)}>{i18n.t("app:pet.management.free")}</Button></ButtonRow>
+		<ButtonRow><Button variant="danger" icon={LogOut} disabled={menus.pending} onPress={(): Promise<void> => menus.open(PET_MANAGEMENT_MENUS.FREE, undefined, ownPetReaction)}>{i18n.t("app:pet.management.freePet", { pet: petName(pet) })}</Button></ButtonRow>
 	</>;
 }
 
@@ -324,6 +340,15 @@ function usePlayerAlteration(): Lock | undefined {
 	return effect ? effectLock(effect) : undefined;
 }
 
+/** A sale fills the treasury of the seller's guild, and nobody buys a hostile pet: Core refuses both. */
+function useSaleLock(pet: OwnedPet): Lock | undefined {
+	const profile = usePlayerProfile();
+	if (pet.loveLevel <= FEISTY_LOVE_LEVEL) {
+		return { reason: i18n.t("app:pet.management.errors.feisty") };
+	}
+	return profile.status === "ready" && profile.data.guild === undefined ? { reason: i18n.t("app:pet.management.errors.noGuild") } : undefined;
+}
+
 /** The pet screen in one glance: who it is, the single thing to do with it, then everything else. */
 export function PetOverview({
 	packet, onPage
@@ -338,6 +363,7 @@ export function PetOverview({
 	useGameDeadline(GAME_ENTITIES.PET, expedition?.endTime ?? null);
 	const expeditionBlocked = expeditionLock(packet);
 	const alteration = usePlayerAlteration();
+	const saleBlocked = useSaleLock(pet);
 	return <>
 		{expedition
 			? <PetExpeditionJourney pet={pet} expedition={expedition} />
@@ -347,11 +373,11 @@ export function PetOverview({
 			{expedition
 				? <PetAwayActions pet={pet} expedition={expedition} menus={menus} onPage={onPage} />
 				: <PetHomeActions pet={pet} actions={actions} patience={patience} menus={menus} locks={{
-					expedition: expeditionBlocked !== undefined, alteration: alteration !== undefined
+					expedition: expeditionBlocked !== undefined, sale: alteration !== undefined || saleBlocked !== undefined
 				}} onPage={onPage} />}
 		</QuickActions>
 		<PetCareMessages actions={actions} menus={menus} home={!expedition && !patience.hadEnough} />
-		<PetLocks expedition={expeditionBlocked} hadEnough={patience.hadEnough} pet={pet} />
-		{expedition ? null : <PetRelease menus={menus} />}
+		<PetLocks expedition={expeditionBlocked} sale={expedition ? undefined : saleBlocked} hadEnough={patience.hadEnough} pet={pet} />
+		{expedition ? null : <PetRelease pet={pet} menus={menus} />}
 	</>;
 }

@@ -9,7 +9,10 @@ import {
 import {
 	Figures, FullScreen, QuestionSheet, Standing
 } from "@/src/design/Sections";
-import { CollectorChoices } from "@/src/collectors/CollectorPrompt";
+import {
+	CollectorChoices, CollectorDecision
+} from "@/src/collectors/CollectorPrompt";
+import { LogOut } from "@/src/design/FightIcons";
 import { PetTransferScreen } from "@/src/collectors/PetTransferScreen";
 import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import { expeditionPetName } from "@/src/display/PetExpedition";
@@ -47,7 +50,7 @@ function FreeConfirmation({
 					: { value: i18n.t("app:city.free") }
 			}
 		]} />
-		<CollectorChoices {...props} />
+		<CollectorDecision {...props} danger acceptIcon={LogOut} acceptLabel={i18n.t("app:pet.management.confirmFree")} />
 	</QuestionSheet>;
 }
 

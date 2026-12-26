@@ -1,3 +1,4 @@
+import { ExpeditionConstants } from "../../../../../../Lib/src/constants/ExpeditionConstants";
 import {
 	ReactionCollectorPetExpeditionChoiceData, ReactionCollectorPetExpeditionSelectReaction, ReactionCollectorPetExpeditionCancelReaction
 } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorPetExpeditionChoice";
@@ -20,7 +21,11 @@ import {
 
 export const expeditionDataMappings: DataMapping[] = [
 	defineDataMapping(ReactionCollectorPetExpeditionChoiceData, EXPEDITION_DATA_KINDS.CHOICE, data => ({
-		pet: data.pet, expeditions: data.expeditions.map(expeditionOption), hasGuild: data.hasGuild, ...data.guildFoodAmount === undefined ? {} : { guildFoodAmount: data.guildFoodAmount }
+		pet: data.pet,
+		expeditions: data.expeditions.map(expeditionOption),
+		hasGuild: data.hasGuild,
+		...data.guildFoodAmount === undefined ? {} : { guildFoodAmount: data.guildFoodAmount },
+		noFoodRiskMultiplier: ExpeditionConstants.NO_FOOD_RISK_MULTIPLIER
 	})),
 	defineDataMapping(ReactionCollectorPetExpeditionData, EXPEDITION_DATA_KINDS.PROGRESS, data => ({
 		...expeditionLocation(data),

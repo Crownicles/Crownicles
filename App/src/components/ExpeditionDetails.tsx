@@ -112,14 +112,14 @@ function categoryText(stat: CategoryStat, category: string): string {
 }
 
 /** What Discord writes under each destination, line by line: what the trip takes, what awaits the pet, what it may bring back. */
-function optionStats(option: ExpeditionOption): OptionStat[][] {
+function optionStats(option: ExpeditionOption, short: boolean): OptionStat[][] {
 	return [
 		[
 			{
 				key: "duration", emoji: AppIcons.getIcon("expedition.duration"), text: formatLongDurationMinutes(option.displayDurationMinutes), tone: STAT_TONES.PLAIN
 			},
 			{
-				key: "food", emoji: AppIcons.getIcon("expedition.food"), text: i18n.t("commands:petExpedition.foodCost", { count: option.foodCost }), tone: STAT_TONES.PLAIN
+				key: "food", emoji: AppIcons.getIcon("expedition.food"), text: i18n.t("commands:petExpedition.foodCost", { count: option.foodCost }), tone: short ? STAT_TONES.WARNING : STAT_TONES.PLAIN
 			}
 		],
 		[
@@ -147,9 +147,15 @@ function optionStats(option: ExpeditionOption): OptionStat[][] {
 
 /** One destination in a single tap-to-select line; departing waits for the button below all of them. */
 export function ExpeditionOptionRow({
-	option, selected, disabled, onSelect
+	option, selected, disabled, short = false, onSelect
 }: {
-	option: ExpeditionOption; selected: boolean; disabled: boolean; onSelect: () => void;
+	option: ExpeditionOption;
+	selected: boolean;
+	disabled: boolean;
+
+	/** The guild cannot pack all the rations of the trip. */
+	short?: boolean;
+	onSelect: () => void;
 }): ReactNode {
 	const styles = useOptionStyles();
 	return <Pressable
@@ -165,7 +171,7 @@ export function ExpeditionOptionRow({
 		<TwemojiIcon emoji={expeditionLocationIcon(option)} size={OPTION_EMBLEM_SIZE} />
 		<View style={styles.body}>
 			<Text style={styles.title}>{capitalized(expeditionLocationTitle(option))}</Text>
-			{optionStats(option).map(line => <View key={line[0].key} style={styles.stats}>{line.map(stat => <View key={stat.key} style={styles.stat}>
+			{optionStats(option, short).map(line => <View key={line[0].key} style={styles.stats}>{line.map(stat => <View key={stat.key} style={styles.stat}>
 				<TwemojiIcon emoji={stat.emoji} size={STAT_EMOJI_SIZE} />
 				<Text style={[styles.statText, styles[stat.tone]]}>{stat.text}</Text>
 			</View>)}</View>)}

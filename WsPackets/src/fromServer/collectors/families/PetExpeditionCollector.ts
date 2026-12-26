@@ -8,7 +8,13 @@ import {
 declare module "../ReactionCollectorProtocol" {
 	interface ReactionCollectorDataPayloads {
 		expeditionChoice: {
-			pet: PetBasicInfo; expeditions: ExpeditionOption[]; hasGuild: boolean; guildFoodAmount?: number;
+			pet: PetBasicInfo;
+			expeditions: ExpeditionOption[];
+			hasGuild: boolean;
+			guildFoodAmount?: number;
+
+			/** How many times riskier a trip gets when the pet leaves without all its rations. */
+			noFoodRiskMultiplier?: number;
 		};
 		expeditionProgress: ExpeditionProgress;
 		expeditionFinished: ExpeditionLocation & {

@@ -11,11 +11,11 @@ import {
 	Button, ButtonRow, Note, Screen
 } from "@/src/design/Primitives";
 import {
-	ActionBanner, Effect, EFFECT_TONES, ExpandableList, Fact, FullScreen, JournalEntry, Standing
+	ActionBanner, Effect, EFFECT_TONES, ExpandableList, Fact, FullScreen, JournalEntry, Lock, Standing
 } from "@/src/design/Sections";
 import { BottomSheet } from "@/src/design/BottomSheet";
 import {
-	Check, Flag, PawPrint
+	Check, CircleAlert, Flag, PawPrint
 } from "@/src/design/FightIcons";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { Story } from "@/src/design/Story";
@@ -144,6 +144,20 @@ function ExpeditionInProgress({
 	</>;
 }
 
+/** Whether the pet would leave without all the rations of the trip. */
+function lacksRations(option: ChoiceData["expeditions"][number], data: ChoiceData): boolean {
+	return option.foodCost > (data.hasGuild ? data.guildFoodAmount ?? 0 : 0);
+}
+
+/** What leaving short of rations does, read before the pet leaves. */
+function rationsWarning(option: ChoiceData["expeditions"][number] | undefined, data: ChoiceData): Lock | undefined {
+	return option && data.noFoodRiskMultiplier !== undefined && lacksRations(option, data)
+		? {
+			reason: i18n.t("app:expedition.missingRations", { multiplier: data.noFoodRiskMultiplier }), icon: CircleAlert
+		}
+		: undefined;
+}
+
 /** The three destinations fit on one screen: a tap picks one, the single button below sends the pet there. */
 function DestinationChoices({
 	collector, data, locked, onChoose
@@ -153,12 +167,14 @@ function DestinationChoices({
 	const styles = useStyles();
 	const [selected, setSelected] = useState<string | null>(null);
 	const chosenIndex = collector.reactions.findIndex(reaction => reaction.type === EXPEDITION_REACTION_KINDS.SELECT && reaction.data.expeditionId === selected);
+	const warning = rationsWarning(data.expeditions.find(option => option.id === selected), data);
 	return <>
 		<View style={styles.options}>{data.expeditions.map(option => <ExpeditionOptionRow
 			key={option.id}
 			option={option}
 			selected={option.id === selected}
 			disabled={locked}
+			short={lacksRations(option, data)}
 			onSelect={(): void => setSelected(option.id)}
 		/>)}</View>
 		<ActionBanner
@@ -166,6 +182,7 @@ function DestinationChoices({
 			label={i18n.t(selected === null ? "commands:petExpedition.selectPlaceholder" : "app:expedition.start")}
 			pending={locked}
 			disabled={chosenIndex < 0}
+			{...warning ? { hint: warning } : {}}
 			onPress={(): void => onChoose(chosenIndex)}
 		/>
 		<ButtonRow><Button disabled={locked} onPress={(): void => onChoose(collector.reactions.findIndex(reaction => reaction.type === EXPEDITION_REACTION_KINDS.CANCEL))}>{i18n.t("commands:petExpedition.cancelButton")}</Button></ButtonRow>

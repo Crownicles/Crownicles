@@ -19,7 +19,7 @@ import {
 	CommandMenu, CommandMenuState, useCommandMenus
 } from "@/src/store/useInventoryMenus";
 import {
-	Button, ButtonRow, SectionHeader
+	Button, ButtonRow, Note, SectionHeader, StoryNote
 } from "@/src/design/Primitives";
 import { TextField } from "@/src/design/Inputs";
 import { FormBlock } from "@/src/design/KeyboardAvoidance";
@@ -119,7 +119,9 @@ function PetSaleForm({
 	const salePrice = checkWholeNumber(price, sellPrice);
 	return <>
 		<ExpandableList><EntryRow title={`${petIcon(pet)} ${petTitle(pet)}`} /></ExpandableList>
+		<StoryNote>{i18n.t("app:pet.sale.terms")}</StoryNote>
 		{buyer.field}
+		<Note>{i18n.t("app:pet.sale.buyerTerms")}</Note>
 		<FormBlock>
 			<TextField
 				label={i18n.t("app:pet.sale.price")}
