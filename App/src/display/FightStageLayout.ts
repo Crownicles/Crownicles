@@ -14,9 +14,14 @@ export type FightStageLayout = {
 
 export const FIGHTER_CARD_PADDING = 12;
 export const PORTRAIT_SIZE = 52;
+
+/** Which way each fighter looks along the screen: the player to the left, towards the opponent. */
+export const FACING = {
+	self: -1, opponent: 1
+} as const satisfies Record<FightSide, number>;
 const PORTRAIT_CENTER = FIGHTER_CARD_PADDING + PORTRAIT_SIZE / 2;
 
-/** The opponent stands at the top with their portrait on the right, the player at the bottom with theirs on the left: they face each other across the screen. */
+/** The opponent stands at the top with their portrait on the left, the player at the bottom with theirs on the right, as in a conversation: they face each other across the screen. */
 export function fightStageLayout(stage: {
 	width: number; height: number;
 }, cardHeights: Record<FightSide, number>): FightStageLayout {
@@ -24,10 +29,10 @@ export function fightStageLayout(stage: {
 	return {
 		points: {
 			self: {
-				x: PORTRAIT_CENTER, y: selfTop + PORTRAIT_CENTER
+				x: stage.width - PORTRAIT_CENTER, y: selfTop + PORTRAIT_CENTER
 			},
 			opponent: {
-				x: stage.width - PORTRAIT_CENTER, y: PORTRAIT_CENTER
+				x: PORTRAIT_CENTER, y: PORTRAIT_CENTER
 			}
 		},
 		cards: {

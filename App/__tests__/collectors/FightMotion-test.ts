@@ -210,8 +210,8 @@ describe("combat animation meaning", () => {
 		const roar = fighterMotionFrames(fightCue({
 			...ENTRY, fightActionId: "scareFish", status: "generalEffect", pet: PET
 		}), "self");
-		expect(Math.max(...lunge)).toBeGreaterThan(20);
-		expect(Math.max(...heal)).toBeLessThan(10);
-		expect(Math.max(...roar)).toBeLessThan(10);
+		expect(Math.min(...lunge)).toBeLessThan(-20);
+		expect(Math.min(...heal)).toBeGreaterThan(-10);
+		expect(Math.min(...roar)).toBeGreaterThan(-10);
 	});
 });

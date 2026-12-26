@@ -369,6 +369,8 @@ describe("live battle presentation", () => {
 				...othersTheirs
 			] = screen.getAllByTestId("fight-bubble-opponent");
 			expect([...othersMine, ...othersTheirs]).toHaveLength(0);
+			expect(attack).toHaveStyle({ alignSelf: "flex-end" });
+			expect(critical).toHaveStyle({ alignSelf: "flex-start" });
 			expect(within(poison).getByText("Models:fight_actions.poisoned.name")).toBeTruthy();
 			expect(within(attack).getByText("40")).toBeTruthy();
 			expect(within(bite).getByText("Milo")).toBeTruthy();
@@ -743,14 +745,14 @@ describe("battle screen layout", () => {
 	});
 });
 
-/** The opponent at the top right, the player at the bottom left. */
+/** The opponent at the top left, the player at the bottom right. */
 const LAYOUT: FightStageLayout = {
 	points: {
 		self: {
-			x: 38, y: 400
+			x: 362, y: 400
 		},
 		opponent: {
-			x: 362, y: 38
+			x: 38, y: 38
 		}
 	},
 	cards: {
@@ -787,10 +789,10 @@ describe("rendered attack trajectories", () => {
 			fightId: "trajectory", fighter: { isSelf: true }, fightActionId: "heavyAttack", status: "normal"
 		});
 		await render(<FightEffects cue={cue} progress={progress} layout={LAYOUT} width={400} />);
-		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-raised-weapon", { includeHiddenElements: true }).props.style).transform).toEqual(expect.arrayContaining([{ translateX: 38 }, { translateY: 368 }]));
+		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-raised-weapon", { includeHiddenElements: true }).props.style).transform).toEqual(expect.arrayContaining([{ translateX: 362 }, { translateY: 368 }]));
 		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-downward-impact", { includeHiddenElements: true }).props.style).opacity).toBe(0);
 		await act(() => progress.setValue(0.4));
-		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-raised-weapon", { includeHiddenElements: true }).props.style).transform).toEqual(expect.arrayContaining([{ translateX: 362 }, { translateY: 38 }]));
+		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-raised-weapon", { includeHiddenElements: true }).props.style).transform).toEqual(expect.arrayContaining([{ translateX: 38 }, { translateY: 38 }]));
 		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-impact-core", { includeHiddenElements: true }).props.style).opacity).toBe(1);
 		await act(() => progress.setValue(0.56));
 		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-impact-core", { includeHiddenElements: true }).props.style).opacity).toBe(0);
@@ -803,7 +805,7 @@ describe("rendered attack trajectories", () => {
 		await render(<FightEffects cue={cue} progress={progress} layout={LAYOUT} width={400} />);
 		await act(() => progress.setValue(0.4));
 		const style = StyleSheet.flatten(screen.getByTestId("fight-particle-fireball", { includeHiddenElements: true }).props.style);
-		expect(style.transform).toEqual(expect.arrayContaining(isSelf ? [{ translateX: 362 }, { translateY: 38 }] : [{ translateX: 38 }, { translateY: 400 }]));
+		expect(style.transform).toEqual(expect.arrayContaining(isSelf ? [{ translateX: 38 }, { translateY: 38 }] : [{ translateX: 362 }, { translateY: 400 }]));
 		expect(style.opacity).toBe(1);
 	});
 	it("brings the boomerang back to its sender before disappearing", async () => {
@@ -813,10 +815,10 @@ describe("rendered attack trajectories", () => {
 		});
 		await render(<FightEffects cue={cue} progress={progress} layout={LAYOUT} width={400} />);
 		await act(() => progress.setValue(0.4));
-		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-boomerang", { includeHiddenElements: true }).props.style).transform).toEqual(expect.arrayContaining([{ translateX: 362 }]));
+		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-boomerang", { includeHiddenElements: true }).props.style).transform).toEqual(expect.arrayContaining([{ translateX: 38 }]));
 		await act(() => progress.setValue(1));
 		const style = StyleSheet.flatten(screen.getByTestId("fight-particle-boomerang", { includeHiddenElements: true }).props.style);
-		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 38 }]));
+		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 362 }]));
 		expect(style.opacity).toBe(0);
 	});
 	it("retains the swing but omits contact effects when a heavy attack misses", async () => {
@@ -835,7 +837,7 @@ describe("rendered attack trajectories", () => {
 		});
 		await render(<FightEffects cue={cue} progress={new Animated.Value(0.4)} layout={LAYOUT} width={400} />);
 		const style = StyleSheet.flatten(screen.getByTestId("fight-particle-fireball", { includeHiddenElements: true }).props.style);
-		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 390 }]));
+		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 10 }]));
 		expect(screen.queryByTestId("fight-particle-heat-ripple", { includeHiddenElements: true })).toBeNull();
 	});
 	it("shows poison damage on the affected fighter without launching another projectile", async () => {
@@ -844,7 +846,7 @@ describe("rendered attack trajectories", () => {
 		});
 		await render(<FightEffects cue={cue} progress={new Animated.Value(0.6)} layout={LAYOUT} width={400} />);
 		const style = StyleSheet.flatten(screen.getByTestId("fight-particle-venom-pool", { includeHiddenElements: true }).props.style);
-		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 38 }]));
+		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 362 }]));
 		expect(style.opacity).toBeGreaterThan(0);
 		expect(screen.queryByTestId("fight-particle-venom-drop", { includeHiddenElements: true })).toBeNull();
 	});

@@ -9,7 +9,7 @@ import {
 	FIGHT_EFFECT_FRAMES, FIGHT_PARTICLE_FORMS, FightChoreography, FightFrames, FightParticle
 } from "@/src/display/FightEffectPrimitives";
 import {
-	FightStageLayout, fighterSpan
+	FACING, FightStageLayout, fighterSpan
 } from "@/src/display/FightStageLayout";
 import { AppIcons } from "@/src/AppIcons";
 import {
@@ -112,7 +112,7 @@ function ParticleImage({
 	const emoji = particle.glyph ? null : AppIcons.getIconOrNull(`fightActions.${cue.actionId}`);
 	const Icon = EFFECT_ICONS[particle.glyph ?? cue.motion];
 	if (particle.glyph === FIGHT_MOTIONS.SHOT) {
-		return <Animated.View style={{ transform: [{ scaleX: cue.actor === "self" ? 1 : -1 }] }}><Icon size={size} color={color} /></Animated.View>;
+		return <Animated.View style={{ transform: [{ scaleX: FACING[cue.actor] }] }}><Icon size={size} color={color} /></Animated.View>;
 	}
 	return emoji ? <TwemojiIcon emoji={emoji} size={size} /> : <Icon size={size} color={color} />;
 }
@@ -128,7 +128,7 @@ function particleVerticalFrames(particle: FightParticle, cue: FightCue, { points
 }
 
 function particleHorizontalFrames(particle: FightParticle, cue: FightCue, { points }: FightStageLayout): number[] {
-	const direction = cue.actor === "self" ? 1 : -1;
+	const direction = FACING[cue.actor];
 	const miss = cue.outcome === FIGHT_OUTCOMES.MISSED ? direction * MISS_OFFSET : 0;
 	const source = points[cue.actor].x;
 	const target = points[cue.target].x + miss;
@@ -168,7 +168,7 @@ function particleScale(particle: FightParticle, progress: Animated.Value): Parti
 function AnimatedParticle({
 	particle, cue, progress, layout
 }: EffectProps & { particle: FightParticle }): ReactNode {
-	const direction = cue.actor === "self" ? 1 : -1;
+	const direction = FACING[cue.actor];
 	const span = fighterSpan(layout.points);
 	const lean = particle.spans ? span.angle : 0;
 	const color = paletteColor(useColors(), particle.tint ?? cue.color);

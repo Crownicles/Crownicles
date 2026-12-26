@@ -1,3 +1,4 @@
+import { FACING } from "@/src/display/FightStageLayout";
 import { FightCue, FightMotion, FightSide, FIGHT_MOTIONS, FIGHT_OUTCOMES } from "@/src/display/FightMotion";
 import { FIGHT_TIMING, FightFrames, multiplyFrames, stillFrames } from "@/src/display/FightEffectPrimitives";
 
@@ -115,7 +116,7 @@ function fighterPose(cue: FightCue | undefined, side: FightSide): FighterPose {
 }
 
 export function fighterMotionFrames(cue: FightCue | undefined, side: FightSide): number[] {
-	const direction = side === "self" ? 1 : -1;
+	const direction = FACING[side];
 	return fighterPose(cue, side).horizontal.map(value => value * direction);
 }
 
@@ -132,6 +133,6 @@ export function fighterTimingFrames(cue: FightCue | undefined, side: FightSide):
 }
 
 export function fighterTiltFrames(cue: FightCue | undefined, side: FightSide): string[] {
-	const direction = side === "self" ? 1 : -1;
+	const direction = FACING[side];
 	return fighterPose(cue, side).rotation.map(angle => `${angle * direction}deg`);
 }

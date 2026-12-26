@@ -48,10 +48,10 @@ const useStyles = createStyles(colors => ({
 		maxWidth: "94%", flexDirection: "row", alignItems: "center", gap: 10, minHeight: 38, paddingVertical: Theme.spacing.xs, paddingHorizontal: Theme.spacing.md, borderRadius: 18
 	},
 	self: {
-		alignSelf: "flex-start", borderBottomLeftRadius: TAIL_RADIUS, backgroundColor: colors.blueWash
+		alignSelf: "flex-end", borderBottomRightRadius: TAIL_RADIUS, backgroundColor: colors.blueWash
 	},
 	opponent: {
-		alignSelf: "flex-end", borderBottomRightRadius: TAIL_RADIUS, backgroundColor: colors.redWash
+		alignSelf: "flex-start", borderBottomLeftRadius: TAIL_RADIUS, backgroundColor: colors.redWash
 	},
 	minor: {
 		minHeight: 28, paddingVertical: 2, borderRadius: Theme.radius
@@ -267,7 +267,7 @@ function Bubble({
 	</Animated.View>;
 }
 
-/** The exchange as a conversation: the player's doings on the left, the opponent's on the right, the latest at the bottom. */
+/** The exchange as a conversation: the player's doings on the right, the opponent's on the left, the latest at the bottom. */
 export function FightBubbles({
 	records, landed, playing, ...context
 }: BubbleContext & {

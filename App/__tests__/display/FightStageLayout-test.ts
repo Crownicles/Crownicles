@@ -13,7 +13,7 @@ describe("the fight stage", () => {
 		const {
 			points, cards
 		} = layout;
-		expect(points.self.x).toBeLessThan(points.opponent.x);
+		expect(points.self.x).toBeGreaterThan(points.opponent.x);
 		expect(points.self.y).toBeGreaterThan(points.opponent.y);
 		expect(cards.self.top + cards.self.height).toBe(500);
 		for (const side of ["self", "opponent"] as const) {

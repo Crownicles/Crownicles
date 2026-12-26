@@ -69,7 +69,7 @@ const useStyles = createStyles(colors => ({
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
 	},
 
-	/** The opponent faces the player: their portrait is on the other side. */
+	/** The player faces the opponent: their portrait is on the side of their own bubbles. */
 	headMirrored: { flexDirection: "row-reverse" },
 	identity: {
 		flex: 1, minWidth: 0
@@ -304,7 +304,7 @@ export function FightFighterCard({
 			targeted && styles.target,
 			pressed && styles.pressed
 		]}>
-			<View style={[styles.head, !fighter.isSelf && styles.headMirrored]}>
+			<View style={[styles.head, fighter.isSelf && styles.headMirrored]}>
 				<FightPortrait fighter={fighter} pet={pet} animation={animation} />
 				<FighterIdentity fighter={fighter} />
 			</View>
