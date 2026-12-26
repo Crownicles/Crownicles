@@ -78,6 +78,13 @@ describe("NewsToast", () => {
 		expect(screen.getByText("app:affection.news.lostTowards")).toBeTruthy();
 	});
 
+	it("tells a player who let the question of the road run out where they leave for", async () => {
+		await render(<NewsToast />);
+		await push(ReportDestinationRes.wireName, { unansweredDestination: { mapId: 4 } });
+		expect(screen.getByText("app:adventure.unanswered.title")).toBeTruthy();
+		expect(screen.getByText("app:adventure.unanswered.towards")).toBeTruthy();
+	});
+
 	it("tells several pieces of news one after the other, and opens the quests from theirs", async () => {
 		await render(<NewsToast />);
 		await push(DebtRepayableRes.wireName, { self: true });

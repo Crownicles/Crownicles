@@ -17,6 +17,10 @@ declare module "../ReactionCollectorProtocol" {
 			playerMoney: number;
 			playerTokens: number;
 			amounts: number[];
+
+			/** How many tokens the merchant sells to a player in a day and in a week. */
+			maxDaily?: number;
+			maxWeekly?: number;
 		};
 		reportReinforceSail: {
 

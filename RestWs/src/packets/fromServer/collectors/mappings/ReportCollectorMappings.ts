@@ -1,3 +1,4 @@
+import { ShopConstants } from "../../../../../../Lib/src/constants/ShopConstants";
 import {
 	ReactionCollectorChooseDestinationData,
 	ReactionCollectorChooseDestinationReaction,
@@ -41,7 +42,9 @@ export const reportCollectorDataMappings: DataMapping[] = [
 		pricePerToken: data.pricePerToken,
 		playerMoney: data.playerMoney,
 		playerTokens: data.playerTokens,
-		amounts: data.amounts
+		amounts: data.amounts,
+		maxDaily: ShopConstants.MAX_DAILY_TOKEN_BUYOUTS,
+		maxWeekly: ShopConstants.MAX_WEEKLY_TOKEN_BUYOUTS
 	})),
 	defineDataMapping(ReactionCollectorReinforceSailData, REPORT_COLLECTOR_DATA_KINDS.REINFORCE_SAIL, data => ({
 		damage: data.damage,

@@ -43,6 +43,7 @@ type ChosenDestination = {
 	isGoingBack?: boolean;
 	cityStayScore?: number;
 	randomDestinationAffectionId?: string;
+	isUnanswered?: boolean;
 };
 
 type AutomaticDestinationChoice = {
@@ -114,6 +115,7 @@ function addDestinationResToResponse(response: CrowniclesPacket[], destination: 
 		mapTypeId: destination.mapTypeId,
 		tripDuration: destination.tripDuration,
 		...destination.isGoingBack ? { isGoingBack: true } : {},
+		...destination.isUnanswered ? { isUnanswered: true } : {},
 		...cityStayScoreFields(destination.cityStayScore),
 		...affectionDestinationFields(destination.randomDestinationAffectionId)
 	}));
@@ -238,6 +240,7 @@ function sendDestinationCollector(
 				mapLink: newLink,
 				mapTypeId: endMap.type,
 				tripDuration: newLink.tripDuration ?? 0,
+				isUnanswered: !firstReaction,
 				cityStayScore
 			});
 		}

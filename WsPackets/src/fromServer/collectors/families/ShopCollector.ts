@@ -19,6 +19,9 @@ declare module "../ReactionCollectorProtocol" {
 				remainingPotions?: number;
 				dailyPotion?: ItemWithDetails;
 				gemToMoneyRatio?: number;
+
+				/** How many gems the ratio pays for. */
+				gemLotSize?: number;
 				remainingTokens?: number;
 				weeklyPlants?: number[];
 				thousandPoints?: number;

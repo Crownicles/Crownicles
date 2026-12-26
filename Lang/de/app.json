@@ -896,7 +896,12 @@
       "setOffProlongs": "Sie verlieren {{health, number}} Lebenspunkte, und Ihr Leiden dauert {{time}} länger: {{affection}}.",
       "tooWeak": "Sie bräuchten mehr als {{health, number}} Lebenspunkte, um jetzt weiterzuziehen.",
       "setOffStory": "Sie beißen die Zähne zusammen und humpeln weiter."
-    }
+    },
+    "unanswered": {
+      "title": "Sie haben nicht rechtzeitig gewählt",
+      "towards": "Sie nehmen irgendeinen Weg. Ziel: {{destination}}."
+    },
+    "adviceIntro": "Wussten Sie schon?"
   },
   "city": {
     "staleAction": "Die Lage hat sich geändert. Die Aktionen in der Stadt wurden aktualisiert.",
@@ -1334,7 +1339,7 @@
         "money": "Ihr Geld",
         "gem": "Ihre Edelsteine"
       },
-      "gemRate": "Heutiger Kurs eines Edelsteins",
+      "gemRate": "Heutiger Edelsteinkurs",
       "moneyMouthBadgeInfo": "Sie erhalten das Abzeichen automatisch nach der Bezahlung. Weitere Informationen zu Abzeichen erhalten Sie über {command:badges}.",
       "stock_zero": "Ausverkauft",
       "stock_one": "{{count}} auf Lager",
@@ -1373,7 +1378,8 @@
       },
       "remedies": "Heilmittel",
       "remediesSoldOut": "Der Apotheker verkauft Ihnen diese Woche keine mehr.",
-      "customerRank": "Tarif für {{rank}}"
+      "customerRank": "Tarif für {{rank}}",
+      "gemLotRate": "Tageskurs · {{gems}} Edelsteine"
     },
     "checkup": {
       "eyebrow": "Untersuchung beim Tierarzt",
@@ -1563,7 +1569,7 @@
     "eyebrow": "Abenteuer unterbrochen",
     "description": "Sie können sofort weiterziehen oder sich ausruhen, um wieder zu Kräften zu kommen.",
     "comeback": "Bei der Rückkehr",
-    "journey": "Ihre Reise beginnt wieder bei Ihrer letzten Etappe.",
+    "journey": "Die laufende Etappe muss von ihrem Ausgangspunkt an neu zurückgelegt werden.",
     "rest": "Je länger Sie ruhen, desto mehr Leben gewinnen Sie zurück.",
     "cost": "Die Rückkehr kostet Punkte und die Reparatur Ihrer Ausrüstung.",
     "seeTerms": "Rückkehrbedingungen ansehen",
@@ -1580,7 +1586,8 @@
       "debt": "Schulden nach der Rückkehr",
       "alteration": "Zustand, der bei Ihrer Rückkehr weiterläuft: {{alteration}}.",
       "accept": "Jetzt weiterziehen",
-      "changed": "Die Kosten der Rückkehr haben sich geändert, es wurde nichts abgezogen. Sehen Sie sich die neuen Bedingungen an."
+      "changed": "Die Kosten der Rückkehr haben sich geändert, es wurde nichts abgezogen. Sehen Sie sich die neuen Bedingungen an.",
+      "frozenTitle": "Ihr Geld wird eingefroren"
     }
   },
   "welcome": {
@@ -1990,10 +1997,10 @@
     "membership": "Gildenmitgliedschaft",
     "leave": "Gilde verlassen",
     "leaveWarning": "Sie sind dabei, die Gilde {{name}} zu verlassen.",
-    "dissolveWarning": "Sie sind das letzte Mitglied von {{name}}. Wenn Sie gehen, wird die Gilde endgültig gelöscht.",
+    "dissolveWarning": "Sie sind das letzte Mitglied von {{name}}. Wenn Sie gehen, werden die Gilde, ihre Domäne, ihre Schatzkammer und die Begleiter in ihrer Zuflucht endgültig gelöscht.",
     "left": "Sie haben die Gilde {{name}} verlassen.",
     "dissolved": "Die Gilde {{name}} wurde aufgelöst.",
-    "newChief": "Die Gilde wird jetzt von {{name}} geleitet.",
+    "newChief": "{{name}} wird die Leitung der Gilde übernehmen.",
     "forbidden": "Ihre Rolle in der Gilde erlaubt diese Aktion nicht.",
     "eyebrow": "Gilde",
     "name": "Name der Gilde",
@@ -2113,7 +2120,10 @@
       "alteration": "Die Zustandsveränderungen wurden geheilt. Leben wiederhergestellt: {{health}}.",
       "pet": "Ein Begleiter ist in die Zuflucht eingezogen: {{pet}}."
     },
-    "inviteAction": "Einladen"
+    "inviteAction": "Einladen",
+    "dissolve": "Gilde auflösen",
+    "dissolveForAll": "{{name}} hat keinen Ältesten, der Ihnen nachfolgen könnte: Ihr Austritt löst die Gilde für alle Mitglieder auf. Ihre Domäne, ihre Schatzkammer, ihre Vorräte und die Begleiter in ihrer Zuflucht sind endgültig verloren.",
+    "confirmKick": "{{member}} gehört dann nicht mehr zu {{guild}}."
   },
   "expedition": {
     "open": "Expedition",
@@ -2356,7 +2366,11 @@
       "attack": "Angriff",
       "defense": "Verteidigung",
       "other": "Spezialisiert"
-    }
+    },
+    "changeInDays_one": "Sie können die Klasse in {{count}} Tag wechseln",
+    "changeInDays_other": "Sie können die Klasse in {{count}} Tagen wechseln",
+    "changeInHours_one": "Sie können die Klasse in {{count}} Stunde wechseln",
+    "changeInHours_other": "Sie können die Klasse in {{count}} Stunden wechseln"
   },
   "defense": {
     "section": "Bei Angriffen",

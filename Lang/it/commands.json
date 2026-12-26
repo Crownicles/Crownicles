@@ -1973,7 +1973,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} Badge \"Fortuna del regno\"",
-        "info": "Riceverete il badge automaticamente dopo il pagamento. Per maggiori informazioni sui badge, consultate {command:badges}.\n\n{emote:unitValues.gem} **Quotazione del giorno delle gemme**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per gemma al Mercato reale."
+        "info": "Riceverete il badge automaticamente dopo il pagamento. Per maggiori informazioni sui badge, consultate {command:badges}.\n\n{emote:unitValues.gem} **Quotazione del giorno delle gemme**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per {{gemsAmount, number}} gemme al Mercato reale."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Nuovo spazio d'inventario",

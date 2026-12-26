@@ -276,6 +276,11 @@ export class CommandReportChooseDestinationRes extends CrowniclesPacket {
 	 * The affection that drew this destination at random
 	 */
 	randomDestinationAffectionId?: string;
+
+	/**
+	 * The player let the question run out: this destination was drawn for them
+	 */
+	isUnanswered?: boolean;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

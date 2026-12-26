@@ -265,7 +265,7 @@ function isEffectActive(packet: ReportTravelSummaryRes, currentTime: number): bo
     && currentTime <= packet.effectEndTime;
 }
 
-function getTravelMetrics(packet: ReportTravelSummaryRes, currentTime: number): TravelMetrics {
+export function getTravelMetrics(packet: ReportTravelSummaryRes, currentTime: number): TravelMetrics {
 	const effectDuration = packet.effectDuration ?? NO_PROGRESS;
 	const tripDuration = Math.max(packet.arriveTime - packet.startTime - effectDuration, NO_PROGRESS);
 	const effectStartTime = getEffectStartTime(packet);
@@ -283,7 +283,9 @@ function getTravelMetrics(packet: ReportTravelSummaryRes, currentTime: number): 
 	const boundedTravelledTime = Math.max(NO_PROGRESS, Math.min(travelledTime, tripDuration));
 	return {
 		progress: tripDuration === NO_PROGRESS ? FULL_PROGRESS : boundedTravelledTime / tripDuration,
-		remainingMilliseconds: Math.max(NO_PROGRESS, tripDuration - travelledTime)
+
+		// The arrival already counts what an alteration still holds the traveller back for.
+		remainingMilliseconds: Math.max(NO_PROGRESS, packet.arriveTime - currentTime)
 	};
 }
 
@@ -1091,7 +1093,7 @@ function AdventureSheet({
 			{packet.affectionSheet ? <AffectionCard sheet={packet.affectionSheet} /> : null}
 			<DebtNotice packet={packet} />
 			{contestRunning ? <ContestTips packet={packet} reportReady={actions.reportReady} /> : null}
-			{advice ? <StoryNote>{advice}</StoryNote> : null}
+			{advice ? <StoryNote title={i18n.t("app:adventure.adviceIntro")}>{advice}</StoryNote> : null}
 			<MissionRewardsBanner />
 			{tools}
 		</Screen>

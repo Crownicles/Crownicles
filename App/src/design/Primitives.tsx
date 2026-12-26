@@ -169,6 +169,12 @@ const fieldStylesOf = styleGroup(colors => StyleSheet.create({
 	},
 	noteInCard: { paddingHorizontal: Theme.spacing.lg },
 	noteCentered: { textAlign: "center" },
+	noteTitle: {
+		fontFamily: Theme.fonts.semiBold,
+		fontSize: Theme.fontSize.note,
+		lineHeight: Theme.lineHeight.note,
+		color: colors.ink
+	},
 	noteText: {
 		fontFamily: Theme.fonts.regular,
 		fontSize: Theme.fontSize.note,
@@ -456,10 +462,17 @@ export function Note({
 }
 
 /** A game text set aside like a note, a travel advice for one: it keeps its emphasis, and its links still open. */
-export function StoryNote({ children }: { children: string }): ReactNode {
+export function StoryNote({
+	title, children
+}: {
+	title?: string; children: string;
+}): ReactNode {
 	const styles = useStyles();
 	const inCard = useSurface() === SURFACES.CARD;
-	return <View style={[styles.note, inCard && styles.noteInCard]}><StoryText style={styles.noteText}>{children}</StoryText></View>;
+	return <View style={[styles.note, inCard && styles.noteInCard]}>
+		{title ? <Text style={styles.noteTitle}>{title}</Text> : null}
+		<StoryText style={styles.noteText}>{children}</StoryText>
+	</View>;
 }
 
 function getButtonStyle(styles: PrimitiveStyles, variant: ButtonVariant, disabled: boolean, pressed = false): StyleProp<ViewStyle> {

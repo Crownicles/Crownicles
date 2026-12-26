@@ -25,6 +25,9 @@ export type News =
 	| {
 		kind: "randomDestination"; destination: RandomDestination;
 	}
+	| {
+		kind: "unansweredDestination"; mapId: number;
+	}
 	| { kind: "debtRepayable" };
 
 export type QueuedNews = {
@@ -68,10 +71,17 @@ class NewsStore {
 				});
 			}
 		});
-		client.registerPushedPacketHandler<ReportDestinationRes>(ReportDestinationRes.wireName, ({ randomDestination }) => {
+		client.registerPushedPacketHandler<ReportDestinationRes>(ReportDestinationRes.wireName, ({
+			randomDestination, unansweredDestination
+		}) => {
 			if (randomDestination) {
 				this.push({
 					kind: "randomDestination", destination: randomDestination
+				});
+			}
+			if (unansweredDestination) {
+				this.push({
+					kind: "unansweredDestination", mapId: unansweredDestination.mapId
 				});
 			}
 		});
@@ -123,7 +133,10 @@ export function useNews(): QueuedNews | null {
 const STALE_ENTITIES: readonly (readonly [string, readonly GameEntity[]])[] = [
 	[AffectionNewsRes.wireName, [GAME_ENTITIES.REPORT, GAME_ENTITIES.PROFILE]],
 	[PlayerDeathRes.wireName, [GAME_ENTITIES.PROFILE, GAME_ENTITIES.REPORT]],
-	[QuestUpdatedRes.wireName, [GAME_ENTITIES.MISSIONS]]
+	[QuestUpdatedRes.wireName, [GAME_ENTITIES.MISSIONS]],
+
+	// The travel only starts once the question is closed: what was asked again as it closed still shows the road before.
+	[ReportDestinationRes.wireName, [GAME_ENTITIES.REPORT]]
 ];
 
 /** Keeps the screens in step with what happens to the character, wherever the player is. */

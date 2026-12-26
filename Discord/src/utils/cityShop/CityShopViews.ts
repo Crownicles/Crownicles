@@ -501,6 +501,7 @@ function buildConfirmationInfo(
 			{
 				lng,
 				kingsMoneyAmount: data.additionalShopData.gemToMoneyRatio,
+				gemsAmount: Constants.MISSION_SHOP.PRICES.MONEY,
 				careThreshold: PetConstants.TAMED_LOVE_THRESHOLD,
 				thousandPoints: Constants.MISSION_SHOP.THOUSAND_POINTS
 			}

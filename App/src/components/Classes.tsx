@@ -64,15 +64,19 @@ const MILLISECONDS_PER_HOUR = 3_600_000;
 const HOURS_PER_DAY = 24;
 const FIGURE_WIDTH = 116;
 
-/** The cooldown spans whole weeks, so hours only matter on its last day. */
-function changeCountdown(timestamp: number | undefined, now: number): string | null {
-	const hours = timestamp === undefined ? 0 : Math.ceil((timestamp - now) / MILLISECONDS_PER_HOUR);
-	if (hours <= 0) {
+/**
+ * The cooldown spans whole weeks, so hours only matter on its last day. The clock may run a little late on the class just
+ * taken: rounded to the hour first, a week does not become eight days.
+ */
+export function changeCountdown(timestamp: number | undefined, now: number): string | null {
+	const remaining = timestamp === undefined ? 0 : timestamp - now;
+	if (remaining <= 0) {
 		return null;
 	}
+	const hours = Math.round(remaining / MILLISECONDS_PER_HOUR);
 	return hours >= HOURS_PER_DAY
-		? i18n.t("app:classes.availableInDays", { count: Math.ceil(hours / HOURS_PER_DAY) })
-		: i18n.t("app:classes.availableInHours", { count: hours });
+		? i18n.t("app:classes.changeInDays", { count: Math.ceil(hours / HOURS_PER_DAY) })
+		: i18n.t("app:classes.changeInHours", { count: Math.max(1, hours) });
 }
 
 const useStyles = createStyles(colors => ({

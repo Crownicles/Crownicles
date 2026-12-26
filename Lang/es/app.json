@@ -896,7 +896,12 @@
       "setOffProlongs": "Perderás {{health, number}} puntos de vida y tu afección durará {{time}} más: {{affection}}.",
       "tooWeak": "Necesitarías más de {{health, number}} puntos de vida para volver a partir ahora.",
       "setOffStory": "Aprietas los dientes y retomas el camino cojeando."
-    }
+    },
+    "unanswered": {
+      "title": "No has elegido a tiempo",
+      "towards": "Tomas un camino al azar. Destino: {{destination}}."
+    },
+    "adviceIntro": "¿Lo sabías?"
   },
   "city": {
     "staleAction": "La situación ha cambiado. Las acciones de la ciudad se han actualizado.",
@@ -1334,7 +1339,7 @@
         "money": "Tu dinero",
         "gem": "Tus gemas"
       },
-      "gemRate": "Cotización de una gema hoy",
+      "gemRate": "Cotización de las gemas hoy",
       "moneyMouthBadgeInfo": "Recibirás la insignia automáticamente tras el pago. Para más información sobre las insignias, consulta {command:badges}.",
       "stock_zero": "Agotado",
       "stock_one": "{{count}} disponible",
@@ -1373,7 +1378,8 @@
       },
       "remedies": "Remedios",
       "remediesSoldOut": "El boticario no te venderá más esta semana.",
-      "customerRank": "Tarifa de {{rank}}"
+      "customerRank": "Tarifa de {{rank}}",
+      "gemLotRate": "Cotización de hoy · {{gems}} gemas"
     },
     "checkup": {
       "eyebrow": "Consulta del veterinario",
@@ -1563,7 +1569,7 @@
     "eyebrow": "Aventura interrumpida",
     "description": "Puedes volver a partir ahora mismo o quedarte descansando para recuperar fuerzas.",
     "comeback": "Al regresar",
-    "journey": "Tu viaje se reanuda desde tu última etapa.",
+    "journey": "El trayecto en curso se repite desde su punto de partida.",
     "rest": "Cuanto más descansas, más vida recuperas.",
     "cost": "El regreso cuesta puntos y la reparación de tu equipamiento.",
     "seeTerms": "Ver las condiciones del regreso",
@@ -1580,7 +1586,8 @@
       "debt": "Deuda tras el regreso",
       "alteration": "Efecto que se reanudará a tu regreso: {{alteration}}.",
       "accept": "Volver a partir ahora",
-      "changed": "El coste del regreso ha cambiado, no se te ha cobrado nada. Consulta las nuevas condiciones."
+      "changed": "El coste del regreso ha cambiado, no se te ha cobrado nada. Consulta las nuevas condiciones.",
+      "frozenTitle": "Tu dinero quedará bloqueado"
     }
   },
   "welcome": {
@@ -1990,10 +1997,10 @@
     "membership": "Pertenencia al gremio",
     "leave": "Abandonar el gremio",
     "leaveWarning": "Vas a abandonar el gremio {{name}}.",
-    "dissolveWarning": "Eres el último miembro de {{name}}. Si te vas, el gremio se eliminará definitivamente.",
+    "dissolveWarning": "Eres el último miembro de {{name}}. Si te vas, el gremio, su dominio, su tesorería y las mascotas de su refugio se eliminarán definitivamente.",
     "left": "Has abandonado el gremio {{name}}.",
     "dissolved": "El gremio {{name}} se ha disuelto.",
-    "newChief": "Ahora {{name}} dirige el gremio.",
+    "newChief": "{{name}} pasará a ser líder del gremio.",
     "forbidden": "Tu rol en el gremio no permite esta acción.",
     "eyebrow": "Gremio",
     "name": "Nombre del gremio",
@@ -2113,7 +2120,10 @@
       "alteration": "Se han curado las alteraciones. Vida recuperada: {{health}}.",
       "pet": "Una mascota ha llegado al refugio: {{pet}}."
     },
-    "inviteAction": "Invitar"
+    "inviteAction": "Invitar",
+    "dissolve": "Disolver el gremio",
+    "dissolveForAll": "{{name}} no tiene un anciano que te suceda: tu marcha disuelve el gremio para todos sus miembros. Su dominio, su tesorería, sus provisiones y las mascotas de su refugio se pierden para siempre.",
+    "confirmKick": "{{member}} dejará de formar parte de {{guild}}."
   },
   "expedition": {
     "open": "Expedición",
@@ -2356,7 +2366,11 @@
       "attack": "Ataque",
       "defense": "Defensa",
       "other": "Especializada"
-    }
+    },
+    "changeInDays_one": "Podrás cambiar de clase en {{count}} día",
+    "changeInDays_other": "Podrás cambiar de clase en {{count}} días",
+    "changeInHours_one": "Podrás cambiar de clase en {{count}} hora",
+    "changeInHours_other": "Podrás cambiar de clase en {{count}} horas"
   },
   "defense": {
     "section": "Frente a los ataques",

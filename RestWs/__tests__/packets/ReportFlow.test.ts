@@ -152,4 +152,11 @@ describe("/report over the WebSocket protocol", () => {
 		}));
 		expect(overTheWire(travelling)).toStrictEqual({});
 	});
+
+	it("tells the app where the character leaves for when the question ran out", async () => {
+		const leaving = await ReportCommandServerTranslator.translateDestination(context(), makePacket(CommandReportChooseDestinationRes, {
+			mapId: 4, mapTypeId: "ro", tripDuration: 30, isUnanswered: true
+		}));
+		expect(overTheWire(leaving)).toStrictEqual({ unansweredDestination: { mapId: 4 } });
+	});
 });

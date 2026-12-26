@@ -896,7 +896,12 @@
       "setOffProlongs": "Kamu akan kehilangan {{health, number}} poin nyawa, dan gangguanmu akan berlangsung {{time}} lebih lama: {{affection}}.",
       "tooWeak": "Kamu butuh lebih dari {{health, number}} poin nyawa untuk berangkat lagi sekarang.",
       "setOffStory": "Kamu mengertakkan gigi dan melanjutkan perjalanan dengan tertatih."
-    }
+    },
+    "unanswered": {
+      "title": "Kamu tidak memilih tepat waktu",
+      "towards": "Kamu mengambil jalan secara acak. Tujuan: {{destination}}."
+    },
+    "adviceIntro": "Tahukah kamu?"
   },
   "city": {
     "staleAction": "Situasinya sudah berubah. Pilihan tindakan di kota telah diperbarui.",
@@ -1334,7 +1339,7 @@
         "money": "Uangmu",
         "gem": "Permatamu"
       },
-      "gemRate": "Kurs satu permata hari ini",
+      "gemRate": "Kurs permata hari ini",
       "moneyMouthBadgeInfo": "Kamu akan menerima lencana ini secara otomatis setelah membayar. Untuk informasi lebih lanjut tentang lencana, lihat {command:badges}.",
       "stock_zero": "Habis",
       "stock_one": "Stok {{count}}",
@@ -1373,7 +1378,8 @@
       },
       "remedies": "Obat",
       "remediesSoldOut": "Apoteker tidak akan menjualnya lagi kepadamu minggu ini.",
-      "customerRank": "Tarif {{rank}}"
+      "customerRank": "Tarif {{rank}}",
+      "gemLotRate": "Kurs hari ini · {{gems}} permata"
     },
     "checkup": {
       "eyebrow": "Konsultasi dokter hewan",
@@ -1563,7 +1569,7 @@
     "eyebrow": "Petualangan terhenti",
     "description": "Kamu bisa berangkat lagi sekarang, atau tetap beristirahat untuk memulihkan tenaga.",
     "comeback": "Saat kembali",
-    "journey": "Perjalananmu dimulai lagi dari persinggahan terakhirmu.",
+    "journey": "Perjalanan yang sedang ditempuh harus diulang dari titik awalnya.",
     "rest": "Makin lama kamu beristirahat, makin banyak nyawa yang pulih.",
     "cost": "Kembali berpetualang membutuhkan poin dan biaya perbaikan perlengkapanmu.",
     "seeTerms": "Lihat syarat untuk kembali",
@@ -1580,7 +1586,8 @@
       "debt": "Utang setelah kembali",
       "alteration": "Efek yang akan berlanjut saat kamu kembali: {{alteration}}.",
       "accept": "Berangkat sekarang",
-      "changed": "Biaya untuk kembali telah berubah, tidak ada yang diambil. Lihat syarat yang baru."
+      "changed": "Biaya untuk kembali telah berubah, tidak ada yang diambil. Lihat syarat yang baru.",
+      "frozenTitle": "Uangmu akan dibekukan"
     }
   },
   "welcome": {
@@ -1990,10 +1997,10 @@
     "membership": "Keanggotaan guild",
     "leave": "Keluar dari guild",
     "leaveWarning": "Kamu akan keluar dari guild {{name}}.",
-    "dissolveWarning": "Kamu anggota terakhir {{name}}. Kepergianmu akan menghapus guild ini selamanya.",
+    "dissolveWarning": "Kamu anggota terakhir {{name}}. Kepergianmu akan menghapus guild ini, wilayahnya, perbendaharaannya, dan peliharaan di penampungannya selamanya.",
     "left": "Kamu telah keluar dari guild {{name}}.",
     "dissolved": "Guild {{name}} telah dibubarkan.",
-    "newChief": "Guild kini dipimpin oleh {{name}}.",
+    "newChief": "{{name}} akan menjadi ketua guild.",
     "forbidden": "Peranmu di guild tidak mengizinkan tindakan ini.",
     "eyebrow": "Guild",
     "name": "Nama guild",
@@ -2113,7 +2120,10 @@
       "alteration": "Gangguan telah disembuhkan. Nyawa pulih: {{health}}.",
       "pet": "Seekor peliharaan bergabung ke penampungan: {{pet}}."
     },
-    "inviteAction": "Undang"
+    "inviteAction": "Undang",
+    "dissolve": "Bubarkan guild",
+    "dissolveForAll": "{{name}} tidak punya tetua untuk menggantikanmu: kepergianmu membubarkan guild ini bagi semua anggotanya. Wilayah, perbendaharaan, persediaan, dan peliharaan di penampungannya hilang selamanya.",
+    "confirmKick": "{{member}} tidak lagi menjadi bagian dari {{guild}}."
   },
   "expedition": {
     "open": "Ekspedisi",
@@ -2356,7 +2366,11 @@
       "attack": "Serangan",
       "defense": "Pertahanan",
       "other": "Khusus"
-    }
+    },
+    "changeInDays_one": "Kamu bisa mengganti kelas dalam {{count}} hari",
+    "changeInDays_other": "Kamu bisa mengganti kelas dalam {{count}} hari",
+    "changeInHours_one": "Kamu bisa mengganti kelas dalam {{count}} jam",
+    "changeInHours_other": "Kamu bisa mengganti kelas dalam {{count}} jam"
   },
   "defense": {
     "section": "Saat diserang",

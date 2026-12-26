@@ -136,6 +136,11 @@ function newsContent(news: News): NewsToastContent {
 			title: i18n.t("app:affection.news.lost"),
 			subtitle: i18n.t("app:affection.news.lostTowards", { destination: i18n.t(`models:map_locations.${news.destination.mapId}.name`) })
 		};
+		case "unansweredDestination": return {
+			icon: AppIcons.getIcon("other.walking"),
+			title: i18n.t("app:adventure.unanswered.title"),
+			subtitle: i18n.t("app:adventure.unanswered.towards", { destination: i18n.t(`models:map_locations.${news.mapId}.name`) })
+		};
 		default: return {
 			icon: AppIcons.getIconOrNull("city.apartmentNotary.menu"),
 			title: i18n.t("commands:report.debt.title"),

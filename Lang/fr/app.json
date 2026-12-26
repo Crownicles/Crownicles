@@ -896,7 +896,12 @@
       "setOffProlongs": "Vous perdrez {{health, number}} points de vie, et votre affection durera {{time}} de plus : {{affection}}.",
       "tooWeak": "Il vous faudrait plus de {{health, number}} points de vie pour repartir maintenant.",
       "setOffStory": "Vous serrez les dents et reprenez la route en boitant."
-    }
+    },
+    "unanswered": {
+      "title": "Vous n'avez pas choisi à temps",
+      "towards": "Vous prenez la route au hasard. Destination : {{destination}}."
+    },
+    "adviceIntro": "Le saviez-vous ?"
   },
   "city": {
     "staleAction": "La situation a changé. Les actions de la ville ont été actualisées.",
@@ -1334,7 +1339,7 @@
         "money": "Votre argent",
         "gem": "Vos gemmes"
       },
-      "gemRate": "Cours du jour d'une gemme",
+      "gemRate": "Cours du jour des gemmes",
       "moneyMouthBadgeInfo": "Vous recevrez le badge automatiquement après le paiement. Pour plus d'informations sur les badges, consultez {command:badges}.",
       "stock_zero": "Épuisé",
       "stock_one": "{{count}} en stock",
@@ -1373,7 +1378,8 @@
       },
       "remedies": "Remèdes",
       "remediesSoldOut": "L'apothicaire ne vous en vendra plus cette semaine.",
-      "customerRank": "Tarif des {{rank}}"
+      "customerRank": "Tarif des {{rank}}",
+      "gemLotRate": "Cours du jour · {{gems}} gemmes"
     },
     "checkup": {
       "eyebrow": "Consultation du vétérinaire",
@@ -1563,7 +1569,7 @@
     "eyebrow": "Aventure interrompue",
     "description": "Vous pouvez repartir dès maintenant, ou rester au repos pour reprendre des forces.",
     "comeback": "Au retour",
-    "journey": "Votre voyage repart de votre dernière étape.",
+    "journey": "Le trajet en cours est à refaire depuis son point de départ.",
     "rest": "Plus vous restez au repos, plus vous retrouvez de vie.",
     "cost": "Le retour coûte des points et la réparation de votre équipement.",
     "seeTerms": "Voir les conditions du retour",
@@ -1580,7 +1586,8 @@
       "debt": "Dette après le retour",
       "alteration": "Effet qui reprendra à votre retour : {{alteration}}.",
       "accept": "Repartir maintenant",
-      "changed": "Le coût du retour a changé, rien n'a été prélevé. Consultez les nouvelles conditions."
+      "changed": "Le coût du retour a changé, rien n'a été prélevé. Consultez les nouvelles conditions.",
+      "frozenTitle": "Votre argent sera bloqué"
     }
   },
   "welcome": {
@@ -1990,10 +1997,10 @@
     "membership": "Appartenance à la guilde",
     "leave": "Quitter la guilde",
     "leaveWarning": "Vous allez quitter la guilde {{name}}.",
-    "dissolveWarning": "Vous êtes le dernier membre de {{name}}. Votre départ supprimera définitivement la guilde.",
+    "dissolveWarning": "Vous êtes le dernier membre de {{name}}. Votre départ supprimera définitivement la guilde, son domaine, sa trésorerie et les familiers de son refuge.",
     "left": "Vous avez quitté la guilde {{name}}.",
     "dissolved": "La guilde {{name}} a été dissoute.",
-    "newChief": "La guilde est désormais dirigée par {{name}}.",
+    "newChief": "{{name}} deviendra chef de la guilde.",
     "forbidden": "Votre rôle dans la guilde ne permet pas cette action.",
     "eyebrow": "Guilde",
     "name": "Nom de la guilde",
@@ -2113,7 +2120,10 @@
       "alteration": "Les altérations ont été soignées. Vie restaurée : {{health}}.",
       "pet": "Un familier a rejoint le refuge : {{pet}}."
     },
-    "inviteAction": "Inviter"
+    "inviteAction": "Inviter",
+    "dissolve": "Dissoudre la guilde",
+    "dissolveForAll": "{{name}} n'a pas d'aîné pour vous succéder : votre départ dissout la guilde pour tous ses membres. Son domaine, sa trésorerie, ses provisions et les familiers de son refuge sont définitivement perdus.",
+    "confirmKick": "{{member}} ne fera plus partie de {{guild}}."
   },
   "expedition": {
     "open": "Expédition",
@@ -2356,7 +2366,11 @@
       "attack": "Attaque",
       "defense": "Défense",
       "other": "Spécialisée"
-    }
+    },
+    "changeInDays_one": "Vous pourrez changer de classe dans {{count}} jour",
+    "changeInDays_other": "Vous pourrez changer de classe dans {{count}} jours",
+    "changeInHours_one": "Vous pourrez changer de classe dans {{count}} heure",
+    "changeInHours_other": "Vous pourrez changer de classe dans {{count}} heures"
   },
   "defense": {
     "section": "Face aux attaques",

@@ -16,4 +16,7 @@ export class ReportDestinationRes extends FromServerPacket {
 		mapId: number;
 		mapTypeId: string;
 	};
+
+	/** Where the character leaves for, when the player let the question run out. */
+	unansweredDestination?: { mapId: number };
 }

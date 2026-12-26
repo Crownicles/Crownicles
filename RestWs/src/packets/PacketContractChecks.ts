@@ -230,7 +230,7 @@ type ReportStayInCityContract = Assert<IsEqual<
 /** A destination drawn at random carries where it leads: the wire groups it with the affection that drew it. */
 type ReportDestinationContract = Assert<IsEqual<
 	WireShape<Pick<CommandReportChooseDestinationRes, "cityStayScore">>,
-	WireShape<Omit<WirePacketFields<ReportDestinationRes>, "randomDestination">>
+	WireShape<Omit<WirePacketFields<ReportDestinationRes>, "randomDestination" | "unansweredDestination">>
 >>;
 type EnchanterDisenchantContract = Assert<IsEqual<
 	WireShape<CommandReportEnchanterDisenchantRes>,

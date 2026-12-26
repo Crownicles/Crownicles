@@ -1,3 +1,4 @@
+import { Constants } from "../../../../../../Lib/src/constants/Constants";
 import {
 	ReactionCollectorShopCloseReaction,
 	ReactionCollectorShopData,
@@ -52,7 +53,11 @@ export const shopDataMappings: DataMapping[] = [
 				additionalShopData: {
 					...data.additionalShopData.remainingPotions === undefined ? {} : { remainingPotions: data.additionalShopData.remainingPotions },
 					...data.additionalShopData.dailyPotion === undefined ? {} : { dailyPotion: data.additionalShopData.dailyPotion },
-					...data.additionalShopData.gemToMoneyRatio === undefined ? {} : { gemToMoneyRatio: data.additionalShopData.gemToMoneyRatio },
+					...data.additionalShopData.gemToMoneyRatio === undefined
+						? {}
+						: {
+							gemToMoneyRatio: data.additionalShopData.gemToMoneyRatio, gemLotSize: Constants.MISSION_SHOP.PRICES.MONEY
+						},
 					...data.additionalShopData.remainingTokens === undefined ? {} : { remainingTokens: data.additionalShopData.remainingTokens },
 					...data.additionalShopData.weeklyPlants === undefined ? {} : { weeklyPlants: [...data.additionalShopData.weeklyPlants] },
 					...data.additionalShopData.thousandPoints === undefined ? {} : { thousandPoints: data.additionalShopData.thousandPoints },

@@ -116,7 +116,8 @@ export default class ReportCommandServerTranslator {
 						affectionId: packet.randomDestinationAffectionId, mapId: packet.mapId, mapTypeId: packet.mapTypeId
 					}
 				}
-				: {}
+				: {},
+			...packet.isUnanswered ? { unansweredDestination: { mapId: packet.mapId } } : {}
 		});
 	}
 }

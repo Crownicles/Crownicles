@@ -423,6 +423,7 @@ function ShopShelves({
 /** The commerce's name and what it sells, then the purse the shelves are measured against. */
 function ShopStanding({ data }: { data: ShopData }): ReactNode {
 	const gemRate = data.additionalShopData?.gemToMoneyRatio;
+	const gemLotSize = data.additionalShopData?.gemLotSize;
 	const place = data.shopId ? `commands:report.city.shops.${data.shopId}` : null;
 	const emoji = AppIcons.getIconOrNull(data.shopId ? `city.shops.${data.shopId}` : "commands.shop");
 	return <Standing
@@ -439,7 +440,9 @@ function ShopStanding({ data }: { data: ShopData }): ReactNode {
 				? []
 				: [
 					{
-						caption: i18n.t("app:city.shop.gemRate"), value: formatNumber(gemRate), unit: AMOUNT_UNITS.MONEY
+						caption: gemLotSize === undefined ? i18n.t("app:city.shop.gemRate") : i18n.t("app:city.shop.gemLotRate", { gems: gemLotSize }),
+						value: formatNumber(gemRate),
+						unit: AMOUNT_UNITS.MONEY
 					}
 				]
 		]} />

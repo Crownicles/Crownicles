@@ -13,7 +13,7 @@ import {
 	Button, ButtonRow, SectionHeader, StoryNote
 } from "@/src/design/Primitives";
 import {
-	ActionBanner, Card, ExpandableEntry, Fact, Figures, LockHint
+	ActionBanner, Card, ExpandableEntry, Fact, Figures, LockHint, Notice, NOTICE_TONES
 } from "@/src/design/Sections";
 import { Story } from "@/src/design/Story";
 import { affectionName } from "@/src/display/Affections";
@@ -81,6 +81,7 @@ function isWorthALine(quote: RespawnQuote, { amount }: typeof CHARGES[number]): 
 /** What coming back now costs and gives, weighed against resting some more. */
 export function RespawnTerms({ quote }: { quote: RespawnQuote }): ReactNode {
 	return <>
+		{quote.debt > 0 ? <Notice tone={NOTICE_TONES.DANGER} title={i18n.t("app:death.terms.frozenTitle")} testID="respawn-frozen-money">{i18n.t("commands:respawn.confirm.frozen")}</Notice> : null}
 		<Figures items={[
 			{
 				caption: i18n.t("app:death.terms.health"),
@@ -100,7 +101,6 @@ export function RespawnTerms({ quote }: { quote: RespawnQuote }): ReactNode {
 			{quote.repairBill > 0 ? <BillExplanation /> : null}
 		</Card>
 		{quote.alterationId ? <StoryNote>{i18n.t("app:death.terms.alteration", { alteration: affectionName(quote.alterationId) })}</StoryNote> : null}
-		{quote.debt > 0 ? <StoryNote>{i18n.t("commands:respawn.confirm.frozen")}</StoryNote> : null}
 	</>;
 }
 

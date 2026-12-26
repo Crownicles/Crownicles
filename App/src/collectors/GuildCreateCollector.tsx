@@ -39,18 +39,31 @@ const useStyles = createStyles(colors => ({
 	}
 }));
 
+function departureLabel(dissolves: boolean): string {
+	return i18n.t(dissolves ? "app:guild.dissolve" : "app:guild.leave");
+}
+
+function isKick(data: ReactionCollectorData): boolean {
+	return data.type === GUILD_DATA_KINDS.MEMBER && data.data.action === "kick";
+}
+
 /** The action the confirmation is about, named on the button rather than a bare "confirm". */
 function acceptAction(data: ReactionCollectorData): {
-	label?: string; icon?: LucideIcon;
+	label?: string; icon?: LucideIcon; danger?: boolean;
 } {
 	if (data.type === GUILD_DATA_KINDS.DESCRIPTION) {
 		return {
 			label: i18n.t("app:pet.care.save"), icon: Check
 		};
 	}
-	return data.type === GUILD_DATA_KINDS.LEAVE
+	if (data.type === GUILD_DATA_KINDS.LEAVE) {
+		return {
+			label: departureLabel(data.data.isGuildDestroyed), icon: LogOut, danger: true
+		};
+	}
+	return isKick(data)
 		? {
-			label: i18n.t("app:guild.leave"), icon: LogOut
+			label: i18n.t("app:guild.memberControls.kick"), icon: LogOut, danger: true
 		}
 		: {};
 }
@@ -71,12 +84,15 @@ function guildConfirmationTitle(data: ReactionCollectorData): string {
 	if (data.type === GUILD_DATA_KINDS.MEMBER) {
 		return i18n.t(`app:guild.memberControls.${data.data.action}`);
 	}
-	return i18n.t(data.type === GUILD_DATA_KINDS.DESCRIPTION ? "app:guild.confirmDescription" : "app:guild.leave");
+	if (data.type === GUILD_DATA_KINDS.LEAVE) {
+		return departureLabel(data.data.isGuildDestroyed);
+	}
+	return i18n.t("app:guild.confirmDescription");
 }
 
 function GuildDepartureDetails({ data }: { data: ReactionCollectorDataOf<typeof GUILD_DATA_KINDS.LEAVE> }): ReactNode {
 	return <>
-		<Note>{i18n.t(data.data.isGuildDestroyed ? "app:guild.dissolveWarning" : "app:guild.leaveWarning", { name: data.data.guildName })}</Note>
+		<Note>{i18n.t(data.data.isGuildDestroyed ? "app:guild.dissolveForAll" : "app:guild.leaveWarning", { name: data.data.guildName })}</Note>
 		{data.data.memberName ? <Note>{i18n.t("app:guild.newChief", { name: data.data.memberName })}</Note> : null}
 	</>;
 }
@@ -86,7 +102,7 @@ function GuildConfirmationDetails({ data }: { data: ReactionCollectorData }): Re
 		return <Note>{i18n.t("app:guild.confirmInvitation", { guild: data.data.guildName })}</Note>;
 	}
 	if (data.type === GUILD_DATA_KINDS.MEMBER) {
-		return <Note>{i18n.t("app:guild.confirmMember", {
+		return <Note>{i18n.t(isKick(data) ? "app:guild.confirmKick" : "app:guild.confirmMember", {
 			member: data.data.memberName ?? i18n.t("error:unknownPlayer"), guild: data.data.guildName
 		})}</Note>;
 	}
@@ -123,6 +139,7 @@ export function GuildCreateCollector({
 			submitting={locked}
 			{...action.label ? { acceptLabel: action.label } : {}}
 			{...action.icon ? { acceptIcon: action.icon } : {}}
+			{...action.danger ? { danger: true } : {}}
 		/>
 	</QuestionSheet>;
 }

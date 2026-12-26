@@ -124,6 +124,8 @@ const bannerStylesOf = styleGroup(colors => ({
 	bannerQuiet: {
 		backgroundColor: colors.paper, borderWidth: 1, borderColor: colors.line
 	},
+	bannerDanger: { backgroundColor: colors.redInk },
+	bannerDangerDetail: { color: colors.paper },
 	bannerQuietLabel: { color: colors.ink },
 	bannerQuietDetail: { color: colors.muted },
 	bannerIcon: {
@@ -1167,14 +1169,23 @@ function BannerGlyph({
 }
 
 function BannerLabel({
-	label, detail, quiet
+	label, detail, quiet, danger
 }: {
-	label: string; detail: string | undefined; quiet: boolean;
+	label: string; detail: string | undefined; quiet: boolean; danger: boolean;
 }): ReactNode {
 	const styles = useStyles();
 	return <View style={styles.bannerLabelBox}>
 		<TwemojiText textStyle={quiet ? [styles.bannerLabel, styles.bannerQuietLabel] : styles.bannerLabel} numberOfLines={BANNER_LABEL_LINES}>{label}</TwemojiText>
-		{detail ? <TwemojiText textStyle={[styles.bannerDetail, quiet && styles.bannerQuietDetail]} numberOfLines={BANNER_LABEL_LINES}>{detail}</TwemojiText> : null}
+		{detail
+			? <TwemojiText
+				textStyle={[
+					styles.bannerDetail,
+					danger && styles.bannerDangerDetail,
+					quiet && styles.bannerQuietDetail
+				]}
+				numberOfLines={BANNER_LABEL_LINES}
+			>{detail}</TwemojiText>
+			: null}
 	</View>;
 }
 
@@ -1186,7 +1197,7 @@ function bannerGlyph(emoji: string | undefined, Icon: LucideIcon | undefined, co
 }
 
 export function ActionBanner({
-	icon: Icon, emoji, label, detail, onPress, pending = false, disabled = false, lock, hint, badge = 0, quiet = false, testID
+	icon: Icon, emoji, label, detail, onPress, pending = false, disabled = false, lock, hint, badge = 0, quiet = false, danger = false, testID
 }: {
 	icon?: LucideIcon;
 
@@ -1209,6 +1220,9 @@ export function ActionBanner({
 
 	/** Drawn light, beside the one thing the screen expects: two dark banners would both claim to be it. */
 	quiet?: boolean;
+
+	/** Drawn red, for what cannot be undone. */
+	danger?: boolean;
 	testID?: string;
 }): ReactNode {
 	const styles = useStyles();
@@ -1239,13 +1253,14 @@ export function ActionBanner({
 			>
 				{({ pressed }): ReactNode => <Animated.View style={[
 					styles.banner,
+					danger && styles.bannerDanger,
 					quiet && styles.bannerQuiet,
 					blocked && styles.disabled,
 					pressed && styles.pressed,
 					{ transform: [{ scale }, { translateX: offset }] }
 				]}>
 					{glyph || pending ? <BannerGlyph glyph={glyph} pending={pending} iconScale={iconScale} /> : null}
-					<BannerLabel label={label} detail={detail} quiet={quiet} />
+					<BannerLabel label={label} detail={detail} quiet={quiet} danger={danger} />
 					<CountBadge count={badge} />
 					<ArrowRight size={18} color={glyphColor} />
 				</Animated.View>}

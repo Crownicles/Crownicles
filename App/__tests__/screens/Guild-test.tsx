@@ -216,7 +216,21 @@ describe("guild screens", () => {
 			data: {
 				guildName: "Aurore", isGuildDestroyed: true
 			},
-			message: "app:guild.dissolveWarning"
+			message: "app:guild.dissolveForAll"
+		},
+		{
+			type: "guildLeave",
+			data: {
+				guildName: "Aurore", isGuildDestroyed: false, memberName: "Aster"
+			},
+			message: "app:guild.newChief"
+		},
+		{
+			type: "guildMemberAction",
+			data: {
+				guildName: "Aurore", action: "kick", memberName: "Aster"
+			},
+			message: "app:guild.confirmKick"
 		}
 	])("preserves the server warning and refusal index for $type", async scenario => {
 		const collector = Object.assign(new ReactionCollectorCreation(), {
@@ -514,8 +528,24 @@ describe("guild screens", () => {
 		jest.mocked(GameClient.request).mockResolvedValue({ kind: "timeout" });
 		await render(<GuildDeparture guild={guildData({ members: [SELF] })} />);
 		expect(screen.getByText("app:guild.dissolveWarning")).toBeTruthy();
-		await fireEvent.press(screen.getByText("app:guild.leave"));
+		await fireEvent.press(screen.getByText("app:guild.dissolve"));
 		await waitFor(() => expect(jest.mocked(GameClient.request).mock.calls[0][0]).toBeInstanceOf(GuildLeaveReq));
+	});
+	it("tells a chief without an elder that the guild goes with them, and one with an elder that they only leave", async () => {
+		const members = [
+			SELF, {
+				...SELF, id: SELF.id + 1, isSelf: false
+			}
+		];
+		await render(<GuildDeparture guild={guildData({
+			members, chiefId: SELF.id, elderId: null
+		})} />);
+		expect(screen.getByText("app:guild.dissolveForAll")).toBeTruthy();
+		await screen.rerender(<GuildDeparture guild={guildData({
+			members, chiefId: SELF.id, elderId: SELF.id + 1
+		})} />);
+		expect(screen.getByText("app:guild.leaveWarning")).toBeTruthy();
+		expect(screen.getByText("app:guild.leave")).toBeTruthy();
 	});
 	it.each([
 		{

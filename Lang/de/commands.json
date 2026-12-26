@@ -1973,7 +1973,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} Abzeichen „Vermögen des Königreichs“",
-        "info": "Sie erhalten das Abzeichen automatisch nach der Bezahlung. Weitere Informationen zu Abzeichen erhalten Sie über {command:badges}.\n\n{emote:unitValues.gem} **Heutiger Edelsteinkurs**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} pro Edelstein auf dem Königlichen Markt."
+        "info": "Sie erhalten das Abzeichen automatisch nach der Bezahlung. Weitere Informationen zu Abzeichen erhalten Sie über {command:badges}.\n\n{emote:unitValues.gem} **Heutiger Edelsteinkurs**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} für {{gemsAmount, number}} Edelsteine auf dem Königlichen Markt."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Neuer Inventarplatz",

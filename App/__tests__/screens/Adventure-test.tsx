@@ -10,7 +10,7 @@ import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
 import { ReportTravelSummaryRes } from "ws-packets/src/fromServer/report/ReportTravelSummaryRes";
 import { SmallEventResultRes } from "ws-packets/src/fromServer/smallEvents/SmallEventResultRes";
 import Adventure, {
-	reportRefreshDelay, tokenOutcomeNeedsAcknowledgement
+	getTravelMetrics, reportRefreshDelay, tokenOutcomeNeedsAcknowledgement
 } from "@/app/(protected)/(tabs)/index";
 import {
 	ReportCityActionRes, ReportViewRes
@@ -73,6 +73,7 @@ const mockTabPress: { listener: (() => void) | null } = { listener: null };
 
 jest.mock("expo-router", () => ({
 	useFocusEffect: (): void => undefined,
+	useSegments: (): string[] => ["(protected)", "(tabs)"],
 	useRouter: (): object => ({
 		push: mockPush, navigate: mockNavigate, setParams: jest.fn()
 	}),
@@ -911,7 +912,9 @@ describe("Adventure screen", () => {
 		await fireEvent.press(screen.getByText("models:alterations.names.hypothermia"));
 		await fireEvent.press(screen.getByText("models:alterations.remedies.hotSoup"));
 
-		expect(mockNavigate).toHaveBeenCalledWith("/profile/inventory");
+		expect(mockNavigate).toHaveBeenCalledWith({
+			pathname: "/profile/inventory", params: { fromTab: "index" }
+		}, { withAnchor: true });
 		expect(screen.queryByText("models:alterations.remedies.hotSoup")).toBeNull();
 	});
 
@@ -1221,6 +1224,20 @@ describe("Adventure screen", () => {
 		expect(reportRefreshDelay(packet, packet.arriveTime)).toBeNull();
 		packet.isInCity = true;
 		expect(reportRefreshDelay(packet, 1_700_000_000_000)).toBeNull();
+	});
+
+	it("counts what an alteration still holds the traveller back for in the time left", () => {
+		const now = 1_700_000_000_000;
+		const packet = report();
+		packet.startTime = now - 60_000;
+		packet.effect = "occupied";
+		packet.effectDuration = 600_000;
+		packet.effectEndTime = now + 540_000;
+		packet.arriveTime = packet.startTime + packet.effectDuration + 3_600_000;
+
+		expect(getTravelMetrics(packet, now)).toEqual({
+			progress: 0, remainingMilliseconds: 4_140_000
+		});
 	});
 
 	it("refreshes when an active alteration stops delaying the report", () => {

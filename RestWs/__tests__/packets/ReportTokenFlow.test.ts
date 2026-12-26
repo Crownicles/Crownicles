@@ -62,7 +62,7 @@ describe("report token flow over the WebSocket protocol", () => {
 		expect(merchant).toMatchObject({
 			data: {
 				type: REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT,
-				data: {pricePerToken: 375, playerMoney: 2_000, playerTokens: 0, amounts: [1, 5]}
+				data: {pricePerToken: 375, playerMoney: 2_000, playerTokens: 0, amounts: [1, 5], maxDaily: 10, maxWeekly: 30}
 			},
 			reactions: [
 				{type: REPORT_COLLECTOR_REACTION_KINDS.TOKEN_MERCHANT_BUY, data: {amount: 1}},

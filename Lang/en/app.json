@@ -896,7 +896,12 @@
       "setOffProlongs": "You will lose {{health, number}} health points, and your affliction will last {{time}} longer: {{affection}}.",
       "tooWeak": "You would need more than {{health, number}} health points to set off again now.",
       "setOffStory": "You grit your teeth and limp back onto the road."
-    }
+    },
+    "unanswered": {
+      "title": "You did not choose in time",
+      "towards": "You take a road at random. Destination: {{destination}}."
+    },
+    "adviceIntro": "Did you know?"
   },
   "city": {
     "staleAction": "The situation has changed. The city actions have been refreshed.",
@@ -1334,7 +1339,7 @@
         "money": "Your money",
         "gem": "Your gems"
       },
-      "gemRate": "Today's rate for a gem",
+      "gemRate": "Today's gem rate",
       "moneyMouthBadgeInfo": "You will receive the badge automatically after payment. For more information on badges, see {command:badges}.",
       "stock_zero": "Sold out",
       "stock_one": "{{count}} in stock",
@@ -1373,7 +1378,8 @@
       },
       "remedies": "Remedies",
       "remediesSoldOut": "The apothecary won't sell you any more this week.",
-      "customerRank": "Price for {{rank}}"
+      "customerRank": "Price for {{rank}}",
+      "gemLotRate": "Today's rate · {{gems}} gems"
     },
     "checkup": {
       "eyebrow": "Veterinarian's checkup",
@@ -1563,7 +1569,7 @@
     "eyebrow": "Adventure interrupted",
     "description": "You can set out again right now, or keep resting to regain your strength.",
     "comeback": "On your return",
-    "journey": "Your journey starts again from your last stage.",
+    "journey": "The current trip has to be made again from its starting point.",
     "rest": "The longer you rest, the more health you recover.",
     "cost": "Returning costs points and the repair of your equipment.",
     "seeTerms": "See what returning involves",
@@ -1580,7 +1586,8 @@
       "debt": "Debt after returning",
       "alteration": "Effect that will resume on your return: {{alteration}}.",
       "accept": "Set out now",
-      "changed": "The cost of returning has changed, nothing was charged. Check the new terms."
+      "changed": "The cost of returning has changed, nothing was charged. Check the new terms.",
+      "frozenTitle": "Your money will be frozen"
     }
   },
   "welcome": {
@@ -1990,10 +1997,10 @@
     "membership": "Guild membership",
     "leave": "Leave the guild",
     "leaveWarning": "You are about to leave the {{name}} guild.",
-    "dissolveWarning": "You are the last member of {{name}}. If you leave, the guild will be permanently deleted.",
+    "dissolveWarning": "You are the last member of {{name}}. If you leave, the guild, its domain, its treasury and the pets in its shelter will be permanently deleted.",
     "left": "You have left the {{name}} guild.",
     "dissolved": "The {{name}} guild has been disbanded.",
-    "newChief": "The guild is now led by {{name}}.",
+    "newChief": "{{name}} will become the leader of the guild.",
     "forbidden": "Your role in the guild doesn't allow this action.",
     "eyebrow": "Guild",
     "name": "Guild name",
@@ -2113,7 +2120,10 @@
       "alteration": "Status effects have been cured. Health restored: {{health}}.",
       "pet": "A pet has joined the shelter: {{pet}}."
     },
-    "inviteAction": "Invite"
+    "inviteAction": "Invite",
+    "dissolve": "Disband the guild",
+    "dissolveForAll": "{{name}} has no elder to succeed you: your departure disbands the guild for all its members. Its domain, its treasury, its supplies and the pets in its shelter are lost for good.",
+    "confirmKick": "{{member}} will no longer be part of {{guild}}."
   },
   "expedition": {
     "open": "Expedition",
@@ -2356,7 +2366,11 @@
       "attack": "Attack",
       "defense": "Defense",
       "other": "Specialized"
-    }
+    },
+    "changeInDays_one": "You can change class in {{count}} day",
+    "changeInDays_other": "You can change class in {{count}} days",
+    "changeInHours_one": "You can change class in {{count}} hour",
+    "changeInHours_other": "You can change class in {{count}} hours"
   },
   "defense": {
     "section": "When attacked",

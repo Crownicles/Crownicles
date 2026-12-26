@@ -387,6 +387,33 @@ describe("chooseDestination collector", () => {
 		);
 	});
 
+	it("draws the road of a player who did not answer, and says so", async () => {
+		capturedEndCallback = undefined;
+		vi.clearAllMocks();
+		isOnPveIslandMock.mockReturnValue(true);
+		getNextPlayerAvailableMapsMock.mockReturnValue([2, 3]);
+		getMapLinkByLocationsMock.mockReturnValue({
+			id: 12, endMap: 2, tripDuration: 10
+		});
+		getMapLocationByIdMock.mockReturnValue(cavernLocation);
+		startTravelMock.mockResolvedValue(undefined);
+		await chooseDestination({} as never, makeTravellingPlayer(), null, [], { allowStayInCity: false });
+
+		const unanswered: unknown[] = [];
+		await capturedEndCallback?.({ getFirstReaction: () => null }, unanswered);
+		expect(unanswered).toEqual([expect.objectContaining({ mapId: 2, isUnanswered: true })]);
+
+		const answered: unknown[] = [];
+		await capturedEndCallback?.({
+			getFirstReaction: () => ({
+				reaction: {
+					type: "chooseDestination", data: { mapId: 2 }
+				}
+			})
+		}, answered);
+		expect(answered).toEqual([expect.not.objectContaining({ isUnanswered: expect.anything() })]);
+	});
+
 	it("does not retry travel persistence when a query may have been sent", async () => {
 		capturedEndCallback = undefined;
 		vi.clearAllMocks();

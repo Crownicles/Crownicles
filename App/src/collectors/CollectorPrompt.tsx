@@ -69,7 +69,7 @@ const useChoiceStyles = createStyles(() => ({
 
 /** A yes-or-no collector inside a popup: the answer the screen is about stands out, backing out stays discreet. */
 export function CollectorDecision({
-	collector, onChoose, submitting, acceptLabel, acceptIcon = Check, cancelLabel
+	collector, onChoose, submitting, acceptLabel, acceptIcon = Check, cancelLabel, danger = false
 }: {
 	collector: ReactionCollectorCreation;
 	onChoose: (reactionIndex: number) => void;
@@ -77,12 +77,15 @@ export function CollectorDecision({
 	acceptLabel?: string;
 	acceptIcon?: LucideIcon;
 	cancelLabel?: string;
+
+	/** Accepting cannot be undone. */
+	danger?: boolean;
 }): ReactNode {
 	const styles = useDecisionStyles();
 	const accept = collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.ACCEPT);
 	const refuse = collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE);
 	return <View style={styles.decision}>
-		<ActionBanner icon={acceptIcon} label={acceptLabel ?? i18n.t("app:collector.accept")} pending={submitting} onPress={(): void => onChoose(accept)} testID="collector-accept" />
+		<ActionBanner icon={acceptIcon} label={acceptLabel ?? i18n.t("app:collector.accept")} pending={submitting} danger={danger} onPress={(): void => onChoose(accept)} testID="collector-accept" />
 		<Pressable accessibilityRole="button" disabled={submitting} onPress={(): void => onChoose(refuse)} style={({ pressed }): object[] => [styles.cancel, pressed && styles.pressed].filter(Boolean) as object[]}>
 			<Text style={styles.cancelLabel}>{cancelLabel ?? i18n.t("app:collector.refuse")}</Text>
 		</Pressable>

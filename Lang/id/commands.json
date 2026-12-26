@@ -1980,7 +1980,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} Lencana \"Hartawan kerajaan\"",
-        "info": "Kamu akan menerima lencana ini secara otomatis setelah membayar. Untuk informasi lebih lanjut tentang lencana, lihat {command:badges}.\n\n{emote:unitValues.gem} **Kurs permata hari ini**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per permata di Pasar Kerajaan."
+        "info": "Kamu akan menerima lencana ini secara otomatis setelah membayar. Untuk informasi lebih lanjut tentang lencana, lihat {command:badges}.\n\n{emote:unitValues.gem} **Kurs permata hari ini**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} untuk {{gemsAmount, number}} permata di Pasar Kerajaan."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Slot inventaris baru",

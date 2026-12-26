@@ -11,7 +11,7 @@ import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/Reac
 import { DefenseNoChoiceRes } from "ws-packets/src/fromServer/defense/DefenseRes";
 import { makeFromServerPacket } from "ws-packets/src/MakePackets";
 import {
-	Classes, ClassesContent
+	changeCountdown, Classes, ClassesContent
 } from "@/src/components/Classes";
 import { GameClient } from "@/src/networking/GameClient";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
@@ -32,7 +32,7 @@ jest.mock("@/src/translations/i18n", () => {
 	const texts: Record<string, (options?: Record<string, unknown>) => string> = {
 		"app:classes.name": options => String(options?.name),
 		"app:classes.breathCost": options => `breath ${options?.cost}`,
-		"app:classes.availableInDays": options => `available in ${options?.count} days`,
+		"app:classes.changeInDays": options => `available in ${options?.count} days`,
 		"app:requirements.level": options => `required level ${options?.level}`,
 		"app:requirements.effect": options => `busy for ${options?.duration}`,
 		"app:arena.locked": options => `fights at level ${options?.level}`,
@@ -220,6 +220,14 @@ describe("classes screen", () => {
 		await fireEvent.press(screen.getByLabelText("models:classes.8"));
 		await fireEvent.press(within(screen.getByTestId("class-details-8")).getByText("app:classes.choose"));
 		expect(GameClient.request).toHaveBeenCalledTimes(1);
+	});
+
+	it("counts a week for the class just taken, even with a clock a little late on it", () => {
+		const week = 7 * MILLISECONDS_PER_DAY;
+		expect(changeCountdown(week, -40_000)).toBe("available in 7 days");
+		expect(changeCountdown(week, 0)).toBe("available in 7 days");
+		expect(changeCountdown(week, week - 60_000)).toBe("app:classes.changeInHours");
+		expect(changeCountdown(week, week)).toBeNull();
 	});
 
 	it("opens the choice of the defense style from the player's class", async () => {
