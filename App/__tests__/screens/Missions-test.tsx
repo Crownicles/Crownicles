@@ -126,8 +126,7 @@ describe("missions screen", () => {
 		await render(<MissionsContent data={data} now={NOW} />);
 		expect(screen.getByText(/app:missions\.kinds\.daily · reset/)).toBeTruthy();
 		expect(screen.getAllByText("1 / 3").length).toBeGreaterThan(0);
-		await fireEvent.press(screen.getAllByRole("button")[0]);
-		expect(screen.queryByTestId("detail-sheet-backdrop")).toBeNull();
+		expect(screen.queryAllByRole("button")).toHaveLength(0);
 	});
 
 	it("sets a completed campaign apart and shows no empty section for secondary missions", async () => {

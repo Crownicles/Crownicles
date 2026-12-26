@@ -20,7 +20,7 @@ const useStyles = createStyles(colors => ({
 		flexDirection: "row", padding: Theme.spacing.xs, gap: Theme.spacing.xs, backgroundColor: colors.line, borderRadius: Theme.radius, marginTop: Theme.spacing.md, marginBottom: Theme.spacing.lg
 	},
 	segment: {
-		flex: 1, minWidth: 0, minHeight: Theme.dimensions.itemMinHeight / 2, paddingHorizontal: Theme.spacing.xs, paddingVertical: Theme.spacing.sm, alignItems: "center", justifyContent: "center", gap: 3, borderRadius: Theme.spacing.sm
+		flex: 1, minWidth: 0, minHeight: Theme.dimensions.touchTarget, paddingHorizontal: Theme.spacing.xs, paddingVertical: Theme.spacing.sm, alignItems: "center", justifyContent: "center", gap: 3, borderRadius: Theme.spacing.sm
 	},
 	selected: { backgroundColor: colors.paper },
 	heading: {

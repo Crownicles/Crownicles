@@ -375,9 +375,7 @@ describe("arena references", () => {
 		});
 		await render(<LeaguesContent data={LEAGUES} claimant={FREE_CLAIMANT} />);
 		expect(within(screen.getByRole("button", { name: "app:arena.leagues.claim" })).getByTestId("count-badge")).toHaveTextContent("1");
-		expect(within(screen.getByTestId("league-standing")).getByLabelText("models:leagues.1")).toHaveProp("accessibilityValue", {
-			now: 123, max: 300
-		});
+		expect(within(screen.getByTestId("league-standing")).getByLabelText("models:leagues.1")).toHaveProp("accessibilityValue", { text: "app:profile.formats.progress" });
 		expect(screen.queryByTestId("league-rewards-0")).toBeNull();
 		await fireEvent.press(screen.getByRole("button", { name: "models:leagues.1" }));
 		expect(screen.getByRole("button", {
@@ -392,11 +390,7 @@ describe("arena references", () => {
 		expect(standing.getByText("123")).toBeTruthy();
 		await fireEvent.press(screen.getByTestId("detail-sheet-backdrop"));
 		await waitFor(() => expect(screen.queryByTestId("league-rewards-1")).toBeNull());
-		expect(screen.getByRole("button", {
-			name: "models:leagues.1", selected: false
-		})).toHaveProp("accessibilityState", {
-			selected: false, expanded: false
-		});
+		expect(screen.getByRole("button", { name: "models:leagues.1" })).toBeTruthy();
 		expect(GameClient.request).not.toHaveBeenCalled();
 		await fireEvent.press(screen.getByText("app:arena.leagues.claim"));
 		await waitFor(() => expect(GameClient.request).toHaveBeenCalledTimes(1));

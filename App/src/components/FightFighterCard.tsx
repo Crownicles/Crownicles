@@ -23,6 +23,7 @@ import {
 import {
 	fighterDisplayName, fighterSubtitle, fightActionName
 } from "@/src/display/Fight";
+import { fighterState } from "@/src/display/FightSpeech";
 import { fightVictim } from "@/src/display/FightExchange";
 import { petShortField } from "@/src/display/PetDisplay";
 import { formatNumber } from "@/src/display/Amounts";
@@ -298,7 +299,7 @@ export function FightFighterCard({
 	const side = fighter.isSelf ? "self" : "opponent";
 	const targeted = animation.cue !== undefined && fightVictim(animation.cue) === side;
 	return <View testID={`fight-fighter-${side}`} onLayout={(event): void => onHeight(event.nativeEvent.layout.height)}>
-		<Pressable accessibilityRole="button" accessibilityLabel={`${i18n.t("app:arena.details")} : ${fighterDisplayName(fighter)}`} onPress={(): void => setExpanded(true)} style={({ pressed }) => [
+		<Pressable accessibilityRole="button" accessibilityLabel={`${i18n.t("app:arena.details")} : ${fighterDisplayName(fighter)}`} accessibilityValue={{ text: fighterState(fighter) }} onPress={(): void => setExpanded(true)} style={({ pressed }) => [
 			styles.card,
 			compact && styles.compactCard,
 			targeted && styles.target,

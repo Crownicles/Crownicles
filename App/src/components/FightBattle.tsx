@@ -1,8 +1,8 @@
 import {
-	ReactNode, useState
+	ReactNode, useEffect, useEffectEvent, useRef, useState
 } from "react";
 import {
-	ActivityIndicator, ScrollView, Text, View, useWindowDimensions
+	ActivityIndicator, ScrollView, ScrollViewInstance, Text, View, useWindowDimensions
 } from "react-native";
 import { CircleAlert } from "@/src/design/FightIcons";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
@@ -15,6 +15,7 @@ import {
 import {
 	ActionBanner, QuestionSheet
 } from "@/src/design/Sections";
+import { useLargeText } from "@/src/design/useLargeText";
 import { SheetScrollView } from "@/src/design/BottomSheet";
 import { Theme } from "@/src/design/Theme";
 import {
@@ -48,6 +49,7 @@ const useStyles = createStyles(colors => ({
 	body: {
 		flex: 1, minHeight: 0
 	},
+	scrolledBody: { flexGrow: 1 },
 	actions: {
 		flexShrink: 0, paddingTop: Theme.spacing.md
 	},
@@ -70,7 +72,14 @@ const useStyles = createStyles(colors => ({
 }));
 
 type FightLiveProps = {
-	fight: FightSnapshot; collector?: ReactionCollectorCreation; onChoose: (index: number) => void; submitting: boolean; onClose: () => void;
+	fight: FightSnapshot;
+	collector?: ReactionCollectorCreation;
+	onChoose: (index: number) => void;
+	submitting: boolean;
+	onClose: () => void;
+
+	/** Once the last blow has been seen, and the result stands in its place. */
+	onTold?: () => void;
 };
 type FightContentProps = FightLiveProps & {
 	playback: FightPlayback; navigation: FightNavigation; speed: FightSpeed;
@@ -89,6 +98,28 @@ function fightPhase(props: FightLiveProps, playback: FightPlayback): FightPhase 
 	return props.collector ? FIGHT_PHASES.SELF : FIGHT_PHASES.OPPONENT;
 }
 
+/**
+ * The battle holds on one screen, except in very large text: it then scrolls rather than let the attacks cover the fighter, and
+ * comes down to the attacks when it is up to the player.
+ */
+function BattleBody({
+	ownTurn, children
+}: {
+	ownTurn: boolean; children: ReactNode;
+}): ReactNode {
+	const styles = useStyles();
+	const large = useLargeText();
+	const scroll = useRef<ScrollViewInstance>(null);
+	useEffect(() => {
+		if (large && ownTurn) {
+			scroll.current?.scrollToEnd({ animated: true });
+		}
+	}, [large, ownTurn]);
+	return large
+		? <ScrollView ref={scroll} style={styles.body} contentContainerStyle={styles.scrolledBody} testID="fight-scroll">{children}</ScrollView>
+		: <View style={styles.body}>{children}</View>;
+}
+
 function FightTurn({
 	fight, playback, collector, onChoose, submitting, speed
 }: FightContentProps): ReactNode {
@@ -102,7 +133,7 @@ function FightTurn({
 	const [self, opponent] = status.activeFighter.isSelf
 		? [status.activeFighter, status.defendingFighter]
 		: [status.defendingFighter, status.activeFighter];
-	return <View style={styles.body}>
+	return <BattleBody ownTurn={Boolean(collector) && !pending}>
 		<FightStage
 			status={status}
 			introduction={fight.introduction}
@@ -126,7 +157,7 @@ function FightTurn({
 				? <FightActions key={collector.id} collector={collector} breath={self.stats.breath} onChoose={onChoose} submitting={pending} />
 				: <FightActionsWaiting actions={fight.introduction?.initiatorActions ?? []} />}
 		</View>
-	</View>;
+	</BattleBody>;
 }
 
 /** A boss leads back to the report, a friendly fight to the profile it was asked from, any other duel to the arena. */
@@ -218,6 +249,12 @@ export function FightLiveView(props: FightLiveProps): ReactNode {
 		onClose: props.onClose, onJournal: (): void => setJournal(true)
 	};
 	const phase = fightPhase(props, playback);
+	const told = useEffectEvent(() => props.onTold?.());
+	useEffect(() => {
+		if (phase === FIGHT_PHASES.FINISHED) {
+			told();
+		}
+	}, [phase]);
 	return <BattleHeightProvider height={height}>
 		<BattleFrame height={height} onHeight={setHeight}>
 			{/* The result opens on its own heading. */}

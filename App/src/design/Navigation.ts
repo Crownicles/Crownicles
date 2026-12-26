@@ -15,9 +15,11 @@ export const useNavigationStyles = createStyles(colors => ({
 
 	/** Balances the settings button so the identity stays centred. */
 	headerSpacer: {
-		width: Theme.dimensions.headerIcon
+		width: Theme.dimensions.touchTarget
 	},
 	profileHeader: {
+		flexShrink: 1,
+		minHeight: Theme.dimensions.touchTarget,
 		flexDirection: "row",
 		alignItems: "center"
 	},
@@ -25,6 +27,7 @@ export const useNavigationStyles = createStyles(colors => ({
 		marginRight: Theme.spacing.sm
 	},
 	profileIdentity: {
+		flexShrink: 1,
 		alignItems: "center"
 	},
 	profileName: {
@@ -40,6 +43,9 @@ export const useNavigationStyles = createStyles(colors => ({
 		textAlign: "center"
 	},
 	settingsButton: {
-		marginRight: Theme.spacing.lg
+		width: Theme.dimensions.touchTarget,
+		height: Theme.dimensions.touchTarget,
+		alignItems: "center",
+		justifyContent: "center"
 	}
 }));

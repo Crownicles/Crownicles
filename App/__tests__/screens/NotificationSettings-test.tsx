@@ -86,7 +86,7 @@ describe("notification settings", () => {
 	it("turns a kind off from anywhere on its row", async () => {
 		permission(true);
 		await renderSettings();
-		await waitFor(() => expect(screen.getByRole("switch", { name: "app:settings.notifications.types.energy" })).toBeTruthy());
+		await waitFor(() => expect(screen.getByRole("switch", { name: "app:settings.notifications.types.energy" })).toBeChecked());
 		jest.mocked(GameClient.request).mockResolvedValue(answer({
 			...ALL_ON, energy: false
 		}));
@@ -102,7 +102,9 @@ describe("notification settings", () => {
 	it("keeps the server arrival setting without a switch for unsent mini-events", async () => {
 		permission(true);
 		await renderSettings();
-		await waitFor(() => expect(screen.getByRole("switch", { name: "app:settings.notifications.types.report" })).toHaveProp("value", true));
+		await waitFor(() => expect(screen.getByRole("switch", { name: "app:settings.notifications.types.report" })).toHaveProp("accessibilityState", {
+			checked: true, disabled: false
+		}));
 		expect(screen.queryByRole("switch", { name: "app:settings.notifications.types.smallEvent" })).toBeNull();
 	});
 

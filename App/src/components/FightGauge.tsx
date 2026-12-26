@@ -152,16 +152,15 @@ export function FightGauge({
 	amount?: string;
 }): ReactNode {
 	const styles = useStyles();
-	return <View accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{
-		now: value, ...max === undefined ? {} : { max }
-	}}>
+	const written = amount ?? (max === undefined
+		? formatNumber(value)
+		: i18n.t("app:profile.formats.progress", {
+			value, max
+		}));
+	return <View accessible accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{ text: written }}>
 		<View style={styles.top}>
 			<GaugeLabel label={label} color={color} {...icon ? { icon } : {}} {...emoji ? { emoji } : {}} />
-			<Text style={styles.value} adjustsFontSizeToFit minimumFontScale={0.8} numberOfLines={1}>{amount ?? (max === undefined
-				? formatNumber(value)
-				: i18n.t("app:profile.formats.progress", {
-					value, max
-				}))}</Text></View>
+			<Text style={styles.value} adjustsFontSizeToFit minimumFontScale={0.8} numberOfLines={1}>{written}</Text></View>
 		<GaugeTrack ratio={gaugeRatio(value, max)} color={color} reducedMotion={reducedMotion} />
 	</View>;
 }

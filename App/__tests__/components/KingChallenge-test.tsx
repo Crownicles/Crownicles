@@ -31,7 +31,9 @@ function progress(values: Partial<KingChallengeProgress> = {}): KingChallengePro
 }
 
 function tierTitles(): string[] {
-	return screen.getAllByRole("button").map(row => row.props.accessibilityLabel);
+	// The gauge towards the next tier names it too, above the list.
+	const [, ...rows] = screen.getAllByLabelText(/^app:kingChallenge\.(?:tier |championTier)/u);
+	return rows.map(row => row.props.accessibilityLabel);
 }
 
 describe("king's challenge", () => {
@@ -59,7 +61,8 @@ describe("king's challenge", () => {
 	it("sets the crossed tiers apart from the ones still ahead", async () => {
 		await render(<KingChallengeContent progress={progress({ tier: 2 })} now={NOW} />);
 		expect(screen.getAllByLabelText("icon:kingChallenge.tierReached")).toHaveLength(2);
-		expect(screen.getAllByRole("button")).toHaveLength(4);
+		expect(tierTitles()).toHaveLength(4);
+		expect(screen.queryAllByRole("button")).toHaveLength(0);
 	});
 
 	it("says the challenge is over until the next one once the last tier is crossed", async () => {

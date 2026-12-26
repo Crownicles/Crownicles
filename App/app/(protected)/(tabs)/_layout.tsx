@@ -24,6 +24,7 @@ import {
 	RAIL_WIDTH, useLayout
 } from "@/src/design/Layout";
 import { TabBarSpaceProvider } from "@/src/design/TabBarSpace";
+import { oneWordFit } from "@/src/design/Primitives";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import {
@@ -161,7 +162,7 @@ function ProfileIdentity({ profile }: { profile: ProfileRes | null }): ReactNode
 	return <>
 		{classIcon ? <View style={navigationStyles.profileClassIcon}><TwemojiIcon emoji={classIcon} size={Theme.fontSize.hero} /></View> : null}
 		<View style={navigationStyles.profileIdentity}>
-			<Text style={navigationStyles.profileName}>{profile?.pseudo}</Text>
+			<Text style={navigationStyles.profileName} {...oneWordFit(profile?.pseudo ?? "")}>{profile?.pseudo}</Text>
 			{profile ? <Text style={navigationStyles.profileLevel}>{i18n.t("app:profile.level", { level: profile.level })}</Text> : null}
 		</View>
 	</>;
@@ -182,7 +183,7 @@ const ProfileHeader = (): ReactNode => {
 	// The pseudo leads to the player's profile, once its tab is open.
 	const showProfile = journey.tabs.includes(JOURNEY_TABS.PROFILE) ? (): void => router.navigate("/profile") : undefined;
 	return (
-		<TouchableOpacity disabled={!showProfile} onPress={showProfile} style={navigationStyles.profileHeader}>
+		<TouchableOpacity {...showProfile ? { accessibilityRole: "button" } : {}} disabled={!showProfile} onPress={showProfile} style={navigationStyles.profileHeader}>
 			<ProfileIdentity profile={profile} />
 		</TouchableOpacity>
 	);
@@ -259,7 +260,7 @@ function TabsHeader(): ReactNode {
 		<View style={[navigationStyles.header, { paddingTop: insets.top }]}>
 			<View style={navigationStyles.headerSpacer} />
 			<ProfileHeader />
-			<TouchableOpacity style={navigationStyles.settingsButton} onPress={(): void => router.push("/settings")}>
+			<TouchableOpacity accessibilityRole="button" accessibilityLabel={i18n.t("app:settings.title")} style={navigationStyles.settingsButton} onPress={(): void => router.push("/settings")}>
 				<TwemojiIcon emoji={AppIcons.getIcon("other.gear")} size={Theme.dimensions.headerIcon} />
 			</TouchableOpacity>
 		</View>

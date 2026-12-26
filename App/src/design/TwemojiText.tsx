@@ -1,7 +1,7 @@
 import { parse } from "@twemoji/parser";
 import { ReactNode } from "react";
 import {
-	PixelRatio, Platform, StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle
+	PixelRatio, Platform, StyleProp, StyleSheet, Text, TextProps, TextStyle, View, ViewStyle
 } from "react-native";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 
@@ -162,17 +162,16 @@ export function splitLeadingEmoji(label: string): {
 
 /** Laid out as one paragraph, so a long label wraps its words after the emoji instead of pushing the text below it. */
 export function TwemojiText({
-	children, textStyle, containerStyle, emojiSize, numberOfLines
-}: {
+	children, textStyle, containerStyle, emojiSize, ...text
+}: Pick<TextProps, "numberOfLines" | "adjustsFontSizeToFit" | "minimumFontScale" | "accessibilityRole"> & {
 	children: string;
 	textStyle?: StyleProp<TextStyle>;
 	containerStyle?: StyleProp<ViewStyle>;
 
 	/** Only for an emoji meant to stand apart from the letters: by default it is as tall as they are. */
 	emojiSize?: number;
-	numberOfLines?: number;
 }): ReactNode {
-	return <View style={containerStyle}><Text style={textStyle} numberOfLines={numberOfLines}>{lineStart(children)}{twemojiParts({
+	return <View style={containerStyle}><Text style={textStyle} {...text}>{lineStart(children)}{twemojiParts({
 		text: children, emoji: inlineEmoji(textStyle, emojiSize)
 	})}</Text></View>;
 }

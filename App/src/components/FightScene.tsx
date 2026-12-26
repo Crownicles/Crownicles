@@ -1,8 +1,8 @@
 import {
-	ReactNode, useEffect, useState
+	ReactNode, useEffect, useRef, useState
 } from "react";
 import {
-	Text, View
+	AccessibilityInfo, Platform, Text, View
 } from "react-native";
 import { FightLogRecord } from "@/src/store/FightStore";
 import { Theme } from "@/src/design/Theme";
@@ -11,6 +11,8 @@ import { useReducedMotion } from "@/src/store/useReducedMotion";
 import {
 	currentExchange, isMinorEvent
 } from "@/src/display/FightExchange";
+import { spokenBlow } from "@/src/display/FightSpeech";
+import { useLargeText } from "@/src/design/useLargeText";
 import { FightBubbles } from "@/src/components/FightBubbles";
 import { i18n } from "@/src/translations/i18n";
 
@@ -25,6 +27,9 @@ const useStyles = createStyles(colors => ({
 	/** Over the effects of the attacks, so that what they do stays readable while they cross the stage. */
 	scene: {
 		flex: 1, minHeight: 0, alignItems: "center", justifyContent: "center", gap: Theme.spacing.xs, paddingVertical: Theme.spacing.sm, overflow: "hidden", zIndex: 4
+	},
+	sceneScrolled: {
+		flexGrow: 1, flexShrink: 0, flexBasis: "auto", minHeight: ROOMY_SCENE_HEIGHT
 	},
 	sceneTight: { paddingVertical: 3 },
 	title: {
@@ -96,6 +101,25 @@ function SceneContent({
 	</>;
 }
 
+/** Says each event as it lands. Android reads the scene as it changes; VoiceOver has to be told. */
+function useSpokenBlows({
+	records, landed, opponentName
+}: Pick<SceneProps, "records" | "landed" | "opponentName">): void {
+	const latest = records.at(-1);
+	const said = useRef<number | null>(null);
+	useEffect(() => {
+		if (Platform.OS !== "ios" || !latest || !landed || said.current === latest.sequence) {
+			return;
+		}
+		said.current = latest.sequence;
+		AccessibilityInfo.announceForAccessibilityWithOptions(spokenBlow(latest, opponentName), { queue: true });
+	}, [
+		latest,
+		landed,
+		opponentName
+	]);
+}
+
 /**
  * What happens between the two fighters. A turn may chain several events (a blow, a state, a pet): each adds
  * its bubble to those before it. They stay to be read while the player chooses. The whole fight stays a press away, in the journal.
@@ -105,8 +129,14 @@ export function FightScene({
 }: SceneProps & { opponentThinking: boolean }): ReactNode {
 	const styles = useStyles();
 	const [height, setHeight] = useState(ROOMY_SCENE_HEIGHT);
+	const large = useLargeText();
 	const tight = height < ROOMY_SCENE_HEIGHT;
-	return <View style={[styles.scene, tight && styles.sceneTight]} accessibilityLiveRegion="polite" testID="fight-scene" onLayout={(event): void => setHeight(event.nativeEvent.layout.height)}>
+	useSpokenBlows(scene);
+	return <View style={[
+		styles.scene,
+		large && styles.sceneScrolled,
+		tight && styles.sceneTight
+	]} accessibilityLiveRegion="polite" testID="fight-scene" onLayout={(event): void => setHeight(event.nativeEvent.layout.height)}>
 		<SceneContent {...scene} tight={tight} />
 		{opponentThinking ? <OpponentThinking /> : null}
 	</View>;

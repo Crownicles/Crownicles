@@ -109,8 +109,14 @@ const sectionStylesOf = styleGroup(colors => StyleSheet.create({
 		flexShrink: 1,
 		textAlign: "right"
 	},
+
+	/** Tapped on more than its words, without pushing the lines around it away. */
 	sectionAction: {
-		paddingVertical: 2,
+		minHeight: Theme.dimensions.touchTarget,
+		minWidth: Theme.dimensions.touchTarget,
+		marginVertical: -Theme.spacing.md,
+		alignItems: "flex-end",
+		justifyContent: "center",
 		paddingLeft: Theme.spacing.sm
 	},
 	sectionActionText: {
@@ -434,7 +440,7 @@ export function SectionHeader({
 		<View style={[styles.sectionHead, first && styles.sectionHeadFirst]}>
 			<View style={styles.sectionTitle}>
 				{icon ? <TwemojiIcon emoji={icon} size={Theme.fontSize.note} /> : null}
-				<Text style={styles.sectionHeader}>{children}</Text>
+				<Text accessibilityRole="header" style={styles.sectionHeader}>{children}</Text>
 			</View>
 			{action?.hint ? <Text accessibilityLabel={action.hintLabel} style={[styles.sectionHint, hintStandsOut && styles.sectionHintOut]}>{action.hint}</Text> : null}
 			{action?.label && action.onPress

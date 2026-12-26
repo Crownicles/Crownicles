@@ -54,9 +54,7 @@ describe("king's challenge on the profile", () => {
 			...PROFILE, kingChallengeTier: 3
 		} as ProfileRes} />);
 		expect(screen.getByTestId("profile-kingChallenge")).toBeTruthy();
-		expect(screen.getByLabelText("app:kingChallenge.profileTiers").props.accessibilityValue).toEqual({
-			now: 3, max: 4
-		});
+		expect(screen.getByLabelText("app:kingChallenge.profileTiers").props.accessibilityValue).toEqual({ text: "app:profile.formats.progress" });
 	});
 });
 

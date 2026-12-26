@@ -21,11 +21,17 @@ import {
 import {
 	SHAKE_LIFT, useStageShake
 } from "@/src/store/useStageShake";
+import { useLargeText } from "@/src/design/useLargeText";
 import { fightStageLayout } from "@/src/display/FightStageLayout";
 
 const styles = StyleSheet.create({
 	stage: {
 		flex: 1, minHeight: 0
+	},
+
+	/** Inside a scroller, as tall as what it holds, or as the room left. */
+	stageScrolled: {
+		flexGrow: 1, flexShrink: 0, flexBasis: "auto"
 	}
 });
 
@@ -49,6 +55,7 @@ export function FightStage({
 }: {
 	status: FightStatus; introduction: FightIntroduction | null; record?: FightLogRecord; onImpact: () => void; onComplete: () => void; reducedMotion: boolean; speed: FightSpeed; children: ReactNode;
 }): ReactNode {
+	const large = useLargeText();
 	const [size, setSize] = useState({
 		width: 0, height: 0
 	});
@@ -79,7 +86,7 @@ export function FightStage({
 	const self = status.activeFighter.isSelf ? status.activeFighter : status.defendingFighter;
 	const opponent = status.activeFighter.isSelf ? status.defendingFighter : status.activeFighter;
 	return <Animated.View style={[
-		styles.stage, {
+		large ? styles.stageScrolled : styles.stage, {
 			transform: [{ translateX: offset }, { translateY: Animated.multiply(offset, SHAKE_LIFT) }]
 		}
 	]} testID="fight-stage" onLayout={({ nativeEvent: { layout } }): void => setSize({

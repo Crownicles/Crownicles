@@ -174,6 +174,9 @@ export const Theme = {
 		itemHeight: 80,
 		itemMinHeight: 68,
 
+		/** The least a finger needs to press without missing. */
+		touchTarget: 44,
+
 		/** A row with a name only, no emblem nor caption: a settings line. */
 		compactRowMinHeight: 52,
 

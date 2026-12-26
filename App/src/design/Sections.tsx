@@ -2,7 +2,7 @@ import {
 	ReactNode, useEffect, useEffectEvent, useMemo, useRef, useState
 } from "react";
 import {
-	Animated, ActivityIndicator, Easing, ModalProps, Platform,
+	AccessibilityProps, Animated, ActivityIndicator, Easing, ModalProps, Platform,
 	Pressable, StyleSheet, Switch, Text, TextStyle, View, ViewStyle
 } from "react-native";
 import { NativeWindow } from "@/src/design/NativeWindow";
@@ -22,7 +22,7 @@ import {
 	Check, ArrowRight, ChevronDown, ChevronRight, CircleAlert, LucideIcon
 } from "@/src/design/FightIcons";
 import {
-	CountBadge, PendingMotion, Screen, usePressMotion
+	CountBadge, oneWordFit, PendingMotion, Screen, usePressMotion
 } from "@/src/design/Primitives";
 import { SwipeBack } from "@/src/design/SwipeBack";
 import { StoryText } from "@/src/design/Story";
@@ -33,6 +33,8 @@ import {
 import {
 	splitLeadingEmoji, TwemojiText
 } from "@/src/design/TwemojiText";
+import { spokenText } from "@/src/design/SpokenText";
+import { unitName } from "@/src/display/Units";
 import { useLargeText } from "@/src/design/useLargeText";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { i18n } from "@/src/translations/i18n";
@@ -52,6 +54,9 @@ import {
 /** Round at both ends on one line, without its corners biting into the words of several. */
 const BANNER_RADIUS = 32;
 
+/** The back button is tapped on more than its line, without pushing the page down. */
+const BACK_OVERHANG = 5;
+
 const identityStylesOf = styleGroup(colors => ({
 	surface: {
 		flex: 1, backgroundColor: colors.paper
@@ -70,6 +75,12 @@ const identityStylesOf = styleGroup(colors => ({
 	emblemOnSheet: { backgroundColor: colors.wash },
 	body: {
 		flex: 1, minWidth: 0, gap: 3
+	},
+	identityStacked: {
+		flexDirection: "column", alignItems: "flex-start", gap: Theme.spacing.md
+	},
+	bodyStacked: {
+		alignSelf: "stretch", gap: 3
 	},
 	caption: {
 		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted
@@ -177,7 +188,10 @@ const listStylesOf = styleGroup(colors => ({
 	expanded: { backgroundColor: colors.wash },
 	compact: { minHeight: Theme.dimensions.compactRowMinHeight },
 	highlighted: { borderLeftColor: colors.green },
-	dimmed: { opacity: 0.45 },
+
+	/** Only the drawing fades: words at half their contrast could not be read, the reason of the lock among them. */
+	dimmedEmblem: { opacity: 0.45 },
+	dimmedLabel: { color: colors.muted },
 	entryEmblem: {
 		width: 32, height: 32, flexShrink: 0, alignItems: "center", justifyContent: "center"
 	},
@@ -207,7 +221,7 @@ const listStylesOf = styleGroup(colors => ({
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
 	},
 	back: {
-		alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: Theme.spacing.xs, height: 34, marginLeft: -Theme.spacing.xs, paddingRight: Theme.spacing.md, marginBottom: Theme.spacing.lg
+		alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: Theme.spacing.xs, minHeight: Theme.dimensions.touchTarget, marginLeft: -Theme.spacing.xs, paddingRight: Theme.spacing.md, marginTop: -BACK_OVERHANG, marginBottom: Theme.spacing.lg - BACK_OVERHANG
 	},
 	backLabel: {
 		color: colors.ink, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.body
@@ -917,6 +931,9 @@ export function Standing({
 }): ReactNode {
 	const styles = useStyles();
 	const onPage = useSurface() === SURFACES.PAGE;
+
+	// Beside the emblem, a large title has no room left for a single word.
+	const stacked = useLargeText();
 	const identity = <>
 		{emblem
 			? <View style={[
@@ -925,9 +942,9 @@ export function Standing({
 				emblemColor ? { backgroundColor: emblemColor } : null
 			]}>{emblem}</View>
 			: null}
-		<View style={styles.body}>
+		<View style={stacked ? styles.bodyStacked : styles.body}>
 			<Text style={[styles.caption, captionColor ? { color: captionColor } : null]}>{caption}</Text>
-			<TwemojiText textStyle={styles.title} emojiSize={STANDING_TITLE_EMOJI_SIZE}>{title}</TwemojiText>
+			<TwemojiText textStyle={styles.title} emojiSize={STANDING_TITLE_EMOJI_SIZE} accessibilityRole="header" {...oneWordFit(title)}>{title}</TwemojiText>
 			{subtitle ? <TwemojiText textStyle={styles.caption}>{subtitle}</TwemojiText> : null}
 		</View>
 	</>;
@@ -937,9 +954,13 @@ export function Standing({
 				accessibilityRole="button"
 				{...accessibilityLabel ? { accessibilityLabel } : {}}
 				onPress={onPress}
-				style={({ pressed }): object[] => [styles.identity, pressed && styles.pressed].filter(Boolean) as object[]}
+				style={({ pressed }): object[] => [
+					styles.identity,
+					stacked && styles.identityStacked,
+					pressed && styles.pressed
+				].filter(Boolean) as object[]}
 			>{identity}<Text style={styles.chevron}>›</Text></Pressable>
-			: <View style={styles.identity}>{identity}</View>}
+			: <View style={[styles.identity, stacked && styles.identityStacked]}>{identity}</View>}
 		{children}
 	</View>;
 }
@@ -1298,18 +1319,22 @@ function EntryChevronIcon({ chevron }: { chevron: EntryChevron }): ReactNode {
 }
 
 type EntryHeadingProps = {
-	emblem?: ReactNode; label: string; caption?: ReactNode; danger?: boolean;
+	emblem?: ReactNode; label: string; caption?: ReactNode; danger?: boolean; dimmed?: boolean;
 };
 
 /** The emblem, name and caption a line shows, repeated on top of its details so the player knows what they are reading. */
 export function EntryHeading({
-	emblem, label, caption, danger = false
+	emblem, label, caption, danger = false, dimmed = false
 }: EntryHeadingProps): ReactNode {
 	const styles = useStyles();
 	return <>
-		{emblem ? <View style={styles.entryEmblem}>{emblem}</View> : null}
+		{emblem ? <View style={[styles.entryEmblem, dimmed && styles.dimmedEmblem]}>{emblem}</View> : null}
 		<View style={styles.body}>
-			<TwemojiText textStyle={danger ? [styles.entryLabel, styles.dangerLabel] : styles.entryLabel}>{label}</TwemojiText>
+			<TwemojiText textStyle={[
+				styles.entryLabel,
+				danger && styles.dangerLabel,
+				dimmed && styles.dimmedLabel
+			]}>{label}</TwemojiText>
 			{typeof caption === "string" ? <TwemojiText textStyle={styles.caption}>{caption}</TwemojiText> : caption}
 		</View>
 	</>;
@@ -1376,24 +1401,58 @@ function useSheetDismissal(expanded: boolean, onDismissed?: () => void): SheetDi
 }
 
 type EntryLook = {
-	expanded: boolean; highlighted: boolean; dimmed: boolean; compact: boolean;
+	expanded: boolean; highlighted: boolean; compact: boolean;
 };
 
 function entryHeaderStyle(styles: SectionStyles, {
-	expanded, highlighted, dimmed, compact
+	expanded, highlighted, compact
 }: EntryLook, pressed: boolean): object[] {
 	return [
 		styles.entryHeader,
 		compact && styles.compact,
 		expanded && styles.expanded,
 		highlighted && styles.highlighted,
-		dimmed && !expanded && styles.dimmed,
 		pressed && styles.pressed
 	].filter(Boolean) as object[];
 }
 
+/** What a line is to a screen reader: a button by default, a switch with its state, or a plain statement nothing answers. */
+type EntryRole = {
+	kind: "button"; disabled?: boolean;
+} | {
+	kind: "switch"; on: boolean | undefined; disabled: boolean;
+} | { kind: "statement" };
+
+function entryAccessibility(role: EntryRole, expanded: boolean | undefined, spoken: string): AccessibilityProps {
+	if (role.kind === "switch") {
+		return {
+			accessibilityRole: "switch",
+			accessibilityState: {
+				...role.on === undefined ? { busy: true } : { checked: role.on }, disabled: role.disabled
+			},
+			...spoken ? { accessibilityHint: spoken } : {}
+		};
+	}
+	return {
+		...role.kind === "button"
+			? {
+				accessibilityRole: "button",
+				accessibilityState: {
+					...expanded === undefined
+						? {}
+						: {
+							selected: expanded, expanded
+						},
+					...role.disabled ? { disabled: true } : {}
+				}
+			}
+			: {},
+		...spoken ? { accessibilityValue: { text: spoken } } : {}
+	};
+}
+
 export function ExpandableEntry({
-	emblem, label, caption, danger = false, end, expanded, onToggle, onDismissed, chevron = ENTRY_CHEVRONS.EXPAND, highlighted = false, dimmed = false, children, testID
+	emblem, label, caption, danger = false, end, expanded, onToggle, onDismissed, chevron = ENTRY_CHEVRONS.EXPAND, highlighted = false, dimmed = false, role = { kind: "button" }, children, testID
 }: EntryHeadingProps & {
 	end?: ReactNode;
 	expanded: boolean;
@@ -1404,35 +1463,35 @@ export function ExpandableEntry({
 	chevron?: EntryChevron;
 	highlighted?: boolean;
 	dimmed?: boolean;
+	role?: EntryRole;
 	children?: ReactNode;
 	testID?: string;
 }): ReactNode {
 	const styles = useStyles();
 	const dismissal = useSheetDismissal(expanded, onDismissed);
-	const heading = <EntryHeading emblem={emblem} label={label} caption={caption} danger={danger} />;
+	const heading = (faded: boolean): ReactNode => <EntryHeading emblem={emblem} label={label} caption={caption} danger={danger} dimmed={faded} />;
 	return <View>
 		<Pressable
-			accessibilityRole="button"
 			accessibilityLabel={label}
-			accessibilityState={{
-				selected: expanded, expanded
-			}}
-			onPress={(): void => {
-				// A row which leads somewhere is heard like a tab; the others are heard by what they open or set.
-				if (chevron === ENTRY_CHEVRONS.FORWARD) {
-					Sounds.play("tab");
-				}
-				onToggle();
-			}}
+			{...entryAccessibility(role, chevron === ENTRY_CHEVRONS.EXPAND ? expanded : undefined, spokenText(caption, role.kind === "switch" ? null : end))}
+			{...role.kind === "statement"
+				? {}
+				: { onPress: (): void => {
+					// A row which leads somewhere is heard like a tab; the others are heard by what they open or set.
+					if (chevron === ENTRY_CHEVRONS.FORWARD) {
+						Sounds.play("tab");
+					}
+					onToggle();
+				} }}
 			style={({ pressed }): object[] => entryHeaderStyle(styles, {
-				expanded, highlighted, dimmed, compact: !emblem && !caption
-			}, pressed)}
+				expanded, highlighted, compact: !emblem && !caption
+			}, pressed && role.kind !== "statement")}
 		>
-			{heading}
+			{heading(dimmed && !expanded)}
 			{end}
 			<EntryChevronIcon chevron={chevron} />
 		</Pressable>
-		{dismissal.mounted && children ? <DetailSheet heading={heading} onClose={onToggle} testID={testID} dismissal={dismissal}>{children}</DetailSheet> : null}
+		{dismissal.mounted && children ? <DetailSheet heading={heading(false)} onClose={onToggle} testID={testID} dismissal={dismissal}>{children}</DetailSheet> : null}
 	</View>;
 }
 
@@ -1449,7 +1508,12 @@ export function Fact({
 	struck?: boolean;
 }): ReactNode {
 	const styles = useStyles();
-	return <View style={styles.fact}>
+	const plain = end === undefined || typeof end === "string";
+	return <View style={styles.fact} {...plain
+		? {
+			accessible: true, accessibilityLabel: label, accessibilityValue: { text: spokenText(end ?? value, unit && unitName(unit)) }
+		}
+		: {}}>
 		<TwemojiText containerStyle={styles.factLabelBox} textStyle={styles.factLabel}>{label}</TwemojiText>
 		{end !== undefined && typeof end !== "string"
 			? end
@@ -1489,6 +1553,11 @@ export function EntryRow({
 		{...testID === undefined ? {} : { testID }}
 		dimmed={disabled}
 		danger={danger}
+		role={onPress
+			? {
+				kind: "button", disabled
+			}
+			: { kind: "statement" }}
 		expanded={false}
 		onToggle={(): void => action?.()}
 		chevron={action ? ENTRY_CHEVRONS.FORWARD : ENTRY_CHEVRONS.NONE}
@@ -1534,7 +1603,7 @@ export function OptionRow({
 			onPress();
 		}}
 		style={({ pressed }): object[] => entryHeaderStyle(styles, {
-			expanded: false, highlighted: false, dimmed: false, compact: true
+			expanded: false, highlighted: false, compact: true
 		}, pressed)}
 	>
 		<EntryHeading emblem={emblem} label={label} />
@@ -1547,7 +1616,8 @@ export function OptionRow({
 const ANDROID_SWITCH = Platform.OS === "android" ? { thumbColor: BRAND_COLORS.white } : {};
 
 /**
- * A setting turned on or off, written like the rows around it: the whole line toggles it, not only the switch.
+ * A setting turned on or off, written like the rows around it: the whole line toggles it, not only the switch, and is the
+ * only one of the two a screen reader meets.
  * An unknown value, still on its way from the server, shows a spinner rather than a guess.
  */
 export function SwitchRow({
@@ -1581,7 +1651,8 @@ export function SwitchRow({
 		end={known
 			? <Switch
 				style={styles.switch}
-				accessibilityLabel={label}
+				accessibilityElementsHidden
+				importantForAccessibility="no-hide-descendants"
 				value={value}
 				disabled={disabled}
 				onValueChange={set}
@@ -1591,6 +1662,10 @@ export function SwitchRow({
 				{...ANDROID_SWITCH}
 			/>
 			: <ActivityIndicator size="small" color={colors.muted} />}
+		role={{
+			kind: "switch", on: value, disabled
+		}}
+		dimmed={disabled}
 		expanded={false}
 		onToggle={toggle}
 		chevron={ENTRY_CHEVRONS.NONE}
@@ -1623,7 +1698,7 @@ export function Gauge({
 	color: string;
 }): ReactNode {
 	const styles = useStyles();
-	return <View style={styles.gauge}>
+	return <View style={styles.gauge} accessible accessibilityLabel={label} accessibilityValue={{ text: value }}>
 		<View style={styles.gaugeTop}>
 			<TwemojiText containerStyle={styles.factLabelBox} textStyle={styles.factLabel}>{label}</TwemojiText>
 			<TwemojiText textStyle={styles.gaugeValue}>{value}</TwemojiText>
