@@ -33,6 +33,12 @@ import {
 const FULL_RATIO = 1;
 const PURSE_ICON_SIZE = 26;
 
+/** The figures the purse explains: the points give way to the energy on the island. */
+const PURSE_UNITS = {
+	SCORE: "score", ENERGY: "energy", ...AMOUNT_UNITS
+} as const;
+type PurseUnit = typeof PURSE_UNITS[keyof typeof PURSE_UNITS];
+
 const useStyles = createStyles(colors => ({
 	band: {
 		backgroundColor: colors.paper,
@@ -192,13 +198,13 @@ function Score({ score }: { score: number }): ReactNode {
 function PurseSheet({
 	units, onClose
 }: {
-	units: string[]; onClose: () => void;
+	units: PurseUnit[]; onClose: () => void;
 }): ReactNode {
 	return <QuestionSheet title={i18n.t("app:vitals.purse.title")} onClose={onClose} testID="purse-sheet">
 		<ExpandableList>{units.map(unit => <EntryRow
 			key={unit}
 			emblem={<TwemojiIcon emoji={AppIcons.getIcon(`unitValues.${unit}`)} size={PURSE_ICON_SIZE} />}
-			title={unit === "score" ? i18n.t("app:vitals.points") : unitName(unit)}
+			title={unit === PURSE_UNITS.SCORE ? i18n.t("app:vitals.points") : unitName(unit)}
 			subtitle={i18n.t(`app:vitals.purse.${unit}`)}
 		/>)}</ExpandableList>
 	</QuestionSheet>;
@@ -260,7 +266,7 @@ function VitalsBand({
 				style={({ pressed }) => [styles.wallet, pressed && styles.pressed]}
 			>{wallet.map(entry => <Chip key={entry.unit} {...entry} />)}</Pressable>
 		</Pressable>
-		{explained ? <PurseSheet units={[energy?.show ? "energy" : "score", ...wallet.map(({ unit }) => unit)]} onClose={(): void => setExplained(false)} /> : null}
+		{explained ? <PurseSheet units={[energy?.show ? PURSE_UNITS.ENERGY : PURSE_UNITS.SCORE, ...wallet.map(({ unit }) => unit)]} onClose={(): void => setExplained(false)} /> : null}
 	</>;
 }
 
