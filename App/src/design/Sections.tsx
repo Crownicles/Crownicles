@@ -1227,8 +1227,11 @@ function BannerLabel({
 	label: string; detail: string | undefined; quiet: boolean; danger: boolean;
 }): ReactNode {
 	const styles = useStyles();
+
+	// Large text shows all of it: the detail may name what is about to be sold.
+	const lines = useLargeText() ? {} : { numberOfLines: BANNER_LABEL_LINES };
 	return <View style={styles.bannerLabelBox}>
-		<TwemojiText textStyle={quiet ? [styles.bannerLabel, styles.bannerQuietLabel] : styles.bannerLabel} numberOfLines={BANNER_LABEL_LINES}>{label}</TwemojiText>
+		<TwemojiText textStyle={quiet ? [styles.bannerLabel, styles.bannerQuietLabel] : styles.bannerLabel} {...lines}>{label}</TwemojiText>
 		{detail
 			? <TwemojiText
 				textStyle={[
@@ -1236,7 +1239,7 @@ function BannerLabel({
 					danger && styles.bannerDangerDetail,
 					quiet && styles.bannerQuietDetail
 				]}
-				numberOfLines={BANNER_LABEL_LINES}
+				{...lines}
 			>{detail}</TwemojiText>
 			: null}
 	</View>;
