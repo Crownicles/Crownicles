@@ -158,27 +158,27 @@
     "confirmedScore": "**{emote:unitValues.score} Points gagnés :** {{score, number}}\n"
   },
   "lottery": {
-    "intro": "Vous croisez le chemin d'un homme qui vous interpelle. Curieux, vous vous arrêtez. Celui-ci vous propose de participer à un jeu de hasard qu'il a créé. Vous pouvez choisir entre plusieurs niveaux de récompense.",
+    "intro": "Au bord du chemin, un homme secoue des dés dans un gobelet et vous invite à tenter votre chance. La petite récompense se joue en un seul lancer, gratuitement. Pour la moyenne et la grande, la partie est bien plus longue. L'homme vous prévient aussi que la grande peut vous coûter de l'argent.",
     "choices": {
       "easy": "Petite récompense",
-      "medium": "Moyenne récompense",
-      "hard": "Grosse récompense"
+      "medium": "Récompense moyenne",
+      "hard": "Grande récompense"
     },
     "easy": {
-      "success": "Vous participez et réussissez à remporter un lot que l'homme vous remet avant de partir.",
-      "fail": "Vous perdez au jeu de l'homme. Cependant, la participation était gratuite. Vous décidez donc de reprendre votre route."
+      "success": "Vous lancez les dés, et le premier coup est le bon.",
+      "fail": "Vous lancez les dés, et rien de bon n'en sort. Au moins, la partie était gratuite."
     },
     "medium": {
-      "success": "Vous tentez votre chance et gagnez au jeu. L'homme vous récompense comme il se doit. Cependant, vous perdez **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "fail": "Vous participez au jeu de l'homme. Cependant, vous ne gagnez pas et repartez donc en espérant avoir plus de chance la prochaine fois. Participer à la loterie vous aura fait perdre **{{lostTimeDisplay}} {emote:clocks.10}**."
+      "success": "La partie est serrée, mais votre dernier lancer fait la différence. Vous avez joué pendant **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "Vous menez presque toute la partie, puis l'homme vous dépasse au dernier lancer. Vous avez joué pendant **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
     "hard": {
-      "success": "Vous gagnez au jeu de l'homme. En conséquence, celui-ci vous récompense gracieusement. Cependant, vous perdez **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "fail": "Vous saisissez votre chance. Malheureusement, vous ne gagnez pas, vous aurez peut-être plus de chance la prochaine fois. Participer à la loterie vous aura fait perdre **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "failWithMalus": "Vous misez une centaine de pièces au jeu de l'homme. Vous perdez cependant et repartez, dépité d'avoir perdu **{{money, number}}** {emote:unitValues.lostMoney}. Participer à la loterie vous aura de plus fait perdre **{{lostTimeDisplay}} {emote:clocks.10}**."
+      "success": "Les lancers s'enchaînent, et l'homme n'en revient pas : vous raflez le gros lot ! Vous avez joué pendant **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "L'homme gagne la partie, mais ne vous réclame rien. Vous avez joué pendant **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "failWithMalus": "L'homme gagne la partie et vous réclame **{{money, number}}** {emote:unitValues.lostMoney}. Vous avez joué pendant **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
-    "poor": "Vous tentez de vous jouer de l'attention de l'homme et misez une somme importante. Malheureusement pour vous, le commerçant doute de votre bonne foi, et incapable d'attester d'une quelconque richesse, vous êtes rejeté sans ménagement.",
-    "end": "Sans prêter plus d'attention à l'individu, vous continuez votre route.",
+    "poor": "Vous demandez à jouer la grande récompense. L'homme voit votre bourse presque vide, comprend que vous ne pourriez pas payer et vous chasse.",
+    "end": "Vous laissez l'homme à ses dés et reprenez votre route.",
     "rewardTypeText": {
       "xp": " Vous avez gagné **{{reward, number}} {emote:unitValues.xp}**.",
       "money": " Vous avez gagné **{{reward, number}} {emote:unitValues.money}** !",

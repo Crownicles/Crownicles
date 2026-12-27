@@ -158,22 +158,22 @@
     "fearful": "{emote:effects.{{affectionId}}} Só de ver o barco balançar, seu estômago embrulha: você não tem coragem de subir a bordo."
   },
   "lottery": {
-    "intro": "Você cruza o caminho de um homem que chama você. Na curiosidade, você para. Ele propõe que você participe de um jogo de azar criado por ele. Você pode escolher entre vários níveis de recompensa.",
+    "intro": "À beira do caminho, um homem sacode dados em um copo e convida você a tentar a sorte. A recompensa pequena é disputada em um único lance, de graça. Para a média e a grande, a partida é bem mais longa. O homem também avisa que a grande pode custar dinheiro a você.",
     "easy": {
-      "success": "Você participa e consegue ganhar um prêmio, que o homem entrega a você antes de ir embora.",
-      "fail": "Você perde no jogo do homem. No entanto, a participação era gratuita. Então você decide retomar seu caminho."
+      "success": "Você lança os dados, e o primeiro lance já é o certo.",
+      "fail": "Você lança os dados, e não sai nada de bom. Pelo menos a partida era de graça."
     },
     "medium": {
-      "success": "Você tenta a sorte e ganha o jogo. O homem recompensa você como se deve. No entanto, você perde **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "fail": "Você participa do jogo do homem. No entanto, não ganha e segue viagem esperando ter mais sorte da próxima vez. Participar da loteria fez você perder **{{lostTimeDisplay}} {emote:clocks.10}**."
+      "success": "A partida é disputada, mas seu último lance faz a diferença. Você jogou por **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "Você lidera quase toda a partida, mas o homem passa à frente no último lance. Você jogou por **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
     "hard": {
-      "success": "Você ganha no jogo do homem. Por isso, ele recompensa você generosamente. No entanto, você perde **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "fail": "Você agarra sua chance. Infelizmente, não ganha; talvez tenha mais sorte da próxima vez. Participar da loteria fez você perder **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "failWithMalus": "Você aposta uma centena de moedas no jogo do homem. No entanto, você perde e vai embora, com a frustração de ter perdido **{{money, number}}** {emote:unitValues.lostMoney}. Participar da loteria ainda fez você perder **{{lostTimeDisplay}} {emote:clocks.10}**."
+      "success": "Os lances se sucedem, e o homem não acredita no que vê: você leva o prêmio máximo! Você jogou por **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "O homem ganha a partida, mas não cobra nada de você. Você jogou por **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "failWithMalus": "O homem ganha a partida e cobra **{{money, number}}** {emote:unitValues.lostMoney} de você. Você jogou por **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
-    "poor": "Você tenta enganar a atenção do homem e aposta uma quantia alta. Para seu azar, o comerciante duvida da sua boa-fé e, como você não consegue comprovar riqueza alguma, ele dispensa você sem cerimônia.",
-    "end": "Sem dar mais atenção ao indivíduo, você continua seu caminho.",
+    "poor": "Você pede para jogar pela recompensa grande. O homem vê sua bolsa quase vazia, percebe que você não poderia pagar e manda você embora.",
+    "end": "Você deixa o homem com seus dados e segue seu caminho.",
     "rewardTypeText": {
       "xp": " Você ganhou **{{reward, number}} {emote:unitValues.xp}**.",
       "money": " Você ganhou **{{reward, number}} {emote:unitValues.money}**!",

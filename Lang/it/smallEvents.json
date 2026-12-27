@@ -158,22 +158,22 @@
     "fearful": "{emote:effects.{{affectionId}}} Al solo vedere la barca beccheggiare, vi si chiude lo stomaco: non osate salire a bordo."
   },
   "lottery": {
-    "intro": "Incrociate un uomo che vi chiama. Per curiosità, vi fermate. Vi propone di partecipare a un gioco d'azzardo di sua invenzione. Potete scegliere tra diversi livelli di ricompensa.",
+    "intro": "Sul ciglio del sentiero, un uomo agita dei dadi in un bicchiere e vi invita a tentare la fortuna. La piccola ricompensa si gioca con un solo lancio, gratis. Per la media e la grande, la partita è molto più lunga. L'uomo vi avverte anche che la grande può costarvi del denaro.",
     "easy": {
-      "success": "Partecipate e riuscite a vincere un premio, che l'uomo vi consegna prima di andarsene.",
-      "fail": "Perdete al gioco dell'uomo. Tuttavia, la partecipazione era gratuita. Decidete quindi di riprendere il vostro cammino."
+      "success": "Lanciate i dadi, e il primo tiro è quello buono.",
+      "fail": "Lanciate i dadi, e non ne esce niente di buono. Almeno la partita era gratuita."
     },
     "medium": {
-      "success": "Tentate la fortuna e vincete al gioco. L'uomo vi ricompensa a dovere. Tuttavia, perdete **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "fail": "Partecipate al gioco dell'uomo. Tuttavia, non vincete e ve ne andate sperando di essere più fortunati la prossima volta. Partecipare alla lotteria vi è costato **{{lostTimeDisplay}} {emote:clocks.10}**."
+      "success": "La partita è combattuta, ma il vostro ultimo lancio fa la differenza. Avete giocato per **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "Siete in testa per quasi tutta la partita, poi l'uomo vi supera all'ultimo lancio. Avete giocato per **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
     "hard": {
-      "success": "Vincete al gioco dell'uomo. Di conseguenza, lui vi ricompensa generosamente. Tuttavia, perdete **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "fail": "Cogliete l'occasione. Purtroppo non vincete, forse sarete più fortunati la prossima volta. Partecipare alla lotteria vi è costato **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "failWithMalus": "Puntate un centinaio di monete al gioco dell'uomo. Tuttavia perdete e ve ne andate, delusi per aver perso **{{money, number}}** {emote:unitValues.lostMoney}. Partecipare alla lotteria vi ha inoltre fatto perdere **{{lostTimeDisplay}} {emote:clocks.10}**."
+      "success": "I lanci si susseguono, e l'uomo non crede ai suoi occhi: vi aggiudicate il primo premio! Avete giocato per **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "L'uomo vince la partita, ma non vi chiede nulla. Avete giocato per **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "failWithMalus": "L'uomo vince la partita e vi chiede **{{money, number}}** {emote:unitValues.lostMoney}. Avete giocato per **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
-    "poor": "Cercate di prendervi gioco dell'attenzione dell'uomo e puntate una somma importante. Purtroppo per voi, il mercante dubita della vostra buona fede e, dato che non potete dimostrare di possedere alcuna ricchezza, vi respinge senza tanti complimenti.",
-    "end": "Senza prestare ulteriore attenzione all'individuo, continuate per la vostra strada.",
+    "poor": "Chiedete di giocare per la grande ricompensa. L'uomo vede la vostra borsa quasi vuota, capisce che non potreste pagare e vi caccia via.",
+    "end": "Lasciate l'uomo ai suoi dadi e riprendete il cammino.",
     "rewardTypeText": {
       "xp": " Avete guadagnato **{{reward, number}} {emote:unitValues.xp}**.",
       "money": " Avete guadagnato **{{reward, number}} {emote:unitValues.money}**!",

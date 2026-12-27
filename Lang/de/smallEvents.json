@@ -158,22 +158,22 @@
     "fearful": "{emote:effects.{{affectionId}}} Schon beim Anblick des schaukelnden Schiffes krampft sich Ihr Magen zusammen: Sie trauen sich nicht an Bord."
   },
   "lottery": {
-    "intro": "Sie begegnen einem Mann, der Sie anspricht. Neugierig bleiben Sie stehen. Er lädt Sie zu einem Glücksspiel ein, das er selbst erfunden hat. Sie können zwischen mehreren Gewinnstufen wählen.",
+    "intro": "Am Wegesrand schüttelt ein Mann Würfel in einem Becher und lädt Sie ein, Ihr Glück zu versuchen. Um die kleine Belohnung spielen Sie mit einem einzigen Wurf, und das kostenlos. Bei der mittleren und der großen dauert die Partie viel länger. Der Mann warnt Sie auch, dass die große Sie Geld kosten kann.",
     "easy": {
-      "success": "Sie nehmen teil und schaffen es, einen Preis zu gewinnen, den der Mann Ihnen überreicht, bevor er geht.",
-      "fail": "Sie verlieren beim Spiel des Mannes. Die Teilnahme war jedoch kostenlos. Sie beschließen daher, Ihre Reise fortzusetzen."
+      "success": "Sie werfen die Würfel, und gleich der erste Wurf ist der richtige.",
+      "fail": "Sie werfen die Würfel, und es kommt nichts Gutes dabei heraus. Wenigstens war die Partie kostenlos."
     },
     "medium": {
-      "success": "Sie versuchen Ihr Glück und gewinnen das Spiel. Der Mann belohnt Sie angemessen. Allerdings verlieren Sie **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "fail": "Sie nehmen am Spiel des Mannes teil. Sie gewinnen jedoch nicht und ziehen weiter in der Hoffnung, beim nächsten Mal mehr Glück zu haben. Durch die Teilnahme an der Lotterie haben Sie **{{lostTimeDisplay}} {emote:clocks.10}** verloren."
+      "success": "Die Partie ist knapp, aber Ihr letzter Wurf macht den Unterschied. Sie haben **{{lostTimeDisplay}} {emote:clocks.10}** lang gespielt.",
+      "fail": "Sie führen fast die ganze Partie, dann überholt der Mann Sie beim letzten Wurf. Sie haben **{{lostTimeDisplay}} {emote:clocks.10}** lang gespielt."
     },
     "hard": {
-      "success": "Sie gewinnen beim Spiel des Mannes. Dafür belohnt er Sie großzügig. Allerdings verlieren Sie **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "fail": "Sie nutzen Ihre Chance. Leider gewinnen Sie nicht, vielleicht haben Sie beim nächsten Mal mehr Glück. Durch die Teilnahme an der Lotterie haben Sie **{{lostTimeDisplay}} {emote:clocks.10}** verloren.",
-      "failWithMalus": "Sie setzen beim Spiel des Mannes rund hundert Münzen ein. Sie verlieren jedoch und ziehen niedergeschlagen weiter, weil Sie **{{money, number}}** {emote:unitValues.lostMoney} verloren haben. Durch die Teilnahme an der Lotterie haben Sie außerdem **{{lostTimeDisplay}} {emote:clocks.10}** verloren."
+      "success": "Wurf folgt auf Wurf, und der Mann traut seinen Augen nicht: Sie räumen den Hauptgewinn ab! Sie haben **{{lostTimeDisplay}} {emote:clocks.10}** lang gespielt.",
+      "fail": "Der Mann gewinnt die Partie, verlangt aber nichts von Ihnen. Sie haben **{{lostTimeDisplay}} {emote:clocks.10}** lang gespielt.",
+      "failWithMalus": "Der Mann gewinnt die Partie und verlangt **{{money, number}}** {emote:unitValues.lostMoney} von Ihnen. Sie haben **{{lostTimeDisplay}} {emote:clocks.10}** lang gespielt."
     },
-    "poor": "Sie versuchen, die Aufmerksamkeit des Mannes auszutricksen, und setzen eine hohe Summe. Zu Ihrem Pech zweifelt der Händler an Ihrer Ehrlichkeit, und da Sie keinerlei Reichtum nachweisen können, werden Sie unsanft fortgejagt.",
-    "end": "Ohne der Person weitere Beachtung zu schenken, setzen Sie Ihren Weg fort.",
+    "poor": "Sie möchten um die große Belohnung spielen. Der Mann sieht Ihren fast leeren Geldbeutel, begreift, dass Sie nicht zahlen könnten, und jagt Sie fort.",
+    "end": "Sie überlassen den Mann seinen Würfeln und setzen Ihren Weg fort.",
     "rewardTypeText": {
       "xp": " Sie haben **{{reward, number}} {emote:unitValues.xp}** gewonnen.",
       "money": " Sie haben **{{reward, number}} {emote:unitValues.money}** gewonnen!",

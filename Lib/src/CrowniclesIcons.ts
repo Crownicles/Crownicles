@@ -2812,7 +2812,7 @@ export const CrowniclesIcons: {
 		accept: "✅",
 		refuse: "❌",
 		lottery: {
-			easy: "🪙",
+			easy: "👛",
 			medium: "💵",
 			hard: "💰"
 		},

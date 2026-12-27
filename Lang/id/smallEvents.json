@@ -158,27 +158,27 @@
     "confirmedScore": "**{emote:unitValues.score} Poin didapat:** {{score, number}}\n"
   },
   "lottery": {
-    "intro": "Kamu berpapasan dengan seorang pria yang memanggilmu. Penasaran, kamu berhenti. Ia mengajakmu mengikuti permainan untung-untungan ciptaannya. Kamu bisa memilih di antara beberapa tingkat hadiah.",
+    "intro": "Di tepi jalan, seorang pria mengocok dadu dalam sebuah cangkir dan mengajakmu mencoba peruntungan. Hadiah kecil dimainkan dengan sekali lempar, gratis. Untuk hadiah sedang dan besar, permainannya jauh lebih lama. Pria itu juga memperingatkan bahwa hadiah besar bisa membuatmu kehilangan uang.",
     "choices": {
       "easy": "Hadiah kecil",
       "medium": "Hadiah sedang",
       "hard": "Hadiah besar"
     },
     "easy": {
-      "success": "Kamu ikut dan berhasil memenangkan hadiah, yang diserahkan pria itu sebelum pergi.",
-      "fail": "Kamu kalah dalam permainan pria itu. Namun, ikutnya gratis. Jadi kamu memutuskan untuk melanjutkan perjalanan."
+      "success": "Kamu melempar dadu, dan lemparan pertama langsung jitu.",
+      "fail": "Kamu melempar dadu, dan hasilnya tidak bagus. Setidaknya permainannya gratis."
     },
     "medium": {
-      "success": "Kamu mencoba peruntungan dan memenangkan permainan. Pria itu memberimu hadiah sebagaimana mestinya. Namun, kamu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "fail": "Kamu ikut permainan pria itu. Namun, kamu tidak menang, lalu pergi sambil berharap lebih beruntung lain kali. Ikut undian ini membuatmu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**."
+      "success": "Permainannya ketat, tetapi lemparan terakhirmu menjadi penentu. Kamu bermain selama **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "Kamu unggul hampir sepanjang permainan, lalu pria itu menyusulmu pada lemparan terakhir. Kamu bermain selama **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
     "hard": {
-      "success": "Kamu memenangkan permainan pria itu. Maka ia memberimu hadiah dengan murah hati. Namun, kamu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "fail": "Kamu mengambil kesempatan itu. Sayangnya, kamu tidak menang, mungkin lain kali kamu lebih beruntung. Ikut undian ini membuatmu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "failWithMalus": "Kamu mempertaruhkan sekitar seratus koin dalam permainan pria itu. Namun kamu kalah dan pergi dengan kesal karena kehilangan **{{money, number}}** {emote:unitValues.lostMoney}. Ikut undian ini juga membuatmu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**."
+      "success": "Lemparan demi lemparan berlalu, dan pria itu tak percaya: kamu meraih hadiah utama! Kamu bermain selama **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "Pria itu memenangkan permainan, tetapi tidak meminta apa pun darimu. Kamu bermain selama **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "failWithMalus": "Pria itu memenangkan permainan dan menagihmu **{{money, number}}** {emote:unitValues.lostMoney}. Kamu bermain selama **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
-    "poor": "Kamu mencoba mengakali perhatian pria itu dan mempertaruhkan jumlah yang besar. Sayangnya, si pedagang meragukan niat baikmu, dan karena tak bisa membuktikan bahwa kamu punya harta apa pun, kamu diusir tanpa basa-basi.",
-    "end": "Tanpa menghiraukan orang itu lagi, kamu melanjutkan perjalanan.",
+    "poor": "Kamu meminta bermain untuk hadiah besar. Pria itu melihat kantong uangmu hampir kosong, sadar kamu tidak akan bisa membayar, lalu mengusirmu.",
+    "end": "Kamu meninggalkan pria itu dengan dadunya dan melanjutkan perjalanan.",
     "rewardTypeText": {
       "xp": " Kamu mendapat **{{reward, number}} {emote:unitValues.xp}**.",
       "money": " Kamu mendapat **{{reward, number}} {emote:unitValues.money}**!",
