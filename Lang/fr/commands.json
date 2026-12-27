@@ -3019,7 +3019,8 @@
       "attacker": "{emote:unitValues.attack} | **Attaquant : {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Défenseur : {{pseudo}}**\n",
       "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}",
-      "affectedStat": " {emote:effects.{{affectionId}}}"
+      "affectedStat": " {emote:effects.{{affectionId}}}",
+      "alteration": "\n{emote:fightActions.{{alteration}}} **$t(models:fight_actions.{{alteration}}.stateName)** : $t(models:fight_actions.{{alteration}}.stateEffect)"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} et {{player2}} terminent leur combat sur une égalité !**\n\n",

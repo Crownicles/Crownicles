@@ -17,7 +17,7 @@ describe("a fight for a screen reader", () => {
 			stats: {
 				power: 21, maxEnergy: 998, attack: 1, defense: 1, speed: 1, breath: 5, maxBreath: 12, breathRegen: 3
 			}
-		} as FightFighter)).toBe("Énergie 21 / 998 · Souffle 5 / 12 · Essoufflé");
+		} as FightFighter)).toBe("Énergie 21 / 998 · Souffle 5 / 12 · Essoufflé · Doit reprendre son souffle");
 	});
 
 	it("tells who strikes and who loses how much", () => {

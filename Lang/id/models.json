@@ -239,6 +239,8 @@
       "name_other": "Aura abisal"
     },
     "alliesArePresent": {
+      "stateName": "Diserbu",
+      "stateEffect": "Terluka oleh sekutu lawan",
       "name": "diserang para sekutu lawan",
       "new": "menjadi korban para sekutu lawannya.",
       "active": "terkena serangan para sekutu lawannya."
@@ -265,12 +267,16 @@
       "success": "dibantu oleh **{{petNickname}}** yang memutuskan untuk menggigit lawannya dengan ganas."
     },
     "bleeding": {
+      "stateName": "Berdarah",
+      "stateEffect": "Kehilangan energi, istirahat menghentikannya",
       "name": "berdarah",
       "new": "berdarah.",
       "active": "berdarah.",
       "stop": "tidak berdarah lagi."
     },
     "blind": {
+      "stateName": "Buta",
+      "stateEffect": "Jarang bertindak, sangat lambat",
       "name": "buta",
       "new": "dibutakan.",
       "active": "dibutakan dan menyerang membabi buta ke segala arah.",
@@ -314,6 +320,8 @@
       "success": "dibantu oleh **{{petNickname}}** yang membangun bendungan untuk melindungi majikannya."
     },
     "burned": {
+      "stateName": "Terbakar",
+      "stateEffect": "Kehilangan energi",
       "name": "terbakar",
       "new": "terbakar.",
       "active": "kesakitan karena luka bakarnya.",
@@ -402,6 +410,8 @@
       "name_other": "Serangan gada"
     },
     "concentrated": {
+      "stateName": "Terkonsentrasi",
+      "stateEffect": "Serangan berikutnya lebih kuat",
       "name": "terkonsentrasi",
       "new": "memusatkan kekuatannya. `Bonus kerusakan aktif`",
       "active": "memusatkan kekuatannya.",
@@ -415,6 +425,8 @@
       "name_other": "Konsentrasi"
     },
     "confused": {
+      "stateName": "Bingung",
+      "stateEffect": "Sering bertindak acak",
       "name": "bingung",
       "new": "kebingungan.",
       "active": "kebingungan.",
@@ -450,6 +462,8 @@
       "name_other": "Serangan pecahan kristal"
     },
     "cursed": {
+      "stateName": "Terkutuk",
+      "stateEffect": "Terluka saat kutukan berakhir",
       "name": "terkutuk",
       "new": "terkena kutukan...",
       "active": "terkena kutukan...",
@@ -467,6 +481,8 @@
       "name_other": "Mantra maut"
     },
     "cursedByTheSea": {
+      "stateName": "Dikutuk laut",
+      "stateEffect": "Terluka lalu tenggelam di akhir",
       "name": "dikutuk laut",
       "new": "dikutuk oleh laut...",
       "active": "dikutuk oleh laut...",
@@ -498,6 +514,8 @@
       "name_other": "Air bah"
     },
     "dirty": {
+      "stateName": "Menjijikkan",
+      "stateEffect": "Serangan sedikit lebih kuat",
       "name": "menjijikkan",
       "new": "benar-benar menjijikkan, serangannya jadi makin kuat.",
       "active": "menjijikkan.",
@@ -566,6 +584,8 @@
       "success": "disembuhkan dari luka bakarnya oleh **{{petNickname}}**."
     },
     "frozen": {
+      "stateName": "Beku",
+      "stateEffect": "Kehilangan energi, sangat lambat",
       "name": "beku",
       "active": "membeku.",
       "stop": "tidak beku lagi."
@@ -582,6 +602,8 @@
       "name_other": "Serangan ciuman beku"
     },
     "full": {
+      "stateName": "Kenyang",
+      "stateEffect": "Tidak bisa bertindak",
       "name": "kenyang dan sembuh dari efek statusmu",
       "new": "kekenyangan dan harus beristirahat. `Kecepatan: 0`",
       "active": "kekenyangan dan harus beristirahat.",
@@ -699,6 +721,8 @@
       "name_other": "Serangan intens"
     },
     "blackCorrosion": {
+      "stateName": "Terkorosi",
+      "stateEffect": "Kehilangan energi, lebih kuat dan cepat",
       "name": "terkorosi",
       "new": "terkorosi.",
       "active": "digerogoti korosi hitam.",
@@ -759,10 +783,14 @@
       "name": "tanpa serangan"
     },
     "outOfBreath": {
+      "stateName": "Kehabisan napas",
+      "stateEffect": "Harus mengatur napas",
       "active": "terlalu kehabisan napas untuk menyerang dan harus menarik napas dulu.",
       "name": "kehabisan napas"
     },
     "outrage": {
+      "stateName": "Marah",
+      "stateEffect": "Serangan ganda, pertahanan sangat lemah",
       "name": "marah",
       "new": "sedang marah.",
       "active": "sedang marah.",
@@ -780,6 +808,8 @@
       "name_other": "Serangan kawanan"
     },
     "paralyzed": {
+      "stateName": "Lumpuh",
+      "stateEffect": "Kecepatan nol, bisa kehilangan giliran",
       "name": "lumpuh",
       "new": "lumpuh.",
       "active": "lumpuh.",
@@ -817,6 +847,8 @@
       "name_other": "Pembatuan"
     },
     "petrified": {
+      "stateName": "Membatu",
+      "stateEffect": "Tidak bisa bertindak, pertahanan ganda",
       "name": "membatu",
       "new": "membatu.",
       "noAction": "membatu dan tidak mampu menyerang.",
@@ -836,6 +868,8 @@
       "success": "dibantu oleh **{{petNickname}}** yang mencapit lawan dengan capit kecilnya."
     },
     "poisoned": {
+      "stateName": "Keracunan",
+      "stateEffect": "Kehilangan energi",
       "name": "keracunan",
       "new": "keracunan.",
       "active": "menderita karena keracunan.",
@@ -871,6 +905,8 @@
       "success": "dilindungi dari hawa dingin oleh **{{petNickname}}**."
     },
     "protected": {
+      "stateName": "Terlindungi",
+      "stateEffect": "Pertahanan lebih kuat",
       "name": "terlindungi",
       "new": "terlindungi.",
       "active": "terlindungi.",
@@ -988,6 +1024,8 @@
       "name_other": "Serangan hantaman"
     },
     "sleeping": {
+      "stateName": "Tertidur",
+      "stateEffect": "Tidak bisa bertindak, memulihkan energi",
       "name": "tertidur",
       "new": "tertidur.",
       "active": "tidur nyenyak.",
@@ -998,6 +1036,8 @@
       "success": "dibantu oleh **{{petNickname}}** yang meluncur di atas tanah sampai menabrak lawan."
     },
     "slowed": {
+      "stateName": "Melambat",
+      "stateEffect": "Sangat lambat",
       "name": "melambat",
       "new": "melambat.",
       "active": "melambat.",
@@ -1016,6 +1056,8 @@
       "success": "dibantu oleh **{{petNickname}}** yang melempar bola salju ke arah lawan."
     },
     "soaked": {
+      "stateName": "Basah kuyup",
+      "stateEffect": "Lebih lambat, pertahanan berkurang",
       "name": "basah kuyup",
       "new": "basah kuyup.",
       "active": "basah kuyup.",
@@ -1066,18 +1108,24 @@
       "name_other": "Kulit batu"
     },
     "stunned": {
+      "stateName": "Pusing",
+      "stateEffect": "Bisa kehilangan giliran",
       "name": "pusing",
       "active": "sedang pusing.",
       "noAction": "sedang pusing dan tidak mampu menyerang.",
       "stop": "tidak pusing lagi."
     },
     "tetanized": {
+      "stateName": "Kaku ketakutan",
+      "stateEffect": "Statistik sangat berkurang",
       "name": "kaku ketakutan",
       "new": "kaku ketakutan, gerakannya menjadi canggung dan ragu-ragu.",
       "active": "masih kaku ketakutan, tubuhnya menolak bergerak seperti biasa.",
       "stop": "kembali tenang dan tidak kaku ketakutan lagi."
     },
     "submerged": {
+      "stateName": "Tenggelam",
+      "stateEffect": "Sangat lambat, kehilangan napas",
       "name": "tenggelam",
       "new": "tenggelam.",
       "active": "tenggelam dan sulit bernapas.",
@@ -1092,6 +1140,8 @@
       "success": "meminta bantuan **{{petNickname}}** yang, karena tidak tahu harus berbuat apa, memutuskan untuk menelan lawannya bulat-bulat."
     },
     "swallowed": {
+      "stateName": "Tertelan",
+      "stateEffect": "Tidak bisa bertindak",
       "name": "tertelan",
       "new": "tertelan.",
       "noAction": "berada di dalam perut dan tidak bisa menyerang.",
@@ -1103,6 +1153,8 @@
       "name_other": "Serangan sabetan ekor"
     },
     "targeted": {
+      "stateName": "Diincar",
+      "stateEffect": "Terluka saat bumerang kembali",
       "name": "diincar bumerang",
       "new": "melihat bumerang berputar-putar di kejauhan.",
       "stop": "tidak diincar bumerang lagi.",
@@ -1156,6 +1208,8 @@
       "name_other": "Serangan embusan air"
     },
     "weak": {
+      "stateName": "Lemah",
+      "stateEffect": "Serangan sangat berkurang",
       "name": "lemah",
       "new": "melemah.",
       "active": "melemah.",

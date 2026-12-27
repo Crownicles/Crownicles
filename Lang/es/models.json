@@ -453,6 +453,8 @@
       "name_other": "Auras abisales"
     },
     "alliesArePresent": {
+      "stateName": "Acosado",
+      "stateEffect": "Herido por los aliados rivales",
       "name": "víctima de los aliados",
       "new": "cae víctima de los aliados de su oponente.",
       "active": "sufre ataques de los aliados de su oponente."
@@ -479,12 +481,16 @@
       "success": "es ayudado por **{{petNickname}}** que decide morder con fuerza a su oponente."
     },
     "bleeding": {
+      "stateName": "Sangrado",
+      "stateEffect": "Pierde energía, el descanso lo detiene",
       "name": "sangrando",
       "new": "sangra.",
       "active": "sangra.",
       "stop": "ya no sangra."
     },
     "blind": {
+      "stateName": "Ciego",
+      "stateEffect": "Rara vez actúa, muy lento",
       "name": "ciego",
       "new": "está cegado.",
       "active": "está cegado y golpea al azar a su alrededor.",
@@ -528,6 +534,8 @@
       "success": "es ayudado por **{{petNickname}}** que construye una presa para proteger a su amo."
     },
     "burned": {
+      "stateName": "Quemado",
+      "stateEffect": "Pierde energía",
       "name": "quemado",
       "new": "sufre quemaduras.",
       "active": "sufre por sus quemaduras.",
@@ -616,6 +624,8 @@
       "name_other": "Ataques con garrote"
     },
     "concentrated": {
+      "stateName": "Concentrado",
+      "stateEffect": "Próximo ataque más fuerte",
       "name": "concentrado",
       "new": "concentra su poder. `Aumento de daño activo`",
       "active": "concentra su poder.",
@@ -629,6 +639,8 @@
       "name_other": "Concentraciones"
     },
     "confused": {
+      "stateName": "Confundido",
+      "stateEffect": "Suele actuar al azar",
       "name": "confundido",
       "new": "está confundido.",
       "active": "está confundido.",
@@ -664,6 +676,8 @@
       "name_other": "Ataques con fragmentos de cristal"
     },
     "cursed": {
+      "stateName": "Maldito",
+      "stateEffect": "Herido cuando acaba la maldición",
       "name": "maldito",
       "new": "está maldito...",
       "active": "está maldito...",
@@ -681,6 +695,8 @@
       "name_other": "Hechizos mortales"
     },
     "cursedByTheSea": {
+      "stateName": "Condenado por el mar",
+      "stateEffect": "Herido y sumergido al final",
       "name": "condenado por el mar",
       "new": "está condenado por el mar...",
       "active": "está condenado por el mar...",
@@ -712,6 +728,8 @@
       "name_other": "Diluvios"
     },
     "dirty": {
+      "stateName": "Repugnante",
+      "stateEffect": "Ataque algo más fuerte",
       "name": "repugnante",
       "new": "está absolutamente repugnante, lo que refuerza sus ataques.",
       "active": "está repugnante.",
@@ -780,6 +798,8 @@
       "success": "es curado de sus quemaduras por **{{petNickname}}**."
     },
     "frozen": {
+      "stateName": "Congelado",
+      "stateEffect": "Pierde energía, muy lento",
       "name": "congelado",
       "active": "está congelado.",
       "stop": "ya no está congelado."
@@ -796,6 +816,8 @@
       "name_other": "Ataques de beso helado"
     },
     "full": {
+      "stateName": "Saciado",
+      "stateEffect": "No puede actuar",
       "name": "lleno y curado de sus alteraciones",
       "new": "está lleno y necesita descansar. `Velocidad: 0`",
       "active": "está lleno y necesita descansar.",
@@ -913,6 +935,8 @@
       "name_other": "Ataques intensos"
     },
     "blackCorrosion": {
+      "stateName": "Corroído",
+      "stateEffect": "Pierde energía, más fuerte y rápido",
       "name": "corroído",
       "new": "está corroído.",
       "active": "está corroído por la corrosión negra.",
@@ -973,10 +997,14 @@
       "name": "ningún ataque"
     },
     "outOfBreath": {
+      "stateName": "Sin aliento",
+      "stateEffect": "Debe recuperar el aliento",
       "active": "está demasiado agotado para atacar y tiene que recuperar el aliento.",
       "name": "sin aliento"
     },
     "outrage": {
+      "stateName": "Enfadado",
+      "stateEffect": "Ataque doble, defensa muy baja",
       "name": "enfadado",
       "new": "está enfadado.",
       "active": "está enfadado.",
@@ -994,6 +1022,8 @@
       "name_other": "Ataques de manada"
     },
     "paralyzed": {
+      "stateName": "Paralizado",
+      "stateEffect": "Velocidad nula, puede perder el turno",
       "name": "paralizado",
       "new": "está paralizado.",
       "active": "está paralizado.",
@@ -1031,6 +1061,8 @@
       "name_other": "Petrificaciones"
     },
     "petrified": {
+      "stateName": "Petrificado",
+      "stateEffect": "No puede actuar, defensa doble",
       "name": "petrificado",
       "new": "está petrificado.",
       "noAction": "queda petrificado e incapaz de atacar.",
@@ -1050,6 +1082,8 @@
       "success": "es ayudado por **{{petNickname}}** que pellizca a su oponente con sus pequeñas pinzas."
     },
     "poisoned": {
+      "stateName": "Envenenado",
+      "stateEffect": "Pierde energía",
       "name": "envenenado",
       "new": "está envenenado.",
       "active": "sufre por su envenenamiento.",
@@ -1085,6 +1119,8 @@
       "success": "está protegido del frío por **{{petNickname}}**."
     },
     "protected": {
+      "stateName": "Protegido",
+      "stateEffect": "Defensa reforzada",
       "name": "protegido",
       "new": "está protegido.",
       "active": "está protegido.",
@@ -1202,6 +1238,8 @@
       "name_other": "Ataques de impacto"
     },
     "sleeping": {
+      "stateName": "Dormido",
+      "stateEffect": "No puede actuar, recupera energía",
       "name": "dormido",
       "new": "está dormido.",
       "active": "está profundamente dormido.",
@@ -1212,6 +1250,8 @@
       "success": "es ayudado por **{{petNickname}}** que se desliza por el suelo hasta chocar con su oponente."
     },
     "slowed": {
+      "stateName": "Ralentizado",
+      "stateEffect": "Muy lento",
       "name": "ralentizado",
       "new": "queda ralentizado.",
       "active": "está ralentizado.",
@@ -1230,6 +1270,8 @@
       "success": "es ayudado por **{{petNickname}}** que lanza una bola de nieve a su oponente."
     },
     "soaked": {
+      "stateName": "Empapado",
+      "stateEffect": "Más lento, defensa reducida",
       "name": "empapado",
       "new": "está empapado.",
       "active": "está empapado.",
@@ -1280,18 +1322,24 @@
       "name_other": "Pieles de roca"
     },
     "stunned": {
+      "stateName": "Aturdido",
+      "stateEffect": "Puede perder el turno",
       "name": "aturdido",
       "active": "está aturdido.",
       "noAction": "está aturdido y no puede atacar.",
       "stop": "ya no está aturdido."
     },
     "tetanized": {
+      "stateName": "Paralizado de miedo",
+      "stateEffect": "Estadísticas muy reducidas",
       "name": "paralizado por el miedo",
       "new": "está paralizado por el miedo, y sus movimientos se vuelven torpes y vacilantes.",
       "active": "sigue paralizado por el miedo, su cuerpo se niega a responder con normalidad.",
       "stop": "vuelve en sí y ya no está paralizado por el miedo."
     },
     "submerged": {
+      "stateName": "Sumergido",
+      "stateEffect": "Muy lento, pierde aliento",
       "name": "sumergido",
       "new": "está sumergido.",
       "active": "está sumergido y apenas puede respirar.",
@@ -1306,6 +1354,8 @@
       "success": "pide ayuda a **{{petNickname}}** que, sin saber qué hacer, decide tragarse entero a su oponente."
     },
     "swallowed": {
+      "stateName": "Tragado",
+      "stateEffect": "No puede actuar",
       "name": "tragado",
       "new": "ha sido tragado.",
       "noAction": "está en un estómago y no puede atacar.",
@@ -1317,6 +1367,8 @@
       "name_other": "Ataques de coletazo"
     },
     "targeted": {
+      "stateName": "En el punto de mira",
+      "stateEffect": "Herido cuando vuelve el bumerán",
       "name": "objetivo de un bumerán",
       "new": "mira cómo el bumerán gira a lo lejos.",
       "stop": "ya no es objetivo de un bumerán.",
@@ -1370,6 +1422,8 @@
       "name_other": "Ataques de ráfaga acuosa"
     },
     "weak": {
+      "stateName": "Debilitado",
+      "stateEffect": "Ataque muy reducido",
       "name": "debilitado",
       "new": "queda debilitado.",
       "active": "está debilitado.",

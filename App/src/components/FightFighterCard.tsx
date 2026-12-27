@@ -23,14 +23,14 @@ import {
 	SectionHeader, StoryNote
 } from "@/src/design/Primitives";
 import {
-	fighterDisplayName, fighterSubtitle, fightActionName
+	alterationSentence, alterationState, fighterDisplayName, fighterSubtitle, fightActionName
 } from "@/src/display/Fight";
 import { fighterState } from "@/src/display/FightSpeech";
 import { fightVictim } from "@/src/display/FightExchange";
 import { petShortField } from "@/src/display/PetDisplay";
 import { formatNumber } from "@/src/display/Amounts";
 import {
-	affectionIcon, capitalized
+	affectionIcon
 } from "@/src/display/Affections";
 import { FIGHTER_CARD_PADDING } from "@/src/display/FightStageLayout";
 import {
@@ -84,11 +84,12 @@ const useStyles = createStyles(colors => ({
 		flex: 1, fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.sectionHeader, lineHeight: 20, color: colors.ink
 	},
 	alteration: {
-		flexDirection: "row", alignItems: "center", gap: Theme.spacing.xs, flexShrink: 1
+		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm, paddingVertical: Theme.spacing.xs, paddingHorizontal: Theme.spacing.sm, borderRadius: Theme.radius / 2, backgroundColor: colors.blueWash
 	},
-	alterationName: {
-		flexShrink: 1, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.redInk
+	alterationText: {
+		flex: 1, fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.ink
 	},
+	alterationName: { fontFamily: Theme.fonts.bold },
 	classLabel: {
 		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: 16, color: colors.muted
 	},
@@ -141,13 +142,20 @@ const ENERGY_TRACK_HEIGHT = 12;
 /** The energy a blow took stays in red behind what is left, long enough to be seen. */
 const ENERGY_LOSS_HOLD_MS = 500;
 
-/** The state the fighter is in, named next to them: it explains the figures below. */
-function AlterationMark({ alteration }: { alteration: string }): ReactNode {
+/** The state the fighter is in and what it does, under the figures it explains, for as long as it lasts. */
+function AlterationBand({
+	alteration, side
+}: {
+	alteration: string; side: string;
+}): ReactNode {
 	const styles = useStyles();
 	const icon = AppIcons.getIconOrNull(`fightActions.${alteration}`);
-	return <View style={styles.alteration}>
-		{icon ? <TwemojiIcon emoji={icon} size={15} /> : null}
-		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.alterationName} numberOfLines={1}>{capitalized(fightActionName(alteration))}</Text>
+	const {
+		name, effect
+	} = alterationState(alteration);
+	return <View style={styles.alteration} testID={`fight-alteration-${side}`}>
+		{icon ? <TwemojiIcon emoji={icon} size={18} /> : null}
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.alterationText}><Text style={styles.alterationName}>{name}</Text>{effect ? `  ${effect}` : ""}</Text>
 	</View>;
 }
 
@@ -184,7 +192,6 @@ function FighterIdentity({ fighter }: { fighter: FightFighter }): ReactNode {
 	return <View style={styles.identity}>
 		<View style={styles.nameRow}>
 			<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.name} numberOfLines={1}>{fighterDisplayName(fighter)}</Text>
-			{fighter.alteration ? <AlterationMark alteration={fighter.alteration} /> : null}
 			<Info size={15} color={colors.muted} />
 		</View>
 		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.classLabel} numberOfLines={1}>{fighterSubtitle(fighter)}</Text>
@@ -281,7 +288,7 @@ function FighterStats({
 				value: fighter.stats.breath, max: fighter.stats.maxBreath
 			})} unit="breath" />
 			<Fact label={i18n.t("app:arena.stats.breathRegen")} value={`+${formatNumber(fighter.stats.breathRegen)}`} unit="breath" />
-			{fighter.alteration ? <Fact label={i18n.t("app:arena.effects.newAlteration")} value={fightActionName(fighter.alteration)} /> : null}
+			{fighter.alteration ? <Fact label={i18n.t("app:arena.effects.newAlteration")} value={alterationSentence(fighter.alteration)} /> : null}
 			{fighter.glory === undefined ? null : <Fact label={i18n.t("app:arena.glory")} value={formatNumber(fighter.glory)} unit="glory" />}
 			{pet ? <Fact label={i18n.t("app:arena.pet")} value={petShortField(pet)} /> : null}
 		</ExpandableList>
@@ -313,6 +320,7 @@ export function FightFighterCard({
 			</View>
 			<EnergyMeter fighter={fighter} reducedMotion={animation.reducedMotion} />
 			<BreathMeter fighter={fighter} />
+			{fighter.alteration ? <AlterationBand alteration={fighter.alteration} side={side} /> : null}
 		</Pressable>
 		{expanded ? <FighterStats fighter={fighter} pet={pet} affection={affection} actions={actions} onClose={(): void => setExpanded(false)} /> : null}
 	</View>;

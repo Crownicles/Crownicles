@@ -11,6 +11,7 @@ import {
 	affectionName, capitalized
 } from "@/src/display/Affections";
 import { fightAffectionShare } from "@/src/display/FightAffections";
+import { joinFacts } from "@/src/display/Facts";
 import { petName } from "@/src/display/PetDisplay";
 
 const DESCRIPTIVE_STATUSES = new Set([
@@ -63,6 +64,23 @@ export function fightActionName(actionId: string): string {
 	return i18n.t(`models:fight_actions.${actionId}.name`, {
 		count: 1, defaultValue: i18n.t("app:arena.action")
 	});
+}
+
+/** The state a fighter is in and what it does to them, in a few words; a server of before these texts only has the name. */
+export function alterationState(alterationId: string): {
+	name: string; effect: string;
+} {
+	return {
+		name: i18n.t(`models:fight_actions.${alterationId}.stateName`, { defaultValue: capitalized(fightActionName(alterationId)) }),
+		effect: i18n.t(`models:fight_actions.${alterationId}.stateEffect`, { defaultValue: "" })
+	};
+}
+
+export function alterationSentence(alterationId: string): string {
+	const {
+		name, effect
+	} = alterationState(alterationId);
+	return joinFacts([name, effect]);
 }
 
 export function fightImpactLabel(impact: FightImpact): string {

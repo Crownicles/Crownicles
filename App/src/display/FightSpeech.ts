@@ -1,8 +1,7 @@
 import { FightFighter } from "ws-packets/src/objects/Fight";
-import { capitalized } from "@/src/display/Affections";
 import { joinFacts } from "@/src/display/Facts";
 import {
-	fightActionName, fightEntryTitle
+	alterationSentence, fightEntryTitle
 } from "@/src/display/Fight";
 import { fightBlow } from "@/src/display/FightExchange";
 import { formatNumber } from "@/src/display/Amounts";
@@ -25,7 +24,7 @@ export function fighterState({
 	return joinFacts([
 		`${i18n.t("app:arena.energy")} ${outOf(stats.power, stats.maxEnergy)}`,
 		`${i18n.t("app:arena.breath")} ${outOf(stats.breath, stats.maxBreath)}`,
-		alteration ? capitalized(fightActionName(alteration)) : null
+		alteration ? alterationSentence(alteration) : null
 	]);
 }
 
