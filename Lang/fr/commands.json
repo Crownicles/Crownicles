@@ -502,7 +502,7 @@
         "description": "Permet de lire une comparaison rapide des statistiques et des informations des classes qui sont accessibles à l'utilisateur effectuant la commande."
       },
       "DAILY_BONUS": {
-        "description": "Certains items vous donnent un bonus journalier. Utilisez cette commande pour récupérer ces bonus. Pour savoir si un item vous donne un bonus journalier, effectuez la commande {command:inventory}."
+        "description": "Certains objets vous donnent un bonus journalier. Utilisez cette commande pour récupérer ces bonus. Pour savoir si un objet vous donne un bonus journalier, effectuez la commande {command:inventory}."
       },
       "DRINK": {
         "description": "Cette commande permet de consommer la potion que vous transportez. Certaines potions ne peuvent pas être bues et sont consommées automatiquement lors d'un combat."
@@ -574,7 +574,7 @@
         "description": "Permet d'obtenir un lien afin de suggérer une idée ou alors de voter pour celles déjà existantes."
       },
       "INVENTORY": {
-        "description": "Affiche le contenu de votre inventaire qui peut contenir 4 types d'objets :\n```\n-armes\n-armures\n-potions\n-items\n```\nLa commande affiche également le contenu de la réserve qui dispose de stockage supplémentaire."
+        "description": "Affiche le contenu de votre inventaire qui peut contenir 4 types d'équipements :\n```\n-armes\n-armures\n-potions\n-objets\n```\nLa commande affiche également le contenu de la réserve qui dispose de stockage supplémentaire."
       },
       "JOIN_BOAT": {
         "description": "Permet de rejoindre un membre de la guilde dans un bateau allant vers une île mystérieuse."
@@ -619,7 +619,7 @@
         "description": "Affiche des informations sur votre personnage :\n\n{emote:effects.none} État de santé | Pseudo | Niveau\n\n឵឵឵Informations :\n{emote:unitValues.health} Vie | {emote:unitValues.xp} XP | {emote:unitValues.money} Argent\n\nStatistiques :\n{emote:unitValues.energy} Énergie | {emote:unitValues.attack} Attaque | {emote:unitValues.defense} Défense | {emote:unitValues.speed} Vitesse | {emote:unitValues.breath} Souffle | {emote:unitValues.breathRegen} Récupération\n\nMissions :\n{emote:unitValues.gem} Gemmes | {emote:missions.campaign} Avancée de la campagne en %\n\nClassement et score :\n{emote:top.congrats} Classement | {emote:unitValues.score} Score\n\nClasse :\nVoir {command:classes}\n\nGloire et Ligue :\n{emote:unitValues.glory} Gloire | Voir {command:top glory}\n\nGuilde :\n{emote:other.guild} Guilde\n\nDestination :\nVoir {command:map}\n\nFamilier :\nVoir {command:pet}\n\n{emote:other.advice}-Les badges sont affichés sur votre profil sous forme de réactions."
       },
       "RARITY": {
-        "description": "Permet de voir la probabilité d'avoir un item selon sa rareté."
+        "description": "Permet de voir la probabilité d'avoir un équipement selon sa rareté."
       },
       "REPORT": {
         "description": "Permet de collecter les informations et les ressources collectées par votre personnage durant votre absence. De temps en temps, des évènements se déclenchent et demandent des actions particulières."
