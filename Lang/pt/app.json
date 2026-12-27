@@ -2035,6 +2035,7 @@
     "inviteRank": "Posição do jogador",
     "inviteRankMissing": "Indique a classificação geral do jogador que você quer convidar.",
     "inviteHint": "O jogador recebe um convite que ele mesmo precisa aceitar.",
+    "inviteBonusReady": "O bônus da guilda está pronto: resgate-o antes da chegada do novo membro, senão a espera recomeça do zero.",
     "invitation": "Convite de guilda",
     "confirmInvitation": "Você recebeu um convite para entrar na guilda {{guild}}.",
     "confirmMember": "Esta ação diz respeito a {{member}}, membro de {{guild}}.",

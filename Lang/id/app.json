@@ -2035,6 +2035,7 @@
     "inviteRank": "Peringkat pemain",
     "inviteRankMissing": "Masukkan peringkat umum pemain yang ingin diundang.",
     "inviteHint": "Pemain akan menerima undangan yang harus dia terima sendiri.",
+    "inviteBonusReady": "Bonus guild sudah siap: ambil sebelum anggota baru bergabung, kalau tidak waktu tunggunya mulai dari awal lagi.",
     "invitation": "Undangan guild",
     "confirmInvitation": "Kamu menerima undangan untuk bergabung dengan guild {{guild}}.",
     "confirmMember": "Tindakan ini menyangkut {{member}}, anggota {{guild}}.",

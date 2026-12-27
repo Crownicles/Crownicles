@@ -2035,6 +2035,7 @@
     "inviteRank": "Posizione del giocatore",
     "inviteRankMissing": "Indicate la posizione nella classifica generale del giocatore da invitare.",
     "inviteHint": "Il giocatore riceve un invito che deve accettare lui stesso.",
+    "inviteBonusReady": "Il bonus di gilda è pronto: riscattatelo prima che arrivi il nuovo membro, altrimenti l'attesa ricomincia da capo.",
     "invitation": "Invito nella gilda",
     "confirmInvitation": "Avete ricevuto un invito a unirvi alla gilda {{guild}}.",
     "confirmMember": "Questa azione riguarda {{member}}, membro di {{guild}}.",

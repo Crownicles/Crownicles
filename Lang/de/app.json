@@ -2035,6 +2035,7 @@
     "inviteRank": "Rang des Spielers",
     "inviteRankMissing": "Geben Sie den Gesamtrang des Spielers an, den Sie einladen möchten.",
     "inviteHint": "Der Spieler erhält eine Einladung, die er selbst annehmen muss.",
+    "inviteBonusReady": "Der Gildenbonus ist bereit: Holen Sie ihn ab, bevor das neue Mitglied beitritt, sonst beginnt die Wartezeit von vorn.",
     "invitation": "Gildeneinladung",
     "confirmInvitation": "Sie wurden eingeladen, der Gilde {{guild}} beizutreten.",
     "confirmMember": "Diese Aktion betrifft {{member}}, Mitglied von {{guild}}.",

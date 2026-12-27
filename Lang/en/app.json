@@ -2035,6 +2035,7 @@
     "inviteRank": "Player's rank",
     "inviteRankMissing": "Enter the overall rank of the player to invite.",
     "inviteHint": "The player receives an invitation that they must accept themselves.",
+    "inviteBonusReady": "The guild bonus is ready: claim it before the new member joins, or the wait starts over.",
     "invitation": "Guild invitation",
     "confirmInvitation": "You have been invited to join the {{guild}} guild.",
     "confirmMember": "This action concerns {{member}}, a member of {{guild}}.",

@@ -2035,6 +2035,7 @@
     "inviteRank": "Puesto del jugador",
     "inviteRankMissing": "Indica la clasificación general del jugador al que quieres invitar.",
     "inviteHint": "El jugador recibe una invitación que debe aceptar él mismo.",
+    "inviteBonusReady": "La bonificación del gremio está lista: recógela antes de que llegue el nuevo miembro o la espera volverá a empezar.",
     "invitation": "Invitación de gremio",
     "confirmInvitation": "Has recibido una invitación para unirte al gremio {{guild}}.",
     "confirmMember": "Esta acción afecta a {{member}}, miembro de {{guild}}.",

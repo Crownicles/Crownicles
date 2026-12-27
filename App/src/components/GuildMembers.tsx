@@ -19,6 +19,8 @@ import {
 	CommandMenu, useCommandMenus
 } from "@/src/store/useInventoryMenus";
 import { useOwnGuild } from "@/src/store/useGuild";
+import { CLAIMABLES_TICK_MS } from "@/src/store/useClaimables";
+import { useCurrentTime } from "@/src/store/useCurrentTime";
 import { gameRules } from "@/src/rules/GameRules";
 import {
 	Button, ButtonRow, Note
@@ -34,6 +36,7 @@ import { useAfterDismissal } from "@/src/design/useAfterDismissal";
 import { PlayerSearch } from "@/src/components/PlayerSearch";
 import { TextField } from "@/src/design/Inputs";
 import { FormBlock } from "@/src/design/KeyboardAvoidance";
+import { isGuildBonusReady } from "@/src/display/GuildBonus";
 import { guildPacketRefusal } from "@/src/collectors/GuildOutcome";
 import { utilityPacketRefusal } from "@/src/collectors/PlayerUtilityCollector";
 import { i18n } from "@/src/translations/i18n";
@@ -167,6 +170,14 @@ function invitationRefusal(guild: GuildData): string | null {
 	return guildIsFull(guild) ? i18n.t("app:guild.memberErrors.full") : null;
 }
 
+/** A newcomer starts the wait for the shared bonus over: worth a word only while there is a bonus to lose. */
+function GuildBonusAtStake({ guild }: { guild: GuildData }): ReactNode {
+	const now = useCurrentTime(CLAIMABLES_TICK_MS);
+	return guild.membership && isGuildBonusReady(guild.membership, now)
+		? <Note>{i18n.t("app:guild.inviteBonusReady")}</Note>
+		: null;
+}
+
 /** Looking for the players to invite, on a page of its own. */
 export function GuildInvitation({ guild }: { guild: GuildData }): ReactNode {
 	const refusal = invitationRefusal(guild);
@@ -177,6 +188,7 @@ export function GuildInvitation({ guild }: { guild: GuildData }): ReactNode {
 	return <>
 		{playerSearch ? <GuildInvitationByName minLength={playerSearch.minLength} /> : <GuildInvitationByRank />}
 		<Note>{i18n.t("app:guild.inviteHint")}</Note>
+		<GuildBonusAtStake guild={guild} />
 	</>;
 }
 
@@ -227,6 +239,7 @@ export function GuildInvitePlayer({
 			}}
 			testID="profile-guild-invite"
 		/>
+		{lock ? null : <GuildBonusAtStake guild={guild} />}
 	</>;
 }
 

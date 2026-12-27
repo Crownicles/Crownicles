@@ -414,6 +414,36 @@ describe("guild screens", () => {
 		await render(<GuildInvitation guild={guild} />);
 		expect(screen.queryByLabelText("app:playerSearch.label")).toBeNull();
 	});
+	it.each([
+		{
+			case: "is ready",
+			daily: {
+				availableAt: 0, blockedByIsland: false
+			},
+			warned: true
+		},
+		{
+			case: "is still far",
+			daily: {
+				availableAt: Date.now() + 3_600_000, blockedByIsland: false
+			},
+			warned: false
+		},
+		{
+			case: "is held back by the island",
+			daily: {
+				availableAt: 0, blockedByIsland: true
+			},
+			warned: false
+		}
+	])("tells what a newcomer costs only while the guild bonus can be lost, when it $case", async ({
+		daily, warned
+	}) => {
+		await render(<GuildInvitation guild={guildData({ membership: {
+			...MEMBERSHIP, daily
+		} })} />);
+		expect(screen.queryAllByText("app:guild.inviteBonusReady")).toHaveLength(warned ? 1 : 0);
+	});
 	it("invites the player found by name through their handle", async () => {
 		jest.mocked(GameClient.request).mockImplementation(packet => Promise.resolve(packet instanceof PlayerSearchReq
 			? {
@@ -470,6 +500,7 @@ describe("guild screens", () => {
 		}
 		it("lets a chief with room left invite the player through their handle", async () => {
 			await renderInvite(guildData());
+			expect(await screen.findByText("app:guild.inviteBonusReady")).toBeTruthy();
 			await fireEvent.press(await screen.findByRole("button", { name: "app:guild.inviteInto" }));
 			await waitFor(() => expect(GameClient.request).toHaveBeenCalledTimes(2));
 			const invite = jest.mocked(GameClient.request).mock.calls[1][0];
@@ -494,6 +525,7 @@ describe("guild screens", () => {
 			await renderInvite(guildData(), Object.assign(new ProfileRes(), { guild: "Crépuscule" }));
 			await fireEvent.press(await screen.findByRole("button", { name: "app:guild.inviteInto" }));
 			expect(screen.getByText("app:guild.memberErrors.alreadyMember")).toBeTruthy();
+			expect(screen.queryByText("app:guild.inviteBonusReady")).toBeNull();
 			expect(GameClient.request).toHaveBeenCalledTimes(1);
 		});
 	});
