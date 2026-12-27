@@ -15,5 +15,5 @@ export type HealsInReach = {
  */
 export type HealthAlertData = {
 	alert: HealthAlert;
-	heals?: HealsInReach;
+	heals: HealsInReach;
 };

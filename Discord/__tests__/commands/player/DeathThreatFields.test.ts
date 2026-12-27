@@ -92,7 +92,12 @@ describe("addDeathThreatFields", () => {
 
 	it("only hints that a single hit can kill, and shows the debt owed at the notary", () => {
 		const fields = fieldsOf({
-			healthAlert: { alert: HEALTH_ALERTS.ONE_HIT },
+			healthAlert: {
+				alert: HEALTH_ALERTS.ONE_HIT,
+				heals: {
+					potion: false, inn: false, homeBed: false
+				}
+			},
 			debt: 4200, debtShortfall: 1200
 		});
 
