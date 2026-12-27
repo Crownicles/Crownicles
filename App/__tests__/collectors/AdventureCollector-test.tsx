@@ -1066,6 +1066,26 @@ describe("island boss encounter", () => {
 		expect(onChoose).toHaveBeenCalledWith(1);
 	});
 
+	it("shows the boss before the story and keeps the choice in sight, unless it would hide half of the page", async () => {
+		await render(<AdventureCollector collector={confirmationCollector("pve-fight", {
+			type: REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT,
+			data: {
+				monster, mapId: 1001
+			}
+		})} onChoose={jest.fn()} submitting={false} />);
+		const page = JSON.stringify(screen.toJSON());
+		expect(page.indexOf("models:monsters.forestTroll.name")).toBeLessThan(page.indexOf("small-event-description"));
+
+		const layout = (height: number): object => ({ nativeEvent: { layout: { height } } });
+		await fireEvent(screen.getByTestId("boss-page"), "layout", layout(600));
+		await fireEvent(screen.getByTestId("boss-choice"), "layout", layout(200));
+		expect(screen.getByTestId("boss-choice-fixed")).toBeTruthy();
+		await fireEvent(screen.getByTestId("boss-choice"), "layout", layout(320));
+		expect(screen.queryByTestId("boss-choice-fixed")).toBeNull();
+		await fireEvent(screen.getByTestId("boss-choice"), "layout", layout(200));
+		expect(screen.getByTestId("boss-choice-fixed")).toBeTruthy();
+	});
+
 	it("tells the player they hid from the boss before going on", async () => {
 		const onContinue = jest.fn();
 		await render(<PveFightOutcomeScreen outcome={PVE_FIGHT_OUTCOMES.REFUSED} onContinue={onContinue} />);

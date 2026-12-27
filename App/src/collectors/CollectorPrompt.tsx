@@ -124,7 +124,7 @@ function SkipCountdown({
 }
 
 /** What stands beside the title of the choices, and how a screen reader says it. */
-function deadlineHint(secondsLeft: number, answering: boolean): {
+export function deadlineHint(secondsLeft: number, answering: boolean): {
 	hint: string; hintLabel?: string;
 } {
 	if (answering) {
