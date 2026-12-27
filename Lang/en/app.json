@@ -425,6 +425,10 @@
       "independent": "This choice only applies to the app: the language used on Discord stays the same.",
       "failed": "This language could not be downloaded. Check your connection, then try again."
     },
+    "fightStories": {
+      "label": "Fight commentary",
+      "hint": "Critical hits, failures and pets are told in the bubbles. The fight log always keeps them."
+    },
     "travelAdvices": {
       "label": "Travel tips",
       "hint": "Tips about the game appear on the Adventure page from level {{level}}."

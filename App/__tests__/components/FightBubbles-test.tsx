@@ -1,11 +1,14 @@
 import {
-	fireEvent, render, screen, within
+	act, fireEvent, render, screen, within
 } from "@testing-library/react-native";
 import { ScrollView } from "react-native";
 import { FightLogEntry } from "ws-packets/src/objects/Fight";
 import { FightBubbles } from "@/src/components/FightBubbles";
 import { FightEventStory } from "@/src/components/FightDetails";
 import { useLargeText } from "@/src/design/useLargeText";
+import { fightNarrative } from "@/src/display/Fight";
+import { plainStory } from "@/src/display/Markdown";
+import { fightStoriesPreference } from "@/src/preferences/FightPreference";
 import { FightLogRecord } from "@/src/store/FightStore";
 
 jest.mock("@/src/design/useLargeText", () => ({ useLargeText: jest.fn(() => false) }));
@@ -48,16 +51,40 @@ function draggedTo(fromEnd: number): object {
 describe("the thread of a fight (#5303)", () => {
 	afterEach(() => jest.mocked(useLargeText).mockReturnValue(false));
 
-	it("tells a critical in the very words of the journal, without naming who acts", async () => {
+	it("tells a critical in the very words of the journal, where only a screen reader needs to hear who acts", async () => {
+		await render(<FightEventStory record={FIGHT[2]} />);
+		const journal = plainStory(fightNarrative(FIGHT[2].entry, FIGHT[2].sequence));
+		expect(journal).toMatch(/^Aster .*attaque simple/iu);
+		expect(screen.getByText(journal)).toBeTruthy();
+
 		await render(thread(FIGHT));
 		const bubble = screen.getAllByTestId("fight-bubble-self")[1];
-		const told: string = bubble.props.accessibilityLabel.split(" · ")[0];
-		expect(told).toMatch(/attaque simple/iu);
-		expect(told).not.toContain("Aster");
-		expect(told).not.toContain("*");
+		expect(bubble.props.accessibilityLabel).toContain(journal);
+		const told = journal.slice("Aster ".length);
+		expect(within(bubble).getByText(`${told[0].toUpperCase()}${told.slice(1)}`)).toBeTruthy();
+	});
 
-		await render(<FightEventStory record={FIGHT[2]} />);
-		expect(screen.getByText(`Aster ${told[0].toLowerCase()}${told.slice(1)}`)).toBeTruthy();
+	it("only names the great blows for a player who wants a quieter fight, and still says how they went", async () => {
+		await act(async () => fightStoriesPreference.set(false));
+		await render(thread([...FIGHT, event(5, true, { status: "missed" })]));
+		const [
+			, critical, , missed
+		] = screen.getAllByTestId("fight-bubble-self");
+		expect(within(critical).getByText("Attaque simple")).toBeTruthy();
+		expect(within(critical).getByText("Critique !")).toBeTruthy();
+		expect(within(missed).getByText("Manqué")).toBeTruthy();
+		expect(screen.queryByText(/souffre/u)).toBeNull();
+		await act(async () => fightStoriesPreference.set(true));
+	});
+
+	it("does not take its own movement for the player going back up", async () => {
+		const toEnd = jest.spyOn(ScrollView.prototype, "scrollToEnd").mockImplementation(() => undefined);
+		await render(thread(FIGHT));
+		toEnd.mockClear();
+		await fireEvent(screen.getByTestId("fight-bubbles"), "momentumScrollEnd", draggedTo(400));
+		await fireEvent(screen.getByTestId("fight-bubbles"), "contentSizeChange", 300, 1000);
+		expect(toEnd).toHaveBeenCalledTimes(1);
+		toEnd.mockRestore();
 	});
 
 	it("names the fighter a state gnaws, whose bubble is on the other side", async () => {

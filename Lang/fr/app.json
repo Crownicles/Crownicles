@@ -425,6 +425,10 @@
       "independent": "Ce choix ne concerne que l'application : la langue de Discord reste inchangée.",
       "failed": "Cette langue n'a pas pu être téléchargée. Vérifiez votre connexion, puis réessayez."
     },
+    "fightStories": {
+      "label": "Commentaires de combat",
+      "hint": "Les critiques, les échecs et les familiers sont racontés dans les bulles. Le journal du combat les garde toujours."
+    },
     "travelAdvices": {
       "label": "Conseils de voyage",
       "hint": "Des astuces sur le jeu apparaissent sur la page Aventure à partir du niveau {{level}}."

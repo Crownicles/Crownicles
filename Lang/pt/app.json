@@ -425,6 +425,10 @@
       "independent": "Esta escolha vale apenas para o aplicativo: o idioma do Discord não muda.",
       "failed": "Não foi possível baixar este idioma. Verifique sua conexão e tente novamente."
     },
+    "fightStories": {
+      "label": "Comentários de combate",
+      "hint": "Os críticos, as falhas e os mascotes são contados nos balões. O registro do combate sempre os guarda."
+    },
     "travelAdvices": {
       "label": "Conselhos de viagem",
       "hint": "A partir do nível {{level}}, dicas sobre o jogo aparecem na página Aventura."

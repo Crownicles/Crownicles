@@ -425,6 +425,10 @@
       "independent": "Pilihan ini hanya berlaku untuk aplikasi: bahasa di Discord tidak berubah.",
       "failed": "Bahasa ini tidak dapat diunduh. Periksa koneksimu, lalu coba lagi."
     },
+    "fightStories": {
+      "label": "Komentar pertarungan",
+      "hint": "Serangan kritis, kegagalan, dan hewan peliharaan diceritakan dalam balon. Catatan pertarungan selalu menyimpannya."
+    },
     "travelAdvices": {
       "label": "Saran perjalanan",
       "hint": "Tips tentang permainan muncul di halaman Petualangan mulai level {{level}}."

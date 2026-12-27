@@ -5,6 +5,8 @@ import { FightStatus } from "ws-packets/src/objects/Fight";
 import {
 	FightLogRecord, FightSnapshot, fightStore
 } from "@/src/store/FightStore";
+import { fightStoriesPreference } from "@/src/preferences/FightPreference";
+import { useSwitchedOn } from "@/src/preferences/SwitchPreference";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import {
 	FIGHT_SPEEDS, FightSpeed
@@ -74,13 +76,13 @@ function hasLanded(record: FightLogRecord | undefined, cursor: PlaybackCursor): 
 	return !record || record.sequence === cursor.impactSequence;
 }
 
-function readingDuration(record: FightLogRecord | undefined, speed: FightSpeed): number {
+function readingDuration(record: FightLogRecord | undefined, speed: FightSpeed, told: boolean): number {
 	if (!record) {
 		return 0;
 	}
 	const {
 		story, outcome
-	} = fightBlow(record);
+	} = fightBlow(record, told);
 	const length = (story?.length ?? 0) + (outcome?.length ?? 0);
 	const duration = Math.max(minimumReading(record), Math.min(READING_TIME.MAXIMUM_MS, length * READING_TIME.MS_PER_CHARACTER));
 	return speed === FIGHT_SPEEDS.FAST ? duration / READING_TIME.FAST_DIVISOR : duration;
@@ -92,7 +94,7 @@ function useReadingTime(record: FightLogRecord | undefined, controls: PlaybackCo
 			onRead();
 		}
 	});
-	const duration = readingDuration(record, controls.speed);
+	const duration = readingDuration(record, controls.speed, useSwitchedOn(fightStoriesPreference));
 	const sequence = record?.sequence;
 	useEffect(() => {
 		if (sequence === undefined || controls.paused) {

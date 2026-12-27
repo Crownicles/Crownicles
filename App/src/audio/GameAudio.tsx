@@ -8,9 +8,8 @@ import {
 } from "@/src/audio/MusicPiece";
 import { Sounds } from "@/src/audio/Sounds";
 import { useDeathShown } from "@/src/components/useDeathShown";
-import {
-	musicPreference, useAudioOn
-} from "@/src/preferences/AudioPreference";
+import { musicPreference } from "@/src/preferences/AudioPreference";
+import { useSwitchedOn } from "@/src/preferences/SwitchPreference";
 import {
 	FIGHT_EMPHASES, fightEmphasis
 } from "@/src/display/FightExchange";
@@ -77,7 +76,7 @@ function useMusic(): void {
 	// Killed by the last blow, the character still leaves the music of the fight to die away.
 	const dead = useDeathShown() && !inFight;
 	const inBackground = useAppInBackground();
-	const musicOn = useAudioOn(musicPreference);
+	const musicOn = useSwitchedOn(musicPreference);
 	const wasOn = useRef(musicOn);
 	useEffect(() => {
 		music.startVisit();

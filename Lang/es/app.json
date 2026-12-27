@@ -425,6 +425,10 @@
       "independent": "Esta elección solo afecta a la aplicación: el idioma de Discord no cambia.",
       "failed": "No se ha podido descargar este idioma. Comprueba tu conexión e inténtalo de nuevo."
     },
+    "fightStories": {
+      "label": "Comentarios de combate",
+      "hint": "Los críticos, los fallos y las mascotas se cuentan en los bocadillos. El diario del combate siempre los conserva."
+    },
     "travelAdvices": {
       "label": "Consejos de viaje",
       "hint": "A partir del nivel {{level}}, la página Aventura muestra trucos sobre el juego."

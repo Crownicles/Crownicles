@@ -425,6 +425,10 @@
       "independent": "Questa scelta riguarda solo l'app: la lingua di Discord resta invariata.",
       "failed": "Non è stato possibile scaricare questa lingua. Controllate la connessione e riprovate."
     },
+    "fightStories": {
+      "label": "Commenti di combattimento",
+      "hint": "I colpi critici, i fallimenti e i famigli sono raccontati nelle nuvolette. Il diario del combattimento li conserva sempre."
+    },
     "travelAdvices": {
       "label": "Consigli di viaggio",
       "hint": "Dal livello {{level}}, nella pagina Avventura compaiono dei suggerimenti sul gioco."

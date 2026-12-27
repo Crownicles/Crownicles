@@ -29,10 +29,10 @@ export function fighterState({
 }
 
 /** What just happened, whose doing it is and whose energy it moved. */
-export function spokenBlow(record: FightLogRecord, opponentName: string): string {
+export function spokenBlow(record: FightLogRecord, opponentName: string, told = true): string {
 	const {
 		side, figure, outcome, story
-	} = fightBlow(record);
+	} = fightBlow(record, told);
 	const nameOf = (fighter: typeof side): string => fighter === "self" ? i18n.t("app:arena.you") : opponentName;
 	return joinFacts([
 		`${nameOf(side)} : ${story ? plainStory(story) : blowName(record.entry)}`,

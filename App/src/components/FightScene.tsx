@@ -2,13 +2,15 @@ import {
 	ReactNode, useEffect, useRef, useState
 } from "react";
 import {
-	AccessibilityInfo, Platform, Text, View
+	AccessibilityInfo, Text, View
 } from "react-native";
 import { FightLogRecord } from "@/src/store/FightStore";
 import {
 	FIXED_FRAME_TEXT_SCALE, Theme
 } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
+import { fightStoriesPreference } from "@/src/preferences/FightPreference";
+import { useSwitchedOn } from "@/src/preferences/SwitchPreference";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import { isOwnMove } from "@/src/display/FightExchange";
 import { spokenBlow } from "@/src/display/FightSpeech";
@@ -58,7 +60,7 @@ function OpponentThinking(): ReactNode {
 		const step = setInterval(() => setLit(dot => (dot + 1) % THINKING.dots), THINKING.stepMs);
 		return (): void => clearInterval(step);
 	}, [still]);
-	return <View style={styles.thinking} accessible accessibilityLabel={i18n.t("app:arena.waiting")} testID="fight-scene-thinking">
+	return <View style={styles.thinking} accessibilityLiveRegion="polite" accessible accessibilityLabel={i18n.t("app:arena.waiting")} testID="fight-scene-thinking">
 		{Array.from({ length: THINKING.dots }, (_, dot) => <View key={dot} style={[styles.thinkingDot, !still && dot !== lit && styles.thinkingDotDim]} />)}
 	</View>;
 }
@@ -66,7 +68,7 @@ function OpponentThinking(): ReactNode {
 function SceneOpening({ ownTurn }: { ownTurn: boolean }): ReactNode {
 	const styles = useStyles();
 	return <>
-		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.title}>{i18n.t(ownTurn ? "app:battle.ready" : "app:battle.opening")}</Text>
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.title} accessibilityLiveRegion="polite">{i18n.t(ownTurn ? "app:battle.ready" : "app:battle.opening")}</Text>
 		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.hint}>{i18n.t("app:battle.detailsHint")}</Text>
 	</>;
 }
@@ -99,22 +101,24 @@ function SceneContent({
 	</>;
 }
 
-/** Says each event as it lands. Android reads the scene as it changes; VoiceOver has to be told. */
+/** Says each event as it lands, once: read as it changes, the scene would be told whole at every blow. */
 function useSpokenBlows({
 	records, landed, opponentName
 }: Pick<SceneProps, "records" | "landed" | "opponentName">): void {
 	const latest = records.at(-1);
 	const said = useRef<number | null>(null);
+	const told = useSwitchedOn(fightStoriesPreference);
 	useEffect(() => {
-		if (Platform.OS !== "ios" || !latest || !landed || said.current === latest.sequence) {
+		if (!latest || !landed || said.current === latest.sequence) {
 			return;
 		}
 		said.current = latest.sequence;
-		AccessibilityInfo.announceForAccessibilityWithOptions(spokenBlow(latest, opponentName), { queue: true });
+		AccessibilityInfo.announceForAccessibilityWithOptions(spokenBlow(latest, opponentName, told), { queue: true });
 	}, [
 		latest,
 		landed,
-		opponentName
+		opponentName,
+		told
 	]);
 }
 
@@ -128,7 +132,7 @@ export function FightScene({
 	const styles = useStyles();
 	const large = useLargeText();
 	useSpokenBlows(scene);
-	return <View style={[styles.scene, large && styles.sceneScrolled]} accessibilityLiveRegion="polite" testID="fight-scene">
+	return <View style={[styles.scene, large && styles.sceneScrolled]} testID="fight-scene">
 		<SceneContent {...scene} />
 		{opponentThinking ? <OpponentThinking /> : null}
 	</View>;

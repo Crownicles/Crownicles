@@ -425,6 +425,10 @@
       "independent": "Diese Wahl gilt nur für die App: Die Sprache auf Discord bleibt unverändert.",
       "failed": "Diese Sprache konnte nicht geladen werden. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
     },
+    "fightStories": {
+      "label": "Kampfkommentare",
+      "hint": "Kritische Treffer, Fehlschläge und Begleiter werden in den Sprechblasen erzählt. Das Kampfprotokoll behält sie immer."
+    },
     "travelAdvices": {
       "label": "Reisetipps",
       "hint": "Ab Level {{level}} erscheinen auf der Abenteuerseite Tipps zum Spiel."

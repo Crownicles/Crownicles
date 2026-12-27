@@ -27,8 +27,10 @@ import {
 	HAPTICS_MODES, HapticsMode, hapticsPreference, useHapticsMode
 } from "@/src/preferences/HapticsPreference";
 import {
-	musicPreference, soundsPreference, useAudioOn
+	musicPreference, soundsPreference
 } from "@/src/preferences/AudioPreference";
+import { fightStoriesPreference } from "@/src/preferences/FightPreference";
+import { useSwitchedOn } from "@/src/preferences/SwitchPreference";
 import { ImpactFeedbackStyle } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
 import { Sounds } from "@/src/audio/Sounds";
@@ -111,13 +113,13 @@ function AudioSettings(): ReactNode {
 		<SwitchRow
 			label={i18n.t("app:settings.sounds.label")}
 			caption={i18n.t("app:settings.sounds.hint")}
-			value={useAudioOn(soundsPreference)}
+			value={useSwitchedOn(soundsPreference)}
 			onChange={chooseSounds}
 		/>
 		<SwitchRow
 			label={i18n.t("app:settings.music.label")}
 			caption={i18n.t("app:settings.music.hint")}
-			value={useAudioOn(musicPreference)}
+			value={useSwitchedOn(musicPreference)}
 			onChange={musicPreference.set}
 		/>
 	</>;
@@ -142,6 +144,12 @@ function GameSettings(): ReactNode {
 					}
 				]} />
 			</ChoiceRow>
+			<SwitchRow
+				label={i18n.t("app:settings.fightStories.label")}
+				caption={i18n.t("app:settings.fightStories.hint")}
+				value={useSwitchedOn(fightStoriesPreference)}
+				onChange={fightStoriesPreference.set}
+			/>
 			<SwitchRow
 				label={i18n.t("app:settings.travelAdvices.label")}
 				caption={i18n.t("app:settings.travelAdvices.hint", { level: TRAVEL_ADVICE_LEVEL })}
