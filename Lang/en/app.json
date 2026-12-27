@@ -953,7 +953,7 @@
     },
     "rent": {
       "title": "Rent collected",
-      "details": "Lodging $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+      "details": "Lodging $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name)"
     },
     "missionBoard": {
       "title": "Mission board",
@@ -1288,8 +1288,8 @@
       "notRented": "Earns nothing: it's your pied-à-terre as long as your home is elsewhere.",
       "rentTooLow": "{{current}} of rent accumulated, you need {{min}} to collect it.",
       "apartmentRequiresHome": "You must own a home first.",
-      "homeElsewhere": "It is $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name).",
-      "homeElsewhereApartment": "It is $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). A lodging here would give you access to its chest and a bed.",
+      "homeElsewhere": "It is $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name).",
+      "homeElsewhereApartment": "It is $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name). A lodging here would give you access to its chest and a bed.",
       "playerLevel": "You must be level {{level}} for this upgrade.",
       "homeMaxLevel": "Your home is already at its maximum level.",
       "mealCooldown": "Next meal in {{time}}.",
@@ -1450,7 +1450,7 @@
     "guildDomainRelocation": "Choose your city carefully: moving the domain later will cost the treasury {{cost}}, and its buildings can only be built on site.",
     "disenchantDefinitive": "This is permanent: the enchantment will be lost.",
     "moveRent": {
-      "stops": "Your apartment $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) will no longer be let: it will stop earning rent.",
+      "stops": "Your apartment $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name) will no longer be let: it will stop earning rent.",
       "deducted": "Its pending rent will be deducted from the price, up to {{amount}}.",
       "lost": "Its pending rent, {{amount}}, will be lost.",
       "starts": "Your apartment in this city will be let: it will earn you money every day."

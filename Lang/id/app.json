@@ -953,7 +953,7 @@
     },
     "rent": {
       "title": "Uang sewa diterima",
-      "details": "Hunian $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+      "details": "Hunian $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name)"
     },
     "missionBoard": {
       "title": "Papan misi",
@@ -1288,8 +1288,8 @@
       "notRented": "Tidak menghasilkan apa-apa: ini tempat singgahmu selama rumahmu ada di kota lain.",
       "rentTooLow": "Uang sewa terkumpul {{current}}, butuh {{min}} untuk mengambilnya.",
       "apartmentRequiresHome": "Kamu harus punya rumah lebih dulu.",
-      "homeElsewhere": "Rumahmu ada $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name).",
-      "homeElsewhereApartment": "Rumahmu ada $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). Dengan hunian di sini, kamu bisa memakai petinya dan sebuah tempat tidur.",
+      "homeElsewhere": "Rumahmu ada $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name).",
+      "homeElsewhereApartment": "Rumahmu ada $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name). Dengan hunian di sini, kamu bisa memakai petinya dan sebuah tempat tidur.",
       "playerLevel": "Kamu harus mencapai level {{level}} untuk peningkatan ini.",
       "homeMaxLevel": "Rumahmu sudah di level maksimum.",
       "mealCooldown": "Makan berikutnya dalam {{time}}.",
@@ -1450,7 +1450,7 @@
     "guildDomainRelocation": "Pilih kotamu dengan cermat: memindahkan wilayah nanti menghabiskan {{cost}} dari perbendaharaan, dan bangunannya hanya bisa dibangun di tempat.",
     "disenchantDefinitive": "Ini permanen: mantranya akan hilang.",
     "moveRent": {
-      "stops": "Apartemenmu $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) tidak lagi disewakan: tidak akan menghasilkan apa-apa lagi.",
+      "stops": "Apartemenmu $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name) tidak lagi disewakan: tidak akan menghasilkan apa-apa lagi.",
       "deducted": "Uang sewanya yang tertunda akan dipotong dari harga, hingga {{amount}}.",
       "lost": "Uang sewanya yang tertunda, {{amount}}, akan hangus.",
       "starts": "Apartemenmu di kota ini akan disewakan: memberimu uang setiap hari."

@@ -953,7 +953,7 @@
     },
     "rent": {
       "title": "Miete eingenommen",
-      "details": "Wohnung $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+      "details": "Wohnung $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name)"
     },
     "missionBoard": {
       "title": "Missionstafel",
@@ -1288,8 +1288,8 @@
       "notRented": "Bringt nichts ein: Sie dient als Zweitwohnsitz, solange Ihr Haus woanders steht.",
       "rentTooLow": "{{current}} Miete angesammelt, abheben können Sie erst ab {{min}}.",
       "apartmentRequiresHome": "Dafür müssen Sie zuerst ein Haus besitzen.",
-      "homeElsewhere": "Es steht $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name).",
-      "homeElsewhereApartment": "Es steht $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). Mit einer Wohnung hier hätten Sie Zugang zu seiner Truhe und zu einem Bett.",
+      "homeElsewhere": "Es steht $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name).",
+      "homeElsewhereApartment": "Es steht $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name). Mit einer Wohnung hier hätten Sie Zugang zu seiner Truhe und zu einem Bett.",
       "playerLevel": "Für diese Verbesserung müssen Sie Level {{level}} sein.",
       "homeMaxLevel": "Ihr Haus hat bereits das maximale Level.",
       "mealCooldown": "Nächste Mahlzeit in {{time}}.",
@@ -1450,7 +1450,7 @@
     "guildDomainRelocation": "Wählen Sie die Stadt mit Bedacht: Ein späterer Umzug der Domäne kostet die Schatzkammer {{cost}}, und ihre Gebäude lassen sich nur vor Ort errichten.",
     "disenchantDefinitive": "Das ist endgültig: Die Verzauberung geht verloren.",
     "moveRent": {
-      "stops": "Ihre Wohnung $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) wird nicht mehr vermietet: Sie bringt nichts mehr ein.",
+      "stops": "Ihre Wohnung $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name) wird nicht mehr vermietet: Sie bringt nichts mehr ein.",
       "deducted": "Ihre ausstehende Miete wird vom Preis abgezogen, bis zu {{amount}}.",
       "lost": "Ihre ausstehende Miete von {{amount}} geht verloren.",
       "starts": "Ihre Wohnung in dieser Stadt wird vermietet: Sie bringt Ihnen jeden Tag etwas ein."

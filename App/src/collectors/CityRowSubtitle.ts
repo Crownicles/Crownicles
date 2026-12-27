@@ -57,7 +57,7 @@ function apartmentRentSubtitle(reaction: ReactionCollectorReaction, snapshot: Ci
 	const apartment = snapshot?.apartmentNotary?.ownedApartments.find(candidate => candidate.apartmentId === apartmentId);
 	return apartment
 		? i18n.t(apartment.isRented ? "commands:report.city.homes.apartmentNotary.ownedLineRented" : "commands:report.city.homes.apartmentNotary.ownedLineEmpty", {
-			mapLocationId: apartment.mapLocationId, rent: apartment.accumulatedRent
+			mapLocationId: apartment.mapLocationId, rent: formatNumber(apartment.accumulatedRent)
 		})
 		: defaultSubtitle(reaction);
 }

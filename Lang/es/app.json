@@ -953,7 +953,7 @@
     },
     "rent": {
       "title": "Alquiler cobrado",
-      "details": "Vivienda $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+      "details": "Vivienda $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name)"
     },
     "missionBoard": {
       "title": "Tablón de misiones",
@@ -1288,8 +1288,8 @@
       "notRented": "No da nada: es tu vivienda de paso mientras tu casa esté en otra ciudad.",
       "rentTooLow": "{{current}} de alquiler acumulado, se necesitan {{min}} para retirarlo.",
       "apartmentRequiresHome": "Primero hay que tener una casa.",
-      "homeElsewhere": "Se encuentra $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name).",
-      "homeElsewhereApartment": "Se encuentra $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). Una vivienda aquí te daría acceso a su cofre y a una cama.",
+      "homeElsewhere": "Se encuentra $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name).",
+      "homeElsewhereApartment": "Se encuentra $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name). Una vivienda aquí te daría acceso a su cofre y a una cama.",
       "playerLevel": "Hay que ser de nivel {{level}} para esta mejora.",
       "homeMaxLevel": "Tu casa ya está al nivel máximo.",
       "mealCooldown": "Próxima comida en {{time}}.",
@@ -1450,7 +1450,7 @@
     "guildDomainRelocation": "Elige bien la ciudad: trasladar después el dominio costará {{cost}} a la tesorería, y sus edificios solo se construyen allí mismo.",
     "disenchantDefinitive": "Es definitivo: el encantamiento se perderá.",
     "moveRent": {
-      "stops": "Tu vivienda $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) dejará de estar alquilada: ya no dará nada.",
+      "stops": "Tu vivienda $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name) dejará de estar alquilada: ya no dará nada.",
       "deducted": "Su alquiler pendiente se descontará del precio, hasta {{amount}}.",
       "lost": "Su alquiler pendiente, {{amount}}, se perderá.",
       "starts": "Tu vivienda de esta ciudad quedará alquilada: te dará dinero cada día."

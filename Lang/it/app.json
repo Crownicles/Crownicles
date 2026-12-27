@@ -953,7 +953,7 @@
     },
     "rent": {
       "title": "Affitto incassato",
-      "details": "Alloggio $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+      "details": "Alloggio $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name)"
     },
     "missionBoard": {
       "title": "Bacheca delle missioni",
@@ -1288,8 +1288,8 @@
       "notRented": "Non rende nulla: è il vostro punto d'appoggio finché la vostra casa è altrove.",
       "rentTooLow": "Affitto accumulato: {{current}}. Ne servono {{min}} per ritirarlo.",
       "apartmentRequiresHome": "Bisogna prima possedere una casa.",
-      "homeElsewhere": "Si trova $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name).",
-      "homeElsewhereApartment": "Si trova $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). Un alloggio qui vi darebbe accesso al suo forziere e a un letto.",
+      "homeElsewhere": "Si trova $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name).",
+      "homeElsewhereApartment": "Si trova $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name). Un alloggio qui vi darebbe accesso al suo forziere e a un letto.",
       "playerLevel": "Bisogna essere di livello {{level}} per questo miglioramento.",
       "homeMaxLevel": "La vostra casa è già al livello massimo.",
       "mealCooldown": "Prossimo pasto tra {{time}}.",
@@ -1450,7 +1450,7 @@
     "guildDomainRelocation": "Scegliete bene la città: spostare poi il dominio costerà {{cost}} alla tesoreria, e i suoi edifici si costruiscono solo sul posto.",
     "disenchantDefinitive": "È definitivo: l'incantesimo andrà perso.",
     "moveRent": {
-      "stops": "Il vostro appartamento $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) non sarà più affittato: non renderà più nulla.",
+      "stops": "Il vostro appartamento $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name) non sarà più affittato: non renderà più nulla.",
       "deducted": "Il suo affitto in attesa sarà detratto dal prezzo, fino a {{amount}}.",
       "lost": "Il suo affitto in attesa, {{amount}}, andrà perso.",
       "starts": "Il vostro appartamento in questa città sarà affittato: vi renderà ogni giorno."

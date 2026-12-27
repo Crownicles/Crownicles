@@ -953,7 +953,7 @@
     },
     "rent": {
       "title": "Aluguel recebido",
-      "details": "Imóvel $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+      "details": "Imóvel $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name)"
     },
     "missionBoard": {
       "title": "Quadro de missões",
@@ -1288,8 +1288,8 @@
       "notRented": "Não rende nada: é seu ponto de apoio enquanto sua casa estiver em outro lugar.",
       "rentTooLow": "{{current}} de aluguel acumulado, são necessários {{min}} para retirá-lo.",
       "apartmentRequiresHome": "É preciso ter uma casa primeiro.",
-      "homeElsewhere": "Fica $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name).",
-      "homeElsewhereApartment": "Fica $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). Um imóvel aqui daria a você acesso ao baú da casa e a uma cama.",
+      "homeElsewhere": "Fica $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name).",
+      "homeElsewhereApartment": "Fica $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name). Um imóvel aqui daria a você acesso ao baú da casa e a uma cama.",
       "playerLevel": "É preciso ter o nível {{level}} para esta melhoria.",
       "homeMaxLevel": "Sua casa já está no nível máximo.",
       "mealCooldown": "Próxima refeição em {{time}}.",
@@ -1450,7 +1450,7 @@
     "guildDomainRelocation": "Escolha bem a cidade: mudar o domínio depois custará {{cost}} à tesouraria, e seus prédios só podem ser construídos no local.",
     "disenchantDefinitive": "É definitivo: o encantamento será perdido.",
     "moveRent": {
-      "stops": "Seu apartamento $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) deixará de ser alugado: não renderá mais nada.",
+      "stops": "Seu apartamento $t(models:map_locations.{{mapLocationId}}.atParticle) $t(models:map_locations.{{mapLocationId}}.name) deixará de ser alugado: não renderá mais nada.",
       "deducted": "O aluguel pendente será descontado do preço, até {{amount}}.",
       "lost": "O aluguel pendente, {{amount}}, será perdido.",
       "starts": "Seu apartamento nesta cidade será alugado: renderá todos os dias."
