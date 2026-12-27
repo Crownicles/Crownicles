@@ -36,7 +36,7 @@ import { gameRules } from "@/src/rules/GameRules";
 import { i18n } from "@/src/translations/i18n";
 import { joinFacts } from "@/src/display/Facts";
 import {
-	missionDate, missionDescription
+	missionDeadline, missionDescription, missionGains
 } from "@/src/display/Missions";
 import { formatTimeUntil } from "@/src/display/ItemEffects";
 import { UnclaimedMissions } from "@/src/components/MissionRewards";
@@ -80,6 +80,7 @@ function MissionList({
 			emblem={<TwemojiIcon emoji={AppIcons.getIcon(`missions.${entry.mission.missionType}`)} size={MISSION_EMBLEM_SIZE} />}
 			title={openMissionTitle(entry.mission, now)}
 			subtitle={joinFacts([entry.kind, entry.deadline])}
+			gains={missionGains(entry.mission.expectedReward)}
 			end={<Text style={sectionStyles.amount}>{i18n.t("app:profile.formats.progress", {
 				value: entry.mission.numberDone, max: entry.mission.missionObjective
 			})}</Text>}
@@ -115,17 +116,17 @@ function dailyEntry(data: MissionsRes, now: number): MissionEntryData[] {
 	}
 	return [
 		{
-			key: "daily", mission, kind: i18n.t("app:missions.kinds.daily"), deadline: i18n.t("app:missions.resetsIn", { time: formatTimeUntil(data.dailyMission.resetsAt, now) })
+			key: "daily", mission, kind: i18n.t("app:missions.kinds.daily"), deadline: i18n.t("app:missions.timeLeft", { time: formatTimeUntil(data.dailyMission.resetsAt, now) })
 		}
 	];
 }
 
-function sideEntries(data: MissionsRes): MissionEntryData[] {
+function sideEntries(data: MissionsRes, now: number): MissionEntryData[] {
 	return data.missions.filter(entry => entry.missionType === MISSION_TYPES.NORMAL).map(mission => ({
 		key: `${mission.missionId}:${mission.missionVariant}:${mission.expiresAt}`,
 		mission,
 		kind: i18n.t("app:missions.kinds.side"),
-		...mission.expiresAt ? { deadline: i18n.t("app:missions.expiresAt", { date: missionDate(Date.parse(mission.expiresAt)) }) } : {}
+		...mission.expiresAt ? { deadline: missionDeadline(Date.parse(mission.expiresAt), now) } : {}
 	}));
 }
 
@@ -138,7 +139,7 @@ function MissionsToDo({
 	const entries = [
 		...campaignEntry(data),
 		...dailyEntry(data, now),
-		...sideEntries(data)
+		...sideEntries(data, now)
 	];
 	return <>
 		<SectionHeader first={first}>{i18n.t("app:missions.todo")}</SectionHeader>

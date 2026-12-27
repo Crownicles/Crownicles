@@ -30,6 +30,9 @@ import {
 import { FightActionController } from "../fights/actions/FightActionController";
 import { MissionUtils } from "../../../../Lib/src/utils/MissionUtils";
 import { MapLocationDataController } from "../../data/MapLocation";
+import {
+	dailyMissionReward, sideMissionReward
+} from "./MissionRewards";
 import { BlessingManager } from "../blessings/BlessingManager";
 import { creditMoneyUnderLock } from "../blessings/MoneyReward";
 import { PetEntities } from "../database/game/models/PetEntity";
@@ -612,21 +615,17 @@ export abstract class MissionsController {
 			}
 			completedMissions.push({
 				...mission.toJSON(),
-				missionType: MissionType.NORMAL,
-				gemsToWin: 0 // Don't win gems in secondary missions
+				...sideMissionReward(mission),
+				missionType: MissionType.NORMAL
 			});
 			crowniclesInstance?.logsDatabase.logMissionFinished(player.keycloakId, mission.missionId, mission.missionVariant, mission.missionObjective)
 				.then();
 		}
 		if (specialMissionCompletion.daily) {
-			const blessingMultiplier = BlessingManager.getInstance().getDailyMissionMultiplier();
 			completedMissions.push({
 				...dailyMission.toJSON(),
-				missionType: MissionType.DAILY,
-				gemsToWin: Math.round(dailyMission.gemsToWin * blessingMultiplier),
-				xpToWin: Math.round(dailyMission.xpToWin * blessingMultiplier),
-				moneyToWin: Math.round(dailyMission.moneyToWin * Constants.MISSIONS.DAILY_MISSION_MONEY_MULTIPLIER * blessingMultiplier),
-				pointsToWin: Math.round(dailyMission.pointsToWin * Constants.MISSIONS.DAILY_MISSION_POINTS_MULTIPLIER * blessingMultiplier)
+				...dailyMissionReward(dailyMission),
+				missionType: MissionType.DAILY
 			});
 			crowniclesInstance?.logsDatabase.logMissionDailyFinished(player.keycloakId)
 				.then();

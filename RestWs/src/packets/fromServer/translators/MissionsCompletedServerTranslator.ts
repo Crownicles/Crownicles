@@ -5,21 +5,16 @@ import { CompletedMission as LibCompletedMission } from "../../../../../Lib/src/
 import { MissionsCompletedRes } from "../../../../../WsPackets/src/fromServer/missions/MissionsCompletedRes";
 import { CompletedMission } from "../../../../../WsPackets/src/objects/Mission";
 import { asyncMakeFromServerPacket } from "../../../../../WsPackets/src/MakePackets";
-import { missionData } from "../MissionDisplay";
+import {
+	missionData, missionReward
+} from "../MissionDisplay";
 
-function completedMission({
-	pointsToWin, xpToWin, gemsToWin, moneyToWin, tokensToWin, petRewardTypeId, ...mission
-}: LibCompletedMission): CompletedMission {
+function completedMission(completed: LibCompletedMission): CompletedMission {
+	const {
+		pointsToWin, xpToWin, gemsToWin, moneyToWin, tokensToWin, petRewardTypeId, ...mission
+	} = completed;
 	return {
-		mission: missionData(mission),
-		reward: {
-			points: pointsToWin,
-			experience: xpToWin,
-			gems: gemsToWin,
-			money: moneyToWin,
-			...tokensToWin ? { tokens: tokensToWin } : {},
-			...petRewardTypeId === undefined ? {} : { petRewardTypeId }
-		}
+		mission: missionData(mission), reward: missionReward(completed)
 	};
 }
 

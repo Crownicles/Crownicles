@@ -2362,6 +2362,8 @@
       }
     },
     "resetsIn": "Renova-se em {{time}}",
+    "timeLeft": "faltam {{time}}",
+    "before": "antes de {{day}} às {{time}}",
     "chooseClass": "{{mission}}. As classes abrem no nível {{level}}."
   },
   "reference": {

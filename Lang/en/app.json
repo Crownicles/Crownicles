@@ -2362,6 +2362,8 @@
       }
     },
     "resetsIn": "Renews in {{time}}",
+    "timeLeft": "{{time}} left",
+    "before": "before {{day}} at {{time}}",
     "chooseClass": "{{mission}}. Classes open at level {{level}}."
   },
   "reference": {

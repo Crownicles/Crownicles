@@ -57,6 +57,29 @@ describe("missions over WebSocket", () => {
 		expect(result).not.toHaveProperty("keycloakId");
 	});
 
+	it("carries what a mission would pay, and nothing when Core does not tell it", async () => {
+		const mission = { missionId: "commandMission", missionType: MissionType.CAMPAIGN, missionObjective: 3, missionVariant: 0, numberDone: 1 };
+		const packet = makePacket(CommandMissionsPacketRes, {
+			keycloakId: "private-id",
+			quests: [],
+			missions: [
+				{
+					...mission,
+					expectedReward: { pointsToWin: 0, xpToWin: 100, gemsToWin: 2, moneyToWin: 0, tokensToWin: 4 }
+				},
+				mission
+			],
+			campaignProgression: 8,
+			maxCampaignNumber: 150,
+			maxSideMissionSlots: 2,
+			dailyMission: { completed: false, resetsAt: asMilliseconds(1_900_000_000_000) },
+			kingChallenge: KING_CHALLENGE
+		});
+		const { missions } = await MissionsCommandServerTranslator.translate(CONTEXT, JSON.parse(JSON.stringify(packet)));
+		expect(missions[0].expectedReward).toEqual({ points: 0, experience: 100, gems: 2, money: 0, tokens: 4 });
+		expect(missions[1]).not.toHaveProperty("expectedReward");
+	});
+
 	it("carries the king's challenge of the week, with the absolute date it starts over", async () => {
 		const packet = makePacket(CommandMissionsPacketRes, {
 			keycloakId: "private-id",

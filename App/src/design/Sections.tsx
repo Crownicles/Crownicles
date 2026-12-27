@@ -202,6 +202,15 @@ const listStylesOf = styleGroup(colors => ({
 		width: 32, height: 32, flexShrink: 0, alignItems: "center", justifyContent: "center"
 	},
 	entryBelow: { alignItems: "flex-start" },
+	gains: {
+		flexDirection: "row", flexWrap: "wrap", columnGap: Theme.spacing.md, rowGap: 2, marginTop: 2
+	},
+	gain: {
+		flexDirection: "row", alignItems: "center", gap: Theme.spacing.xs
+	},
+	gainText: {
+		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.ink, fontVariant: ["tabular-nums"]
+	},
 	entryLabel: {
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, lineHeight: Theme.lineHeight.body, color: colors.ink
 	},
@@ -988,6 +997,7 @@ export const NOTICE_TONES = {
 export type NoticeTone = typeof NOTICE_TONES[keyof typeof NOTICE_TONES];
 
 const NOTICE_ICON_SIZE = 20;
+const GAIN_ICON_SIZE = 14;
 
 function noticeTitleColor(colors: Palette, danger: boolean, withIcon: boolean): string {
 	if (danger) {
@@ -1588,12 +1598,29 @@ function rowTrailing(styles: SectionStyles, end: ReactNode): ReactNode {
 		: end;
 }
 
+/** Something a row pays: drawn small under its caption, and told with its unit to a screen reader. */
+export type RowGain = {
+	emoji: string; text: string; spoken: string;
+};
+
+/** The caption of a row and what it pays, written as plain elements so that the row can read them out. */
+function captionWithGains(styles: SectionStyles, caption: string | undefined, gains: RowGain[]): ReactNode {
+	return <>
+		{caption ? <TwemojiText textStyle={styles.caption}>{caption}</TwemojiText> : null}
+		<View style={styles.gains}>{gains.map(gain => <View key={gain.spoken} style={styles.gain} accessibilityLabel={gain.spoken}>
+			<TwemojiIcon emoji={gain.emoji} size={GAIN_ICON_SIZE} />
+			<Text style={styles.gainText}>{gain.text}</Text>
+		</View>)}</View>
+	</>;
+}
+
 /** A row that leads somewhere rather than unfolding, written in the same hand as the entries; `danger` writes it in red, for what cannot be undone. */
 export function EntryRow({
-	title, subtitle, end, endSpoken, emblem, onPress, disabled = false, danger = false, testID
+	title, subtitle, gains = [], end, endSpoken, emblem, onPress, disabled = false, danger = false, testID
 }: {
 	title: string;
 	subtitle?: string;
+	gains?: RowGain[];
 	end?: ReactNode;
 	endSpoken?: string;
 	emblem?: ReactNode;
@@ -1602,12 +1629,14 @@ export function EntryRow({
 	danger?: boolean;
 	testID?: string;
 }): ReactNode {
-	const trailing = rowTrailing(useStyles(), end);
+	const styles = useStyles();
+	const trailing = rowTrailing(styles, end);
+	const caption = gains.length > 0 ? captionWithGains(styles, subtitle, gains) : subtitle;
 	const action = disabled ? undefined : onPress;
 	return <ExpandableEntry
 		{...emblem ? { emblem } : {}}
 		label={title}
-		{...subtitle === undefined ? {} : { caption: subtitle }}
+		{...caption === undefined ? {} : { caption }}
 		{...trailing === undefined ? {} : { end: trailing }}
 		{...endSpoken === undefined ? {} : { endSpoken }}
 		{...testID === undefined ? {} : { testID }}

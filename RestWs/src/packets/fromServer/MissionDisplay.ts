@@ -1,14 +1,32 @@
-import { BaseMission } from "../../../../Lib/src/types/CompletedMission";
+import {
+	BaseMission, MissionRewardToWin
+} from "../../../../Lib/src/types/CompletedMission";
 import { MissionUtils } from "../../../../Lib/src/utils/MissionUtils";
 import { getRiskCategoryName } from "../../../../Lib/src/utils/ExpeditionUtils";
 import {
-	Mission, MISSION_VARIANTS
+	Mission, MISSION_VARIANTS, MissionReward
 } from "../../../../WsPackets/src/objects/Mission";
+
+export function missionReward({
+	pointsToWin, xpToWin, gemsToWin, moneyToWin, tokensToWin, petRewardTypeId
+}: MissionRewardToWin): MissionReward {
+	return {
+		points: pointsToWin,
+		experience: xpToWin,
+		gems: gemsToWin,
+		money: moneyToWin,
+		...tokensToWin ? { tokens: tokensToWin } : {},
+		...petRewardTypeId === undefined ? {} : { petRewardTypeId }
+	};
+}
 
 export function missionData(mission: BaseMission): Mission {
 	const {
-		saveBlob, ...data
+		saveBlob, expectedReward, ...identity
 	} = mission;
+	const data = {
+		...identity, ...expectedReward ? { expectedReward: missionReward(expectedReward) } : {}
+	};
 	if (mission.missionId === MISSION_VARIANTS.EXPEDITION_RISK) {
 		return {
 			...data, riskCategory: getRiskCategoryName(mission.missionVariant)

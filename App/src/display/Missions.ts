@@ -4,6 +4,9 @@ import {
 import { i18n } from "@/src/translations/i18n";
 import { formatDurationMinutes } from "@/src/display/ItemEffects";
 import { AppIcons } from "@/src/AppIcons";
+import type { RowGain } from "@/src/design/Sections";
+import { formatNumber } from "@/src/display/Amounts";
+import { spokenAmount } from "@/src/display/Units";
 
 const MILLISECONDS_PER_HOUR = 3_600_000;
 const MINUTES_PER_HOUR = 60;
@@ -12,6 +15,47 @@ export function missionDate(timestamp: number): string {
 	return new Intl.DateTimeFormat(i18n.language, {
 		dateStyle: "short", timeStyle: "short"
 	}).format(timestamp);
+}
+
+/** When a mission lapses: its year only when it is not this one, so that the line stays short. */
+export function missionDeadline(timestamp: number, now: number): string {
+	const sameYear = new Date(timestamp).getFullYear() === new Date(now).getFullYear();
+	return i18n.t("app:missions.before", {
+		day: new Intl.DateTimeFormat(i18n.language, {
+			day: "2-digit", month: "2-digit", ...sameYear ? {} : { year: "numeric" }
+		}).format(timestamp),
+		time: new Intl.DateTimeFormat(i18n.language, { timeStyle: "short" }).format(timestamp)
+	});
+}
+
+/** What a mission pays, in the order the game counts it, without what it does not. */
+export function missionGains(reward: MissionReward | undefined): RowGain[] {
+	if (!reward) {
+		return [];
+	}
+	const amounts: [number | undefined, string][] = [
+		[reward.gems, "gem"],
+		[reward.points, "score"],
+		[reward.experience, "xp"],
+		[reward.money, "money"],
+		[reward.tokens, "token"]
+	];
+	const gains = amounts.flatMap(([amount, unit]) => amount
+		? [
+			{
+				emoji: AppIcons.getIcon(`unitValues.${unit}`), text: formatNumber(amount), spoken: spokenAmount(amount, unit)
+			}
+		]
+		: []);
+	if (reward.petRewardTypeId === undefined) {
+		return gains;
+	}
+	const pet = i18n.t(`models:pets.${reward.petRewardTypeId}`, { context: "male" });
+	return [
+		...gains, {
+			emoji: AppIcons.getIcon(`pets.${reward.petRewardTypeId}.emoteMale`), text: pet, spoken: pet
+		}
+	];
 }
 
 /** A day whole, without an hour: what holds from its first minute to its last. */

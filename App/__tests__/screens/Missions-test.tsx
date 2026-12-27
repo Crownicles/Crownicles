@@ -34,7 +34,8 @@ jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 jest.mock("@/src/translations/i18n", () => {
 	const texts: [string, (key: string, options?: Record<string, unknown>) => string][] = [
 		["app:profile.formats.progress", (_key, options) => `${options?.value} / ${options?.max}`],
-		["app:missions.resetsIn", (_key, options) => `reset ${options?.time}`],
+		["app:missions.timeLeft", (_key, options) => `reset ${options?.time}`],
+		["app:missions.before", (_key, options) => `before ${options?.day}`],
 		["models:missions.", (key, options) => `${key} ${options?.variantText}`],
 		[
 			"models:missionVariants.", (key, options) => JSON.stringify({
@@ -118,6 +119,29 @@ describe("missions screen", () => {
 		await render(<MissionsContent data={data} now={NOW} />);
 		expect(screen.getByText(/app:missions\.kinds\.daily/)).toBeTruthy();
 		expect(screen.queryByText("app:missions.done")).toBeNull();
+	});
+
+	it("tells what each mission pays, unit included for a screen reader, and stays quiet with an older server", async () => {
+		const data = packet();
+		data.missions[0].expectedReward = {
+			points: 0, experience: 100, gems: 2, money: 0, tokens: 4
+		};
+		await render(<MissionsContent data={data} now={NOW} />);
+		expect(screen.getByText("100")).toBeTruthy();
+		expect(screen.queryByText("0")).toBeNull();
+		const spoken = screen.getAllByLabelText(/models:missions/).map(row => row.props.accessibilityValue?.text ?? "");
+		expect(spoken[0]).toContain("2 app:profile.fields.gems, 100 app:profile.fields.experience, 4 app:profile.fields.tokens");
+		expect(spoken[1]).not.toContain("app:profile.fields");
+	});
+
+	it("gives the year of a deadline only when it is another one", async () => {
+		const data = packet();
+		data.missions[2].expiresAt = new Date(NOW + 86_400_000).toISOString();
+		const view = await render(<MissionsContent data={data} now={NOW} />);
+		expect(screen.getByText(/before 11\/09$/)).toBeTruthy();
+		data.missions[2].expiresAt = "2027-01-05T12:00:00Z";
+		await view.rerender(<MissionsContent data={{ ...data }} now={NOW} />);
+		expect(screen.getByText(/before 05\/01\/2027$/)).toBeTruthy();
 	});
 
 	it("shows each mission's kind, deadline and progress on its line, with nothing to open", async () => {

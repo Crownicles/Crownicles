@@ -17,8 +17,11 @@ vi.mock("../../../../src/core/database/game/models/MissionSlot", () => ({ Missio
 vi.mock("../../../../src/core/database/game/models/DailyMission", () => ({ DailyMissions: { getOrGenerate: vi.fn() } }));
 vi.mock("../../../../src/core/missions/Campaign", () => ({ Campaign: { getMaxCampaignNumber: (): number => 150 } }));
 vi.mock("../../../../src/core/kingChallenge/KingChallenge", () => ({ getKingChallengeProgress: vi.fn().mockResolvedValue({ tiers: [] }) }));
-vi.mock("../../../../src/core/missions/MissionsController", () => ({ MissionsController: { update: vi.fn(), prepareMissionSlots: vi.fn(() => []), prepareBaseMission: vi.fn(mission => mission) } }));
+vi.mock("../../../../src/core/missions/MissionsController", () => ({ MissionsController: { update: vi.fn(), prepareBaseMission: vi.fn(mission => mission) } }));
 
+vi.mock("../../../../src/core/missions/MissionRewards", () => ({
+	campaignMissionReward: vi.fn(), sideMissionReward: vi.fn(), dailyMissionReward: vi.fn(() => "daily"), expectedMissionReward: vi.fn(reward => `expected ${reward}`)
+}));
 vi.mock("../../../../src/core/quests/Quests", () => ({ getObtainedQuestsProgress: vi.fn().mockResolvedValue([]) }));
 
 const CONTEXT: PacketContext = { keycloakId: "player", frontEndOrigin: "websocket", frontEndSubOrigin: "", webSocket: {} };
@@ -61,6 +64,7 @@ describe("missions calendar sent to clients", () => {
 		const result = await readMissions();
 		expect(result.dailyMission.completed).toBe(true);
 		expect(result.missions[0].numberDone).toBe(1);
+		expect(result.missions[0].expectedReward).toBe("expected daily");
 	});
 
 	it("no longer marks yesterday's completed mission as today's completion", async () => {

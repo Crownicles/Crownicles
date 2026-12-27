@@ -38,6 +38,9 @@ export type Mission = {
 	mapType?: string;
 	travel?: MissionTravel;
 	riskCategory?: string;
+
+	/** What completing it would credit now; absent from a server of before it was told. */
+	expectedReward?: MissionReward;
 };
 
 export type DailyMissionStatus = {

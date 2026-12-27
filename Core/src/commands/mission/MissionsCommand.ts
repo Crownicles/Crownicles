@@ -16,7 +16,12 @@ import { MissionSlots } from "../../core/database/game/models/MissionSlot";
 import {
 	PlayerMissionsInfos
 } from "../../core/database/game/models/PlayerMissionsInfo";
-import { MissionType } from "../../../../Lib/src/types/CompletedMission";
+import {
+	BaseMission, MissionType
+} from "../../../../Lib/src/types/CompletedMission";
+import {
+	campaignMissionReward, dailyMissionReward, expectedMissionReward, sideMissionReward
+} from "../../core/missions/MissionRewards";
 import { DailyMissions } from "../../core/database/game/models/DailyMission";
 import { Campaign } from "../../core/missions/Campaign";
 import { MissionsController } from "../../core/missions/MissionsController";
@@ -51,10 +56,18 @@ export default class MissionsCommand {
 		}
 
 		const missionInfo = await PlayerMissionsInfos.getOfPlayer(toCheckPlayer.id);
-		const baseMissions = MissionsController.prepareMissionSlots(await MissionSlots.getOfPlayer(toCheckPlayer.id));
+		const missionSlots = await MissionSlots.getOfPlayer(toCheckPlayer.id);
+		const baseMissions: BaseMission[] = missionSlots.map(slot => ({
+			...MissionsController.prepareMissionSlot(slot),
+			expectedReward: expectedMissionReward(slot.isCampaign()
+				? campaignMissionReward(slot, missionInfo.campaignProgression)
+				: sideMissionReward(slot), toCheckPlayer)
+		}));
 
+		const dailyMission = (await DailyMissions.getOrGenerate())!.toJSON();
 		baseMissions.push(MissionsController.prepareBaseMission({
-			...(await DailyMissions.getOrGenerate())!.toJSON(),
+			...dailyMission,
+			expectedReward: expectedMissionReward(dailyMissionReward(dailyMission), toCheckPlayer),
 
 			/*
 			 * We are using the expiresAt field to store the last time the daily mission was completed,
