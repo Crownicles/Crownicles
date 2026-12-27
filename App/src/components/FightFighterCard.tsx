@@ -199,7 +199,7 @@ function FighterName({
 		fighter.isSelf && styles.headMirrored,
 		alone && styles.nameAlone
 	]}>
-		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.name} numberOfLines={1}>{fighterDisplayName(fighter)}</Text>
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.name} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{fighterDisplayName(fighter)}</Text>
 		{fighter.level === undefined ? null : <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.level} numberOfLines={1}>{i18n.t("app:battle.level", { level: fighter.level })}</Text>}
 	</View>;
 }
