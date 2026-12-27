@@ -282,6 +282,8 @@ export class Music {
 	/** Out of silence, whatever plays on the phone is another app: the music waits for it to be done. */
 	private startUnless(mayBeCovered: boolean): void {
 		if (mayBeCovered && isOtherAudioPlaying()) {
+			// The silence is no longer ours: it will have to be listened to again, wherever the player goes.
+			this.silenceAfter = SILENCES.NOTHING;
 			this.waitFor(isFight(this.wanted) ? MUSIC_TIMING.otherAudioFightMs : MUSIC_TIMING.otherAudioMs, () => this.startUnless(true));
 			return;
 		}

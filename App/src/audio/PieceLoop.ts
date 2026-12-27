@@ -57,6 +57,9 @@ export class PieceLoop {
 
 	private loudness = 0;
 
+	/** Changes each time the piece is played or paused: a phone slow to find its opening may answer too late. */
+	private order = 0;
+
 	/** What to do once the last chord has rung, when the piece is not to go on after its block. */
 	private onOver: (() => void) | null = null;
 
@@ -75,12 +78,21 @@ export class PieceLoop {
 
 	/** Goes on from where it was paused, or from one of its openings the first time. */
 	public async play(): Promise<void> {
+		this.order++;
+		const { order } = this;
 		if (this.block === null) {
 			this.block = pickOne(this.blocks.flatMap((block, index) => block.opening ? [index] : []));
 			this.deck = this.blocks.map((_, index) => index).filter(index => index !== this.block);
 			await this.voice(this.active).seekTo(this.blocks[this.block].start);
+			if (this.order !== order) {
+				return;
+			}
 		}
 		this.voice(this.active).play();
+		if (this.onOver) {
+			this.awaitEnd();
+			return;
+		}
 		this.awaitTurn();
 	}
 
@@ -101,6 +113,7 @@ export class PieceLoop {
 	}
 
 	public pause(): void {
+		this.order++;
 		this.stopTimers();
 		this.onOver = null;
 		for (const voice of this.voices) {

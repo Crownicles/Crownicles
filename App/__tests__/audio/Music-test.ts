@@ -114,6 +114,22 @@ describe("music", () => {
 		expect(voices[0].heard).toBe(true);
 	});
 
+	it("still listens for another app after a change of place, when that app began after a fight", async () => {
+		music.want("fight");
+		await pass(MARGIN_MS);
+		music.want("road");
+		await pass(MUSIC_TIMING.fightOutMs + MUSIC_TIMING.afterFightRestMs);
+		jest.mocked(isOtherAudioPlaying).mockReturnValue(true);
+		await pass(MUSIC_TIMING.beforePlacesMs);
+		music.want("city");
+		await pass(MUSIC_TIMING.otherAudioMs * 2);
+		expect(voices).toHaveLength(1);
+
+		jest.mocked(isOtherAudioPlaying).mockReturnValue(false);
+		await pass(MUSIC_TIMING.otherAudioMs + MARGIN_MS);
+		expect(voices[1].heard).toBe(true);
+	});
+
 	it("ends what it is telling before another place, after a silence, and only for the last one asked", async () => {
 		const full = await hearRoad();
 		music.want("forest");

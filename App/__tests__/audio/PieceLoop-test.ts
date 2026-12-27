@@ -18,6 +18,9 @@ const BLOCKS = [
 /** How late the voices of this phone are heard, in seconds. */
 let phoneDelay: number = LOOP_TIMING.startDelaySeconds;
 
+/** How long this phone takes to find a place in the file, in milliseconds. */
+let seekMs = 0;
+
 /** To the hundredth: a timer is a whole number of milliseconds. */
 function heardAt(): number {
 	return Math.round((Date.now() / 1000 + phoneDelay) * 100) / 100;
@@ -57,8 +60,16 @@ class FakeVoice {
 	};
 
 	public readonly seekTo = (seconds: number): Promise<void> => {
-		this.position = seconds;
-		return Promise.resolve();
+		if (seekMs === 0) {
+			this.position = seconds;
+			return Promise.resolve();
+		}
+		return new Promise(resolve => {
+			setTimeout(() => {
+				this.position = seconds;
+				resolve();
+			}, seekMs);
+		});
 	};
 }
 
@@ -69,6 +80,7 @@ describe("piece loop", () => {
 	beforeEach(() => {
 		jest.useFakeTimers({ now: 0 });
 		phoneDelay = LOOP_TIMING.startDelaySeconds;
+		seekMs = 0;
 		voices = [];
 		jest.mocked(createAudioPlayer).mockImplementation(() => {
 			const voice = new FakeVoice();
@@ -196,6 +208,34 @@ describe("piece loop", () => {
 		expect(loop.keepOn()).toBe(false);
 		await jest.advanceTimersByTimeAsync(LOOP_TIMING.ringingSeconds * 1000);
 		expect(done).toHaveBeenCalledTimes(1);
+	});
+
+	it("still ends when it was asked to while the phone was looking for its opening", async () => {
+		seekMs = 300;
+		const loop = new PieceLoop(1, BLOCKS);
+		const done = jest.fn();
+		const playing = loop.play();
+		await jest.advanceTimersByTimeAsync(100);
+		loop.finish(done);
+		await jest.advanceTimersByTimeAsync(25_000);
+		await playing;
+		expect(done).toHaveBeenCalledTimes(1);
+		expect(heard()).toHaveLength(1);
+		expect(voices[0].playing).toBe(false);
+	});
+
+	it("stays silent when it was paused while the phone was looking for its opening, and can be played again", async () => {
+		seekMs = 300;
+		const loop = new PieceLoop(1, BLOCKS);
+		const playing = loop.play();
+		await jest.advanceTimersByTimeAsync(100);
+		loop.pause();
+		await jest.advanceTimersByTimeAsync(5_000);
+		await playing;
+		expect(heard()).toHaveLength(0);
+
+		await loop.play();
+		expect(voices[0].playing).toBe(true);
 	});
 
 	it("waits for a voice the phone held back instead of playing over it", async () => {
