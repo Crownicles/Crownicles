@@ -319,8 +319,8 @@ export function fightNarrative(entry: FightLogEntry, seed = 0): string {
 
 /**
  * What a bubble says instead of a mere name, in the words of the journal: a critical, a failure, a pet, a state, or what an
- * attack has of its own. A plain hit has nothing to add. The side of the bubble tells who acts; when it is not the side of
- * the fighter the sentence is about, the sentence names them.
+ * attack has of its own. A plain hit has nothing to add. The side of the bubble tells who attacks, so an attack goes without
+ * its subject. What a pet or a state does to a fighter names them: "is helped by" would not say who.
  */
 export function fightStory(entry: FightLogEntry, seed: number, named: boolean): string | null {
 	const startingState = startingStateNarrative(entry);
@@ -331,7 +331,7 @@ export function fightStory(entry: FightLogEntry, seed: number, named: boolean): 
 	if (!action) {
 		return null;
 	}
-	return named
+	return named || DESCRIPTIVE_STATUSES.has(entry.status ?? "")
 		? i18n.t("app:battle.story.sentence", {
 			fighter: narrativeActor(entry), action
 		})

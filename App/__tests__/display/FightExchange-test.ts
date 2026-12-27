@@ -56,17 +56,27 @@ describe("what a blow is told as", () => {
 	});
 	it.each([
 		{
-			fightActionId: "paralyzed", status: "new"
+			entry: {
+				fightActionId: "paralyzed", status: "new"
+			},
+			told: /story\.sentence$/u
 		},
 		{
-			fightActionId: "poisoned", status: "stop"
+			entry: {
+				fightActionId: "poisoned", status: "stop"
+			},
+			told: /story\.sentence$/u
 		},
-		{ status: "charging" }
-	])("keeps the sentence of a quieter fight when nothing else tells what happens ($status)", entry => {
+		{
+			entry: { status: "charging" }, told: /charging/u
+		}
+	])("keeps the sentence of a quieter fight when nothing else tells what happens ($entry.status)", ({
+		entry, told
+	}) => {
 		const {
 			story, outcome
 		} = fightBlow(record(entry), false);
-		expect(story).toMatch(new RegExp(entry.status, "u"));
+		expect(story).toMatch(told);
 		expect(outcome).toBeNull();
 	});
 	it("drops the sentence of a quieter fight when a number, an effect or a word says enough", () => {
@@ -76,6 +86,19 @@ describe("what a blow is told as", () => {
 		expect(fightBlow(record({ status: "missed" }), false)).toMatchObject({
 			story: null, outcome: "app:battle.missed"
 		});
+	});
+	it("names the fighter a pet or a state acts on, never the one who attacks", () => {
+		expect(fightBlow(record({
+			fightActionId: "claws",
+			status: "success",
+			pet: {
+				typeId: 3, sex: "m", nickname: "Rex", rarity: 1, loveLevel: 3, force: 10, feedDelay: 0, iridescent: false
+			}
+		})).story).toBe("app:battle.story.sentence");
+		expect(fightBlow(record({
+			fightActionId: "cursed", status: "active"
+		})).story).toBe("app:battle.story.sentence");
+		expect(fightBlow(record({ status: "critical" })).story).toMatch(/attacksResults\.critical/u);
 	});
 	it("tells a plain hit with its name alone", () => {
 		expect(fightBlow(record({ fightActionEffectDealt: { damages: 23 } })).story).toBeNull();
