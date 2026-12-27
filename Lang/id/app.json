@@ -1505,6 +1505,7 @@
         "changed": "Keadaan peliharaan atau salah satu peserta telah berubah. Silakan coba lagi.",
         "noPet": "Tidak ada peliharaan yang tersedia untuk tindakan ini.",
         "feisty": "Tindakan ini tidak bisa dilakukan dengan peliharaan yang galak.",
+        "feistySale": "Peliharaan yang galak tidak bisa dijual.",
         "expedition": "Peliharaan ini sedang berekspedisi.",
         "noGuild": "Kamu harus menjadi anggota guild untuk menjual peliharaan.",
         "self": "Kamu tidak bisa membeli peliharaanmu sendiri.",

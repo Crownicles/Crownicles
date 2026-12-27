@@ -1505,6 +1505,7 @@
         "changed": "Die Lage des Begleiters oder eines Beteiligten hat sich geändert. Bitte versuchen Sie es erneut.",
         "noPet": "Für diese Aktion ist kein Begleiter verfügbar.",
         "feisty": "Mit einem boshaften Begleiter ist diese Aktion nicht möglich.",
+        "feistySale": "Ein boshafter Begleiter kann nicht verkauft werden.",
         "expedition": "Dieser Begleiter ist gerade auf Expedition.",
         "noGuild": "Um einen Begleiter zu verkaufen, müssen Sie einer Gilde angehören.",
         "self": "Sie können Ihren eigenen Begleiter nicht kaufen.",

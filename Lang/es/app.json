@@ -1505,6 +1505,7 @@
         "changed": "La situación de la mascota o de un participante ha cambiado. Inténtalo de nuevo.",
         "noPet": "No hay ninguna mascota disponible para esta acción.",
         "feisty": "Esta acción es imposible con una mascota peleona.",
+        "feistySale": "Una mascota peleona no se puede vender.",
         "expedition": "Esta mascota está ahora mismo de expedición.",
         "noGuild": "Hay que pertenecer a un gremio para vender una mascota.",
         "self": "No puedes comprar tu propia mascota.",

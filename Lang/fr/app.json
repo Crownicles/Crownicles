@@ -1505,6 +1505,7 @@
         "changed": "La situation du familier ou d'un participant a changé. Veuillez réessayer.",
         "noPet": "Aucun familier n'est disponible pour cette action.",
         "feisty": "Cette action est impossible avec un familier fielleux.",
+        "feistySale": "Un familier fielleux ne peut pas être vendu.",
         "expedition": "Ce familier est actuellement en expédition.",
         "noGuild": "Il faut appartenir à une guilde pour vendre un familier.",
         "self": "Vous ne pouvez pas acheter votre propre familier.",

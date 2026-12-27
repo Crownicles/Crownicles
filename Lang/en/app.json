@@ -1505,6 +1505,7 @@
         "changed": "The situation of the pet or of a participant has changed. Please try again.",
         "noPet": "No pet is available for this action.",
         "feisty": "This action is impossible with a feisty pet.",
+        "feistySale": "A feisty pet cannot be sold.",
         "expedition": "This pet is currently on an expedition.",
         "noGuild": "You must belong to a guild to sell a pet.",
         "self": "You can't buy your own pet.",

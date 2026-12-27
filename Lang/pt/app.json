@@ -1505,6 +1505,7 @@
         "changed": "A situação da mascote ou de um participante mudou. Tente novamente.",
         "noPet": "Nenhuma mascote está disponível para esta ação.",
         "feisty": "Esta ação é impossível com uma mascote briguenta.",
+        "feistySale": "Uma mascote briguenta não pode ser vendida.",
         "expedition": "Esta mascote está atualmente em expedição.",
         "noGuild": "É preciso pertencer a uma guilda para vender uma mascote.",
         "self": "Você não pode comprar sua própria mascote.",

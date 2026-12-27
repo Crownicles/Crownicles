@@ -149,7 +149,7 @@ describe("pet care screens", () => {
 			pet: {
 				...PET, loveLevel: 1
 			},
-			reason: "feisty"
+			reason: "feistySale"
 		}
 	])("keeps the sale closed and says why when $case", async ({
 		pet, reason

@@ -355,7 +355,7 @@ function usePlayerAlteration(): Lock | undefined {
 function useSaleLock(pet: OwnedPet): Lock | undefined {
 	const profile = usePlayerProfile();
 	if (pet.loveLevel <= FEISTY_LOVE_LEVEL) {
-		return { reason: i18n.t("app:pet.management.errors.feisty") };
+		return { reason: i18n.t("app:pet.management.errors.feistySale") };
 	}
 	return profile.status === "ready" && profile.data.guild === undefined ? { reason: i18n.t("app:pet.management.errors.noGuild") } : undefined;
 }
