@@ -414,13 +414,13 @@ const RESULT_DETAILS: DetailsBuilders = {
 };
 
 function resultDetails({
-	result, sceneries, gear, karma
+	result, sceneries, gear, ...change
 }: SmallEventChoiceResultRes): OutcomeDetails {
 	// TypeScript cannot tie the looked-up builder to the narrowed result of the same event.
 	const build = RESULT_DETAILS[result.event] as (result: SmallEventChoiceResult, sceneries: Sceneries, gear: Gear) => OutcomeDetails;
 	const details = build(result, sceneries, gear);
 	return {
-		...details, story: withKarmaTrend(details.story, karma)
+		...details, story: withKarmaTrend(details.story, change)
 	};
 }
 

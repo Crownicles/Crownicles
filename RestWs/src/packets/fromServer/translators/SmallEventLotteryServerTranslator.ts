@@ -22,7 +22,9 @@ export default class SmallEventLotteryServerTranslator {
 
 	@fromServerTranslator(SmallEventLotteryPoorPacket, SmallEventLotteryPoorRes)
 	public static translatePoor(_context: PacketContext, packet: SmallEventLotteryPoorPacket): Promise<SmallEventLotteryPoorRes> {
-		return asyncMakeFromServerPacket(SmallEventLotteryPoorRes, { ...packet.karma ? { karma: packet.karma } : {} });
+		return asyncMakeFromServerPacket(SmallEventLotteryPoorRes, {
+			...packet.karma ? { karma: packet.karma } : {}, ...packet.karmaTier ? { karmaTier: packet.karmaTier } : {}
+		});
 	}
 
 	@fromServerTranslator(SmallEventLotteryWinPacket, SmallEventLotteryWinRes)

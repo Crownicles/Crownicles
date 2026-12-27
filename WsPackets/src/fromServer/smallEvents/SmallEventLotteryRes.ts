@@ -1,4 +1,5 @@
 import { FromServerPacket } from "../FromServerPacket";
+import { KarmaTier } from "../../objects/Karma";
 
 export type LotteryLevel = "easy" | "medium" | "hard";
 
@@ -15,6 +16,9 @@ export class SmallEventLotteryPoorRes extends FromServerPacket {
 
 	/** Karma lost by the bluff: only its trend is meant to be shown. */
 	karma?: number;
+
+	/** What people think of the player after that change, sent with it; a server of before it says nothing of it. */
+	karmaTier?: KarmaTier;
 }
 
 /** The reward granted after a successful lottery choice. */

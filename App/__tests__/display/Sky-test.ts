@@ -122,19 +122,34 @@ describe("the sky told in French", () => {
 
 	it.each([
 		[
-			"moon", "total", true, "eclipse_moon"
+			"moon",
+			"total",
+			true,
+			"eclipse_moon"
 		],
 		[
-			"moon", "penumbral", true, "eclipse_moon_penumbral"
+			"moon",
+			"penumbral",
+			true,
+			"eclipse_moon_penumbral"
 		],
 		[
-			"moon", "penumbral", false, "eclipse_moon_day"
+			"moon",
+			"penumbral",
+			false,
+			"eclipse_moon_day"
 		],
 		[
-			"sun", "partial", false, "eclipse_sun"
+			"sun",
+			"partial",
+			false,
+			"eclipse_sun"
 		],
 		[
-			"sun", "partial", true, "eclipse_sun_night"
+			"sun",
+			"partial",
+			true,
+			"eclipse_sun_night"
 		]
 	] as const)("tells an eclipse of the %s (%s, night: %s) as it is seen from there", (body, kind, isNight, key) => {
 		expect(observing({
@@ -273,9 +288,14 @@ describe("texts written for what surrounds the player", () => {
 
 	it("draws the weapon the player really holds", () => {
 		const attack = (weapon?: string): string => smallEventStory("bigBad", {
-			kind: "ALTERATION", receivedStory: "ambushedByGroup", effectId: "hurt", ...weapon ? { gear: {
-				weapon, armor: "none"
-			} } : {}
+			kind: "ALTERATION",
+			receivedStory: "ambushedByGroup",
+			effectId: "hurt",
+			...weapon
+				? { gear: {
+					weapon, armor: "none"
+				} }
+				: {}
 		}) ?? "";
 		expect(attack("bareHands")).not.toMatch(/\$t\(|\{\{/);
 		expect(attack()).not.toMatch(/\$t\(|\{\{/);
@@ -289,7 +309,14 @@ describe("texts written for what surrounds the player", () => {
 	});
 
 	it("tells a question with the same words however many times it is displayed", () => {
-		const words = new Set(["a", "b", "c", "d", "e", "f"].map(id => promptText("witch.situation", {
+		const words = new Set([
+			"a",
+			"b",
+			"c",
+			"d",
+			"e",
+			"f"
+		].map(id => promptText("witch.situation", {
 			id, sceneries: ["swamp"]
 		})));
 		const once = promptText("witch.situation", {
@@ -302,8 +329,14 @@ describe("texts written for what surrounds the player", () => {
 	});
 
 	it("only tells the trend of the karma", () => {
-		expect(withKarmaTrend("Histoire.", 1)).toContain("s'améliore");
-		expect(withKarmaTrend("Histoire.", -1)).toContain("se dégrade");
-		expect(withKarmaTrend("Histoire.", undefined)).toBe("Histoire.");
+		expect(withKarmaTrend("Histoire.", { karma: 1 })).toContain("s'améliore");
+		expect(withKarmaTrend("Histoire.", { karma: -1 })).toContain("se dégrade");
+		expect(withKarmaTrend("Histoire.", {})).toBe("Histoire.");
+		expect(withKarmaTrend("Histoire.", {
+			karma: 1, karmaTier: "wellKnown"
+		})).toContain("s'améliore, et votre réputation est bonne.");
+		expect(withKarmaTrend("Histoire.", {
+			karma: -1, karmaTier: "beloved"
+		})).toContain("se dégrade, mais votre réputation reste excellente.");
 	});
 });

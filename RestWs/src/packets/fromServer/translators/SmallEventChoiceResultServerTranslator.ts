@@ -43,13 +43,15 @@ import { RecipeShopSource } from "../../../../../Lib/src/packets/interaction/Rea
 import { toRecipeShopSource } from "../collectors/mappings/SmallEventCollectorMappings";
 import { fromServerTranslator } from "../FromServerTranslator";
 
+const KARMA_FIELDS = ["karma", "karmaTier"] as const;
+
 /** The place the player answered in and what the choice did to their karma come along with every result. */
 function makeResult(packet: SmallEventWithKarma, result: SmallEventChoiceResult): Promise<SmallEventChoiceResultRes> {
 	return asyncMakeFromServerPacket(SmallEventChoiceResultRes, {
 		result,
 		...packet.sceneries ? { sceneries: [...packet.sceneries] } : {},
 		...packet.gear ? { gear: { ...packet.gear } } : {},
-		...packet.karma ? { karma: packet.karma } : {}
+		...presentFields(packet, KARMA_FIELDS)
 	});
 }
 

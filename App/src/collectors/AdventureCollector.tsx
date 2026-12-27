@@ -111,7 +111,7 @@ function lotteryOutcomeText(outcome: LotteryOutcomeData): string {
 				money: outcome.packet.moneyLost
 			});
 		case "poor":
-			return withKarmaTrend(i18n.t("smallEvents:lottery.poor"), outcome.packet.karma);
+			return withKarmaTrend(i18n.t("smallEvents:lottery.poor"), outcome.packet);
 		default:
 			return i18n.t("smallEvents:lottery.end");
 	}

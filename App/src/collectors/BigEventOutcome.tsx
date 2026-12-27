@@ -17,6 +17,8 @@ import {
 	amountEffect, gainEffect, lossEffect, lostAmountEffect, moneyEffects, presentEffects
 } from "@/src/display/OutcomeEffects";
 import { joinParagraphs } from "@/src/display/Paragraphs";
+import { capitalized } from "@/src/display/Affections";
+import { karmaReputation } from "@/src/display/SmallEventTexts";
 import { i18n } from "@/src/translations/i18n";
 
 type EventOutcome = ReportBigEventResultRes | ReportBigEventFightResultRes;
@@ -51,6 +53,17 @@ function trendEffect(name: string, change: number | undefined, unit: string, los
 		: lossEffect(field(name), field(`${name}Down`), { unit: lostUnit });
 }
 
+/** The way the karma moved, and what people think of the player since: the words of Discord, on a line of their own. */
+function karmaEffect(outcome: ReportBigEventResultRes): Effect | null {
+	const trend = trendEffect("karma", outcome.karma, "karma");
+	const reputation = karmaReputation(outcome);
+	return trend && reputation
+		? {
+			...trend, value: capitalized(`${trend.value}${i18n.t("commands:report.karmaReputation", { reputation })}`)
+		}
+		: trend;
+}
+
 function materialEffect({
 	materialId, quantity
 }: MaterialQuantity): Effect | null {
@@ -83,7 +96,7 @@ function outcomeChanges(outcome: ReportBigEventResultRes): Effect[] {
 		amountEffect(field("gems"), outcome.gems, { gain: "gem" }),
 		amountEffect(field("tokens"), outcome.tokens, { gain: "token" }),
 		trendEffect("petLove", outcome.petLove, "petLove", "lostPetLove"),
-		trendEffect("karma", outcome.karma, "karma"),
+		karmaEffect(outcome),
 		...outcome.materials?.map(materialEffect) ?? []
 	]);
 }

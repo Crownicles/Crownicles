@@ -1,3 +1,4 @@
+import { KarmaTier } from "ws-packets/src/objects/Karma";
 import { Scenery } from "ws-packets/src/objects/Scenery";
 import {
 	ARMOR_LOOKS, ArmorLook, ShownGear, WEAPON_LOOKS, WeaponLook
@@ -71,7 +72,28 @@ export function smallEventIntro(sceneries?: Sceneries): string {
 	return anySmallEventText("intro", sceneries);
 }
 
-/** Adds to a story whether it improves or worsens the karma of the player, never by how much. */
-export function withKarmaTrend(story: string, karma: number | undefined): string {
-	return karma ? joinParagraphs([story, i18n.t(`smallEvents:karmaTrend.${karma > 0 ? "up" : "down"}`)]) : story;
+type KarmaChange = {
+	karma?: number; karmaTier?: KarmaTier;
+};
+
+/** What people think of the player once their karma changed, to put after the way it changed; empty when nobody told it. */
+export function karmaReputation({
+	karma, karmaTier
+}: KarmaChange): string {
+	return karma && karmaTier ? i18n.t(`smallEvents:karmaReputation.${karma > 0 ? "up" : "down"}.${karmaTier}`, { defaultValue: "" }) : "";
+}
+
+/** Adds to a story whether it improves or worsens the karma of the player, never by how much, and what people think of them now. */
+export function withKarmaTrend(story: string, change: KarmaChange): string {
+	if (!change.karma) {
+		return story;
+	}
+	const trend = change.karma > 0 ? "up" : "down";
+	const reputation = karmaReputation(change);
+	return joinParagraphs([
+		story,
+		reputation
+			? i18n.t(`smallEvents:karmaTrendWithReputation.${trend}`, { reputation })
+			: i18n.t(`smallEvents:karmaTrend.${trend}`)
+	]);
 }

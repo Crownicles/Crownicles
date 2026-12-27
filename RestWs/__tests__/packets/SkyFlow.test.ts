@@ -93,8 +93,8 @@ describe("the sky over the WebSocket protocol", () => {
 
 describe("the place and the karma of an answered small event", () => {
 	it("travel along with its result", async () => {
-		expect(await choiceResult(makePacket(SmallEventInteractOtherPlayersAcceptToGivePoorPacket, {karma: 1, sceneries: ["coast"]})))
-			.toEqual({result: {event: "interactPoor", outcome: "donated"}, karma: 1, sceneries: ["coast"]});
+		expect(await choiceResult(makePacket(SmallEventInteractOtherPlayersAcceptToGivePoorPacket, {karma: 1, karmaTier: "wellKnown", sceneries: ["coast"]})))
+			.toEqual({result: {event: "interactPoor", outcome: "donated"}, karma: 1, karmaTier: "wellKnown", sceneries: ["coast"]});
 		expect(await choiceResult(makePacket(SmallEventInteractOtherPlayersAcceptToGivePoorPacket, {}))).toEqual({result: {event: "interactPoor", outcome: "donated"}});
 	});
 

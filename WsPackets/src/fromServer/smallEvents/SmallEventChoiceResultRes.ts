@@ -1,4 +1,5 @@
 import { FromServerPacket } from "../FromServerPacket";
+import { KarmaTier } from "../../objects/Karma";
 import { PetSex } from "../../objects/OwnedPet";
 import { RecipeDisplay } from "../../objects/RecipeDisplay";
 import { ExtraDamage } from "../../objects/Affection";
@@ -115,4 +116,7 @@ export class SmallEventChoiceResultRes extends FromServerPacket {
 
 	/** Karma won (positive) or lost (negative) by the choice: only its trend is meant to be shown. */
 	karma?: number;
+
+	/** What people think of the player after that change, sent with it; a server of before it says nothing of it. */
+	karmaTier?: KarmaTier;
 }

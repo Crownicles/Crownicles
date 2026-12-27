@@ -78,6 +78,7 @@ export default class ReportCommandServerTranslator {
 			...packet.materials?.length ? { materials: packet.materials } : {},
 			...packet.petLove ? { petLove: Math.sign(packet.petLove) } : {},
 			...packet.karma ? { karma: Math.sign(packet.karma) } : {},
+			...packet.karmaTier ? { karmaTier: packet.karmaTier } : {},
 			...packet.randomChoiceAffectionId ? { randomChoiceAffectionId: packet.randomChoiceAffectionId } : {},
 			...outcomeConsequences(packet)
 		});

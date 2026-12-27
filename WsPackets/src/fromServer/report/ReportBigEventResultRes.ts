@@ -1,4 +1,5 @@
 import { FromServerPacket } from "../FromServerPacket";
+import { KarmaTier } from "../../objects/Karma";
 import {
 	AffectionNotice, ExtraDamage
 } from "../../objects/Affection";
@@ -50,6 +51,9 @@ export class ReportBigEventResultRes extends FromServerPacket {
 
 	/** Only its sign is told. */
 	karma?: number;
+
+	/** What people think of the player after that change, sent with it; a server of before it says nothing of it. */
+	karmaTier?: KarmaTier;
 
 	/** The affection that drew the possibility at random instead of the choice of the player. */
 	randomChoiceAffectionId?: string;
