@@ -1745,7 +1745,7 @@
       "self": "Kamu tidak bisa membayar jaminanmu sendiri.",
       "cancelled": "Tindakan dibatalkan.",
       "noGuild": "Kamu harus menjadi anggota guild.",
-      "tooManyRuns": "Kamu sudah mencapai batas perjalanan ke pulau minggu ini.",
+      "tooManyRuns": "Kamu sudah terlalu sering naik kapal, atau kamu baru bergabung dengan guild minggu ini.",
       "noMemberOnBoat": "Tidak ada anggota guild-mu yang tersedia di kapal.",
       "notTravelling": "Kamu harus sedang dalam perjalanan untuk naik ke kapal.",
       "noEnergy": "Energimu tidak cukup.",

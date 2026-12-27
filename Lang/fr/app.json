@@ -1745,7 +1745,7 @@
       "self": "Vous ne pouvez pas payer votre propre caution.",
       "cancelled": "L'action a été annulée.",
       "noGuild": "Vous devez appartenir à une guilde.",
-      "tooManyRuns": "Vous avez atteint la limite de voyages vers l'île cette semaine.",
+      "tooManyRuns": "Vous êtes allé trop de fois sur le bateau ou vous avez rejoint une guilde cette semaine.",
       "noMemberOnBoat": "Aucun membre de votre guilde n'est disponible sur un bateau.",
       "notTravelling": "Vous devez être en voyage pour rejoindre un bateau.",
       "noEnergy": "Votre énergie est insuffisante.",

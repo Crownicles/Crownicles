@@ -534,7 +534,7 @@
       },
       "permission": {
         "off": "Your phone doesn't allow the app to notify you: you won't be told about anything while it's closed.",
-        "askable": "Allow them to be told what happens while the app is closed.",
+        "askable": "Turn them on to hear about your adventure while the app is closed.",
         "allow": "Allow notifications",
         "openSettings": "Open the phone's settings"
       },
@@ -1745,7 +1745,7 @@
       "self": "You can't pay your own bail.",
       "cancelled": "The action was cancelled.",
       "noGuild": "You must belong to a guild.",
-      "tooManyRuns": "You have reached the limit of trips to the island this week.",
+      "tooManyRuns": "You've been on the boat too many times or you've joined a guild this week.",
       "noMemberOnBoat": "No member of your guild is available on a boat.",
       "notTravelling": "You must be traveling to join a boat.",
       "noEnergy": "You don't have enough energy.",

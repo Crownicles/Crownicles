@@ -5,9 +5,13 @@ import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/Reac
 import { FightIntroductionRes } from "ws-packets/src/fromServer/fight/FightRes";
 import { ReportBigEventResultRes } from "ws-packets/src/fromServer/report/ReportBigEventResultRes";
 import { FightSession } from "@/src/collectors/FightCollector";
-import { reportEventStore } from "@/src/collectors/ReportEventStore";
+import {
+	reportEventStore, useBigEventOutcome
+} from "@/src/collectors/ReportEventStore";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
-import { fightStore } from "@/src/store/FightStore";
+import {
+	fightStore, useFightHolds
+} from "@/src/store/FightStore";
 
 const mockOpen: { value: ReactionCollectorCreation[] } = { value: [] };
 jest.mock("@/src/collectors/CollectorsContext", () => ({ useCollectors: (): object => ({
@@ -68,6 +72,21 @@ describe("the fight of an event", () => {
 		expect(screen.queryByText("battle")).toBeNull();
 		await act(async () => reportEventStore.clear());
 		expect(screen.getByText("battle")).toBeTruthy();
+	});
+
+	it("holds the player from the story to the fight, without a moment when the news could slip in", async () => {
+		const held: boolean[] = [];
+		function Probe(): null {
+			const holds = useFightHolds();
+			const reading = useBigEventOutcome() !== null;
+			held.push(holds || reading);
+			return null;
+		}
+		startEventFight();
+		await render(<><Probe /><FightSession /></>);
+		await act(async () => reportEventStore.clear());
+		expect(screen.getByText("battle")).toBeTruthy();
+		expect(held).not.toContain(false);
 	});
 
 	it("opens over a story left open while there still is time to play", async () => {

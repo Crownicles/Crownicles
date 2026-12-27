@@ -1745,7 +1745,7 @@
       "self": "Non potete pagare la vostra stessa cauzione.",
       "cancelled": "L'azione è stata annullata.",
       "noGuild": "Dovete appartenere a una gilda.",
-      "tooManyRuns": "Avete raggiunto il limite di viaggi verso l'isola per questa settimana.",
+      "tooManyRuns": "Siete saliti sulla barca troppe volte o vi siete uniti a una gilda questa settimana.",
       "noMemberOnBoat": "Nessun membro della vostra gilda è disponibile su una barca.",
       "notTravelling": "Dovete essere in viaggio per raggiungere una barca.",
       "noEnergy": "La vostra energia è insufficiente.",

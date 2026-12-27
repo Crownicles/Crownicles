@@ -1745,7 +1745,7 @@
       "self": "Sie können Ihre eigene Kaution nicht bezahlen.",
       "cancelled": "Die Aktion wurde abgebrochen.",
       "noGuild": "Sie müssen einer Gilde angehören.",
-      "tooManyRuns": "Sie haben die Höchstzahl an Reisen zur Insel für diese Woche erreicht.",
+      "tooManyRuns": "Sie waren zu oft auf dem Schiff oder sind in dieser Woche einer Gilde beigetreten.",
       "noMemberOnBoat": "Kein Mitglied Ihrer Gilde ist gerade auf einem Schiff.",
       "notTravelling": "Sie müssen auf Reisen sein, um an Bord eines Schiffs zu gehen.",
       "noEnergy": "Ihre Energie reicht nicht aus.",

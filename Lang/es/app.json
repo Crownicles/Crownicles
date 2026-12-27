@@ -1745,7 +1745,7 @@
       "self": "No puedes pagar tu propia fianza.",
       "cancelled": "La acción se ha cancelado.",
       "noGuild": "Debes pertenecer a un gremio.",
-      "tooManyRuns": "Has alcanzado el límite de viajes a la isla esta semana.",
+      "tooManyRuns": "Has estado en el barco demasiadas veces o te has unido a un gremio esta semana.",
       "noMemberOnBoat": "No hay ningún miembro de tu gremio disponible en un barco.",
       "notTravelling": "Debes estar de viaje para unirte a un barco.",
       "noEnergy": "No tienes suficiente energía.",

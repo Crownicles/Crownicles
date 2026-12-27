@@ -1745,7 +1745,7 @@
       "self": "Você não pode pagar sua própria fiança.",
       "cancelled": "A ação foi cancelada.",
       "noGuild": "Você precisa pertencer a uma guilda.",
-      "tooManyRuns": "Você atingiu o limite de viagens para a ilha nesta semana.",
+      "tooManyRuns": "Você foi vezes demais ao barco ou entrou em uma guilda nesta semana.",
       "noMemberOnBoat": "Nenhum membro da sua guilda está disponível em um barco.",
       "notTravelling": "Você precisa estar em viagem para embarcar em um barco.",
       "noEnergy": "Sua energia é insuficiente.",
