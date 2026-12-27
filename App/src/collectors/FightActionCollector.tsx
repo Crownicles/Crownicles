@@ -173,7 +173,7 @@ function ActionBody({
 				styles.label,
 				compact && styles.compactLabel,
 				figures.breathless && styles.riskyLabel
-			]} numberOfLines={2} {...name.length > LONGEST_PLAIN_NAME ? oneWordFit(name) : {}}>{name}</Text>
+			]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75} {...name.length > LONGEST_PLAIN_NAME ? oneWordFit(name) : {}}>{name}</Text>
 			<ActionFigures {...figures} />
 		</View>
 	</>;
