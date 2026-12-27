@@ -16,7 +16,6 @@ function buildAffected(alterationTurn: number): Fighter {
 		alterationTurn,
 		nextFightAction: CHOSEN_ACTION,
 		hasDefenseModifier: (): boolean => true,
-		removeDefenseModifiers: vi.fn(),
 		removeAlteration: vi.fn()
 	} as unknown as Fighter;
 }
@@ -43,7 +42,6 @@ describe("petrified alteration", () => {
 
 		expect(result.state).toBe(FightAlterationState.STOP);
 		expect(affected.nextFightAction).toBe(CHOSEN_ACTION);
-		expect(affected.removeDefenseModifiers).toHaveBeenCalled();
 		expect(affected.removeAlteration).toHaveBeenCalled();
 	});
 });

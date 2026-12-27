@@ -11,7 +11,6 @@ import { FightStatModifierOperation } from "../../../../../../../Lib/src/types/F
 const use: FightAlterationFunc = (affected, fightAlteration, _opponent) => {
 	// 20 % chance to be healed from being dirty (except for the first three turns)
 	if (Math.random() < 0.2 && affected.alterationTurn > 3) {
-		affected.removeAttackModifiers(fightAlteration);
 		return defaultHealFightAlterationResult(affected);
 	}
 	const result = defaultFightAlterationResult();

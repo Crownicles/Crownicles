@@ -584,9 +584,6 @@ export abstract class Fighter {
 	 */
 	recoverFromWeakness(): void {
 		if (this.alteration && isWeakeningAlteration(this.alteration)) {
-			this.removeAttackModifiers(this.alteration);
-			this.removeDefenseModifiers(this.alteration);
-			this.removeSpeedModifiers(this.alteration);
 			this.removeAlteration();
 		}
 	}
@@ -628,11 +625,10 @@ export abstract class Fighter {
 	}
 
 	/**
-	 * Remove the player alteration
+	 * End the alteration of the fighter, with everything it did to its stats: whatever ends it, nothing of it stays
 	 */
 	removeAlteration(): void {
-		// An opponent or a pet can end the starting state before its last turn cleans up its modifiers.
-		if (this.alterationFromAffection && this.alteration) {
+		if (this.alteration) {
 			this.removeAttackModifiers(this.alteration);
 			this.removeDefenseModifiers(this.alteration);
 			this.removeSpeedModifiers(this.alteration);

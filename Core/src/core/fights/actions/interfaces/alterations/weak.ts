@@ -9,7 +9,6 @@ import {
 
 const use: FightAlterationFunc = (affected, fightAlteration) => {
 	if (affected.alterationTurn > 2) { // This effect heals after two turns
-		affected.removeAttackModifiers(fightAlteration);
 		return defaultHealFightAlterationResult(affected);
 	}
 

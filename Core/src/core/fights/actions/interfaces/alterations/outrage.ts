@@ -12,8 +12,6 @@ import {
 
 const use: FightAlterationFunc = (affected, fightAlteration) => {
 	if (affected.alterationTurn > 2) { // This effect heals after two turns
-		affected.removeAttackModifiers(fightAlteration);
-		affected.removeSpeedModifiers(fightAlteration);
 		const result = defaultHealFightAlterationResult(affected);
 		affected.newAlteration(FightAlterationDataController.instance.getById(FightAlterations.STUNNED)!);
 		return result;
