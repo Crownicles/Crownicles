@@ -3017,8 +3017,8 @@
         "e alcune persone conservano un buon ricordo di voi"
       ],
       "unknown": [
-        "ma quasi nessuno vi conosce",
-        "ma il vostro nome non dice nulla alla gente"
+        "ma di voi non si dice né bene né male",
+        "ma i pareri su di voi restano discordi"
       ],
       "distrusted": [
         "ma la gente resta un po' diffidente con voi",
@@ -3047,8 +3047,8 @@
         "ma alcune persone conservano un buon ricordo di voi"
       ],
       "unknown": [
-        "ma quasi nessuno vi conosce",
-        "ma il vostro nome non dice nulla alla gente"
+        "e di voi non si dice né bene né male",
+        "e i pareri su di voi sono discordi"
       ],
       "distrusted": [
         "e la gente comincia a diffidare di voi",
@@ -3082,16 +3082,16 @@
     ],
     "wellRegarded": [
       "una viaggiatrice vi osserva un istante, poi sorride: le pare che le abbiano parlato bene di voi, ma non ricorda più chi.",
-      "un venditore ambulante cerca il vostro nome, esita e sbaglia. Ricorda soltanto che gli hanno parlato bene di voi, e vi augura buon viaggio.",
+      "un venditore ambulante vi augura buon viaggio con un sorriso. Gli hanno parlato bene di voi, anche se non ricorda più a che proposito.",
       "un carrettiere vi lascia passare con un gesto cortese. Il vostro viso gli ricorda una storia sentita all'ultima sosta, piuttosto a vostro favore."
     ],
     "unknown": [
-      "incrociate un banditore. Annuncia le notizie della Contrada e i nomi di chi ha fatto parlare di sé. Tendete l'orecchio: il vostro non c'è.",
-      "un bardo vi chiede il nome per la sua prossima canzone. Ci pensa un momento, poi finisce per cantare i pregi della sua mula.",
-      "un gruppo di viaggiatori vi supera. Vi salutano educatamente, come si saluta chiunque, e la conversazione riprende senza di voi."
+      "incrociate un banditore. Annuncia le buone azioni degli uni e le malefatte degli altri. Tendete l'orecchio: di voi non ha nulla da dire, né in bene né in male.",
+      "un bardo cerca un eroe o un bandito per la sua prossima canzone. Vi guarda, esita tra i due, poi finisce per cantare i pregi della sua mula.",
+      "un gruppo di viaggiatori vi supera. Vi salutano educatamente, senza calore né diffidenza, e la conversazione riprende senza di voi."
     ],
     "distrusted": [
-      "un viaggiatore ricambia il vostro saluto con un attimo di ritardo. Aggrotta la fronte, come se cercasse di ricordare dove ha sentito parlare di voi.",
+      "un viaggiatore ricambia il vostro saluto con un attimo di ritardo. Aggrotta la fronte, come se ricordasse ciò che gli hanno raccontato su di voi.",
       "una mercante vi sorride, poi avvicina a sé il suo cesto. Devono averle raccontato qualcosa su di voi.",
       "due mulattieri discutono a bassa voce. Uno vi crede onesti, l'altro ne dubita, e tacciono quando arrivate alla loro altezza."
     ],

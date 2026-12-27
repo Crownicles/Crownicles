@@ -195,7 +195,7 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	}, ["Lien avec votre familier : **renforcé", "Karma : **amélioré, et on "]],
 	["CommandReportBigEventResultRes", {
 		...BIG_EVENT_RESULT, petLove: -4, karma: -10, karmaTier: "unknown"
-	}, ["Lien avec votre familier : **fragilisé", "Karma : **dégradé, mais "]],
+	}, ["Lien avec votre familier : **fragilisé", "Karma : **dégradé, et "]],
 	["CommandReportBigEventResultRes", {
 		...BIG_EVENT_RESULT, randomChoiceAffectionId: "drunk"
 	}, ["L'alcool vous monte à la tête", "Journal de Hero"]],

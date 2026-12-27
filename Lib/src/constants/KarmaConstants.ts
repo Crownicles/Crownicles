@@ -1,6 +1,7 @@
 /**
  * What people know of a player, from their karma. The thresholds are the ones of the big events outcomes, except the two
- * tiers around the unknown one: they only tell the player which way their reputation leans
+ * tiers around the unknown one: they only tell the player which way their reputation leans. The unknown tier is about
+ * their conduct, not their fame: a famous player may be there, so its texts say that opinions are neutral
  */
 export const KARMA_TIERS = {
 	LEGENDARY: "legendary",

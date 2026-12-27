@@ -3017,8 +3017,8 @@
         "und einige Leute haben Sie in guter Erinnerung"
       ],
       "unknown": [
-        "aber kaum jemand kennt Sie",
-        "aber Ihr Name sagt den Leuten nichts"
+        "aber man sagt weder Gutes noch Schlechtes über Sie",
+        "aber die Meinungen über Sie bleiben geteilt"
       ],
       "distrusted": [
         "aber man bleibt Ihnen gegenüber etwas misstrauisch",
@@ -3047,8 +3047,8 @@
         "aber einige Leute haben Sie in guter Erinnerung"
       ],
       "unknown": [
-        "aber kaum jemand kennt Sie",
-        "aber Ihr Name sagt den Leuten nichts"
+        "und man sagt weder Gutes noch Schlechtes über Sie",
+        "und die Meinungen über Sie sind geteilt"
       ],
       "distrusted": [
         "und man beginnt, Ihnen zu misstrauen",
@@ -3082,16 +3082,16 @@
     ],
     "wellRegarded": [
       "mustert Sie eine Reisende einen Moment lang und lächelt dann: Ihr ist, als hätte man ihr Gutes über Sie erzählt, aber sie weiß nicht mehr, wer es war.",
-      "sucht ein fahrender Händler nach Ihrem Namen, zögert und nennt den falschen. Er erinnert sich nur, dass man gut über Sie gesprochen hat, und wünscht Ihnen eine gute Reise.",
+      "wünscht Ihnen ein fahrender Händler lächelnd eine gute Reise. Man hat ihm Gutes über Sie erzählt, auch wenn er nicht mehr weiß, worum es ging.",
       "lässt Sie ein Fuhrmann mit einer freundlichen Geste vorbei. Ihr Gesicht erinnert ihn an eine Geschichte, die er bei seiner letzten Rast gehört hat und die eher für Sie sprach."
     ],
     "unknown": [
-      "begegnen Sie einem Ausrufer. Er verkündet die Neuigkeiten des Landes und die Namen derer, die von sich reden gemacht haben. Sie spitzen die Ohren: Ihrer ist nicht dabei.",
-      "fragt Sie ein Barde nach Ihrem Namen für sein nächstes Lied. Er überlegt einen Moment und besingt dann doch lieber die Vorzüge seines Maultiers.",
-      "überholt Sie eine Gruppe von Reisenden. Man grüßt Sie höflich, wie man jeden grüßt, und das Gespräch geht ohne Sie weiter."
+      "begegnen Sie einem Ausrufer. Er verkündet die guten Taten der einen und die Missetaten der anderen. Sie spitzen die Ohren: Über Sie hat er nichts zu sagen, weder Gutes noch Schlechtes.",
+      "sucht ein Barde einen Helden oder einen Banditen für sein nächstes Lied. Er sieht Sie an, schwankt zwischen beidem und besingt dann doch lieber die Vorzüge seines Maultiers.",
+      "überholt Sie eine Gruppe von Reisenden. Man grüßt Sie höflich, weder herzlich noch misstrauisch, und das Gespräch geht ohne Sie weiter."
     ],
     "distrusted": [
-      "erwidert ein Reisender Ihren Gruß erst nach kurzem Zögern. Er runzelt die Stirn, als überlegte er, wo er schon von Ihnen gehört hat.",
+      "erwidert ein Reisender Ihren Gruß erst nach kurzem Zögern. Er runzelt die Stirn, als erinnerte er sich an das, was man ihm über Sie erzählt hat.",
       "lächelt Ihnen eine Händlerin zu und zieht dann ihren Korb näher an sich. Man muss ihr etwas über Sie erzählt haben.",
       "unterhalten sich zwei Maultiertreiber mit leiser Stimme. Der eine hält Sie für ehrlich, der andere zweifelt daran, und sie verstummen, als Sie auf ihrer Höhe sind."
     ],
