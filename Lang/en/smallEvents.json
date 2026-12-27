@@ -2994,6 +2994,31 @@
     "up": "{emote:unitValues.karma} Your karma improves.",
     "down": "{emote:unitValues.karma} Your karma worsens."
   },
+  "karmaTrendWithReputation": {
+    "up": "{emote:unitValues.karma} Your karma improves, {{reputation}}.",
+    "down": "{emote:unitValues.karma} Your karma worsens, {{reputation}}."
+  },
+  "karmaReputation": {
+    "up": {
+      "legendary": "and your reputation is spotless",
+      "beloved": "and your reputation is excellent",
+      "wellKnown": "and your reputation is good",
+      "wellRegarded": "and your reputation is fairly good",
+      "unknown": "and your reputation is neither good nor bad",
+      "distrusted": "but your reputation remains rather bad",
+      "illFamed": "but your reputation remains bad",
+      "wanted": "but your reputation remains appalling"
+    },
+    "down": {
+      "beloved": "but your reputation remains excellent",
+      "wellKnown": "but your reputation remains good",
+      "wellRegarded": "but your reputation remains fairly good",
+      "unknown": "and your reputation is neither good nor bad",
+      "distrusted": "and your reputation is rather bad",
+      "illFamed": "and your reputation is bad",
+      "wanted": "and your reputation is appalling"
+    }
+  },
   "reputation": {
     "legendary": [
       "you hear a bard singing to a dozen travelers. His song tells of your adventures, verse after verse. When he notices you, he stops, and someone hands you a cup of cider.",
@@ -3010,10 +3035,20 @@
       "two traveling women follow you with their eyes. You catch a few words: they were told about a favor you did, and they give you a nod.",
       "an old shepherd asks whether you are the one they talk about in the village. You nod, and he shares his water to fill your flask."
     ],
+    "wellRegarded": [
+      "a traveling woman studies your face for a moment, then smiles: she thinks she has heard good things about you, but she no longer remembers from whom.",
+      "a peddler wishes you a safe journey with a smile. Someone spoke well of you to him, even if he no longer remembers what it was about.",
+      "a carter lets you pass with a friendly wave. Your face reminds him of a story he heard at his last stop, one that was rather to your credit."
+    ],
     "unknown": [
-      "you come across a town crier. He announces the news of the land and the names of those who got themselves talked about. You listen closely: yours is not among them.",
-      "a bard asks your name for his next song. He thinks about it for a moment, then ends up singing the praises of his mule.",
-      "a group of travelers overtakes you. They greet you politely, as they would greet anyone, and their conversation carries on without you."
+      "you come across a town crier. He announces the good deeds of some and the misdeeds of others. You listen closely: he has nothing to say about you, good or bad.",
+      "a bard is looking for a hero or a bandit for his next song. He looks at you, hesitates between the two, then ends up singing the praises of his mule.",
+      "a group of travelers overtakes you. They greet you politely, with neither warmth nor suspicion, and their conversation carries on without you."
+    ],
+    "distrusted": [
+      "a traveler is slow to return your greeting. He frowns, as if remembering what he was told about you.",
+      "a market woman smiles at you, then pulls her basket closer. Someone must have told her something about you.",
+      "two mule drivers are talking in low voices. One believes you are honest, the other doubts it, and they fall silent as you draw level with them."
     ],
     "illFamed": [
       "some travelers lower their voices as you approach. As soon as you have passed them, the whispers start again.",

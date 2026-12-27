@@ -2994,6 +2994,31 @@
     "up": "{emote:unitValues.karma} Tu karma mejora.",
     "down": "{emote:unitValues.karma} Tu karma empeora."
   },
+  "karmaTrendWithReputation": {
+    "up": "{emote:unitValues.karma} Tu karma mejora, {{reputation}}.",
+    "down": "{emote:unitValues.karma} Tu karma empeora, {{reputation}}."
+  },
+  "karmaReputation": {
+    "up": {
+      "legendary": "y tu reputación es intachable",
+      "beloved": "y tu reputación es excelente",
+      "wellKnown": "y tu reputación es buena",
+      "wellRegarded": "y tu reputación es bastante buena",
+      "unknown": "y tu reputación no es ni buena ni mala",
+      "distrusted": "pero tu reputación sigue siendo más bien mala",
+      "illFamed": "pero tu reputación sigue siendo mala",
+      "wanted": "pero tu reputación sigue siendo pésima"
+    },
+    "down": {
+      "beloved": "pero tu reputación sigue siendo excelente",
+      "wellKnown": "pero tu reputación sigue siendo buena",
+      "wellRegarded": "pero tu reputación sigue siendo bastante buena",
+      "unknown": "y tu reputación no es ni buena ni mala",
+      "distrusted": "y tu reputación es más bien mala",
+      "illFamed": "y tu reputación es mala",
+      "wanted": "y tu reputación es pésima"
+    }
+  },
   "reputation": {
     "legendary": [
       "oyes a un bardo cantar ante una decena de viajeros. Su canción cuenta tus aventuras, estrofa tras estrofa. Cuando te ve, se detiene, y alguien te tiende un vaso de sidra.",
@@ -3010,10 +3035,20 @@
       "dos viajeras te siguen con la mirada. Captas algunas palabras: les han contado un favor que hiciste, y te saludan con la cabeza.",
       "un viejo pastor te pregunta si es de ti de quien hablan en el pueblo. Asientes, y comparte su agua para llenar tu cantimplora."
     ],
+    "wellRegarded": [
+      "una viajera te observa un instante y sonríe: le parece que le han hablado bien de ti, pero ya no recuerda quién.",
+      "un vendedor ambulante te desea buen viaje con una sonrisa. Le han hablado bien de ti, aunque ya no recuerda a propósito de qué.",
+      "un carretero te deja pasar con un gesto amable. Tu cara le recuerda una historia que oyó en su última parada, más bien a tu favor."
+    ],
     "unknown": [
-      "te cruzas con un pregonero. Anuncia las noticias de la región y los nombres de quienes han dado que hablar. Aguzas el oído: el tuyo no está.",
-      "un bardo te pregunta tu nombre para su próxima canción. Lo piensa un momento y acaba cantando las virtudes de su mula.",
-      "un grupo de viajeros te adelanta. Te saludan con educación, como a cualquiera, y la conversación sigue sin ti."
+      "te cruzas con un pregonero. Anuncia las buenas obras de unos y las fechorías de otros. Aguzas el oído: no tiene nada que decir de ti, ni bueno ni malo.",
+      "un bardo busca un héroe o un bandido para su próxima canción. Te mira, duda entre los dos y acaba cantando las virtudes de su mula.",
+      "un grupo de viajeros te adelanta. Te saludan con educación, sin calidez ni recelo, y la conversación sigue sin ti."
+    ],
+    "distrusted": [
+      "un viajero tarda un momento en devolverte el saludo. Frunce el ceño, como si recordara lo que le han contado sobre ti.",
+      "una vendedora te sonríe y luego acerca su cesta hacia ella. Algo le habrán contado sobre ti.",
+      "dos arrieros hablan en voz baja. Uno te cree de fiar, el otro lo duda, y se callan cuando llegas a su altura."
     ],
     "illFamed": [
       "unos viajeros bajan la voz cuando te acercas. En cuanto los dejas atrás, los murmullos vuelven a empezar.",

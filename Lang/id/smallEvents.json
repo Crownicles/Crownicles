@@ -2994,6 +2994,31 @@
     "up": "{emote:unitValues.karma} Karmamu membaik.",
     "down": "{emote:unitValues.karma} Karmamu memburuk."
   },
+  "karmaTrendWithReputation": {
+    "up": "{emote:unitValues.karma} Karmamu membaik, {{reputation}}.",
+    "down": "{emote:unitValues.karma} Karmamu memburuk, {{reputation}}."
+  },
+  "karmaReputation": {
+    "up": {
+      "legendary": "dan reputasimu tanpa cela",
+      "beloved": "dan reputasimu sangat baik",
+      "wellKnown": "dan reputasimu baik",
+      "wellRegarded": "dan reputasimu cukup baik",
+      "unknown": "dan reputasimu tidak baik maupun buruk",
+      "distrusted": "tetapi reputasimu masih agak buruk",
+      "illFamed": "tetapi reputasimu masih buruk",
+      "wanted": "tetapi reputasimu masih sangat buruk"
+    },
+    "down": {
+      "beloved": "tetapi reputasimu masih sangat baik",
+      "wellKnown": "tetapi reputasimu masih baik",
+      "wellRegarded": "tetapi reputasimu masih cukup baik",
+      "unknown": "dan reputasimu tidak baik maupun buruk",
+      "distrusted": "dan reputasimu agak buruk",
+      "illFamed": "dan reputasimu buruk",
+      "wanted": "dan reputasimu sangat buruk"
+    }
+  },
   "reputation": {
     "legendary": [
       "kamu mendengar seorang penyair bernyanyi di depan sekitar sepuluh pengelana. Lagunya menceritakan petualanganmu, bait demi bait. Saat melihatmu, ia berhenti, dan seseorang menyodorkan secangkir sari apel kepadamu.",
@@ -3010,10 +3035,20 @@
       "dua pengelana perempuan mengikutimu dengan pandangan. Kamu menangkap beberapa kata: mereka mendengar tentang pertolongan yang pernah kamu berikan, dan mereka mengangguk kepadamu.",
       "seorang gembala tua bertanya apakah benar kamu yang dibicarakan orang di desa. Kamu mengangguk, dan ia membagi airnya untuk mengisi botol minummu."
     ],
+    "wellRegarded": [
+      "seorang pengelana perempuan mengamatimu sejenak, lalu tersenyum: rasanya ada yang pernah berkata baik tentangmu, tetapi ia lupa siapa.",
+      "seorang pedagang keliling tersenyum dan mendoakan perjalananmu lancar. Ada yang berkata baik tentangmu kepadanya, meski ia sudah lupa soal apa.",
+      "seorang kusir gerobak mempersilakanmu lewat dengan ramah. Wajahmu mengingatkannya pada cerita yang ia dengar di persinggahan terakhir, cerita yang cukup baik tentangmu."
+    ],
     "unknown": [
-      "kamu berpapasan dengan juru warta keliling. Ia mengumumkan berita dari Negeri dan nama-nama orang yang jadi buah bibir. Kamu memasang telinga: namamu tidak ada.",
-      "seorang penyair menanyakan namamu untuk lagu berikutnya. Ia memikirkannya sebentar, lalu akhirnya menyanyikan kehebatan bagalnya.",
-      "serombongan pengelana mendahuluimu. Mereka menyapamu dengan sopan, seperti menyapa siapa saja, lalu melanjutkan obrolan tanpamu."
+      "kamu berpapasan dengan juru warta keliling. Ia mengumumkan kebaikan sebagian orang dan kejahatan sebagian lainnya. Kamu memasang telinga: tak ada yang ia katakan tentangmu, baik maupun buruk.",
+      "seorang penyair mencari pahlawan atau bandit untuk lagu berikutnya. Ia menatapmu, bimbang di antara keduanya, lalu akhirnya menyanyikan kehebatan bagalnya.",
+      "serombongan pengelana mendahuluimu. Mereka menyapamu dengan sopan, tanpa kehangatan maupun kecurigaan, lalu melanjutkan obrolan tanpamu."
+    ],
+    "distrusted": [
+      "seorang pengelana terlambat membalas salammu. Ia mengernyitkan dahi, seolah teringat apa yang pernah diceritakan orang tentangmu.",
+      "seorang pedagang perempuan tersenyum kepadamu, lalu menarik keranjangnya lebih dekat. Pasti ada yang bercerita sesuatu tentangmu.",
+      "dua penggiring bagal berbicara pelan. Yang satu yakin kamu jujur, yang lain ragu, dan mereka terdiam saat kamu sampai di dekat mereka."
     ],
     "illFamed": [
       "para pengelana memelankan suara saat kamu mendekat. Begitu kamu melewati mereka, bisik-bisik itu berlanjut.",

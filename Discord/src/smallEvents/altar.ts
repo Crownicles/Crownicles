@@ -150,7 +150,7 @@ function buildAltarBonusText(packet: SmallEventAltarContributedPacket, lng: Lang
 	if (packet.badgeAwarded) {
 		bonusText += `\n\n${i18n.t("smallEvents:altar.badgeAwarded", { lng })}`;
 	}
-	return withKarmaTrend(bonusText, packet.karma, lng);
+	return bonusText;
 }
 
 export async function altarFirstEncounter(packet: SmallEventAltarFirstEncounterPacket, context: PacketContext): Promise<void> {
@@ -177,23 +177,20 @@ export async function altarFirstEncounter(packet: SmallEventAltarFirstEncounterP
  */
 async function sendAltarResultEmbed(
 	context: PacketContext,
-	story: string,
-	translationParams: Record<string, unknown>,
-	bonusText = ""
+	description: string
 ): Promise<void> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 	if (!interaction) {
 		return;
 	}
-	const lng = context.discord!.language;
 
 	await MessagesUtils.editClickReply(context, {
 		embeds: [
 			new CrowniclesSmallEventEmbed(
 				"altar",
-				StringUtils.getRandomTranslation(`smallEvents:altar.${story}`, lng, translationParams) + bonusText,
+				description,
 				interaction.user,
-				lng
+				context.discord!.language
 			)
 		]
 	});
@@ -220,28 +217,24 @@ export async function altarNoContribution(packet: SmallEventAltarNoContributionP
 		return;
 	}
 
-	await sendAltarResultEmbed(context, determineNoContributionStory(packet), {
+	await sendAltarResultEmbed(context, StringUtils.getRandomTranslation(`smallEvents:altar.${determineNoContributionStory(packet)}`, context.discord.language, {
 		amount: packet.amount,
 		moneyEmote: CrowniclesIcons.unitValues.money,
 		poolAmount: packet.newPoolAmount,
 		poolThreshold: packet.poolThreshold
-	});
+	}));
 }
 
 export async function altarContributed(packet: SmallEventAltarContributedPacket, context: PacketContext): Promise<void> {
 	const lng = context.discord!.language;
-	await sendAltarResultEmbed(
-		context,
-		determineContributedStory(packet),
-		{
-			amount: packet.amount,
-			moneyEmote: CrowniclesIcons.unitValues.money,
-			poolAmount: packet.newPoolAmount,
-			poolThreshold: packet.poolThreshold,
-			blessingType: packet.blessingTriggered
-				? i18n.t(`bot:blessingNames.${packet.blessingType}`, { lng })
-				: ""
-		},
-		buildAltarBonusText(packet, lng)
-	);
+	const story = StringUtils.getRandomTranslation(`smallEvents:altar.${determineContributedStory(packet)}`, lng, {
+		amount: packet.amount,
+		moneyEmote: CrowniclesIcons.unitValues.money,
+		poolAmount: packet.newPoolAmount,
+		poolThreshold: packet.poolThreshold,
+		blessingType: packet.blessingTriggered
+			? i18n.t(`bot:blessingNames.${packet.blessingType}`, { lng })
+			: ""
+	});
+	await sendAltarResultEmbed(context, withKarmaTrend(story + buildAltarBonusText(packet, lng), packet, lng));
 }

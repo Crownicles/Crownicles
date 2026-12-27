@@ -937,6 +937,7 @@
     "petLoveLost": "** | {emote:unitValues.lostPetLove} Ikatan dengan peliharaanmu: **merenggang",
     "karmaUp": "** | {emote:unitValues.karma} Karma: **membaik",
     "karmaDown": "** | {emote:unitValues.karma} Karma: **memburuk",
+    "karmaReputation": ", {{reputation}}",
     "materialLost": "** | {emote:materials.{{materialId}}} Material terpakai: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "materialWon": "** | {emote:materials.{{materialId}}} Material didapat: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "travelPathTitle": "Perjalanan saat ini:",

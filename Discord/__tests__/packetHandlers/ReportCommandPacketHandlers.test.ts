@@ -191,11 +191,11 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	["CommandReportRefusePveFightRes", {}, ["Journal de Hero", "ne pas engager le combat"]],
 	["CommandReportStayInCity", {}, ["vous êtes en ville", "</report:0>"]],
 	["CommandReportBigEventResultRes", {
-		...BIG_EVENT_RESULT, petLove: 3, karma: 2
-	}, ["Lien avec votre familier : **renforcé", "Karma : **amélioré"]],
+		...BIG_EVENT_RESULT, petLove: 3, karma: 2, karmaTier: "beloved"
+	}, ["Lien avec votre familier : **renforcé", "Karma : **amélioré, et votre réputation est excellente"]],
 	["CommandReportBigEventResultRes", {
-		...BIG_EVENT_RESULT, petLove: -4, karma: -10
-	}, ["Lien avec votre familier : **fragilisé", "Karma : **dégradé"]],
+		...BIG_EVENT_RESULT, petLove: -4, karma: -10, karmaTier: "unknown"
+	}, ["Lien avec votre familier : **fragilisé", "Karma : **dégradé, et votre réputation n'est ni bonne ni mauvaise"]],
 	["CommandReportBigEventResultRes", {
 		...BIG_EVENT_RESULT, randomChoiceAffectionId: "drunk"
 	}, ["L'alcool vous monte à la tête", "Journal de Hero"]],
@@ -331,7 +331,7 @@ describe("report answers", () => {
 
 	it("never shows the value of the pet love nor of the karma after a big event", async () => {
 		const text = renderedText(await renderAnswer("CommandReportBigEventResultRes", {
-			...BIG_EVENT_RESULT, petLove: 3, karma: 7
+			...BIG_EVENT_RESULT, petLove: 3, karma: 7, karmaTier: "wellKnown"
 		}));
 
 		expect(text).not.toMatch(/[37]/u);

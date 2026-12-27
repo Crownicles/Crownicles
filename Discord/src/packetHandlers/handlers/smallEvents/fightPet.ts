@@ -32,7 +32,7 @@ export default class FightPetSmallEventHandler {
 							lng,
 							rageUpDescription: StringUtils.getRandomTranslation("smallEvents:fightPet.rageUpDescriptions", lng)
 						})
-						: ""), packet.karma, lng),
+						: ""), packet, lng),
 					interaction.user,
 					lng
 				)

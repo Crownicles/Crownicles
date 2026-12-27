@@ -1,6 +1,7 @@
 import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
+import type { KarmaTier } from "../../constants/KarmaConstants";
 import type { ExtraDamage } from "../../types/AlterationTypes";
 import type { Scenery } from "../../types/Biome";
 import type { ShownGear } from "../../types/ShownGear";
@@ -30,6 +31,11 @@ export class SmallEventWithKarma extends SmallEventPacket {
 	 * Karma won (positive) or lost (negative) by the choice of the player: the front only shows whether it improves or worsens
 	 */
 	karma?: number;
+
+	/**
+	 * What people know of the player after the change, sent with it
+	 */
+	karmaTier?: KarmaTier;
 }
 
 @sendablePacket(PacketDirection.NONE)

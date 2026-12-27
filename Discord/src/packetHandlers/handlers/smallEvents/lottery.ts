@@ -40,7 +40,7 @@ export default class LotterySmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"lottery",
-					withKarmaTrend(i18n.t("smallEvents:lottery.poor", { lng }), packet.karma, lng),
+					withKarmaTrend(i18n.t("smallEvents:lottery.poor", { lng }), packet, lng),
 					MessagesUtils.getClickUser(context) ?? interaction.user,
 					lng
 				)
