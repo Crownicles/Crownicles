@@ -2363,7 +2363,7 @@
     },
     "resetsIn": "Diperbarui dalam {{time}}",
     "timeLeft": "sisa {{time}}",
-    "before": "sebelum {{day}} pukul {{time}}",
+    "before": "sebelum {{day}} pukul {{time}}",
     "chooseClass": "{{mission}}. Kelas terbuka di level {{level}}."
   },
   "reference": {

@@ -2363,7 +2363,7 @@
     },
     "resetsIn": "Se renouvelle dans {{time}}",
     "timeLeft": "encore {{time}}",
-    "before": "avant le {{day}} à {{time}}",
+    "before": "avant le {{day}} à {{time}}",
     "chooseClass": "{{mission}}. Les classes s'ouvrent au niveau {{level}}."
   },
   "reference": {
