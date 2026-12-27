@@ -293,6 +293,18 @@ describe("FightView affections", () => {
 		expect(response[0].fightOpponentAffection).toBeUndefined();
 	});
 
+	it("tells the state of a fighter in the status of the turn, and none for a fighter without one", () => {
+		const response: CommandFightStatusPacket[] = [];
+		const frozen = withStats(Object.assign(buildPlayerFighter<PlayerFighter>("initiator", false), { alteration: { id: "frozen" } }));
+
+		viewOf({
+			playing: frozen, defending: withStats(buildMonsterFighter())
+		}).displayFightStatus(response);
+
+		expect(response[0].activeFighter.alteration).toBe("frozen");
+		expect(response[0].defendingFighter).not.toHaveProperty("alteration");
+	});
+
 	it("marks the stats an affection modifies in the status of the turn", () => {
 		const response: CommandFightStatusPacket[] = [];
 		const drunk = withStats(buildPlayerFighter<PlayerFighter>("initiator", false, {
