@@ -312,6 +312,7 @@
       "discard": "Buang",
       "confirm": "Konfirmasi"
     },
+    "heldBack": "{{full}}, dibatasi menjadi {{value}} oleh levelmu",
     "stat": "{{emoji}} {{value}}",
     "level": "Level {{level}}",
     "usages": "{{usages}}/{{max}} pemakaian",

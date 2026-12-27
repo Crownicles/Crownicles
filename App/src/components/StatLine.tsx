@@ -4,6 +4,9 @@ import {
 } from "react-native";
 import { UnitIcon } from "@/src/components/UnitIcon";
 import { formatSignedNumber } from "@/src/display/Amounts";
+import {
+	heldBack, spokenStruck
+} from "@/src/display/Struck";
 import { Theme } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 import { TwemojiText } from "@/src/design/TwemojiText";
@@ -29,7 +32,7 @@ const useStyles = createStyles(colors => ({
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, color: colors.ink, fontVariant: ["tabular-nums"], textAlign: "right"
 	},
 	compared: {
-		width: VALUE_WIDTH, fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.rowTitle, color: colors.muted, fontVariant: ["tabular-nums"], textAlign: "right"
+		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.rowTitle, color: colors.muted, fontVariant: ["tabular-nums"], textAlign: "right"
 	},
 	capped: {
 		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, color: colors.muted, textDecorationLine: "line-through", fontVariant: ["tabular-nums"]
@@ -98,12 +101,32 @@ export function StatDelta({
 	]}>{delta === 0 ? "" : formatSignedNumber(delta)}</Text>;
 }
 
+/** A figure, after the struck-out full value when the player's level holds it back; a screen reader is told both at once. */
+function HeldBackFigure({
+	capped, value, column, children
+}: {
+	capped: string | undefined; value: string; column: boolean; children: ReactNode;
+}): ReactNode {
+	const styles = useStyles();
+	return <View
+		style={[styles.valueBox, column && styles.column]}
+		{...capped === undefined
+			? {}
+			: {
+				accessible: true, accessibilityLabel: spokenStruck(heldBack(capped, value))
+			}}
+	>
+		{capped === undefined ? null : <Text style={styles.capped}>{capped}</Text>}
+		{children}
+	</View>;
+}
+
 /**
  * One figure on its own line: the game emoji of its unit, its name, its value. A value the player's
  * level holds back shows the struck-out full value before it, as Discord does.
  */
 export function StatLine({
-	unit, label, value, capped, compared, last = false, children
+	unit, label, value, capped, compared, comparedCapped, last = false, children
 }: {
 	unit?: string;
 	label: string;
@@ -112,6 +135,9 @@ export function StatLine({
 
 	/** The same figure on the item compared with, in its own column before the value. */
 	compared?: string;
+
+	/** Its full value, when the player's level holds it back too. */
+	comparedCapped?: string;
 	last?: boolean;
 
 	/** Drawn after the value: a gap to a compared item or class. */
@@ -121,11 +147,10 @@ export function StatLine({
 	return <View style={[styles.line, last && styles.last]}>
 		{unit ? <UnitIcon unit={unit} size={15} /> : null}
 		<Text style={styles.label} numberOfLines={1}>{label}</Text>
-		{compared === undefined ? null : <Text style={styles.compared}>{compared}</Text>}
-		<View style={[styles.valueBox, compared !== undefined && styles.column]}>
-			{capped ? <Text style={styles.capped}>{capped}</Text> : null}
-			<TwemojiText textStyle={styles.value}>{value}</TwemojiText>
-		</View>
+		{compared === undefined
+			? null
+			: <HeldBackFigure capped={comparedCapped} value={compared} column><Text style={styles.compared}>{compared}</Text></HeldBackFigure>}
+		<HeldBackFigure capped={capped} value={value} column={compared !== undefined}><TwemojiText textStyle={styles.value}>{value}</TwemojiText></HeldBackFigure>
 		{children}
 	</View>;
 }

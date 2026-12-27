@@ -312,6 +312,7 @@
       "discard": "Jogar fora",
       "confirm": "Confirmar"
     },
+    "heldBack": "{{full}}, limitado a {{value}} pelo seu nível",
     "stat": "{{emoji}} {{value}}",
     "level": "Nível {{level}}",
     "usages": "{{usages}}/{{max}} usos",

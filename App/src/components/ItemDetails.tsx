@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { View } from "react-native";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
 import { MainItem } from "ws-packets/src/objects/MainItem";
+import { MainItemStat } from "ws-packets/src/objects/MainItemStat";
 import {
 	givenStats, isMainItem, MAIN_ITEM_STATS, MainItemStatName, statValue, uncappedStatValue
 } from "@/src/components/InventoryItemRow";
@@ -23,6 +24,12 @@ function isCapped(item: MainItem): boolean {
 	return MAIN_ITEM_STATS.some(stat => uncappedStatValue(item[stat]) > statValue(item[stat]));
 }
 
+/** The full value of a figure, only when the player's level holds it back. */
+function cappedFigure(stat: MainItemStat): string | undefined {
+	const full = uncappedStatValue(stat);
+	return full > statValue(stat) ? formatNumber(full) : undefined;
+}
+
 function comparable(reference?: ItemWithDetails): MainItem | undefined {
 	return reference && isMainItem(reference) ? reference : undefined;
 }
@@ -33,13 +40,15 @@ function ItemStatLine({
 	item: MainItem; compared?: MainItem; stat: MainItemStatName; last: boolean;
 }): ReactNode {
 	const value = statValue(item[stat]);
-	const full = uncappedStatValue(item[stat]);
+	const capped = cappedFigure(item[stat]);
+	const comparedCapped = compared && cappedFigure(compared[stat]);
 	return <StatLine
 		unit={stat}
 		label={i18n.t(`app:equipment.stats.${stat}`)}
 		value={formatNumber(value)}
-		{...full > value ? { capped: formatNumber(full) } : {}}
+		{...capped === undefined ? {} : { capped }}
 		{...compared ? { compared: formatNumber(statValue(compared[stat])) } : {}}
+		{...comparedCapped === undefined ? {} : { comparedCapped }}
 		last={last}
 	>{compared ? <StatDelta value={value} reference={statValue(compared[stat])} /> : null}</StatLine>;
 }

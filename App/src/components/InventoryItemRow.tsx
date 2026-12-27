@@ -12,6 +12,7 @@ import {
 import { consumableEffect } from "@/src/display/ItemEffects";
 import { i18n } from "@/src/translations/i18n";
 import { joinFacts } from "@/src/display/Facts";
+import { heldBack } from "@/src/display/Struck";
 import { EmptyState } from "@/src/design/Primitives";
 import { EntryRow } from "@/src/design/Sections";
 import {
@@ -44,9 +45,25 @@ export function isMainItem(item: ItemWithDetails): item is MainItem {
 	return !("nature" in item);
 }
 
-function mainItemStats(item: MainItem): string {
+/** Which figures an item is listed with: what it is worth to the player, or its own, where it is only stored. */
+export const ITEM_FIGURES = {
+	WORTH: "worth", OWN: "own"
+} as const;
+export type ItemFigures = typeof ITEM_FIGURES[keyof typeof ITEM_FIGURES];
+
+/** Like Discord, a figure the player's level holds back is written in full, struck out, before what it is worth. */
+function statFigure(stat: MainItemStat, figures: ItemFigures): string {
+	const value = statValue(stat);
+	const full = uncappedStatValue(stat);
+	if (figures === ITEM_FIGURES.OWN) {
+		return formatNumber(full);
+	}
+	return full > value ? heldBack(formatNumber(full), formatNumber(value)) : formatNumber(value);
+}
+
+function mainItemStats(item: MainItem, figures: ItemFigures): string {
 	return givenStats(item).map(stat => i18n.t("app:inventory.stat", {
-		emoji: AppIcons.getIcon(`unitValues.${stat}`), value: formatNumber(statValue(item[stat]))
+		emoji: AppIcons.getIcon(`unitValues.${stat}`), value: statFigure(item[stat], figures)
 	}))
 		.join(" ");
 }
@@ -78,7 +95,7 @@ function remainingUsages(item: SupportItem): string | null {
 }
 
 /** One line saying what an item is, in the order Discord writes it, the same wherever an item is listed. */
-export function inventoryItemDetails(item: ItemWithDetails): string {
+export function inventoryItemDetails(item: ItemWithDetails, figures: ItemFigures = ITEM_FIGURES.WORTH): string {
 	const rarity = i18n.t(`items:rarities.${item.rarity}`);
 	if (!isMainItem(item)) {
 		return joinFacts([
@@ -90,7 +107,7 @@ export function inventoryItemDetails(item: ItemWithDetails): string {
 	return joinFacts([
 		rarity,
 		item.itemLevel > 0 ? i18n.t("app:inventory.level", { level: item.itemLevel }) : null,
-		mainItemStats(item),
+		mainItemStats(item, figures),
 		item.itemEnchantmentId ? i18n.t(`items:enchantments.${item.itemEnchantmentId}`) : null
 	]);
 }

@@ -312,6 +312,7 @@
       "discard": "Wegwerfen",
       "confirm": "Bestätigen"
     },
+    "heldBack": "{{full}}, durch Ihr Level auf {{value}} begrenzt",
     "stat": "{{emoji}} {{value}}",
     "level": "Level {{level}}",
     "usages": "{{usages}}/{{max}} Anwendungen",

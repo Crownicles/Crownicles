@@ -312,6 +312,7 @@
       "discard": "Jeter",
       "confirm": "Confirmer"
     },
+    "heldBack": "{{full}}, limité à {{value}} par votre niveau",
     "stat": "{{emoji}} {{value}}",
     "level": "Niveau {{level}}",
     "usages": "{{usages}}/{{max}} utilisations",

@@ -90,9 +90,9 @@ describe("travelling merchant offer", () => {
 				item: zuluShield(20), price: 28
 			}
 		});
-		expect(screen.getByText(/^Peu commun · \[unitValues\.defense] 20 \[unitValues\.speed] -5$/)).toBeTruthy();
+		expect(screen.getByLabelText(/^Peu commun · \[unitValues\.defense] 27, limité à 20 par votre niveau \[unitValues\.speed] -5$/)).toBeTruthy();
 		expect(screen.getByTestId("item-details")).toBeTruthy();
-		expect(screen.getByText("27")).toBeTruthy();
+		expect(screen.getAllByText("27")).toHaveLength(2);
 	});
 
 	it("captions the effect of an object sold by the epic merchant before it is bought", async () => {

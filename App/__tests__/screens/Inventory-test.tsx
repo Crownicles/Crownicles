@@ -168,16 +168,18 @@ describe("inventory views", () => {
 		expect(screen.getByText("1 / 2")).toBeTruthy();
 		expect(screen.getAllByText("0 / 0")).toHaveLength(3);
 	});
-	it("formats large capped statistics once, the full value struck out in the details", async () => {
+	it("formats large capped statistics, the full value struck out in the row and in the details", async () => {
 		const data = inventory();
 		data.weapon.attack = {
 			baseValue: 1400, upgradeValue: 100, maxValue: 1250
 		};
 		await renderWithGameQuery(<Inventory inventoryData={data} />);
-		expect(screen.getByText(`items:rarities.1 · app:inventory.level · ${(1250).toLocaleString()}`)).toBeTruthy();
+		expect(screen.getByLabelText("items:rarities.1 · app:inventory.level · app:inventory.heldBack")).toBeTruthy();
 		await fireEvent.press(screen.getByRole("button", { name: "models:weapons.7" }));
 		expect(screen.getByText((1250).toLocaleString())).toBeTruthy();
-		expect(screen.getByText((1500).toLocaleString())).toHaveStyle({ textDecorationLine: "line-through" });
+		for (const full of screen.getAllByText((1500).toLocaleString())) {
+			expect(full).toHaveStyle({ textDecorationLine: "line-through" });
+		}
 		expect(screen.queryByText(/NaN/)).toBeNull();
 	});
 

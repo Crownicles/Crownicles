@@ -21,7 +21,7 @@ import {
 } from "@/src/store/useHomeActions";
 import { GameQueryContent } from "@/src/components/GameQueryContent";
 import {
-	InventoryItemRow, inventoryItemDetails, inventoryItemEmblem
+	InventoryItemRow, inventoryItemDetails, inventoryItemEmblem, ITEM_FIGURES
 } from "@/src/components/InventoryItemRow";
 import {
 	Note, SectionHeader
@@ -117,7 +117,7 @@ function ChestItem({
 	return <ExpandableEntry
 		emblem={inventoryItemEmblem(item.details)}
 		label={itemDisplayName(item.details)}
-		caption={inventoryItemDetails(item.details)}
+		caption={inventoryItemDetails(item.details, ITEM_FIGURES.OWN)}
 		end={<Text style={sectionStyles.caption}>{location}</Text>}
 		dimmed={actions.pending}
 		expanded={expanded}
