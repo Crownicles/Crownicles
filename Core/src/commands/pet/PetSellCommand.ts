@@ -245,6 +245,8 @@ async function executePetSell(collector: ReactionCollectorInstance, response: Cr
 	response.push(makePacket(CommandPetSellSuccessPacket, {
 		guildName: sellerInformation.guild.name,
 		treasuryEarned: result.treasuryEarned,
+		price: sellerInformation.petCost,
+		buyerKeycloakId: buyer.keycloakId,
 		pet: result.pet
 	}));
 

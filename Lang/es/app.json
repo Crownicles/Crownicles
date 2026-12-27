@@ -1564,6 +1564,8 @@
       "refuse": "Rechazar la oferta",
       "badPrice": "El precio debe estar entre {{min}} y {{max}}.",
       "missingMoney": "Al comprador le faltan {{money}}.",
+      "paid": "Has pagado {{money}}.",
+      "treasuryEarned": "Tesorería de {{guild}}: +{{money}}",
       "sold": "La venta de {{pet}} se ha completado.",
       "terms": "El dinero de la venta va a la tesorería de tu gremio, menos una comisión. Tú no recibes nada.",
       "buyerTerms": "El comprador debe estar en el continente, sin mascota ni deudas, fuera de tu gremio, y poder pagar."
@@ -1770,7 +1772,7 @@
     },
     "duel": "Combate · arena",
     "friendly": "Combate · amistoso",
-    "friendlyLevelCap": "Combate · amistoso · nivel {{levelCap}} como máximo",
+    "friendlyLevelCap": "Combate · amistoso · nv. {{levelCap}} máx.",
     "encounter": "Encuentro · combate",
     "yourTurn": "Tu turno",
     "opponentTurn": "Turno rival",
@@ -2035,6 +2037,9 @@
     },
     "memberResults": {
       "invited": "Se ha enviado la invitación a {{member}}. Falta su respuesta.",
+      "invitationSent": "Invitación enviada a {{member}}",
+      "answerAwaited": "Falta su respuesta.",
+      "joinedSelf": "Te has unido al gremio {{guild}}.",
       "joined": "{{member}} se ha unido al gremio.",
       "refused": "La invitación de {{member}} se ha rechazado o ha caducado.",
       "promoted": "{{member}} tiene ahora el rol de anciano.",

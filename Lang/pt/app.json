@@ -1564,6 +1564,8 @@
       "refuse": "Recusar a oferta",
       "badPrice": "O preço precisa estar entre {{min}} e {{max}}.",
       "missingMoney": "Faltam {{money}} para o comprador.",
+      "paid": "Você pagou {{money}}.",
+      "treasuryEarned": "Tesouraria de {{guild}}: +{{money}}",
       "sold": "A venda de {{pet}} está concluída.",
       "terms": "O dinheiro da venda vai para a tesouraria da sua guilda, menos uma comissão. Você não recebe nada.",
       "buyerTerms": "O comprador deve estar no continente, sem mascote nem dívida, fora da sua guilda, e ter como pagar."
@@ -1770,7 +1772,7 @@
     },
     "duel": "Combate · arena",
     "friendly": "Combate · amigável",
-    "friendlyLevelCap": "Combate · amigável · nível {{levelCap}} no máximo",
+    "friendlyLevelCap": "Combate · amigável · nív. {{levelCap}} máx.",
     "encounter": "Encontro · combate",
     "yourTurn": "Sua vez",
     "opponentTurn": "Vez do adversário",
@@ -2035,6 +2037,9 @@
     },
     "memberResults": {
       "invited": "O convite foi enviado para {{member}}. Agora é só aguardar a resposta.",
+      "invitationSent": "Convite enviado para {{member}}",
+      "answerAwaited": "Agora é só aguardar a resposta.",
+      "joinedSelf": "Você entrou na guilda {{guild}}.",
       "joined": "{{member}} entrou na guilda.",
       "refused": "O convite de {{member}} foi recusado ou expirou.",
       "promoted": "{{member}} foi nomeado ancião.",

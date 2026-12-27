@@ -3,6 +3,11 @@ import {
 } from "vitest";
 import { PacketUtils } from "../../../src/core/utils/PacketUtils";
 import { mqttClient } from "../../../src/mqttClient";
+import type { Transaction } from "sequelize";
+import * as AppNotifications from "../../../src/core/bot/AppNotifications";
+import {
+	CLS_TRANSACTION_KEY, getCrowniclesNamespace
+} from "../../../../Lib/src/locks/CLSNamespace";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 
 describe("messages Core publishes to the fronts", () => {
@@ -30,5 +35,27 @@ describe("messages Core publishes to the fronts", () => {
 		expect(topic).toMatch(/discord_notification_preferences_request$/u);
 		expect(JSON.parse(message)).toEqual({ keycloakId: "hero" });
 		expect(options).toBeUndefined();
+	});
+
+	it("only asks who wants a notification in the app once the transaction which causes it is over", async () => {
+		let commit: (() => void) | undefined;
+		const transaction = {
+			afterCommit: (hook: () => void) => {
+				commit = hook;
+			}
+		} as unknown as Transaction;
+		const toApp = vi.spyOn(AppNotifications, "publishAppNotifications").mockResolvedValue();
+
+		getCrowniclesNamespace().run(() => {
+			getCrowniclesNamespace().set(CLS_TRANSACTION_KEY, transaction);
+			PacketUtils.sendNotifications([]);
+		});
+		expect(toApp).not.toHaveBeenCalled();
+		commit?.();
+		expect(toApp).toHaveBeenCalledTimes(1);
+
+		// Outside any transaction, there is nothing to wait for
+		PacketUtils.sendNotifications([]);
+		expect(toApp).toHaveBeenCalledTimes(2);
 	});
 });

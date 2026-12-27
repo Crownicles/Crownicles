@@ -26,10 +26,10 @@ import { asyncMakeFromServerPacket } from "../../../../../WsPackets/src/MakePack
 import { CommandRejected } from "../../../../../WsPackets/src/fromServer/common/CommandRejected";
 import { COMMAND_REJECTIONS } from "../../../../../WsPackets/src/objects/CommandRejection";
 
-async function memberAction(action: GuildMemberAction, memberId: string, guildName?: string): Promise<GuildCommandRes> {
+async function memberAction(action: GuildMemberAction, memberId: string, guildName?: string, isSelf = false): Promise<GuildCommandRes> {
 	const memberName = await resolvePlayerName(memberId);
 	return asyncMakeFromServerPacket(GuildCommandRes, { outcome: {
-		type: "memberAction", action, ...guildName ? { guildName } : {}, ...memberName ? { memberName } : {}
+		type: "memberAction", action, ...guildName ? { guildName } : {}, ...memberName ? { memberName } : {}, ...isSelf ? { isSelf } : {}
 	} });
 }
 function memberError(error: GuildMemberError): Promise<GuildCommandRes> {
@@ -48,9 +48,10 @@ export default class GuildMembersServerTranslator {
 	}
 
 	@fromServerTranslator(CommandGuildInviteAcceptPacketRes, GuildCommandRes)
-	public static joined(_context: PacketContext, packet: CommandGuildInviteAcceptPacketRes): Promise<GuildCommandRes> {
-		return memberAction(GUILD_MEMBER_ACTIONS.JOINED, packet.invitedPlayerKeycloakId, packet.guildName);
+	public static joined(context: PacketContext, packet: CommandGuildInviteAcceptPacketRes): Promise<GuildCommandRes> {
+		return memberAction(GUILD_MEMBER_ACTIONS.JOINED, packet.invitedPlayerKeycloakId, packet.guildName, context.keycloakId === packet.invitedPlayerKeycloakId);
 	}
+
 
 	@fromServerTranslator(CommandGuildInviteRefusePacketRes, GuildCommandRes)
 	public static refused(_context: PacketContext, packet: CommandGuildInviteRefusePacketRes): Promise<GuildCommandRes> {

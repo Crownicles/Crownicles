@@ -83,7 +83,16 @@ function passingNote(outcome: Outcome): string | null {
 	if (outcome.type === "freeStatus") {
 		return statusMessage(outcome.status);
 	}
-	return outcome.type === "sold" ? formatMoney(outcome.treasuryEarned) : null;
+	if (outcome.type !== "sold") {
+		return null;
+	}
+
+	// Part of the price is lost on the way to the treasury: each side reads its own amount.
+	return outcome.paid === undefined
+		? i18n.t("app:pet.sale.treasuryEarned", {
+			guild: outcome.guildName, money: formatMoney(outcome.treasuryEarned)
+		})
+		: i18n.t("app:pet.sale.paid", { money: formatMoney(outcome.paid) });
 }
 
 type TransferOutcome = Extract<Outcome, { type: "transfer" }>;

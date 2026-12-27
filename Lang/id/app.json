@@ -1564,6 +1564,8 @@
       "refuse": "Tolak penawaran",
       "badPrice": "Harga harus antara {{min}} dan {{max}}.",
       "missingMoney": "Pembeli kekurangan {{money}}.",
+      "paid": "Kamu membayar {{money}}.",
+      "treasuryEarned": "Perbendaharaan {{guild}}: +{{money}}",
       "sold": "Penjualan {{pet}} selesai.",
       "terms": "Uang hasil penjualan masuk ke perbendaharaan guild-mu, dikurangi komisi. Kamu sendiri tidak mendapat apa-apa.",
       "buyerTerms": "Pembeli harus berada di benua, tanpa peliharaan maupun utang, di luar guild-mu, dan mampu membayar."
@@ -1770,7 +1772,7 @@
     },
     "duel": "Pertarungan · arena",
     "friendly": "Pertarungan · persahabatan",
-    "friendlyLevelCap": "Pertarungan · persahabatan · maks. level {{levelCap}}",
+    "friendlyLevelCap": "Pertarungan · persahabatan · maks. lv. {{levelCap}}",
     "encounter": "Pertemuan · pertarungan",
     "yourTurn": "Giliranmu",
     "opponentTurn": "Giliran lawan",
@@ -2035,6 +2037,9 @@
     },
     "memberResults": {
       "invited": "Undangan telah dikirim ke {{member}}. Jawabannya sedang ditunggu.",
+      "invitationSent": "Undangan dikirim ke {{member}}",
+      "answerAwaited": "Jawabannya sedang ditunggu.",
+      "joinedSelf": "Kamu telah bergabung dengan guild {{guild}}.",
       "joined": "{{member}} telah bergabung dengan guild.",
       "refused": "Undangan untuk {{member}} ditolak atau sudah kedaluwarsa.",
       "promoted": "{{member}} telah diangkat menjadi tetua.",

@@ -7,6 +7,7 @@ import { GuildInvitePlayer } from "@/src/components/GuildMembers";
 import { FriendlyFightPlayer } from "@/src/components/FriendlyFight";
 import { GameQueryContent } from "@/src/components/GameQueryContent";
 import { EmptyState } from "@/src/design/Primitives";
+import { ActionStack } from "@/src/design/Sections";
 import { Page } from "@/src/design/DetailScreen";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import {
@@ -45,10 +46,10 @@ function OtherPlayerProfile({
 		return <EmptyState>{i18n.t("app:profile.notFound")}</EmptyState>;
 	}
 	return <GameQueryContent state={state} entity={GAME_ENTITIES.PROFILE}>{profile =>
-		<ProfileView profile={profile} onGuild={openGuild} lead={<>
+		<ProfileView profile={profile} onGuild={openGuild} lead={<ActionStack>
 			<FriendlyFightPlayer playerRef={playerRef} profile={profile} />
 			<GuildInvitePlayer playerRef={playerRef} profile={profile} />
-		</>} />}</GameQueryContent>;
+		</ActionStack>} />}</GameQueryContent>;
 }
 
 /** Someone met in a ranking, read-only: their own profile card is the page's heading. */

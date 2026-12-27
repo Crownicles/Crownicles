@@ -16,6 +16,7 @@ import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { createStyles } from "@/src/design/ThemeContext";
 import { CollectorDecision } from "@/src/collectors/CollectorPrompt";
+import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
 import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import { i18n } from "@/src/translations/i18n";
 
@@ -121,7 +122,7 @@ export function GuildCreateCollector({
 	collector: ReactionCollectorCreation; onChoose: (index: number) => void; submitting: boolean;
 }): ReactNode {
 	const {
-		answer, locked
+		answer, locked, secondsLeft
 	} = useCollectorAnswer(collector, onChoose, submitting);
 	const refuse = (): void => answer(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE));
 	const action = acceptAction(collector.data);
@@ -141,5 +142,6 @@ export function GuildCreateCollector({
 			{...action.icon ? { acceptIcon: action.icon } : {}}
 			{...action.danger ? { danger: true } : {}}
 		/>
+		{collector.data.type === GUILD_DATA_KINDS.INVITE ? <ReplyCountdown secondsLeft={secondsLeft} /> : null}
 	</QuestionSheet>;
 }

@@ -64,7 +64,13 @@ export type PetManagementOutcome =
 		type: "freed"; pet: PetBasicInfo; freeCost: number; luckyMeat: boolean; isFromShelter: boolean;
 	}
 	| {
-		type: "sold"; pet: OwnedPet; guildName: string; treasuryEarned: number;
+		type: "sold";
+		pet: OwnedPet;
+		guildName: string;
+		treasuryEarned: number;
+
+		/** What the player paid, when they are the buyer. */
+		paid?: number;
 	}
 	| {
 		type: "salePrice"; minPrice: number; maxPrice: number;

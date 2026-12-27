@@ -1,5 +1,8 @@
 import { ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import {
+	COMMAND_REJECTIONS, UNAVAILABILITY_CAUSES
+} from "ws-packets/src/objects/CommandRejection";
 import { FromServerPacket } from "ws-packets/src/fromServer/FromServerPacket";
 import { RequestState } from "@/src/store/useGameQuery";
 import {
@@ -26,11 +29,14 @@ export function GameQueryContent<Answer extends FromServerPacket>({
 	if (state.status === "empty") {
 		return <EmptyState>{i18n.t("app:reference.empty")}</EmptyState>;
 	}
-	if (state.rejection) {
-		return <Note>{commandRejectionMessage(state.rejection)}</Note>;
+	const { rejection } = state;
+
+	// The game itself refuses: asking again would change nothing. A failure of the server may pass.
+	if (rejection && !(rejection.type === COMMAND_REJECTIONS.UNAVAILABLE && rejection.cause === UNAVAILABILITY_CAUSES.INTERNAL)) {
+		return <Note>{commandRejectionMessage(rejection)}</Note>;
 	}
 	return <>
-		<Note>{i18n.t("app:common.error")}</Note>
+		<Note>{rejection ? commandRejectionMessage(rejection) : i18n.t("app:common.error")}</Note>
 		<ButtonRow><Button onPress={(): void => { queryClient.invalidateQueries({ queryKey: gameKey(entity) }).catch(console.error); }}>{i18n.t("app:common.retry")}</Button></ButtonRow>
 	</>;
 }

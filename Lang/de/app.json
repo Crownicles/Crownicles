@@ -1564,6 +1564,8 @@
       "refuse": "Angebot ablehnen",
       "badPrice": "Der Preis muss zwischen {{min}} und {{max}} liegen.",
       "missingMoney": "Dem Käufer fehlen {{money}}.",
+      "paid": "Sie haben {{money}} bezahlt.",
+      "treasuryEarned": "Schatzkammer von {{guild}}: +{{money}}",
       "sold": "Der Verkauf von {{pet}} ist abgeschlossen.",
       "terms": "Der Erlös geht abzüglich einer Gebühr an die Schatzkammer Ihrer Gilde. Sie selbst erhalten nichts.",
       "buyerTerms": "Der Käufer muss auf dem Festland sein, weder Begleiter noch Schulden haben, nicht zu Ihrer Gilde gehören und zahlen können."
@@ -1770,7 +1772,7 @@
     },
     "duel": "Kampf · Arena",
     "friendly": "Kampf · Freundschaftskampf",
-    "friendlyLevelCap": "Kampf · Freundschaftskampf · höchstens Level {{levelCap}}",
+    "friendlyLevelCap": "Freundschaftskampf · max. Lv. {{levelCap}}",
     "encounter": "Begegnung · Kampf",
     "yourTurn": "Ihr Zug",
     "opponentTurn": "Gegnerischer Zug",
@@ -2035,6 +2037,9 @@
     },
     "memberResults": {
       "invited": "Die Einladung wurde an {{member}} gesendet. Die Antwort steht noch aus.",
+      "invitationSent": "Einladung an {{member}} gesendet",
+      "answerAwaited": "Die Antwort steht noch aus.",
+      "joinedSelf": "Sie sind der Gilde {{guild}} beigetreten.",
       "joined": "{{member}} ist der Gilde beigetreten.",
       "refused": "Die Einladung an {{member}} wurde abgelehnt oder ist abgelaufen.",
       "promoted": "{{member}} wurde zum Ältesten ernannt.",

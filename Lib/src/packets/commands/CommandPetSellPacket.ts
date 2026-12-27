@@ -61,6 +61,13 @@ export class CommandPetSellSuccessPacket extends CrowniclesPacket {
 
 	treasuryEarned!: number;
 
+	/**
+	 * What the buyer paid, of which the treasury of the seller only receives a part
+	 */
+	price!: number;
+
+	buyerKeycloakId!: string;
+
 	pet!: OwnedPet;
 }
 

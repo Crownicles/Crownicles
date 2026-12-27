@@ -1564,6 +1564,8 @@
       "refuse": "Rifiuta l'offerta",
       "badPrice": "Il prezzo deve essere compreso tra {{min}} e {{max}}.",
       "missingMoney": "All'acquirente mancano {{money}}.",
+      "paid": "Avete pagato {{money}}.",
+      "treasuryEarned": "Tesoreria di {{guild}}: +{{money}}",
       "sold": "La vendita di {{pet}} è conclusa.",
       "terms": "Il denaro della vendita va alla tesoreria della vostra gilda, meno una commissione. Voi non ricevete nulla.",
       "buyerTerms": "L'acquirente deve trovarsi sul continente, senza famiglio né debiti, fuori dalla vostra gilda, e poter pagare."
@@ -1770,7 +1772,7 @@
     },
     "duel": "Combattimento · arena",
     "friendly": "Combattimento · amichevole",
-    "friendlyLevelCap": "Combattimento · amichevole · livello {{levelCap}} al massimo",
+    "friendlyLevelCap": "Combattimento · amichevole · liv. {{levelCap}} max",
     "encounter": "Incontro · combattimento",
     "yourTurn": "Il vostro turno",
     "opponentTurn": "Turno avversario",
@@ -2035,6 +2037,9 @@
     },
     "memberResults": {
       "invited": "L'invito è stato inviato a {{member}}. Si attende la sua risposta.",
+      "invitationSent": "Invito inviato a {{member}}",
+      "answerAwaited": "Si attende la sua risposta.",
+      "joinedSelf": "Vi siete uniti alla gilda {{guild}}.",
       "joined": "{{member}} si è unito alla gilda.",
       "refused": "L'invito di {{member}} è stato rifiutato o è scaduto.",
       "promoted": "{{member}} è ora anziano della gilda.",

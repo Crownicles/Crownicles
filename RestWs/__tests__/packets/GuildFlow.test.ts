@@ -26,6 +26,9 @@ describe("guild commands", () => {
 		const joined = await GuildMembersServerTranslator.joined(CONTEXT, makePacket(CommandGuildInviteAcceptPacketRes, data));
 		expect(pending.outcome).toEqual({type: "memberAction", action: "invited", memberName: "Aventurier", guildName: "Aurore"});
 		expect(joined.outcome).toMatchObject({type: "memberAction", action: "joined"});
+		expect(joined.outcome).not.toHaveProperty("isSelf");
+		const own = await GuildMembersServerTranslator.joined({...CONTEXT, keycloakId: data.invitedPlayerKeycloakId}, makePacket(CommandGuildInviteAcceptPacketRes, data));
+		expect(own.outcome).toMatchObject({action: "joined", isSelf: true});
 	});
 	it("resolves the member in a promotion confirmation without leaking the account ID", async () => {
 		const result = await mapCollectorDisplay(new ReactionCollectorGuildElder("Aurore", "private-target").creationPacket("promote", 1_900_000_000_000));

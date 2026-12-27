@@ -19,6 +19,7 @@ import { MqttTopicUtils } from "../../../../Lib/src/utils/MqttTopicUtils";
 import { DiscordNotificationPreferencesRequest } from "../../../../Lib/src/types/NotificationPreferences";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { ErrorInternalPacket } from "../../../../Lib/src/packets/commands/ErrorPacket";
+import { scheduleAfterCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
 import { publishAppNotifications } from "../bot/AppNotifications";
 
 export type InternalErrorDetails = {
@@ -184,7 +185,10 @@ export abstract class PacketUtils {
 			qos: 2
 		});
 		CrowniclesLogger.debug("Sent notifications", { json });
-		publishAppNotifications(notifications)
-			.catch(error => CrowniclesLogger.errorWithObj("Could not send app notifications", error));
+
+		// Asked for in the middle of a transaction, it would read the settings of the players on a connection already given back
+		scheduleAfterCommit(() => publishAppNotifications(notifications), error => {
+			CrowniclesLogger.errorWithObj("Could not send app notifications", error);
+		});
 	}
 }

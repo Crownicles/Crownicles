@@ -77,7 +77,13 @@ export type GuildDailyReward = {
 };
 export type GuildCommandOutcome =
 	| {
-		type: "memberAction"; action: GuildMemberAction; guildName?: string; memberName?: string;
+		type: "memberAction";
+		action: GuildMemberAction;
+		guildName?: string;
+		memberName?: string;
+
+		/** The member is the one who reads it. */
+		isSelf?: boolean;
 	}
 	| {
 		type: "memberError"; error: GuildMemberError;

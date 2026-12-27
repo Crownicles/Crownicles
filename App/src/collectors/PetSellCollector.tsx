@@ -10,9 +10,11 @@ import {
 	Button, ButtonRow, Note, Screen
 } from "@/src/design/Primitives";
 import {
-	ActionBanner, BackButton, ExpandableList, Fact, Figures, FullScreen, Standing
+	ActionBanner, ActionStack, BackButton, ExpandableList, Fact, Figures, FullScreen, Standing
 } from "@/src/design/Sections";
 import { Check } from "@/src/design/FightIcons";
+import { Theme } from "@/src/design/Theme";
+import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import {
 	petIcon, petTitle
@@ -28,7 +30,7 @@ function SaleParties({ offer }: { offer: PetSaleOffer }): ReactNode {
 	</ExpandableList>;
 }
 
-/** Each side of the sale has its own lever: the buyer buys, the seller may take the offer back. */
+/** Each side of the sale has its own lever: the buyer buys or declines, the seller may take the offer back. */
 function SaleRoleActions({
 	offer, locked, acceptIndex, refuseIndex, onAnswer, onClose
 }: {
@@ -46,12 +48,15 @@ function SaleRoleActions({
 				<ButtonRow><Button disabled={locked || refuseIndex < 0} onPress={onClose}>{i18n.t("app:pet.sale.cancel")}</Button></ButtonRow>
 			</>;
 		case PET_SALE_ROLES.BUYER:
-			return <ActionBanner
-				icon={Check}
-				label={i18n.t("app:pet.sale.buy")}
-				pending={locked || acceptIndex < 0}
-				onPress={(): void => onAnswer(acceptIndex)}
-			/>;
+			return <ActionStack>
+				<ActionBanner
+					icon={Check}
+					label={i18n.t("app:pet.sale.buy")}
+					pending={locked || acceptIndex < 0}
+					onPress={(): void => onAnswer(acceptIndex)}
+				/>
+				<ButtonRow><Button disabled={locked || refuseIndex < 0} onPress={onClose}>{i18n.t("app:pet.sale.refuse")}</Button></ButtonRow>
+			</ActionStack>;
 		default:
 			return null;
 	}
@@ -83,7 +88,7 @@ export function PetSellCollector({
 			<Standing
 				caption={i18n.t("app:pet.sale.offerTitle")}
 				title={petTitle(offer.pet)}
-				emblem={petIcon(offer.pet)}
+				emblem={<TwemojiIcon emoji={petIcon(offer.pet)} size={Theme.dimensions.headerIcon} />}
 			/>
 			<Figures items={[
 				{

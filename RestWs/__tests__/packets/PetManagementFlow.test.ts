@@ -1,6 +1,8 @@
 import {describe, expect, it, vi} from "vitest";
 import {makePacket, PacketContext} from "../../../Lib/src/packets/CrowniclesPacket";
 import {CommandPetFreeAcceptPacketRes} from "../../../Lib/src/packets/commands/CommandPetFreePacket";
+import {CommandPetSellSuccessPacket} from "../../../Lib/src/packets/commands/CommandPetSellPacket";
+import {OwnedPet} from "../../../Lib/src/types/OwnedPet";
 import {CommandPetTransferProbationErrorPacket} from "../../../Lib/src/packets/commands/CommandPetTransferPacket";
 import {ReactionCollectorPetTransfer, ReactionCollectorPetTransferWithdrawReaction} from "../../../Lib/src/packets/interaction/ReactionCollectorPetTransfer";
 import {ReactionCollectorPetFree} from "../../../Lib/src/packets/interaction/ReactionCollectorPetFree";
@@ -51,5 +53,12 @@ describe("pet ownership management", () => {
 		expect(collector.data).toMatchObject({type: "petFreeConfirm", data: {freeCost: 1000, isFromShelter: false}});
 		const result = await PetManagementServerTranslator.freed(CONTEXT, makePacket(CommandPetFreeAcceptPacketRes, {petId: 1, petSex: "m", petNickname: "Aster", freeCost: 1000, luckyMeat: true}));
 		expect(result.outcome).toEqual({type: "freed", pet: {petTypeId: 1, petSex: "m", petNickname: "Aster"}, freeCost: 1000, luckyMeat: true, isFromShelter: false});
+	});
+	it("tells what the buyer paid to the buyer alone, and who they are to nobody", async () => {
+		const sale = makePacket(CommandPetSellSuccessPacket, {guildName: "Veilleurs", treasuryEarned: 1900, price: 2000, buyerKeycloakId: "buyer", pet: {typeId: 1} as OwnedPet});
+		const forBuyer = await PetManagementServerTranslator.sold({...CONTEXT, keycloakId: "buyer"}, sale);
+		const forSeller = await PetManagementServerTranslator.sold(CONTEXT, sale);
+		expect(forBuyer.outcome).toEqual({type: "sold", guildName: "Veilleurs", treasuryEarned: 1900, paid: 2000, pet: {typeId: 1}});
+		expect(forSeller.outcome).toEqual({type: "sold", guildName: "Veilleurs", treasuryEarned: 1900, pet: {typeId: 1}});
 	});
 });

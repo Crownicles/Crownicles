@@ -55,9 +55,11 @@ function freedPet(packet: CommandPetFreeAcceptPacketRes, isFromShelter: boolean)
 
 export default class PetManagementServerTranslator {
 	@fromServerTranslator(CommandPetSellSuccessPacket, PetManagementRes)
-	public static sold(_context: PacketContext, packet: CommandPetSellSuccessPacket): Promise<PetManagementRes> {
+	public static sold(context: PacketContext, {
+		buyerKeycloakId, price, ...sale
+	}: CommandPetSellSuccessPacket): Promise<PetManagementRes> {
 		return asyncMakeFromServerPacket(PetManagementRes, { outcome: {
-			type: "sold", ...packet
+			type: "sold", ...sale, ...context.keycloakId === buyerKeycloakId ? { paid: price } : {}
 		} });
 	}
 

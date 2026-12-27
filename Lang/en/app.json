@@ -1564,6 +1564,8 @@
       "refuse": "Decline the offer",
       "badPrice": "The price must be between {{min}} and {{max}}.",
       "missingMoney": "The buyer is {{money}} short.",
+      "paid": "You paid {{money}}.",
+      "treasuryEarned": "{{guild}} treasury: +{{money}}",
       "sold": "The sale of {{pet}} is complete.",
       "terms": "The money from the sale goes to your guild's treasury, minus a commission. You receive nothing yourself.",
       "buyerTerms": "The buyer must be on the continent, without a pet or a debt, outside your guild, and able to pay."
@@ -1770,7 +1772,7 @@
     },
     "duel": "Fight · arena",
     "friendly": "Fight · friendly",
-    "friendlyLevelCap": "Fight · friendly · level {{levelCap}} at most",
+    "friendlyLevelCap": "Fight · friendly · lvl {{levelCap}} max",
     "encounter": "Encounter · fight",
     "yourTurn": "Your turn",
     "opponentTurn": "Opponent's turn",
@@ -2035,6 +2037,9 @@
     },
     "memberResults": {
       "invited": "The invitation has been sent to {{member}}. Waiting for their answer.",
+      "invitationSent": "Invitation sent to {{member}}",
+      "answerAwaited": "Waiting for their answer.",
+      "joinedSelf": "You have joined the guild {{guild}}.",
       "joined": "{{member}} has joined the guild.",
       "refused": "{{member}}'s invitation was declined or has expired.",
       "promoted": "{{member}} has been promoted to elder.",

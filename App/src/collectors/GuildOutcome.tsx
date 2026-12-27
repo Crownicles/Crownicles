@@ -150,6 +150,14 @@ function acknowledgement(outcome: GuildCommandOutcome): {
 	if (outcome.type !== "memberAction") {
 		return null;
 	}
+	if (outcome.isSelf) {
+		return { title: i18n.t("app:guild.memberResults.joinedSelf", { guild: outcome.guildName ?? "" }) };
+	}
+	if (outcome.action === "invited") {
+		return {
+			title: i18n.t("app:guild.memberResults.invitationSent", { member: outcome.memberName ?? i18n.t("error:unknownPlayer") }), subtitle: i18n.t("app:guild.memberResults.answerAwaited")
+		};
+	}
 	return {
 		title: i18n.t(`app:guild.memberResults.${outcome.action}`, { member: outcome.memberName ?? i18n.t("error:unknownPlayer") }),
 		...outcome.guildName ? { subtitle: outcome.guildName } : {}
