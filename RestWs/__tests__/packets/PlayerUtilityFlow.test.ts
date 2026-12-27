@@ -5,7 +5,7 @@ import {ReactionCollectorJoinBoat} from "../../../Lib/src/packets/interaction/Re
 import {CommandUnlockAcceptPacketRes} from "../../../Lib/src/packets/commands/CommandUnlockPacket";
 import {ReactionCollectorRespawn} from "../../../Lib/src/packets/interaction/ReactionCollectorRespawn";
 import {CommandRespawnPacketRes, CommandRespawnWaitPacketRes} from "../../../Lib/src/packets/commands/CommandRespawnPacket";
-import {UnlockReq} from "../../../WsPackets/src/fromClient/PlayerUtilityReq";
+import {RespawnReq, UnlockReq} from "../../../WsPackets/src/fromClient/PlayerUtilityReq";
 import PlayerUtilityClientTranslator from "../../src/packets/fromClient/translators/PlayerUtilityClientTranslator";
 import PlayerUtilityServerTranslator from "../../src/packets/fromServer/translators/PlayerUtilityServerTranslator";
 import {mapCollectorDisplay} from "../../src/packets/fromServer/collectors/CollectorDisplayMapper";
@@ -34,6 +34,9 @@ describe("player utility contracts", () => {
 		expect(mapCollectorCreation(new ReactionCollectorRespawn(quote).creationPacket("respawn", 1_900_000_000_000)).data).toEqual({type: "respawn", data: quote});
 		const result = {...CHARGES, health: 40, maxHealth: 120, alteration: {effectId: "injured", duration: 240}};
 		expect((await PlayerUtilityServerTranslator.respawn(CONTEXT, makePacket(CommandRespawnPacketRes, {...result, restedHealth: 25}))).outcome).toEqual({type: "respawn", respawn: result});
+	});
+	it("only asks Core for the terms of the return, never to come back at once", async () => {
+		expect(await PlayerUtilityClientTranslator.respawn(CONTEXT, new RespawnReq())).toEqual({previewOnly: true});
 	});
 	it("tells a player who keeps resting when they are fully back on their feet", async () => {
 		const packet = makePacket(CommandRespawnWaitPacketRes, {fullRecoveryAt: 1_900_000_000_000, quoteChanged: true});

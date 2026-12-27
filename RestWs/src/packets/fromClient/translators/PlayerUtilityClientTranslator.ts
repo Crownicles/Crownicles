@@ -13,9 +13,10 @@ import { InvalidClientPacketError } from "../InvalidClientPacketError";
 import { referencedKeycloakId } from "../../../services/PlayerReference";
 
 export default class PlayerUtilityClientTranslator {
+	/** The app only ever asks to see the terms: without `previewOnly`, Core brings a fully rested player back, and bills them, at once. */
 	@fromClientTranslator(RespawnReq)
 	public static respawn(_context: PacketContext, _packet: RespawnReq): Promise<CommandRespawnPacketReq> {
-		return asyncMakePacket(CommandRespawnPacketReq, {});
+		return asyncMakePacket(CommandRespawnPacketReq, { previewOnly: true });
 	}
 
 	@fromClientTranslator(UnlockReq)
