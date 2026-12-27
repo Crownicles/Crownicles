@@ -1,3 +1,4 @@
+import { PLAYER_SEARCH_PURPOSES } from "ws-packets/src/objects/PlayerSearch";
 import type { GameRules } from "ws-packets/src/objects/GameRules";
 import {
 	type TextRule, TEXT_ISSUES
@@ -63,7 +64,9 @@ export const fakeGameRules: GameRules = {
 		},
 		tamedLoveThreshold: 20
 	},
-	playerSearch: { minLength: 2 },
+	playerSearch: {
+		minLength: 2, purposes: Object.values(PLAYER_SEARCH_PURPOSES)
+	},
 	friendlyFight: { levelCap: 100 },
 	sailMaterialQuantity: 2,
 	cooldownHours: {

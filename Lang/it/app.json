@@ -1911,7 +1911,7 @@
     "petLove_one": "Il vostro famiglio guadagna {{count}} punto amore.",
     "petLove_other": "Il vostro famiglio guadagna {{count}} punti amore.",
     "kingGuardNoGlory": "Nessun avversario era disponibile: in questo combattimento contro una guardia del re non c'era in palio alcuna gloria.",
-    "friendlyFightHint": "Un combattimento amichevole, senza alcuna conseguenza, si avvia dal profilo di un altro giocatore, aperto dalle classifiche o da una gilda.",
+    "friendlyFightHint": "Un combattimento amichevole, senza alcuna conseguenza, si avvia dal profilo di un altro giocatore. Cercatelo per nome nelle classifiche, oppure passate dalla sua gilda.",
     "friendlyNoConsequence": "Questo combattimento amichevole non ha avuto alcuna conseguenza: né gloria, né ricompensa, né energia persa.",
     "stats": {
       "attack": "Attacco",
@@ -2716,6 +2716,7 @@
     "guildFoodLost": "La dispensa della gilda è piena"
   },
   "playerSearch": {
+    "find": "Cerca un giocatore",
     "label": "Nome del giocatore",
     "hint_one": "Scrivete almeno {{count}} lettera del suo nome.",
     "hint_other": "Scrivete almeno {{count}} lettere del suo nome.",

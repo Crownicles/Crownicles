@@ -6,4 +6,7 @@ export type FoundPlayer = {
 	level: number;
 	classId: number;
 	obstacle?: PlayerSearchObstacle;
+
+	/** The one who searches, only among the profiles to read */
+	self?: boolean;
 };

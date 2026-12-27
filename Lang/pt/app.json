@@ -1911,7 +1911,7 @@
     "petLove_one": "Sua mascote ganha {{count}} ponto de amor.",
     "petLove_other": "Sua mascote ganha {{count}} pontos de amor.",
     "kingGuardNoGlory": "Nenhum adversário estava disponível: este combate contra um guarda do rei não valia nenhuma glória.",
-    "friendlyFightHint": "Um combate amigável, sem nenhuma consequência, é iniciado pelo perfil de outro jogador, aberto nas classificações ou em uma guilda.",
+    "friendlyFightHint": "Um combate amigável, sem nenhuma consequência, é iniciado pelo perfil de outro jogador. Procure-o pelo nome nas classificações ou passe pela guilda dele.",
     "friendlyNoConsequence": "Este combate amigável não teve nenhuma consequência: nem glória, nem recompensa, nem energia perdida.",
     "stats": {
       "attack": "Ataque",
@@ -2716,6 +2716,7 @@
     "guildFoodLost": "O armazém da guilda está cheio"
   },
   "playerSearch": {
+    "find": "Procurar um jogador",
     "label": "Nome do jogador",
     "hint_one": "Digite pelo menos {{count}} letra do nome.",
     "hint_other": "Digite pelo menos {{count}} letras do nome.",

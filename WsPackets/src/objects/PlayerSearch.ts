@@ -2,7 +2,8 @@
 export const PLAYER_SEARCH_PURPOSES = {
 	GUILD_INVITE: "guildInvite",
 	UNLOCK: "unlock",
-	PET_SALE: "petSale"
+	PET_SALE: "petSale",
+	PROFILE: "profile"
 } as const;
 export type PlayerSearchPurpose = typeof PLAYER_SEARCH_PURPOSES[keyof typeof PLAYER_SEARCH_PURPOSES];
 
@@ -25,6 +26,9 @@ export type FoundPlayer = {
 	level: number;
 	classId: number;
 	obstacle?: PlayerSearchObstacle;
+
+	/** The player who searches: only found among the profiles to read. */
+	self?: boolean;
 };
 
 export type PlayerSearchOutcome =

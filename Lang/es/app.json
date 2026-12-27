@@ -1911,7 +1911,7 @@
     "petLove_one": "Tu mascota gana {{count}} punto de amor.",
     "petLove_other": "Tu mascota gana {{count}} puntos de amor.",
     "kingGuardNoGlory": "No había ningún adversario disponible: en este combate contra un guardia del rey no había gloria en juego.",
-    "friendlyFightHint": "Un combate amistoso, sin ninguna consecuencia, se lanza desde el perfil de otro jugador, que puedes abrir desde las clasificaciones o desde un gremio.",
+    "friendlyFightHint": "Un combate amistoso, sin ninguna consecuencia, se lanza desde el perfil de otro jugador. Búscalo por su nombre en las clasificaciones o pasa por su gremio.",
     "friendlyNoConsequence": "Este combate amistoso no ha tenido ninguna consecuencia: ni gloria, ni recompensa, ni energía perdida.",
     "stats": {
       "attack": "Ataque",
@@ -2716,6 +2716,7 @@
     "guildFoodLost": "La despensa del gremio está llena"
   },
   "playerSearch": {
+    "find": "Buscar un jugador",
     "label": "Nombre del jugador",
     "hint_one": "Escribe al menos {{count}} letra de su nombre.",
     "hint_other": "Escribe al menos {{count}} letras de su nombre.",

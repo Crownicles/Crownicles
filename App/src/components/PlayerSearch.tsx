@@ -26,7 +26,7 @@ import { formatNumber } from "@/src/display/Amounts";
 import { i18n } from "@/src/translations/i18n";
 
 /** The longest name an account can bear. */
-const MAX_NAME_LENGTH = 32;
+export const MAX_NAME_LENGTH = 32;
 
 const EMBLEM_SIZE = 26;
 
@@ -43,13 +43,13 @@ const useStyles = createStyles(() => ({
 	stackedHeading: { flex: 0 }
 }));
 
-function ClassEmblem({ classId }: { classId: number }): ReactNode {
+export function ClassEmblem({ classId }: { classId: number }): ReactNode {
 	const colors = useColors();
 	const icon = AppIcons.getIconOrNull(`classes.${classId}`);
 	return icon ? <TwemojiIcon emoji={icon} size={EMBLEM_SIZE} /> : <UserRound size={EMBLEM_SIZE} color={colors.muted} />;
 }
 
-function playerCaption(player: FoundPlayer): string {
+export function playerCaption(player: FoundPlayer): string {
 	return player.obstacle
 		? i18n.t(`app:playerSearch.obstacles.${player.obstacle}`)
 		: i18n.t("app:playerSearch.caption", {
@@ -88,14 +88,12 @@ type PlayerChoice = {
 	onChoose: (player: FoundPlayer) => void;
 };
 
-function PlayerResults({
-	state, minLength, onRetry, action, pending = false, onChoose
-}: PlayerChoice & {
-	state: PlayerSearchState; minLength: number; onRetry: () => void;
+/** Where a search stands, then a row per player found. */
+export function PlayerResults({
+	state, onRetry, row
+}: {
+	state: Exclude<PlayerSearchState, { status: "idle" }>; onRetry: () => void; row: (player: FoundPlayer) => ReactNode;
 }): ReactNode {
-	if (state.status === "idle") {
-		return <Note>{i18n.t("app:playerSearch.hint", { count: minLength })}</Note>;
-	}
 	if (state.status === "failed") {
 		return <>
 			<Refusal>{state.message}</Refusal>
@@ -108,19 +106,12 @@ function PlayerResults({
 	if (state.players.length === 0) {
 		return <EmptyState>{i18n.t("app:playerSearch.noMatch")}</EmptyState>;
 	}
-	return <ExpandableList>{state.players.map(player => <PlayerRow
-		key={player.playerRef}
-		player={player}
-		action={action}
-		primary
-		disabled={pending || player.obstacle !== undefined}
-		onPress={(): void => onChoose(player)}
-	/>)}</ExpandableList>;
+	return <ExpandableList>{state.players.map(row)}</ExpandableList>;
 }
 
 /** Finding a player by name, wherever the game asks to point at one. */
 export function PlayerSearch({
-	purpose, minLength, ...choice
+	purpose, minLength, action, pending = false, onChoose
 }: PlayerChoice & {
 	purpose: PlayerSearchPurpose; minLength: number;
 }): ReactNode {
@@ -139,6 +130,15 @@ export function PlayerSearch({
 			returnKeyType="search"
 			onSubmitEditing={retry}
 		/>
-		<PlayerResults state={state} minLength={minLength} onRetry={retry} {...choice} />
+		{state.status === "idle"
+			? <Note>{i18n.t("app:playerSearch.hint", { count: minLength })}</Note>
+			: <PlayerResults state={state} onRetry={retry} row={(player): ReactNode => <PlayerRow
+				key={player.playerRef}
+				player={player}
+				action={action}
+				primary
+				disabled={pending || player.obstacle !== undefined}
+				onPress={(): void => onChoose(player)}
+			/>} />}
 	</FormBlock>;
 }

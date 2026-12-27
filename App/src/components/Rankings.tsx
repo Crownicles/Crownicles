@@ -12,10 +12,19 @@ import {
 	KingGuardChallenger, TopDataType, TopTiming, RankingEntry
 } from "ws-packets/src/objects/Rankings";
 import { BossLeaderboardEntry } from "ws-packets/src/objects/BossArchives";
+import {
+	FoundPlayer, PLAYER_SEARCH_PURPOSES
+} from "ws-packets/src/objects/PlayerSearch";
 import { TopRes } from "ws-packets/src/fromServer/fight/RankingsRes";
 import {
 	RankingSelection, useRankings
 } from "@/src/store/useRankings";
+import { usePlayerSearch } from "@/src/store/usePlayerSearch";
+import {
+	ClassEmblem, MAX_NAME_LENGTH, playerCaption, PlayerResults
+} from "@/src/components/PlayerSearch";
+import { SearchField } from "@/src/design/Inputs";
+import { gameRules } from "@/src/rules/GameRules";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import { GameQueryContent } from "@/src/components/GameQueryContent";
 import { UnitIcon } from "@/src/components/UnitIcon";
@@ -23,7 +32,7 @@ import {
 	EmptyState, Note, SectionHeader
 } from "@/src/design/Primitives";
 import {
-	ExpandableList, Standing
+	EntryRow, ExpandableList, Standing
 } from "@/src/design/Sections";
 import { SegmentedControl } from "@/src/design/SegmentedControl";
 import { ChevronDown } from "@/src/design/FightIcons";
@@ -394,25 +403,59 @@ function selectionFor(dataType: TopDataType): RankingSelection {
 	};
 }
 
-export function Rankings({ initialType = TopDataType.SCORE }: { initialType?: TopDataType }): ReactNode {
-	const [selection, setSelection] = useState<RankingSelection>(() => selectionFor(initialType));
+/** The boards of the game, one at a time. */
+function Boards({
+	selection, onSelect
+}: {
+	selection: RankingSelection; onSelect: (selection: RankingSelection) => void;
+}): ReactNode {
 	const state = useRankings(selection);
-	const selectType = (dataType: TopDataType): void => setSelection(selectionFor(dataType));
 	return <>
-		<SegmentedControl label={i18n.t("app:arena.rankings.title")} value={selection.dataType} onChange={selectType} options={Object.values(TopDataType).map(value => ({
+		<SegmentedControl label={i18n.t("app:arena.rankings.title")} value={selection.dataType} onChange={(dataType: TopDataType): void => onSelect(selectionFor(dataType))} options={Object.values(TopDataType).map(value => ({
 			value, label: i18n.t(`app:arena.rankings.types.${value}`), icon: AppIcons.getIcon(`unitValues.${RANKING_UNITS[value]}`)
 		}))} />
 		{selection.dataType === TopDataType.SCORE
-			? <SegmentedControl label={i18n.t("app:arena.rankings.period")} value={selection.timing} onChange={(timing): void => setSelection({
+			? <SegmentedControl label={i18n.t("app:arena.rankings.period")} value={selection.timing} onChange={(timing): void => onSelect({
 				dataType: selection.dataType, timing
 			})} options={Object.values(TopTiming).map(value => ({
 				value, label: i18n.t(`app:arena.rankings.timings.${value}`)
 			}))} />
 			: null}
-		<GameQueryContent state={state} entity={GAME_ENTITIES.RANKINGS}>{packet => <RankingsContent data={packet} onPage={(page): void => setSelection({
+		<GameQueryContent state={state} entity={GAME_ENTITIES.RANKINGS}>{packet => <RankingsContent data={packet} onPage={(page): void => onSelect({
 			...selection, page
 		})} />}</GameQueryContent>
 	</>;
+}
+
+function FoundProfile({ player }: { player: FoundPlayer }): ReactNode {
+	const link = playerLink({
+		...player, sameContext: player.self === true
+	}, useRankingNavigation());
+	return <EntryRow emblem={<ClassEmblem classId={player.classId} />} title={player.name} subtitle={playerCaption(player)} onPress={link.open} />;
+}
+
+/** Whoever is looked for takes the place of the boards, which come back as they were once the field is empty. */
+function BoardsWithSearch({
+	minLength, children
+}: {
+	minLength: number; children: ReactNode;
+}): ReactNode {
+	const {
+		text, state, type, retry
+	} = usePlayerSearch(PLAYER_SEARCH_PURPOSES.PROFILE, minLength);
+	return <>
+		<SearchField label={i18n.t("app:playerSearch.find")} value={text} onChangeText={type} maxLength={MAX_NAME_LENGTH} onSubmitEditing={retry} />
+		{state.status === "idle" ? children : <PlayerResults state={state} onRetry={retry} row={(player): ReactNode => <FoundProfile key={player.playerRef} player={player} />} />}
+	</>;
+}
+
+export function Rankings({ initialType = TopDataType.SCORE }: { initialType?: TopDataType }): ReactNode {
+	const [selection, setSelection] = useState<RankingSelection>(() => selectionFor(initialType));
+	const { playerSearch } = gameRules();
+	const boards = <Boards selection={selection} onSelect={setSelection} />;
+	return playerSearch?.purposes?.includes(PLAYER_SEARCH_PURPOSES.PROFILE)
+		? <BoardsWithSearch minLength={playerSearch.minLength}>{boards}</BoardsWithSearch>
+		: boards;
 }
 
 export function GloryRankings(): ReactNode {

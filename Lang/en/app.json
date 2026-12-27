@@ -1911,7 +1911,7 @@
     "petLove_one": "Your pet gains {{count}} love point.",
     "petLove_other": "Your pet gains {{count}} love points.",
     "kingGuardNoGlory": "No opponent was available: no glory was at stake in this fight against a royal guard.",
-    "friendlyFightHint": "A friendly fight, with no consequences whatsoever, can be started from another player's profile, opened from the rankings or from a guild.",
+    "friendlyFightHint": "A friendly fight, with no consequences whatsoever, can be started from another player's profile. Search for them by name in the rankings, or go through their guild.",
     "friendlyNoConsequence": "This friendly fight had no consequences: no glory, no reward, no energy lost.",
     "stats": {
       "attack": "Attack",
@@ -2716,6 +2716,7 @@
     "guildFoodLost": "The guild pantry is full"
   },
   "playerSearch": {
+    "find": "Search for a player",
     "label": "Player's name",
     "hint_one": "Type at least {{count}} letter of their name.",
     "hint_other": "Type at least {{count}} letters of their name.",

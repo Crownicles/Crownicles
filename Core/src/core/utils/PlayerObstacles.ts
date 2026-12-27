@@ -36,7 +36,8 @@ function getPetSaleObstacle(buyer: Player, seller: Player): PlayerSearchObstacle
 const OBSTACLES_BY_PURPOSE: Record<PlayerSearchPurpose, (target: Player, seeker: Player) => PlayerSearchObstacle | null> = {
 	[PLAYER_SEARCH_PURPOSES.GUILD_INVITE]: target => getMembershipObstacle(target) ?? getAvailabilityObstacle(target),
 	[PLAYER_SEARCH_PURPOSES.UNLOCK]: target => target.effectId === Effect.JAILED.id ? null : PLAYER_SEARCH_OBSTACLES.NOT_JAILED,
-	[PLAYER_SEARCH_PURPOSES.PET_SALE]: getPetSaleObstacle
+	[PLAYER_SEARCH_PURPOSES.PET_SALE]: getPetSaleObstacle,
+	[PLAYER_SEARCH_PURPOSES.PROFILE]: () => null
 };
 
 /**

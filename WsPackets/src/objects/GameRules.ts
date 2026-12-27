@@ -1,6 +1,7 @@
 import { OnboardingTrial } from "./Onboarding";
 import { JourneyLevels } from "./Journey";
 import { KingChallengeRules } from "./KingChallenge";
+import { PlayerSearchPurpose } from "./PlayerSearch";
 import {
 	TextRule, TextRuleId
 } from "./TextRules";
@@ -88,6 +89,9 @@ export type GameRules = {
 	/** Looking for a player by name; missing on a server that cannot, where a player is still chosen by their rank. */
 	playerSearch?: {
 		minLength: number;
+
+		/** What a player can be looked for; missing on a server of before the search of profiles. */
+		purposes?: PlayerSearchPurpose[];
 	};
 
 	/** Fighters above this level are fought at it in a friendly fight. */

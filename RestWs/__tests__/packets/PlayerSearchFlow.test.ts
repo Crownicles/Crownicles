@@ -47,6 +47,10 @@ describe("looking for a player by name", () => {
 		expect(directory).toHaveBeenCalledWith("Alar");
 	});
 
+	it("looks for a profile to read", async () => {
+		expect(await search("chief", {purpose: "profile"})).toEqual({keycloakIds: ["private-alaric"], purpose: "profile"});
+	});
+
 	it.each([{search: "a "}, {search: "a".repeat(33)}, {search: 12}, {purpose: "spy"}, {purpose: undefined}])("refuses %o as a client mistake", async request => {
 		await expect(search("chief", request)).rejects.toThrow(InvalidClientPacketError);
 		expect(directory).not.toHaveBeenCalled();

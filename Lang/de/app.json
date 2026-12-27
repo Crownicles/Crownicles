@@ -1911,7 +1911,7 @@
     "petLove_one": "Ihr Begleiter erhält {{count}} Liebespunkt.",
     "petLove_other": "Ihr Begleiter erhält {{count}} Liebespunkte.",
     "kingGuardNoGlory": "Es war kein Gegner verfügbar: Bei diesem Kampf gegen einen Königswächter stand kein Ruhm auf dem Spiel.",
-    "friendlyFightHint": "Einen Freundschaftskampf ganz ohne Folgen starten Sie über das Profil eines anderen Spielers, das Sie aus den Ranglisten oder aus einer Gilde öffnen.",
+    "friendlyFightHint": "Einen Freundschaftskampf ganz ohne Folgen starten Sie über das Profil eines anderen Spielers. Suchen Sie ihn in den Ranglisten nach seinem Namen oder gehen Sie über seine Gilde.",
     "friendlyNoConsequence": "Dieser Freundschaftskampf hatte keine Folgen: kein Ruhm, keine Belohnung, kein Energieverlust.",
     "stats": {
       "attack": "Angriff",
@@ -2716,6 +2716,7 @@
     "guildFoodLost": "Die Vorratskammer der Gilde ist voll"
   },
   "playerSearch": {
+    "find": "Spieler suchen",
     "label": "Name des Spielers",
     "hint_one": "Geben Sie mindestens {{count}} Buchstaben des Namens ein.",
     "hint_other": "Geben Sie mindestens {{count}} Buchstaben des Namens ein.",

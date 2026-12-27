@@ -1911,7 +1911,7 @@
     "petLove_one": "Votre familier gagne {{count}} point d'amour.",
     "petLove_other": "Votre familier gagne {{count}} points d'amour.",
     "kingGuardNoGlory": "Aucun adversaire n'était disponible : ce combat contre un garde du roi ne mettait aucune gloire en jeu.",
-    "friendlyFightHint": "Un combat amical, sans aucune conséquence, se lance depuis le profil d'un autre joueur, ouvert depuis les classements ou depuis une guilde.",
+    "friendlyFightHint": "Un combat amical, sans aucune conséquence, se lance depuis le profil d'un autre joueur. Cherchez-le par son pseudo dans les classements, ou passez par sa guilde.",
     "friendlyNoConsequence": "Ce combat amical n'a eu aucune conséquence : ni gloire, ni récompense, ni énergie perdue.",
     "stats": {
       "attack": "Attaque",
@@ -2716,6 +2716,7 @@
     "guildFoodLost": "Le garde-manger de la guilde est plein"
   },
   "playerSearch": {
+    "find": "Chercher un joueur",
     "label": "Pseudo du joueur",
     "hint_one": "Saisissez au moins {{count}} lettre de son pseudo.",
     "hint_other": "Saisissez au moins {{count}} lettres de son pseudo.",

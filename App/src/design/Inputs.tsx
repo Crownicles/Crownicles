@@ -9,6 +9,7 @@ import {
 import {
 	HINT_TONES, Lock, LockHint
 } from "@/src/design/Sections";
+import { Search } from "@/src/design/FightIcons";
 import { useRevealOnFocus } from "@/src/design/KeyboardAvoidance";
 
 type TextFieldProps = Pick<TextInputProps,
@@ -26,6 +27,7 @@ type TextFieldProps = Pick<TextInputProps,
 	/** Why the server turned down what was sent, shown under the field until the player edits it. */
 	refusal?: string | null;
 };
+const SEARCH_ICON_SIZE = 18;
 const useStyles = createStyles(colors => ({
 	root: {
 		gap: Theme.spacing.sm, marginVertical: Theme.spacing.md
@@ -48,6 +50,12 @@ const useStyles = createStyles(colors => ({
 	inputRefused: { borderColor: colors.red },
 	paragraph: {
 		minHeight: 96, textAlignVertical: "top"
+	},
+	search: {
+		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm, paddingHorizontal: Theme.spacing.md, borderWidth: 1, borderColor: colors.line, borderRadius: Theme.radius, backgroundColor: colors.paper
+	},
+	searchInput: {
+		flex: 1, minWidth: 0, minHeight: 44, paddingVertical: Theme.spacing.sm, color: colors.ink, fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.body
 	}
 }));
 
@@ -82,5 +90,30 @@ export function TextField({
 			]}
 		/>
 		{shown ? <LockHint lock={shown} tone={refused ? HINT_TONES.REFUSAL : HINT_TONES.HINT} /> : null}
+	</View>;
+}
+
+/** A search over a list: its magnifier says what it is for, and its name shows inside while nothing is typed. */
+export function SearchField({
+	label, ...props
+}: Pick<TextInputProps, "value" | "onChangeText" | "maxLength" | "onSubmitEditing"> & { label: string }): ReactNode {
+	const styles = useStyles();
+	const colors = useColors();
+	return <View style={styles.search}>
+		<Search size={SEARCH_ICON_SIZE} color={colors.muted} />
+		<TextInput
+			{...props}
+			accessibilityLabel={label}
+			placeholder={label}
+			placeholderTextColor={colors.muted}
+			autoCapitalize="none"
+			autoCorrect={false}
+			autoComplete="off"
+			returnKeyType="search"
+			clearButtonMode="while-editing"
+			cursorColor={colors.goldInk}
+			selectionHandleColor={colors.goldInk}
+			style={styles.searchInput}
+		/>
 	</View>;
 }

@@ -85,6 +85,14 @@ describe("players found by their name", () => {
 		]);
 	});
 
+	it("can be anyone, the seeker included, when only their profile is looked for", async () => {
+		playing = [someone(SEEKER_ID), someone(2, { effectId: Effect.DEAD.id }), someone(3, { guildId: GUILD_ID })];
+		const found = await search(PLAYER_SEARCH_PURPOSES.PROFILE, [2, SEEKER_ID, 3]);
+		expect(found.map(player => player.keycloakId)).toEqual(["account-2", `account-${SEEKER_ID}`, "account-3"]);
+		expect(found.map(player => player.self)).toEqual([undefined, true, undefined]);
+		expect(found.every(player => player.obstacle === undefined)).toBe(true);
+	});
+
 	it("are only a few", async () => {
 		const ids = Array.from({ length: PlayerSearchConstants.MAX_RESULTS + 3 }, (_, index) => index + 2);
 		playing = ids.map(id => someone(id));

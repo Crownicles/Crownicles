@@ -1911,7 +1911,7 @@
     "petLove_one": "Peliharaanmu mendapat {{count}} poin cinta.",
     "petLove_other": "Peliharaanmu mendapat {{count}} poin cinta.",
     "kingGuardNoGlory": "Tidak ada lawan yang tersedia: pertarungan melawan garda raja ini tidak mempertaruhkan kejayaan.",
-    "friendlyFightHint": "Pertarungan persahabatan, tanpa konsekuensi apa pun, dimulai dari profil pemain lain yang dibuka lewat peringkat atau guild.",
+    "friendlyFightHint": "Pertarungan persahabatan, tanpa konsekuensi apa pun, dimulai dari profil pemain lain. Cari namanya di peringkat, atau lewat guild-nya.",
     "friendlyNoConsequence": "Pertarungan persahabatan ini tidak membawa konsekuensi: tanpa kejayaan, tanpa hadiah, dan tanpa kehilangan energi.",
     "stats": {
       "attack": "Serangan",
@@ -2716,6 +2716,7 @@
     "guildFoodLost": "Gudang makanan guild sudah penuh"
   },
   "playerSearch": {
+    "find": "Cari pemain",
     "label": "Nama pemain",
     "hint_one": "Ketik setidaknya {{count}} huruf dari namanya.",
     "hint_other": "Ketik setidaknya {{count}} huruf dari namanya.",
