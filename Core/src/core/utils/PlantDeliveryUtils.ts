@@ -131,6 +131,14 @@ export async function getPlantReceptionCapacity(reception: PlantReception, plant
 }
 
 /**
+ * For each plant type, whether the player has room for at least one of them
+ */
+export async function hasRoomForPlants(playerId: number, plantIds: PlantId[]): Promise<boolean[]> {
+	const reception = await getPlantReception(playerId);
+	return await Promise.all(plantIds.map(async plantId => await getPlantReceptionCapacity(reception, plantId) > 0));
+}
+
+/**
  * Rows a plant delivery locks besides the player and their missions: their home, whose plant storage may
  * receive the plants. Small events giving plants declare them with `getAdditionalLockKeys`.
  */

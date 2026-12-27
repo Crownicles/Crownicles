@@ -140,6 +140,9 @@ export type additionalShopData = {
 	gemToMoneyRatio?: number;
 	remainingTokens?: number;
 	weeklyPlants?: PlantId[];
+
+	// In the same order, whether the player has room for at least one of them
+	weeklyPlantsFit?: boolean[];
 	thousandPoints?: number;
 
 	// Whether the player has a side mission the mission swap can replace

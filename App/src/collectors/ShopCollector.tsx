@@ -199,7 +199,22 @@ function missingMoneyLock(price: number, available: number, currency: AmountUnit
 		: undefined;
 }
 
-/** Why an offer cannot be bought, known before the press: nothing left today, no mission to swap, or not enough to pay for it. */
+/** What an article needs besides its price: a mission to swap, or room for a plant. */
+function needLock(article: ShopArticle, { additionalShopData }: ShopData): Lock | undefined {
+	const key = shopItemKey({ shopItemId: article.shopItemId });
+	if (key === "skipMission" && additionalShopData?.hasMissionToSkip === false) {
+		return {
+			reason: i18n.t("commands:missionsshop.error.noMissionToSkip"), icon: CircleAlert
+		};
+	}
+	return additionalShopData?.weeklyPlantsFit?.[WEEKLY_PLANT_TIERS.indexOf(key)] === false
+		? {
+			reason: i18n.t("app:homeChest.errors.noEmptySlot"), icon: CircleAlert
+		}
+		: undefined;
+}
+
+/** Why an offer cannot be bought, known before the press: nothing left today, something missing for it, or not enough to pay for it. */
 function offerLock(offer: ShopOffer, article: ShopArticle, data: ShopData): Lock | undefined {
 	const counted = COUNTED_CATEGORIES[article.categoryId];
 	if (counted?.stock(data) === 0) {
@@ -207,12 +222,7 @@ function offerLock(offer: ShopOffer, article: ShopArticle, data: ShopData): Lock
 			reason: i18n.t(counted.soldOut ?? "app:city.shop.soldOut"), icon: Clock3
 		};
 	}
-	if (shopItemKey({ shopItemId: article.shopItemId }) === "skipMission" && data.additionalShopData?.hasMissionToSkip === false) {
-		return {
-			reason: i18n.t("commands:missionsshop.error.noMissionToSkip"), icon: CircleAlert
-		};
-	}
-	return missingMoneyLock(offer.reaction.data.price, data.availableCurrency, data.currency);
+	return needLock(article, data) ?? missingMoneyLock(offer.reaction.data.price, data.availableCurrency, data.currency);
 }
 
 function dailyPotionOf(article: ShopArticle, data: ShopData): ItemWithDetails | undefined {

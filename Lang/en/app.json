@@ -529,10 +529,12 @@
       "independent": "These settings only affect the app: your Discord ones stay unchanged.",
       "summary": {
         "count": "{{enabled}} of {{total}} enabled",
-        "off": "Blocked by the phone"
+        "off": "Blocked by the phone",
+        "askable": "Not allowed yet"
       },
       "permission": {
         "off": "Your phone doesn't allow the app to notify you: you won't be told about anything while it's closed.",
+        "askable": "Allow them to be told what happens while the app is closed.",
         "allow": "Allow notifications",
         "openSettings": "Open the phone's settings"
       },

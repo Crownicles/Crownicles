@@ -29,7 +29,7 @@ import {
 	useActivityExitOutcome, useAutomaticSmallEventOutcome, useBigEventFightOutcome, useBigEventOutcome, useLotteryOutcome, useShopResult,
 	useSmallEventChoiceOutcome, useTokenOutcome, useWitchOutcome
 } from "@/src/collectors/ReportEventStore";
-import { useFight } from "@/src/store/FightStore";
+import { useFightHolds } from "@/src/store/FightStore";
 import { useDeclareCelebrationShown } from "@/src/store/OutcomeShownStore";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import { i18n } from "@/src/translations/i18n";
@@ -147,7 +147,7 @@ export function useAdventureTelling(): boolean {
 /** Whether the adventure tab is telling a story or asking something, which an unlock must not cover, or a fight covers it all. */
 export function useAdventureBusy(): boolean {
 	const { open } = useCollectors();
-	const { visible: fighting } = useFight();
+	const fighting = useFightHolds();
 	const outcomes = [
 		...useAdventureStories(),
 		useTokenOutcome(),

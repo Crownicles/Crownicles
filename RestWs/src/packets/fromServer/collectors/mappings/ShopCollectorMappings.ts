@@ -60,6 +60,7 @@ export const shopDataMappings: DataMapping[] = [
 						},
 					...data.additionalShopData.remainingTokens === undefined ? {} : { remainingTokens: data.additionalShopData.remainingTokens },
 					...data.additionalShopData.weeklyPlants === undefined ? {} : { weeklyPlants: [...data.additionalShopData.weeklyPlants] },
+					...data.additionalShopData.weeklyPlantsFit === undefined ? {} : { weeklyPlantsFit: [...data.additionalShopData.weeklyPlantsFit] },
 					...data.additionalShopData.thousandPoints === undefined ? {} : { thousandPoints: data.additionalShopData.thousandPoints },
 					...data.additionalShopData.hasMissionToSkip === undefined ? {} : { hasMissionToSkip: data.additionalShopData.hasMissionToSkip },
 					...data.additionalShopData.apothecary === undefined ? {} : { apothecary: { ...data.additionalShopData.apothecary } }

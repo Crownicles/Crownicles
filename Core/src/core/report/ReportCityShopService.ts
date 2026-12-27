@@ -59,6 +59,7 @@ import {
 	getMissionSkipShopItem, getQuestMasterBadgeShopItem
 } from "../utils/MissionManagerShopItems";
 import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
+import { hasRoomForPlants } from "../utils/PlantDeliveryUtils";
 import { MissionSlots } from "../database/game/models/MissionSlot";
 import { pickMaterialDistribution } from "./MaterialLootGenerator";
 import { GardenConstants } from "../../../../Lib/src/constants/GardenConstants";
@@ -418,6 +419,7 @@ export async function openHerbalist({
 	player, city, shopId, context, response, onClose
 }: CityShopOpenerContext): Promise<void> {
 	const weeklyPlants = PlantConstants.getWeeklyHerbalistPlants();
+	const weeklyPlantIds = weeklyPlants.map((plant: PlantType) => plant.id);
 	const talismans = await PlayerTalismansManager.getOfPlayer(player.id);
 
 	const shopCategories: ShopCategory[] = [
@@ -461,7 +463,8 @@ export async function openHerbalist({
 		cityId: city.id,
 		shopId,
 		additionalShopData: {
-			weeklyPlants: weeklyPlants.map((p: PlantType) => p.id)
+			weeklyPlants: weeklyPlantIds,
+			weeklyPlantsFit: await hasRoomForPlants(player.id, weeklyPlantIds)
 		},
 		onClose
 	});

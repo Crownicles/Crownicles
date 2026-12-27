@@ -529,10 +529,12 @@
       "independent": "Estas configurações dizem respeito apenas ao aplicativo: as do Discord não mudam.",
       "summary": {
         "count": "{{enabled}} de {{total}} ativadas",
-        "off": "Bloqueadas pelo celular"
+        "off": "Bloqueadas pelo celular",
+        "askable": "Ainda não autorizadas"
       },
       "permission": {
         "off": "Seu celular não autoriza o aplicativo a enviar notificações: você não receberá nenhum aviso enquanto ele estiver fechado.",
+        "askable": "Autorize-as para receber avisos quando o aplicativo estiver fechado.",
         "allow": "Autorizar as notificações",
         "openSettings": "Abrir as configurações do celular"
       },

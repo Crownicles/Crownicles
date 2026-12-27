@@ -35,7 +35,7 @@ import {
 } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { TwemojiText } from "@/src/design/TwemojiText";
-import { useFight } from "@/src/store/FightStore";
+import { useFightHolds } from "@/src/store/FightStore";
 import {
 	MEMORABLE_MOMENT_KINDS, MemorableMoment, memorableMomentStore, useMemorableMoment
 } from "@/src/store/MemorableMomentStore";
@@ -540,7 +540,7 @@ export function MemorableMomentOverlay(): ReactNode {
 	useRevealedMoments();
 	const moment = useMemorableMoment();
 	const myTurn = useAnnouncementTurn();
-	const { visible: fighting } = useFight();
+	const fighting = useFightHolds();
 	const change = useAppStateChange();
 	if (!moment || !momentCanShow(myTurn, fighting)) {
 		return null;

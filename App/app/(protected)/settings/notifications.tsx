@@ -34,7 +34,7 @@ function PermissionBanner(): ReactNode {
 	return <ActionBanner
 		icon={Bell}
 		label={i18n.t(blocked ? "app:settings.notifications.permission.openSettings" : "app:settings.notifications.permission.allow")}
-		hint={{ reason: i18n.t("app:settings.notifications.permission.off") }}
+		hint={{ reason: i18n.t(blocked ? "app:settings.notifications.permission.off" : "app:settings.notifications.permission.askable") }}
 		onPress={allow}
 		testID="notifications-permission"
 	/>;

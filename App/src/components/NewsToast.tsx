@@ -30,7 +30,7 @@ import {
 } from "@/src/navigation/AdventureTools";
 import { useBlessingAnnouncement } from "@/src/store/BlessingAnnouncementStore";
 import { useCityStayScore } from "@/src/store/CityStayScoreStore";
-import { useFight } from "@/src/store/FightStore";
+import { useFightHolds } from "@/src/store/FightStore";
 import { useKingChallengeTierReached } from "@/src/store/KingChallengeStore";
 import { useLevelUp } from "@/src/store/LevelUpStore";
 import {
@@ -153,7 +153,7 @@ function newsContent(news: News): NewsToastContent {
 function useNewsTurn(): boolean {
 	const myTurn = useAnnouncementTurn();
 	const outcomeShown = useOutcomeShown();
-	const { visible: fighting } = useFight();
+	const fighting = useFightHolds();
 	const gainsToldFirst = [
 		useLevelUp(),
 		useCityStayScore(),

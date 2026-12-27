@@ -529,10 +529,12 @@
       "independent": "Ces réglages ne concernent que l'application : ceux de Discord restent inchangés.",
       "summary": {
         "count": "{{enabled}} sur {{total}} activées",
-        "off": "Bloquées par le téléphone"
+        "off": "Bloquées par le téléphone",
+        "askable": "Pas encore autorisées"
       },
       "permission": {
         "off": "Votre téléphone n'autorise pas l'application à vous notifier : rien ne vous sera signalé tant qu'elle est fermée.",
+        "askable": "Autorisez-les pour être prévenu quand l'application est fermée.",
         "allow": "Autoriser les notifications",
         "openSettings": "Ouvrir les réglages du téléphone"
       },

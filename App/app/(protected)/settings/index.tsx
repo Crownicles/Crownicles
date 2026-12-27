@@ -216,10 +216,13 @@ function DisplaySettings(): ReactNode {
 	</>;
 }
 
-/** The phone's refusal comes first: the settings chosen in the app do nothing while it lasts. */
+/** What the phone allows comes first: the settings chosen in the app do nothing until it does. A question never asked is no refusal. */
 function notificationSummary(permission: ReturnType<typeof useNotificationPermission>["permission"], count: ReturnType<typeof enabledCount>): string | undefined {
-	if (permission === NOTIFICATION_PERMISSIONS.BLOCKED || permission === NOTIFICATION_PERMISSIONS.ASKABLE) {
+	if (permission === NOTIFICATION_PERMISSIONS.BLOCKED) {
 		return i18n.t("app:settings.notifications.summary.off");
+	}
+	if (permission === NOTIFICATION_PERMISSIONS.ASKABLE) {
+		return i18n.t("app:settings.notifications.summary.askable");
 	}
 	return count ? i18n.t("app:settings.notifications.summary.count", count) : undefined;
 }

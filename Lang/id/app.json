@@ -529,10 +529,12 @@
       "independent": "Pengaturan ini hanya berlaku untuk aplikasi: pengaturan di Discord tidak berubah.",
       "summary": {
         "count": "{{enabled}} dari {{total}} aktif",
-        "off": "Diblokir oleh ponsel"
+        "off": "Diblokir oleh ponsel",
+        "askable": "Belum diizinkan"
       },
       "permission": {
         "off": "Ponselmu tidak mengizinkan aplikasi mengirim notifikasi: kamu tidak akan diberi tahu apa pun selama aplikasi ditutup.",
+        "askable": "Izinkan agar kamu diberi tahu saat aplikasi ditutup.",
         "allow": "Izinkan notifikasi",
         "openSettings": "Buka pengaturan ponsel"
       },

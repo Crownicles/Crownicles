@@ -23,7 +23,7 @@ jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 
 /** Positions in Lib's ShopItemType enum. */
 const SHOP_ITEMS = {
-	DAILY_POTION: 0, RANDOM_ITEM: 1, MONEY_MOUTH_BADGE: 5, SKIP_MISSION: 13, WOOD_COMMON_BUNDLE: 25
+	DAILY_POTION: 0, RANDOM_ITEM: 1, MONEY_MOUTH_BADGE: 5, SKIP_MISSION: 13, WEEKLY_PLANT_TIER_1: 21, WOOD_COMMON_BUNDLE: 25
 } as const;
 const RANDOM_ITEM_PRICE = 2_500;
 
@@ -153,6 +153,26 @@ describe("city shop", () => {
 			}
 		], { hasMissionToSkip: false }));
 		expect(screen.getByText("Vous n'avez aucune mission à passer !")).toBeTruthy();
+	});
+
+	it("does not sell a plant to a player with no room for it", async () => {
+		await renderShop(shop(100_000, [
+			{
+				shopItemId: SHOP_ITEMS.WEEKLY_PLANT_TIER_1, shopCategoryId: "weeklyPlants", amount: 1, price: 50
+			}
+		], {
+			weeklyPlants: [
+				1,
+				2,
+				3
+			],
+			weeklyPlantsFit: [
+				false,
+				true,
+				true
+			]
+		}));
+		expect(screen.getByText("Vous n'avez pas d'emplacement libre pour cette plante.")).toBeTruthy();
 	});
 
 	it("sells a bundle at the quantity picked in its sheet", async () => {

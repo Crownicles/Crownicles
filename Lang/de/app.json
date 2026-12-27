@@ -529,10 +529,12 @@
       "independent": "Diese Einstellungen gelten nur für die App: Die von Discord bleiben unverändert.",
       "summary": {
         "count": "{{enabled}} von {{total}} aktiviert",
-        "off": "Vom Telefon blockiert"
+        "off": "Vom Telefon blockiert",
+        "askable": "Noch nicht erlaubt"
       },
       "permission": {
         "off": "Ihr Telefon erlaubt der App keine Benachrichtigungen: Solange sie geschlossen ist, wird Ihnen nichts gemeldet.",
+        "askable": "Erlauben Sie sie, um benachrichtigt zu werden, wenn die App geschlossen ist.",
         "allow": "Benachrichtigungen erlauben",
         "openSettings": "Telefoneinstellungen öffnen"
       },

@@ -24,6 +24,9 @@ declare module "../ReactionCollectorProtocol" {
 				gemLotSize?: number;
 				remainingTokens?: number;
 				weeklyPlants?: number[];
+
+				/** In the same order, whether the player has room for at least one of them; a server of before it does not tell. */
+				weeklyPlantsFit?: boolean[];
 				thousandPoints?: number;
 
 				/** False when the mission swap would find nothing to replace; a server of before it does not tell. */

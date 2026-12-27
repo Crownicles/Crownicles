@@ -112,7 +112,7 @@ describe("notification settings", () => {
 		permission(false);
 		await renderSettings();
 		await waitFor(() => expect(screen.getByText("app:settings.notifications.permission.allow")).toBeTruthy());
-		expect(screen.getByText("app:settings.notifications.permission.off")).toBeTruthy();
+		expect(screen.getByText("app:settings.notifications.permission.askable")).toBeTruthy();
 	});
 
 	it("sends the player to the phone's settings once the app may no longer ask", async () => {

@@ -60,6 +60,9 @@ vi.mock("../../../src/core/utils/ApothecaryShopItems", () => ({
 	getApothecaryShopItems: vi.fn(),
 	getRemainingApothecaryRemedies: vi.fn()
 }));
+vi.mock("../../../src/core/utils/PlantDeliveryUtils", () => ({
+	hasRoomForPlants: vi.fn().mockResolvedValue([true, true, false])
+}));
 vi.mock("../../../src/core/utils/HerbalistShopItems", () => ({
 	getWeeklyPlantShopItems: vi.fn().mockResolvedValue([])
 }));
@@ -382,6 +385,7 @@ describe("herbalist", () => {
 
 		expect(itemsOf(options)).toEqual([["weeklyPlants", []]]);
 		expect(options.additionalShopData?.weeklyPlants).toHaveLength(3);
+		expect(options.additionalShopData?.weeklyPlantsFit).toEqual([true, true, false]);
 	});
 });
 

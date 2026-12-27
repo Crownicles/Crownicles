@@ -202,3 +202,11 @@ export function isFightOngoing(fight: FightSnapshot): boolean {
 export function useFight(): FightSnapshot {
 	return useSyncExternalStore(fightStore.subscribe, fightStore.getSnapshot, fightStore.getSnapshot);
 }
+
+/** Whether a fight holds the player, on screen or about to open once its story is read: nothing else may slip in between. */
+export function useFightHolds(): boolean {
+	const {
+		visible, behindStory
+	} = useFight();
+	return visible || behindStory;
+}
