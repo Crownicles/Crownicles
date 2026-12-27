@@ -19,6 +19,11 @@ const VALUE_WIDTH = 64;
 /** The columns grow with the text, up to where two of them still leave room for the name of the figure. */
 const COLUMN_TEXT: Pick<TextProps, "maxFontSizeMultiplier"> = { maxFontSizeMultiplier: FIXED_FRAME_TEXT_SCALE };
 
+/** Beside two columns the name gives way before it is cut: "Déf…" would name nothing. */
+const BESIDE_COLUMNS: Pick<TextProps, "maxFontSizeMultiplier" | "adjustsFontSizeToFit"> = {
+	...COLUMN_TEXT, adjustsFontSizeToFit: true
+};
+
 function useColumnScale(): number {
 	return Math.min(Math.max(useWindowDimensions().fontScale, 1), FIXED_FRAME_TEXT_SCALE);
 }
@@ -157,7 +162,7 @@ export function StatLine({
 	const styles = useStyles();
 	return <View style={[styles.line, last && styles.last]}>
 		{unit ? <UnitIcon unit={unit} size={15} /> : null}
-		<Text style={styles.label} numberOfLines={1}>{label}</Text>
+		<Text style={styles.label} numberOfLines={1} {...compared === undefined ? {} : BESIDE_COLUMNS}>{label}</Text>
 		{compared === undefined
 			? null
 			: <HeldBackFigure capped={comparedCapped} value={compared} column><Text style={styles.compared} {...COLUMN_TEXT}>{compared}</Text></HeldBackFigure>}
