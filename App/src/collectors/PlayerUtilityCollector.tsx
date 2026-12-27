@@ -44,9 +44,9 @@ function UtilityDetails({ data }: { data: ReactionCollectorData }): ReactNode {
 	return null;
 }
 
-/** What becomes of the trip under way, and of its points when the server tells. */
+/** What becomes of the trip under way, and of its points once it is worth some. */
 function boatTripNote(guaranteedScore: number | undefined): string {
-	return guaranteedScore === undefined
+	return !guaranteedScore
 		? i18n.t("app:utilities.boatLeavesTrip")
 		: i18n.t("app:utilities.boatKeepsScore", { count: guaranteedScore });
 }
