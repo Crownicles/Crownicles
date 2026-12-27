@@ -158,22 +158,22 @@
     "fearful": "{emote:effects.{{affectionId}}} Just watching the boat pitch ties your stomach in knots: you do not dare go aboard."
   },
   "lottery": {
-    "intro": "You cross paths with a man who calls out to you. Curious, you stop. He suggests you take part in a game of chance he's created. You can choose between several levels of reward.",
+    "intro": "By the side of the path, a man rattles dice in a cup and invites you to try your luck. The small reward is played in a single throw, free of charge. For the medium and the big one, the game is much longer. The man also warns you that the big one may cost you money.",
     "easy": {
-      "success": "You take part and win a prize, which the man hands over to you before leaving.",
-      "fail": "You lose at the man's game. However, participation was free. So you decide to continue on your way."
+      "success": "You throw the dice, and the first throw is the right one.",
+      "fail": "You throw the dice, and nothing good comes of it. At least the game was free."
     },
     "medium": {
-      "success": "You try your luck and win the game. The man rewards you appropriately. However, you lose **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "fail": "You take part in the man's game. However, you don't win, so you leave hoping for better luck next time. Taking part in the lottery will have cost you **{{lostTimeDisplay}} {emote:clocks.10}**."
+      "success": "It is a close game, but your last throw makes the difference. You played for **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "You lead for almost the whole game, then the man overtakes you on the last throw. You played for **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
     "hard": {
-      "success": "You win the man's game. As a result, he rewards you graciously. However, you lose **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "fail": "You seize your chance. Unfortunately, you don't win. Maybe you'll be luckier next time. Taking part in the lottery will have cost you **{{lostTimeDisplay}} {emote:clocks.10}**.",
-      "failWithMalus": "You bet a hundred coins on the man's game. You lose, however, and leave, disappointed at having lost **{{money, number}}** {emote:unitValues.lostMoney}. Taking part in the lottery will also have cost you **{{lostTimeDisplay}} {emote:clocks.10}**."
+      "success": "Throw follows throw, and the man cannot believe his eyes: you take the jackpot! You played for **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "The man wins the game, but asks nothing of you. You played for **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "failWithMalus": "The man wins the game and asks you for **{{money, number}}** {emote:unitValues.lostMoney}. You played for **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
-    "poor": "You try to trick the man and wager a large sum. Unfortunately for you, the merchant doubts your good faith and, as you cannot prove you have any wealth, you are unceremoniously turned away.",
-    "end": "Without paying any further attention to the individual, you continue on your way.",
+    "poor": "You ask to play for the big reward. The man sees your nearly empty purse, realises that you could not pay and chases you away.",
+    "end": "You leave the man to his dice and continue on your way.",
     "rewardTypeText": {
       "xp": " You have won **{{reward, number}} {emote:unitValues.xp}**.",
       "money": " You won **{{reward, number}} {emote:unitValues.money}**!",
