@@ -417,11 +417,11 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "In einem Wäldchen werden Sie von einem schwarz gekleideten Mann angegriffen, der vermutlich Ihr Geld stehlen will. $t(smallEvents:gear.draw.{{weaponLook}}) und können ihn ausschalten.",
-        "Während Sie an einem kleinen Wasserlauf entlanggehen, springt Sie ein streunender Hund an. Nach einigen Minuten Kampf gelingt es Ihnen, ihn abzuschütteln."
+        "in einem Wäldchen werden Sie von einem schwarz gekleideten Mann angegriffen, der vermutlich Ihr Geld stehlen will. $t(smallEvents:gear.draw.{{weaponLook}}) und können ihn ausschalten.",
+        "während Sie an einem kleinen Wasserlauf entlanggehen, springt Sie ein streunender Hund an. Nach einigen Minuten Kampf gelingt es Ihnen, ihn abzuschütteln."
       ],
       "mountain": [
-        "Während Sie an einem kleinen Wasserlauf entlanggehen, springt Sie ein streunender Hund an. Nach einigen Minuten Kampf gelingt es Ihnen, ihn abzuschütteln.",
+        "während Sie an einem kleinen Wasserlauf entlanggehen, springt Sie ein streunender Hund an. Nach einigen Minuten Kampf gelingt es Ihnen, ihn abzuschütteln.",
         "versperrt Ihnen eine Ziege den Pfad und senkt die Hörner. Sie halten ihr lange stand, bis sie Sie schließlich vorbeilässt."
       ],
       "desert": [
@@ -434,10 +434,10 @@
         "springt Sie ein Plünderer von einer alten Mauer herab an. Sie treten einen Schritt zur Seite, und der Boden erledigt den Rest."
       ],
       "plains": [
-        "In einem Wäldchen werden Sie von einem schwarz gekleideten Mann angegriffen, der vermutlich Ihr Geld stehlen will. $t(smallEvents:gear.draw.{{weaponLook}}) und können ihn ausschalten."
+        "in einem Wäldchen werden Sie von einem schwarz gekleideten Mann angegriffen, der vermutlich Ihr Geld stehlen will. $t(smallEvents:gear.draw.{{weaponLook}}) und können ihn ausschalten."
       ],
       "coast": [
-        "Während Sie an einem kleinen Wasserlauf entlanggehen, springt Sie ein streunender Hund an. Nach einigen Minuten Kampf gelingt es Ihnen, ihn abzuschütteln."
+        "während Sie an einem kleinen Wasserlauf entlanggehen, springt Sie ein streunender Hund an. Nach einigen Minuten Kampf gelingt es Ihnen, ihn abzuschütteln."
       ],
       "settlement": [
         "flieht ein Dieb mit dem Korb einer alten Dame. Sie stellen sich ihm in den Weg, und die alte Dame bekommt ihre Eier zurück, von denen nur eines zerbrochen ist."
@@ -1027,12 +1027,12 @@
       },
       "loseTime_m": {
         "settlement": [
-          "Als Sie in ein Dorf kommen, hören Sie ein Gerücht über einen Begleiter, der wie **{{pet}}** aussieht und Dorfbewohner angreifen soll. Als die Bewohner Sie sehen, bekommen sie Angst vor Ihnen und Ihrem Begleiter und Sie werden sofort aus dem Dorf vertrieben. Durch dieses Missgeschick haben Sie auf Ihrer Reise **{{amountDisplay}}** :clock2: verloren."
+          "Als Sie in ein Dorf kommen, hören Sie ein Gerücht über einen Begleiter, der wie **{{pet}}** aussieht und Dorfbewohner angreifen soll. Als die Bewohner Sie sehen, bekommen sie Angst vor Ihnen und Ihrem Begleiter und Sie werden sofort aus dem Dorf vertrieben. Durch dieses Missgeschick haben Sie auf Ihrer Reise **{{amountDisplay}}** {emote:clocks.10} verloren."
         ]
       },
       "loseTime_f": {
         "settlement": [
-          "Als Sie in ein Dorf kommen, hören Sie ein Gerücht über einen Begleiter, der wie **{{pet}}** aussieht und Dorfbewohner angreifen soll. Als die Bewohner Sie sehen, bekommen sie Angst vor Ihnen und Ihrem Begleiter und Sie werden sofort aus dem Dorf vertrieben. Durch dieses Missgeschick haben Sie auf Ihrer Reise **{{amountDisplay}}** :clock2: verloren."
+          "Als Sie in ein Dorf kommen, hören Sie ein Gerücht über einen Begleiter, der wie **{{pet}}** aussieht und Dorfbewohner angreifen soll. Als die Bewohner Sie sehen, bekommen sie Angst vor Ihnen und Ihrem Begleiter und Sie werden sofort aus dem Dorf vertrieben. Durch dieses Missgeschick haben Sie auf Ihrer Reise **{{amountDisplay}}** {emote:clocks.10} verloren."
         ]
       },
       "loseLove_m": {

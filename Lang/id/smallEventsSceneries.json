@@ -417,11 +417,11 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "Di sebuah belokan dekat rimbunan pohon, seorang pria berpakaian serba hitam menyerangmu, pasti untuk merampas uangmu. $t(smallEvents:gear.draw.{{weaponLook}}), dan berhasil melumpuhkannya.",
-        "Saat menyusuri aliran air kecil, seekor anjing liar menerkammu. Kamu berhasil melepaskan diri setelah bergumul beberapa menit."
+        "di sebuah belokan dekat rimbunan pohon, seorang pria berpakaian serba hitam menyerangmu, pasti untuk merampas uangmu. $t(smallEvents:gear.draw.{{weaponLook}}), dan berhasil melumpuhkannya.",
+        "saat menyusuri aliran air kecil, seekor anjing liar menerkammu. Kamu berhasil melepaskan diri setelah bergumul beberapa menit."
       ],
       "mountain": [
-        "Saat menyusuri aliran air kecil, seekor anjing liar menerkammu. Kamu berhasil melepaskan diri setelah bergumul beberapa menit.",
+        "saat menyusuri aliran air kecil, seekor anjing liar menerkammu. Kamu berhasil melepaskan diri setelah bergumul beberapa menit.",
         "seekor kambing menghalangi jalan setapak dan menundukkan tanduknya. Kamu bertahan menghadapinya cukup lama, lalu akhirnya ia membiarkanmu lewat."
       ],
       "desert": [
@@ -434,10 +434,10 @@
         "seorang penjarah melompat ke arahmu dari atas tembok tua. Kamu bergeser ke samping, dan tanah mengurus sisanya."
       ],
       "plains": [
-        "Di sebuah belokan dekat rimbunan pohon, seorang pria berpakaian serba hitam menyerangmu, pasti untuk merampas uangmu. $t(smallEvents:gear.draw.{{weaponLook}}), dan berhasil melumpuhkannya."
+        "di sebuah belokan dekat rimbunan pohon, seorang pria berpakaian serba hitam menyerangmu, pasti untuk merampas uangmu. $t(smallEvents:gear.draw.{{weaponLook}}), dan berhasil melumpuhkannya."
       ],
       "coast": [
-        "Saat menyusuri aliran air kecil, seekor anjing liar menerkammu. Kamu berhasil melepaskan diri setelah bergumul beberapa menit."
+        "saat menyusuri aliran air kecil, seekor anjing liar menerkammu. Kamu berhasil melepaskan diri setelah bergumul beberapa menit."
       ],
       "settlement": [
         "seorang pencuri kabur membawa keranjang seorang nenek. Kamu menghadangnya, dan si nenek mendapatkan kembali telurnya, cuma satu yang pecah."
@@ -1027,12 +1027,12 @@
       },
       "loseTime_m": {
         "settlement": [
-          "Saat memasuki sebuah desa, kamu mendengar kabar burung tentang peliharaan mirip **{{pet}}** yang katanya menyerang warga. Begitu melihatmu, para penduduk jadi takut kepadamu dan peliharaanmu, dan kamu pun langsung diusir dari desa. Kejadian sial ini membuatmu kehilangan **{{amountDisplay}}** :clock2: dalam perjalananmu."
+          "Saat memasuki sebuah desa, kamu mendengar kabar burung tentang peliharaan mirip **{{pet}}** yang katanya menyerang warga. Begitu melihatmu, para penduduk jadi takut kepadamu dan peliharaanmu, dan kamu pun langsung diusir dari desa. Kejadian sial ini membuatmu kehilangan **{{amountDisplay}}** {emote:clocks.10} dalam perjalananmu."
         ]
       },
       "loseTime_f": {
         "settlement": [
-          "Saat memasuki sebuah desa, kamu mendengar kabar burung tentang peliharaan mirip **{{pet}}** yang katanya menyerang warga. Begitu melihatmu, para penduduk jadi takut kepadamu dan peliharaanmu, dan kamu pun langsung diusir dari desa. Kejadian sial ini membuatmu kehilangan **{{amountDisplay}}** :clock2: dalam perjalananmu."
+          "Saat memasuki sebuah desa, kamu mendengar kabar burung tentang peliharaan mirip **{{pet}}** yang katanya menyerang warga. Begitu melihatmu, para penduduk jadi takut kepadamu dan peliharaanmu, dan kamu pun langsung diusir dari desa. Kejadian sial ini membuatmu kehilangan **{{amountDisplay}}** {emote:clocks.10} dalam perjalananmu."
         ]
       },
       "loseLove_m": {

@@ -417,11 +417,11 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "Au détour d'un bosquet, un homme vêtu entièrement de noir vous attaque, sûrement pour vous dérober votre argent. $t(smallEvents:gear.draw.{{weaponLook}}), et réussissez à le neutraliser.",
-        "Tout en longeant un petit cours d'eau, un chien errant vous saute dessus. Vous réussissez à vous en défaire après quelques minutes de lutte."
+        "au détour d'un bosquet, un homme vêtu entièrement de noir vous attaque, sûrement pour vous dérober votre argent. $t(smallEvents:gear.draw.{{weaponLook}}), et réussissez à le neutraliser.",
+        "tout en longeant un petit cours d'eau, un chien errant vous saute dessus. Vous réussissez à vous en défaire après quelques minutes de lutte."
       ],
       "mountain": [
-        "Tout en longeant un petit cours d'eau, un chien errant vous saute dessus. Vous réussissez à vous en défaire après quelques minutes de lutte.",
+        "tout en longeant un petit cours d'eau, un chien errant vous saute dessus. Vous réussissez à vous en défaire après quelques minutes de lutte.",
         "une chèvre vous barre le sentier et baisse les cornes. Vous lui tenez tête un long moment, puis elle finit par vous laisser passer."
       ],
       "desert": [
@@ -434,10 +434,10 @@
         "un pillard vous saute dessus depuis le haut d'un vieux mur. Vous faites un pas de côté, et le sol se charge du reste."
       ],
       "plains": [
-        "Au détour d'un bosquet, un homme vêtu entièrement de noir vous attaque, sûrement pour vous dérober votre argent. $t(smallEvents:gear.draw.{{weaponLook}}), et réussissez à le neutraliser."
+        "au détour d'un bosquet, un homme vêtu entièrement de noir vous attaque, sûrement pour vous dérober votre argent. $t(smallEvents:gear.draw.{{weaponLook}}), et réussissez à le neutraliser."
       ],
       "coast": [
-        "Tout en longeant un petit cours d'eau, un chien errant vous saute dessus. Vous réussissez à vous en défaire après quelques minutes de lutte."
+        "tout en longeant un petit cours d'eau, un chien errant vous saute dessus. Vous réussissez à vous en défaire après quelques minutes de lutte."
       ],
       "settlement": [
         "un voleur s'enfuit avec le panier d'une vieille dame. Vous lui barrez la route, et la vieille dame récupère ses œufs, dont un seul est cassé."
@@ -1027,12 +1027,12 @@
       },
       "loseTime_m": {
         "settlement": [
-          "En entrant dans un village, vous entendez une rumeur portant sur un familier ressemblant à **{{pet}}** qui attaquerait des villageois. En vous voyant, les habitants prennent peur de vous et de votre familier, et vous êtes alors immédiatement chassé du village. Cette mésaventure vous a fait perdre **{{amountDisplay}}** :clock2: sur votre trajet."
+          "En entrant dans un village, vous entendez une rumeur portant sur un familier ressemblant à **{{pet}}** qui attaquerait des villageois. En vous voyant, les habitants prennent peur de vous et de votre familier, et vous êtes alors immédiatement chassé du village. Cette mésaventure vous a fait perdre **{{amountDisplay}}** {emote:clocks.10} sur votre trajet."
         ]
       },
       "loseTime_f": {
         "settlement": [
-          "En entrant dans un village, vous entendez une rumeur portant sur un familier ressemblant à **{{pet}}** qui attaquerait des villageois. En vous voyant, les habitants prennent peur de vous et de votre familier, et vous êtes alors immédiatement chassé du village. Cette mésaventure vous a fait perdre **{{amountDisplay}}** :clock2: sur votre trajet."
+          "En entrant dans un village, vous entendez une rumeur portant sur un familier ressemblant à **{{pet}}** qui attaquerait des villageois. En vous voyant, les habitants prennent peur de vous et de votre familier, et vous êtes alors immédiatement chassé du village. Cette mésaventure vous a fait perdre **{{amountDisplay}}** {emote:clocks.10} sur votre trajet."
         ]
       },
       "loseLove_m": {

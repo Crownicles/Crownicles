@@ -231,13 +231,13 @@
     ],
     "failureTitle": "{{pseudo}}, expédition échouée",
     "totalFailure_male": [
-      "{{petDisplay}} revient de **{{location}}** la queue entre les pattes, le regard fuyant. L'aventure fut trop périlleuse, et votre compagnon rentre bredouille, le cœur lourd d'avoir échoué.",
-      "Après une longue absence, {{petDisplay}} réapparaît enfin, épuisé et penaud. Les dangers de **{{location}}** ont eu raison de sa quête. Il se blottit contre vous, quémandant réconfort.",
+      "{{petDisplay}} revient de son expédition vers **{{location}}** la queue entre les pattes, le regard fuyant. L'aventure fut trop périlleuse, et votre compagnon rentre bredouille, le cœur lourd d'avoir échoué.",
+      "Après une longue absence, {{petDisplay}} réapparaît enfin, épuisé et penaud. Les dangers du voyage vers **{{location}}** ont eu raison de sa quête. Il se blottit contre vous, quémandant réconfort.",
       "Les pattes tremblantes, {{petDisplay}} émerge des ombres. L'expédition vers **{{location}}** s'est soldée par un échec. Votre familier a besoin de temps pour se remettre de cette mésaventure."
     ],
     "totalFailure_female": [
-      "{{petDisplay}} revient de **{{location}}** la queue entre les pattes, le regard fuyant. L'aventure fut trop périlleuse, et votre compagne rentre bredouille, le cœur lourd d'avoir échoué.",
-      "Après une longue absence, {{petDisplay}} réapparaît enfin, épuisée et penaude. Les dangers de **{{location}}** ont eu raison de sa quête. Elle se blottit contre vous, quémandant réconfort.",
+      "{{petDisplay}} revient de son expédition vers **{{location}}** la queue entre les pattes, le regard fuyant. L'aventure fut trop périlleuse, et votre compagne rentre bredouille, le cœur lourd d'avoir échoué.",
+      "Après une longue absence, {{petDisplay}} réapparaît enfin, épuisée et penaude. Les dangers du voyage vers **{{location}}** ont eu raison de sa quête. Elle se blottit contre vous, quémandant réconfort.",
       "Les pattes tremblantes, {{petDisplay}} émerge des ombres. L'expédition vers **{{location}}** s'est soldée par un échec. Votre familier a besoin de temps pour se remettre de cette mésaventure."
     ],
     "loveChangeFailure": "\n\n{emote:expedition.love} L'échec de cette expédition a fragilisé le lien entre vous. Votre compagnon aura besoin de temps et d'attention pour retrouver confiance.",
@@ -1300,9 +1300,9 @@
         "moveHomeDescriptionWithRent": "Félicitations ! Vous avez déménagé avec succès dans une nouvelle maison dans cette ville. Vous avez dépensé **{{cost}} {emote:unitValues.money}** pour ce transfert, dont **{{rentDeducted}} {emote:unitValues.money}** déduits grâce au loyer de votre ancien logis. Profitez bien de votre nouveau chez-vous !",
         "apartmentNotary": {
           "sectionTitle": "{emote:city.apartmentNotary.menu} Le notaire feuillette son grand registre des logis.",
-          "forSaleDescription": "{emote:city.apartmentNotary.buy} Un logis à céder dans cette ville pour **{{price}} {emote:unitValues.money}**. Une fois en votre possession, il vous servira de point d'attache si votre maison est loin ou vous pourrez percevoir une rente si vous avez déjà une demeure proche.",
+          "forSaleDescription": "{emote:city.apartmentNotary.buy} Un logis à céder dans cette ville pour **{{price}} {emote:unitValues.money}**. Une fois en votre possession, il vous servira de pied-à-terre si votre maison est dans une autre ville, ou il sera loué et vous rapportera une rente si votre maison se trouve dans cette ville.",
           "buyNotEnoughMoney": "{emote:city.apartmentNotary.buy} Un logis est à céder dans cette ville pour **{{cost}} {emote:unitValues.money}**, mais votre bourse est trop maigre de **{{missingMoney}} {emote:unitValues.money}**.",
-          "buyConfirmDescription": "{emote:collectors.warning} Cette validation achètera ce logis pour **{{price}} {emote:unitValues.money}**. Il servira de point d'attache dans cette ville ou générera une rente si votre maison est déjà proche.",
+          "buyConfirmDescription": "{emote:collectors.warning} Cette validation achètera ce logis pour **{{price}} {emote:unitValues.money}**. Il servira de pied-à-terre si votre maison est dans une autre ville, ou générera une rente si votre maison se trouve dans cette ville.",
           "buyButtonLabel": "Acquérir ce logis",
           "ownedHeader": "{emote:city.apartmentNotary.menu} **Vos logis** ({{count}}) :",
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** — occupé, **{{rent}} {emote:unitValues.money}** de loyer accumulé.",
@@ -1705,8 +1705,8 @@
       "boughtTitle": "{{pseudo}}, achat conclu !",
       "boughtDescription_one": "{emote:unitValues.token} Le marchand vous remet **{{count}} jeton** et empoche votre or avec un sourire satisfait.\n\nUtilisez {command:report} pour reprendre votre route.",
       "boughtDescription_other": "{emote:unitValues.token} Le marchand vous remet **{{count}} jetons** et empoche votre or avec un sourire satisfait.\n\nUtilisez {command:report} pour reprendre votre route.",
-      "tooMuchTitle": "{{pseudo}}, marchand désolé",
-      "tooMuchDescription": "{emote:collectors.warning} Le marchand hausse les épaules : vous avez déjà acquis tous les jetons qu'il pouvait vous céder pour le moment. Revenez plus tard.",
+      "tooMuchTitle": "{{pseudo}}, stock raflé !",
+      "tooMuchDescription": "{emote:unitValues.token} Le marchand ne peut plus rien vous céder pour l'instant. Il repart remplir ses sacoches, le sourire aux lèvres : vos routes se recroiseront bientôt.",
       "fullTitle": "{{pseudo}}, bourse pleine",
       "fullDescription": "{emote:unitValues.token} Vos poches débordent déjà de jetons : le marchand refuse de vous en vendre davantage.",
       "refuseTitle": "{{pseudo}}, marché refusé",
@@ -1766,7 +1766,8 @@
         "homeBed": "{emote:city.homeUpgrades.bed} votre lit $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
       },
       "oneHitTitle": "Prudence",
-      "oneHit": "{emote:unitValues.lostHealth} Un seul coup violent pourrait vous mettre K.O."
+      "oneHit": "{emote:unitValues.lostHealth} Un seul coup violent pourrait vous mettre K.O.",
+      "oneHitWithHeals": "$t(commands:report.healthAlert.oneHit) Des soins sont à votre portée :\n{{heals}}"
     },
     "debt": {
       "title": "Dette chez le notaire",
@@ -1925,7 +1926,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} Badge « Fortune du royaume »",
-        "info": "Vous recevrez le badge automatiquement après le paiement. Pour plus d'informations sur les badges, consultez {command:badges}.\n\n{emote:unitValues.gem} **Cours du jour des gemmes** : `{{kingsMoneyAmount, number}}` {emote:unitValues.money} par gemme au Marché royal."
+        "info": "Vous recevrez le badge automatiquement après le paiement. Pour plus d'informations sur les badges, consultez {command:badges}.\n\n{emote:unitValues.gem} **Cours du jour des gemmes** : `{{kingsMoneyAmount, number}}` {emote:unitValues.money} pour {{gemsAmount, number}} gemmes au Marché royal."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Nouvel emplacement d'inventaire",
@@ -2439,7 +2440,7 @@
       },
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Badge \"Maître des quêtes\"",
-        "info": "Vous recevrez le badge dans les heures qui suivront le paiement. Pour plus d'informations sur les badges utilisez la commande {command:help}."
+        "info": "Vous recevrez le badge dans les heures qui suivront le paiement. Pour plus d'informations sur les badges, consultez {command:badges}."
       },
       "remedyHerbalTea": {
         "name": "{emote:potions.98} $t(models:potions.98)"
@@ -2964,7 +2965,8 @@
       "attacker": "{emote:unitValues.attack} | **Attaquant : {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Défenseur : {{pseudo}}**\n",
       "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}",
-      "affectedStat": " {emote:effects.{{affectionId}}}"
+      "affectedStat": " {emote:effects.{{affectionId}}}",
+      "alteration": "\n{emote:fightActions.{{alteration}}} **$t(models:fight_actions.{{alteration}}.stateName)** : $t(models:fight_actions.{{alteration}}.stateEffect)"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} et {{player2}} terminent leur combat sur une égalité !**\n\n",
@@ -3453,7 +3455,7 @@
     "guildStorageEmpty": "L'entrepôt de nourriture de votre guilde est vide. Ravitaillez votre guilde en ville avec {command:report}.",
     "situationChanged": "Votre familier a changé pendant que vous le nourrissiez. Veuillez réessayer.",
     "cancelled": "Nourrissage annulé !",
-    "resultTitle": "{{pseudo}}, nourrissage effectué !",
+    "resultTitle": "{{pseudo}}, repas servi !",
     "result": {
       "happy": "Votre familier est rassasié et semble heureux !",
       "veryHappy": "Votre familier est rassasié et semble très heureux !",

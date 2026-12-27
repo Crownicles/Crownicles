@@ -158,22 +158,22 @@
     "fearful": "{emote:effects.{{affectionId}}} Just watching the boat pitch ties your stomach in knots: you do not dare go aboard."
   },
   "lottery": {
-    "intro": "You cross paths with a man who calls out to you. Curious, you stop. He suggests you take part in a game of chance he's created. You can choose between several levels of reward.",
+    "intro": "By the side of the path, a man rattles dice in a cup and invites you to try your luck. The small reward is played in a single throw, free of charge. For the medium and the big one, the game is much longer. The man also warns you that the big one may cost you money.",
     "easy": {
-      "success": "You take part and win a prize, which the man hands over to you before leaving.",
-      "fail": "You lose at the man's game. However, participation was free. So you decide to continue on your way."
+      "success": "You throw the dice, and the first throw is the right one.",
+      "fail": "You throw the dice, and nothing good comes of it. At least the game was free."
     },
     "medium": {
-      "success": "You try your luck and win the game. The man rewards you appropriately. However, you lose **{{lostTimeDisplay}} :clock2:**.",
-      "fail": "You take part in the man's game. However, you don't win, so you leave hoping for better luck next time. Taking part in the lottery will have cost you **{{lostTimeDisplay}} :clock2:**."
+      "success": "It is a close game, but your last throw makes the difference. You played for **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "You lead for almost the whole game, then the man overtakes you on the last throw. You played for **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
     "hard": {
-      "success": "You win the man's game. As a result, he rewards you graciously. However, you lose **{{lostTimeDisplay}} :clock2:**.",
-      "fail": "You seize your chance. Unfortunately, you don't win. Maybe you'll be luckier next time. Taking part in the lottery will have cost you **{{lostTimeDisplay}} :clock2:**.",
-      "failWithMalus": "You bet a hundred coins on the man's game. You lose, however, and leave, disappointed at having lost **{{money, number}}** {emote:unitValues.lostMoney}. Taking part in the lottery will also have cost you **{{lostTimeDisplay}} :clock2:**."
+      "success": "Throw follows throw, and the man cannot believe his eyes: you take the jackpot! You played for **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "The man wins the game, but asks nothing of you. You played for **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "failWithMalus": "The man wins the game and asks you for **{{money, number}}** {emote:unitValues.lostMoney}. You played for **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
-    "poor": "You try to trick the man and wager a large sum. Unfortunately for you, the merchant doubts your good faith and, as you cannot prove you have any wealth, you are unceremoniously turned away.",
-    "end": "Without paying any further attention to the individual, you continue on your way.",
+    "poor": "You ask to play for the big reward. The man sees your nearly empty purse, realises that you could not pay and chases you away.",
+    "end": "You leave the man to his dice and continue on your way.",
     "rewardTypeText": {
       "xp": " You have won **{{reward, number}} {emote:unitValues.xp}**.",
       "money": " You won **{{reward, number}} {emote:unitValues.money}**!",
@@ -227,7 +227,7 @@
     "penalties": {
       "health": "Your lukewarm response immediately cools his enthusiasm. Disappointed, he abruptly turns his back on you. Turning away yourself, you trip on a stone and hurt yourself, losing **{{amount, number}} {emote:unitValues.lostHealth}**.",
       "money": "Vexed by your lack of wonder, he demands an offering \"for the upkeep of the sacred kilns and the glory of the craftsmen\". To get rid of this nuisance, you reluctantly hand him **{{amount, number}} {emote:unitValues.lostMoney}**.",
-      "time": "The stranger stubbornly refuses to let you leave without making you relive every marvel of the city in detail. His interminable ranting delays you by **{{amountDisplay}} :clock2:**."
+      "time": "The stranger stubbornly refuses to let you leave without making you relive every marvel of the city in detail. His interminable ranting delays you by **{{amountDisplay}} {emote:clocks.10}**."
     },
     "failureFallback": "The stranger bows with disappointed stiffness before walking away without a word, leaving you to meditate bitterly on your lack of enthusiasm.",
     "maskedQuestions": [
@@ -714,13 +714,13 @@
   },
   "winPersonalXP": {
     "stories": [
-      "Thanks to a subterfuge worthy of the best knights, you manage to get rid of a strange animal that's been attacking you for some time, after which you set off again in high spirits.",
-      "On your way, you come across a strange animal. As you pass close to it, it jumps at you! $t(smallEvents:gear.draw.{{weaponLook}}) and finish it off instantly. You continue on your way, on your guard.",
-      "As you are attacked by bandits, you take advantage of a moment's inattention to escape. You hurry along for a few hours before you feel safe again.",
-      "At the bend in the road, a shadow throws itself at you! After a terrible battle, you crush your opponent under a boulder. Proud of your achievement, you set off again.",
-      "You walk quietly, observing the landscape. Suddenly, an enraged beast makes a prodigious leap, forcefully tackling you to the ground. You manage to regain the upper hand by strangling the beast with a stick.",
-      "On your way, you come across a beast that doesn't seem very friendly. You decide to run away, but it quickly catches up with you. You then turn around and deal it a violent blow. That's enough to get rid of your adversary, and you're on your way.",
-      "Out of the corner of your eye, you notice a satchel full of gold fall from the pocket of an adventurer walking ahead of you. You immediately alert them and return the satchel. The adventurer thanks you for your kindness."
+      "thanks to a subterfuge worthy of the best knights, you manage to get rid of a strange animal that's been attacking you for some time, after which you set off again in high spirits.",
+      "on your way, you come across a strange animal. As you pass close to it, it jumps at you! $t(smallEvents:gear.draw.{{weaponLook}}) and finish it off instantly. You continue on your way, on your guard.",
+      "as you are attacked by bandits, you take advantage of a moment's inattention to escape. You hurry along for a few hours before you feel safe again.",
+      "at the bend in the road, a shadow throws itself at you! After a terrible battle, you crush your opponent under a boulder. Proud of your achievement, you set off again.",
+      "you walk quietly, observing the landscape. Suddenly, an enraged beast makes a prodigious leap, forcefully tackling you to the ground. You manage to regain the upper hand by strangling the beast with a stick.",
+      "on your way, you come across a beast that doesn't seem very friendly. You decide to run away, but it quickly catches up with you. You then turn around and deal it a violent blow. That's enough to get rid of your adversary, and you're on your way.",
+      "out of the corner of your eye, you notice a satchel full of gold fall from the pocket of an adventurer walking ahead of you. You immediately alert them and return the satchel. The adventurer thanks you for your kindness."
     ],
     "end": " You gain **{{xp, number}}** {emote:unitValues.xp}."
   },
@@ -815,9 +815,9 @@
         ],
         "2": {
           "time": [
-            "As you resume your journey, you realize that this stop was longer than you had anticipated. You lose **{{lostTimeDisplay}} :clock2:**",
-            "As you leave, you realize just how much time you've wasted on this preparation. You lose **{{lostTimeDisplay}} :clock2:**",
-            "As you retrace your steps, you begin to regret the time you wasted waiting for this preparation. You lose **{{lostTimeDisplay}} :clock2:**"
+            "As you resume your journey, you realize that this stop was longer than you had anticipated. You lose **{{lostTimeDisplay}} {emote:clocks.10}**",
+            "As you leave, you realize just how much time you've wasted on this preparation. You lose **{{lostTimeDisplay}} {emote:clocks.10}**",
+            "As you retrace your steps, you begin to regret the time you wasted waiting for this preparation. You lose **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
             "Once the potion is finished, you decide to take a sip. Immediately, you are transported through an intense hallucination. Your future doesn't look too promising... {emote:effects.scared}",
@@ -1003,27 +1003,27 @@
       "you see in the distance a beggar sitting by the roadside. As you're approaching him to give him a coin, you hear his strange words, he repeats that {{botFact}} you get away as soon as possible from this suspicious individual."
     ],
     "possibleInfo": {
-      "nbMeanPoints": "according to a recent points tally by the organizers, candidates have an average score of **{{infoNumber}} {emote:unitValues.score}**. Encouraged by this news,",
-      "meanWeeklyScore": "according to a recent point count by the organizers, candidates collected an average of **{{infoNumber}} {emote:unitValues.score} this week**. Saddened by this news,",
-      "levelMean": "the last census noted that adventurers averaged **level {{infoNumber}}**. Not knowing what to do with this information,",
-      "nbMeanMoney": "the country's bank counted an average of **{{infoNumber}} {emote:unitValues.money}** in its customers' purses. Amused by this news,",
-      "sumAllMoney": "the country's bank has **{{infoNumber}} {emote:unitValues.money}** in circulation at this time. Surprised by this news,",
-      "richestPlayer": "the country's bank has estimated that the richest adventurer currently has **{{infoNumber}} {emote:unitValues.money}** in their account. Stunned by this news,",
-      "feistyPets": "the CAPS, or the Continental Animal Protection Society, is campaigning to help **feisty animals** get a better life. They listed **{{infoNumber}}** of them. Disappointed and reassured at the same time by this news,",
-      "percentMalePets": "the CAPS, or the Continental Animal Protection Society, discovered that **{{infoNumber}}%** of the animals in the territory are males. Happy with this news,",
-      "percentFemalePets": "the CAPS, or the Continental Animal Protection Society, discovered that **{{infoNumber}}%** of the animals in the territory are females. Happy with this news,",
+      "nbMeanPoints": "according to a recent points tally by the organizers, candidates have an average score of **{{infoNumber, number}} {emote:unitValues.score}**. Encouraged by this news,",
+      "meanWeeklyScore": "according to a recent point count by the organizers, candidates collected an average of **{{infoNumber, number}} {emote:unitValues.score} this week**. Saddened by this news,",
+      "levelMean": "the last census noted that adventurers averaged **level {{infoNumber, number}}**. Not knowing what to do with this information,",
+      "nbMeanMoney": "the country's bank counted an average of **{{infoNumber, number}} {emote:unitValues.money}** in its customers' purses. Amused by this news,",
+      "sumAllMoney": "the country's bank has **{{infoNumber, number}} {emote:unitValues.money}** in circulation at this time. Surprised by this news,",
+      "richestPlayer": "the country's bank has estimated that the richest adventurer currently has **{{infoNumber, number}} {emote:unitValues.money}** in their account. Stunned by this news,",
+      "feistyPets": "the CAPS, or the Continental Animal Protection Society, is campaigning to help **feisty animals** get a better life. They listed **{{infoNumber, number}}** of them. Disappointed and reassured at the same time by this news,",
+      "percentMalePets": "the CAPS, or the Continental Animal Protection Society, discovered that **{{infoNumber, number}}%** of the animals in the territory are males. Happy with this news,",
+      "percentFemalePets": "the CAPS, or the Continental Animal Protection Society, discovered that **{{infoNumber, number}}%** of the animals in the territory are females. Happy with this news,",
       "guildLevelMean": "the CGA, or Continental Guild Agency, noted that the current guilds averaged **level {{infoNumber, number}}**. Intrigued by this information,",
       "nbPlayersHaventStartedTheAdventure_zero": "the CAAFS, or Continental Adventurer's Anti-Fraud Service, discovered that **no adventurer** vanished just after obtaining their adventurer's license. Full of admiration for all these valiant adventurers,",
       "nbPlayersHaventStartedTheAdventure_one": "the CAAFS, or Continental Adventurer's Anti-Fraud Service, discovered that **an adventurer** vanished just after obtaining their adventurer's license. Indignant at this person's action,",
-      "nbPlayersHaventStartedTheAdventure_other": "the CAAFS, or Continental Adventurer's Anti-Fraud Service, discovered that **{{infoNumber}} adventurers** vanished just after obtaining their adventurer's license. Indignant at the action of these people,",
+      "nbPlayersHaventStartedTheAdventure_other": "the CAAFS, or Continental Adventurer's Anti-Fraud Service, discovered that **{{infoNumber, number}} adventurers** vanished just after obtaining their adventurer's license. Indignant at the action of these people,",
       "trainedPets_one": "the CAPS, or the Continental Animal Protection Society, wishes to congratulate the trainer of the **only trained animal**. Impressed by this achievement,",
-      "trainedPets_other": "the CAPS, or the Continental Animal Protection Society, wishes to congratulate the trainers of the **{{infoNumber}} trained animals**. Impressed by this achievement,",
+      "trainedPets_other": "the CAPS, or the Continental Animal Protection Society, wishes to congratulate the trainers of the **{{infoNumber, number}} trained animals**. Impressed by this achievement,",
       "nbPlayersWithGivenClass_zero": "according to a recent adventurers census, there would be no players with the **{{infoComplement}}** class. Amazed by this news,",
       "nbPlayersWithGivenClass_one": "according to a recent adventurers census, there would be only one player with the **{{infoComplement}}** class. Amazed by this news,",
-      "nbPlayersWithGivenClass_other": "according to a recent adventurers census, there would be **{{infoNumber}}** players with the **{{infoComplement}}** class. Astonished by this news,",
+      "nbPlayersWithGivenClass_other": "according to a recent adventurers census, there would be **{{infoNumber, number}}** players with the **{{infoComplement}}** class. Astonished by this news,",
       "nbPlayersOnYourMap_zero": "knights nearby have met **no one other than you** on this road. Surprised by this news,",
       "nbPlayersOnYourMap_one": "knights nearby have met only **one person** traveling on your road. Surprised by this news,",
-      "nbPlayersOnYourMap_other": "knights nearby counted **{{infoNumber}} people** traveling on your road. Surprised by this news,"
+      "nbPlayersOnYourMap_other": "knights nearby counted **{{infoNumber, number}} people** traveling on your road. Surprised by this news,"
     }
   },
   "smallBad": {
@@ -1202,16 +1202,16 @@
         "While trying to play with **{{pet}}**, you hit her. She is hurt, so you take her to a healer to be treated. Once she has been looked after, the healer charges you **{{amount, number}}** {emote:unitValues.lostMoney}."
       ],
       "loseTime_m": [
-        "From having to keep calling **{{pet}}** back so that he stays close to you, you lose **{{amountDisplay}}** :clock2:.",
-        "You feel that **{{pet}}** doesn't seem to want to move. You decide to drag him along anyway. Because of him, you lose **{{amountDisplay}}** :clock2:.",
-        "You see **{{pet}}** running toward you, pursued by {{randomAnimal}}! You flee with him. The chase has cost you **{{amountDisplay}}** :clock2: along the way.",
-        "You discover that **{{pet}}** is staring at the ground and decides to dig a hole. He pulls out a closed chest. After several attempts, you manage to open it, but it's empty. This mishap has cost you **{{amountDisplay}}** :clock2:."
+        "From having to keep calling **{{pet}}** back so that he stays close to you, you lose **{{amountDisplay}}** {emote:clocks.10}.",
+        "You feel that **{{pet}}** doesn't seem to want to move. You decide to drag him along anyway. Because of him, you lose **{{amountDisplay}}** {emote:clocks.10}.",
+        "You see **{{pet}}** running toward you, pursued by {{randomAnimal}}! You flee with him. The chase has cost you **{{amountDisplay}}** {emote:clocks.10} along the way.",
+        "You discover that **{{pet}}** is staring at the ground and decides to dig a hole. He pulls out a closed chest. After several attempts, you manage to open it, but it's empty. This mishap has cost you **{{amountDisplay}}** {emote:clocks.10}."
       ],
       "loseTime_f": [
-        "From having to keep calling **{{pet}}** back so that she stays close to you, you lose **{{amountDisplay}}** :clock2:.",
-        "You feel that **{{pet}}** doesn't seem to want to move. You decide to drag her along anyway. Because of her, you lose **{{amountDisplay}}** :clock2:.",
-        "You see **{{pet}}** running toward you, pursued by {{randomAnimal}}! You flee with her. This chase has caused you to lose **{{amountDisplay}}** :clock2: along the way.",
-        "You discover that **{{pet}}** is staring at the ground and decides to dig a hole. She pulls out a closed chest. After several attempts, you manage to open it, but it's empty. This mishap has cost you **{{amountDisplay}}** :clock2:."
+        "From having to keep calling **{{pet}}** back so that she stays close to you, you lose **{{amountDisplay}}** {emote:clocks.10}.",
+        "You feel that **{{pet}}** doesn't seem to want to move. You decide to drag her along anyway. Because of her, you lose **{{amountDisplay}}** {emote:clocks.10}.",
+        "You see **{{pet}}** running toward you, pursued by {{randomAnimal}}! You flee with her. This chase has caused you to lose **{{amountDisplay}}** {emote:clocks.10} along the way.",
+        "You discover that **{{pet}}** is staring at the ground and decides to dig a hole. She pulls out a closed chest. After several attempts, you manage to open it, but it's empty. This mishap has cost you **{{amountDisplay}}** {emote:clocks.10}."
       ],
       "petFlee_m": [
         "This was unavoidable, after all of this mistreatment. **{{pet}}** doesn't respect you and runs away from you. You can't find him and lose him forever...",
@@ -2624,7 +2624,7 @@
       ]
     },
     "talismanReceived": [
-      "Velanna watches you in silence for a few long seconds. Then, slowly, she extracts from her satchel a pendant of black stone veined with gold. The $t(models:talisman.anchor) pulses with a soft glow. You've proved yourself: take care of **{{pet}}**, for the bond between master and beast is sacred. She places the talisman in your hand and closes your fingers over it, inviting you to explore the world.\n\nYou receive the $t(models:talisman.anchor)! You can now send your pet on an expedition from {command:pet}."
+      "Velanna watches you in silence for a few long seconds. Then, slowly, she extracts from her satchel a pendant of black stone veined with gold. The $t(models:talisman.anchor) pulses with a soft glow. You've proved yourself: take care of **{{pet}}**, for the bond between master and beast is sacred. She places the talisman in your hand and closes your fingers over it, inviting you to explore the world.\n\nYou receive the $t(models:talisman.anchor)! From now on, you can send your pet on an expedition from {command:pet}."
     ],
     "expeditionBonus": {
       "points": "Velanna emerges from the shadows and puts a hand on your shoulder. She senses the presence of **{{pet}}** leagues away and smiles, a rare sight. Your pet explores bravely and the $t(models:talisman.anchor) strengthens your bond. Your perseverance pays off. You win **{{bonusPoints}} {emote:unitValues.score}**!",
@@ -2692,7 +2692,7 @@
       "You remain motionless, lost in thought. The oracle waits patiently, then, noticing your lack of reaction, turns away to the altar and resumes his silent vigil.",
       "Silence stretches out between you and the oracle. Eventually, he drops his hands and returns to his contemplation of the runes, leaving you to continue on your way."
     ],
-    "firstEncounter": "a golden glow by the roadside draws you to a stone altar covered with ancient runes. A veiled-faced oracle stands motionless before the edifice.\n\nWith a slow gesture, he points to the altar: the runes tell the story of blessings, ancestral forces that travelers can awaken by joining their offerings. When the collective pot reaches its threshold, a blessing is showered on every adventurer in the world, conferring temporary power.\n\nThe oracle approaches and traces a runic mark on your wrist with his fingertips. Your skin tingles where the incandescent lines are etched, then the sensation subsides. This mark now links you to the mysteries of the altar. You can check the status of the blessings at any time using the {command:blessing} command.",
+    "firstEncounter": "a golden glow by the roadside draws you to a stone altar covered with ancient runes. A veiled-faced oracle stands motionless before the edifice.\n\nWith a slow gesture, he points to the altar: the runes tell the story of blessings, ancestral forces that travelers can awaken by joining their offerings. When the collective pot reaches its threshold, a blessing is showered on every adventurer in the world, conferring temporary power.\n\nThe oracle approaches and traces a runic mark on your wrist with his fingertips. Your skin tingles where the incandescent lines are etched, then the sensation subsides. This mark now links you to the mysteries of the altar. You can check the status of the blessings at any time from {command:blessing}.",
     "vibration": "\n\n{emote:sky.grazer} The stone trembles under a heavenly body that passed very close: every coin offered counts double in the pot.",
     "vibrationContribution": " Under the trembling, your offering counted double."
   },

@@ -417,11 +417,11 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "Na curva de um arvoredo, um homem vestido todo de preto ataca você, com certeza para roubar o seu dinheiro. $t(smallEvents:gear.draw.{{weaponLook}}), e consegue neutralizá-lo.",
-        "Enquanto você margeia um riacho, um cachorro de rua pula em cima de você. Você consegue se livrar dele depois de alguns minutos de luta."
+        "na curva de um arvoredo, um homem vestido todo de preto ataca você, com certeza para roubar o seu dinheiro. $t(smallEvents:gear.draw.{{weaponLook}}), e consegue neutralizá-lo.",
+        "enquanto você margeia um riacho, um cachorro de rua pula em cima de você. Você consegue se livrar dele depois de alguns minutos de luta."
       ],
       "mountain": [
-        "Enquanto você margeia um riacho, um cachorro de rua pula em cima de você. Você consegue se livrar dele depois de alguns minutos de luta.",
+        "enquanto você margeia um riacho, um cachorro de rua pula em cima de você. Você consegue se livrar dele depois de alguns minutos de luta.",
         "uma cabra bloqueia a trilha e baixa os chifres. Você a enfrenta por um bom tempo, até que ela acaba deixando você passar."
       ],
       "desert": [
@@ -434,10 +434,10 @@
         "um saqueador pula sobre você do alto de um velho muro. Você dá um passo para o lado, e o chão cuida do resto."
       ],
       "plains": [
-        "Na curva de um arvoredo, um homem vestido todo de preto ataca você, com certeza para roubar o seu dinheiro. $t(smallEvents:gear.draw.{{weaponLook}}), e consegue neutralizá-lo."
+        "na curva de um arvoredo, um homem vestido todo de preto ataca você, com certeza para roubar o seu dinheiro. $t(smallEvents:gear.draw.{{weaponLook}}), e consegue neutralizá-lo."
       ],
       "coast": [
-        "Enquanto você margeia um riacho, um cachorro de rua pula em cima de você. Você consegue se livrar dele depois de alguns minutos de luta."
+        "enquanto você margeia um riacho, um cachorro de rua pula em cima de você. Você consegue se livrar dele depois de alguns minutos de luta."
       ],
       "settlement": [
         "um ladrão foge com o cesto de uma velha senhora. Você bloqueia o caminho dele, e ela recupera os ovos, dos quais só um quebrou."
@@ -1027,12 +1027,12 @@
       },
       "loseTime_m": {
         "settlement": [
-          "Ao entrar em uma aldeia, você ouve um boato sobre uma mascote parecida com **{{pet}}** que estaria atacando os aldeões. Ao ver você, os moradores ficam com medo de você e da sua mascote, e expulsam você imediatamente da aldeia. Esse contratempo fez você perder **{{amountDisplay}}** :clock2: no seu trajeto."
+          "Ao entrar em uma aldeia, você ouve um boato sobre uma mascote parecida com **{{pet}}** que estaria atacando os aldeões. Ao ver você, os moradores ficam com medo de você e da sua mascote, e expulsam você imediatamente da aldeia. Esse contratempo fez você perder **{{amountDisplay}}** {emote:clocks.10} no seu trajeto."
         ]
       },
       "loseTime_f": {
         "settlement": [
-          "Ao entrar em uma aldeia, você ouve um boato sobre uma mascote parecida com **{{pet}}** que estaria atacando os aldeões. Ao ver você, os moradores ficam com medo de você e da sua mascote, e expulsam você imediatamente da aldeia. Esse contratempo fez você perder **{{amountDisplay}}** :clock2: no seu trajeto."
+          "Ao entrar em uma aldeia, você ouve um boato sobre uma mascote parecida com **{{pet}}** que estaria atacando os aldeões. Ao ver você, os moradores ficam com medo de você e da sua mascote, e expulsam você imediatamente da aldeia. Esse contratempo fez você perder **{{amountDisplay}}** {emote:clocks.10} no seu trajeto."
         ]
       },
       "loseLove_m": {
