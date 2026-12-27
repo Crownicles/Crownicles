@@ -200,7 +200,7 @@ describe("what a commerce asks once an item is paid for", () => {
 		expect(screen.getByText("Quelle mission changer ?")).toBeTruthy();
 		expect(screen.getByText("2 / 5")).toBeTruthy();
 
-		await fireEvent.press(screen.getByLabelText(plainStory(missionDescription(MISSION, Date.now()))));
+		await fireEvent.press(screen.getByRole("button", { name: plainStory(missionDescription(MISSION, Date.now())) }));
 		expect(screen.getByText(/Sa progression sera perdue/)).toBeTruthy();
 		expect(onChoose).not.toHaveBeenCalled();
 

@@ -160,6 +160,11 @@ export function splitLeadingEmoji(label: string): {
 	};
 }
 
+/** A drawn emoji is a picture without a name: a screen reader would keep the unit of a price to itself. The text is told with its emojis. */
+export function spokenEmojis(text: string): Pick<TextProps, "accessibilityLabel"> {
+	return emojiEntities(text).length > 0 ? { accessibilityLabel: text } : {};
+}
+
 /** Laid out as one paragraph, so a long label wraps its words after the emoji instead of pushing the text below it. */
 export function TwemojiText({
 	children, textStyle, containerStyle, emojiSize, ...text
@@ -171,7 +176,7 @@ export function TwemojiText({
 	/** Only for an emoji meant to stand apart from the letters: by default it is as tall as they are. */
 	emojiSize?: number;
 }): ReactNode {
-	return <View style={containerStyle}><Text style={textStyle} {...text}>{lineStart(children)}{twemojiParts({
+	return <View style={containerStyle}><Text style={textStyle} {...spokenEmojis(children)} {...text}>{lineStart(children)}{twemojiParts({
 		text: children, emoji: inlineEmoji(textStyle, emojiSize)
 	})}</Text></View>;
 }

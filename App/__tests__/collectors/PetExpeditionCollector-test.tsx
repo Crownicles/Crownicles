@@ -74,6 +74,10 @@ describe("expedition collectors", () => {
 		expect(screen.getByText("app:adventure.duration.daysHours")).toBeTruthy();
 		expect(screen.getByText("app:expedition.provisions")).toBeTruthy();
 		expect(screen.getByText("commands:petExpedition.chooseExpedition")).toBeTruthy();
+		const told = String(screen.getByLabelText("commands:petExpedition.mapLocationExpeditions.13").props.accessibilityValue.text);
+		expect(told).toContain("app:adventure.duration.daysHours, commands:petExpedition.foodCost");
+		expect(told).toContain("app:expedition.stats.risk: mortel");
+		expect(told).toContain("app:expedition.cloneBonus, commands:petExpedition.expeditionOption.bonusTokens");
 		expect(screen.getByTestId("pet-impatience", { includeHiddenElements: true })).toBeTruthy();
 		await fireEvent.press(screen.getByText("commands:petExpedition.selectPlaceholder"));
 		expect(onChoose).not.toHaveBeenCalled();

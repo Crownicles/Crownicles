@@ -57,6 +57,13 @@ describe("twemojiAssetUrl", () => {
 		);
 	});
 
+	it("tells a screen reader the emojis it draws, and leaves a text without any as it is", async () => {
+		await render(<TwemojiText>{"Fonder · 5 000 💰"}</TwemojiText>);
+		expect(screen.getByLabelText("Fonder · 5 000 💰")).toBeTruthy();
+		await render(<TwemojiText>{"Fonder"}</TwemojiText>);
+		expect(screen.getByText("Fonder").props.accessibilityLabel).toBeUndefined();
+	});
+
 	it("renders translated emojis as image assets instead of native text", async () => {
 		const femaleSymbol = String.fromCodePoint(0x26a7, 0xfe0f);
 		const {
@@ -158,9 +165,10 @@ describe("emojis among words", () => {
 
 	it("lowers each emoji of a text by what its own text size asks", async () => {
 		const femaleSymbol = String.fromCodePoint(0x26a7, 0xfe0f);
-		const { getByLabelText } = await render(<TwemojiText textStyle={{ fontSize: 20 }}>{femaleSymbol}</TwemojiText>);
+		const { getAllByLabelText } = await render(<TwemojiText textStyle={{ fontSize: 20 }}>{femaleSymbol}</TwemojiText>);
+		const [, image] = getAllByLabelText(femaleSymbol);
 		const expected = inlineEmoji({ fontSize: 20 });
-		expect(getByLabelText(femaleSymbol).props.style).toEqual(expect.objectContaining({
+		expect(image.props.style).toEqual(expect.objectContaining({
 			width: 20, height: 20, transform: [{ translateY: expected.offset }]
 		}));
 		expect(expected.offset).toBeGreaterThan(0);

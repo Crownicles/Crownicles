@@ -10,6 +10,7 @@ import {
 } from "@/src/display/PetExpedition";
 import { formatLongDurationMinutes } from "@/src/display/ItemEffects";
 import { formatNumber } from "@/src/display/Amounts";
+import { plainStory } from "@/src/display/Markdown";
 import { missionDate } from "@/src/display/Missions";
 import { useSecondsLeft } from "@/src/collectors/CollectorPrompt";
 import {
@@ -158,12 +159,15 @@ export function ExpeditionOptionRow({
 	onSelect: () => void;
 }): ReactNode {
 	const styles = useOptionStyles();
+	const lines = optionStats(option, short);
+	const bonusTokens = option.hasBonusTokens ? i18n.t("commands:petExpedition.expeditionOption.bonusTokens") : null;
 	return <Pressable
 		accessibilityRole="radio"
 		accessibilityState={{
 			selected, disabled
 		}}
 		accessibilityLabel={expeditionLocationTitle(option)}
+		accessibilityValue={{ text: [...lines.flat().map(stat => stat.text), ...bonusTokens ? [plainStory(bonusTokens)] : []].join(", ") }}
 		disabled={disabled}
 		onPress={onSelect}
 		style={[styles.option, selected && styles.selected]}
@@ -171,14 +175,12 @@ export function ExpeditionOptionRow({
 		<TwemojiIcon emoji={expeditionLocationIcon(option)} size={OPTION_EMBLEM_SIZE} />
 		<View style={styles.body}>
 			<Text style={styles.title}>{capitalized(expeditionLocationTitle(option))}</Text>
-			{optionStats(option, short).map(line => <View key={line[0].key} style={styles.stats}>{line.map(stat => <View key={stat.key} style={styles.stat}>
+			{lines.map(line => <View key={line[0].key} style={styles.stats}>{line.map(stat => <View key={stat.key} style={styles.stat}>
 				<TwemojiIcon emoji={stat.emoji} size={STAT_EMOJI_SIZE} />
 				<Text style={[styles.statText, styles[stat.tone]]}>{stat.text}</Text>
 			</View>)}</View>)}
 			{/* A word or two would not say what the tokens are about: the hint is written out as Discord does. */}
-			{option.hasBonusTokens
-				? <StoryText style={[styles.statText, styles.bonus]} emojiSize={STAT_EMOJI_SIZE}>{i18n.t("commands:petExpedition.expeditionOption.bonusTokens")}</StoryText>
-				: null}
+			{bonusTokens ? <StoryText style={[styles.statText, styles.bonus]} emojiSize={STAT_EMOJI_SIZE}>{bonusTokens}</StoryText> : null}
 		</View>
 	</Pressable>;
 }

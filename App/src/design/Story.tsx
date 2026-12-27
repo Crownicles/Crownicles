@@ -3,10 +3,10 @@ import {
 	Linking, StyleProp, Text, TextStyle, View
 } from "react-native";
 import {
-	plainStory, StorySpan, storySpans
+	plainLines, plainStory, StorySpan, storySpans
 } from "@/src/display/Markdown";
 import {
-	InlineEmoji, inlineEmoji, lineStart, twemojiParts
+	InlineEmoji, inlineEmoji, lineStart, spokenEmojis, twemojiParts
 } from "@/src/design/TwemojiText";
 import { readingText } from "@/src/display/ReadingText";
 import { Theme } from "@/src/design/Theme";
@@ -67,7 +67,7 @@ export function StoryText({
 	const emoji = inlineEmoji(style, emojiSize);
 
 	// Android places inline emojis from a greedy layout: a balanced one moves the words but not the emojis.
-	return <Text style={style} textBreakStrategy="simple">{children.split("\n").flatMap((line, lineIndex) => [
+	return <Text style={style} textBreakStrategy="simple" {...spokenEmojis(plainLines(children))}>{children.split("\n").flatMap((line, lineIndex) => [
 		...lineIndex > 0 ? ["\n"] : [],
 		lineStart(plainStory(line)),
 		...storySpans(line).flatMap(span => storySpan(styles, span, `${lineIndex}-${span.id}`, emoji))
