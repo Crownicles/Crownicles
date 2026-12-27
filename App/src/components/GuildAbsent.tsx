@@ -19,12 +19,15 @@ import { formatMoney } from "@/src/display/Amounts";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import { useLayout } from "@/src/design/Layout";
 import { i18n } from "@/src/translations/i18n";
+import { Theme } from "@/src/design/Theme";
 import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
 
 const useStyles = createStyles(() => ({
-	actions: { gap: 12, marginBottom: Theme.spacing.xl }
+	actions: {
+		gap: 12, marginBottom: Theme.spacing.xl
+	}
 }));
 
 function perks(): FarewellTip[] {
