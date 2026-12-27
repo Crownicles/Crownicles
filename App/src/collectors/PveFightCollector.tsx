@@ -64,6 +64,7 @@ const useStyles = createStyles(() => ({
 	fixedChoice: {
 		width: "100%", maxWidth: CONTENT_WIDTH - Theme.spacing.xl * 2, alignSelf: "center"
 	},
+	inlineChoice: { marginBottom: Theme.spacing.xl },
 	choice: { gap: Theme.spacing.sm }
 }));
 
@@ -141,7 +142,7 @@ function BossEncounter({
 				<MonsterCard monster={monster} />
 
 				{/* Before the story: at its end, the time would run out on the way down. */}
-				{fixed ? null : <View onLayout={measure} testID="boss-choice">{choice}</View>}
+				{fixed ? null : <View style={styles.inlineChoice} onLayout={measure} testID="boss-choice">{choice}</View>}
 				<EventJournal reading emoji={eventPromptIcon(props.collector.data)} story={collectorDescription(props.collector) ?? ""} />
 				<Note>{i18n.t(`models:monsters.${monster.id}.description`)}</Note>
 			</Screen>

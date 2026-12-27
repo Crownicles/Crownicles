@@ -957,7 +957,8 @@ export function Standing({
 				emblemColor ? { backgroundColor: emblemColor } : null
 			]}>{emblem}</View>
 			: null}
-		<View style={stacked ? styles.bodyStacked : styles.body}>
+		{/* Laid out afresh when the text size changes while the page is open: turned back into a row, it kept its former width and ran off the screen. */}
+		<View key={stacked ? "stacked" : "beside"} style={stacked ? styles.bodyStacked : styles.body}>
 			<Text style={[styles.caption, captionColor ? { color: captionColor } : null]}>{caption}</Text>
 			<TwemojiText textStyle={styles.title} emojiSize={STANDING_TITLE_EMOJI_SIZE} accessibilityRole="header" {...oneWordFit(title)}>{title}</TwemojiText>
 			{subtitle ? <TwemojiText textStyle={styles.caption}>{subtitle}</TwemojiText> : null}
