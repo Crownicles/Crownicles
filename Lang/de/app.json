@@ -591,7 +591,15 @@
   "vitals": {
     "health": "Leben",
     "energy": "Energie",
-    "points": "Punkte"
+    "points": "Punkte",
+    "purse": {
+      "title": "Ihre Geldbörse",
+      "score": "Sie bestimmen Ihren Platz in der Rangliste. Reisen Sie, um welche zu verdienen.",
+      "money": "Damit bezahlen Sie fast alles: Gasthaus, Läden, Schmied, Unterkunft.",
+      "gem": "Sie stammen aus Missionen und werden auf dem Königlichen Markt ausgegeben.",
+      "token": "Sie bringen Sie sofort zum nächsten Halt.",
+      "energy": "Sie dient den Kämpfen auf der Insel. Bei null müssen Sie die Insel verlassen."
+    }
   },
   "collector": {
     "accept": "Bestätigen",

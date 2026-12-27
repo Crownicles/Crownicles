@@ -591,7 +591,15 @@
   "vitals": {
     "health": "Vida",
     "energy": "Energía",
-    "points": "Puntos"
+    "points": "Puntos",
+    "purse": {
+      "title": "Tu bolsa",
+      "score": "Determinan tu puesto en la clasificación. Viaja para ganar más.",
+      "money": "Paga casi todo: posada, tiendas, herrero, alojamiento.",
+      "gem": "Vienen de las misiones y se gastan en el Mercado real.",
+      "token": "Te llevan de inmediato a la próxima parada.",
+      "energy": "Sirve para los combates de la isla. A cero, debes abandonar la isla."
+    }
   },
   "collector": {
     "accept": "Confirmar",

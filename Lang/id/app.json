@@ -591,7 +591,15 @@
   "vitals": {
     "health": "Nyawa",
     "energy": "Energi",
-    "points": "Poin"
+    "points": "Poin",
+    "purse": {
+      "title": "Dompetmu",
+      "score": "Menentukan peringkatmu. Lakukan perjalanan untuk mendapatkannya.",
+      "money": "Membayar hampir segalanya: penginapan, toko, pandai besi, tempat tinggal.",
+      "gem": "Berasal dari misi dan dibelanjakan di Pasar Kerajaan.",
+      "token": "Membawamu langsung ke perhentian berikutnya.",
+      "energy": "Dipakai untuk pertarungan di pulau. Jika habis, kamu harus meninggalkan pulau."
+    }
   },
   "collector": {
     "accept": "Konfirmasi",

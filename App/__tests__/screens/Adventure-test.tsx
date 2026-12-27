@@ -742,6 +742,34 @@ describe("Adventure screen", () => {
 		expect(screen.getByText("2")).toBeTruthy();
 	});
 
+	it.each([
+		{
+			island: false, first: "score", absent: "energy"
+		},
+		{
+			island: true, first: "energy", absent: "score"
+		}
+	])("explains the figures of the band on a press (island: $island)", async ({
+		island, first, absent
+	}) => {
+		mockReport(island ? report(true) : report());
+
+		await render(<Adventure />);
+		await screen.findByText(island ? "app:vitals.energy" : "app:vitals.points");
+		expect(screen.queryByText("app:vitals.purse.title")).toBeNull();
+		await fireEvent.press(screen.getByRole("button", { name: "app:vitals.purse.title" }));
+
+		for (const unit of [
+			first,
+			"money",
+			"gem",
+			"token"
+		]) {
+			expect(screen.getByText(`app:vitals.purse.${unit}`)).toBeTruthy();
+		}
+		expect(screen.queryByText(`app:vitals.purse.${absent}`)).toBeNull();
+	});
+
 	it("keeps the travel report visible behind the token confirmation", async () => {
 		mockReport();
 		mockedUseCollectors.mockReturnValue({

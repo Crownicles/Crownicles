@@ -1,6 +1,8 @@
-import { ReactNode } from "react";
 import {
-	Text, TextStyle, View
+	ReactNode, useState
+} from "react";
+import {
+	Pressable, Text, TextStyle, View
 } from "react-native";
 import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
 import { AppIcons } from "@/src/AppIcons";
@@ -10,7 +12,13 @@ import {
 import {
 	FIXED_FRAME_TEXT_SCALE, Theme
 } from "@/src/design/Theme";
-import { spokenAmount } from "@/src/display/Units";
+import { joinFacts } from "@/src/display/Facts";
+import {
+	spokenAmount, unitName
+} from "@/src/display/Units";
+import {
+	EntryRow, ExpandableList, QuestionSheet
+} from "@/src/design/Sections";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import { requestReportView } from "@/src/store/useReportActions";
@@ -23,6 +31,7 @@ import {
 } from "@/src/design/ThemeContext";
 
 const FULL_RATIO = 1;
+const PURSE_ICON_SIZE = 26;
 
 const useStyles = createStyles(colors => ({
 	band: {
@@ -98,6 +107,7 @@ const useStyles = createStyles(colors => ({
 		gap: Theme.spacing.xs
 	},
 	score: { alignItems: "flex-end" },
+	pressed: { opacity: 0.7 },
 	scoreValue: {
 		color: colors.ink,
 		fontFamily: Theme.fonts.bold,
@@ -152,14 +162,16 @@ function Vital({
 	);
 }
 
+type PurseEntry = {
+	unit: AmountUnit; value: number;
+};
+
 function Chip({
 	unit, value
-}: {
-	unit: AmountUnit; value: number;
-}): ReactNode {
+}: PurseEntry): ReactNode {
 	const styles = useStyles();
 	return (
-		<View style={styles.chip} accessible accessibilityLabel={spokenAmount(value, unit)}>
+		<View style={styles.chip}>
 			<EmojiLabel emoji={AppIcons.getIcon(`unitValues.${unit}`)} text={formatNumber(value)} textStyle={styles.chipText} size={Theme.fontSize.caption} />
 		</View>
 	);
@@ -176,6 +188,22 @@ function Score({ score }: { score: number }): ReactNode {
 	);
 }
 
+/** What each figure of the band is for, as the band never says it: the emojis alone are not known to a new player. */
+function PurseSheet({
+	units, onClose
+}: {
+	units: string[]; onClose: () => void;
+}): ReactNode {
+	return <QuestionSheet title={i18n.t("app:vitals.purse.title")} onClose={onClose} testID="purse-sheet">
+		<ExpandableList>{units.map(unit => <EntryRow
+			key={unit}
+			emblem={<TwemojiIcon emoji={AppIcons.getIcon(`unitValues.${unit}`)} size={PURSE_ICON_SIZE} />}
+			title={unit === "score" ? i18n.t("app:vitals.points") : unitName(unit)}
+			subtitle={i18n.t(`app:vitals.purse.${unit}`)}
+		/>)}</ExpandableList>
+	</QuestionSheet>;
+}
+
 type TravelEnergy = ReportTravelSummaryRes["energy"];
 
 function VitalsBand({
@@ -185,8 +213,25 @@ function VitalsBand({
 }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
-	return (
-		<View style={styles.band}>
+	const [explained, setExplained] = useState(false);
+	const explain = (): void => setExplained(true);
+	const wallet: PurseEntry[] = [
+		{
+			unit: AMOUNT_UNITS.MONEY, value: profile.money
+		},
+		{
+			unit: AMOUNT_UNITS.GEM, value: profile.missions.gems
+		},
+		...profile.tokens
+			? [
+				{
+					unit: AMOUNT_UNITS.TOKEN, value: profile.tokens.value
+				}
+			]
+			: []
+	];
+	return <>
+		<Pressable accessible={false} onPress={explain} style={({ pressed }) => [styles.band, pressed && styles.pressed]} testID="vitals-band">
 			<View style={styles.vitals}>
 				<Vital
 					icon={AppIcons.getIcon("unitValues.health")}
@@ -205,13 +250,18 @@ function VitalsBand({
 					/>
 					: <Score score={profile.rank.score} />}
 			</View>
-			<View style={styles.wallet}>
-				<Chip unit={AMOUNT_UNITS.MONEY} value={profile.money} />
-				<Chip unit={AMOUNT_UNITS.GEM} value={profile.missions.gems} />
-				{profile.tokens ? <Chip unit={AMOUNT_UNITS.TOKEN} value={profile.tokens.value} /> : null}
-			</View>
-		</View>
-	);
+			<Pressable
+				accessibilityRole="button"
+				accessibilityLabel={i18n.t("app:vitals.purse.title")}
+				accessibilityValue={{ text: joinFacts(wallet.map(({
+					unit, value
+				}) => spokenAmount(value, unit))) }}
+				onPress={explain}
+				style={({ pressed }) => [styles.wallet, pressed && styles.pressed]}
+			>{wallet.map(entry => <Chip key={entry.unit} {...entry} />)}</Pressable>
+		</Pressable>
+		{explained ? <PurseSheet units={[energy?.show ? "energy" : "score", ...wallet.map(({ unit }) => unit)]} onClose={(): void => setExplained(false)} /> : null}
+	</>;
 }
 
 /**

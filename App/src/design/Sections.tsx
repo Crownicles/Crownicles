@@ -932,7 +932,7 @@ export function Standing({
 	emblem, caption, title, subtitle, children, onPress, accessibilityLabel, testID, captionColor, emblemColor
 }: {
 	emblem?: ReactNode;
-	caption: string;
+	caption?: string;
 	title: string;
 	subtitle?: string;
 	children?: ReactNode;
@@ -959,7 +959,7 @@ export function Standing({
 			: null}
 		{/* Laid out afresh when the text size changes while the page is open: turned back into a row, it kept its former width and ran off the screen. */}
 		<View key={stacked ? "stacked" : "beside"} style={stacked ? styles.bodyStacked : styles.body}>
-			<Text style={[styles.caption, captionColor ? { color: captionColor } : null]}>{caption}</Text>
+			{caption ? <Text style={[styles.caption, captionColor ? { color: captionColor } : null]}>{caption}</Text> : null}
 			<TwemojiText textStyle={styles.title} emojiSize={STANDING_TITLE_EMOJI_SIZE} accessibilityRole="header" {...oneWordFit(title)}>{title}</TwemojiText>
 			{subtitle ? <TwemojiText textStyle={styles.caption}>{subtitle}</TwemojiText> : null}
 		</View>
@@ -1079,7 +1079,7 @@ export function Sheet({
 export function QuestionSheet({
 	caption, title, subtitle, emblem, onClose, onShown, children, testID
 }: {
-	caption: string;
+	caption?: string;
 	title: string;
 	subtitle?: string;
 	emblem?: ReactNode;
@@ -1092,7 +1092,7 @@ export function QuestionSheet({
 		onClose={onClose}
 		{...onShown ? { onShown } : {}}
 		{...testID ? { testID } : {}}
-		heading={<Standing caption={caption} title={title} {...subtitle ? { subtitle } : {}} {...emblem ? { emblem } : {}} />}
+		heading={<Standing {...caption ? { caption } : {}} title={title} {...subtitle ? { subtitle } : {}} {...emblem ? { emblem } : {}} />}
 	>{children}</BottomSheet>;
 }
 

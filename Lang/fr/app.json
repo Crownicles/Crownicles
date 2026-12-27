@@ -591,7 +591,15 @@
   "vitals": {
     "health": "Vie",
     "energy": "Énergie",
-    "points": "Points"
+    "points": "Points",
+    "purse": {
+      "title": "Votre bourse",
+      "score": "Ils font votre place au classement. Voyagez pour en gagner.",
+      "money": "Il paie presque tout : auberge, boutiques, forgeron, logement.",
+      "gem": "Elles viennent des missions et se dépensent au Marché royal.",
+      "token": "Ils vous amènent tout de suite au prochain arrêt.",
+      "energy": "Elle sert aux combats de l'île. À zéro, vous devez quitter l'île."
+    }
   },
   "collector": {
     "accept": "Confirmer",

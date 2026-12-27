@@ -591,7 +591,15 @@
   "vitals": {
     "health": "Health",
     "energy": "Energy",
-    "points": "Points"
+    "points": "Points",
+    "purse": {
+      "title": "Your purse",
+      "score": "They set your place in the rankings. Travel to earn some.",
+      "money": "It pays for almost everything: inns, shops, blacksmith, housing.",
+      "gem": "They come from missions and are spent at the Royal Market.",
+      "token": "They take you to the next stop right away.",
+      "energy": "It is used in the island's fights. At zero, you must leave the island."
+    }
   },
   "collector": {
     "accept": "Confirm",

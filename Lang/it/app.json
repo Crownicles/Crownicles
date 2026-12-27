@@ -591,7 +591,15 @@
   "vitals": {
     "health": "Vita",
     "energy": "Energia",
-    "points": "Punti"
+    "points": "Punti",
+    "purse": {
+      "title": "La vostra borsa",
+      "score": "Determinano il vostro posto in classifica. Viaggiate per guadagnarne.",
+      "money": "Paga quasi tutto: locanda, negozi, fabbro, alloggio.",
+      "gem": "Vengono dalle missioni e si spendono al Mercato reale.",
+      "token": "Vi portano subito alla prossima fermata.",
+      "energy": "Serve per i combattimenti dell'isola. A zero, dovete lasciare l'isola."
+    }
   },
   "collector": {
     "accept": "Conferma",
