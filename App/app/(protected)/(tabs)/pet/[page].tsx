@@ -1,7 +1,9 @@
 import {
 	ReactNode, useEffect, useRef
 } from "react";
-import { useLocalSearchParams } from "expo-router";
+import {
+	useIsFocused, useLocalSearchParams
+} from "expo-router";
 import { OwnedPet } from "ws-packets/src/objects/OwnedPet";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import { useOwnPet } from "@/src/store/useKnownPet";
@@ -33,6 +35,7 @@ function PetPageContent({
 	page: PetPageName; onSold: () => void;
 }): ReactNode {
 	const state = useOwnPet();
+	const focused = useIsFocused();
 	const hadPet = useRef(false);
 	const gone = state.status === "empty";
 	useEffect(() => {
@@ -40,8 +43,8 @@ function PetPageContent({
 			hadPet.current = true;
 		}
 
-		// The pet went to its buyer while this page was open: there is nothing left to sell here.
-		if (gone && hadPet.current && page === "sell") {
+		// The pet is gone while this page was open: there is nothing left to sell here. Behind another tab, the page waits to be back on screen.
+		if (gone && focused && hadPet.current && page === "sell") {
 			hadPet.current = false;
 			onSold();
 		}
