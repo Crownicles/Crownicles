@@ -680,7 +680,11 @@
       "refuse": "Aplazar el duelo"
     },
     "acceptWithPrice": "Confirmar · {{price}}",
-    "silenceCounts": "No responder es una elección en sí misma, con sus propias consecuencias."
+    "silenceCounts": "No responder es una elección en sí misma, con sus propias consecuencias.",
+    "timeUp": {
+      "title": "Tiempo agotado",
+      "text": "No has respondido a tiempo."
+    }
   },
   "tabs": {
     "arena": "Arena",

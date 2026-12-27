@@ -680,7 +680,11 @@
       "refuse": "Tunda duel"
     },
     "acceptWithPrice": "Konfirmasi · {{price}}",
-    "silenceCounts": "Tidak menjawab adalah pilihan tersendiri, dengan akibatnya sendiri."
+    "silenceCounts": "Tidak menjawab adalah pilihan tersendiri, dengan akibatnya sendiri.",
+    "timeUp": {
+      "title": "Waktu habis",
+      "text": "Kamu tidak menjawab tepat waktu."
+    }
   },
   "tabs": {
     "arena": "Arena",

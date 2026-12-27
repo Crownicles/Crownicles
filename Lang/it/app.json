@@ -680,7 +680,11 @@
       "refuse": "Rimanda il duello"
     },
     "acceptWithPrice": "Conferma · {{price}}",
-    "silenceCounts": "Non rispondere è una scelta a sé, con le proprie conseguenze."
+    "silenceCounts": "Non rispondere è una scelta a sé, con le proprie conseguenze.",
+    "timeUp": {
+      "title": "Tempo scaduto",
+      "text": "Non avete risposto in tempo."
+    }
   },
   "tabs": {
     "arena": "Arena",

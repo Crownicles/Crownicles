@@ -680,7 +680,11 @@
       "refuse": "Reporter le duel"
     },
     "acceptWithPrice": "Confirmer · {{price}}",
-    "silenceCounts": "Ne pas répondre est un choix à part, avec ses propres conséquences."
+    "silenceCounts": "Ne pas répondre est un choix à part, avec ses propres conséquences.",
+    "timeUp": {
+      "title": "Temps écoulé",
+      "text": "Vous n'avez pas répondu à temps."
+    }
   },
   "tabs": {
     "arena": "Arène",

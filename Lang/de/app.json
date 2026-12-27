@@ -680,7 +680,11 @@
       "refuse": "Duell verschieben"
     },
     "acceptWithPrice": "Bestätigen · {{price}}",
-    "silenceCounts": "Nicht zu antworten ist eine eigene Wahl mit eigenen Folgen."
+    "silenceCounts": "Nicht zu antworten ist eine eigene Wahl mit eigenen Folgen.",
+    "timeUp": {
+      "title": "Zeit abgelaufen",
+      "text": "Sie haben nicht rechtzeitig geantwortet."
+    }
   },
   "tabs": {
     "arena": "Arena",

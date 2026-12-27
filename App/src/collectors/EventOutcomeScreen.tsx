@@ -29,11 +29,14 @@ export function usePlayerPseudo(): string {
  * its own name as the title. Only the player reads it, so it speaks to them rather than naming them.
  */
 export function EventJournal({
-	emoji, title, story, effects = [], sound, reading = false
+	emoji, title, story, notice, effects = [], sound, reading = false
 }: {
 	emoji?: string | undefined;
 	title?: string;
 	story: string;
+
+	/** What the player has to know before reading it. */
+	notice?: ReactNode;
 	effects?: Effect[];
 	sound?: Sound;
 
@@ -47,17 +50,19 @@ export function EventJournal({
 		reading={reading}
 		{...sound ? { sound } : {}}
 	>
+		{notice}
 		{reading ? <ReadingStory>{story}</ReadingStory> : <Story>{story}</Story>}
 	</JournalEntry>;
 }
 
 /** How every event of the journey ends: its journal entry, then a single way on. */
 export function EventOutcomeScreen({
-	emoji, title, story, effects, continueLabel, onContinue, pending = false, children
+	emoji, title, story, notice, effects, continueLabel, onContinue, pending = false, children
 }: {
 	emoji?: string | undefined;
 	title?: string;
 	story: string;
+	notice?: ReactNode;
 	effects: Effect[];
 	continueLabel: string;
 	onContinue: () => void;
@@ -70,7 +75,7 @@ export function EventOutcomeScreen({
 		finds, settle
 	} = useEventFinds();
 	return <Screen reading>
-		<EventJournal reading emoji={emoji} {...title ? { title } : {}} story={story} effects={[...finds, ...effects]} />
+		<EventJournal reading emoji={emoji} {...title ? { title } : {}} story={story} notice={notice} effects={[...finds, ...effects]} />
 		{children}
 		<Footer><ActionBanner icon={BookOpen} label={continueLabel} pending={pending} onPress={(): void => {
 			settle();

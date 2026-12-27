@@ -680,7 +680,11 @@
       "refuse": "Adiar o duelo"
     },
     "acceptWithPrice": "Confirmar · {{price}}",
-    "silenceCounts": "Não responder é uma escolha à parte, com suas próprias consequências."
+    "silenceCounts": "Não responder é uma escolha à parte, com suas próprias consequências.",
+    "timeUp": {
+      "title": "Tempo esgotado",
+      "text": "Você não respondeu a tempo."
+    }
   },
   "tabs": {
     "arena": "Arena",

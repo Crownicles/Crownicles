@@ -6,6 +6,7 @@ import { MaterialQuantity } from "ws-packets/src/objects/MaterialQuantity";
 import { PLAYER_EFFECTS } from "ws-packets/src/objects/PlayerUtility";
 import { AppIcons } from "@/src/AppIcons";
 import { EventOutcomeScreen } from "@/src/collectors/EventOutcomeScreen";
+import { TimeUpNotice } from "@/src/collectors/TimeUpNotice";
 import { AffectionNoticeCard } from "@/src/components/Affection";
 import {
 	Effect, EFFECT_TONES
@@ -114,6 +115,7 @@ export function BigEventOutcome({
 	const story = i18n.t(`events:${outcome.eventId}.possibilities.${outcome.possibilityId}.outcomes.${outcome.outcomeId}`);
 	return <EventOutcomeScreen
 		emoji={outcomeIcon(outcome)}
+		notice={<TimeUpNotice possibilityId={outcome.possibilityId} drawnAtRandom={Boolean(outcome.randomChoiceAffectionId)} />}
 		story={joinParagraphs([
 			outcome.randomChoiceAffectionId && i18n.t(`commands:report.randomChoice.${outcome.randomChoiceAffectionId}`),
 			storyWithAlteration(story, outcome),
@@ -141,6 +143,7 @@ export function BigEventFightOutcome({
 	};
 	return <EventOutcomeScreen
 		emoji={AppIcons.getIconOrNull(`monsters.${outcome.monsterId}`) ?? undefined}
+		notice={<TimeUpNotice possibilityId={outcome.possibilityId} />}
 		story={joinParagraphs([
 			outcome.fledAffectionId && i18n.t("commands:report.fledFight", { affectionId: outcome.fledAffectionId }),
 			storyWithAlteration(story, outcome),

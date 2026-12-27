@@ -13,6 +13,7 @@ import { ReportStayInCity } from "ws-packets/src/fromServer/report/ReportStayInC
 import { makeFromClientPacket } from "ws-packets/src/MakePackets";
 import { AppConstants } from "@/src/AppConstants";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
+import { eventSilence } from "@/src/collectors/EventSilence";
 
 /** The server-issued identifier a collector is answered and stopped by. */
 type CollectorId = ReactionCollectorCreation["id"];
@@ -70,6 +71,7 @@ class CollectorsStore {
 
 	public readonly reset = (): void => {
 		this.sessionVersion++;
+		eventSilence.reset();
 		for (const timer of this.timers.values()) {
 			clearTimeout(timer);
 		}
@@ -116,6 +118,7 @@ class CollectorsStore {
 			return;
 		}
 
+		eventSilence.ask(collector);
 		this.open.set(collector.id, collector);
 		this.snapshot = [...this.open.values()];
 		this.notifyListeners();
@@ -143,6 +146,7 @@ class CollectorsStore {
 			return;
 		}
 		this.answering.add(collectorId);
+		eventSilence.answer(collector);
 		this.answeredKinds.set(collectorId, collector.data.type);
 		this.snapshot = [...this.open.values()];
 		this.notifyListeners();

@@ -680,7 +680,11 @@
       "refuse": "Postpone the duel"
     },
     "acceptWithPrice": "Confirm · {{price}}",
-    "silenceCounts": "Not answering is a choice of its own, with its own consequences."
+    "silenceCounts": "Not answering is a choice of its own, with its own consequences.",
+    "timeUp": {
+      "title": "Time's up",
+      "text": "You did not answer in time."
+    }
   },
   "tabs": {
     "arena": "Arena",
