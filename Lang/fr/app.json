@@ -865,16 +865,16 @@
       "points": "Points récoltés"
     },
     "duration": {
-      "hoursMinutes": "{{hours}} h {{minutes}}",
-      "hours": "{{count}} h",
-      "daysHours": "{{days}} j {{hours}} h",
-      "days_one": "{{count}} jour",
-      "days_other": "{{count}} jours",
-      "shortMinutes": "{{count}} min",
-      "minutes_one": "{{count}} minute",
-      "minutes_other": "{{count}} minutes",
-      "seconds_one": "{{count}} seconde",
-      "seconds_other": "{{count}} secondes"
+      "hoursMinutes": "{{hours}} h {{minutes}}",
+      "hours": "{{count}} h",
+      "daysHours": "{{days}} j {{hours}} h",
+      "days_one": "{{count}} jour",
+      "days_other": "{{count}} jours",
+      "shortMinutes": "{{count}} min",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "seconds_one": "{{count}} seconde",
+      "seconds_other": "{{count}} secondes"
     },
     "now": "Maintenant",
     "quick": {

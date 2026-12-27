@@ -13,7 +13,7 @@ import { useExpandedEntry } from "@/src/design/useExpandedEntry";
 import { ClassStatistics } from "@/src/components/ClassStatistics";
 import { className } from "@/src/display/Classes";
 import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
-import { formatDurationMinutes } from "@/src/display/ItemEffects";
+import { formatLongDurationMinutes } from "@/src/display/ItemEffects";
 import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
 import { i18n } from "@/src/translations/i18n";
 
@@ -96,7 +96,7 @@ export function ClassesCollector({
 			<Standing
 				caption={i18n.t("app:profile.eyebrow")}
 				title={i18n.t("app:classes.change")}
-				subtitle={i18n.t("app:classes.cooldownAfter", { duration: formatDurationMinutes(collector.data.data.cooldownSeconds / SECONDS_PER_MINUTE) })}
+				subtitle={i18n.t("app:classes.cooldownAfter", { duration: formatLongDurationMinutes(collector.data.data.cooldownSeconds / SECONDS_PER_MINUTE) })}
 			/>
 			<ExpandableList>
 				{classChoices(collector).map(choice => <ClassEntry

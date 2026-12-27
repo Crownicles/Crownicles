@@ -865,16 +865,16 @@
       "points": "Pontos coletados"
     },
     "duration": {
-      "hoursMinutes": "{{hours}} h {{minutes}} min",
-      "hours": "{{count}} h",
-      "daysHours": "{{days}} d {{hours}} h",
-      "days_one": "{{count}} dia",
-      "days_other": "{{count}} dias",
-      "shortMinutes": "{{count}} min",
-      "minutes_one": "{{count}} minuto",
-      "minutes_other": "{{count}} minutos",
-      "seconds_one": "{{count}} segundo",
-      "seconds_other": "{{count}} segundos"
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
+      "hours": "{{count}} h",
+      "daysHours": "{{days}} d {{hours}} h",
+      "days_one": "{{count}} dia",
+      "days_other": "{{count}} dias",
+      "shortMinutes": "{{count}} min",
+      "minutes_one": "{{count}} minuto",
+      "minutes_other": "{{count}} minutos",
+      "seconds_one": "{{count}} segundo",
+      "seconds_other": "{{count}} segundos"
     },
     "now": "Agora",
     "quick": {

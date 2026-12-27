@@ -868,13 +868,13 @@
       "hoursMinutes": "{{hours}}h {{minutes}}min",
       "hours": "{{count}}h",
       "daysHours": "{{days}}d {{hours}}h",
-      "days_one": "{{count}} day",
-      "days_other": "{{count}} days",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
       "shortMinutes": "{{count}}min",
-      "minutes_one": "{{count}} minute",
-      "minutes_other": "{{count}} minutes",
-      "seconds_one": "{{count}} second",
-      "seconds_other": "{{count}} seconds"
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "seconds_one": "{{count}} second",
+      "seconds_other": "{{count}} seconds"
     },
     "now": "Now",
     "quick": {

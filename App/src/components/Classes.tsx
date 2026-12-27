@@ -47,7 +47,7 @@ import {
 	activeEffect, effectLock, PlayerEffect
 } from "@/src/display/CommandRejection";
 import { formatNumber } from "@/src/display/Amounts";
-import { formatDurationMinutes } from "@/src/display/ItemEffects";
+import { formatLongDurationMinutes } from "@/src/display/ItemEffects";
 import { DefenseStyleEntry } from "@/src/components/DefenseStyleEntry";
 import { gameRules } from "@/src/rules/GameRules";
 import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
@@ -248,7 +248,7 @@ function changeHint(): Lock | undefined {
 	return hours === undefined
 		? undefined
 		: {
-			reason: i18n.t("app:classes.cooldownAfter", { duration: formatDurationMinutes(hours * MINUTES_PER_HOUR) }), icon: Clock3
+			reason: i18n.t("app:classes.cooldownAfter", { duration: formatLongDurationMinutes(hours * MINUTES_PER_HOUR) }), icon: Clock3
 		};
 }
 

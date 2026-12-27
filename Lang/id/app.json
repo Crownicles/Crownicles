@@ -865,16 +865,16 @@
       "points": "Poin yang dikumpulkan"
     },
     "duration": {
-      "hoursMinutes": "{{hours}} j {{minutes}} mnt",
-      "hours": "{{count}} j",
-      "daysHours": "{{days}} h {{hours}} j",
-      "days_one": "{{count}} hari",
-      "days_other": "{{count}} hari",
-      "shortMinutes": "{{count}} mnt",
-      "minutes_one": "{{count}} menit",
-      "minutes_other": "{{count}} menit",
-      "seconds_one": "{{count}} detik",
-      "seconds_other": "{{count}} detik"
+      "hoursMinutes": "{{hours}} j {{minutes}} mnt",
+      "hours": "{{count}} j",
+      "daysHours": "{{days}} h {{hours}} j",
+      "days_one": "{{count}} hari",
+      "days_other": "{{count}} hari",
+      "shortMinutes": "{{count}} mnt",
+      "minutes_one": "{{count}} menit",
+      "minutes_other": "{{count}} menit",
+      "seconds_one": "{{count}} detik",
+      "seconds_other": "{{count}} detik"
     },
     "now": "Sekarang",
     "quick": {
