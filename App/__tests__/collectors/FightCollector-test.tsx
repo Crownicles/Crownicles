@@ -20,7 +20,9 @@ import { FightEffects } from "@/src/components/FightEffects";
 import { fightCue } from "@/src/display/FightMotion";
 import { FightStageLayout } from "@/src/display/FightStageLayout";
 
-jest.mock("expo-router", () => ({ useFocusEffect: jest.fn() }));
+jest.mock("expo-router", () => ({
+	useFocusEffect: jest.fn(), useRouter: (): object => ({ navigate: jest.fn() })
+}));
 jest.mock("@react-native-async-storage/async-storage", () => ({
 	getItem: jest.fn().mockResolvedValue(null), setItem: jest.fn().mockResolvedValue(undefined)
 }));

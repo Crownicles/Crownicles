@@ -69,13 +69,13 @@ function FightLogImpact({ cue }: { cue: FightCue }): ReactNode {
 }
 
 export function FightEventIcon({
-	entry, size = 23
+	entry, size = 23, onColour = false
 }: {
-	entry: FightLogEntry; size?: number;
+	entry: FightLogEntry; size?: number; onColour?: boolean;
 }): ReactNode {
 	const colors = useColors();
 	const icon = entry.pet ? petIcon(entry.pet) : AppIcons.getIconOrNull(`fightActions.${entry.usedFightActionId ?? entry.fightActionId}`);
-	return icon ? <TwemojiIcon emoji={icon} size={size} /> : <Swords size={size} color={paletteColor(colors, fightCue(entry).color)} />;
+	return icon ? <TwemojiIcon emoji={icon} size={size} onColour={onColour} /> : <Swords size={size} color={paletteColor(colors, fightCue(entry).color)} />;
 }
 
 export function FightEventStory({ record }: { record: FightLogRecord }): ReactNode {

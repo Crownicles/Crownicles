@@ -297,7 +297,7 @@ function BubbleOf({
 			}
 		]}
 	>
-		<View style={past && styles.iconPast}><FightEventIcon entry={record.entry} size={blow.minor ? EMBLEM.minor : EMBLEM.major} /></View>
+		<View style={past && styles.iconPast}><FightEventIcon entry={record.entry} size={blow.minor ? EMBLEM.minor : EMBLEM.major} onColour={tone.loud} /></View>
 		<BubbleBody texts={texts} tone={tone} />
 		{figure ? <HitNumber figure={figure} small={blow.minor} tone={tone} settled={settled} /> : null}
 	</Animated.View>;

@@ -35,6 +35,7 @@ import {
 	FightPlayback, useFightPlayback
 } from "@/src/store/useFightPlayback";
 import { fighterDisplayName } from "@/src/display/Fight";
+import { leadsBackToArena } from "@/src/display/FightWayOut";
 import { i18n } from "@/src/translations/i18n";
 import { useFightSpeed } from "@/src/store/useFightSpeed";
 import { FightSpeed } from "@/src/display/FightMotion";
@@ -166,7 +167,7 @@ function closeLabel(introduction: FightIntroduction | null): string {
 	if (introduction?.opponent.monsterId) {
 		return i18n.t("app:adventure.continueReport");
 	}
-	return i18n.t(introduction?.friendly ? "app:common.back" : "app:battle.returnToArena");
+	return i18n.t(leadsBackToArena(introduction) ? "app:battle.returnToArena" : "app:common.back");
 }
 
 function FightFailure({

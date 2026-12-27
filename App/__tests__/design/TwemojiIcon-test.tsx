@@ -16,6 +16,8 @@ import {
 import {
 	ArrowRight, Cannon
 } from "@/src/design/FightIcons";
+import * as ThemeContext from "@/src/design/ThemeContext";
+import { THEME_PREFERENCES } from "@/src/design/ThemePreference";
 
 describe("action icons", () => {
 	it.each([ArrowRight, Cannon])("renders light strokes directly on a native SVG", async Icon => {
@@ -37,6 +39,26 @@ describe("action icons", () => {
 				})
 			])
 		}));
+	});
+});
+
+describe("dark drawings", () => {
+	it.each([
+		{
+			ground: "the night theme", onColour: false, tint: 0xffc1694f
+		},
+		{
+			ground: "a full color, light at night too", onColour: true, tint: undefined
+		}
+	])("take the shade that shows on $ground", async ({
+		onColour, tint
+	}) => {
+		jest.spyOn(ThemeContext, "useTheme").mockReturnValue({ scheme: THEME_PREFERENCES.DARK } as ReturnType<typeof ThemeContext.useTheme>);
+		await render(createElement(TwemojiIcon, {
+			emoji: "🐾", size: 20, onColour
+		}));
+		expect(screen.getByLabelText("🐾").props.tintColor).toEqual(tint);
+		jest.restoreAllMocks();
 	});
 });
 

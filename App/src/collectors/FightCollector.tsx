@@ -1,6 +1,7 @@
 import {
 	ReactNode, useEffect, useState
 } from "react";
+import { useRouter } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { FIGHT_DATA_KINDS } from "ws-packets/src/fromServer/collectors";
 import {
@@ -16,6 +17,7 @@ import {
 } from "@/src/store/GameEntities";
 import { useBigEventOutcome } from "@/src/collectors/ReportEventStore";
 import { FightLiveView } from "@/src/components/FightBattle";
+import { leadsBackToArena } from "@/src/display/FightWayOut";
 
 function useFightCompletion(fight: FightSnapshot): boolean {
 	const queryClient = useQueryClient();
@@ -67,12 +69,24 @@ function useOpenAfterStory(fight: FightSnapshot, endTime: number | undefined): v
 	]);
 }
 
+/** A fight taken up again after a restart lies over whatever tab the app opened on: leaving it goes where its button says. */
+function useLeaveFight({ introduction }: FightSnapshot): () => void {
+	const router = useRouter();
+	return (): void => {
+		if (leadsBackToArena(introduction)) {
+			router.navigate("/arena");
+		}
+		fightStore.reset();
+	};
+}
+
 export function FightSession(): ReactNode {
 	const fight = useFight();
 	const {
 		open, react, isAnswerPending
 	} = useCollectors();
 	const completed = useFightCompletion(fight);
+	const leave = useLeaveFight(fight);
 	const [toldId, setToldId] = useState<string | null>(null);
 	const collector = open.find(entry => entry.data.type === FIGHT_DATA_KINDS.ACTION && entry.data.data.fightId === fight.introduction?.fightId);
 	useOpenAfterStory(fight, collector?.endTime);
@@ -82,11 +96,11 @@ export function FightSession(): ReactNode {
 
 	// A fight holds the player until its end has been told, its last blow included: only its result or an error can be closed.
 	const over = completed && toldId === fight.introduction?.fightId || fight.error;
-	return <FullScreen onClose={fightStore.reset} kind={over ? FULL_SCREEN_KINDS.STANDARD : FULL_SCREEN_KINDS.BLOCKING}>
+	return <FullScreen onClose={leave} kind={over ? FULL_SCREEN_KINDS.STANDARD : FULL_SCREEN_KINDS.BLOCKING}>
 		<FightLiveView key={fight.introduction?.fightId} fight={fight} collector={collector} onChoose={(index): void => {
 			if (collector) {
 				react(collector.id, index);
 			}
-		}} submitting={collector ? isAnswerPending(collector.id) : false} onClose={fightStore.reset} onTold={(): void => setToldId(fight.introduction?.fightId ?? null)} />
+		}} submitting={collector ? isAnswerPending(collector.id) : false} onClose={leave} onTold={(): void => setToldId(fight.introduction?.fightId ?? null)} />
 	</FullScreen>;
 }

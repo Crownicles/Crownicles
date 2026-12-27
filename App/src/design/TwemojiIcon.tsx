@@ -73,18 +73,21 @@ function useRetries(): {
 }
 
 export function TwemojiIcon({
-	emoji, size, opacity = 1, verticalOffset = 0
+	emoji, size, opacity = 1, verticalOffset = 0, onColour = false
 }: {
 	emoji: string;
 	size: number;
 	opacity?: number;
 	verticalOffset?: number;
+
+	/** Drawn on a full color, light in the night theme too: the dark drawings show there as they are. */
+	onColour?: boolean;
 }): ReactElement {
 	const {
 		attempt, failed
 	} = useRetries();
 	const { scheme } = useTheme();
-	const tint = scheme === THEME_PREFERENCES.DARK ? NIGHT_TINTS[twemojiName(emoji)] : undefined;
+	const tint = scheme === THEME_PREFERENCES.DARK && !onColour ? NIGHT_TINTS[twemojiName(emoji)] : undefined;
 	return (
 		<Image
 			key={attempt}

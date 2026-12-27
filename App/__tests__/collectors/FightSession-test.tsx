@@ -1,5 +1,5 @@
 import {
-	act, render, screen
+	act, fireEvent, render, screen
 } from "@testing-library/react-native";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import { FightIntroductionRes } from "ws-packets/src/fromServer/fight/FightRes";
@@ -13,6 +13,8 @@ import {
 	fightStore, useFightHolds
 } from "@/src/store/FightStore";
 
+const mockNavigate = jest.fn();
+jest.mock("expo-router", () => ({ useRouter: (): object => ({ navigate: mockNavigate }) }));
 const mockOpen: { value: ReactionCollectorCreation[] } = { value: [] };
 jest.mock("@/src/collectors/CollectorsContext", () => ({ useCollectors: (): object => ({
 	open: mockOpen.value, react: jest.fn(), isAnswerPending: (): boolean => false
@@ -23,7 +25,7 @@ jest.mock("@/src/design/Sections", () => ({
 }));
 jest.mock("@/src/components/FightBattle", () => {
 	const { Text } = jest.requireActual<typeof import("react-native")>("react-native");
-	return { FightLiveView: (): React.ReactNode => <Text>battle</Text> };
+	return { FightLiveView: ({ onClose }: { onClose: () => void }): React.ReactNode => <Text onPress={onClose}>battle</Text> };
 });
 
 const TURN_MS = 120_000;
@@ -96,5 +98,39 @@ describe("the fight of an event", () => {
 		expect(screen.queryByText("battle")).toBeNull();
 		await act(async () => jest.advanceTimersByTime(2_000));
 		expect(screen.getByText("battle")).toBeTruthy();
+	});
+});
+
+describe("the way out of a fight", () => {
+	afterEach(async () => {
+		await act(async () => fightStore.reset());
+		mockNavigate.mockClear();
+	});
+
+	it.each([
+		{
+			name: "a duel to the arena, whatever tab the app opened on", opponent: { isSelf: false }, friendly: false, route: "/arena"
+		},
+		{
+			name: "a friendly fight to where it was asked", opponent: { isSelf: false }, friendly: true, route: null
+		},
+		{
+			name: "a boss to the road",
+			opponent: {
+				isSelf: false, monsterId: "veteran"
+			},
+			friendly: false,
+			route: null
+		}
+	])("leads from $name", async ({
+		opponent, friendly, route
+	}) => {
+		Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry").dispatch(FightIntroductionRes.wireName, { introduction: {
+			fightId: "duel", initiator: { isSelf: true }, opponent, friendly, initiatorActions: [], opponentActions: []
+		} });
+		await render(<FightSession />);
+		await fireEvent.press(screen.getByText("battle"));
+		expect(screen.queryByText("battle")).toBeNull();
+		expect(mockNavigate.mock.calls).toEqual(route ? [[route]] : []);
 	});
 });
