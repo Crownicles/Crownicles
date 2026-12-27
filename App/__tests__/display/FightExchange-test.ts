@@ -149,6 +149,19 @@ describe("what a blow is told as", () => {
 		});
 		expect(fightConsequences(entry).map(({ text }) => text)).toEqual([told]);
 	});
+	it.each([
+		{
+			bearer: "the player", isSelf: true
+		},
+		{
+			bearer: "the opponent", isSelf: false
+		}
+	])("tells the breath $bearer loses under water as their own, although Core lists it as dealt", ({ isSelf }) => {
+		const { entry } = record({
+			fighter: { isSelf }, fightActionId: "submerged", status: "active", fightActionEffectDealt: { breath: -2 }
+		});
+		expect(fightConsequences(entry)[0].text).toBe("commands:fight.actions.fightActionEffects.self.breath");
+	});
 	it("tells what a state takes as dealt, in the bubble of the fighter across", () => {
 		const { entry } = record({
 			fighter: { isSelf: false }, fightActionId: "poisoned", status: "active", fightActionEffectDealt: { damages: 17 }

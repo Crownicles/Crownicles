@@ -144,13 +144,18 @@ function effectText(key: string, {
 	return touchesPlayer && PLAYER_VALUES.has(key) ? i18n.t(`app:battle.yours.${key}`, values) : wording("opponent");
 }
 
-function effectLines(effect: FightEffect | undefined, side: EffectSide, actor: EffectReading): FightConsequence[] {
+/** A state only ever touches the fighter who bears it, although Core lists part of what it does among what they deal. */
+type EffectSource = EffectReading & { isState: boolean };
+
+function effectLines(effect: FightEffect | undefined, side: EffectSide, {
+	isState, ...actor
+}: EffectSource): FightConsequence[] {
 	if (!effect) {
 		return [];
 	}
 	return Object.entries(effect).flatMap(([key, value]): FightConsequence[] => {
 		const reading: EffectReading = {
-			...actor, touchesPlayer: side === "self" || key === REFLECTED_DAMAGES ? actor.touchesPlayer : !actor.touchesPlayer
+			...actor, touchesPlayer: isState || side === "self" || key === REFLECTED_DAMAGES ? actor.touchesPlayer : !actor.touchesPlayer
 		};
 		const common = {
 			id: `${side}-${key}`, tone: EFFECT_TONES[key] ?? "neutral", ...EFFECT_ICONS[key] ? { iconPath: EFFECT_ICONS[key] } : {}
@@ -210,25 +215,15 @@ function withAffectionShare(consequence: FightConsequence, shares: AffectionShar
 		: consequence;
 }
 
-/** The damage of an alteration is suffered by the fighter it is told of, although Core lists it among what they deal. */
-function alterationLines(entry: FightLogEntry, bearer: EffectReading): FightConsequence[] {
-	const damages = entry.fightActionEffectDealt?.damages;
-	return effectLines(entry.fightActionEffectDealt, "opponent", bearer).map(consequence => damages && consequence.id === "opponent-damages"
-		? {
-			...consequence, text: effectText("damages", bearer, { amount: damages })
-		}
-		: consequence);
-}
-
 /**
  * In the order of the Discord history: effects received by the actor, then effects dealt to its target.
  * They are told by the actor, except in the bubble of the fighter across when a state gnaws its bearer.
  */
 export function fightConsequences(entry: FightLogEntry, toldByPlayer = entry.fighter.isSelf): FightConsequence[] {
-	const actor: EffectReading = {
-		touchesPlayer: entry.fighter.isSelf, toldByPlayer
+	const source: EffectSource = {
+		touchesPlayer: entry.fighter.isSelf, toldByPlayer, isState: isAlterationEntry(entry)
 	};
-	return [...effectLines(entry.fightActionEffectReceived, "self", actor), ...isAlterationEntry(entry) ? alterationLines(entry, actor) : effectLines(entry.fightActionEffectDealt, "opponent", actor)]
+	return [...effectLines(entry.fightActionEffectReceived, "self", source), ...effectLines(entry.fightActionEffectDealt, "opponent", source)]
 		.map(consequence => withAffectionShare(consequence, entry.affectionShares));
 }
 

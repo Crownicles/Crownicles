@@ -38,12 +38,12 @@ function healLater(inDebt: boolean, onIsland: boolean): string {
 
 /** Why the player should heal before going further, and how. */
 function healthAlertStory(alert: HealthAlert, {
-	endMap, debt, energy
+	endMap, debt, energy, isOnBoat
 }: ReportTravelSummaryRes): string {
 	const heals = healsInReach(alert, endMap.id);
 	return heals.length > 0
 		? i18n.t("commands:report.healthAlert.lowHealthWithHeals", { heals: heals.join("\n") })
-		: healLater(Boolean(debt), energy.show);
+		: healLater(Boolean(debt), energy.show && !isOnBoat);
 }
 
 /** A death that threatens, told before the player decides to go on. */

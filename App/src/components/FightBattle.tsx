@@ -220,7 +220,7 @@ function FightJournal({
 		caption={i18n.t("app:arena.eyebrow")}
 		title={i18n.t("app:arena.log")}
 		onClose={onClose}
-	><SheetScrollView startAtEnd style={[styles.journal, { maxHeight: height * 0.6 }]} testID="fight-journal-scroll">{resumed ? <Note>{i18n.t("app:battle.resumed")}</Note> : null}<FightLog entries={entries} /></SheetScrollView></QuestionSheet>;
+	><SheetScrollView startAtEnd style={[styles.journal, { maxHeight: height * 0.6 }]} testID="fight-journal-scroll">{resumed ? <Note>{i18n.t("app:battle.resumed")}</Note> : null}{resumed && entries.length === 0 ? null : <FightLog entries={entries} />}</SheetScrollView></QuestionSheet>;
 }
 
 /** Measures the room the battle really has, so the layout adapts to the device instead of guessing. */
