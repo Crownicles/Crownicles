@@ -10,6 +10,7 @@ import {
 import {
 	FIXED_FRAME_TEXT_SCALE, Theme
 } from "@/src/design/Theme";
+import { spokenAmount } from "@/src/display/Units";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import { requestReportView } from "@/src/store/useReportActions";
@@ -132,11 +133,12 @@ function Vital({
 	color: string;
 }): ReactNode {
 	const styles = useStyles();
+	const amount = `${formatNumber(current)} / ${formatNumber(max)}`;
 	return (
-		<View style={styles.vital}>
+		<View style={styles.vital} accessible accessibilityLabel={label} accessibilityValue={{ text: amount }}>
 			<View style={styles.vitalHead}>
 				<EmojiLabel emoji={icon} text={label} textStyle={styles.vitalLabel} size={Theme.fontSize.vitalLabel} />
-				<Text style={styles.vitalValue} maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE}>{`${formatNumber(current)} / ${formatNumber(max)}`}</Text>
+				<Text style={styles.vitalValue} maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE}>{amount}</Text>
 			</View>
 			<View style={styles.track}>
 				<View style={[
@@ -157,7 +159,7 @@ function Chip({
 }): ReactNode {
 	const styles = useStyles();
 	return (
-		<View style={styles.chip}>
+		<View style={styles.chip} accessible accessibilityLabel={spokenAmount(value, unit)}>
 			<EmojiLabel emoji={AppIcons.getIcon(`unitValues.${unit}`)} text={formatNumber(value)} textStyle={styles.chipText} size={Theme.fontSize.caption} />
 		</View>
 	);
@@ -167,7 +169,7 @@ function Chip({
 function Score({ score }: { score: number }): ReactNode {
 	const styles = useStyles();
 	return (
-		<View style={styles.score} testID="vitals-score">
+		<View style={styles.score} accessible accessibilityLabel={i18n.t("app:vitals.points")} accessibilityValue={{ text: formatNumber(score) }} testID="vitals-score">
 			<Text style={styles.vitalLabel} maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE}>{i18n.t("app:vitals.points")}</Text>
 			<EmojiLabel emoji={AppIcons.getIcon("unitValues.score")} text={formatNumber(score)} textStyle={styles.scoreValue} size={Theme.fontSize.rowTitle} />
 		</View>
