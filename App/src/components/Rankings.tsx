@@ -61,6 +61,7 @@ const RANKING_UNITS: Record<TopDataType, string> = {
 const PODIUM_LAST_RANK = 3;
 
 const useStyles = createStyles(colors => ({
+	found: { marginTop: Theme.spacing.lg },
 	entry: {
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md, minHeight: 64, paddingVertical: Theme.spacing.md, paddingHorizontal: Theme.spacing.md, borderLeftWidth: 3, borderLeftColor: "transparent"
 	},
@@ -440,12 +441,15 @@ function BoardsWithSearch({
 }: {
 	minLength: number; children: ReactNode;
 }): ReactNode {
+	const styles = useStyles();
 	const {
 		text, state, type, retry
 	} = usePlayerSearch(PLAYER_SEARCH_PURPOSES.PROFILE, minLength);
 	return <>
 		<SearchField label={i18n.t("app:playerSearch.find")} value={text} onChangeText={type} maxLength={MAX_NAME_LENGTH} onSubmitEditing={retry} />
-		{state.status === "idle" ? children : <PlayerResults state={state} onRetry={retry} row={(player): ReactNode => <FoundProfile key={player.playerRef} player={player} />} />}
+		{state.status === "idle"
+			? children
+			: <View style={styles.found}><PlayerResults state={state} onRetry={retry} row={(player): ReactNode => <FoundProfile key={player.playerRef} player={player} />} /></View>}
 	</>;
 }
 
