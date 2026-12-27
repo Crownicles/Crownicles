@@ -148,6 +148,9 @@ export type additionalShopData = {
 	// Whether the player has a side mission the mission swap can replace
 	hasMissionToSkip?: boolean;
 
+	// Whether the player has a pet the veterinarian can examine
+	hasPet?: boolean;
+
 	apothecary?: ApothecaryShopData;
 };
 

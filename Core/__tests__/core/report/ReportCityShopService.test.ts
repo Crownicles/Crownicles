@@ -459,7 +459,8 @@ describe("gem shops", () => {
 		const options = await openShop("veterinarian", getCity("seawynne"));
 
 		expect(itemsOf(options)).toEqual([["services", [ShopItemType.LOVE_POINTS_VALUE]]]);
-		expect(options.additionalShopData).toEqual({ currency: ShopCurrency.GEM });
+		expect(options.additionalShopData).toMatchObject({ currency: ShopCurrency.GEM });
+		expect(options.additionalShopData).toHaveProperty("hasPet");
 	});
 });
 

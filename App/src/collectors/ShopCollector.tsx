@@ -192,12 +192,17 @@ function quantityLabel(offer: ShopOffer): string {
 	return i18n.t("app:city.shop.amount", { amount: offer.reaction.data.amount });
 }
 
-/** What an article needs besides its price: a mission to swap, or room for a plant. */
+/** What an article needs besides its price: a mission to swap, a pet to examine, or room for a plant. */
 function needLock(article: ShopArticle, { additionalShopData }: ShopData): Lock | undefined {
 	const key = shopItemKey({ shopItemId: article.shopItemId });
 	if (key === "skipMission" && additionalShopData?.hasMissionToSkip === false) {
 		return {
 			reason: i18n.t("commands:missionsshop.error.noMissionToSkip"), icon: CircleAlert
+		};
+	}
+	if (key === "lovePointsValue" && additionalShopData?.hasPet === false) {
+		return {
+			reason: i18n.t("app:city.checkup.noPet"), icon: CircleAlert
 		};
 	}
 	return additionalShopData?.weeklyPlantsFit?.[WEEKLY_PLANT_TIERS.indexOf(key)] === false

@@ -23,7 +23,7 @@ jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 
 /** Positions in Lib's ShopItemType enum. */
 const SHOP_ITEMS = {
-	DAILY_POTION: 0, RANDOM_ITEM: 1, MONEY_MOUTH_BADGE: 5, SKIP_MISSION: 13, WEEKLY_PLANT_TIER_1: 21, WOOD_COMMON_BUNDLE: 25
+	DAILY_POTION: 0, RANDOM_ITEM: 1, MONEY_MOUTH_BADGE: 5, SKIP_MISSION: 13, LOVE_POINTS_VALUE: 14, WEEKLY_PLANT_TIER_1: 21, WOOD_COMMON_BUNDLE: 25
 } as const;
 const RANDOM_ITEM_PRICE = 2_500;
 
@@ -153,6 +153,15 @@ describe("city shop", () => {
 			}
 		], { hasMissionToSkip: false }));
 		expect(screen.getByText("Vous n'avez aucune mission à passer !")).toBeTruthy();
+	});
+
+	it("does not sell a check-up to a player without a pet", async () => {
+		await renderShop(shop(100, [
+			{
+				shopItemId: SHOP_ITEMS.LOVE_POINTS_VALUE, shopCategoryId: "services", amount: 1, price: 3
+			}
+		], { hasPet: false }));
+		expect(screen.getByText("Aucun familier à ausculter")).toBeTruthy();
 	});
 
 	it("does not sell a plant to a player with no room for it", async () => {

@@ -701,6 +701,7 @@ describe("AdventureCollector", () => {
 
 		expect(screen.getByText("commands:report.tokenMerchant.title")).toBeTruthy();
 		expect(screen.getByText("commands:report.tokenMerchant.description")).toBeTruthy();
+		expect(screen.getByText("app:collector.timeLeft")).toBeTruthy();
 		await fireEvent.press(screen.getAllByText("commands:report.tokenMerchant.buyButton")[0]);
 		expect(onChoose).not.toHaveBeenCalled();
 		expect(screen.getByText("app:adventure.tokens.fields.remainingMoney")).toBeTruthy();

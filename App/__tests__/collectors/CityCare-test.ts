@@ -109,6 +109,16 @@ describe("care in the city", () => {
 		}))).toEqual([expect.objectContaining({ view: "homeBed" })]);
 	});
 
+	it("says how long before the bed can be used again, as the home does", () => {
+		expect(careNavigation(injured({
+			home: { owned: { hasBed: true } } as CityMobileSnapshot["home"], innCooldowns: { roomAvailableAt: 1_900_000_000_000 }
+		}))).toEqual([
+			expect.objectContaining({
+				view: "homeBed", restsUntil: 1_900_000_000_000
+			})
+		]);
+	});
+
 	it("leads each remedy to where the city gives it: the player's own bed first, the inn for a meal", () => {
 		const snapshot = injured({
 			inns: [{ innId: "goldenInn" }], home: { owned: { hasBed: true } } as CityMobileSnapshot["home"]

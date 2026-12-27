@@ -31,6 +31,9 @@ declare module "../ReactionCollectorProtocol" {
 
 				/** False when the mission swap would find nothing to replace; a server of before it does not tell. */
 				hasMissionToSkip?: boolean;
+
+				/** False when the veterinarian would have no pet to examine; a server of before it does not tell. */
+				hasPet?: boolean;
 				apothecary?: {
 
 					/** Absent for the renowned adventurers, who buy without limit. */

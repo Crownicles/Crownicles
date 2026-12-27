@@ -489,7 +489,15 @@ export function groupCityEntries(entries: CityEntry[], options: CityGroupingOpti
 /** The bed of the player, when a night there would do them good. */
 function careBeds(snapshot: CityMobileSnapshot | undefined): CityListItem[] {
 	const bedHelps = missingHealth(snapshot) > 0 || bedCuresAffection(snapshot);
-	return bedHelps && snapshot?.home?.owned?.hasBed ? [navigationItem("homeBed", "care-bed")] : [];
+	if (!bedHelps || !snapshot?.home?.owned?.hasBed) {
+		return [];
+	}
+	const restsUntil = snapshot.innCooldowns?.roomAvailableAt;
+	return [
+		{
+			...navigationItem("homeBed", "care-bed"), ...restsUntil === undefined ? {} : { restsUntil }
+		}
+	];
 }
 
 /** The inns of the city, closed to a player whose money a debt freezes. */

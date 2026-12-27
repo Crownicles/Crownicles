@@ -17,7 +17,9 @@ import {
 import { extraDamageStory } from "@/src/display/Affections";
 import { formatDurationMinutes } from "@/src/display/ItemEffects";
 import { choiceWarnings } from "@/src/collectors/ChoiceWarnings";
-import { CollectorChoices } from "@/src/collectors/CollectorPrompt";
+import {
+	CollectorChoices, useSecondsLeft
+} from "@/src/collectors/CollectorPrompt";
 import { CityCollector } from "@/src/collectors/CityCollector";
 import {
 	BuyCategorySlotCollector, ShopCollector, SkipMissionCollector
@@ -38,6 +40,7 @@ import {
 } from "@/src/design/Primitives";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
+import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
 import { i18n } from "@/src/translations/i18n";
 import { joinParagraphs } from "@/src/display/Paragraphs";
 import {
@@ -216,6 +219,7 @@ function TokenMerchantCollector({
 }): ReactNode {
 	const [openAmount, setOpenAmount] = useState<number>();
 	const pseudo = usePlayerPseudo();
+	const secondsLeft = useSecondsLeft(collector.endTime);
 	if (collector.data.type !== REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT) {
 		return null;
 	}
@@ -248,6 +252,7 @@ function TokenMerchantCollector({
 					</Button>
 				</ButtonRow>
 				: null}
+			<ReplyCountdown secondsLeft={secondsLeft} pending={submitting} />
 		</Screen>
 	);
 }

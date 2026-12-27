@@ -557,7 +557,8 @@ export async function openVeterinarian({
 		cityId: city.id,
 		shopId,
 		additionalShopData: {
-			currency: ShopCurrency.GEM
+			currency: ShopCurrency.GEM,
+			hasPet: player.petId !== null
 		},
 		onClose
 	});
