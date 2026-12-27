@@ -308,7 +308,7 @@ function renderSubmenuView({
 }
 
 function cityCollectorView({
-	collector, model, snapshot, gardenOnly, gardenCloseIndex, steps, choose, navigate, enter, back, deep, tool, locked, locationName, locationDescription, mapIcon, submitting, scroll
+	collector, model, snapshot, gardenOnly, gardenCloseIndex, steps, choose, navigate, enter, leave, deep, tool, locked, locationName, locationDescription, mapIcon, submitting, scroll
 }: {
 	collector: CityMenuData;
 	scroll: ScrollPlace;
@@ -322,7 +322,7 @@ function cityCollectorView({
 
 	/** From the list of the city, a place takes the one shown beside it. */
 	enter: (item: CityNavigationItem) => void;
-	back: () => void;
+	leave: (key: string) => void;
 
 	/** The page shown was opened from another one. */
 	deep: boolean;
@@ -351,7 +351,7 @@ function cityCollectorView({
 				view, innId, key
 			}, index) => <CoveredPage key={key} over covered={index < steps.length - 1}>
 				{renderSubmenuView({
-					submenu: view, innId, model, collector, snapshot, choose, navigate, back, locked
+					submenu: view, innId, model, collector, snapshot, choose, navigate, back: (): void => leave(key), locked
 				})}
 			</CoveredPage>)
 			: null)}
@@ -370,7 +370,9 @@ type SubmenuStep = {
 
 type CityNavigation = {
 	submenu: CitySubmenu | null;
-	back: () => void;
+
+	/** Closes that very page: another one may have opened over it while it was sliding away. */
+	leave: (key: string) => void;
 	innId: string | undefined;
 	navigate: (item: CityNavigationItem) => void;
 	enter: (item: CityNavigationItem) => void;
@@ -403,7 +405,7 @@ export function useCityNavigation(careNeeded = true): CityNavigation {
 	const current = trail.at(-1);
 	return {
 		submenu: current?.view ?? null,
-		back: (): void => setTrail(trail.slice(0, -1)),
+		leave: (key): void => setTrail(opened => opened.filter(step => step.key !== key)),
 		innId: current?.innId,
 		navigate: openFrom(trail),
 		enter: openFrom([]),
@@ -436,7 +438,7 @@ export function CityMenu({
 	onLeaveTool?: () => void;
 }): ReactNode {
 	const {
-		back, navigate, enter, deep, steps
+		leave, navigate, enter, deep, steps
 	} = useCityNavigation(collector.data.type !== CITY_DATA_KINDS.CITY || needsCare(collector.data.data.snapshot));
 	const scroll = useKeptScroll(collector.data.type === CITY_DATA_KINDS.CITY ? collector.data.data.mapLocationId.toString() : "");
 	const locked = submitting;
@@ -481,7 +483,7 @@ export function CityMenu({
 		choose,
 		navigate,
 		enter: enterPlace,
-		back,
+		leave,
 		deep,
 		tool,
 		locked,

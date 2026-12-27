@@ -13,7 +13,23 @@ function item(view: CityNavigationItem["view"]): CityNavigationItem {
 	};
 }
 
+/** Closes the page on top, as its back button does. */
+function leaveLast(navigation: ReturnType<typeof useCityNavigation>): void {
+	navigation.leave(navigation.steps.at(-1)?.key ?? "");
+}
+
 describe("city navigation", () => {
+	it("closes the page which slid away, not the one opened over it meanwhile", async () => {
+		const { result } = await renderHook(() => useCityNavigation());
+		await act(() => result.current.navigate(item("care")));
+		const {
+			leave, steps: [care]
+		} = result.current;
+		await act(() => result.current.navigate(item("inn")));
+		await act(() => leave(care.key));
+		expect(result.current.steps.map(step => step.view)).toEqual(["inn"]);
+	});
+
 	it("goes back from a home room to the home, then to the city", async () => {
 		const { result } = await renderHook(() => useCityNavigation());
 		await act(() => result.current.navigate(item("home")));
@@ -22,9 +38,9 @@ describe("city navigation", () => {
 
 		// The home stays drawn under the page which slides over it, then away from it.
 		expect(result.current.steps.map(step => step.view)).toEqual(["home", "homeUpgrade"]);
-		await act(() => result.current.back());
+		await act(() => leaveLast(result.current));
 		expect(result.current.submenu).toBe("home");
-		await act(() => result.current.back());
+		await act(() => leaveLast(result.current));
 		expect(result.current.submenu).toBeNull();
 	});
 
@@ -40,7 +56,7 @@ describe("city navigation", () => {
 
 		// Under another name, the inn would be a new page, and come in again.
 		expect(result.current.steps.map(step => step.key)).toEqual([inn.key]);
-		await act(() => result.current.back());
+		await act(() => leaveLast(result.current));
 		expect(result.current.submenu).toBeNull();
 		await act(() => result.current.navigate(item("blacksmith")));
 		expect(result.current.submenu).toBe("blacksmith");
@@ -54,7 +70,7 @@ describe("city navigation", () => {
 		await act(() => result.current.enter(item("blacksmith")));
 		expect(result.current.submenu).toBe("blacksmith");
 		expect(result.current.deep).toBe(false);
-		await act(() => result.current.back());
+		await act(() => leaveLast(result.current));
 		expect(result.current.submenu).toBeNull();
 	});
 });

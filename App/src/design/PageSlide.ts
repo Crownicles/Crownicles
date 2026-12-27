@@ -8,7 +8,7 @@ import { useReducedMotion } from "@/src/store/useReducedMotion";
 
 /** The one of the pages iOS pushes itself, which open beside these. */
 const PUSH_SPRING = {
-	stiffness: 1_000, damping: 500, mass: 3, overshootClamping: true, restDisplacementThreshold: 1, restSpeedThreshold: 1, useNativeDriver: true
+	stiffness: 1_000, damping: 500, mass: 3, overshootClamping: true, restDisplacementThreshold: 10, restSpeedThreshold: 10, useNativeDriver: true
 } as const;
 const SWEEP_DURATION = 170;
 
