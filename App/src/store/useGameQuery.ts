@@ -9,6 +9,7 @@ import { GameAnswer } from "@/src/networking/GameClient";
 import {
 	gameKey, GameEntity
 } from "@/src/store/GameEntities";
+import { isGamePaused } from "@/src/display/CommandRejection";
 import { AppConstants } from "@/src/AppConstants";
 
 export type RequestState<Answer extends FromServerPacket> =
@@ -38,6 +39,11 @@ export class GameRequestTimeout extends Error {
 	public constructor() {
 		super("The server did not answer in time");
 	}
+}
+
+/** A paused game is asked again until it answers: nothing else would tell the screen it is back. */
+export function gamePauseRetry<Answer extends FromServerPacket>({ state }: { state: { data?: SettledAnswer<Answer> | undefined } }): number | false {
+	return state.data?.kind === "rejected" && isGamePaused(state.data.packet.rejection) ? AppConstants.GAME_PAUSE_RETRY_TIME : false;
 }
 
 function isGameStateOutdated(dataUpdatedAt: number | undefined): boolean {
@@ -79,7 +85,8 @@ export function useGameQuery<Answer extends FromServerPacket>(
 				throw new GameRequestTimeout();
 			}
 			return answer;
-		}
+		},
+		refetchInterval: gamePauseRetry
 	});
 
 	/*

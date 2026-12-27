@@ -9,7 +9,7 @@ import {
 } from "@/src/networking/GameClient";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import {
-	GameRequestTimeout, RequestState
+	gamePauseRetry, GameRequestTimeout, RequestState
 } from "@/src/store/useGameQuery";
 import { gameServicesStore } from "@/src/gameServices/GameServices";
 
@@ -63,7 +63,8 @@ function rankingState(selection: RankingSelection, answer: RankingAnswer): Reque
 export function useRankings(selection: RankingSelection): RequestState<TopRes> {
 	const query = useQuery({
 		queryKey: [GAME_ENTITIES.RANKINGS, selection],
-		queryFn: () => fetchRankings(selection)
+		queryFn: () => fetchRankings(selection),
+		refetchInterval: gamePauseRetry
 	});
 	if (query.isPending) {
 		return { status: "loading" };

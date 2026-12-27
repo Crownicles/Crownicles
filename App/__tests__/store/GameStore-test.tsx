@@ -20,6 +20,11 @@ import {
 } from "@/src/store/GameQueryProvider";
 import { useReportView } from "@/src/store/useReportActions";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
+import { AppConstants } from "@/src/AppConstants";
+import {
+	COMMAND_REJECTIONS, UNAVAILABILITY_CAUSES
+} from "ws-packets/src/objects/CommandRejection";
+import { CommandRejected } from "ws-packets/src/fromServer/common/CommandRejected";
 import { AuthStateEnum } from "@/src/authentication/AuthStateEnum";
 
 /**
@@ -117,6 +122,55 @@ describe("game state store", () => {
 
 		// Waiting for the second answer to land leaves no request in flight for the next test
 		await waitFor(() => expect(screen.getByText("Rocky 2")).toBeTruthy());
+	});
+
+	it.each([
+		{
+			cause: UNAVAILABILITY_CAUSES.RESET, comesBack: true
+		},
+		{
+			cause: UNAVAILABILITY_CAUSES.SEASON_END, comesBack: true
+		},
+		{
+			cause: UNAVAILABILITY_CAUSES.MAINTENANCE, comesBack: true
+		},
+		{
+			cause: UNAVAILABILITY_CAUSES.BANNED, comesBack: false
+		}
+	])("comes back by itself once the game does, not from a lasting refusal ($cause)", async ({
+		cause, comesBack
+	}) => {
+		jest.useFakeTimers();
+		try {
+			let paused = true;
+			const readProfile = jest.fn((): Promise<GameAnswer<ProfileRes>> => Promise.resolve(paused
+				? {
+					kind: "rejected",
+					packet: Object.assign(new CommandRejected(), { rejection: {
+						type: COMMAND_REJECTIONS.UNAVAILABLE, cause
+					} })
+				}
+				: {
+					kind: "answer", packet: aProfile("Rocky")
+				}));
+			await renderWithGameQuery(<ProfileReader readProfile={readProfile} />);
+			await waitFor(() => expect(screen.getByText("failed")).toBeTruthy());
+			paused = false;
+			await act(async () => {
+				await jest.advanceTimersByTimeAsync(AppConstants.GAME_PAUSE_RETRY_TIME);
+			});
+			expect(screen.getByText(comesBack ? "Rocky" : "failed")).toBeTruthy();
+
+			// Once answered, the screen no longer asks.
+			const calls = readProfile.mock.calls.length;
+			await act(async () => {
+				await jest.advanceTimersByTimeAsync(4 * AppConstants.GAME_PAUSE_RETRY_TIME);
+			});
+			expect(readProfile).toHaveBeenCalledTimes(calls);
+		}
+		finally {
+			jest.useRealTimers();
+		}
 	});
 
 	it("keeps serving the cached answer when the screen regains focus right away", async () => {

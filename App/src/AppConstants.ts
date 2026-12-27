@@ -20,6 +20,9 @@ export abstract class AppConstants {
 	// How long a cached entity is served without asking the server again, when no action invalidated it
 	static readonly GAME_STATE_STALE_TIME = 30000; // 30 seconds
 
+	// How often a screen asks again while the whole game is paused, so that it comes back by itself
+	static readonly GAME_PAUSE_RETRY_TIME = 15000; // 15 seconds
+
 	// Quantities the guild food shop offers at a tap, as Discord does; the amount filling the storage is added to them
 	static readonly GUILD_FOOD_QUICK_AMOUNTS = [
 		1,

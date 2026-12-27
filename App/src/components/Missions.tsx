@@ -24,7 +24,7 @@ import {
 } from "@/src/store/useGameQuery";
 import { useGameDeadline } from "@/src/store/useGameDeadline";
 import {
-	Button, ButtonRow, EmptyState, Note, SectionHeader
+	EmptyState, Note, SectionHeader
 } from "@/src/design/Primitives";
 import {
 	EntryRow, ExpandableList, useSectionStyles
@@ -33,6 +33,7 @@ import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { AppIcons } from "@/src/AppIcons";
 import { ONBOARDING_MISSION_IDS } from "ws-packets/src/objects/Onboarding";
 import { gameRules } from "@/src/rules/GameRules";
+import { GameQueryContent } from "@/src/components/GameQueryContent";
 import { i18n } from "@/src/translations/i18n";
 import { joinFacts } from "@/src/display/Facts";
 import {
@@ -306,7 +307,6 @@ function MissionsViews({
 }
 
 export function Missions(): ReactNode {
-	const queryClient = useQueryClient();
 	const now = useCurrentTime(CLOCK_INTERVALS.MINUTE_MS);
 	const state = useMissions();
 
@@ -321,10 +321,7 @@ export function Missions(): ReactNode {
 		return <EmptyState>{i18n.t("app:common.loading")}</EmptyState>;
 	}
 	if (state.status === "failed") {
-		return <>
-			<EmptyState>{i18n.t("app:common.error")}</EmptyState>
-			<ButtonRow><Button onPress={(): void => { queryClient.invalidateQueries({ queryKey: gameKey(GAME_ENTITIES.MISSIONS) }).catch(console.error); }}>{i18n.t("app:common.retry")}</Button></ButtonRow>
-		</>;
+		return <GameQueryContent state={state} entity={GAME_ENTITIES.MISSIONS}>{(): ReactNode => null}</GameQueryContent>;
 	}
 	if (state.status === "empty") {
 		return <EmptyState>{i18n.t("app:profile.notFound")}</EmptyState>;

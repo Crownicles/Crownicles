@@ -1,8 +1,5 @@
 import { ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-	COMMAND_REJECTIONS, UNAVAILABILITY_CAUSES
-} from "ws-packets/src/objects/CommandRejection";
 import { FromServerPacket } from "ws-packets/src/fromServer/FromServerPacket";
 import { RequestState } from "@/src/store/useGameQuery";
 import {
@@ -11,7 +8,9 @@ import {
 import {
 	Button, ButtonRow, EmptyState, Note
 } from "@/src/design/Primitives";
-import { commandRejectionMessage } from "@/src/display/CommandRejection";
+import {
+	commandRejectionMessage, mayPass
+} from "@/src/display/CommandRejection";
 import { i18n } from "@/src/translations/i18n";
 
 export function GameQueryContent<Answer extends FromServerPacket>({
@@ -31,8 +30,8 @@ export function GameQueryContent<Answer extends FromServerPacket>({
 	}
 	const { rejection } = state;
 
-	// The game itself refuses: asking again would change nothing. A failure of the server may pass.
-	if (rejection && !(rejection.type === COMMAND_REJECTIONS.UNAVAILABLE && rejection.cause === UNAVAILABILITY_CAUSES.INTERNAL)) {
+	// The game itself refuses: asking again would change nothing.
+	if (rejection && !mayPass(rejection)) {
 		return <Note>{commandRejectionMessage(rejection)}</Note>;
 	}
 	return <>

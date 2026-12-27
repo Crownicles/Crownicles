@@ -51,6 +51,22 @@ const UNAVAILABILITY_TEXTS: Record<UnavailabilityCause, string> = {
 	[UNAVAILABILITY_CAUSES.INTERNAL]: "app:requirements.internal"
 };
 
+const GAME_PAUSES: ReadonlySet<UnavailabilityCause> = new Set([
+	UNAVAILABILITY_CAUSES.MAINTENANCE,
+	UNAVAILABILITY_CAUSES.RESET,
+	UNAVAILABILITY_CAUSES.SEASON_END
+]);
+
+/** The game is paused for everyone and comes back by itself, without anything for the player to do. */
+export function isGamePaused(rejection: CommandRejection): boolean {
+	return rejection.type === COMMAND_REJECTIONS.UNAVAILABLE && GAME_PAUSES.has(rejection.cause);
+}
+
+/** Whether asking the same thing again may be answered: a pause ends and a failure of the server may pass, a rule of the game does not. */
+export function mayPass(rejection: CommandRejection): boolean {
+	return isGamePaused(rejection) || rejection.type === COMMAND_REJECTIONS.UNAVAILABLE && rejection.cause === UNAVAILABILITY_CAUSES.INTERNAL;
+}
+
 export function commandRejectionMessage(rejection: CommandRejection): string {
 	switch (rejection.type) {
 		case COMMAND_REJECTIONS.LEVEL: return i18n.t("app:requirements.level", { level: rejection.requiredLevel });
