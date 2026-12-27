@@ -86,15 +86,15 @@ describe("item details before a decision", () => {
 		expect(screen.queryByTestId("item-details")).toBeNull();
 	});
 
-	it("lists an item with its held-back figure struck out, except where it is only stored", () => {
-		expect(inventoryItemDetails(WEAPON)).toContain("~~30~~ 25");
-		expect(inventoryItemDetails(WEAPON)).not.toContain("~~3~~");
+	it("lists an item with the full value of a held-back figure under a lock, except where it is only stored", () => {
+		expect(inventoryItemDetails(WEAPON)).toContain("25\u00a0(🔒\u00a030)");
+		expect(inventoryItemDetails(WEAPON)).not.toContain("(🔒\u00a03)");
 		const stored = inventoryItemDetails(WEAPON, ITEM_FIGURES.OWN);
 		expect(stored).toContain("30");
-		expect(stored).not.toContain("~~");
+		expect(stored).not.toContain("🔒");
 	});
 
-	it("strikes out the full figure in both columns of a comparison, so a gain hidden by the level shows (#5303)", async () => {
+	it("tells the full figure in both columns of a comparison, so a gain hidden by the level shows (#5303)", async () => {
 		await render(<ItemDetails
 			item={{
 				...WEAPON,
@@ -104,13 +104,13 @@ describe("item details before a decision", () => {
 			}}
 			reference={WEAPON}
 		/>);
-		expect(screen.getByText("30")).toBeTruthy();
-		expect(screen.getByText("40")).toBeTruthy();
+		expect(screen.getByText(/30\)/u)).toBeTruthy();
+		expect(screen.getByText(/40\)/u)).toBeTruthy();
 		expect(screen.getByLabelText("30, limité à 25 par votre niveau")).toBeTruthy();
 		expect(screen.getByLabelText("40, limité à 25 par votre niveau")).toBeTruthy();
 	});
 
-	it("shows only the statistics the item gives, the capped value struck out as Discord does", async (): Promise<void> => {
+	it("shows only the statistics the item gives, the full value of a capped one under a lock as Discord does", async (): Promise<void> => {
 		await render(<ItemDetails item={{
 			...WEAPON,
 			speed: {
@@ -120,7 +120,7 @@ describe("item details before a decision", () => {
 		expect(screen.getByText("Attaque")).toBeTruthy();
 		expect(screen.queryByText("Vitesse")).toBeNull();
 		expect(screen.getByText("25")).toBeTruthy();
-		expect(screen.getByText("30")).toHaveStyle({ textDecorationLine: "line-through" });
+		expect(screen.getByText(/30\)/u)).toBeTruthy();
 		expect(screen.getByText("3")).toBeTruthy();
 	});
 

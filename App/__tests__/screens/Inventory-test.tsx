@@ -168,7 +168,7 @@ describe("inventory views", () => {
 		expect(screen.getByText("1 / 2")).toBeTruthy();
 		expect(screen.getAllByText("0 / 0")).toHaveLength(3);
 	});
-	it("formats large capped statistics, the full value struck out in the row and in the details", async () => {
+	it("formats large capped statistics, the full value under a lock in the row and in the details", async () => {
 		const data = inventory();
 		data.weapon.attack = {
 			baseValue: 1400, upgradeValue: 100, maxValue: 1250
@@ -179,9 +179,7 @@ describe("inventory views", () => {
 		expect(row.props.accessibilityValue.text).toBe("items:rarities.1 · app:inventory.level · app:inventory.heldBack");
 		await fireEvent.press(row);
 		expect(screen.getAllByText((1250).toLocaleString()).length).toBeGreaterThan(0);
-		for (const full of screen.getAllByText((1500).toLocaleString())) {
-			expect(full).toHaveStyle({ textDecorationLine: "line-through" });
-		}
+		expect(screen.getAllByText(new RegExp(`${(1500).toLocaleString()}\\)`, "u")).length).toBeGreaterThan(0);
 		expect(screen.queryByText(/NaN/)).toBeNull();
 	});
 

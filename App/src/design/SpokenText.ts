@@ -1,7 +1,7 @@
 import {
 	isValidElement, ReactNode
 } from "react";
-import { spokenStruck } from "@/src/display/Struck";
+import { spokenHeldBack } from "@/src/display/HeldBack";
 import { unitName } from "@/src/display/Units";
 
 /** What the blocks a row is made of say through their props: their texts, the reason of a lock, a value, a unit. */
@@ -10,7 +10,7 @@ type SpokenProps = {
 };
 
 function text(value: unknown): string[] {
-	return typeof value === "string" && value.trim() ? [spokenStruck(value.trim())] : [];
+	return typeof value === "string" && value.trim() ? [spokenHeldBack(value.trim())] : [];
 }
 
 function nodeTexts(node: ReactNode): string[] {

@@ -12,7 +12,7 @@ import {
 import { consumableEffect } from "@/src/display/ItemEffects";
 import { i18n } from "@/src/translations/i18n";
 import { joinFacts } from "@/src/display/Facts";
-import { heldBack } from "@/src/display/Struck";
+import { heldBack } from "@/src/display/HeldBack";
 import { EmptyState } from "@/src/design/Primitives";
 import { EntryRow } from "@/src/design/Sections";
 import {
@@ -51,7 +51,7 @@ export const ITEM_FIGURES = {
 } as const;
 export type ItemFigures = typeof ITEM_FIGURES[keyof typeof ITEM_FIGURES];
 
-/** Like Discord, a figure the player's level holds back is written in full, struck out, before what it is worth. */
+/** Like Discord, a figure the player's level holds back says what it is worth, then its full value under a lock. */
 function statFigure(stat: MainItemStat, figures: ItemFigures): string {
 	const value = statValue(stat);
 	const full = uncappedStatValue(stat);

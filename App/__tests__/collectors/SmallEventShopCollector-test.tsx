@@ -92,7 +92,7 @@ describe("travelling merchant offer", () => {
 		});
 		expect(screen.getByLabelText(/Peu commun · \[unitValues\.defense] 27, limité à 20 par votre niveau \[unitValues\.speed] -5$/)).toBeTruthy();
 		expect(screen.getByTestId("item-details")).toBeTruthy();
-		expect(screen.getAllByText("27")).toHaveLength(2);
+		expect(screen.getAllByText(/27\)/u)).toHaveLength(2);
 	});
 
 	it("captions the effect of an object sold by the epic merchant before it is bought", async () => {

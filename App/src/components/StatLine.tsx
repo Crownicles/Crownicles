@@ -5,8 +5,8 @@ import {
 import { UnitIcon } from "@/src/components/UnitIcon";
 import { formatSignedNumber } from "@/src/display/Amounts";
 import {
-	heldBack, spokenStruck
-} from "@/src/display/Struck";
+	heldBack, lockedFigure, spokenHeldBack
+} from "@/src/display/HeldBack";
 import {
 	FIXED_FRAME_TEXT_SCALE, Theme
 } from "@/src/design/Theme";
@@ -15,6 +15,9 @@ import { TwemojiText } from "@/src/design/TwemojiText";
 
 const DELTA_WIDTH = 52;
 const VALUE_WIDTH = 64;
+
+/** A figure and the full value under its lock, side by side; in larger text, one goes under the other rather than push the name away. */
+const HELD_BACK_WIDTH = 82;
 
 /** The columns grow with the text, up to where two of them still leave room for the name of the figure. */
 const COLUMN_TEXT: Pick<TextProps, "maxFontSizeMultiplier"> = { maxFontSizeMultiplier: FIXED_FRAME_TEXT_SCALE };
@@ -26,6 +29,10 @@ const BESIDE_COLUMNS: Pick<TextProps, "maxFontSizeMultiplier" | "adjustsFontSize
 
 function useColumnScale(): number {
 	return Math.min(Math.max(useWindowDimensions().fontScale, 1), FIXED_FRAME_TEXT_SCALE);
+}
+
+function useValueWidth(): number {
+	return Math.max(VALUE_WIDTH * useColumnScale(), HELD_BACK_WIDTH);
 }
 
 const useStyles = createStyles(colors => ({
@@ -40,7 +47,7 @@ const useStyles = createStyles(colors => ({
 		flexShrink: 1, flexDirection: "row", alignItems: "baseline", gap: Theme.spacing.xs
 	},
 	column: {
-		flexShrink: 0, justifyContent: "flex-end"
+		flexShrink: 0, flexWrap: "wrap", justifyContent: "flex-end"
 	},
 	value: {
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, color: colors.ink, fontVariant: ["tabular-nums"], textAlign: "right"
@@ -49,7 +56,7 @@ const useStyles = createStyles(colors => ({
 		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.rowTitle, color: colors.muted, fontVariant: ["tabular-nums"], textAlign: "right"
 	},
 	capped: {
-		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, color: colors.muted, textDecorationLine: "line-through", fontVariant: ["tabular-nums"]
+		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, color: colors.muted, fontVariant: ["tabular-nums"]
 	},
 	delta: {
 		textAlign: "right", fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.caption, color: colors.muted, fontVariant: ["tabular-nums"]
@@ -78,8 +85,8 @@ function StatColumnHead({
 	column: StatColumn; fresh?: boolean;
 }): ReactNode {
 	const styles = useStyles();
-	const scale = useColumnScale();
-	return <View style={[styles.columnHead, { width: VALUE_WIDTH * scale }]} accessible accessibilityLabel={`${column.tag}, ${column.name}`}>
+	const width = useValueWidth();
+	return <View style={[styles.columnHead, { width }]} accessible accessibilityLabel={`${column.tag}, ${column.name}`}>
 		<Text style={[styles.columnTag, fresh && styles.columnTagFresh]} numberOfLines={1} adjustsFontSizeToFit {...COLUMN_TEXT}>{column.tag}</Text>
 	</View>;
 }
@@ -116,30 +123,30 @@ export function StatDelta({
 	]}>{delta === 0 ? "" : formatSignedNumber(delta)}</Text>;
 }
 
-/** A figure, after the struck-out full value when the player's level holds it back; a screen reader is told both at once. */
+/** A figure, then its full value under a lock when the player's level holds it back; a screen reader is told both at once. */
 function HeldBackFigure({
 	capped, value, column, children
 }: {
 	capped: string | undefined; value: string; column: boolean; children: ReactNode;
 }): ReactNode {
 	const styles = useStyles();
-	const scale = useColumnScale();
+	const width = useValueWidth();
 	return <View
-		style={[styles.valueBox, column && [styles.column, { width: VALUE_WIDTH * scale }]]}
+		style={[styles.valueBox, column && [styles.column, { width }]]}
 		{...capped === undefined
 			? {}
 			: {
-				accessible: true, accessibilityLabel: spokenStruck(heldBack(capped, value))
+				accessible: true, accessibilityLabel: spokenHeldBack(heldBack(capped, value))
 			}}
 	>
-		{capped === undefined ? null : <Text style={styles.capped} {...COLUMN_TEXT}>{capped}</Text>}
 		{children}
+		{capped === undefined ? null : <TwemojiText textStyle={styles.capped} {...COLUMN_TEXT}>{lockedFigure(capped)}</TwemojiText>}
 	</View>;
 }
 
 /**
  * One figure on its own line: the game emoji of its unit, its name, its value. A value the player's
- * level holds back shows the struck-out full value before it, as Discord does.
+ * level holds back shows its full value after it, under a lock, as Discord does.
  */
 export function StatLine({
 	unit, label, value, capped, compared, comparedCapped, last = false, children

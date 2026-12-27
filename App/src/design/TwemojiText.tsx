@@ -4,9 +4,7 @@ import {
 	PixelRatio, Platform, StyleProp, StyleSheet, Text, TextProps, TextStyle, View, ViewStyle
 } from "react-native";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
-import {
-	spokenStruck, struckParts
-} from "@/src/display/Struck";
+import { spokenHeldBack } from "@/src/display/HeldBack";
 
 type EmojiEntity = ReturnType<typeof parse>[number];
 
@@ -165,17 +163,8 @@ export function splitLeadingEmoji(label: string): {
 
 /** A drawn emoji is a picture without a name: a screen reader would keep the unit of a price to itself. The text is told with its emojis. */
 export function spokenEmojis(text: string): Pick<TextProps, "accessibilityLabel"> {
-	const spoken = spokenStruck(text);
+	const spoken = spokenHeldBack(text);
 	return spoken !== text || emojiEntities(text).length > 0 ? { accessibilityLabel: spoken } : {};
-}
-
-const STRUCK_STYLE = { textDecorationLine: "line-through" } as const;
-
-/** A figure the player's level holds back is struck out within the line, as Discord writes it. */
-function struckTwemojiParts(text: string, emoji: InlineEmoji): ReactNode[] {
-	return struckParts(text).flatMap((part, order) => twemojiParts({
-		text: part.text, emoji, keyPrefix: `${order}-`, ...part.struck ? { textStyle: STRUCK_STYLE } : {}
-	}));
 }
 
 /** Laid out as one paragraph, so a long label wraps its words after the emoji instead of pushing the text below it. */
@@ -189,6 +178,8 @@ export function TwemojiText({
 	/** Only for an emoji meant to stand apart from the letters: by default it is as tall as they are. */
 	emojiSize?: number;
 }): ReactNode {
-	const parts = struckTwemojiParts(children, inlineEmoji(textStyle, emojiSize));
+	const parts = twemojiParts({
+		text: children, emoji: inlineEmoji(textStyle, emojiSize)
+	});
 	return <View style={containerStyle}><Text style={textStyle} {...spokenEmojis(children)} {...text}>{lineStart(children)}{parts}</Text></View>;
 }
