@@ -106,7 +106,7 @@ describe("karma changed by a small event", () => {
 	it.each(OUTCOMES)("is shown by %s without its value, and only when it changed", async (_name, outcome) => {
 		vi.spyOn(Math, "random").mockReturnValue(0);
 		const improved = await renderOutcome(outcome(4321, KARMA_TIERS.DISTRUSTED));
-		expect(improved).toContain(`${UP}mais on reste un peu méfiant avec vous.`);
+		expect(improved, "the karma has its own line").toContain(`\\n${UP}mais on reste un peu méfiant avec vous.`);
 		expect(improved).not.toMatch(/4.?321/u);
 		expect(await renderOutcome(outcome(-4321, KARMA_TIERS.WELL_KNOWN))).toContain(`${DOWN}mais on parle encore de vous en bien`);
 		const unchanged = await renderOutcome(outcome());
