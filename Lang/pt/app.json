@@ -1144,7 +1144,7 @@
       "empty": "Livre · você pode plantar uma semente aqui",
       "ready": "Pronta para colher",
       "readyIn": "Pronta em {{time}}",
-      "emptyNeedsSeed": "Canteiro livre. Para plantar, você precisa de uma semente: o jardineiro às vezes vende uma na estrada."
+      "needsSeed": "Para plantar, você precisa de uma semente: o jardineiro às vezes vende uma na estrada."
     },
     "station": {
       "homeLevel": "Sua bancada só vai até o nível {{max}}",

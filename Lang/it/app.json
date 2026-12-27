@@ -1144,7 +1144,7 @@
       "empty": "Libero · vi si può piantare un seme",
       "ready": "Pronta da raccogliere",
       "readyIn": "Pronta tra {{time}}",
-      "emptyNeedsSeed": "Appezzamento libero. Per piantare vi serve un seme: il giardiniere a volte ne vende lungo la strada."
+      "needsSeed": "Per piantare vi serve un seme: il giardiniere a volte ne vende lungo la strada."
     },
     "station": {
       "homeLevel": "Il vostro banco di lavoro si ferma al livello {{max}}",

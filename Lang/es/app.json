@@ -1144,7 +1144,7 @@
       "empty": "Libre · puedes plantar una semilla",
       "ready": "Lista para cosechar",
       "readyIn": "Lista en {{time}}",
-      "emptyNeedsSeed": "Parcela libre. Para plantar necesitas una semilla: el jardinero vende alguna a veces en el camino."
+      "needsSeed": "Para plantar necesitas una semilla: el jardinero vende alguna a veces en el camino."
     },
     "station": {
       "homeLevel": "Tu banco de trabajo solo llega al nivel {{max}}",

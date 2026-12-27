@@ -1144,7 +1144,7 @@
       "empty": "Frei · hier kann ein Samen gepflanzt werden",
       "ready": "Erntereif",
       "readyIn": "Reif in {{time}}",
-      "emptyNeedsSeed": "Freies Beet. Zum Pflanzen brauchen Sie einen Samen: Der Gärtner verkauft unterwegs manchmal welche."
+      "needsSeed": "Zum Pflanzen brauchen Sie einen Samen: Der Gärtner verkauft unterwegs manchmal welche."
     },
     "station": {
       "homeLevel": "Ihre Werkbank reicht nur bis Level {{max}}",

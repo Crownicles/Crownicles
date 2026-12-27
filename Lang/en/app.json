@@ -1144,7 +1144,7 @@
       "empty": "Empty · a seed can be planted here",
       "ready": "Ready to harvest",
       "readyIn": "Ready in {{time}}",
-      "emptyNeedsSeed": "Free plot. To plant, you need a seed: the gardener sometimes sells one on the road."
+      "needsSeed": "To plant, you need a seed: the gardener sometimes sells one on the road."
     },
     "station": {
       "homeLevel": "Your workbench stops at level {{max}}",

@@ -99,11 +99,26 @@ describe("garden screen", () => {
 		expect(GameClient.request).not.toHaveBeenCalled();
 		await fireEvent.press(screen.getByText(/^app:garden\.plant ·/));
 		await waitFor(() => expect(screen.getByText("planted models:plants.3 5")).toBeTruthy());
+
+		// The only plot has just been planted: no empty one is left to want a seed for.
+		expect(screen.queryByText("app:city.garden.needsSeed")).toBeNull();
 		expect(jest.mocked(GameClient.request).mock.calls[0][0]).toMatchObject({ operation: {
 			type: "plant", gardenSlot: 4
 		} });
 		expect(screen.queryByText("plot 5")).toBeNull();
 	});
+	it("says once, above the free plots, that planting takes a seed", async () => {
+		const seedless = snapshot();
+		seedless.garden.hasSeed = false;
+		seedless.garden.eligibility.canPlantSeed = false;
+		seedless.garden.plots.push({
+			...seedless.garden.plots[0], slot: 5
+		});
+		await render(<HomeGarden />, { wrapper: provider(seedless) });
+		expect(screen.getAllByText("app:city.garden.needsSeed")).toHaveLength(1);
+		expect(screen.getAllByText("app:city.garden.empty")).toHaveLength(2);
+	});
+
 	it("does not permit planting, watering or composting on a remote snapshot", async () => {
 		const remote = snapshot();
 		remote.garden.accessMode = "readOnly";

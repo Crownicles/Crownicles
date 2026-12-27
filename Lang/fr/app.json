@@ -1144,7 +1144,7 @@
       "empty": "Libre · une graine peut y être plantée",
       "ready": "Prête à récolter",
       "readyIn": "Prête dans {{time}}",
-      "emptyNeedsSeed": "Parcelle libre. Pour planter, il vous faut une graine : le jardinier en vend parfois sur la route."
+      "needsSeed": "Pour planter, il vous faut une graine : le jardinier en vend parfois sur la route."
     },
     "station": {
       "homeLevel": "Votre établi s'arrête au niveau {{max}}",

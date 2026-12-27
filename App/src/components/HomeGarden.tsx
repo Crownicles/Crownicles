@@ -97,7 +97,7 @@ function GardenPlotRow({
 	if (!garden.eligibility.canPlantSeed) {
 		return <EntryRow
 			title={i18n.t("app:city.garden.plot", { slot: plot.slot + 1 })}
-			subtitle={i18n.t(garden.hasSeed ? "app:city.garden.empty" : "app:city.garden.emptyNeedsSeed")}
+			subtitle={i18n.t("app:city.garden.empty")}
 		/>;
 	}
 	return <GardenChoice
@@ -223,9 +223,11 @@ function GardenPlots({
 	const lockFor = (lock: Lock | undefined): { lock?: Lock } => lock ? { lock } : {};
 	const now = useCurrentTime(CLOCK_INTERVALS.MINUTE_MS);
 	const garden = withRipenedPlots(described, now);
+	const lacksSeed = !garden.hasSeed && garden.plots.some(plot => plot.plantId === 0);
 	return <>
 		<GardenFigures garden={garden} />
 		<SectionHeader>{i18n.t("app:garden.plots")}</SectionHeader>
+		{lacksSeed ? <Note>{i18n.t("app:city.garden.needsSeed")}</Note> : null}
 		<ExpandableList>{garden.plots.map(plot => <GardenPlotRow key={plot.slot} plot={plot} garden={garden} actions={actions} now={now} />)}</ExpandableList>
 		{garden.accessMode === GARDEN_ACCESS.VIEW_ONLY
 			? null

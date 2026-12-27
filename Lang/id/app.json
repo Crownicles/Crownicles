@@ -1144,7 +1144,7 @@
       "empty": "Kosong · bisa ditanami benih",
       "ready": "Siap dipanen",
       "readyIn": "Siap dalam {{time}}",
-      "emptyNeedsSeed": "Petak kosong. Untuk menanam, kamu butuh benih: tukang kebun kadang menjualnya di jalan."
+      "needsSeed": "Untuk menanam, kamu butuh benih: tukang kebun kadang menjualnya di jalan."
     },
     "station": {
       "homeLevel": "Meja kerjamu hanya sampai level {{max}}",
