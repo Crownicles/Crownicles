@@ -46,3 +46,39 @@ index ad9987aa8546e8b191adb4e924650ea5edc425a8..098babadbe70ae7c8c9882b7b038803e
    }
  
    override func viewDidLayoutSubviews() {
+diff --git a/ios/PagerScrollDelegate.swift b/ios/PagerScrollDelegate.swift
+index 5b09e03..6e9835c 100644
+--- a/ios/PagerScrollDelegate.swift
++++ b/ios/PagerScrollDelegate.swift
+@@ -50,6 +50,19 @@ class PagerScrollDelegate: NSObject, UIScrollViewDelegate, UICollectionViewDeleg
+     delegate?.onPageScrollStateChanged(state: .idle)
+   }
+   
++  /// Two quick swipes may leave SwiftUI's TabView at rest between two pages,
++  /// while it believes it reached one: it is then slid onto the nearest page.
++  private func slideOntoPage(_ scrollView: UIScrollView) -> Bool {
++    let pageSize = scrollView.frame.width
++    guard orientation == .horizontal, pageSize > 0, !scrollView.isTracking else { return false }
++
++    let target = round(scrollView.contentOffset.x / pageSize) * pageSize
++    guard abs(scrollView.contentOffset.x - target) > 1 else { return false }
++
++    scrollView.setContentOffset(CGPoint(x: target, y: scrollView.contentOffset.y), animated: true)
++    return true
++  }
++
+   func scrollViewWillBeginDragging(_ scrollView: UIScrollView) {
+     delegate?.onPageScrollStateChanged(state: .dragging)
+     originalDelegate?.scrollViewWillBeginDragging?(scrollView)
+@@ -61,7 +74,10 @@ class PagerScrollDelegate: NSObject, UIScrollViewDelegate, UICollectionViewDeleg
+   }
+   
+   func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
+-    emitIdleWithCleanOffset(scrollView)
++    // Idle is told once the page is reached, by `scrollViewDidEndScrollingAnimation`
++    if !slideOntoPage(scrollView) {
++      emitIdleWithCleanOffset(scrollView)
++    }
+     originalDelegate?.scrollViewDidEndDecelerating?(scrollView)
+   }
+ 

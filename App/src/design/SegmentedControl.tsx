@@ -8,6 +8,7 @@ import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { Theme } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 import { CountBadge } from "@/src/design/Primitives";
+import { useLargeText } from "@/src/design/useLargeText";
 import { i18n } from "@/src/translations/i18n";
 
 /** A segment may wear the game emoji of what it shows, the way Discord labels its own sections. */
@@ -41,12 +42,26 @@ function linesOf(label: string): number {
 	return label.includes(" ") ? 2 : 1;
 }
 
+/**
+ * Large text cuts inside a word rather than shrink, as long as the name holds on its two lines: split between its
+ * words beforehand, near the middle, each line can only shrink.
+ */
+export function splitName(label: string): string[] {
+	const spaces = [...label].flatMap((letter, index) => letter === " " ? [index] : []);
+	if (spaces.length === 0) {
+		return [label];
+	}
+	const middle = label.length / 2;
+	const cut = spaces.reduce((best, space) => Math.abs(space - middle) < Math.abs(best - middle) ? space : best);
+	return [label.slice(0, cut), label.slice(cut + 1)];
+}
+
 function badgeOf(option: Segment<string>): number {
 	return option.badge ?? 0;
 }
 
-/** A segment shown as an emoji alone, or holding rewards, needs its name said aloud */
-function segmentAccessibility(option: Segment<string>, iconsOnly: boolean): {
+/** A segment shown as an emoji alone, holding rewards or written in two parts needs its name said aloud */
+function segmentAccessibility(option: Segment<string>, named: boolean): {
 	accessibilityLabel?: string; accessibilityHint?: string;
 } {
 	if (badgeOf(option) > 0) {
@@ -54,7 +69,7 @@ function segmentAccessibility(option: Segment<string>, iconsOnly: boolean): {
 			accessibilityLabel: option.label, accessibilityHint: i18n.t("app:common.toCollect", { count: badgeOf(option) })
 		};
 	}
-	return iconsOnly ? { accessibilityLabel: option.label } : {};
+	return named ? { accessibilityLabel: option.label } : {};
 }
 
 function SegmentHeading({ option }: { option: Segment<string> }): ReactNode {
@@ -80,11 +95,12 @@ export function SegmentedControl<Value extends string>({
 	iconsOnly?: boolean;
 }): ReactNode {
 	const styles = useStyles();
+	const largeText = useLargeText();
 	return <View accessibilityRole="tablist" accessibilityLabel={label} style={styles.container}>
 		{options.map(option => <Pressable
 			key={option.value}
 			accessibilityRole="tab"
-			{...segmentAccessibility(option, iconsOnly)}
+			{...segmentAccessibility(option, iconsOnly || largeText)}
 			accessibilityState={{ selected: option.value === value }}
 			style={[styles.segment, option.value === value && styles.selected]}
 			onPress={(): void => {
@@ -98,14 +114,15 @@ export function SegmentedControl<Value extends string>({
 			<SegmentHeading option={option} />
 			{iconsOnly
 				? null
-				: <Text
-					numberOfLines={linesOf(option.label)}
+				: (largeText ? splitName(option.label) : [option.label]).map(line => <Text
+					key={line}
+					numberOfLines={largeText ? 1 : linesOf(line)}
 					adjustsFontSizeToFit
 					minimumFontScale={SMALLEST_LABEL_SCALE}
 					style={[styles.label, option.value === value && styles.selectedLabel]}
 				>
-					{option.label}
-				</Text>}
+					{line}
+				</Text>)}
 		</Pressable>)}
 	</View>;
 }

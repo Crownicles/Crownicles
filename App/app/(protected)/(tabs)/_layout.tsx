@@ -325,7 +325,8 @@ type TabSlide = {
  */
 function useTabSlide(): TabSlide {
 	const [slide, setSlide] = useState(0);
-	const dragged = useRef(false);
+	const dragging = useRef(false);
+	const releasedAt = useRef(0);
 	const start = (): void => setSlide(current => current + 1);
 	useEffect(() => {
 		if (slide === 0) {
@@ -338,16 +339,18 @@ function useTabSlide(): TabSlide {
 		sliding: slide > 0,
 		start,
 		drag: (): void => {
-			dragged.current = true;
+			dragging.current = true;
 		},
 		settle: (): void => {
-			dragged.current = false;
+			dragging.current = false;
+			releasedAt.current = Date.now();
 		},
+
+		// A tab is told reached late, maybe once the next swipe began: refusing swipes then would freeze the pages halfway.
 		reach: (): void => {
-			if (!dragged.current) {
+			if (!dragging.current && Date.now() - releasedAt.current > TAB_SLIDE_MS) {
 				start();
 			}
-			dragged.current = false;
 		}
 	};
 }

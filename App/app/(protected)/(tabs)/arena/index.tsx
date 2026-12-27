@@ -38,7 +38,7 @@ import {
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import { GameQueryContent } from "@/src/components/GameQueryContent";
 import {
-	Note, QuickAction, QuickActions, Screen
+	Note, oneWordFit, QuickAction, QuickActions, Screen
 } from "@/src/design/Primitives";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
@@ -74,6 +74,7 @@ const useStyles = createStyles(colors => ({
 	identity: {
 		flexDirection: "row", alignItems: "center", gap: 12, paddingBottom: 20
 	},
+	names: { flex: 1 },
 	name: {
 		fontFamily: Theme.fonts.bold, fontSize: 17, color: colors.ink
 	},
@@ -129,7 +130,7 @@ function ArenaIdentity({
 	profile, onIsland
 }: ArenaStanding): ReactNode {
 	const styles = useStyles();
-	return <View style={styles.identity}>{identityEmblem(profile, onIsland)}<View><Text style={styles.name}>{profile.pseudo}</Text>{profile.classId === undefined ? null : <Text style={styles.className}>{i18n.t(`models:classes.${profile.classId}`)} · {i18n.t("app:battle.level", { level: profile.level })}</Text>}</View></View>;
+	return <View style={styles.identity}>{identityEmblem(profile, onIsland)}<View style={styles.names}><Text style={styles.name} {...oneWordFit(profile.pseudo)}>{profile.pseudo}</Text>{profile.classId === undefined ? null : <Text style={styles.className}>{i18n.t(`models:classes.${profile.classId}`)} · {i18n.t("app:battle.level", { level: profile.level })}</Text>}</View></View>;
 }
 
 function ArenaRanking({ profile }: { profile: ProfileRes }): ReactNode {

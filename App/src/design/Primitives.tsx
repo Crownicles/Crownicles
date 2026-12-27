@@ -415,6 +415,9 @@ export function Footer({ children }: { children: ReactNode }): ReactNode {
 	return <View style={styles.footer}>{children}</View>;
 }
 
+/** Already bigger than the text under it, a header stops growing before its longest word is cut in two. */
+const LARGEST_HEADER_SCALE = 2;
+
 export function SectionHeader({
 	children, action, icon, hintStandsOut = false, first = false
 }: {
@@ -440,7 +443,7 @@ export function SectionHeader({
 		<View style={[styles.sectionHead, first && styles.sectionHeadFirst]}>
 			<View style={styles.sectionTitle}>
 				{icon ? <TwemojiIcon emoji={icon} size={Theme.fontSize.note} /> : null}
-				<Text accessibilityRole="header" style={styles.sectionHeader}>{children}</Text>
+				<Text accessibilityRole="header" maxFontSizeMultiplier={LARGEST_HEADER_SCALE} style={styles.sectionHeader}>{children}</Text>
 			</View>
 			{action?.hint ? <Text accessibilityLabel={action.hintLabel} style={[styles.sectionHint, hintStandsOut && styles.sectionHintOut]}>{action.hint}</Text> : null}
 			{action?.label && action.onPress
