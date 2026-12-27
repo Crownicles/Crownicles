@@ -62,7 +62,9 @@ import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
-import { useNameLines } from "@/src/design/useLargeText";
+import {
+	useLargeText, useNameLines
+} from "@/src/design/useLargeText";
 
 const RESULT_LABELS = {
 	[EloGameResult.WIN]: "app:arena.victory", [EloGameResult.LOSS]: "app:arena.defeat", [EloGameResult.DRAW]: "app:arena.draw"
@@ -191,6 +193,11 @@ function PlayerHistoryEntry({ entry }: { entry: PlayerFightHistoryEntry }): Reac
 	const classIcon = AppIcons.getIconOrNull(`classes.${entry.classes.opponent}`);
 	const gloryIcon = AppIcons.getIconOrNull("unitValues.glory");
 	const Icon = entry.initiator ? Swords : Shield;
+	const largeText = useLargeText();
+	const glory = <View style={styles.glory}>
+		<Text style={[styles.gloryValue, { color: entry.glory.change.me === 0 ? colors.muted : colors[RESULT_COLORS[entry.result]] }]}>{formatSignedNumber(entry.glory.change.me)}</Text>
+		{gloryIcon ? <TwemojiIcon emoji={gloryIcon} size={12} /> : null}
+	</View>;
 	const opponent = entry.opponentName ?? i18n.t("error:unknownPlayer");
 	return <Pressable
 		accessibilityRole="button"
@@ -207,15 +214,11 @@ function PlayerHistoryEntry({ entry }: { entry: PlayerFightHistoryEntry }): Reac
 				<Text style={styles.metaText} {...nameLines}>{i18n.t(`models:classes.${entry.classes.opponent}`)}</Text>
 				<Text style={[styles.metaText, styles.metaDate]}>· {missionDate(entry.date)}</Text>
 			</View>
+			{largeText ? glory : null}
 			{league ? <HistoryLeagueChange change={league} /> : null}
 			<HistoryAffections affections={entry.affections} />
 		</View>
-		<View style={styles.end}>
-			<View style={styles.glory}>
-				<Text style={[styles.gloryValue, { color: entry.glory.change.me === 0 ? colors.muted : colors[RESULT_COLORS[entry.result]] }]}>{formatSignedNumber(entry.glory.change.me)}</Text>
-				{gloryIcon ? <TwemojiIcon emoji={gloryIcon} size={12} /> : null}
-			</View>
-		</View>
+		{largeText ? null : <View style={styles.end}>{glory}</View>}
 		<ChevronRight size={16} color={colors.faint} />
 	</Pressable>;
 }

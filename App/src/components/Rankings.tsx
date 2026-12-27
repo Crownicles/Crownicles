@@ -27,7 +27,9 @@ import {
 } from "@/src/design/Sections";
 import { SegmentedControl } from "@/src/design/SegmentedControl";
 import { ChevronDown } from "@/src/design/FightIcons";
-import { Theme } from "@/src/design/Theme";
+import {
+	FIXED_FRAME_TEXT_SCALE, Theme
+} from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { AppIcons } from "@/src/AppIcons";
 import { formatNumber } from "@/src/display/Amounts";
@@ -37,7 +39,9 @@ import { joinFacts } from "@/src/display/Facts";
 import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
-import { useNameLines } from "@/src/design/useLargeText";
+import {
+	useLargeText, useNameLines
+} from "@/src/design/useLargeText";
 
 /** Each board counts its own currency, and shows the emoji the rest of the game gives it. */
 const RANKING_UNITS: Record<TopDataType, string> = {
@@ -78,6 +82,11 @@ const useStyles = createStyles(colors => ({
 	},
 	end: {
 		alignItems: "flex-end", maxWidth: "40%", gap: 3, flexShrink: 1
+	},
+
+	/** In large text, under the name rather than beside it. */
+	endBelow: {
+		alignItems: "flex-start", maxWidth: "100%"
 	},
 	value: {
 		flexDirection: "row", alignItems: "center", gap: 4, flexShrink: 1
@@ -220,22 +229,25 @@ type RankedLine = {
 function RankedRow({ line }: { line: RankedLine }): ReactNode {
 	const styles = useStyles();
 	const nameLines = useNameLines();
+	const largeText = useLargeText();
 	const podium = line.rank <= PODIUM_LAST_RANK;
+	const worth = <View style={[styles.end, largeText && styles.endBelow]}>
+		<View style={styles.value}>
+			<Text style={styles.valueText} numberOfLines={1}>{line.value}</Text>
+			{line.unit ? <UnitIcon unit={line.unit} size={12} /> : null}
+		</View>
+		{line.sameContext ? <Text style={styles.self}>{i18n.t("app:arena.you")}</Text> : null}
+	</View>;
 	const row = <>
 		<View style={[styles.rankBadge, podium && styles.rankBadgePodium]}>
-			<Text style={[styles.rank, podium && styles.rankPodium]} numberOfLines={1}>{formatNumber(line.rank)}</Text>
+			<Text style={[styles.rank, podium && styles.rankPodium]} numberOfLines={1} maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE}>{formatNumber(line.rank)}</Text>
 		</View>
 		<View style={styles.body}>
 			<Text style={styles.name} {...nameLines}>{line.name}</Text>
 			{line.meta}
+			{largeText ? worth : null}
 		</View>
-		<View style={styles.end}>
-			<View style={styles.value}>
-				<Text style={styles.valueText} numberOfLines={1}>{line.value}</Text>
-				{line.unit ? <UnitIcon unit={line.unit} size={12} /> : null}
-			</View>
-			{line.sameContext ? <Text style={styles.self}>{i18n.t("app:arena.you")}</Text> : null}
-		</View>
+		{largeText ? null : worth}
 	</>;
 	const { link } = line;
 	if (!link) {
