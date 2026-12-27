@@ -1,5 +1,5 @@
 import {
-	ReactElement, ReactNode, useEffect, useRef, useState
+	ReactElement, ReactNode, useCallback, useEffect, useRef, useState
 } from "react";
 import {
 	usePathname, useRouter
@@ -514,17 +514,25 @@ function useKnockedOut(dead: boolean): KnockedOutTabs & { refusals: number } {
 	const pathname = usePathname();
 	const [refusals, setRefusals] = useState(0);
 	const astray = dead && Object.values(JOURNEY_TABS).some(tab => !OPEN_WHILE_DOWN.has(tab) && pathname.startsWith(`/${tab}`));
+	const refuse = useCallback(() => setRefusals(count => count + 1), []);
+	const wasDown = useRef(false);
 	useEffect(() => {
 		if (dead) {
+			// A link or a ranking led to a closed page: being sent back says why, as a press on its tab does. The fall itself does not.
+			if (astray && wasDown.current) {
+				refuse();
+			}
 			router.navigate(ADVENTURE_HOME);
 		}
+		wasDown.current = dead;
 	}, [
 		dead,
 		astray,
+		refuse,
 		router
 	]);
 	return {
-		active: dead, refusals, onRefuse: (): void => setRefusals(count => count + 1)
+		active: dead, refusals, onRefuse: refuse
 	};
 }
 

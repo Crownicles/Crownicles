@@ -1467,7 +1467,7 @@
       "of": "Mentalité · {{pet}}",
       "spoken": "{{mood}}, niveau {{level}} sur {{max}}",
       "rises": "Elle monte quand votre familier mange ce qu'il aime et réussit une expédition.",
-      "falls": "Elle baisse un peu chaque jour, et si vous annulez une expédition.",
+      "falls": "Elle baisse un peu au fil des jours, et si vous annulez une expédition.",
       "helps": "Plus elle est haute, plus il réussit ses expéditions. Dressé, il aide mieux sur la route.",
       "diet": "Le vétérinaire connaît son régime alimentaire."
     },

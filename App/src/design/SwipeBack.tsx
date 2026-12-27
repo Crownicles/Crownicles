@@ -56,18 +56,31 @@ const useStyles = createStyles(colors => ({
 	}
 }));
 
-/** Taken at its start, a touch may still turn out to be a tap or a scroll: the page only follows once it is a swipe. */
+/**
+ * Where the finger landed and whether it became a swipe. `gestureState.x0` cannot tell: it stays at 0 until the gesture is
+ * taken, then holds where the finger was at that moment, already far from the edge in a quick swipe.
+ */
 class EdgeDrag {
+	private startX = Number.POSITIVE_INFINITY;
+
 	private swiping = false;
 
 	public get active(): boolean { return this.swiping; }
 
-	public reset(): void {
+	public get onEdge(): boolean { return this.startX < EDGE_WIDTH; }
+
+	public begin(startX: number): void {
+		this.startX = startX;
 		this.swiping = false;
 	}
 
-	public follow(gesture: Parameters<typeof edgeSwipeStarts>[0]): boolean {
-		this.swiping ||= edgeSwipeStarts(gesture);
+	/** Once recognised it stays a swipe, even when the finger drifts: taking the gesture resets its distances. */
+	public follow({
+		dx, dy
+	}: Pick<Gesture, "dx" | "dy">): boolean {
+		this.swiping ||= edgeSwipeStarts({
+			x0: this.startX, dx, dy
+		});
 		return this.swiping;
 	}
 }
@@ -113,13 +126,16 @@ export function useSwipeBackOpen(): boolean {
 
 /** Dragging from the left edge closes the view, the same way a pushed route would. */
 export function SwipeBack({
-	onClose, overlay, still = false, children
+	onClose, overlay, still = false, ownWindow = false, children
 }: {
 	onClose: () => void;
 	overlay?: boolean;
 
 	/** Nothing is under the view: it stays in place under the finger. */
 	still?: boolean;
+
+	/** The view fills a native window of its own rather than a page of the app. */
+	ownWindow?: boolean;
 	children: ReactNode;
 }): ReactNode {
 	const styles = useStyles();
@@ -152,16 +168,24 @@ export function SwipeBack({
 				bounciness: 0
 			}).start();
 		};
+		const listening = (): boolean => !still && !suspensions.active;
 		return PanResponder.create({
+			onStartShouldSetPanResponderCapture: ({ nativeEvent }) => {
+				drag.begin(nativeEvent.pageX);
+				return false;
+			},
+
 			/**
 			 * A native window claims every touch nobody takes at its start, and nothing inside is asked again: a thumb laid on the
-			 * blank margin would never bring the page back.
+			 * blank margin would never bring the page back. Elsewhere the touch is left alone, as iOS stops a list from scrolling
+			 * as long as a view around it holds the finger.
 			 */
-			onStartShouldSetPanResponder: ({ nativeEvent }) => !still && !suspensions.active && nativeEvent.pageX < EDGE_WIDTH,
+			onStartShouldSetPanResponder: () => ownWindow && listening() && drag.onEdge,
 
 			/** Claimed on capture, otherwise the scrolling content underneath keeps the finger for itself. */
-			onMoveShouldSetPanResponderCapture: (_event, gesture) => !still && !suspensions.active && edgeSwipeStarts(gesture),
-			onPanResponderGrant: () => drag.reset(),
+			onMoveShouldSetPanResponderCapture: (_event, gesture) => listening() && drag.follow(gesture),
+
+			onPanResponderTerminationRequest: () => !drag.active,
 			onPanResponderMove: (_event, gesture) => {
 				if (drag.follow(gesture)) {
 					translateX.setValue(Math.max(0, gesture.dx));
@@ -186,6 +210,7 @@ export function SwipeBack({
 	}, [
 		drag,
 		onClose,
+		ownWindow,
 		still,
 		suspensions,
 		translateX,

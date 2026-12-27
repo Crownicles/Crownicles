@@ -28,7 +28,7 @@ import { SwipeBack } from "@/src/design/SwipeBack";
 import { StoryText } from "@/src/design/Story";
 import { WINDOW_WIDTH } from "@/src/design/Layout";
 import {
-	BRAND_COLORS, Theme
+	BRAND_COLORS, Palette, Theme
 } from "@/src/design/Theme";
 import {
 	splitLeadingEmoji, TwemojiText
@@ -988,6 +988,13 @@ export type NoticeTone = typeof NOTICE_TONES[keyof typeof NOTICE_TONES];
 
 const NOTICE_ICON_SIZE = 20;
 
+function noticeTitleColor(colors: Palette, danger: boolean, withIcon: boolean): string {
+	if (danger) {
+		return colors.redInk;
+	}
+	return withIcon ? colors.goldInk : colors.ink;
+}
+
 /** What the player must see before acting, as long as it lasts: it stands out where a note would be skipped. */
 export function Notice({
 	tone, title, icon: Icon, children, testID
@@ -1004,7 +1011,7 @@ export function Notice({
 	const colors = useColors();
 	const danger = tone === NOTICE_TONES.DANGER;
 	const words = <>
-		<TwemojiText textStyle={danger ? [styles.entryLabel, styles.dangerLabel] : Icon ? [styles.entryLabel, { color: colors.goldInk }] : styles.entryLabel}>{title}</TwemojiText>
+		<TwemojiText textStyle={[styles.entryLabel, { color: noticeTitleColor(colors, danger, Icon !== undefined) }]}>{title}</TwemojiText>
 		<StoryText style={styles.noticeText}>{children}</StoryText>
 	</>;
 	return <View accessible accessibilityRole="alert" style={[
@@ -1040,7 +1047,7 @@ export function FullScreen({
 	return <SheetModal visible onRequestClose={blocking ? (): void => undefined : onClose} {...onShow ? { onShow } : {}}>
 		{/* The surface shows around the insets: it takes the tone of the page it holds, or bands would frame it. */}
 		<ModalSurface tone={blocking ? "paper" : "wash"}>
-			{blocking ? children : <SwipeBack onClose={onClose}>{children}</SwipeBack>}
+			{blocking ? children : <SwipeBack onClose={onClose} ownWindow>{children}</SwipeBack>}
 		</ModalSurface>
 	</SheetModal>;
 }

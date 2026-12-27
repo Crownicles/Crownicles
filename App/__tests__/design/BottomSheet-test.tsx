@@ -114,6 +114,7 @@ describe("bottom sheet dismissal", () => {
 		const edgeSwipe = drag({
 			x0: 10, dx: 60, dy: 0
 		});
+		responders[0].onStartShouldSetPanResponderCapture?.({ nativeEvent: { pageX: 10 } } as never, edgeSwipe);
 		expect(responders[0].onMoveShouldSetPanResponderCapture?.(undefined as never, edgeSwipe)).toBe(claims);
 	});
 

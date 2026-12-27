@@ -37,6 +37,8 @@ import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { useRespawn } from "@/src/components/Utilities";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
+import { GAME_ENTITIES } from "@/src/store/GameEntities";
+import { useGameDeadline } from "@/src/store/useGameDeadline";
 import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
@@ -347,6 +349,9 @@ function RestProgress({ fullRecoveryAt }: { fullRecoveryAt: number | undefined }
 	const profile = usePlayerProfile();
 	const progress = profile.status === "ready" ? profile.data : undefined;
 	const recovery = fullRecoveryAt ?? progress?.rest?.fullRecoveryAt;
+
+	// The gauge holds the health of the last profile received: it must be full when the text says so.
+	useGameDeadline(GAME_ENTITIES.PROFILE, recovery ?? null);
 	const wait = recovery === undefined ? null : <FullRecovery fullRecoveryAt={recovery} />;
 	return progress?.rest
 		? <Card>

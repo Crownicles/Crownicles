@@ -1467,7 +1467,7 @@
       "of": "Mentalità di {{pet}}",
       "spoken": "{{mood}}, livello {{level}} su {{max}}",
       "rises": "Sale con il cibo che gli piace e le spedizioni riuscite.",
-      "falls": "Scende un po' ogni giorno, e se annullate una spedizione.",
+      "falls": "Scende un po' col passare dei giorni, e se annullate una spedizione.",
       "helps": "Più è alta, più le spedizioni riescono. Al massimo, vi aiuta di più lungo la strada.",
       "diet": "Il veterinario conosce la sua dieta."
     },

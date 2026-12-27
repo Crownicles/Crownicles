@@ -1467,7 +1467,7 @@
       "of": "{{pet}}'s mood",
       "spoken": "{{mood}}, level {{level}} of {{max}}",
       "rises": "It rises with food your pet likes and successful expeditions.",
-      "falls": "It drops a little every day, and when you cancel an expedition.",
+      "falls": "It drops a little as days go by, and when you cancel an expedition.",
       "helps": "The higher it is, the better your pet does on expeditions. Once trained, it helps more on the road.",
       "diet": "The veterinarian knows what your pet eats."
     },

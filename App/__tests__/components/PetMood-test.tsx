@@ -44,7 +44,7 @@ describe("mood of the pet", () => {
 		expect(screen.queryByTestId("pet-mood-sheet")).toBeNull();
 		await fireEvent.press(screen.getByTestId("pet-mood"));
 		expect(screen.getByText("Mentalité · Aster")).toBeTruthy();
-		expect(screen.getByText(/Elle baisse un peu chaque jour/u)).toBeTruthy();
+		expect(screen.getByText(/Elle baisse un peu au fil des jours/u)).toBeTruthy();
 	});
 
 	it("keeps the five faces together in a very large text, the word under them", async () => {

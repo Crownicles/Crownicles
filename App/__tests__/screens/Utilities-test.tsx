@@ -29,6 +29,7 @@ jest.mock("@/src/networking/GameClient", () => ({ GameClient: { request: jest.fn
 jest.mock("@/src/collectors/CollectorsContext", () => ({ useCollectors: () => ({
 	track: jest.fn(), open: mockOpenCollectors, react: mockReact, isAnswerPending: (): boolean => false
 }) }));
+jest.mock("@/src/store/useGameDeadline", () => ({ useGameDeadline: jest.fn() }));
 jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 	getIcon: (): string => "", getIconOrNull: (): null => null
 } }));

@@ -10,7 +10,8 @@ const EMBLEM_SIZE = 24;
 
 /** Why a dimmed tab does not open, said once per press. */
 export function KnockedOutToast({ asked }: { asked: number }): ReactNode {
-	const [told, setTold] = useState(0);
+	// The presses of an earlier fall have been answered: only those from here on are.
+	const [told, setTold] = useState(asked);
 	return asked > told
 		? <Toast
 			emblem={<TwemojiIcon emoji={AppIcons.getIcon("effects.dead")} size={EMBLEM_SIZE} />}

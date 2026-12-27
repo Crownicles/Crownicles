@@ -1467,7 +1467,7 @@
       "of": "Temperamento de {{pet}}",
       "spoken": "{{mood}}, nível {{level}} de {{max}}",
       "rises": "Sobe com a comida de que gosta e as expedições bem-sucedidas.",
-      "falls": "Cai um pouco a cada dia, e quando você cancela uma expedição.",
+      "falls": "Cai um pouco com o passar dos dias, e quando você cancela uma expedição.",
       "helps": "Quanto mais alto, melhor nas expedições. No máximo, ajuda mais na estrada.",
       "diet": "O veterinário conhece a dieta da sua mascote."
     },

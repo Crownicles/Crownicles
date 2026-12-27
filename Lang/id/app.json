@@ -1467,7 +1467,7 @@
       "of": "Sikap {{pet}}",
       "spoken": "{{mood}}, tingkat {{level}} dari {{max}}",
       "rises": "Naik saat peliharaanmu makan yang disukainya dan berhasil dalam ekspedisi.",
-      "falls": "Turun sedikit setiap hari, dan saat kamu membatalkan ekspedisi.",
+      "falls": "Turun sedikit seiring berjalannya hari, dan saat kamu membatalkan ekspedisi.",
       "helps": "Makin tinggi, makin berhasil ekspedisinya. Setelah terlatih, dia lebih membantu di jalan.",
       "diet": "Dokter hewan tahu apa makanannya."
     },

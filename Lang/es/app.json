@@ -1467,7 +1467,7 @@
       "of": "Mentalidad de {{pet}}",
       "spoken": "{{mood}}, nivel {{level}} de {{max}}",
       "rises": "Sube con la comida que le gusta y las expediciones logradas.",
-      "falls": "Baja un poco cada día, y si cancelas una expedición.",
+      "falls": "Baja un poco con los días, y si cancelas una expedición.",
       "helps": "Cuanto más alta, mejor le salen las expediciones. Con la mentalidad al máximo, ayuda más en el camino.",
       "diet": "El veterinario conoce su dieta."
     },
