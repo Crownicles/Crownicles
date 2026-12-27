@@ -284,6 +284,14 @@ function GuildDescriptionForm({
 	</>;
 }
 
+/** What leaving does to the guild: nothing, its end with its last member, or its end for everyone still in it. */
+function departureWarning(guild: GuildData, dissolves: boolean): string {
+	if (guild.members.length === 1) {
+		return "app:guild.dissolveWarning";
+	}
+	return dissolves ? "app:guild.dissolveForAll" : "app:guild.leaveWarning";
+}
+
 /** Leaving has a page of its own, so the warning is read before the confirmation. */
 export function GuildDeparture({ guild }: { guild: GuildData }): ReactNode {
 	const {
@@ -293,9 +301,8 @@ export function GuildDeparture({ guild }: { guild: GuildData }): ReactNode {
 
 	// Without an elder to succeed the chief, the whole guild goes with them.
 	const dissolves = self?.id === guild.chiefId && !guild.elderId;
-	const warning = guild.members.length === 1 ? "app:guild.dissolveWarning" : dissolves ? "app:guild.dissolveForAll" : "app:guild.leaveWarning";
 	return <>
-		<Note>{i18n.t(warning, { name: guild.name })}</Note>
+		<Note>{i18n.t(departureWarning(guild, dissolves), { name: guild.name })}</Note>
 		{message ? <Refusal>{message}</Refusal> : null}
 		<ButtonRow><Button variant="danger" icon={LogOut} disabled={pending} onPress={(): Promise<void> => open(LEAVE_MENU)}>{i18n.t(dissolves ? "app:guild.dissolve" : "app:guild.leave")}</Button></ButtonRow>
 	</>;

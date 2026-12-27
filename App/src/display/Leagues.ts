@@ -8,7 +8,7 @@ import { Clock3 } from "@/src/design/FightIcons";
 import {
 	activeEffect, effectLock, rejectionLock
 } from "@/src/display/CommandRejection";
-import { missionDate } from "@/src/display/Missions";
+import { dayDate } from "@/src/display/Missions";
 import { gameRules } from "@/src/rules/GameRules";
 import { i18n } from "@/src/translations/i18n";
 
@@ -17,6 +17,11 @@ export type LeagueClaimant = {
 	profile: ProfileRes | null;
 	travel?: ReportTravelSummaryRes;
 };
+
+/** The Sunday the reward opens: Core tells the last millisecond of the Saturday before it. */
+export function claimSunday(saturdayEnd: number): string {
+	return dayDate(saturdayEnd + 1);
+}
 
 export function leagueName(leagueId: number): string {
 	return i18n.t("app:arena.leagues.name", {
@@ -31,7 +36,7 @@ function availabilityLock(availability: LeagueRewardAvailability): Lock | undefi
 	}
 	return {
 		reason: availability.type === "notSunday"
-			? i18n.t("app:arena.leagues.nextClaim", { date: missionDate(availability.nextSunday) })
+			? i18n.t("app:arena.leagues.nextClaim", { date: claimSunday(availability.nextSunday) })
 			: i18n.t(`app:arena.leagues.${availability.type}`),
 		icon: Clock3
 	};

@@ -1487,6 +1487,7 @@
       "probation": "Vous avez rejoint la guilde récemment : vous pourrez adopter ou échanger un familier du refuge dans {{duration}}.",
       "freeProbation": "Vous avez rejoint la guilde récemment : vous pourrez libérer un familier du refuge dans {{duration}}.",
       "missingMoney": "Il vous manque {{money}} pour cette libération.",
+      "cannotAfford": "Vous n'avez pas assez d'argent pour libérer {{pet}}.",
       "available": "Votre familier peut être libéré.",
       "outcomes": {
         "transfer": "Transfert terminé",
@@ -2030,7 +2031,8 @@
     "dissolveWarning": "Vous êtes le dernier membre de {{name}}. Votre départ supprimera définitivement la guilde, son domaine, sa trésorerie et les familiers de son refuge.",
     "left": "Vous avez quitté la guilde {{name}}.",
     "dissolved": "La guilde {{name}} a été dissoute.",
-    "newChief": "{{name}} deviendra chef de la guilde.",
+    "newChief": "La guilde est désormais dirigée par {{name}}.",
+    "nextChief": "{{name}} deviendra chef de la guilde.",
     "forbidden": "Votre rôle dans la guilde ne permet pas cette action.",
     "eyebrow": "Guilde",
     "name": "Nom de la guilde",

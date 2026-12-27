@@ -15,7 +15,7 @@ import {
 } from "ws-packets/src/fromServer/pet/PetExpeditionRes";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
-	EXPEDITION_DATA_KINDS, EXPEDITION_REACTION_KINDS, PET_MANAGEMENT_DATA_KINDS, PET_MANAGEMENT_REACTION_KINDS
+	EXPEDITION_DATA_KINDS, EXPEDITION_REACTION_KINDS, GENERIC_REACTION_KINDS, PET_MANAGEMENT_DATA_KINDS, PET_MANAGEMENT_REACTION_KINDS
 } from "ws-packets/src/fromServer/collectors";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import { useGameDeadline } from "@/src/store/useGameDeadline";
@@ -26,7 +26,7 @@ import {
 	PetPatience, usePetPatience
 } from "@/src/store/usePetPatience";
 import {
-	CommandMenu, CommandMenuState, useCommandMenus
+	CommandMenu, CommandMenuState, MenuDismissal, useCommandMenus
 } from "@/src/store/useInventoryMenus";
 import { FightGauge } from "@/src/components/FightGauge";
 import { playCaress } from "@/src/audio/PetSounds";
@@ -293,14 +293,25 @@ function PetLocks({
 	</>;
 }
 
-/** The page speaks of the player's own pet: among the pets Core lists with those of the shelter, it is the one the shelter does not hold. */
-function ownPetReaction(collector: ReactionCollectorCreation): number | null {
+/**
+ * The page speaks of the player's own pet: among the pets Core lists with those of the shelter, it is the one the shelter does
+ * not hold. Core leaves it out when its owner cannot pay what a hostile pet costs to free: the others are not what they asked for.
+ */
+function ownPetReaction(pet: OwnedPet, collector: ReactionCollectorCreation): number | MenuDismissal | null {
 	if (collector.data.type !== PET_MANAGEMENT_DATA_KINDS.FREE_SELECT) {
 		return null;
 	}
 	const boarders = new Set(collector.data.data.shelterPets.map(({ petEntityId }) => petEntityId));
 	const index = collector.reactions.findIndex(reaction => reaction.type === PET_MANAGEMENT_REACTION_KINDS.FREE_SELECT && !boarders.has(reaction.data.petEntityId));
-	return index < 0 ? null : index;
+	if (index >= 0) {
+		return index;
+	}
+	const refusal = collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE);
+	return refusal < 0
+		? null
+		: {
+			reactionIndex: refusal, message: i18n.t("app:pet.management.cannotAfford", { pet: petName(pet) })
+		};
 }
 
 function PetRelease({
@@ -311,7 +322,7 @@ function PetRelease({
 	return <>
 		<SectionHeader>{i18n.t("app:pet.management.title")}</SectionHeader>
 		<Note>{i18n.t("app:pet.management.irreversible")}</Note>
-		<ButtonRow><Button variant="danger" icon={LogOut} disabled={menus.pending} onPress={(): Promise<void> => menus.open(PET_MANAGEMENT_MENUS.FREE, undefined, ownPetReaction)}>{i18n.t("app:pet.management.freePet", { pet: petName(pet) })}</Button></ButtonRow>
+		<ButtonRow><Button variant="danger" icon={LogOut} disabled={menus.pending} onPress={(): Promise<void> => menus.open(PET_MANAGEMENT_MENUS.FREE, undefined, collector => ownPetReaction(pet, collector))}>{i18n.t("app:pet.management.freePet", { pet: petName(pet) })}</Button></ButtonRow>
 	</>;
 }
 

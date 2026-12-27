@@ -93,7 +93,7 @@ function guildConfirmationTitle(data: ReactionCollectorData): string {
 function GuildDepartureDetails({ data }: { data: ReactionCollectorDataOf<typeof GUILD_DATA_KINDS.LEAVE> }): ReactNode {
 	return <>
 		<Note>{i18n.t(data.data.isGuildDestroyed ? "app:guild.dissolveForAll" : "app:guild.leaveWarning", { name: data.data.guildName })}</Note>
-		{data.data.memberName ? <Note>{i18n.t("app:guild.newChief", { name: data.data.memberName })}</Note> : null}
+		{data.data.memberName ? <Note>{i18n.t("app:guild.nextChief", { name: data.data.memberName })}</Note> : null}
 	</>;
 }
 

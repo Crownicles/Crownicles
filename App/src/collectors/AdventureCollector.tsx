@@ -200,6 +200,13 @@ function TokenUseCollector({
 	);
 }
 
+/** A server older than the app does not tell its limits: the merchant then keeps to his offer. */
+function merchantStory(data: TokenMerchantData["data"]): string {
+	return data.maxDaily === undefined || data.maxWeekly === undefined
+		? i18n.t("app:adventure.tokens.merchant.description")
+		: i18n.t("commands:report.tokenMerchant.description", data);
+}
+
 function TokenMerchantCollector({
 	collector, onChoose, submitting
 }: {
@@ -222,7 +229,7 @@ function TokenMerchantCollector({
 				reading
 				emoji={AppIcons.getIconOrNull("unitValues.token") ?? undefined}
 				title={plainStory(i18n.t("commands:report.tokenMerchant.title", { pseudo }))}
-				story={i18n.t("commands:report.tokenMerchant.description", data)}
+				story={merchantStory(data)}
 			/>
 			<Card>{amounts.map(amount => <MerchantPurchase
 				key={amount}

@@ -1487,6 +1487,7 @@
       "probation": "Sie sind der Gilde erst kürzlich beigetreten: In {{duration}} können Sie einen Begleiter aus der Zuflucht adoptieren oder tauschen.",
       "freeProbation": "Sie sind der Gilde erst kürzlich beigetreten: In {{duration}} können Sie einen Begleiter aus der Zuflucht freilassen.",
       "missingMoney": "Ihnen fehlen {{money}} für diese Freilassung.",
+      "cannotAfford": "Sie haben nicht genug Geld, um {{pet}} freizulassen.",
       "available": "Ihr Begleiter kann freigelassen werden.",
       "outcomes": {
         "transfer": "Übergabe abgeschlossen",
@@ -2030,7 +2031,8 @@
     "dissolveWarning": "Sie sind das letzte Mitglied von {{name}}. Wenn Sie gehen, werden die Gilde, ihre Domäne, ihre Schatzkammer und die Begleiter in ihrer Zuflucht endgültig gelöscht.",
     "left": "Sie haben die Gilde {{name}} verlassen.",
     "dissolved": "Die Gilde {{name}} wurde aufgelöst.",
-    "newChief": "{{name}} wird die Leitung der Gilde übernehmen.",
+    "newChief": "Die Gilde wird jetzt von {{name}} geleitet.",
+    "nextChief": "{{name}} wird die Leitung der Gilde übernehmen.",
     "forbidden": "Ihre Rolle in der Gilde erlaubt diese Aktion nicht.",
     "eyebrow": "Gilde",
     "name": "Name der Gilde",

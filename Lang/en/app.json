@@ -1487,6 +1487,7 @@
       "probation": "You joined the guild recently: you can adopt or swap a pet from the shelter in {{duration}}.",
       "freeProbation": "You joined the guild recently: you can free a pet from the shelter in {{duration}}.",
       "missingMoney": "You are {{money}} short to free this pet.",
+      "cannotAfford": "You do not have enough money to free {{pet}}.",
       "available": "Your pet can be freed.",
       "outcomes": {
         "transfer": "Transfer complete",
@@ -2030,7 +2031,8 @@
     "dissolveWarning": "You are the last member of {{name}}. If you leave, the guild, its domain, its treasury and the pets in its shelter will be permanently deleted.",
     "left": "You have left the {{name}} guild.",
     "dissolved": "The {{name}} guild has been disbanded.",
-    "newChief": "{{name}} will become the leader of the guild.",
+    "newChief": "The guild is now led by {{name}}.",
+    "nextChief": "{{name}} will become the leader of the guild.",
     "forbidden": "Your role in the guild doesn't allow this action.",
     "eyebrow": "Guild",
     "name": "Guild name",

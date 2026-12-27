@@ -7,7 +7,7 @@ import { CelebrationModal } from "@/src/components/UnlockCelebration";
 import {
 	formatGlory, formatNumber
 } from "@/src/display/Amounts";
-import { missionDate } from "@/src/display/Missions";
+import { claimSunday } from "@/src/display/Leagues";
 import {
 	amountEffect, infoEffect, presentEffects
 } from "@/src/display/OutcomeEffects";
@@ -39,7 +39,7 @@ function rewardEffects(outcome: Success): Effect[] {
 /** Why the reward could not be claimed; the claim button already says it beforehand, this only covers stale data. */
 function refusal(outcome: Exclude<Outcome, Success>): string {
 	return outcome.type === "notSunday"
-		? i18n.t("app:arena.leagues.nextClaim", { date: missionDate(outcome.nextSunday) })
+		? i18n.t("app:arena.leagues.nextClaim", { date: claimSunday(outcome.nextSunday) })
 		: i18n.t(`app:arena.leagues.${outcome.type}`);
 }
 

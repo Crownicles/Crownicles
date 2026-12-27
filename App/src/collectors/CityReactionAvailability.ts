@@ -43,7 +43,7 @@ export function missingCoins(snapshot: CityMobileSnapshot | undefined, price: nu
 
 /** The price an inn asks, carried by the choice itself. */
 export function innPrice(reaction: ReactionCollectorReaction): number | undefined {
-	return (reaction.data as { price?: number }).price;
+	return reaction.type === CITY_REACTION_KINDS.INN_MEAL || reaction.type === CITY_REACTION_KINDS.INN_ROOM ? reaction.data.price : undefined;
 }
 
 /** A player in full health still has a use for their bed when it cures them, or makes up for the sleep they skipped. */

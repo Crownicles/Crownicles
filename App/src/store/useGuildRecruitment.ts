@@ -19,8 +19,6 @@ import {
 	GAME_ENTITIES, gameKey
 } from "@/src/store/GameEntities";
 import { commandRejectionMessage } from "@/src/display/CommandRejection";
-import { GuildDomainRes } from "ws-packets/src/fromServer/guild/GuildDomainRes";
-import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import { i18n } from "@/src/translations/i18n";
 
 export type RecruitmentState =
@@ -73,21 +71,14 @@ export function useRecruitmentSettings(): {
 
 	useEffect(() => {
 		active.current = true;
-		const load = (): void => {
-			requestRecruitment({}).then(answer => {
-				if (active.current) {
-					setState(recruitmentState(answer));
-				}
-			})
-				.catch(console.error);
-		};
-		load();
-
-		// The office may be built from the domain shown above the settings.
-		const unregister = WebSocketClient.getInstance().registerPushedPacketHandler(GuildDomainRes.wireName, load);
+		requestRecruitment({}).then(answer => {
+			if (active.current) {
+				setState(recruitmentState(answer));
+			}
+		})
+			.catch(console.error);
 		return (): void => {
 			active.current = false;
-			unregister();
 		};
 	}, []);
 

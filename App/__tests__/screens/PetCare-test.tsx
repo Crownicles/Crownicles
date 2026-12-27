@@ -187,6 +187,34 @@ describe("pet care screens", () => {
 		await waitFor(() => expect(mockAnswerWithoutShowing).toHaveBeenCalledWith("free", 1));
 	});
 
+	it("never offers the shelter instead of a hostile pet its owner cannot pay to free", async () => {
+		jest.mocked(GameClient.request).mockResolvedValue({
+			kind: "answer",
+			packet: expeditionCollector("free", {
+				type: "petFreeSelect",
+				data: {
+					ownPet: PET,
+					shelterPets: [
+						{
+							petEntityId: 8, pet: BOARDER
+						}
+					]
+				}
+			}, [
+				{
+					type: "petFreeSelect", data: { petEntityId: 8 }
+				},
+				{
+					type: "refuse", data: {}
+				}
+			])
+		});
+		await renderOverview({});
+		await fireEvent.press(screen.getByText("app:pet.management.freePet Aster"));
+		await waitFor(() => expect(mockAnswerWithoutShowing).toHaveBeenCalledWith("free", 1));
+		expect(await screen.findByText("app:pet.management.cannotAfford")).toBeTruthy();
+	});
+
 	it("opens the expedition once nothing keeps the pet home", async () => {
 		jest.mocked(GameClient.request).mockResolvedValue({ kind: "timeout" });
 		await renderOverview({});

@@ -223,7 +223,7 @@ describe("guild screens", () => {
 			data: {
 				guildName: "Aurore", isGuildDestroyed: false, memberName: "Aster"
 			},
-			message: "app:guild.newChief"
+			message: "app:guild.nextChief"
 		},
 		{
 			type: "guildMemberAction",

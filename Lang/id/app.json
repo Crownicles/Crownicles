@@ -1487,6 +1487,7 @@
       "probation": "Kamu baru saja bergabung dengan guild: kamu bisa mengadopsi atau menukar peliharaan penampungan dalam {{duration}}.",
       "freeProbation": "Kamu baru saja bergabung dengan guild: kamu bisa melepas peliharaan penampungan dalam {{duration}}.",
       "missingMoney": "Kamu kekurangan {{money}} untuk pelepasan ini.",
+      "cannotAfford": "Uangmu tidak cukup untuk melepaskan {{pet}}.",
       "available": "Peliharaanmu bisa dilepas.",
       "outcomes": {
         "transfer": "Pemindahan selesai",
@@ -2030,7 +2031,8 @@
     "dissolveWarning": "Kamu anggota terakhir {{name}}. Kepergianmu akan menghapus guild ini, wilayahnya, perbendaharaannya, dan peliharaan di penampungannya selamanya.",
     "left": "Kamu telah keluar dari guild {{name}}.",
     "dissolved": "Guild {{name}} telah dibubarkan.",
-    "newChief": "{{name}} akan menjadi ketua guild.",
+    "newChief": "Guild kini dipimpin oleh {{name}}.",
+    "nextChief": "{{name}} akan menjadi ketua guild.",
     "forbidden": "Peranmu di guild tidak mengizinkan tindakan ini.",
     "eyebrow": "Guild",
     "name": "Nama guild",

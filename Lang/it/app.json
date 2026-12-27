@@ -1487,6 +1487,7 @@
       "probation": "Vi siete uniti alla gilda di recente: potrete adottare o scambiare un famiglio del rifugio tra {{duration}}.",
       "freeProbation": "Vi siete uniti alla gilda di recente: potrete liberare un famiglio del rifugio tra {{duration}}.",
       "missingMoney": "Vi mancano {{money}} per questa liberazione.",
+      "cannotAfford": "Non avete abbastanza denaro per liberare {{pet}}.",
       "available": "Il vostro famiglio può essere liberato.",
       "outcomes": {
         "transfer": "Trasferimento concluso",
@@ -2030,7 +2031,8 @@
     "dissolveWarning": "Siete l'ultimo membro di {{name}}. La vostra partenza eliminerà definitivamente la gilda, il suo dominio, la sua tesoreria e i famigli del suo rifugio.",
     "left": "Avete lasciato la gilda {{name}}.",
     "dissolved": "La gilda {{name}} è stata sciolta.",
-    "newChief": "{{name}} diventerà capo della gilda.",
+    "newChief": "La gilda è ora guidata da {{name}}.",
+    "nextChief": "{{name}} diventerà capo della gilda.",
     "forbidden": "Il vostro ruolo nella gilda non permette questa azione.",
     "eyebrow": "Gilda",
     "name": "Nome della gilda",

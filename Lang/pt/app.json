@@ -1487,6 +1487,7 @@
       "probation": "Você entrou na guilda recentemente: poderá adotar ou trocar uma mascote do abrigo em {{duration}}.",
       "freeProbation": "Você entrou na guilda recentemente: poderá libertar uma mascote do abrigo em {{duration}}.",
       "missingMoney": "Faltam {{money}} para esta libertação.",
+      "cannotAfford": "Você não tem dinheiro suficiente para libertar {{pet}}.",
       "available": "Sua mascote pode ser libertada.",
       "outcomes": {
         "transfer": "Transferência concluída",
@@ -2030,7 +2031,8 @@
     "dissolveWarning": "Você é o último membro de {{name}}. Sua saída excluirá definitivamente a guilda, seu domínio, sua tesouraria e as mascotes do seu abrigo.",
     "left": "Você saiu da guilda {{name}}.",
     "dissolved": "A guilda {{name}} foi dissolvida.",
-    "newChief": "{{name}} passará a ser líder da guilda.",
+    "newChief": "A guilda agora é liderada por {{name}}.",
+    "nextChief": "{{name}} passará a ser líder da guilda.",
     "forbidden": "Seu cargo na guilda não permite esta ação.",
     "eyebrow": "Guilda",
     "name": "Nome da guilda",

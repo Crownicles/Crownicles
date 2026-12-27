@@ -125,7 +125,6 @@ export function initModel(sequelize: Sequelize): void {
 		lastDailyAt: {
 			type: DataTypes.DATE,
 
-
 			// Never claimed: the time the server started would close the bonus to whoever joins in the following hours
 			defaultValue: new Date(0)
 		},

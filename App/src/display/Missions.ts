@@ -14,6 +14,11 @@ export function missionDate(timestamp: number): string {
 	}).format(timestamp);
 }
 
+/** A day whole, without an hour: what holds from its first minute to its last. */
+export function dayDate(timestamp: number): string {
+	return new Intl.DateTimeFormat(i18n.language, { dateStyle: "short" }).format(timestamp);
+}
+
 function travelVariant(travel: MissionTravel, now: number): string {
 	const deadline = travel.progress ? travel.progress.startTimestamp + travel.time * MILLISECONDS_PER_HOUR : 0;
 	if (travel.progress && deadline > now) {

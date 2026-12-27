@@ -1,5 +1,5 @@
 import {
-	ReactElement, ReactNode, useEffect, useState
+	ReactElement, ReactNode, useEffect, useRef, useState
 } from "react";
 import {
 	usePathname, useRouter
@@ -288,14 +288,27 @@ function TabScene({
 /** Longer than the pages take to slide to the tab just pressed. */
 const TAB_SLIDE_MS = 600;
 
+type TabSlide = {
+	sliding: boolean;
+	start: () => void;
+
+	/** A finger drags the pages itself: nothing to protect it from. */
+	drag: () => void;
+	settle: () => void;
+
+	/** Another tab was reached: unless a finger brought it, its pages are only starting to slide. */
+	reach: () => void;
+};
+
 /**
- * Whether the pages are sliding to a tab just pressed. On iOS a finger laid on the pager stops the slide on the page being
- * left, while the pager believes it reached the other one: pressing the tab again then changes nothing. It takes no swipe meanwhile.
+ * Whether the pages are sliding to a tab the app was sent to, pressed or not. On iOS a finger laid on the pager stops the slide on the page being
+ * left, while the pager believes it reached the other one: pressing the tab again then changes nothing. It takes no swipe
+ * meanwhile, counted again once the tab is drawn, as a heavy one slides late.
  */
-function useTabSlide(): {
-	sliding: boolean; start: () => void;
-} {
+function useTabSlide(): TabSlide {
 	const [slide, setSlide] = useState(0);
+	const dragged = useRef(false);
+	const start = (): void => setSlide(current => current + 1);
 	useEffect(() => {
 		if (slide === 0) {
 			return undefined;
@@ -304,7 +317,20 @@ function useTabSlide(): {
 		return (): void => clearTimeout(settled);
 	}, [slide]);
 	return {
-		sliding: slide > 0, start: (): void => setSlide(current => current + 1)
+		sliding: slide > 0,
+		start,
+		drag: (): void => {
+			dragged.current = true;
+		},
+		settle: (): void => {
+			dragged.current = false;
+		},
+		reach: (): void => {
+			if (!dragged.current) {
+				start();
+			}
+			dragged.current = false;
+		}
 	};
 }
 
@@ -338,11 +364,16 @@ function TabPager({ journey }: { journey: Journey }): ReactNode {
 			screenOptions={({ route }: { route: { name: string } }) => ({
 				swipeEnabled: !rail && !slide.sliding && !detailOpen && hasTabs && !heldOn(route.name), lazy: true, lazyPreloadDistance: 1
 			})}
-			screenListeners={({ route }: { route: { name: string } }) => ({ focus: (): void => {
-				if (isJourneyTab(route.name)) {
-					journey.visit(route.name);
-				}
-			} })}
+			screenListeners={({ route }: { route: { name: string } }) => ({
+				focus: (): void => {
+					slide.reach();
+					if (isJourneyTab(route.name)) {
+						journey.visit(route.name);
+					}
+				},
+				swipeStart: slide.drag,
+				swipeEnd: slide.settle
+			})}
 		>
 			{TABS.map(tab => <TopTabs.Protected key={tab.name} guard={journey.tabs.includes(tab.name)}>
 				<TopTabs.Screen name={tab.name} options={{ title: i18n.t(tab.title) }} />

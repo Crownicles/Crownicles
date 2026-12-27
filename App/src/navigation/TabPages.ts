@@ -28,8 +28,7 @@ export function useOpenOtherTabPage(): (pathname: string) => void {
 
 /**
  * The way out of a page of a tab: the tab it was opened from, else the page under it, else the home of its own tab. Never the
- * back of the router across tabs: it empties the stack of the tab being left while the pager slides, and the page reached
- * then stays blank.
+ * back of the router across tabs: the page reached was seen to stay blank, until the app was opened again.
  */
 export function useLeaveTabPage(tab: JourneyTab): () => void {
 	const router = useRouter();
