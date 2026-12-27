@@ -11,13 +11,14 @@ import { AffectionNoticeCard } from "@/src/components/Affection";
 import {
 	Effect, EFFECT_TONES
 } from "@/src/design/Sections";
-import { extraDamageStory } from "@/src/display/Affections";
+import {
+	capitalized, extraDamageStory
+} from "@/src/display/Affections";
 import { formatDurationMinutes } from "@/src/display/ItemEffects";
 import {
 	amountEffect, gainEffect, lossEffect, lostAmountEffect, moneyEffects, presentEffects
 } from "@/src/display/OutcomeEffects";
 import { joinParagraphs } from "@/src/display/Paragraphs";
-import { capitalized } from "@/src/display/Affections";
 import { karmaReputation } from "@/src/display/SmallEventTexts";
 import { i18n } from "@/src/translations/i18n";
 
