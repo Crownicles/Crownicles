@@ -180,7 +180,8 @@
             "validPetTypeIds": [
               100
             ]
-          }
+          },
+          "effect": "soaked"
         },
         "15": {
           "requirements": {

@@ -109,7 +109,8 @@
           "money": 40
         },
         "2": {
-          "money": 40
+          "money": 40,
+          "effect": "soaked"
         },
         "3": {
           "requirements": {
@@ -181,7 +182,8 @@
             }
           },
           "health": -10,
-          "money": 120
+          "money": 120,
+          "effect": "confounded"
         },
         "4": {
           "requirements": {

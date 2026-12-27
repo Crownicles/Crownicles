@@ -139,7 +139,12 @@
           ]
         },
         "4": {
-          "effect": "scared"
+          "effect": "scared",
+          "requirements": {
+            "level": {
+              "max": 95
+            }
+          }
         },
         "5": {
           "effect": "occupied",

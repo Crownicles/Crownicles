@@ -341,8 +341,9 @@
               "min": -29
             }
           },
-          "health": 10,
-          "karma": 2
+          "health": 20,
+          "karma": 2,
+          "forceStayInCity": true
         },
         "10": {
           "requirements": {
@@ -408,6 +409,9 @@
             "speed": {
               "min": 11,
               "max": 134
+            },
+            "level": {
+              "max": 95
             }
           },
           "effect": "scared"

@@ -83,7 +83,8 @@
           },
           "effect": "occupied",
           "lostTime": 15,
-          "karma": 1
+          "karma": 1,
+          "petLove": 1
         },
         "8": {
           "requirements": {

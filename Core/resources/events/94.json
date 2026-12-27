@@ -228,7 +228,8 @@
             "attack": {
               "min": 700
             }
-          }
+          },
+          "effect": "soaked"
         },
         "3": {
           "requirements": {
@@ -251,7 +252,8 @@
               "diver"
             ]
           },
-          "petLove": 1
+          "petLove": 1,
+          "effect": "soaked"
         },
         "5": {
           "effect": "freezing"

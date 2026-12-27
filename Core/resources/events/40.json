@@ -217,7 +217,8 @@
             }
           },
           "money": 200,
-          "karma": -10
+          "karma": -10,
+          "introVariant": "padlock"
         },
         "7": {
           "requirements": {
@@ -276,7 +277,8 @@
             ]
           },
           "money": 300,
-          "karma": -12
+          "karma": -12,
+          "introVariant": "padlock"
         },
         "11": {
           "requirements": {

@@ -650,7 +650,9 @@
             "drinkAlcohol"
           ]
         },
-        "1": {},
+        "1": {
+          "forceStayInCity": true
+        },
         "2": {
           "health": 12,
           "karma": 1

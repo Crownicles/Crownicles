@@ -173,7 +173,8 @@
         "3": {
           "health": -10,
           "randomItem": {},
-          "karma": 1
+          "karma": 1,
+          "effect": "confounded"
         },
         "4": {
           "consumeMaterials": {
