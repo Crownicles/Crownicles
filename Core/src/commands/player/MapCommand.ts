@@ -6,7 +6,9 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { Player } from "../../core/database/game/models/Player";
 import { MapLocation } from "../../data/MapLocation";
-import { Language } from "../../../../Lib/src/Language";
+import {
+	LANGUAGE, Language
+} from "../../../../Lib/src/Language";
 import {
 	MapLink, MapLinkDataController
 } from "../../data/MapLink";
@@ -32,6 +34,14 @@ type MapImage = {
 	forced: boolean;
 };
 
+/**
+ * The language of the pictures shown to a player: a picture missing in theirs would leave the map empty
+ * @param language
+ */
+function pictureLanguage(language: Language): Language {
+	return MapConstants.PICTURE_LANGUAGES.includes(language) ? language : LANGUAGE.ENGLISH;
+}
+
 function destinationImage(destination: MapLocation, language: Language): MapImage {
 	return {
 		name: `${language}_${destination.id}_`,
@@ -44,7 +54,7 @@ function arrivedImage(mapLink: MapLink, departure: MapLocation, destination: Map
 	// Forced pictures live in maps/, not among the cursor maps: they must be flagged as forced to be found.
 	if (mapLink.forcedImage && departure.attribute === MapConstants.MAP_ATTRIBUTES.HAUNTED) {
 		return {
-			name: `${mapLink.forcedImage}_${language}`,
+			name: `${mapLink.forcedImage}_${MapConstants.HAUNTED_PICTURE_LANGUAGE}`,
 			forced: true
 		};
 	}
@@ -60,7 +70,7 @@ function arrivedImage(mapLink: MapLink, departure: MapLocation, destination: Map
 function roadImage(mapLink: MapLink, departure: MapLocation, destination: MapLocation, language: Language): MapImage {
 	if (mapLink.forcedImage) {
 		return {
-			name: departure.attribute === MapConstants.MAP_ATTRIBUTES.HAUNTED ? `${mapLink.forcedImage}_${language}` : mapLink.forcedImage,
+			name: departure.attribute === MapConstants.MAP_ATTRIBUTES.HAUNTED ? `${mapLink.forcedImage}_${MapConstants.HAUNTED_PICTURE_LANGUAGE}` : mapLink.forcedImage,
 			forced: true
 		};
 	}
@@ -113,7 +123,7 @@ export class MapCommand {
 		const hasArrived = Maps.isArrived(player, new Date()) || isStandingAtArrival(player);
 		const destinationMap = player.getDestination()!;
 
-		const mapInformation = getMapInformation(player, destinationMap, hasArrived, packet.language);
+		const mapInformation = getMapInformation(player, destinationMap, hasArrived, pictureLanguage(packet.language));
 
 		response.push(makePacket(CommandMapDisplayRes, {
 			mapId: destinationMap.id,

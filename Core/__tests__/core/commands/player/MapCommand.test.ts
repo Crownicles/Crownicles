@@ -55,6 +55,26 @@ describe("first map of a newcomer", () => {
 	});
 });
 
+describe("language of the pictures", () => {
+	it.each(LANGUAGE.LANGUAGES)("only asks for a picture that is drawn (%s)", async language => {
+		const response: CommandMapDisplayRes[] = [];
+		await new MapCommand().execute(response, playerDepartingFrom(MapConstants.LOCATIONS_IDS.HOWLING_WOODS), makePacket(CommandMapPacketReq, {language}));
+		expect(response[0].mapLink.name).toBe(language === LANGUAGE.FRENCH ? "fr_22_23_" : "en_22_23_");
+	});
+
+	it("shows the haunted road in the only language it is drawn in", async () => {
+		currentLink.value = {forcedImage: "halloween_map"};
+		const response: CommandMapDisplayRes[] = [];
+		await new MapCommand().execute(response, {
+			keycloakId: "player",
+			mapLinkId: 1,
+			getPreviousMap: () => ({id: 40, attribute: MapConstants.MAP_ATTRIBUTES.HAUNTED}),
+			getDestination: () => ({id: 14, type: "la"})
+		} as Player, makePacket(CommandMapPacketReq, {language: LANGUAGE.GERMAN}));
+		expect(response[0].mapLink).toEqual({name: "halloween_map_fr", forced: true});
+	});
+});
+
 describe("map from the arrival event to the choice of the next destination", () => {
 	it.each([
 		{
