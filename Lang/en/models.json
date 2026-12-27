@@ -1589,7 +1589,7 @@
       "description": "An oasis village popular with the nobles of the Kings' Valley seeking respite from the heat. The coconuts harvested there are renowned throughout the country and fetch a high price in the kingdom's markets. The scarcity of buildable land around the spring makes it one of the most coveted locations.",
       "name": "Coco Village",
       "particle": "toward",
-      "atParticle": "to",
+      "atParticle": "in",
       "inParticle": "in"
     },
     "18": {
