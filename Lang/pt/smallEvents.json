@@ -2994,6 +2994,76 @@
     "up": "{emote:unitValues.karma} O seu carma está melhorando.",
     "down": "{emote:unitValues.karma} O seu carma está piorando."
   },
+  "karmaTrendWithReputation": {
+    "up": "{emote:unitValues.karma} O seu carma está melhorando, {{reputation}}.",
+    "down": "{emote:unitValues.karma} O seu carma está piorando, {{reputation}}."
+  },
+  "karmaReputation": {
+    "up": {
+      "legendary": [
+        "e cantam as suas façanhas por toda a Contrée",
+        "e o seu nome está na boca do povo"
+      ],
+      "beloved": [
+        "e cumprimentam você pelo nome nas estradas",
+        "e gostam de você por onde quer que passe"
+      ],
+      "wellKnown": [
+        "e falam bem de você de aldeia em aldeia",
+        "e contam os favores que você faz"
+      ],
+      "wellRegarded": [
+        "e estão começando a falar bem de você",
+        "e algumas pessoas guardam uma boa lembrança de você"
+      ],
+      "unknown": [
+        "mas quase ninguém conhece você",
+        "mas o seu nome não diz nada às pessoas"
+      ],
+      "distrusted": [
+        "mas ainda têm um pé atrás com você",
+        "mas algumas pessoas guardam uma má lembrança de você"
+      ],
+      "illFamed": [
+        "mas ainda desconfiam de você",
+        "mas ainda contam as suas malfeitorias"
+      ],
+      "wanted": [
+        "mas a guarda ainda procura você",
+        "mas o seu retrato continua afixado nas aldeias"
+      ]
+    },
+    "down": {
+      "beloved": [
+        "mas ainda cumprimentam você pelo nome nas estradas",
+        "mas ainda gostam de você por onde quer que passe"
+      ],
+      "wellKnown": [
+        "mas ainda falam bem de você de aldeia em aldeia",
+        "mas ainda contam os favores que você faz"
+      ],
+      "wellRegarded": [
+        "mas ainda falam um pouco bem de você",
+        "mas algumas pessoas guardam uma boa lembrança de você"
+      ],
+      "unknown": [
+        "mas quase ninguém conhece você",
+        "mas o seu nome não diz nada às pessoas"
+      ],
+      "distrusted": [
+        "e estão começando a ficar com um pé atrás com você",
+        "e algumas pessoas guardam uma má lembrança de você"
+      ],
+      "illFamed": [
+        "e desconfiam de você",
+        "e contam as suas malfeitorias de aldeia em aldeia"
+      ],
+      "wanted": [
+        "e a guarda procura você",
+        "e o seu retrato está afixado nas aldeias"
+      ]
+    }
+  },
   "reputation": {
     "legendary": [
       "você ouve um bardo cantando diante de uma dezena de viajantes. A canção narra as suas aventuras, estrofe após estrofe. Quando ele avista você, se interrompe, e alguém lhe oferece um copo de sidra.",
@@ -3010,10 +3080,20 @@
       "duas viajantes acompanham você com o olhar. Você capta algumas palavras: contaram a elas sobre um favor que você fez, e elas acenam com a cabeça para você.",
       "um velho pastor pergunta se é mesmo de você que falam na aldeia. Você faz que sim, e ele divide a água dele para encher o seu cantil."
     ],
+    "wellRegarded": [
+      "uma viajante observa você por um instante e sorri: ela tem a impressão de que falaram bem de você, mas não lembra mais quem foi.",
+      "um vendedor ambulante procura o seu nome, hesita e erra. Ele só lembra que falaram bem de você, e deseja boa viagem.",
+      "um carroceiro deixa você passar com um gesto amável. O seu rosto lembra a ele uma história que ouviu na última parada, até que favorável a você."
+    ],
     "unknown": [
       "você cruza com um arauto. Ele anuncia as notícias da Contrée e os nomes de quem deu o que falar. Você apura os ouvidos: o seu não está entre eles.",
       "um bardo pergunta o seu nome para a próxima canção. Ele pensa um pouco e acaba cantando os méritos da mula dele.",
       "um grupo de viajantes passa por você. Eles cumprimentam educadamente, como se cumprimenta qualquer um, e a conversa continua sem você."
+    ],
+    "distrusted": [
+      "um viajante demora um instante para retribuir o seu cumprimento. Ele franze a testa, como se tentasse lembrar onde ouviu falar de você.",
+      "uma vendedora sorri para você e depois puxa a cesta para perto de si. Devem ter contado alguma coisa a ela sobre você.",
+      "dois tropeiros conversam em voz baixa. Um confia em você, o outro tem dúvidas, e eles se calam quando você chega perto."
     ],
     "illFamed": [
       "alguns viajantes baixam a voz quando você se aproxima. Assim que você passa por eles, os cochichos recomeçam.",

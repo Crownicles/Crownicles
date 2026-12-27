@@ -150,7 +150,7 @@ function buildAltarBonusText(packet: SmallEventAltarContributedPacket, lng: Lang
 	if (packet.badgeAwarded) {
 		bonusText += `\n\n${i18n.t("smallEvents:altar.badgeAwarded", { lng })}`;
 	}
-	return withKarmaTrend(bonusText, packet.karma, lng);
+	return withKarmaTrend(bonusText, packet, lng);
 }
 
 export async function altarFirstEncounter(packet: SmallEventAltarFirstEncounterPacket, context: PacketContext): Promise<void> {

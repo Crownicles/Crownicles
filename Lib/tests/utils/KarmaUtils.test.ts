@@ -27,9 +27,13 @@ describe("getKarmaTier", () => {
 		[80, KARMA_TIERS.BELOVED],
 		[79, KARMA_TIERS.WELL_KNOWN],
 		[50, KARMA_TIERS.WELL_KNOWN],
-		[49, KARMA_TIERS.UNKNOWN],
+		[49, KARMA_TIERS.WELL_REGARDED],
+		[10, KARMA_TIERS.WELL_REGARDED],
+		[9, KARMA_TIERS.UNKNOWN],
 		[0, KARMA_TIERS.UNKNOWN],
-		[-29, KARMA_TIERS.UNKNOWN],
+		[-9, KARMA_TIERS.UNKNOWN],
+		[-10, KARMA_TIERS.DISTRUSTED],
+		[-29, KARMA_TIERS.DISTRUSTED],
 		[-30, KARMA_TIERS.ILL_FAMED],
 		[-49, KARMA_TIERS.ILL_FAMED],
 		[-50, KARMA_TIERS.WANTED],
@@ -58,7 +62,7 @@ describe("getMerchantKarmaPrice", () => {
 		});
 	});
 
-	it("does not react to a player nobody knows", () => {
-		expect(getMerchantKarmaPrice(0)).toEqual({ multiplier: 1 });
+	it.each([49, 10, 0, -10, -29])("does not react to a karma of %i, too little known", karma => {
+		expect(getMerchantKarmaPrice(karma)).toEqual({ multiplier: 1 });
 	});
 });

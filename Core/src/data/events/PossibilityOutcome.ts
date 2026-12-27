@@ -1,3 +1,4 @@
+import { getKarmaTier } from "../../../../Lib/src/utils/KarmaUtils";
 import Player from "../../core/database/game/models/Player";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import {
@@ -524,7 +525,11 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 		...alteration,
 		materials,
 		...petLove !== 0 ? { petLove } : {},
-		...karma !== 0 ? { karma } : {},
+		...karma !== 0
+			? {
+				karma, karmaTier: getKarmaTier(player.karma)
+			}
+			: {},
 		oneshot: possibilityOutcome.outcome[1].oneshot ?? false,
 		...possibilityOutcome.randomChoiceAffectionId ? { randomChoiceAffectionId: possibilityOutcome.randomChoiceAffectionId } : {}
 	});

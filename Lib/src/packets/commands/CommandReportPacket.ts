@@ -1,3 +1,4 @@
+import type { KarmaTier } from "../../constants/KarmaConstants";
 import { SailDamage } from "../../constants/SailConstants";
 import {
 	CrowniclesPacket, PacketDirection, sendablePacket
@@ -325,6 +326,11 @@ export class CommandReportBigEventResultRes extends CrowniclesPacket {
 	 * Karma won (positive) or lost (negative) by the player: the front only shows whether it improves or worsens
 	 */
 	karma?: number;
+
+	/**
+	 * What people know of the player after the change of karma, sent with it
+	 */
+	karmaTier?: KarmaTier;
 
 	oneshot!: boolean;
 

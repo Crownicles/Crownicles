@@ -37,6 +37,7 @@ import { ReportConstants } from "../../../../Lib/src/constants/ReportConstants";
 import { ReactionCollectorReturnTypeOrNull } from "../../packetHandlers/handlers/ReactionCollectorHandlers";
 import { Language } from "../../../../Lib/src/Language";
 import { DisplayUtils } from "../../utils/DisplayUtils";
+import { getKarmaReputation } from "../../utils/KarmaDisplayUtils";
 import { MessagesUtils } from "../../utils/MessagesUtils";
 import { StringUtils } from "../../utils/StringUtils";
 import {
@@ -177,7 +178,7 @@ type ConditionTriplet = [Condition, string, Omit<I18nCrowniclesOptions, "lng">];
  * Values displayed after a big event outcome or after the fight it triggered
  */
 type ReportResultValues = Pick<CommandReportBigEventResultRes, "money" | "moneyBlessingBonus" | "health" | "extraDamage" | "experience" | "effect">
-	& Partial<Pick<CommandReportBigEventResultRes, "score" | "energy" | "gems" | "tokens" | "materials" | "petLove" | "karma">>
+	& Partial<Pick<CommandReportBigEventResultRes, "score" | "energy" | "gems" | "tokens" | "materials" | "petLove" | "karma" | "karmaTier">>
 	& Partial<Pick<CommandReportBigEventFightResultRes, "lostScore">>;
 
 function getScoreAndMoneyTriplets(packet: ReportResultValues): ConditionTriplet[] {
@@ -246,9 +247,11 @@ function getStatsTriplets(packet: ReportResultValues, lng: Language): ConditionT
 }
 
 /**
- * The pet love and the karma never show their value, only whether they grow or shrink
+ * The pet love and the karma never show their value, only whether they grow or shrink. The karma also tells what people
+ * now think of the player
  */
-function getTrendTriplets(packet: ReportResultValues): ConditionTriplet[] {
+function getTrendTriplets(packet: ReportResultValues, lng: Language): ConditionTriplet[] {
+	const reputation = getKarmaReputation(packet, lng);
 	return [
 		[
 			(packet.petLove ?? 0) > 0,
@@ -269,6 +272,11 @@ function getTrendTriplets(packet: ReportResultValues): ConditionTriplet[] {
 			(packet.karma ?? 0) < 0,
 			"karmaDown",
 			{}
+		],
+		[
+			reputation !== "",
+			"karmaReputation",
+			{ reputation }
 		]
 	];
 }
@@ -288,7 +296,7 @@ function getReportResultConditionTriplets(packet: ReportResultValues, lng: Langu
 	return [
 		...getScoreAndMoneyTriplets(packet),
 		...getStatsTriplets(packet, lng),
-		...getTrendTriplets(packet),
+		...getTrendTriplets(packet, lng),
 		...getMaterialTriplets(packet)
 	];
 }
