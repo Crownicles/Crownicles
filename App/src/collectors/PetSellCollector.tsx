@@ -17,16 +17,28 @@ import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import {
-	petIcon, petTitle
+	petIcon, petRarity, petSex, petTitle
 } from "@/src/display/PetDisplay";
 import { formatNumber } from "@/src/display/Amounts";
+import { joinFacts } from "@/src/display/Facts";
+import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
 import { i18n } from "@/src/translations/i18n";
+
+/** What the buyer is left with, when their purse is known. */
+function MoneyLeft({ price }: { price: number }): ReactNode {
+	const profile = usePlayerProfile();
+	const money = profile.status === "ready" ? profile.data.money : undefined;
+	return money === undefined || money < price
+		? null
+		: <Fact label={i18n.t("app:pet.sale.moneyLeft")} value={formatNumber(money - price)} unit="money" />;
+}
 
 function SaleParties({ offer }: { offer: PetSaleOffer }): ReactNode {
 	return <ExpandableList>
 		<Fact label={i18n.t("app:pet.sale.seller")} value={offer.sellerName ?? i18n.t("error:unknownPlayer")} />
 		<Fact label={i18n.t("app:pet.sale.buyer")} value={offer.buyerName ?? i18n.t("error:unknownPlayer")} />
+		{offer.role === PET_SALE_ROLES.BUYER ? <MoneyLeft price={offer.price} /> : null}
 	</ExpandableList>;
 }
 
@@ -88,6 +100,7 @@ export function PetSellCollector({
 			<Standing
 				caption={i18n.t("app:pet.sale.offerTitle")}
 				title={petTitle(offer.pet)}
+				subtitle={joinFacts([petRarity(offer.pet), petSex(offer.pet)])}
 				emblem={<TwemojiIcon emoji={petIcon(offer.pet)} size={Theme.dimensions.headerIcon} />}
 			/>
 			<Figures items={[

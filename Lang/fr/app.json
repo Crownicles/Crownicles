@@ -39,7 +39,9 @@
       "wateringOnCooldown": "Le prochain arrosage n'est pas encore disponible.",
       "noPlantsToWater": "Aucune plante n'a besoin d'être arrosée."
     },
-    "noSeed": "Aucune"
+    "noSeed": "Aucune",
+    "overflow_one": "{{count}} plante ne tiendra pas dans la réserve et ira au compost.",
+    "overflow_other": "{{count}} plantes ne tiendront pas dans la réserve et iront au compost."
   },
   "cooking": {
     "level": "Niveau de cuisine",
@@ -700,7 +702,8 @@
     "silenceCounts": "Ne pas répondre est un choix à part, avec ses propres conséquences.",
     "timeUp": {
       "title": "Temps écoulé",
-      "text": "Vous n'avez pas répondu à temps."
+      "text": "Vous n'avez pas répondu à temps.",
+      "boss": "Vous vous réfugiez dans une cachette non loin. Il faudra finir par affronter la bête, car vous ne trouvez aucune autre issue."
     }
   },
   "tabs": {
@@ -1109,7 +1112,7 @@
       "garden": "Cultiver, arroser et récolter vos plantes",
       "upgradeStation": "Améliorer vos équipements avec les ressources de la maison",
       "cookingScreen": "Préparer des recettes et gérer vos fourneaux",
-      "cooking": "Fourneau de niveau {{level}}",
+      "cooking": "Cuisine de niveau {{level}}",
       "homeDetails": "Maison de niveau {{level}} · {{services}}",
       "apartmentDetails": "Pied-à-terre · {{services}}",
       "mealDetails": "Énergie +{{energy}} {emote:unitValues.energy}",
@@ -1568,7 +1571,8 @@
       "treasuryEarned": "Trésorerie de {{guild}} : +{{money}}",
       "sold": "La vente de {{pet}} est terminée.",
       "terms": "L'argent de la vente va à la trésorerie de votre guilde, moins une commission. Vous ne touchez rien vous-même.",
-      "buyerTerms": "L'acheteur doit être sur le continent, sans familier ni dette, dans une autre guilde que la vôtre ou sans guilde, et avoir de quoi payer."
+      "buyerTerms": "L'acheteur doit être sur le continent, sans familier ni dette, dans une autre guilde que la vôtre ou sans guilde, et avoir de quoi payer.",
+      "moneyLeft": "Argent après l'achat"
     },
     "care": {
       "caress": "Caresser",
@@ -1754,7 +1758,8 @@
     "respawnedAlteration": "{{alteration}} : encore {{time}}.",
     "respawnTitle": "De retour dans l'aventure",
     "unlockHint": "Payez la caution d'un joueur emprisonné pour lui rendre sa liberté. Son montant vous est annoncé avant de confirmer.",
-    "free": "Libérer"
+    "free": "Libérer",
+    "boatLeavesTrip": "Vous quitterez votre trajet en cours pour partir vers l'île."
   },
   "battle": {
     "story": {
@@ -1950,7 +1955,8 @@
       "opponentNotFound": "Ce joueur est introuvable ou n'a pas encore commencé l'aventure.",
       "selfFight": "Un combat amical ne peut pas être lancé contre soi-même.",
       "opponentLevelTooLow": "Ce joueur n'a pas encore débloqué les combats."
-    }
+    },
+    "hint": "L'ordinateur joue le personnage de {{pseudo}}, qui n'a rien à faire."
   },
   "guildDomain": {
     "buildings": "Bâtiments",
@@ -2197,7 +2203,11 @@
     "inviteAction": "Inviter",
     "dissolve": "Dissoudre la guilde",
     "dissolveForAll": "{{name}} n'a pas d'aîné pour vous succéder : votre départ dissout la guilde pour tous ses membres. Son domaine, sa trésorerie, ses provisions et les familiers de son refuge sont définitivement perdus.",
-    "confirmKick": "{{member}} ne fera plus partie de {{guild}}."
+    "confirmKick": "{{member}} ne fera plus partie de {{guild}}.",
+    "confirmPromote": "{{member}} deviendra aîné de {{guild}} et pourra inviter des joueurs, modifier la description de la guilde et régler son recrutement.",
+    "invitedBy": "{{inviter}} vous invite à rejoindre la guilde {{guild}}, de niveau {{level}}.",
+    "acceptInvitation": "Rejoindre",
+    "declineInvitation": "Refuser"
   },
   "expedition": {
     "stay": {

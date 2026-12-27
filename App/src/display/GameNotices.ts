@@ -33,6 +33,17 @@ function islandLoss({
 	});
 }
 
+/** The whole of what Discord tells: the faint, its cost, then the boat back to the continent. */
+export function islandFaintStory({
+	moneyLost, guildPointsLost
+}: NoticeOf<typeof GAME_NOTICES.ISLAND_FAINTED>): string {
+	return [
+		i18n.t("models:players.leavePVEIslandDescStart", { moneyLost }),
+		guildPointsLost > 0 ? i18n.t("models:players.leavePVEIslandMalusGuildPoints", { guildPointsLost }) : "",
+		i18n.t("models:players.leavePVEIslandDescEnd")
+	].join("");
+}
+
 function noticeWords(notice: GameNotice): NoticeText {
 	switch (notice.type) {
 		case GAME_NOTICES.PET_RECEIVED:

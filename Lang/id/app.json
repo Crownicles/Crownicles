@@ -39,7 +39,9 @@
       "wateringOnCooldown": "Kamu belum bisa menyiram lagi.",
       "noPlantsToWater": "Tidak ada tanaman yang perlu disiram."
     },
-    "noSeed": "Tidak ada"
+    "noSeed": "Tidak ada",
+    "overflow_one": "{{count}} tanaman tidak muat di penyimpanan dan akan dijadikan kompos.",
+    "overflow_other": "{{count}} tanaman tidak muat di penyimpanan dan akan dijadikan kompos."
   },
   "cooking": {
     "level": "Level memasak",
@@ -700,7 +702,8 @@
     "silenceCounts": "Tidak menjawab adalah pilihan tersendiri, dengan akibatnya sendiri.",
     "timeUp": {
       "title": "Waktu habis",
-      "text": "Kamu tidak menjawab tepat waktu."
+      "text": "Kamu tidak menjawab tepat waktu.",
+      "boss": "Kamu berlindung di tempat persembunyian terdekat. Cepat atau lambat kamu harus menghadapi binatang itu, karena tidak ada jalan keluar lain."
     }
   },
   "tabs": {
@@ -1109,7 +1112,7 @@
       "garden": "Tanam, siram, dan panen tanamanmu",
       "upgradeStation": "Tingkatkan perlengkapanmu dengan sumber daya di rumah",
       "cookingScreen": "Siapkan resep dan kelola tungkumu",
-      "cooking": "Tungku level {{level}}",
+      "cooking": "Memasak level {{level}}",
       "homeDetails": "Rumah level {{level}} · {{services}}",
       "apartmentDetails": "Apartemen · {{services}}",
       "mealDetails": "Energi +{{energy}} {emote:unitValues.energy}",
@@ -1568,7 +1571,8 @@
       "treasuryEarned": "Perbendaharaan {{guild}}: +{{money}}",
       "sold": "Penjualan {{pet}} selesai.",
       "terms": "Uang hasil penjualan masuk ke perbendaharaan guild-mu, dikurangi komisi. Kamu sendiri tidak mendapat apa-apa.",
-      "buyerTerms": "Pembeli harus berada di benua, tanpa peliharaan maupun utang, di luar guild-mu, dan mampu membayar."
+      "buyerTerms": "Pembeli harus berada di benua, tanpa peliharaan maupun utang, di luar guild-mu, dan mampu membayar.",
+      "moneyLeft": "Uang setelah pembelian"
     },
     "care": {
       "caress": "Belai",
@@ -1754,7 +1758,8 @@
     "respawnedAlteration": "{{alteration}}: masih {{time}}.",
     "respawnTitle": "Kembali bertualang",
     "unlockHint": "Bayar jaminan pemain yang dipenjara untuk mengembalikan kebebasannya. Jumlahnya ditampilkan sebelum kamu mengonfirmasi.",
-    "free": "Bebaskan"
+    "free": "Bebaskan",
+    "boatLeavesTrip": "Kamu akan meninggalkan perjalananmu saat ini untuk pergi ke pulau."
   },
   "battle": {
     "story": {
@@ -1950,7 +1955,8 @@
       "opponentNotFound": "Pemain ini tidak ditemukan atau belum memulai petualangannya.",
       "selfFight": "Kamu tidak bisa memulai pertarungan persahabatan melawan dirimu sendiri.",
       "opponentLevelTooLow": "Pemain ini belum membuka pertarungan."
-    }
+    },
+    "hint": "Komputer memainkan karakter {{pseudo}}, yang tidak perlu melakukan apa pun."
   },
   "guildDomain": {
     "buildings": "Bangunan",
@@ -2197,7 +2203,11 @@
     "inviteAction": "Undang",
     "dissolve": "Bubarkan guild",
     "dissolveForAll": "{{name}} tidak punya tetua untuk menggantikanmu: kepergianmu membubarkan guild ini bagi semua anggotanya. Wilayah, perbendaharaan, persediaan, dan peliharaan di penampungannya hilang selamanya.",
-    "confirmKick": "{{member}} tidak lagi menjadi bagian dari {{guild}}."
+    "confirmKick": "{{member}} tidak lagi menjadi bagian dari {{guild}}.",
+    "confirmPromote": "{{member}} akan menjadi tetua {{guild}} dan dapat mengundang pemain, mengubah deskripsi guild, serta mengatur perekrutannya.",
+    "invitedBy": "{{inviter}} mengundangmu bergabung dengan guild {{guild}}, level {{level}}.",
+    "acceptInvitation": "Bergabung",
+    "declineInvitation": "Tolak"
   },
   "expedition": {
     "stay": {

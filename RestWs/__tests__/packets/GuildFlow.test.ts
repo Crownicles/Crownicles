@@ -12,6 +12,7 @@ import GuildMembersServerTranslator from "../../src/packets/fromServer/translato
 import {GuildCreateReq} from "../../../WsPackets/src/fromClient/GuildReq";
 import GuildClientTranslator from "../../src/packets/fromClient/translators/GuildClientTranslator";
 import GuildServerTranslator from "../../src/packets/fromServer/translators/GuildServerTranslator";
+import {ReactionCollectorGuildInvite} from "../../../Lib/src/packets/interaction/ReactionCollectorGuildInvite";
 import {mapCollectorCreation} from "../../src/packets/fromServer/collectors/ReactionCollectorMapper";
 import ProfileCommandClientTranslator from "../../src/packets/fromClient/translators/ProfileCommandClientTranslator";
 import {PlayerProfileReq} from "../../../WsPackets/src/fromClient/ProfileReq";
@@ -29,6 +30,12 @@ describe("guild commands", () => {
 		expect(joined.outcome).not.toHaveProperty("isSelf");
 		const own = await GuildMembersServerTranslator.joined({...CONTEXT, keycloakId: data.invitedPlayerKeycloakId}, makePacket(CommandGuildInviteAcceptPacketRes, data));
 		expect(own.outcome).toMatchObject({action: "joined", isSelf: true});
+	});
+	it("tells the invited player who invites them and into what guild, without the account", async () => {
+		const packet = new ReactionCollectorGuildInvite("Aurore", "recipient", {guildLevel: 12, inviterKeycloakId: "private-chief"}).creationPacket("invite", 1_900_000_000_000);
+		const shown = await mapCollectorDisplay(packet, CONTEXT);
+		expect(shown.data).toEqual({type: "guildInvite", data: {guildName: "Aurore", guildLevel: 12, inviterName: "Aventurier"}});
+		expect(JSON.stringify(shown)).not.toContain("private-chief");
 	});
 	it("resolves the member in a promotion confirmation without leaking the account ID", async () => {
 		const result = await mapCollectorDisplay(new ReactionCollectorGuildElder("Aurore", "private-target").creationPacket("promote", 1_900_000_000_000));

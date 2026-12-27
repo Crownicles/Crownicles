@@ -13,7 +13,9 @@ import {
 
 export const guildDataMappings: DataMapping[] = [
 	defineDataMapping(ReactionCollectorGuildReimburseData, GUILD_DATA_KINDS.REIMBURSE, data => ({ amount: data.amount })),
-	defineDataMapping(ReactionCollectorGuildInviteData, GUILD_DATA_KINDS.INVITE, data => ({ guildName: data.guildName })),
+	defineDataMapping(ReactionCollectorGuildInviteData, GUILD_DATA_KINDS.INVITE, data => ({
+		guildName: data.guildName, ...data.guildLevel === undefined ? {} : { guildLevel: data.guildLevel }
+	})),
 	defineDataMapping(ReactionCollectorGuildKickData, GUILD_DATA_KINDS.MEMBER, data => ({
 		action: "kick", guildName: data.guildName
 	})),

@@ -52,6 +52,9 @@ function isKick(data: ReactionCollectorData): boolean {
 function acceptAction(data: ReactionCollectorData): {
 	label?: string; icon?: LucideIcon; danger?: boolean;
 } {
+	if (data.type === GUILD_DATA_KINDS.INVITE) {
+		return { label: i18n.t("app:guild.acceptInvitation") };
+	}
 	if (data.type === GUILD_DATA_KINDS.DESCRIPTION) {
 		return {
 			label: i18n.t("app:pet.care.save"), icon: Check
@@ -98,12 +101,26 @@ function GuildDepartureDetails({ data }: { data: ReactionCollectorDataOf<typeof 
 	</>;
 }
 
+function invitationText({
+	guildName, guildLevel, inviterName
+}: ReactionCollectorDataOf<typeof GUILD_DATA_KINDS.INVITE>["data"]): string {
+	return inviterName !== undefined && guildLevel !== undefined
+		? i18n.t("app:guild.invitedBy", {
+			inviter: inviterName, guild: guildName, level: guildLevel
+		})
+		: i18n.t("app:guild.confirmInvitation", { guild: guildName });
+}
+
+const MEMBER_ACTION_TEXTS = {
+	kick: "app:guild.confirmKick", promote: "app:guild.confirmPromote", demote: "app:guild.confirmMember"
+} as const;
+
 function GuildConfirmationDetails({ data }: { data: ReactionCollectorData }): ReactNode {
 	if (data.type === GUILD_DATA_KINDS.INVITE) {
-		return <Note>{i18n.t("app:guild.confirmInvitation", { guild: data.data.guildName })}</Note>;
+		return <Note>{invitationText(data.data)}</Note>;
 	}
 	if (data.type === GUILD_DATA_KINDS.MEMBER) {
-		return <Note>{i18n.t(isKick(data) ? "app:guild.confirmKick" : "app:guild.confirmMember", {
+		return <Note>{i18n.t(MEMBER_ACTION_TEXTS[data.data.action], {
 			member: data.data.memberName ?? i18n.t("error:unknownPlayer"), guild: data.data.guildName
 		})}</Note>;
 	}
@@ -141,6 +158,7 @@ export function GuildCreateCollector({
 			{...action.label ? { acceptLabel: action.label } : {}}
 			{...action.icon ? { acceptIcon: action.icon } : {}}
 			{...action.danger ? { danger: true } : {}}
+			{...collector.data.type === GUILD_DATA_KINDS.INVITE ? { cancelLabel: i18n.t("app:guild.declineInvitation") } : {}}
 		/>
 		{collector.data.type === GUILD_DATA_KINDS.INVITE ? <ReplyCountdown secondsLeft={secondsLeft} /> : null}
 	</QuestionSheet>;

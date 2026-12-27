@@ -19,6 +19,8 @@ import {
 import {
 	EventJournal, EventOutcomeScreen
 } from "@/src/collectors/EventOutcomeScreen";
+import { eventSilence } from "@/src/collectors/EventSilence";
+import { TimeUp } from "@/src/collectors/TimeUpNotice";
 import {
 	PVE_FIGHT_OUTCOMES, PveFightOutcome
 } from "@/src/collectors/ReportEventStore";
@@ -184,9 +186,11 @@ export function PveFightOutcomeScreen({
 	const {
 		icon, story
 	} = PVE_FIGHT_OUTCOME_TEXTS[outcome];
+	const [unanswered] = useState(() => outcome === PVE_FIGHT_OUTCOMES.REFUSED && eventSilence.isKept());
 	return <EventOutcomeScreen
 		emoji={AppIcons.getIconOrNull(icon) ?? undefined}
-		story={i18n.t(story)}
+		story={i18n.t(unanswered ? "app:collector.timeUp.boss" : story)}
+		{...unanswered ? { notice: <TimeUp /> } : {}}
 		effects={[]}
 		continueLabel={i18n.t("app:adventure.continueReport")}
 		onContinue={onContinue}

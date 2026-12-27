@@ -1,4 +1,6 @@
-import { ReactNode } from "react";
+import {
+	ReactNode, useEffect, useRef
+} from "react";
 import { useLocalSearchParams } from "expo-router";
 import { OwnedPet } from "ws-packets/src/objects/OwnedPet";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
@@ -25,9 +27,26 @@ function isPetPage(page: string | string[] | undefined): page is PetPageName {
 }
 
 /** Both sub-pages act on the pet itself, so they read the same query as the overview. */
-function PetPageContent({ page }: { page: PetPageName }): ReactNode {
+function PetPageContent({
+	page, onSold
+}: {
+	page: PetPageName; onSold: () => void;
+}): ReactNode {
 	const state = useOwnPet();
-	if (state.status === "empty") {
+	const hadPet = useRef(false);
+	const gone = state.status === "empty";
+	useEffect(() => {
+		if (state.status === "ready") {
+			hadPet.current = true;
+		}
+
+		// The pet went to its buyer while this page was open: there is nothing left to sell here.
+		if (gone && hadPet.current && page === "sell") {
+			hadPet.current = false;
+			onSold();
+		}
+	});
+	if (gone) {
 		return <Note>{i18n.t("app:pet.noPet")}</Note>;
 	}
 	const Content: ({ pet }: { pet: OwnedPet }) => ReactNode = PET_PAGES[page];
@@ -40,5 +59,5 @@ export default function PetPageScreen(): ReactNode {
 	if (!isPetPage(page)) {
 		return <DetailScreen title={i18n.t("app:pet.eyebrow")} eyebrow={i18n.t("app:pet.eyebrow")} onClose={close}><Note>{i18n.t("app:common.error")}</Note></DetailScreen>;
 	}
-	return <DetailScreen title={i18n.t(PET_PAGE_TITLES[page])} eyebrow={i18n.t("app:pet.eyebrow")} onClose={close}><PetPageContent page={page} /></DetailScreen>;
+	return <DetailScreen title={i18n.t(PET_PAGE_TITLES[page])} eyebrow={i18n.t("app:pet.eyebrow")} onClose={close}><PetPageContent page={page} onSold={close} /></DetailScreen>;
 }

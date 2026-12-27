@@ -264,9 +264,7 @@ function confirmedReactionEntry(item: CityReactionItem, props: CityRowsProps, {
 		expanded={expanded}
 		onToggle={(): void => unfolding.toggle(key)}
 		onDismissed={confirmation.onDismissed}
-	>
-		{props.rowDetails?.(reaction, snapshot)}
-		{confirmationBanner(props.rowConfirm?.(reaction, snapshot), {
+		footer={confirmationBanner(props.rowConfirm?.(reaction, snapshot), {
 			price: props.rowEnd(reaction, snapshot),
 			pending: props.locked,
 			lock,
@@ -275,6 +273,8 @@ function confirmedReactionEntry(item: CityReactionItem, props: CityRowsProps, {
 				unfolding.collapse();
 			}
 		})}
+	>
+		{props.rowDetails?.(reaction, snapshot)}
 	</ExpandableEntry>;
 }
 

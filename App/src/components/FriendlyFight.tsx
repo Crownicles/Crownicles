@@ -51,7 +51,11 @@ export function FriendlyFightPlayer({
 		<ActionBanner
 			icon={Swords}
 			label={ongoing ? i18n.t("app:arena.resume") : i18n.t("app:friendlyFight.start", { pseudo: profile.pseudo || i18n.t("error:unknownPlayer") })}
-			{...ongoing ? {} : { detail: i18n.t("app:friendlyFight.detail", { levelCap: gameRules().friendlyFight.levelCap }) }}
+			{...ongoing
+				? {}
+				: {
+					detail: i18n.t("app:friendlyFight.detail", { levelCap: gameRules().friendlyFight.levelCap }), hint: { reason: i18n.t("app:friendlyFight.hint", { pseudo: profile.pseudo || i18n.t("error:unknownPlayer") }) }
+				}}
 			pending={pending}
 			{...lock ? { lock } : {}}
 			onPress={ongoing

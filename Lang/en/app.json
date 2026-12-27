@@ -39,7 +39,9 @@
       "wateringOnCooldown": "You can't water again just yet.",
       "noPlantsToWater": "No plants need watering."
     },
-    "noSeed": "None"
+    "noSeed": "None",
+    "overflow_one": "{{count}} plant will not fit in storage and will be composted.",
+    "overflow_other": "{{count}} plants will not fit in storage and will be composted."
   },
   "cooking": {
     "level": "Cooking level",
@@ -700,7 +702,8 @@
     "silenceCounts": "Not answering is a choice of its own, with its own consequences.",
     "timeUp": {
       "title": "Time's up",
-      "text": "You did not answer in time."
+      "text": "You did not answer in time.",
+      "boss": "You take refuge in a hiding place nearby. You will have to face the beast eventually, as you find no other way out."
     }
   },
   "tabs": {
@@ -1109,7 +1112,7 @@
       "garden": "Grow, water and harvest your plants",
       "upgradeStation": "Upgrade your equipment with your home's resources",
       "cookingScreen": "Prepare recipes and manage your stove",
-      "cooking": "Level {{level}} stove",
+      "cooking": "Cooking level {{level}}",
       "homeDetails": "Level {{level}} home · {{services}}",
       "apartmentDetails": "Apartment · {{services}}",
       "mealDetails": "Energy +{{energy}} {emote:unitValues.energy}",
@@ -1568,7 +1571,8 @@
       "treasuryEarned": "{{guild}} treasury: +{{money}}",
       "sold": "The sale of {{pet}} is complete.",
       "terms": "The money from the sale goes to your guild's treasury, minus a commission. You receive nothing yourself.",
-      "buyerTerms": "The buyer must be on the continent, without a pet or a debt, outside your guild, and able to pay."
+      "buyerTerms": "The buyer must be on the continent, without a pet or a debt, outside your guild, and able to pay.",
+      "moneyLeft": "Money after the purchase"
     },
     "care": {
       "caress": "Caress",
@@ -1754,7 +1758,8 @@
     "respawnedAlteration": "{{alteration}}: {{time}} left.",
     "respawnTitle": "Back to your adventure",
     "unlockHint": "Pay the bail of an imprisoned player to set them free. You are told how much before confirming.",
-    "free": "Free"
+    "free": "Free",
+    "boatLeavesTrip": "You will leave your current trip and head for the island."
   },
   "battle": {
     "story": {
@@ -1950,7 +1955,8 @@
       "opponentNotFound": "This player can't be found or hasn't started the adventure yet.",
       "selfFight": "You can't start a friendly fight against yourself.",
       "opponentLevelTooLow": "This player hasn't unlocked fights yet."
-    }
+    },
+    "hint": "The computer plays {{pseudo}}'s character: they have nothing to do."
   },
   "guildDomain": {
     "buildings": "Buildings",
@@ -2197,7 +2203,11 @@
     "inviteAction": "Invite",
     "dissolve": "Disband the guild",
     "dissolveForAll": "{{name}} has no elder to succeed you: your departure disbands the guild for all its members. Its domain, its treasury, its supplies and the pets in its shelter are lost for good.",
-    "confirmKick": "{{member}} will no longer be part of {{guild}}."
+    "confirmKick": "{{member}} will no longer be part of {{guild}}.",
+    "confirmPromote": "{{member}} will become an elder of {{guild}}, able to invite players, edit the guild's description and set its recruitment.",
+    "invitedBy": "{{inviter}} invites you to join the level {{level}} guild {{guild}}.",
+    "acceptInvitation": "Join",
+    "declineInvitation": "Decline"
   },
   "expedition": {
     "stay": {

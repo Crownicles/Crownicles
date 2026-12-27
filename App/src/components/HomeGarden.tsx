@@ -235,6 +235,17 @@ function waterLock(garden: GardenSnapshot, now: number): Lock | undefined {
 		: { reason: i18n.t("app:garden.errors.noPlantsToWater") };
 }
 
+/** How many ripe plants the storage has no room left for: Core composts them on the spot. */
+export function harvestOverflow({
+	plots, plantStorage
+}: Pick<GardenSnapshot, "plots" | "plantStorage">): number {
+	const ripe = plots.filter(plot => plot.isReady).map(plot => plot.plantId);
+	return plantStorage.reduce((overflow, stored) => {
+		const harvested = ripe.filter(plantId => plantId === stored.plantId).length;
+		return overflow + Math.min(harvested, Math.max(0, stored.quantity + harvested - stored.maxCapacity));
+	}, 0);
+}
+
 /** What the garden holds at a glance: how much is ripe, and whether a seed waits to be planted. */
 function GardenFigures({ garden }: { garden: GardenSnapshot }): ReactNode {
 	const ready = garden.plots.filter(plot => plot.isReady).length;
@@ -256,6 +267,7 @@ function GardenPlots({
 	const lockFor = (lock: Lock | undefined): { lock?: Lock } => lock ? { lock } : {};
 	const now = useCurrentTime(CLOCK_INTERVALS.MINUTE_MS);
 	const garden = withRipenedPlots(described, now);
+	const overflow = harvestOverflow(garden);
 	const lacksSeed = !garden.hasSeed && garden.plots.some(plot => plot.plantId === 0);
 	return <>
 		<GardenFigures garden={garden} />
@@ -270,6 +282,7 @@ function GardenPlots({
 					label={i18n.t("app:garden.harvest")}
 					pending={actions.pending}
 					{...lockFor(garden.eligibility.canHarvest ? undefined : { reason: i18n.t("app:garden.errors.noReadyPlants") })}
+					{...overflow > 0 ? { hint: { reason: i18n.t("app:garden.overflow", { count: overflow }) } } : {}}
 					onPress={(): void => {
 						actions.submit({ type: GARDEN_OPERATIONS.HARVEST }).catch(console.error);
 					}}

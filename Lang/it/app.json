@@ -39,7 +39,9 @@
       "wateringOnCooldown": "Non è ancora possibile annaffiare di nuovo.",
       "noPlantsToWater": "Nessuna pianta ha bisogno di essere annaffiata."
     },
-    "noSeed": "Nessuno"
+    "noSeed": "Nessuno",
+    "overflow_one": "{{count}} pianta non entrerà nella riserva e finirà nel compost.",
+    "overflow_other": "{{count}} piante non entreranno nella riserva e finiranno nel compost."
   },
   "cooking": {
     "level": "Livello di cucina",
@@ -700,7 +702,8 @@
     "silenceCounts": "Non rispondere è una scelta a sé, con le proprie conseguenze.",
     "timeUp": {
       "title": "Tempo scaduto",
-      "text": "Non avete risposto in tempo."
+      "text": "Non avete risposto in tempo.",
+      "boss": "Vi rifugiate in un nascondiglio poco lontano. Prima o poi dovrete affrontare la bestia, perché non trovate altra via d'uscita."
     }
   },
   "tabs": {
@@ -1109,7 +1112,7 @@
       "garden": "Coltivare, annaffiare e raccogliere le vostre piante",
       "upgradeStation": "Migliorare i vostri equipaggiamenti con le risorse della casa",
       "cookingScreen": "Preparare ricette e gestire la vostra stufa",
-      "cooking": "Stufa di livello {{level}}",
+      "cooking": "Cucina di livello {{level}}",
       "homeDetails": "Casa di livello {{level}} · {{services}}",
       "apartmentDetails": "Alloggio · {{services}}",
       "mealDetails": "Energia +{{energy}} {emote:unitValues.energy}",
@@ -1568,7 +1571,8 @@
       "treasuryEarned": "Tesoreria di {{guild}}: +{{money}}",
       "sold": "La vendita di {{pet}} è conclusa.",
       "terms": "Il denaro della vendita va alla tesoreria della vostra gilda, meno una commissione. Voi non ricevete nulla.",
-      "buyerTerms": "L'acquirente deve trovarsi sul continente, senza famiglio né debiti, fuori dalla vostra gilda, e poter pagare."
+      "buyerTerms": "L'acquirente deve trovarsi sul continente, senza famiglio né debiti, fuori dalla vostra gilda, e poter pagare.",
+      "moneyLeft": "Denaro dopo l'acquisto"
     },
     "care": {
       "caress": "Accarezza",
@@ -1754,7 +1758,8 @@
     "respawnedAlteration": "{{alteration}}: ancora {{time}}.",
     "respawnTitle": "Di nuovo in avventura",
     "unlockHint": "Pagate la cauzione di un giocatore imprigionato per restituirgli la libertà. L'importo vi viene indicato prima di confermare.",
-    "free": "Libera"
+    "free": "Libera",
+    "boatLeavesTrip": "Lascerete il viaggio in corso per andare sull'isola."
   },
   "battle": {
     "story": {
@@ -1950,7 +1955,8 @@
       "opponentNotFound": "Questo giocatore è introvabile o non ha ancora iniziato l'avventura.",
       "selfFight": "Non si può avviare un combattimento amichevole contro se stessi.",
       "opponentLevelTooLow": "Questo giocatore non ha ancora sbloccato i combattimenti."
-    }
+    },
+    "hint": "Il computer gioca il personaggio di {{pseudo}}, che non deve fare nulla."
   },
   "guildDomain": {
     "buildings": "Edifici",
@@ -2197,7 +2203,11 @@
     "inviteAction": "Invita",
     "dissolve": "Sciogli la gilda",
     "dissolveForAll": "{{name}} non ha un anziano che vi succeda: la vostra partenza scioglie la gilda per tutti i suoi membri. Il suo dominio, la sua tesoreria, le sue provviste e i famigli del suo rifugio sono persi per sempre.",
-    "confirmKick": "{{member}} non farà più parte di {{guild}}."
+    "confirmKick": "{{member}} non farà più parte di {{guild}}.",
+    "confirmPromote": "{{member}} diventerà anziano di {{guild}} e potrà invitare giocatori, modificare la descrizione della gilda e gestirne il reclutamento.",
+    "invitedBy": "{{inviter}} vi invita a unirvi alla gilda {{guild}}, di livello {{level}}.",
+    "acceptInvitation": "Unisciti",
+    "declineInvitation": "Rifiuta"
   },
   "expedition": {
     "stay": {

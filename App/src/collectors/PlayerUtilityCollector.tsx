@@ -59,6 +59,7 @@ export function PlayerUtilityCollector({
 		onClose={refuse}
 	>
 		<ExpandableList><UtilityDetails data={collector.data} /></ExpandableList>
+		{collector.data.type === PLAYER_UTILITY_DATA_KINDS.BOAT ? <StoryNote>{i18n.t("app:utilities.boatLeavesTrip")}</StoryNote> : null}
 		{collector.data.type === PLAYER_UTILITY_DATA_KINDS.BOAT && collector.data.data.affection
 			? <StoryNote>{i18n.t("commands:fight.affectionWarning", { affection: fightAffection(collector.data.data.affection, AFFECTION_PERSPECTIVES.SELF) })}</StoryNote>
 			: null}

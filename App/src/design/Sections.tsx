@@ -1404,9 +1404,9 @@ export function EntryHeading({
 
 /** The details of a line rise over the screen rather than push the rest of the list down. */
 function DetailSheet({
-	heading, onClose, children, testID, dismissal
+	heading, footer, onClose, children, testID, dismissal
 }: {
-	heading: ReactNode; onClose: () => void; children: ReactNode; testID: string | undefined; dismissal: SheetDismissal;
+	heading: ReactNode; footer: ReactNode; onClose: () => void; children: ReactNode; testID: string | undefined; dismissal: SheetDismissal;
 }): ReactNode {
 	const styles = useStyles();
 	return <BottomSheet
@@ -1414,6 +1414,7 @@ function DetailSheet({
 		visible={dismissal.visible}
 		{...dismissal.onDismissed ? { onDismissed: dismissal.onDismissed } : {}}
 		heading={<View style={styles.detailHead}>{heading}</View>}
+		footer={footer}
 		{...testID ? { testID } : {}}
 	>{children}</BottomSheet>;
 }
@@ -1514,7 +1515,7 @@ function entryAccessibility(role: EntryRole, expanded: boolean | undefined, spok
 }
 
 export function ExpandableEntry({
-	emblem, label, caption, danger = false, end, endSpoken, expanded, onToggle, onDismissed, chevron = ENTRY_CHEVRONS.EXPAND, highlighted = false, dimmed = false, role = { kind: "button" }, children, testID
+	emblem, label, caption, danger = false, end, endSpoken, expanded, onToggle, onDismissed, chevron = ENTRY_CHEVRONS.EXPAND, highlighted = false, dimmed = false, role = { kind: "button" }, footer, children, testID
 }: Omit<EntryHeadingProps, "below"> & {
 	end?: ReactNode;
 
@@ -1529,6 +1530,9 @@ export function ExpandableEntry({
 	highlighted?: boolean;
 	dimmed?: boolean;
 	role?: EntryRole;
+
+	/** The button of the details, kept in sight however long they are. */
+	footer?: ReactNode;
 	children?: ReactNode;
 	testID?: string;
 }): ReactNode {
@@ -1559,7 +1563,7 @@ export function ExpandableEntry({
 			{endBelow ? null : end}
 			<EntryChevronIcon chevron={chevron} />
 		</Pressable>
-		{dismissal.mounted && children ? <DetailSheet heading={heading(false)} onClose={onToggle} testID={testID} dismissal={dismissal}>{children}</DetailSheet> : null}
+		{dismissal.mounted && (children || footer) ? <DetailSheet heading={heading(false)} footer={footer} onClose={onToggle} testID={testID} dismissal={dismissal}>{children}</DetailSheet> : null}
 	</View>;
 }
 

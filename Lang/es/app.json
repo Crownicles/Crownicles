@@ -39,7 +39,9 @@
       "wateringOnCooldown": "Todavía no puedes volver a regar.",
       "noPlantsToWater": "Ninguna planta necesita riego."
     },
-    "noSeed": "Ninguna"
+    "noSeed": "Ninguna",
+    "overflow_one": "{{count}} planta no cabrá en el almacén y se convertirá en compost.",
+    "overflow_other": "{{count}} plantas no cabrán en el almacén y se convertirán en compost."
   },
   "cooking": {
     "level": "Nivel de cocina",
@@ -700,7 +702,8 @@
     "silenceCounts": "No responder es una elección en sí misma, con sus propias consecuencias.",
     "timeUp": {
       "title": "Tiempo agotado",
-      "text": "No has respondido a tiempo."
+      "text": "No has respondido a tiempo.",
+      "boss": "Te refugias en un escondite cercano. Tarde o temprano tendrás que enfrentarte a la bestia, porque no encuentras otra salida."
     }
   },
   "tabs": {
@@ -1109,7 +1112,7 @@
       "garden": "Cultivar, regar y cosechar tus plantas",
       "upgradeStation": "Mejorar tu equipamiento con los recursos de la casa",
       "cookingScreen": "Preparar recetas y gestionar tus fogones",
-      "cooking": "Fogón de nivel {{level}}",
+      "cooking": "Cocina de nivel {{level}}",
       "homeDetails": "Casa de nivel {{level}} · {{services}}",
       "apartmentDetails": "Apartamento · {{services}}",
       "mealDetails": "Energía +{{energy}} {emote:unitValues.energy}",
@@ -1568,7 +1571,8 @@
       "treasuryEarned": "Tesorería de {{guild}}: +{{money}}",
       "sold": "La venta de {{pet}} se ha completado.",
       "terms": "El dinero de la venta va a la tesorería de tu gremio, menos una comisión. Tú no recibes nada.",
-      "buyerTerms": "El comprador debe estar en el continente, sin mascota ni deudas, fuera de tu gremio, y poder pagar."
+      "buyerTerms": "El comprador debe estar en el continente, sin mascota ni deudas, fuera de tu gremio, y poder pagar.",
+      "moneyLeft": "Dinero tras la compra"
     },
     "care": {
       "caress": "Acariciar",
@@ -1754,7 +1758,8 @@
     "respawnedAlteration": "{{alteration}}: quedan {{time}}.",
     "respawnTitle": "De vuelta a la aventura",
     "unlockHint": "Paga la fianza de un jugador encarcelado para devolverle la libertad. Se te indica el importe antes de confirmar.",
-    "free": "Liberar"
+    "free": "Liberar",
+    "boatLeavesTrip": "Dejarás tu trayecto actual para ir a la isla."
   },
   "battle": {
     "story": {
@@ -1950,7 +1955,8 @@
       "opponentNotFound": "No se encuentra a este jugador o aún no ha comenzado la aventura.",
       "selfFight": "No puedes lanzar un combate amistoso contra ti.",
       "opponentLevelTooLow": "Este jugador aún no ha desbloqueado los combates."
-    }
+    },
+    "hint": "El ordenador juega con el personaje de {{pseudo}}, que no tiene que hacer nada."
   },
   "guildDomain": {
     "buildings": "Edificios",
@@ -2197,7 +2203,11 @@
     "inviteAction": "Invitar",
     "dissolve": "Disolver el gremio",
     "dissolveForAll": "{{name}} no tiene un anciano que te suceda: tu marcha disuelve el gremio para todos sus miembros. Su dominio, su tesorería, sus provisiones y las mascotas de su refugio se pierden para siempre.",
-    "confirmKick": "{{member}} dejará de formar parte de {{guild}}."
+    "confirmKick": "{{member}} dejará de formar parte de {{guild}}.",
+    "confirmPromote": "{{member}} será anciano de {{guild}} y podrá invitar a jugadores, modificar la descripción del gremio y ajustar su reclutamiento.",
+    "invitedBy": "{{inviter}} te invita a unirte al gremio {{guild}}, de nivel {{level}}.",
+    "acceptInvitation": "Unirme",
+    "declineInvitation": "Rechazar"
   },
   "expedition": {
     "stay": {

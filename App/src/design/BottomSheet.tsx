@@ -17,6 +17,7 @@ import {
 	SURFACES, SurfaceProvider
 } from "@/src/design/Surface";
 import { createStyles } from "@/src/design/ThemeContext";
+import { useLargeText } from "@/src/design/useLargeText";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import { i18n } from "@/src/translations/i18n";
 
@@ -52,7 +53,7 @@ const useStyles = createStyles(colors => ({
 
 	// Spans the card's margins so the scroll indicator runs in them, not over right-aligned values.
 	scroll: {
-		flexGrow: 0, marginHorizontal: -Theme.spacing.xl
+		flexGrow: 0, flexShrink: 1, marginHorizontal: -Theme.spacing.xl
 	}
 }));
 
@@ -262,13 +263,19 @@ function SheetHandle({
 
 /** The heading and the content under it, both laid on the white of the sheet. */
 function SheetPage({
-	drag, heading, gestureState, leave, children
+	drag, heading, footer, gestureState, leave, children
 }: {
-	drag: PanResponderInstance; heading: ReactNode; gestureState: SheetGestureState; leave: () => void; children: ReactNode;
+	drag: PanResponderInstance; heading: ReactNode; footer: ReactNode; gestureState: SheetGestureState; leave: () => void; children: ReactNode;
 }): ReactNode {
+	// Large text would leave nothing of the screen to the content above it.
+	const pinned = !useLargeText();
 	return <SurfaceProvider surface={SURFACES.SHEET}>
 		<SheetHandle drag={drag} heading={heading} />
-		<SheetContent gestureState={gestureState} leave={leave}>{children}</SheetContent>
+		<SheetContent gestureState={gestureState} leave={leave}>
+			{children}
+			{pinned ? null : footer}
+		</SheetContent>
+		{pinned ? footer : null}
 	</SurfaceProvider>;
 }
 
@@ -307,7 +314,7 @@ function useSheetRise(offset: Animated.Value, distance: number, onShown: (() => 
  * A tap above it or a downward drag of its header or unscrolled content puts it away.
  */
 export function BottomSheet({
-	onClose, onShown, onDismissed, visible = true, heading, children, testID
+	onClose, onShown, onDismissed, visible = true, heading, footer, children, testID
 }: {
 	onClose: () => void;
 
@@ -318,6 +325,9 @@ export function BottomSheet({
 	onDismissed?: () => void;
 	visible?: boolean;
 	heading?: ReactNode;
+
+	/** Stays in sight under a content too long for the screen: what the sheet is opened to do. */
+	footer?: ReactNode;
 	children: ReactNode;
 	testID?: string;
 }): ReactNode {
@@ -366,7 +376,7 @@ export function BottomSheet({
 					paddingBottom: (afloat ? 0 : insets.bottom) + Theme.spacing.xl, transform: [{ translateY: offset }]
 				}
 			]} onLayout={(event): void => setDistance(event.nativeEvent.layout.height)} testID={testID}>
-				<SheetPage drag={headerDrag} heading={heading} gestureState={gestureState} leave={leave}>{children}</SheetPage>
+				<SheetPage drag={headerDrag} heading={heading} gestureState={gestureState} leave={leave} footer={footer}>{children}</SheetPage>
 			</Animated.View>
 		</KeyboardAvoidingView>
 	</NativeWindow>;

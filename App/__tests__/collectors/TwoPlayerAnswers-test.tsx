@@ -20,6 +20,9 @@ import { GameQueryContent } from "@/src/components/GameQueryContent";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
 
 jest.mock("expo-router", () => ({ useFocusEffect: jest.fn() }));
+jest.mock("@/src/store/usePlayerProfile", () => ({ usePlayerProfile: (): object => ({
+	status: "ready", data: { money: 5_000 }
+}) }));
 
 const GOOSE: OwnedPet = {
 	typeId: 1, nickname: "Oie", rarity: 1, sex: "f", loveLevel: 3, force: 10, feedDelay: 0, iridescent: false

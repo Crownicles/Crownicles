@@ -2,11 +2,13 @@ import {
 	render, screen
 } from "@testing-library/react-native";
 import {
-	BIG_EVENT_DATA_KINDS, BIG_EVENT_END_POSSIBILITY_ID, CITY_DATA_KINDS
+	BIG_EVENT_DATA_KINDS, BIG_EVENT_END_POSSIBILITY_ID, CITY_DATA_KINDS, REPORT_COLLECTOR_DATA_KINDS
 } from "ws-packets/src/fromServer/collectors";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import { eventSilence } from "@/src/collectors/EventSilence";
 import { TimeUpNotice } from "@/src/collectors/TimeUpNotice";
+import { PveFightOutcomeScreen } from "@/src/collectors/PveFightCollector";
+import { PVE_FIGHT_OUTCOMES } from "@/src/collectors/ReportEventStore";
 
 const EVENT = { data: {
 	type: BIG_EVENT_DATA_KINDS.COLLECTOR, data: { eventId: 18 }
@@ -23,6 +25,20 @@ describe("an event that ran out of time", () => {
 		await render(<TimeUpNotice possibilityId={BIG_EVENT_END_POSSIBILITY_ID} />);
 		expect(screen.getByText("Temps écoulé")).toBeTruthy();
 		expect(screen.getByText("Vous n'avez pas répondu à temps.")).toBeTruthy();
+	});
+
+	it("tells a boss left without an answer from one the player hid from", async () => {
+		const BOSS = { data: {
+			type: REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT, data: {}
+		} } as unknown as ReactionCollectorCreation;
+		eventSilence.ask(BOSS);
+		const view = await render(<PveFightOutcomeScreen outcome={PVE_FIGHT_OUTCOMES.REFUSED} onContinue={jest.fn()} />);
+		expect(screen.getByTestId("event-time-up")).toBeTruthy();
+		expect(screen.queryByText(/Vous décidez de ne pas engager/u)).toBeNull();
+		await view.unmount();
+		eventSilence.answer(BOSS);
+		await render(<PveFightOutcomeScreen outcome={PVE_FIGHT_OUTCOMES.REFUSED} onContinue={jest.fn()} />);
+		expect(screen.queryByTestId("event-time-up")).toBeNull();
 	});
 
 	it("still tells it once another menu has been opened and answered", async () => {

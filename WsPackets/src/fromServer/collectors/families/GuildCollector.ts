@@ -3,7 +3,13 @@ import { ReactionCollectorDataKind } from "../ReactionCollectorProtocol";
 declare module "../ReactionCollectorProtocol" {
 	interface ReactionCollectorDataPayloads {
 		guildReimburse: { amount: number };
-		guildInvite: { guildName: string };
+		guildInvite: {
+			guildName: string;
+
+			/** Both omitted by a server of before them. */
+			guildLevel?: number;
+			inviterName?: string;
+		};
 		guildMemberAction: {
 			action: "kick" | "promote" | "demote"; guildName: string; memberName?: string;
 		};

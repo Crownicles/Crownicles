@@ -382,7 +382,14 @@ describe("pet care screens", () => {
 			]
 		});
 		const onChoose = jest.fn();
-		await render(<PetSellCollector collector={collector} onChoose={onChoose} submitting={false} />);
+		const client = new QueryClient({ defaultOptions: { queries: {
+			retry: false, gcTime: Infinity, staleTime: Infinity
+		} } });
+		client.setQueryData(gameKey(GAME_ENTITIES.PROFILE), {
+			kind: "answer", packet: Object.assign(new ProfileRes(), { money: 10_000 })
+		});
+		await render(<QueryClientProvider client={client}><PetSellCollector collector={collector} onChoose={onChoose} submitting={false} /></QueryClientProvider>);
+		expect(screen.queryByLabelText("app:pet.sale.moneyLeft") !== null).toBe(role === "buyer");
 		if (role === "seller") {
 			expect(screen.queryByText("app:pet.sale.buy")).toBeNull();
 			await fireEvent.press(screen.getByText("app:pet.sale.cancel"));

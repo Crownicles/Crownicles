@@ -39,7 +39,9 @@
       "wateringOnCooldown": "Sie können noch nicht wieder gießen.",
       "noPlantsToWater": "Keine Pflanze muss gegossen werden."
     },
-    "noSeed": "Keiner"
+    "noSeed": "Keiner",
+    "overflow_one": "{{count}} Pflanze passt nicht mehr ins Lager und wird kompostiert.",
+    "overflow_other": "{{count}} Pflanzen passen nicht mehr ins Lager und werden kompostiert."
   },
   "cooking": {
     "level": "Kochlevel",
@@ -700,7 +702,8 @@
     "silenceCounts": "Nicht zu antworten ist eine eigene Wahl mit eigenen Folgen.",
     "timeUp": {
       "title": "Zeit abgelaufen",
-      "text": "Sie haben nicht rechtzeitig geantwortet."
+      "text": "Sie haben nicht rechtzeitig geantwortet.",
+      "boss": "Sie flüchten in ein nahes Versteck. Früher oder später müssen Sie sich der Bestie stellen, denn einen anderen Ausweg finden Sie nicht."
     }
   },
   "tabs": {
@@ -1109,7 +1112,7 @@
       "garden": "Pflanzen anbauen, gießen und ernten",
       "upgradeStation": "Ausrüstung mit den Mitteln des Hauses verbessern",
       "cookingScreen": "Rezepte zubereiten und Ihren Herd verwalten",
-      "cooking": "Herd Level {{level}}",
+      "cooking": "Kochlevel {{level}}",
       "homeDetails": "Haus Level {{level}} · {{services}}",
       "apartmentDetails": "Wohnung · {{services}}",
       "mealDetails": "Energie +{{energy}} {emote:unitValues.energy}",
@@ -1568,7 +1571,8 @@
       "treasuryEarned": "Schatzkammer von {{guild}}: +{{money}}",
       "sold": "Der Verkauf von {{pet}} ist abgeschlossen.",
       "terms": "Der Erlös geht abzüglich einer Gebühr an die Schatzkammer Ihrer Gilde. Sie selbst erhalten nichts.",
-      "buyerTerms": "Der Käufer muss auf dem Festland sein, weder Begleiter noch Schulden haben, nicht zu Ihrer Gilde gehören und zahlen können."
+      "buyerTerms": "Der Käufer muss auf dem Festland sein, weder Begleiter noch Schulden haben, nicht zu Ihrer Gilde gehören und zahlen können.",
+      "moneyLeft": "Geld nach dem Kauf"
     },
     "care": {
       "caress": "Streicheln",
@@ -1754,7 +1758,8 @@
     "respawnedAlteration": "{{alteration}}: noch {{time}}.",
     "respawnTitle": "Zurück im Abenteuer",
     "unlockHint": "Bezahlen Sie die Kaution eines inhaftierten Spielers, um ihn zu befreien. Der Betrag wird Ihnen vor der Bestätigung genannt.",
-    "free": "Befreien"
+    "free": "Befreien",
+    "boatLeavesTrip": "Sie verlassen Ihre aktuelle Reise und fahren zur Insel."
   },
   "battle": {
     "story": {
@@ -1950,7 +1955,8 @@
       "opponentNotFound": "Dieser Spieler ist unauffindbar oder hat das Abenteuer noch nicht begonnen.",
       "selfFight": "Sie können keinen Freundschaftskampf gegen sich selbst beginnen.",
       "opponentLevelTooLow": "Dieser Spieler hat die Kämpfe noch nicht freigeschaltet."
-    }
+    },
+    "hint": "Der Computer spielt den Charakter von {{pseudo}}, der Spieler muss nichts tun."
   },
   "guildDomain": {
     "buildings": "Gebäude",
@@ -2197,7 +2203,11 @@
     "inviteAction": "Einladen",
     "dissolve": "Gilde auflösen",
     "dissolveForAll": "{{name}} hat keinen Ältesten, der Ihnen nachfolgen könnte: Ihr Austritt löst die Gilde für alle Mitglieder auf. Ihre Domäne, ihre Schatzkammer, ihre Vorräte und die Begleiter in ihrer Zuflucht sind endgültig verloren.",
-    "confirmKick": "{{member}} gehört dann nicht mehr zu {{guild}}."
+    "confirmKick": "{{member}} gehört dann nicht mehr zu {{guild}}.",
+    "confirmPromote": "{{member}} wird Ältester von {{guild}} und kann Spieler einladen, die Beschreibung der Gilde ändern und die Aufnahme regeln.",
+    "invitedBy": "{{inviter}} lädt Sie in die Gilde {{guild}} (Level {{level}}) ein.",
+    "acceptInvitation": "Beitreten",
+    "declineInvitation": "Ablehnen"
   },
   "expedition": {
     "stay": {

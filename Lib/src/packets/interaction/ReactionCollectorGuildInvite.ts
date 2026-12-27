@@ -10,7 +10,16 @@ export class ReactionCollectorGuildInviteData extends ReactionCollectorData {
 	guildName!: string;
 
 	invitedPlayerKeycloakId!: string;
+
+	guildLevel?: number;
+
+	inviterKeycloakId?: string;
 }
+
+/** Who invites, and into what guild: the invited player has only that to decide on */
+type InvitationOrigin = {
+	guildLevel: number; inviterKeycloakId: string;
+};
 
 export type ReactionCollectorGuildInvitePacket = AcceptRefusePacket<ReactionCollectorGuildInviteData>;
 
@@ -19,8 +28,11 @@ export class ReactionCollectorGuildInvite extends ReactionCollector {
 
 	private readonly invitedKeycloakId: string;
 
-	constructor(guildName: string, invitedId: string) {
+	private readonly origin: InvitationOrigin | undefined;
+
+	constructor(guildName: string, invitedId: string, origin?: InvitationOrigin) {
 		super();
+		this.origin = origin;
 		this.guildName = guildName;
 		this.invitedKeycloakId = invitedId;
 	}
@@ -35,7 +47,8 @@ export class ReactionCollectorGuildInvite extends ReactionCollector {
 			],
 			data: this.buildData(ReactionCollectorGuildInviteData, {
 				invitedPlayerKeycloakId: this.invitedKeycloakId,
-				guildName: this.guildName
+				guildName: this.guildName,
+				...this.origin
 			})
 
 		};

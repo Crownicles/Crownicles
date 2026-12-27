@@ -76,7 +76,10 @@ export default class GuildInviteCommand {
 
 		const collector = new ReactionCollectorGuildInvite(
 			guild!.name,
-			invitedPlayer.keycloakId
+			invitedPlayer.keycloakId,
+			{
+				guildLevel: guild!.level, inviterKeycloakId: player.keycloakId
+			}
 		);
 
 		const endCallback: EndCallback = async (collector: ReactionCollectorInstance, response: CrowniclesPacket[]): Promise<void> => {

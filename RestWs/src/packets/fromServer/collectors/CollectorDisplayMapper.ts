@@ -15,6 +15,7 @@ import {
 } from "../../../../../WsPackets/src/objects/PetManagement";
 import { mapCollectorCreation } from "./ReactionCollectorMapper";
 import { resolvePlayerName } from "../PlayerDisplay";
+import { ReactionCollectorGuildInviteData } from "../../../../../Lib/src/packets/interaction/ReactionCollectorGuildInvite";
 import { ReactionCollectorUnlockData } from "../../../../../Lib/src/packets/interaction/ReactionCollectorUnlock";
 
 const MEMBER_FIELDS = new Map([
@@ -72,6 +73,14 @@ export async function mapCollectorDisplay(packet: ReactionCollectorCreationPacke
 		case PET_MANAGEMENT_DATA_KINDS.SELL:
 			await saleDisplay(mapped.data, packet.data.data as ReactionCollectorPetSellData, context);
 			break;
+		case GUILD_DATA_KINDS.INVITE: {
+			const { inviterKeycloakId } = packet.data.data as ReactionCollectorGuildInviteData;
+			const inviterName = inviterKeycloakId ? await resolvePlayerName(inviterKeycloakId) : null;
+			if (inviterName) {
+				mapped.data.data.inviterName = inviterName;
+			}
+			break;
+		}
 		case GUILD_DATA_KINDS.MEMBER:
 		case GUILD_DATA_KINDS.LEAVE:
 			await memberDisplay(mapped.data, packet);
