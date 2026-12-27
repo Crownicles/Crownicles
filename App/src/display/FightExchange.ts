@@ -131,12 +131,14 @@ function blowOutcome(record: FightLogRecord, cue: FightCue, figure: BlowFigure |
 	return effects.length > 0 ? effects.map(({ text }) => unbrokenFigures(plainStory(text).trim())).join(" · ") : null;
 }
 
-/** Without its story, a blow goes back to its name and to a word for how it went. */
+/** A quieter fight goes without the sentence, unless it is all there is to say: a state which begins or ends, a blow in preparation. */
 export function fightBlow(record: FightLogRecord, told = true): FightBlow {
 	const cue = fightCue(record.entry);
 	const side = blowSide(cue);
 	const figure = blowFigure(cue, side);
-	const story = told ? fightStory(record.entry, record.sequence, (side === "self") !== record.entry.fighter.isSelf) : null;
+	const sentence = fightStory(record.entry, record.sequence, (side === "self") !== record.entry.fighter.isSelf);
+	const saidWithout = figure !== null || blowOutcome(record, cue, figure, null) !== null;
+	const story = told || !saidWithout ? sentence : null;
 	return {
 		side, figure, story, minor: isMinorEvent(record), emphasis: fightEmphasis(record), outcome: blowOutcome(record, cue, figure, story)
 	};

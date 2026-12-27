@@ -427,7 +427,7 @@
     },
     "fightStories": {
       "label": "Comentários de combate",
-      "hint": "Os críticos, as falhas e os mascotes são contados nos balões. O registro do combate sempre os guarda."
+      "hint": "Os críticos, as falhas e as mascotes são contados nos balões. O registro do combate sempre os guarda."
     },
     "travelAdvices": {
       "label": "Conselhos de viagem",

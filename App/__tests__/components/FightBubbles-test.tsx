@@ -31,7 +31,9 @@ function event(sequence: number, isSelf: boolean, entry: Partial<FightLogEntry> 
 const FIGHT = [
 	event(1, true),
 	event(2, false),
-	event(3, true, { status: "critical" }),
+	event(3, true, {
+		status: "critical", fightActionEffectDealt: { damages: 60 }
+	}),
 	event(4, false, {
 		fightActionId: "poisoned", status: "active", fightActionEffectDealt: { damages: 17 }
 	})
@@ -49,7 +51,10 @@ function draggedTo(fromEnd: number): object {
 }
 
 describe("the thread of a fight (#5303)", () => {
-	afterEach(() => jest.mocked(useLargeText).mockReturnValue(false));
+	afterEach(async () => {
+		jest.mocked(useLargeText).mockReturnValue(false);
+		await act(async () => fightStoriesPreference.set(true));
+	});
 
 	it("tells a critical in the very words of the journal, where only a screen reader needs to hear who acts", async () => {
 		await render(<FightEventStory record={FIGHT[2]} />);
@@ -74,7 +79,6 @@ describe("the thread of a fight (#5303)", () => {
 		expect(within(critical).getByText("Critique !")).toBeTruthy();
 		expect(within(missed).getByText("Manqué")).toBeTruthy();
 		expect(screen.queryByText(/souffre/u)).toBeNull();
-		await act(async () => fightStoriesPreference.set(true));
 	});
 
 	it("does not take its own movement for the player going back up", async () => {

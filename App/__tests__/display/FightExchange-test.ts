@@ -54,6 +54,29 @@ describe("what a blow is told as", () => {
 			figure: null, story: "Commands:fight.actions.attacksResults.missed.0", outcome: null
 		});
 	});
+	it.each([
+		{
+			fightActionId: "paralyzed", status: "new"
+		},
+		{
+			fightActionId: "poisoned", status: "stop"
+		},
+		{ status: "charging" }
+	])("keeps the sentence of a quieter fight when nothing else tells what happens ($status)", entry => {
+		const {
+			story, outcome
+		} = fightBlow(record(entry), false);
+		expect(story).toMatch(new RegExp(entry.status, "u"));
+		expect(outcome).toBeNull();
+	});
+	it("drops the sentence of a quieter fight when a number, an effect or a word says enough", () => {
+		expect(fightBlow(record({
+			fightActionId: "poisoned", status: "active", fightActionEffectDealt: { damages: 17 }
+		}), false).story).toBeNull();
+		expect(fightBlow(record({ status: "missed" }), false)).toMatchObject({
+			story: null, outcome: "app:battle.missed"
+		});
+	});
 	it("tells a plain hit with its name alone", () => {
 		expect(fightBlow(record({ fightActionEffectDealt: { damages: 23 } })).story).toBeNull();
 	});
