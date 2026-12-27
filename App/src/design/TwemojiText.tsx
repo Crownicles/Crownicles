@@ -181,7 +181,7 @@ function struckTwemojiParts(text: string, emoji: InlineEmoji): ReactNode[] {
 /** Laid out as one paragraph, so a long label wraps its words after the emoji instead of pushing the text below it. */
 export function TwemojiText({
 	children, textStyle, containerStyle, emojiSize, ...text
-}: Pick<TextProps, "numberOfLines" | "adjustsFontSizeToFit" | "minimumFontScale" | "accessibilityRole"> & {
+}: Pick<TextProps, "numberOfLines" | "adjustsFontSizeToFit" | "minimumFontScale" | "maxFontSizeMultiplier" | "accessibilityRole"> & {
 	children: string;
 	textStyle?: StyleProp<TextStyle>;
 	containerStyle?: StyleProp<ViewStyle>;

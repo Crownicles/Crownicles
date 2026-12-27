@@ -8,8 +8,13 @@ import { AppIcons } from "@/src/AppIcons";
 import { iridescentMark } from "@/src/display/PetDisplay";
 import { i18n } from "@/src/translations/i18n";
 
+/** The form of the game texts that agrees with the pet. */
+export function expeditionPetContext({ petSex }: Pick<PetBasicInfo, "petSex">): "female" | "male" {
+	return petSex === "f" ? "female" : "male";
+}
+
 export function expeditionPetName(pet: PetBasicInfo): string {
-	const name = pet.petNickname || i18n.t(`models:pets.${pet.petTypeId}`, { context: pet.petSex === "f" ? "female" : "male" });
+	const name = pet.petNickname || i18n.t(`models:pets.${pet.petTypeId}`, { context: expeditionPetContext(pet) });
 	return name + iridescentMark(pet.iridescent);
 }
 

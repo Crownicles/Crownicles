@@ -153,6 +153,12 @@ const bannerStylesOf = styleGroup(colors => ({
 		gap: Theme.spacing.xs, marginBottom: Theme.spacing.lg, padding: Theme.spacing.lg, borderRadius: Theme.radius, backgroundColor: colors.goldWash
 	},
 	noticeDanger: { backgroundColor: colors.redWash },
+	noticeWithIcon: {
+		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
+	},
+	noticeWords: {
+		flex: 1, gap: Theme.spacing.xs
+	},
 	noticeText: {
 		fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.bodySmall, lineHeight: Theme.lineHeight.bodySmall, color: colors.ink
 	},
@@ -971,17 +977,34 @@ export const NOTICE_TONES = {
 } as const;
 export type NoticeTone = typeof NOTICE_TONES[keyof typeof NOTICE_TONES];
 
+const NOTICE_ICON_SIZE = 20;
+
 /** What the player must see before acting, as long as it lasts: it stands out where a note would be skipped. */
 export function Notice({
-	tone, title, children, testID
+	tone, title, icon: Icon, children, testID
 }: {
-	tone: NoticeTone; title: string; children: string; testID?: string;
+	tone: NoticeTone;
+	title: string;
+
+	/** Beside the words; the title then takes the ink of its tone. */
+	icon?: LucideIcon;
+	children: string;
+	testID?: string;
 }): ReactNode {
 	const styles = useStyles();
+	const colors = useColors();
 	const danger = tone === NOTICE_TONES.DANGER;
-	return <View accessible accessibilityRole="alert" style={[styles.notice, danger && styles.noticeDanger]} {...testID ? { testID } : {}}>
-		<TwemojiText textStyle={danger ? [styles.entryLabel, styles.dangerLabel] : styles.entryLabel}>{title}</TwemojiText>
+	const words = <>
+		<TwemojiText textStyle={danger ? [styles.entryLabel, styles.dangerLabel] : Icon ? [styles.entryLabel, { color: colors.goldInk }] : styles.entryLabel}>{title}</TwemojiText>
 		<StoryText style={styles.noticeText}>{children}</StoryText>
+	</>;
+	return <View accessible accessibilityRole="alert" style={[
+		styles.notice,
+		danger && styles.noticeDanger,
+		Icon && styles.noticeWithIcon
+	]} {...testID ? { testID } : {}}>
+		{Icon ? <Icon size={NOTICE_ICON_SIZE} color={danger ? colors.redInk : colors.goldInk} /> : null}
+		{Icon ? <View style={styles.noticeWords}>{words}</View> : words}
 	</View>;
 }
 

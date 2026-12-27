@@ -35,7 +35,7 @@ import {
 } from "@/src/components/PetReaction";
 import { SulkingPet } from "@/src/components/SulkingPet";
 import {
-	expeditionLocationName, expeditionPetIcon, expeditionPetName
+	expeditionLocationName, expeditionPetContext, expeditionPetIcon, expeditionPetName
 } from "@/src/display/PetExpedition";
 import {
 	formatNumber, formatSignedNumber
@@ -153,7 +153,7 @@ function resolvedEffects(packet: ResolvedPacket): Effect[] {
 
 /** Discord's account of the homecoming: how the pet came back, what it did to your bond, and whether it loved the place. */
 function resolvedStory(packet: ResolvedPacket, result: ExpeditionResult): string {
-	const context = packet.pet.petSex === "f" ? "female" : "male";
+	const context = expeditionPetContext(packet.pet);
 	const {
 		story, love
 	} = RESULT_STORIES[result];
@@ -203,7 +203,7 @@ function ExpeditionLetDown({
 		: [];
 	return <JournalEntry plain emblem={emblem} title={i18n.t(`app:expedition.outcomes.${outcome.kind}`)} effects={effects}>
 		<Story>{i18n.t(`commands:petExpedition.${key}`, {
-			petDisplay: `**${expeditionPetName(pet)}**`, context: pet.petSex === "f" ? "female" : "male"
+			petDisplay: `**${expeditionPetName(pet)}**`, context: expeditionPetContext(pet)
 		})}</Story>
 	</JournalEntry>;
 }
@@ -218,7 +218,7 @@ function ExpeditionStayedHome({
 	const forgiving = packet.isFreeCancellation;
 	const mood = forgiving ? "forgiven" : "sulking";
 	const told = {
-		pet: expeditionPetName(packet.pet), context: packet.pet.petSex === "f" ? "female" : "male"
+		pet: expeditionPetName(packet.pet), context: expeditionPetContext(packet.pet)
 	};
 	return <View style={styles.stayed}>
 		<SulkingPet emoji={expeditionPetIcon(packet.pet)} play={play} forgiving={forgiving} />

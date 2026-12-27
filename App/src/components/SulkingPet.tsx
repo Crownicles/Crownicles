@@ -13,7 +13,6 @@ import { useReducedMotion } from "@/src/store/useReducedMotion";
 const PET_SIZE = 76;
 const HEART_SIZE = 30;
 const SCENE_MS = 2_300;
-const WHOLE_HEART = "\u2764\uFE0F";
 
 const useStyles = createStyles(() => ({
 	scene: {
@@ -107,7 +106,7 @@ export function SulkingPet({
 							]) }
 						]
 					}
-				]}><TwemojiIcon emoji={WHOLE_HEART} size={HEART_SIZE} /></Animated.View>
+				]}><TwemojiIcon emoji={AppIcons.getIcon("unitValues.health")} size={HEART_SIZE} /></Animated.View>
 				<Animated.View style={[
 					styles.heart, {
 						opacity: held(progress, STEPS.broken, [

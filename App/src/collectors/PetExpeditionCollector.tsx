@@ -29,7 +29,7 @@ import { ImpatientPet } from "@/src/components/PetReaction";
 import { CollectorChoices } from "@/src/collectors/CollectorPrompt";
 import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import {
-	expeditionLocationName, expeditionPetIcon, expeditionPetName, expeditionRisk
+	expeditionLocationName, expeditionPetContext, expeditionPetIcon, expeditionPetName, expeditionRisk
 } from "@/src/display/PetExpedition";
 import {
 	formatNumber, formatSignedNumber
@@ -213,7 +213,7 @@ function petContext(pet: PetBasicInfo): {
 	pet: string; context: string;
 } {
 	return {
-		pet: expeditionPetName(pet), context: pet.petSex === "f" ? "female" : "male"
+		pet: expeditionPetName(pet), context: expeditionPetContext(pet)
 	};
 }
 

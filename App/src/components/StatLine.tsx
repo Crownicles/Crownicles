@@ -1,18 +1,27 @@
 import { ReactNode } from "react";
 import {
-	StyleSheet, Text, View
+	StyleSheet, Text, TextProps, useWindowDimensions, View
 } from "react-native";
 import { UnitIcon } from "@/src/components/UnitIcon";
 import { formatSignedNumber } from "@/src/display/Amounts";
 import {
 	heldBack, spokenStruck
 } from "@/src/display/Struck";
-import { Theme } from "@/src/design/Theme";
+import {
+	FIXED_FRAME_TEXT_SCALE, Theme
+} from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 import { TwemojiText } from "@/src/design/TwemojiText";
 
 const DELTA_WIDTH = 52;
 const VALUE_WIDTH = 64;
+
+/** The columns grow with the text, up to where two of them still leave room for the name of the figure. */
+const COLUMN_TEXT: Pick<TextProps, "maxFontSizeMultiplier"> = { maxFontSizeMultiplier: FIXED_FRAME_TEXT_SCALE };
+
+function useColumnScale(): number {
+	return Math.min(Math.max(useWindowDimensions().fontScale, 1), FIXED_FRAME_TEXT_SCALE);
+}
 
 const useStyles = createStyles(colors => ({
 	line: {
@@ -26,7 +35,7 @@ const useStyles = createStyles(colors => ({
 		flexShrink: 1, flexDirection: "row", alignItems: "baseline", gap: Theme.spacing.xs
 	},
 	column: {
-		width: VALUE_WIDTH, flexShrink: 0, justifyContent: "flex-end"
+		flexShrink: 0, justifyContent: "flex-end"
 	},
 	value: {
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, color: colors.ink, fontVariant: ["tabular-nums"], textAlign: "right"
@@ -38,7 +47,7 @@ const useStyles = createStyles(colors => ({
 		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, color: colors.muted, textDecorationLine: "line-through", fontVariant: ["tabular-nums"]
 	},
 	delta: {
-		width: DELTA_WIDTH, textAlign: "right", fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.caption, color: colors.muted, fontVariant: ["tabular-nums"]
+		textAlign: "right", fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.caption, color: colors.muted, fontVariant: ["tabular-nums"]
 	},
 	gain: { color: colors.greenInk },
 	loss: { color: colors.redInk },
@@ -46,14 +55,11 @@ const useStyles = createStyles(colors => ({
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm, paddingBottom: Theme.spacing.xs
 	},
 	columnsLabel: { flex: 1 },
-	columnHead: {
-		width: VALUE_WIDTH, alignItems: "flex-end"
-	},
+	columnHead: { alignItems: "flex-end" },
 	columnTag: {
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, color: colors.muted
 	},
-	columnTagFresh: { color: colors.goldInk },
-	deltaHead: { width: DELTA_WIDTH }
+	columnTagFresh: { color: colors.goldInk }
 }));
 
 /** One column per item compared, headed by which one it is: two shields share an emoji. The gap column stays unnamed. */
@@ -67,8 +73,9 @@ function StatColumnHead({
 	column: StatColumn; fresh?: boolean;
 }): ReactNode {
 	const styles = useStyles();
-	return <View style={styles.columnHead} accessible accessibilityLabel={`${column.tag}, ${column.name}`}>
-		<Text style={[styles.columnTag, fresh && styles.columnTagFresh]} numberOfLines={1} adjustsFontSizeToFit>{column.tag}</Text>
+	const scale = useColumnScale();
+	return <View style={[styles.columnHead, { width: VALUE_WIDTH * scale }]} accessible accessibilityLabel={`${column.tag}, ${column.name}`}>
+		<Text style={[styles.columnTag, fresh && styles.columnTagFresh]} numberOfLines={1} adjustsFontSizeToFit {...COLUMN_TEXT}>{column.tag}</Text>
 	</View>;
 }
 
@@ -78,11 +85,12 @@ export function StatColumns({
 	compared: StatColumn; shown: StatColumn;
 }): ReactNode {
 	const styles = useStyles();
+	const scale = useColumnScale();
 	return <View style={styles.columns}>
 		<View style={styles.columnsLabel} />
 		<StatColumnHead column={compared} />
 		<StatColumnHead column={shown} fresh />
-		<View style={styles.deltaHead} />
+		<View style={{ width: DELTA_WIDTH * scale }} />
 	</View>;
 }
 
@@ -93,9 +101,11 @@ export function StatDelta({
 	value: number; reference: number;
 }): ReactNode {
 	const styles = useStyles();
+	const scale = useColumnScale();
 	const delta = value - reference;
-	return <Text style={[
+	return <Text {...COLUMN_TEXT} style={[
 		styles.delta,
+		{ width: DELTA_WIDTH * scale },
 		delta > 0 && styles.gain,
 		delta < 0 && styles.loss
 	]}>{delta === 0 ? "" : formatSignedNumber(delta)}</Text>;
@@ -108,15 +118,16 @@ function HeldBackFigure({
 	capped: string | undefined; value: string; column: boolean; children: ReactNode;
 }): ReactNode {
 	const styles = useStyles();
+	const scale = useColumnScale();
 	return <View
-		style={[styles.valueBox, column && styles.column]}
+		style={[styles.valueBox, column && [styles.column, { width: VALUE_WIDTH * scale }]]}
 		{...capped === undefined
 			? {}
 			: {
 				accessible: true, accessibilityLabel: spokenStruck(heldBack(capped, value))
 			}}
 	>
-		{capped === undefined ? null : <Text style={styles.capped}>{capped}</Text>}
+		{capped === undefined ? null : <Text style={styles.capped} {...COLUMN_TEXT}>{capped}</Text>}
 		{children}
 	</View>;
 }
@@ -149,8 +160,8 @@ export function StatLine({
 		<Text style={styles.label} numberOfLines={1}>{label}</Text>
 		{compared === undefined
 			? null
-			: <HeldBackFigure capped={comparedCapped} value={compared} column><Text style={styles.compared}>{compared}</Text></HeldBackFigure>}
-		<HeldBackFigure capped={capped} value={value} column={compared !== undefined}><TwemojiText textStyle={styles.value}>{value}</TwemojiText></HeldBackFigure>
+			: <HeldBackFigure capped={comparedCapped} value={compared} column><Text style={styles.compared} {...COLUMN_TEXT}>{compared}</Text></HeldBackFigure>}
+		<HeldBackFigure capped={capped} value={value} column={compared !== undefined}><TwemojiText textStyle={styles.value} {...COLUMN_TEXT}>{value}</TwemojiText></HeldBackFigure>
 		{children}
 	</View>;
 }
