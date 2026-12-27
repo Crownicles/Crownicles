@@ -1,7 +1,7 @@
 {
   "armorsFieldName": "Zirah/Perisai:",
   "stat": "{{value}}",
-  "statNerf": "~~{{oldDisplay}}~~ {{max}}",
+  "statNerf": "{{max}} ({emote:unitValues.heldBack} {{fullDisplay}})",
   "attack": "{emote:unitValues.attack} {{value, number}}",
   "defense": "{emote:unitValues.defense} {{value, number}}",
   "nameDisplay": "{emote:{{itemCategory}}.{{itemId}}} **$t(models:{{itemCategory}}.{{itemId}})**",
