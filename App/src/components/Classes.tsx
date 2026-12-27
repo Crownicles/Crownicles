@@ -56,6 +56,7 @@ import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
+import { useNameLines } from "@/src/design/useLargeText";
 
 const CHANGE_CLASS_MENU: CommandMenu = {
 	request: ClassesReq, emptyPacket: ClassesCancelRes, emptyMessage: "app:classes.cancelled", outcomePackets: [ClassesCooldownRes]
@@ -196,11 +197,12 @@ function ChangeNotices({ change }: { change: ClassChange }): ReactNode {
 
 function ClassAttack({ attack }: { attack: ClassDetails["attacks"][number] }): ReactNode {
 	const styles = useStyles();
+	const nameLines = useNameLines();
 	const icon = AppIcons.getIconOrNull(`fightActions.${attack.id}`);
 	return <View style={styles.attack}>
 		{icon ? <TwemojiIcon emoji={icon} size={14} /> : null}
 		<View style={styles.attackBody}>
-			<Text style={styles.attackName} numberOfLines={1}>{i18n.t(`models:fight_actions.${attack.id}.name`, { count: 1 })}</Text>
+			<Text style={styles.attackName} {...nameLines}>{i18n.t(`models:fight_actions.${attack.id}.name`, { count: 1 })}</Text>
 			<Text style={styles.attackDescription}>{i18n.t(`models:fight_actions.${attack.id}.description`)}</Text>
 		</View>
 		<TwemojiText textStyle={styles.attackCost}>{i18n.t("app:classes.breathCost", { cost: attack.cost })}</TwemojiText>

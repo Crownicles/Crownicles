@@ -21,7 +21,7 @@ const GAUGE_DURATION = 360;
 const TRACK_HEIGHT = 8;
 const useStyles = createStyles(colors => ({
 	top: {
-		flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 4, marginBottom: 6
+		flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 4, marginBottom: 6
 	},
 	label: {
 		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, color: colors.muted

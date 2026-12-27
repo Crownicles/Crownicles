@@ -62,6 +62,7 @@ import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
+import { useNameLines } from "@/src/design/useLargeText";
 
 const RESULT_LABELS = {
 	[EloGameResult.WIN]: "app:arena.victory", [EloGameResult.LOSS]: "app:arena.defeat", [EloGameResult.DRAW]: "app:arena.draw"
@@ -183,6 +184,7 @@ function HistoryAffections({ affections }: { affections: FightHistoryEntry["affe
 /** A tap on a fight opens the opponent's profile, as a line of a ranking does. */
 function PlayerHistoryEntry({ entry }: { entry: PlayerFightHistoryEntry }): ReactNode {
 	const styles = useStyles();
+	const nameLines = useNameLines();
 	const colors = useColors();
 	const openPlayer = useOpenPlayer();
 	const league = entry.glory.leaguesChanges.me;
@@ -198,11 +200,11 @@ function PlayerHistoryEntry({ entry }: { entry: PlayerFightHistoryEntry }): Reac
 	>
 		<View style={styles.emblem}><Icon size={18} color={colors.muted} /></View>
 		<View style={styles.body}>
-			<Text style={styles.title} numberOfLines={1}>{opponent}</Text>
+			<Text style={styles.title} {...nameLines}>{opponent}</Text>
 			<Text style={[styles.result, { color: colors[RESULT_COLORS[entry.result]] }]}>{i18n.t(RESULT_LABELS[entry.result])}</Text>
 			<View style={styles.meta}>
 				{classIcon ? <TwemojiIcon emoji={classIcon} size={12} /> : null}
-				<Text style={styles.metaText} numberOfLines={1}>{i18n.t(`models:classes.${entry.classes.opponent}`)}</Text>
+				<Text style={styles.metaText} {...nameLines}>{i18n.t(`models:classes.${entry.classes.opponent}`)}</Text>
 				<Text style={[styles.metaText, styles.metaDate]}>· {missionDate(entry.date)}</Text>
 			</View>
 			{league ? <HistoryLeagueChange change={league} /> : null}
@@ -221,20 +223,21 @@ function PlayerHistoryEntry({ entry }: { entry: PlayerFightHistoryEntry }): Reac
 /** A king guard is no player: there is no profile to open, and no glory was at stake. */
 function KingGuardHistoryEntry({ entry }: { entry: KingGuardFightHistoryEntry }): ReactNode {
 	const styles = useStyles();
+	const nameLines = useNameLines();
 	const colors = useColors();
 	const classIcon = AppIcons.getIconOrNull(`classes.${entry.classes.opponent}`);
 	return <View style={styles.history}>
 		<View style={styles.emblem}><Swords size={18} color={colors.muted} /></View>
 		<View style={styles.body}>
-			<Text style={styles.title} numberOfLines={1}>{kingGuardName(entry.kingGuard.id)}</Text>
+			<Text style={styles.title} {...nameLines}>{kingGuardName(entry.kingGuard.id)}</Text>
 			<Text style={[styles.result, { color: colors[RESULT_COLORS[entry.result]] }]}>{i18n.t(RESULT_LABELS[entry.result])}</Text>
 			<View style={styles.meta}>
 				{classIcon ? <TwemojiIcon emoji={classIcon} size={12} /> : null}
-				<Text style={styles.metaText} numberOfLines={1}>{i18n.t(`models:classes.${entry.classes.opponent}`)} · {i18n.t("app:battle.level", { level: entry.kingGuard.level })}</Text>
+				<Text style={styles.metaText} {...nameLines}>{i18n.t(`models:classes.${entry.classes.opponent}`)} · {i18n.t("app:battle.level", { level: entry.kingGuard.level })}</Text>
 			</View>
 			<View style={styles.meta}>
 				<Text style={[styles.metaText, styles.metaDate]}>{missionDate(entry.date)} ·</Text>
-				<Text style={styles.metaText} numberOfLines={1}>{i18n.t("app:arena.history.noGloryAtStake")}</Text>
+				<Text style={styles.metaText} {...nameLines}>{i18n.t("app:arena.history.noGloryAtStake")}</Text>
 			</View>
 			<HistoryAffections affections={entry.affections} />
 		</View>

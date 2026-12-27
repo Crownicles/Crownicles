@@ -37,6 +37,7 @@ import { joinFacts } from "@/src/display/Facts";
 import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
+import { useNameLines } from "@/src/design/useLargeText";
 
 /** Each board counts its own currency, and shows the emoji the rest of the game gives it. */
 const RANKING_UNITS: Record<TopDataType, string> = {
@@ -218,13 +219,14 @@ type RankedLine = {
 
 function RankedRow({ line }: { line: RankedLine }): ReactNode {
 	const styles = useStyles();
+	const nameLines = useNameLines();
 	const podium = line.rank <= PODIUM_LAST_RANK;
 	const row = <>
 		<View style={[styles.rankBadge, podium && styles.rankBadgePodium]}>
 			<Text style={[styles.rank, podium && styles.rankPodium]} numberOfLines={1}>{formatNumber(line.rank)}</Text>
 		</View>
 		<View style={styles.body}>
-			<Text style={styles.name} numberOfLines={1}>{line.name}</Text>
+			<Text style={styles.name} {...nameLines}>{line.name}</Text>
 			{line.meta}
 		</View>
 		<View style={styles.end}>
@@ -257,6 +259,7 @@ function RankingRow({
 	entry: RankingEntry; dataType: TopDataType;
 }): ReactNode {
 	const styles = useStyles();
+	const nameLines = useNameLines();
 	const link = rankingLink(entry, dataType, useRankingNavigation());
 	return <RankedRow line={{
 		rank: entry.rank,
@@ -266,7 +269,7 @@ function RankingRow({
 		unit: RANKING_UNITS[dataType],
 		meta: <View style={styles.meta}>
 			{entryIcons(entry).map(icon => <TwemojiIcon key={icon} emoji={icon} size={12} />)}
-			<Text style={styles.metaText} numberOfLines={1}>{entryMeta(entry)}</Text>
+			<Text style={styles.metaText} {...nameLines}>{entryMeta(entry)}</Text>
 		</View>,
 		...link ? { link } : {}
 	}} />;
@@ -279,13 +282,14 @@ export function KingGuardRollRow({
 	challenger: KingGuardChallenger; rank: number;
 }): ReactNode {
 	const styles = useStyles();
+	const nameLines = useNameLines();
 	const link = playerLink(challenger, useRankingNavigation());
 	return <RankedRow line={{
 		rank,
 		name: challenger.name || i18n.t("error:unknownPlayer"),
 		sameContext: challenger.sameContext,
 		value: i18n.t("app:battle.level", { level: challenger.guard.level }),
-		meta: <View style={styles.meta}><Text style={styles.metaText} numberOfLines={1}>{kingGuardName(challenger.guard.id)}</Text></View>,
+		meta: <View style={styles.meta}><Text style={styles.metaText} {...nameLines}>{kingGuardName(challenger.guard.id)}</Text></View>,
 		link
 	}} />;
 }
@@ -297,13 +301,14 @@ export function BossChampionRow({
 	champion: BossLeaderboardEntry; rank: number;
 }): ReactNode {
 	const styles = useStyles();
+	const nameLines = useNameLines();
 	const link = playerLink(champion, useRankingNavigation());
 	return <RankedRow line={{
 		rank,
 		name: champion.name || i18n.t("error:unknownPlayer"),
 		sameContext: champion.sameContext,
 		value: i18n.t("app:battle.level", { level: champion.monsterLevel }),
-		meta: <View style={styles.meta}><Text style={styles.metaText} numberOfLines={1}>{i18n.t("app:archivist.turns", { count: champion.turns })}</Text></View>,
+		meta: <View style={styles.meta}><Text style={styles.metaText} {...nameLines}>{i18n.t("app:archivist.turns", { count: champion.turns })}</Text></View>,
 		link
 	}} />;
 }

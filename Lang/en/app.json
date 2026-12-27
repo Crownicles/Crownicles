@@ -671,7 +671,7 @@
       "accept": "Get in the cart",
       "refuse": "Continue on foot",
       "paid": "Price of the ride",
-      "arrival": "Dropped off near"
+      "arrival": "Where you arrived"
     },
     "gardener": {
       "accept": "Buy the seed"
