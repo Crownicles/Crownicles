@@ -1,6 +1,7 @@
 import {
 	ReactNode, useState
 } from "react";
+import { FromClientPacket } from "ws-packets/src/fromClient/FromClientPacket";
 import { makeFromClientPacket } from "ws-packets/src/MakePackets";
 import {
 	GuildInviteReq, GuildInvitePlayerReq, GuildKickReq, GuildPromoteReq, GuildDemoteReq
@@ -29,6 +30,7 @@ import {
 	Plus, UserPlus, Waves
 } from "@/src/design/FightIcons";
 import { useColors } from "@/src/design/ThemeContext";
+import { useAfterDismissal } from "@/src/design/useAfterDismissal";
 import { PlayerSearch } from "@/src/components/PlayerSearch";
 import { TextField } from "@/src/design/Inputs";
 import { FormBlock } from "@/src/design/KeyboardAvoidance";
@@ -54,28 +56,50 @@ const MEMBER_MENUS = {
 	}
 } satisfies Record<string, CommandMenu>;
 
-/** The crossing is offered where the player sees someone already sailing, rather than in a menu of its own. */
-export function GuildBoatBoarding({ member }: { member: GuildMember }): ReactNode {
+/** What a member's sheet lets the player ask: it folds back first, since iOS loses a window opened over another. */
+export type MemberActions = {
+	pending: boolean;
+	onDismissed: () => void;
+	ask: (menu: CommandMenu, request?: FromClientPacket) => void;
+};
+
+/** One request at a time for the whole list, whose refusal outlives the sheet it was asked from. */
+export function useMemberActions(collapse: () => void): MemberActions & { message: string | null } {
 	const {
 		pending, message, open
 	} = useCommandMenus();
+	const confirmation = useAfterDismissal();
+	return {
+		pending,
+		message,
+		onDismissed: confirmation.onDismissed,
+		ask: (menu, request): void => {
+			confirmation.defer(() => {
+				open(menu, request).catch(console.error);
+			});
+			collapse();
+		}
+	};
+}
+
+/** The crossing is offered where the player sees someone already sailing, rather than in a menu of its own. */
+export function GuildBoatBoarding({
+	member, actions
+}: {
+	member: GuildMember; actions: MemberActions;
+}): ReactNode {
 	if (!member.islandStatus.isOnBoat || member.isSelf) {
 		return null;
 	}
 	const lock: Lock | undefined = member.islandStatus.cannotBeJoinedOnBoat ? { reason: i18n.t("app:guild.boatLock") } : undefined;
-	return <>
-		{message ? <Refusal>{message}</Refusal> : null}
-		<ActionBanner
-			icon={Waves}
-			label={i18n.t("app:utilities.boat")}
-			pending={pending}
-			{...lock ? { lock } : {}}
-			onPress={(): void => {
-				open(MEMBER_MENUS.BOAT).catch(console.error);
-			}}
-			testID={`guild-boat-${member.id}`}
-		/>
-	</>;
+	return <ActionBanner
+		icon={Waves}
+		label={i18n.t("app:utilities.boat")}
+		pending={actions.pending}
+		{...lock ? { lock } : {}}
+		onPress={(): void => actions.ask(MEMBER_MENUS.BOAT)}
+		testID={`guild-boat-${member.id}`}
+	/>;
 }
 
 function playerIsChief(guild: GuildData): boolean {
@@ -208,25 +232,19 @@ export function GuildInvitePlayer({
 
 /** The chief's levers on one member, shown inside that member's own row rather than behind a separate screen. */
 export function GuildMemberControls({
-	member, guild
+	member, guild, actions
 }: {
-	member: GuildMember; guild: GuildData;
+	member: GuildMember; guild: GuildData; actions: MemberActions;
 }): ReactNode {
-	const {
-		pending, message, open
-	} = useCommandMenus();
 	const isElder = member.id === guild.elderId;
 	if (member.isSelf || !playerIsChief(guild)) {
 		return null;
 	}
-	return <>
-		{message ? <Refusal>{message}</Refusal> : null}
-		<ButtonRow>
-			<Button disabled={pending} onPress={(): Promise<void> => isElder
-				? open(MEMBER_MENUS.DEMOTE)
-				: open(MEMBER_MENUS.PROMOTE, makeFromClientPacket(GuildPromoteReq, { rank: member.rank }))}
-			>{i18n.t(isElder ? "app:guild.memberControls.demote" : "app:guild.memberControls.promote")}</Button>
-			<Button variant="danger" disabled={pending} onPress={(): Promise<void> => open(MEMBER_MENUS.KICK, makeFromClientPacket(GuildKickReq, { rank: member.rank }))}>{i18n.t("app:guild.memberControls.kick")}</Button>
-		</ButtonRow>
-	</>;
+	return <ButtonRow>
+		<Button disabled={actions.pending} onPress={(): void => isElder
+			? actions.ask(MEMBER_MENUS.DEMOTE)
+			: actions.ask(MEMBER_MENUS.PROMOTE, makeFromClientPacket(GuildPromoteReq, { rank: member.rank }))}
+		>{i18n.t(isElder ? "app:guild.memberControls.demote" : "app:guild.memberControls.promote")}</Button>
+		<Button variant="danger" disabled={actions.pending} onPress={(): void => actions.ask(MEMBER_MENUS.KICK, makeFromClientPacket(GuildKickReq, { rank: member.rank }))}>{i18n.t("app:guild.memberControls.kick")}</Button>
+	</ButtonRow>;
 }

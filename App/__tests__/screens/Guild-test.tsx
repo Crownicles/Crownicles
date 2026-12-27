@@ -1,6 +1,7 @@
 import {
 	act, fireEvent, render, screen, waitFor, within
 } from "@testing-library/react-native";
+import { Platform } from "react-native";
 import {
 	GuildOverview, GuildCreation, GuildDeparture
 } from "@/src/components/Guild";
@@ -17,7 +18,7 @@ import {
 	GuildInvitation, GuildInvitePlayer
 } from "@/src/components/GuildMembers";
 import {
-	GuildInvitePlayerReq, GuildInviteReq, GuildLeaveReq
+	GuildInvitePlayerReq, GuildInviteReq, GuildKickReq, GuildLeaveReq
 } from "ws-packets/src/fromClient/GuildManagementReq";
 import { JoinBoatReq } from "ws-packets/src/fromClient/PlayerUtilityReq";
 import {
@@ -209,6 +210,9 @@ describe("guild screens", () => {
 	beforeEach(() => {
 		jest.clearAllMocks();
 		mockOpenCollectors = [];
+	});
+	afterEach(() => {
+		jest.restoreAllMocks();
 	});
 	it.each([
 		{
@@ -684,6 +688,7 @@ describe("guild screens", () => {
 			case: "sailing for too long", cannotBeJoinedOnBoat: true, requested: false
 		}
 	])("offers the crossing from a member $case", async scenario => {
+		jest.replaceProperty(Platform, "OS", "android");
 		const sailor: GuildMember = {
 			id: 9,
 			name: "Marin",
@@ -703,6 +708,27 @@ describe("guild screens", () => {
 			await waitFor(() => expect(jest.mocked(GameClient.request).mock.calls[0][0]).toBeInstanceOf(JoinBoatReq));
 		}
 		else { expect(GameClient.request).not.toHaveBeenCalled(); }
+	});
+	it("folds a member's sheet back before asking to exclude or name them, for iOS would lose the confirmation behind it (#5303)", async () => {
+		const mate: GuildMember = {
+			...SELF, id: 9, name: "Marin", isSelf: false, playerRef: "opaque-marin", rank: 30
+		};
+		const guild = guildData({
+			members: [SELF, mate], chiefId: SELF.id
+		});
+		jest.mocked(GameClient.request).mockResolvedValue({ kind: "timeout" });
+		const view = await render(<GuildOverview guild={guild} onPage={jest.fn()} />);
+		await fireEvent.press(screen.getByText("Marin"));
+		await fireEvent.press(screen.getByText("app:guild.memberControls.kick"));
+		expect(GameClient.request).not.toHaveBeenCalled();
+		await view.unmount();
+
+		jest.replaceProperty(Platform, "OS", "android");
+		await render(<GuildOverview guild={guild} onPage={jest.fn()} />);
+		await fireEvent.press(screen.getByText("Marin"));
+		await fireEvent.press(screen.getByText("app:guild.memberControls.kick"));
+		await waitFor(() => expect(jest.mocked(GameClient.request).mock.calls[0]?.[0]).toBeInstanceOf(GuildKickReq));
+		expect(screen.queryByText("app:guild.memberControls.kick")).toBeNull();
 	});
 	it("keeps the crossing out of a member who is not on a boat", async () => {
 		await render(<GuildOverview guild={guildData()} onPage={jest.fn()} />);

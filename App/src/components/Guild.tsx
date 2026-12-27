@@ -33,7 +33,7 @@ import {
 import { GameQueryContent } from "@/src/components/GameQueryContent";
 import { FightGauge } from "@/src/components/FightGauge";
 import {
-	GuildBoatBoarding, GuildInvitationLink, GuildMemberControls
+	GuildBoatBoarding, GuildInvitationLink, GuildMemberControls, MemberActions, useMemberActions
 } from "@/src/components/GuildMembers";
 import { UnitIcon } from "@/src/components/UnitIcon";
 import {
@@ -187,7 +187,7 @@ function MemberScore({ member }: { member: GuildMember }): ReactNode {
 }
 
 type MemberEntryProps = {
-	member: GuildMember; guild: GuildData; expanded: boolean; onToggle: (id: number) => void;
+	member: GuildMember; guild: GuildData; expanded: boolean; onToggle: (id: number) => void; actions: MemberActions;
 };
 
 function useOpenMemberProfile(guildName: string): (member: GuildMember) => void {
@@ -199,7 +199,7 @@ function useOpenMemberProfile(guildName: string): (member: GuildMember) => void 
 }
 
 function MemberEntry({
-	member, guild, expanded, onToggle
+	member, guild, expanded, onToggle, actions
 }: MemberEntryProps): ReactNode {
 	const sectionStyles = useSectionStyles();
 	const openProfile = useOpenMemberProfile(guild.name);
@@ -217,7 +217,7 @@ function MemberEntry({
 	if (!guild.membership) {
 		return <ExpandableEntry {...heading} expanded={false} chevron={ENTRY_CHEVRONS.FORWARD} onToggle={(): void => openProfile(member)} />;
 	}
-	return <ExpandableEntry {...heading} expanded={expanded} onToggle={(): void => onToggle(member.id)}>
+	return <ExpandableEntry {...heading} expanded={expanded} onToggle={(): void => onToggle(member.id)} onDismissed={actions.onDismissed}>
 		<Text style={sectionStyles.caption}>{i18n.t("app:guild.memberRank", { rank: formatNumber(member.rank) })}</Text>
 		<ActionBanner
 			icon={ArrowRight}
@@ -228,18 +228,22 @@ function MemberEntry({
 			}}
 			testID={`guild-member-profile-${member.id}`}
 		/>
-		<GuildBoatBoarding member={member} />
-		<GuildMemberControls member={member} guild={guild} />
+		<GuildBoatBoarding member={member} actions={actions} />
+		<GuildMemberControls member={member} guild={guild} actions={actions} />
 	</ExpandableEntry>;
 }
 
 function GuildMemberList({ guild }: { guild: GuildData }): ReactNode {
 	const {
-		isExpanded, toggle
+		isExpanded, toggle, collapse
 	} = useExpandedEntry<number>();
-	return <ExpandableList>
-		{guild.members.map(member => <MemberEntry key={member.id} member={member} guild={guild} expanded={isExpanded(member.id)} onToggle={toggle} />)}
-	</ExpandableList>;
+	const actions = useMemberActions(collapse);
+	return <>
+		{actions.message ? <Refusal>{actions.message}</Refusal> : null}
+		<ExpandableList>
+			{guild.members.map(member => <MemberEntry key={member.id} member={member} guild={guild} expanded={isExpanded(member.id)} onToggle={toggle} actions={actions} />)}
+		</ExpandableList>
+	</>;
 }
 
 function GuildDescriptionForm({
