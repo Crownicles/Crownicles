@@ -377,7 +377,7 @@ describe("city main menu", () => {
 		const text = renderedText(lastMessage(interaction));
 		expect(text).toContain("Vous entrez dans votre maison");
 		expect(text.match(/gratuitement/g)).toHaveLength(1);
-		expect(text.match(/objets de rechange/g)).toHaveLength(1);
+		expect(text.match(/équipement de rechange/g)).toHaveLength(1);
 		expect(text).toContain("Améliorez vos armes et armures");
 		await click(interaction, ReportCityMenuIds.STAY_IN_CITY);
 		expect(sentReactionTypes(new ReactionCollectorCity(data))).toEqual(["ReactionCollectorRefuseReaction"]);

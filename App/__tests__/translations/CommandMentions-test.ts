@@ -43,7 +43,7 @@ describe("command mentions", () => {
 	it("tells a newcomer when the tab holding the guide will open", () => {
 		i18next.addResource("fr", "app", "commandMentionsTest", "Ouvrez {command:help}.");
 		setProfileClosed(true);
-		expect(i18n.t("app:commandMentionsTest")).toBe("Ouvrez l'onglet Profil, qui s'ouvrira avec votre premier objet,.");
+		expect(i18n.t("app:commandMentionsTest")).toBe("Ouvrez l'onglet Profil, qui s'ouvrira avec votre premier équipement,.");
 		setProfileClosed(false);
 		expect(i18n.t("app:commandMentionsTest")).toBe("Ouvrez l'onglet Profil, rubrique Guide.");
 	});

@@ -131,9 +131,9 @@
     "emptyInventory": "Aucun équipement à déposer.",
     "noStoredPlants": "Aucune plante dans le coffre.",
     "locks": {
-      "chestFull": "Le coffre est plein pour cette catégorie : échangez plutôt avec un objet ci-dessous.",
-      "noRoomYet": "Votre coffre n'a pas encore de place pour ce type d'objet : améliorez votre maison.",
-      "inventoryFull": "Votre inventaire est plein pour cette catégorie : échangez plutôt avec un objet ci-dessous."
+      "chestFull": "Le coffre est plein pour cette catégorie : échangez plutôt avec un équipement ci-dessous.",
+      "noRoomYet": "Votre coffre n'a pas encore de place pour ce type d'équipement : améliorez votre maison.",
+      "inventoryFull": "Votre inventaire est plein pour cette catégorie : échangez plutôt avec un équipement ci-dessous."
     },
     "plantCapacity_one": "Capacité par plante : {{count}}",
     "plantCapacity_other": "Capacité par plante : {{count}}",
@@ -356,7 +356,7 @@
     "sold": "Équipement vendu",
     "duplicateSold": "Déjà possédé, donc vendu",
     "destroyed": "Potion jetée",
-    "found": "Nouvel objet dans l'inventaire",
+    "found": "Nouvel équipement dans l'inventaire",
     "uselessRemedyTitle": "Remède conservé",
     "uselessRemedy": "Aucun de vos remèdes ne soigne votre état actuel.",
     "doses_one": "{{count}} dose",
@@ -381,12 +381,12 @@
   "sale": {
     "eyebrow": "Inventaire · réserve",
     "title": "Vendre un équipement",
-    "noItems": "Votre réserve ne contient aucun objet à vendre ou à jeter.",
+    "noItems": "Votre réserve ne contient aucun équipement à vendre ou à jeter.",
     "itemSlot": "{{category}} · réserve {{slot}}",
     "discard": "Jeter",
-    "confirmSell": "Vendre cet objet ?",
-    "confirmSellFor": "Vendre cet objet pour {{price}} ?",
-    "confirmDiscard": "Jeter cet objet ?",
+    "confirmSell": "Vendre cet équipement ?",
+    "confirmSellFor": "Vendre cet équipement pour {{price}} ?",
+    "confirmDiscard": "Jeter cet équipement ?",
     "losesEnchantment": "Son enchantement, {{enchantment}}, sera perdu."
   },
   "equipment": {
@@ -401,18 +401,18 @@
       "defense": "Défense",
       "speed": "Vitesse"
     },
-    "noEquippedItem": "Aucun objet porté dans cette catégorie.",
-    "emptyReserve": "Aucun objet en réserve.",
+    "noEquippedItem": "Aucun équipement porté dans cette catégorie.",
+    "emptyReserve": "Aucun équipement en réserve.",
     "noReserve": "Aucun emplacement de réserve pour l'instant : un marchand vous en vendra en ville.",
     "capacity": "Réserve : {{count}} / {{max}}",
     "close": "Terminer",
     "confirm": {
-      "equip": "Équiper cet objet ?",
-      "deposit": "Déposer cet objet ?"
+      "equip": "Porter cet équipement ?",
+      "deposit": "Déposer cet équipement ?"
     },
     "errors": {
-      "invalid": "Cet objet n'est plus disponible. Fermez ce menu puis réessayez.",
-      "noItem": "Aucun objet à déposer.",
+      "invalid": "Cet équipement n'est plus disponible. Fermez ce menu puis réessayez.",
+      "noItem": "Aucun équipement à déposer.",
       "reserveFull": "La réserve est pleine.",
       "noReserve": "Vous n'avez pas encore de réserve où le ranger."
     }
@@ -640,14 +640,14 @@
       "recipeShopSmallEvent": "Une recette à découvrir",
       "witch": "La sorcière",
       "itemChoice": "Choisir dans l'inventaire",
-      "itemAccept": "Gérer l'objet reçu",
+      "itemAccept": "Gérer l'équipement reçu",
       "destination": "Où souhaitez-vous aller ?",
       "city": "Ville",
       "unknown": "Une action est en attente",
       "arenaVeteranDuel": "Le duel de Sorren"
     },
     "descriptions": {
-      "unknownItem": "cet objet",
+      "unknownItem": "cet équipement",
       "destination": "Choisissez la prochaine étape de votre aventure.",
       "destinationBiomes": "Choisissez la prochaine étape de votre aventure. L'image montre les terrains que votre familier pourra y explorer en expédition.",
       "unknownDuration": "Durée inconnue"
@@ -660,15 +660,15 @@
     },
     "item": {
       "keep": "Garder l'actuel",
-      "keepAll": "Garder mes objets actuels",
+      "keepAll": "Garder mon équipement actuel",
       "sold": "et vendre {{item}}",
       "thrown": "et jeter {{item}}",
       "current": "Déjà dans votre inventaire",
       "take": "Prendre le nouveau",
       "newTag": "Nouveau",
       "currentTag": "Actuel",
-      "whichToKeep": "Quel objet garder ?",
-      "chooseToSell": "Quel objet vendre pour garder {{item}} ?",
+      "whichToKeep": "Quel équipement garder ?",
+      "chooseToSell": "Quel équipement vendre pour garder {{item}} ?",
       "swapGap": "Si vous l'échangez : {{gap}}"
     },
     "choices": {
@@ -732,7 +732,7 @@
     "guildleave": "l'onglet $t(app:tabs.guild), rubrique $t(app:guild.pages.leave)",
     "guildrecruitment": "l'onglet $t(app:tabs.guild)",
     "help": "l'onglet $t(app:tabs.profile), rubrique $t(app:profile.titles.guide)",
-    "helpClosed": "l'onglet $t(app:tabs.profile), qui s'ouvrira avec votre premier objet,",
+    "helpClosed": "l'onglet $t(app:tabs.profile), qui s'ouvrira avec votre premier équipement,",
     "inventory": "l'onglet $t(app:tabs.profile), rubrique $t(app:profile.titles.inventory)",
     "joinboat": "l'onglet $t(app:tabs.guild)",
     "leaguebonus": "l'onglet $t(app:tabs.arena), rubrique $t(app:arena.pages.leagues)",
@@ -834,7 +834,7 @@
         "contribution": "Offrande",
         "gems": "Gemmes reçues",
         "blessing": "Bénédiction déclenchée",
-        "bonusItem": "Objet bonus obtenu",
+        "bonusItem": "Équipement bonus obtenu",
         "badge": "Badge de l'Oracle obtenu",
         "plant": "Plante",
         "material": "Matériau",
@@ -1107,8 +1107,8 @@
       "chest": "Stocker vos équipements et vos plantes",
       "guildDomainNew": "Une boutique, un refuge et un entrepôt pour toute la guilde",
       "guildDomainMove": "La trésorerie de la guilde paie le déménagement dans cette ville",
-      "chestItems": "{{count}} objet",
-      "chestItems_other": "{{count}} objets",
+      "chestItems": "{{count}} rangé",
+      "chestItems_other": "{{count}} rangés",
       "garden": "Cultiver, arroser et récolter vos plantes",
       "upgradeStation": "Améliorer vos équipements avec les ressources de la maison",
       "cookingScreen": "Préparer des recettes et gérer vos fourneaux",
@@ -1700,7 +1700,7 @@
     "tips": {
       "missions": "Le roi confie des missions à chaque candidat du concours. Ouvrez-les pour découvrir la première et la récompense qui l'accompagne.",
       "openMissions": "Voir mes missions",
-      "profile": "Ce nouvel onglet présente les statistiques, la progression et l'inventaire de votre personnage. C'est dans l'inventaire que vous équiperez les objets trouvés en chemin et que vous boirez vos potions.",
+      "profile": "Ce nouvel onglet présente les statistiques, la progression et l'inventaire de votre personnage. C'est dans l'inventaire que vous porterez l'équipement trouvé en chemin et que vous boirez vos potions.",
       "tokens": "Votre première mission vous a rapporté des jetons. La route se parcourt en temps réel, mais un jeton permet d'avancer plus vite vers la suite de l'histoire : touchez le bouton Avancer juste au-dessus pour rejoindre tout de suite le prochain arrêt.",
       "occupied": "Certaines péripéties prennent du temps. Vous pouvez les écourter avec des jetons, ou profiter de ce moment pour parcourir vos missions et votre inventaire.",
       "understood": "Compris",
@@ -2347,7 +2347,7 @@
   "moments": {
     "eyebrows": {
       "badge": "Nouveau badge",
-      "mythicItem": "Objet mythique",
+      "mythicItem": "Équipement mythique",
       "bossRecord": "Nouveau record"
     },
     "badgeProgress": "Badge {{owned}} sur {{total}}",
@@ -2572,7 +2572,7 @@
       "debt": "Dette chez le notaire : {{debt}}. Votre argent est gelé tant qu'elle n'est pas remboursée."
     },
     "inventory": {
-      "empty": "Aucun objet à afficher",
+      "empty": "Aucun équipement à afficher",
       "emptySlot": "Emplacement vide"
     },
     "notFound": "Profil introuvable"

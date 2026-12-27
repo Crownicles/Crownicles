@@ -348,7 +348,7 @@
   },
   "equip": {
     "name": "equiper",
-    "description": "Gérer votre équipement : équiper, ranger ou intervertir vos objets."
+    "description": "Gérer votre équipement : porter, ranger ou intervertir."
   },
   "drink": {
     "name": "boire",

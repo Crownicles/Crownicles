@@ -113,8 +113,8 @@ describe("equip menu", () => {
 		await clickOn(interaction.collectors[0], fakeClick(interaction.user, "EQUIP_CAT_1"));
 
 		const view = lastMessage(interaction);
-		expect(embedsOf(view)[0].description).toContain("Aucun objet équipé");
-		expect(embedsOf(view)[0].description).toContain("Aucun objet en réserve");
+		expect(embedsOf(view)[0].description).toContain("Aucun équipement porté");
+		expect(embedsOf(view)[0].description).toContain("Aucun équipement en réserve");
 		expect(componentsOf(view).map(button => button.custom_id)).toEqual(["EQUIP_BACK_CATS"]);
 	});
 

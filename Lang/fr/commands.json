@@ -508,7 +508,7 @@
         "description": "Cette commande permet de consommer la potion que vous transportez. Certaines potions ne peuvent pas être bues et sont consommées automatiquement lors d'un combat."
       },
       "EQUIP": {
-        "description": "Permet de gérer votre équipement pour chaque catégorie d'objets : équiper un objet de votre réserve, ranger l'objet équipé dans votre réserve ou intervertir deux objets."
+        "description": "Permet de gérer votre équipement pour chaque catégorie : porter un équipement de votre réserve, y ranger celui que vous portez ou intervertir les deux."
       },
       "FIGHT": {
         "description": "Utilisez cette commande pour défier les autres joueurs.\nLes combats se déroulent tour par tour. À chaque tour, vous pouvez choisir une action à effectuer.\n\nPour plus d'informations vous pouvez aller voir la page du guide : https://guide.crownicles.com/notions-principale/combats"
@@ -628,7 +628,7 @@
         "description": "Permet de recommencer à jouer après avoir été mis K.O."
       },
       "SELL": {
-        "description": "Permet de vendre l'objet qui se trouve dans votre réserve, la valeur de l'objet est déterminée en fonction de sa puissance. Les potions n'ont pas de valeur de revente, mais peuvent être jetées grâce à cette commande."
+        "description": "Permet de vendre un équipement de votre réserve. Sa valeur est déterminée en fonction de sa puissance. Les potions n'ont pas de valeur de revente, mais peuvent être jetées grâce à cette commande."
       },
       "TOP": {
         "description": "Affiche le classement général du jeu par tranche de 15 joueurs. Les joueurs dans le même serveur que vous sont marqués par une pastille bleue."
@@ -681,7 +681,7 @@
     "seeBackupItems": "{emote:inventory.stock} Réserve",
     "seeEquippedItems": "{emote:commands.inventory} Équipement",
     "seeMaterials": "{emote:inventory.materials} Matériaux",
-    "stockTitle": "Réserve d'objets de {{pseudo}}",
+    "stockTitle": "Réserve d'équipement de {{pseudo}}",
     "title": "Inventaire de {{pseudo}}",
     "materialsTitle": "Matériaux de {{pseudo}}",
     "materialsField_zero": "Matériaux (0) :",
@@ -715,7 +715,7 @@
     "randomItemFooterPotion": "{emote:collectors.accept} Remplacer la potion actuelle · {emote:items.drinkPotion} Boire la nouvelle · {emote:collectors.refuse} Jeter la nouvelle",
     "randomItemFooterPotionChoice": "Choisissez le numéro de la potion à remplacer · {emote:items.drinkPotion} Boire la nouvelle · {emote:collectors.refuse} Jeter la nouvelle",
     "acceptedTitle": "{{pseudo}}, vous avez reçu un équipement !",
-    "chooseItemToReplaceTitle": "Choisissez un objet à remplacer",
+    "chooseItemToReplaceTitle": "Choisissez un équipement à remplacer",
     "specialItems": {
       "telescope": "{emote:other.telescope} Lunette de l'astronome - Permet d'observer le ciel"
     },
@@ -1179,7 +1179,7 @@
         "notEnoughGems": "Vous n'avez pas assez de gemmes pour payer l'enchantement ! Il vous manque **{{missingGems}}** {emote:unitValues.gem}.",
         "notEnoughMoneyAndGems": "Vous n'avez pas assez d'argent et de gemmes pour payer l'enchantement ! Il vous manque **{{missingMoney}}** {emote:unitValues.money} et **{{missingGems}}** {emote:unitValues.gem}.",
         "cantEnchant": "Mernil regarde votre équipement et secoue la tête. Il dit qu'il ne peut malheureusement pas enchanter cet objet. Peut-être devriez-vous essayer avec un autre équipement ?",
-        "placeholder": "Choisissez un objet à enchanter"
+        "placeholder": "Choisissez un équipement à enchanter"
       },
       "blacksmith": {
         "menuLabel": "Aller chez le forgeron",
@@ -1397,16 +1397,16 @@
         },
         "chest": {
           "menuLabel": "Coffre de rangement",
-          "menuDescription": "Stockez vos objets de rechange",
+          "menuDescription": "Stockez votre équipement de rechange",
           "buttonLabel": "Ouvrir",
           "title": "{{pseudo}}, coffre de rangement",
           "placeholder": "Choisissez une catégorie",
-          "descriptionWithItems": "{emote:city.homeUpgrades.chest} Votre coffre contient quelques objets. Sélectionnez une catégorie pour consulter son contenu ou y ranger de nouveaux objets.",
-          "descriptionEmpty": "{emote:city.homeUpgrades.chest} Votre coffre est vide pour le moment. Sélectionnez une catégorie pour y ranger des objets de votre inventaire.",
+          "descriptionWithItems": "{emote:city.homeUpgrades.chest} Votre coffre contient quelques équipements. Sélectionnez une catégorie pour consulter son contenu ou y ranger d'autres équipements.",
+          "descriptionEmpty": "{emote:city.homeUpgrades.chest} Votre coffre est vide pour le moment. Sélectionnez une catégorie pour y ranger des équipements de votre inventaire.",
           "categoryHeader_one": "**{{category}}** — {{count}}/{{total}} emplacement occupé",
           "categoryHeader_other": "**{{category}}** — {{count}}/{{total}} emplacements occupés",
           "inventoryInfo": "{emote:city.chestActions.inventory} Équipé : {{equipped}} | Réserve : {{backupCount}}/{{maxBackup}}",
-          "noStoredItems": "Aucun objet rangé dans cette catégorie.",
+          "noStoredItems": "Aucun équipement rangé dans cette catégorie.",
           "depositSection": "{emote:city.chestActions.deposit} **Déposer dans le coffre :**",
           "withdrawSection": "{emote:city.chestActions.withdraw} **Retirer du coffre :**",
           "chestFull": "{emote:collectors.warning} *Coffre plein pour cette catégorie*",
@@ -1417,7 +1417,7 @@
           "swapHeader": "{emote:city.chestActions.swap} **Échanger** {{item}} **avec :**",
           "errors": {
             "chestFull": "Votre coffre est plein pour cette catégorie ! Améliorez votre maison pour obtenir plus d'emplacements.",
-            "inventoryFull": "Votre inventaire est plein pour cette catégorie ! Libérez de la place avant de retirer un objet du coffre."
+            "inventoryFull": "Votre inventaire est plein pour cette catégorie ! Libérez de la place avant de retirer un équipement du coffre."
           },
           "plantTabLabel": "Plantes",
           "plantHeader": "{emote:city.homeUpgrades.garden} **Plantes** — Max {{max}} par type",
@@ -2901,7 +2901,7 @@
       "guildXP": "{emote:unitValues.xp} | La guilde a reçu de l'expérience. `+ {{quantity, number}} {emote:unitValues.xp}`",
       "guildPoints": "{emote:unitValues.guildPoint} | Points de guilde gagnés : `+ {{quantity, number}}` {emote:unitValues.guildPoint}. La trésorerie augmente du même montant.",
       "money": "{emote:unitValues.money} | Les membres de la guilde ont reçu `{{quantity, number}} {emote:unitValues.money}`.",
-      "item": "{emote:rewards.item} | Les membres de la guilde ont reçu un objet au hasard.",
+      "item": "{emote:rewards.item} | Les membres de la guilde ont reçu un équipement au hasard.",
       "badge": "{emote:badges.powerful_guild} | Les membres de la guilde ont reçu un badge.",
       "superBadge": "{emote:badges.very_powerful_guild} | Les membres de la guilde ont reçu un badge.",
       "fullHeal": "{emote:shopItems.regen} | Les membres de la guilde ont été soignés complètement.",
@@ -3268,10 +3268,10 @@
     "title": "{{pseudo}}, gestion de l'équipement",
     "mainDescription": "Sélectionnez une catégorie pour gérer votre équipement.",
     "categoryHeader": "**{{category}}**",
-    "equippedSection": "{emote:equipCommand.equipped} **Objet équipé :**",
+    "equippedSection": "{emote:equipCommand.equipped} **Équipement porté :**",
     "reserveSection": "{emote:equipCommand.reserve} **Réserve ({{count}}/{{max}}) :**",
-    "noEquippedItem": "Aucun objet équipé",
-    "noReserveItems": "Aucun objet en réserve",
+    "noEquippedItem": "Aucun équipement porté",
+    "noReserveItems": "Aucun équipement en réserve",
     "reserveFull": "Réserve pleine",
     "swapSection": "{emote:equipCommand.swap} **Échanger :**",
     "noItems": "Vous n'avez aucun équipement à gérer !",
@@ -3279,8 +3279,8 @@
     "closeDescription": "Vous avez fermé le menu d'équipement.",
     "errors": {
       "invalid": "Cette action n'est plus possible : votre équipement a changé entre-temps.",
-      "noItem": "Aucun objet n'est équipé dans cette catégorie, il n'y a rien à ranger.",
-      "reserveFull": "Votre réserve est pleine : libérez de la place avant d'y ranger cet objet."
+      "noItem": "Vous ne portez aucun équipement dans cette catégorie : il n'y a rien à ranger.",
+      "reserveFull": "Votre réserve est pleine : libérez de la place avant d'y ranger cet équipement."
     }
   },
   "drink": {
@@ -3460,7 +3460,7 @@
     "chooseClass": "Sélectionnez une classe"
   },
   "sell": {
-    "noItemToSell": "Vous n'avez malheureusement aucun objet dans votre réserve !",
+    "noItemToSell": "Vous n'avez malheureusement aucun équipement dans votre réserve !",
     "confirmSell": "Êtes-vous sûr de vouloir vous séparer de {{item}} pour **{{value, number}}** {emote:unitValues.money} ?",
     "sellCanceled": "La vente a bien été annulée !",
     "sellTitle": "{{pseudo}}, confirmation :",
@@ -3469,12 +3469,12 @@
     "potionDestroyedTitle": "Vous avez détruit une potion.",
     "potionDestroyedMessage": "Vous avez versé **{{item}}** dans un évier.",
     "soldMessageAlreadyOwnTitle": "{{pseudo}}, vous avez reçu un équipement que vous possédiez déjà.",
-    "titleChoiceEmbed": "{{pseudo}}, vente d'objet",
+    "titleChoiceEmbed": "{{pseudo}}, vente d'équipement",
     "sellField": "{{name}} | {{value, number}} {emote:unitValues.money}",
     "throwAwayField": "{{name}} | {emote:other.trash}",
     "confirmThrowAway": "Êtes-vous sûr de vouloir jeter {{item}} ?",
-    "sellIndication": "Choisissez un objet à vendre dans la liste ci-dessous :",
-    "menuPlaceholder": "Choisissez un objet à vendre",
+    "sellIndication": "Choisissez un équipement à vendre dans la liste ci-dessous :",
+    "menuPlaceholder": "Choisissez un équipement à vendre",
     "cancel": "Annuler",
     "selectMenuDescSell": "Vendre pour {{value, number}} {emote:unitValues.money}",
     "selectMenuDescThrow": "Jeter {emote:other.trash}"
