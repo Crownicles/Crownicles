@@ -174,7 +174,8 @@ const ALLOWED_WHILE_DEAD = [
 	"CommandTestPacketReq",
 	"CommandAdventureHistoryReq",
 	"CommandFightResumeReq",
-	"CommandLeagueInfoReq"
+	"CommandLeagueInfoReq",
+	"CommandPlayerSearchPacketReq"
 ];
 
 const BUSY = [

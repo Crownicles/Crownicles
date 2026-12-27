@@ -20,7 +20,7 @@ export default class PlayerSearchCommand {
 	@commandRequires(CommandPlayerSearchPacketReq, {
 		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
-		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
 	async execute(response: CrowniclesPacket[], player: Player, packet: CommandPlayerSearchPacketReq): Promise<void> {

@@ -2,10 +2,15 @@ import {
 	beforeEach, describe, expect, it, vi
 } from "vitest";
 
+const commandRequires = vi.hoisted(() => vi.fn(() => (_target: unknown, _propertyKey: string, descriptor: PropertyDescriptor): PropertyDescriptor => descriptor));
+
 vi.mock("../../../../src/core/utils/CommandUtils", () => ({
-	commandRequires: () => (_target: unknown, _propertyKey: string, descriptor: PropertyDescriptor): PropertyDescriptor => descriptor,
+	commandRequires,
 	CommandUtils: {
-		DISALLOWED_EFFECTS: { NOT_STARTED_OR_DEAD: [] }, WHERE: { EVERYWHERE: [] }
+		DISALLOWED_EFFECTS: {
+			NOT_STARTED: ["notStarted"], NOT_STARTED_OR_DEAD: ["notStarted", "dead"]
+		},
+		WHERE: { EVERYWHERE: [] }
 	}
 }));
 
@@ -73,6 +78,10 @@ beforeEach(async () => {
 });
 
 describe("players found by their name", () => {
+	it("answers a knocked out player, who may read any profile", () => {
+		expect(commandRequires).toHaveBeenCalledWith(CommandPlayerSearchPacketReq, expect.objectContaining({ disallowedEffects: ["notStarted"] }));
+	});
+
 	it("keep the order of the names, without those who never played nor the seeker", async () => {
 		playing = [someone(SEEKER_ID), someone(3), someone(2)];
 		expect(await search(PLAYER_SEARCH_PURPOSES.GUILD_INVITE, [2, 9, SEEKER_ID, 3])).toEqual([
