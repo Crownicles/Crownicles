@@ -13,8 +13,6 @@ import { FightActionDataController } from "../../../../../data/FightAction";
 const use: FightAlterationFunc = (affected, fightAlteration, _opponent) => {
 	// 90 % chance to be healed
 	if (RandomUtils.crowniclesRandom.bool(0.9) && affected.alterationTurn > 1) {
-		affected.removeDefenseModifiers(fightAlteration);
-		affected.removeSpeedModifiers(fightAlteration);
 		return defaultHealFightAlterationResult(affected);
 	}
 

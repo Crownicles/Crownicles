@@ -13,11 +13,11 @@ const HEALS = [
 	"potion",
 	"inn",
 	"homeBed"
-] as const satisfies readonly (keyof NonNullable<HealthAlert["heals"]>)[];
+] as const satisfies readonly (keyof HealthAlert["heals"])[];
 
 /** The heals in reach, one by line: the inn and the bed are those of the destination. */
 function healsInReach(alert: HealthAlert, mapLocationId: number): string[] {
-	return HEALS.filter(heal => alert.heals?.[heal]).map(heal => `• ${i18n.t(`commands:report.healthAlert.heals.${heal}`, { mapLocationId })}`);
+	return HEALS.filter(heal => alert.heals[heal]).map(heal => `• ${i18n.t(`commands:report.healthAlert.heals.${heal}`, { mapLocationId })}`);
 }
 
 function oneHitStory(alert: HealthAlert, mapLocationId: number): string {

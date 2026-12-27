@@ -1,7 +1,8 @@
-import {describe, expect, it, vi} from "vitest";
+import {afterEach, describe, expect, it, vi} from "vitest";
 import {MapCommand} from "../../../../src/commands/player/MapCommand";
 import type {Player} from "../../../../src/core/database/game/models/Player";
 import {MapConstants} from "../../../../../Lib/src/constants/MapConstants";
+import {BlockingConstants} from "../../../../../Lib/src/constants/BlockingConstants";
 import {LANGUAGE} from "../../../../../Lib/src/Language";
 import {makePacket} from "../../../../../Lib/src/packets/CrowniclesPacket";
 import {CommandMapDisplayRes, CommandMapPacketReq} from "../../../../../Lib/src/packets/commands/CommandMapPacket";
@@ -15,8 +16,8 @@ const currentLink = vi.hoisted(() => ({value: {} as {forcedImage?: string}}));
 vi.mock("../../../../src/data/MapLink", () => ({MapLinkDataController: {instance: {getById: () => currentLink.value}}}));
 vi.mock("../../../../src/data/City", () => ({CityDataController: {instance: {getAllValues: () => []}}}));
 vi.mock("../../../../src/core/missions/MissionsController", () => ({MissionsController: {update: vi.fn()}}));
-const choosingDestination = vi.hoisted(() => ({value: false}));
-vi.mock("../../../../src/core/utils/BlockingUtils", () => ({BlockingUtils: {isPlayerBlockedWithReason: (): boolean => choosingDestination.value}}));
+const blockedFor = vi.hoisted(() => ({value: null as string | null}));
+vi.mock("../../../../src/core/utils/BlockingUtils", () => ({BlockingUtils: {isPlayerBlockedWithReason: (_keycloakId: string, reason: string): boolean => blockedFor.value === reason}}));
 
 function playerDepartingFrom(startMapId: number, destinationId: number = MapConstants.LOCATIONS_IDS.CLAIRE_DE_VILLE): Player {
 	return {
@@ -26,6 +27,11 @@ function playerDepartingFrom(startMapId: number, destinationId: number = MapCons
 		getDestination: () => ({id: destinationId, type: "ci"})
 	} as Player;
 }
+
+afterEach(() => {
+	blockedFor.value = null;
+	currentLink.value = {};
+});
 
 describe("first map of a newcomer", () => {
 	it.each([
@@ -50,7 +56,27 @@ describe("first map of a newcomer", () => {
 	});
 });
 
-describe("map while choosing the next destination", () => {
+describe("language of the pictures", () => {
+	it.each(LANGUAGE.LANGUAGES)("only asks for a picture that is drawn (%s)", async language => {
+		const response: CommandMapDisplayRes[] = [];
+		await new MapCommand().execute(response, playerDepartingFrom(MapConstants.LOCATIONS_IDS.HOWLING_WOODS), makePacket(CommandMapPacketReq, {language}));
+		expect(response[0].mapLink.name).toBe(language === LANGUAGE.FRENCH ? "fr_22_23_" : "en_22_23_");
+	});
+
+	it("shows the haunted road in the only language it is drawn in", async () => {
+		currentLink.value = {forcedImage: "halloween_map"};
+		const response: CommandMapDisplayRes[] = [];
+		await new MapCommand().execute(response, {
+			keycloakId: "player",
+			mapLinkId: 1,
+			getPreviousMap: () => ({id: 40, attribute: MapConstants.MAP_ATTRIBUTES.HAUNTED}),
+			getDestination: () => ({id: 14, type: "la"})
+		} as Player, makePacket(CommandMapPacketReq, {language: LANGUAGE.GERMAN}));
+		expect(response[0].mapLink).toEqual({name: "halloween_map_fr", forced: true});
+	});
+});
+
+describe("map from the arrival event to the choice of the next destination", () => {
 	it.each([
 		{
 			name: "the Halloween map after a haunted road",
@@ -67,7 +93,7 @@ describe("map while choosing the next destination", () => {
 			expected: {name: "boat_left", forced: true}
 		}
 	])("shows $name on arrival, from the forced maps", async ({link, departure, destination, expected}) => {
-		choosingDestination.value = true;
+		blockedFor.value = BlockingConstants.REASONS.CHOOSE_DESTINATION;
 		currentLink.value = link;
 		const response: CommandMapDisplayRes[] = [];
 		await new MapCommand().execute(response, {
@@ -76,15 +102,15 @@ describe("map while choosing the next destination", () => {
 			getPreviousMap: () => departure,
 			getDestination: () => destination
 		} as Player, makePacket(CommandMapPacketReq, {language: LANGUAGE.FRENCH}));
-		choosingDestination.value = false;
-		currentLink.value = {};
 		expect(response[0].mapLink).toEqual(expected);
 	});
-	it("shows the player at the reached location rather than on the finished road", async () => {
-		choosingDestination.value = true;
+	it.each([
+		BlockingConstants.REASONS.REPORT,
+		BlockingConstants.REASONS.CHOOSE_DESTINATION
+	])("shows the player at the reached location rather than on the finished road, held by %s", async reason => {
+		blockedFor.value = reason;
 		const response: CommandMapDisplayRes[] = [];
 		await new MapCommand().execute(response, playerDepartingFrom(MapConstants.LOCATIONS_IDS.HOWLING_WOODS), makePacket(CommandMapPacketReq, {language: LANGUAGE.FRENCH}));
-		choosingDestination.value = false;
 		expect(response[0].hasArrived).toBe(true);
 		expect(response[0].mapLink).toEqual({name: "fr_23_", fallback: "en_23_", forced: false});
 	});

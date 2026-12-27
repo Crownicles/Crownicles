@@ -895,7 +895,8 @@
         "homeBed": "{emote:city.homeUpgrades.bed} Ihr Bett $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
       },
       "oneHitTitle": "Vorsicht",
-      "oneHit": "{emote:unitValues.lostHealth} Ein einziger heftiger Schlag könnte Sie k. o. schlagen."
+      "oneHit": "{emote:unitValues.lostHealth} Ein einziger heftiger Schlag könnte Sie k. o. schlagen.",
+      "oneHitWithHeals": "$t(commands:report.healthAlert.oneHit) Heilung ist in Ihrer Reichweite:\n{{heals}}"
     },
     "debt": {
       "title": "Schulden beim Notar",

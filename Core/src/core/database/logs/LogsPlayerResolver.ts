@@ -2,7 +2,7 @@ import { LogsPlayers } from "./models/LogsPlayers";
 
 /**
  * The rows being looked for right now. The table has no unique key to stop two simultaneous requests from each creating the row of a
- * new player, as the app sends when it opens for the first time: they share the same search instead.
+ * new player: they share the same search instead.
  */
 const pendingSearches = new Map<string, Promise<LogsPlayers>>();
 

@@ -1,9 +1,22 @@
+import {
+	LANGUAGE, Language
+} from "../Language";
+
 export abstract class MapConstants {
 	static readonly MAP_URL = "https://crownicles.com/public/ressources/map.jpg";
 
 	static readonly MAP_URL_WITH_CURSOR = "https://crownicles.com/public/ressources/mapsCursed/{mapLink}map.jpg";
 
 	static readonly FORCED_MAPS_URL = "https://crownicles.com/public/ressources/maps/{name}.jpg";
+
+	/** The languages the pictures of the maps are drawn in: the others see the English ones */
+	static readonly PICTURE_LANGUAGES: readonly Language[] = [
+		LANGUAGE.FRENCH,
+		LANGUAGE.ENGLISH
+	];
+
+	/** The haunted map is only drawn in French */
+	static readonly HAUNTED_PICTURE_LANGUAGE = LANGUAGE.FRENCH;
 
 	static readonly WATER_MAP_LINKS = [
 		1,

@@ -1822,7 +1822,8 @@
         "homeBed": "{emote:city.homeUpgrades.bed} tempat tidurmu $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
       },
       "oneHitTitle": "Hati-hati",
-      "oneHit": "{emote:unitValues.lostHealth} Satu pukulan keras saja bisa membuatmu K.O."
+      "oneHit": "{emote:unitValues.lostHealth} Satu pukulan keras saja bisa membuatmu K.O.",
+      "oneHitWithHeals": "$t(commands:report.healthAlert.oneHit) Ada penyembuhan dalam jangkauanmu:\n{{heals}}"
     },
     "debt": {
       "title": "Utang di notaris",

@@ -184,10 +184,10 @@ export const HEALTH_ALERTS = {
 	ONE_HIT: "oneHit"
 } as const;
 
-/** Death threatens the player: why, and the heals in reach when their health is low. */
+/** Death threatens the player: why, and the heals in reach. */
 export type HealthAlert = {
 	alert: typeof HEALTH_ALERTS[keyof typeof HEALTH_ALERTS];
-	heals?: {
+	heals: {
 		potion: boolean;
 		inn: boolean;
 		homeBed: boolean;

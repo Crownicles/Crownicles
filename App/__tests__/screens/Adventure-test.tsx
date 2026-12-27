@@ -910,7 +910,7 @@ describe("Adventure screen", () => {
 
 	it("warns a player one blow away from death, and reminds them of their debt", async () => {
 		mockReport(Object.assign(report(), {
-			healthAlert: { alert: "oneHit" }, debt: 320, debtShortfall: 0
+			healthAlert: { alert: "oneHit", heals: { potion: false, inn: false, homeBed: false } }, debt: 320, debtShortfall: 0
 		}));
 
 		await render(<Adventure />);
@@ -941,7 +941,7 @@ describe("Adventure screen", () => {
 	}) => {
 		mockReport(Object.assign(report(), {
 			...startMap ? { startMap } : {},
-			healthAlert: { alert: "lowHealth" },
+			healthAlert: { alert: "lowHealth", heals: { potion: false, inn: false, homeBed: false } },
 			...debt ? { debt } : {},
 			...island
 				? { energy: {

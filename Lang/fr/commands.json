@@ -1822,7 +1822,8 @@
         "homeBed": "{emote:city.homeUpgrades.bed} votre lit $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
       },
       "oneHitTitle": "Prudence",
-      "oneHit": "{emote:unitValues.lostHealth} Un seul coup violent pourrait vous mettre K.O."
+      "oneHit": "{emote:unitValues.lostHealth} Un seul coup violent pourrait vous mettre K.O.",
+      "oneHitWithHeals": "$t(commands:report.healthAlert.oneHit) Des soins sont à votre portée :\n{{heals}}"
     },
     "debt": {
       "title": "Dette chez le notaire",

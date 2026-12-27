@@ -6,7 +6,9 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { Player } from "../../core/database/game/models/Player";
 import { MapLocation } from "../../data/MapLocation";
-import { Language } from "../../../../Lib/src/Language";
+import {
+	LANGUAGE, Language
+} from "../../../../Lib/src/Language";
 import {
 	MapLink, MapLinkDataController
 } from "../../data/MapLink";
@@ -21,11 +23,25 @@ import { BlockingUtils } from "../../core/utils/BlockingUtils";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
+/** What holds a player at the place they reached: its event, then the choice of the next road */
+const ARRIVAL_REASONS = [
+	BlockingConstants.REASONS.REPORT,
+	BlockingConstants.REASONS.CHOOSE_DESTINATION
+] as const;
+
 type MapImage = {
 	name: string;
 	fallback?: string;
 	forced: boolean;
 };
+
+/**
+ * The language of the pictures shown to a player: a picture missing in theirs would leave the map empty
+ * @param language
+ */
+function pictureLanguage(language: Language): Language {
+	return MapConstants.PICTURE_LANGUAGES.includes(language) ? language : LANGUAGE.ENGLISH;
+}
 
 function destinationImage(destination: MapLocation, language: Language): MapImage {
 	return {
@@ -39,7 +55,7 @@ function arrivedImage(mapLink: MapLink, departure: MapLocation, destination: Map
 	// Forced pictures live in maps/, not among the cursor maps: they must be flagged as forced to be found.
 	if (mapLink.forcedImage && departure.attribute === MapConstants.MAP_ATTRIBUTES.HAUNTED) {
 		return {
-			name: `${mapLink.forcedImage}_${language}`,
+			name: `${mapLink.forcedImage}_${MapConstants.HAUNTED_PICTURE_LANGUAGE}`,
 			forced: true
 		};
 	}
@@ -55,7 +71,7 @@ function arrivedImage(mapLink: MapLink, departure: MapLocation, destination: Map
 function roadImage(mapLink: MapLink, departure: MapLocation, destination: MapLocation, language: Language): MapImage {
 	if (mapLink.forcedImage) {
 		return {
-			name: departure.attribute === MapConstants.MAP_ATTRIBUTES.HAUNTED ? `${mapLink.forcedImage}_${language}` : mapLink.forcedImage,
+			name: departure.attribute === MapConstants.MAP_ATTRIBUTES.HAUNTED ? `${mapLink.forcedImage}_${MapConstants.HAUNTED_PICTURE_LANGUAGE}` : mapLink.forcedImage,
 			forced: true
 		};
 	}
@@ -89,6 +105,14 @@ function getMapInformation(player: Player, destination: MapLocation, hasArrived:
 	return hasArrived ? arrivedImage(mapLink, departure, destination, language) : roadImage(mapLink, departure, destination, language);
 }
 
+/**
+ * The arrival event restarts the clock on the finished link: until it is answered and the next road chosen, the player still stands at its end
+ * @param player
+ */
+function isStandingAtArrival(player: Player): boolean {
+	return ARRIVAL_REASONS.some(reason => BlockingUtils.isPlayerBlockedWithReason(player.keycloakId, reason));
+}
+
 export class MapCommand {
 	@commandRequires(CommandMapPacketReq, {
 		action: BLOCKABLE_ACTIONS.CONSULT,
@@ -97,12 +121,10 @@ export class MapCommand {
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
 	async execute(response: CrowniclesPacket[], player: Player, packet: CommandMapPacketReq): Promise<void> {
-		// The arrival event restarts the clock on the finished link: while the next road is chosen, the player still stands at its end.
-		const hasArrived = Maps.isArrived(player, new Date())
-			|| BlockingUtils.isPlayerBlockedWithReason(player.keycloakId, BlockingConstants.REASONS.CHOOSE_DESTINATION);
+		const hasArrived = Maps.isArrived(player, new Date()) || isStandingAtArrival(player);
 		const destinationMap = player.getDestination()!;
 
-		const mapInformation = getMapInformation(player, destinationMap, hasArrived, packet.language);
+		const mapInformation = getMapInformation(player, destinationMap, hasArrived, pictureLanguage(packet.language));
 
 		response.push(makePacket(CommandMapDisplayRes, {
 			cities: CityDataController.instance.getAllValues().filter(city => city.maps.length > 0)

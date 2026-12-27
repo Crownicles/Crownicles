@@ -73,7 +73,7 @@ describe("profile health", () => {
 		const player = overhealedNewcomer();
 		const response: CrowniclesPacket[] = [];
 
-		await new ProfileCommand().execute(response, player, makePacket(CommandProfilePacketReq, { askedPlayer: {} }));
+		await new ProfileCommand().execute(response, player, makePacket(CommandProfilePacketReq, { askedPlayer: { keycloakId: "newcomer" } }));
 
 		const profile = response[0] as CommandProfilePacketRes;
 		expect(profile.playerData.health).toEqual({

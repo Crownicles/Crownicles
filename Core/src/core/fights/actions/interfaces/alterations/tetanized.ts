@@ -28,9 +28,6 @@ const use: FightAlterationFunc = (affected, fightAlteration) => {
 	const affectedIsPaladin = isPaladin(affected);
 	const heroicHealChance = affectedIsPaladin ? 0.8 : 0.3;
 	if (affected.alterationTurn > 3 || (affected.alterationTurn > 1 && RandomUtils.crowniclesRandom.bool(heroicHealChance))) {
-		affected.removeAttackModifiers(fightAlteration);
-		affected.removeSpeedModifiers(fightAlteration);
-		affected.removeDefenseModifiers(fightAlteration);
 		return defaultHealFightAlterationResult(affected);
 	}
 
