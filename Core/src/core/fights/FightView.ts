@@ -282,6 +282,7 @@ export class FightView {
 		return {
 			...fighterIdentity(fighter),
 			glory: fighter instanceof MonsterFighter ? undefined : fighter.getDisplayedGloryPoints(),
+			...fighter.alteration ? { alteration: fighter.alteration.id } : {},
 			stats: {
 				power: fighter.getEnergy(),
 				attack: fighter.getAttack(),
