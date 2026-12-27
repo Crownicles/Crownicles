@@ -2467,6 +2467,20 @@ export class Players {
 }
 
 /**
+ * A new character starts with a full health bar, which depends on its starting class and level (#5070)
+ */
+function getStartingHealth(): number {
+	const {
+		CLASS, LEVEL
+	} = PlayersConstants.PLAYER_DEFAULT_VALUES;
+	const startingClass = ClassDataController.instance.getById(CLASS);
+	if (!startingClass) {
+		throw new Error(`Starting class ${CLASS} not found`);
+	}
+	return startingClass.getMaxHealthValue(LEVEL);
+}
+
+/**
  * Init the model
  * @param sequelize
  */
@@ -2482,7 +2496,7 @@ export function initModel(sequelize: Sequelize): void {
 		},
 		health: {
 			type: DataTypes.INTEGER,
-			defaultValue: EntityConstants.DEFAULT_VALUES.HEALTH
+			defaultValue: getStartingHealth()
 		},
 		karma: {
 			type: DataTypes.INTEGER,
