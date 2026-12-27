@@ -1487,7 +1487,7 @@
       "probation": "Sie sind der Gilde erst kürzlich beigetreten: In {{duration}} können Sie einen Begleiter aus der Zuflucht adoptieren oder tauschen.",
       "freeProbation": "Sie sind der Gilde erst kürzlich beigetreten: In {{duration}} können Sie einen Begleiter aus der Zuflucht freilassen.",
       "missingMoney": "Ihnen fehlen {{money}} für diese Freilassung.",
-      "cannotAfford": "Sie haben nicht genug Geld, um {{pet}} freizulassen.",
+      "cannotAfford": "Sie können die Freilassung von {{pet}} derzeit nicht bezahlen.",
       "available": "Ihr Begleiter kann freigelassen werden.",
       "outcomes": {
         "transfer": "Übergabe abgeschlossen",

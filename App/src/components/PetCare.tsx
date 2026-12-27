@@ -295,7 +295,7 @@ function PetLocks({
 
 /**
  * The page speaks of the player's own pet: among the pets Core lists with those of the shelter, it is the one the shelter does
- * not hold. Core leaves it out when its owner cannot pay what a hostile pet costs to free: the others are not what they asked for.
+ * not hold. Core leaves it out when its owner cannot pay what a hostile pet costs to free, short of money or held by a debt: the others are not what they asked for.
  */
 function ownPetReaction(pet: OwnedPet, collector: ReactionCollectorCreation): number | MenuDismissal | null {
 	if (collector.data.type !== PET_MANAGEMENT_DATA_KINDS.FREE_SELECT) {

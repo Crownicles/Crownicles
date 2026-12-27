@@ -1487,7 +1487,7 @@
       "probation": "Vous avez rejoint la guilde récemment : vous pourrez adopter ou échanger un familier du refuge dans {{duration}}.",
       "freeProbation": "Vous avez rejoint la guilde récemment : vous pourrez libérer un familier du refuge dans {{duration}}.",
       "missingMoney": "Il vous manque {{money}} pour cette libération.",
-      "cannotAfford": "Vous n'avez pas assez d'argent pour libérer {{pet}}.",
+      "cannotAfford": "Vous ne pouvez pas payer la libération de {{pet}} pour l'instant.",
       "available": "Votre familier peut être libéré.",
       "outcomes": {
         "transfer": "Transfert terminé",

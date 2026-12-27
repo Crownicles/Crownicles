@@ -1487,7 +1487,7 @@
       "probation": "Kamu baru saja bergabung dengan guild: kamu bisa mengadopsi atau menukar peliharaan penampungan dalam {{duration}}.",
       "freeProbation": "Kamu baru saja bergabung dengan guild: kamu bisa melepas peliharaan penampungan dalam {{duration}}.",
       "missingMoney": "Kamu kekurangan {{money}} untuk pelepasan ini.",
-      "cannotAfford": "Uangmu tidak cukup untuk melepaskan {{pet}}.",
+      "cannotAfford": "Untuk saat ini kamu tidak bisa membayar pelepasan {{pet}}.",
       "available": "Peliharaanmu bisa dilepas.",
       "outcomes": {
         "transfer": "Pemindahan selesai",

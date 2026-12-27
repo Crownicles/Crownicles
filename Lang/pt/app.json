@@ -1487,7 +1487,7 @@
       "probation": "Você entrou na guilda recentemente: poderá adotar ou trocar uma mascote do abrigo em {{duration}}.",
       "freeProbation": "Você entrou na guilda recentemente: poderá libertar uma mascote do abrigo em {{duration}}.",
       "missingMoney": "Faltam {{money}} para esta libertação.",
-      "cannotAfford": "Você não tem dinheiro suficiente para libertar {{pet}}.",
+      "cannotAfford": "Você não pode pagar a libertação de {{pet}} por enquanto.",
       "available": "Sua mascote pode ser libertada.",
       "outcomes": {
         "transfer": "Transferência concluída",

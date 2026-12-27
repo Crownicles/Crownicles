@@ -1487,7 +1487,7 @@
       "probation": "You joined the guild recently: you can adopt or swap a pet from the shelter in {{duration}}.",
       "freeProbation": "You joined the guild recently: you can free a pet from the shelter in {{duration}}.",
       "missingMoney": "You are {{money}} short to free this pet.",
-      "cannotAfford": "You do not have enough money to free {{pet}}.",
+      "cannotAfford": "You cannot pay to free {{pet}} for now.",
       "available": "Your pet can be freed.",
       "outcomes": {
         "transfer": "Transfer complete",

@@ -1487,7 +1487,7 @@
       "probation": "Te has unido al gremio hace poco: podrás adoptar o intercambiar una mascota del refugio en {{duration}}.",
       "freeProbation": "Te has unido al gremio hace poco: podrás liberar una mascota del refugio en {{duration}}.",
       "missingMoney": "Te faltan {{money}} para esta liberación.",
-      "cannotAfford": "No tienes suficiente dinero para liberar a {{pet}}.",
+      "cannotAfford": "No puedes pagar la liberación de {{pet}} por ahora.",
       "available": "Puedes liberar a tu mascota.",
       "outcomes": {
         "transfer": "Transferencia terminada",

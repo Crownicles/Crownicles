@@ -1487,7 +1487,7 @@
       "probation": "Vi siete uniti alla gilda di recente: potrete adottare o scambiare un famiglio del rifugio tra {{duration}}.",
       "freeProbation": "Vi siete uniti alla gilda di recente: potrete liberare un famiglio del rifugio tra {{duration}}.",
       "missingMoney": "Vi mancano {{money}} per questa liberazione.",
-      "cannotAfford": "Non avete abbastanza denaro per liberare {{pet}}.",
+      "cannotAfford": "Per ora non potete pagare la liberazione di {{pet}}.",
       "available": "Il vostro famiglio può essere liberato.",
       "outcomes": {
         "transfer": "Trasferimento concluso",

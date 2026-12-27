@@ -18,9 +18,14 @@ export type LeagueClaimant = {
 	travel?: ReportTravelSummaryRes;
 };
 
-/** The Sunday the reward opens: Core tells the last millisecond of the Saturday before it. */
+const HALF_DAY_MS = 12 * 60 * 60 * 1_000;
+
+/**
+ * The Sunday the reward opens: Core tells the last millisecond of the Saturday before it, in its own time zone. The day is read at
+ * its middle, so that a phone living some hours behind or ahead names the same one.
+ */
 export function claimSunday(saturdayEnd: number): string {
-	return dayDate(saturdayEnd + 1);
+	return dayDate(saturdayEnd + HALF_DAY_MS);
 }
 
 export function leagueName(leagueId: number): string {
