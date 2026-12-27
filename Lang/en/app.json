@@ -1167,6 +1167,7 @@
       "plot": "Plot {{slot}}",
       "plotPlant": "Plot {{slot}} · {{plant}}",
       "empty": "Empty · a seed can be planted here",
+      "free": "Empty",
       "ready": "Ready to harvest",
       "readyIn": "Ready in {{time}}",
       "needsSeed": "To plant, you need a seed: the gardener sometimes sells one on the road."

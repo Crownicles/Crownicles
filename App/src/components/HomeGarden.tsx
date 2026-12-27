@@ -114,7 +114,7 @@ function GardenPlotRow({
 	if (!garden.eligibility.canPlantSeed) {
 		return <EntryRow
 			title={i18n.t("app:city.garden.plot", { slot: plot.slot + 1 })}
-			subtitle={i18n.t("app:city.garden.empty")}
+			subtitle={i18n.t(garden.accessMode === GARDEN_ACCESS.FULL ? "app:city.garden.empty" : "app:city.garden.free")}
 		/>;
 	}
 	return <GardenChoice
@@ -268,7 +268,7 @@ function GardenPlots({
 	const now = useCurrentTime(CLOCK_INTERVALS.MINUTE_MS);
 	const garden = withRipenedPlots(described, now);
 	const overflow = harvestOverflow(garden);
-	const lacksSeed = !garden.hasSeed && garden.plots.some(plot => plot.plantId === 0);
+	const lacksSeed = garden.accessMode === GARDEN_ACCESS.FULL && !garden.hasSeed && garden.plots.some(plot => plot.plantId === 0);
 	return <>
 		<GardenFigures garden={garden} />
 		<SectionHeader>{i18n.t("app:garden.plots")}</SectionHeader>

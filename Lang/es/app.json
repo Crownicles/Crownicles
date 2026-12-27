@@ -1167,6 +1167,7 @@
       "plot": "Parcela {{slot}}",
       "plotPlant": "Parcela {{slot}} · {{plant}}",
       "empty": "Libre · puedes plantar una semilla",
+      "free": "Libre",
       "ready": "Lista para cosechar",
       "readyIn": "Lista en {{time}}",
       "needsSeed": "Para plantar necesitas una semilla: el jardinero vende alguna a veces en el camino."

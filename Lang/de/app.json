@@ -1167,6 +1167,7 @@
       "plot": "Parzelle {{slot}}",
       "plotPlant": "Parzelle {{slot}} · {{plant}}",
       "empty": "Frei · hier kann ein Samen gepflanzt werden",
+      "free": "Frei",
       "ready": "Erntereif",
       "readyIn": "Reif in {{time}}",
       "needsSeed": "Zum Pflanzen brauchen Sie einen Samen: Der Gärtner verkauft unterwegs manchmal welche."

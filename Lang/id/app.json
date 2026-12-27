@@ -1167,6 +1167,7 @@
       "plot": "Petak {{slot}}",
       "plotPlant": "Petak {{slot}} · {{plant}}",
       "empty": "Kosong · bisa ditanami benih",
+      "free": "Kosong",
       "ready": "Siap dipanen",
       "readyIn": "Siap dalam {{time}}",
       "needsSeed": "Untuk menanam, kamu butuh benih: tukang kebun kadang menjualnya di jalan."

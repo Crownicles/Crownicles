@@ -18,9 +18,9 @@ describe("time left to answer", () => {
 	});
 
 	it.each([
-		[4_260, "Encore 1\u00A0h 10"],
-		[4_201, "Encore 1\u00A0h 10"],
-		[4_200, "Encore 1\u00A0h 09"],
+		[4_260, "Encore 1\u00A0h\u00A010"],
+		[4_201, "Encore 1\u00A0h\u00A010"],
+		[4_200, "Encore 1\u00A0h\u00A009"],
 		[3_601, "Encore 1\u00A0h"],
 		[359, "Encore 5\u00A0min"],
 		[300, "Encore 4\u00A0min"],

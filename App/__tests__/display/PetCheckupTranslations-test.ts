@@ -77,7 +77,7 @@ describe("vet checkup in French", () => {
 	});
 
 	it("counts the time between meals from the milliseconds Core sends", () => {
-		expect(petCheckupSummary(checkup({})).feedInterval).toBe("3\u00A0h 30");
+		expect(petCheckupSummary(checkup({})).feedInterval).toBe("3\u00A0h\u00A030");
 	});
 
 	it("names the biomes the pet likes and dislikes", () => {

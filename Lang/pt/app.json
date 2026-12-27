@@ -1167,6 +1167,7 @@
       "plot": "Canteiro {{slot}}",
       "plotPlant": "Canteiro {{slot}} · {{plant}}",
       "empty": "Livre · você pode plantar uma semente aqui",
+      "free": "Livre",
       "ready": "Pronta para colher",
       "readyIn": "Pronta em {{time}}",
       "needsSeed": "Para plantar, você precisa de uma semente: o jardineiro às vezes vende uma na estrada."

@@ -1167,6 +1167,7 @@
       "plot": "Appezzamento {{slot}}",
       "plotPlant": "Appezzamento {{slot}} · {{plant}}",
       "empty": "Libero · vi si può piantare un seme",
+      "free": "Libero",
       "ready": "Pronta da raccogliere",
       "readyIn": "Pronta tra {{time}}",
       "needsSeed": "Per piantare vi serve un seme: il giardiniere a volte ne vende lungo la strada."

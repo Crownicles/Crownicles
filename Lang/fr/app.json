@@ -890,7 +890,7 @@
       "points": "Points récoltés"
     },
     "duration": {
-      "hoursMinutes": "{{hours}} h {{minutes}}",
+      "hoursMinutes": "{{hours}} h {{minutes}}",
       "hours": "{{count}} h",
       "daysHours": "{{days}} j {{hours}} h",
       "days_one": "{{count}} jour",
@@ -1167,6 +1167,7 @@
       "plot": "Parcelle {{slot}}",
       "plotPlant": "Parcelle {{slot}} · {{plant}}",
       "empty": "Libre · une graine peut y être plantée",
+      "free": "Libre",
       "ready": "Prête à récolter",
       "readyIn": "Prête dans {{time}}",
       "needsSeed": "Pour planter, il vous faut une graine : le jardinier en vend parfois sur la route."

@@ -90,6 +90,7 @@ import { ReportViewRes } from "ws-packets/src/fromServer/report/ReportViewRes";
 import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
 import { RequestState } from "@/src/store/useGameQuery";
 import { useColors } from "@/src/design/ThemeContext";
+import { useReducedMotion } from "@/src/store/useReducedMotion";
 
 /** Every tab of the app, in the order of the bar; the journey decides which of them are open. */
 const TABS: readonly {
@@ -365,6 +366,7 @@ function TabPager({
 	const held = useAdventureHoldsTabs();
 	const insets = useSafeAreaInsets();
 	const slide = useTabSlide();
+	const reducedMotion = useReducedMotion();
 
 	// A lone tab needs no bar: the newcomer only sees the adventure until something else opens.
 	const hasTabs = journey.tabs.length > 1;
@@ -387,7 +389,7 @@ function TabPager({
 
 			// A tab is drawn once it is reached or next to the one on screen, so a swipe never lands on a blank page.
 			screenOptions={({ route }: { route: { name: string } }) => ({
-				swipeEnabled: !rail && !down.active && !slide.sliding && !detailOpen && hasTabs && !heldOn(route.name), lazy: true, lazyPreloadDistance: 1
+				swipeEnabled: !rail && !down.active && !slide.sliding && !detailOpen && hasTabs && !heldOn(route.name), animationEnabled: !reducedMotion, lazy: true, lazyPreloadDistance: 1
 			})}
 			screenListeners={({ route }: { route: { name: string } }) => ({
 				focus: (): void => {
