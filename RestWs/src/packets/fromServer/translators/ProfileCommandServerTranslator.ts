@@ -97,6 +97,7 @@ export function translateProfileData(pseudo: string, playerData: ProfilePlayerDa
 			hasTimeDisplay: playerData.effect.hasTimeDisplay
 		},
 		...playerData.affection ? { affection: playerData.affection } : {},
+		...playerData.rest ? { rest: playerData.rest } : {},
 		missions: {
 			gems: playerData.missions.gems,
 			campaignProgression: playerData.missions.campaignProgression

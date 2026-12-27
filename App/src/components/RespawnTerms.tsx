@@ -100,6 +100,7 @@ export function RespawnTerms({ quote }: { quote: RespawnQuote }): ReactNode {
 			/>)}
 			{quote.repairBill > 0 ? <BillExplanation /> : null}
 		</Card>
+		<StoryNote>{i18n.t("app:death.journey")}</StoryNote>
 		{quote.alterationId ? <StoryNote>{i18n.t("app:death.terms.alteration", { alteration: affectionName(quote.alterationId) })}</StoryNote> : null}
 	</>;
 }

@@ -1599,6 +1599,10 @@
     "destination": "Destination"
   },
   "death": {
+    "title": "You are knocked out!",
+    "choice": "Get going again now, or rest to recover all your health.",
+    "locked": "Get going again to open it.",
+    "profileLocked": "Inventory and freeing a player: get going again first, you are knocked out.",
     "eyebrow": "Adventure interrupted",
     "description": "You can set out again right now, or keep resting to regain your strength.",
     "comeback": "On your return",

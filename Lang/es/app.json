@@ -1599,6 +1599,10 @@
     "destination": "Destino"
   },
   "death": {
+    "title": "¡Estás K. O.!",
+    "choice": "Vuelve a partir ahora o descansa para recuperar toda tu vida.",
+    "locked": "Vuelve a partir para acceder.",
+    "profileLocked": "Inventario y liberación de un jugador: vuelve a partir primero, estás K. O.",
     "eyebrow": "Aventura interrumpida",
     "description": "Puedes volver a partir ahora mismo o quedarte descansando para recuperar fuerzas.",
     "comeback": "Al regresar",

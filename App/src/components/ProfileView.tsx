@@ -42,6 +42,13 @@ const useStyles = createStyles(() => ({
 	gauge: { padding: Theme.spacing.md }
 }));
 
+/** Down, the health counts for nothing: what the rest has given back is told instead, as on the page of a character knocked out. */
+function standingHealth({
+	health, rest
+}: ProfileRes): number {
+	return rest?.health ?? health.value;
+}
+
 function numberValue(value: number): string {
 	return i18n.t("app:profile.formats.number", { value });
 }
@@ -149,7 +156,7 @@ function ProfileStanding({ profile }: { profile: ProfileRes }): ReactNode {
 		>
 			<FightGauge
 				label={i18n.t("app:profile.fields.health")}
-				value={profile.health.value}
+				value={standingHealth(profile)}
 				max={profile.health.max}
 				color={colors.red}
 				{...gaugeEmoji("unitValues.health")}

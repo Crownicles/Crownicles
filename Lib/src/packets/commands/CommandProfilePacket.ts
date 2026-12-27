@@ -58,6 +58,12 @@ export class CommandProfilePacketRes extends CrowniclesPacket {
 			timeLeft: number;
 			pendingTrigger?: AffectionSheet["pendingTrigger"];
 		};
+
+		/** How far a dead player has rested: the health they would come back with now, and when it will be whole */
+		rest?: {
+			health: number;
+			fullRecoveryAt: number;
+		};
 		classId?: number;
 		fightRanking?: {
 			glory: number;

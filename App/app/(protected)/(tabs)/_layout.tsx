@@ -44,7 +44,7 @@ import {
 	GAME_ENTITIES, gameKey
 } from "@/src/store/GameEntities";
 import { useQueryClient } from "@tanstack/react-query";
-import { DeathScreen } from "@/src/components/DeathScreen";
+import { KnockedOutToast } from "@/src/components/KnockedOutToast";
 import {
 	UnlockCelebration, useAdventureBusy, useAdventureHoldsTabs
 } from "@/src/components/UnlockCelebration";
@@ -80,6 +80,7 @@ import {
 import {
 	ContestSeal, DepartureFork, forkDue, sealDue, stageMoment, StopArrivedToast
 } from "@/src/onboarding/OnboardingStage";
+import { ADVENTURE_HOME } from "@/src/navigation/AdventureTools";
 import { tabHome } from "@/src/navigation/TabPages";
 import { useOutcomeShown } from "@/src/store/OutcomeShownStore";
 import { RoyalLetter } from "@/src/onboarding/RoyalLetter";
@@ -189,10 +190,20 @@ const ProfileHeader = (): ReactNode => {
 	);
 };
 
+/** What a character who is down can still open: how they stand up again, and who they are. */
+const OPEN_WHILE_DOWN: ReadonlySet<JourneyTab> = new Set([JOURNEY_TABS.ADVENTURE, JOURNEY_TABS.PROFILE]);
+
+type KnockedOutTabs = {
+	active: boolean;
+
+	/** A dimmed tab was pressed. */
+	onRefuse: () => void;
+};
+
 function NavigatorTabBar({
-	state, position, emitter, journey, hidden, held, onSwitch
+	state, position, emitter, journey, hidden, held, onSwitch, down
 }: MaterialTopTabBarProps & {
-	journey: Journey; hidden: boolean; held: boolean; onSwitch: () => void;
+	journey: Journey; hidden: boolean; held: boolean; onSwitch: () => void; down: KnockedOutTabs;
 }): ReactNode {
 	const { rail } = useLayout();
 	const currentTime = useCurrentTime(RING_TICK_MS);
@@ -211,8 +222,10 @@ function NavigatorTabBar({
 		if (!tab) {
 			return [];
 		}
-		const ring = progress[tab.name];
-		const badge = claimables[tab.name] ?? 0;
+
+		// Down, there is nothing to follow nor to collect: the bar only leads to what is still open.
+		const ring = down.active ? undefined : progress[tab.name];
+		const badge = down.active ? 0 : claimables[tab.name] ?? 0;
 		return [
 			{
 				name: tab.name,
@@ -220,13 +233,18 @@ function NavigatorTabBar({
 				Icon: tab.icon,
 				isNew: journey.isNew(tab.name) || seeksGuide && tab.name === JOURNEY_TABS.PROFILE,
 				...ring === undefined ? {} : { progress: ring },
-				...badge > 0 ? { badge } : {}
+				...badge > 0 ? { badge } : {},
+				...down.active && !OPEN_WHILE_DOWN.has(tab.name) ? { dimmed: true } : {}
 			}
 		];
 	});
 	const select = (name: string): void => {
 		const route = state.routes.find(candidate => candidate.name === name);
 		if (!route) {
+			return;
+		}
+		if (tabs.some(tab => tab.name === name && tab.dimmed)) {
+			down.onRefuse();
 			return;
 		}
 		const event = emitter.emit({
@@ -334,7 +352,11 @@ function useTabSlide(): TabSlide {
 	};
 }
 
-function TabPager({ journey }: { journey: Journey }): ReactNode {
+function TabPager({
+	journey, down
+}: {
+	journey: Journey; down: KnockedOutTabs;
+}): ReactNode {
 	const { rail } = useLayout();
 	const detailOpen = useSwipeBackOpen();
 	const held = useAdventureHoldsTabs();
@@ -352,7 +374,7 @@ function TabPager({ journey }: { journey: Journey }): ReactNode {
 			tabBarPosition="bottom"
 			tabBar={(props: MaterialTopTabBarProps) => {
 				const shown = props.state.routes[props.state.index].name;
-				return <NavigatorTabBar {...props} journey={journey} hidden={hidesBar(shown)} held={heldOn(shown)} onSwitch={slide.start} />;
+				return <NavigatorTabBar {...props} journey={journey} hidden={hidesBar(shown)} held={heldOn(shown)} onSwitch={slide.start} down={down} />;
 			}}
 			screenLayout={({
 				route, children
@@ -362,7 +384,7 @@ function TabPager({ journey }: { journey: Journey }): ReactNode {
 
 			// A tab is drawn once it is reached or next to the one on screen, so a swipe never lands on a blank page.
 			screenOptions={({ route }: { route: { name: string } }) => ({
-				swipeEnabled: !rail && !slide.sliding && !detailOpen && hasTabs && !heldOn(route.name), lazy: true, lazyPreloadDistance: 1
+				swipeEnabled: !rail && !down.active && !slide.sliding && !detailOpen && hasTabs && !heldOn(route.name), lazy: true, lazyPreloadDistance: 1
 			})}
 			screenListeners={({ route }: { route: { name: string } }) => ({
 				focus: (): void => {
@@ -469,6 +491,43 @@ function StopToast(): ReactNode {
 	return busy ? null : <StopArrivedToast view={report.status === "ready" ? report.data : null} contestRunning={contest?.running ?? false} />;
 }
 
+/** What comes to tell the player something: none of it matters to a character who is down. */
+function LivingOverlays({ journey }: { journey: Journey }): ReactNode {
+	return <>
+		<OnboardingOverlays journey={journey} />
+		<MissionCompletedToast />
+		<BlessingActivatedToast />
+		<AppNotificationToast />
+		<LevelUpToast />
+		<CityStayScoreToast />
+		<GameNoticeToast />
+		<KingChallengeToast />
+		<NewsToast />
+		<MemorableMomentOverlay />
+		<StopToast />
+	</>;
+}
+
+/** Down, the player is brought back to where they stand up again, whatever page they were on or a link leads to. */
+function useKnockedOut(dead: boolean): KnockedOutTabs & { refusals: number } {
+	const router = useRouter();
+	const pathname = usePathname();
+	const [refusals, setRefusals] = useState(0);
+	const astray = dead && Object.values(JOURNEY_TABS).some(tab => !OPEN_WHILE_DOWN.has(tab) && pathname.startsWith(`/${tab}`));
+	useEffect(() => {
+		if (dead) {
+			router.navigate(ADVENTURE_HOME);
+		}
+	}, [
+		dead,
+		astray,
+		router
+	]);
+	return {
+		active: dead, refusals, onRefuse: (): void => setRefusals(count => count + 1)
+	};
+}
+
 export default function TabLayout(): ReactNode {
 	const dead = useDeathShown();
 	const journey = useJourney();
@@ -478,26 +537,14 @@ export default function TabLayout(): ReactNode {
 	usePushRegistration();
 	useAppNotificationRefresh();
 	useNewsRefresh();
-	if (dead) {
-		return <DeathScreen />;
-	}
+	const down = useKnockedOut(dead);
 	return (
 		<View style={{
 			flex: 1, backgroundColor: colors.paper
 		}}>
 			{rail ? null : <TabsHeader />}
-			<SwipeBackBoundary><TabPager journey={journey} /></SwipeBackBoundary>
-			<OnboardingOverlays journey={journey} />
-			<MissionCompletedToast />
-			<BlessingActivatedToast />
-			<AppNotificationToast />
-			<LevelUpToast />
-			<CityStayScoreToast />
-			<GameNoticeToast />
-			<KingChallengeToast />
-			<NewsToast />
-			<MemorableMomentOverlay />
-			<StopToast />
+			<SwipeBackBoundary><TabPager journey={journey} down={down} /></SwipeBackBoundary>
+			{down.active ? <KnockedOutToast asked={down.refusals} /> : <LivingOverlays journey={journey} />}
 		</View>
 	);
 }

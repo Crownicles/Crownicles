@@ -1599,6 +1599,10 @@
     "destination": "Tujuan"
   },
   "death": {
+    "title": "Kamu K.O.!",
+    "choice": "Berangkat lagi sekarang, atau istirahat untuk memulihkan seluruh nyawamu.",
+    "locked": "Berangkat lagi untuk membukanya.",
+    "profileLocked": "Inventaris dan pembebasan pemain: berangkat lagi dulu, kamu K.O.",
     "eyebrow": "Petualangan terhenti",
     "description": "Kamu bisa berangkat lagi sekarang, atau tetap beristirahat untuk memulihkan tenaga.",
     "comeback": "Saat kembali",

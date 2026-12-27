@@ -131,6 +131,7 @@ import { DetailScreen } from "@/src/design/DetailScreen";
 import { Missions } from "@/src/components/Missions";
 import { AdventureJournal } from "@/src/components/AdventureJournal";
 import { DeathScreen } from "@/src/components/DeathScreen";
+import { useDeathShown } from "@/src/components/useDeathShown";
 import { GameQueryContent } from "@/src/components/GameQueryContent";
 import { AdventureWelcome } from "@/src/components/AdventureWelcome";
 import { MissionRewardsBanner } from "@/src/components/MissionRewards";
@@ -1177,6 +1178,7 @@ function AdventureBody({
 	const shopResult = useShopResult();
 	const pveFightOutcome = usePveFightOutcome();
 	const moments = useOnboardingMoments();
+	const dead = useDeathShown();
 
 	useEffect(() => {
 		travelDashStore.set(dash !== null);
@@ -1283,6 +1285,9 @@ function AdventureBody({
 	if (collectorOutcome) {
 		return <SplitView main={<Entrance key={bigEventCollector?.id ?? adventureCollector?.id ?? "outcome"}>{collectorOutcome}</Entrance>} detail={beside} />;
 	}
+	if (dead) {
+		return <SplitView main={<DeathScreen />} detail={beside} />;
+	}
 	const pendingReportConfirmation = confirmationCollector ? collectorScreen(confirmationCollector, reactToCollector, isAnswerPending) : null;
 	if (confirmationCollector && reportState.status !== "ready") {
 		return (
@@ -1386,12 +1391,14 @@ export default function Index(): ReactNode {
 	useRequestedTool(setTool);
 	useCloseOnTabPress(useCallback(() => setTool(null), []));
 	const { panes } = useLayout();
+	const dead = useDeathShown();
 	const closeTool = (): void => setTool(null);
 	const toolScreen = tool ? <AdventureToolScreen tool={tool} onClose={closeTool} /> : null;
 	return (
 		<View style={styles.adventureRoot}>
 			<CoveredPage covered={!panes && tool !== null}>
-				<PlayerVitals />
+				{/* The vitals of a character who is down say zero: how far they have rested is told by their page. */}
+				{dead ? null : <PlayerVitals />}
 				<AdventureBody tools={<AdventureTools onOpen={setTool} />} beside={panes ? toolScreen : null} onLeaveTool={closeTool} />
 			</CoveredPage>
 			{panes ? null : toolScreen}

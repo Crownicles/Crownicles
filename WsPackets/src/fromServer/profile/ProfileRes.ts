@@ -57,6 +57,14 @@ type Affection = {
 	pendingTrigger?: AffectionTrigger;
 };
 
+type Rest = {
+	/** The health they would come back with now. */
+	health: number;
+
+	/** When it will be whole. */
+	fullRecoveryAt: number;
+};
+
 type Pet = {
 	typeId: number;
 
@@ -102,6 +110,9 @@ export class ProfileRes extends FromServerPacket {
 
 	/** The affection of the player, lived alongside `effect` which is then an activity. */
 	affection?: Affection;
+
+	/** How far a dead player has rested. Absent for a player alive, and from older servers. */
+	rest?: Rest;
 
 	classId?: number;
 

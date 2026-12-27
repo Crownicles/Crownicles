@@ -3,6 +3,7 @@ import {
 } from "@testing-library/react-native";
 import { DeathScreen } from "@/src/components/DeathScreen";
 import { PlayerUtilityCollector } from "@/src/collectors/PlayerUtilityCollector";
+import { ADVENTURE_JOURNAL } from "@/src/navigation/AdventureTools";
 import { GameClient } from "@/src/networking/GameClient";
 import { RespawnReq } from "ws-packets/src/fromClient/PlayerUtilityReq";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
@@ -10,7 +11,20 @@ import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/Reac
 const mockReact = jest.fn();
 let mockOpenCollectors: ReactionCollectorCreation[] = [];
 
-jest.mock("expo-router", () => ({ useFocusEffect: jest.fn() }));
+const mockNavigate = jest.fn();
+jest.mock("expo-router", () => ({
+	useFocusEffect: jest.fn(), useRouter: (): object => ({ navigate: mockNavigate })
+}));
+let mockRest: object | undefined;
+jest.mock("@/src/store/usePlayerProfile", () => ({ usePlayerProfile: (): object => ({
+	status: "ready",
+	data: {
+		health: {
+			value: 0, max: 125
+		},
+		rest: mockRest
+	}
+}) }));
 jest.mock("@/src/networking/GameClient", () => ({ GameClient: { request: jest.fn() } }));
 jest.mock("@/src/collectors/CollectorsContext", () => ({ useCollectors: () => ({
 	track: jest.fn(), open: mockOpenCollectors, react: mockReact, isAnswerPending: (): boolean => false
@@ -47,13 +61,24 @@ describe("player utilities", () => {
 	beforeEach(() => {
 		jest.clearAllMocks();
 		mockOpenCollectors = [];
+		mockRest = undefined;
 	});
 	it("tells the dead player what resting gives before asking what coming back costs", async () => {
+		mockRest = {
+			health: 38, fullRecoveryAt: Date.now() + 3_600_000
+		};
 		await render(<DeathScreen />);
-		expect(screen.getByText("error:effects.dead.self")).toBeTruthy();
-		expect(screen.getByText("app:death.rest")).toBeTruthy();
-		expect(screen.getByText("app:death.cost")).toBeTruthy();
+		expect(screen.getByText("app:death.title")).toBeTruthy();
+		expect(screen.getByLabelText("app:profile.fields.health")).toBeTruthy();
+		expect(screen.getByText("app:death.terms.fullRecoveryIn")).toBeTruthy();
 		expect(GameClient.request).not.toHaveBeenCalled();
+	});
+	it("still lets the player stand up when the server is too old to tell their rest, and read their memories meanwhile", async () => {
+		await render(<DeathScreen />);
+		expect(screen.queryByLabelText("app:profile.fields.health")).toBeNull();
+		expect(screen.getByText("app:death.seeTerms")).toBeTruthy();
+		await fireEvent.press(screen.getByText("app:adventure.journal.title"));
+		expect(mockNavigate).toHaveBeenCalledWith(ADVENTURE_JOURNAL);
 	});
 	it("asks Core for the terms of the return", async () => {
 		jest.mocked(GameClient.request).mockResolvedValue({

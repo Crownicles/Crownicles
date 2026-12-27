@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppIcons } from "@/src/AppIcons";
 import { Sounds } from "@/src/audio/Sounds";
 import {
-	CapsuleTab, TabGlyph, useRingProgress
+	CapsuleTab, DIMMED_OPACITY, TabGlyph, useRingProgress
 } from "@/src/components/CapsuleTabBar";
 import { Haptics } from "@/src/design/Haptics";
 import { RAIL_WIDTH } from "@/src/design/Layout";
@@ -49,7 +49,7 @@ const useStyles = createStyles(colors => ({
 	pressed: { opacity: 0.6 },
 
 	/** An event holds the player where they are: the other tabs wait. */
-	held: { opacity: 0.35 },
+	held: { opacity: DIMMED_OPACITY },
 	glyph: {
 		width: GLYPH_SIZE, height: GLYPH_SIZE, alignItems: "center", justifyContent: "center"
 	},
@@ -76,13 +76,13 @@ function RailEntry({
 		accessibilityRole="tab"
 		accessibilityLabel={tab.title}
 		accessibilityState={{
-			selected: focused, disabled: held
+			selected: focused, disabled: held || tab.dimmed === true
 		}}
 		{...tab.badge ? { accessibilityValue: { text: i18n.t("app:common.toCollect", { count: tab.badge }) } } : {}}
 		style={({ pressed }) => [
 			styles.entry,
 			focused && styles.open,
-			held && styles.held,
+			(held || tab.dimmed) && styles.held,
 			pressed && styles.pressed
 		]}
 		testID={`rail-tab-${tab.name}`}

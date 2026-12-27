@@ -1599,6 +1599,10 @@
     "destination": "Reiseziel"
   },
   "death": {
+    "title": "Sie sind K. o.!",
+    "choice": "Brechen Sie jetzt wieder auf, oder ruhen Sie sich aus, um Ihr ganzes Leben zurückzugewinnen.",
+    "locked": "Brechen Sie wieder auf, um darauf zuzugreifen.",
+    "profileLocked": "Inventar und Befreiung eines Spielers: Brechen Sie zuerst wieder auf, Sie sind K. o.",
     "eyebrow": "Abenteuer unterbrochen",
     "description": "Sie können sofort weiterziehen oder sich ausruhen, um wieder zu Kräften zu kommen.",
     "comeback": "Bei der Rückkehr",

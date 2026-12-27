@@ -19,8 +19,10 @@ import { AppIcons } from "@/src/AppIcons";
 import {
 	EmptyState, QuickAction, QuickActions, Screen
 } from "@/src/design/Primitives";
+import { LockHint } from "@/src/design/Sections";
 import { Theme } from "@/src/design/Theme";
 import { i18n } from "@/src/translations/i18n";
+import { usePlayerIsDead } from "@/src/store/usePlayerIsDead";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import { useDailyBonusToClaim } from "@/src/store/useClaimables";
 import { useContest } from "@/src/onboarding/Contest";
@@ -49,6 +51,9 @@ const PROFILE_PAGES: {
 		page: "blessing", icon: "smallEvents.altar"
 	}
 ];
+
+/** What Core refuses a character who is down. */
+const CLOSED_WHILE_DOWN: ReadonlySet<ProfilePage> = new Set(["inventory", "unlock"]);
 
 const useStyles = createStyles(() => ({
 	state: {
@@ -84,6 +89,7 @@ function ProfileDetails({
 	const beginner = useJourney().nextStep !== null;
 	const pages = beginner ? PROFILE_PAGES.filter(entry => entry.page !== "unlock") : PROFILE_PAGES;
 	const dailyBonusToClaim = useDailyBonusToClaim();
+	const down = usePlayerIsDead();
 	const seeksGuide = useContest()?.missionId === ONBOARDING_MISSION_IDS.COMMAND_HELP;
 	return <ProfileView profile={profile} onPage={onPage} lead={<>
 		<ProfileGuide />
@@ -91,11 +97,13 @@ function ProfileDetails({
 			{pages.map(entry => <QuickAction
 				key={entry.page}
 				icon={AppIcons.getIcon(entry.icon)}
-				badge={entry.page === "inventory" ? dailyBonusToClaim : 0}
+				badge={entry.page === "inventory" && !down ? dailyBonusToClaim : 0}
+				disabled={down && CLOSED_WHILE_DOWN.has(entry.page)}
 				highlighted={seeksGuide && entry.page === "guide"}
 				onPress={(): void => onPage(entry.page)}
 			>{i18n.t(`app:profile.titles.${entry.page}`)}</QuickAction>)}
 		</QuickActions>
+		{down ? <LockHint lock={{ reason: i18n.t("app:death.profileLocked") }} /> : null}
 	</>} />;
 }
 

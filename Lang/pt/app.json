@@ -1599,6 +1599,10 @@
     "destination": "Destino"
   },
   "death": {
+    "title": "Você está nocauteado!",
+    "choice": "Volte a partir agora ou descanse para recuperar toda a sua vida.",
+    "locked": "Volte a partir para acessar.",
+    "profileLocked": "Inventário e libertação de um jogador: volte a partir primeiro, você está nocauteado.",
     "eyebrow": "Aventura interrompida",
     "description": "Você pode partir de novo agora mesmo ou ficar em repouso para recuperar as forças.",
     "comeback": "No retorno",

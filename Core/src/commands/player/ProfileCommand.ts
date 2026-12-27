@@ -38,6 +38,7 @@ import { PlayerBadgesManager } from "../../core/database/game/models/PlayerBadge
 import { getCookingGrade } from "../../../../Lib/src/constants/CookingConstants";
 import { CookingService } from "../../core/cooking/CookingService";
 import Home, { Homes } from "../../core/database/game/models/Home";
+import { getRestProgress } from "../../core/death/Respawn";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { buildCurrentAffectionData } from "../../core/alterations/AffectionSheet";
 
@@ -274,6 +275,7 @@ async function buildProfilePacket(
 			isOnPveIsland: Maps.isOnPveIsland(toCheckPlayer),
 			effect: buildEffectData(toCheckPlayer),
 			affection: buildCurrentAffectionData(toCheckPlayer),
+			rest: getRestProgress(toCheckPlayer, new Date()),
 			fightRanking: await buildFightRankingData(toCheckPlayer, data.gloryRank) ?? undefined,
 			missions: {
 				gems: data.missionsInfo.gems,

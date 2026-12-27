@@ -8,6 +8,7 @@ import { ReportBigEventResultRes } from "ws-packets/src/fromServer/report/Report
 import { SmallEventResultRes } from "ws-packets/src/fromServer/smallEvents/SmallEventResultRes";
 import { PLAYER_EFFECTS } from "ws-packets/src/objects/PlayerUtility";
 import { reportEventStore } from "@/src/collectors/ReportEventStore";
+import { ADVENTURE_HOME } from "@/src/navigation/AdventureTools";
 import { ContestView } from "@/src/onboarding/Contest";
 import { ONBOARDING_MOMENTS } from "@/src/onboarding/OnboardingStore";
 import { useDeclareOutcomeShown } from "@/src/store/OutcomeShownStore";
@@ -23,11 +24,14 @@ function pushFromCore(wireName: string, packet: object): void {
 	Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry").dispatch(wireName, packet);
 }
 
+const mockRouter = {
+	push: jest.fn(), navigate: jest.fn()
+};
+let mockPathname = "/";
 jest.mock("expo-router", () => ({
 	...jest.requireActual("expo-router"),
-	useRouter: (): object => ({
-		push: jest.fn(), navigate: jest.fn()
-	})
+	useRouter: (): object => mockRouter,
+	usePathname: (): string => mockPathname
 }));
 
 // The tabs themselves are covered by their own screens: here they only stand for "the adventure is still on screen".
@@ -38,11 +42,6 @@ jest.mock("expo-router/js-top-tabs", () => {
 			Protected: (): null => null, Screen: (): null => null
 		})
 	};
-});
-
-jest.mock("@/src/components/DeathScreen", () => {
-	const { Text } = jest.requireActual("react-native");
-	return { DeathScreen: (): ReactNode => <Text>death</Text> };
 });
 
 jest.mock("@/src/store/usePlayerProfile", () => ({ usePlayerProfile: jest.fn() }));
@@ -124,6 +123,8 @@ describe("death of the character", () => {
 	beforeEach(() => {
 		fakeAppState.reset();
 		reportEventStore.reset();
+		mockRouter.navigate.mockClear();
+		mockPathname = "/";
 	});
 
 	it.each([
@@ -148,22 +149,27 @@ describe("death of the character", () => {
 		profileWithEffect(PLAYER_EFFECTS.DEAD);
 		await screen.rerender(<TabLayout />);
 
-		expect(screen.getByText("tabs")).toBeTruthy();
-		expect(screen.queryByText("death")).toBeNull();
+		expect(mockRouter.navigate).not.toHaveBeenCalled();
 
 		// What the continue button under the outcome does.
 		await act(async () => continueAfterOutcome());
 
-		expect(screen.getByText("death")).toBeTruthy();
-		expect(screen.queryByText("tabs")).toBeNull();
+		expect(mockRouter.navigate).toHaveBeenCalledWith(ADVENTURE_HOME);
 	});
 
-	it("opens on the death when no event is being told", async () => {
+	it("keeps the tabs in sight, and brings the player back when a link leads to one that is closed", async () => {
 		profileWithEffect(PLAYER_EFFECTS.DEAD);
-
 		await render(<TabLayout />);
+		expect(screen.getByText("tabs")).toBeTruthy();
+		expect(mockRouter.navigate).toHaveBeenCalledTimes(1);
 
-		expect(screen.getByText("death")).toBeTruthy();
+		mockPathname = "/profile";
+		await screen.rerender(<TabLayout />);
+		expect(mockRouter.navigate).toHaveBeenCalledTimes(1);
+
+		mockPathname = "/guild";
+		await screen.rerender(<TabLayout />);
+		expect(mockRouter.navigate).toHaveBeenCalledTimes(2);
 	});
 });
 

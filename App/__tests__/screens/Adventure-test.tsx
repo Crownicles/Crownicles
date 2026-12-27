@@ -224,6 +224,9 @@ function mockCity(): ReportViewRes {
 
 function profile(): ProfileRes {
 	return {
+		effect: {
+			healed: false, timeLeft: 0, effect: "none", hasTimeDisplay: false
+		},
 		health: {
 			value: 75, max: 100
 		},

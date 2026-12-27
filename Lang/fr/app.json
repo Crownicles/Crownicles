@@ -1599,6 +1599,10 @@
     "destination": "Destination"
   },
   "death": {
+    "title": "Vous êtes K.O. !",
+    "choice": "Repartez maintenant, ou reposez-vous pour retrouver toute votre vie.",
+    "locked": "Repartez pour y accéder.",
+    "profileLocked": "Inventaire et libération d'un joueur : repartez d'abord, vous êtes K.O.",
     "eyebrow": "Aventure interrompue",
     "description": "Vous pouvez repartir dès maintenant, ou rester au repos pour reprendre des forces.",
     "comeback": "Au retour",

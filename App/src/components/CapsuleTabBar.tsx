@@ -31,6 +31,9 @@ export type CapsuleTab = {
 
 	/** How many rewards wait behind the tab, drawn as a pill on the icon. */
 	badge?: number;
+
+	/** Out of reach for now: dimmed where it stands, a press says why. */
+	dimmed?: boolean;
 };
 
 type CapsuleTabBarProps = {
@@ -69,6 +72,7 @@ const CAPSULE_SHADOW = {
 	opacity: 0.14, radius: 15, offsetY: 10, elevation: 8
 } as const;
 const NEW_MARK_SIZE = 8;
+export const DIMMED_OPACITY = 0.35;
 
 /** The count pill leans out of the icon's corner without leaving the capsule. */
 const BADGE_OFFSET = 6;
@@ -139,6 +143,7 @@ const useStyles = createStyles(colors => ({
 		position: "absolute", width: 0, height: 0
 	},
 	hidden: { display: "none" },
+	dimmed: { opacity: DIMMED_OPACITY },
 	badge: {
 		position: "absolute", top: -BADGE_OFFSET, right: -BADGE_OFFSET
 	},
@@ -296,7 +301,11 @@ function TabContent({
 	// The native driver may keep the place computed before the name was measured or a tab opened: a new key attaches the new one.
 	const place = `${labelWidth}-${slots.idle}`;
 	return <>
-		<Animated.View key={`icon-${place}`} style={[styles.icon, { transform: [{ translateX: motion.iconX }] }]}>
+		<Animated.View key={`icon-${place}`} style={[
+			styles.icon,
+			{ transform: [{ translateX: motion.iconX }] },
+			tab.dimmed && styles.dimmed
+		]}>
 			<Animated.View style={[styles.iconLayer, { opacity: motion.hidden }]}><TabGlyph tab={tab} color={colors.muted} ring={ring} /></Animated.View>
 			<Animated.View style={[styles.iconLayer, { opacity: motion.shown }]}><TabGlyph tab={tab} color={colors.selectionInk} ring={ring} /></Animated.View>
 			{tab.badge ? <View style={styles.badge}><CountBadge count={tab.badge} testID={`tab-badge-${tab.name}`} /></View> : null}
@@ -382,7 +391,9 @@ export function CapsuleTabBar({
 					onPress={(): void => select(tab)}
 					accessibilityRole="tab"
 					accessibilityLabel={tab.title}
-					accessibilityState={{ selected: tab.name === focused }}
+					accessibilityState={{
+						selected: tab.name === focused, disabled: tab.dimmed === true
+					}}
 					{...tab.badge ? { accessibilityValue: { text: i18n.t("app:common.toCollect", { count: tab.badge }) } } : {}}
 					style={[
 						styles.hitArea, {

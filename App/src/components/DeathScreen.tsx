@@ -4,7 +4,7 @@ import {
 import {
 	Animated, Easing, View
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 import { PlayerUtilityRes } from "ws-packets/src/fromServer/common/PlayerUtilityRes";
 import { PLAYER_UTILITY_DATA_KINDS } from "ws-packets/src/fromServer/collectors";
 import { PlayerUtilityOutcome } from "ws-packets/src/objects/PlayerUtility";
@@ -18,12 +18,20 @@ import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import {
 	Note, Screen
 } from "@/src/design/Primitives";
-import { ActionBanner } from "@/src/design/Sections";
 import {
-	cycleWindow, FAREWELL_TONES, FarewellEmblem, FarewellPage, FarewellTip, FarewellTips, useMotionLoop
+	ActionBanner, Card, EntryRow, ExpandableList, Gauge
+} from "@/src/design/Sections";
+import {
+	TabBarSpaceProvider, useTabBarSpace
+} from "@/src/design/TabBarSpace";
+import { formatNumber } from "@/src/display/Amounts";
+import { ADVENTURE_JOURNAL } from "@/src/navigation/AdventureTools";
+import { usePlayerProfile } from "@/src/store/usePlayerProfile";
+import {
+	cycleWindow, FarewellEmblem, FarewellPage, useMotionLoop
 } from "@/src/design/Farewell";
 import {
-	Footprints, HeartPulse, Medal, Sparkles
+	HeartPulse, Sparkles
 } from "@/src/design/FightIcons";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
@@ -94,11 +102,16 @@ const useStyles = createStyles(colors => ({
 	backdrop: {
 		flex: 1, backgroundColor: colors.wash
 	},
-	content: {
-		flexGrow: 1, justifyContent: "center"
+	asking: {
+		gap: Theme.spacing.lg, marginTop: Theme.spacing.lg
+	},
+
+	/** In the card of the health it completes. */
+	wait: {
+		paddingHorizontal: Theme.spacing.md, paddingBottom: Theme.spacing.md
 	},
 	decision: {
-		gap: Theme.spacing.md, paddingHorizontal: Theme.spacing.xl, paddingVertical: Theme.spacing.md, borderTopWidth: 1, borderTopColor: colors.line, backgroundColor: colors.wash
+		position: "absolute", left: 0, right: 0, bottom: 0, gap: Theme.spacing.md, paddingHorizontal: Theme.spacing.xl, paddingTop: Theme.spacing.md, borderTopWidth: 1, borderTopColor: colors.line, backgroundColor: colors.wash
 	},
 	wisp: {
 		position: "absolute", width: DEATH_MOTION.wisp, height: DEATH_MOTION.wisp, borderRadius: DEATH_MOTION.wisp / 2, backgroundColor: colors.muted
@@ -116,20 +129,6 @@ const useStyles = createStyles(colors => ({
 		position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundColor: colors.greenWash
 	}
 }));
-
-function comebackTips(): FarewellTip[] {
-	return [
-		{
-			icon: HeartPulse, text: i18n.t("app:death.rest"), tone: FAREWELL_TONES.GAIN
-		},
-		{
-			icon: Footprints, text: i18n.t("app:death.journey"), tone: FAREWELL_TONES.GAIN
-		},
-		{
-			icon: Medal, text: i18n.t("app:death.cost"), tone: FAREWELL_TONES.LOSS
-		}
-	];
-}
 
 function between(value: Animated.Value, input: [number, number], output: [number, number]): Animated.AnimatedInterpolation<number> {
 	return value.interpolate({
@@ -341,25 +340,55 @@ function useRespawnRest(onRest: () => void): RespawnRest | null {
 	return rest;
 }
 
-/** Before the terms are asked: what resting gives, and the way to see what coming back costs. */
+/** How far the rest has gone, as the profile tells it: read before asking anything, it is what the choice is about. */
+function RestProgress({ fullRecoveryAt }: { fullRecoveryAt: number | undefined }): ReactNode {
+	const styles = useStyles();
+	const colors = useColors();
+	const profile = usePlayerProfile();
+	const progress = profile.status === "ready" ? profile.data : undefined;
+	const recovery = fullRecoveryAt ?? progress?.rest?.fullRecoveryAt;
+	const wait = recovery === undefined ? null : <FullRecovery fullRecoveryAt={recovery} />;
+	return progress?.rest
+		? <Card>
+			<Gauge
+				label={i18n.t("app:profile.fields.health")}
+				value={i18n.t("app:profile.formats.progress", {
+					value: formatNumber(progress.rest.health), max: formatNumber(progress.health.max)
+				})}
+				ratio={progress.rest.health / progress.health.max}
+				color={colors.red}
+			/>
+			<View style={styles.wait}>{wait}</View>
+		</Card>
+		: wait;
+}
+
+/** Before the terms are asked: what resting has given back, and the way to see what coming back costs. */
 function AskForTerms({ rest }: { rest: RespawnRest | null }): ReactNode {
+	const styles = useStyles();
+	const router = useRouter();
 	const {
 		pending, message, respawn
 	} = useRespawn();
-	return <>
-		{rest ? <FullRecovery fullRecoveryAt={rest.fullRecoveryAt} /> : null}
+	return <View style={styles.asking}>
+		<RestProgress fullRecoveryAt={rest?.fullRecoveryAt} />
 		{rest?.quoteChanged ? <Note>{i18n.t("app:death.terms.changed")}</Note> : null}
-		<FarewellTips title={i18n.t("app:death.comeback")} tips={comebackTips()} />
 		<ActionBanner icon={HeartPulse} label={i18n.t("app:death.seeTerms")} pending={pending} onPress={respawn} />
 		{message ? <Note>{message}</Note> : null}
-	</>;
+		<ExpandableList><EntryRow
+			emblem={<TwemojiIcon emoji={AppIcons.getIcon("navigation.journal")} size={Theme.dimensions.rowEmblem} />}
+			title={i18n.t("app:adventure.journal.title")}
+			onPress={(): void => router.navigate(ADVENTURE_JOURNAL)}
+		/></ExpandableList>
+	</View>;
 }
 
-/** A dead character can do nothing but rest or get back up, so the whole screen is given to that single choice. */
+/** A dead character can only rest or get back up: the adventure gives its page to that choice, while the tabs stay in sight. */
 export function DeathScreen(): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
-	const insets = useSafeAreaInsets();
+	const tabBarSpace = useTabBarSpace();
+	const [decisionHeight, setDecisionHeight] = useState(0);
 	const {
 		open, react, isAnswerPending
 	} = useCollectors();
@@ -369,23 +398,21 @@ export function DeathScreen(): ReactNode {
 	const rest = useRespawnRest(rewind);
 	const collector = open.find(isRespawnCollector);
 	const quote = collector?.data.type === PLAYER_UTILITY_DATA_KINDS.RESPAWN ? collector.data.data : null;
-	return <View style={[
-		styles.backdrop, {
-			paddingTop: insets.top, paddingBottom: insets.bottom
-		}
-	]} testID="death-screen">
-		<Screen contentContainerStyle={styles.content}>
-			<FarewellPage
-				emblem={<DeathEmblem shake={shake} bloom={bloom} />}
-				eyebrow={i18n.t("app:death.eyebrow")}
-				eyebrowColor={colors.redInk}
-				title={i18n.t("error:effects.dead.self")}
-				{...quote ? {} : { description: i18n.t("app:death.description") }}
-			/>
-			{quote ? <RespawnTerms quote={quote} /> : <AskForTerms rest={rest} />}
-		</Screen>
+	return <View style={styles.backdrop} testID="death-screen">
+		<TabBarSpaceProvider space={quote ? Math.max(decisionHeight, tabBarSpace) : tabBarSpace}>
+			<Screen>
+				<FarewellPage
+					emblem={<DeathEmblem shake={shake} bloom={bloom} />}
+					eyebrow={i18n.t("app:death.eyebrow")}
+					eyebrowColor={colors.redInk}
+					title={i18n.t("app:death.title")}
+					{...quote ? {} : { description: i18n.t("app:death.choice") }}
+				/>
+				{quote ? <RespawnTerms quote={quote} /> : <AskForTerms rest={rest} />}
+			</Screen>
+		</TabBarSpaceProvider>
 		{quote && collector
-			? <View style={styles.decision}>
+			? <View style={[styles.decision, { paddingBottom: tabBarSpace }]} onLayout={(event): void => setDecisionHeight(event.nativeEvent.layout.height)}>
 				<RespawnDecision
 					key={collector.id}
 					collector={collector}
