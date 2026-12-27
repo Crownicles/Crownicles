@@ -11,7 +11,9 @@ import {
 	FightFighter, FighterAffection
 } from "ws-packets/src/objects/Fight";
 import { OwnedPet } from "ws-packets/src/objects/OwnedPet";
-import { Theme } from "@/src/design/Theme";
+import {
+	FIXED_FRAME_TEXT_SCALE, Theme
+} from "@/src/design/Theme";
 import { AppIcons } from "@/src/AppIcons";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import {
@@ -145,7 +147,7 @@ function AlterationMark({ alteration }: { alteration: string }): ReactNode {
 	const icon = AppIcons.getIconOrNull(`fightActions.${alteration}`);
 	return <View style={styles.alteration}>
 		{icon ? <TwemojiIcon emoji={icon} size={15} /> : null}
-		<Text style={styles.alterationName} numberOfLines={1}>{capitalized(fightActionName(alteration))}</Text>
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.alterationName} numberOfLines={1}>{capitalized(fightActionName(alteration))}</Text>
 	</View>;
 }
 
@@ -172,7 +174,7 @@ function FighterCombatStats({ fighter }: { fighter: FightFighter }): ReactNode {
 	>
 		<TwemojiIcon emoji={AppIcons.getIcon(`unitValues.${key}`)} size={13} />
 		<AffectedStatMark fighter={fighter} stat={key} />
-		<Text style={styles.liveValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{formatNumber(fighter.stats[key])}</Text>
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.liveValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{formatNumber(fighter.stats[key])}</Text>
 	</View>)}</View>;
 }
 
@@ -181,11 +183,11 @@ function FighterIdentity({ fighter }: { fighter: FightFighter }): ReactNode {
 	const colors = useColors();
 	return <View style={styles.identity}>
 		<View style={styles.nameRow}>
-			<Text style={styles.name} numberOfLines={1}>{fighterDisplayName(fighter)}</Text>
+			<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.name} numberOfLines={1}>{fighterDisplayName(fighter)}</Text>
 			{fighter.alteration ? <AlterationMark alteration={fighter.alteration} /> : null}
 			<Info size={15} color={colors.muted} />
 		</View>
-		<Text style={styles.classLabel} numberOfLines={1}>{fighterSubtitle(fighter)}</Text>
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.classLabel} numberOfLines={1}>{fighterSubtitle(fighter)}</Text>
 		<FighterCombatStats fighter={fighter} />
 	</View>;
 }
@@ -216,7 +218,7 @@ function EnergyMeter({
 			/>
 		</View>
 		<TwemojiIcon emoji={AppIcons.getIcon("unitValues.energy")} size={14} />
-		<Text style={styles.meterValue} numberOfLines={1}>{formatNumber(power)}{maxEnergy === undefined ? null : <Text style={styles.meterSide}>{` / ${formatNumber(maxEnergy)}`}</Text>}</Text>
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.meterValue} numberOfLines={1}>{formatNumber(power)}{maxEnergy === undefined ? null : <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.meterSide}>{` / ${formatNumber(maxEnergy)}`}</Text>}</Text>
 	</View>;
 }
 
@@ -234,10 +236,10 @@ function BreathMeter({ fighter }: { fighter: FightFighter }): ReactNode {
 		<View style={styles.notches}>
 			{Array.from({ length: Math.max(maxBreath, 1) }, (_, notch) => <View key={notch} style={[styles.notch, notch < breath && { backgroundColor: colors.blue }]} />)}
 		</View>
-		<Text style={styles.breathValue}>{i18n.t("app:profile.formats.progress", {
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.breathValue}>{i18n.t("app:profile.formats.progress", {
 			value: breath, max: maxBreath
 		})}</Text>
-		<Text style={styles.meterSide}>{`+${formatNumber(breathRegen)}`}</Text>
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.meterSide}>{`+${formatNumber(breathRegen)}`}</Text>
 	</View>;
 }
 

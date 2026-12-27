@@ -5,7 +5,9 @@ import {
 	AccessibilityInfo, Platform, Text, View
 } from "react-native";
 import { FightLogRecord } from "@/src/store/FightStore";
-import { Theme } from "@/src/design/Theme";
+import {
+	FIXED_FRAME_TEXT_SCALE, Theme
+} from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import {
@@ -18,6 +20,9 @@ import { i18n } from "@/src/translations/i18n";
 
 /** Room under which every event holds on one line: a small phone, or a long list of attacks. */
 const ROOMY_SCENE_HEIGHT = 130;
+
+/** In large text the cards grow: the scene leaves them its spare room, and keeps the latest blows or the two lines of the first turn. */
+const LARGE_TEXT_SCENE_HEIGHT = 96;
 const THINKING = {
 	dots: 3, stepMs: 400
 } as const;
@@ -29,7 +34,7 @@ const useStyles = createStyles(colors => ({
 		flex: 1, minHeight: 0, alignItems: "center", justifyContent: "center", gap: Theme.spacing.xs, paddingVertical: Theme.spacing.sm, overflow: "hidden", zIndex: 4
 	},
 	sceneScrolled: {
-		flexGrow: 1, flexShrink: 0, flexBasis: "auto", minHeight: ROOMY_SCENE_HEIGHT
+		flexGrow: 1, flexShrink: 0, flexBasis: "auto", minHeight: LARGE_TEXT_SCENE_HEIGHT
 	},
 	sceneTight: { paddingVertical: 3 },
 	title: {
@@ -67,8 +72,8 @@ function OpponentThinking(): ReactNode {
 function SceneOpening({ ownTurn }: { ownTurn: boolean }): ReactNode {
 	const styles = useStyles();
 	return <>
-		<Text style={styles.title}>{i18n.t(ownTurn ? "app:battle.ready" : "app:battle.opening")}</Text>
-		<Text style={styles.hint}>{i18n.t("app:battle.detailsHint")}</Text>
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.title}>{i18n.t(ownTurn ? "app:battle.ready" : "app:battle.opening")}</Text>
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.hint}>{i18n.t("app:battle.detailsHint")}</Text>
 	</>;
 }
 
@@ -97,7 +102,7 @@ function SceneContent({
 	const firstTurn = ownTurn && !playing && !records.some(record => record.entry.fighter.isSelf && !isMinorEvent(record));
 	return <>
 		<FightBubbles records={exchange} landed={landed} playing={playing} opponentName={opponentName} tight={tight} />
-		{firstTurn ? <Text style={styles.hint}>{i18n.t("app:battle.detailsHint")}</Text> : null}
+		{firstTurn ? <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.hint}>{i18n.t("app:battle.detailsHint")}</Text> : null}
 	</>;
 }
 

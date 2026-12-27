@@ -99,7 +99,8 @@ function fightPhase(props: FightLiveProps, playback: FightPlayback): FightPhase 
 }
 
 /**
- * The battle holds on one screen, except in very large text: it then scrolls rather than let the attacks cover the fighter, and
+ * The battle holds on one screen, its texts growing no further than the frame can follow. Where a small phone still lacks room in
+ * large text, it scrolls rather than let the attacks cover the fighter, and
  * comes down to the attacks when it is up to the player.
  */
 function BattleBody({

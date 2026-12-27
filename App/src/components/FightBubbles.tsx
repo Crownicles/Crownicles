@@ -6,7 +6,9 @@ import {
 } from "react-native";
 import { FightLogRecord } from "@/src/store/FightStore";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
-import { Theme } from "@/src/design/Theme";
+import {
+	FIXED_FRAME_TEXT_SCALE, Theme
+} from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 import { FightEventIcon } from "@/src/components/FightDetails";
 import { formatNumber } from "@/src/display/Amounts";
@@ -115,7 +117,7 @@ function HitNumber({
 			toValue: 1, friction: HIT_POP.friction, tension: HIT_POP.tension, useNativeDriver: true
 		}).start();
 	}, [pop]);
-	return <Animated.Text testID="fight-bubble-number" style={[
+	return <Animated.Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} testID="fight-bubble-number" style={[
 		styles.number,
 		small && styles.numberMinor,
 		loud && !small && styles.numberLoud,
@@ -167,13 +169,13 @@ function BubbleBody({
 	const styles = useStyles();
 	const onColour = loud && styles.onColour;
 	return <View style={[styles.body, tight && styles.bodyTight]}>
-		<Text style={[
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[
 			styles.title,
 			!current && styles.pastTitle,
 			onColour
 		]} numberOfLines={1}>{texts.title}</Text>
-		{texts.emphasis ? <Text style={[styles.emphasis, onColour]} numberOfLines={1}>{texts.emphasis}</Text> : null}
-		{texts.detail ? <Text style={[styles.detail, onColour]} numberOfLines={current && !tight ? 2 : 1}>{texts.detail}</Text> : null}
+		{texts.emphasis ? <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[styles.emphasis, onColour]} numberOfLines={1}>{texts.emphasis}</Text> : null}
+		{texts.detail ? <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[styles.detail, onColour]} numberOfLines={current && !tight ? 2 : 1}>{texts.detail}</Text> : null}
 	</View>;
 }
 

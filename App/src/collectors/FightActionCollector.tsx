@@ -17,7 +17,9 @@ import {
 	Note, oneWordFit
 } from "@/src/design/Primitives";
 import { QuestionSheet } from "@/src/design/Sections";
-import { Theme } from "@/src/design/Theme";
+import {
+	FIXED_FRAME_TEXT_SCALE, Theme
+} from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { AppIcons } from "@/src/AppIcons";
 import { useCompactFight } from "@/src/components/FightControls";
@@ -121,14 +123,14 @@ function ActionFigures({
 			? null
 			: <View style={styles.figure}>
 				<Wind size={13} color={breathless ? colors.redInk : colors.blue} />
-				<Text style={[styles.cost, breathless && styles.riskText]}>{breathless
+				<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[styles.cost, breathless && styles.riskText]}>{breathless
 					? i18n.t("app:profile.formats.progress", {
 						value: breath, max: cost
 					})
 					: formatNumber(cost)}</Text>
 			</View>}
-		{breathless ? <Text style={[styles.cost, styles.riskText]}>{failureRisk()}</Text> : null}
-		{powerMultiplier === undefined ? null : <View style={styles.figure}><Swords size={12} color={colors.muted} /><Text style={styles.cost}>{i18n.t("app:battle.powerMultiplier", { multiplier: powerMultiplier })}</Text></View>}
+		{breathless ? <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[styles.cost, styles.riskText]}>{failureRisk()}</Text> : null}
+		{powerMultiplier === undefined ? null : <View style={styles.figure}><Swords size={12} color={colors.muted} /><Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.cost}>{i18n.t("app:battle.powerMultiplier", { multiplier: powerMultiplier })}</Text></View>}
 	</View>;
 }
 
@@ -167,7 +169,7 @@ function ActionBody({
 	return <>
 		{icon ? <View style={figures.breathless && styles.riskyIcon}><TwemojiIcon emoji={icon} size={compact ? ACTION_EMOJI.compact : ACTION_EMOJI.roomy} /></View> : null}
 		<View style={styles.body}>
-			<Text style={[
+			<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[
 				styles.label,
 				compact && styles.compactLabel,
 				figures.breathless && styles.riskyLabel

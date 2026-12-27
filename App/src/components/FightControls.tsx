@@ -12,7 +12,9 @@ import { fighterDisplayName } from "@/src/display/Fight";
 import { blowSide } from "@/src/display/FightExchange";
 import { fightCue } from "@/src/display/FightMotion";
 import { joinFacts } from "@/src/display/Facts";
-import { Theme } from "@/src/design/Theme";
+import {
+	FIXED_FRAME_TEXT_SCALE, Theme
+} from "@/src/design/Theme";
 import type { FightIntroduction } from "ws-packets/src/objects/Fight";
 import type { FightSnapshot } from "@/src/store/FightStore";
 import type { FightPlayback } from "@/src/store/useFightPlayback";
@@ -90,7 +92,7 @@ function TurnTimer({ endTime }: { endTime: number }): ReactNode {
 	const secondsLeft = useSecondsLeft(endTime);
 	return <View style={[styles.clock, secondsLeft <= URGENT_REMAINING_SECONDS && styles.clockUrgent]}>
 		<Clock3 size={14} color={colors.selectionInk} />
-		<Text style={styles.clockText}>{i18n.t("app:battle.seconds", { seconds: secondsLeft })}</Text>
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.clockText}>{i18n.t("app:battle.seconds", { seconds: secondsLeft })}</Text>
 	</View>;
 }
 
@@ -162,8 +164,8 @@ export function FightHeader({
 		: null;
 	return <View style={[styles.header, compact && styles.compactHeader]}>
 		<View style={styles.headerBody}>
-			<Text style={styles.eyebrow} numberOfLines={1}>{joinFacts([turn, fightKind(fight.introduction)])}</Text>
-			<Text style={styles.title} numberOfLines={1}>{headerTitle({
+			<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.eyebrow} numberOfLines={1}>{joinFacts([turn, fightKind(fight.introduction)])}</Text>
+			<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.title} numberOfLines={1}>{headerTitle({
 				fight, playback, phase
 			})}</Text>
 		</View>

@@ -24,7 +24,7 @@ import {
 } from "@/src/design/ThemeContext";
 
 const useStyles = createStyles(() => ({
-	actions: { gap: 12 }
+	actions: { gap: 12, marginBottom: Theme.spacing.xl }
 }));
 
 function perks(): FarewellTip[] {
