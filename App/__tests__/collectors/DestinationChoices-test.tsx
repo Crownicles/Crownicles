@@ -95,6 +95,23 @@ describe("destination choices", () => {
 		expect(onChoose).toHaveBeenCalledWith(0);
 	});
 
+	it("draws the stay in town before the roads, named after the town, and still answers with its position", async () => {
+		const onChoose = jest.fn();
+		await render(<CollectorChoices
+			collector={destinationTo(["forest"])}
+			onChoose={onChoose}
+			lead={{
+				type: REPORT_COLLECTOR_REACTION_KINDS.STAY_IN_CITY, caption: "Boug-Coton"
+			}}
+		/>);
+		const [first, second] = screen.getAllByRole("button");
+		expect(first.props.accessibilityLabel).toContain("app:collector.choices.stayInCity\nBoug-Coton");
+		expect(second.props.accessibilityLabel).toContain(PLACE);
+		expect(second.props.accessibilityLabel).not.toContain("Boug-Coton");
+		await fireEvent.press(first);
+		expect(onChoose).toHaveBeenCalledWith(1);
+	});
+
 	it("leaves out a biome this version does not know, on screen and aloud, and shows the others", async () => {
 		await renderDestination(["volcano", "forest"]);
 		expect(screen.getByTestId("biome-forest")).toBeTruthy();

@@ -410,7 +410,7 @@ const collectorScenarios: CollectorScenario[] = [
 			expect(screen.getByText("commands:report.city.guildFoodShop.label")).toBeTruthy();
 			expect(screen.getByText("app:map.title")).toBeTruthy();
 			expect(screen.getByText("app:adventure.journal.title")).toBeTruthy();
-			expect(screen.queryByText("app:profile.titles.missions")).toBeNull();
+			expect(screen.getByText("app:profile.titles.missions")).toBeTruthy();
 			expect(screen.queryByText("commands:report.city.reactions.stay.label")).toBeNull();
 			expect(screen.queryByText("app:collector.timeLeft")).toBeNull();
 		}
@@ -709,11 +709,37 @@ describe("AdventureCollector", () => {
 		expect(onChoose).toHaveBeenCalledWith(0);
 	});
 
-	it("opens the missions from the city's notice board, without answering the city", async () => {
+	it.each([
+		{
+			case: "the player lives here", snapshot: {}, first: "app:city.titles.housing"
+		},
+		{
+			case: "the player owns nothing here", snapshot: { home: {} }, first: "app:city.titles.services"
+		},
+		{
+			case: "a debt waits at the notary's",
+			snapshot: {
+				home: {},
+				notaryDebt: {
+					debt: 500, playerMoney: 0
+				}
+			},
+			first: "app:city.titles.housing"
+		}
+	])("opens the city on what matters most when $case", async ({
+		snapshot, first
+	}) => {
+		const collector = cityCollector();
+		Object.assign((collector.data.data as { snapshot: object }).snapshot, snapshot);
+		await render(<AdventureCollector collector={collector} onChoose={jest.fn()} submitting={false} />);
+		expect(screen.getAllByText(/^app:city\.titles\.(housing|services|shops|guild)$/)[0].props.children).toEqual(expect.stringContaining(first));
+	});
+
+	it("opens the missions from the city's tools, without answering the city", async () => {
 		const onChoose = jest.fn();
 		await render(<AdventureCollector collector={cityCollector()} onChoose={onChoose} submitting={false} />);
 
-		await fireEvent.press(screen.getByText("app:city.missionBoard.title"));
+		await fireEvent.press(screen.getByText("app:profile.titles.missions"));
 		expect(mockNavigate).toHaveBeenCalledWith(ADVENTURE_MISSIONS);
 		expect(onChoose).not.toHaveBeenCalled();
 	});

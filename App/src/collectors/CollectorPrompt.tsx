@@ -6,7 +6,7 @@ import {
 } from "react-native";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
-	BIG_EVENT_DATA_KINDS, BIG_EVENT_END_POSSIBILITY_ID, BIG_EVENT_REACTION_KINDS, GENERIC_REACTION_KINDS
+	BIG_EVENT_DATA_KINDS, BIG_EVENT_END_POSSIBILITY_ID, BIG_EVENT_REACTION_KINDS, GENERIC_REACTION_KINDS, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
 import {
 	Note, SectionHeader
@@ -153,9 +153,12 @@ function choiceScenery(reaction: IndexedChoice["reaction"]): ChoiceScenery | und
 }
 
 function CollectorChoiceRow({
-	choice, collector, locked, onChoose
+	choice, caption, collector, locked, onChoose
 }: {
 	choice: IndexedChoice;
+
+	/** Told under the name of the choice. */
+	caption?: string | undefined;
 	collector: ReactionCollectorCreation;
 	locked: boolean;
 	onChoose: (choice: IndexedChoice) => void;
@@ -170,24 +173,31 @@ function CollectorChoiceRow({
 				onChoose(choice);
 			}
 		}}
-		label={reactionLabel(choice.reaction, collector.data)}
+		label={[reactionLabel(choice.reaction, collector.data), ...caption === undefined ? [] : [caption]].join("\n")}
 		scenery={choiceScenery(choice.reaction)}
 	/>;
 }
 
+/** The kind of choice drawn before the others, and what is told under its name. */
+export type LeadingChoice = {
+	type: ReactionCollectorReaction["type"]; caption?: string | undefined;
+};
+
 /**
  * Renders any collector: a statement, the choices in the order the server sent them, and a
- * reply deadline. Answering means sending back the position of the choice, so the order must never be
- * altered here.
+ * reply deadline. Answering means sending back the position of the choice: a choice may be drawn first,
+ * but always keeps the position the server gave it.
  * @param collector Collector to display
  * @param onChoose Called with the index of the chosen reaction
+ * @param lead The kind of choice drawn before the others, if any
  */
 export function CollectorChoices({
-	collector, onChoose, submitting = false
+	collector, onChoose, submitting = false, lead
 }: {
 	collector: ReactionCollectorCreation;
 	onChoose: (reactionIndex: number) => void;
 	submitting?: boolean;
+	lead?: LeadingChoice;
 }): ReactNode {
 	const styles = useChoiceStyles();
 	const secondsLeft = useSecondsLeft(collector.endTime);
@@ -199,15 +209,20 @@ export function CollectorChoices({
 	};
 	const choices = indexedChoices(collector);
 	const endChoice = choices.find(choice => isEndChoice(collector, choice));
+	const isLead = (choice: IndexedChoice): boolean => choice.reaction.type === lead?.type;
+
+	// Only the drawing is reordered: each choice keeps the index the server gave it.
+	const drawn = [...choices.filter(isLead), ...choices.filter(choice => !isLead(choice) && choice !== endChoice)];
 
 	const answering = submitting || answeredCollectorId === collector.id;
 
 	return (
 		<View style={styles.choices}>
 			<SectionHeader action={deadlineHint(secondsLeft, answering)} hintStandsOut>{i18n.t("app:collector.yourAction")}</SectionHeader>
-			<View style={styles.actions}>{choices.filter(choice => choice !== endChoice).map(choice => <CollectorChoiceRow
+			<View style={styles.actions}>{drawn.map(choice => <CollectorChoiceRow
 				key={choice.key}
 				choice={choice}
+				caption={isLead(choice) ? lead?.caption : undefined}
 				collector={collector}
 				locked={locked}
 				onChoose={choose}

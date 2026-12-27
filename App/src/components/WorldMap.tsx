@@ -117,6 +117,8 @@ export function WorldMapContent({ packet }: { packet: MapRes }): ReactNode {
 	</Standing>;
 }
 
+const CITY_MAP_TYPE = "ci";
+
 /** The names are drawn on the picture: each language has its own. */
 function useMapQuery(): RequestState<MapRes> {
 	return useGameQuery(GAME_ENTITIES.MAP, () => GameClient.request(makeFromClientPacket(MapReq, { language: i18n.language }), MapRes), i18n.language);
@@ -146,6 +148,12 @@ export function WorldMap(): ReactNode {
 export function DestinationMap(): ReactNode {
 	const state = useMapQuery();
 	return state.status === "ready" ? <MapImage key={state.data.imageUrl} packet={state.data} /> : null;
+}
+
+/** The town the player stands in; nothing until the map is known, as it is only a help. */
+export function useStandingTown(): string | undefined {
+	const state = useMapQuery();
+	return state.status === "ready" && state.data.mapType === CITY_MAP_TYPE ? i18n.t(`models:map_locations.${state.data.mapId}.name`) : undefined;
 }
 
 /**

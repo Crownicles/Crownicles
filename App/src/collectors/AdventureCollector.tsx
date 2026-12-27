@@ -51,7 +51,7 @@ import { plainStory } from "@/src/display/Markdown";
 import { SailCollector } from "@/src/components/SailReinforcement";
 import { TokenMerchantAway } from "@/src/components/TokenMerchantAway";
 import {
-	DestinationMap, KingdomMapPage
+	DestinationMap, KingdomMapPage, useStandingTown
 } from "@/src/components/WorldMap";
 import { useLayout } from "@/src/design/Layout";
 import { SplitView } from "@/src/design/SplitView";
@@ -286,6 +286,7 @@ function DestinationGuide({ collector }: { collector: ReactionCollectorCreation 
 /** Where to go next, with the map above the roads or, on a wide screen, beside them. */
 function DestinationChoice(props: AdventureCollectorProps): ReactNode {
 	const { panes } = useLayout();
+	const town = useStandingTown();
 	return <SplitView
 		main={<Screen>
 			<Standing
@@ -296,7 +297,12 @@ function DestinationChoice(props: AdventureCollectorProps): ReactNode {
 				{panes ? null : <DestinationMap />}
 			</Standing>
 			<DestinationGuide collector={props.collector} />
-			<Footer><CollectorChoices {...props} /></Footer>
+			<Footer><CollectorChoices
+				{...props}
+				lead={{
+					type: REPORT_COLLECTOR_REACTION_KINDS.STAY_IN_CITY, caption: town
+				}}
+			/></Footer>
 		</Screen>}
 		detail={null}
 		placeholder={<KingdomMapPage />}

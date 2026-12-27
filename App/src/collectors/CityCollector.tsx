@@ -22,7 +22,6 @@ import {
 } from "@/src/collectors/CityRowPresentation";
 import { groupCityEntries } from "@/src/collectors/CityMenuModel";
 import { CitySection } from "@/src/collectors/CityRows";
-import { CityMissionBoard } from "@/src/components/CityMissionBoard";
 import { CityTools } from "@/src/components/CityTools";
 import {
 	CityWithWayOut, StayScoreNote
@@ -136,19 +135,30 @@ export type CitySubmenuSection = {
 
 const CITY_EMBLEM_SIZE = 34;
 
-function citySectionDefinitions(): {
+type CitySectionDefinition = {
 	key: CityGroup; title: string; hint?: string;
-}[] {
+};
+
+/** A home or an apartment here is what the player comes back to; a debt freezes everything else, so the notary cannot wait either. */
+function housingComesFirst(snapshot: CityMobileSnapshot | undefined): boolean {
+	return Boolean(snapshot?.home?.owned ?? snapshot?.notaryDebt);
+}
+
+/** What anyone can use comes first, the housing of a player who has none here after it. */
+function citySectionDefinitions(snapshot: CityMobileSnapshot | undefined): CitySectionDefinition[] {
+	const housing: CitySectionDefinition = {
+		key: "housing", title: i18n.t("app:city.titles.housing")
+	};
+	const first = housingComesFirst(snapshot);
 	return [
-		{
-			key: "housing", title: i18n.t("app:city.titles.housing")
-		},
+		...first ? [housing] : [],
 		{
 			key: "services", title: i18n.t("app:city.titles.services")
 		},
 		{
 			key: "shops", title: i18n.t("app:city.titles.shops")
 		},
+		...first ? [] : [housing],
 		{
 			key: "guild", title: i18n.t("app:city.titles.guild")
 		}
@@ -156,9 +166,10 @@ function citySectionDefinitions(): {
 }
 
 function cityOverview({
-	collector, model, locationName, locationDescription, mapIcon, choose, navigate, locked, submitting, scroll
+	collector, snapshot, model, locationName, locationDescription, mapIcon, choose, navigate, locked, submitting, scroll
 }: {
 	collector: CityMenuData;
+	snapshot: CityMobileSnapshot | undefined;
 	scroll: ScrollPlace;
 	model: CityMenuModel;
 	locationName: string;
@@ -169,11 +180,10 @@ function cityOverview({
 	locked: boolean;
 	submitting: boolean;
 }): ReactNode {
-	const sections = citySectionDefinitions().filter(section => model.groups[section.key].length > 0);
+	const sections = citySectionDefinitions(snapshot).filter(section => model.groups[section.key].length > 0);
 	return <CityWithWayOut collector={collector} pending={submitting} onChoose={choose}><Screen scroll={scroll}>
 		<Standing {...mapIcon ? { emblem: mapIcon } : {}} caption={i18n.t("app:city.titles.eyebrow")} title={locationName} subtitle={locationDescription} />
 		<CityTools />
-		<CityMissionBoard />
 		{sections.map(section => <CitySection
 			key={section.key}
 			title={section.title}
@@ -337,7 +347,7 @@ function cityCollectorView({
 	/** The city list keeps its place in the tree so an opening submenu never remounts it. */
 	return <SplitView
 		main={cityOverview({
-			collector, model, locationName, locationDescription, mapIcon, choose, navigate: enter, locked, submitting, scroll
+			collector, snapshot, model, locationName, locationDescription, mapIcon, choose, navigate: enter, locked, submitting, scroll
 		})}
 		detail={tool ?? (submenu
 			? renderSubmenuView({
