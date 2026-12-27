@@ -1888,6 +1888,8 @@
       "positions": "Classement",
       "yourPlace": "Votre place",
       "ofTotal": "sur {{total}} classés",
+      "ofTotal_one": "sur {{total}} classé",
+      "ofTotal_other": "sur {{total}} classés",
       "unavailable": "Vous ne pouvez pas figurer dans ce classement pour le moment.",
       "needFight_one": "Encore un combat avant d'entrer au classement.",
       "needFight_other": "Encore {{count}} combats avant d'entrer au classement.",

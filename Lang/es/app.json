@@ -1888,6 +1888,8 @@
       "positions": "Clasificación",
       "yourPlace": "Tu puesto",
       "ofTotal": "de {{total}} clasificados",
+      "ofTotal_one": "de {{total}} clasificado",
+      "ofTotal_other": "de {{total}} clasificados",
       "unavailable": "Por el momento no puedes figurar en esta clasificación.",
       "needFight_one": "Un combate más y entrarás en la clasificación.",
       "needFight_other": "{{count}} combates más y entrarás en la clasificación.",

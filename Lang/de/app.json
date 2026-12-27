@@ -1888,6 +1888,8 @@
       "positions": "Rangliste",
       "yourPlace": "Ihr Platz",
       "ofTotal": "von {{total}} Platzierten",
+      "ofTotal_one": "von {{total}} Platzierten",
+      "ofTotal_other": "von {{total}} Platzierten",
       "unavailable": "Sie können derzeit nicht in dieser Rangliste stehen.",
       "needFight_one": "Noch ein Kampf bis zum Einstieg in die Rangliste.",
       "needFight_other": "Noch {{count}} Kämpfe bis zum Einstieg in die Rangliste.",

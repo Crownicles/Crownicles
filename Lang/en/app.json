@@ -1888,6 +1888,8 @@
       "positions": "Ranking",
       "yourPlace": "Your rank",
       "ofTotal": "out of {{total}} ranked",
+      "ofTotal_one": "out of {{total}} ranked",
+      "ofTotal_other": "out of {{total}} ranked",
       "unavailable": "You can't appear in this ranking right now.",
       "needFight_one": "One more fight before you enter the ranking.",
       "needFight_other": "{{count}} more fights before you enter the ranking.",

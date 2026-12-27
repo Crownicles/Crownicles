@@ -1888,6 +1888,8 @@
       "positions": "Peringkat",
       "yourPlace": "Posisimu",
       "ofTotal": "dari {{total}} yang masuk peringkat",
+      "ofTotal_one": "dari {{total}} yang masuk peringkat",
+      "ofTotal_other": "dari {{total}} yang masuk peringkat",
       "unavailable": "Kamu belum bisa masuk peringkat ini untuk saat ini.",
       "needFight_one": "Satu pertarungan lagi sebelum masuk peringkat.",
       "needFight_other": "{{count}} pertarungan lagi sebelum masuk peringkat.",

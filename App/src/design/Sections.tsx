@@ -1222,9 +1222,12 @@ function bannerAvailability(pending: boolean, disabled: boolean, lock: Lock | un
 	};
 }
 
-/** Assistive tech hears what the banner also does, or how much it has to collect. */
+/**
+ * Assistive tech hears what the banner also does, or how much it has to collect. Its name is always given: without one, Android
+ * keeps saying "busy" of a banner long after it is done.
+ */
 function bannerAccessibility(label: string, badge: number, detail: string | undefined): {
-	accessibilityLabel?: string; accessibilityHint?: string;
+	accessibilityLabel: string; accessibilityHint?: string;
 } {
 	if (detail) {
 		return {
@@ -1235,7 +1238,7 @@ function bannerAccessibility(label: string, badge: number, detail: string | unde
 		? {
 			accessibilityLabel: label, accessibilityHint: i18n.t("app:common.toCollect", { count: badge })
 		}
-		: {};
+		: { accessibilityLabel: label };
 }
 
 function BannerGlyph({

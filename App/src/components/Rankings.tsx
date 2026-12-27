@@ -169,7 +169,9 @@ function RankingStanding({
 		emblem={<UnitIcon unit={RANKING_UNITS[data.dataType]} size={30} />}
 		caption={i18n.t("app:arena.rankings.yourPlace")}
 		title={data.contextRank ? formatNumber(data.contextRank) : i18n.t("app:profile.values.unranked")}
-		subtitle={i18n.t("app:arena.rankings.ofTotal", { total: formatNumber(data.totalElements) })}
+		subtitle={i18n.t("app:arena.rankings.ofTotal", {
+			count: data.totalElements, total: formatNumber(data.totalElements)
+		})}
 		{...reachable
 			? {
 				onPress: (): void => onPage(target), accessibilityLabel: i18n.t("app:arena.rankings.goToMyPage")
