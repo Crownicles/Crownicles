@@ -360,7 +360,7 @@ function merchantCollector(): ReactionCollectorCreation {
 		data: {
 			type: REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT,
 			data: {
-				pricePerToken: 375, playerMoney: 2_000, playerTokens: 0, amounts: [1, 5]
+				pricePerToken: 375, playerMoney: 2_000, playerTokens: 0, amounts: [1, 5], maxDaily: 10, maxWeekly: 30
 			}
 		},
 		reactions: [
@@ -683,6 +683,16 @@ describe("AdventureCollector", () => {
 		expect(onChoose).toHaveBeenLastCalledWith(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.ACCEPT));
 		await fireEvent.press(screen.getByText("app:adventure.tokens.use.cancel"));
 		expect(onChoose).toHaveBeenLastCalledWith(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE));
+	});
+
+	it("never writes limits an older server does not tell", async () => {
+		const collector = merchantCollector();
+		if (collector.data.type === REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT) {
+			delete collector.data.data.maxDaily;
+		}
+		await render(<AdventureCollector collector={collector} onChoose={jest.fn()} submitting={false} />);
+		expect(screen.getByText("app:adventure.tokens.merchant.description")).toBeTruthy();
+		expect(screen.queryByText("commands:report.tokenMerchant.description")).toBeNull();
 	});
 
 	it("confirms a token bundle before buying it", async () => {
