@@ -1,9 +1,15 @@
-import { render } from "@testing-library/react-native";
+import {
+	act, render
+} from "@testing-library/react-native";
+import {
+	AppState, AppStateStatus
+} from "react-native";
 import { FightEnd } from "ws-packets/src/objects/Fight";
 import { GameAudio } from "@/src/audio/GameAudio";
 import { music } from "@/src/audio/Music";
 import { Sounds } from "@/src/audio/Sounds";
 import { useDeathShown } from "@/src/components/useDeathShown";
+import { musicPreference } from "@/src/preferences/AudioPreference";
 import {
 	FightLogRecord, FightSnapshot, useFight
 } from "@/src/store/FightStore";
@@ -53,10 +59,12 @@ function fighting(fight: Partial<FightSnapshot>): void {
 
 describe("what is heard along the game", () => {
 	const want = jest.spyOn(music, "want").mockImplementation(() => undefined);
+	const stop = jest.spyOn(music, "stop").mockImplementation(() => undefined);
 	const play = jest.spyOn(Sounds, "play").mockImplementation(() => undefined);
 
 	beforeEach(() => {
 		want.mockClear();
+		stop.mockClear();
 		play.mockClear();
 		jest.mocked(useFight).mockReturnValue(NO_FIGHT);
 		jest.mocked(useDeathShown).mockReturnValue(false);
@@ -90,10 +98,54 @@ describe("what is heard along the game", () => {
 		jest.mocked(useDeathShown).mockReturnValue(true);
 		await rerender(<GameAudio />);
 		expect(play).toHaveBeenCalledWith("defeat");
-		expect(want).toHaveBeenLastCalledWith(null);
+		expect(stop).toHaveBeenCalled();
 
 		play.mockClear();
 		await render(<GameAudio />);
 		expect(play).not.toHaveBeenCalledWith("defeat");
+	});
+
+	it("lets the music of a lost fight die away, and only stops it once the fight is closed", async () => {
+		const logs = [blow(1, 0)];
+		fighting({ logs });
+		const { rerender } = await render(<GameAudio />);
+		jest.mocked(useDeathShown).mockReturnValue(true);
+		fighting({
+			logs, playedSequence: 1, result: {} as FightEnd
+		});
+		await rerender(<GameAudio />);
+		expect(want).toHaveBeenLastCalledWith(null);
+		expect(stop).not.toHaveBeenCalled();
+
+		jest.mocked(useFight).mockReturnValue(NO_FIGHT);
+		await rerender(<GameAudio />);
+		expect(stop).toHaveBeenCalled();
+	});
+
+	it("is heard at once when the player turns it on, and falls silent when they turn it off", async () => {
+		const turnOn = jest.spyOn(music, "turnOn");
+		await render(<GameAudio />);
+		expect(turnOn).not.toHaveBeenCalled();
+
+		await act(async () => musicPreference.set(false));
+		expect(stop).toHaveBeenCalled();
+		await act(async () => musicPreference.set(true));
+		expect(turnOn).toHaveBeenCalledTimes(1);
+		expect(want).toHaveBeenLastCalledWith("forest");
+	});
+
+	it("leaves with the app, and takes the visit up again on the way back", async () => {
+		const pauseVisit = jest.spyOn(music, "pauseVisit");
+		const resumeVisit = jest.spyOn(music, "resumeVisit");
+		const listen = jest.spyOn(AppState, "addEventListener");
+		await render(<GameAudio />);
+		const change = (state: AppStateStatus): void => listen.mock.calls.forEach(([, listener]) => listener(state));
+
+		await act(async () => change("background"));
+		expect(pauseVisit).toHaveBeenCalledTimes(1);
+		want.mockClear();
+		await act(async () => change("active"));
+		expect(resumeVisit).toHaveBeenCalledTimes(1);
+		expect(want).toHaveBeenLastCalledWith("forest");
 	});
 });

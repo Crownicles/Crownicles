@@ -161,6 +161,43 @@ describe("piece loop", () => {
 		expect(heard().at(-1)?.from).toBe(0);
 	});
 
+	it("finishes its block, lets the last chord ring, and tells nothing more until it is asked again", async () => {
+		const loop = new PieceLoop(1, BLOCKS);
+		const done = jest.fn();
+		await loop.play();
+		await jest.advanceTimersByTimeAsync(5_000);
+		loop.finish(done);
+
+		await jest.advanceTimersByTimeAsync(16_000);
+		expect(voices[0].playing).toBe(true);
+		expect(done).not.toHaveBeenCalled();
+		await jest.advanceTimersByTimeAsync(LOOP_TIMING.ringingSeconds * 1000);
+		expect(voices[0].playing).toBe(false);
+		expect(done).toHaveBeenCalledTimes(1);
+		expect(heard()).toHaveLength(1);
+
+		await loop.play();
+		expect(heard().at(-1)?.from).toBe(0);
+	});
+
+	it("goes on after all when it is asked to before its last chord, not after", async () => {
+		const loop = new PieceLoop(1, BLOCKS);
+		const done = jest.fn();
+		await loop.play();
+		loop.finish(done);
+		await jest.advanceTimersByTimeAsync(19_000);
+		expect(loop.keepOn()).toBe(true);
+		await jest.advanceTimersByTimeAsync(10_000);
+		expect(heard()).toHaveLength(2);
+		expect(done).not.toHaveBeenCalled();
+
+		loop.finish(done);
+		await jest.advanceTimersByTimeAsync(22_000);
+		expect(loop.keepOn()).toBe(false);
+		await jest.advanceTimersByTimeAsync(LOOP_TIMING.ringingSeconds * 1000);
+		expect(done).toHaveBeenCalledTimes(1);
+	});
+
 	it("waits for a voice the phone held back instead of playing over it", async () => {
 		await new PieceLoop(1, BLOCKS).play();
 		await jest.advanceTimersByTimeAsync(5_000);

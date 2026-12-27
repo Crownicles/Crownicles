@@ -63,15 +63,50 @@ function usePlacePiece(): MusicPiece | null {
 function useMusicPiece(): MusicPiece | null {
 	const place = usePlacePiece();
 	const fight = useFight();
-	const inBackground = useAppInBackground();
-	const musicOn = useAudioOn(musicPreference);
-	if (!musicOn || inBackground) {
-		return null;
-	}
 	if (!isFightGoingOn(fight)) {
 		return place;
 	}
 	return isLastBlowFalling(fight) ? null : pieceOfFight(fight.introduction?.opponent.monsterId);
+}
+
+/** The music follows the character while the app is on screen, and ends with the session. */
+function useMusic(): void {
+	const piece = useMusicPiece();
+	const { visible: inFight } = useFight();
+
+	// Killed by the last blow, the character still leaves the music of the fight to die away.
+	const dead = useDeathShown() && !inFight;
+	const inBackground = useAppInBackground();
+	const musicOn = useAudioOn(musicPreference);
+	const wasOn = useRef(musicOn);
+	useEffect(() => {
+		music.startVisit();
+		return music.stop;
+	}, []);
+	useEffect(() => {
+		if (!inBackground) {
+			return undefined;
+		}
+		music.pauseVisit();
+		return music.resumeVisit;
+	}, [inBackground]);
+	useEffect(() => {
+		// On until the phone says otherwise: whenever it is turned on, it is by the player.
+		if (musicOn && !wasOn.current) {
+			music.turnOn();
+		}
+		wasOn.current = musicOn;
+		if (!musicOn || inBackground || dead) {
+			music.stop();
+			return;
+		}
+		music.want(piece);
+	}, [
+		piece,
+		dead,
+		inBackground,
+		musicOn
+	]);
 }
 
 /** A fight is called by the drums, and its sounds are at hand until it is closed. */
@@ -103,13 +138,11 @@ function useDeathSound(): void {
 	}, [dead, profile.status]);
 }
 
-/** The music follows the character, and ends with the session. */
 export function GameAudio(): null {
-	const piece = useMusicPiece();
+	// Before the sounds of a fight: the music listens for another app, and Android would take the drums for one.
+	useMusic();
 	useFightSounds();
 	useDeathSound();
 	useEffect(() => Sounds.prepare(), []);
-	useEffect(() => music.want(piece), [piece]);
-	useEffect(() => (): void => music.want(null), []);
 	return null;
 }

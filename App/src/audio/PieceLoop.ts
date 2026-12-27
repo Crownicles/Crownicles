@@ -57,6 +57,9 @@ export class PieceLoop {
 
 	private loudness = 0;
 
+	/** What to do once the last chord has rung, when the piece is not to go on after its block. */
+	private onOver: (() => void) | null = null;
+
 	public constructor(private readonly file: number, private readonly blocks: readonly PieceBlock[]) {}
 
 	public get volume(): number {
@@ -81,8 +84,25 @@ export class PieceLoop {
 		this.awaitTurn();
 	}
 
+	/** Plays its block to the last chord, lets it ring, then is over: the next time, it will be told from an opening. */
+	public finish(done: () => void): void {
+		this.onOver = done;
+		this.awaitEnd();
+	}
+
+	/** Goes on after all, unless its last chord is ringing already. */
+	public keepOn(): boolean {
+		if (this.onOver === null || this.secondsLeft() <= 0) {
+			return false;
+		}
+		this.onOver = null;
+		this.awaitTurn();
+		return true;
+	}
+
 	public pause(): void {
 		this.stopTimers();
+		this.onOver = null;
 		for (const voice of this.voices) {
 			voice.pause();
 		}
@@ -142,6 +162,19 @@ export class PieceLoop {
 			voice.pause();
 			voice.seekTo(this.blocks[this.next].start).catch((error: unknown) => console.warn("The music could not prepare its next block", error));
 			this.after(this.secondsLeft() - this.startDelay, () => this.turn());
+		});
+	}
+
+	private awaitEnd(): void {
+		this.after(this.secondsLeft() + LOOP_TIMING.ringingSeconds, () => {
+			// As for a turn: the phone may have held the voice back.
+			if (this.secondsLeft() > 0) {
+				this.awaitEnd();
+				return;
+			}
+			const done = this.onOver;
+			this.rewind();
+			done?.();
 		});
 	}
 
