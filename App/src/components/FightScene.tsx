@@ -21,6 +21,16 @@ import { i18n } from "@/src/translations/i18n";
 /** Room under which every event holds on one line: a small phone, or a long list of attacks. */
 const ROOMY_SCENE_HEIGHT = 130;
 
+/** Height of a blow on its two lines, and of a minor event, gap included: fighters in an altered state leave less room for them. */
+const BLOW_ROOM = 43;
+const MINOR_ROOM = 33;
+
+/** Whether the exchange must hold on one line per event, rather than push its first blows out of sight. */
+export function needsOneLineEvents(records: FightLogRecord[], height: number): boolean {
+	const room = currentExchange(records).reduce((total, record) => total + (isMinorEvent(record) ? MINOR_ROOM : BLOW_ROOM), 0);
+	return height < Math.max(ROOMY_SCENE_HEIGHT, room);
+}
+
 /** In large text the cards grow: the scene leaves them its spare room, and keeps the latest blows or the two lines of the first turn. */
 const LARGE_TEXT_SCENE_HEIGHT = 96;
 const THINKING = {
@@ -133,9 +143,9 @@ export function FightScene({
 	opponentThinking, ...scene
 }: SceneProps & { opponentThinking: boolean }): ReactNode {
 	const styles = useStyles();
-	const [height, setHeight] = useState(ROOMY_SCENE_HEIGHT);
+	const [height, setHeight] = useState<number>();
 	const large = useLargeText();
-	const tight = height < ROOMY_SCENE_HEIGHT;
+	const tight = height !== undefined && needsOneLineEvents(scene.records, height);
 	useSpokenBlows(scene);
 	return <View style={[
 		styles.scene,
