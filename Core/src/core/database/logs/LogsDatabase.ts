@@ -829,16 +829,11 @@ export class LogsDatabase extends Database {
 	 * @param releasedKeycloakId
 	 */
 	public async logUnlock(buyerKeycloakId: string, releasedKeycloakId: string): Promise<void> {
-		const [buyer] = await LogsPlayers.findOrCreate({
-			where: {
-				keycloakId: buyerKeycloakId
-			}
-		});
-		const [released] = await LogsPlayers.findOrCreate({
-			where: {
-				keycloakId: releasedKeycloakId
-			}
-		});
+		const buyer = await findOrCreateLogsPlayer(buyerKeycloakId);
+		const released = await findOrCreateLogsPlayer(releasedKeycloakId);
+		if (!buyer || !released) {
+			return;
+		}
 		await LogsUnlocks.create({
 			buyerId: buyer.id,
 			releasedId: released.id,
