@@ -92,7 +92,7 @@ function guildDomainDetails(snapshot: CityMobileSnapshot | undefined): ReactNode
 }
 
 /** The apartment of the city being left is let no more, and its pending rent goes into the price of the move, as Core settles it. */
-function moveHomeDetails(snapshot: CityMobileSnapshot | undefined): ReactNode {
+function endedRentDetails(snapshot: CityMobileSnapshot | undefined): ReactNode {
 	const rented = snapshot?.apartmentNotary?.ownedApartments.find(apartment => apartment.isRented);
 	if (!rented) {
 		return null;
@@ -107,6 +107,17 @@ function moveHomeDetails(snapshot: CityMobileSnapshot | undefined): ReactNode {
 			})}</Note>
 			: null}
 	</>;
+}
+
+/** A home lets out the apartment of its own city, and only that one: moving ends one rent and may start another. */
+function moveHomeDetails(snapshot: CityMobileSnapshot | undefined): ReactNode {
+	const ended = endedRentDetails(snapshot);
+	return snapshot?.home?.owned?.isApartment
+		? <>
+			{ended}
+			<Note>{i18n.t("app:city.moveRent.starts")}</Note>
+		</>
+		: ended;
 }
 
 /** What the player weighs before confirming: everything a home upgrade or an apartment brings, or the craftsman's work order. */

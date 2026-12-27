@@ -1452,7 +1452,8 @@
     "moveRent": {
       "stops": "Seu apartamento $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) deixará de ser alugado: não renderá mais nada.",
       "deducted": "O aluguel pendente será descontado do preço, até {{amount}}.",
-      "lost": "O aluguel pendente, {{amount}}, será perdido."
+      "lost": "O aluguel pendente, {{amount}}, será perdido.",
+      "starts": "Seu apartamento nesta cidade será alugado: renderá todos os dias."
     }
   },
   "pet": {

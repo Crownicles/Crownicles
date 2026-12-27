@@ -55,6 +55,14 @@ describe("guild domain details", () => {
 });
 
 describe("moving home", () => {
+	it("tells the apartment of the new city will be let from now on", async () => {
+		await render(<>{cityRowDetails({
+			type: CITY_REACTION_KINDS.MOVE_HOME, data: {}
+		} as ReactionCollectorReaction, { home: { owned: { isApartment: true } } } as CityMobileSnapshot)}</>);
+		expect(screen.getByText(/sera loué : il vous rapportera chaque jour/u)).toBeTruthy();
+		expect(screen.queryByText(/ne sera plus loué/u)).toBeNull();
+	});
+
 	const move = (accumulatedRent: number): ReturnType<typeof cityRowDetails> => cityRowDetails({
 		type: CITY_REACTION_KINDS.MOVE_HOME, data: {}
 	} as ReactionCollectorReaction, {

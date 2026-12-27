@@ -1450,9 +1450,10 @@
     "guildDomainRelocation": "Elige bien la ciudad: trasladar después el dominio costará {{cost}} a la tesorería, y sus edificios solo se construyen allí mismo.",
     "disenchantDefinitive": "Es definitivo: el encantamiento se perderá.",
     "moveRent": {
-      "stops": "Tu apartamento $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) dejará de estar alquilado: ya no dará nada.",
+      "stops": "Tu vivienda $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) dejará de estar alquilada: ya no dará nada.",
       "deducted": "Su alquiler pendiente se descontará del precio, hasta {{amount}}.",
-      "lost": "Su alquiler pendiente, {{amount}}, se perderá."
+      "lost": "Su alquiler pendiente, {{amount}}, se perderá.",
+      "starts": "Tu vivienda de esta ciudad quedará alquilada: te dará dinero cada día."
     }
   },
   "pet": {

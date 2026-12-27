@@ -1452,7 +1452,8 @@
     "moveRent": {
       "stops": "Il vostro appartamento $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name) non sarà più affittato: non renderà più nulla.",
       "deducted": "Il suo affitto in attesa sarà detratto dal prezzo, fino a {{amount}}.",
-      "lost": "Il suo affitto in attesa, {{amount}}, andrà perso."
+      "lost": "Il suo affitto in attesa, {{amount}}, andrà perso.",
+      "starts": "Il vostro appartamento in questa città sarà affittato: vi renderà ogni giorno."
     }
   },
   "pet": {
