@@ -101,7 +101,9 @@ function utilityResult(outcome: Outcome): string | null {
 	}
 	switch (outcome.type) {
 		case "respawn": return respawnResult(outcome.respawn);
-		case "boat": return i18n.t("app:utilities.boatJoined", { score: formatNumber(outcome.score) });
+		case "boat": return i18n.t("app:utilities.boatJoined", {
+			count: outcome.score, score: formatNumber(outcome.score)
+		});
 		case "unlocked": return i18n.t("app:utilities.unlocked", { name: outcome.playerName ?? i18n.t("error:unknownPlayer") });
 		default: return null;
 	}

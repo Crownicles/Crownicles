@@ -1742,6 +1742,8 @@
     "moneyError": "Ihr Guthaben von {{money}} reicht nicht aus, um diese Kaution zu bezahlen.",
     "respawned": "Sie setzen Ihre Reise mit {{health, number}} / {{maxHealth, number}} Lebenspunkten fort.",
     "boatJoined": "Sie sind an Bord des Schiffs gegangen. Ihre Reise hat {{score}} Punkte eingebracht.",
+    "boatJoined_one": "Sie sind an Bord des Schiffs gegangen. Ihre Reise hat {{score}} Punkt eingebracht.",
+    "boatJoined_other": "Sie sind an Bord des Schiffs gegangen. Ihre Reise hat {{score}} Punkte eingebracht.",
     "unlocked": "{{name}} wurde befreit.",
     "errors": {
       "alreadyAlive": "Ihr Charakter ist bereits am Leben.",

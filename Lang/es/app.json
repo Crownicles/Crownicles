@@ -1742,6 +1742,8 @@
     "moneyError": "Tu saldo de {{money}} no alcanza para pagar esta fianza.",
     "respawned": "Retomas tu viaje con {{health, number}} / {{maxHealth, number}} puntos de vida.",
     "boatJoined": "Te has unido al barco. Tu trayecto te ha dado {{score}} puntos.",
+    "boatJoined_one": "Te has unido al barco. Tu trayecto te ha dado {{score}} punto.",
+    "boatJoined_other": "Te has unido al barco. Tu trayecto te ha dado {{score}} puntos.",
     "unlocked": "{{name}} ha recuperado la libertad.",
     "errors": {
       "alreadyAlive": "Tu personaje ya está vivo.",

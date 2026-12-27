@@ -1126,6 +1126,15 @@ function FigureValue({
 	</View>;
 }
 
+/** Read in one breath, its caption first and its unit named: the captions of a row would otherwise all come before the values. */
+function spokenFigure({
+	caption, value, unit
+}: Figure): AccessibilityProps & { accessible: boolean } {
+	return {
+		accessible: true, accessibilityLabel: caption, accessibilityValue: { text: spokenText(value, unit && unitName(unit)) }
+	};
+}
+
 /** Side by side when there are several; a lone figure spans the line instead of sitting in a corner. */
 export function Figures({
 	items, named = false
@@ -1139,7 +1148,7 @@ export function Figures({
 	const inCard = useSurface() === SURFACES.CARD;
 	const stacked = useLargeText();
 	if (items.length === 1) {
-		return <View style={[
+		return <View {...spokenFigure(items[0])} style={[
 			styles.figures,
 			inCard && styles.figuresInCard,
 			named && styles.figuresNamed,
@@ -1154,7 +1163,7 @@ export function Figures({
 			styles.figures,
 			inCard && styles.figuresInCard,
 			styles.figuresStacked
-		]}>{items.map(figure => <View key={figure.caption} style={styles.figureStacked}>
+		]}>{items.map(figure => <View key={figure.caption} {...spokenFigure(figure)} style={styles.figureStacked}>
 				<Text style={styles.caption}>{figure.caption}</Text>
 				<FigureValue figure={figure} named />
 			</View>)}</View>;
@@ -1165,7 +1174,7 @@ export function Figures({
 		named && styles.figuresNamed
 	]}>{items.map((figure, index) => {
 			const last = index === items.length - 1 && index > 0;
-			return <View key={figure.caption} style={[
+			return <View key={figure.caption} {...spokenFigure(figure)} style={[
 				named && index > 0 ? styles.figureFitted : styles.figure,
 				last && styles.figureEnd
 			]}>

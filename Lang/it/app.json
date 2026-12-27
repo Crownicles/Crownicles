@@ -1742,6 +1742,8 @@
     "moneyError": "Il vostro saldo di {{money}} non basta per pagare questa cauzione.",
     "respawned": "Riprendete il viaggio con {{health, number}} / {{maxHealth, number}} punti vita.",
     "boatJoined": "Avete raggiunto la barca. Il vostro tragitto ha fruttato {{score}} punti.",
+    "boatJoined_one": "Avete raggiunto la barca. Il vostro tragitto ha fruttato {{score}} punto.",
+    "boatJoined_other": "Avete raggiunto la barca. Il vostro tragitto ha fruttato {{score}} punti.",
     "unlocked": "{{name}} è di nuovo in libertà.",
     "errors": {
       "alreadyAlive": "Il vostro personaggio è già in vita.",

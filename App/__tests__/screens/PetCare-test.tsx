@@ -231,7 +231,7 @@ describe("pet care screens", () => {
 		const onPage = await renderOverview({ expeditionInProgress: expedition });
 		expect(screen.getByTestId("pet-expedition-journey")).toBeTruthy();
 		expect(screen.getByText("app:expedition.away.exploring")).toBeTruthy();
-		expect(screen.getByLabelText(/^app:expedition\.remaining/)).toBeTruthy();
+		expect(screen.getAllByLabelText(/^app:expedition\.remaining/)).not.toHaveLength(0);
 		expect(screen.getByText("app:expedition.risk")).toBeTruthy();
 		expect(screen.queryByTestId("pet-expedition-return")).toBeNull();
 		expect(screen.queryByTestId("pet-standing")).toBeNull();

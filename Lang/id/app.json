@@ -1742,6 +1742,8 @@
     "moneyError": "Saldomu {{money}} tidak cukup untuk membayar jaminan ini.",
     "respawned": "Kamu melanjutkan perjalanan dengan {{health, number}} / {{maxHealth, number}} poin nyawa.",
     "boatJoined": "Kamu telah naik ke kapal. Perjalananmu menghasilkan {{score}} poin.",
+    "boatJoined_one": "Kamu telah naik ke kapal. Perjalananmu menghasilkan {{score}} poin.",
+    "boatJoined_other": "Kamu telah naik ke kapal. Perjalananmu menghasilkan {{score}} poin.",
     "unlocked": "{{name}} telah dibebaskan.",
     "errors": {
       "alreadyAlive": "Karaktermu masih hidup.",

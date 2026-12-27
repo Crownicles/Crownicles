@@ -1742,6 +1742,8 @@
     "moneyError": "Your balance of {{money}} isn't enough to pay this bail.",
     "respawned": "You resume your journey with {{health, number}} / {{maxHealth, number}} health points.",
     "boatJoined": "You joined the boat. Your trip earned {{score}} points.",
+    "boatJoined_one": "You joined the boat. Your trip earned {{score}} point.",
+    "boatJoined_other": "You joined the boat. Your trip earned {{score}} points.",
     "unlocked": "{{name}} has been freed.",
     "errors": {
       "alreadyAlive": "Your character is already alive.",
