@@ -2994,6 +2994,76 @@
     "up": "{emote:unitValues.karma} Il vostro karma migliora.",
     "down": "{emote:unitValues.karma} Il vostro karma peggiora."
   },
+  "karmaTrendWithReputation": {
+    "up": "{emote:unitValues.karma} Il vostro karma migliora, {{reputation}}.",
+    "down": "{emote:unitValues.karma} Il vostro karma peggiora, {{reputation}}."
+  },
+  "karmaReputation": {
+    "up": {
+      "legendary": [
+        "e si cantano le vostre imprese in tutta la Contrada",
+        "e il vostro nome è sulla bocca di tutti"
+      ],
+      "beloved": [
+        "e vi salutano per nome lungo le strade",
+        "e vi apprezzano ovunque andiate"
+      ],
+      "wellKnown": [
+        "e si parla bene di voi di villaggio in villaggio",
+        "e si raccontano i favori che fate"
+      ],
+      "wellRegarded": [
+        "e si comincia a parlare bene di voi",
+        "e alcune persone conservano un buon ricordo di voi"
+      ],
+      "unknown": [
+        "ma quasi nessuno vi conosce",
+        "ma il vostro nome non dice nulla alla gente"
+      ],
+      "distrusted": [
+        "ma la gente resta un po' diffidente con voi",
+        "ma alcune persone conservano un cattivo ricordo di voi"
+      ],
+      "illFamed": [
+        "ma la gente diffida ancora di voi",
+        "ma si raccontano ancora le vostre malefatte"
+      ],
+      "wanted": [
+        "ma la guardia vi cerca ancora",
+        "ma il vostro ritratto è ancora affisso nei villaggi"
+      ]
+    },
+    "down": {
+      "beloved": [
+        "ma vi salutano ancora per nome lungo le strade",
+        "ma vi apprezzano ancora ovunque andiate"
+      ],
+      "wellKnown": [
+        "ma si parla ancora bene di voi di villaggio in villaggio",
+        "ma si raccontano ancora i favori che fate"
+      ],
+      "wellRegarded": [
+        "ma si dice ancora qualcosa di buono di voi",
+        "ma alcune persone conservano un buon ricordo di voi"
+      ],
+      "unknown": [
+        "ma quasi nessuno vi conosce",
+        "ma il vostro nome non dice nulla alla gente"
+      ],
+      "distrusted": [
+        "e la gente comincia a diffidare di voi",
+        "e alcune persone conservano un cattivo ricordo di voi"
+      ],
+      "illFamed": [
+        "e la gente diffida di voi",
+        "e si raccontano le vostre malefatte di villaggio in villaggio"
+      ],
+      "wanted": [
+        "e la guardia vi cerca",
+        "e il vostro ritratto è affisso nei villaggi"
+      ]
+    }
+  },
   "reputation": {
     "legendary": [
       "sentite un bardo cantare davanti a una decina di viaggiatori. La sua canzone racconta le vostre avventure, strofa dopo strofa. Quando vi vede si interrompe, e qualcuno vi porge un bicchiere di sidro.",
@@ -3010,10 +3080,20 @@
       "due viaggiatrici vi seguono con lo sguardo. Cogliete qualche parola: hanno saputo di un favore che avete fatto, e vi rivolgono un cenno del capo.",
       "un vecchio pastore vi chiede se è di voi che si parla al villaggio. Annuite, e lui divide la sua acqua per riempire la vostra borraccia."
     ],
+    "wellRegarded": [
+      "una viaggiatrice vi osserva un istante, poi sorride: le pare che le abbiano parlato bene di voi, ma non ricorda più chi.",
+      "un venditore ambulante cerca il vostro nome, esita e sbaglia. Ricorda soltanto che gli hanno parlato bene di voi, e vi augura buon viaggio.",
+      "un carrettiere vi lascia passare con un gesto cortese. Il vostro viso gli ricorda una storia sentita all'ultima sosta, piuttosto a vostro favore."
+    ],
     "unknown": [
       "incrociate un banditore. Annuncia le notizie della Contrada e i nomi di chi ha fatto parlare di sé. Tendete l'orecchio: il vostro non c'è.",
       "un bardo vi chiede il nome per la sua prossima canzone. Ci pensa un momento, poi finisce per cantare i pregi della sua mula.",
       "un gruppo di viaggiatori vi supera. Vi salutano educatamente, come si saluta chiunque, e la conversazione riprende senza di voi."
+    ],
+    "distrusted": [
+      "un viaggiatore ricambia il vostro saluto con un attimo di ritardo. Aggrotta la fronte, come se cercasse di ricordare dove ha sentito parlare di voi.",
+      "una mercante vi sorride, poi avvicina a sé il suo cesto. Devono averle raccontato qualcosa su di voi.",
+      "due mulattieri discutono a bassa voce. Uno vi crede onesti, l'altro ne dubita, e tacciono quando arrivate alla loro altezza."
     ],
     "illFamed": [
       "alcuni viaggiatori abbassano la voce al vostro avvicinarsi. Appena li avete superati, i mormorii riprendono.",

@@ -19,7 +19,9 @@ import {
 } from "../../../../Lib/src/constants/BlessingConstants";
 import { ItemRarity } from "../../../../Lib/src/constants/ItemConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
+import {
+	KARMA_TIERS, KarmaConstants
+} from "../../../../Lib/src/constants/KarmaConstants";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import {
 	ReactionCollectorAltarContributeReaction
@@ -315,6 +317,7 @@ describe("altar small event", () => {
 			expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.ALTAR_CONTRIBUTION);
 			expect(player.addKarma).toHaveBeenCalledWith(KarmaConstants.SMALL_EVENT_CHANGES.ALTAR_CONTRIBUTION, response, NumberChangeReason.ALTAR_SMALL_EVENT);
 			expect(packetOf(response, SmallEventAltarContributedPacket).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.ALTAR_CONTRIBUTION);
+			expect(packetOf(response, SmallEventAltarContributedPacket).karmaTier).toBe(KARMA_TIERS.UNKNOWN);
 		});
 
 		it("announces the blessing the contribution triggers", async () => {

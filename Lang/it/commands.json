@@ -913,6 +913,7 @@
     "petLoveLost": "** | {emote:unitValues.lostPetLove} Legame con il vostro famiglio: **indebolito",
     "karmaUp": "** | {emote:unitValues.karma} Karma: **migliorato",
     "karmaDown": "** | {emote:unitValues.karma} Karma: **peggiorato",
+    "karmaReputation": ", {{reputation}}",
     "materialWon": "** | {emote:materials.{{materialId}}} Materiale ottenuto: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "materialLost": "** | {emote:materials.{{materialId}}} Materiale usato: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "travelPathTitle": "Viaggio in corso:",

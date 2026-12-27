@@ -16,7 +16,7 @@ export default class PetFoodSmallEventHandler {
 		}
 		const lng = context.discord!.language;
 
-		const description = withKarmaTrend(getPetFoodDescription(packet, lng), packet.karma, lng);
+		const description = withKarmaTrend(getPetFoodDescription(packet, lng), packet, lng);
 
 		const embed = new CrowniclesSmallEventEmbed(
 			"petFood",

@@ -41,7 +41,7 @@ export default class BadPetSmallEventHandler {
 
 		const embed = new CrowniclesSmallEventEmbed(
 			"badPet",
-			withKarmaTrend(description, packet.karma, lng),
+			withKarmaTrend(description, packet, lng),
 			MessagesUtils.getClickUser(context) ?? interaction.user,
 			lng
 		);

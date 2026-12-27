@@ -2994,6 +2994,76 @@
     "up": "{emote:unitValues.karma} Tu karma mejora.",
     "down": "{emote:unitValues.karma} Tu karma empeora."
   },
+  "karmaTrendWithReputation": {
+    "up": "{emote:unitValues.karma} Tu karma mejora, {{reputation}}.",
+    "down": "{emote:unitValues.karma} Tu karma empeora, {{reputation}}."
+  },
+  "karmaReputation": {
+    "up": {
+      "legendary": [
+        "y se cantan tus hazañas por toda la región",
+        "y tu nombre está en boca de todos"
+      ],
+      "beloved": [
+        "y te saludan por tu nombre en los caminos",
+        "y te aprecian allá donde vas"
+      ],
+      "wellKnown": [
+        "y se habla bien de ti de pueblo en pueblo",
+        "y se cuentan los favores que haces"
+      ],
+      "wellRegarded": [
+        "y empiezan a hablar bien de ti",
+        "y algunas personas guardan un buen recuerdo de ti"
+      ],
+      "unknown": [
+        "pero casi nadie te conoce",
+        "pero tu nombre no le dice nada a la gente"
+      ],
+      "distrusted": [
+        "pero todavía recelan un poco de ti",
+        "pero algunas personas guardan un mal recuerdo de ti"
+      ],
+      "illFamed": [
+        "pero siguen desconfiando de ti",
+        "pero todavía se cuentan tus fechorías"
+      ],
+      "wanted": [
+        "pero la guardia te sigue buscando",
+        "pero tu retrato sigue colgado en los pueblos"
+      ]
+    },
+    "down": {
+      "beloved": [
+        "pero todavía te saludan por tu nombre en los caminos",
+        "pero todavía te aprecian allá donde vas"
+      ],
+      "wellKnown": [
+        "pero todavía se habla bien de ti de pueblo en pueblo",
+        "pero todavía se cuentan los favores que haces"
+      ],
+      "wellRegarded": [
+        "pero todavía se dice algo bueno de ti",
+        "pero algunas personas guardan un buen recuerdo de ti"
+      ],
+      "unknown": [
+        "pero casi nadie te conoce",
+        "pero tu nombre no le dice nada a la gente"
+      ],
+      "distrusted": [
+        "y empiezan a recelar de ti",
+        "y algunas personas guardan un mal recuerdo de ti"
+      ],
+      "illFamed": [
+        "y desconfían de ti",
+        "y se cuentan tus fechorías de pueblo en pueblo"
+      ],
+      "wanted": [
+        "y la guardia te busca",
+        "y tu retrato está colgado en los pueblos"
+      ]
+    }
+  },
   "reputation": {
     "legendary": [
       "oyes a un bardo cantar ante una decena de viajeros. Su canción cuenta tus aventuras, estrofa tras estrofa. Cuando te ve, se detiene, y alguien te tiende un vaso de sidra.",
@@ -3010,10 +3080,20 @@
       "dos viajeras te siguen con la mirada. Captas algunas palabras: les han contado un favor que hiciste, y te saludan con la cabeza.",
       "un viejo pastor te pregunta si es de ti de quien hablan en el pueblo. Asientes, y comparte su agua para llenar tu cantimplora."
     ],
+    "wellRegarded": [
+      "una viajera te observa un instante y sonríe: le parece que le han hablado bien de ti, pero ya no recuerda quién.",
+      "un vendedor ambulante busca tu nombre, duda y se equivoca. Solo recuerda que le hablaron bien de ti, y te desea buen viaje.",
+      "un carretero te deja pasar con un gesto amable. Tu cara le recuerda una historia que oyó en su última parada, más bien a tu favor."
+    ],
     "unknown": [
       "te cruzas con un pregonero. Anuncia las noticias de la región y los nombres de quienes han dado que hablar. Aguzas el oído: el tuyo no está.",
       "un bardo te pregunta tu nombre para su próxima canción. Lo piensa un momento y acaba cantando las virtudes de su mula.",
       "un grupo de viajeros te adelanta. Te saludan con educación, como a cualquiera, y la conversación sigue sin ti."
+    ],
+    "distrusted": [
+      "un viajero tarda un momento en devolverte el saludo. Frunce el ceño, como si intentara recordar dónde ha oído hablar de ti.",
+      "una vendedora te sonríe y luego acerca su cesta hacia ella. Algo le habrán contado sobre ti.",
+      "dos arrieros hablan en voz baja. Uno te cree de fiar, el otro lo duda, y se callan cuando llegas a su altura."
     ],
     "illFamed": [
       "unos viajeros bajan la voz cuando te acercas. En cuanto los dejas atrás, los murmullos vuelven a empezar.",

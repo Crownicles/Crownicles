@@ -20,7 +20,9 @@ describe("reputation small event", () => {
 		[100, KARMA_TIERS.LEGENDARY],
 		[80, KARMA_TIERS.BELOVED],
 		[50, KARMA_TIERS.WELL_KNOWN],
+		[10, KARMA_TIERS.WELL_REGARDED],
 		[0, KARMA_TIERS.UNKNOWN],
+		[-10, KARMA_TIERS.DISTRUSTED],
 		[-30, KARMA_TIERS.ILL_FAMED],
 		[-50, KARMA_TIERS.WANTED]
 	])("tells a player with a karma of %i what people know of them, without the number", async (karma, tier) => {

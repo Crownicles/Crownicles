@@ -2994,6 +2994,76 @@
     "up": "{emote:unitValues.karma} Ihr Karma verbessert sich.",
     "down": "{emote:unitValues.karma} Ihr Karma verschlechtert sich."
   },
+  "karmaTrendWithReputation": {
+    "up": "{emote:unitValues.karma} Ihr Karma verbessert sich, {{reputation}}.",
+    "down": "{emote:unitValues.karma} Ihr Karma verschlechtert sich, {{reputation}}."
+  },
+  "karmaReputation": {
+    "up": {
+      "legendary": [
+        "und man besingt Ihre Taten im ganzen Land",
+        "und Ihr Name ist in aller Munde"
+      ],
+      "beloved": [
+        "und man grüßt Sie auf den Straßen mit Namen",
+        "und man schätzt Sie, wohin Sie auch kommen"
+      ],
+      "wellKnown": [
+        "und man spricht von Dorf zu Dorf gut über Sie",
+        "und man erzählt sich, wem Sie schon geholfen haben"
+      ],
+      "wellRegarded": [
+        "und man beginnt, gut über Sie zu sprechen",
+        "und einige Leute haben Sie in guter Erinnerung"
+      ],
+      "unknown": [
+        "aber kaum jemand kennt Sie",
+        "aber Ihr Name sagt den Leuten nichts"
+      ],
+      "distrusted": [
+        "aber man bleibt Ihnen gegenüber etwas misstrauisch",
+        "aber einige Leute haben Sie in schlechter Erinnerung"
+      ],
+      "illFamed": [
+        "aber man misstraut Ihnen noch immer",
+        "aber man erzählt sich noch immer von Ihren Missetaten"
+      ],
+      "wanted": [
+        "aber die Wache sucht Sie noch immer",
+        "aber Ihr Porträt hängt noch immer in den Dörfern"
+      ]
+    },
+    "down": {
+      "beloved": [
+        "aber man grüßt Sie auf den Straßen noch immer mit Namen",
+        "aber man schätzt Sie noch immer, wohin Sie auch kommen"
+      ],
+      "wellKnown": [
+        "aber man spricht von Dorf zu Dorf noch immer gut über Sie",
+        "aber man erzählt sich noch immer, wem Sie schon geholfen haben"
+      ],
+      "wellRegarded": [
+        "aber man sagt noch immer ein wenig Gutes über Sie",
+        "aber einige Leute haben Sie in guter Erinnerung"
+      ],
+      "unknown": [
+        "aber kaum jemand kennt Sie",
+        "aber Ihr Name sagt den Leuten nichts"
+      ],
+      "distrusted": [
+        "und man beginnt, Ihnen zu misstrauen",
+        "und einige Leute haben Sie in schlechter Erinnerung"
+      ],
+      "illFamed": [
+        "und man misstraut Ihnen",
+        "und man erzählt sich von Dorf zu Dorf von Ihren Missetaten"
+      ],
+      "wanted": [
+        "und die Wache sucht Sie",
+        "und Ihr Porträt hängt in den Dörfern"
+      ]
+    }
+  },
   "reputation": {
     "legendary": [
       "hören Sie einen Barden, der vor einem Dutzend Reisender singt. Sein Lied erzählt Strophe um Strophe von Ihren Abenteuern. Als er Sie bemerkt, hält er inne, und man reicht Ihnen einen Becher Apfelwein.",
@@ -3010,10 +3080,20 @@
       "folgen Ihnen zwei reisende Frauen mit dem Blick. Sie schnappen ein paar Worte auf: Man hat ihnen von einem Gefallen erzählt, den Sie jemandem getan haben, und sie nicken Ihnen zu.",
       "fragt Sie ein alter Hirte, ob Sie es sind, von dem man im Dorf spricht. Sie nicken, und er teilt sein Wasser, um Ihre Feldflasche zu füllen."
     ],
+    "wellRegarded": [
+      "mustert Sie eine Reisende einen Moment lang und lächelt dann: Ihr ist, als hätte man ihr Gutes über Sie erzählt, aber sie weiß nicht mehr, wer es war.",
+      "sucht ein fahrender Händler nach Ihrem Namen, zögert und nennt den falschen. Er erinnert sich nur, dass man gut über Sie gesprochen hat, und wünscht Ihnen eine gute Reise.",
+      "lässt Sie ein Fuhrmann mit einer freundlichen Geste vorbei. Ihr Gesicht erinnert ihn an eine Geschichte, die er bei seiner letzten Rast gehört hat und die eher für Sie sprach."
+    ],
     "unknown": [
       "begegnen Sie einem Ausrufer. Er verkündet die Neuigkeiten des Landes und die Namen derer, die von sich reden gemacht haben. Sie spitzen die Ohren: Ihrer ist nicht dabei.",
       "fragt Sie ein Barde nach Ihrem Namen für sein nächstes Lied. Er überlegt einen Moment und besingt dann doch lieber die Vorzüge seines Maultiers.",
       "überholt Sie eine Gruppe von Reisenden. Man grüßt Sie höflich, wie man jeden grüßt, und das Gespräch geht ohne Sie weiter."
+    ],
+    "distrusted": [
+      "erwidert ein Reisender Ihren Gruß erst nach kurzem Zögern. Er runzelt die Stirn, als überlegte er, wo er schon von Ihnen gehört hat.",
+      "lächelt Ihnen eine Händlerin zu und zieht dann ihren Korb näher an sich. Man muss ihr etwas über Sie erzählt haben.",
+      "unterhalten sich zwei Maultiertreiber mit leiser Stimme. Der eine hält Sie für ehrlich, der andere zweifelt daran, und sie verstummen, als Sie auf ihrer Höhe sind."
     ],
     "illFamed": [
       "senken einige Reisende die Stimme, als Sie näher kommen. Kaum sind Sie an ihnen vorbei, geht das Getuschel weiter.",
