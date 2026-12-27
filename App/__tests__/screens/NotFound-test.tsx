@@ -1,13 +1,18 @@
 import { render } from "@testing-library/react-native";
-import { Redirect } from "expo-router";
 import NotFoundScreen from "@/app/+not-found";
 
-jest.mock("expo-router", () => ({ Redirect: jest.fn(({ href }: { href: string }) => href) }));
+const mockRouter = {
+	dismissTo: jest.fn(), replace: jest.fn(), push: jest.fn()
+};
+jest.mock("expo-router", () => ({
+	useRouter: (): object => mockRouter, useFocusEffect: (effect: () => void): void => effect()
+}));
 
 describe("unknown route", () => {
-	it("leads home", async () => {
-		jest.mocked(Redirect).mockReturnValue(null);
+	it("goes back to the app already open, never to a second one laid over it (#5303)", async () => {
 		await render(<NotFoundScreen />);
-		expect(jest.mocked(Redirect).mock.calls[0][0]).toMatchObject({ href: "/" });
+		expect(mockRouter.dismissTo).toHaveBeenCalledWith("/");
+		expect(mockRouter.replace).not.toHaveBeenCalled();
+		expect(mockRouter.push).not.toHaveBeenCalled();
 	});
 });
