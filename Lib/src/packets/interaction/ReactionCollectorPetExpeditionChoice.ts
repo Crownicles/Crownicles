@@ -63,6 +63,11 @@ export class ReactionCollectorPetExpeditionChoiceData extends ReactionCollectorD
 	hasGuild!: boolean;
 
 	guildFoodAmount?: number;
+
+	/**
+	 * Love points the pet loses if it is left at home, 0 when the cancellation is free
+	 */
+	cancellationLoveLost?: number;
 }
 
 /**
@@ -96,6 +101,7 @@ export class ReactionCollectorPetExpeditionChoice extends ReactionCollector {
 		expeditions: ExpeditionOptionData[];
 		hasGuild: boolean;
 		guildFoodAmount?: number;
+		cancellationLoveLost?: number;
 	}) {
 		super();
 	}

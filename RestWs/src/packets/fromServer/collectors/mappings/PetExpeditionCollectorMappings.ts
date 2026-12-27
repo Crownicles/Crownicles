@@ -25,6 +25,7 @@ export const expeditionDataMappings: DataMapping[] = [
 		expeditions: data.expeditions.map(expeditionOption),
 		hasGuild: data.hasGuild,
 		...data.guildFoodAmount === undefined ? {} : { guildFoodAmount: data.guildFoodAmount },
+		...data.cancellationLoveLost === undefined ? {} : { cancellationLoveLost: data.cancellationLoveLost },
 		noFoodRiskMultiplier: ExpeditionConstants.NO_FOOD_RISK_MULTIPLIER
 	})),
 	defineDataMapping(ReactionCollectorPetExpeditionData, EXPEDITION_DATA_KINDS.PROGRESS, data => ({

@@ -2165,6 +2165,31 @@
     "confirmKick": "{{member}} gehört dann nicht mehr zu {{guild}}."
   },
   "expedition": {
+    "stay": {
+      "button": "Nicht aufbrechen",
+      "eyebrow": "{{pet}} kann es kaum erwarten",
+      "title_male": "Ihn zu Hause lassen?",
+      "title_female": "Sie zu Hause lassen?",
+      "text_male": "Er wollte wirklich los. Wenn Sie jetzt verzichten, ist er enttäuscht und liebt Sie ein bisschen weniger.",
+      "text_female": "Sie wollte wirklich los. Wenn Sie jetzt verzichten, ist sie enttäuscht und liebt Sie ein bisschen weniger.",
+      "back": "Ein Ziel wählen",
+      "confirm_male": "Ihn zu Hause lassen",
+      "confirm_female": "Sie zu Hause lassen",
+      "silence_male": "Ohne Antwort bleibt {{pet}} zu Hause und ist enttäuscht.",
+      "silence_female": "Ohne Antwort bleibt {{pet}} zu Hause und ist enttäuscht."
+    },
+    "stayed": {
+      "sulking": {
+        "title": "{{pet}} schmollt",
+        "text_male": "{{pet}} lässt den Kopf hängen und verzieht sich schmollend in die Ecke.",
+        "text_female": "{{pet}} lässt den Kopf hängen und verzieht sich schmollend in die Ecke."
+      },
+      "forgiven": {
+        "title": "Dann ein andermal",
+        "text_male": "{{pet}} legt etwas überrascht den Kopf schief und kommt dann zu Ihnen zurück.",
+        "text_female": "{{pet}} legt etwas überrascht den Kopf schief und kommt dann zu Ihnen zurück."
+      }
+    },
     "open": "Expedition",
     "locationName": "{{icon}} {{name}}",
     "destination": "Reiseziel",

@@ -2165,6 +2165,31 @@
     "confirmKick": "{{member}} deixará de fazer parte de {{guild}}."
   },
   "expedition": {
+    "stay": {
+      "button": "Não partir",
+      "eyebrow": "{{pet}} mal pode esperar",
+      "title_male": "Deixá-lo em casa?",
+      "title_female": "Deixá-la em casa?",
+      "text_male": "Ele queria mesmo partir. Se você desistir agora, ele ficará decepcionado e gostará um pouco menos de você.",
+      "text_female": "Ela queria mesmo partir. Se você desistir agora, ela ficará decepcionada e gostará um pouco menos de você.",
+      "back": "Escolher um destino",
+      "confirm_male": "Deixá-lo em casa",
+      "confirm_female": "Deixá-la em casa",
+      "silence_male": "Sem resposta, {{pet}} ficará em casa, decepcionado.",
+      "silence_female": "Sem resposta, {{pet}} ficará em casa, decepcionada."
+    },
+    "stayed": {
+      "sulking": {
+        "title": "{{pet}} está de cara fechada",
+        "text_male": "{{pet}} baixa a cabeça e volta para o seu canto, de cara fechada.",
+        "text_female": "{{pet}} baixa a cabeça e volta para o seu canto, de cara fechada."
+      },
+      "forgiven": {
+        "title": "Fica para a próxima",
+        "text_male": "{{pet}} inclina a cabeça, um pouco surpreso, e volta para perto de você.",
+        "text_female": "{{pet}} inclina a cabeça, um pouco surpresa, e volta para perto de você."
+      }
+    },
     "open": "Expedição",
     "locationName": "{{icon}} {{name}}",
     "destination": "Destino",

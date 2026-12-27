@@ -2165,6 +2165,31 @@
     "confirmKick": "{{member}} will no longer be part of {{guild}}."
   },
   "expedition": {
+    "stay": {
+      "button": "Stay home",
+      "eyebrow": "{{pet}} can hardly wait",
+      "title_male": "Leave him at home?",
+      "title_female": "Leave her at home?",
+      "text_male": "He really wanted to go. If you give up now, he will be disappointed and love you a little less.",
+      "text_female": "She really wanted to go. If you give up now, she will be disappointed and love you a little less.",
+      "back": "Choose a destination",
+      "confirm_male": "Leave him at home",
+      "confirm_female": "Leave her at home",
+      "silence_male": "Without an answer, {{pet}} will stay home and be disappointed.",
+      "silence_female": "Without an answer, {{pet}} will stay home and be disappointed."
+    },
+    "stayed": {
+      "sulking": {
+        "title": "{{pet}} is sulking",
+        "text_male": "{{pet}} hangs his head and goes off to sulk in his corner.",
+        "text_female": "{{pet}} hangs her head and goes off to sulk in her corner."
+      },
+      "forgiven": {
+        "title": "Another time, then",
+        "text_male": "{{pet}} tilts his head, a little surprised, then comes back to your side.",
+        "text_female": "{{pet}} tilts her head, a little surprised, then comes back to your side."
+      }
+    },
     "open": "Expedition",
     "locationName": "{{icon}} {{name}}",
     "destination": "Destination",

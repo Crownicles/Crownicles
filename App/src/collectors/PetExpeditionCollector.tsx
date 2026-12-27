@@ -6,16 +6,19 @@ import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/Reac
 import {
 	EXPEDITION_DATA_KINDS, EXPEDITION_REACTION_KINDS, ReactionCollectorData
 } from "ws-packets/src/fromServer/collectors";
-import { ExpeditionProgress } from "ws-packets/src/objects/PetExpedition";
+import {
+	ExpeditionProgress, PetBasicInfo
+} from "ws-packets/src/objects/PetExpedition";
 import {
 	Button, ButtonRow, Note, Screen
 } from "@/src/design/Primitives";
 import {
-	ActionBanner, Effect, EFFECT_TONES, ExpandableList, Fact, FullScreen, JournalEntry, Lock, Standing
+	ActionBanner, Effect, EFFECT_TONES, Effects, ExpandableList, Fact, FullScreen, JournalEntry, Lock, Standing, useSheetDismissal
 } from "@/src/design/Sections";
 import { BottomSheet } from "@/src/design/BottomSheet";
+import { useAfterDismissal } from "@/src/design/useAfterDismissal";
 import {
-	Check, CircleAlert, Flag, PawPrint
+	Check, CircleAlert, Flag, House, PawPrint
 } from "@/src/design/FightIcons";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { Story } from "@/src/design/Story";
@@ -28,7 +31,9 @@ import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import {
 	expeditionLocationName, expeditionPetIcon, expeditionPetName, expeditionRisk
 } from "@/src/display/PetExpedition";
-import { formatNumber } from "@/src/display/Amounts";
+import {
+	formatNumber, formatSignedNumber
+} from "@/src/display/Amounts";
 import { missionDate } from "@/src/display/Missions";
 import { AppIcons } from "@/src/AppIcons";
 import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
@@ -51,6 +56,9 @@ type MenuProps = {
 	data: ExpeditionData;
 	locked: boolean;
 	onChoose: (index: number) => void;
+
+	/** Leaves the pet at home, once the player knows what it costs. */
+	onStay: () => void;
 };
 
 export function isExpeditionCollector(data: ReactionCollectorData): data is ExpeditionData {
@@ -160,10 +168,8 @@ function rationsWarning(option: ChoiceData["expeditions"][number] | undefined, d
 
 /** The three destinations fit on one screen: a tap picks one, the single button below sends the pet there. */
 function DestinationChoices({
-	collector, data, locked, onChoose
-}: {
-	collector: ReactionCollectorCreation; data: ChoiceData; locked: boolean; onChoose: (index: number) => void;
-}): ReactNode {
+	collector, data, locked, onChoose, onStay
+}: Omit<MenuProps, "data"> & { data: ChoiceData }): ReactNode {
 	const styles = useStyles();
 	const [selected, setSelected] = useState<string | null>(null);
 	const chosenIndex = collector.reactions.findIndex(reaction => reaction.type === EXPEDITION_REACTION_KINDS.SELECT && reaction.data.expeditionId === selected);
@@ -185,17 +191,65 @@ function DestinationChoices({
 			{...warning ? { hint: warning } : {}}
 			onPress={(): void => onChoose(chosenIndex)}
 		/>
-		<ButtonRow><Button disabled={locked} onPress={(): void => onChoose(collector.reactions.findIndex(reaction => reaction.type === EXPEDITION_REACTION_KINDS.CANCEL))}>{i18n.t("commands:petExpedition.cancelButton")}</Button></ButtonRow>
+		<ButtonRow><Button disabled={locked} onPress={onStay}>{i18n.t("app:expedition.stay.button")}</Button></ButtonRow>
 	</>;
 }
 
 function ExpeditionOptions({
-	collector, data, locked, onChoose
+	collector, data, locked, onChoose, onStay
 }: MenuProps): ReactNode {
 	if (data.type !== EXPEDITION_DATA_KINDS.CHOICE) {
 		return <CollectorChoices collector={collector} onChoose={onChoose} submitting={locked} />;
 	}
-	return <DestinationChoices collector={collector} data={data.data} locked={locked} onChoose={onChoose} />;
+	return <DestinationChoices collector={collector} data={data.data} locked={locked} onChoose={onChoose} onStay={onStay} />;
+}
+
+/** What the pet would lose by staying; nothing when it forgives, or when the server is too old to say. */
+function stayCost(data: ExpeditionData): number {
+	return data.type === EXPEDITION_DATA_KINDS.CHOICE ? data.data.cancellationLoveLost ?? 0 : 0;
+}
+
+function petContext(pet: PetBasicInfo): {
+	pet: string; context: string;
+} {
+	return {
+		pet: expeditionPetName(pet), context: pet.petSex === "f" ? "female" : "male"
+	};
+}
+
+/** The pet was longing to go: before it is left at home, the player reads what that does to it. */
+function StayAtHome({
+	pet, loveLost, asked, onBack, onStay
+}: {
+	pet: PetBasicInfo; loveLost: number; asked: boolean; onBack: () => void; onStay: () => void;
+}): ReactNode {
+	const confirmation = useAfterDismissal();
+	const dismissal = useSheetDismissal(asked, confirmation.onDismissed);
+	const styles = useStyles();
+	const told = petContext(pet);
+	return dismissal.mounted
+		? <BottomSheet onClose={onBack} visible={dismissal.visible} {...dismissal.onDismissed ? { onDismissed: dismissal.onDismissed } : {}} testID="expedition-stay">
+			<Standing
+				emblem={<TwemojiIcon emoji={expeditionPetIcon(pet)} size={PET_EMBLEM_SIZE} />}
+				caption={i18n.t("app:expedition.stay.eyebrow", told)}
+				title={i18n.t("app:expedition.stay.title", told)}
+			/>
+			<Story>{i18n.t("app:expedition.stay.text", told)}</Story>
+			<Effects items={[
+				{
+					label: i18n.t("app:expedition.love"), value: formatSignedNumber(-loveLost), tone: EFFECT_TONES.LOSS, emoji: AppIcons.getIcon("expedition.disliked")
+				}
+			]} />
+			<View style={styles.actions}>
+				<ActionBanner icon={Flag} label={i18n.t("app:expedition.stay.back")} onPress={onBack} />
+				<ButtonRow><Button variant="danger" icon={House} onPress={(): void => {
+					// iOS loses a window opened while this one leaves: the answer waits for it to be put away.
+					confirmation.defer(onStay);
+					onBack();
+				}}>{i18n.t("app:expedition.stay.confirm", told)}</Button></ButtonRow>
+			</View>
+		</BottomSheet>
+		: null;
 }
 
 function ExpeditionMenu({
@@ -214,6 +268,9 @@ function ExpeditionMenu({
 		<ExpeditionDataDetails data={props.data} />
 		<ExpeditionOptions {...props} />
 		{timeLeft}
+		{props.data.type === EXPEDITION_DATA_KINDS.CHOICE && stayCost(props.data) > 0
+			? <Note>{i18n.t("app:expedition.stay.silence", petContext(props.data.data.pet))}</Note>
+			: null}
 	</Screen>;
 }
 
@@ -232,22 +289,35 @@ export function PetExpeditionCollector({
 		answer(index);
 	};
 	const close = (): void => answer(collector.reactions.findIndex(reaction => reaction.type === EXPEDITION_REACTION_KINDS.CANCEL || reaction.type === EXPEDITION_REACTION_KINDS.CLOSE));
+	const [askingToStay, setAskingToStay] = useState(false);
 	if (!isExpeditionCollector(collector.data)) {
 		return null;
 	}
+	const loveLost = stayCost(collector.data);
+	const stay = (): void => {
+		if (loveLost > 0) {
+			setAskingToStay(true);
+			return;
+		}
+		close();
+	};
 	if (collector.data.type === EXPEDITION_DATA_KINDS.PROGRESS) {
 		return <BottomSheet onClose={close}>
 			<ExpeditionInProgress collector={collector} data={collector.data.data} locked={locked} onChoose={choose} />
 			<ReplyCountdown secondsLeft={secondsLeft} />
 		</BottomSheet>;
 	}
-	return <FullScreen onClose={close}>
+	return <FullScreen onClose={stay}>
 		<ExpeditionMenu
 			collector={collector}
 			data={collector.data}
 			locked={locked}
 			onChoose={choose}
+			onStay={stay}
 			secondsLeft={secondsLeft}
 		/>
+		{collector.data.type === EXPEDITION_DATA_KINDS.CHOICE
+			? <StayAtHome pet={collector.data.data.pet} loveLost={loveLost} asked={askingToStay} onBack={(): void => setAskingToStay(false)} onStay={close} />
+			: null}
 	</FullScreen>;
 }

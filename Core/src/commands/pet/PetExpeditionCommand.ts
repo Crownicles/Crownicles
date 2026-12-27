@@ -32,6 +32,7 @@ import {
 import {
 	expeditionStartBlocker, validateExpeditionPrerequisites
 } from "../../core/expeditions/ExpeditionValidation";
+import { getCancellationLoveLost } from "../../core/expeditions/ExpeditionActionHandlers";
 import { applyExpeditionRewards } from "../../core/expeditions/ExpeditionRewardApplicator";
 import { PendingExpeditionsCache } from "../../core/expeditions/PendingExpeditionsCache";
 import { Maps } from "../../core/maps/Maps";
@@ -412,6 +413,7 @@ export default class PetExpeditionCommand {
 			petEntity,
 			expeditions,
 			guildInfo,
+			cancellationLoveLost: await getCancellationLoveLost(player.keycloakId),
 			context
 		}));
 	}

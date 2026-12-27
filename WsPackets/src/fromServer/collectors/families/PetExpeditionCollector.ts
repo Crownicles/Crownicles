@@ -15,6 +15,9 @@ declare module "../ReactionCollectorProtocol" {
 
 			/** How many times riskier a trip gets when the pet leaves without all its rations. */
 			noFoodRiskMultiplier?: number;
+
+			/** The love the pet loses if it stays at home; nothing when it is forgiven. Absent from older servers. */
+			cancellationLoveLost?: number;
 		};
 		expeditionProgress: ExpeditionProgress;
 		expeditionFinished: ExpeditionLocation & {

@@ -1364,7 +1364,7 @@ type SheetDismissal = {
  * iOS shows one modal at a time: a window opened while a sheet is still leaving gets lost and leaves an
  * invisible layer swallowing every touch. Given `onDismissed`, the sheet stays mounted until iOS has put it away.
  */
-function useSheetDismissal(expanded: boolean, onDismissed?: () => void): SheetDismissal {
+export function useSheetDismissal(expanded: boolean, onDismissed?: () => void): SheetDismissal {
 	const [closing, setClosing] = useState(false);
 	const [wasExpanded, setWasExpanded] = useState(expanded);
 

@@ -1,6 +1,7 @@
 import {
-	fireEvent, render, screen
+	fireEvent, render, screen, waitFor
 } from "@testing-library/react-native";
+import { Platform } from "react-native";
 import { PetExpeditionCollector } from "@/src/collectors/PetExpeditionCollector";
 import { PetExpeditionOutcome } from "@/src/collectors/PetExpeditionOutcome";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
@@ -29,7 +30,31 @@ const OPTION = {
 	id: "trip", displayDurationMinutes: 120, mapLocationId: 12, locationType: "forest", riskCategory: "moderate", difficultyCategory: "easy", rewardCategory: "meager", foodCost: 3
 };
 
+/** One destination, then the way to leave the pet at home. */
+function choice(cancellationLoveLost?: number): ReactionCollectorCreation {
+	return Object.assign(new ReactionCollectorCreation(), {
+		id: "trip",
+		endTime: Date.now() + 60_000,
+		data: {
+			type: "expeditionChoice",
+			data: {
+				pet: PET, expeditions: [OPTION], hasGuild: true, guildFoodAmount: 4, ...cancellationLoveLost === undefined ? {} : { cancellationLoveLost }
+			}
+		},
+		reactions: [
+			{
+				type: "expeditionSelect", data: { expeditionId: "trip" }
+			},
+			{
+				type: "expeditionCancel", data: {}
+			}
+		]
+	});
+}
+
 describe("expedition collectors", () => {
+	afterEach(() => jest.restoreAllMocks());
+
 	it("shows every destination on one screen and starts only the one picked, on its Core reaction index", async () => {
 		const collector = Object.assign(new ReactionCollectorCreation(), {
 			id: "trip",
@@ -121,6 +146,39 @@ describe("expedition collectors", () => {
 		expect(screen.queryByText("app:expedition.missingRations") !== null).toBe(warned);
 	});
 
+	it.each([
+		{
+			case: "the pet forgives", cancellationLoveLost: 0
+		},
+		{ case: "the server is too old to tell the price" }
+	])("leaves the pet at home at once when $case", async ({ cancellationLoveLost }) => {
+		const onChoose = jest.fn();
+		await render(<PetExpeditionCollector collector={choice(cancellationLoveLost)} onChoose={onChoose} submitting={false} />);
+		expect(screen.queryByText("app:expedition.stay.silence")).toBeNull();
+		await fireEvent.press(screen.getByText("app:expedition.stay.button"));
+		expect(screen.queryByTestId("expedition-stay")).toBeNull();
+		expect(onChoose).toHaveBeenCalledWith(1);
+	});
+
+	it("tells what staying costs before the pet is left at home, and lets the player back to the destinations", async () => {
+		jest.replaceProperty(Platform, "OS", "android");
+		const onChoose = jest.fn();
+		await render(<PetExpeditionCollector collector={choice(15)} onChoose={onChoose} submitting={false} />);
+		expect(screen.getByText("app:expedition.stay.silence")).toBeTruthy();
+		await fireEvent.press(screen.getByText("app:expedition.stay.button"));
+		expect(screen.getByText("app:expedition.stay.title")).toBeTruthy();
+		expect(screen.getByText("−15")).toBeTruthy();
+		expect(onChoose).not.toHaveBeenCalled();
+
+		await fireEvent.press(screen.getByText("app:expedition.stay.back"));
+		await waitFor(() => expect(screen.queryByTestId("expedition-stay")).toBeNull());
+		expect(onChoose).not.toHaveBeenCalled();
+
+		await fireEvent.press(screen.getByText("app:expedition.stay.button"));
+		await fireEvent.press(screen.getByText("app:expedition.stay.confirm"));
+		await waitFor(() => expect(onChoose).toHaveBeenCalledWith(1));
+	});
+
 	it("requires confirmation before recalling a travelling pet", async () => {
 		const collector = Object.assign(new ReactionCollectorCreation(), {
 			id: "trip",
@@ -162,19 +220,19 @@ describe("expedition collectors", () => {
 		await render(<PetExpeditionOutcome outcome={{
 			kind: "cancelled", packet
 		}} onContinue={jest.fn()} />);
-		expect(screen.getByTestId("pet-let-down", { includeHiddenElements: true })).toBeTruthy();
-		expect(screen.getByText("commands:petExpedition.cancelled")).toBeTruthy();
+		expect(screen.getByTestId("pet-sulk", { includeHiddenElements: true })).toBeTruthy();
+		expect(screen.getByText("app:expedition.stayed.sulking.text")).toBeTruthy();
 		expect(screen.getByText("−5")).toBeTruthy();
 	});
 
-	it("only warns about the next cancellations when this one was free", async () => {
+	it("takes it well when the cancellation was free", async () => {
 		const packet = Object.assign(new PetExpeditionCancelRes(), {
 			loveLost: 0, isFreeCancellation: true, pet: PET
 		});
 		await render(<PetExpeditionOutcome outcome={{
 			kind: "cancelled", packet
 		}} onContinue={jest.fn()} />);
-		expect(screen.getByText("commands:petExpedition.freeCancelled")).toBeTruthy();
+		expect(screen.getByText("app:expedition.stayed.forgiven.text")).toBeTruthy();
 		expect(screen.queryByTestId("event-effect")).toBeNull();
 	});
 

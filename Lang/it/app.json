@@ -2165,6 +2165,31 @@
     "confirmKick": "{{member}} non farà più parte di {{guild}}."
   },
   "expedition": {
+    "stay": {
+      "button": "Non partire",
+      "eyebrow": "{{pet}} non vede l'ora",
+      "title_male": "Lasciarlo a casa?",
+      "title_female": "Lasciarla a casa?",
+      "text_male": "Voleva davvero partire. Se rinunciate ora, sarà deluso e vi vorrà un po' meno bene.",
+      "text_female": "Voleva davvero partire. Se rinunciate ora, sarà delusa e vi vorrà un po' meno bene.",
+      "back": "Scegliere una destinazione",
+      "confirm_male": "Lasciarlo a casa",
+      "confirm_female": "Lasciarla a casa",
+      "silence_male": "Senza risposta, {{pet}} resterà a casa e sarà deluso.",
+      "silence_female": "Senza risposta, {{pet}} resterà a casa e sarà delusa."
+    },
+    "stayed": {
+      "sulking": {
+        "title": "{{pet}} tiene il broncio",
+        "text_male": "{{pet}} abbassa la testa e torna nel suo angolo a tenere il broncio.",
+        "text_female": "{{pet}} abbassa la testa e torna nel suo angolo a tenere il broncio."
+      },
+      "forgiven": {
+        "title": "Sarà per un'altra volta",
+        "text_male": "{{pet}} inclina la testa, un po' sorpreso, poi torna accanto a voi.",
+        "text_female": "{{pet}} inclina la testa, un po' sorpresa, poi torna accanto a voi."
+      }
+    },
     "open": "Spedizione",
     "locationName": "{{icon}} {{name}}",
     "destination": "Destinazione",

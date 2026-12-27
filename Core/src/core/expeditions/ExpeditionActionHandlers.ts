@@ -337,6 +337,17 @@ async function handleExpeditionSelectUnderLock(
 }
 
 /**
+ * What leaving the pet at home rather than choosing a destination costs its love, nothing the first time of the week
+ */
+export async function getCancellationLoveLost(keycloakId: string): Promise<number> {
+	const recentCancellations = await crowniclesInstance?.logsDatabase.countExpeditionCancellationsThisWeek(keycloakId) ?? 0;
+	return calculateProgressiveLoveLoss(
+		ExpeditionConstants.LOVE_CHANGES.CANCEL_BEFORE_DEPARTURE_BASE,
+		recentCancellations
+	);
+}
+
+/**
  * Handle expedition cancellation before departure
  */
 export async function handleExpeditionCancel(
@@ -354,15 +365,7 @@ export async function handleExpeditionCancel(
 		return;
 	}
 
-	// Calculate progressive penalty based on recent cancellations
-	const recentCancellations = await crowniclesInstance?.logsDatabase.countExpeditionCancellationsThisWeek(
-		player.keycloakId
-	) ?? 0;
-
-	const loveLost = calculateProgressiveLoveLoss(
-		ExpeditionConstants.LOVE_CHANGES.CANCEL_BEFORE_DEPARTURE_BASE,
-		recentCancellations
-	);
+	const loveLost = await getCancellationLoveLost(player.keycloakId);
 	const loveChange = -loveLost;
 
 	// Log expedition cancellation to database
@@ -374,7 +377,7 @@ export async function handleExpeditionCancel(
 	).then();
 
 	// Determine if this is a free cancellation
-	const isFreeCancellation = recentCancellations === 0;
+	const isFreeCancellation = loveLost === 0;
 
 	// Apply love loss for cancellation (only if not free)
 	if (!isFreeCancellation) {

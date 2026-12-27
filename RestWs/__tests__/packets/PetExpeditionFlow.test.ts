@@ -11,10 +11,10 @@ const OPTION = {id: "exp-one", mapLocationId: 12, locationType: "forest" as cons
 
 describe("pet expeditions over WebSocket", () => {
 	it("keeps selection indexes and gives display categories without internal durations", () => {
-		const source = new ReactionCollectorPetExpeditionChoice({pet: PET, expeditions: [OPTION], hasGuild: true, guildFoodAmount: 10}).creationPacket("exp", 1_900_000_000_000);
+		const source = new ReactionCollectorPetExpeditionChoice({pet: PET, expeditions: [OPTION], hasGuild: true, guildFoodAmount: 10, cancellationLoveLost: 15}).creationPacket("exp", 1_900_000_000_000);
 		const result = mapCollectorCreation(JSON.parse(JSON.stringify(source)));
 		expect(result.reactions).toEqual([{type: "expeditionSelect", data: {expeditionId: "exp-one"}}, {type: "expeditionCancel", data: {}}]);
-		expect(result.data).toMatchObject({type: "expeditionChoice", data: {hasGuild: true, guildFoodAmount: 10, expeditions: [{displayDurationMinutes: 130, foodCost: 3, hasBonusTokens: true}]}});
+		expect(result.data).toMatchObject({type: "expeditionChoice", data: {hasGuild: true, guildFoodAmount: 10, cancellationLoveLost: 15, expeditions: [{displayDurationMinutes: 130, foodCost: 3, hasBonusTokens: true}]}});
 		expect(JSON.stringify(result)).not.toContain("riskRate");
 		expect(JSON.stringify(result)).not.toContain('"durationMinutes"');
 	});

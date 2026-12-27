@@ -2165,6 +2165,31 @@
     "confirmKick": "{{member}} tidak lagi menjadi bagian dari {{guild}}."
   },
   "expedition": {
+    "stay": {
+      "button": "Tidak berangkat",
+      "eyebrow": "{{pet}} sudah tidak sabar",
+      "title_male": "Tinggalkan dia di rumah?",
+      "title_female": "Tinggalkan dia di rumah?",
+      "text_male": "Dia benar-benar ingin pergi. Kalau kamu mundur sekarang, dia akan kecewa dan sedikit kurang menyayangimu.",
+      "text_female": "Dia benar-benar ingin pergi. Kalau kamu mundur sekarang, dia akan kecewa dan sedikit kurang menyayangimu.",
+      "back": "Pilih tujuan",
+      "confirm_male": "Tinggalkan di rumah",
+      "confirm_female": "Tinggalkan di rumah",
+      "silence_male": "Tanpa jawaban, {{pet}} akan tinggal di rumah dan kecewa.",
+      "silence_female": "Tanpa jawaban, {{pet}} akan tinggal di rumah dan kecewa."
+    },
+    "stayed": {
+      "sulking": {
+        "title": "{{pet}} merajuk",
+        "text_male": "{{pet}} menundukkan kepala lalu merajuk di pojokannya.",
+        "text_female": "{{pet}} menundukkan kepala lalu merajuk di pojokannya."
+      },
+      "forgiven": {
+        "title": "Lain kali saja",
+        "text_male": "{{pet}} memiringkan kepala, agak heran, lalu kembali ke sisimu.",
+        "text_female": "{{pet}} memiringkan kepala, agak heran, lalu kembali ke sisimu."
+      }
+    },
     "open": "Ekspedisi",
     "locationName": "{{icon}} {{name}}",
     "destination": "Tujuan",

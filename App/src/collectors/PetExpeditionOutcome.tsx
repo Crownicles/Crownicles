@@ -1,6 +1,9 @@
 import {
 	ReactNode, useState
 } from "react";
+import {
+	Text, View
+} from "react-native";
 import { PetExpeditionResolveRes } from "ws-packets/src/fromServer/pet/PetExpeditionRes";
 import { ExpeditionRewards } from "ws-packets/src/objects/PetExpedition";
 import {
@@ -12,7 +15,7 @@ import {
 	Footer, Note, Screen
 } from "@/src/design/Primitives";
 import {
-	ActionBanner, Effect, EFFECT_TONES, FULL_SCREEN_KINDS, FullScreen, JournalEntry, QuestionSheet, Toast
+	ActionBanner, Effect, EFFECT_TONES, Effects, FULL_SCREEN_KINDS, FullScreen, JournalEntry, QuestionSheet, Toast
 } from "@/src/design/Sections";
 import { BottomSheet } from "@/src/design/BottomSheet";
 import {
@@ -23,12 +26,14 @@ import {
 	ReadingStory, Story
 } from "@/src/design/Story";
 import { Theme } from "@/src/design/Theme";
+import { createStyles } from "@/src/design/ThemeContext";
 import {
 	ExpeditionStarted, ExpeditionStatus
 } from "@/src/components/ExpeditionJourney";
 import {
 	LetDownPet, TriumphantPet
 } from "@/src/components/PetReaction";
+import { SulkingPet } from "@/src/components/SulkingPet";
 import {
 	expeditionLocationName, expeditionPetIcon, expeditionPetName
 } from "@/src/display/PetExpedition";
@@ -44,6 +49,18 @@ import {
 import { i18n } from "@/src/translations/i18n";
 
 const TOAST_EMBLEM_SIZE = 24;
+
+const useStyles = createStyles(colors => ({
+	stayed: {
+		alignItems: "center", gap: Theme.spacing.md, paddingBottom: Theme.spacing.md
+	},
+	stayedTitle: {
+		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.title, color: colors.ink, textAlign: "center"
+	},
+	stayedText: {
+		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.body, lineHeight: Theme.lineHeight.body, color: colors.ink, textAlign: "center"
+	}
+}));
 
 type ResolvedPacket = PetExpeditionResolveRes;
 const EXPEDITION_RESULTS = {
@@ -191,6 +208,26 @@ function ExpeditionLetDown({
 	</JournalEntry>;
 }
 
+/** Left at home, the pet acts out how it takes it, in a few words: the pop-up has already said the price. */
+function ExpeditionStayedHome({
+	packet, play
+}: {
+	packet: Extract<ExpeditionOutcome, { kind: "cancelled" }>["packet"]; play: number;
+}): ReactNode {
+	const styles = useStyles();
+	const forgiving = packet.isFreeCancellation;
+	const mood = forgiving ? "forgiven" : "sulking";
+	const told = {
+		pet: expeditionPetName(packet.pet), context: packet.pet.petSex === "f" ? "female" : "male"
+	};
+	return <View style={styles.stayed}>
+		<SulkingPet emoji={expeditionPetIcon(packet.pet)} play={play} forgiving={forgiving} />
+		<Text style={styles.stayedTitle} accessibilityRole="header">{i18n.t(`app:expedition.stayed.${mood}.title`, told)}</Text>
+		<Effects centered items={loveEffects(-packet.loveLost)} />
+		<Text style={styles.stayedText}>{i18n.t(`app:expedition.stayed.${mood}.text`, told)}</Text>
+	</View>;
+}
+
 type JournalOutcome = Extract<ExpeditionOutcome, { kind: "resolved" | "cancelled" | "recalled" }>;
 type InfoOutcome = Extract<ExpeditionOutcome, { kind: "status" | "started" }>;
 
@@ -247,7 +284,7 @@ function OutcomeJournal({
 		</FullScreen>;
 	}
 	return <BottomSheet onClose={onContinue} onShown={react}>
-		<ExpeditionLetDown outcome={outcome} emblem={emblem} />
+		{outcome.kind === "cancelled" ? <ExpeditionStayedHome packet={outcome.packet} play={play} /> : <ExpeditionLetDown outcome={outcome} emblem={emblem} />}
 		<ActionBanner icon={BookOpen} label={i18n.t("app:common.continue")} onPress={onContinue} />
 	</BottomSheet>;
 }
