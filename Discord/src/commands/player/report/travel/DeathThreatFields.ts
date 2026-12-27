@@ -28,7 +28,7 @@ function addHealthAlertField(travelEmbed: CrowniclesEmbed, packet: CommandReport
 	if (!healthAlert) {
 		return;
 	}
-	const heals = healthAlert.heals ? formatHeals(healthAlert.heals, packet.endMap.id, lng) : [];
+	const heals = formatHeals(healthAlert.heals, packet.endMap.id, lng);
 	if (healthAlert.alert === HEALTH_ALERTS.ONE_HIT) {
 		travelEmbed.addFields({
 			name: i18n.t("commands:report.healthAlert.oneHitTitle", { lng }),

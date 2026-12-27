@@ -20,6 +20,12 @@ import { BlockingUtils } from "../../core/utils/BlockingUtils";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
+/** What holds a player at the place they reached: its event, then the choice of the next road */
+const ARRIVAL_REASONS = [
+	BlockingConstants.REASONS.REPORT,
+	BlockingConstants.REASONS.CHOOSE_DESTINATION
+] as const;
+
 type MapImage = {
 	name: string;
 	fallback?: string;
@@ -88,6 +94,14 @@ function getMapInformation(player: Player, destination: MapLocation, hasArrived:
 	return hasArrived ? arrivedImage(mapLink, departure, destination, language) : roadImage(mapLink, departure, destination, language);
 }
 
+/**
+ * The arrival event restarts the clock on the finished link: until it is answered and the next road chosen, the player still stands at its end
+ * @param player
+ */
+function isStandingAtArrival(player: Player): boolean {
+	return ARRIVAL_REASONS.some(reason => BlockingUtils.isPlayerBlockedWithReason(player.keycloakId, reason));
+}
+
 export class MapCommand {
 	@commandRequires(CommandMapPacketReq, {
 		action: BLOCKABLE_ACTIONS.CONSULT,
@@ -96,9 +110,7 @@ export class MapCommand {
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
 	async execute(response: CrowniclesPacket[], player: Player, packet: CommandMapPacketReq): Promise<void> {
-		// The arrival event restarts the clock on the finished link: while the next road is chosen, the player still stands at its end.
-		const hasArrived = Maps.isArrived(player, new Date())
-			|| BlockingUtils.isPlayerBlockedWithReason(player.keycloakId, BlockingConstants.REASONS.CHOOSE_DESTINATION);
+		const hasArrived = Maps.isArrived(player, new Date()) || isStandingAtArrival(player);
 		const destinationMap = player.getDestination()!;
 
 		const mapInformation = getMapInformation(player, destinationMap, hasArrived, packet.language);
