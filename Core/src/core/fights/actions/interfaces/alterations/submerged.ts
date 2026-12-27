@@ -20,7 +20,6 @@ const use: FightAlterationFunc = (affected, fightAlteration, _opponent, _turn) =
 	const result = defaultFightAlterationResult();
 
 	if (affected.alterationTurn > turnsToHeal) {
-		affected.removeSpeedModifiers(fightAlteration);
 		if (RandomUtils.crowniclesRandom.bool(0.6)) {
 			affected.newAlteration(FightAlterationDataController.instance.getById(FightAlterations.SOAKED)!);
 			return defaultHealFightAlterationResult(affected);
