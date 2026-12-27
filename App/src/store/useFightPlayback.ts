@@ -78,7 +78,10 @@ function readingDuration(record: FightLogRecord | undefined, speed: FightSpeed):
 	if (!record) {
 		return 0;
 	}
-	const length = fightBlow(record).outcome?.length ?? 0;
+	const {
+		story, outcome
+	} = fightBlow(record);
+	const length = (story?.length ?? 0) + (outcome?.length ?? 0);
 	const duration = Math.max(minimumReading(record), Math.min(READING_TIME.MAXIMUM_MS, length * READING_TIME.MS_PER_CHARACTER));
 	return speed === FIGHT_SPEEDS.FAST ? duration / READING_TIME.FAST_DIVISOR : duration;
 }

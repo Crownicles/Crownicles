@@ -1,7 +1,7 @@
 import { FightLogRecord } from "@/src/store/FightStore";
 import { FightLogEntry } from "ws-packets/src/objects/Fight";
 import {
-	fightBlow, fightVictim
+	fightBlow, fightExchanges, fightVictim
 } from "@/src/display/FightExchange";
 import { fightConsequences } from "@/src/display/Fight";
 import { fightCue } from "@/src/display/FightMotion";
@@ -49,10 +49,13 @@ describe("what a blow is told as", () => {
 		});
 		expect(fightVictim(fightCue(heal.entry))).toBeNull();
 	});
-	it("says a miss in a word, with no number", () => {
+	it("tells a miss with its sentence, with no number nor word on top", () => {
 		expect(fightBlow(record({ status: "missed" }))).toMatchObject({
-			figure: null, outcome: "app:battle.missed"
+			figure: null, story: "Commands:fight.actions.attacksResults.missed.0", outcome: null
 		});
+	});
+	it("tells a plain hit with its name alone", () => {
+		expect(fightBlow(record({ fightActionEffectDealt: { damages: 23 } })).story).toBeNull();
 	});
 	it("does not call missed an attack that merely went badly", () => {
 		const weak = record({
@@ -82,6 +85,9 @@ describe("what a blow is told as", () => {
 			}
 		});
 		expect(fightVictim(fightCue(poison.entry))).toBe("opponent");
+
+		// On the side of the fighter across, the sentence has to say whom it is about.
+		expect(fightBlow(poison).story).toBe("app:battle.story.sentence");
 	});
 	it("keeps a state that costs nothing on the side of its bearer", () => {
 		expect(fightBlow(record({
@@ -101,5 +107,50 @@ describe("what a blow is told as", () => {
 		expect(fightBlow(record(critical, {
 			before: 0, after: 0
 		})).emphasis).toBe("critical");
+	});
+});
+
+describe("the thread of a fight", () => {
+	it("is cut at each action of the player, with the turn it began on", () => {
+		const at = (sequence: number, numberOfTurn: number, entry: Partial<FightLogEntry>): FightLogRecord => {
+			const played = record(entry, {
+				before: 80, after: 80
+			});
+			return {
+				...played,
+				sequence,
+				before: played.before && {
+					...played.before, numberOfTurn
+				}
+			};
+		};
+		const theirs = { fighter: { isSelf: false } };
+		const poison = {
+			fightActionId: "poisoned", status: "active"
+		};
+		expect(fightExchanges([
+			at(1, 1, theirs),
+			at(2, 2, {}),
+			at(3, 3, theirs),
+			at(4, 4, poison),
+			at(5, 4, {}),
+			at(6, 6, {
+				fightActionId: "outOfBreath", status: "active"
+			})
+		]).map(({
+			turn, records
+		}) => [turn, records.map(({ sequence }) => sequence)])).toEqual([
+			[1, [1]],
+			[
+				2, [
+					2,
+					3,
+					4
+				]
+			],
+			[4, [5]],
+			[6, [6]]
+		]);
+		expect(fightExchanges([])).toEqual([]);
 	});
 });

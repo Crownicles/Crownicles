@@ -14,6 +14,7 @@ import { fightAffectionShare } from "@/src/display/FightAffections";
 import { joinFacts } from "@/src/display/Facts";
 import { petName } from "@/src/display/PetDisplay";
 
+const PLAIN_STATUS = "normal";
 const DESCRIPTIVE_STATUSES = new Set([
 	"new",
 	"active",
@@ -231,14 +232,22 @@ function executedActionId(entry: FightLogEntry): string {
 function attackResult(entry: FightLogEntry, seed: number): string {
 	const actionId = executedActionId(entry);
 	const attack = fightActionName(actionId);
-	const status = entry.status ?? "normal";
+	const status = entry.status ?? PLAIN_STATUS;
 	const variants = i18n.tArray(`commands:fight.actions.attacksResults.${status}`);
 	if (!variants.length) {
 		return i18n.t("app:battle.story.generic", { attack });
 	}
 	return i18n.t(`commands:fight.actions.attacksResults.${status}.${Math.abs(seed) % variants.length}`, {
-		attack, article: i18n.t(`models:fight_actions.${actionId}.article`, { defaultValue: "" })
+		attack: `**${attack}**`, article: i18n.t(`models:fight_actions.${actionId}.article`, { defaultValue: "" })
 	});
+}
+
+/** The sentence of an attack which did not simply hit; none for a status the game has no sentence for. */
+function remarkableResult(entry: FightLogEntry, seed: number): string {
+	const status = entry.status ?? PLAIN_STATUS;
+	return status !== PLAIN_STATUS && i18n.tArray(`commands:fight.actions.attacksResults.${status}`).length > 0
+		? attackResult(entry, seed)
+		: "";
 }
 
 /** What the game has to say about this action beyond its name and outcome; empty for a plain hit or miss. */
@@ -280,6 +289,11 @@ export function fightEntryTitle(entry: FightLogEntry): string {
 		});
 }
 
+/** The name of an event in the thread: a pet goes by its own. */
+export function blowName(entry: FightLogEntry): string {
+	return entry.pet ? petName(entry.pet) : fightEntryTitle(entry);
+}
+
 /** Before the first turn, an affection sets the state its bearer starts in, unless their weapon keeps it away. */
 function startingStateNarrative(entry: FightLogEntry): string | null {
 	if (!entry.affectionStartingState) {
@@ -303,16 +317,23 @@ export function fightNarrative(entry: FightLogEntry, seed = 0): string {
 	});
 }
 
-/** The story only when it teaches something: a plain hit or miss is already said by its name and badge. */
-export function fightStory(entry: FightLogEntry): string | null {
+/**
+ * What a bubble says instead of a mere name, in the words of the journal: a critical, a failure, a pet, a state, or what an
+ * attack has of its own. A plain hit has nothing to add. The side of the bubble tells who acts; when it is not the side of
+ * the fighter the sentence is about, the sentence names them.
+ */
+export function fightStory(entry: FightLogEntry, seed: number, named: boolean): string | null {
 	const startingState = startingStateNarrative(entry);
 	if (startingState) {
 		return startingState;
 	}
-	const action = descriptiveAction(entry);
-	return action
+	const action = descriptiveAction(entry) || remarkableResult(entry, seed);
+	if (!action) {
+		return null;
+	}
+	return named
 		? i18n.t("app:battle.story.sentence", {
 			fighter: narrativeActor(entry), action
 		})
-		: null;
+		: capitalized(action);
 }

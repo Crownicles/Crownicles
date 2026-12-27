@@ -352,13 +352,14 @@ describe("live battle presentation", () => {
 			});
 		};
 
-		it("adds a bubble per event on the side of whoever caused it, from the player's last move on", async () => {
+		it("keeps a bubble per event of the whole fight, on the side of whoever caused it", async () => {
 			await render(<FightLiveView fight={{
 				...battle(), logs, playedSequence: 4
 			}} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
 
 			// The poison bites the player: it is the opponent's doing.
 			const [
+				earlier,
 				attack,
 				bite,
 				...othersMine
@@ -371,14 +372,16 @@ describe("live battle presentation", () => {
 			expect([...othersMine, ...othersTheirs]).toHaveLength(0);
 			expect(attack).toHaveStyle({ alignSelf: "flex-end" });
 			expect(critical).toHaveStyle({ alignSelf: "flex-start" });
+			expect(within(earlier).getByText("Models:fight_actions.simpleAttack.name")).toBeTruthy();
 			expect(within(poison).getByText("Models:fight_actions.poisoned.name")).toBeTruthy();
+			expect(screen.getAllByText("app:battle.shortTurn")).toHaveLength(2);
 			expect(within(attack).getByText("40")).toBeTruthy();
 			expect(within(bite).getByText("Milo")).toBeTruthy();
 			expect(within(critical).getByText("60")).toBeTruthy();
-			expect(within(critical).getByText("app:battle.criticalHit")).toBeTruthy();
+			expect(within(critical).getByText("Commands:fight.actions.attacksResults.critical.0")).toBeTruthy();
+			expect(critical.props.accessibilityLabel).toContain("app:battle.criticalHit");
 			expect(within(critical).getByText("app:battle.opponentRecoil")).toBeTruthy();
 			expect(critical.props.accessibilityLabel).toContain("app:battle.target.self");
-			expect(screen.queryByText("Models:fight_actions.simpleAttack.name")).toBeNull();
 			expect(screen.getByText("app:battle.acting.opponentAttacks")).toBeTruthy();
 		});
 		it("keeps the exchange on screen while the player chooses, as soon as it has been told", async () => {
@@ -395,7 +398,7 @@ describe("live battle presentation", () => {
 				await act(() => jest.advanceTimersByTime(6500));
 			}
 			expect(screen.getByText("app:battle.yourTurn")).toBeTruthy();
-			expect(screen.getAllByTestId(/^fight-bubble-(self|opponent)$/)).toHaveLength(4);
+			expect(screen.getAllByTestId(/^fight-bubble-(self|opponent)$/)).toHaveLength(5);
 			await fireEvent.press(screen.getByRole("button", { name: "models:fight_actions.simpleAttack.name" }));
 			expect(choose).toHaveBeenCalledWith(0);
 		});

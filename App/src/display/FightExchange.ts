@@ -5,7 +5,7 @@ import {
 import {
 	FIGHT_OUTCOMES, FightCue, FightSide, fightCue
 } from "@/src/display/FightMotion";
-import { storySpans } from "@/src/display/Markdown";
+import { plainStory } from "@/src/display/Markdown";
 import { i18n } from "@/src/translations/i18n";
 
 /** What a blow is remembered for: the screen shakes and slows down on it. */
@@ -31,6 +31,9 @@ export type FightBlow = {
 	minor: boolean;
 	figure: BlowFigure | null;
 	emphasis: FightEmphasis | null;
+
+	/** Its sentence, as the journal tells it; none for a plain hit. */
+	story: string | null;
 
 	/** Said once the blow has landed: a miss, or what it did beyond its number. */
 	outcome: string | null;
@@ -101,12 +104,6 @@ function blowFigure(cue: FightCue, side: FightSide): BlowFigure | null {
 	].find(({ amount }) => amount > 0) ?? null;
 }
 
-function plainText(markdown: string): string {
-	return storySpans(markdown).map(({ text }) => text)
-		.join("")
-		.trim();
-}
-
 /** The effect the number already tells, unless an affection's part in it is still to be said. */
 function toldByFigure(record: FightLogRecord, figure: BlowFigure | null): string | null {
 	const { affectionShares } = record.entry;
@@ -119,30 +116,59 @@ function toldByFigure(record: FightLogRecord, figure: BlowFigure | null): string
 	return affectionShares?.damages ? null : "opponent-damages";
 }
 
-function blowOutcome(record: FightLogRecord, cue: FightCue, figure: BlowFigure | null): string | null {
+/** A sign stays on the line of its figure: phones break a line after a hyphen, not after a minus. */
+function unbrokenFigures(text: string): string {
+	return text.replaceAll(/ (?<sign>[+\-]) (?=\d)/gu, (_match, sign: string) => `\u00a0${sign === "-" ? "\u2212" : sign}\u00a0`);
+}
+
+/** What the number and the sentence leave to be said: a miss nothing tells, or what the blow did beyond its number. */
+function blowOutcome(record: FightLogRecord, cue: FightCue, figure: BlowFigure | null, story: string | null): string | null {
 	if (cue.missed) {
-		return i18n.t(cue.outcome === FIGHT_OUTCOMES.FIZZLED ? "app:battle.noEffect" : "app:battle.missed");
+		return story ? null : i18n.t(cue.outcome === FIGHT_OUTCOMES.FIZZLED ? "app:battle.noEffect" : "app:battle.missed");
 	}
 	const told = toldByFigure(record, figure);
 	const effects = fightConsequences(record.entry).filter(({ id }) => id !== told);
-	if (effects.length > 0) {
-		return effects.map(({ text }) => plainText(text)).join(" · ");
-	}
-	const story = figure ? null : fightStory(record.entry);
-	return story ? plainText(story) : null;
+	return effects.length > 0 ? effects.map(({ text }) => unbrokenFigures(plainStory(text).trim())).join(" · ") : null;
 }
 
 export function fightBlow(record: FightLogRecord): FightBlow {
 	const cue = fightCue(record.entry);
 	const side = blowSide(cue);
 	const figure = blowFigure(cue, side);
+	const story = fightStory(record.entry, record.sequence, (side === "self") !== record.entry.fighter.isSelf);
 	return {
-		side, figure, minor: isMinorEvent(record), emphasis: fightEmphasis(record), outcome: blowOutcome(record, cue, figure)
+		side, figure, story, minor: isMinorEvent(record), emphasis: fightEmphasis(record), outcome: blowOutcome(record, cue, figure, story)
 	};
 }
 
-/** Everything since the player last chose an action, that action included: what they have to know before the next one. */
-export function currentExchange(records: readonly FightLogRecord[]): FightLogRecord[] {
-	const start = records.findLastIndex(record => record.entry.fighter.isSelf && !isMinorEvent(record));
-	return records.slice(Math.max(start, 0));
+/** What the game plays in place of an attack chosen without the breath for it. */
+const OUT_OF_BREATH = "outOfBreath";
+
+/** An action the player chose, even if they had no breath left for it: it opens an exchange. */
+export function isOwnMove(record: FightLogRecord): boolean {
+	const { entry } = record;
+	return entry.fighter.isSelf && (!isMinorEvent(record) || entry.fightActionId === OUT_OF_BREATH);
+}
+
+/** What the player did and all that came of it, until they act again: the last one is what they have to know before choosing. */
+export type FightExchange = {
+
+	/** The turn it began on, when the game said it. */
+	turn: number | undefined; records: FightLogRecord[];
+};
+
+/** The whole fight, cut at each action of the player; what an opponent quicker than them did first stands alone. */
+export function fightExchanges(records: readonly FightLogRecord[]): FightExchange[] {
+	const exchanges: FightExchange[] = [];
+	for (const record of records) {
+		const last = exchanges.at(-1);
+		if (last && !isOwnMove(record)) {
+			last.records.push(record);
+			continue;
+		}
+		exchanges.push({
+			turn: record.before?.numberOfTurn, records: [record]
+		});
+	}
+	return exchanges;
 }

@@ -4,9 +4,7 @@ import {
 import {
 	Pressable, Text, View
 } from "react-native";
-import {
-	Info, Wind
-} from "@/src/design/FightIcons";
+import { Wind } from "@/src/design/FightIcons";
 import {
 	FightFighter, FighterAffection
 } from "ws-packets/src/objects/Fight";
@@ -23,7 +21,7 @@ import {
 	SectionHeader, StoryNote
 } from "@/src/design/Primitives";
 import {
-	alterationSentence, alterationState, fighterDisplayName, fighterSubtitle, fightActionName
+	alterationState, fighterDisplayName, fighterSubtitle, fightActionName
 } from "@/src/display/Fight";
 import { fighterState } from "@/src/display/FightSpeech";
 import { fightVictim } from "@/src/display/FightExchange";
@@ -42,7 +40,10 @@ import {
 	energyColor, GaugeTrack, gaugeRatio
 } from "@/src/components/FightGauge";
 import { FightAnimation } from "@/src/store/useFightAnimation";
-import { FightPortrait } from "@/src/components/FightPortrait";
+import {
+	fighterIcon, FightPortrait
+} from "@/src/components/FightPortrait";
+import { useLargeText } from "@/src/design/useLargeText";
 import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
@@ -69,19 +70,20 @@ const useStyles = createStyles(colors => ({
 	/** The one being hit. */
 	target: { borderColor: colors.red },
 	head: {
-		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
+		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm
 	},
 
 	/** The player faces the opponent: their portrait is on the side of their own bubbles. */
 	headMirrored: { flexDirection: "row-reverse" },
-	identity: {
-		flex: 1, minWidth: 0
-	},
+
+	/** One line for all; in large text the figures go under the name. */
+	headWrapped: { flexWrap: "wrap" },
 	nameRow: {
-		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm
+		flex: 1, minWidth: 0, flexDirection: "row", alignItems: "baseline", gap: 6
 	},
+	nameAlone: { flexBasis: "65%" },
 	name: {
-		flex: 1, fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.sectionHeader, lineHeight: 20, color: colors.ink
+		flexShrink: 1, fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.rowTitle, lineHeight: 20, color: colors.ink
 	},
 	alteration: {
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm, paddingVertical: Theme.spacing.xs, paddingHorizontal: Theme.spacing.sm, borderRadius: Theme.radius / 2, backgroundColor: colors.blueWash
@@ -90,8 +92,8 @@ const useStyles = createStyles(colors => ({
 		flex: 1, fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.ink
 	},
 	alterationName: { fontFamily: Theme.fonts.bold },
-	classLabel: {
-		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: 16, color: colors.muted
+	level: {
+		flexShrink: 0, fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: 16, color: colors.muted
 	},
 	statRow: {
 		flexDirection: "row", justifyContent: "space-around", paddingVertical: Theme.spacing.md, gap: Theme.spacing.md
@@ -106,7 +108,7 @@ const useStyles = createStyles(colors => ({
 		fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.caption, color: colors.muted
 	},
 	liveStats: {
-		flexDirection: "row", gap: Theme.spacing.md, marginTop: 2
+		flexDirection: "row", gap: Theme.spacing.sm
 	},
 	liveStat: {
 		flexDirection: "row", alignItems: "center", gap: 3, minWidth: 0
@@ -186,16 +188,19 @@ function FighterCombatStats({ fighter }: { fighter: FightFighter }): ReactNode {
 	</View>)}</View>;
 }
 
-function FighterIdentity({ fighter }: { fighter: FightFighter }): ReactNode {
+function FighterName({
+	fighter, alone
+}: {
+	fighter: FightFighter; alone: boolean;
+}): ReactNode {
 	const styles = useStyles();
-	const colors = useColors();
-	return <View style={styles.identity}>
-		<View style={styles.nameRow}>
-			<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.name} numberOfLines={1}>{fighterDisplayName(fighter)}</Text>
-			<Info size={15} color={colors.muted} />
-		</View>
-		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.classLabel} numberOfLines={1}>{fighterSubtitle(fighter)}</Text>
-		<FighterCombatStats fighter={fighter} />
+	return <View style={[
+		styles.nameRow,
+		fighter.isSelf && styles.headMirrored,
+		alone && styles.nameAlone
+	]}>
+		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.name} numberOfLines={1}>{fighterDisplayName(fighter)}</Text>
+		{fighter.level === undefined ? null : <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.level} numberOfLines={1}>{i18n.t("app:battle.level", { level: fighter.level })}</Text>}
 	</View>;
 }
 
@@ -229,7 +234,7 @@ function EnergyMeter({
 	</View>;
 }
 
-/** The breath left against its maximum, one notch per point, and what the next turn gives back. */
+/** The breath left against its maximum, one notch per point. What the next turn gives back is told by the details. */
 function BreathMeter({ fighter }: { fighter: FightFighter }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
@@ -246,7 +251,6 @@ function BreathMeter({ fighter }: { fighter: FightFighter }): ReactNode {
 		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.breathValue}>{i18n.t("app:profile.formats.progress", {
 			value: breath, max: maxBreath
 		})}</Text>
-		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.meterSide}>{`+${formatNumber(breathRegen)}`}</Text>
 	</View>;
 }
 
@@ -272,9 +276,12 @@ function FighterStats({
 	fighter: FightFighter; onClose: () => void;
 }): ReactNode {
 	const styles = useStyles();
+	const icon = fighterIcon(fighter);
 	return <QuestionSheet
 		caption={i18n.t("app:arena.details")}
 		title={fighterDisplayName(fighter)}
+		subtitle={fighterSubtitle(fighter)}
+		{...icon ? { emblem: <TwemojiIcon emoji={icon} size={Theme.dimensions.headerIcon} /> } : {}}
 		onClose={onClose}
 	>
 		<View style={styles.statRow}>{COMBAT_STATS.map(({ key }) => <View key={key} style={styles.stat}><TwemojiIcon emoji={AppIcons.getIcon(`unitValues.${key}`)} size={STAT_EMOJI_SIZE} /><Text style={styles.statValue}>{formatNumber(fighter.stats[key])}</Text><Text style={styles.statLabel}>{i18n.t(`app:arena.stats.${key}`)}</Text></View>)}</View>
@@ -288,7 +295,7 @@ function FighterStats({
 				value: fighter.stats.breath, max: fighter.stats.maxBreath
 			})} unit="breath" />
 			<Fact label={i18n.t("app:arena.stats.breathRegen")} value={`+${formatNumber(fighter.stats.breathRegen)}`} unit="breath" />
-			{fighter.alteration ? <Fact label={i18n.t("app:arena.effects.newAlteration")} value={alterationSentence(fighter.alteration)} /> : null}
+			{fighter.alteration ? <Fact label={i18n.t("app:arena.effects.newAlteration")} value={alterationState(fighter.alteration).name} /> : null}
 			{fighter.glory === undefined ? null : <Fact label={i18n.t("app:arena.glory")} value={formatNumber(fighter.glory)} unit="glory" />}
 			{pet ? <Fact label={i18n.t("app:arena.pet")} value={petShortField(pet)} /> : null}
 		</ExpandableList>
@@ -305,6 +312,7 @@ export function FightFighterCard({
 	const styles = useStyles();
 	const [expanded, setExpanded] = useState(false);
 	const compact = useCompactFight();
+	const large = useLargeText();
 	const side = fighter.isSelf ? "self" : "opponent";
 	const targeted = animation.cue !== undefined && fightVictim(animation.cue) === side;
 	return <View testID={`fight-fighter-${side}`} onLayout={(event): void => onHeight(event.nativeEvent.layout.height)}>
@@ -314,9 +322,14 @@ export function FightFighterCard({
 			targeted && styles.target,
 			pressed && styles.pressed
 		]}>
-			<View style={[styles.head, fighter.isSelf && styles.headMirrored]}>
+			<View style={[
+				styles.head,
+				fighter.isSelf && styles.headMirrored,
+				large && styles.headWrapped
+			]}>
 				<FightPortrait fighter={fighter} pet={pet} animation={animation} />
-				<FighterIdentity fighter={fighter} />
+				<FighterName fighter={fighter} alone={large} />
+				<FighterCombatStats fighter={fighter} />
 			</View>
 			<EnergyMeter fighter={fighter} reducedMotion={animation.reducedMotion} />
 			<BreathMeter fighter={fighter} />

@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import {
-	StyleProp, Text, TextStyle, View
+	StyleProp, Text, TextProps, TextStyle, View
 } from "react-native";
 import {
 	PaletteColor, Theme
@@ -39,15 +39,19 @@ const CHIP_TONES = {
 } as const satisfies Record<string, PaletteColor>;
 
 export function FightNarrative({
-	children, style, numberOfLines
-}: {
-	children: string; style?: StyleProp<TextStyle>; numberOfLines?: number;
+	children, style, strongStyle, maxFontSizeMultiplier
+}: Pick<TextProps, "maxFontSizeMultiplier"> & {
+	children: string;
+	style?: StyleProp<TextStyle>;
+
+	/** On a ground of its own, the words that stand out take its colour too. */
+	strongStyle?: StyleProp<TextStyle>;
 }): ReactNode {
 	const styles = useStyles();
-	return <Text style={style} numberOfLines={numberOfLines}>{storySpans(children).map(span => <Text key={span.id} style={[
-		span.strong && styles.strong,
+	return <Text style={style} maxFontSizeMultiplier={maxFontSizeMultiplier}>{storySpans(children).map(span => <Text key={span.id} style={[
+		span.strong && (strongStyle ?? styles.strong),
 		span.emphasis && styles.emphasis,
-		span.code && styles.code
+		span.code && (strongStyle ?? styles.code)
 	]}>{span.text}</Text>)}</Text>;
 }
 

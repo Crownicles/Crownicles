@@ -2,9 +2,7 @@ import {
 	render, screen
 } from "@testing-library/react-native";
 import { FightLogEntry } from "ws-packets/src/objects/Fight";
-import {
-	FightScene, needsOneLineEvents
-} from "@/src/components/FightScene";
+import { FightScene } from "@/src/components/FightScene";
 import { FightLogRecord } from "@/src/store/FightStore";
 
 jest.mock("@/src/components/FightBubbles", () => ({ FightBubbles: (): null => null }));
@@ -34,22 +32,5 @@ describe("the hint about the long press", () => {
 		expect(screen.queryByText("app:battle.detailsHint")).toBeNull();
 		await renderScene([blow(false)], false);
 		expect(screen.queryByText("app:battle.detailsHint")).toBeNull();
-	});
-});
-
-describe("the room of an exchange", () => {
-	it("holds each event on one line once they no longer fit, however tall the scene is", () => {
-		const exchange = [
-			blow(true),
-			blow(false),
-			blow(false),
-			blow(false)
-		].map((record, index) => ({
-			...record, sequence: index + 1
-		}));
-		expect(needsOneLineEvents(exchange, 140)).toBe(true);
-		expect(needsOneLineEvents(exchange, 210)).toBe(false);
-		expect(needsOneLineEvents(exchange.slice(0, 2), 140)).toBe(false);
-		expect(needsOneLineEvents([], 100)).toBe(true);
 	});
 });

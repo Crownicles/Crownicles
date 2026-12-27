@@ -12,8 +12,8 @@ export type FightStageLayout = {
 	}>;
 };
 
-export const FIGHTER_CARD_PADDING = 12;
-export const PORTRAIT_SIZE = 52;
+export const FIGHTER_CARD_PADDING = 10;
+export const PORTRAIT_SIZE = 30;
 
 /** Which way each fighter looks along the screen: the player to the left, towards the opponent. */
 export const FACING = {

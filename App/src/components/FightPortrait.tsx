@@ -22,20 +22,20 @@ import {
 
 const useStyles = createStyles(colors => ({
 	portrait: {
-		width: PORTRAIT_SIZE, height: PORTRAIT_SIZE, alignItems: "center", justifyContent: "center", borderRadius: Theme.radius, backgroundColor: colors.paper
+		width: PORTRAIT_SIZE, height: PORTRAIT_SIZE, alignItems: "center", justifyContent: "center", borderRadius: Theme.radius / 2, backgroundColor: colors.paper
 	},
 	fallen: {
 		opacity: 0.45, transform: [{ rotate: "80deg" }]
 	},
 	pet: {
-		position: "absolute", right: -7, bottom: -5, borderRadius: 12, backgroundColor: colors.paper, padding: 3, borderWidth: 1, borderColor: colors.line
+		position: "absolute", right: -7, bottom: -5, borderRadius: 9, backgroundColor: colors.paper, padding: 2, borderWidth: 1, borderColor: colors.line
 	}
 }));
 
-const FIGHTER_EMOJI_SIZE = 34;
-const COMPANION_EMOJI_SIZE = 15;
+const FIGHTER_EMOJI_SIZE = 24;
+const COMPANION_EMOJI_SIZE = 11;
 
-function fighterIcon(fighter: FightFighter): string | null {
+export function fighterIcon(fighter: FightFighter): string | null {
 	if (fighter.monsterId) {
 		return AppIcons.getIconOrNull(`monsters.${fighter.monsterId}`);
 	}

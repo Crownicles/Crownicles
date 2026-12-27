@@ -1,11 +1,11 @@
 import { FightFighter } from "ws-packets/src/objects/Fight";
 import { joinFacts } from "@/src/display/Facts";
 import {
-	alterationSentence, fightEntryTitle
+	alterationSentence, blowName
 } from "@/src/display/Fight";
 import { fightBlow } from "@/src/display/FightExchange";
 import { formatNumber } from "@/src/display/Amounts";
-import { petName } from "@/src/display/PetDisplay";
+import { plainStory } from "@/src/display/Markdown";
 import type { FightLogRecord } from "@/src/store/FightStore";
 import { i18n } from "@/src/translations/i18n";
 
@@ -31,12 +31,11 @@ export function fighterState({
 /** What just happened, whose doing it is and whose energy it moved. */
 export function spokenBlow(record: FightLogRecord, opponentName: string): string {
 	const {
-		side, figure, outcome
+		side, figure, outcome, story
 	} = fightBlow(record);
 	const nameOf = (fighter: typeof side): string => fighter === "self" ? i18n.t("app:arena.you") : opponentName;
-	const { pet } = record.entry;
 	return joinFacts([
-		`${nameOf(side)} : ${pet ? petName(pet) : fightEntryTitle(record.entry)}`,
+		`${nameOf(side)} : ${story ? plainStory(story) : blowName(record.entry)}`,
 		figure && `${nameOf(figure.side)} ${figure.gain ? "+" : "−"}${formatNumber(figure.amount)} ${i18n.t("app:arena.energy")}`,
 		outcome
 	]);

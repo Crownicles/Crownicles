@@ -1,26 +1,29 @@
 import {
-	ReactNode, useEffect, useRef, useState
+	Fragment, memo, ReactNode, useEffect, useRef, useState
 } from "react";
 import {
-	Animated, Easing, ScrollView, ScrollViewInstance, StyleProp, Text, View, ViewStyle
+	Animated, Easing, NativeScrollEvent, NativeSyntheticEvent, ScrollView, ScrollViewInstance, StyleProp, StyleSheet, Text, View, ViewStyle
 } from "react-native";
 import { FightLogRecord } from "@/src/store/FightStore";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import {
 	FIXED_FRAME_TEXT_SCALE, Theme
 } from "@/src/design/Theme";
+import { PageFade } from "@/src/design/PageFade";
 import { createStyles } from "@/src/design/ThemeContext";
+import { useLargeText } from "@/src/design/useLargeText";
 import { FightEventIcon } from "@/src/components/FightDetails";
+import { FightNarrative } from "@/src/components/FightNarrative";
 import { formatNumber } from "@/src/display/Amounts";
 import { joinFacts } from "@/src/display/Facts";
-import { fightEntryTitle } from "@/src/display/Fight";
+import { blowName } from "@/src/display/Fight";
 import {
-	BlowFigure, FightBlow, FightEmphasis, fightBlow
+	BlowFigure, FightBlow, FightEmphasis, FightExchange, FIGHT_EMPHASES, fightBlow, fightExchanges, isOwnMove
 } from "@/src/display/FightExchange";
 import {
 	fightCue, FightSide
 } from "@/src/display/FightMotion";
-import { petName } from "@/src/display/PetDisplay";
+import { plainStory } from "@/src/display/Markdown";
 import { i18n } from "@/src/translations/i18n";
 
 const ENTRANCE = {
@@ -30,8 +33,12 @@ const HIT_POP = {
 	from: 1.35, friction: 5, tension: 140
 } as const;
 const EMBLEM = {
-	loud: 32, major: 25, minor: 20
+	major: 24, minor: 20
 } as const;
+
+/** Closer than this to its end, the thread is read from its end. */
+const AT_END = 24;
+const FADE_HEIGHT = 22;
 
 /** The corner a bubble speaks from stays sharp. */
 const TAIL_RADIUS = 5;
@@ -40,14 +47,25 @@ const EMPHASIS_LABELS: Readonly<Record<FightEmphasis, string>> = {
 };
 
 const useStyles = createStyles(colors => ({
-	list: {
+	thread: {
 		flex: 1, alignSelf: "stretch"
 	},
 	content: {
-		flexGrow: 1, justifyContent: "center", gap: 5, paddingVertical: Theme.spacing.xs
+		flexGrow: 1, justifyContent: "flex-end", gap: 5, paddingVertical: Theme.spacing.xs
+	},
+
+	/** Within a page which scrolls already. */
+	laidOut: {
+		alignSelf: "stretch", gap: 5
+	},
+	fade: {
+		position: "absolute", top: 0, left: 0, right: 0, height: FADE_HEIGHT, transform: [{ rotate: "180deg" }]
+	},
+	turn: {
+		alignSelf: "center", paddingTop: Theme.spacing.xs, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, lineHeight: 16, color: colors.muted, fontVariant: ["tabular-nums"]
 	},
 	bubble: {
-		maxWidth: "94%", flexDirection: "row", alignItems: "center", gap: 10, minHeight: 38, paddingVertical: Theme.spacing.xs, paddingHorizontal: Theme.spacing.md, borderRadius: 18
+		maxWidth: "94%", flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm, minHeight: 36, paddingVertical: Theme.spacing.xs, paddingHorizontal: Theme.spacing.md, borderRadius: 18
 	},
 	self: {
 		alignSelf: "flex-end", borderBottomRightRadius: TAIL_RADIUS, backgroundColor: colors.blueWash
@@ -56,25 +74,19 @@ const useStyles = createStyles(colors => ({
 		alignSelf: "flex-start", borderBottomLeftRadius: TAIL_RADIUS, backgroundColor: colors.redWash
 	},
 	minor: {
-		minHeight: 28, paddingVertical: 2, borderRadius: Theme.radius
-	},
-	loud: { minHeight: 56 },
-
-	/** One line per event, when the stage has little room. */
-	tight: {
-		minHeight: 28, paddingVertical: 2, borderRadius: Theme.radius
+		minHeight: 28, paddingVertical: 3, borderRadius: Theme.radius
 	},
 	loudSelf: { backgroundColor: colors.blueInk },
 	loudOpponent: { backgroundColor: colors.redInk },
-	pastIcon: { opacity: 0.6 },
+	stepsBack: { opacity: 0.6 },
 	body: { flexShrink: 1 },
-	bodyTight: {
-		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm
-	},
 	title: {
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.bodySmall, lineHeight: 17, flexShrink: 1, color: colors.ink
 	},
-	pastTitle: { color: colors.muted },
+	story: {
+		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.bodySmall, lineHeight: 17, flexShrink: 1, color: colors.ink
+	},
+	past: { color: colors.muted },
 	emphasis: {
 		fontFamily: Theme.fonts.extraBold, fontSize: 17, lineHeight: 20, flexShrink: 0, textTransform: "uppercase"
 	},
@@ -90,9 +102,6 @@ const useStyles = createStyles(colors => ({
 	numberMinor: {
 		fontSize: 19, lineHeight: 22
 	},
-	numberLoud: {
-		fontSize: 36, lineHeight: 41
-	},
 	loss: { color: colors.redInk },
 	gain: { color: colors.greenInk }
 }));
@@ -103,11 +112,20 @@ function figureLabel({
 	return gain ? `+${formatNumber(amount)}` : formatNumber(amount);
 }
 
+type BubbleTone = {
+
+	/** Filled with colour, for a blow to remember. */
+	loud: boolean;
+
+	/** From an earlier exchange: it steps back. */
+	past: boolean;
+};
+
 /** Bursts in as the blow lands; one already told is simply there. */
 function HitNumber({
-	figure, small, loud, settled
+	figure, small, tone, settled
 }: {
-	figure: BlowFigure; small: boolean; loud: boolean; settled: boolean;
+	figure: BlowFigure; small: boolean; tone: BubbleTone; settled: boolean;
 }): ReactNode {
 	const styles = useStyles();
 	const still = useReducedMotion();
@@ -120,10 +138,10 @@ function HitNumber({
 	return <Animated.Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} testID="fight-bubble-number" style={[
 		styles.number,
 		small && styles.numberMinor,
-		loud && !small && styles.numberLoud,
 		figure.gain && styles.gain,
 		!figure.gain && figure.side === "self" && styles.loss,
-		loud && styles.onColour,
+		tone.loud && styles.onColour,
+		tone.past && styles.stepsBack,
 		{ transform: [{ scale: pop }] }
 	]}>{figureLabel(figure)}</Animated.Text>;
 }
@@ -139,51 +157,44 @@ function aimedAt(record: FightLogRecord, opponentName: string): string | null {
 	return target === "self" ? i18n.t("app:battle.target.self") : i18n.t("app:battle.target.opponent", { name: opponentName });
 }
 
-type BubbleContext = {
-	opponentName: string; tight: boolean;
-};
 type BubbleTexts = {
-	title: string; emphasis: string | null; detail: string | null;
+
+	/** The name of the event, which its sentence replaces once it has landed. */
+	title: string | null;
+	story: string | null;
+	knockout: boolean;
+	detail: string | null;
 };
 
-function bubbleTexts(record: FightLogRecord, blow: FightBlow, {
-	landed, opponentName, tight
-}: BubbleContext & { landed: boolean }): BubbleTexts {
-	const { pet } = record.entry;
-	const outcome = landed ? blow.outcome : null;
-	const detail = blow.minor ? outcome : outcome ?? aimedAt(record, opponentName);
-	return {
-		title: pet ? petName(pet) : fightEntryTitle(record.entry),
-		emphasis: landed && blow.emphasis ? i18n.t(EMPHASIS_LABELS[blow.emphasis]) : null,
+function bubbleTexts(record: FightLogRecord, blow: FightBlow, landed: boolean, opponentName: string): BubbleTexts {
+	const story = landed ? blow.story : null;
+	const { usedFightActionId } = record.entry;
 
-		// On a single line, the number says enough; without one, the words are all there is.
-		detail: tight && blow.figure ? null : detail
+	// The sentence only knows the action really played, not the one the fighter had chosen.
+	const substituted = usedFightActionId !== undefined && usedFightActionId !== record.entry.fightActionId;
+	return {
+		title: story && !substituted ? null : blowName(record.entry),
+		story,
+		knockout: landed && blow.emphasis === FIGHT_EMPHASES.KNOCKOUT,
+		detail: landed ? blow.outcome : blow.minor ? null : aimedAt(record, opponentName)
 	};
 }
 
 function BubbleBody({
-	texts, loud, current, tight
+	texts, tone
 }: {
-	texts: BubbleTexts; loud: boolean; current: boolean; tight: boolean;
+	texts: BubbleTexts; tone: BubbleTone;
 }): ReactNode {
 	const styles = useStyles();
-	const onColour = loud && styles.onColour;
-	return <View style={[styles.body, tight && styles.bodyTight]}>
-		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[
-			styles.title,
-			!current && styles.pastTitle,
-			onColour
-		]} numberOfLines={1}>{texts.title}</Text>
-		{texts.emphasis ? <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[styles.emphasis, onColour]} numberOfLines={1}>{texts.emphasis}</Text> : null}
-		{texts.detail ? <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[styles.detail, onColour]} numberOfLines={current && !tight ? 2 : 1}>{texts.detail}</Text> : null}
+	const colour = tone.loud ? styles.onColour : tone.past && styles.past;
+	return <View style={styles.body}>
+		{texts.title ? <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[styles.title, colour]} numberOfLines={1}>{texts.title}</Text> : null}
+		{texts.story
+			? <FightNarrative maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[styles.story, colour]} strongStyle={[styles.title, colour]}>{texts.story}</FightNarrative>
+			: null}
+		{texts.knockout ? <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[styles.emphasis, colour]} numberOfLines={1}>{i18n.t(EMPHASIS_LABELS.knockout)}</Text> : null}
+		{texts.detail ? <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[styles.detail, tone.loud && styles.onColour]}>{texts.detail}</Text> : null}
 	</View>;
-}
-
-function emblemSize(minor: boolean, loud: boolean): number {
-	if (loud) {
-		return EMBLEM.loud;
-	}
-	return minor ? EMBLEM.minor : EMBLEM.major;
 }
 
 const SIDE_STYLES = {
@@ -197,18 +208,13 @@ const SIDE_STYLES = {
 
 function bubbleStyle(styles: ReturnType<typeof useStyles>, {
 	side, minor
-}: FightBlow, {
-	loud, tight
-}: {
-	loud: boolean; tight: boolean;
-}): StyleProp<ViewStyle> {
+}: FightBlow, loud: boolean): StyleProp<ViewStyle> {
 	const tint = SIDE_STYLES[side];
 	return [
 		styles.bubble,
 		minor && styles.minor,
 		styles[tint.quiet],
-		loud && [styles.loud, styles[tint.loud]],
-		tight && styles.tight
+		loud && styles[tint.loud]
 	];
 }
 
@@ -223,40 +229,49 @@ function useEntrance(settled: boolean): Animated.Value {
 	return shown;
 }
 
+/** Its side and its colour say on whom it lands, and how hard; a screen reader has only the words. */
+function spokenBubble({
+	record, blow, texts, figure, opponentName
+}: {
+	record: FightLogRecord; blow: FightBlow; texts: BubbleTexts; figure: BlowFigure | null; opponentName: string;
+}): string {
+	const target = blow.minor ? null : aimedAt(record, opponentName);
+	return joinFacts([
+		texts.title,
+		texts.story && plainStory(texts.story),
+		target,
+		figure && blow.emphasis && i18n.t(EMPHASIS_LABELS[blow.emphasis]),
+		texts.detail === target ? null : texts.detail,
+		figure && figureLabel(figure)
+	]);
+}
+
+type BubbleProps = {
+	record: FightLogRecord; landed: boolean; past: boolean; opponentName: string;
+};
+
 /** One event, on the side of whoever caused it. A critical or the last blow fills it with colour. */
-function Bubble({
-	record, landed, current, opponentName, tight
-}: BubbleContext & {
-	record: FightLogRecord; landed: boolean; current: boolean;
-}): ReactNode {
+function BubbleOf({
+	record, landed, past, opponentName
+}: BubbleProps): ReactNode {
 	const styles = useStyles();
 	const still = useReducedMotion();
 	const [settled] = useState(landed);
 	const shown = useEntrance(still || settled);
 	const blow = fightBlow(record);
-	const texts = bubbleTexts(record, blow, {
-		landed, opponentName, tight
-	});
-	const loud = texts.emphasis !== null;
-
-	// Its side and its colour say on whom it lands; a screen reader has only the words.
-	const target = blow.minor ? null : aimedAt(record, opponentName);
-	const small = blow.minor || tight;
+	const texts = bubbleTexts(record, blow, landed, opponentName);
+	const tone: BubbleTone = {
+		loud: landed && !past && blow.emphasis !== null, past
+	};
 	const figure = landed ? blow.figure : null;
 	return <Animated.View
 		accessible
-		accessibilityLabel={joinFacts([
-			texts.title,
-			target,
-			texts.emphasis,
-			texts.detail === target ? null : texts.detail,
-			figure && figureLabel(figure)
-		])}
+		accessibilityLabel={spokenBubble({
+			record, blow, texts, figure, opponentName
+		})}
 		testID={`fight-bubble-${blow.side}`}
 		style={[
-			bubbleStyle(styles, blow, {
-				loud, tight
-			}),
+			bubbleStyle(styles, blow, tone.loud),
 			{
 				opacity: shown,
 				transform: [
@@ -267,37 +282,103 @@ function Bubble({
 			}
 		]}
 	>
-		<View style={!current && !loud && styles.pastIcon}><FightEventIcon entry={record.entry} size={emblemSize(small, loud && !tight)} /></View>
-		<BubbleBody texts={texts} loud={loud} current={current} tight={tight} />
-		{figure ? <HitNumber figure={figure} small={small} loud={loud} settled={settled} /> : null}
+		<View style={past && styles.stepsBack}><FightEventIcon entry={record.entry} size={blow.minor ? EMBLEM.minor : EMBLEM.major} /></View>
+		<BubbleBody texts={texts} tone={tone} />
+		{figure ? <HitNumber figure={figure} small={blow.minor} tone={tone} settled={settled} /> : null}
 	</Animated.View>;
 }
 
-/** The exchange as a conversation: the player's doings on the right, the opponent's on the left, the latest at the bottom. */
-export function FightBubbles({
-	records, landed, playing, ...context
-}: BubbleContext & {
+/** A long fight keeps its bubbles: only those which change are drawn again. */
+const Bubble = memo(BubbleOf);
+
+type ThreadProps = {
 	records: FightLogRecord[];
 	landed: boolean;
+	opponentName: string;
+};
 
-	/** An event is being played: those before it step back. */
-	playing: boolean;
+function Exchange({
+	exchange, past, last, landed, opponentName
+}: Omit<ThreadProps, "records"> & {
+	exchange: FightExchange; past: boolean; last: FightLogRecord | undefined;
 }): ReactNode {
 	const styles = useStyles();
-	const scroll = useRef<ScrollViewInstance>(null);
-	const last = records.at(-1);
-	return <ScrollView
-		ref={scroll}
-		style={styles.list}
-		contentContainerStyle={styles.content}
-		showsVerticalScrollIndicator={false}
-		onContentSizeChange={(): void => scroll.current?.scrollToEnd({ animated: true })}
-		testID="fight-bubbles"
-	>{records.map(record => <Bubble
+	return <>
+		{exchange.turn === undefined ? null : <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.turn}>{i18n.t("app:battle.shortTurn", { turn: exchange.turn })}</Text>}
+		{exchange.records.map(record => <Bubble
 			key={record.sequence}
 			record={record}
 			landed={landed || record !== last}
-			current={!playing || record === last}
-			{...context}
-		/>)}</ScrollView>;
+			past={past}
+			opponentName={opponentName}
+		/>)}
+	</>;
+}
+
+/** How far from its end the thread was left. */
+function isAtEnd({
+	contentOffset, contentSize, layoutMeasurement
+}: NativeScrollEvent): boolean {
+	return contentSize.height - layoutMeasurement.height - contentOffset.y < AT_END;
+}
+
+/** It follows what happens, but waits for a player who went back up to read. */
+function Thread({
+	ownMoves, ownTurn, children
+}: {
+	ownMoves: number; ownTurn: boolean; children: ReactNode;
+}): ReactNode {
+	const styles = useStyles();
+	const scroll = useRef<ScrollViewInstance>(null);
+	const following = useRef(true);
+	const follow = (): void => {
+		if (following.current) {
+			scroll.current?.scrollToEnd({ animated: true });
+		}
+	};
+	const settle = ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>): void => {
+		following.current = isAtEnd(nativeEvent);
+	};
+
+	// Whatever they were reading, the player needs the latest blows once they play or have to.
+	useEffect(() => {
+		following.current = true;
+		scroll.current?.scrollToEnd({ animated: true });
+	}, [ownMoves, ownTurn]);
+	return <View style={styles.thread}>
+		<ScrollView
+			ref={scroll}
+			style={StyleSheet.absoluteFill}
+			contentContainerStyle={styles.content}
+			showsVerticalScrollIndicator={false}
+			onContentSizeChange={follow}
+			onLayout={follow}
+			onScrollBeginDrag={(): void => {
+				following.current = false;
+			}}
+			onScrollEndDrag={settle}
+			onMomentumScrollEnd={settle}
+			testID="fight-bubbles"
+		>{children}</ScrollView>
+		<View pointerEvents="none" style={styles.fade}><PageFade rise={0} solidFrom={1} ground="paper" /></View>
+	</View>;
+}
+
+/**
+ * The whole fight as a conversation: the player's doings on the right, the opponent's on the left, the latest at the bottom.
+ * In large text the page scrolls already: only the exchange going on is laid in it, and the journal keeps the rest.
+ */
+export function FightBubbles({
+	records, ownTurn, ...context
+}: ThreadProps & { ownTurn: boolean }): ReactNode {
+	const styles = useStyles();
+	const large = useLargeText();
+	const exchanges = fightExchanges(records);
+	const current = exchanges.at(-1);
+	const drawn = (large ? exchanges.slice(-1) : exchanges).map(exchange => <Fragment key={exchange.records[0].sequence}>
+		<Exchange exchange={exchange} past={exchange !== current} last={records.at(-1)} {...context} />
+	</Fragment>);
+	return large
+		? <View style={styles.laidOut} testID="fight-bubbles">{drawn}</View>
+		: <Thread ownMoves={records.filter(isOwnMove).length} ownTurn={ownTurn}>{drawn}</Thread>;
 }
