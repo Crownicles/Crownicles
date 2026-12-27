@@ -15,7 +15,9 @@ export default class GardenServerTranslator {
 	@fromServerTranslator(CommandGardenInfoRes, GardenRes)
 	public static info(_context: PacketContext, packet: CommandGardenInfoRes): Promise<GardenRes> {
 		return asyncMakeFromServerPacket(GardenRes, { outcome: {
-			kind: "snapshot", garden: packet.garden, compostOffers: packet.compostOffers.map(offer => ({
+			kind: "snapshot",
+			garden: packet.garden,
+			compostOffers: packet.compostOffers.map(offer => ({
 				...offer, materials: PlantConstants.getPlantById(offer.plantId)?.compostMaterials ?? []
 			}))
 		} });

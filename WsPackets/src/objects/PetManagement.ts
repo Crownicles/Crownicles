@@ -11,11 +11,13 @@ export type ShelterChoices = {
 	/** Set while the player is on probation: shelter pets are listed, but none can be taken out yet. */
 	probationEndsAt?: number;
 };
+
 /** What freeing a boarder costs, and what the player lacks to pay it. */
 export type BoarderReleaseTerms = {
 	cost: number; missingMoney?: number;
 };
 export type ShelterReleaseTerms = {
+
 	/** Set while the player is on probation: no boarder can be taken out yet. */
 	probationEndsAt?: number;
 

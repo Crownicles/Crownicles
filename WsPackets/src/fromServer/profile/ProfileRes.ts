@@ -58,6 +58,7 @@ type Affection = {
 };
 
 type Rest = {
+
 	/** The health they would come back with now. */
 	health: number;
 
