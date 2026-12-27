@@ -177,6 +177,14 @@ describe("login screen", () => {
 		expect(screen.queryByText(/app:auth\.loginFailed/)).toBeNull();
 	});
 
+	it("explains a browser Android closed behind the player, and leads to the account that may exist by now", async () => {
+		jest.mocked(KeycloakAuth.register).mockRejectedValue(new AuthFailure(AUTH_FAILURES.INTERRUPTED, "dismiss"));
+		await renderLogin();
+		await fireEvent.press(screen.getByText("app:auth.createAccount"));
+		await waitFor(() => expect(screen.getByText("app:auth.interrupted.title")).toBeTruthy());
+		expect(screen.getByText("app:auth.withAccount")).toBeTruthy();
+	});
+
 	it("explains a refusal in the player's words, never the protocol's", async () => {
 		jest.mocked(KeycloakAuth.login).mockRejectedValue(new AuthFailure(AUTH_FAILURES.DENIED, "The user denied the request"));
 		await renderLogin();

@@ -8,7 +8,9 @@ import {
 import {
 	openAuthSessionAsync, type WebBrowserAuthSessionResult
 } from "expo-web-browser";
-import { Appearance } from "react-native";
+import {
+	Appearance, Platform
+} from "react-native";
 import { KeycloakOAuth2Token } from "@/src/authentication/KeycloakOAuth2Token";
 import { fetchWithTimeout } from "@/src/networking/FetchWithTimeout";
 import {
@@ -130,8 +132,8 @@ function accountActionOutcome(result: WebBrowserAuthSessionResult): AccountActio
  * to sign in, and an account left signed in to Safari gets in the way of the new one. The mailed link does not need the
  * cookies: opened in another browser, it asks for an approval and the sheet carries on.
  *
- * On Android the tab stays in the task of the game: a player coming back from their mails through the game's icon finds the
- * page waiting for the link. In a task of its own, they would find the welcome screen, its buttons still busy, instead.
+ * On Android the tab stays in the task of the game: a player coming back from their mails through the recent apps finds the
+ * page waiting for the link. Through the game's icon, Android closes it: the login screen then says so.
  */
 function browserPresentation(): AuthRequestPromptOptions {
 	const colors = PALETTES[resolveScheme(storedThemePreference(), Appearance.getColorScheme())];
@@ -142,6 +144,14 @@ function browserPresentation(): AuthRequestPromptOptions {
 		preferEphemeralSession: true,
 		createTask: false
 	};
+}
+
+/** Nobody reads the page, goes to their mails and comes back in less: a tab closed sooner was closed by the player. */
+const SHORTEST_ERRAND_MS = 15_000;
+
+/** Android tells the same of a tab closed by the player and of one it closed itself: only the time spent tells them apart. */
+function wasClosedBehindThePlayer(resultType: string, openFor: number): boolean {
+	return Platform.OS === "android" && resultType === "dismiss" && openFor >= SHORTEST_ERRAND_MS;
 }
 
 // Expo inlines the EXPO_PUBLIC_ variables at build time, so each one has to be read literally.
@@ -344,9 +354,13 @@ export class KeycloakAuth {
 		await rememberSignIn({
 			state: request.state, codeVerifier: request.codeVerifier ?? ""
 		});
+		const openedAt = Date.now();
 		const result = await request.promptAsync(discovery, browserPresentation()).finally(forgetSignIn);
 
 		if (result.type !== "success") {
+			if (wasClosedBehindThePlayer(result.type, Date.now() - openedAt)) {
+				throw new AuthFailure(AUTH_FAILURES.INTERRUPTED, result.type);
+			}
 			throw failureOfAuthResult(result);
 		}
 

@@ -4,6 +4,9 @@ import type { AuthSessionResult } from "expo-auth-session";
 export const AUTH_FAILURES = {
 	/** The player backed out of the browser window. Closing a window is not an event to announce. */
 	CANCELLED: "cancelled",
+
+	/** Android closed the browser window behind a player who came back through the icon of the game, their mails in between. */
+	INTERRUPTED: "interrupted",
 	DENIED: "denied",
 	UNREACHABLE: "unreachable",
 	INVALID_TOKEN: "invalidToken",

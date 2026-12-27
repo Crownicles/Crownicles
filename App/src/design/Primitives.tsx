@@ -642,8 +642,8 @@ export function CountBadge({
 		accessibilityLabel={i18n.t("app:common.toCollect", { count })}
 		testID={testID ?? "count-badge"}
 	>
-		{/* The pill keeps its size, a larger figure would be cut by it; the count is also read aloud. */}
-		<Text style={styles.countBadgeText} maxFontSizeMultiplier={1}>{count > COUNT_BADGE.max ? `${COUNT_BADGE.max}+` : String(count)}</Text>
+		{/* The pill keeps its size, a larger figure would be cut by it; the count is also read aloud. Android caps the letters alone, never their line height. */}
+		<Text style={styles.countBadgeText} allowFontScaling={false}>{count > COUNT_BADGE.max ? `${COUNT_BADGE.max}+` : String(count)}</Text>
 	</View>;
 }
 

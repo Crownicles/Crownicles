@@ -1,6 +1,7 @@
 import {
 	ACCOUNT_ACTION_OUTCOMES, IDENTITY_PROVIDERS, KeycloakAuth
 } from "@/src/authentication/KeycloakAuth";
+import { Platform } from "react-native";
 import { KeycloakOAuth2Token } from "@/src/authentication/KeycloakOAuth2Token";
 import { AUTH_FAILURES } from "@/src/authentication/AuthFailure";
 
@@ -202,6 +203,32 @@ describe("KeycloakAuth", () => {
 		mockPromptAsync.mockResolvedValue({ type: "dismiss" });
 
 		await expect(KeycloakAuth.login()).rejects.toMatchObject({ reason: AUTH_FAILURES.CANCELLED });
+	});
+
+	it.each([
+		{
+			platform: "android", minutes: 2, reason: AUTH_FAILURES.INTERRUPTED
+		},
+		{
+			platform: "android", minutes: 0, reason: AUTH_FAILURES.CANCELLED
+		},
+		{
+			platform: "ios", minutes: 2, reason: AUTH_FAILURES.CANCELLED
+		}
+	] as const)("tells a tab closed on $platform after $minutes min as $reason", async ({
+		platform, minutes, reason
+	}) => {
+		const os = jest.replaceProperty(Platform, "OS", platform);
+		const start = Date.now();
+		const clock = jest.spyOn(Date, "now").mockReturnValue(start);
+		mockPromptAsync.mockImplementation(() => {
+			clock.mockReturnValue(start + minutes * 60_000);
+			return Promise.resolve({ type: "dismiss" });
+		});
+
+		await expect(KeycloakAuth.login()).rejects.toMatchObject({ reason });
+		clock.mockRestore();
+		os.restore();
 	});
 
 	it("reports an unusable token without leaking the protocol wording", async () => {

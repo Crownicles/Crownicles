@@ -49,7 +49,8 @@ async function accessToken(token: AuthToken): Promise<string> {
 }
 
 function failureText(error: unknown): string | null {
-	if (reasonOfUnknownError(error) === AUTH_FAILURES.CANCELLED) {
+	const reason = reasonOfUnknownError(error);
+	if (reason === AUTH_FAILURES.CANCELLED || reason === AUTH_FAILURES.INTERRUPTED) {
 		return null;
 	}
 	if (error instanceof AccountCollisionRequestFailure) {

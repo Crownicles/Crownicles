@@ -76,6 +76,12 @@ type LoginNotice = {
 	title: string; detail?: string;
 };
 
+function interruptionNotice(): LoginNotice {
+	return {
+		title: i18n.t("app:auth.interrupted.title"), detail: i18n.t("app:auth.interrupted.detail")
+	};
+}
+
 /** An expired session sends the player back here: the screen says why. */
 function useExpiredSession(authState: LoginAuthState, onExpired: (notice: LoginNotice) => void): void {
 	const { state } = authState;
@@ -103,9 +109,7 @@ function useInterruptedSignIn({ state }: LoginAuthState, start: (authorize: Auth
 		if (!interrupted) {
 			return;
 		}
-		const explain = (): void => onInterrupted({
-			title: i18n.t("app:auth.interrupted.title"), detail: i18n.t("app:auth.interrupted.detail")
-		});
+		const explain = (): void => onInterrupted(interruptionNotice());
 		const { resume } = interrupted;
 		if (!resume) {
 			explain();
@@ -131,7 +135,16 @@ function useInterruptedSignIn({ state }: LoginAuthState, start: (authorize: Auth
 	}, [state]);
 }
 
-async function handleLogin(authState: LoginAuthState, authorize: Authorize, onRefused: (notice: LoginNotice) => void): Promise<void> {
+type LoginNotices = {
+	onNotice: (notice: LoginNotice | null) => void;
+
+	/** The account may exist by now: the player is led to it, not to a new adventure. */
+	onInterrupted: (notice: LoginNotice) => void;
+};
+
+async function handleLogin(authState: LoginAuthState, authorize: Authorize, {
+	onNotice, onInterrupted
+}: LoginNotices): Promise<void> {
 	try {
 		const authToken = AuthToken.fromKeycloakOAuth2Token(await authorize());
 		await authState.enter(authToken);
@@ -143,9 +156,13 @@ async function handleLogin(authState: LoginAuthState, authorize: Authorize, onRe
 		if (reason === AUTH_FAILURES.CANCELLED) {
 			return;
 		}
+		if (reason === AUTH_FAILURES.INTERRUPTED) {
+			onInterrupted(interruptionNotice());
+			return;
+		}
 
 		console.error("Login error:", error);
-		onRefused({
+		onNotice({
 			title: i18n.t("app:auth.loginFailed"),
 			detail: error instanceof AppIncompatibilityFailure ? i18n.t(`app:boot.${error.status}`) : i18n.t(`app:auth.failures.${reason}`)
 		});
@@ -180,7 +197,7 @@ function LoginChoices({
 const CONNECTING_STATES: ReadonlySet<AuthStateEnum> = new Set([AuthStateEnum.CONNECTING]);
 
 /** Runs one authorization at a time, clearing the previous notice */
-function useAuthorization(authState: LoginAuthState, onNotice: (notice: LoginNotice | null) => void): {
+function useAuthorization(authState: LoginAuthState, notices: LoginNotices): {
 	connecting: boolean; start: (authorize: Authorize) => void;
 } {
 	const [authorizing, setAuthorizing] = useState(false);
@@ -193,8 +210,8 @@ function useAuthorization(authState: LoginAuthState, onNotice: (notice: LoginNot
 		authorizationPending.current = true;
 		setAuthorizing(true);
 		accountDeletedStore.dismiss();
-		onNotice(null);
-		handleLogin(authState, authorize, onNotice).catch((error: unknown) => {
+		notices.onNotice(null);
+		handleLogin(authState, authorize, notices).catch((error: unknown) => {
 			console.error("Login error:", error);
 		})
 			.finally((): void => {
@@ -232,15 +249,18 @@ function LoginScreen(): React.ReactElement {
 	const [entry, setEntry] = useState<LoginEntry>(authState.state === AuthStateEnum.TOKEN_INVALID_OR_EXPIRED ? LOGIN_ENTRIES.ACCOUNT : LOGIN_ENTRIES.WELCOME);
 	const accountDeleted = useAccountDeleted();
 	const collision = authState.collision;
-	const {
-		connecting, start
-	} = useAuthorization(authState, setNotice);
-
-	useExpiredSession(authState, setNotice);
-	useInterruptedSignIn(authState, start, interruption => {
+	const explainInterruption = (interruption: LoginNotice): void => {
 		setEntry(LOGIN_ENTRIES.ACCOUNT);
 		setNotice(interruption);
+	};
+	const {
+		connecting, start
+	} = useAuthorization(authState, {
+		onNotice: setNotice, onInterrupted: explainInterruption
 	});
+
+	useExpiredSession(authState, setNotice);
+	useInterruptedSignIn(authState, start, explainInterruption);
 
 	const chooseEntry = (chosenEntry: LoginEntry): void => {
 		setEntry(chosenEntry);
