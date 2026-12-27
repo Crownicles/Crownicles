@@ -1,0 +1,81 @@
+import {
+	act, render, screen
+} from "@testing-library/react-native";
+import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
+import { FightIntroductionRes } from "ws-packets/src/fromServer/fight/FightRes";
+import { ReportBigEventResultRes } from "ws-packets/src/fromServer/report/ReportBigEventResultRes";
+import { FightSession } from "@/src/collectors/FightCollector";
+import { reportEventStore } from "@/src/collectors/ReportEventStore";
+import { WebSocketClient } from "@/src/networking/WebSocketClient";
+import { fightStore } from "@/src/store/FightStore";
+
+const mockOpen: { value: ReactionCollectorCreation[] } = { value: [] };
+jest.mock("@/src/collectors/CollectorsContext", () => ({ useCollectors: (): object => ({
+	open: mockOpen.value, react: jest.fn(), isAnswerPending: (): boolean => false
+}) }));
+jest.mock("@tanstack/react-query", () => ({ useQueryClient: (): object => ({ invalidateQueries: jest.fn().mockResolvedValue(undefined) }) }));
+jest.mock("@/src/design/Sections", () => ({
+	FULL_SCREEN_KINDS: {}, FullScreen: ({ children }: { children: React.ReactNode }): React.ReactNode => children
+}));
+jest.mock("@/src/components/FightBattle", () => {
+	const { Text } = jest.requireActual<typeof import("react-native")>("react-native");
+	return { FightLiveView: (): React.ReactNode => <Text>battle</Text> };
+});
+
+const TURN_MS = 120_000;
+
+/** The game answers a choice with its story and the start of the fight it leads to, all at once. */
+function startEventFight(): void {
+	const registry = Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry");
+	registry.dispatch(ReportBigEventResultRes.wireName, Object.assign(new ReportBigEventResultRes(), {
+		eventId: 1, possibilityId: "fight", outcomeId: "0"
+	}));
+	registry.dispatch(FightIntroductionRes.wireName, { introduction: {
+		fightId: "event",
+		initiator: { isSelf: true },
+		opponent: {
+			isSelf: false, monsterId: "veteran"
+		},
+		initiatorActions: [],
+		opponentActions: []
+	} });
+	mockOpen.value = [
+		Object.assign(new ReactionCollectorCreation(), {
+			id: "turn",
+			endTime: Date.now() + TURN_MS,
+			data: {
+				type: "fightAction", data: { fightId: "event" }
+			},
+			reactions: []
+		})
+	];
+}
+
+describe("the fight of an event", () => {
+	beforeEach(() => jest.useFakeTimers());
+	afterEach(async () => {
+		await act(async () => {
+			reportEventStore.reset();
+			fightStore.reset();
+		});
+		mockOpen.value = [];
+		jest.useRealTimers();
+	});
+
+	it("opens once the story which leads to it has been read", async () => {
+		startEventFight();
+		await render(<FightSession />);
+		expect(screen.queryByText("battle")).toBeNull();
+		await act(async () => reportEventStore.clear());
+		expect(screen.getByText("battle")).toBeTruthy();
+	});
+
+	it("opens over a story left open while there still is time to play", async () => {
+		startEventFight();
+		await render(<FightSession />);
+		await act(async () => jest.advanceTimersByTime(TURN_MS / 2 - 1_000));
+		expect(screen.queryByText("battle")).toBeNull();
+		await act(async () => jest.advanceTimersByTime(2_000));
+		expect(screen.getByText("battle")).toBeTruthy();
+	});
+});

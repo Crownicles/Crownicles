@@ -283,6 +283,12 @@ function DestinationGuide({ collector }: { collector: ReactionCollectorCreation 
 	return <GuideTip text={i18n.t("app:contest.tips.stayInCity")} testID="guide-tip-stay-in-city" />;
 }
 
+/** The picture of a place shows what the pet can explore there, except where it is not allowed to leave. */
+function destinationSubtitle(collector: ReactionCollectorCreation): string | undefined {
+	const forbidden = collector.reactions.some(reaction => reaction.type === REPORT_COLLECTOR_REACTION_KINDS.DESTINATION && reaction.data.allowsExpeditions === false);
+	return forbidden ? i18n.t("app:collector.descriptions.destination") : collectorDescription(collector);
+}
+
 /** Where to go next, with the map above the roads or, on a wide screen, beside them. */
 function DestinationChoice(props: AdventureCollectorProps): ReactNode {
 	const { panes } = useLayout();
@@ -292,7 +298,7 @@ function DestinationChoice(props: AdventureCollectorProps): ReactNode {
 			<Standing
 				caption={eventEyebrow(props.collector)}
 				title={collectorTitle(props.collector.data)}
-				subtitle={collectorDescription(props.collector)}
+				subtitle={destinationSubtitle(props.collector)}
 			>
 				{panes ? null : <DestinationMap />}
 			</Standing>

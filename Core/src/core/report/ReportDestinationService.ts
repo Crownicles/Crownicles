@@ -1,3 +1,4 @@
+import { MapCache } from "../maps/MapCache";
 import {
 	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
@@ -175,7 +176,8 @@ function buildMapReactions(player: Player, destinationMaps: number[]): ReactionC
 			mapId,
 			mapTypeId: mapLocation.type,
 			tripDuration: revealsTripDuration(startingMapId, mapLink.id) ? mapLink.tripDuration : undefined,
-			biomes: mapLocation.biomes
+			biomes: mapLocation.biomes,
+			allowsExpeditions: MapCache.continentMapLinks.includes(mapLink.id)
 		};
 	});
 }

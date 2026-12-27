@@ -31,7 +31,7 @@ vi.mock("../../../src/core/maps/Maps", () => ({
 
 vi.mock("../../../src/core/maps/MapCache", () => ({
 	MapCache: {
-		allPveMapLinks: [12]
+		allPveMapLinks: [12], continentMapLinks: [2]
 	}
 }));
 
@@ -309,7 +309,7 @@ describe("chooseDestination collector", () => {
 		}
 	});
 
-	it("tells for each destination the biomes the pet can explore there", async () => {
+	it("tells for each destination its biomes, and whether the pet may leave in expedition there", async () => {
 		capturedDestinationCollector = undefined;
 		vi.clearAllMocks();
 		isOnPveIslandMock.mockReturnValue(true);
@@ -333,11 +333,13 @@ describe("chooseDestination collector", () => {
 		expect(capturedDestinationCollector?.creationPacket("id", 0).reactions.map(reaction => reaction.data)).toEqual([
 			expect.objectContaining({
 				mapId: 2,
-				biomes: biomes[2]
+				biomes: biomes[2],
+				allowsExpeditions: true
 			}),
 			expect.objectContaining({
 				mapId: 3,
-				biomes: biomes[3]
+				biomes: biomes[3],
+				allowsExpeditions: false
 			})
 		]);
 	});

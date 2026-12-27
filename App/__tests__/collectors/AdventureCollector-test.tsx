@@ -676,7 +676,7 @@ describe("AdventureCollector", () => {
 			}
 		});
 		await render(<AdventureCollector collector={collector} onChoose={onChoose} submitting={false} />);
-		expect(screen.getByText("commands:report.reinforceSail.damages.tear")).toBeTruthy();
+		expect(screen.getByText("commands:report.reinforceSail.offerDescription")).toBeTruthy();
 		expect(screen.getByText(/models:materials\.12/)).toBeTruthy();
 
 		await fireEvent.press(screen.getByRole("button", { name: "commands:report.reinforceSail.button" }));
@@ -1007,6 +1007,29 @@ describe("AdventureCollector", () => {
 
 	it.each(outcomeScenarios)("$name", async scenario => {
 		await continueOutcome(scenario.renderOutcome, scenario.continueText, scenario.assertView);
+	});
+
+	it("promises expeditions only where the pet may leave", async () => {
+		mockMapState.mockReturnValue({ status: "error" });
+		const collector = destinationCollector();
+		const { rerender } = await render(<AdventureCollector collector={collector} onChoose={jest.fn()} submitting={false} />);
+		expect(screen.queryByText("app:collector.descriptions.destination")).toBeNull();
+		await rerender(<AdventureCollector
+			collector={{
+				...collector,
+				reactions: collector.reactions.map(reaction => reaction.type === REPORT_COLLECTOR_REACTION_KINDS.DESTINATION
+					? {
+						...reaction,
+						data: {
+							...reaction.data, allowsExpeditions: false
+						}
+					}
+					: reaction)
+			}}
+			onChoose={jest.fn()}
+			submitting={false}
+		/>);
+		expect(screen.getByText("app:collector.descriptions.destination")).toBeTruthy();
 	});
 
 	it("shows the map above the destination choices", async () => {

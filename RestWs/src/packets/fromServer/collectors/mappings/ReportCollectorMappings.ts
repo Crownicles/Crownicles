@@ -22,7 +22,8 @@ export const reportCollectorReactionMappings: ReactionMapping[] = [
 		mapId: reaction.mapId,
 		mapTypeId: reaction.mapTypeId,
 		...reaction.tripDuration === undefined ? {} : { tripDurationMinutes: reaction.tripDuration },
-		biomes: [...reaction.biomes]
+		biomes: [...reaction.biomes],
+		...reaction.allowsExpeditions === undefined ? {} : { allowsExpeditions: reaction.allowsExpeditions }
 	})),
 	defineReactionMapping(ReactionCollectorStayInCityReaction, REPORT_COLLECTOR_REACTION_KINDS.STAY_IN_CITY, () => ({})),
 	defineReactionMapping(ReactionCollectorTokenMerchantBuyReaction, REPORT_COLLECTOR_REACTION_KINDS.TOKEN_MERCHANT_BUY, reaction => ({

@@ -263,6 +263,7 @@ function battle(): FightSnapshot {
 		monsterReward: null,
 		error: null,
 		visible: true,
+		behindStory: false,
 		waiting: true,
 		playedSequence: 0
 	};

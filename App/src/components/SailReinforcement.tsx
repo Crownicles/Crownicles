@@ -22,7 +22,9 @@ import {
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { formatNumber } from "@/src/display/Amounts";
-import { plainStory } from "@/src/display/Markdown";
+import {
+	plainLines, plainStory
+} from "@/src/display/Markdown";
 import { materialName } from "@/src/display/Resources";
 import { gameRules } from "@/src/rules/GameRules";
 import { useSailReinforcement } from "@/src/store/useReportActions";
@@ -58,7 +60,7 @@ export function SailBanner({
 	</>;
 }
 
-/** The materials Core picked in the bag are named before being spent. */
+/** What reinforcing the sail brings is told as on Discord, and the materials Core picked in the bag are named before being spent. */
 export function SailCollector({
 	collector, onChoose, submitting
 }: {
@@ -83,7 +85,9 @@ export function SailCollector({
 	return <QuestionSheet
 		caption={i18n.t(`${SAIL_TEXTS}.button`)}
 		title={plainStory(i18n.t(`${SAIL_TEXTS}.offerTitle`, { pseudo }))}
-		subtitle={i18n.t(`${SAIL_TEXTS}.damages.${damage}`)}
+		subtitle={plainLines(i18n.t(`${SAIL_TEXTS}.offerDescription`, {
+			damage: i18n.t(`${SAIL_TEXTS}.damages.${damage}`), materials: ""
+		})).trim()}
 		emblem={<TwemojiIcon emoji={AppIcons.getIcon("guild.isOnBoat")} size={Theme.dimensions.headerIcon} />}
 		onClose={refuse}
 	>

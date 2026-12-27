@@ -7,6 +7,7 @@ import {
 import {
 	FightIntroduction, FightStatus, FightLogEntry, FightEnd, FightReward, FightError, FIGHT_ERRORS, MonsterReward
 } from "ws-packets/src/objects/Fight";
+import { reportEventStore } from "@/src/collectors/ReportEventStore";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import { gameServicesStore } from "@/src/gameServices/GameServices";
 
@@ -23,11 +24,14 @@ export type FightSnapshot = {
 	monsterReward: MonsterReward | null;
 	error: FightError | null;
 	visible: boolean;
+
+	/** The story which led to the fight is still being read: the fight has begun, but opens after it. */
+	behindStory: boolean;
 	waiting: boolean;
 	playedSequence: number;
 };
 const EMPTY_FIGHT: FightSnapshot = {
-	introduction: null, status: null, logs: [], result: null, reward: null, monsterReward: null, error: null, visible: false, waiting: false, playedSequence: 0
+	introduction: null, status: null, logs: [], result: null, reward: null, monsterReward: null, error: null, visible: false, behindStory: false, waiting: false, playedSequence: 0
 };
 
 class FightStore {
@@ -53,7 +57,7 @@ class FightStore {
 
 	private finish(result: FightEnd): void {
 		this.update({
-			result, waiting: false, visible: true
+			result, waiting: false, visible: true, behindStory: false
 		});
 
 		// A friendly fight counts for nothing, platform achievements included.
@@ -71,7 +75,7 @@ class FightStore {
 			return;
 		}
 		this.update({
-			reward, waiting: false, visible: true
+			reward, waiting: false, visible: true, behindStory: false
 		});
 	}
 
@@ -85,7 +89,7 @@ class FightStore {
 			return;
 		}
 		this.update({
-			error, waiting: false, visible: error === FIGHT_ERRORS.BUGGED
+			error, waiting: false, visible: error === FIGHT_ERRORS.BUGGED, behindStory: false
 		});
 	}
 
@@ -93,8 +97,11 @@ class FightStore {
 		if (this.snapshot.introduction?.fightId !== introduction.fightId) {
 			this.snapshot = EMPTY_FIGHT;
 		}
+
+		// The game starts the fight of an event as it tells what led to it: the story comes first.
+		const behindStory = Boolean(introduction.opponent.monsterId) && reportEventStore.getSnapshot() !== null && !this.snapshot.visible;
 		this.update({
-			introduction, visible: true, error: null
+			introduction, visible: !behindStory, behindStory, error: null
 		});
 	}
 
@@ -105,8 +112,12 @@ class FightStore {
 		const record: FightLogRecord = {
 			sequence: ++this.sequence, entry, ...this.snapshot.status ? { before: this.snapshot.status } : {}, ...entry.stateAfter ? { after: entry.stateAfter } : {}
 		};
+
+		// Told behind the back of a player who closed the fight, a blow is over; behind a story, it waits to be seen.
 		this.update({
-			logs: [...this.snapshot.logs, record], ...entry.stateAfter ? { status: entry.stateAfter } : {}, ...!this.snapshot.visible ? { playedSequence: record.sequence } : {}
+			logs: [...this.snapshot.logs, record],
+			...entry.stateAfter ? { status: entry.stateAfter } : {},
+			...!this.snapshot.visible && !this.snapshot.behindStory ? { playedSequence: record.sequence } : {}
 		});
 	}
 
@@ -142,7 +153,9 @@ class FightStore {
 
 	public readonly getSnapshot = (): FightSnapshot => this.snapshot;
 
-	public readonly show = (): void => this.update({ visible: true });
+	public readonly show = (): void => this.update({
+		visible: true, behindStory: false
+	});
 
 	public readonly markPlayed = (fightId: string, sequence: number): void => {
 		if (fightId !== this.snapshot.introduction?.fightId) {

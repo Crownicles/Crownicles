@@ -40,8 +40,11 @@ declare module "../ReactionCollectorProtocol" {
 			mapTypeId: string;
 			tripDurationMinutes?: number;
 
-			/** Biomes of the destination, which the pet can explore in expedition once there. */
+			/** Biomes of the destination, which the pet can explore in expedition once there, where expeditions are allowed. */
 			biomes: readonly ExpeditionLocationType[];
+
+			/** False on the PVE island; a server of before this field does not tell. */
+			allowsExpeditions?: boolean;
 		};
 		reportStayInCity: Record<string, never>;
 		reportTokenMerchantBuy: {

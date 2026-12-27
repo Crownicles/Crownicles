@@ -14,6 +14,7 @@ import { FIGHT_ERRORS } from "ws-packets/src/objects/Fight";
 import {
 	GAME_ENTITIES, gameKey
 } from "@/src/store/GameEntities";
+import { useBigEventOutcome } from "@/src/collectors/ReportEventStore";
 import { FightLiveView } from "@/src/components/FightBattle";
 
 function useFightCompletion(fight: FightSnapshot): boolean {
@@ -39,6 +40,33 @@ function useFightCompletion(fight: FightSnapshot): boolean {
 	return Boolean(completed);
 }
 
+/** Long enough to choose a first action without hurry. */
+const TIME_TO_PLAY_MS = 60_000;
+
+/** Opens the fight once its story is read, or while there still is time to play: the turn does not wait for the reader. */
+function useOpenAfterStory(fight: FightSnapshot, endTime: number | undefined): void {
+	const reading = useBigEventOutcome() !== null;
+	const { behindStory } = fight;
+	useEffect(() => {
+		if (!behindStory) {
+			return undefined;
+		}
+		if (!reading) {
+			fightStore.show();
+			return undefined;
+		}
+		if (endTime === undefined) {
+			return undefined;
+		}
+		const timer = setTimeout(fightStore.show, Math.max(0, endTime - Date.now() - TIME_TO_PLAY_MS));
+		return (): void => clearTimeout(timer);
+	}, [
+		behindStory,
+		endTime,
+		reading
+	]);
+}
+
 export function FightSession(): ReactNode {
 	const fight = useFight();
 	const {
@@ -47,6 +75,7 @@ export function FightSession(): ReactNode {
 	const completed = useFightCompletion(fight);
 	const [toldId, setToldId] = useState<string | null>(null);
 	const collector = open.find(entry => entry.data.type === FIGHT_DATA_KINDS.ACTION && entry.data.data.fightId === fight.introduction?.fightId);
+	useOpenAfterStory(fight, collector?.endTime);
 	if (!fight.visible) {
 		return null;
 	}

@@ -11,6 +11,8 @@ import {
 } from "@testing-library/react-native";
 import { useFightPlayback } from "@/src/store/useFightPlayback";
 import { FIGHT_SPEEDS } from "@/src/display/FightMotion";
+import { reportEventStore } from "@/src/collectors/ReportEventStore";
+import { ReportBigEventResultRes } from "ws-packets/src/fromServer/report/ReportBigEventResultRes";
 import { gameServicesStore } from "@/src/gameServices/GameServices";
 
 const INTRO: FightIntroduction = {
@@ -209,6 +211,29 @@ describe("fight session", () => {
 		registry.dispatch(FightIntroductionRes.wireName, { introduction: INTRO });
 		expect(fightStore.getSnapshot().logs).toHaveLength(1);
 		expect(fightStore.getSnapshot().visible).toBe(true);
+	});
+	it("stays behind the story of the event it comes from, without losing the first blow", () => {
+		const registry = Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry");
+		registry.dispatch(ReportBigEventResultRes.wireName, Object.assign(new ReportBigEventResultRes(), {
+			eventId: 1, possibilityId: "fight", outcomeId: "0"
+		}));
+		registry.dispatch(FightIntroductionRes.wireName, { introduction: {
+			...INTRO,
+			opponent: {
+				isSelf: false, monsterId: "veteran"
+			}
+		} });
+		registry.dispatch(FightLogRes.wireName, { entry: {
+			fightId: "duel", fighter: { isSelf: false }, fightActionId: "simpleAttack"
+		} });
+		expect(fightStore.getSnapshot()).toMatchObject({
+			visible: false, behindStory: true, playedSequence: 0
+		});
+		fightStore.show();
+		expect(fightStore.getSnapshot()).toMatchObject({
+			visible: true, behindStory: false, playedSequence: 0
+		});
+		reportEventStore.reset();
 	});
 	it("keeps the final energy and exact rewards until acknowledgement", () => {
 		const registry = Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry");
