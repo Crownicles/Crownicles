@@ -59,6 +59,7 @@ import {
 	getMissionSkipShopItem, getQuestMasterBadgeShopItem
 } from "../utils/MissionManagerShopItems";
 import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
+import { MissionSlots } from "../database/game/models/MissionSlot";
 import { pickMaterialDistribution } from "./MaterialLootGenerator";
 import { GardenConstants } from "../../../../Lib/src/constants/GardenConstants";
 import { Constants } from "../../../../Lib/src/constants/Constants";
@@ -300,7 +301,10 @@ export async function openRoyalMarket({
 				]
 			}
 		],
-		additionalShopData: { currency: ShopCurrency.GEM }
+		additionalShopData: {
+			currency: ShopCurrency.GEM,
+			hasMissionToSkip: (await MissionSlots.getOfPlayer(player.id)).some(slot => !slot.isCampaign())
+		}
 	});
 }
 

@@ -2,7 +2,7 @@ import {describe, expect, it} from "vitest";
 import {makePacket, PacketContext} from "../../../Lib/src/packets/CrowniclesPacket";
 import {CommandReportCookingCraftRes, CommandReportCookingWoodConfirmReq, CommandReportCookingMenuRes, CommandReportCookingNoWoodRes, CommandReportCookingUnavailableRes, CommandReportCookingSetSpecialtyRes, CommandReportCookingRemoveSpecialtyRes} from "../../../Lib/src/packets/commands/CommandReportPacket";
 import {CookingMenuSnapshot, CookingSpecialtyErrors} from "../../../Lib/src/types/CookingTypes";
-import {CookingSpecialtyConstants, SPECIALTY_SLOT_INDEX, TIME_POTION_WEEKLY_LIMIT_DISPLAY_THRESHOLD} from "../../../Lib/src/constants/CookingConstants";
+import {CookingSpecialtyConstants, getCookingGrade, SPECIALTY_SLOT_INDEX, TIME_POTION_WEEKLY_LIMIT_DISPLAY_THRESHOLD} from "../../../Lib/src/constants/CookingConstants";
 import {CookingCraftReq, CookingRemoveSpecialtyReq, CookingSetSpecialtyReq, CookingWoodConfirmReq} from "../../../WsPackets/src/fromClient/CookingReq";
 import {CookingCraftErrors, CookingOutputType, RecipeType} from "../../../WsPackets/src/objects/Cooking";
 import {CookingRes} from "../../../WsPackets/src/fromServer/home/CookingRes";
@@ -60,7 +60,7 @@ describe("cooking protocol", () => {
 		const chef = await CookingServerTranslator.menu(CONTEXT, makePacket(CommandReportCookingMenuRes, {menu: {...MENU, cookingLevel: firstUnlock}}));
 		const master = await CookingServerTranslator.menu(CONTEXT, makePacket(CommandReportCookingMenuRes, {menu: {...MENU, cookingLevel: CookingSpecialtyConstants.UNLOCK_COOKING_LEVELS.at(-1)!}}));
 		expect(apprentice.outcome).toMatchObject({menu: {rules: {specialtyStation: SPECIALTY_SLOT_INDEX, specialtyLimit: 0, nextSpecialtyLevel: firstUnlock, timePotionsShownFrom: TIME_POTION_WEEKLY_LIMIT_DISPLAY_THRESHOLD}}});
-		expect(chef.outcome).toMatchObject({menu: {rules: {specialtyLimit: 1, nextSpecialtyLevel: secondUnlock}}});
+		expect(chef.outcome).toMatchObject({menu: {rules: {specialtyLimit: 1, nextSpecialtyLevel: secondUnlock, masteredRecipeLevel: getCookingGrade(firstUnlock).maxRecipeLevelWithoutPenalty}}});
 		expect(master.outcome).toMatchObject({menu: {rules: {specialtyLimit: CookingSpecialtyConstants.MAX_SPECIALTIES}}});
 		expect(master.outcome).not.toHaveProperty("menu.rules.nextSpecialtyLevel");
 	});

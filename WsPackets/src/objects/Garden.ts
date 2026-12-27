@@ -45,7 +45,11 @@ export type GardenSnapshot = {
 	};
 };
 export type GardenCompostOffer = {
-	plantId: PlantId; quantity: number;
+	plantId: PlantId;
+	quantity: number;
+
+	/** What each plant may turn into; omitted by a server of before it. */
+	materials?: number[];
 };
 export type GardenOutcome =
 	| {

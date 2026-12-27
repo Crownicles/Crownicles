@@ -7,7 +7,7 @@ import {
 	CommandReportCookingSetSpecialtyRes, CommandReportCookingRemoveSpecialtyRes, CookingMenuSnapshot
 } from "../../../../../Lib/src/packets/commands/CommandReportPacket";
 import {
-	getCookingSpecialtiesLimit, getNextCookingSpecialtyUnlockLevel, SPECIALTY_SLOT_INDEX, TIME_POTION_WEEKLY_LIMIT_DISPLAY_THRESHOLD
+	getCookingGrade, getCookingSpecialtiesLimit, getNextCookingSpecialtyUnlockLevel, SPECIALTY_SLOT_INDEX, TIME_POTION_WEEKLY_LIMIT_DISPLAY_THRESHOLD
 } from "../../../../../Lib/src/constants/CookingConstants";
 import { asyncMakeFromServerPacket } from "../../../../../WsPackets/src/MakePackets";
 import { CookingRes } from "../../../../../WsPackets/src/fromServer/home/CookingRes";
@@ -22,6 +22,7 @@ function toWireCookingMenu(menu: CookingMenuSnapshot): CookingMenu {
 			specialtyStation: SPECIALTY_SLOT_INDEX,
 			specialtyLimit: getCookingSpecialtiesLimit(menu.cookingLevel),
 			...nextSpecialtyLevel === null ? {} : { nextSpecialtyLevel },
+			masteredRecipeLevel: getCookingGrade(menu.cookingLevel).maxRecipeLevelWithoutPenalty,
 			timePotionsShownFrom: TIME_POTION_WEEKLY_LIMIT_DISPLAY_THRESHOLD
 		}
 	};

@@ -25,6 +25,9 @@ declare module "../ReactionCollectorProtocol" {
 				remainingTokens?: number;
 				weeklyPlants?: number[];
 				thousandPoints?: number;
+
+				/** False when the mission swap would find nothing to replace; a server of before it does not tell. */
+				hasMissionToSkip?: boolean;
 				apothecary?: {
 
 					/** Absent for the renowned adventurers, who buy without limit. */

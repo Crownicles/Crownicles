@@ -1,5 +1,9 @@
-import { ReactNode } from "react";
-import { Text } from "react-native";
+import {
+	Fragment, ReactNode
+} from "react";
+import {
+	StyleSheet, Text, View
+} from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { makeFromClientPacket } from "ws-packets/src/MakePackets";
 import { GardenInfoReq } from "ws-packets/src/fromClient/GardenReq";
@@ -33,10 +37,19 @@ import {
 } from "@/src/display/GardenGrowth";
 import { AppIcons } from "@/src/AppIcons";
 import { i18n } from "@/src/translations/i18n";
+import {
+	SURFACES, useSurface
+} from "@/src/design/Surface";
+import { Theme } from "@/src/design/Theme";
 import { useColors } from "@/src/design/ThemeContext";
 import {
 	CLOCK_INTERVALS, useCurrentTime
 } from "@/src/store/useCurrentTime";
+
+/** Among the rows of a card, as far from its edge as their texts. */
+const styles = StyleSheet.create({ inCard: {
+	paddingHorizontal: Theme.spacing.lg, paddingBottom: Theme.spacing.md
+} });
 
 type GardenActions = {
 	pending: boolean;
@@ -47,7 +60,7 @@ type GardenPlot = GardenSnapshot["plots"][number];
 
 /** An operation is confirmed inside the row it belongs to, so the player never loses sight of it. */
 function GardenChoice({
-	entryKey, label, caption, end, operation, actions, action
+	entryKey, label, caption, end, operation, actions, action, children
 }: {
 	entryKey: string;
 	label: string;
@@ -56,6 +69,9 @@ function GardenChoice({
 	operation: GardenOperation;
 	actions: GardenActions;
 	action: string;
+
+	/** What to know before confirming. */
+	children?: ReactNode;
 }): ReactNode {
 	const sectionStyles = useSectionStyles();
 	return <ExpandableEntry
@@ -66,6 +82,7 @@ function GardenChoice({
 		expanded={actions.unfolding.isExpanded(entryKey)}
 		onToggle={(): void => actions.unfolding.toggle(entryKey)}
 	>
+		{children}
 		<ActionBanner
 			icon={Check}
 			label={action}
@@ -112,44 +129,18 @@ function GardenPlotRow({
 	/>;
 }
 
-function CompostOffers({
-	offers, actions
-}: {
-	offers: GardenCompostOffer[]; actions: GardenActions;
-}): ReactNode {
-	if (!offers.length) {
-		return null;
-	}
-	return <>
-		<SectionHeader>{i18n.t("app:garden.compost")}</SectionHeader>
-		<ExpandableList>{offers.map(offer => <GardenChoice
-			key={`${offer.plantId}-${offer.quantity}`}
-			entryKey={`compost-${offer.plantId}-${offer.quantity}`}
-			label={plantName(offer.plantId)}
-			caption={i18n.t("app:garden.confirmCompost", {
-				plant: plantName(offer.plantId), count: offer.quantity
-			})}
-			end={i18n.t("app:garden.quantity", { count: offer.quantity })}
-			operation={{
-				type: GARDEN_OPERATIONS.COMPOST, ...offer
-			}}
-			actions={actions}
-			action={i18n.t("app:garden.compost")}
-		/>)}</ExpandableList>
-	</>;
-}
-
 function ReceivedMaterials({ materials }: { materials: number[] }): ReactNode {
+	const inCard = useSurface() === SURFACES.CARD;
 	const counts = new Map<number, number>();
 	for (const materialId of materials) {
 		counts.set(materialId, (counts.get(materialId) ?? 0) + 1);
 	}
-	return <Effects items={[...counts].map(([materialId, quantity]) => ({
+	return <View style={inCard && styles.inCard}><Effects items={[...counts].map(([materialId, quantity]) => ({
 		label: i18n.t(`models:materials.${materialId}`),
 		value: i18n.t("app:garden.quantity", { count: quantity }),
 		tone: EFFECT_TONES.GAIN,
 		emoji: AppIcons.getIconOrNull(`materials.${materialId}`) ?? AppIcons.getIcon("inventory.stock")
-	}))} />;
+	}))} /></View>;
 }
 
 function GardenResult({ outcome }: { outcome: GardenOutcome | null }): ReactNode {
@@ -174,7 +165,49 @@ function GardenResult({ outcome }: { outcome: GardenOutcome | null }): ReactNode
 	}
 }
 
-/** Harvesting and watering are pressed below the plots, composting at the very end: each answer shows where the player is looking. */
+function materialLabel(materialId: number): string {
+	return `${AppIcons.getIconOrNull(`materials.${materialId}`) ?? ""} ${i18n.t(`models:materials.${materialId}`)}`.trim();
+}
+
+function isAnswerTo(offer: GardenCompostOffer, answer: GardenOutcome | null): boolean {
+	return answer?.kind === "compost" && answer.plantId === offer.plantId && answer.quantity === offer.quantity;
+}
+
+/** What came out of a compost is told under the very row it was asked from, or first when that row left with the last plants. */
+function CompostOffers({
+	offers, actions, answer
+}: {
+	offers: GardenCompostOffer[]; actions: GardenActions; answer: GardenOutcome | null;
+}): ReactNode {
+	if (!offers.length) {
+		return <GardenResult outcome={answer} />;
+	}
+	const answered = offers.find(offer => isAnswerTo(offer, answer));
+	return <>
+		<SectionHeader>{i18n.t("app:garden.compost")}</SectionHeader>
+		{answered ? null : <GardenResult outcome={answer} />}
+		<ExpandableList>{offers.map(offer => <Fragment key={`${offer.plantId}-${offer.quantity}`}>
+			<GardenChoice
+				entryKey={`compost-${offer.plantId}-${offer.quantity}`}
+				label={plantName(offer.plantId)}
+				caption={i18n.t("app:garden.confirmCompost", {
+					plant: plantName(offer.plantId), count: offer.quantity
+				})}
+				end={i18n.t("app:garden.quantity", { count: offer.quantity })}
+				operation={{
+					type: GARDEN_OPERATIONS.COMPOST, plantId: offer.plantId, quantity: offer.quantity
+				}}
+				actions={actions}
+				action={i18n.t("app:garden.compost")}
+			>
+				{offer.materials?.length ? <Note>{i18n.t("app:garden.compostMaterials", { materials: offer.materials.map(materialLabel).join(", ") })}</Note> : null}
+			</GardenChoice>
+			{offer === answered ? <GardenResult outcome={answer} /> : null}
+		</Fragment>)}</ExpandableList>
+	</>;
+}
+
+/** Harvesting and watering are pressed below the plots, composting row by row: each answer shows where the player is looking. */
 const ANSWERED_BY_THE_BUTTONS = new Set<GardenOutcome["kind"]>(["harvest", "water"]);
 const ANSWERED_BY_THE_COMPOST = new Set<GardenOutcome["kind"]>(["compost", "notEnoughPlants"]);
 
@@ -286,8 +319,7 @@ function GardenContent({
 		<GardenResult outcome={answers.top} />
 		<GardenPlots garden={garden} actions={actions} answer={answers.buttons} />
 		<GardenStorage plants={garden.plantStorage} />
-		<CompostOffers offers={offers} actions={actions} />
-		<GardenResult outcome={answers.compost} />
+		<CompostOffers offers={offers} actions={actions} answer={answers.compost} />
 	</>;
 }
 

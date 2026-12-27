@@ -219,7 +219,11 @@ function RecipeSlot({
 			icon={Check}
 			label={i18n.t("app:cooking.craft")}
 			pending={actions.pending}
-			{...lock ? { lock: { reason: lock } } : {}}
+			{...lock
+				? { lock: { reason: lock } }
+				: { hint: {
+					reason: i18n.t("app:cooking.craftRisk"), icon: CircleAlert
+				} }}
 			onPress={(): void => {
 				onToggle();
 				actions.submit(makeFromClientPacket(CookingCraftReq, {
@@ -362,6 +366,7 @@ function CookingContent({
 		<HomeCookingResults outcome={actions.outcome ?? foundLit(opening)} />
 		<PinnedRecipe menu={menu} actions={actions} />
 		{rotating.length ? <SectionHeader>{i18n.t("app:cooking.recipes")}</SectionHeader> : null}
+		{rotating.length && menu.rules.masteredRecipeLevel !== undefined ? <Note>{i18n.t("app:cooking.levelAdvice", { level: menu.rules.masteredRecipeLevel })}</Note> : null}
 		{rotating.length ? <ExpandableList>{rotating.map(slotEntry)}</ExpandableList> : null}
 		{station ? <SpecialtyStation slot={station} menu={menu}>{slotEntry(station)}</SpecialtyStation> : null}
 		<FurnaceActions isIgnited={menu.isIgnited} actions={actions} />

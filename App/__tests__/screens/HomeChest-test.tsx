@@ -217,6 +217,29 @@ describe("home chest actions", () => {
 		expect(screen.getByText("app:homeChest.actions.swap")).toBeTruthy();
 	});
 
+	it("says before the press that a plant has nowhere to go", async () => {
+		const packet = fixture();
+		packet.data.playerPlantSlots = [
+			{
+				slot: 2, plantId: 3
+			}
+		];
+		packet.data.plantStorage = [
+			{
+				plantId: 1, quantity: 2, maxCapacity: 5
+			},
+			{
+				plantId: 3, quantity: 5, maxCapacity: 5
+			}
+		];
+		await render(<HomeChest />, { wrapper: provider(packet) });
+		await fireEvent.press(screen.getByRole("tab", { name: "app:homeChest.views.plants" }));
+		await fireEvent.press(screen.getByText(/models:plants.1/u));
+		expect(screen.getByText("app:homeChest.errors.noEmptySlot")).toBeTruthy();
+		await fireEvent.press(screen.getAllByText(/models:plants.3/u).at(-1)!);
+		expect(screen.getByText("app:homeChest.errors.storageFull")).toBeTruthy();
+	});
+
 	it("does not call full a chest that has no room yet for that kind of item", async () => {
 		const packet = fixture();
 		packet.data.slotsPerCategory.potion = 0;

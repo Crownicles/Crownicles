@@ -142,6 +142,9 @@ export type additionalShopData = {
 	weeklyPlants?: PlantId[];
 	thousandPoints?: number;
 
+	// Whether the player has a side mission the mission swap can replace
+	hasMissionToSkip?: boolean;
+
 	apothecary?: ApothecaryShopData;
 };
 

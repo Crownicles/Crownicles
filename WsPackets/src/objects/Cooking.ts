@@ -70,6 +70,9 @@ export type CookingRules = {
 	/** Cooking level unlocking one more specialty, omitted once they are all unlocked. */
 	nextSpecialtyLevel?: number;
 
+	/** The highest recipe level the cook masters: above it, failures get much more likely. Omitted by a server of before it. */
+	masteredRecipeLevel?: number;
+
 	/** The time potions left this week are only told once this many or fewer remain. */
 	timePotionsShownFrom: number;
 };

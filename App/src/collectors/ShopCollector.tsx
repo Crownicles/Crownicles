@@ -26,7 +26,7 @@ import {
 	Note, SectionHeader
 } from "@/src/design/Primitives";
 import {
-	Check, Clock3, Coins, ShoppingBag
+	Check, CircleAlert, Clock3, Coins, ShoppingBag
 } from "@/src/design/FightIcons";
 import {
 	ActionBanner, ExpandableEntry, ExpandableList, Fact, Figures, Lock, LockHint, Standing, useSectionStyles
@@ -199,12 +199,17 @@ function missingMoneyLock(price: number, available: number, currency: AmountUnit
 		: undefined;
 }
 
-/** Why an offer cannot be bought, known before the press: nothing left today, or not enough to pay for it. */
+/** Why an offer cannot be bought, known before the press: nothing left today, no mission to swap, or not enough to pay for it. */
 function offerLock(offer: ShopOffer, article: ShopArticle, data: ShopData): Lock | undefined {
 	const counted = COUNTED_CATEGORIES[article.categoryId];
 	if (counted?.stock(data) === 0) {
 		return {
 			reason: i18n.t(counted.soldOut ?? "app:city.shop.soldOut"), icon: Clock3
+		};
+	}
+	if (shopItemKey({ shopItemId: article.shopItemId }) === "skipMission" && data.additionalShopData?.hasMissionToSkip === false) {
+		return {
+			reason: i18n.t("commands:missionsshop.error.noMissionToSkip"), icon: CircleAlert
 		};
 	}
 	return missingMoneyLock(offer.reaction.data.price, data.availableCurrency, data.currency);

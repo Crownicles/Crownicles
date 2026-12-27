@@ -205,12 +205,13 @@ function ChestEquipment({
 }
 
 function PlantTransfer({
-	plantId, caption, location, request, actions, expanded, onToggle
+	plantId, caption, location, request, lock, actions, expanded, onToggle
 }: {
 	plantId: PlantId;
 	caption: string;
 	location: string;
 	request: HomePlantTransferReq;
+	lock: Lock | undefined;
 	actions: ChestActions;
 	expanded: boolean;
 	onToggle: () => void;
@@ -228,6 +229,7 @@ function PlantTransfer({
 			icon={Check}
 			label={location}
 			pending={actions.pending}
+			{...lock ? { lock } : {}}
 			onPress={(): void => {
 				onToggle();
 				actions.submit({
@@ -246,6 +248,16 @@ function ChestPlants({
 	const [openKey, setOpenKey] = useState<string>();
 	const carried = data.playerPlantSlots?.filter((plant): plant is CarriedPlant => plant.plantId !== 0) ?? [];
 	const stored = data.plantStorage ?? [];
+	const noSlotLock = data.playerPlantSlots && carried.length >= data.playerPlantSlots.length
+		? {
+			reason: i18n.t("app:homeChest.errors.noEmptySlot"), icon: CircleAlert
+		}
+		: undefined;
+	const storageLock = (plantId: PlantId): Lock | undefined => stored.some(plant => plant.plantId === plantId && plant.quantity >= plant.maxCapacity)
+		? {
+			reason: i18n.t("app:homeChest.errors.storageFull"), icon: CircleAlert
+		}
+		: undefined;
 	const toggle = (key: string) => (): void => setOpenKey(openKey === key ? undefined : key);
 	return <>
 		<SectionHeader>{i18n.t("app:homeChest.chest")}</SectionHeader>
@@ -260,6 +272,7 @@ function ChestPlants({
 				request={makeFromClientPacket(HomePlantTransferReq, {
 					action: PLANT_TRANSFER_ACTIONS.WITHDRAW, plantId: plant.plantId, playerSlot: 0
 				})}
+				lock={noSlotLock}
 				actions={actions}
 				expanded={openKey === `stored-${plant.plantId}`}
 				onToggle={toggle(`stored-${plant.plantId}`)}
@@ -275,6 +288,7 @@ function ChestPlants({
 				request={makeFromClientPacket(HomePlantTransferReq, {
 					action: PLANT_TRANSFER_ACTIONS.DEPOSIT, plantId: 0, playerSlot: plant.slot
 				})}
+				lock={storageLock(plant.plantId)}
 				actions={actions}
 				expanded={openKey === `carried-${plant.slot}`}
 				onToggle={toggle(`carried-${plant.slot}`)}

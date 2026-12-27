@@ -7,6 +7,7 @@ import {
 	CommandReportGardenHarvestRes, CommandReportGardenPlantRes, CommandReportGardenWaterRes,
 	CommandReportGardenErrorRes, CommandReportGardenCompostRes, CommandReportGardenCompostNotEnoughPlantsRes
 } from "../../../../../Lib/src/packets/commands/CommandReportPacket";
+import { PlantConstants } from "../../../../../Lib/src/constants/PlantConstants";
 import { asyncMakeFromServerPacket } from "../../../../../WsPackets/src/MakePackets";
 import { GardenRes } from "../../../../../WsPackets/src/fromServer/home/GardenRes";
 
@@ -14,7 +15,9 @@ export default class GardenServerTranslator {
 	@fromServerTranslator(CommandGardenInfoRes, GardenRes)
 	public static info(_context: PacketContext, packet: CommandGardenInfoRes): Promise<GardenRes> {
 		return asyncMakeFromServerPacket(GardenRes, { outcome: {
-			kind: "snapshot", garden: packet.garden, compostOffers: packet.compostOffers
+			kind: "snapshot", garden: packet.garden, compostOffers: packet.compostOffers.map(offer => ({
+				...offer, materials: PlantConstants.getPlantById(offer.plantId)?.compostMaterials ?? []
+			}))
 		} });
 	}
 

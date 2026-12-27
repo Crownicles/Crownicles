@@ -167,6 +167,53 @@ describe("garden screen", () => {
 			type: "compost", plantId: 1, quantity: 5
 		} });
 	});
+	it("tells what a compost gave under the row it was asked from, or first once that row is gone", async () => {
+		const gave = answer({
+			kind: "compost", plantId: 1, quantity: 5, materials: [7]
+		});
+		const order = (): string => JSON.stringify(screen.toJSON());
+		jest.mocked(GameClient.request).mockResolvedValueOnce(gave)
+			.mockResolvedValueOnce(answer(snapshot()));
+		const compost = async (): Promise<void> => {
+			await fireEvent.press(screen.getByText("quantity 5"));
+			await fireEvent.press(screen.getAllByText("app:garden.compost").at(-1)!);
+			await waitFor(() => expect(screen.getByText("models:materials.7")).toBeTruthy());
+		};
+		const first = await render(<HomeGarden />, { wrapper: provider(snapshot()) });
+		await compost();
+		expect(order().indexOf("quantity 5")).toBeLessThan(order().indexOf("models:materials.7"));
+		await first.unmount();
+
+		const left = snapshot();
+		left.compostOffers = [
+			{
+				plantId: 1, quantity: 1
+			}
+		];
+		jest.mocked(GameClient.request).mockResolvedValueOnce(gave)
+			.mockResolvedValueOnce(answer(left));
+		await render(<HomeGarden />, { wrapper: provider(snapshot()) });
+		await compost();
+		await waitFor(() => expect(screen.queryByText("quantity 5")).toBeNull());
+		expect(order().indexOf("models:materials.7")).toBeLessThan(order().lastIndexOf("app:garden.confirmCompost"));
+	});
+	it("names what a plant may turn into before it is composted, and only sends the plant", async () => {
+		const offered = snapshot();
+		offered.compostOffers = [
+			{
+				plantId: 1, quantity: 1, materials: [7, 9]
+			}
+		];
+		jest.mocked(GameClient.request).mockResolvedValue(answer(snapshot()));
+		await render(<HomeGarden />, { wrapper: provider(offered) });
+		await fireEvent.press(screen.getByText("app:garden.confirmCompost"));
+		expect(screen.getByText("app:garden.compostMaterials")).toBeTruthy();
+		await fireEvent.press(screen.getAllByText("app:garden.compost").at(-1)!);
+		const [sent] = jest.mocked(GameClient.request).mock.calls.map(([request]) => request).filter(request => "operation" in request);
+		expect(sent).toHaveProperty("operation", {
+			type: "compost", plantId: 1, quantity: 1
+		});
+	});
 	it("explains why harvesting and watering are locked instead of greying them out", async () => {
 		const waiting = snapshot();
 		waiting.garden.wateringAvailableAt = Date.now() + 3_600_000;

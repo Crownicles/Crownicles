@@ -142,6 +142,14 @@ describe("cooking screen", () => {
 		await fireEvent.press(screen.getByText("app:cooking.craft"));
 		expect(GameClient.request).not.toHaveBeenCalled();
 	});
+	it("warns that a dish may fail before it is cooked, and tells which recipes the cook masters", async () => {
+		const initial = menu();
+		initial.rules.masteredRecipeLevel = 3;
+		await render(<HomeCooking />, { wrapper: provider(initial) });
+		expect(screen.getByText("app:cooking.levelAdvice")).toBeTruthy();
+		await fireEvent.press(screen.getByText("models:cooking.recipes.potion_health_1"));
+		expect(screen.getByText("app:cooking.craftRisk")).toBeTruthy();
+	});
 	it("names the missing ingredients as the reason a recipe is locked", async () => {
 		const missing = menu();
 		missing.currentSlots[0].recipe!.canCraft = false;
