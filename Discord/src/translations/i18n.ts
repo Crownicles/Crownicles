@@ -35,7 +35,7 @@ function getI18nOptions(): i18next.InitOptions<unknown> {
 }
 
 /**
- * Keep preformatted values (e.g. a capped power "~~87~~ 80") intact where a translation applies the number format
+ * Keep preformatted values (e.g. a capped power "80 (🔒 87)") intact where a translation applies the number format
  */
 function formatNumber(value: unknown, lng: string | undefined, options: Intl.NumberFormatOptions): string {
 	return typeof value === "number"
