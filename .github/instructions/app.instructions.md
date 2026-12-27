@@ -154,6 +154,8 @@ Rules that decide the rest:
   `ExpandableEntry`, the refusal belongs on the **closed row**, as its `caption`: a reason the player
   must expand to read does not exist. Dimming a row without writing why on that row is the same bug.
   Never make the player tap to discover a refusal the screen already knew about.
+  One exception, decided by the owner: while the player is knocked out, the closed tabs are only dimmed
+  and say why on a press (`KnockedOutToast`), since the page in front already tells they are down.
 - **No modal on top of a modal.** A choice that needs confirming is confirmed *in place* — expand the
   row and put the confirm button inside it. A second window to validate the first one is a reject.
 - **Cancelling is not an event.** Backing out of a menu closes it, silently. No confirmation before,
