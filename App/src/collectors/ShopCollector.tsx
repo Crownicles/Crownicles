@@ -234,7 +234,6 @@ type ShelfContext = {
 	data: ShopData; locked: boolean; choose: (index: number) => void;
 };
 
-/** The price at the end of a row: what the article costs, or what one unit costs when it comes in bundles. */
 /** What one unit costs: a bundle is told by its unit price, so that shelves compare. */
 function shownPrice(article: ShopArticle): number {
 	return isSingleUnit(article) ? article.offers[0].reaction.data.price : unitPrice(article);
@@ -247,6 +246,7 @@ function spokenPrice(article: ShopArticle, currency: AmountUnit): string {
 		: joinFacts([spokenAmount(amount, currency), !isSingleUnit(article) && i18n.t("app:city.shop.perUnit")]);
 }
 
+/** The price at the end of a row: what the article costs, or what one unit costs when it comes in bundles. */
 function ArticlePrice({
 	article, currency
 }: {
