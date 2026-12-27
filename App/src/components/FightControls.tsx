@@ -150,6 +150,9 @@ function headerTitle({
 	return i18n.t(attacks ? "app:battle.acting.opponentAttacks" : "app:battle.acting.opponentActs", { name });
 }
 
+/** Next to the journal and a long countdown, the kind of fight shrinks rather than lose its end. */
+const SMALLEST_EYEBROW_SCALE = 0.75;
+
 /** Whose turn it is, how far the fight has gone, and the time left when it is up to the player. */
 export function FightHeader({
 	fight, playback, phase, endTime, onJournal
@@ -164,7 +167,13 @@ export function FightHeader({
 		: null;
 	return <View style={[styles.header, compact && styles.compactHeader]}>
 		<View style={styles.headerBody}>
-			<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.eyebrow} numberOfLines={1}>{joinFacts([turn, fightKind(fight.introduction)])}</Text>
+			<Text
+				maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE}
+				style={styles.eyebrow}
+				numberOfLines={1}
+				adjustsFontSizeToFit
+				minimumFontScale={SMALLEST_EYEBROW_SCALE}
+			>{joinFacts([turn, fightKind(fight.introduction)])}</Text>
 			<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.title} numberOfLines={1}>{headerTitle({
 				fight, playback, phase
 			})}</Text>

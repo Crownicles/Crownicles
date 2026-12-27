@@ -200,7 +200,7 @@
     "finishedTitle": "{{pseudo}}, spedizione terminata!",
     "finishedDescription": {
       "talisman": {
-        "intro": "Il $t(models:talisman.anchor) vibra intensamente nella vostra borsa: {{petDisplay}} è tornato dalla sua spedizione a **{{location}}**!"
+        "intro": "Il $t(models:talisman.anchor) vibra intensamente nella vostra borsa: {{petDisplay}} è tornato dalla sua spedizione verso **{{location}}**!"
       },
       "risk": "{{riskEmoji}} Pericolosità: {{risk}}",
       "impatience_male": "*Il vostro compagno freme di impazienza, ansioso di mostrarvi ciò che ha portato!*",
@@ -231,13 +231,13 @@
     ],
     "failureTitle": "{{pseudo}}, spedizione fallita",
     "totalFailure_male": [
-      "{{petDisplay}} torna da **{{location}}** con la coda tra le gambe e lo sguardo sfuggente. L'avventura è stata troppo pericolosa e il vostro compagno rientra a zampe vuote, con il cuore pesante per aver fallito.",
-      "Dopo una lunga assenza, {{petDisplay}} riappare finalmente, sfinito e mogio. I pericoli di **{{location}}** hanno avuto la meglio sulla sua impresa. Si accoccola contro di voi, in cerca di conforto.",
+      "{{petDisplay}} torna dalla spedizione verso **{{location}}** con la coda tra le gambe e lo sguardo sfuggente. L'avventura è stata troppo pericolosa e il vostro compagno rientra a zampe vuote, con il cuore pesante per aver fallito.",
+      "Dopo una lunga assenza, {{petDisplay}} riappare finalmente, sfinito e mogio. I pericoli del viaggio verso **{{location}}** hanno avuto la meglio sulla sua impresa. Si accoccola contro di voi, in cerca di conforto.",
       "Con le zampe tremanti, {{petDisplay}} emerge dall'ombra. La spedizione verso **{{location}}** si è conclusa con un fallimento. Il vostro famiglio ha bisogno di tempo per riprendersi da questa disavventura."
     ],
     "totalFailure_female": [
-      "{{petDisplay}} torna da **{{location}}** con la coda tra le gambe e lo sguardo sfuggente. L'avventura è stata troppo pericolosa e la vostra compagna rientra a zampe vuote, con il cuore pesante per aver fallito.",
-      "Dopo una lunga assenza, {{petDisplay}} riappare finalmente, sfinita e mogia. I pericoli di **{{location}}** hanno avuto la meglio sulla sua impresa. Si accoccola contro di voi, in cerca di conforto.",
+      "{{petDisplay}} torna dalla spedizione verso **{{location}}** con la coda tra le gambe e lo sguardo sfuggente. L'avventura è stata troppo pericolosa e la vostra compagna rientra a zampe vuote, con il cuore pesante per aver fallito.",
+      "Dopo una lunga assenza, {{petDisplay}} riappare finalmente, sfinita e mogia. I pericoli del viaggio verso **{{location}}** hanno avuto la meglio sulla sua impresa. Si accoccola contro di voi, in cerca di conforto.",
       "Con le zampe tremanti, {{petDisplay}} emerge dall'ombra. La spedizione verso **{{location}}** si è conclusa con un fallimento. La vostra compagna ha bisogno di tempo per riprendersi da questa disavventura."
     ],
     "loveChangeFailure": "\n\n{emote:expedition.love} Il fallimento di questa spedizione ha indebolito il legame tra voi. Il vostro compagno avrà bisogno di tempo e di attenzioni per ritrovare la fiducia.",

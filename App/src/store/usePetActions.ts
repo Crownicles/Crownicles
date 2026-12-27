@@ -19,6 +19,7 @@ import {
 } from "@/src/store/GameEntities";
 import { commandRejectionMessage } from "@/src/display/CommandRejection";
 import { caressReaction } from "@/src/display/PetDisplay";
+import { blockedAnswerMessage } from "@/src/display/BlockedAction";
 import { i18n } from "@/src/translations/i18n";
 
 type PetCareAction = {
@@ -46,7 +47,7 @@ function careFailure(answer: Exclude<GameAnswer<PetCaressRes | PetNickRes>, { ki
 	if (answer.kind === "rejected") {
 		return commandRejectionMessage(answer.packet.rejection);
 	}
-	return i18n.t(answer.kind === "alternative" ? "app:collector.pending" : "app:common.connectionError");
+	return answer.kind === "alternative" ? blockedAnswerMessage(answer) : i18n.t("app:common.connectionError");
 }
 
 /** A caress is answered by the pet itself, in Discord's words; a renaming says what became of the name. */

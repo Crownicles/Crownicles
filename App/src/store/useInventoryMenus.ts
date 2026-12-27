@@ -21,6 +21,7 @@ import {
 	GameClient, GameAnswer
 } from "@/src/networking/GameClient";
 import { useCollectors } from "@/src/collectors/CollectorsContext";
+import { blockedAnswerMessage } from "@/src/display/BlockedAction";
 import { i18n } from "@/src/translations/i18n";
 import { commandRejectionMessage } from "@/src/display/CommandRejection";
 
@@ -79,7 +80,7 @@ function commandMessage(answer: GameAnswer<ReactionCollectorCreation>, menu: Com
 	if (menu.outcomePackets?.some(packet => packet.wireName === answer.packetName)) {
 		return menu.refusal?.(answer.packet) ?? null;
 	}
-	return i18n.t("app:collector.pending");
+	return blockedAnswerMessage(answer);
 }
 
 export function useCommandMenus(): CommandMenuState {

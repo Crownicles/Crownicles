@@ -6,7 +6,11 @@ import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/Reac
 import {
 	GENERIC_REACTION_KINDS, ReactionCollectorData, SMALL_EVENT_DATA_KINDS
 } from "ws-packets/src/fromServer/collectors";
-import { formatNumber } from "@/src/display/Amounts";
+import {
+	AMOUNT_UNITS, formatNumber
+} from "@/src/display/Amounts";
+import { missingMoneyLock } from "@/src/display/MissingMoney";
+import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import {
 	collectorDescription, eventPromptIcon, itemDisplayName
 } from "@/src/collectors/CollectorLabels";
@@ -17,7 +21,7 @@ import {
 import { useSecondsLeft } from "@/src/collectors/CollectorPrompt";
 import { ReplyCountdown } from "@/src/collectors/ReplyCountdown";
 import {
-	ActionBanner, Figure, Figures, Standing
+	ActionBanner, Figure, Figures, Lock, Standing
 } from "@/src/design/Sections";
 import {
 	inventoryItemDetails, inventoryItemEmblem
@@ -64,16 +68,19 @@ function OfferedItem({ item }: { item: ItemWithDetails }): ReactNode {
  * it down without saying so.
  */
 export function MerchantOfferActions({
-	item, endTime, locked, onBuy, onLeave
+	item, endTime, locked, lock, onBuy, onLeave
 }: {
 	item: string;
 	endTime: number;
 	locked: boolean;
+
+	/** Why the player cannot buy, known beforehand. */
+	lock?: Lock | undefined;
 	onBuy: () => void;
 	onLeave: () => void;
 }): ReactNode {
 	return <View style={styles.actions}>
-		<ActionBanner icon={ShoppingBag} label={i18n.t("app:city.shop.buyItem", { item })} pending={locked} onPress={onBuy} />
+		<ActionBanner icon={ShoppingBag} label={i18n.t("app:city.shop.buyItem", { item })} pending={locked} onPress={onBuy} {...lock ? { lock } : {}} />
 		<Button disabled={locked} onPress={onLeave}>{i18n.t("app:collector.shop.refuse")}</Button>
 		<ReplyCountdown secondsLeft={useSecondsLeft(endTime)} pending={locked} />
 	</View>;
@@ -90,6 +97,7 @@ export function SmallEventShopCollector({
 	const {
 		answered, take
 	} = useAnswerLock(submitting);
+	const profile = usePlayerProfile();
 	if (collector.data.type !== SMALL_EVENT_DATA_KINDS.SHOP
 		&& collector.data.type !== SMALL_EVENT_DATA_KINDS.EPIC_SHOP) {
 		return null;
@@ -101,6 +109,8 @@ export function SmallEventShopCollector({
 			onChoose(index);
 		}
 	};
+	const money = profile.status === "ready" ? profile.data.money : undefined;
+	const priceLock = money === undefined ? undefined : missingMoneyLock(data.data.price, money, AMOUNT_UNITS.MONEY);
 	const leave = (): void => choose(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE));
 
 	return (
@@ -113,6 +123,7 @@ export function SmallEventShopCollector({
 				item={itemDisplayName(data.data.item)}
 				endTime={collector.endTime}
 				locked={locked}
+				lock={priceLock}
 				onBuy={(): void => choose(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.ACCEPT))}
 				onLeave={leave}
 			/>

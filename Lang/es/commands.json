@@ -210,35 +210,35 @@
     "successTitle": "{{pseudo}}, ¡un regreso triunfal!",
     "success_male": [
       "¡En el recodo del camino, aparece una figura familiar! ¡{{petDisplay}} acaba de regresar de su expedición: **{{location}}**, con paso orgulloso y las patas llenas de tesoros!",
-      "¡Una nube de polvo anuncia el regreso de {{petDisplay}}! Tu valiente compañero parece satisfecho tras su viaje a **{{location}}**.",
-      "{{petDisplay}} emerge de la espesura, con el pelaje enmarañado pero los ojos brillantes de orgullo. La expedición a **{{location}}** fue todo un éxito."
+      "¡Una nube de polvo anuncia el regreso de {{petDisplay}}! Tu valiente compañero parece satisfecho tras su viaje hacia **{{location}}**.",
+      "{{petDisplay}} emerge de la espesura, con el pelaje enmarañado pero los ojos brillantes de orgullo. La expedición hacia **{{location}}** fue todo un éxito."
     ],
     "success_female": [
       "¡En el recodo del camino, aparece una figura familiar! ¡{{petDisplay}} acaba de regresar de su expedición: **{{location}}**, con paso orgulloso y las patas llenas de tesoros!",
-      "¡Una nube de polvo anuncia el regreso de {{petDisplay}}! Tu valiente compañera luce una mirada satisfecha tras su viaje a **{{location}}**.",
-      "{{petDisplay}} emerge de la espesura, con el pelaje enmarañado pero los ojos brillantes de orgullo. La expedición a **{{location}}** fue todo un éxito."
+      "¡Una nube de polvo anuncia el regreso de {{petDisplay}}! Tu valiente compañera luce una mirada satisfecha tras su viaje hacia **{{location}}**.",
+      "{{petDisplay}} emerge de la espesura, con el pelaje enmarañado pero los ojos brillantes de orgullo. La expedición hacia **{{location}}** fue todo un éxito."
     ],
     "partialSuccessTitle": "{{pseudo}}, un regreso agridulce",
     "partialSuccess_male": [
-      "{{petDisplay}} regresa de su expedición a **{{location}}** con una ligera cojera. Ha sido una aventura dura, pero tu valiente compañero ha vuelto con algunos hallazgos.",
-      "Orejas gachas, {{petDisplay}} reaparece por fin. La expedición a **{{location}}** no salió según lo previsto, pero tu mascota no ha vuelto con las patas vacías.",
-      "Un poco despeinado y cubierto de arañazos, {{petDisplay}} regresa de su viaje a **{{location}}**. A pesar de las dificultades que ha encontrado, ha conseguido recuperar algunos tesoros."
+      "{{petDisplay}} regresa de su expedición hacia **{{location}}** con una ligera cojera. Ha sido una aventura dura, pero tu valiente compañero ha vuelto con algunos hallazgos.",
+      "Orejas gachas, {{petDisplay}} reaparece por fin. La expedición hacia **{{location}}** no salió según lo previsto, pero tu mascota no ha vuelto con las patas vacías.",
+      "Un poco despeinado y cubierto de arañazos, {{petDisplay}} regresa de su viaje hacia **{{location}}**. A pesar de las dificultades que ha encontrado, ha conseguido recuperar algunos tesoros."
     ],
     "partialSuccess_female": [
-      "{{petDisplay}} regresa de su expedición a **{{location}}** con una ligera cojera. Ha sido una aventura dura, pero tu valiente compañera ha vuelto con algunos hallazgos.",
-      "Orejas gachas, {{petDisplay}} reaparece por fin. La expedición a **{{location}}** no salió según lo previsto, pero tu mascota no ha vuelto con las patas vacías.",
-      "Un poco despeinada y llena de arañazos, {{petDisplay}} acaba de regresar de su viaje a **{{location}}**. A pesar de las dificultades, ha conseguido recuperar algunos tesoros."
+      "{{petDisplay}} regresa de su expedición hacia **{{location}}** con una ligera cojera. Ha sido una aventura dura, pero tu valiente compañera ha vuelto con algunos hallazgos.",
+      "Orejas gachas, {{petDisplay}} reaparece por fin. La expedición hacia **{{location}}** no salió según lo previsto, pero tu mascota no ha vuelto con las patas vacías.",
+      "Un poco despeinada y llena de arañazos, {{petDisplay}} acaba de regresar de su viaje hacia **{{location}}**. A pesar de las dificultades, ha conseguido recuperar algunos tesoros."
     ],
     "failureTitle": "{{pseudo}}, una expedición fallida",
     "totalFailure_male": [
-      "{{petDisplay}} vuelve de **{{location}}** con el rabo entre las piernas y la mirada esquiva. La aventura era demasiado peligrosa, y tu compañero vuelve con las manos vacías y el corazón encogido por haber fracasado.",
-      "Tras una larga ausencia, {{petDisplay}} reaparece por fin, exhausto y avergonzado. Los peligros de **{{location}}** han frustrado su búsqueda. Se acurruca a tu lado, implorando consuelo.",
-      "Con patas temblorosas, {{petDisplay}} emerge de las sombras. La expedición a **{{location}}** fue un fracaso. Tu mascota necesita tiempo para recuperarse de esta desventura."
+      "{{petDisplay}} vuelve de su expedición hacia **{{location}}** con el rabo entre las piernas y la mirada esquiva. La aventura era demasiado peligrosa, y tu compañero vuelve con las manos vacías y el corazón encogido por haber fracasado.",
+      "Tras una larga ausencia, {{petDisplay}} reaparece por fin, exhausto y avergonzado. Los peligros del viaje hacia **{{location}}** han frustrado su búsqueda. Se acurruca a tu lado, implorando consuelo.",
+      "Con patas temblorosas, {{petDisplay}} emerge de las sombras. La expedición hacia **{{location}}** fue un fracaso. Tu mascota necesita tiempo para recuperarse de esta desventura."
     ],
     "totalFailure_female": [
-      "{{petDisplay}} vuelve de **{{location}}** con el rabo entre las piernas y la mirada esquiva. La aventura era demasiado peligrosa y tu compañera regresa con las manos vacías y el corazón encogido por el fracaso.",
-      "Tras una larga ausencia, {{petDisplay}} reaparece por fin, exhausta y avergonzada. Los peligros de **{{location}}** han frustrado su búsqueda. Se acurruca a tu lado, suplicando consuelo.",
-      "Con patas temblorosas, {{petDisplay}} emerge de las sombras. La expedición a **{{location}}** fue un fracaso. Tu mascota necesita tiempo para recuperarse de esta desventura."
+      "{{petDisplay}} vuelve de su expedición hacia **{{location}}** con el rabo entre las piernas y la mirada esquiva. La aventura era demasiado peligrosa y tu compañera regresa con las manos vacías y el corazón encogido por el fracaso.",
+      "Tras una larga ausencia, {{petDisplay}} reaparece por fin, exhausta y avergonzada. Los peligros del viaje hacia **{{location}}** han frustrado su búsqueda. Se acurruca a tu lado, suplicando consuelo.",
+      "Con patas temblorosas, {{petDisplay}} emerge de las sombras. La expedición hacia **{{location}}** fue un fracaso. Tu mascota necesita tiempo para recuperarse de esta desventura."
     ],
     "loveChangeFailure": "\n\n{emote:expedition.love} El fracaso de esta expedición ha debilitado el vínculo entre ustedes. Tu compañero necesitará tiempo y atención para recuperar la confianza.",
     "loveChangePartialNegative": "\n\n{emote:expedition.love} Las dificultades que has encontrado han mermado un poco la confianza de tu mascota. Unos cuantos mimos y golosinas le ayudarán a recuperarse.",

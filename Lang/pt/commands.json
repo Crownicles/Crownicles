@@ -168,8 +168,8 @@
     "petImpatience_male": "*{{petDisplay}} não se aguenta de impaciência, com a cauda abanando, pronto para se lançar à aventura!*",
     "petImpatience_female": "*{{petDisplay}} não se aguenta de impaciência, com a cauda abanando, pronta para se lançar à aventura!*",
     "startedTitle": "{{pseudo}}, expedição iniciada!",
-    "expeditionStarted_male": "Com um salto entusiasmado, {{petDisplay}} se lança rumo a **{{location}}**! Você o vê desaparecer no horizonte, com o coração cheio de esperança.\n\n{emote:clocks.1} Retorno previsto: {{returnTime}}",
-    "expeditionStarted_female": "Com um salto entusiasmado, {{petDisplay}} se lança rumo a **{{location}}**! Você a vê desaparecer no horizonte, com o coração cheio de esperança.\n\n{emote:clocks.1} Retorno previsto: {{returnTime}}",
+    "expeditionStarted_male": "Com um salto entusiasmado, {{petDisplay}} se lança para **{{location}}**! Você o vê desaparecer no horizonte, com o coração cheio de esperança.\n\n{emote:clocks.1} Retorno previsto: {{returnTime}}",
+    "expeditionStarted_female": "Com um salto entusiasmado, {{petDisplay}} se lança para **{{location}}**! Você a vê desaparecer no horizonte, com o coração cheio de esperança.\n\n{emote:clocks.1} Retorno previsto: {{returnTime}}",
     "foodConsumed_one": "\n{emote:expedition.food} Provisões levadas: **{{count, number}}** ração",
     "foodConsumed_other": "\n{emote:expedition.food} Provisões levadas: **{{count, number}}** rações",
     "foodConsumedDetails": "\n{emote:expedition.food} **Provisões levadas:** {{foodDetails}}",
@@ -200,7 +200,7 @@
     "finishedTitle": "{{pseudo}}, expedição concluída!",
     "finishedDescription": {
       "talisman": {
-        "intro": "O $t(models:talisman.anchor) vibra intensamente na sua bolsa: {{petDisplay}} está de volta da expedição a **{{location}}**!"
+        "intro": "O $t(models:talisman.anchor) vibra intensamente na sua bolsa: {{petDisplay}} está de volta da expedição para **{{location}}**!"
       },
       "risk": "{{riskEmoji}} Periculosidade: {{risk}}",
       "impatience_male": "*Seu companheiro não se aguenta de impaciência, louco para mostrar o que trouxe!*",
@@ -211,34 +211,34 @@
     "success_male": [
       "Na curva do caminho, surge uma silhueta familiar! {{petDisplay}} volta da expedição: **{{location}}**, com andar orgulhoso e as patas carregadas de tesouros!",
       "Uma nuvem de poeira anuncia o retorno de {{petDisplay}}! Seu valoroso companheiro exibe um ar satisfeito após a jornada até **{{location}}**.",
-      "{{petDisplay}} surge do matagal, com o pelo emaranhado, mas os olhos brilhando de orgulho! A expedição a **{{location}}** foi um baita sucesso!"
+      "{{petDisplay}} surge do matagal, com o pelo emaranhado, mas os olhos brilhando de orgulho! A expedição para **{{location}}** foi um baita sucesso!"
     ],
     "success_female": [
       "Na curva do caminho, surge uma silhueta familiar! {{petDisplay}} volta da expedição: **{{location}}**, com andar orgulhoso e as patas carregadas de tesouros!",
       "Uma nuvem de poeira anuncia o retorno de {{petDisplay}}! Sua valorosa companheira exibe um ar satisfeito após a jornada até **{{location}}**.",
-      "{{petDisplay}} surge do matagal, com o pelo emaranhado, mas os olhos brilhando de orgulho! A expedição a **{{location}}** foi um baita sucesso!"
+      "{{petDisplay}} surge do matagal, com o pelo emaranhado, mas os olhos brilhando de orgulho! A expedição para **{{location}}** foi um baita sucesso!"
     ],
     "partialSuccessTitle": "{{pseudo}}, retorno agridoce",
     "partialSuccess_male": [
-      "{{petDisplay}} volta da expedição a **{{location}}** mancando de leve. A aventura foi dura, mas seu corajoso companheiro ainda assim traz alguns achados.",
-      "De orelhas baixas, {{petDisplay}} finalmente reaparece. A expedição a **{{location}}** não saiu como planejado, mas sua mascote não voltou de patas vazias.",
+      "{{petDisplay}} volta da expedição para **{{location}}** mancando de leve. A aventura foi dura, mas seu corajoso companheiro ainda assim traz alguns achados.",
+      "De orelhas baixas, {{petDisplay}} finalmente reaparece. A expedição para **{{location}}** não saiu como planejado, mas sua mascote não voltou de patas vazias.",
       "Um pouco descabelado e coberto de arranhões, {{petDisplay}} volta da jornada até **{{location}}**. Apesar das dificuldades, ele conseguiu recuperar alguns tesouros."
     ],
     "partialSuccess_female": [
-      "{{petDisplay}} volta da expedição a **{{location}}** mancando de leve. A aventura foi dura, mas sua corajosa companheira ainda assim traz alguns achados.",
-      "De orelhas baixas, {{petDisplay}} finalmente reaparece. A expedição a **{{location}}** não saiu como planejado, mas sua mascote não voltou de patas vazias.",
+      "{{petDisplay}} volta da expedição para **{{location}}** mancando de leve. A aventura foi dura, mas sua corajosa companheira ainda assim traz alguns achados.",
+      "De orelhas baixas, {{petDisplay}} finalmente reaparece. A expedição para **{{location}}** não saiu como planejado, mas sua mascote não voltou de patas vazias.",
       "Um pouco descabelada e coberta de arranhões, {{petDisplay}} volta da jornada até **{{location}}**. Apesar das dificuldades, ela conseguiu recuperar alguns tesouros."
     ],
     "failureTitle": "{{pseudo}}, expedição fracassada",
     "totalFailure_male": [
-      "{{petDisplay}} volta de **{{location}}** com o rabo entre as pernas e o olhar esquivo. A aventura foi perigosa demais, e seu companheiro retorna sem nada, com o coração pesado por ter fracassado.",
-      "Depois de uma longa ausência, {{petDisplay}} finalmente reaparece, exausto e envergonhado. Os perigos de **{{location}}** acabaram com a missão dele. Ele se aninha em você, pedindo consolo.",
-      "Com as patas trêmulas, {{petDisplay}} emerge das sombras. A expedição a **{{location}}** terminou em fracasso. Sua mascote precisa de tempo para se recuperar dessa desventura."
+      "{{petDisplay}} volta da expedição para **{{location}}** com o rabo entre as pernas e o olhar esquivo. A aventura foi perigosa demais, e seu companheiro retorna sem nada, com o coração pesado por ter fracassado.",
+      "Depois de uma longa ausência, {{petDisplay}} finalmente reaparece, exausto e envergonhado. Os perigos da viagem para **{{location}}** acabaram com a missão dele. Ele se aninha em você, pedindo consolo.",
+      "Com as patas trêmulas, {{petDisplay}} emerge das sombras. A expedição para **{{location}}** terminou em fracasso. Sua mascote precisa de tempo para se recuperar dessa desventura."
     ],
     "totalFailure_female": [
-      "{{petDisplay}} volta de **{{location}}** com o rabo entre as pernas e o olhar esquivo. A aventura foi perigosa demais, e sua companheira retorna sem nada, com o coração pesado por ter fracassado.",
-      "Depois de uma longa ausência, {{petDisplay}} finalmente reaparece, exausta e envergonhada. Os perigos de **{{location}}** acabaram com a missão dela. Ela se aninha em você, pedindo consolo.",
-      "Com as patas trêmulas, {{petDisplay}} emerge das sombras. A expedição a **{{location}}** terminou em fracasso. Sua mascote precisa de tempo para se recuperar dessa desventura."
+      "{{petDisplay}} volta da expedição para **{{location}}** com o rabo entre as pernas e o olhar esquivo. A aventura foi perigosa demais, e sua companheira retorna sem nada, com o coração pesado por ter fracassado.",
+      "Depois de uma longa ausência, {{petDisplay}} finalmente reaparece, exausta e envergonhada. Os perigos da viagem para **{{location}}** acabaram com a missão dela. Ela se aninha em você, pedindo consolo.",
+      "Com as patas trêmulas, {{petDisplay}} emerge das sombras. A expedição para **{{location}}** terminou em fracasso. Sua mascote precisa de tempo para se recuperar dessa desventura."
     ],
     "loveChangeFailure": "\n\n{emote:expedition.love} O fracasso desta expedição abalou o laço entre vocês. Seu companheiro vai precisar de tempo e atenção para recuperar a confiança.",
     "loveChangePartialNegative": "\n\n{emote:expedition.love} As dificuldades abalaram um pouco a confiança da sua mascote. Alguns carinhos e guloseimas vão ajudar na recuperação.",

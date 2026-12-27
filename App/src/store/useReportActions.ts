@@ -42,6 +42,7 @@ import {
 	GAME_ENTITIES, gameKey
 } from "@/src/store/GameEntities";
 import { commandRejectionMessage } from "@/src/display/CommandRejection";
+import { blockedAnswerMessage } from "@/src/display/BlockedAction";
 import { i18n } from "@/src/translations/i18n";
 
 function activityExitRefusal(outcome: ActivityExitOutcome): string | null {
@@ -62,7 +63,7 @@ function answerRefusal<Packet extends FromServerPacket>(answer: GameAnswer<Packe
 	switch (answer.kind) {
 		case "rejected": return commandRejectionMessage(answer.packet.rejection);
 		case "timeout": return i18n.t("app:common.connectionError");
-		case "alternative": return answer.packetName === Blocked.wireName ? i18n.t("app:collector.pending") : null;
+		case "alternative": return answer.packetName === Blocked.wireName ? blockedAnswerMessage(answer) : null;
 		default: return null;
 	}
 }

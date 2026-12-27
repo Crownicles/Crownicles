@@ -12,6 +12,7 @@ import {
 } from "@/src/networking/GameClient";
 import { fightStore } from "@/src/store/FightStore";
 import { commandRejectionMessage } from "@/src/display/CommandRejection";
+import { blockedAnswerMessage } from "@/src/display/BlockedAction";
 import { i18n } from "@/src/translations/i18n";
 
 export type FriendlyFightState = {
@@ -34,7 +35,7 @@ function refusalOf(answer: GameAnswer<FightIntroductionRes>): string | null {
 		default:
 			return answer.packetName === FriendlyFightErrorRes.wireName
 				? i18n.t(`app:friendlyFight.errors.${(answer.packet as FriendlyFightErrorRes).error}`)
-				: i18n.t("app:collector.pending");
+				: blockedAnswerMessage(answer);
 	}
 }
 

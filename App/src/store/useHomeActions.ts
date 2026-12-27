@@ -16,6 +16,7 @@ import {
 	GAME_ENTITIES, gameKey
 } from "@/src/store/GameEntities";
 import { commandRejectionMessage } from "@/src/display/CommandRejection";
+import { blockedAnswerMessage } from "@/src/display/BlockedAction";
 import { i18n } from "@/src/translations/i18n";
 import {
 	GameMutation, useGameMutation
@@ -59,7 +60,7 @@ export function useHomeActions(): GameMutation<HomeMutation> {
 			return commandRejectionMessage(answer.packet.rejection);
 		}
 		if (answer.kind !== "answer") {
-			return i18n.t("app:common.connectionError");
+			return answer.kind === "alternative" ? blockedAnswerMessage(answer) : i18n.t("app:common.connectionError");
 		}
 		if (!answer.packet.success) {
 			return i18n.t(`app:homeChest.errors.${answer.packet.error ?? CHEST_ERRORS.INVALID}`);

@@ -52,7 +52,7 @@ export function useEquipmentActions(initialCategories: EquipCategoryData[]): Equ
 		try {
 			const answer = await GameClient.request(action, EquipActionRes, [Blocked]);
 			if (answer.kind !== "answer") {
-				return fail("app:common.connectionError");
+				return fail(answer.kind === "alternative" ? "app:collector.pending" : "app:common.connectionError");
 			}
 			if (!answer.packet.success) {
 				return fail(`app:equipment.errors.${answer.packet.error ?? "invalid"}`);

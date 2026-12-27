@@ -27,6 +27,7 @@ import { Item } from "ws-packets/src/objects/Item";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
 import { PetSex } from "ws-packets/src/objects/OwnedPet";
 import { capitalized } from "@/src/display/Affections";
+import { formatNumber } from "@/src/display/Amounts";
 import { i18n } from "@/src/translations/i18n";
 import { joinParagraphs } from "@/src/display/Paragraphs";
 import { defenseStyleName } from "@/src/display/DefenseStyles";
@@ -423,7 +424,7 @@ const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], Data
 	[SMALL_EVENT_DATA_KINDS.CART]: makeDataHandler(SMALL_EVENT_DATA_KINDS.CART, (data, prompt) => promptText("intro", prompt) + promptText(
 		`cart.${cartDestinationKey(data.data.displayedDestination)}`, prompt,
 		{
-			price: data.data.price,
+			price: formatNumber(data.data.price),
 			moneyEmote: AppIcons.getIcon("unitValues.money"),
 			destination: `${AppIcons.getIconOrNull(`mapTypes.${data.data.displayedDestination.type}`) ?? ""} ${i18n.t(`models:map_locations.${data.data.displayedDestination.id}.name`)}`
 		}
@@ -470,7 +471,7 @@ const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], Data
 	[SMALL_EVENT_DATA_KINDS.SHOP]: makeDataHandler(SMALL_EVENT_DATA_KINDS.SHOP, (data, prompt) => shopPrompt(data.data, prompt)),
 	[SMALL_EVENT_DATA_KINDS.EPIC_SHOP]: makeDataHandler(SMALL_EVENT_DATA_KINDS.EPIC_SHOP, (data, prompt) => promptText("epicItemShop.intro", prompt, { price: data.data.price })
 		+ karmaReactionStory(data.data)
-		+ (data.data.tip ? i18n.t("smallEvents:epicItemShop.reductionTip") : "")),
+		+ (data.data.tip ? ` ${i18n.t("smallEvents:epicItemShop.reductionTip")}` : "")),
 	[SMALL_EVENT_DATA_KINDS.RECIPE_SHOP]: makeDataHandler(SMALL_EVENT_DATA_KINDS.RECIPE_SHOP, data => i18n.t(`smallEvents:recipeShop.offer.${data.data.source}`, {
 		recipe: i18n.t("models:cooking.recipeDisplay", data.data.recipe),
 		price: data.data.recipeCost
@@ -522,7 +523,7 @@ const REACTION_LABEL_HANDLERS: Record<ReactionCollectorReaction["type"], Reactio
 		return icon ? `${icon} ${label}` : label;
 	}),
 	[SMALL_EVENT_REACTION_KINDS.ALTAR_CONTRIBUTE]: makeReactionHandler(SMALL_EVENT_REACTION_KINDS.ALTAR_CONTRIBUTE, reaction => withIcon("altarSmallEvent.contribute", i18n.t("app:collector.choices.altarContribute", {
-		amount: reaction.data.amount
+		amount: formatNumber(reaction.data.amount)
 	}))),
 	[SMALL_EVENT_REACTION_KINDS.BAD_PET]: makeReactionHandler(SMALL_EVENT_REACTION_KINDS.BAD_PET, (reaction, data) => {
 		if (!isDataOfType(data, SMALL_EVENT_DATA_KINDS.BAD_PET) || !BAD_PET_ACTION_IDS.has(reaction.data.id)) {

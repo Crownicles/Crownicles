@@ -26,7 +26,7 @@ import {
 	Note, SectionHeader
 } from "@/src/design/Primitives";
 import {
-	Check, CircleAlert, Clock3, Coins, ShoppingBag
+	Check, CircleAlert, Clock3, ShoppingBag
 } from "@/src/design/FightIcons";
 import {
 	ActionBanner, ExpandableEntry, ExpandableList, Fact, Figures, Lock, LockHint, Standing, useSectionStyles
@@ -43,6 +43,7 @@ import {
 import { UnitIcon } from "@/src/components/UnitIcon";
 import { curedByRemedy } from "@/src/display/Affections";
 import { joinFacts } from "@/src/display/Facts";
+import { missingMoneyLock } from "@/src/display/MissingMoney";
 import { spokenAmount } from "@/src/display/Units";
 import { gameRules } from "@/src/rules/GameRules";
 import { useAnswerLock } from "@/src/collectors/useAnswerLock";
@@ -189,14 +190,6 @@ function cheapestOffer(article: ShopArticle): ShopOffer {
 
 function quantityLabel(offer: ShopOffer): string {
 	return i18n.t("app:city.shop.amount", { amount: offer.reaction.data.amount });
-}
-
-function missingMoneyLock(price: number, available: number, currency: AmountUnit): Lock | undefined {
-	return price > available
-		? {
-			reason: i18n.t("app:city.locks.missingMoney", { amount: formatAmount(price - available, currency) }), icon: Coins
-		}
-		: undefined;
 }
 
 /** What an article needs besides its price: a mission to swap, or room for a plant. */
