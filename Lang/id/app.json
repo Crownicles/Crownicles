@@ -281,7 +281,7 @@
     "sessionExpired": "Sesimu telah berakhir. Masuk lagi untuk melanjutkan petualanganmu.",
     "interrupted": {
       "title": "Proses masukmu terputus",
-      "detail": "Masuk lagi untuk melanjutkan. Jika kamu baru saja membuat akun, akun itu menunggumu: tautan yang diterima lewat email telah mengonfirmasinya."
+      "detail": "Masuk lagi untuk melanjutkan. Jika kamu baru saja membuat akun, akun itu menunggumu: buka tautan yang dikirim lewat email jika belum."
     },
     "loginFailed": "Tidak dapat melanjutkan",
     "failures": {

@@ -281,7 +281,7 @@
     "sessionExpired": "Your session has expired. Log back in to resume your adventure.",
     "interrupted": {
       "title": "Your sign-in was interrupted",
-      "detail": "Sign in again to continue. If you had just created an account, it is waiting for you: the link you received by email confirmed it."
+      "detail": "Sign in again to continue. If you had just created an account, it is waiting for you: open the link you received by email if you have not done so yet."
     },
     "loginFailed": "Unable to continue",
     "failures": {

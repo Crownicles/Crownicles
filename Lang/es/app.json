@@ -281,7 +281,7 @@
     "sessionExpired": "Tu sesión ha caducado. Vuelve a iniciar sesión para retomar tu aventura.",
     "interrupted": {
       "title": "Tu inicio de sesión se ha interrumpido",
-      "detail": "Vuelve a iniciar sesión para continuar. Si acababas de crear una cuenta, te está esperando: el enlace recibido por correo la ha confirmado."
+      "detail": "Vuelve a iniciar sesión para continuar. Si acababas de crear una cuenta, te está esperando: abre el enlace recibido por correo si aún no lo has hecho."
     },
     "loginFailed": "No se puede continuar",
     "failures": {

@@ -281,7 +281,7 @@
     "sessionExpired": "Ihre Sitzung ist abgelaufen. Melden Sie sich wieder an, um Ihr Abenteuer fortzusetzen.",
     "interrupted": {
       "title": "Ihre Anmeldung wurde unterbrochen",
-      "detail": "Melden Sie sich erneut an, um fortzufahren. Falls Sie gerade ein Konto erstellt haben, wartet es auf Sie: Der Link aus der E-Mail hat es bestätigt."
+      "detail": "Melden Sie sich erneut an, um fortzufahren. Falls Sie gerade ein Konto erstellt haben, wartet es auf Sie: Öffnen Sie den Link aus der E-Mail, falls noch nicht geschehen."
     },
     "loginFailed": "Fortfahren nicht möglich",
     "failures": {

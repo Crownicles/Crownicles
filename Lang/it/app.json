@@ -281,7 +281,7 @@
     "sessionExpired": "La vostra sessione è scaduta. Accedete di nuovo per riprendere la vostra avventura.",
     "interrupted": {
       "title": "Il vostro accesso è stato interrotto",
-      "detail": "Accedete di nuovo per continuare. Se avevate appena creato un account, vi sta aspettando: il link ricevuto via email lo ha confermato."
+      "detail": "Accedete di nuovo per continuare. Se avevate appena creato un account, vi aspetta: aprite il link ricevuto via email, se non l'avete già fatto."
     },
     "loginFailed": "Impossibile continuare",
     "failures": {

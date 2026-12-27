@@ -281,7 +281,7 @@
     "sessionExpired": "Sua sessão expirou. Entre novamente para retomar sua aventura.",
     "interrupted": {
       "title": "Seu login foi interrompido",
-      "detail": "Entre novamente para continuar. Se você tinha acabado de criar uma conta, ela está esperando por você: o link recebido por e-mail a confirmou."
+      "detail": "Entre novamente para continuar. Se você tinha acabado de criar uma conta, ela está à sua espera: abra o link recebido por e-mail, se ainda não o fez."
     },
     "loginFailed": "Não é possível continuar",
     "failures": {
