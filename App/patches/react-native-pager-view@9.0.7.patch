@@ -47,10 +47,18 @@ index ad9987aa8546e8b191adb4e924650ea5edc425a8..098babadbe70ae7c8c9882b7b038803e
  
    override func viewDidLayoutSubviews() {
 diff --git a/ios/PagerScrollDelegate.swift b/ios/PagerScrollDelegate.swift
-index 5b09e03..6e9835c 100644
+index 5b09e03..253a52e 100644
 --- a/ios/PagerScrollDelegate.swift
 +++ b/ios/PagerScrollDelegate.swift
-@@ -50,6 +50,19 @@ class PagerScrollDelegate: NSObject, UIScrollViewDelegate, UICollectionViewDeleg
+@@ -11,6 +11,7 @@ class PagerScrollDelegate: NSObject, UIScrollViewDelegate, UICollectionViewDeleg
+   private let handledSelectors: Set<Selector> = [
+     #selector(scrollViewDidScroll(_:)),
+     #selector(scrollViewWillBeginDragging(_:)),
++    #selector(scrollViewWillEndDragging(_:withVelocity:targetContentOffset:)),
+     #selector(scrollViewWillBeginDecelerating(_:)),
+     #selector(scrollViewDidEndDecelerating(_:)),
+     #selector(scrollViewDidEndScrollingAnimation(_:)),
+@@ -50,7 +51,40 @@ class PagerScrollDelegate: NSObject, UIScrollViewDelegate, UICollectionViewDeleg
      delegate?.onPageScrollStateChanged(state: .idle)
    }
    
@@ -67,10 +75,31 @@ index 5b09e03..6e9835c 100644
 +    return true
 +  }
 +
++  /// The page a drag began on: caught while it still slides, the scroll view
++  /// is already past its page, and SwiftUI then aims one page too far.
++  private var dragStartPage: CGFloat = 0
++
++  func scrollViewWillEndDragging(
++    _ scrollView: UIScrollView,
++    withVelocity velocity: CGPoint,
++    targetContentOffset: UnsafeMutablePointer<CGPoint>
++  ) {
++    originalDelegate?.scrollViewWillEndDragging?(scrollView, withVelocity: velocity, targetContentOffset: targetContentOffset)
++    let pageSize = scrollView.frame.width
++    guard orientation == .horizontal, pageSize > 0 else { return }
++
++    let aimed = round(targetContentOffset.pointee.x / pageSize)
++    targetContentOffset.pointee.x = min(max(aimed, dragStartPage - 1), dragStartPage + 1) * pageSize
++  }
++
    func scrollViewWillBeginDragging(_ scrollView: UIScrollView) {
++    if scrollView.frame.width > 0 {
++      dragStartPage = round(scrollView.contentOffset.x / scrollView.frame.width)
++    }
      delegate?.onPageScrollStateChanged(state: .dragging)
      originalDelegate?.scrollViewWillBeginDragging?(scrollView)
-@@ -61,7 +74,10 @@ class PagerScrollDelegate: NSObject, UIScrollViewDelegate, UICollectionViewDeleg
+   }
+@@ -61,7 +95,10 @@ class PagerScrollDelegate: NSObject, UIScrollViewDelegate, UICollectionViewDeleg
    }
    
    func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {

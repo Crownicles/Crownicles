@@ -21,7 +21,7 @@ patchedDependencies:
     hash: 6f0bfceda5f6e26fb035a93348a872428fdf5163f0101e62e67ba82c59dfc0da
     path: patches/react-native-google-play-games@0.4.0.patch
   react-native-pager-view@9.0.7:
-    hash: 170a430de3902f5f1690cb8e7cf40261977d3b89c9cd758950a77143d7208585
+    hash: fe6743413db6b19ee888ec5afe40174071912ad138a4c26ea070b4b9a9963201
     path: patches/react-native-pager-view@9.0.7.patch
 
 importers:
@@ -156,7 +156,7 @@ importers:
         version: 0.4.0(patch_hash=6f0bfceda5f6e26fb035a93348a872428fdf5163f0101e62e67ba82c59dfc0da)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       react-native-pager-view:
         specifier: 9.0.7
-        version: 9.0.7(patch_hash=170a430de3902f5f1690cb8e7cf40261977d3b89c9cd758950a77143d7208585)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+        version: 9.0.7(patch_hash=fe6743413db6b19ee888ec5afe40174071912ad138a4c26ea070b4b9a9963201)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       react-native-reanimated:
         specifier: ~4.7.1
         version: 4.7.1(react-native-worklets@0.13.0(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
@@ -171,7 +171,7 @@ importers:
         version: 15.16.0(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       react-native-tab-view:
         specifier: ^4.3.4
-        version: 4.3.4(react-native-pager-view@9.0.7(patch_hash=170a430de3902f5f1690cb8e7cf40261977d3b89c9cd758950a77143d7208585)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+        version: 4.3.4(react-native-pager-view@9.0.7(patch_hash=fe6743413db6b19ee888ec5afe40174071912ad138a4c26ea070b4b9a9963201)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       react-native-uuid:
         specifier: ^2.0.3
         version: 2.0.3
@@ -11128,7 +11128,7 @@ snapshots:
       react: 19.3.0
       react-native: 0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0)
 
-  react-native-pager-view@9.0.7(patch_hash=170a430de3902f5f1690cb8e7cf40261977d3b89c9cd758950a77143d7208585)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0):
+  react-native-pager-view@9.0.7(patch_hash=fe6743413db6b19ee888ec5afe40174071912ad138a4c26ea070b4b9a9963201)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0):
     dependencies:
       react: 19.3.0
       react-native: 0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0)
@@ -11160,11 +11160,11 @@ snapshots:
       react: 19.3.0
       react-native: 0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0)
 
-  react-native-tab-view@4.3.4(react-native-pager-view@9.0.7(patch_hash=170a430de3902f5f1690cb8e7cf40261977d3b89c9cd758950a77143d7208585)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0):
+  react-native-tab-view@4.3.4(react-native-pager-view@9.0.7(patch_hash=fe6743413db6b19ee888ec5afe40174071912ad138a4c26ea070b4b9a9963201)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0):
     dependencies:
       react: 19.3.0
       react-native: 0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0)
-      react-native-pager-view: 9.0.7(patch_hash=170a430de3902f5f1690cb8e7cf40261977d3b89c9cd758950a77143d7208585)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      react-native-pager-view: 9.0.7(patch_hash=fe6743413db6b19ee888ec5afe40174071912ad138a4c26ea070b4b9a9963201)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       use-latest-callback: 0.2.4(react@19.3.0)
 
   react-native-uuid@2.0.3: {}
