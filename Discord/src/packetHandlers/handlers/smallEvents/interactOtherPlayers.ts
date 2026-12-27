@@ -52,7 +52,7 @@ export default class InteractOtherPlayersSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"interactOtherPlayers",
-					withKarmaTrend(getRandomSmallEventText("smallEvents:interactOtherPlayers.poor_give_money", lng, packet.sceneries), packet.karma, lng),
+					withKarmaTrend(getRandomSmallEventText("smallEvents:interactOtherPlayers.poor_give_money", lng, packet.sceneries), packet, lng),
 					MessagesUtils.getClickUser(context) ?? interaction.user,
 					lng
 				)

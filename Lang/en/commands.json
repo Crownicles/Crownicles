@@ -914,6 +914,7 @@
     "petLoveLost": "** | {emote:unitValues.lostPetLove} Bond with your pet: **weakened",
     "karmaUp": "** | {emote:unitValues.karma} Karma: **improved",
     "karmaDown": "** | {emote:unitValues.karma} Karma: **worsened",
+    "karmaReputation": ", {{reputation}}",
     "materialWon": "** | {emote:materials.{{materialId}}} Material obtained: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "materialLost": "** | {emote:materials.{{materialId}}} Material used: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "travelPathTitle": "Current travel:",

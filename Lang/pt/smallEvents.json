@@ -2994,6 +2994,31 @@
     "up": "{emote:unitValues.karma} O seu carma está melhorando.",
     "down": "{emote:unitValues.karma} O seu carma está piorando."
   },
+  "karmaTrendWithReputation": {
+    "up": "{emote:unitValues.karma} O seu carma está melhorando, {{reputation}}.",
+    "down": "{emote:unitValues.karma} O seu carma está piorando, {{reputation}}."
+  },
+  "karmaReputation": {
+    "up": {
+      "legendary": "e a sua reputação é impecável",
+      "beloved": "e a sua reputação é excelente",
+      "wellKnown": "e a sua reputação é boa",
+      "wellRegarded": "e a sua reputação é razoavelmente boa",
+      "unknown": "e a sua reputação não é nem boa nem ruim",
+      "distrusted": "mas a sua reputação continua um tanto ruim",
+      "illFamed": "mas a sua reputação continua ruim",
+      "wanted": "mas a sua reputação continua péssima"
+    },
+    "down": {
+      "beloved": "mas a sua reputação continua excelente",
+      "wellKnown": "mas a sua reputação continua boa",
+      "wellRegarded": "mas a sua reputação continua razoavelmente boa",
+      "unknown": "e a sua reputação não é nem boa nem ruim",
+      "distrusted": "e a sua reputação é um tanto ruim",
+      "illFamed": "e a sua reputação é ruim",
+      "wanted": "e a sua reputação é péssima"
+    }
+  },
   "reputation": {
     "legendary": [
       "você ouve um bardo cantando diante de uma dezena de viajantes. A canção narra as suas aventuras, estrofe após estrofe. Quando ele avista você, se interrompe, e alguém lhe oferece um copo de sidra.",
@@ -3010,10 +3035,20 @@
       "duas viajantes acompanham você com o olhar. Você capta algumas palavras: contaram a elas sobre um favor que você fez, e elas acenam com a cabeça para você.",
       "um velho pastor pergunta se é mesmo de você que falam na aldeia. Você faz que sim, e ele divide a água dele para encher o seu cantil."
     ],
+    "wellRegarded": [
+      "uma viajante observa você por um instante e sorri: ela tem a impressão de que falaram bem de você, mas não lembra mais quem foi.",
+      "um vendedor ambulante deseja boa viagem a você com um sorriso. Falaram bem de você para ele, mesmo que ele não lembre mais a respeito de quê.",
+      "um carroceiro deixa você passar com um gesto amável. O seu rosto lembra a ele uma história que ouviu na última parada, até que favorável a você."
+    ],
     "unknown": [
-      "você cruza com um arauto. Ele anuncia as notícias da Contrée e os nomes de quem deu o que falar. Você apura os ouvidos: o seu não está entre eles.",
-      "um bardo pergunta o seu nome para a próxima canção. Ele pensa um pouco e acaba cantando os méritos da mula dele.",
-      "um grupo de viajantes passa por você. Eles cumprimentam educadamente, como se cumprimenta qualquer um, e a conversa continua sem você."
+      "você cruza com um arauto. Ele anuncia as boas ações de uns e as malfeitorias de outros. Você apura os ouvidos: ele não tem nada a dizer de você, nem de bom nem de ruim.",
+      "um bardo procura um herói ou um bandido para a próxima canção. Ele olha para você, hesita entre os dois e acaba cantando os méritos da mula dele.",
+      "um grupo de viajantes passa por você. Eles cumprimentam educadamente, sem simpatia nem desconfiança, e a conversa continua sem você."
+    ],
+    "distrusted": [
+      "um viajante demora um instante para retribuir o seu cumprimento. Ele franze a testa, como se lembrasse o que contaram a ele sobre você.",
+      "uma vendedora sorri para você e depois puxa a cesta para perto de si. Devem ter contado alguma coisa a ela sobre você.",
+      "dois tropeiros conversam em voz baixa. Um confia em você, o outro tem dúvidas, e eles se calam quando você chega perto."
     ],
     "illFamed": [
       "alguns viajantes baixam a voz quando você se aproxima. Assim que você passa por eles, os cochichos recomeçam.",

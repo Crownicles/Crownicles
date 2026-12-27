@@ -13,7 +13,7 @@ const use: FightActionFunc = (sender, receiver) => simpleDamageFightAction(
 	},
 	{
 		critical: 5,
-		failure: receiver.alteration?.id === FightAlterations.DIRTY ? 95 : 10
+		failure: receiver.alteration?.id === FightAlterations.DIRTY ? 10 : 95
 	},
 	{
 		attackInfo: getAttackInfo(),

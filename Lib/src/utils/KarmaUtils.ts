@@ -23,17 +23,23 @@ export function getKarmaTier(karma: number): KarmaTier {
 	if (karma >= THRESHOLDS.WELL_KNOWN_MIN) {
 		return KARMA_TIERS.WELL_KNOWN;
 	}
+	if (karma >= THRESHOLDS.WELL_REGARDED_MIN) {
+		return KARMA_TIERS.WELL_REGARDED;
+	}
 	if (karma <= THRESHOLDS.WANTED_MAX) {
 		return KARMA_TIERS.WANTED;
 	}
 	if (karma <= THRESHOLDS.ILL_FAMED_MAX) {
 		return KARMA_TIERS.ILL_FAMED;
 	}
+	if (karma <= THRESHOLDS.DISTRUSTED_MAX) {
+		return KARMA_TIERS.DISTRUSTED;
+	}
 	return KARMA_TIERS.UNKNOWN;
 }
 
 /**
- * What a travelling merchant does to the price for a player with this karma, without any reaction to a player they never heard of
+ * What a travelling merchant does to the price for a player with this karma, without any reaction to a player whose reputation is not marked enough
  */
 export function getMerchantKarmaPrice(karma: number): {
 	multiplier: number; reaction?: KarmaPriceReaction;

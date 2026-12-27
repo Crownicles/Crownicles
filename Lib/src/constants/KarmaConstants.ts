@@ -1,11 +1,15 @@
 /**
- * What people know of a player, from their karma. The thresholds are the ones of the big events outcomes
+ * What people know of a player, from their karma. The thresholds are the ones of the big events outcomes, except the two
+ * tiers around the unknown one: they only tell the player which way their reputation leans. The unknown tier is about
+ * their conduct, not their fame: a famous player may be there, so its texts say that opinions are neutral
  */
 export const KARMA_TIERS = {
 	LEGENDARY: "legendary",
 	BELOVED: "beloved",
 	WELL_KNOWN: "wellKnown",
+	WELL_REGARDED: "wellRegarded",
 	UNKNOWN: "unknown",
+	DISTRUSTED: "distrusted",
 	ILL_FAMED: "illFamed",
 	WANTED: "wanted"
 } as const;
@@ -37,6 +41,8 @@ export abstract class KarmaConstants {
 		LEGENDARY_MIN: 100,
 		BELOVED_MIN: 80,
 		WELL_KNOWN_MIN: 50,
+		WELL_REGARDED_MIN: 10,
+		DISTRUSTED_MAX: -10,
 		ILL_FAMED_MAX: -30,
 		WANTED_MAX: -50
 	};
@@ -61,7 +67,9 @@ export abstract class KarmaConstants {
 		[KARMA_TIERS.LEGENDARY]: 0.8,
 		[KARMA_TIERS.BELOVED]: 0.8,
 		[KARMA_TIERS.WELL_KNOWN]: 0.9,
+		[KARMA_TIERS.WELL_REGARDED]: 1,
 		[KARMA_TIERS.UNKNOWN]: 1,
+		[KARMA_TIERS.DISTRUSTED]: 1,
 		[KARMA_TIERS.ILL_FAMED]: 1.15,
 		[KARMA_TIERS.WANTED]: 1.3
 	};
