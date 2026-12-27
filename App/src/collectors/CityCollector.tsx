@@ -25,7 +25,7 @@ import { groupCityEntries } from "@/src/collectors/CityMenuModel";
 import { CitySection } from "@/src/collectors/CityRows";
 import { CityTools } from "@/src/components/CityTools";
 import {
-	CityWithWayOut, StayScoreNote
+	CityWithWayOut, WayOutAtTheEnd
 } from "@/src/collectors/CityWayOut";
 import { promisedHome } from "@/src/store/PromisedHome";
 import { announcedUpgrade } from "@/src/store/AnnouncedUpgrade";
@@ -201,7 +201,7 @@ function cityOverview({
 			rowEnd={renderCityRowEnd}
 			reactionAvailable={cityReactionAvailable}
 		/>)}
-		<StayScoreNote collector={collector} />
+		<WayOutAtTheEnd collector={collector} pending={submitting} onChoose={choose} />
 		{submitting ? <Note>{i18n.t("app:collector.answering")}</Note> : null}
 	</Screen></CityWithWayOut>;
 }

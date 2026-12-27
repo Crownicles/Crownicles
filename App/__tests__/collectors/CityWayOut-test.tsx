@@ -8,7 +8,7 @@ import {
 } from "ws-packets/src/fromServer/collectors";
 import type { CityMenuData } from "@/src/collectors/CityCollector";
 import {
-	CityWithWayOut, StayScoreNote
+	CityWithWayOut, WayOutAtTheEnd
 } from "@/src/collectors/CityWayOut";
 import {
 	TabBarSpaceProvider, useTabBarSpace
@@ -46,6 +46,9 @@ async function renderCity(collector: CityMenuData, pending = false): Promise<jes
 }
 
 describe("way out of a city", () => {
+	const usual = ReactNative.Dimensions.get("window");
+	afterEach(() => ReactNative.Dimensions.set({ window: usual }));
+
 	it("leaves with the reaction the server gave, wherever it stands in the list", async () => {
 		const onChoose = await renderCity(city([CITY_REACTION_KINDS.HOME_MENU, CITY_REACTION_KINDS.EXIT]));
 		await fireEvent.press(screen.getByRole("button", { name: "app:city.resumeRoad" }));
@@ -62,15 +65,18 @@ describe("way out of a city", () => {
 		expect(screen.getByTestId("room").props.children).toBeGreaterThan(TAB_BAR);
 	});
 
-	it("only keeps its name in a very large text, the points being told on the page", async () => {
+	it("waits at the end of the page in a very large text, with the points of the stay", async () => {
 		ReactNative.Dimensions.set({ window: {
 			...ReactNative.Dimensions.get("window"), fontScale: 2
 		} });
 		const collector = city([CITY_REACTION_KINDS.EXIT], { minimumCityStayScore: 42 });
-		await render(<CityWithWayOut collector={collector} pending={false} onChoose={jest.fn()}><Room /></CityWithWayOut>);
-		expect(screen.queryByText(/exitStayScore/u)).toBeNull();
-		await render(<StayScoreNote collector={collector} />);
+		const onChoose = await renderCity(collector);
+		expect(screen.queryByText("app:city.resumeRoad")).toBeNull();
+		expect(screen.getByTestId("room").props.children).toBe(TAB_BAR);
+		await render(<WayOutAtTheEnd collector={collector} pending={false} onChoose={onChoose} />);
 		expect(screen.getByText(/exitStayScore/u)).toBeTruthy();
+		await fireEvent.press(screen.getByRole("button", { name: "app:city.resumeRoad" }));
+		expect(onChoose).toHaveBeenCalledWith(0);
 	});
 
 	it("does not leave twice while the answer is on its way", async () => {

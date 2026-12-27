@@ -44,31 +44,55 @@ function stayScore(data: CityMenuData["data"]): string | undefined {
 	return score ? i18n.t("app:city.subtitles.exitStayScore", { count: score }) : undefined;
 }
 
-/** In a very large text, the button only keeps its name: the points are told at the end of the page. */
-export function StayScoreNote({ collector }: { collector: CityMenuData }): ReactNode {
+type WayOutProps = {
+	collector: CityMenuData; pending: boolean; onChoose: (index: number) => void;
+};
+
+function exitIndexOf(collector: CityMenuData): number {
+	return collector.reactions.findIndex(reaction => reaction.type === CITY_REACTION_KINDS.EXIT);
+}
+
+function WayOutButton({
+	collector, pending, onChoose, detail
+}: WayOutProps & { detail?: string | undefined }): ReactNode {
+	const exitIndex = exitIndexOf(collector);
+	return <ActionBanner
+		quiet
+		label={i18n.t("app:city.resumeRoad")}
+		{...detail ? { detail } : {}}
+		pending={pending}
+		disabled={!isChoosable(collector.reactions[exitIndex], collector.data)}
+		onPress={(): void => onChoose(exitIndex)}
+	/>;
+}
+
+/** In a very large text, a button always in sight would hide the page: it waits at its end, with the points of the stay. */
+export function WayOutAtTheEnd(props: WayOutProps): ReactNode {
 	const largeText = useLargeText();
-	const score = stayScore(collector.data);
-	return largeText && score ? <Note>{score}</Note> : null;
+	const score = stayScore(props.collector.data);
+	if (!largeText || exitIndexOf(props.collector) < 0) {
+		return null;
+	}
+	return <>
+		{score ? <Note>{score}</Note> : null}
+		<WayOutButton {...props} />
+	</>;
 }
 
 /**
- * The page of the city, with the way out always in sight above the tab bar. It stays quiet: the services are what the page
+ * The page of the city, with the way out in sight above the tab bar. It stays quiet: the services are what the page
  * is for, and a player coming from Discord took a dark button for the report that opens the city.
  */
 export function CityWithWayOut({
 	collector, pending, onChoose, children
-}: {
-	collector: CityMenuData; pending: boolean; onChoose: (index: number) => void; children: ReactNode;
-}): ReactNode {
+}: WayOutProps & { children: ReactNode }): ReactNode {
 	const styles = useStyles();
 	const tabBarSpace = useTabBarSpace();
 	const [height, setHeight] = useState(measuredHeight);
 	const largeText = useLargeText();
-	const exitIndex = collector.reactions.findIndex(reaction => reaction.type === CITY_REACTION_KINDS.EXIT);
-	if (exitIndex < 0) {
+	if (largeText || exitIndexOf(collector) < 0) {
 		return children;
 	}
-	const detail = largeText ? undefined : stayScore(collector.data);
 	return <View style={styles.page}>
 		<TabBarSpaceProvider space={tabBarSpace + height}>{children}</TabBarSpaceProvider>
 		<View pointerEvents="box-none" style={[styles.footer, { paddingBottom: tabBarSpace }]}>
@@ -77,14 +101,7 @@ export function CityWithWayOut({
 				measuredHeight = event.nativeEvent.layout.height;
 				setHeight(measuredHeight);
 			}}>
-				<ActionBanner
-					quiet
-					label={i18n.t("app:city.resumeRoad")}
-					{...detail ? { detail } : {}}
-					pending={pending}
-					disabled={!isChoosable(collector.reactions[exitIndex], collector.data)}
-					onPress={(): void => onChoose(exitIndex)}
-				/>
+				<WayOutButton collector={collector} pending={pending} onChoose={onChoose} detail={stayScore(collector.data)} />
 			</View>
 		</View>
 	</View>;

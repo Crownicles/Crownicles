@@ -10,7 +10,9 @@ import {
 } from "@/src/components/CapsuleTabBar";
 import { Haptics } from "@/src/design/Haptics";
 import { RAIL_WIDTH } from "@/src/design/Layout";
-import { CountBadge } from "@/src/design/Primitives";
+import {
+	CountBadge, oneWordFit
+} from "@/src/design/Primitives";
 import { Theme } from "@/src/design/Theme";
 import {
 	createStyles, useColors
@@ -21,6 +23,9 @@ import { i18n } from "@/src/translations/i18n";
 const ENTRY_HEIGHT = 52;
 const GLYPH_SIZE = 32;
 const NEW_MARK_SIZE = 8;
+
+/** The rail keeps its width: past this size, the longest names would lose their end. */
+const LARGEST_NAME_SCALE = 1.6;
 
 const useStyles = createStyles(colors => ({
 	rail: {
@@ -88,7 +93,7 @@ function RailEntry({
 		testID={`rail-tab-${tab.name}`}
 	>
 		<View style={styles.glyph}><TabGlyph tab={tab} color={focused ? colors.selectionInk : colors.muted} ring={ring} /></View>
-		<Text style={[styles.name, focused && styles.nameOpen]} numberOfLines={1}>{tab.title}</Text>
+		<Text style={[styles.name, focused && styles.nameOpen]} maxFontSizeMultiplier={LARGEST_NAME_SCALE} {...oneWordFit(tab.title)}>{tab.title}</Text>
 		{tab.badge ? <CountBadge count={tab.badge} /> : null}
 		{tab.isNew && !focused && !tab.badge ? <View style={styles.newMark} testID="rail-new-mark" /> : null}
 	</Pressable>;
@@ -132,7 +137,7 @@ export function SideRail({
 			</View>
 			<Pressable accessibilityRole="button" onPress={onSettings} style={({ pressed }) => [styles.entry, pressed && styles.pressed]} testID="rail-settings">
 				<View style={styles.glyph}><TwemojiIcon emoji={AppIcons.getIcon("other.gear")} size={Theme.fontSize.hero} /></View>
-				<Text style={styles.name} numberOfLines={1}>{i18n.t("app:settings.title")}</Text>
+				<Text style={styles.name} maxFontSizeMultiplier={LARGEST_NAME_SCALE} {...oneWordFit(i18n.t("app:settings.title"))}>{i18n.t("app:settings.title")}</Text>
 			</Pressable>
 		</ScrollView>
 	</View>;
