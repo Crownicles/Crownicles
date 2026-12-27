@@ -140,6 +140,22 @@ describe("results read one after the other", () => {
 		expect(screen.queryByText("app:pet.management.errors.cancelled")).toBeNull();
 	});
 
+	it.each([
+		{
+			reader: "the player who turned it down", isSelf: true, told: 0
+		},
+		{
+			reader: "the guild", isSelf: undefined, told: 1
+		}
+	])("tells a refused invitation only to those who wait for the answer, read by $reader", async ({
+		isSelf, told
+	}) => {
+		await receive(Object.assign(new GuildCommandRes(), { outcome: {
+			type: "memberAction", action: "refused", memberName: "Brume", ...isSelf ? { isSelf } : {}
+		} }), GuildCommandRes.wireName);
+		expect(screen.queryAllByText("app:guild.memberResults.notJoining")).toHaveLength(told);
+	});
+
 	it("tells two items found in a row, each once", async () => {
 		const find = (id: number): Promise<void> => receive(Object.assign(new ItemFoundRes(), {
 			kept: true,

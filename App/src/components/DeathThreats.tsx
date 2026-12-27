@@ -28,6 +28,9 @@ function oneHitStory(alert: HealthAlert, mapLocationId: number): string {
 	]);
 }
 
+/** Where the boat back to the continent leaves from: past it, the next stop has an inn again. */
+const ISLAND_EXIT_TYPE = "pveExit";
+
 /** What to do with no heal in reach. The island has neither town nor inn, whatever the player owes. */
 function healLater(inDebt: boolean, onIsland: boolean): string {
 	if (onIsland) {
@@ -38,12 +41,12 @@ function healLater(inDebt: boolean, onIsland: boolean): string {
 
 /** Why the player should heal before going further, and how. */
 function healthAlertStory(alert: HealthAlert, {
-	endMap, debt, energy, isOnBoat
+	startMap, endMap, debt, energy
 }: ReportTravelSummaryRes): string {
 	const heals = healsInReach(alert, endMap.id);
 	return heals.length > 0
 		? i18n.t("commands:report.healthAlert.lowHealthWithHeals", { heals: heals.join("\n") })
-		: healLater(Boolean(debt), energy.show && !isOnBoat);
+		: healLater(Boolean(debt), energy.show && startMap.type !== ISLAND_EXIT_TYPE);
 }
 
 /** A death that threatens, told before the player decides to go on. */

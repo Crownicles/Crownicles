@@ -932,13 +932,15 @@ describe("Adventure screen", () => {
 			place: "on the island, which has no inn", island: true, debt: 320, advice: "app:adventure.lowHealthOnIsland"
 		},
 		{
-			place: "on the boat back to the towns", island: true, isOnBoat: true, debt: undefined, advice: "commands:report.healthAlert.lowHealthWithoutHeals"
+			place: "on the boat back to the towns", island: true, startMap: {
+				id: 1999, type: "pveExit"
+			}, debt: undefined, advice: "commands:report.healthAlert.lowHealthWithoutHeals"
 		}
 	])("advises a weak player without heals $place", async ({
-		island, isOnBoat = false, debt, advice
+		island, startMap, debt, advice
 	}) => {
 		mockReport(Object.assign(report(), {
-			isOnBoat,
+			...startMap ? { startMap } : {},
 			healthAlert: { alert: "lowHealth" },
 			...debt ? { debt } : {},
 			...island

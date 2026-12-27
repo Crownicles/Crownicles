@@ -10,6 +10,11 @@ import {
 	GAME_ENTITIES, gameKey
 } from "@/src/store/GameEntities";
 
+/** What the player just did themself is not news: they backed out of a menu, or turned an invitation down. */
+function isOwnRefusal(outcome: GuildCommandOutcome): boolean {
+	return outcome.type === "cancelled" || outcome.type === "memberAction" && outcome.action === "refused" && outcome.isSelf === true;
+}
+
 type GuildOutcomeState = {
 	outcome: GuildCommandOutcome | null; clear: () => void;
 };
@@ -22,8 +27,7 @@ export function useGuildOutcome(): GuildOutcomeState {
 			return;
 		}
 
-		// Backing out of a menu is not an event: the player already knows they cancelled.
-		setOutcome(packet.outcome.type === "cancelled" ? null : packet.outcome);
+		setOutcome(isOwnRefusal(packet.outcome) ? null : packet.outcome);
 		for (const entity of [
 			GAME_ENTITIES.GUILD,
 			GAME_ENTITIES.GUILD_STORAGE,

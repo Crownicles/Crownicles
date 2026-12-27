@@ -53,8 +53,8 @@ export default class GuildMembersServerTranslator {
 	}
 
 	@fromServerTranslator(CommandGuildInviteRefusePacketRes, GuildCommandRes)
-	public static refused(_context: PacketContext, packet: CommandGuildInviteRefusePacketRes): Promise<GuildCommandRes> {
-		return memberAction(GUILD_MEMBER_ACTIONS.REFUSED, packet.invitedPlayerKeycloakId, packet.guildName);
+	public static refused(context: PacketContext, packet: CommandGuildInviteRefusePacketRes): Promise<GuildCommandRes> {
+		return memberAction(GUILD_MEMBER_ACTIONS.REFUSED, packet.invitedPlayerKeycloakId, packet.guildName, context.keycloakId === packet.invitedPlayerKeycloakId);
 	}
 
 	@fromServerTranslator(CommandGuildElderAcceptPacketRes, GuildCommandRes)

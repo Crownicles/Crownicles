@@ -2,7 +2,7 @@ import {
 	ReactNode, useEffect, useRef
 } from "react";
 import {
-	useLocalSearchParams, useRouter
+	useIsFocused, useLocalSearchParams, useRouter
 } from "expo-router";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import { useOwnGuild } from "@/src/store/useGuild";
@@ -50,14 +50,23 @@ function Invitation(): ReactNode {
 function Departure(): ReactNode {
 	const state = useOwnGuild();
 	const router = useRouter();
+	const focused = useIsFocused();
 	const belonged = useRef(false);
 	const belongs = state.status === "ready" ? state.data.data !== undefined : null;
 	useEffect(() => {
+		// Kept open under another tab, the page waits to be seen again: it must not take the player away from there.
+		if (!focused) {
+			return;
+		}
 		if (belongs === false && belonged.current) {
 			router.dismissTo("/guild");
 		}
 		belonged.current ||= belongs === true;
-	}, [belongs, router]);
+	}, [
+		belongs,
+		focused,
+		router
+	]);
 	return <GameQueryContent state={state} entity={GAME_ENTITIES.GUILD}>{data => data.data
 		? <GuildDeparture guild={data.data} />
 		: <Note>{i18n.t("app:guild.joinHint")}</Note>}</GameQueryContent>;
