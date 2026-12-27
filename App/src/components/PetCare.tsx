@@ -28,7 +28,7 @@ import {
 import {
 	CommandMenu, CommandMenuState, MenuDismissal, useCommandMenus
 } from "@/src/store/useInventoryMenus";
-import { FightGauge } from "@/src/components/FightGauge";
+import { PetMood } from "@/src/components/PetMood";
 import { playCaress } from "@/src/audio/PetSounds";
 import { PetCaress } from "@/src/components/PetReaction";
 import { PET_MANAGEMENT_MENUS } from "@/src/components/PetManagement";
@@ -43,17 +43,17 @@ import {
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { Story } from "@/src/design/Story";
 import {
-	Check, Clock3, Flame, Gift, Heart, HeartPulse, LogOut, LucideIcon, PawPrint, Utensils, Wind
+	Check, Clock3, Gift, LogOut, Utensils
 } from "@/src/design/FightIcons";
 import {
-	PaletteColor, Theme
+	Theme
 } from "@/src/design/Theme";
 import {
-	createStyles, useColors
+	createStyles
 } from "@/src/design/ThemeContext";
 import { AppIcons } from "@/src/AppIcons";
 import {
-	petMood, petName, petRarity, petSex, petTitle, petTypeName
+	petName, petRarity, petSex, petTitle, petTypeName
 } from "@/src/display/PetDisplay";
 import {
 	activeEffect, effectLock
@@ -75,8 +75,7 @@ const EXPEDITION_MENU: CommandMenu = {
 	request: PetExpeditionReq, emptyPacket: PetNotFound, emptyMessage: "app:pet.noPet", outcomePackets: [PetExpeditionRes, PetExpeditionErrorRes]
 };
 
-/** The moral ladder Core walks a pet up, from feisty to trained. */
-const MOOD_STEPS = 5;
+/** The lowest rung of the moral ladder Core walks a pet up. */
 const FEISTY_LOVE_LEVEL = 1;
 const PET_EMBLEM_SIZE = 40;
 
@@ -85,34 +84,11 @@ const useStyles = createStyles(() => ({
 	reaction: { marginTop: Theme.spacing.lg }
 }));
 
-/** How each rung of that ladder reads at a glance, from a hostile pet to a devoted one. */
-const MOOD_LOOKS: Record<number, {
-	icon: LucideIcon; color: PaletteColor;
-}> = {
-	1: {
-		icon: Flame, color: "red"
-	},
-	2: {
-		icon: PawPrint, color: "red"
-	},
-	3: {
-		icon: Wind, color: "gold"
-	},
-	4: {
-		icon: Heart, color: "green"
-	},
-	5: {
-		icon: HeartPulse, color: "green"
-	}
-};
-
 function PetStanding({
 	pet, strokes, hadEnough
 }: {
 	pet: OwnedPet; strokes: number; hadEnough: boolean;
 }): ReactNode {
-	const colors = useColors();
-	const mood = MOOD_LOOKS[pet.loveLevel] ?? MOOD_LOOKS[MOOD_STEPS];
 	return <Standing
 		testID="pet-standing"
 		emblem={<PetCaress pet={pet} size={PET_EMBLEM_SIZE} strokes={strokes} hadEnough={hadEnough} />}
@@ -124,7 +100,7 @@ function PetStanding({
 			petSex(pet)
 		])}
 	>
-		<FightGauge label={petMood(pet)} value={pet.loveLevel} max={MOOD_STEPS} icon={mood.icon} color={colors[mood.color]} />
+		<PetMood pet={pet} />
 	</Standing>;
 }
 

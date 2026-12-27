@@ -1462,6 +1462,15 @@
     }
   },
   "pet": {
+    "mood": {
+      "title": "Mentalität",
+      "of": "Mentalität von {{pet}}",
+      "spoken": "{{mood}}, Stufe {{level}} von {{max}}",
+      "rises": "Sie steigt durch Futter, das Ihr Begleiter mag, und durch erfolgreiche Expeditionen.",
+      "falls": "Sie sinkt jeden Tag ein wenig, und wenn Sie eine Expedition absagen.",
+      "helps": "Je höher sie ist, desto besser gelingen die Expeditionen. Dressiert hilft Ihr Begleiter unterwegs mehr.",
+      "diet": "Der Tierarzt kennt seine Ernährung."
+    },
     "name": "{{icon}} {{name}}",
     "management": {
       "title": "Begleiter verwalten",

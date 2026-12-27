@@ -257,11 +257,14 @@ function Tip({
 export function FarewellTips({
 	title, tips
 }: {
-	title: string; tips: FarewellTip[];
+
+	/** Left out where the page already names them. */
+	title?: string;
+	tips: FarewellTip[];
 }): ReactNode {
 	const styles = useStyles();
 	return <View style={styles.tips}>
-		<Text style={styles.tipsTitle}>{title}</Text>
+		{title ? <Text style={styles.tipsTitle}>{title}</Text> : null}
 		{tips.map(tip => <Tip key={tip.text} {...tip} />)}
 	</View>;
 }

@@ -55,6 +55,9 @@ import {
 	Sword as NativeSword,
 	Swords as NativeSwords,
 	Telescope as NativeTelescope,
+	Stethoscope as NativeStethoscope,
+	TrendingDown as NativeTrendingDown,
+	TrendingUp as NativeTrendingUp,
 	Trophy as NativeTrophy,
 	UserPlus as NativeUserPlus,
 	Trash2 as NativeTrash2,
@@ -150,6 +153,9 @@ export const Star = iconComponent(NativeStar);
 export const Swords = iconComponent(NativeSwords);
 export const Sword = iconComponent(NativeSword);
 export const Telescope = iconComponent(NativeTelescope);
+export const Stethoscope = iconComponent(NativeStethoscope);
+export const TrendingDown = iconComponent(NativeTrendingDown);
+export const TrendingUp = iconComponent(NativeTrendingUp);
 export const Trophy = iconComponent(NativeTrophy);
 export const UserPlus = iconComponent(NativeUserPlus);
 export const Trash2 = iconComponent(NativeTrash2);
