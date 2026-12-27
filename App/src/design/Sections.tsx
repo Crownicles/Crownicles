@@ -201,6 +201,7 @@ const listStylesOf = styleGroup(colors => ({
 	entryEmblem: {
 		width: 32, height: 32, flexShrink: 0, alignItems: "center", justifyContent: "center"
 	},
+	entryBelow: { alignItems: "flex-start" },
 	entryLabel: {
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, lineHeight: Theme.lineHeight.body, color: colors.ink
 	},
@@ -243,6 +244,11 @@ const factStylesOf = styleGroup(colors => ({
 	fact: {
 		minHeight: 44, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: Theme.spacing.md, paddingVertical: Theme.spacing.md, paddingHorizontal: Theme.spacing.md
 	},
+
+	factStacked: {
+		flexDirection: "column", alignItems: "flex-start", gap: Theme.spacing.xs
+	},
+	factLabelStacked: { width: "100%" },
 
 	// TwemojiText applies textStyle to its inner Text: a flex there would stretch the line to the full row.
 	factLabelBox: {
@@ -736,18 +742,21 @@ function ToastContent({
 	emblem?: ReactNode; emblemPop: Animated.Value; title: string; subtitle?: string; value?: ToastValue;
 }): ReactNode {
 	const styles = useStyles();
+	const stacked = useLargeText();
+	const amount = value
+		? <View style={styles.figureValue}>
+			<Text style={styles.toastAmount} numberOfLines={1}>{value.amount}</Text>
+			<UnitIcon unit={value.unit} size={TOAST_UNIT_SIZE} />
+		</View>
+		: null;
 	return <>
 		{emblem ? <Animated.View style={[styles.toastEmblem, { transform: [{ scale: emblemPop }] }]}>{emblem}</Animated.View> : null}
 		<View style={styles.body}>
-			<Text style={styles.toastTitle} numberOfLines={1}>{title}</Text>
+			<Text style={styles.toastTitle} numberOfLines={stacked ? 2 : 1}>{title}</Text>
 			{subtitle ? <TwemojiText textStyle={styles.toastSubtitle} numberOfLines={2}>{subtitle}</TwemojiText> : null}
+			{stacked ? amount : null}
 		</View>
-		{value
-			? <View style={styles.figureValue}>
-				<Text style={styles.toastAmount} numberOfLines={1}>{value.amount}</Text>
-				<UnitIcon unit={value.unit} size={TOAST_UNIT_SIZE} />
-			</View>
-			: null}
+		{stacked ? null : amount}
 	</>;
 }
 
@@ -1342,12 +1351,19 @@ function EntryChevronIcon({ chevron }: { chevron: EntryChevron }): ReactNode {
 }
 
 type EntryHeadingProps = {
-	emblem?: ReactNode; label: string; caption?: ReactNode; danger?: boolean; dimmed?: boolean;
+	emblem?: ReactNode;
+	label: string;
+	caption?: ReactNode;
+	danger?: boolean;
+	dimmed?: boolean;
+
+	/** Under the words: what stands at the end of the line in the usual text sizes. */
+	below?: ReactNode;
 };
 
 /** The emblem, name and caption a line shows, repeated on top of its details so the player knows what they are reading. */
 export function EntryHeading({
-	emblem, label, caption, danger = false, dimmed = false
+	emblem, label, caption, danger = false, dimmed = false, below
 }: EntryHeadingProps): ReactNode {
 	const styles = useStyles();
 	return <>
@@ -1359,6 +1375,7 @@ export function EntryHeading({
 				dimmed && styles.dimmedLabel
 			]}>{label}</TwemojiText>
 			{typeof caption === "string" ? <TwemojiText textStyle={styles.caption}>{caption}</TwemojiText> : caption}
+			{below ? <View style={styles.entryBelow}>{below}</View> : null}
 		</View>
 	</>;
 }
@@ -1476,7 +1493,7 @@ function entryAccessibility(role: EntryRole, expanded: boolean | undefined, spok
 
 export function ExpandableEntry({
 	emblem, label, caption, danger = false, end, expanded, onToggle, onDismissed, chevron = ENTRY_CHEVRONS.EXPAND, highlighted = false, dimmed = false, role = { kind: "button" }, children, testID
-}: EntryHeadingProps & {
+}: Omit<EntryHeadingProps, "below"> & {
 	end?: ReactNode;
 	expanded: boolean;
 	onToggle: () => void;
@@ -1492,7 +1509,10 @@ export function ExpandableEntry({
 }): ReactNode {
 	const styles = useStyles();
 	const dismissal = useSheetDismissal(expanded, onDismissed);
-	const heading = (faded: boolean): ReactNode => <EntryHeading emblem={emblem} label={label} caption={caption} danger={danger} dimmed={faded} />;
+
+	// In large text a tag at the end of the line would leave the name a few letters per line. A switch keeps its place.
+	const endBelow = useLargeText() && role.kind !== "switch";
+	const heading = (faded: boolean, below?: ReactNode): ReactNode => <EntryHeading emblem={emblem} label={label} caption={caption} danger={danger} dimmed={faded} below={below} />;
 	return <View>
 		<Pressable
 			accessibilityLabel={label}
@@ -1510,8 +1530,8 @@ export function ExpandableEntry({
 				expanded, highlighted, compact: !emblem && !caption
 			}, pressed && role.kind !== "statement")}
 		>
-			{heading(dimmed && !expanded)}
-			{end}
+			{heading(dimmed && !expanded, endBelow ? end : undefined)}
+			{endBelow ? null : end}
 			<EntryChevronIcon chevron={chevron} />
 		</Pressable>
 		{dismissal.mounted && children ? <DetailSheet heading={heading(false)} onClose={onToggle} testID={testID} dismissal={dismissal}>{children}</DetailSheet> : null}
@@ -1531,13 +1551,14 @@ export function Fact({
 	struck?: boolean;
 }): ReactNode {
 	const styles = useStyles();
+	const stacked = useLargeText();
 	const plain = end === undefined || typeof end === "string";
-	return <View style={styles.fact} {...plain
+	return <View style={[styles.fact, stacked && styles.factStacked]} {...plain
 		? {
 			accessible: true, accessibilityLabel: label, accessibilityValue: { text: spokenText(end ?? value, unit && unitName(unit)) }
 		}
 		: {}}>
-		<TwemojiText containerStyle={styles.factLabelBox} textStyle={styles.factLabel}>{label}</TwemojiText>
+		<TwemojiText containerStyle={stacked ? styles.factLabelStacked : styles.factLabelBox} textStyle={styles.factLabel}>{label}</TwemojiText>
 		{end !== undefined && typeof end !== "string"
 			? end
 			: <View style={styles.factValue}>

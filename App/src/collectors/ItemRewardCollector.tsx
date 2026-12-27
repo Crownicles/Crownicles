@@ -34,6 +34,7 @@ import {
 import { Theme } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 import { TwemojiText } from "@/src/design/TwemojiText";
+import { useLargeText } from "@/src/design/useLargeText";
 import { i18n } from "@/src/translations/i18n";
 
 const useStyles = createStyles(colors => ({
@@ -63,6 +64,11 @@ const useStyles = createStyles(colors => ({
 	tag: {
 		overflow: "hidden", paddingVertical: Theme.spacing.xs, paddingHorizontal: Theme.spacing.chipHorizontal, borderRadius: Theme.pillRadius, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, color: colors.muted, backgroundColor: colors.wash
 	},
+
+	/** In large text, beside the name it would leave a few letters per line. */
+	tagBelow: {
+		alignSelf: "flex-start", marginTop: Theme.spacing.xs
+	},
 	newTag: {
 		color: colors.goldInk, backgroundColor: colors.paper
 	}
@@ -88,13 +94,20 @@ function TaggedItem({
 	item: ItemWithDetails; fresh?: boolean; children?: ReactNode;
 }): ReactNode {
 	const styles = useStyles();
+	const largeText = useLargeText();
+	const tag = <Text style={[
+		styles.tag,
+		fresh && styles.newTag,
+		largeText && styles.tagBelow
+	]}>{i18n.t(fresh ? "app:collector.item.newTag" : "app:equipment.equipped")}</Text>;
 	return <View style={[styles.item, fresh && styles.newItem]}><View style={styles.itemHead}>
 		{inventoryItemEmblem(item)}
 		<View style={styles.itemBody}>
 			<Text style={styles.itemName}>{itemDisplayName(item)}</Text>
 			<TwemojiText textStyle={styles.itemDetails}>{inventoryItemDetails(item)}</TwemojiText>
+			{largeText ? tag : null}
 		</View>
-		<Text style={[styles.tag, fresh && styles.newTag]}>{i18n.t(fresh ? "app:collector.item.newTag" : "app:equipment.equipped")}</Text>
+		{largeText ? null : tag}
 	</View>{children}</View>;
 }
 
