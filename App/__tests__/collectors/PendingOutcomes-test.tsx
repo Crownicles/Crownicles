@@ -123,6 +123,23 @@ describe("results read one after the other", () => {
 		expect(client.getQueryState(gameKey(GAME_ENTITIES.SHELTER))?.isInvalidated).toBe(true);
 	});
 
+	it.each([
+		{
+			who: "the other player", byOtherPlayer: true, told: 1
+		},
+		{
+			who: "the reader", byOtherPlayer: undefined, told: 0
+		}
+	])("explains a sale which ended without the reader, when $who ended it", async ({
+		byOtherPlayer, told
+	}) => {
+		await receive(Object.assign(new PetManagementRes(), { outcome: {
+			type: "error", error: "cancelled", ...byOtherPlayer ? { byOtherPlayer } : {}
+		} }), PetManagementRes.wireName);
+		expect(screen.queryAllByText("app:pet.sale.cancelledByOther")).toHaveLength(told);
+		expect(screen.queryByText("app:pet.management.errors.cancelled")).toBeNull();
+	});
+
 	it("tells two items found in a row, each once", async () => {
 		const find = (id: number): Promise<void> => receive(Object.assign(new ItemFoundRes(), {
 			kept: true,

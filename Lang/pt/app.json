@@ -116,7 +116,8 @@
       "specialtyUnavailable": "Esta receita não pode mais se tornar uma especialidade no estado atual do fogão. As propostas foram atualizadas."
     },
     "firstDose": "Uma primeira dose do remédio é oferecida a você. Se sua mochila estiver cheia, ela estará esperando no inventário.",
-    "igniteHint": "Consome lenha e revela as receitas a preparar."
+    "igniteHint": "Consome lenha e revela as receitas a preparar.",
+    "failedRecipe": "Preparação fracassada: {{recipe}}"
   },
   "homeChest": {
     "title": "Baú da casa",
@@ -1574,7 +1575,9 @@
       "sold": "A venda de {{pet}} está concluída.",
       "terms": "O dinheiro da venda vai para a tesouraria da sua guilda, menos uma comissão. Você não recebe nada.",
       "buyerTerms": "O comprador deve estar no continente, sem mascote nem dívida, fora da sua guilda, e ter como pagar.",
-      "moneyLeft": "Dinheiro após a compra"
+      "moneyLeft": "Dinheiro após a compra",
+      "cancelled": "Venda cancelada",
+      "cancelledByOther": "O outro jogador a encerrou."
     },
     "care": {
       "caress": "Acariciar",
@@ -2067,7 +2070,9 @@
       "refused": "O convite de {{member}} foi recusado ou expirou.",
       "promoted": "{{member}} foi nomeado ancião.",
       "demoted": "{{member}} não é mais ancião.",
-      "kicked": "{{member}} foi expulso da guilda."
+      "kicked": "{{member}} foi expulso da guilda.",
+      "notJoining": "{{member}} não vai entrar na guilda",
+      "refusedOrExpired": "Convite recusado ou expirado."
     },
     "memberErrors": {
       "notFound": "Este jogador não foi encontrado.",
@@ -2272,8 +2277,8 @@
     "recall": "Chamar a mascote de volta",
     "claim": "Resgatar as recompensas",
     "ready": "Sua mascote pode partir em expedição.",
-    "confirmRecall": "Chamar sua mascote de volta?",
-    "recallWarning": "Chamá-la de volta encerra a expedição e pode diminuir o moral da sua mascote.",
+    "confirmRecall": "Chamar agora",
+    "recallWarning": "Chamá-la de volta encerra a expedição: sua mascote volta sem recompensas, e o moral dela pode diminuir.",
     "cloneFound": "Talismã de clonagem obtido",
     "itemFound": "Equipamento encontrado",
     "seeItem": "Ver o equipamento encontrado",

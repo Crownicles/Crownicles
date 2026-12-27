@@ -116,7 +116,8 @@
       "specialtyUnavailable": "Esta receta ya no puede convertirse en especialidad en el estado actual del fogón. Las propuestas se han actualizado."
     },
     "firstDose": "Recibes gratis una primera dosis del remedio. Si tienes la bolsa llena, te espera en el inventario.",
-    "igniteHint": "Consume leña y revela las recetas que puedes preparar."
+    "igniteHint": "Consume leña y revela las recetas que puedes preparar.",
+    "failedRecipe": "Preparación fallida: {{recipe}}"
   },
   "homeChest": {
     "title": "Cofre de la casa",
@@ -1574,7 +1575,9 @@
       "sold": "La venta de {{pet}} se ha completado.",
       "terms": "El dinero de la venta va a la tesorería de tu gremio, menos una comisión. Tú no recibes nada.",
       "buyerTerms": "El comprador debe estar en el continente, sin mascota ni deudas, fuera de tu gremio, y poder pagar.",
-      "moneyLeft": "Dinero tras la compra"
+      "moneyLeft": "Dinero tras la compra",
+      "cancelled": "Venta cancelada",
+      "cancelledByOther": "El otro jugador le ha puesto fin."
     },
     "care": {
       "caress": "Acariciar",
@@ -2067,7 +2070,9 @@
       "refused": "La invitación de {{member}} se ha rechazado o ha caducado.",
       "promoted": "{{member}} tiene ahora el rol de anciano.",
       "demoted": "{{member}} ya no tiene el rol de anciano.",
-      "kicked": "Se ha expulsado a {{member}} del gremio."
+      "kicked": "Se ha expulsado a {{member}} del gremio.",
+      "notJoining": "{{member}} no se une al gremio",
+      "refusedOrExpired": "Invitación rechazada o caducada."
     },
     "memberErrors": {
       "notFound": "No se encuentra a este jugador.",
@@ -2272,8 +2277,8 @@
     "recall": "Llamar a la mascota",
     "claim": "Recoger las recompensas",
     "ready": "Tu mascota puede partir de expedición.",
-    "confirmRecall": "¿Llamar a tu mascota?",
-    "recallWarning": "Hacerla volver pone fin a la expedición y puede bajarle el ánimo a tu mascota.",
+    "confirmRecall": "Llamar ahora",
+    "recallWarning": "Hacerla volver pone fin a la expedición: tu mascota regresa sin botín y su ánimo puede bajar.",
     "cloneFound": "Talismán de Clonación obtenido",
     "itemFound": "Equipamiento encontrado",
     "seeItem": "Ver el equipamiento encontrado",

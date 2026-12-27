@@ -116,7 +116,8 @@
       "specialtyUnavailable": "Cette recette ne peut plus devenir une spécialité dans l'état actuel du fourneau. Les propositions ont été actualisées."
     },
     "firstDose": "Une première dose du remède vous est offerte. Si votre sac est plein, elle vous attend dans l'inventaire.",
-    "igniteHint": "Consomme du bois et dévoile les recettes à préparer."
+    "igniteHint": "Consomme du bois et dévoile les recettes à préparer.",
+    "failedRecipe": "Préparation ratée : {{recipe}}"
   },
   "homeChest": {
     "title": "Coffre de la maison",
@@ -1574,7 +1575,9 @@
       "sold": "La vente de {{pet}} est terminée.",
       "terms": "L'argent de la vente va à la trésorerie de votre guilde, moins une commission. Vous ne touchez rien vous-même.",
       "buyerTerms": "L'acheteur doit être sur le continent, sans familier ni dette, dans une autre guilde que la vôtre ou sans guilde, et avoir de quoi payer.",
-      "moneyLeft": "Argent après l'achat"
+      "moneyLeft": "Argent après l'achat",
+      "cancelled": "Vente annulée",
+      "cancelledByOther": "L'autre joueur y a mis fin."
     },
     "care": {
       "caress": "Caresser",
@@ -2067,7 +2070,9 @@
       "refused": "L'invitation de {{member}} a été refusée ou a expiré.",
       "promoted": "{{member}} a été nommé aîné.",
       "demoted": "{{member}} n'est plus aîné.",
-      "kicked": "{{member}} a été exclu de la guilde."
+      "kicked": "{{member}} a été exclu de la guilde.",
+      "notJoining": "{{member}} ne rejoint pas la guilde",
+      "refusedOrExpired": "Invitation refusée ou expirée."
     },
     "memberErrors": {
       "notFound": "Ce joueur est introuvable.",
@@ -2272,8 +2277,8 @@
     "recall": "Rappeler le familier",
     "claim": "Récupérer les récompenses",
     "ready": "Votre familier peut partir en expédition.",
-    "confirmRecall": "Rappeler votre familier ?",
-    "recallWarning": "Le rappel met fin à l'expédition et peut diminuer le moral de votre familier.",
+    "confirmRecall": "Rappeler maintenant",
+    "recallWarning": "Le rappel met fin à l'expédition : votre familier revient sans butin, et son moral peut baisser.",
     "cloneFound": "Talisman de clonage obtenu",
     "itemFound": "Équipement trouvé",
     "seeItem": "Voir l'équipement trouvé",

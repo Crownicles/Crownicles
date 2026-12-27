@@ -72,6 +72,17 @@ describe("a pet sold from one player to another (#5303)", () => {
 		/>);
 		expect(screen.getByText(told)).toBeTruthy();
 	});
+
+	it("tells an invitation without an answer in two lines, none of which is cut", async () => {
+		await render(<GuildOutcome
+			outcome={{
+				type: "memberAction", action: "refused", guildName: "Veilleurs", memberName: "Brume", isSelf: false
+			}}
+			onContinue={jest.fn()}
+		/>);
+		expect(screen.getByText("Brume ne rejoint pas la guilde")).toBeTruthy();
+		expect(screen.getByText("Invitation refusée ou expirée.")).toBeTruthy();
+	});
 });
 
 describe("a guild joined", () => {

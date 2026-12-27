@@ -151,6 +151,19 @@ describe("end of a fight", () => {
 		expect(screen.getByText(/app:arena\.petLove/u)).toBeTruthy();
 	});
 
+	it("says nothing of a pet whose love is already full", async () => {
+		await renderResult(VICTORY, { reward: {
+			points: 1,
+			money: 1,
+			draw: false,
+			won: true,
+			petLoveChange: {
+				loveChange: 0, reactionType: "loveGain", petId: 1, petSex: "f", petNickname: "Milo"
+			}
+		} });
+		expect(screen.queryByText(/app:arena\.petLove/u)).toBeNull();
+	});
+
 	it("says a friendly fight had no consequence", async () => {
 		await renderResult(VICTORY, { friendly: true });
 		expect(screen.getByText("app:arena.friendlyNoConsequence")).toBeTruthy();

@@ -93,7 +93,11 @@ export default class PetManagementServerTranslator {
 	public static saleOwnerOnly(_context: PacketContext, _packet: CommandPetSellOnlyOwnerCanCancelErrorPacket): Promise<PetManagementRes> { return failure(PET_MANAGEMENT_ERRORS.OWNER_ONLY); }
 
 	@fromServerTranslator(CommandPetSellCancelPacket, PetManagementRes)
-	public static saleCancelled(_context: PacketContext, _packet: CommandPetSellCancelPacket): Promise<PetManagementRes> { return failure(PET_MANAGEMENT_ERRORS.CANCELLED); }
+	public static saleCancelled(_context: PacketContext, packet: CommandPetSellCancelPacket): Promise<PetManagementRes> {
+		return asyncMakeFromServerPacket(PetManagementRes, { outcome: {
+			type: "error", error: PET_MANAGEMENT_ERRORS.CANCELLED, ...packet.byOtherPlayer ? { byOtherPlayer: true } : {}
+		} });
+	}
 
 	@fromServerTranslator(CommandPetSellCantSellToYourselfErrorPacket, PetManagementRes)
 	public static saleSelf(_context: PacketContext, _packet: CommandPetSellCantSellToYourselfErrorPacket): Promise<PetManagementRes> { return failure(PET_MANAGEMENT_ERRORS.SELF); }

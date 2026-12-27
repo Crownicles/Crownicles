@@ -12,9 +12,14 @@ import {
 	GAME_ENTITIES, gameKey
 } from "@/src/store/GameEntities";
 
+/** The other side of a sale ended it: nothing else would explain why it is gone. */
+function endedByOther(outcome: PetManagementOutcome): boolean {
+	return outcome.type === "error" && outcome.byOtherPlayer === true;
+}
+
 /** Backing out of a menu is not news: the player already knows they did it. */
 function isWorthShowing(outcome: PetManagementOutcome): boolean {
-	return outcome.type !== "error" || outcome.error !== PET_MANAGEMENT_ERRORS.CANCELLED;
+	return outcome.type !== "error" || outcome.error !== PET_MANAGEMENT_ERRORS.CANCELLED || endedByOther(outcome);
 }
 
 type OutcomeState = {
@@ -25,7 +30,7 @@ export function usePetManagementOutcome(): OutcomeState {
 	const queryClient = useQueryClient();
 	useEffect(() => WebSocketClient.getInstance().registerPushedPacketHandler<PetManagementRes>(PetManagementRes.wireName, (packet, { answersRequest }) => {
 		// The screen that asked shows the refusal where the player made the request.
-		if (answersRequest && petManagementRefusal(packet.outcome) !== null) {
+		if (answersRequest && !endedByOther(packet.outcome) && petManagementRefusal(packet.outcome) !== null) {
 			return;
 		}
 		setOutcome(isWorthShowing(packet.outcome) ? packet.outcome : null);

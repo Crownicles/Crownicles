@@ -38,6 +38,14 @@ describe("cooking results", () => {
 		expect(screen.getByText("app:cooking.badge {\"badge\":\"app:reference.badges.names.master_chef\"}")).toBeTruthy();
 	});
 
+	it("names the recipe which failed, as the kitchen no longer shows it", async () => {
+		await render(<HomeCookingResults outcome={{
+			kind: "crafted", result: crafted({ success: false })
+		}} />);
+
+		expect(screen.getByText("app:cooking.failedRecipe {\"recipe\":\"models:cooking.recipes.potion_health_1\"}")).toBeTruthy();
+	});
+
 	it("says nothing of a badge for an ordinary dish", async () => {
 		await render(<HomeCookingResults outcome={{
 			kind: "crafted", result: crafted({})

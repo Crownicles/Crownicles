@@ -141,6 +141,9 @@ export function PetManagementOutcome({
 			<ActionBanner icon={Check} label={i18n.t("app:common.continue")} onPress={onContinue} />
 		</QuestionSheet>;
 	}
+	if (outcome.type === "error" && outcome.byOtherPlayer) {
+		return <Toast title={i18n.t("app:pet.sale.cancelled")} subtitle={i18n.t("app:pet.sale.cancelledByOther")} onDismiss={onContinue} />;
+	}
 	const note = passingNote(outcome);
 	return <Toast
 		title={outcome.type === "sold" ? i18n.t("app:pet.sale.sold", { pet: petName(outcome.pet) }) : i18n.t(`app:pet.management.outcomes.${outcome.type}`)}

@@ -33,7 +33,10 @@ function relaySaleResult(context: PacketContext, recipient: string | undefined, 
 	if (!context.webSocket || !recipient) {
 		return;
 	}
-	PacketUtils.sendPackets(PacketUtils.webSocketContextForPlayer(context, recipient), response.filter(packet => SALE_RESULTS.some(Packet => packet instanceof Packet)));
+	const results = response
+		.filter(packet => SALE_RESULTS.some(Packet => packet instanceof Packet))
+		.map(packet => packet instanceof CommandPetSellCancelPacket ? makePacket(CommandPetSellCancelPacket, { byOtherPlayer: true }) : packet);
+	PacketUtils.sendPackets(PacketUtils.webSocketContextForPlayer(context, recipient), results);
 }
 
 function refuseSale(offer: ReactionCollectorPetSellData, keycloakId: string, response: CrowniclesPacket[], context: PacketContext): boolean {

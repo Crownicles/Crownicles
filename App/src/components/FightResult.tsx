@@ -183,7 +183,7 @@ function FightRewards({ reward }: { reward: FightReward }): ReactNode {
 		]} />
 		{ranking ? null : <Note>{i18n.t("app:arena.kingGuardNoGlory")}</Note>}
 		{reward.moneyBlessingBonus ? <StoryNote>{i18n.t("app:inventoryActions.blessingBonus", { bonus: formatMoney(reward.moneyBlessingBonus) })}</StoryNote> : null}
-		{reward.petLoveChange ? <Note>{i18n.t("app:arena.petLove", { count: reward.petLoveChange.loveChange })}</Note> : null}
+		{reward.petLoveChange?.loveChange ? <Note>{i18n.t("app:arena.petLove", { count: reward.petLoveChange.loveChange })}</Note> : null}
 	</>;
 }
 

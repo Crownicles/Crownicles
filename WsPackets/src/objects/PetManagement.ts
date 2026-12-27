@@ -84,5 +84,9 @@ export type PetManagementOutcome =
 		type: "probation"; probationEndsAt: number;
 	}
 	| {
-		type: "error"; error: PetManagementError;
+		type: "error";
+		error: PetManagementError;
+
+		/** The other player ended the sale, not the one who reads it. */
+		byOtherPlayer?: true;
 	};

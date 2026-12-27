@@ -1,5 +1,9 @@
-import { ReactNode } from "react";
-import { useLocalSearchParams } from "expo-router";
+import {
+	ReactNode, useEffect, useRef
+} from "react";
+import {
+	useLocalSearchParams, useRouter
+} from "expo-router";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import { useOwnGuild } from "@/src/store/useGuild";
 import { GameQueryContent } from "@/src/components/GameQueryContent";
@@ -42,8 +46,18 @@ function Invitation(): ReactNode {
 		: <Note>{i18n.t("app:guild.joinHint")}</Note>}</GameQueryContent>;
 }
 
+/** Once the guild is left, nothing remains to do here nor on the page of the domain below: both give way to the tab itself. */
 function Departure(): ReactNode {
 	const state = useOwnGuild();
+	const router = useRouter();
+	const belonged = useRef(false);
+	const belongs = state.status === "ready" ? state.data.data !== undefined : null;
+	useEffect(() => {
+		if (belongs === false && belonged.current) {
+			router.dismissTo("/guild");
+		}
+		belonged.current ||= belongs === true;
+	}, [belongs, router]);
 	return <GameQueryContent state={state} entity={GAME_ENTITIES.GUILD}>{data => data.data
 		? <GuildDeparture guild={data.data} />
 		: <Note>{i18n.t("app:guild.joinHint")}</Note>}</GameQueryContent>;

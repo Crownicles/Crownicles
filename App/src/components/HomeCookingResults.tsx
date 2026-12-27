@@ -62,7 +62,9 @@ function CraftedResult({ result }: { result: CraftResult }): ReactNode {
 		return null;
 	}
 	return <>
-		<SectionHeader>{i18n.t(result.success ? "app:cooking.success" : "app:cooking.failed")}</SectionHeader>
+		<SectionHeader>{result.success
+			? i18n.t("app:cooking.success")
+			: i18n.t("app:cooking.failedRecipe", { recipe: i18n.t(`models:cooking.recipes.${result.recipeId}`) })}</SectionHeader>
 		<ExpandableList><CraftRewards result={result} /><Fact label={i18n.t("app:cooking.xpGained")} value={formatSignedNumber(result.cookingXpGained)} /></ExpandableList>
 		<CookingProgress result={result} />
 	</>;

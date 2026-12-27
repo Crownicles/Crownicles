@@ -116,7 +116,8 @@
       "specialtyUnavailable": "Resep ini tidak bisa lagi dijadikan spesialisasi dengan keadaan tungku saat ini. Pilihan resep telah diperbarui."
     },
     "firstDose": "Kamu mendapat dosis pertama obat ini secara gratis. Jika tasmu penuh, dosis itu menunggumu di inventaris.",
-    "igniteHint": "Menghabiskan kayu dan menampilkan resep yang bisa dimasak."
+    "igniteHint": "Menghabiskan kayu dan menampilkan resep yang bisa dimasak.",
+    "failedRecipe": "Masakan gagal: {{recipe}}"
   },
   "homeChest": {
     "title": "Peti rumah",
@@ -1574,7 +1575,9 @@
       "sold": "Penjualan {{pet}} selesai.",
       "terms": "Uang hasil penjualan masuk ke perbendaharaan guild-mu, dikurangi komisi. Kamu sendiri tidak mendapat apa-apa.",
       "buyerTerms": "Pembeli harus berada di benua, tanpa peliharaan maupun utang, di luar guild-mu, dan mampu membayar.",
-      "moneyLeft": "Uang setelah pembelian"
+      "moneyLeft": "Uang setelah pembelian",
+      "cancelled": "Penjualan dibatalkan",
+      "cancelledByOther": "Pemain lain mengakhirinya."
     },
     "care": {
       "caress": "Belai",
@@ -2067,7 +2070,9 @@
       "refused": "Undangan untuk {{member}} ditolak atau sudah kedaluwarsa.",
       "promoted": "{{member}} telah diangkat menjadi tetua.",
       "demoted": "{{member}} bukan lagi tetua.",
-      "kicked": "{{member}} telah dikeluarkan dari guild."
+      "kicked": "{{member}} telah dikeluarkan dari guild.",
+      "notJoining": "{{member}} tidak bergabung dengan guild",
+      "refusedOrExpired": "Undangan ditolak atau kedaluwarsa."
     },
     "memberErrors": {
       "notFound": "Pemain ini tidak ditemukan.",
@@ -2272,8 +2277,8 @@
     "recall": "Panggil pulang peliharaan",
     "claim": "Ambil hadiah",
     "ready": "Peliharaanmu siap berangkat ekspedisi.",
-    "confirmRecall": "Panggil pulang peliharaanmu?",
-    "recallWarning": "Memanggilnya pulang akan mengakhiri ekspedisi dan bisa menurunkan semangat peliharaanmu.",
+    "confirmRecall": "Panggil pulang sekarang",
+    "recallWarning": "Memanggilnya pulang akan mengakhiri ekspedisi: peliharaanmu kembali tanpa hasil, dan semangatnya bisa menurun.",
     "cloneFound": "Jimat Kloning diperoleh",
     "itemFound": "Perlengkapan ditemukan",
     "seeItem": "Lihat perlengkapan yang ditemukan",

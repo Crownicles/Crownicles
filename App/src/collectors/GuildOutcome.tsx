@@ -158,6 +158,11 @@ function acknowledgement(outcome: GuildCommandOutcome): {
 			title: i18n.t("app:guild.memberResults.invitationSent", { member: outcome.memberName ?? i18n.t("error:unknownPlayer") }), subtitle: i18n.t("app:guild.memberResults.answerAwaited")
 		};
 	}
+	if (outcome.action === "refused") {
+		return {
+			title: i18n.t("app:guild.memberResults.notJoining", { member: outcome.memberName ?? i18n.t("error:unknownPlayer") }), subtitle: i18n.t("app:guild.memberResults.refusedOrExpired")
+		};
+	}
 	return {
 		title: i18n.t(`app:guild.memberResults.${outcome.action}`, { member: outcome.memberName ?? i18n.t("error:unknownPlayer") }),
 		...outcome.guildName ? { subtitle: outcome.guildName } : {}

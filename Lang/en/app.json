@@ -116,7 +116,8 @@
       "specialtyUnavailable": "This recipe can no longer become a specialty given the current state of the stove. The suggestions have been refreshed."
     },
     "firstDose": "You get a free first dose of the remedy. If your bag is full, it will be waiting for you in the inventory.",
-    "igniteHint": "Burns wood and reveals the recipes to prepare."
+    "igniteHint": "Burns wood and reveals the recipes to prepare.",
+    "failedRecipe": "Failed preparation: {{recipe}}"
   },
   "homeChest": {
     "title": "Home chest",
@@ -1574,7 +1575,9 @@
       "sold": "The sale of {{pet}} is complete.",
       "terms": "The money from the sale goes to your guild's treasury, minus a commission. You receive nothing yourself.",
       "buyerTerms": "The buyer must be on the continent, without a pet or a debt, outside your guild, and able to pay.",
-      "moneyLeft": "Money after the purchase"
+      "moneyLeft": "Money after the purchase",
+      "cancelled": "Sale cancelled",
+      "cancelledByOther": "The other player ended it."
     },
     "care": {
       "caress": "Caress",
@@ -2067,7 +2070,9 @@
       "refused": "{{member}}'s invitation was declined or has expired.",
       "promoted": "{{member}} has been promoted to elder.",
       "demoted": "{{member}} is no longer elder.",
-      "kicked": "{{member}} has been kicked out of the guild."
+      "kicked": "{{member}} has been kicked out of the guild.",
+      "notJoining": "{{member}} is not joining the guild",
+      "refusedOrExpired": "Invitation declined or expired."
     },
     "memberErrors": {
       "notFound": "This player can't be found.",
@@ -2272,8 +2277,8 @@
     "recall": "Recall your pet",
     "claim": "Collect the rewards",
     "ready": "Your pet can go on an expedition.",
-    "confirmRecall": "Recall your pet?",
-    "recallWarning": "Recalling your pet ends the expedition and may lower its morale.",
+    "confirmRecall": "Recall now",
+    "recallWarning": "Recalling your pet ends the expedition: it comes back with no loot, and its morale may drop.",
     "cloneFound": "Cloning Talisman obtained",
     "itemFound": "Equipment found",
     "seeItem": "See the equipment found",

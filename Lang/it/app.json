@@ -116,7 +116,8 @@
       "specialtyUnavailable": "Questa ricetta non può più diventare una specialità nello stato attuale della stufa. Le proposte sono state aggiornate."
     },
     "firstDose": "Una prima dose del rimedio vi viene offerta. Se la vostra borsa è piena, vi aspetta nell'inventario.",
-    "igniteHint": "Consuma legna e svela le ricette da preparare."
+    "igniteHint": "Consuma legna e svela le ricette da preparare.",
+    "failedRecipe": "Preparazione fallita: {{recipe}}"
   },
   "homeChest": {
     "title": "Forziere di casa",
@@ -1574,7 +1575,9 @@
       "sold": "La vendita di {{pet}} è conclusa.",
       "terms": "Il denaro della vendita va alla tesoreria della vostra gilda, meno una commissione. Voi non ricevete nulla.",
       "buyerTerms": "L'acquirente deve trovarsi sul continente, senza famiglio né debiti, fuori dalla vostra gilda, e poter pagare.",
-      "moneyLeft": "Denaro dopo l'acquisto"
+      "moneyLeft": "Denaro dopo l'acquisto",
+      "cancelled": "Vendita annullata",
+      "cancelledByOther": "L'altro giocatore l'ha interrotta."
     },
     "care": {
       "caress": "Accarezza",
@@ -2067,7 +2070,9 @@
       "refused": "L'invito di {{member}} è stato rifiutato o è scaduto.",
       "promoted": "{{member}} è ora anziano della gilda.",
       "demoted": "{{member}} non è più anziano della gilda.",
-      "kicked": "{{member}} è stato escluso dalla gilda."
+      "kicked": "{{member}} è stato escluso dalla gilda.",
+      "notJoining": "{{member}} non si unisce alla gilda",
+      "refusedOrExpired": "Invito rifiutato o scaduto."
     },
     "memberErrors": {
       "notFound": "Questo giocatore è introvabile.",
@@ -2272,8 +2277,8 @@
     "recall": "Richiama il famiglio",
     "claim": "Ritira le ricompense",
     "ready": "Il vostro famiglio può partire in spedizione.",
-    "confirmRecall": "Richiamare il vostro famiglio?",
-    "recallWarning": "Il richiamo mette fine alla spedizione e può abbassare il morale del vostro famiglio.",
+    "confirmRecall": "Richiama ora",
+    "recallWarning": "Il richiamo mette fine alla spedizione: il vostro famiglio torna senza bottino e il suo morale può abbassarsi.",
     "cloneFound": "Talismano di clonazione ottenuto",
     "itemFound": "Equipaggiamento trovato",
     "seeItem": "Vedi l'equipaggiamento trovato",

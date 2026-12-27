@@ -11,6 +11,7 @@ import {
 	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
+	CommandPetSellCancelPacket,
 	CommandPetSellNotEnoughMoneyError, CommandPetSellSuccessPacket
 } from "../../../../Lib/src/packets/commands/CommandPetSellPacket";
 import { ErrorInternalPacket } from "../../../../Lib/src/packets/commands/ErrorPacket";
@@ -38,6 +39,7 @@ const DISCORD_CONTEXT = {
 type Reaction = typeof ReactionCollectorAcceptReaction | typeof ReactionCollectorRefuseReaction;
 
 let sent: Map<string, string[]>;
+let delivered: CrowniclesPacket[];
 let opened: ReactionCollectorInstance[];
 
 function namesOf(packets: CrowniclesPacket[]): string[] {
@@ -83,8 +85,10 @@ function isSellerBlocked(): boolean {
 beforeEach(() => {
 	vi.useFakeTimers();
 	sent = new Map();
+	delivered = [];
 	opened = [];
 	vi.spyOn(PacketUtils, "sendPackets").mockImplementation((context, packets) => {
+		delivered.push(...packets);
 		sent.set(context.keycloakId!, [...sent.get(context.keycloakId!) ?? [], ...namesOf(packets)]);
 	});
 });
@@ -153,6 +157,7 @@ describe("a pet sale in the app", () => {
 
 		expect(response).toEqual(["CommandPetSellCancelPacket", "ReactionCollectorStopPacket"]);
 		expect(sent).toEqual(new Map([[told, response]]));
+		expect(delivered[0]).toEqual(makePacket(CommandPetSellCancelPacket, { byOtherPlayer: true }));
 		expect(isSellerBlocked()).toBe(false);
 	});
 

@@ -116,7 +116,8 @@
       "specialtyUnavailable": "Beim aktuellen Zustand des Herds kann dieses Rezept nicht mehr zur Spezialität werden. Die Vorschläge wurden aktualisiert."
     },
     "firstDose": "Eine erste Dosis des Heilmittels ist für Sie gratis. Ist Ihr Beutel voll, wartet sie im Inventar auf Sie.",
-    "igniteHint": "Verbraucht Holz und zeigt, welche Rezepte Sie zubereiten können."
+    "igniteHint": "Verbraucht Holz und zeigt, welche Rezepte Sie zubereiten können.",
+    "failedRecipe": "Zubereitung misslungen: {{recipe}}"
   },
   "homeChest": {
     "title": "Truhe des Hauses",
@@ -1574,7 +1575,9 @@
       "sold": "Der Verkauf von {{pet}} ist abgeschlossen.",
       "terms": "Der Erlös geht abzüglich einer Gebühr an die Schatzkammer Ihrer Gilde. Sie selbst erhalten nichts.",
       "buyerTerms": "Der Käufer muss auf dem Festland sein, weder Begleiter noch Schulden haben, nicht zu Ihrer Gilde gehören und zahlen können.",
-      "moneyLeft": "Geld nach dem Kauf"
+      "moneyLeft": "Geld nach dem Kauf",
+      "cancelled": "Verkauf abgebrochen",
+      "cancelledByOther": "Der andere Spieler hat ihn beendet."
     },
     "care": {
       "caress": "Streicheln",
@@ -2067,7 +2070,9 @@
       "refused": "Die Einladung an {{member}} wurde abgelehnt oder ist abgelaufen.",
       "promoted": "{{member}} wurde zum Ältesten ernannt.",
       "demoted": "{{member}} ist nicht mehr Ältester.",
-      "kicked": "{{member}} wurde aus der Gilde ausgeschlossen."
+      "kicked": "{{member}} wurde aus der Gilde ausgeschlossen.",
+      "notJoining": "{{member}} tritt der Gilde nicht bei",
+      "refusedOrExpired": "Einladung abgelehnt oder abgelaufen."
     },
     "memberErrors": {
       "notFound": "Dieser Spieler wurde nicht gefunden.",
@@ -2272,8 +2277,8 @@
     "recall": "Begleiter zurückrufen",
     "claim": "Belohnungen abholen",
     "ready": "Ihr Begleiter kann auf Expedition gehen.",
-    "confirmRecall": "Ihren Begleiter zurückrufen?",
-    "recallWarning": "Der Rückruf beendet die Expedition und kann die Moral Ihres Begleiters senken.",
+    "confirmRecall": "Jetzt zurückrufen",
+    "recallWarning": "Der Rückruf beendet die Expedition: Ihr Begleiter kehrt ohne Beute zurück, und seine Moral kann sinken.",
     "cloneFound": "Klon-Talisman erhalten",
     "itemFound": "Ausrüstung gefunden",
     "seeItem": "Gefundene Ausrüstung ansehen",
