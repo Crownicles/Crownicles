@@ -28,18 +28,28 @@ function oneHitStory(alert: HealthAlert, mapLocationId: number): string {
 	]);
 }
 
+/** What to do with no heal in reach. The island has neither town nor inn, whatever the player owes. */
+function healLater(inDebt: boolean, onIsland: boolean): string {
+	if (onIsland) {
+		return i18n.t("app:adventure.lowHealthOnIsland");
+	}
+	return i18n.t(`commands:report.healthAlert.${inDebt ? "lowHealthWithoutHealsInDebt" : "lowHealthWithoutHeals"}`);
+}
+
 /** Why the player should heal before going further, and how. */
-function healthAlertStory(alert: HealthAlert, mapLocationId: number, inDebt: boolean): string {
-	const heals = healsInReach(alert, mapLocationId);
+function healthAlertStory(alert: HealthAlert, {
+	endMap, debt, energy
+}: ReportTravelSummaryRes): string {
+	const heals = healsInReach(alert, endMap.id);
 	return heals.length > 0
 		? i18n.t("commands:report.healthAlert.lowHealthWithHeals", { heals: heals.join("\n") })
-		: i18n.t(`commands:report.healthAlert.${inDebt ? "lowHealthWithoutHealsInDebt" : "lowHealthWithoutHeals"}`);
+		: healLater(Boolean(debt), energy.show);
 }
 
 /** A death that threatens, told before the player decides to go on. */
 export function DeathThreat({ packet }: { packet: ReportTravelSummaryRes }): ReactNode {
 	const {
-		healthAlert, debt, endMap
+		healthAlert, endMap
 	} = packet;
 	if (!healthAlert) {
 		return null;
@@ -49,7 +59,7 @@ export function DeathThreat({ packet }: { packet: ReportTravelSummaryRes }): Rea
 		tone={NOTICE_TONES.DANGER}
 		title={i18n.t(`commands:report.healthAlert.${oneHit ? "oneHitTitle" : "lowHealthTitle"}`)}
 		testID="health-alert"
-	>{oneHit ? oneHitStory(healthAlert, endMap.id) : healthAlertStory(healthAlert, endMap.id, Boolean(debt))}</Notice>;
+	>{oneHit ? oneHitStory(healthAlert, endMap.id) : healthAlertStory(healthAlert, packet)}</Notice>;
 }
 
 /** What a former death still costs: coins frozen until the notary is paid. */

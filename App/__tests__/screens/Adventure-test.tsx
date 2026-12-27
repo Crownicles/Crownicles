@@ -921,6 +921,32 @@ describe("Adventure screen", () => {
 		expect(screen.getByText("commands:report.debt.enough")).toBeTruthy();
 	});
 
+	it.each([
+		{
+			place: "on the road", island: false, debt: undefined, advice: "commands:report.healthAlert.lowHealthWithoutHeals"
+		},
+		{
+			place: "on the road, in debt", island: false, debt: 320, advice: "commands:report.healthAlert.lowHealthWithoutHealsInDebt"
+		},
+		{
+			place: "on the island, which has no inn", island: true, debt: 320, advice: "app:adventure.lowHealthOnIsland"
+		}
+	])("advises a weak player without heals $place", async ({
+		island, debt, advice
+	}) => {
+		mockReport(Object.assign(report(), {
+			healthAlert: { alert: "lowHealth" },
+			...debt ? { debt } : {},
+			...island
+				? { energy: {
+					show: true, current: 80, max: 100
+				} }
+				: {}
+		}));
+		await render(<Adventure />);
+		expect(within(screen.getByTestId("health-alert")).getByText(advice)).toBeTruthy();
+	});
+
 	it("offers the heals in reach to a player one blow away from death", async () => {
 		mockReport(Object.assign(report(), { healthAlert: {
 			alert: "oneHit",

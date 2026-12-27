@@ -17,8 +17,8 @@ function blow(isSelf: boolean): FightLogRecord {
 	};
 }
 
-async function renderScene(records: FightLogRecord[], ownTurn = true): Promise<void> {
-	await render(<FightScene records={records} landed playing={false} opponentName="Aster" ownTurn={ownTurn} opponentThinking={false} />);
+async function renderScene(records: FightLogRecord[], ownTurn = true, resumed = false): Promise<void> {
+	await render(<FightScene records={records} resumed={resumed} landed playing={false} opponentName="Aster" ownTurn={ownTurn} opponentThinking={false} />);
 }
 
 describe("the hint about the long press", () => {
@@ -32,5 +32,15 @@ describe("the hint about the long press", () => {
 		expect(screen.queryByText("app:battle.detailsHint")).toBeNull();
 		await renderScene([blow(false)], false);
 		expect(screen.queryByText("app:battle.detailsHint")).toBeNull();
+	});
+});
+
+describe("a fight taken up on its way", () => {
+	it("never says it begins, before the first blow is told again", async () => {
+		await renderScene([], false, true);
+		expect(screen.getByText("app:battle.resumed")).toBeTruthy();
+		expect(screen.queryByText("app:battle.opening")).toBeNull();
+		await renderScene([], true, true);
+		expect(screen.getByText("app:battle.ready")).toBeTruthy();
 	});
 });

@@ -940,7 +940,8 @@
       "boat": "O barco segue seu curso: a continuação espera você na próxima parada.",
       "island": "Na ilha, avança-se passo a passo: a continuação espera você na próxima parada."
     },
-    "healsInReach": "Há curas ao seu alcance:"
+    "healsInReach": "Há curas ao seu alcance:",
+    "lowHealthOnIsland": "Um golpe infeliz pode nocautear você. Nenhum tratamento está ao seu alcance, e a ilha não tem pousada: beba uma poção de cura assim que encontrar uma."
   },
   "city": {
     "staleAction": "A situação mudou. As ações da cidade foram atualizadas.",
@@ -1833,7 +1834,15 @@
       "opponent": "contra {{name}}"
     },
     "criticalHit": "Crítico!",
-    "knockout": "Nocaute!"
+    "knockout": "Nocaute!",
+    "resumed": "Combate retomado no meio do caminho: o começo não é mais exibido.",
+    "yours": {
+      "attack": "Seu ataque: {{operator}} {{amount, number}} %",
+      "defense": "Sua defesa: {{operator}} {{amount, number}} %",
+      "speed": "Sua velocidade: {{operator}} {{amount, number}} %",
+      "breath": "Seu fôlego: {{operator}} {{amount, number}}",
+      "energy": "Energia que você recupera: {{amount, number}}"
+    }
   },
   "arena": {
     "pages": {

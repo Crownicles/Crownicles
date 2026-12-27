@@ -68,6 +68,7 @@ const useStyles = createStyles(colors => ({
 	turn: {
 		alignSelf: "center", paddingTop: Theme.spacing.xs, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, lineHeight: 16, color: colors.muted, fontVariant: ["tabular-nums"]
 	},
+	missingStart: { textAlign: "center" },
 	bubble: {
 		maxWidth: "94%", flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm, minHeight: 36, paddingVertical: Theme.spacing.xs, paddingHorizontal: Theme.spacing.md, borderRadius: 18
 	},
@@ -395,8 +396,10 @@ function Thread({
  * In large text the page scrolls already: only the exchange going on is laid in it, and the journal keeps the rest.
  */
 export function FightBubbles({
-	records, ownTurn, ...context
-}: ThreadProps & { ownTurn: boolean }): ReactNode {
+	records, resumed, ownTurn, ...context
+}: ThreadProps & {
+	resumed: boolean; ownTurn: boolean;
+}): ReactNode {
 	const styles = useStyles();
 	const large = useLargeText();
 	const told = useSwitchedOn(fightStoriesPreference);
@@ -405,7 +408,10 @@ export function FightBubbles({
 	const drawn = (large ? exchanges.slice(-1) : exchanges).map(exchange => <Fragment key={exchange.records[0].sequence}>
 		<Exchange exchange={exchange} past={exchange !== current} last={records.at(-1)} told={told} {...context} />
 	</Fragment>);
+	const start = resumed && (!large || exchanges.length === 1)
+		? <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={[styles.turn, styles.missingStart]}>{i18n.t("app:battle.resumed")}</Text>
+		: null;
 	return large
-		? <View style={styles.laidOut} testID="fight-bubbles">{drawn}</View>
-		: <Thread ownMoves={records.filter(isOwnMove).length} ownTurn={ownTurn}>{drawn}</Thread>;
+		? <View style={styles.laidOut} testID="fight-bubbles">{start}{drawn}</View>
+		: <Thread ownMoves={records.filter(isOwnMove).length} ownTurn={ownTurn}>{start}{drawn}</Thread>;
 }

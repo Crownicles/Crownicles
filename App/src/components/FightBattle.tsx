@@ -147,6 +147,7 @@ function FightTurn({
 		>
 			<FightScene
 				records={playback.logs}
+				resumed={fight.resumed}
 				landed={playback.landed}
 				playing={Boolean(playback.record)}
 				opponentName={fighterDisplayName(opponent)}
@@ -209,9 +210,9 @@ function FightContent(props: FightContentProps): ReactNode {
 }
 
 function FightJournal({
-	entries, onClose
+	entries, resumed, onClose
 }: {
-	entries: FightLogRecord[]; onClose: () => void;
+	entries: FightLogRecord[]; resumed: boolean; onClose: () => void;
 }): ReactNode {
 	const styles = useStyles();
 	const { height } = useWindowDimensions();
@@ -219,7 +220,7 @@ function FightJournal({
 		caption={i18n.t("app:arena.eyebrow")}
 		title={i18n.t("app:arena.log")}
 		onClose={onClose}
-	><SheetScrollView startAtEnd style={[styles.journal, { maxHeight: height * 0.6 }]} testID="fight-journal-scroll"><FightLog entries={entries} /></SheetScrollView></QuestionSheet>;
+	><SheetScrollView startAtEnd style={[styles.journal, { maxHeight: height * 0.6 }]} testID="fight-journal-scroll">{resumed ? <Note>{i18n.t("app:battle.resumed")}</Note> : null}<FightLog entries={entries} /></SheetScrollView></QuestionSheet>;
 }
 
 /** Measures the room the battle really has, so the layout adapts to the device instead of guessing. */
@@ -270,7 +271,7 @@ export function FightLiveView(props: FightLiveProps): ReactNode {
 					{...phase === FIGHT_PHASES.SELF && props.collector ? { endTime: props.collector.endTime } : {}}
 				/>}
 			<FightContent {...props} playback={playback} navigation={navigation} speed={speedSetting.speed} />
-			{journal ? <FightJournal entries={playback.logs} onClose={(): void => setJournal(false)} /> : null}
+			{journal ? <FightJournal entries={playback.logs} resumed={props.fight.resumed} onClose={(): void => setJournal(false)} /> : null}
 		</BattleFrame>
 	</BattleHeightProvider>;
 }

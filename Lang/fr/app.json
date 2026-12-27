@@ -940,7 +940,8 @@
       "boat": "Le bateau suit son cours : la suite vous attend au prochain arrêt.",
       "island": "Sur l'île, on avance pas à pas : la suite vous attend au prochain arrêt."
     },
-    "healsInReach": "Des soins sont à votre portée :"
+    "healsInReach": "Des soins sont à votre portée :",
+    "lowHealthOnIsland": "Un mauvais coup pourrait vous mettre K.O. Aucun soin n'est à votre portée, et l'île n'a pas d'auberge : buvez une potion de soin dès que vous en trouvez une."
   },
   "city": {
     "staleAction": "La situation a changé. Les actions de la ville ont été actualisées.",
@@ -1833,7 +1834,15 @@
       "opponent": "sur {{name}}"
     },
     "criticalHit": "Critique !",
-    "knockout": "K.O. !"
+    "knockout": "K.O. !",
+    "resumed": "Combat repris en cours de route : le début n'est plus affiché.",
+    "yours": {
+      "attack": "Votre attaque : {{operator}} {{amount, number}} %",
+      "defense": "Votre défense : {{operator}} {{amount, number}} %",
+      "speed": "Votre vitesse : {{operator}} {{amount, number}} %",
+      "breath": "Votre souffle : {{operator}} {{amount, number}}",
+      "energy": "Énergie que vous récupérez : {{amount, number}}"
+    }
   },
   "arena": {
     "pages": {

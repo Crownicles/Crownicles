@@ -25,7 +25,7 @@ jest.mock("@/src/store/useReportActions", () => ({ useReportView: (): object => 
 jest.mock("@/src/translations/i18n", () => ({ i18n: { t: (key: string): string => key } }));
 
 const NO_FIGHT: FightSnapshot = {
-	introduction: null, status: null, logs: [], result: null, reward: null, monsterReward: null, error: null, visible: false, behindStory: false, waiting: false, playedSequence: 0
+	introduction: null, status: null, logs: [], result: null, reward: null, monsterReward: null, error: null, visible: false, behindStory: false, waiting: false, playedSequence: 0, resumed: false
 };
 
 /** A blow which leaves the fighter across with that much energy. */

@@ -55,6 +55,26 @@ function status(power: number): FightStatus {
 describe("fight session", () => {
 	beforeEach(() => fightStore.reset());
 	afterEach(() => jest.useRealTimers());
+	it.each([
+		{
+			when: "it has just begun", turn: 1, resumed: false
+		},
+		{
+			when: "it was taken up on its way", turn: 7, resumed: true
+		}
+	])("knows whether the start of the fight is missing when $when", ({
+		turn, resumed
+	}) => {
+		const registry = Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry");
+		registry.dispatch(FightIntroductionRes.wireName, { introduction: INTRO });
+		registry.dispatch(FightStatusRes.wireName, { status: {
+			...status(300), numberOfTurn: turn
+		} });
+		registry.dispatch(FightStatusRes.wireName, { status: {
+			...status(300), numberOfTurn: turn + 1
+		} });
+		expect(fightStore.getSnapshot().resumed).toBe(resumed);
+	});
 	it("keeps the result readable and does not advance while the journal is open", async () => {
 		jest.useFakeTimers();
 		const registry = Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry");

@@ -117,7 +117,43 @@ describe("what a blow is told as", () => {
 			fighter: { isSelf }, fightActionId: "cursed", status: "stop", fightActionEffectDealt: { damages: 244 }
 		}).entry)[0]?.text;
 		expect(damageOf(true)).toBe("commands:fight.actions.fightActionEffects.self.damages");
-		expect(damageOf(false)).toBe("app:battle.opponentRecoil");
+		expect(damageOf(false)).toBe("commands:fight.actions.fightActionEffects.self.damages");
+	});
+	it.each([
+		{
+			case: "the wolf quickens itself", isSelf: false, received: { speed: 20 }, told: "commands:fight.actions.fightActionEffects.self.speed"
+		},
+		{
+			case: "the wolf slows the player down", isSelf: false, dealt: { speed: -20 }, told: "app:battle.yours.speed"
+		},
+		{
+			case: "the player quickens themself", isSelf: true, received: { speed: 20 }, told: "commands:fight.actions.fightActionEffects.self.speed"
+		},
+		{
+			case: "the player slows the wolf down", isSelf: true, dealt: { speed: -20 }, told: "commands:fight.actions.fightActionEffects.opponent.speed"
+		},
+		{
+			case: "the wolf is hurt by its own blow", isSelf: false, dealt: { reflectedDamages: 12 }, told: "commands:fight.actions.fightActionEffects.self.reflectedDamages"
+		},
+		{
+			case: "the wolf hurts the player", isSelf: false, dealt: { damages: 12 }, told: "commands:fight.actions.fightActionEffects.opponent.damages"
+		},
+		{
+			case: "the wolf curses the player", isSelf: false, dealt: { newAlteration: "cursed" }, told: "commands:fight.actions.fightActionEffects.self.newAlteration"
+		}
+	])("never leaves a doubt on whom an effect touches when $case", ({
+		isSelf, received, dealt, told
+	}) => {
+		const { entry } = record({
+			fighter: { isSelf }, ...received ? { fightActionEffectReceived: received } : {}, ...dealt ? { fightActionEffectDealt: dealt } : {}
+		});
+		expect(fightConsequences(entry).map(({ text }) => text)).toEqual([told]);
+	});
+	it("tells what a state takes as dealt, in the bubble of the fighter across", () => {
+		const { entry } = record({
+			fighter: { isSelf: false }, fightActionId: "poisoned", status: "active", fightActionEffectDealt: { damages: 17 }
+		});
+		expect(fightConsequences(entry, true)[0].text).toBe("commands:fight.actions.fightActionEffects.opponent.damages");
 	});
 	it("lays the damage of a state at the door of the fighter across", () => {
 		const poison = record({

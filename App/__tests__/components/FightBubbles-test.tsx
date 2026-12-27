@@ -39,8 +39,8 @@ const FIGHT = [
 	})
 ];
 
-function thread(records: FightLogRecord[], ownTurn = true): React.JSX.Element {
-	return <FightBubbles records={records} landed opponentName="Brume" ownTurn={ownTurn} />;
+function thread(records: FightLogRecord[], ownTurn = true, resumed = false): React.JSX.Element {
+	return <FightBubbles records={records} resumed={resumed} landed opponentName="Brume" ownTurn={ownTurn} />;
 }
 
 /** The end of a drag, that far from the end of the thread. */
@@ -54,6 +54,13 @@ describe("the thread of a fight (#5303)", () => {
 	afterEach(async () => {
 		jest.mocked(useLargeText).mockReturnValue(false);
 		await act(async () => fightStoriesPreference.set(true));
+	});
+
+	it("says at its top that the start is missing from a fight taken up on its way", async () => {
+		const view = await render(thread(FIGHT, true, true));
+		expect(screen.getByText(/Combat repris/u)).toBeTruthy();
+		await view.rerender(thread(FIGHT));
+		expect(screen.queryByText(/Combat repris/u)).toBeNull();
 	});
 
 	it("tells a critical in the very words of the journal, where only a screen reader needs to hear who acts", async () => {

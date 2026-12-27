@@ -940,7 +940,8 @@
       "boat": "Kapal mengikuti jalurnya: kelanjutannya menantimu di perhentian berikutnya.",
       "island": "Di pulau, kamu maju selangkah demi selangkah: kelanjutannya menantimu di perhentian berikutnya."
     },
-    "healsInReach": "Ada penyembuhan dalam jangkauanmu:"
+    "healsInReach": "Ada penyembuhan dalam jangkauanmu:",
+    "lowHealthOnIsland": "Satu pukulan sial bisa membuatmu K.O. Tidak ada perawatan yang bisa kamu jangkau, dan di pulau ini tidak ada penginapan: minumlah ramuan penyembuh begitu menemukannya."
   },
   "city": {
     "staleAction": "Situasinya sudah berubah. Pilihan tindakan di kota telah diperbarui.",
@@ -1833,7 +1834,15 @@
       "opponent": "pada {{name}}"
     },
     "criticalHit": "Kritis!",
-    "knockout": "K.O.!"
+    "knockout": "K.O.!",
+    "resumed": "Pertarungan dilanjutkan di tengah jalan: bagian awalnya tidak ditampilkan lagi.",
+    "yours": {
+      "attack": "Seranganmu: {{operator}} {{amount, number}}%",
+      "defense": "Pertahananmu: {{operator}} {{amount, number}}%",
+      "speed": "Kecepatanmu: {{operator}} {{amount, number}}%",
+      "breath": "Napasmu: {{operator}} {{amount, number}}",
+      "energy": "Energi yang kamu pulihkan: {{amount, number}}"
+    }
   },
   "arena": {
     "pages": {

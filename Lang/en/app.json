@@ -940,7 +940,8 @@
       "boat": "The boat keeps to its course: what comes next awaits you at the next stop.",
       "island": "On the island, you go one step at a time: what comes next awaits you at the next stop."
     },
-    "healsInReach": "Healing is within your reach:"
+    "healsInReach": "Healing is within your reach:",
+    "lowHealthOnIsland": "One bad blow could knock you out. No healing is within your reach, and the island has no inn: drink a healing potion as soon as you find one."
   },
   "city": {
     "staleAction": "The situation has changed. The city actions have been refreshed.",
@@ -1833,7 +1834,15 @@
       "opponent": "on {{name}}"
     },
     "criticalHit": "Critical!",
-    "knockout": "K.O.!"
+    "knockout": "K.O.!",
+    "resumed": "Fight resumed partway through: its beginning is no longer shown.",
+    "yours": {
+      "attack": "Your attack: {{operator}} {{amount, number}}%",
+      "defense": "Your defense: {{operator}} {{amount, number}}%",
+      "speed": "Your speed: {{operator}} {{amount, number}}%",
+      "breath": "Your breath: {{operator}} {{amount, number}}",
+      "energy": "Energy you recover: {{amount, number}}"
+    }
   },
   "arena": {
     "pages": {

@@ -65,16 +65,24 @@ function OpponentThinking(): ReactNode {
 	</View>;
 }
 
-function SceneOpening({ ownTurn }: { ownTurn: boolean }): ReactNode {
+function SceneOpening({
+	ownTurn, resumed
+}: {
+	ownTurn: boolean; resumed: boolean;
+}): ReactNode {
 	const styles = useStyles();
 	return <>
-		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.title} accessibilityLiveRegion="polite">{i18n.t(ownTurn ? "app:battle.ready" : "app:battle.opening")}</Text>
+		{resumed ? <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.hint}>{i18n.t("app:battle.resumed")}</Text> : null}
+		{resumed && !ownTurn ? null : <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.title} accessibilityLiveRegion="polite">{i18n.t(ownTurn ? "app:battle.ready" : "app:battle.opening")}</Text>}
 		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.hint}>{i18n.t("app:battle.detailsHint")}</Text>
 	</>;
 }
 
 type SceneProps = {
 	records: FightLogRecord[];
+
+	/** Whether the app took the fight up on its way. */
+	resumed: boolean;
 
 	/** Whether the latest action has hit: what it does waits for the blow. */
 	landed: boolean;
@@ -86,17 +94,17 @@ type SceneProps = {
 };
 
 function SceneContent({
-	records, landed, playing, opponentName, ownTurn
+	records, resumed, landed, playing, opponentName, ownTurn
 }: SceneProps): ReactNode {
 	const styles = useStyles();
 	if (records.length === 0) {
-		return <SceneOpening ownTurn={ownTurn} />;
+		return <SceneOpening ownTurn={ownTurn} resumed={resumed} />;
 	}
 
 	// The opponent may have struck first: the hint is still new to a player who has not played yet.
 	const firstTurn = ownTurn && !playing && !records.some(isOwnMove);
 	return <>
-		<FightBubbles records={records} landed={landed} opponentName={opponentName} ownTurn={ownTurn} />
+		<FightBubbles records={records} resumed={resumed} landed={landed} opponentName={opponentName} ownTurn={ownTurn} />
 		{firstTurn ? <Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.hint}>{i18n.t("app:battle.detailsHint")}</Text> : null}
 	</>;
 }

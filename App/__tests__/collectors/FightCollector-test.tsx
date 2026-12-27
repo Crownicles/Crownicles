@@ -267,7 +267,8 @@ function battle(): FightSnapshot {
 		visible: true,
 		behindStory: false,
 		waiting: true,
-		playedSequence: 0
+		playedSequence: 0,
+		resumed: false
 	};
 }
 
@@ -383,7 +384,7 @@ describe("live battle presentation", () => {
 			expect(within(critical).getByText("60")).toBeTruthy();
 			expect(within(critical).getByText("Commands:fight.actions.attacksResults.critical.0")).toBeTruthy();
 			expect(critical.props.accessibilityLabel).toContain("app:battle.criticalHit");
-			expect(within(critical).getByText("app:battle.opponentRecoil")).toBeTruthy();
+			expect(within(critical).getByText("commands:fight.actions.fightActionEffects.self.damages")).toBeTruthy();
 			expect(critical.props.accessibilityLabel).toContain("app:battle.target.self");
 			expect(screen.getByText("app:battle.acting.opponentAttacks")).toBeTruthy();
 		});

@@ -29,9 +29,12 @@ export type FightSnapshot = {
 	behindStory: boolean;
 	waiting: boolean;
 	playedSequence: number;
+
+	/** The app took the fight up on its way: what came before was told elsewhere, and is not sent again. */
+	resumed: boolean;
 };
 const EMPTY_FIGHT: FightSnapshot = {
-	introduction: null, status: null, logs: [], result: null, reward: null, monsterReward: null, error: null, visible: false, behindStory: false, waiting: false, playedSequence: 0
+	introduction: null, status: null, logs: [], result: null, reward: null, monsterReward: null, error: null, visible: false, behindStory: false, waiting: false, playedSequence: 0, resumed: false
 };
 
 class FightStore {
@@ -130,8 +133,9 @@ class FightStore {
 				...record, after: status
 			}
 			: record);
+		const joinedOnTheWay = !this.snapshot.status && logs.length === 0 && status.numberOfTurn > 1;
 		this.update({
-			status, logs, waiting: !status.activeFighter.isSelf
+			status, logs, waiting: !status.activeFighter.isSelf, resumed: this.snapshot.resumed || joinedOnTheWay
 		});
 	}
 

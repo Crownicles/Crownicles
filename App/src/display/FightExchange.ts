@@ -127,7 +127,7 @@ function blowOutcome(record: FightLogRecord, cue: FightCue, figure: BlowFigure |
 		return story ? null : i18n.t(cue.outcome === FIGHT_OUTCOMES.FIZZLED ? "app:battle.noEffect" : "app:battle.missed");
 	}
 	const told = toldByFigure(record, figure);
-	const effects = fightConsequences(record.entry).filter(({ id }) => id !== told);
+	const effects = fightConsequences(record.entry, blowSide(cue) === "self").filter(({ id }) => id !== told);
 	return effects.length > 0 ? effects.map(({ text }) => unbrokenFigures(plainStory(text).trim())).join(" · ") : null;
 }
 
