@@ -32,19 +32,27 @@ const useStyles = createStyles(colors => ({ page: {
 } }));
 
 type Notice = {
-	icon: string; texts: string; description: string; canRetry: boolean; canUpdate: boolean; canLeave: boolean;
+	icon: string;
+
+	/** Drawn before the first texts and icons of the server ever came. */
+	fallbackEmoji: string;
+	texts: string;
+	description: string;
+	canRetry: boolean;
+	canUpdate: boolean;
+	canLeave: boolean;
 };
 
 /** A protocol mismatch cannot be retried away when the app is the one behind: the notice leads to the store then. */
 const NOTICES: Partial<Record<AuthStateEnum, Notice>> = {
 	[AuthStateEnum.CONNECTION_ERROR]: {
-		icon: "quests.icon", texts: "unreachable", description: "app:common.connectionError", canRetry: true, canUpdate: false, canLeave: true
+		icon: "quests.icon", fallbackEmoji: "🧭", texts: "unreachable", description: "app:common.connectionError", canRetry: true, canUpdate: false, canLeave: true
 	},
 	[AuthStateEnum.APP_OUTDATED]: {
-		icon: "announcements.gift", texts: "appOutdated", description: "app:boot.appOutdated", canRetry: false, canUpdate: true, canLeave: false
+		icon: "announcements.gift", fallbackEmoji: "🎁", texts: "appOutdated", description: "app:boot.appOutdated", canRetry: false, canUpdate: true, canLeave: false
 	},
 	[AuthStateEnum.SERVER_OUTDATED]: {
-		icon: "other.gear", texts: "serverOutdated", description: "app:boot.serverOutdated", canRetry: true, canUpdate: false, canLeave: false
+		icon: "other.gear", fallbackEmoji: "⚙️", texts: "serverOutdated", description: "app:boot.serverOutdated", canRetry: true, canUpdate: false, canLeave: false
 	}
 };
 
@@ -74,7 +82,11 @@ function useRetryOnReturn(enabled: boolean, retry: () => void): void {
 export function BlockingNotice({
 	state, onRetry, onLeave
 }: {
-	state: AuthStateEnum; onRetry: () => void; onLeave: () => void;
+	state: AuthStateEnum;
+	onRetry: () => void;
+
+	/** Only for a notice that can be left. */
+	onLeave?: () => void;
 }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
@@ -87,7 +99,9 @@ export function BlockingNotice({
 	}
 	return <View style={[styles.page, { paddingTop: insets.top }]}><Screen>
 		<FarewellPage
-			emblem={<FarewellEmblem pulse={breath} haloColor={colors.goldWash}><TwemojiIcon emoji={AppIcons.getIcon(notice.icon)} size={EMBLEM_EMOJI_SIZE} /></FarewellEmblem>}
+			emblem={<FarewellEmblem pulse={breath} haloColor={colors.goldWash}>
+				<TwemojiIcon emoji={AppIcons.getIconOrNull(notice.icon) ?? notice.fallbackEmoji} size={EMBLEM_EMOJI_SIZE} />
+			</FarewellEmblem>}
 			eyebrow={i18n.t(`app:boot.notices.${notice.texts}.eyebrow`)}
 			eyebrowColor={colors.goldInk}
 			title={i18n.t(`app:boot.notices.${notice.texts}.title`)}
@@ -95,6 +109,6 @@ export function BlockingNotice({
 		/>
 		{notice.canRetry ? <ActionBanner icon={RotateCcw} label={i18n.t("app:common.reconnect")} onPress={onRetry} /> : null}
 		{notice.canUpdate ? <ActionBanner icon={Download} label={i18n.t("app:boot.update")} onPress={openAppUpdate} /> : null}
-		{notice.canLeave ? <ButtonRow><Button onPress={onLeave}>{i18n.t("app:common.logout")}</Button></ButtonRow> : null}
+		{notice.canLeave && onLeave ? <ButtonRow><Button onPress={onLeave}>{i18n.t("app:common.logout")}</Button></ButtonRow> : null}
 	</Screen></View>;
 }

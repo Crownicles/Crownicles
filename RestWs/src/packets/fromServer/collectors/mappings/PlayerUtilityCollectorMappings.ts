@@ -9,7 +9,8 @@ import {
 export const playerUtilityDataMappings: DataMapping[] = [
 	defineDataMapping(ReactionCollectorUnlockData, PLAYER_UTILITY_DATA_KINDS.UNLOCK, data => ({ price: data.price })),
 	defineDataMapping(ReactionCollectorJoinBoatData, PLAYER_UTILITY_DATA_KINDS.BOAT, data => ({
-		price: data.price, energy: data.energy, ...data.affection ? { affection: data.affection } : {}
+		price: data.price, energy: data.energy, ...data.affection ? { affection: data.affection } : {},
+		...data.guaranteedScore === undefined ? {} : { guaranteedScore: data.guaranteedScore }
 	})),
 	defineDataMapping(ReactionCollectorRespawnData, PLAYER_UTILITY_DATA_KINDS.RESPAWN, data => ({
 		health: data.health,

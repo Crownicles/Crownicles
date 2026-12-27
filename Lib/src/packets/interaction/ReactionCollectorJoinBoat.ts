@@ -17,6 +17,9 @@ export class ReactionCollectorJoinBoatData extends ReactionCollectorData {
 
 	// What the affection of the player will do in the fights of the island, absent when it does nothing
 	affection?: FighterAffectionEffects;
+
+	// Points the trip left behind earns at the very least
+	guaranteedScore?: number;
 }
 
 /**
@@ -33,11 +36,14 @@ export class ReactionCollectorJoinBoat extends ReactionCollector {
 
 	private readonly affection?: FighterAffectionEffects;
 
-	constructor(price: number, energy: JoinBoatEnergy, affection?: FighterAffectionEffects) {
+	private readonly guaranteedScore?: number;
+
+	constructor(price: number, energy: JoinBoatEnergy, affection?: FighterAffectionEffects, guaranteedScore?: number) {
 		super();
 		this.price = price;
 		this.energy = energy;
 		this.affection = affection;
+		this.guaranteedScore = guaranteedScore;
 	}
 
 	creationPacket(id: string, endTime: number): ReactionCollectorJoinBoatPacket {
@@ -51,7 +57,8 @@ export class ReactionCollectorJoinBoat extends ReactionCollector {
 			data: this.buildData(ReactionCollectorJoinBoatData, {
 				price: this.price,
 				energy: this.energy,
-				...this.affection ? { affection: this.affection } : {}
+				...this.affection ? { affection: this.affection } : {},
+				...this.guaranteedScore === undefined ? {} : { guaranteedScore: this.guaranteedScore }
 			})
 		};
 	}

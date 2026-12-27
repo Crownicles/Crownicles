@@ -714,13 +714,13 @@
   },
   "winPersonalXP": {
     "stories": [
-      "Thanks to a subterfuge worthy of the best knights, you manage to get rid of a strange animal that's been attacking you for some time, after which you set off again in high spirits.",
-      "On your way, you come across a strange animal. As you pass close to it, it jumps at you! $t(smallEvents:gear.draw.{{weaponLook}}) and finish it off instantly. You continue on your way, on your guard.",
-      "As you are attacked by bandits, you take advantage of a moment's inattention to escape. You hurry along for a few hours before you feel safe again.",
-      "At the bend in the road, a shadow throws itself at you! After a terrible battle, you crush your opponent under a boulder. Proud of your achievement, you set off again.",
-      "You walk quietly, observing the landscape. Suddenly, an enraged beast makes a prodigious leap, forcefully tackling you to the ground. You manage to regain the upper hand by strangling the beast with a stick.",
-      "On your way, you come across a beast that doesn't seem very friendly. You decide to run away, but it quickly catches up with you. You then turn around and deal it a violent blow. That's enough to get rid of your adversary, and you're on your way.",
-      "Out of the corner of your eye, you notice a satchel full of gold fall from the pocket of an adventurer walking ahead of you. You immediately alert them and return the satchel. The adventurer thanks you for your kindness."
+      "thanks to a subterfuge worthy of the best knights, you manage to get rid of a strange animal that's been attacking you for some time, after which you set off again in high spirits.",
+      "on your way, you come across a strange animal. As you pass close to it, it jumps at you! $t(smallEvents:gear.draw.{{weaponLook}}) and finish it off instantly. You continue on your way, on your guard.",
+      "as you are attacked by bandits, you take advantage of a moment's inattention to escape. You hurry along for a few hours before you feel safe again.",
+      "at the bend in the road, a shadow throws itself at you! After a terrible battle, you crush your opponent under a boulder. Proud of your achievement, you set off again.",
+      "you walk quietly, observing the landscape. Suddenly, an enraged beast makes a prodigious leap, forcefully tackling you to the ground. You manage to regain the upper hand by strangling the beast with a stick.",
+      "on your way, you come across a beast that doesn't seem very friendly. You decide to run away, but it quickly catches up with you. You then turn around and deal it a violent blow. That's enough to get rid of your adversary, and you're on your way.",
+      "out of the corner of your eye, you notice a satchel full of gold fall from the pocket of an adventurer walking ahead of you. You immediately alert them and return the satchel. The adventurer thanks you for your kindness."
     ],
     "end": " You gain **{{xp, number}}** {emote:unitValues.xp}."
   },

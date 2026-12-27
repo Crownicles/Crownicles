@@ -1762,7 +1762,9 @@
     "respawnTitle": "De retour dans l'aventure",
     "unlockHint": "Payez la caution d'un joueur emprisonné pour lui rendre sa liberté. Son montant vous est annoncé avant de confirmer.",
     "free": "Libérer",
-    "boatLeavesTrip": "Vous quitterez votre trajet en cours pour partir vers l'île."
+    "boatLeavesTrip": "Vous quitterez votre trajet en cours pour partir vers l'île.",
+    "boatKeepsScore_one": "Votre trajet en cours s'arrêtera ici : vous garderez au moins {{count}} point.",
+    "boatKeepsScore_other": "Votre trajet en cours s'arrêtera ici : vous garderez au moins {{count}} points."
   },
   "battle": {
     "story": {

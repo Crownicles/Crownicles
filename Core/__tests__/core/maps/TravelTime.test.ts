@@ -467,6 +467,18 @@ describe('TravelTime', () => {
 		expect(score).toBeGreaterThanOrEqual(0);
 	});
 
+	it.each([
+		{minutes: 5, expected: 0},
+		{minutes: 40, expected: 10 + 30},
+		{minutes: 70, expected: 40 + 90}
+	])('guarantees what a boat trip taken after $minutes minutes earns whatever the draw', async ({minutes, expected}) => {
+		vi.spyOn(TravelTime, 'getTravelDataSimplified').mockReturnValue({playerTravelledTime: minutes * 60_000} as any);
+		vi.spyOn(PlayerSmallEvents, 'calculateCurrentScore').mockResolvedValue(90);
+		const guaranteed = await TravelTime.guaranteedJoinBoatScore({} as any);
+		expect(guaranteed).toBe(expected);
+		expect(await TravelTime.joinBoatScore({} as any)).toBeGreaterThanOrEqual(guaranteed);
+	});
+
 	// New tests for small event adjustments after time travel
 	it('adjusts last small event when traveling longer than alteration remaining', async () => {
 		const small = { time: now, save: vi.fn().mockResolvedValue(undefined) };

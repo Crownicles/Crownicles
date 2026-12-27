@@ -1762,7 +1762,9 @@
     "respawnTitle": "Kembali bertualang",
     "unlockHint": "Bayar jaminan pemain yang dipenjara untuk mengembalikan kebebasannya. Jumlahnya ditampilkan sebelum kamu mengonfirmasi.",
     "free": "Bebaskan",
-    "boatLeavesTrip": "Kamu akan meninggalkan perjalananmu saat ini untuk pergi ke pulau."
+    "boatLeavesTrip": "Kamu akan meninggalkan perjalananmu saat ini untuk pergi ke pulau.",
+    "boatKeepsScore_one": "Perjalananmu saat ini akan berakhir di sini: kamu akan menyimpan setidaknya {{count}} poin.",
+    "boatKeepsScore_other": "Perjalananmu saat ini akan berakhir di sini: kamu akan menyimpan setidaknya {{count}} poin."
   },
   "battle": {
     "story": {

@@ -1762,7 +1762,9 @@
     "respawnTitle": "De vuelta a la aventura",
     "unlockHint": "Paga la fianza de un jugador encarcelado para devolverle la libertad. Se te indica el importe antes de confirmar.",
     "free": "Liberar",
-    "boatLeavesTrip": "Dejarás tu trayecto actual para ir a la isla."
+    "boatLeavesTrip": "Dejarás tu trayecto actual para ir a la isla.",
+    "boatKeepsScore_one": "Tu trayecto actual terminará aquí: conservarás al menos {{count}} punto.",
+    "boatKeepsScore_other": "Tu trayecto actual terminará aquí: conservarás al menos {{count}} puntos."
   },
   "battle": {
     "story": {

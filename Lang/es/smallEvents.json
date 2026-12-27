@@ -714,13 +714,13 @@
   },
   "winPersonalXP": {
     "stories": [
-      "Gracias a un subterfugio digno de los mejores caballeros, consigues librarte de un extraño animal que lleva tiempo atacándote, tras lo cual sigues tu camino la mar de contento.",
-      "En tu camino, te cruzas con un extraño animal. Cuando pasas cerca de él, ¡te salta encima! $t(smallEvents:gear.draw.{{weaponLook}}) y acabas con él al instante. Continúas tu camino, en guardia.",
-      "Unos bandidos te atacan, pero aprovechas un descuido para escapar. Aceleras el paso durante unas horas hasta volver a sentirte a salvo.",
-      "Al doblar una curva, ¡una sombra se abalanza sobre ti! Tras una terrible batalla, aplastas a tu adversario bajo una roca. Con orgullo por tu triunfo, reemprendes la marcha.",
-      "Caminas tranquilamente, contemplando el paisaje. De repente, una bestia enfurecida da un salto prodigioso, tirándote con fuerza al suelo. Logras vencer a la bestia estrangulándola con un palo.",
-      "En tu camino, te cruzas con una bestia que no parece muy amistosa. Decides huir, pero te alcanza rápidamente. Entonces te das la vuelta y le asestas un fuerte golpe. Eso es suficiente para deshacerte de tu adversario, y vuelves a tu camino.",
-      "Por el rabillo del ojo, observas que a un aventurero que camina delante de ti se le cae del bolsillo una bolsa llena de oro. Inmediatamente le avisas y le devuelves la cartera. El aventurero te agradece tu amabilidad."
+      "gracias a un subterfugio digno de los mejores caballeros, consigues librarte de un extraño animal que lleva tiempo atacándote, tras lo cual sigues tu camino la mar de contento.",
+      "en tu camino, te cruzas con un extraño animal. Cuando pasas cerca de él, ¡te salta encima! $t(smallEvents:gear.draw.{{weaponLook}}) y acabas con él al instante. Continúas tu camino, en guardia.",
+      "unos bandidos te atacan, pero aprovechas un descuido para escapar. Aceleras el paso durante unas horas hasta volver a sentirte a salvo.",
+      "al doblar una curva, ¡una sombra se abalanza sobre ti! Tras una terrible batalla, aplastas a tu adversario bajo una roca. Con orgullo por tu triunfo, reemprendes la marcha.",
+      "caminas tranquilamente, contemplando el paisaje. De repente, una bestia enfurecida da un salto prodigioso, tirándote con fuerza al suelo. Logras vencer a la bestia estrangulándola con un palo.",
+      "en tu camino, te cruzas con una bestia que no parece muy amistosa. Decides huir, pero te alcanza rápidamente. Entonces te das la vuelta y le asestas un fuerte golpe. Eso es suficiente para deshacerte de tu adversario, y vuelves a tu camino.",
+      "por el rabillo del ojo, observas que a un aventurero que camina delante de ti se le cae del bolsillo una bolsa llena de oro. Inmediatamente le avisas y le devuelves la cartera. El aventurero te agradece tu amabilidad."
     ],
     "end": " ¡Ganas **{{xp, number}}** {emote:unitValues.xp}!"
   },

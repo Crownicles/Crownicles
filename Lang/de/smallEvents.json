@@ -714,13 +714,13 @@
   },
   "winPersonalXP": {
     "stories": [
-      "Mit einer List, die der besten Ritter würdig ist, gelingt es Ihnen, ein seltsames Tier loszuwerden, das Sie schon eine Weile angegriffen hat, woraufhin Sie munter weiterziehen.",
-      "Auf Ihrem Weg begegnen Sie einem seltsamen Tier. Als Sie an ihm vorbeigehen, springt es auf Sie zu! $t(smallEvents:gear.draw.{{weaponLook}}) und werden sofort mit ihm fertig. Sie setzen Ihren Weg fort, immer auf der Hut.",
-      "Als Sie von Räubern überfallen werden, nutzen Sie einen Moment der Unachtsamkeit, um ihnen zu entkommen. Sie eilen ein paar Stunden lang, bevor Sie sich wieder sicher fühlen.",
-      "Als Sie um eine Kurve biegen, stürzt sich ein Schatten auf Sie! Nach einem schrecklichen Kampf zerschmettern Sie Ihren Gegner unter einem Felsen. Stolz auf Ihren Erfolg setzen Sie Ihren Weg fort.",
+      "mit einer List, die der besten Ritter würdig ist, gelingt es Ihnen, ein seltsames Tier loszuwerden, das Sie schon eine Weile angegriffen hat, woraufhin Sie munter weiterziehen.",
+      "auf Ihrem Weg begegnen Sie einem seltsamen Tier. Als Sie an ihm vorbeigehen, springt es auf Sie zu! $t(smallEvents:gear.draw.{{weaponLook}}) und werden sofort mit ihm fertig. Sie setzen Ihren Weg fort, immer auf der Hut.",
+      "als Sie von Räubern überfallen werden, nutzen Sie einen Moment der Unachtsamkeit, um ihnen zu entkommen. Sie eilen ein paar Stunden lang, bevor Sie sich wieder sicher fühlen.",
+      "als Sie um eine Kurve biegen, stürzt sich ein Schatten auf Sie! Nach einem schrecklichen Kampf zerschmettern Sie Ihren Gegner unter einem Felsen. Stolz auf Ihren Erfolg setzen Sie Ihren Weg fort.",
       "Sie laufen gemütlich dahin und betrachten die Landschaft. Plötzlich macht eine wütende Bestie einen gewaltigen Sprung und drückt Sie mit voller Wucht zu Boden. Es gelingt Ihnen, wieder die Oberhand zu gewinnen, indem Sie die Bestie mit einem Stock erwürgen.",
-      "Auf Ihrem Weg begegnen Sie einer Bestie, die nicht sehr umgänglich wirkt. Sie beschließen zu fliehen, aber sie rennt Ihnen hinterher und holt Sie schnell ein. Da machen Sie kehrt und versetzen ihr einen heftigen Schlag. Damit sind Sie Ihren Gegner los und setzen Ihren Weg fort.",
-      "Aus den Augenwinkeln bemerken Sie, wie einem vor Ihnen gehenden Abenteurer ein Beutel voller Gold aus der Tasche fällt. Sie machen ihn sofort darauf aufmerksam und geben ihm den Beutel zurück. Er dankt Ihnen für Ihre Freundlichkeit."
+      "auf Ihrem Weg begegnen Sie einer Bestie, die nicht sehr umgänglich wirkt. Sie beschließen zu fliehen, aber sie rennt Ihnen hinterher und holt Sie schnell ein. Da machen Sie kehrt und versetzen ihr einen heftigen Schlag. Damit sind Sie Ihren Gegner los und setzen Ihren Weg fort.",
+      "aus den Augenwinkeln bemerken Sie, wie einem vor Ihnen gehenden Abenteurer ein Beutel voller Gold aus der Tasche fällt. Sie machen ihn sofort darauf aufmerksam und geben ihm den Beutel zurück. Er dankt Ihnen für Ihre Freundlichkeit."
     ],
     "end": " Sie gewinnen **{{xp, number}}** {emote:unitValues.xp}."
   },

@@ -175,7 +175,8 @@ export default class JoinBoatCommand {
 				current: player.getCumulativeEnergy(playerActiveObjects),
 				max: player.getMaxCumulativeEnergy(playerActiveObjects)
 			},
-			getFightAffectionWarning(player, playerActiveObjects.weapon.itemEnchantmentId)
+			getFightAffectionWarning(player, playerActiveObjects.weapon.itemEnchantmentId),
+			await TravelTime.guaranteedJoinBoatScore(player)
 		);
 
 		const collectorPacket = new ReactionCollectorInstance(

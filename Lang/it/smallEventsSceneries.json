@@ -417,11 +417,11 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "Alla curva di un boschetto, un uomo vestito completamente di nero vi attacca, probabilmente per derubarvi dei vostri soldi. $t(smallEvents:gear.draw.{{weaponLook}}) e riuscite a neutralizzarlo.",
-        "Mentre camminate lungo un piccolo ruscello, un cane randagio vi salta addosso. Riuscite a liberarvene dopo qualche minuto di lotta."
+        "alla curva di un boschetto, un uomo vestito completamente di nero vi attacca, probabilmente per derubarvi dei vostri soldi. $t(smallEvents:gear.draw.{{weaponLook}}) e riuscite a neutralizzarlo.",
+        "mentre camminate lungo un piccolo ruscello, un cane randagio vi salta addosso. Riuscite a liberarvene dopo qualche minuto di lotta."
       ],
       "mountain": [
-        "Mentre camminate lungo un piccolo ruscello, un cane randagio vi salta addosso. Riuscite a liberarvene dopo qualche minuto di lotta.",
+        "mentre camminate lungo un piccolo ruscello, un cane randagio vi salta addosso. Riuscite a liberarvene dopo qualche minuto di lotta.",
         "una capra vi sbarra il sentiero e abbassa le corna. Le tenete testa a lungo, e alla fine vi lascia passare."
       ],
       "desert": [
@@ -434,10 +434,10 @@
         "un predone vi salta addosso dall'alto di un vecchio muro. Fate un passo di lato, e al resto ci pensa il suolo."
       ],
       "plains": [
-        "Alla curva di un boschetto, un uomo vestito completamente di nero vi attacca, probabilmente per derubarvi dei vostri soldi. $t(smallEvents:gear.draw.{{weaponLook}}) e riuscite a neutralizzarlo."
+        "alla curva di un boschetto, un uomo vestito completamente di nero vi attacca, probabilmente per derubarvi dei vostri soldi. $t(smallEvents:gear.draw.{{weaponLook}}) e riuscite a neutralizzarlo."
       ],
       "coast": [
-        "Mentre camminate lungo un piccolo ruscello, un cane randagio vi salta addosso. Riuscite a liberarvene dopo qualche minuto di lotta."
+        "mentre camminate lungo un piccolo ruscello, un cane randagio vi salta addosso. Riuscite a liberarvene dopo qualche minuto di lotta."
       ],
       "settlement": [
         "un ladro scappa con il cestino di un'anziana signora. Gli sbarrate la strada, e la signora recupera le sue uova, di cui solo una rotta."

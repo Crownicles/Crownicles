@@ -1762,7 +1762,9 @@
     "respawnTitle": "Zurück im Abenteuer",
     "unlockHint": "Bezahlen Sie die Kaution eines inhaftierten Spielers, um ihn zu befreien. Der Betrag wird Ihnen vor der Bestätigung genannt.",
     "free": "Befreien",
-    "boatLeavesTrip": "Sie verlassen Ihre aktuelle Reise und fahren zur Insel."
+    "boatLeavesTrip": "Sie verlassen Ihre aktuelle Reise und fahren zur Insel.",
+    "boatKeepsScore_one": "Ihre aktuelle Reise endet hier: Sie behalten mindestens {{count}} Punkt.",
+    "boatKeepsScore_other": "Ihre aktuelle Reise endet hier: Sie behalten mindestens {{count}} Punkte."
   },
   "battle": {
     "story": {

@@ -26,8 +26,8 @@ describe("player utility contracts", () => {
 		expect(success.outcome).toEqual({type: "unlocked", playerName: "Aventurier"});
 	});
 	it("preserves the boat cost, energy and affection chosen by Core", async () => {
-		const result = mapCollectorCreation(new ReactionCollectorJoinBoat(7, {current: 432, max: 500}, HYPOTHERMIA).creationPacket("boat", 1_900_000_000_000));
-		expect(result.data).toEqual({type: "joinBoat", data: {price: 7, energy: {current: 432, max: 500}, affection: HYPOTHERMIA}});
+		const result = mapCollectorCreation(new ReactionCollectorJoinBoat(7, {current: 432, max: 500}, HYPOTHERMIA, 64).creationPacket("boat", 1_900_000_000_000));
+		expect(result.data).toEqual({type: "joinBoat", data: {price: 7, energy: {current: 432, max: 500}, affection: HYPOTHERMIA, guaranteedScore: 64}});
 	});
 	it("quotes what leaving the bed early costs, then tells what it really cost", async () => {
 		const quote = {...CHARGES, health: 40, maxHealth: 120, fullRecoveryAt: 1_900_000_000_000, alterationId: "injured"};

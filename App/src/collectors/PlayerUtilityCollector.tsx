@@ -44,6 +44,13 @@ function UtilityDetails({ data }: { data: ReactionCollectorData }): ReactNode {
 	return null;
 }
 
+/** What becomes of the trip under way, and of its points when the server tells. */
+function boatTripNote(guaranteedScore: number | undefined): string {
+	return guaranteedScore === undefined
+		? i18n.t("app:utilities.boatLeavesTrip")
+		: i18n.t("app:utilities.boatKeepsScore", { count: guaranteedScore });
+}
+
 export function PlayerUtilityCollector({
 	collector, onChoose, submitting
 }: {
@@ -59,7 +66,7 @@ export function PlayerUtilityCollector({
 		onClose={refuse}
 	>
 		<ExpandableList><UtilityDetails data={collector.data} /></ExpandableList>
-		{collector.data.type === PLAYER_UTILITY_DATA_KINDS.BOAT ? <StoryNote>{i18n.t("app:utilities.boatLeavesTrip")}</StoryNote> : null}
+		{collector.data.type === PLAYER_UTILITY_DATA_KINDS.BOAT ? <StoryNote>{boatTripNote(collector.data.data.guaranteedScore)}</StoryNote> : null}
 		{collector.data.type === PLAYER_UTILITY_DATA_KINDS.BOAT && collector.data.data.affection
 			? <StoryNote>{i18n.t("commands:fight.affectionWarning", { affection: fightAffection(collector.data.data.affection, AFFECTION_PERSPECTIVES.SELF) })}</StoryNote>
 			: null}

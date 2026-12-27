@@ -13,6 +13,9 @@ declare module "../ReactionCollectorProtocol" {
 				current: number; max: number;
 			};
 
+			/** Points the trip left behind earns at the very least; a server of before it does not tell. */
+			guaranteedScore?: number;
+
 			/** What the affection of the player will do in the fights of the island. */
 			affection?: FighterAffection;
 		};

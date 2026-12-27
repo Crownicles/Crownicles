@@ -714,13 +714,13 @@
   },
   "winPersonalXP": {
     "stories": [
-      "Grazie a un sotterfugio degno dei migliori cavalieri, riuscite a liberarvi di uno strano animale che vi attaccava da un po', dopodiché ripartite allegri.",
-      "Durante il tragitto, vi imbattete in uno strano animale. Quando gli passate vicino, vi salta addosso! $t(smallEvents:gear.draw.{{weaponLook}}) e lo sistemate all'istante. Continuate il vostro cammino, stando in guardia.",
-      "Mentre venite attaccati dai briganti, approfittate di un momento di disattenzione per sfuggire loro. Affrettate il passo per qualche ora prima di sentirvi di nuovo al sicuro.",
-      "Alla curva della strada, un'ombra vi piomba addosso! Dopo una terribile battaglia, schiacciate il vostro avversario sotto una roccia. Orgogliosi del vostro successo, ripartite.",
-      "Camminate tranquillamente, ammirando il paesaggio. All'improvviso, una bestia inferocita compie un balzo prodigioso, facendovi cadere a terra con forza. Riuscite ad avere la meglio sulla bestia strangolandola con un bastone.",
-      "Durante il tragitto, vi imbattete in una bestia dall'aria poco amichevole. Decidete di scappare, ma vi insegue e vi raggiunge rapidamente. Allora vi voltate di scatto e le sferrate un colpo violento. Questo basta a sbarazzarvi dell'avversario e riprendete il cammino.",
-      "Con la coda dell'occhio, notate una borsa piena d'oro cadere dalla tasca di un avventuriero che cammina davanti a voi. Lo avvertite immediatamente e gli restituite la borsa. L'avventuriero vi ringrazia per la vostra bontà."
+      "grazie a un sotterfugio degno dei migliori cavalieri, riuscite a liberarvi di uno strano animale che vi attaccava da un po', dopodiché ripartite allegri.",
+      "durante il tragitto, vi imbattete in uno strano animale. Quando gli passate vicino, vi salta addosso! $t(smallEvents:gear.draw.{{weaponLook}}) e lo sistemate all'istante. Continuate il vostro cammino, stando in guardia.",
+      "mentre venite attaccati dai briganti, approfittate di un momento di disattenzione per sfuggire loro. Affrettate il passo per qualche ora prima di sentirvi di nuovo al sicuro.",
+      "alla curva della strada, un'ombra vi piomba addosso! Dopo una terribile battaglia, schiacciate il vostro avversario sotto una roccia. Orgogliosi del vostro successo, ripartite.",
+      "camminate tranquillamente, ammirando il paesaggio. All'improvviso, una bestia inferocita compie un balzo prodigioso, facendovi cadere a terra con forza. Riuscite ad avere la meglio sulla bestia strangolandola con un bastone.",
+      "durante il tragitto, vi imbattete in una bestia dall'aria poco amichevole. Decidete di scappare, ma vi insegue e vi raggiunge rapidamente. Allora vi voltate di scatto e le sferrate un colpo violento. Questo basta a sbarazzarvi dell'avversario e riprendete il cammino.",
+      "con la coda dell'occhio, notate una borsa piena d'oro cadere dalla tasca di un avventuriero che cammina davanti a voi. Lo avvertite immediatamente e gli restituite la borsa. L'avventuriero vi ringrazia per la vostra bontà."
     ],
     "end": " Guadagnate **{{xp, number}}** {emote:unitValues.xp}."
   },

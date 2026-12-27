@@ -1762,7 +1762,9 @@
     "respawnTitle": "Back to your adventure",
     "unlockHint": "Pay the bail of an imprisoned player to set them free. You are told how much before confirming.",
     "free": "Free",
-    "boatLeavesTrip": "You will leave your current trip and head for the island."
+    "boatLeavesTrip": "You will leave your current trip and head for the island.",
+    "boatKeepsScore_one": "Your current trip will end here: you will keep at least {{count}} point.",
+    "boatKeepsScore_other": "Your current trip will end here: you will keep at least {{count}} points."
   },
   "battle": {
     "story": {

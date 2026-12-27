@@ -26,20 +26,6 @@ jest.mock("@/src/networking/RestApi", () => ({ RestApi: {
 } }));
 jest.mock("@/src/navigation/AppUpdate", () => ({ openAppUpdate: jest.fn(() => Promise.resolve()) }));
 jest.mock("@/src/translations/i18n", () => ({ i18n: { t: (key: string): string => key } }));
-jest.mock("@/src/design/Primitives", () => {
-	const react = jest.requireActual("react");
-	const reactNative = jest.requireActual("react-native");
-	return { Button: ({
-		onPress, children
-	}: {
-		onPress: () => void; children: string;
-	}) => react.createElement(
-		reactNative.Pressable,
-		{ onPress },
-		react.createElement(reactNative.Text, null, children)
-	) };
-});
-
 const bundle = {
 	bundle: {
 		language: "fr" as const, namespaces: { app: { boot: { updating: "Préparation" } } }, icons: {}, rules: fakeGameRules
@@ -71,7 +57,8 @@ describe("BootGate", () => {
 
 		await waitFor(() => expect(view.getByText("app:boot.appOutdated")).toBeTruthy());
 		expect(view.queryByText("route content")).toBeNull();
-		expect(view.queryByText("app:boot.retry")).toBeNull();
+		expect(view.getByText("app:boot.notices.appOutdated.title")).toBeTruthy();
+		expect(view.queryByText("app:common.reconnect")).toBeNull();
 		await fireEvent.press(view.getByText("app:boot.update"));
 		expect(openAppUpdate).toHaveBeenCalledTimes(1);
 		expect(view.getByText("app:boot.appOutdated")).toBeTruthy();
@@ -96,7 +83,7 @@ describe("BootGate", () => {
 
 		await waitFor(() => expect(view.getByText("app:boot.serverOutdated")).toBeTruthy());
 		expect(view.queryByText("app:boot.update")).toBeNull();
-		fireEvent.press(view.getByText("app:boot.retry"));
+		fireEvent.press(view.getByText("app:common.reconnect"));
 		await waitFor(() => expect(view.getByText("route content")).toBeTruthy());
 	});
 

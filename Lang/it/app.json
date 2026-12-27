@@ -1762,7 +1762,9 @@
     "respawnTitle": "Di nuovo in avventura",
     "unlockHint": "Pagate la cauzione di un giocatore imprigionato per restituirgli la libertà. L'importo vi viene indicato prima di confermare.",
     "free": "Libera",
-    "boatLeavesTrip": "Lascerete il viaggio in corso per andare sull'isola."
+    "boatLeavesTrip": "Lascerete il viaggio in corso per andare sull'isola.",
+    "boatKeepsScore_one": "Il viaggio in corso finirà qui: conserverete almeno {{count}} punto.",
+    "boatKeepsScore_other": "Il viaggio in corso finirà qui: conserverete almeno {{count}} punti."
   },
   "battle": {
     "story": {

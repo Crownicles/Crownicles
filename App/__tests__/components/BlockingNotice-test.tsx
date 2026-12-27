@@ -6,7 +6,7 @@ import { BlockingNotice } from "@/src/components/BlockingNotice";
 import { openAppUpdate } from "@/src/navigation/AppUpdate";
 
 jest.mock("@/src/navigation/AppUpdate", () => ({ openAppUpdate: jest.fn(() => Promise.resolve()) }));
-jest.mock("@/src/AppIcons", () => ({ AppIcons: { getIcon: (): string => "" } }));
+jest.mock("@/src/AppIcons", () => ({ AppIcons: { getIconOrNull: (): string => "" } }));
 jest.mock("@/src/translations/i18n", () => ({ i18n: { t: (key: string): string => key } }));
 
 describe("BlockingNotice", () => {

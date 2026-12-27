@@ -14,7 +14,8 @@ import {
 } from "@/src/translations/LanguageChange";
 import { i18n } from "@/src/translations/i18n";
 import { RestApi } from "@/src/networking/RestApi";
-import { openAppUpdate } from "@/src/navigation/AppUpdate";
+import { AuthStateEnum } from "@/src/authentication/AuthStateEnum";
+import { BlockingNotice } from "@/src/components/BlockingNotice";
 import {
 	APP_COMPATIBILITY_STATUSES, AppOutdatedStatus
 } from "../../../WsPackets/src/AppCompatibility";
@@ -24,16 +25,10 @@ import {
 
 type BootState = "loading" | "ready" | "error" | AppOutdatedStatus;
 
-/** Only a server being updated can be waited out; an outdated app needs the store. */
-const OUTDATED_NOTICES: Record<AppOutdatedStatus, {
-	message: string; button: string; canRetry: boolean;
-}> = {
-	[APP_COMPATIBILITY_STATUSES.APP_OUTDATED]: {
-		message: "app:boot.appOutdated", button: "app:boot.update", canRetry: false
-	},
-	[APP_COMPATIBILITY_STATUSES.SERVER_OUTDATED]: {
-		message: "app:boot.serverOutdated", button: "app:boot.retry", canRetry: true
-	}
+/** A version refused at the start is told as one refused while playing. */
+const OUTDATED_STATES: Record<AppOutdatedStatus, AuthStateEnum> = {
+	[APP_COMPATIBILITY_STATUSES.APP_OUTDATED]: AuthStateEnum.APP_OUTDATED,
+	[APP_COMPATIBILITY_STATUSES.SERVER_OUTDATED]: AuthStateEnum.SERVER_OUTDATED
 };
 
 const useStyles = createStyles(colors => ({
@@ -53,7 +48,7 @@ const useStyles = createStyles(colors => ({
 }));
 
 function isOutdated(state: BootState): state is AppOutdatedStatus {
-	return state in OUTDATED_NOTICES;
+	return state in OUTDATED_STATES;
 }
 
 /** Settles on a mismatch between the app and the server, if there is one; a server that cannot tell is no reason to wait. */
@@ -103,12 +98,12 @@ function useBoot(): {
 }
 
 function BootNotice({
-	message, button, onPress, testID
+	message, button, onPress
 }: {
-	message: string; button: string; onPress: () => void; testID?: string;
+	message: string; button: string; onPress: () => void;
 }): React.ReactNode {
 	const styles = useStyles();
-	return <View style={styles.container} testID={testID}>
+	return <View style={styles.container}>
 		<Text style={styles.text}>{i18n.t(message)}</Text>
 		<Button variant="primary" onPress={onPress}>{i18n.t(button)}</Button>
 	</View>;
@@ -129,8 +124,7 @@ export function BootGate({ children }: PropsWithChildren): React.ReactNode {
 	} = useBoot();
 	usePhoneLanguage();
 	if (isOutdated(state)) {
-		const notice = OUTDATED_NOTICES[state];
-		return <BootNotice message={notice.message} button={notice.button} onPress={notice.canRetry ? retry : openAppUpdate} testID="boot-outdated" />;
+		return <BlockingNotice state={OUTDATED_STATES[state]} onRetry={retry} />;
 	}
 	switch (state) {
 		case "ready": return children;

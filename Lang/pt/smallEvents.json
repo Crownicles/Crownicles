@@ -714,13 +714,13 @@
   },
   "winPersonalXP": {
     "stories": [
-      "Graças a um truque digno dos melhores cavaleiros, você consegue se livrar de um animal estranho que atacava você havia algum tempo, e depois segue caminho todo contente.",
-      "No caminho, você cruza com um animal estranho. Quando você passa perto dele, ele salta em cima de você! $t(smallEvents:gear.draw.{{weaponLook}}) e logo dá cabo dele. Você retoma o caminho, em alerta.",
-      "Ao ser atacado por bandoleiros, você aproveita um instante de distração para escapar deles. Você aperta o passo por algumas horas até se sentir em segurança de novo.",
-      "Ao dobrar uma curva, uma sombra se joga sobre você! Depois de uma batalha terrível, você esmaga o adversário debaixo de uma rocha. Com orgulho da façanha, você retoma o caminho.",
-      "Você caminha tranquilamente observando a paisagem. De repente, uma fera enfurecida dá um salto prodigioso e derruba você no chão com força. Você consegue dominar a fera estrangulando-a com um pedaço de pau.",
-      "No caminho, você encontra uma fera que não parece nada amigável. Você decide fugir, mas ela persegue e logo alcança você. Então você se vira de repente e desfere um golpe violento nela. Isso basta para se livrar do adversário, e você retoma o caminho.",
-      "De relance, você percebe uma bolsa cheia de ouro cair do bolso de um aventureiro que caminha à sua frente. Você o avisa imediatamente e devolve a bolsa. Ele agradece a sua bondade."
+      "graças a um truque digno dos melhores cavaleiros, você consegue se livrar de um animal estranho que atacava você havia algum tempo, e depois segue caminho todo contente.",
+      "no caminho, você cruza com um animal estranho. Quando você passa perto dele, ele salta em cima de você! $t(smallEvents:gear.draw.{{weaponLook}}) e logo dá cabo dele. Você retoma o caminho, em alerta.",
+      "ao ser atacado por bandoleiros, você aproveita um instante de distração para escapar deles. Você aperta o passo por algumas horas até se sentir em segurança de novo.",
+      "ao dobrar uma curva, uma sombra se joga sobre você! Depois de uma batalha terrível, você esmaga o adversário debaixo de uma rocha. Com orgulho da façanha, você retoma o caminho.",
+      "você caminha tranquilamente observando a paisagem. De repente, uma fera enfurecida dá um salto prodigioso e derruba você no chão com força. Você consegue dominar a fera estrangulando-a com um pedaço de pau.",
+      "no caminho, você encontra uma fera que não parece nada amigável. Você decide fugir, mas ela persegue e logo alcança você. Então você se vira de repente e desfere um golpe violento nela. Isso basta para se livrar do adversário, e você retoma o caminho.",
+      "de relance, você percebe uma bolsa cheia de ouro cair do bolso de um aventureiro que caminha à sua frente. Você o avisa imediatamente e devolve a bolsa. Ele agradece a sua bondade."
     ],
     "end": " Você ganha **{{xp, number}}** {emote:unitValues.xp}."
   },

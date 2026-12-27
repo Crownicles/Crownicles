@@ -714,13 +714,13 @@
   },
   "winPersonalXP": {
     "stories": [
-      "Berkat tipu daya yang layak bagi ksatria terbaik, kamu berhasil lolos dari seekor hewan aneh yang sudah beberapa lama menyerangmu, lalu kamu pergi dengan riang.",
-      "Di perjalanan, kamu berjumpa dengan seekor hewan aneh. Saat kamu lewat di dekatnya, ia menerkammu! $t(smallEvents:gear.draw.{{weaponLook}}), dan langsung menghabisinya. Kamu melanjutkan perjalanan dengan waspada.",
-      "Saat diserang para penyamun, kamu memanfaatkan kelengahan sesaat untuk kabur. Kamu mempercepat langkah selama beberapa jam sebelum merasa aman kembali.",
-      "Di sebuah tikungan, sesosok bayangan menerkammu! Setelah pertempuran dahsyat, kamu meremukkan lawanmu dengan batu besar. Bangga atas keberhasilanmu, kamu melanjutkan perjalanan.",
-      "Kamu berjalan santai sambil memandangi pemandangan. Tiba-tiba, seekor binatang buas yang mengamuk melompat jauh dan menghantammu ke tanah dengan keras. Kamu berhasil membalikkan keadaan dengan mencekiknya menggunakan sebatang tongkat.",
-      "Di jalan, kamu bertemu binatang buas yang kelihatannya tidak ramah. Kamu memutuskan kabur, tetapi ia mengejar dan cepat menyusulmu. Kamu pun berbalik dan menghantamnya keras-keras. Itu cukup untuk menyingkirkan lawanmu, lalu kamu melanjutkan perjalanan.",
-      "Dari sudut mata, kamu melihat tas kecil penuh emas jatuh dari saku seorang petualang yang berjalan di depanmu. Kamu segera memberitahunya dan mengembalikan tas itu. Dia berterima kasih atas kebaikanmu."
+      "berkat tipu daya yang layak bagi ksatria terbaik, kamu berhasil lolos dari seekor hewan aneh yang sudah beberapa lama menyerangmu, lalu kamu pergi dengan riang.",
+      "di perjalanan, kamu berjumpa dengan seekor hewan aneh. Saat kamu lewat di dekatnya, ia menerkammu! $t(smallEvents:gear.draw.{{weaponLook}}), dan langsung menghabisinya. Kamu melanjutkan perjalanan dengan waspada.",
+      "saat diserang para penyamun, kamu memanfaatkan kelengahan sesaat untuk kabur. Kamu mempercepat langkah selama beberapa jam sebelum merasa aman kembali.",
+      "di sebuah tikungan, sesosok bayangan menerkammu! Setelah pertempuran dahsyat, kamu meremukkan lawanmu dengan batu besar. Bangga atas keberhasilanmu, kamu melanjutkan perjalanan.",
+      "kamu berjalan santai sambil memandangi pemandangan. Tiba-tiba, seekor binatang buas yang mengamuk melompat jauh dan menghantammu ke tanah dengan keras. Kamu berhasil membalikkan keadaan dengan mencekiknya menggunakan sebatang tongkat.",
+      "di jalan, kamu bertemu binatang buas yang kelihatannya tidak ramah. Kamu memutuskan kabur, tetapi ia mengejar dan cepat menyusulmu. Kamu pun berbalik dan menghantamnya keras-keras. Itu cukup untuk menyingkirkan lawanmu, lalu kamu melanjutkan perjalanan.",
+      "dari sudut mata, kamu melihat tas kecil penuh emas jatuh dari saku seorang petualang yang berjalan di depanmu. Kamu segera memberitahunya dan mengembalikan tas itu. Dia berterima kasih atas kebaikanmu."
     ],
     "end": " Kamu mendapatkan **{{xp, number}}** {emote:unitValues.xp}."
   },
