@@ -56,6 +56,22 @@ const useStyles = createStyles(colors => ({
 	}
 }));
 
+/** Taken at its start, a touch may still turn out to be a tap or a scroll: the page only follows once it is a swipe. */
+class EdgeDrag {
+	private swiping = false;
+
+	public get active(): boolean { return this.swiping; }
+
+	public reset(): void {
+		this.swiping = false;
+	}
+
+	public follow(gesture: Parameters<typeof edgeSwipeStarts>[0]): boolean {
+		this.swiping ||= edgeSwipeStarts(gesture);
+		return this.swiping;
+	}
+}
+
 const SwipeBackDepth = createContext<((delta: number) => void) | null>(null);
 const SwipeBackOpen = createContext(false);
 const SwipeBackSuspension = createContext<(() => () => void) | null>(null);
@@ -110,6 +126,7 @@ export function SwipeBack({
 	const { width } = useWindowDimensions();
 	const [translateX] = useState(() => new Animated.Value(0));
 	const [suspensions] = useState(() => new Suspensions());
+	const [drag] = useState(() => new EdgeDrag());
 	const reportDepth = useContext(SwipeBackDepth);
 
 	// A sub-page left open in another tab must not hold the paging of the tab on screen.
@@ -136,11 +153,22 @@ export function SwipeBack({
 			}).start();
 		};
 		return PanResponder.create({
+			/**
+			 * A native window claims every touch nobody takes at its start, and nothing inside is asked again: a thumb laid on the
+			 * blank margin would never bring the page back.
+			 */
+			onStartShouldSetPanResponder: ({ nativeEvent }) => !still && !suspensions.active && nativeEvent.pageX < EDGE_WIDTH,
+
 			/** Claimed on capture, otherwise the scrolling content underneath keeps the finger for itself. */
 			onMoveShouldSetPanResponderCapture: (_event, gesture) => !still && !suspensions.active && edgeSwipeStarts(gesture),
-			onPanResponderMove: (_event, gesture) => translateX.setValue(Math.max(0, gesture.dx)),
+			onPanResponderGrant: () => drag.reset(),
+			onPanResponderMove: (_event, gesture) => {
+				if (drag.follow(gesture)) {
+					translateX.setValue(Math.max(0, gesture.dx));
+				}
+			},
 			onPanResponderRelease: (_event, gesture) => {
-				if (edgeSwipeCloses(gesture, width)) {
+				if (drag.active && edgeSwipeCloses(gesture, width)) {
 					Animated.timing(translateX, {
 						toValue: width,
 						duration: CLOSE_DURATION,
@@ -156,6 +184,7 @@ export function SwipeBack({
 			onPanResponderTerminate: settle
 		});
 	}, [
+		drag,
 		onClose,
 		still,
 		suspensions,
