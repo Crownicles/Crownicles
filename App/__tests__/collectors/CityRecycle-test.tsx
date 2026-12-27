@@ -9,6 +9,7 @@ import { submenuSections } from "@/src/collectors/CitySubmenuSections";
 import {
 	cityRecycleConfirm, cityRecycleDetails
 } from "@/src/collectors/CityRecycleDetails";
+import { cityRowEnd } from "@/src/collectors/CityRowEnd";
 import { cityRowSubtitle } from "@/src/collectors/CityRowSubtitle";
 import { ItemRecycleOutcome } from "@/src/collectors/ItemRecycleOutcome";
 import { EnchantedStory } from "@/src/collectors/CityItemStories";
@@ -52,6 +53,10 @@ function describeItem(item: CityListItem): string {
 describe("scrap dealer bench", () => {
 	it("sums each item up by the materials it gives back", () => {
 		expect(cityRowSubtitle(recycleReaction, workshop())).toBe("Niveau 5 · rend 3 matériaux");
+	});
+
+	it("writes the coins paid for an item as a gain, not as its price", () => {
+		expect(cityRowEnd(recycleReaction, workshop())).toMatch(/^\+1\s019/u);
 	});
 
 	it("names the enchanted reserve items it refuses, after what it can dismantle", () => {

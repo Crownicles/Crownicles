@@ -22,18 +22,23 @@ function enchantmentTransferEnd(reaction: ReactionCollectorReaction, snapshot: C
 	return transfer ? formatMoney(transfer.target.cost) : undefined;
 }
 
+/** At the end of a row an amount reads as a price: what the player receives says so. */
+function gain(money: number): string {
+	return `+${formatMoney(money)}`;
+}
+
 function recycleEnd(snapshot: CityMobileSnapshot | undefined, item?: CityMobileItem): string | undefined {
 	if (!item) {
 		return undefined;
 	}
 	const recycle = snapshot?.scrapDealer?.recyclableItems.find(candidate => candidate.itemId === item.itemId && candidate.itemCategory === item.itemCategory);
-	return recycle && recycle.recoveredMoney > 0 ? formatMoney(recycle.recoveredMoney) : undefined;
+	return recycle && recycle.recoveredMoney > 0 ? gain(recycle.recoveredMoney) : undefined;
 }
 
 function apartmentRentEnd(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): string | undefined {
 	const apartmentId = (reaction.data as { apartmentId?: number }).apartmentId;
 	const apartment = snapshot?.apartmentNotary?.ownedApartments.find(candidate => candidate.apartmentId === apartmentId);
-	return apartment?.isRented && apartment.accumulatedRent > 0 ? formatMoney(apartment.accumulatedRent) : undefined;
+	return apartment?.isRented && apartment.accumulatedRent > 0 ? gain(apartment.accumulatedRent) : undefined;
 }
 
 /** The first domain costs nothing. */

@@ -87,7 +87,7 @@ describe("apartment rent", () => {
 	});
 
 	it("shows the rent waiting on a let apartment's row alone, never on a foothold that cannot pay it", () => {
-		expect(cityRowEnd(claim, owning(true))).toMatch(/^40 /);
+		expect(cityRowEnd(claim, owning(true))).toMatch(/^\+40 /);
 		expect(cityRowEnd(claim, owning(false))).toBeUndefined();
 	});
 });
