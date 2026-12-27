@@ -3000,68 +3000,23 @@
   },
   "karmaReputation": {
     "up": {
-      "legendary": [
-        "and people sing of your deeds all across the land",
-        "and your name is on everyone's lips"
-      ],
-      "beloved": [
-        "and people greet you by name on the roads",
-        "and people are fond of you wherever you go"
-      ],
-      "wellKnown": [
-        "and people speak well of you from village to village",
-        "and people tell of the favors you do"
-      ],
-      "wellRegarded": [
-        "and people are starting to speak well of you",
-        "and a few people remember you fondly"
-      ],
-      "unknown": [
-        "but people say neither good nor bad of you",
-        "but opinions about you remain divided"
-      ],
-      "distrusted": [
-        "but people are still a little wary of you",
-        "but a few people have bad memories of you"
-      ],
-      "illFamed": [
-        "but people still distrust you",
-        "but people still tell of your misdeeds"
-      ],
-      "wanted": [
-        "but the guard is still looking for you",
-        "but your portrait is still posted in the villages"
-      ]
+      "legendary": "and your reputation is spotless",
+      "beloved": "and your reputation is excellent",
+      "wellKnown": "and your reputation is good",
+      "wellRegarded": "and your reputation is fairly good",
+      "unknown": "and your reputation is neither good nor bad",
+      "distrusted": "but your reputation remains rather bad",
+      "illFamed": "but your reputation remains bad",
+      "wanted": "but your reputation remains appalling"
     },
     "down": {
-      "beloved": [
-        "but people still greet you by name on the roads",
-        "but people are still fond of you wherever you go"
-      ],
-      "wellKnown": [
-        "but people still speak well of you from village to village",
-        "but people still tell of the favors you do"
-      ],
-      "wellRegarded": [
-        "but people still have a few kind words for you",
-        "but a few people remember you fondly"
-      ],
-      "unknown": [
-        "and people say neither good nor bad of you",
-        "and opinions about you are divided"
-      ],
-      "distrusted": [
-        "and people are starting to be wary of you",
-        "and a few people have bad memories of you"
-      ],
-      "illFamed": [
-        "and people distrust you",
-        "and people tell of your misdeeds from village to village"
-      ],
-      "wanted": [
-        "and the guard is looking for you",
-        "and your portrait is posted in the villages"
-      ]
+      "beloved": "but your reputation remains excellent",
+      "wellKnown": "but your reputation remains good",
+      "wellRegarded": "but your reputation remains fairly good",
+      "unknown": "and your reputation is neither good nor bad",
+      "distrusted": "and your reputation is rather bad",
+      "illFamed": "and your reputation is bad",
+      "wanted": "and your reputation is appalling"
     }
   },
   "reputation": {

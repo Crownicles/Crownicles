@@ -3000,68 +3000,23 @@
   },
   "karmaReputation": {
     "up": {
-      "legendary": [
-        "dan kisah kehebatanmu dinyanyikan di seluruh Negeri",
-        "dan namamu disebut di mana-mana"
-      ],
-      "beloved": [
-        "dan orang menyapamu dengan namamu di jalan",
-        "dan orang menyukaimu ke mana pun kamu pergi"
-      ],
-      "wellKnown": [
-        "dan orang membicarakan kebaikanmu dari desa ke desa",
-        "dan orang menceritakan pertolongan yang kamu berikan"
-      ],
-      "wellRegarded": [
-        "dan orang mulai membicarakan kebaikanmu",
-        "dan beberapa orang punya kenangan baik tentangmu"
-      ],
-      "unknown": [
-        "tetapi orang tidak berkata baik maupun buruk tentangmu",
-        "tetapi pendapat orang tentangmu masih terbelah"
-      ],
-      "distrusted": [
-        "tetapi orang masih agak waspada terhadapmu",
-        "tetapi beberapa orang punya kenangan buruk tentangmu"
-      ],
-      "illFamed": [
-        "tetapi orang masih tidak memercayaimu",
-        "tetapi orang masih menceritakan ulah burukmu"
-      ],
-      "wanted": [
-        "tetapi penjaga masih mencarimu",
-        "tetapi gambar wajahmu masih terpampang di desa-desa"
-      ]
+      "legendary": "dan reputasimu tanpa cela",
+      "beloved": "dan reputasimu sangat baik",
+      "wellKnown": "dan reputasimu baik",
+      "wellRegarded": "dan reputasimu cukup baik",
+      "unknown": "dan reputasimu tidak baik maupun buruk",
+      "distrusted": "tetapi reputasimu masih agak buruk",
+      "illFamed": "tetapi reputasimu masih buruk",
+      "wanted": "tetapi reputasimu masih sangat buruk"
     },
     "down": {
-      "beloved": [
-        "tetapi orang masih menyapamu dengan namamu di jalan",
-        "tetapi orang masih menyukaimu ke mana pun kamu pergi"
-      ],
-      "wellKnown": [
-        "tetapi orang masih membicarakan kebaikanmu dari desa ke desa",
-        "tetapi orang masih menceritakan pertolongan yang kamu berikan"
-      ],
-      "wellRegarded": [
-        "tetapi masih ada yang berkata baik tentangmu",
-        "tetapi beberapa orang punya kenangan baik tentangmu"
-      ],
-      "unknown": [
-        "dan orang tidak berkata baik maupun buruk tentangmu",
-        "dan pendapat orang tentangmu terbelah"
-      ],
-      "distrusted": [
-        "dan orang mulai waspada terhadapmu",
-        "dan beberapa orang punya kenangan buruk tentangmu"
-      ],
-      "illFamed": [
-        "dan orang tidak memercayaimu",
-        "dan orang menceritakan ulah burukmu dari desa ke desa"
-      ],
-      "wanted": [
-        "dan penjaga mencarimu",
-        "dan gambar wajahmu terpampang di desa-desa"
-      ]
+      "beloved": "tetapi reputasimu masih sangat baik",
+      "wellKnown": "tetapi reputasimu masih baik",
+      "wellRegarded": "tetapi reputasimu masih cukup baik",
+      "unknown": "dan reputasimu tidak baik maupun buruk",
+      "distrusted": "dan reputasimu agak buruk",
+      "illFamed": "dan reputasimu buruk",
+      "wanted": "dan reputasimu sangat buruk"
     }
   },
   "reputation": {

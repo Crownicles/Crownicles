@@ -12,14 +12,15 @@ type ShownKarmaChange = {
 };
 
 /**
- * What people think of the player once their karma changed, to put after the way it changed ("but people still distrust
- * you"). Empty when it did not change
+ * What the reputation of the player is once their karma changed, to put after the way it changed ("but your reputation
+ * remains bad"). It only names the reputation: a rumor or the guard could contradict the story told just before. Empty when
+ * the karma did not change
  */
 export function getKarmaReputation({
 	karma, karmaTier
 }: ShownKarmaChange, lng: Language): string {
 	return karma && karmaTier
-		? StringUtils.getRandomTranslation(`smallEvents:karmaReputation.${karma > 0 ? "up" : "down"}.${karmaTier}`, lng)
+		? i18n.t(`smallEvents:karmaReputation.${karma > 0 ? "up" : "down"}.${karmaTier}`, { lng })
 		: "";
 }
 
