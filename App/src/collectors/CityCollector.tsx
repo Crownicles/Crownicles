@@ -387,8 +387,11 @@ export function useCityNavigation(careNeeded = true): CityNavigation {
 	const router = useRouter();
 	const [steps, setTrail] = useState<SubmenuStep[]>([]);
 
-	// Healed meanwhile, the player has nothing left to do on the care page.
+	// Healed meanwhile, the player has nothing left to do on the care page: it goes for good, not to come back with the next wound.
 	const trail = careNeeded ? steps : steps.filter(step => step.view !== "care");
+	if (trail.length < steps.length) {
+		setTrail(trail);
+	}
 	const { panes } = useLayout();
 	const openFrom = (under: SubmenuStep[]) => (item: CityNavigationItem): void => {
 		// Side by side, a service of the home stays next to the city; on a phone, it is a page of its own.

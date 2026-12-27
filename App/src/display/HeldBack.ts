@@ -5,7 +5,7 @@ import { i18n } from "@/src/translations/i18n";
 const NBSP = "\u00a0";
 
 /** What a figure is worth to the player, then the full value their level still locks. */
-const KEPT_THEN_LOCKED = /([^ \u00a0]+)\u00a0\(\S+\u00a0([^)]+)\)/gu;
+const KEPT_THEN_LOCKED = /([^ ]+)\u00a0\(\S+\u00a0([^)]+)\)/gu;
 
 /** The full value of a figure, locked until the player's level lets it through; written as on Discord. */
 export function lockedFigure(full: string): string {

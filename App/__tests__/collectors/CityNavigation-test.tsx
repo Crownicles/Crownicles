@@ -58,6 +58,8 @@ describe("city navigation", () => {
 		expect(result.current.steps.map(step => step.key)).toEqual([inn.key]);
 		await act(() => leaveLast(result.current));
 		expect(result.current.submenu).toBeNull();
+		await rerender({ careNeeded: true });
+		expect(result.current.submenu).toBeNull();
 		await act(() => result.current.navigate(item("blacksmith")));
 		expect(result.current.submenu).toBe("blacksmith");
 	});

@@ -30,6 +30,12 @@ describe("figures held back by the player's level", () => {
 		expect(screen.getByLabelText(spoken)).toBeTruthy();
 	});
 
+	it("keeps a figure whole whichever space parts its thousands", () => {
+		for (const space of ["\u00a0", "\u202f"]) {
+			expect(spokenHeldBack(`🗡 ${heldBack(`1${space}500`, `1${space}250`)}`)).toBe(`🗡 1${space}500, limité à 1${space}250 par votre niveau`);
+		}
+	});
+
 	it("leaves every other text as it is", () => {
 		expect(spokenHeldBack("Rare (2 / 3)")).toBe("Rare (2 / 3)");
 		expect(spokenHeldBack("35 (niveau 3)")).toBe("35 (niveau 3)");

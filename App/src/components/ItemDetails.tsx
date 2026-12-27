@@ -35,9 +35,9 @@ function comparable(reference?: ItemWithDetails): MainItem | undefined {
 }
 
 function ItemStatLine({
-	item, compared, stat, last
+	item, compared, stat, heldBackColumns, last
 }: {
-	item: MainItem; compared?: MainItem; stat: MainItemStatName; last: boolean;
+	item: MainItem; compared?: MainItem; stat: MainItemStatName; heldBackColumns: boolean; last: boolean;
 }): ReactNode {
 	const value = statValue(item[stat]);
 	const capped = cappedFigure(item[stat]);
@@ -49,6 +49,7 @@ function ItemStatLine({
 		{...capped === undefined ? {} : { capped }}
 		{...compared ? { compared: formatNumber(statValue(compared[stat])) } : {}}
 		{...comparedCapped === undefined ? {} : { comparedCapped }}
+		heldBackColumns={heldBackColumns}
 		last={last}
 	>{compared ? <StatDelta value={value} reference={statValue(compared[stat])} /> : null}</StatLine>;
 }
@@ -76,9 +77,11 @@ export function ItemDetails({
 		return null;
 	}
 	const stats = shownStats(item, compared);
+	const heldBackColumns = isCapped(item) || compared !== undefined && isCapped(compared);
 	return <View testID="item-details">
 		{compared
 			? <StatColumns
+				heldBackColumns={heldBackColumns}
 				compared={{
 					tag: tags?.compared ?? i18n.t("app:equipment.equipped"), name: itemDisplayName(compared)
 				}}
@@ -87,6 +90,6 @@ export function ItemDetails({
 				}}
 			/>
 			: null}
-		{stats.map((stat, index) => <ItemStatLine key={stat} item={item} compared={compared} stat={stat} last={index === stats.length - 1} />)}
+		{stats.map((stat, index) => <ItemStatLine heldBackColumns={heldBackColumns} key={stat} item={item} compared={compared} stat={stat} last={index === stats.length - 1} />)}
 	</View>;
 }

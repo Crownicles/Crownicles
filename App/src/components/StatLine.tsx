@@ -16,8 +16,12 @@ import { TwemojiText } from "@/src/design/TwemojiText";
 const DELTA_WIDTH = 52;
 const VALUE_WIDTH = 64;
 
-/** A figure and the full value under its lock, side by side; in larger text, one goes under the other rather than push the name away. */
+/**
+ * A figure and the full value under its lock, side by side. On a narrow phone or in larger text, one goes under the other
+ * rather than push the name away.
+ */
 const HELD_BACK_WIDTH = 82;
+const HELD_BACK_FROM_SCREEN = 390;
 
 /** The columns grow with the text, up to where two of them still leave room for the name of the figure. */
 const COLUMN_TEXT: Pick<TextProps, "maxFontSizeMultiplier"> = { maxFontSizeMultiplier: FIXED_FRAME_TEXT_SCALE };
@@ -31,8 +35,10 @@ function useColumnScale(): number {
 	return Math.min(Math.max(useWindowDimensions().fontScale, 1), FIXED_FRAME_TEXT_SCALE);
 }
 
-function useValueWidth(): number {
-	return Math.max(VALUE_WIDTH * useColumnScale(), HELD_BACK_WIDTH);
+function useValueWidth(heldBackColumns: boolean): number {
+	const width = VALUE_WIDTH * useColumnScale();
+	const roomy = useWindowDimensions().width >= HELD_BACK_FROM_SCREEN;
+	return heldBackColumns && roomy ? Math.max(width, HELD_BACK_WIDTH) : width;
 }
 
 const useStyles = createStyles(colors => ({
@@ -80,28 +86,32 @@ export type StatColumn = {
 };
 
 function StatColumnHead({
-	column, fresh = false
+	column, heldBackColumns, fresh = false
 }: {
-	column: StatColumn; fresh?: boolean;
+	column: StatColumn; heldBackColumns: boolean; fresh?: boolean;
 }): ReactNode {
 	const styles = useStyles();
-	const width = useValueWidth();
+	const width = useValueWidth(heldBackColumns);
 	return <View style={[styles.columnHead, { width }]} accessible accessibilityLabel={`${column.tag}, ${column.name}`}>
 		<Text style={[styles.columnTag, fresh && styles.columnTagFresh]} numberOfLines={1} adjustsFontSizeToFit {...COLUMN_TEXT}>{column.tag}</Text>
 	</View>;
 }
 
 export function StatColumns({
-	compared, shown
+	compared, shown, heldBackColumns = false
 }: {
-	compared: StatColumn; shown: StatColumn;
+	compared: StatColumn;
+	shown: StatColumn;
+
+	/** Some figure of the comparison is held back: every line keeps room for its full value. */
+	heldBackColumns?: boolean;
 }): ReactNode {
 	const styles = useStyles();
 	const scale = useColumnScale();
 	return <View style={styles.columns}>
 		<View style={styles.columnsLabel} />
-		<StatColumnHead column={compared} />
-		<StatColumnHead column={shown} fresh />
+		<StatColumnHead column={compared} heldBackColumns={heldBackColumns} />
+		<StatColumnHead column={shown} heldBackColumns={heldBackColumns} fresh />
 		<View style={{ width: DELTA_WIDTH * scale }} />
 	</View>;
 }
@@ -125,12 +135,12 @@ export function StatDelta({
 
 /** A figure, then its full value under a lock when the player's level holds it back; a screen reader is told both at once. */
 function HeldBackFigure({
-	capped, value, column, children
+	capped, value, column, heldBackColumns, children
 }: {
-	capped: string | undefined; value: string; column: boolean; children: ReactNode;
+	capped: string | undefined; value: string; column: boolean; heldBackColumns: boolean; children: ReactNode;
 }): ReactNode {
 	const styles = useStyles();
-	const width = useValueWidth();
+	const width = useValueWidth(heldBackColumns);
 	return <View
 		style={[styles.valueBox, column && [styles.column, { width }]]}
 		{...capped === undefined
@@ -149,7 +159,7 @@ function HeldBackFigure({
  * level holds back shows its full value after it, under a lock, as Discord does.
  */
 export function StatLine({
-	unit, label, value, capped, compared, comparedCapped, last = false, children
+	unit, label, value, capped, compared, comparedCapped, heldBackColumns = false, last = false, children
 }: {
 	unit?: string;
 	label: string;
@@ -161,6 +171,9 @@ export function StatLine({
 
 	/** Its full value, when the player's level holds it back too. */
 	comparedCapped?: string;
+
+	/** As in the heads of the columns. */
+	heldBackColumns?: boolean;
 	last?: boolean;
 
 	/** Drawn after the value: a gap to a compared item or class. */
@@ -172,8 +185,10 @@ export function StatLine({
 		<Text style={styles.label} numberOfLines={1} {...compared === undefined ? {} : BESIDE_COLUMNS}>{label}</Text>
 		{compared === undefined
 			? null
-			: <HeldBackFigure capped={comparedCapped} value={compared} column><Text style={styles.compared} {...COLUMN_TEXT}>{compared}</Text></HeldBackFigure>}
-		<HeldBackFigure capped={capped} value={value} column={compared !== undefined}><TwemojiText textStyle={styles.value} {...COLUMN_TEXT}>{value}</TwemojiText></HeldBackFigure>
+			: <HeldBackFigure capped={comparedCapped} value={compared} heldBackColumns={heldBackColumns} column><Text style={styles.compared} {...COLUMN_TEXT}>{compared}</Text></HeldBackFigure>}
+		<HeldBackFigure capped={capped} value={value} heldBackColumns={heldBackColumns} column={compared !== undefined}>
+			<TwemojiText textStyle={styles.value} {...COLUMN_TEXT}>{value}</TwemojiText>
+		</HeldBackFigure>
 		{children}
 	</View>;
 }
