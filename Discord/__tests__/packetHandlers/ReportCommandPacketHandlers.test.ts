@@ -192,10 +192,10 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	["CommandReportStayInCity", {}, ["vous êtes en ville", "</report:0>"]],
 	["CommandReportBigEventResultRes", {
 		...BIG_EVENT_RESULT, petLove: 3, karma: 2, karmaTier: "beloved"
-	}, ["Lien avec votre familier : **renforcé", "Karma : **amélioré, et on "]],
+	}, ["Lien avec votre familier : **renforcé", "Karma : **amélioré, et votre réputation est excellente"]],
 	["CommandReportBigEventResultRes", {
 		...BIG_EVENT_RESULT, petLove: -4, karma: -10, karmaTier: "unknown"
-	}, ["Lien avec votre familier : **fragilisé", "Karma : **dégradé, et "]],
+	}, ["Lien avec votre familier : **fragilisé", "Karma : **dégradé, et votre réputation n'est ni bonne ni mauvaise"]],
 	["CommandReportBigEventResultRes", {
 		...BIG_EVENT_RESULT, randomChoiceAffectionId: "drunk"
 	}, ["L'alcool vous monte à la tête", "Journal de Hero"]],

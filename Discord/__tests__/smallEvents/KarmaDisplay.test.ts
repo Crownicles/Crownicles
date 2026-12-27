@@ -104,11 +104,10 @@ const OUTCOMES: [string, (karma?: number, karmaTier?: KarmaTier) => CrowniclesPa
 
 describe("karma changed by a small event", () => {
 	it.each(OUTCOMES)("is shown by %s without its value, and only when it changed", async (_name, outcome) => {
-		vi.spyOn(Math, "random").mockReturnValue(0);
 		const improved = await renderOutcome(outcome(4321, KARMA_TIERS.DISTRUSTED));
-		expect(improved, "the karma has its own line").toContain(`\\n${UP}mais on reste un peu méfiant avec vous.`);
+		expect(improved, "the karma has its own line").toContain(`\\n${UP}mais votre réputation reste plutôt mauvaise.`);
 		expect(improved).not.toMatch(/4.?321/u);
-		expect(await renderOutcome(outcome(-4321, KARMA_TIERS.WELL_KNOWN))).toContain(`${DOWN}mais on parle encore de vous en bien`);
+		expect(await renderOutcome(outcome(-4321, KARMA_TIERS.WELL_KNOWN))).toContain(`${DOWN}mais votre réputation reste bonne.`);
 		const unchanged = await renderOutcome(outcome());
 		expect(unchanged).not.toContain(UP);
 		expect(unchanged).not.toContain(DOWN);
@@ -126,17 +125,13 @@ describe("reputation told with a change of karma", () => {
 			karma, karmaTier
 		}) => karma > 0 || karmaTier !== KARMA_TIERS.LEGENDARY);
 
-	it.each(Object.values(LANGUAGE.LANGUAGES))("has two texts for every reachable change in %s, each with its own opinion", lng => {
-		const texts = new Set<string>();
-		for (const change of REACHABLE) {
-			for (const draw of [0, 0.999]) {
-				vi.spyOn(Math, "random").mockReturnValue(draw);
-				const line = withKarmaTrend("", change, lng);
-				expect(line).not.toMatch(/karmaReputation|\{\{|undefined/u);
-				texts.add(line);
-			}
+	it.each(Object.values(LANGUAGE.LANGUAGES))("has its own text for every reachable change in %s", lng => {
+		const texts = new Set(REACHABLE.map(change => withKarmaTrend("", change, lng)));
+
+		expect(texts.size).toBe(REACHABLE.length);
+		for (const text of texts) {
+			expect(text).not.toMatch(/karmaReputation|\{\{|undefined/u);
 		}
-		expect(texts.size).toBe(REACHABLE.length * 2);
 	});
 
 	it("only tells the trend when the reputation is missing", () => {

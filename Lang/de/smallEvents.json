@@ -3000,68 +3000,23 @@
   },
   "karmaReputation": {
     "up": {
-      "legendary": [
-        "und man besingt Ihre Taten im ganzen Land",
-        "und Ihr Name ist in aller Munde"
-      ],
-      "beloved": [
-        "und man grüßt Sie auf den Straßen mit Namen",
-        "und man schätzt Sie, wohin Sie auch kommen"
-      ],
-      "wellKnown": [
-        "und man spricht von Dorf zu Dorf gut über Sie",
-        "und man erzählt sich, wem Sie schon geholfen haben"
-      ],
-      "wellRegarded": [
-        "und man beginnt, gut über Sie zu sprechen",
-        "und einige Leute haben Sie in guter Erinnerung"
-      ],
-      "unknown": [
-        "aber man sagt weder Gutes noch Schlechtes über Sie",
-        "aber die Meinungen über Sie bleiben geteilt"
-      ],
-      "distrusted": [
-        "aber man bleibt Ihnen gegenüber etwas misstrauisch",
-        "aber einige Leute haben Sie in schlechter Erinnerung"
-      ],
-      "illFamed": [
-        "aber man misstraut Ihnen noch immer",
-        "aber man erzählt sich noch immer von Ihren Missetaten"
-      ],
-      "wanted": [
-        "aber die Wache sucht Sie noch immer",
-        "aber Ihr Porträt hängt noch immer in den Dörfern"
-      ]
+      "legendary": "und Ihr Ruf ist tadellos",
+      "beloved": "und Ihr Ruf ist ausgezeichnet",
+      "wellKnown": "und Ihr Ruf ist gut",
+      "wellRegarded": "und Ihr Ruf ist recht gut",
+      "unknown": "und Ihr Ruf ist weder gut noch schlecht",
+      "distrusted": "aber Ihr Ruf bleibt eher schlecht",
+      "illFamed": "aber Ihr Ruf bleibt schlecht",
+      "wanted": "aber Ihr Ruf bleibt miserabel"
     },
     "down": {
-      "beloved": [
-        "aber man grüßt Sie auf den Straßen noch immer mit Namen",
-        "aber man schätzt Sie noch immer, wohin Sie auch kommen"
-      ],
-      "wellKnown": [
-        "aber man spricht von Dorf zu Dorf noch immer gut über Sie",
-        "aber man erzählt sich noch immer, wem Sie schon geholfen haben"
-      ],
-      "wellRegarded": [
-        "aber man sagt noch immer ein wenig Gutes über Sie",
-        "aber einige Leute haben Sie in guter Erinnerung"
-      ],
-      "unknown": [
-        "und man sagt weder Gutes noch Schlechtes über Sie",
-        "und die Meinungen über Sie sind geteilt"
-      ],
-      "distrusted": [
-        "und man beginnt, Ihnen zu misstrauen",
-        "und einige Leute haben Sie in schlechter Erinnerung"
-      ],
-      "illFamed": [
-        "und man misstraut Ihnen",
-        "und man erzählt sich von Dorf zu Dorf von Ihren Missetaten"
-      ],
-      "wanted": [
-        "und die Wache sucht Sie",
-        "und Ihr Porträt hängt in den Dörfern"
-      ]
+      "beloved": "aber Ihr Ruf bleibt ausgezeichnet",
+      "wellKnown": "aber Ihr Ruf bleibt gut",
+      "wellRegarded": "aber Ihr Ruf bleibt recht gut",
+      "unknown": "und Ihr Ruf ist weder gut noch schlecht",
+      "distrusted": "und Ihr Ruf ist eher schlecht",
+      "illFamed": "und Ihr Ruf ist schlecht",
+      "wanted": "und Ihr Ruf ist miserabel"
     }
   },
   "reputation": {

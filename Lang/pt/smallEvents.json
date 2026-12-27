@@ -3000,68 +3000,23 @@
   },
   "karmaReputation": {
     "up": {
-      "legendary": [
-        "e cantam as suas façanhas por toda a Contrée",
-        "e o seu nome está na boca do povo"
-      ],
-      "beloved": [
-        "e cumprimentam você pelo nome nas estradas",
-        "e gostam de você por onde quer que passe"
-      ],
-      "wellKnown": [
-        "e falam bem de você de aldeia em aldeia",
-        "e contam os favores que você faz"
-      ],
-      "wellRegarded": [
-        "e estão começando a falar bem de você",
-        "e algumas pessoas guardam uma boa lembrança de você"
-      ],
-      "unknown": [
-        "mas não falam nem bem nem mal de você",
-        "mas as opiniões sobre você continuam divididas"
-      ],
-      "distrusted": [
-        "mas ainda têm um pé atrás com você",
-        "mas algumas pessoas guardam uma má lembrança de você"
-      ],
-      "illFamed": [
-        "mas ainda desconfiam de você",
-        "mas ainda contam as suas malfeitorias"
-      ],
-      "wanted": [
-        "mas a guarda ainda procura você",
-        "mas o seu retrato continua afixado nas aldeias"
-      ]
+      "legendary": "e a sua reputação é impecável",
+      "beloved": "e a sua reputação é excelente",
+      "wellKnown": "e a sua reputação é boa",
+      "wellRegarded": "e a sua reputação é razoavelmente boa",
+      "unknown": "e a sua reputação não é nem boa nem ruim",
+      "distrusted": "mas a sua reputação continua um tanto ruim",
+      "illFamed": "mas a sua reputação continua ruim",
+      "wanted": "mas a sua reputação continua péssima"
     },
     "down": {
-      "beloved": [
-        "mas ainda cumprimentam você pelo nome nas estradas",
-        "mas ainda gostam de você por onde quer que passe"
-      ],
-      "wellKnown": [
-        "mas ainda falam bem de você de aldeia em aldeia",
-        "mas ainda contam os favores que você faz"
-      ],
-      "wellRegarded": [
-        "mas ainda falam um pouco bem de você",
-        "mas algumas pessoas guardam uma boa lembrança de você"
-      ],
-      "unknown": [
-        "e não falam nem bem nem mal de você",
-        "e as opiniões sobre você estão divididas"
-      ],
-      "distrusted": [
-        "e estão começando a ficar com um pé atrás com você",
-        "e algumas pessoas guardam uma má lembrança de você"
-      ],
-      "illFamed": [
-        "e desconfiam de você",
-        "e contam as suas malfeitorias de aldeia em aldeia"
-      ],
-      "wanted": [
-        "e a guarda procura você",
-        "e o seu retrato está afixado nas aldeias"
-      ]
+      "beloved": "mas a sua reputação continua excelente",
+      "wellKnown": "mas a sua reputação continua boa",
+      "wellRegarded": "mas a sua reputação continua razoavelmente boa",
+      "unknown": "e a sua reputação não é nem boa nem ruim",
+      "distrusted": "e a sua reputação é um tanto ruim",
+      "illFamed": "e a sua reputação é ruim",
+      "wanted": "e a sua reputação é péssima"
     }
   },
   "reputation": {

@@ -3000,68 +3000,23 @@
   },
   "karmaReputation": {
     "up": {
-      "legendary": [
-        "e si cantano le vostre imprese in tutta la Contrada",
-        "e il vostro nome è sulla bocca di tutti"
-      ],
-      "beloved": [
-        "e vi salutano per nome lungo le strade",
-        "e vi apprezzano ovunque andiate"
-      ],
-      "wellKnown": [
-        "e si parla bene di voi di villaggio in villaggio",
-        "e si raccontano i favori che fate"
-      ],
-      "wellRegarded": [
-        "e si comincia a parlare bene di voi",
-        "e alcune persone conservano un buon ricordo di voi"
-      ],
-      "unknown": [
-        "ma di voi non si dice né bene né male",
-        "ma i pareri su di voi restano discordi"
-      ],
-      "distrusted": [
-        "ma la gente resta un po' diffidente con voi",
-        "ma alcune persone conservano un cattivo ricordo di voi"
-      ],
-      "illFamed": [
-        "ma la gente diffida ancora di voi",
-        "ma si raccontano ancora le vostre malefatte"
-      ],
-      "wanted": [
-        "ma la guardia vi cerca ancora",
-        "ma il vostro ritratto è ancora affisso nei villaggi"
-      ]
+      "legendary": "e la vostra reputazione è irreprensibile",
+      "beloved": "e la vostra reputazione è eccellente",
+      "wellKnown": "e la vostra reputazione è buona",
+      "wellRegarded": "e la vostra reputazione è piuttosto buona",
+      "unknown": "e la vostra reputazione non è né buona né cattiva",
+      "distrusted": "ma la vostra reputazione resta piuttosto cattiva",
+      "illFamed": "ma la vostra reputazione resta cattiva",
+      "wanted": "ma la vostra reputazione resta pessima"
     },
     "down": {
-      "beloved": [
-        "ma vi salutano ancora per nome lungo le strade",
-        "ma vi apprezzano ancora ovunque andiate"
-      ],
-      "wellKnown": [
-        "ma si parla ancora bene di voi di villaggio in villaggio",
-        "ma si raccontano ancora i favori che fate"
-      ],
-      "wellRegarded": [
-        "ma si dice ancora qualcosa di buono di voi",
-        "ma alcune persone conservano un buon ricordo di voi"
-      ],
-      "unknown": [
-        "e di voi non si dice né bene né male",
-        "e i pareri su di voi sono discordi"
-      ],
-      "distrusted": [
-        "e la gente comincia a diffidare di voi",
-        "e alcune persone conservano un cattivo ricordo di voi"
-      ],
-      "illFamed": [
-        "e la gente diffida di voi",
-        "e si raccontano le vostre malefatte di villaggio in villaggio"
-      ],
-      "wanted": [
-        "e la guardia vi cerca",
-        "e il vostro ritratto è affisso nei villaggi"
-      ]
+      "beloved": "ma la vostra reputazione resta eccellente",
+      "wellKnown": "ma la vostra reputazione resta buona",
+      "wellRegarded": "ma la vostra reputazione resta piuttosto buona",
+      "unknown": "e la vostra reputazione non è né buona né cattiva",
+      "distrusted": "e la vostra reputazione è piuttosto cattiva",
+      "illFamed": "e la vostra reputazione è cattiva",
+      "wanted": "e la vostra reputazione è pessima"
     }
   },
   "reputation": {
