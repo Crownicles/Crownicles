@@ -28,15 +28,19 @@ function addHealthAlertField(travelEmbed: CrowniclesEmbed, packet: CommandReport
 	if (!healthAlert) {
 		return;
 	}
+	const heals = healthAlert.heals ? formatHeals(healthAlert.heals, packet.endMap.id, lng) : [];
 	if (healthAlert.alert === HEALTH_ALERTS.ONE_HIT) {
 		travelEmbed.addFields({
 			name: i18n.t("commands:report.healthAlert.oneHitTitle", { lng }),
-			value: i18n.t("commands:report.healthAlert.oneHit", { lng }),
+			value: heals.length > 0
+				? i18n.t("commands:report.healthAlert.oneHitWithHeals", {
+					lng, heals: StringUtils.joinLines(heals)
+				})
+				: i18n.t("commands:report.healthAlert.oneHit", { lng }),
 			inline: false
 		});
 		return;
 	}
-	const heals = healthAlert.heals ? formatHeals(healthAlert.heals, packet.endMap.id, lng) : [];
 	travelEmbed.addFields({
 		name: i18n.t("commands:report.healthAlert.lowHealthTitle", { lng }),
 		value: heals.length > 0

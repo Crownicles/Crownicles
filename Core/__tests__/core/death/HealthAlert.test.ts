@@ -57,8 +57,17 @@ describe("buildHealthAlertData", () => {
 		expect(await buildHealthAlertData(hurtPlayer(61), NOW)).toBeUndefined();
 	});
 
-	it("hints that a single loss can kill, without listing heals", async () => {
-		expect(await buildHealthAlertData(hurtPlayer(60), NOW)).toEqual({ alert: HEALTH_ALERTS.ONE_HIT });
+	it("hints that a single loss can kill, with the same heals in reach", async () => {
+		carrying([healingPotion]);
+		vi.spyOn(Homes, "getOfPlayer").mockResolvedValue(null);
+		vi.spyOn(Apartments, "getOfPlayerInCity").mockResolvedValue(null);
+
+		expect(await buildHealthAlertData(hurtPlayer(60), NOW)).toEqual({
+			alert: HEALTH_ALERTS.ONE_HIT,
+			heals: {
+				potion: true, inn: true, homeBed: false
+			}
+		});
 	});
 
 	it("lists the potion carried, the inn and the home bed of the city the player is heading to under the low health share", async () => {
