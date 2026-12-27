@@ -36,6 +36,7 @@ import {
 import { spokenText } from "@/src/design/SpokenText";
 import { unitName } from "@/src/display/Units";
 import { useLargeText } from "@/src/design/useLargeText";
+import { choiceRole } from "@/src/design/ChoiceRole";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { i18n } from "@/src/translations/i18n";
 import {
@@ -1681,11 +1682,8 @@ export function OptionRow({
 	const styles = useStyles();
 	const colors = useColors();
 	return <Pressable
-		accessibilityRole="radio"
+		{...choiceRole(selected, { busy: pending })}
 		accessibilityLabel={label}
-		accessibilityState={{
-			checked: selected, busy: pending
-		}}
 		{...testID === undefined ? {} : { testID }}
 		onPress={(): void => {
 			Sounds.play("notch");

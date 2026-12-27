@@ -1,3 +1,4 @@
+import "@/src/translations/PluralRules";
 import i18next from "i18next";
 import { AppIcons } from "@/src/AppIcons";
 import { loadGameRules } from "@/src/rules/GameRules";

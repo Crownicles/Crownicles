@@ -62,11 +62,15 @@ function BillExplanation(): ReactNode {
 	</ExpandableEntry>;
 }
 
-/** How long before the rest while down gives the whole health back, or that it already has. */
-export function FullRecovery({ fullRecoveryAt }: { fullRecoveryAt: number }): ReactNode {
+/** How long before the rest while down gives the whole health back, or that it already has: rounded up, health is whole a little before the rest is over. */
+export function FullRecovery({
+	fullRecoveryAt, whole
+}: {
+	fullRecoveryAt: number; whole: boolean;
+}): ReactNode {
 	const currentTime = useCurrentTime(CLOCK_INTERVALS.MINUTE_MS);
 	return <LockHint lock={{
-		reason: fullRecoveryAt > currentTime
+		reason: fullRecoveryAt > currentTime && !whole
 			? i18n.t("app:death.terms.fullRecoveryIn", { time: formatTimeUntil(fullRecoveryAt, currentTime) })
 			: i18n.t("app:death.terms.recovered"),
 		icon: Clock3
@@ -89,7 +93,7 @@ export function RespawnTerms({ quote }: { quote: RespawnQuote }): ReactNode {
 				unit: "health"
 			}
 		]} />
-		<FullRecovery fullRecoveryAt={quote.fullRecoveryAt} />
+		<FullRecovery fullRecoveryAt={quote.fullRecoveryAt} whole={quote.health >= quote.maxHealth} />
 		<SectionHeader>{i18n.t("commands:respawn.confirm.costTitle")}</SectionHeader>
 		<Card>
 			{CHARGES.filter(charge => isWorthALine(quote, charge)).map(charge => <Fact

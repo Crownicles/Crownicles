@@ -72,7 +72,17 @@ describe("player utilities", () => {
 		expect(screen.getByText("app:death.title")).toBeTruthy();
 		expect(screen.getByLabelText("app:profile.fields.health")).toBeTruthy();
 		expect(screen.getByText("app:death.terms.fullRecoveryIn")).toBeTruthy();
+		expect(screen.getByText("app:death.choice")).toBeTruthy();
 		expect(GameClient.request).not.toHaveBeenCalled();
+	});
+	it("no longer advises to rest once the health shown is whole, the last minutes of the rest included", async () => {
+		mockRest = {
+			health: 125, fullRecoveryAt: Date.now() + 180_000
+		};
+		await render(<DeathScreen />);
+		expect(screen.getByText("app:death.terms.recovered")).toBeTruthy();
+		expect(screen.queryByText("app:death.terms.fullRecoveryIn")).toBeNull();
+		expect(screen.queryByText("app:death.choice")).toBeNull();
 	});
 	it("still lets the player stand up when the server is too old to tell their rest, and read their memories meanwhile", async () => {
 		await render(<DeathScreen />);

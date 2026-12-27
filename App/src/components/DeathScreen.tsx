@@ -342,17 +342,24 @@ function useRespawnRest(onRest: () => void): RespawnRest | null {
 	return rest;
 }
 
+/** Nothing is left to win by resting. */
+function useIsRested(): boolean {
+	const profile = usePlayerProfile();
+	return profile.status === "ready" && profile.data.rest !== undefined && profile.data.rest.health >= profile.data.health.max;
+}
+
 /** How far the rest has gone, as the profile tells it: read before asking anything, it is what the choice is about. */
 function RestProgress({ fullRecoveryAt }: { fullRecoveryAt: number | undefined }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
 	const profile = usePlayerProfile();
 	const progress = profile.status === "ready" ? profile.data : undefined;
+	const rested = useIsRested();
 	const recovery = fullRecoveryAt ?? progress?.rest?.fullRecoveryAt;
 
 	// The gauge holds the health of the last profile received: it must be full when the text says so.
 	useGameDeadline(GAME_ENTITIES.PROFILE, recovery ?? null);
-	const wait = recovery === undefined ? null : <FullRecovery fullRecoveryAt={recovery} />;
+	const wait = recovery === undefined ? null : <FullRecovery fullRecoveryAt={recovery} whole={rested} />;
 	return progress?.rest
 		? <Card>
 			<Gauge
@@ -401,6 +408,7 @@ export function DeathScreen(): ReactNode {
 		shake, bloom, revive, rewind, reviving
 	} = useRevival();
 	const rest = useRespawnRest(rewind);
+	const rested = useIsRested();
 	const collector = open.find(isRespawnCollector);
 	const quote = collector?.data.type === PLAYER_UTILITY_DATA_KINDS.RESPAWN ? collector.data.data : null;
 	return <View style={styles.backdrop} testID="death-screen">
@@ -411,7 +419,7 @@ export function DeathScreen(): ReactNode {
 					eyebrow={i18n.t("app:death.eyebrow")}
 					eyebrowColor={colors.redInk}
 					title={i18n.t("app:death.title")}
-					{...quote ? {} : { description: i18n.t("app:death.choice") }}
+					{...quote || rested ? {} : { description: i18n.t("app:death.choice") }}
 				/>
 				{quote ? <RespawnTerms quote={quote} /> : <AskForTerms rest={rest} />}
 			</Screen>

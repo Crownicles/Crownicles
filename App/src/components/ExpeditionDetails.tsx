@@ -22,6 +22,7 @@ import {
 } from "@/src/design/Sections";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { StoryText } from "@/src/design/Story";
+import { choiceRole } from "@/src/design/ChoiceRole";
 import { Theme } from "@/src/design/Theme";
 import { AppIcons } from "@/src/AppIcons";
 import {
@@ -162,10 +163,7 @@ export function ExpeditionOptionRow({
 	const lines = optionStats(option, short);
 	const bonusTokens = option.hasBonusTokens ? i18n.t("commands:petExpedition.expeditionOption.bonusTokens") : null;
 	return <Pressable
-		accessibilityRole="radio"
-		accessibilityState={{
-			selected, disabled
-		}}
+		{...choiceRole(selected, { disabled })}
 		accessibilityLabel={expeditionLocationTitle(option)}
 		accessibilityValue={{ text: [...lines.flat().map(stat => stat.text), ...bonusTokens ? [plainStory(bonusTokens)] : []].join(", ") }}
 		disabled={disabled}

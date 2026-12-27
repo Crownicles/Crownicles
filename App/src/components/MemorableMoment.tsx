@@ -101,6 +101,9 @@ export type MomentCardContent = {
 	title: string;
 	subtitle: string;
 	palette: MomentPalette;
+
+	/** Behind the emblem, in place of the pane of light. */
+	disc?: string;
 	record?: {
 		level: number; caption: string;
 	};
@@ -117,7 +120,10 @@ export function momentContent(moment: MemorableMoment): MomentCardContent {
 				subtitle: i18n.t("app:moments.badgeProgress", {
 					owned: moment.owned, total: moment.total
 				}),
-				palette: MOMENT_PALETTES.brand
+				palette: MOMENT_PALETTES.brand,
+
+				// Several badges are drawn in the browns of the card
+				disc: BRAND_COLORS.cream
 			};
 		case MEMORABLE_MOMENT_KINDS.MYTHIC_ITEM:
 			return {
@@ -285,8 +291,12 @@ function EmblemGlow({ color }: { color: string }): ReactNode {
 function CardMiddle({ content }: { content: MomentCardContent }): ReactNode {
 	const { accent } = content.palette;
 	return <View style={cardStyles.middle}>
-		<View style={[cardStyles.emblem, { borderColor: accent }]}>
-			<EmblemGlow color={accent} />
+		<View style={[
+			cardStyles.emblem,
+			{ borderColor: accent },
+			content.disc !== undefined && { backgroundColor: content.disc }
+		]}>
+			{content.disc === undefined ? <EmblemGlow color={accent} /> : null}
 			<TwemojiIcon emoji={content.emoji} size={MOMENT_CARD.emblemEmoji} />
 		</View>
 		<Text style={[cardStyles.eyebrow, { color: accent }]}>{content.eyebrow}</Text>
@@ -350,7 +360,7 @@ const styles = StyleSheet.create({
 		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, textAlign: "center", color: BRAND_COLORS.cream
 	},
 	later: {
-		alignItems: "center", paddingVertical: Theme.spacing.md
+		alignSelf: "center", paddingVertical: Theme.spacing.md, paddingHorizontal: Theme.spacing.xxl, borderRadius: Theme.pillRadius, backgroundColor: BRAND_COLORS.scrim
 	},
 	laterLabel: {
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.bodySmall, color: BRAND_COLORS.white
