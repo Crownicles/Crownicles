@@ -244,7 +244,7 @@
       "fields": {
         "level": "Level",
         "class": "Klasse",
-        "score": "Score",
+        "score": "Punkte",
         "createdAt": "Erstellt am"
       },
       "noAdventure": "Auf diesem Konto wurde kein Fortschritt gefunden.",
@@ -1857,7 +1857,7 @@
     "rankings": {
       "title": "Ranglisten",
       "types": {
-        "Score": "Score",
+        "Score": "Punkte",
         "Glory": "Ruhm",
         "Guild": "Gilden"
       },
@@ -2096,9 +2096,9 @@
         "open": "Offen",
         "closed": "Geschlossen"
       },
-      "openHint": "Die Gilde wird Abenteurern angezeigt, die ein Banner suchen: Wer den Mindestscore erreicht, tritt ihr ohne Einladung bei.",
+      "openHint": "Die Gilde wird Abenteurern angezeigt, die ein Banner suchen: Wer die Mindestpunktzahl erreicht, tritt ihr ohne Einladung bei.",
       "closedHint": "Die Gilde hält sich bedeckt: Beitreten kann man ihr nur mit einer Einladung.",
-      "minScore": "Mindestscore",
+      "minScore": "Mindestpunkte",
       "lower": "Senken",
       "raise": "Anheben",
       "noOffice": "Bauen Sie ein Rekrutierungsbüro in der Domäne der Gilde, um sie bei allen Abenteurern bekannt zu machen."
@@ -2109,12 +2109,12 @@
       "suggestions": "Vorschläge",
       "suggested": "Gilden, die Ihnen ihre Tore öffnen",
       "results": "Gilden, deren Name „{{search}}“ enthält",
-      "yourScore": "Ihr Score: {{score}} Punkte.",
+      "yourScore": "Sie haben {{score}} Punkte.",
       "caption": "Level {{level}} · {{members}}/{{max}} Mitglieder · mindestens {{minScore}}",
       "join": "{{name}} beitreten",
       "blockers": {
         "full": "Diese Gilde ist voll.",
-        "minScore": "Ihr Score ist für diese Gilde noch zu niedrig."
+        "minScore": "Sie haben noch nicht genug Punkte für diese Gilde."
       },
       "noSuggestion": "Derzeit sucht keine Gilde einen Abenteurer Ihres Formats. Kommen Sie später wieder oder suchen Sie eine Gilde nach ihrem Namen.",
       "noMatch": "Keine Gilde mit offener Rekrutierung trägt diesen Namen.",
@@ -2290,7 +2290,7 @@
     "stronger": "Ihr Charakter gewinnt an Erfahrung."
   },
   "kingChallenge": {
-    "weeklyScore": "Score der Woche",
+    "weeklyScore": "Punkte der Woche",
     "tiersReached": "Gemeisterte Stufen",
     "scoreProgress": "{{value, number}} / {{max, number}} {emote:unitValues.score}",
     "reset": "Neue Herausforderung",
@@ -2298,7 +2298,7 @@
     "tiers": "Stufen",
     "tier": "Stufe {{tier}}",
     "championTier": "Champion-Stufe",
-    "championNote": "Die Champion-Stufe verlangt einen Score, der den besten Abenteurern der vergangenen Wochen würdig ist.",
+    "championNote": "Die Champion-Stufe verlangt eine Punktzahl, die der besten Abenteurer der vergangenen Wochen würdig ist.",
     "tokenRule": "Die Token einer Stufe erhalten Sie nur, wenn Sie weniger als {{tokenCap}} Token besitzen.",
     "tokensHeld": "Sie besitzen bereits {{tokens}} Token: Bleiben Sie unter {{tokenCap}}, um die der nächsten Stufen zu erhalten.",
     "profileTiers": "Diese Woche gemeisterte Stufen",
@@ -2483,7 +2483,7 @@
     "level": "Level {{level}}",
     "titles": {
       "information": "Informationen",
-      "scoreAndRank": "Score und Rang",
+      "scoreAndRank": "Punkte und Rang",
       "statistics": "Werte",
       "missions": "Missionen",
       "unlock": "$t(app:utilities.unlock)",
@@ -2515,7 +2515,7 @@
       "gems": "Edelsteine",
       "campaign": "Kampagne",
       "rank": "Rang",
-      "score": "Score",
+      "score": "Punkte",
       "gloryRank": "Ruhmesrang",
       "glory": "Ruhmespunkte",
       "league": "Liga",

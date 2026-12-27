@@ -244,7 +244,7 @@
       "fields": {
         "level": "Niveau",
         "class": "Classe",
-        "score": "Score",
+        "score": "Points",
         "createdAt": "Créé le"
       },
       "noAdventure": "Aucune progression trouvée sur ce compte.",
@@ -1857,7 +1857,7 @@
     "rankings": {
       "title": "Classements",
       "types": {
-        "Score": "Score",
+        "Score": "Points",
         "Glory": "Gloire",
         "Guild": "Guildes"
       },
@@ -2096,9 +2096,9 @@
         "open": "Ouvert",
         "closed": "Fermé"
       },
-      "openHint": "La guilde apparaît aux aventuriers en quête d'une bannière : ceux qui atteignent le score minimum la rejoignent sans invitation.",
+      "openHint": "La guilde apparaît aux aventuriers en quête d'une bannière : ceux qui atteignent le minimum de points la rejoignent sans invitation.",
       "closedHint": "La guilde reste discrète : seule une invitation permet de la rejoindre.",
-      "minScore": "Score minimum",
+      "minScore": "Points minimum",
       "lower": "Abaisser",
       "raise": "Relever",
       "noOffice": "Construisez un bureau de recrutement dans le domaine de la guilde pour la faire connaître à tous les aventuriers."
@@ -2109,12 +2109,12 @@
       "suggestions": "Suggestions",
       "suggested": "Guildes qui vous ouvrent leurs portes",
       "results": "Guildes dont le nom contient « {{search}} »",
-      "yourScore": "Votre score : {{score}} points.",
+      "yourScore": "Vous avez {{score}} points.",
       "caption": "Niveau {{level}} · {{members}}/{{max}} membres · minimum {{minScore}}",
       "join": "Rejoindre {{name}}",
       "blockers": {
         "full": "Cette guilde est complète.",
-        "minScore": "Votre score est encore trop bas pour cette guilde."
+        "minScore": "Vous n'avez pas encore assez de points pour cette guilde."
       },
       "noSuggestion": "Aucune guilde ne recrute d'aventurier de votre envergure pour le moment. Revenez plus tard, ou cherchez une guilde par son nom.",
       "noMatch": "Aucune guilde qui recrute ne porte ce nom.",
@@ -2290,7 +2290,7 @@
     "stronger": "Votre personnage gagne en expérience."
   },
   "kingChallenge": {
-    "weeklyScore": "Score de la semaine",
+    "weeklyScore": "Points de la semaine",
     "tiersReached": "Paliers relevés",
     "scoreProgress": "{{value, number}} / {{max, number}} {emote:unitValues.score}",
     "reset": "Nouveau défi",
@@ -2298,7 +2298,7 @@
     "tiers": "Paliers",
     "tier": "Palier {{tier}}",
     "championTier": "Palier du champion",
-    "championNote": "Le palier du champion attend un score digne des meilleurs aventuriers des semaines passées.",
+    "championNote": "Le palier du champion attend un total de points digne des meilleurs aventuriers des semaines passées.",
     "tokenRule": "Les jetons d'un palier ne vous sont versés que si vous possédez moins de {{tokenCap}} jetons.",
     "tokensHeld": "Vous possédez déjà {{tokens}} jetons : passez sous {{tokenCap}} pour toucher ceux des prochains paliers.",
     "profileTiers": "Paliers relevés cette semaine",
@@ -2483,7 +2483,7 @@
     "level": "Niveau {{level}}",
     "titles": {
       "information": "Informations",
-      "scoreAndRank": "Score et Rang",
+      "scoreAndRank": "Points et rang",
       "statistics": "Statistiques",
       "missions": "Missions",
       "unlock": "$t(app:utilities.unlock)",
@@ -2515,7 +2515,7 @@
       "gems": "Gemmes",
       "campaign": "Campagne",
       "rank": "Classement",
-      "score": "Score",
+      "score": "Points",
       "gloryRank": "Classement de gloire",
       "glory": "Points de gloire",
       "league": "Ligue",
@@ -2685,7 +2685,7 @@
     }
   },
   "inputHints": {
-    "rank": "Son rang au classement des scores.",
+    "rank": "Son rang au classement des points.",
     "range": "Entre {{min}} et {{max}}."
   },
   "archivist": {

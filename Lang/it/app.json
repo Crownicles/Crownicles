@@ -244,7 +244,7 @@
       "fields": {
         "level": "Livello",
         "class": "Classe",
-        "score": "Punteggio",
+        "score": "Punti",
         "createdAt": "Creato il"
       },
       "noAdventure": "Nessun progresso trovato su questo account.",
@@ -1857,7 +1857,7 @@
     "rankings": {
       "title": "Classifiche",
       "types": {
-        "Score": "Punteggio",
+        "Score": "Punti",
         "Glory": "Gloria",
         "Guild": "Gilde"
       },
@@ -2096,9 +2096,9 @@
         "open": "Aperto",
         "closed": "Chiuso"
       },
-      "openHint": "La gilda appare agli avventurieri in cerca di uno stendardo: chi raggiunge il punteggio minimo vi si unisce senza invito.",
+      "openHint": "La gilda appare agli avventurieri in cerca di uno stendardo: chi raggiunge il minimo di punti vi si unisce senza invito.",
       "closedHint": "La gilda resta discreta: vi si entra solo su invito.",
-      "minScore": "Punteggio minimo",
+      "minScore": "Punti minimi",
       "lower": "Abbassa",
       "raise": "Alza",
       "noOffice": "Costruite un ufficio di reclutamento nel dominio della gilda per farla conoscere a tutti gli avventurieri."
@@ -2109,12 +2109,12 @@
       "suggestions": "Suggerimenti",
       "suggested": "Gilde che vi aprono le porte",
       "results": "Gilde il cui nome contiene «{{search}}»",
-      "yourScore": "Il vostro punteggio: {{score}} punti.",
+      "yourScore": "Avete {{score}} punti.",
       "caption": "Livello {{level}} · {{members}}/{{max}} membri · minimo {{minScore}}",
       "join": "Unisciti a {{name}}",
       "blockers": {
         "full": "Questa gilda è al completo.",
-        "minScore": "Il vostro punteggio è ancora troppo basso per questa gilda."
+        "minScore": "Non avete ancora abbastanza punti per questa gilda."
       },
       "noSuggestion": "Per il momento nessuna gilda recluta avventurieri del vostro calibro. Tornate più tardi, o cercate una gilda per nome.",
       "noMatch": "Nessuna gilda che recluta porta questo nome.",
@@ -2290,7 +2290,7 @@
     "stronger": "Il vostro personaggio guadagna esperienza."
   },
   "kingChallenge": {
-    "weeklyScore": "Punteggio della settimana",
+    "weeklyScore": "Punti della settimana",
     "tiersReached": "Livelli superati",
     "scoreProgress": "{{value, number}} / {{max, number}} {emote:unitValues.score}",
     "reset": "Nuova sfida",
@@ -2298,7 +2298,7 @@
     "tiers": "Livelli",
     "tier": "Livello {{tier}}",
     "championTier": "Livello del campione",
-    "championNote": "Il livello del campione richiede un punteggio degno dei migliori avventurieri delle settimane passate.",
+    "championNote": "Il livello del campione richiede un totale di punti degno dei migliori avventurieri delle settimane passate.",
     "tokenRule": "I gettoni di un livello vi vengono versati solo se possedete meno di {{tokenCap}} gettoni.",
     "tokensHeld": "Possedete già {{tokens}} gettoni: scendete sotto {{tokenCap}} per ricevere quelli dei prossimi livelli.",
     "profileTiers": "Livelli superati questa settimana",
@@ -2483,7 +2483,7 @@
     "level": "Livello {{level}}",
     "titles": {
       "information": "Informazioni",
-      "scoreAndRank": "Punteggio e posizione",
+      "scoreAndRank": "Punti e posizione",
       "statistics": "Statistiche",
       "missions": "Missioni",
       "unlock": "$t(app:utilities.unlock)",
@@ -2515,7 +2515,7 @@
       "gems": "Gemme",
       "campaign": "Campagna",
       "rank": "Posizione",
-      "score": "Punteggio",
+      "score": "Punti",
       "gloryRank": "Classifica di gloria",
       "glory": "Punti gloria",
       "league": "Lega",
@@ -2685,7 +2685,7 @@
     }
   },
   "inputHints": {
-    "rank": "La sua posizione nella classifica dei punteggi.",
+    "rank": "La sua posizione nella classifica dei punti.",
     "range": "Tra {{min}} e {{max}}."
   },
   "archivist": {

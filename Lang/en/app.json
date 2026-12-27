@@ -244,7 +244,7 @@
       "fields": {
         "level": "Level",
         "class": "Class",
-        "score": "Score",
+        "score": "Points",
         "createdAt": "Created on"
       },
       "noAdventure": "No progress found on this account.",
@@ -1857,7 +1857,7 @@
     "rankings": {
       "title": "Rankings",
       "types": {
-        "Score": "Score",
+        "Score": "Points",
         "Glory": "Glory",
         "Guild": "Guilds"
       },
@@ -2096,9 +2096,9 @@
         "open": "Open",
         "closed": "Closed"
       },
-      "openHint": "The guild is visible to adventurers in search of a banner: those who reach the minimum score can join without an invitation.",
+      "openHint": "The guild is visible to adventurers in search of a banner: those who reach the minimum points can join without an invitation.",
       "closedHint": "The guild keeps a low profile: it can only be joined by invitation.",
-      "minScore": "Minimum score",
+      "minScore": "Minimum points",
       "lower": "Lower",
       "raise": "Raise",
       "noOffice": "Build a recruitment office in the guild domain to make the guild known to all adventurers."
@@ -2109,12 +2109,12 @@
       "suggestions": "Suggestions",
       "suggested": "Guilds opening their doors to you",
       "results": "Guilds whose name contains “{{search}}”",
-      "yourScore": "Your score: {{score}} points.",
+      "yourScore": "You have {{score}} points.",
       "caption": "Level {{level}} · {{members}}/{{max}} members · minimum {{minScore}}",
       "join": "Join {{name}}",
       "blockers": {
         "full": "This guild is full.",
-        "minScore": "Your score is still too low for this guild."
+        "minScore": "You do not have enough points for this guild yet."
       },
       "noSuggestion": "No guild is recruiting adventurers of your caliber right now. Come back later, or search for a guild by name.",
       "noMatch": "No recruiting guild goes by this name.",
@@ -2290,7 +2290,7 @@
     "stronger": "Your character is growing in experience."
   },
   "kingChallenge": {
-    "weeklyScore": "This week's score",
+    "weeklyScore": "This week's points",
     "tiersReached": "Tiers completed",
     "scoreProgress": "{{value, number}} / {{max, number}} {emote:unitValues.score}",
     "reset": "New challenge",
@@ -2298,7 +2298,7 @@
     "tiers": "Tiers",
     "tier": "Tier {{tier}}",
     "championTier": "Champion's tier",
-    "championNote": "The champion's tier calls for a score worthy of the best adventurers of past weeks.",
+    "championNote": "The champion's tier calls for a total of points worthy of the best adventurers of past weeks.",
     "tokenRule": "You only receive a tier's tokens if you have fewer than {{tokenCap}} tokens.",
     "tokensHeld": "You already have {{tokens}} tokens: drop below {{tokenCap}} to receive those of the next tiers.",
     "profileTiers": "Tiers completed this week",
@@ -2483,7 +2483,7 @@
     "level": "Level {{level}}",
     "titles": {
       "information": "Information",
-      "scoreAndRank": "Score and Rank",
+      "scoreAndRank": "Points and rank",
       "statistics": "Statistics",
       "missions": "Missions",
       "unlock": "$t(app:utilities.unlock)",
@@ -2515,7 +2515,7 @@
       "gems": "Gems",
       "campaign": "Campaign",
       "rank": "Rank",
-      "score": "Score",
+      "score": "Points",
       "gloryRank": "Glory rank",
       "glory": "Glory points",
       "league": "League",
@@ -2685,7 +2685,7 @@
     }
   },
   "inputHints": {
-    "rank": "Their rank on the score board.",
+    "rank": "Their rank on the points board.",
     "range": "Between {{min}} and {{max}}."
   },
   "archivist": {

@@ -244,7 +244,7 @@
       "fields": {
         "level": "Level",
         "class": "Kelas",
-        "score": "Skor",
+        "score": "Poin",
         "createdAt": "Dibuat pada"
       },
       "noAdventure": "Tidak ada progres yang ditemukan di akun ini.",
@@ -1857,7 +1857,7 @@
     "rankings": {
       "title": "Peringkat",
       "types": {
-        "Score": "Skor",
+        "Score": "Poin",
         "Glory": "Kejayaan",
         "Guild": "Guild"
       },
@@ -2096,9 +2096,9 @@
         "open": "Dibuka",
         "closed": "Ditutup"
       },
-      "openHint": "Guild terlihat oleh para petualang yang mencari panji: mereka yang mencapai skor minimum bisa bergabung tanpa undangan.",
+      "openHint": "Guild terlihat oleh para petualang yang mencari panji: mereka yang mencapai poin minimum bisa bergabung tanpa undangan.",
       "closedHint": "Guild tetap tersembunyi: hanya undangan yang memungkinkan seseorang bergabung.",
-      "minScore": "Skor minimum",
+      "minScore": "Poin minimum",
       "lower": "Turunkan",
       "raise": "Naikkan",
       "noOffice": "Bangun kantor perekrutan di wilayah guild untuk memperkenalkannya kepada semua petualang."
@@ -2109,12 +2109,12 @@
       "suggestions": "Saran",
       "suggested": "Guild yang membuka pintunya untukmu",
       "results": "Guild yang namanya mengandung \"{{search}}\"",
-      "yourScore": "Skormu: {{score}} poin.",
+      "yourScore": "Kamu punya {{score}} poin.",
       "caption": "Level {{level}} · {{members}}/{{max}} anggota · minimal {{minScore}}",
       "join": "Gabung dengan {{name}}",
       "blockers": {
         "full": "Guild ini sudah penuh.",
-        "minScore": "Skormu masih terlalu rendah untuk guild ini."
+        "minScore": "Poinmu belum cukup untuk guild ini."
       },
       "noSuggestion": "Saat ini tidak ada guild yang merekrut petualang sekelasmu. Kembalilah nanti, atau cari guild berdasarkan namanya.",
       "noMatch": "Tidak ada guild perekrut dengan nama ini.",
@@ -2290,7 +2290,7 @@
     "stronger": "Karaktermu makin berpengalaman."
   },
   "kingChallenge": {
-    "weeklyScore": "Skor minggu ini",
+    "weeklyScore": "Poin minggu ini",
     "tiersReached": "Tingkat dituntaskan",
     "scoreProgress": "{{value, number}} / {{max, number}} {emote:unitValues.score}",
     "reset": "Tantangan baru",
@@ -2298,7 +2298,7 @@
     "tiers": "Tingkat",
     "tier": "Tingkat {{tier}}",
     "championTier": "Tingkat sang juara",
-    "championNote": "Tingkat sang juara menanti skor yang setara dengan para petualang terbaik di minggu-minggu lalu.",
+    "championNote": "Tingkat sang juara menanti jumlah poin yang setara dengan para petualang terbaik di minggu-minggu lalu.",
     "tokenRule": "Token dari suatu tingkat hanya diberikan jika kamu memiliki kurang dari {{tokenCap}} token.",
     "tokensHeld": "Kamu sudah punya {{tokens}} token: turunkan hingga di bawah {{tokenCap}} untuk menerima token dari tingkat berikutnya.",
     "profileTiers": "Tingkat yang dituntaskan minggu ini",
@@ -2483,7 +2483,7 @@
     "level": "Level {{level}}",
     "titles": {
       "information": "Informasi",
-      "scoreAndRank": "Skor dan Peringkat",
+      "scoreAndRank": "Poin dan Peringkat",
       "statistics": "Statistik",
       "missions": "Misi",
       "unlock": "$t(app:utilities.unlock)",
@@ -2515,7 +2515,7 @@
       "gems": "Permata",
       "campaign": "Kampanye",
       "rank": "Peringkat",
-      "score": "Skor",
+      "score": "Poin",
       "gloryRank": "Peringkat kejayaan",
       "glory": "Poin kejayaan",
       "league": "Liga",
@@ -2685,7 +2685,7 @@
     }
   },
   "inputHints": {
-    "rank": "Posisinya di peringkat skor.",
+    "rank": "Posisinya di peringkat poin.",
     "range": "Antara {{min}} dan {{max}}."
   },
   "archivist": {

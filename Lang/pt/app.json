@@ -244,7 +244,7 @@
       "fields": {
         "level": "Nível",
         "class": "Classe",
-        "score": "Pontuação",
+        "score": "Pontos",
         "createdAt": "Criada em"
       },
       "noAdventure": "Nenhum progresso encontrado nesta conta.",
@@ -1857,7 +1857,7 @@
     "rankings": {
       "title": "Classificações",
       "types": {
-        "Score": "Pontuação",
+        "Score": "Pontos",
         "Glory": "Glória",
         "Guild": "Guildas"
       },
@@ -2096,9 +2096,9 @@
         "open": "Aberto",
         "closed": "Fechado"
       },
-      "openHint": "A guilda aparece para os aventureiros em busca de um estandarte: os que atingem a pontuação mínima entram sem convite.",
+      "openHint": "A guilda aparece para os aventureiros em busca de um estandarte: os que atingem o mínimo de pontos entram sem convite.",
       "closedHint": "A guilda permanece discreta: só um convite permite entrar nela.",
-      "minScore": "Pontuação mínima",
+      "minScore": "Pontos mínimos",
       "lower": "Diminuir",
       "raise": "Aumentar",
       "noOffice": "Construa um escritório de recrutamento no domínio da guilda para divulgá-la a todos os aventureiros."
@@ -2109,12 +2109,12 @@
       "suggestions": "Sugestões",
       "suggested": "Guildas que abrem as portas para você",
       "results": "Guildas cujo nome contém “{{search}}”",
-      "yourScore": "Sua pontuação: {{score}} pontos.",
+      "yourScore": "Você tem {{score}} pontos.",
       "caption": "Nível {{level}} · {{members}}/{{max}} membros · mínimo {{minScore}}",
       "join": "Entrar em {{name}}",
       "blockers": {
         "full": "Esta guilda está cheia.",
-        "minScore": "Sua pontuação ainda é baixa demais para esta guilda."
+        "minScore": "Você ainda não tem pontos suficientes para esta guilda."
       },
       "noSuggestion": "No momento, nenhuma guilda está recrutando aventureiros do seu calibre. Volte mais tarde ou procure uma guilda pelo nome.",
       "noMatch": "Nenhuma guilda que esteja recrutando tem este nome.",
@@ -2290,7 +2290,7 @@
     "stronger": "Seu personagem ganha experiência."
   },
   "kingChallenge": {
-    "weeklyScore": "Pontuação da semana",
+    "weeklyScore": "Pontos da semana",
     "tiersReached": "Níveis superados",
     "scoreProgress": "{{value, number}} / {{max, number}} {emote:unitValues.score}",
     "reset": "Novo desafio",
@@ -2298,7 +2298,7 @@
     "tiers": "Níveis",
     "tier": "Nível {{tier}}",
     "championTier": "Nível do campeão",
-    "championNote": "O nível do campeão exige uma pontuação digna dos melhores aventureiros das semanas anteriores.",
+    "championNote": "O nível do campeão exige um total de pontos digno dos melhores aventureiros das semanas anteriores.",
     "tokenRule": "As fichas de um nível só são entregues a você se você tiver menos de {{tokenCap}} fichas.",
     "tokensHeld": "Você já tem {{tokens}} fichas: fique abaixo de {{tokenCap}} para receber as dos próximos níveis.",
     "profileTiers": "Níveis superados esta semana",
@@ -2483,7 +2483,7 @@
     "level": "Nível {{level}}",
     "titles": {
       "information": "Informações",
-      "scoreAndRank": "Pontuação e classificação",
+      "scoreAndRank": "Pontos e classificação",
       "statistics": "Estatísticas",
       "missions": "Missões",
       "unlock": "$t(app:utilities.unlock)",
@@ -2515,7 +2515,7 @@
       "gems": "Gemas",
       "campaign": "Campanha",
       "rank": "Posição",
-      "score": "Pontuação",
+      "score": "Pontos",
       "gloryRank": "Classificação de glória",
       "glory": "Pontos de glória",
       "league": "Liga",
@@ -2685,7 +2685,7 @@
     }
   },
   "inputHints": {
-    "rank": "A posição do jogador na classificação de pontuação.",
+    "rank": "A posição do jogador na classificação de pontos.",
     "range": "Entre {{min}} e {{max}}."
   },
   "archivist": {

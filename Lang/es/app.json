@@ -244,7 +244,7 @@
       "fields": {
         "level": "Nivel",
         "class": "Clase",
-        "score": "Puntuación",
+        "score": "Puntos",
         "createdAt": "Creada el"
       },
       "noAdventure": "No se ha encontrado ningún progreso en esta cuenta.",
@@ -1857,7 +1857,7 @@
     "rankings": {
       "title": "Clasificaciones",
       "types": {
-        "Score": "Puntuación",
+        "Score": "Puntos",
         "Glory": "Gloria",
         "Guild": "Gremios"
       },
@@ -2096,9 +2096,9 @@
         "open": "Abierto",
         "closed": "Cerrado"
       },
-      "openHint": "El gremio aparece ante los aventureros en busca de un estandarte: quienes alcanzan la puntuación mínima se unen sin invitación.",
+      "openHint": "El gremio aparece ante los aventureros en busca de un estandarte: quienes alcanzan el mínimo de puntos se unen sin invitación.",
       "closedHint": "El gremio se mantiene discreto: solo se puede entrar con invitación.",
-      "minScore": "Puntuación mínima",
+      "minScore": "Puntos mínimos",
       "lower": "Bajar",
       "raise": "Subir",
       "noOffice": "Construye una oficina de reclutamiento en el dominio del gremio para darlo a conocer a todos los aventureros."
@@ -2109,12 +2109,12 @@
       "suggestions": "Sugerencias",
       "suggested": "Gremios que te abren sus puertas",
       "results": "Gremios cuyo nombre contiene «{{search}}»",
-      "yourScore": "Tu puntuación: {{score}} puntos.",
+      "yourScore": "Tienes {{score}} puntos.",
       "caption": "Nivel {{level}} · {{members}}/{{max}} miembros · mínimo {{minScore}}",
       "join": "Unirse a {{name}}",
       "blockers": {
         "full": "Este gremio está completo.",
-        "minScore": "Tu puntuación aún es demasiado baja para este gremio."
+        "minScore": "Aún no tienes suficientes puntos para este gremio."
       },
       "noSuggestion": "Ningún gremio recluta aventureros de tu talla por el momento. Vuelve más tarde o busca un gremio por su nombre.",
       "noMatch": "Ningún gremio que reclute lleva ese nombre.",
@@ -2290,7 +2290,7 @@
     "stronger": "Tu personaje gana experiencia."
   },
   "kingChallenge": {
-    "weeklyScore": "Puntuación de la semana",
+    "weeklyScore": "Puntos de la semana",
     "tiersReached": "Niveles superados",
     "scoreProgress": "{{value, number}} / {{max, number}} {emote:unitValues.score}",
     "reset": "Nuevo desafío",
@@ -2298,7 +2298,7 @@
     "tiers": "Niveles",
     "tier": "Nivel {{tier}}",
     "championTier": "Nivel del campeón",
-    "championNote": "El nivel del campeón exige una puntuación digna de los mejores aventureros de las semanas anteriores.",
+    "championNote": "El nivel del campeón exige un total de puntos digno de los mejores aventureros de las semanas anteriores.",
     "tokenRule": "Las fichas de un nivel solo se te entregan si tienes menos de {{tokenCap}} fichas.",
     "tokensHeld": "Ya tienes {{tokens}} fichas: baja de {{tokenCap}} para recibir las de los próximos niveles.",
     "profileTiers": "Niveles superados esta semana",
@@ -2483,7 +2483,7 @@
     "level": "Nivel {{level}}",
     "titles": {
       "information": "Información",
-      "scoreAndRank": "Puntuación y puesto",
+      "scoreAndRank": "Puntos y puesto",
       "statistics": "Estadísticas",
       "missions": "Misiones",
       "unlock": "$t(app:utilities.unlock)",
@@ -2515,7 +2515,7 @@
       "gems": "Gemas",
       "campaign": "Campaña",
       "rank": "Puesto",
-      "score": "Puntuación",
+      "score": "Puntos",
       "gloryRank": "Clasificación de gloria",
       "glory": "Puntos de gloria",
       "league": "Liga",
@@ -2685,7 +2685,7 @@
     }
   },
   "inputHints": {
-    "rank": "Su puesto en la clasificación de puntuación.",
+    "rank": "Su puesto en la clasificación de puntos.",
     "range": "Entre {{min}} y {{max}}."
   },
   "archivist": {
