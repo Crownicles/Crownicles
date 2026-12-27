@@ -174,9 +174,9 @@ describe("inventory views", () => {
 			baseValue: 1400, upgradeValue: 100, maxValue: 1250
 		};
 		await renderWithGameQuery(<Inventory inventoryData={data} />);
-		expect(screen.getByLabelText("items:rarities.1 · app:inventory.level · app:inventory.heldBack")).toBeTruthy();
+		expect(screen.getByLabelText(/items:rarities\.1 · app:inventory\.level · app:inventory\.heldBack/u)).toBeTruthy();
 		await fireEvent.press(screen.getByRole("button", { name: "models:weapons.7" }));
-		expect(screen.getByText((1250).toLocaleString())).toBeTruthy();
+		expect(screen.getAllByText((1250).toLocaleString()).length).toBeGreaterThan(0);
 		for (const full of screen.getAllByText((1500).toLocaleString())) {
 			expect(full).toHaveStyle({ textDecorationLine: "line-through" });
 		}

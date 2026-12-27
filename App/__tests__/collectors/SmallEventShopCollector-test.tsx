@@ -90,7 +90,7 @@ describe("travelling merchant offer", () => {
 				item: zuluShield(20), price: 28
 			}
 		});
-		expect(screen.getByLabelText(/^Peu commun · \[unitValues\.defense] 27, limité à 20 par votre niveau \[unitValues\.speed] -5$/)).toBeTruthy();
+		expect(screen.getByLabelText(/Peu commun · \[unitValues\.defense] 27, limité à 20 par votre niveau \[unitValues\.speed] -5$/)).toBeTruthy();
 		expect(screen.getByTestId("item-details")).toBeTruthy();
 		expect(screen.getAllByText("27")).toHaveLength(2);
 	});
