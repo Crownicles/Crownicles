@@ -854,7 +854,8 @@
         "homeBed": "{emote:city.homeUpgrades.bed} your bed $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
       },
       "oneHitTitle": "Caution",
-      "oneHit": "{emote:unitValues.lostHealth} A single violent blow could knock you out."
+      "oneHit": "{emote:unitValues.lostHealth} A single violent blow could knock you out.",
+      "oneHitWithHeals": "$t(commands:report.healthAlert.oneHit) Healing is within your reach:\n{{heals}}"
     },
     "debt": {
       "title": "Debt at the notary's office",
@@ -1343,9 +1344,9 @@
         "moveHomeDescriptionWithRent": "Congratulations! You have successfully moved into a new home in this city. You spent **{{cost}} {emote:unitValues.money}** for this transfer, of which **{{rentDeducted}} {emote:unitValues.money}** was deducted thanks to the rent from your old lodging. Enjoy your new home!",
         "apartmentNotary": {
           "sectionTitle": "{emote:city.apartmentNotary.menu} The notary leafs through his great register of lodgings.",
-          "forSaleDescription": "{emote:city.apartmentNotary.buy} A lodging for sale in this city for **{{price}} {emote:unitValues.money}**. Once it is yours, it will serve as a base if your house is far away, or earn you rent if you already have a home nearby.",
+          "forSaleDescription": "{emote:city.apartmentNotary.buy} A lodging for sale in this city for **{{price}} {emote:unitValues.money}**. Once it's yours, it will serve as a pied-à-terre if your home is in another city, or it will be rented out and earn you an income if your home is in this city.",
           "buyNotEnoughMoney": "{emote:city.apartmentNotary.buy} A lodging is for sale in this city for **{{cost}} {emote:unitValues.money}**, but your purse is **{{missingMoney}} {emote:unitValues.money}** short.",
-          "buyConfirmDescription": "{emote:collectors.warning} This confirmation will buy this lodging for **{{price}} {emote:unitValues.money}**. It will serve as a base in this city, or generate rent if your house is already nearby.",
+          "buyConfirmDescription": "{emote:collectors.warning} Confirming will buy this lodging for **{{price}} {emote:unitValues.money}**. It will serve as a pied-à-terre if your home is in another city, or generate an income if your home is in this city.",
           "buyButtonLabel": "Acquire this lodging",
           "ownedHeader": "{emote:city.apartmentNotary.menu} **Your lodgings** ({{count}}):",
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** — occupied, **{{rent}} {emote:unitValues.money}** of rent accumulated.",
@@ -1724,8 +1725,8 @@
       "boughtTitle": "{{pseudo}}, deal done!",
       "boughtDescription_one": "{emote:unitValues.token} The merchant hands you **{{count}} token** and pockets your gold with a satisfied smile.\n\nUse {command:report} to resume your journey.",
       "boughtDescription_other": "{emote:unitValues.token} The merchant hands you **{{count}} tokens** and pockets your gold with a satisfied smile.\n\nUse {command:report} to resume your journey.",
-      "tooMuchTitle": "{{pseudo}}, sorry merchant",
-      "tooMuchDescription": "{emote:collectors.warning} The merchant shrugs: you have already acquired all the tokens he could sell you for now. Come back later.",
+      "tooMuchTitle": "{{pseudo}}, stock cleaned out!",
+      "tooMuchDescription": "{emote:unitValues.token} The merchant has nothing left to sell you for now. He heads off to refill his satchels, a smile on his face: your paths will cross again soon.",
       "fullTitle": "{{pseudo}}, full pouch",
       "fullDescription": "{emote:unitValues.token} Your pockets are already overflowing with tokens: the merchant refuses to sell you any more.",
       "refuseTitle": "{{pseudo}}, deal declined",
@@ -1919,7 +1920,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} \"Fortune of the kingdom\" Badge",
-        "info": "You will receive the badge automatically after payment. For more information on badges, see {command:badges}.\n\n{emote:unitValues.gem} **Today's gem rate**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per gem at the Royal Market."
+        "info": "You will receive the badge automatically after payment. For more information on badges, see {command:badges}.\n\n{emote:unitValues.gem} **Today's gem rate**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} for {{gemsAmount, number}} gems at the Royal Market."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} New inventory slot",
@@ -2433,7 +2434,7 @@
       },
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} \"Quest Master\" badge",
-        "info": "You will receive the badge within hours following the payment. For more information about badges, use the {command:help} command."
+        "info": "You will receive the badge within a few hours of payment. For more information on badges, see {command:badges}."
       },
       "remedyHerbalTea": {
         "name": "{emote:potions.98} $t(models:potions.98)"
@@ -2963,7 +2964,8 @@
       "attacker": "{emote:unitValues.attack} | **Attacker: {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Defender: {{pseudo}}**\n",
       "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}",
-      "affectedStat": " {emote:effects.{{affectionId}}}"
+      "affectedStat": " {emote:effects.{{affectionId}}}",
+      "alteration": "\n{emote:fightActions.{{alteration}}} **$t(models:fight_actions.{{alteration}}.stateName)**: $t(models:fight_actions.{{alteration}}.stateEffect)"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} and {{player2}} end their fight on a tie!**\n\n",
@@ -3454,7 +3456,7 @@
     "guildStorageEmpty": "Your guild's food storage is empty. Restock your guild in town with {command:report}.",
     "situationChanged": "Your pet changed while you were feeding it. Please try again.",
     "cancelled": "Feeding canceled!",
-    "resultTitle": "{{pseudo}}, feeding done!",
+    "resultTitle": "{{pseudo}}, dinner is served!",
     "result": {
       "happy": "Your pet is full and seems happy!",
       "veryHappy": "Your pet is full and looks very happy!",

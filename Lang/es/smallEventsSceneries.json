@@ -417,11 +417,11 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "Al rodear un bosquecillo, un hombre vestido completamente de negro te ataca, probablemente para robarte el dinero. $t(smallEvents:gear.draw.{{weaponLook}}) y consigues neutralizarlo.",
-        "Mientras caminas junto a un pequeño arroyo, un perro callejero se te echa encima. Logras librarte de él tras unos minutos de forcejeo."
+        "al rodear un bosquecillo, un hombre vestido completamente de negro te ataca, probablemente para robarte el dinero. $t(smallEvents:gear.draw.{{weaponLook}}) y consigues neutralizarlo.",
+        "mientras caminas junto a un pequeño arroyo, un perro callejero se te echa encima. Logras librarte de él tras unos minutos de forcejeo."
       ],
       "mountain": [
-        "Mientras caminas junto a un pequeño arroyo, un perro callejero se te echa encima. Logras librarte de él tras unos minutos de forcejeo.",
+        "mientras caminas junto a un pequeño arroyo, un perro callejero se te echa encima. Logras librarte de él tras unos minutos de forcejeo.",
         "una cabra te corta el sendero y baja los cuernos. Le plantas cara un buen rato, y al final te deja pasar."
       ],
       "desert": [
@@ -434,10 +434,10 @@
         "un saqueador se te echa encima desde lo alto de un viejo muro. Das un paso a un lado, y el suelo se encarga del resto."
       ],
       "plains": [
-        "Al rodear un bosquecillo, un hombre vestido completamente de negro te ataca, probablemente para robarte el dinero. $t(smallEvents:gear.draw.{{weaponLook}}) y consigues neutralizarlo."
+        "al rodear un bosquecillo, un hombre vestido completamente de negro te ataca, probablemente para robarte el dinero. $t(smallEvents:gear.draw.{{weaponLook}}) y consigues neutralizarlo."
       ],
       "coast": [
-        "Mientras caminas junto a un pequeño arroyo, un perro callejero se te echa encima. Logras librarte de él tras unos minutos de forcejeo."
+        "mientras caminas junto a un pequeño arroyo, un perro callejero se te echa encima. Logras librarte de él tras unos minutos de forcejeo."
       ],
       "settlement": [
         "un ladrón huye con la cesta de una anciana. Le cortas el paso, y la anciana recupera sus huevos, con solo uno roto."
@@ -1027,12 +1027,12 @@
       },
       "loseTime_m": {
         "settlement": [
-          "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes **{{amountDisplay}}** :clock2: por el camino."
+          "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes **{{amountDisplay}}** {emote:clocks.10} por el camino."
         ]
       },
       "loseTime_f": {
         "settlement": [
-          "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes **{{amountDisplay}}** :clock2: por el camino."
+          "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes **{{amountDisplay}}** {emote:clocks.10} por el camino."
         ]
       },
       "loseLove_m": {

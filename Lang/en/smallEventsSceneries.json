@@ -417,11 +417,11 @@
   "winPersonalXP": {
     "stories": {
       "forest": [
-        "At the bend in a grove, a man dressed entirely in black attacks you, probably to rob you of your money. $t(smallEvents:gear.draw.{{weaponLook}}) and manage to neutralize him.",
-        "As you walk along a small stream, a stray dog jumps out at you. After a few minutes' struggle, you manage to get rid of it."
+        "at the bend in a grove, a man dressed entirely in black attacks you, probably to rob you of your money. $t(smallEvents:gear.draw.{{weaponLook}}) and manage to neutralize him.",
+        "as you walk along a small stream, a stray dog jumps out at you. After a few minutes' struggle, you manage to get rid of it."
       ],
       "mountain": [
-        "As you walk along a small stream, a stray dog jumps out at you. After a few minutes' struggle, you manage to get rid of it.",
+        "as you walk along a small stream, a stray dog jumps out at you. After a few minutes' struggle, you manage to get rid of it.",
         "a goat blocks the path and lowers its horns. You stand up to it for a long while, and it finally lets you through."
       ],
       "desert": [
@@ -434,10 +434,10 @@
         "a looter jumps at you from the top of an old wall. You step aside, and the ground takes care of the rest."
       ],
       "plains": [
-        "At the bend in a grove, a man dressed entirely in black attacks you, probably to rob you of your money. $t(smallEvents:gear.draw.{{weaponLook}}) and manage to neutralize him."
+        "at the bend in a grove, a man dressed entirely in black attacks you, probably to rob you of your money. $t(smallEvents:gear.draw.{{weaponLook}}) and manage to neutralize him."
       ],
       "coast": [
-        "As you walk along a small stream, a stray dog jumps out at you. After a few minutes' struggle, you manage to get rid of it."
+        "as you walk along a small stream, a stray dog jumps out at you. After a few minutes' struggle, you manage to get rid of it."
       ],
       "settlement": [
         "a thief is running away with an old lady's basket. You block his path, and the old lady gets her eggs back, only one of which is broken."
@@ -1027,12 +1027,12 @@
       },
       "loseTime_m": {
         "settlement": [
-          "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers are frightened of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** :clock2: along the way."
+          "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers are frightened of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** {emote:clocks.10} along the way."
         ]
       },
       "loseTime_f": {
         "settlement": [
-          "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers are frightened of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** :clock2: along the way."
+          "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers are frightened of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** {emote:clocks.10} along the way."
         ]
       },
       "loseLove_m": {

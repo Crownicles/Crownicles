@@ -854,7 +854,8 @@
         "homeBed": "{emote:city.homeUpgrades.bed} Ihr Bett $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
       },
       "oneHitTitle": "Vorsicht",
-      "oneHit": "{emote:unitValues.lostHealth} Ein einziger heftiger Schlag könnte Sie k. o. schlagen."
+      "oneHit": "{emote:unitValues.lostHealth} Ein einziger heftiger Schlag könnte Sie k. o. schlagen.",
+      "oneHitWithHeals": "$t(commands:report.healthAlert.oneHit) Heilung ist in Ihrer Reichweite:\n{{heals}}"
     },
     "debt": {
       "title": "Schulden beim Notar",
@@ -1343,9 +1344,9 @@
         "moveHomeDescriptionWithRent": "Herzlichen Glückwunsch! Sie sind erfolgreich in ein neues Haus in dieser Stadt umgezogen. Sie haben **{{cost}} {emote:unitValues.money}** für den Umzug ausgegeben, wovon **{{rentDeducted}} {emote:unitValues.money}** dank der Miete Ihrer früheren Unterkunft abgezogen wurden. Viel Freude an Ihrem neuen Zuhause!",
         "apartmentNotary": {
           "sectionTitle": "{emote:city.apartmentNotary.menu} Der Notar blättert in seinem großen Register der Unterkünfte.",
-          "forSaleDescription": "{emote:city.apartmentNotary.buy} In dieser Stadt steht eine Unterkunft für **{{price}} {emote:unitValues.money}** zum Verkauf. Sobald sie Ihnen gehört, dient sie Ihnen als Anlaufstelle, wenn Ihr Haus weit entfernt ist, oder bringt Ihnen Miete ein, wenn Sie bereits ein Haus in der Nähe haben.",
+          "forSaleDescription": "{emote:city.apartmentNotary.buy} Eine Wohnung in dieser Stadt steht für **{{price}} {emote:unitValues.money}** zum Verkauf. Sobald sie Ihnen gehört, dient sie Ihnen als Zweitwohnsitz, wenn Ihr Haus in einer anderen Stadt steht. Steht Ihr Haus in dieser Stadt, wird sie vermietet und bringt Ihnen Mieteinnahmen ein.",
           "buyNotEnoughMoney": "{emote:city.apartmentNotary.buy} In dieser Stadt steht eine Unterkunft für **{{cost}} {emote:unitValues.money}** zum Verkauf, aber Ihrem Geldbeutel fehlen **{{missingMoney}} {emote:unitValues.money}**.",
-          "buyConfirmDescription": "{emote:collectors.warning} Mit dieser Bestätigung kaufen Sie diese Unterkunft für **{{price}} {emote:unitValues.money}**. Sie dient Ihnen als Anlaufstelle in dieser Stadt oder bringt Miete ein, wenn Ihr Haus bereits in der Nähe ist.",
+          "buyConfirmDescription": "{emote:collectors.warning} Mit dieser Bestätigung kaufen Sie diese Wohnung für **{{price}} {emote:unitValues.money}**. Sie dient als Zweitwohnsitz, wenn Ihr Haus in einer anderen Stadt steht, oder bringt Mieteinnahmen ein, wenn Ihr Haus in dieser Stadt steht.",
           "buyButtonLabel": "Diese Unterkunft erwerben",
           "ownedHeader": "{emote:city.apartmentNotary.menu} **Ihre Unterkünfte** ({{count}}):",
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** - belegt, **{{rent}} {emote:unitValues.money}** aufgelaufene Miete.",
@@ -1724,8 +1725,8 @@
       "boughtTitle": "{{pseudo}}, Kauf abgeschlossen!",
       "boughtDescription_one": "{emote:unitValues.token} Der Händler übergibt Ihnen **{{count}} Token** und steckt Ihr Gold mit einem zufriedenen Lächeln ein.\n\nVerwenden Sie {command:report}, um Ihre Reise fortzusetzen.",
       "boughtDescription_other": "{emote:unitValues.token} Der Händler händigt Ihnen **{{count}} Token** aus und steckt Ihr Gold mit einem zufriedenen Lächeln ein.\n\nVerwenden Sie {command:report}, um Ihre Reise fortzusetzen.",
-      "tooMuchTitle": "{{pseudo}}, der Händler bedauert",
-      "tooMuchDescription": "{emote:collectors.warning} Der Händler zuckt mit den Schultern: Sie haben bereits alle Token erworben, die er Ihnen derzeit überlassen kann. Kommen Sie später wieder.",
+      "tooMuchTitle": "{{pseudo}}, Vorrat leergekauft!",
+      "tooMuchDescription": "{emote:unitValues.token} Der Händler kann Ihnen im Moment nichts mehr überlassen. Mit einem Lächeln auf den Lippen zieht er los, um seine Taschen wieder zu füllen: Ihre Wege werden sich bald wieder kreuzen.",
       "fullTitle": "{{pseudo}}, der Beutel ist voll",
       "fullDescription": "{emote:unitValues.token} Ihre Taschen quellen bereits vor Token über: Der Händler will Ihnen keine weiteren verkaufen.",
       "refuseTitle": "{{pseudo}}, Handel abgelehnt",
@@ -1919,7 +1920,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} Abzeichen „Vermögen des Königreichs“",
-        "info": "Sie erhalten das Abzeichen automatisch nach der Bezahlung. Weitere Informationen zu Abzeichen erhalten Sie über {command:badges}.\n\n{emote:unitValues.gem} **Heutiger Edelsteinkurs**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} pro Edelstein auf dem Königlichen Markt."
+        "info": "Sie erhalten das Abzeichen automatisch nach der Bezahlung. Weitere Informationen zu Abzeichen erhalten Sie über {command:badges}.\n\n{emote:unitValues.gem} **Heutiger Edelsteinkurs**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} für {{gemsAmount, number}} Edelsteine auf dem Königlichen Markt."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Neuer Inventarplatz",
@@ -2433,7 +2434,7 @@
       },
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Abzeichen \"Questmeister\"",
-        "info": "Sie erhalten das Abzeichen innerhalb weniger Stunden nach der Zahlung. Weitere Informationen über Abzeichen erhalten Sie mit dem Befehl {command:help}."
+        "info": "Sie erhalten das Abzeichen innerhalb weniger Stunden nach der Zahlung. Weitere Informationen über Abzeichen erhalten Sie über {command:badges}."
       },
       "remedyHerbalTea": {
         "name": "{emote:potions.98} $t(models:potions.98)"
@@ -2963,7 +2964,8 @@
       "attacker": "{emote:unitValues.attack} | **Angreifer: {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Verteidiger: {{pseudo}}**\n",
       "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}",
-      "affectedStat": " {emote:effects.{{affectionId}}}"
+      "affectedStat": " {emote:effects.{{affectionId}}}",
+      "alteration": "\n{emote:fightActions.{{alteration}}} **$t(models:fight_actions.{{alteration}}.stateName)**: $t(models:fight_actions.{{alteration}}.stateEffect)"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} und {{player2}} beenden ihren Kampf mit einem Unentschieden!**\n\n",
@@ -3454,7 +3456,7 @@
     "guildStorageEmpty": "Das Nahrungslager Ihrer Gilde ist leer. Füllen Sie die Vorräte Ihrer Gilde in der Stadt mit {command:report} auf.",
     "situationChanged": "Ihr Begleiter hat sich verändert, während Sie ihn gefüttert haben. Bitte versuchen Sie es erneut.",
     "cancelled": "Fütterung abgebrochen!",
-    "resultTitle": "{{pseudo}}, Fütterung durchgeführt!",
+    "resultTitle": "{{pseudo}}, es ist angerichtet!",
     "result": {
       "happy": "Ihr Begleiter ist satt und scheint glücklich zu sein!",
       "veryHappy": "Ihr Begleiter ist satt und scheint sehr glücklich zu sein!",

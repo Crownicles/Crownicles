@@ -158,22 +158,22 @@
     "fearful": "{emote:effects.{{affectionId}}} Schon beim Anblick des schaukelnden Schiffes krampft sich Ihr Magen zusammen: Sie trauen sich nicht an Bord."
   },
   "lottery": {
-    "intro": "Sie begegnen einem Mann, der Sie anspricht. Neugierig bleiben Sie stehen. Er lädt Sie zu einem Glücksspiel ein, das er selbst erfunden hat. Sie können zwischen mehreren Gewinnstufen wählen.",
+    "intro": "Am Wegesrand schüttelt ein Mann Würfel in einem Becher und lädt Sie ein, Ihr Glück zu versuchen. Um die kleine Belohnung spielen Sie mit einem einzigen Wurf, und das kostenlos. Bei der mittleren und der großen dauert die Partie viel länger. Der Mann warnt Sie auch, dass die große Sie Geld kosten kann.",
     "easy": {
-      "success": "Sie nehmen teil und schaffen es, einen Preis zu gewinnen, den der Mann Ihnen überreicht, bevor er geht.",
-      "fail": "Sie verlieren beim Spiel des Mannes. Die Teilnahme war jedoch kostenlos. Sie beschließen daher, Ihre Reise fortzusetzen."
+      "success": "Sie werfen die Würfel, und gleich der erste Wurf ist der richtige.",
+      "fail": "Sie werfen die Würfel, und es kommt nichts Gutes dabei heraus. Wenigstens war die Partie kostenlos."
     },
     "medium": {
-      "success": "Sie versuchen Ihr Glück und gewinnen das Spiel. Der Mann belohnt Sie angemessen. Allerdings verlieren Sie **{{lostTimeDisplay}} :clock2:**.",
-      "fail": "Sie nehmen am Spiel des Mannes teil. Sie gewinnen jedoch nicht und ziehen weiter in der Hoffnung, beim nächsten Mal mehr Glück zu haben. Durch die Teilnahme an der Lotterie haben Sie **{{lostTimeDisplay}} :clock2:** verloren."
+      "success": "Die Partie ist knapp, aber Ihr letzter Wurf macht den Unterschied. Sie haben **{{lostTimeDisplay}} {emote:clocks.10}** lang gespielt.",
+      "fail": "Sie führen fast die ganze Partie, dann überholt der Mann Sie beim letzten Wurf. Sie haben **{{lostTimeDisplay}} {emote:clocks.10}** lang gespielt."
     },
     "hard": {
-      "success": "Sie gewinnen beim Spiel des Mannes. Dafür belohnt er Sie großzügig. Allerdings verlieren Sie **{{lostTimeDisplay}} :clock2:**.",
-      "fail": "Sie nutzen Ihre Chance. Leider gewinnen Sie nicht, vielleicht haben Sie beim nächsten Mal mehr Glück. Durch die Teilnahme an der Lotterie haben Sie **{{lostTimeDisplay}} :clock2:** verloren.",
-      "failWithMalus": "Sie setzen beim Spiel des Mannes rund hundert Münzen ein. Sie verlieren jedoch und ziehen niedergeschlagen weiter, weil Sie **{{money, number}}** {emote:unitValues.lostMoney} verloren haben. Durch die Teilnahme an der Lotterie haben Sie außerdem **{{lostTimeDisplay}} :clock2:** verloren."
+      "success": "Wurf folgt auf Wurf, und der Mann traut seinen Augen nicht: Sie räumen den Hauptgewinn ab! Sie haben **{{lostTimeDisplay}} {emote:clocks.10}** lang gespielt.",
+      "fail": "Der Mann gewinnt die Partie, verlangt aber nichts von Ihnen. Sie haben **{{lostTimeDisplay}} {emote:clocks.10}** lang gespielt.",
+      "failWithMalus": "Der Mann gewinnt die Partie und verlangt **{{money, number}}** {emote:unitValues.lostMoney} von Ihnen. Sie haben **{{lostTimeDisplay}} {emote:clocks.10}** lang gespielt."
     },
-    "poor": "Sie versuchen, die Aufmerksamkeit des Mannes auszutricksen, und setzen eine hohe Summe. Zu Ihrem Pech zweifelt der Händler an Ihrer Ehrlichkeit, und da Sie keinerlei Reichtum nachweisen können, werden Sie unsanft fortgejagt.",
-    "end": "Ohne der Person weitere Beachtung zu schenken, setzen Sie Ihren Weg fort.",
+    "poor": "Sie möchten um die große Belohnung spielen. Der Mann sieht Ihren fast leeren Geldbeutel, begreift, dass Sie nicht zahlen könnten, und jagt Sie fort.",
+    "end": "Sie überlassen den Mann seinen Würfeln und setzen Ihren Weg fort.",
     "rewardTypeText": {
       "xp": " Sie haben **{{reward, number}} {emote:unitValues.xp}** gewonnen.",
       "money": " Sie haben **{{reward, number}} {emote:unitValues.money}** gewonnen!",
@@ -227,7 +227,7 @@
     "penalties": {
       "health": "Ihre lauwarme Antwort kühlt seinen Enthusiasmus sofort ab. Enttäuscht wendet er sich abrupt von Ihnen ab. Als Sie sich selbst abwenden, stolpern Sie über einen Stein und verletzen sich **{{amount, number}} {emote:unitValues.lostHealth}**.",
       "money": "Verärgert über Ihr mangelndes Staunen verlangt er von Ihnen einen Obolus \"für den Unterhalt der heiligen Öfen und den Ruhm der Handwerker\". Um den lästigen Mann loszuwerden, geben Sie ihm schließlich widerwillig **{{amount, number}} {emote:unitValues.lostMoney}**.",
-      "time": "Der Fremde weigert sich hartnäckig, Sie gehen zu lassen, ohne Ihnen jedes Wunder der Stadt im Detail vor Augen geführt zu haben. Seine endlose Schwärmerei hält Sie **{{amountDisplay}} :clock2:** auf."
+      "time": "Der Fremde weigert sich hartnäckig, Sie gehen zu lassen, ohne Ihnen jedes Wunder der Stadt im Detail vor Augen geführt zu haben. Seine endlose Schwärmerei hält Sie **{{amountDisplay}} {emote:clocks.10}** auf."
     },
     "failureFallback": "Der Fremde verbeugt sich mit einer enttäuschten Steifheit, bevor er sich wortlos entfernt und Sie bitter über Ihren mangelnden Enthusiasmus nachdenken lässt.",
     "maskedQuestions": [
@@ -714,13 +714,13 @@
   },
   "winPersonalXP": {
     "stories": [
-      "Mit einer List, die der besten Ritter würdig ist, gelingt es Ihnen, ein seltsames Tier loszuwerden, das Sie schon eine Weile angegriffen hat, woraufhin Sie munter weiterziehen.",
-      "Auf Ihrem Weg begegnen Sie einem seltsamen Tier. Als Sie an ihm vorbeigehen, springt es auf Sie zu! $t(smallEvents:gear.draw.{{weaponLook}}) und werden sofort mit ihm fertig. Sie setzen Ihren Weg fort, immer auf der Hut.",
-      "Als Sie von Räubern überfallen werden, nutzen Sie einen Moment der Unachtsamkeit, um ihnen zu entkommen. Sie eilen ein paar Stunden lang, bevor Sie sich wieder sicher fühlen.",
-      "Als Sie um eine Kurve biegen, stürzt sich ein Schatten auf Sie! Nach einem schrecklichen Kampf zerschmettern Sie Ihren Gegner unter einem Felsen. Stolz auf Ihren Erfolg setzen Sie Ihren Weg fort.",
+      "mit einer List, die der besten Ritter würdig ist, gelingt es Ihnen, ein seltsames Tier loszuwerden, das Sie schon eine Weile angegriffen hat, woraufhin Sie munter weiterziehen.",
+      "auf Ihrem Weg begegnen Sie einem seltsamen Tier. Als Sie an ihm vorbeigehen, springt es auf Sie zu! $t(smallEvents:gear.draw.{{weaponLook}}) und werden sofort mit ihm fertig. Sie setzen Ihren Weg fort, immer auf der Hut.",
+      "als Sie von Räubern überfallen werden, nutzen Sie einen Moment der Unachtsamkeit, um ihnen zu entkommen. Sie eilen ein paar Stunden lang, bevor Sie sich wieder sicher fühlen.",
+      "als Sie um eine Kurve biegen, stürzt sich ein Schatten auf Sie! Nach einem schrecklichen Kampf zerschmettern Sie Ihren Gegner unter einem Felsen. Stolz auf Ihren Erfolg setzen Sie Ihren Weg fort.",
       "Sie laufen gemütlich dahin und betrachten die Landschaft. Plötzlich macht eine wütende Bestie einen gewaltigen Sprung und drückt Sie mit voller Wucht zu Boden. Es gelingt Ihnen, wieder die Oberhand zu gewinnen, indem Sie die Bestie mit einem Stock erwürgen.",
-      "Auf Ihrem Weg begegnen Sie einer Bestie, die nicht sehr umgänglich wirkt. Sie beschließen zu fliehen, aber sie rennt Ihnen hinterher und holt Sie schnell ein. Da machen Sie kehrt und versetzen ihr einen heftigen Schlag. Damit sind Sie Ihren Gegner los und setzen Ihren Weg fort.",
-      "Aus den Augenwinkeln bemerken Sie, wie einem vor Ihnen gehenden Abenteurer ein Beutel voller Gold aus der Tasche fällt. Sie machen ihn sofort darauf aufmerksam und geben ihm den Beutel zurück. Er dankt Ihnen für Ihre Freundlichkeit."
+      "auf Ihrem Weg begegnen Sie einer Bestie, die nicht sehr umgänglich wirkt. Sie beschließen zu fliehen, aber sie rennt Ihnen hinterher und holt Sie schnell ein. Da machen Sie kehrt und versetzen ihr einen heftigen Schlag. Damit sind Sie Ihren Gegner los und setzen Ihren Weg fort.",
+      "aus den Augenwinkeln bemerken Sie, wie einem vor Ihnen gehenden Abenteurer ein Beutel voller Gold aus der Tasche fällt. Sie machen ihn sofort darauf aufmerksam und geben ihm den Beutel zurück. Er dankt Ihnen für Ihre Freundlichkeit."
     ],
     "end": " Sie gewinnen **{{xp, number}}** {emote:unitValues.xp}."
   },
@@ -815,9 +815,9 @@
         ],
         "2": {
           "time": [
-            "Als Sie weiterziehen, stellen Sie fest, dass dieser Halt länger gedauert hat, als Sie erwartet hatten. Sie verlieren **{{lostTimeDisplay}} :clock2:**",
-            "Während Sie sich auf den Weg machen, fällt Ihnen auf, wie viel Zeit Sie mit der Vorbereitung verschwendet haben. Sie verlieren **{{lostTimeDisplay}} :clock2:**",
-            "Als Sie sich auf den Rückweg machen, beginnen Sie, die Zeit zu bedauern, die Sie beim Warten auf dieses Gebräu verloren haben. Sie verlieren **{{lostTimeDisplay}} :clock2:**"
+            "Als Sie weiterziehen, stellen Sie fest, dass dieser Halt länger gedauert hat, als Sie erwartet hatten. Sie verlieren **{{lostTimeDisplay}} {emote:clocks.10}**",
+            "Während Sie sich wieder auf den Weg machen, wird Ihnen klar, wie viel Zeit Sie mit diesem Gebräu verloren haben. Sie verlieren **{{lostTimeDisplay}} {emote:clocks.10}**",
+            "Als Sie sich auf den Rückweg machen, beginnen Sie, die Zeit zu bedauern, die Sie beim Warten auf dieses Gebräu verloren haben. Sie verlieren **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
             "Nachdem der Trank fertig ist, beschließen Sie, einen kleinen Schluck zu trinken. Sofort versinken Sie in einer heftigen Halluzination. Ihre Zukunft scheint nicht sehr vielversprechend zu sein... {emote:effects.scared}",
@@ -1003,27 +1003,27 @@
       "sehen Sie in der Ferne einen Bettler am Wegesrand sitzen. Als Sie sich ihm nähern, um ihm eine Münze zu geben, hören Sie seine seltsamen Worte. In einer Endlosschleife wiederholt er Folgendes: {{botFact}} entfernen Sie sich so schnell wie möglich von dieser verdächtigen Person."
     ],
     "possibleInfo": {
-      "nbMeanPoints": "Laut einer kürzlich von den Organisatoren durchgeführten Punktezählung haben die Kandidaten im Durchschnitt eine Punktzahl von **{{infoNumber}} {emote:unitValues.score}**. Ermutigt durch diese Nachricht",
-      "meanWeeklyScore": "Laut einer kürzlich von den Organisatoren durchgeführten Punktezählung haben die Kandidaten in dieser Woche durchschnittlich **{{infoNumber}} {emote:unitValues.score}** gesammelt. Betrübt über diese Nachricht",
-      "levelMean": "Bei der letzten Zählung wurde festgestellt, dass die Abenteurer im Durchschnitt **Stufe {{infoNumber}}** erreicht haben. Ohne zu wissen, was Sie mit dieser Information anfangen sollen,",
-      "nbMeanMoney": "Die Bank des Landes hat durchschnittlich **{{infoNumber}} {emote:unitValues.money}** in den Geldbeuteln ihrer Kunden gezählt. Amüsiert über diese Nachricht",
-      "sumAllMoney": "Bei der Bank des Landes sind zu dieser Stunde **{{infoNumber}} {emote:unitValues.money}** im Umlauf. Überrascht von dieser Nachricht",
-      "richestPlayer": "Die Bank des Landes hat geschätzt, dass der reichste Abenteurer derzeit **{{infoNumber}} {emote:unitValues.money}** auf seinem Konto hat. Verblüfft über diese Nachricht",
-      "feistyPets": "Die SPAC, die Société Protectrice des Animaux de la Contrée (der Tierschutzverein des Landes), setzt sich dafür ein, dass **boshafte Tiere** ein besseres Leben bekommen. Sie hat **{{infoNumber}}** davon gezählt. Zugleich enttäuscht und getröstet von dieser Nachricht",
-      "percentMalePets": "Die SPAC, die Société Protectrice des Animaux de la Contrée (der Tierschutzverein des Landes), hat herausgefunden, dass **{{infoNumber}}%** der Tiere im Gebiet männlich sind. Erfreut über diese Nachricht",
-      "percentFemalePets": "Die SPAC, die Société Protectrice des Animaux de la Contrée (der Tierschutzverein des Landes), hat herausgefunden, dass **{{infoNumber}}%** der Tiere im Gebiet weiblich sind. Erfreut über diese Nachricht",
+      "nbMeanPoints": "Laut einer kürzlich von den Organisatoren durchgeführten Punktezählung haben die Kandidaten im Durchschnitt eine Punktzahl von **{{infoNumber, number}} {emote:unitValues.score}**. Ermutigt durch diese Nachricht",
+      "meanWeeklyScore": "Laut einer kürzlich von den Organisatoren durchgeführten Punktezählung haben die Kandidaten in dieser Woche durchschnittlich **{{infoNumber, number}} {emote:unitValues.score}** gesammelt. Betrübt über diese Nachricht",
+      "levelMean": "Bei der letzten Zählung wurde festgestellt, dass die Abenteurer im Durchschnitt **Stufe {{infoNumber, number}}** erreicht haben. Ohne zu wissen, was Sie mit dieser Information anfangen sollen,",
+      "nbMeanMoney": "Die Bank des Landes hat durchschnittlich **{{infoNumber, number}} {emote:unitValues.money}** in den Geldbeuteln ihrer Kunden gezählt. Amüsiert über diese Nachricht",
+      "sumAllMoney": "Bei der Bank des Landes sind zu dieser Stunde **{{infoNumber, number}} {emote:unitValues.money}** im Umlauf. Überrascht von dieser Nachricht",
+      "richestPlayer": "Die Bank des Landes hat geschätzt, dass der reichste Abenteurer derzeit **{{infoNumber, number}} {emote:unitValues.money}** auf seinem Konto hat. Verblüfft über diese Nachricht",
+      "feistyPets": "Die SPAC, die Société Protectrice des Animaux de la Contrée (der Tierschutzverein des Landes), setzt sich dafür ein, dass **boshafte Tiere** ein besseres Leben bekommen. Sie hat **{{infoNumber, number}}** davon gezählt. Zugleich enttäuscht und getröstet von dieser Nachricht",
+      "percentMalePets": "Die SPAC, die Société Protectrice des Animaux de la Contrée (der Tierschutzverein des Landes), hat herausgefunden, dass **{{infoNumber, number}}%** der Tiere im Gebiet männlich sind. Erfreut über diese Nachricht",
+      "percentFemalePets": "Die SPAC, die Société Protectrice des Animaux de la Contrée (der Tierschutzverein des Landes), hat herausgefunden, dass **{{infoNumber, number}}%** der Tiere im Gebiet weiblich sind. Erfreut über diese Nachricht",
       "guildLevelMean": "Die AGC, die Agentur für die Gilden des Landes, hat festgestellt, dass die derzeitigen Gilden im Durchschnitt **Stufe {{infoNumber, number}}** erreicht haben. Fasziniert von dieser Information",
       "nbPlayersHaventStartedTheAdventure_zero": "Die SAFAC, die Betrugsbekämpfungsstelle für Abenteurer des Landes, hat herausgefunden, dass sich **kein einziger Abenteurer** direkt nach dem Erhalt seiner Abenteurerlizenz in Luft aufgelöst hat. Voller Bewunderung für all diese tapferen Abenteurer",
       "nbPlayersHaventStartedTheAdventure_one": "Die SAFAC, die Betrugsbekämpfungsstelle für Abenteurer des Landes, hat herausgefunden, dass sich **ein Abenteurer** direkt nach Erhalt seiner Abenteurerlizenz in Luft aufgelöst hat. Empört über das Handeln dieser Person",
-      "nbPlayersHaventStartedTheAdventure_other": "Die SAFAC, die Betrugsbekämpfungsstelle für Abenteurer des Landes, hat herausgefunden, dass sich **{{infoNumber}} Abenteurer** direkt nach Erhalt ihrer Abenteurerlizenz in Luft aufgelöst haben. Empört über das Handeln dieser Personen",
+      "nbPlayersHaventStartedTheAdventure_other": "Die SAFAC, die Betrugsbekämpfungsstelle für Abenteurer des Landes, hat herausgefunden, dass sich **{{infoNumber, number}} Abenteurer** direkt nach Erhalt ihrer Abenteurerlizenz in Luft aufgelöst haben. Empört über das Handeln dieser Personen",
       "trainedPets_one": "Die SPAC, die Société Protectrice des Animaux de la Contrée (der Tierschutzverein des Landes), möchte dem Trainer des **einzigen dressierten Tieres** gratulieren. Beeindruckt von dieser Leistung",
-      "trainedPets_other": "Die SPAC, die Société Protectrice des Animaux de la Contrée (der Tierschutzverein des Landes), möchte den Trainern der **{{infoNumber}} dressierten Tiere** gratulieren. Beeindruckt von dieser Leistung",
+      "trainedPets_other": "Die SPAC, die Société Protectrice des Animaux de la Contrée (der Tierschutzverein des Landes), möchte den Trainern der **{{infoNumber, number}} dressierten Tiere** gratulieren. Beeindruckt von dieser Leistung",
       "nbPlayersWithGivenClass_zero": "Laut einer kürzlich durchgeführten Zählung der Abenteurer gibt es keinen Spieler mit der Klasse **{{infoComplement}}**. Verblüfft über diese Nachricht",
       "nbPlayersWithGivenClass_one": "Laut einer kürzlich durchgeführten Zählung der Abenteurer gibt es nur einen Spieler mit der Klasse **{{infoComplement}}**. Beeindruckt von dieser Nachricht",
-      "nbPlayersWithGivenClass_other": "Laut einer kürzlich durchgeführten Zählung der Abenteurer gibt es **{{infoNumber}}** Spieler mit der Klasse **{{infoComplement}}**. Erstaunt über diese Nachricht",
+      "nbPlayersWithGivenClass_other": "Laut einer kürzlich durchgeführten Zählung der Abenteurer gibt es **{{infoNumber, number}}** Spieler mit der Klasse **{{infoComplement}}**. Erstaunt über diese Nachricht",
       "nbPlayersOnYourMap_zero": "Die Ritter in der Umgebung haben auf dieser Straße **niemanden außer Ihnen** getroffen. Überrascht von dieser Nachricht",
       "nbPlayersOnYourMap_one": "Die Ritter in der Umgebung haben nur **eine Person** getroffen, die auf Ihrem Weg unterwegs war. Überrascht von dieser Nachricht",
-      "nbPlayersOnYourMap_other": "Die Ritter in der Umgebung haben **{{infoNumber}} Personen** gezählt, die auf Ihrem Weg unterwegs sind. Überrascht von dieser Nachricht"
+      "nbPlayersOnYourMap_other": "Die Ritter in der Umgebung haben **{{infoNumber, number}} Personen** gezählt, die auf Ihrem Weg unterwegs sind. Überrascht von dieser Nachricht"
     }
   },
   "smallBad": {
@@ -1202,16 +1202,16 @@
         "Als Sie mit **{{pet}}** spielen wollen, versetzen Sie ihr einen Schlag. Sie ist verletzt, und Sie bringen sie zu einem Heiler. Nachdem der Heiler sie verarztet hat, nimmt er Ihnen **{{amount, number}}** {emote:unitValues.lostMoney} ab."
       ],
       "loseTime_m": [
-        "Weil Sie **{{pet}}** ständig zurückrufen müssen, damit er in Ihrer Nähe bleibt, verlieren Sie **{{amountDisplay}}** :clock2:.",
-        "Sie spüren, dass **{{pet}}** sich anscheinend nicht bewegen will. Sie beschließen dennoch, ihn mit Gewalt zu ziehen. Durch seine Schuld verlieren Sie **{{amountDisplay}}** :clock2:.",
-        "Sie sehen **{{pet}}** auf Sie zugerannt kommen, verfolgt von {{randomAnimal}}! Sie ergreifen mit ihm die Flucht. Durch diese Verfolgungsjagd haben Sie **{{amountDisplay}}** :clock2: auf Ihrem Weg verloren.",
-        "Sie entdecken, dass **{{pet}}** eindringlich auf den Boden schaut und beschließt, ein Loch zu graben. Er holt eine verschlossene Truhe heraus. Nach mehreren Versuchen gelingt es Ihnen, die Truhe zu öffnen, aber sie ist leer. Dieses Missgeschick hat Sie ganze **{{amountDisplay}}** :clock2: gekostet."
+        "Weil Sie **{{pet}}** ständig zurückrufen müssen, damit er in Ihrer Nähe bleibt, verlieren Sie **{{amountDisplay}}** {emote:clocks.10}.",
+        "Sie spüren, dass **{{pet}}** sich anscheinend nicht bewegen will. Sie beschließen dennoch, ihn mit Gewalt zu ziehen. Durch seine Schuld verlieren Sie **{{amountDisplay}}** {emote:clocks.10}.",
+        "Sie sehen **{{pet}}** auf Sie zugerannt kommen, verfolgt von {{randomAnimal}}! Sie ergreifen mit ihm die Flucht. Durch diese Verfolgungsjagd haben Sie **{{amountDisplay}}** {emote:clocks.10} auf Ihrem Weg verloren.",
+        "Sie entdecken, dass **{{pet}}** eindringlich auf den Boden schaut und beschließt, ein Loch zu graben. Er holt eine verschlossene Truhe heraus. Nach mehreren Versuchen gelingt es Ihnen, die Truhe zu öffnen, aber sie ist leer. Dieses Missgeschick hat Sie ganze **{{amountDisplay}}** {emote:clocks.10} gekostet."
       ],
       "loseTime_f": [
-        "Weil Sie **{{pet}}** ständig zurückrufen müssen, damit sie in Ihrer Nähe bleibt, verlieren Sie **{{amountDisplay}}** :clock2:.",
-        "Sie spüren, dass **{{pet}}** sich anscheinend nicht bewegen will. Sie beschließen dennoch, sie mit Gewalt zu ziehen. Durch ihre Schuld verlieren Sie **{{amountDisplay}}** :clock2:.",
-        "Sie sehen **{{pet}}** auf Sie zugerannt kommen, verfolgt von {{randomAnimal}}! Sie ergreifen mit ihr die Flucht. Durch diese Verfolgungsjagd haben Sie **{{amountDisplay}}** :clock2: auf Ihrem Weg verloren.",
-        "Sie entdecken, dass **{{pet}}** eindringlich auf den Boden schaut und beschließt, ein Loch zu graben. Sie holt eine verschlossene Truhe heraus. Nach mehreren Versuchen gelingt es Ihnen, die Truhe zu öffnen, aber sie ist leer. Dieses Missgeschick hat Sie ganze **{{amountDisplay}}** :clock2: gekostet."
+        "Weil Sie **{{pet}}** ständig zurückrufen müssen, damit sie in Ihrer Nähe bleibt, verlieren Sie **{{amountDisplay}}** {emote:clocks.10}.",
+        "Sie spüren, dass **{{pet}}** sich anscheinend nicht bewegen will. Sie beschließen dennoch, sie mit Gewalt zu ziehen. Durch ihre Schuld verlieren Sie **{{amountDisplay}}** {emote:clocks.10}.",
+        "Sie sehen **{{pet}}** auf Sie zugerannt kommen, verfolgt von {{randomAnimal}}! Sie ergreifen mit ihr die Flucht. Durch diese Verfolgungsjagd haben Sie **{{amountDisplay}}** {emote:clocks.10} auf Ihrem Weg verloren.",
+        "Sie entdecken, dass **{{pet}}** eindringlich auf den Boden schaut und beschließt, ein Loch zu graben. Sie holt eine verschlossene Truhe heraus. Nach mehreren Versuchen gelingt es Ihnen, die Truhe zu öffnen, aber sie ist leer. Dieses Missgeschick hat Sie ganze **{{amountDisplay}}** {emote:clocks.10} gekostet."
       ],
       "petFlee_m": [
         "Nach so vielen Misshandlungen war das unvermeidlich. **{{pet}}** respektiert Sie nicht und rennt deshalb weit weg. Sie können ihn nicht finden und verlieren ihn für immer...",
@@ -2624,7 +2624,7 @@
       ]
     },
     "talismanReceived": [
-      "Velanna beobachtet Sie viele Sekunden lang schweigend. Dann zieht sie langsam einen Anhänger aus schwarzem Stein mit goldenen Adern aus ihrer Tasche. Der $t(models:talisman.anchor) pulsiert in einem sanften Licht. Sie haben sich bewährt: Passen Sie gut auf **{{pet}}** auf, denn die Verbindung zwischen einem Besitzer und seinem Tier ist heilig. Sie legt den Talisman in Ihre Hand, schließt Ihre Finger darum und lädt Sie ein, die Welt zu erkunden.\n\nSie erhalten den $t(models:talisman.anchor)! Sie können Ihren Begleiter nun mit dem Befehl {command:pet} auf Expedition schicken."
+      "Velanna beobachtet Sie viele Sekunden lang schweigend. Dann zieht sie langsam einen Anhänger aus schwarzem Stein mit goldenen Adern aus ihrer Tasche. Der $t(models:talisman.anchor) pulsiert in einem sanften Licht. Sie haben sich bewährt: Passen Sie gut auf **{{pet}}** auf, denn die Verbindung zwischen einem Besitzer und seinem Tier ist heilig. Sie legt den Talisman in Ihre Hand, schließt Ihre Finger darum und lädt Sie ein, die Welt zu erkunden.\n\nSie erhalten den $t(models:talisman.anchor)! Sie können Ihren Begleiter nun über {command:pet} auf Expedition schicken."
     ],
     "expeditionBonus": {
       "points": "Velanna taucht aus den Schatten auf und legt eine Hand auf Ihre Schulter. Sie nimmt die Anwesenheit von **{{pet}}** meilenweit entfernt wahr und lächelt - ein seltener Anblick. Ihr Begleiter erkundet mutig und der $t(models:talisman.anchor) stärkt Ihre Verbindung. Ihre Beharrlichkeit zahlt sich aus. Sie gewinnen **{{bonusPoints}} {emote:unitValues.score}**!",
@@ -2692,7 +2692,7 @@
       "Sie stehen still und sind in Gedanken versunken. Das Orakel wartet geduldig und wendet sich dann, als es bemerkt, dass Sie nicht reagieren, dem Altar zu und nimmt seine stille Wache wieder auf.",
       "Zwischen Ihnen und dem Orakel herrscht Schweigen. Schließlich senkt das Orakel die Hände und widmet sich wieder seiner Betrachtung der Runen, während Sie Ihren Weg fortsetzen."
     ],
-    "firstEncounter": "zieht Sie ein goldenes Leuchten am Wegesrand zu einem Steinaltar, der mit alten Runen bedeckt ist. Ein Orakel mit verschleiertem Gesicht steht regungslos vor dem Bauwerk.\n\nMit einer langsamen Geste deutet es auf den Altar: Die Runen erzählen die Geschichte der Segnungen, jener uralten Kräfte, die die Reisenden erwecken können, indem sie ihre Opfergaben vereinen. Wenn der gemeinsame Topf seine Schwelle erreicht, ergießt sich ein Segen über alle Abenteurer der Welt und verleiht ihnen vorübergehend Macht.\n\nDas Orakel tritt näher und zeichnet mit den Fingerspitzen ein Runenzeichen auf Ihr Handgelenk. Die Haut kribbelt an den Stellen, an denen die glühenden Linien eingeritzt werden, dann lässt das Gefühl nach. Dieses Zeichen verbindet Sie nun mit den Geheimnissen des Altars. Den Status der Segnungen können Sie jederzeit mit dem Befehl {command:blessing} abrufen.",
+    "firstEncounter": "zieht Sie ein goldenes Leuchten am Wegesrand zu einem Steinaltar, der mit alten Runen bedeckt ist. Ein Orakel mit verschleiertem Gesicht steht regungslos vor dem Bauwerk.\n\nMit einer langsamen Geste deutet es auf den Altar: Die Runen erzählen die Geschichte der Segnungen, jener uralten Kräfte, die die Reisenden erwecken können, indem sie ihre Opfergaben vereinen. Wenn der gemeinsame Topf seine Schwelle erreicht, ergießt sich ein Segen über alle Abenteurer der Welt und verleiht ihnen vorübergehend Macht.\n\nDas Orakel tritt näher und zeichnet mit den Fingerspitzen ein Runenzeichen auf Ihr Handgelenk. Die Haut kribbelt an den Stellen, an denen die glühenden Linien eingeritzt werden, dann lässt das Gefühl nach. Dieses Zeichen verbindet Sie nun mit den Geheimnissen des Altars. Den Status der Segnungen können Sie jederzeit über {command:blessing} abrufen.",
     "vibration": "\n\n{emote:sky.grazer} Der Stein bebt unter einem Himmelskörper, der ganz nah vorbeigezogen ist: Jede geopferte Münze zählt im Topf doppelt.",
     "vibrationContribution": " Durch das Beben hat Ihre Opfergabe doppelt gezählt."
   },
