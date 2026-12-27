@@ -18,13 +18,13 @@ describe("time left to answer", () => {
 	});
 
 	it.each([
-		[4_260, "Encore 1 h 10"],
-		[4_201, "Encore 1 h 10"],
-		[4_200, "Encore 1 h 09"],
-		[3_601, "Encore 1 h"],
-		[359, "Encore 5 min"],
-		[300, "Encore 4 min"],
-		[61, "Encore 1 min"],
+		[4_260, "Encore 1\u00A0h 10"],
+		[4_201, "Encore 1\u00A0h 10"],
+		[4_200, "Encore 1\u00A0h 09"],
+		[3_601, "Encore 1\u00A0h"],
+		[359, "Encore 5\u00A0min"],
+		[300, "Encore 4\u00A0min"],
+		[61, "Encore 1\u00A0min"],
 		[60, "Encore 59 s"],
 		[46, "Encore 45 s"],
 		[1, "Encore 0 s"]
@@ -42,7 +42,7 @@ describe("time left to answer", () => {
 			"Encore 40 s",
 			"Encore 50 s"
 		]));
-		expect(spokenReplyTimeLeft(359)).toBe("Encore 5 min");
+		expect(spokenReplyTimeLeft(359)).toBe("Encore 5\u00A0min");
 	});
 
 	it("shows what is left, then that it is over, or that the answer is on its way", async () => {

@@ -25,7 +25,7 @@ import {
 	missingMaterialUnits, upgradeForReaction
 } from "@/src/collectors/CityUpgrades";
 import {
-	formatMoney
+	formatMoney, formatNumber
 } from "@/src/display/Amounts";
 import { i18n } from "@/src/translations/i18n";
 
@@ -74,7 +74,7 @@ function catchUpSleep(minutes: number): string {
 /** What the meal really gives back, or what it is worth to a player already full of energy, whose row says it is useless for now. */
 function mealEnergy(energy: number, snapshot: CityMobileSnapshot | undefined): string {
 	const missing = snapshot?.energy ? Math.max(0, snapshot.energy.max - snapshot.energy.current) : energy;
-	return i18n.t("app:city.subtitles.mealDetails", { energy: missing === 0 ? energy : Math.min(energy, missing) });
+	return i18n.t("app:city.subtitles.mealDetails", { energy: formatNumber(missing === 0 ? energy : Math.min(energy, missing)) });
 }
 
 function mealSubtitle(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): string {

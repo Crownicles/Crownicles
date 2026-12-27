@@ -54,9 +54,9 @@ describe("affections written with the French translations", () => {
 	});
 
 	it("counts the time, then waits for the moment of the journey that ends the affection", () => {
-		expect(affectionTimeLeft(FEVER, NOW)).toBe("Au moins 3 h, puis jusqu'à la fin d'un événement");
+		expect(affectionTimeLeft(FEVER, NOW)).toBe("Au moins 3\u00A0h, puis jusqu'à la fin d'un événement");
 		expect(affectionTimeLeft(FEVER, FEVER.endTime)).toBe("Jusqu'à la fin du prochain événement");
-		expect(affectionTimeLeft({ endTime: NOW + HOUR_MS }, NOW)).toBe("Encore 1 h");
+		expect(affectionTimeLeft({ endTime: NOW + HOUR_MS }, NOW)).toBe("Encore 1\u00A0h");
 	});
 
 	it("quotes the values Core sends in what the affection does", () => {
@@ -71,7 +71,7 @@ describe("affections written with the French translations", () => {
 		expect(bed.source).toContain("Soigne entièrement l'affection.");
 		expect(others.map(remedy => remedy.ready)).toEqual([false, false]);
 		expect(others[0].source).toContain("Soin partiel, il restera : Malade.");
-		expect(others[1].source).toContain("Disponible dans 1 h.");
+		expect(others[1].source).toContain("Disponible dans 1\u00A0h.");
 	});
 
 	it("tells what a bed or a meal does to the affection, and nothing when it does nothing", () => {
