@@ -20,6 +20,11 @@ function Price(): ReactNode {
 }
 
 describe("a row for a screen reader", () => {
+	it("reads what stands for a row end drawn by a component of its own, such as a price (#5303)", async () => {
+		const Price = (): null => null;
+		await render(<ExpandableEntry label="Potion" caption="fact" end={<Price />} endSpoken="90 money" expanded={false} onToggle={jest.fn()} />);
+		expect(screen.getByRole("button", { name: "Potion" })).toHaveProp("accessibilityValue", { text: "fact, 90 money" });
+	});
 	it("says its price, its unit and why it is refused after its name", async () => {
 		await render(<ExpandableEntry
 			label="Repas"

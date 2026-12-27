@@ -1495,9 +1495,12 @@ function entryAccessibility(role: EntryRole, expanded: boolean | undefined, spok
 }
 
 export function ExpandableEntry({
-	emblem, label, caption, danger = false, end, expanded, onToggle, onDismissed, chevron = ENTRY_CHEVRONS.EXPAND, highlighted = false, dimmed = false, role = { kind: "button" }, children, testID
+	emblem, label, caption, danger = false, end, endSpoken, expanded, onToggle, onDismissed, chevron = ENTRY_CHEVRONS.EXPAND, highlighted = false, dimmed = false, role = { kind: "button" }, children, testID
 }: Omit<EntryHeadingProps, "below"> & {
 	end?: ReactNode;
+
+	/** What `end` says to a screen reader, when a component of its own draws it: its words cannot be read from here. */
+	endSpoken?: string;
 	expanded: boolean;
 	onToggle: () => void;
 
@@ -1519,7 +1522,7 @@ export function ExpandableEntry({
 	return <View>
 		<Pressable
 			accessibilityLabel={label}
-			{...entryAccessibility(role, chevron === ENTRY_CHEVRONS.EXPAND ? expanded : undefined, spokenText(caption, role.kind === "switch" ? null : end))}
+			{...entryAccessibility(role, chevron === ENTRY_CHEVRONS.EXPAND ? expanded : undefined, spokenText(caption, role.kind === "switch" ? null : endSpoken ?? end))}
 			{...role.kind === "statement"
 				? {}
 				: { onPress: (): void => {
@@ -1579,11 +1582,12 @@ function rowTrailing(styles: SectionStyles, end: ReactNode): ReactNode {
 
 /** A row that leads somewhere rather than unfolding, written in the same hand as the entries; `danger` writes it in red, for what cannot be undone. */
 export function EntryRow({
-	title, subtitle, end, emblem, onPress, disabled = false, danger = false, testID
+	title, subtitle, end, endSpoken, emblem, onPress, disabled = false, danger = false, testID
 }: {
 	title: string;
 	subtitle?: string;
 	end?: ReactNode;
+	endSpoken?: string;
 	emblem?: ReactNode;
 	onPress?: () => void;
 	disabled?: boolean;
@@ -1597,6 +1601,7 @@ export function EntryRow({
 		label={title}
 		{...subtitle === undefined ? {} : { caption: subtitle }}
 		{...trailing === undefined ? {} : { end: trailing }}
+		{...endSpoken === undefined ? {} : { endSpoken }}
 		{...testID === undefined ? {} : { testID }}
 		dimmed={disabled}
 		danger={danger}

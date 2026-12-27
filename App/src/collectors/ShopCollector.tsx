@@ -43,6 +43,7 @@ import {
 import { UnitIcon } from "@/src/components/UnitIcon";
 import { curedByRemedy } from "@/src/display/Affections";
 import { joinFacts } from "@/src/display/Facts";
+import { spokenAmount } from "@/src/display/Units";
 import { gameRules } from "@/src/rules/GameRules";
 import { useAnswerLock } from "@/src/collectors/useAnswerLock";
 import { i18n } from "@/src/translations/i18n";
@@ -234,6 +235,18 @@ type ShelfContext = {
 };
 
 /** The price at the end of a row: what the article costs, or what one unit costs when it comes in bundles. */
+/** What one unit costs: a bundle is told by its unit price, so that shelves compare. */
+function shownPrice(article: ShopArticle): number {
+	return isSingleUnit(article) ? article.offers[0].reaction.data.price : unitPrice(article);
+}
+
+function spokenPrice(article: ShopArticle, currency: AmountUnit): string {
+	const amount = shownPrice(article);
+	return amount === 0
+		? i18n.t("app:city.free")
+		: joinFacts([spokenAmount(amount, currency), !isSingleUnit(article) && i18n.t("app:city.shop.perUnit")]);
+}
+
 function ArticlePrice({
 	article, currency
 }: {
@@ -241,7 +254,7 @@ function ArticlePrice({
 }): ReactNode {
 	const styles = useStyles();
 	const bundled = !isSingleUnit(article);
-	const amount = bundled ? unitPrice(article) : article.offers[0].reaction.data.price;
+	const amount = shownPrice(article);
 	if (amount === 0) {
 		return <Text style={styles.priceAmount}>{i18n.t("app:city.free")}</Text>;
 	}
@@ -368,6 +381,7 @@ function ArticleRow({
 		label={text}
 		{...summary || lock ? { caption: <ArticleCaption {...summary ? { summary } : {}} {...lock ? { lock } : {}} /> } : {}}
 		end={<ArticlePrice article={article} currency={data.currency} />}
+		endSpoken={spokenPrice(article, data.currency)}
 		dimmed={locked || Boolean(lock)}
 		expanded={expanded}
 		onToggle={onToggle}

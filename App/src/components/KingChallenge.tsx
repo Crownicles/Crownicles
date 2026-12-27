@@ -19,6 +19,7 @@ import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { useColors } from "@/src/design/ThemeContext";
 import { UnitIcon } from "@/src/components/UnitIcon";
 import { formatNumber } from "@/src/display/Amounts";
+import { spokenAmount } from "@/src/display/Units";
 import {
 	formatTimeLeft, kingChallengeTierLabel, tierRewardFacts
 } from "@/src/display/KingChallenge";
@@ -98,6 +99,7 @@ function TierLadder({
 					title={kingChallengeTierLabel(index, tierCount)}
 					{...reward ? { subtitle: tierRewardFacts(reward) } : {}}
 					end={<TierThreshold threshold={threshold} />}
+					endSpoken={spokenAmount(threshold, SCORE_UNIT)}
 					disabled={reached}
 				/>;
 			})}

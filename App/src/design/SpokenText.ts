@@ -6,7 +6,7 @@ import { unitName } from "@/src/display/Units";
 
 /** What the blocks a row is made of say through their props: their texts, the reason of a lock, a value, a unit. */
 type SpokenProps = {
-	accessibilityLabel?: unknown; children?: ReactNode; lock?: { reason?: unknown }; subtitle?: unknown; value?: unknown; unit?: unknown;
+	accessibilityLabel?: unknown; children?: ReactNode; lock?: { reason?: unknown }; subtitle?: unknown; summary?: unknown; value?: unknown; unit?: unknown;
 };
 
 function text(value: unknown): string[] {
@@ -24,13 +24,14 @@ function nodeTexts(node: ReactNode): string[] {
 		return [];
 	}
 	const {
-		accessibilityLabel, subtitle, children, value, unit, lock
+		accessibilityLabel, subtitle, summary, children, value, unit, lock
 	} = node.props;
 	const label = text(accessibilityLabel);
 	return label.length > 0
 		? label
 		: [
 			...text(subtitle),
+			...text(summary),
 			...nodeTexts(children),
 			...text(value),
 			...typeof unit === "string" ? text(unitName(unit)) : [],

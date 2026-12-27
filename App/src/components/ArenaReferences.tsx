@@ -48,6 +48,8 @@ import { AppIcons } from "@/src/AppIcons";
 import {
 	formatNumber, formatSignedNumber
 } from "@/src/display/Amounts";
+import { joinFacts } from "@/src/display/Facts";
+import { spokenAmount } from "@/src/display/Units";
 import { missionDate } from "@/src/display/Missions";
 import {
 	LeagueClaimant, leagueRewardLock
@@ -461,6 +463,7 @@ function LeagueChoice({
 		label={i18n.t(`models:leagues.${league.id}`)}
 		caption={i18n.t("app:arena.leagues.threshold")}
 		end={<LeagueThreshold league={league} current={current} />}
+		endSpoken={joinFacts([spokenAmount(league.minGloryPoints, "glory"), current && i18n.t("app:arena.you")])}
 		expanded={selected}
 		highlighted={current}
 		dimmed={locked}

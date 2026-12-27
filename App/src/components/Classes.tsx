@@ -46,7 +46,11 @@ import { UnitIcon } from "@/src/components/UnitIcon";
 import {
 	activeEffect, effectLock, PlayerEffect
 } from "@/src/display/CommandRejection";
-import { formatNumber } from "@/src/display/Amounts";
+import {
+	formatNumber, formatSignedNumber
+} from "@/src/display/Amounts";
+import { joinFacts } from "@/src/display/Facts";
+import { spokenAmount } from "@/src/display/Units";
 import { formatLongDurationMinutes } from "@/src/display/ItemEffects";
 import { DefenseStyleEntry } from "@/src/components/DefenseStyleEntry";
 import { gameRules } from "@/src/rules/GameRules";
@@ -244,6 +248,18 @@ function ClassFigure({
 	</View>;
 }
 
+function spokenFigure(details: ClassDetails, {
+	criterion, reference
+}: Comparison): string {
+	const value = details.stats[criterion.field];
+	const gap = reference ? value - reference.stats[criterion.field] : 0;
+	return joinFacts([
+		spokenAmount(value, criterion.unit),
+		gap !== 0 && formatSignedNumber(gap),
+		reference?.id === details.id && i18n.t("app:classes.current")
+	]);
+}
+
 /** The choice binds the player for a while: said on the button, before it is pressed. */
 function changeHint(): Lock | undefined {
 	const hours = gameRules().cooldownHours.classChange;
@@ -298,6 +314,7 @@ function ClassChoice({
 		label={i18n.t(`models:classes.${details.id}`)}
 		caption={classTier(details)}
 		end={<ClassFigure details={details} comparison={comparison} current={current} />}
+		endSpoken={spokenFigure(details, comparison)}
 		expanded={selected}
 		onToggle={(): void => onSelect(selected ? undefined : details.id)}
 		onDismissed={sendChoice}
