@@ -73,11 +73,36 @@ describe("AutomaticSmallEventOutcome", () => {
 	});
 
 	it.each([
-		["xp", "withGuild", "app:battle.monsterReward.guildXp", "+88"],
-		["xp", "solo", "app:adventure.event.fields.experience", "+88"],
-		["guildPoint", "soloWithGuild", "app:battle.monsterReward.guildPoints", "+88"],
-		["lostHealth", "solo", "app:adventure.event.fields.health", "\u221288"],
-		["lostMoney", "withGuild", "app:adventure.event.fields.money", "\u221288"]
+		[
+			"xp",
+			"withGuild",
+			"app:battle.monsterReward.guildXp",
+			"+88"
+		],
+		[
+			"xp",
+			"solo",
+			"app:adventure.event.fields.experience",
+			"+88"
+		],
+		[
+			"guildPoint",
+			"soloWithGuild",
+			"app:battle.monsterReward.guildPoints",
+			"+88"
+		],
+		[
+			"lostHealth",
+			"solo",
+			"app:adventure.event.fields.health",
+			"\u221288"
+		],
+		[
+			"lostMoney",
+			"withGuild",
+			"app:adventure.event.fields.money",
+			"\u221288"
+		]
 	])("counts what the island gave or took (%s, %s)", async (emoteKey, surrounding, label, amount) => {
 		await render(<AutomaticSmallEventOutcome outcome={{
 			eventName: "SmallEventBonusGuildPVEIslandPacket",

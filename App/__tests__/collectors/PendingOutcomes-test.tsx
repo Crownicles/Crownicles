@@ -49,7 +49,8 @@ function receiveDailyBonus(): Promise<void> {
 
 function receiveGuildBonus(): Promise<void> {
 	return receive(Object.assign(new GuildCommandRes(), { outcome: {
-		type: "daily", reward: {
+		type: "daily",
+		reward: {
 			guildName: "Aurore", personalXp: 40
 		}
 	} }), GuildCommandRes.wireName);
@@ -111,7 +112,11 @@ describe("results read one after the other", () => {
 
 	it("reads the shelter again once a boarder was freed, wherever it is shown", async () => {
 		await receive(Object.assign(new PetManagementRes(), { outcome: {
-			type: "freed", freeCost: 0, luckyMeat: false, isFromShelter: true, pet: {
+			type: "freed",
+			freeCost: 0,
+			luckyMeat: false,
+			isFromShelter: true,
+			pet: {
 				petTypeId: 1, petSex: "m"
 			}
 		} }), PetManagementRes.wireName);

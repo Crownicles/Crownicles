@@ -5,6 +5,10 @@ import {
 	Animated, BackHandler, PanResponder, StyleSheet, useWindowDimensions, type ViewStyle
 } from "react-native";
 import { useFocusEffect } from "expo-router";
+import { useLayout } from "@/src/design/Layout";
+import {
+	LeavePage, usePageSlide
+} from "@/src/design/PageSlide";
 import { Palette } from "@/src/design/Theme";
 import { createStyles } from "@/src/design/ThemeContext";
 
@@ -13,10 +17,6 @@ const EDGE_WIDTH = 42;
 const ACTIVATION_DISTANCE = 12;
 const RELEASE_RATIO = 0.32;
 const RELEASE_VELOCITY = 0.5;
-const CLOSE_DURATION = 170;
-
-/** How long a page swept off the screen may take to go away, before it is shown again rather than left blank. */
-const GONE_DELAY = 300;
 
 type Gesture = {
 	x0: number; dx: number; dy: number; vx: number;
@@ -126,9 +126,11 @@ export function useSwipeBackOpen(): boolean {
 
 /** Dragging from the left edge closes the view, the same way a pushed route would. */
 export function SwipeBack({
-	onClose, overlay, still = false, ownWindow = false, children
+	onClose, overlay, still = false, ownWindow = false, held = false, children
 }: {
 	onClose: () => void;
+
+	/** Laid over the page it was opened from, it comes in and goes out as a pushed page does. */
 	overlay?: boolean;
 
 	/** Nothing is under the view: it stays in place under the finger. */
@@ -136,11 +138,17 @@ export function SwipeBack({
 
 	/** The view fills a native window of its own rather than a page of the app. */
 	ownWindow?: boolean;
+
+	/** The page cannot be left for now. */
+	held?: boolean;
 	children: ReactNode;
 }): ReactNode {
 	const styles = useStyles();
 	const { width } = useWindowDimensions();
-	const [translateX] = useState(() => new Animated.Value(0));
+	const { panes } = useLayout();
+	const slide = usePageSlide({
+		onClose, slides: overlay === true && !still && !panes, held
+	});
 	const [suspensions] = useState(() => new Suspensions());
 	const [drag] = useState(() => new EdgeDrag());
 	const reportDepth = useContext(SwipeBackDepth);
@@ -148,27 +156,18 @@ export function SwipeBack({
 	// A sub-page left open in another tab must not hold the paging of the tab on screen.
 	useFocusEffect(useCallback(() => {
 		reportDepth?.(1);
-
-		// Closed by a drag, a page some tab still holds was left off the screen: coming back to it would show nothing.
-		translateX.setValue(0);
+		slide.show();
 		return (): void => reportDepth?.(-1);
-	}, [reportDepth, translateX]));
+	}, [reportDepth, slide]));
 	useFocusEffect(useCallback(() => {
 		const listener = BackHandler.addEventListener("hardwareBackPress", () => {
-			onClose();
+			slide.leave();
 			return true;
 		});
 		return (): void => listener.remove();
-	}, [onClose]));
+	}, [slide]));
 	const responder = useMemo(() => {
-		const settle = (): void => {
-			Animated.spring(translateX, {
-				toValue: 0,
-				useNativeDriver: true,
-				bounciness: 0
-			}).start();
-		};
-		const listening = (): boolean => !still && !suspensions.active;
+		const listening = (): boolean => !still && !suspensions.active && !slide.held;
 		return PanResponder.create({
 			onStartShouldSetPanResponderCapture: ({ nativeEvent }) => {
 				drag.begin(nativeEvent.pageX);
@@ -188,35 +187,29 @@ export function SwipeBack({
 			onPanResponderTerminationRequest: () => !drag.active,
 			onPanResponderMove: (_event, gesture) => {
 				if (drag.follow(gesture)) {
-					translateX.setValue(Math.max(0, gesture.dx));
+					slide.translateX.setValue(Math.max(0, gesture.dx));
 				}
 			},
 			onPanResponderRelease: (_event, gesture) => {
 				if (drag.active && edgeSwipeCloses(gesture, width)) {
-					Animated.timing(translateX, {
-						toValue: width,
-						duration: CLOSE_DURATION,
-						useNativeDriver: true
-					}).start(() => {
-						onClose();
-						setTimeout(() => translateX.setValue(0), GONE_DELAY);
-					});
+					slide.sweep();
 					return;
 				}
-				settle();
+				slide.settle();
 			},
-			onPanResponderTerminate: settle
+			onPanResponderTerminate: slide.settle
 		});
 	}, [
 		drag,
-		onClose,
 		ownWindow,
+		slide,
 		still,
 		suspensions,
-		translateX,
 		width
 	]);
-	return <Animated.View testID="swipe-back" style={[overlay ? styles.overlay : styles.sheet, { transform: [{ translateX }] }]} {...responder.panHandlers}>
-		<SwipeBackSuspension.Provider value={suspensions.add}>{children}</SwipeBackSuspension.Provider>
+	return <Animated.View testID="swipe-back" style={[overlay ? styles.overlay : styles.sheet, { transform: [{ translateX: slide.translateX }] }]} {...responder.panHandlers}>
+		<SwipeBackSuspension.Provider value={suspensions.add}>
+			<LeavePage.Provider value={slide.leave}>{children}</LeavePage.Provider>
+		</SwipeBackSuspension.Provider>
 	</Animated.View>;
 }

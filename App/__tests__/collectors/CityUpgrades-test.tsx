@@ -114,7 +114,8 @@ describe("blacksmith upgrade", () => {
 			id: 10, rarity: 2, itemCategory: 0, itemLevel, attack: stat(attack), defense: stat(0), speed: stat(0)
 		});
 		const snapshot = forge(upgrade({
-			upgradeCost: 0, gain: {
+			upgradeCost: 0,
+			gain: {
 				current: item(2, 24), upgraded: item(3, 27)
 			}
 		}), 5_000);

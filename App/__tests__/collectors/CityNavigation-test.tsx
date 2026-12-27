@@ -19,6 +19,9 @@ describe("city navigation", () => {
 		await act(() => result.current.navigate(item("home")));
 		await act(() => result.current.navigate(item("homeUpgrade")));
 		expect(result.current.submenu).toBe("homeUpgrade");
+
+		// The home stays drawn under the page which slides over it, then away from it.
+		expect(result.current.steps.map(step => step.view)).toEqual(["home", "homeUpgrade"]);
 		await act(() => result.current.back());
 		expect(result.current.submenu).toBe("home");
 		await act(() => result.current.back());
@@ -31,8 +34,12 @@ describe("city navigation", () => {
 		} = await renderHook(({ careNeeded }: { careNeeded: boolean }) => useCityNavigation(careNeeded), { initialProps: { careNeeded: true } });
 		await act(() => result.current.navigate(item("care")));
 		await act(() => result.current.navigate(item("inn")));
+		const [, inn] = result.current.steps;
 		await rerender({ careNeeded: false });
 		expect(result.current.submenu).toBe("inn");
+
+		// Under another name, the inn would be a new page, and come in again.
+		expect(result.current.steps.map(step => step.key)).toEqual([inn.key]);
 		await act(() => result.current.back());
 		expect(result.current.submenu).toBeNull();
 		await act(() => result.current.navigate(item("blacksmith")));

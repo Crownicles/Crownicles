@@ -1,5 +1,5 @@
 import {
-	ReactNode, useCallback, useEffect, useRef, useState
+	ReactNode, useEffect, useRef, useState
 } from "react";
 import {
 	useLocalSearchParams, useNavigation, useRouter
@@ -128,6 +128,7 @@ import { useLayout } from "@/src/design/Layout";
 import { SplitView } from "@/src/design/SplitView";
 import { CoveredPage } from "@/src/design/CoveredPage";
 import { DetailScreen } from "@/src/design/DetailScreen";
+import { useLeavePage } from "@/src/design/PageSlide";
 import { Missions } from "@/src/components/Missions";
 import { AdventureJournal } from "@/src/components/AdventureJournal";
 import { DeathScreen } from "@/src/components/DeathScreen";
@@ -1339,6 +1340,25 @@ function AdventureBody({
 	);
 }
 
+type TabPressNavigation = {
+	addListener: (event: "tabPress", callback: () => void) => () => void; isFocused: () => boolean;
+};
+
+/** Tapping the adventure tab while a tool is open goes back to the adventure, as the other tabs pop their pages. */
+function CloseOnTabPress({ close }: { close: () => void }): null {
+	const navigation = useNavigation<TabPressNavigation>();
+	useEffect(() => navigation.addListener("tabPress", () => {
+		if (navigation.isFocused()) {
+			close();
+		}
+	}), [navigation, close]);
+	return null;
+}
+
+function LeaveOnTabPress(): ReactNode {
+	return <CloseOnTabPress close={useLeavePage()} />;
+}
+
 function AdventureToolScreen({
 	tool, onClose
 }: {
@@ -1348,9 +1368,9 @@ function AdventureToolScreen({
 		title, content: Content
 	} = ADVENTURE_TOOLS[tool];
 	if (tool === ADVENTURE_TOOL_NAMES.MAP) {
-		return <BottomSheet onClose={onClose}><Content /></BottomSheet>;
+		return <BottomSheet onClose={onClose}><CloseOnTabPress close={onClose} /><Content /></BottomSheet>;
 	}
-	return <DetailScreen overlay title={i18n.t(title)} eyebrow={i18n.t("app:adventure.eyebrow")} onClose={onClose}><Content /></DetailScreen>;
+	return <DetailScreen overlay title={i18n.t(title)} eyebrow={i18n.t("app:adventure.eyebrow")} onClose={onClose}><LeaveOnTabPress /><Content /></DetailScreen>;
 }
 
 /** Another screen may ask for a tool through the route: or for the adventure without any: it is answered once, then the request is cleared. */
@@ -1371,29 +1391,14 @@ function useRequestedTool(open: (tool: AdventureTool | null) => void): void {
 	]);
 }
 
-type TabPressNavigation = {
-	addListener: (event: "tabPress", callback: () => void) => () => void; isFocused: () => boolean;
-};
-
-/** Tapping the adventure tab while a tool is open goes back to the adventure, as the other tabs pop their pages. */
-function useCloseOnTabPress(close: () => void): void {
-	const navigation = useNavigation<TabPressNavigation>();
-	useEffect(() => navigation.addListener("tabPress", () => {
-		if (navigation.isFocused()) {
-			close();
-		}
-	}), [navigation, close]);
-}
-
 export default function Index(): ReactNode {
 	const styles = useStyles();
 	const [tool, setTool] = useState<AdventureTool | null>(null);
 	useRequestedTool(setTool);
-	useCloseOnTabPress(useCallback(() => setTool(null), []));
 	const { panes } = useLayout();
 	const dead = useDeathShown();
 	const closeTool = (): void => setTool(null);
-	const toolScreen = tool ? <AdventureToolScreen tool={tool} onClose={closeTool} /> : null;
+	const toolScreen = tool ? <AdventureToolScreen key={tool} tool={tool} onClose={closeTool} /> : null;
 	return (
 		<View style={styles.adventureRoot}>
 			<CoveredPage covered={!panes && tool !== null}>

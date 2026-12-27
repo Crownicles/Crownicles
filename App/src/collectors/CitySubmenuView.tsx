@@ -102,13 +102,9 @@ function SubmenuHeading({
 export function CitySubmenuView({
 	view, innId, entries, collector, snapshot, onChoose, onNavigate, onBack, locked, backLabel, overlay
 }: SubmenuProps): ReactNode {
-	const leave = (): void => {
-		if (!locked) {
-			onBack();
-		}
-	};
 	const page = {
-		onClose: leave,
+		onClose: onBack,
+		held: locked,
 		backLabel: backLabel ?? i18n.t("app:city.actions.back"),
 		...SELF_HEADED_SUBMENUS.has(view) ? {} : { heading: <SubmenuHeading view={view} snapshot={snapshot} innId={innId} /> },
 		...overlay ? { overlay } : {}

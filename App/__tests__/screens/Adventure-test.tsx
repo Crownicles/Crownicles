@@ -515,7 +515,7 @@ describe("Adventure screen", () => {
 		await fireEvent.press(screen.getByText("app:profile.titles.missions"));
 		expect(within(screen.getByTestId("swipe-back")).getByText("app:profile.titles.missions")).toBeTruthy();
 		await act(async () => mockTabPress.listener?.());
-		expect(screen.queryByTestId("swipe-back")).toBeNull();
+		await waitFor(() => expect(screen.queryByTestId("swipe-back")).toBeNull());
 	});
 
 	it("shows a passive city and sends a city action only when the player chooses to leave", async () => {

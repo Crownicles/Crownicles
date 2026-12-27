@@ -1,3 +1,4 @@
+import { CoveredPage } from "@/src/design/CoveredPage";
 import {
 	ReactNode, useState
 } from "react";
@@ -285,17 +286,14 @@ function renderSubmenuView({
 		? model.submenus.inn.filter(entry => (entry.reaction.data as { innId: string }).innId === innId)
 		: model.submenus[submenu];
 
-	// Each page of the trail is its own: the one under a page swept off the screen must not take its place there.
 	if (submenu in HOME_SERVICE_DESTINATIONS) {
 		return <HomeServicePage
-			key={submenu}
 			overlay
 			service={HOME_SERVICE_DESTINATIONS[submenu as keyof typeof HOME_SERVICE_DESTINATIONS]}
 			onClose={back}
 		/>;
 	}
 	return <CitySubmenuView
-		key={`${submenu}-${innId ?? ""}`}
 		overlay
 		view={submenu}
 		innId={innId}
@@ -310,7 +308,7 @@ function renderSubmenuView({
 }
 
 function cityCollectorView({
-	collector, model, snapshot, gardenOnly, gardenCloseIndex, submenu, innId, choose, navigate, enter, back, deep, tool, locked, locationName, locationDescription, mapIcon, submitting, scroll
+	collector, model, snapshot, gardenOnly, gardenCloseIndex, steps, choose, navigate, enter, back, deep, tool, locked, locationName, locationDescription, mapIcon, submitting, scroll
 }: {
 	collector: CityMenuData;
 	scroll: ScrollPlace;
@@ -318,8 +316,7 @@ function cityCollectorView({
 	snapshot: CityMobileSnapshot | undefined;
 	gardenOnly: boolean;
 	gardenCloseIndex: number;
-	submenu: CitySubmenu | null;
-	innId: string | undefined;
+	steps: SubmenuStep[];
 	choose: (index: number) => void;
 	navigate: (item: CityNavigationItem) => void;
 
@@ -349,15 +346,27 @@ function cityCollectorView({
 		main={cityOverview({
 			collector, snapshot, model, locationName, locationDescription, mapIcon, choose, navigate: enter, locked, submitting, scroll
 		})}
-		detail={tool ?? (submenu
-			? renderSubmenuView({
-				submenu, innId, model, collector, snapshot, choose, navigate, back, locked
-			})
+		detail={tool ?? (steps.length > 0
+			? steps.map(({
+				view, innId, key
+			}, index) => <CoveredPage key={key} over covered={index < steps.length - 1}>
+				{renderSubmenuView({
+					submenu: view, innId, model, collector, snapshot, choose, navigate, back, locked
+				})}
+			</CoveredPage>)
 			: null)}
 		placeholder={<KingdomMapPage unnamed />}
 		nested={!tool && deep}
 	/>;
 }
+
+type SubmenuStep = {
+	view: CitySubmenu;
+	innId: string | undefined;
+
+	/** Given when it opens: a page that stays keeps it, even when one under it goes away. */
+	key: string;
+};
 
 type CityNavigation = {
 	submenu: CitySubmenu | null;
@@ -366,10 +375,9 @@ type CityNavigation = {
 	navigate: (item: CityNavigationItem) => void;
 	enter: (item: CityNavigationItem) => void;
 	deep: boolean;
-};
 
-type SubmenuStep = {
-	view: CitySubmenu; innId: string | undefined;
+	/** The pages to draw, each over the one it was opened from, which going back uncovers; side by side, only the last one shows. */
+	steps: SubmenuStep[];
 };
 
 /** Submenus open on top of each other, so going back returns to the one they were opened from. */
@@ -388,13 +396,19 @@ export function useCityNavigation(careNeeded = true): CityNavigation {
 		}
 		setTrail([
 			...under, {
-				view: item.view, innId: item.innId
+				view: item.view, innId: item.innId, key: `${under.length}-${item.view}`
 			}
 		]);
 	};
 	const current = trail.at(-1);
 	return {
-		submenu: current?.view ?? null, back: (): void => setTrail(trail.slice(0, -1)), innId: current?.innId, navigate: openFrom(trail), enter: openFrom([]), deep: trail.length > 1
+		submenu: current?.view ?? null,
+		back: (): void => setTrail(trail.slice(0, -1)),
+		innId: current?.innId,
+		navigate: openFrom(trail),
+		enter: openFrom([]),
+		deep: trail.length > 1,
+		steps: panes ? trail.slice(-1) : trail
 	};
 }
 
@@ -422,7 +436,7 @@ export function CityMenu({
 	onLeaveTool?: () => void;
 }): ReactNode {
 	const {
-		submenu, back, innId, navigate, enter, deep
+		back, navigate, enter, deep, steps
 	} = useCityNavigation(collector.data.type !== CITY_DATA_KINDS.CITY || needsCare(collector.data.data.snapshot));
 	const scroll = useKeptScroll(collector.data.type === CITY_DATA_KINDS.CITY ? collector.data.data.mapLocationId.toString() : "");
 	const locked = submitting;
@@ -463,8 +477,7 @@ export function CityMenu({
 		snapshot,
 		gardenOnly,
 		gardenCloseIndex,
-		submenu,
-		innId,
+		steps,
 		choose,
 		navigate,
 		enter: enterPlace,
