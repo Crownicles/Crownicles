@@ -14,7 +14,7 @@ import {
 	Button, ButtonRow, CountBadge, Note
 } from "@/src/design/Primitives";
 import {
-	ActionBanner, ExpandableEntry, LockHint, Refusal, useSectionStyles
+	ActionBanner, ExpandableEntry, Lock, LockHint, Refusal, useSectionStyles
 } from "@/src/design/Sections";
 import { ItemDetails } from "@/src/components/ItemDetails";
 import { ExpandedEntry } from "@/src/design/useExpandedEntry";
@@ -48,16 +48,20 @@ export function inventoryItemKey(entry: InventoryItem): string {
 	return `${entry.kind}-${entry.slot}`;
 }
 
-/** What the item is, and on the closed row already, why one of its actions is refused; a full reserve only shows once unfolded. */
+/** Why one of the item's actions is refused, told on the closed row already; a full reserve only shows once unfolded. */
+function closedRowLock(choices: ItemActionChoice[]): Lock | undefined {
+	return choices.find(choice => choice.lock && choice.action !== ITEM_ACTIONS.DEPOSIT)?.lock;
+}
+
+/** What the item is, then the refusal: both are read from here by a screen reader, along with the name of the row. */
 function ItemCaption({
-	item, choices, expanded
+	lock, children
 }: {
-	item: ItemWithDetails; choices: ItemActionChoice[]; expanded: boolean;
+	lock?: Lock; children: string;
 }): ReactNode {
 	const sectionStyles = useSectionStyles();
-	const lock = expanded ? undefined : choices.find(choice => choice.lock && choice.action !== ITEM_ACTIONS.DEPOSIT)?.lock;
 	return <>
-		<TwemojiText textStyle={sectionStyles.caption}>{inventoryItemDetails(item)}</TwemojiText>
+		<TwemojiText textStyle={sectionStyles.caption}>{children}</TwemojiText>
 		{lock ? <LockHint lock={lock} /> : null}
 	</>;
 }
@@ -187,10 +191,11 @@ export function InventoryItemCard({
 	const key = inventoryItemKey(entry);
 	const expanded = unfolding.isExpanded(key);
 	const enchantmentId = enchantmentOf(entry.item);
+	const lock = expanded ? undefined : closedRowLock(choices);
 	return <ExpandableEntry
 		emblem={inventoryItemEmblem(entry.item)}
 		label={itemDisplayName(entry.item)}
-		caption={<ItemCaption item={entry.item} choices={choices} expanded={expanded} />}
+		caption={<ItemCaption {...lock ? { lock } : {}}>{inventoryItemDetails(entry.item)}</ItemCaption>}
 		end={badge > 0 ? <CountBadge count={badge} /> : undefined}
 		expanded={expanded}
 		onToggle={(): void => unfolding.toggle(key)}

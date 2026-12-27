@@ -175,7 +175,9 @@ describe("inventory views", () => {
 		};
 		await renderWithGameQuery(<Inventory inventoryData={data} />);
 		expect(screen.getByLabelText(/items:rarities\.1 · app:inventory\.level · app:inventory\.heldBack/u)).toBeTruthy();
-		await fireEvent.press(screen.getByRole("button", { name: "models:weapons.7" }));
+		const row = screen.getByRole("button", { name: "models:weapons.7" });
+		expect(row.props.accessibilityValue.text).toBe("items:rarities.1 · app:inventory.level · app:inventory.heldBack");
+		await fireEvent.press(row);
 		expect(screen.getAllByText((1250).toLocaleString()).length).toBeGreaterThan(0);
 		for (const full of screen.getAllByText((1500).toLocaleString())) {
 			expect(full).toHaveStyle({ textDecorationLine: "line-through" });
