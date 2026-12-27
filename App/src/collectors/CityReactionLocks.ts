@@ -3,7 +3,7 @@ import {
 } from "ws-packets/src/fromServer/collectors";
 import { cityStateLock } from "@/src/collectors/CityCare";
 import {
-	bedHasNothingToGive, innPrice, mealHasNothingToGive, missingCoins
+	bedHasNothingToGive, innPrice, mealHasNothingToGive, missingCoins, missingForEnchantment
 } from "@/src/collectors/CityReactionAvailability";
 import {
 	enchantmentTransferForReaction, itemSnapshotForReaction
@@ -26,6 +26,7 @@ const missingAmount = (amount: string): Lock => ({
 	reason: i18n.t("app:city.locks.missingMoney", { amount }), icon: Coins
 });
 const missingMoney = (amount: number): Lock => missingAmount(formatMoney(Math.max(0, amount)));
+const missingGems = (amount: number): Lock => missingAmount(formatAmount(amount, AMOUNT_UNITS.GEM));
 const blocked = (key: string): Lock => ({
 	reason: i18n.t(key), icon: CircleAlert
 });
@@ -58,10 +59,19 @@ function mealLock(snapshot: CityMobileSnapshot | undefined, now: number, reactio
 		: missingMoney(missingCoins(snapshot, innPrice(reaction)));
 }
 
+/** The coins first, as at the blacksmith's, then the gems. */
+function enchantLock(snapshot: CityMobileSnapshot | undefined): Lock {
+	const {
+		money, gems
+	} = missingForEnchantment(snapshot);
+	return money > 0 ? missingMoney(money) : missingGems(gems);
+}
+
 const DIRECT_LOCKS: Partial<Record<ReactionCollectorReaction["type"], LockResolver>> = {
 	[CITY_REACTION_KINDS.INN_MEAL]: mealLock,
 	[CITY_REACTION_KINDS.INN_ROOM]: (snapshot, now, reaction) => restLock(snapshot?.innCooldowns?.roomAvailableAt, now) ?? missingMoney(missingCoins(snapshot, innPrice(reaction))),
 	[CITY_REACTION_KINDS.DOCTOR]: snapshot => missingMoney(missingCoins(snapshot, snapshot?.doctorPrice)),
+	[CITY_REACTION_KINDS.ENCHANT]: enchantLock,
 	[CITY_REACTION_KINDS.HOME_BED]: (snapshot, now) => bedHasNothingToGive(snapshot)
 		? {
 			reason: i18n.t("app:city.locks.healthFull"), icon: HeartPulse
@@ -110,8 +120,8 @@ function upgradeLock(reaction: ReactionCollectorReaction, snapshot: CityMobileSn
 	if (shortfall > 0) {
 		return missingMoney(shortfall);
 	}
-	const missingGems = (upgrade.gemCost ?? 0) - (snapshot?.royalBlacksmith?.playerGems ?? 0);
-	return missingGems > 0 ? missingAmount(formatAmount(missingGems, AMOUNT_UNITS.GEM)) : blocked("app:city.locks.unavailable");
+	const gemShortfall = (upgrade.gemCost ?? 0) - (snapshot?.royalBlacksmith?.playerGems ?? 0);
+	return gemShortfall > 0 ? missingGems(gemShortfall) : blocked("app:city.locks.unavailable");
 }
 
 type ItemMatcher = (candidate: {

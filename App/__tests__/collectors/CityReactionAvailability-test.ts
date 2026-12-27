@@ -27,6 +27,27 @@ describe("home purchases at the notary", () => {
 	});
 });
 
+describe("enchantment of the day", () => {
+	const enchant = {
+		type: CITY_REACTION_KINDS.ENCHANT, data: {}
+	} as ReactionCollectorReaction;
+	const purse = (playerMoney: number, playerGems: number): CityMobileSnapshot => ({ enchanter: {
+		enchantmentCost: {
+			money: 4_000, gems: 6
+		},
+		playerMoney,
+		playerGems
+	} } as CityMobileSnapshot);
+
+	it("is refused before the press, coins first then gems, instead of an offer said to have expired", () => {
+		expect(cityReactionAvailable(enchant, purse(4_000, 6), NOW)).toBe(true);
+		expect(cityReactionAvailable(enchant, purse(4_000, 3), NOW)).toBe(false);
+		expect(cityReactionLock(enchant, purse(4_000, 3), NOW)?.reason).toMatch(/3/u);
+		expect(cityReactionAvailable(enchant, purse(3_500, 3), NOW)).toBe(false);
+		expect(cityReactionLock(enchant, purse(3_500, 3), NOW)?.reason).toMatch(/500/u);
+	});
+});
+
 describe("inn meal", () => {
 	const meal = {
 		type: CITY_REACTION_KINDS.INN_MEAL, data: {}

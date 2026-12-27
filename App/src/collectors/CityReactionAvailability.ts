@@ -51,12 +51,29 @@ export function bedHasNothingToGive(snapshot: CityMobileSnapshot | undefined): b
 	return healthFull(snapshot) && !bedCuresAffection(snapshot) && !snapshot?.catchUpSleepMinutes;
 }
 
+/** What the player lacks to pay the enchanter; nothing while the city does not describe him. */
+export function missingForEnchantment(snapshot: CityMobileSnapshot | undefined): {
+	money: number; gems: number;
+} {
+	const enchanter = snapshot?.enchanter;
+	return {
+		money: enchanter ? Math.max(0, enchanter.enchantmentCost.money - enchanter.playerMoney) : 0,
+		gems: enchanter ? Math.max(0, enchanter.enchantmentCost.gems - enchanter.playerGems) : 0
+	};
+}
+
+function canPayEnchanter(snapshot: CityMobileSnapshot | undefined): boolean {
+	const missing = missingForEnchantment(snapshot);
+	return missing.money === 0 && missing.gems === 0;
+}
+
 const DIRECT_AVAILABILITY: Partial<Record<ReactionCollectorReaction["type"], AvailabilityResolver>> = {
 	[CITY_REACTION_KINDS.INN_MEAL]: (snapshot, now, reaction) => servedNow(snapshot?.innCooldowns?.mealAvailableAt, now)
 		&& !mealHasNothingToGive(snapshot)
 		&& missingCoins(snapshot, innPrice(reaction)) === 0,
 	[CITY_REACTION_KINDS.INN_ROOM]: (snapshot, now, reaction) => servedNow(snapshot?.innCooldowns?.roomAvailableAt, now) && missingCoins(snapshot, innPrice(reaction)) === 0,
 	[CITY_REACTION_KINDS.DOCTOR]: snapshot => missingCoins(snapshot, snapshot?.doctorPrice) === 0,
+	[CITY_REACTION_KINDS.ENCHANT]: canPayEnchanter,
 	[CITY_REACTION_KINDS.HOME_BED]: (snapshot, now) => servedNow(snapshot?.innCooldowns?.roomAvailableAt, now) && !bedHasNothingToGive(snapshot),
 	[CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY]: snapshot => snapshot?.guildDomainNotary?.canAfford ?? true,
 	[CITY_REACTION_KINDS.APARTMENT_BUY]: snapshot => snapshot?.apartmentNotary?.forSale?.canAfford ?? true,
