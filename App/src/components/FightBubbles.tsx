@@ -238,14 +238,18 @@ function Bubble({
 		landed, opponentName, tight
 	});
 	const loud = texts.emphasis !== null;
+
+	// Its side and its colour say on whom it lands; a screen reader has only the words.
+	const target = blow.minor ? null : aimedAt(record, opponentName);
 	const small = blow.minor || tight;
 	const figure = landed ? blow.figure : null;
 	return <Animated.View
 		accessible
 		accessibilityLabel={joinFacts([
 			texts.title,
+			target,
 			texts.emphasis,
-			texts.detail,
+			texts.detail === target ? null : texts.detail,
 			figure && figureLabel(figure)
 		])}
 		testID={`fight-bubble-${blow.side}`}

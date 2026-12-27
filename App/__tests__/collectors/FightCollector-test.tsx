@@ -377,6 +377,7 @@ describe("live battle presentation", () => {
 			expect(within(critical).getByText("60")).toBeTruthy();
 			expect(within(critical).getByText("app:battle.criticalHit")).toBeTruthy();
 			expect(within(critical).getByText("app:battle.opponentRecoil")).toBeTruthy();
+			expect(critical.props.accessibilityLabel).toContain("app:battle.target.self");
 			expect(screen.queryByText("Models:fight_actions.simpleAttack.name")).toBeNull();
 			expect(screen.getByText("app:battle.acting.opponentAttacks")).toBeTruthy();
 		});
