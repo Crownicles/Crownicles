@@ -3017,8 +3017,8 @@
         "dan beberapa orang punya kenangan baik tentangmu"
       ],
       "unknown": [
-        "tetapi hampir tak ada yang mengenalmu",
-        "tetapi namamu masih asing bagi orang-orang"
+        "tetapi orang tidak berkata baik maupun buruk tentangmu",
+        "tetapi pendapat orang tentangmu masih terbelah"
       ],
       "distrusted": [
         "tetapi orang masih agak waspada terhadapmu",
@@ -3047,8 +3047,8 @@
         "tetapi beberapa orang punya kenangan baik tentangmu"
       ],
       "unknown": [
-        "tetapi hampir tak ada yang mengenalmu",
-        "tetapi namamu masih asing bagi orang-orang"
+        "dan orang tidak berkata baik maupun buruk tentangmu",
+        "dan pendapat orang tentangmu terbelah"
       ],
       "distrusted": [
         "dan orang mulai waspada terhadapmu",
@@ -3082,16 +3082,16 @@
     ],
     "wellRegarded": [
       "seorang pengelana perempuan mengamatimu sejenak, lalu tersenyum: rasanya ada yang pernah berkata baik tentangmu, tetapi ia lupa siapa.",
-      "seorang pedagang keliling mencoba mengingat namamu, ragu, lalu salah sebut. Ia hanya ingat ada yang berkata baik tentangmu, dan ia mendoakan perjalananmu lancar.",
+      "seorang pedagang keliling tersenyum dan mendoakan perjalananmu lancar. Ada yang berkata baik tentangmu kepadanya, meski ia sudah lupa soal apa.",
       "seorang kusir gerobak mempersilakanmu lewat dengan ramah. Wajahmu mengingatkannya pada cerita yang ia dengar di persinggahan terakhir, cerita yang cukup baik tentangmu."
     ],
     "unknown": [
-      "kamu berpapasan dengan juru warta keliling. Ia mengumumkan berita dari Negeri dan nama-nama orang yang jadi buah bibir. Kamu memasang telinga: namamu tidak ada.",
-      "seorang penyair menanyakan namamu untuk lagu berikutnya. Ia memikirkannya sebentar, lalu akhirnya menyanyikan kehebatan bagalnya.",
-      "serombongan pengelana mendahuluimu. Mereka menyapamu dengan sopan, seperti menyapa siapa saja, lalu melanjutkan obrolan tanpamu."
+      "kamu berpapasan dengan juru warta keliling. Ia mengumumkan kebaikan sebagian orang dan kejahatan sebagian lainnya. Kamu memasang telinga: tak ada yang ia katakan tentangmu, baik maupun buruk.",
+      "seorang penyair mencari pahlawan atau bandit untuk lagu berikutnya. Ia menatapmu, bimbang di antara keduanya, lalu akhirnya menyanyikan kehebatan bagalnya.",
+      "serombongan pengelana mendahuluimu. Mereka menyapamu dengan sopan, tanpa kehangatan maupun kecurigaan, lalu melanjutkan obrolan tanpamu."
     ],
     "distrusted": [
-      "seorang pengelana terlambat membalas salammu. Ia mengernyitkan dahi, seolah mengingat-ingat di mana ia pernah mendengar tentangmu.",
+      "seorang pengelana terlambat membalas salammu. Ia mengernyitkan dahi, seolah teringat apa yang pernah diceritakan orang tentangmu.",
       "seorang pedagang perempuan tersenyum kepadamu, lalu menarik keranjangnya lebih dekat. Pasti ada yang bercerita sesuatu tentangmu.",
       "dua penggiring bagal berbicara pelan. Yang satu yakin kamu jujur, yang lain ragu, dan mereka terdiam saat kamu sampai di dekat mereka."
     ],

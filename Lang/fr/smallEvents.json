@@ -3017,8 +3017,8 @@
         "et quelques personnes gardent un bon souvenir de vous"
       ],
       "unknown": [
-        "mais presque personne ne vous connaît",
-        "mais votre nom ne dit rien aux gens"
+        "mais on ne dit de vous ni bien ni mal",
+        "mais les avis sur vous restent partagés"
       ],
       "distrusted": [
         "mais on reste un peu méfiant avec vous",
@@ -3047,8 +3047,8 @@
         "mais quelques personnes gardent un bon souvenir de vous"
       ],
       "unknown": [
-        "mais presque personne ne vous connaît",
-        "mais votre nom ne dit rien aux gens"
+        "et on ne dit de vous ni bien ni mal",
+        "et les avis sur vous sont partagés"
       ],
       "distrusted": [
         "et on commence à se méfier de vous",
@@ -3082,16 +3082,16 @@
     ],
     "wellRegarded": [
       "une voyageuse vous dévisage un instant, puis sourit : il lui semble qu'on lui a dit du bien de vous, mais elle ne sait plus qui.",
-      "un marchand ambulant cherche votre nom, hésite et se trompe. Il se souvient seulement qu'on lui a parlé de vous en bien, et il vous souhaite bonne route.",
+      "un marchand ambulant vous souhaite bonne route avec le sourire. On lui a parlé de vous en bien, même s'il ne se rappelle plus à quel propos.",
       "un charretier vous laisse passer d'un geste aimable. Votre visage lui rappelle une histoire entendue à l'étape, plutôt à votre avantage."
     ],
     "unknown": [
-      "vous croisez un crieur public. Il annonce les nouvelles de la Contrée et les noms de ceux qui ont fait parler d'eux. Vous tendez l'oreille : le vôtre n'y est pas.",
-      "un barde vous demande votre nom pour sa prochaine chanson. Il y réfléchit un moment, puis finit par chanter les mérites de sa mule.",
-      "un groupe de voyageurs vous dépasse. On vous salue poliment, comme on salue n'importe qui, et la conversation reprend sans vous."
+      "vous croisez un crieur public. Il annonce les bienfaits des uns et les méfaits des autres. Vous tendez l'oreille : il n'a rien à dire de vous, ni en bien ni en mal.",
+      "un barde cherche un héros ou un bandit pour sa prochaine chanson. Il vous regarde, hésite entre les deux, puis finit par chanter les mérites de sa mule.",
+      "un groupe de voyageurs vous dépasse. On vous salue poliment, sans chaleur ni méfiance, et la conversation reprend sans vous."
     ],
     "distrusted": [
-      "un voyageur vous rend votre salut avec un temps de retard. Il fronce les sourcils, comme s'il cherchait où il a entendu parler de vous.",
+      "un voyageur vous rend votre salut avec un temps de retard. Il fronce les sourcils, comme s'il se rappelait ce qu'on lui a raconté sur vous.",
       "une marchande vous sourit, puis rapproche son panier d'elle. On a dû lui raconter quelque chose sur vous.",
       "deux muletiers discutent à voix basse. L'un vous croit honnête, l'autre en doute, et ils se taisent quand vous arrivez à leur hauteur."
     ],

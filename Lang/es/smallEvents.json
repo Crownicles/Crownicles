@@ -3017,8 +3017,8 @@
         "y algunas personas guardan un buen recuerdo de ti"
       ],
       "unknown": [
-        "pero casi nadie te conoce",
-        "pero tu nombre no le dice nada a la gente"
+        "pero no se habla ni bien ni mal de ti",
+        "pero las opiniones sobre ti siguen divididas"
       ],
       "distrusted": [
         "pero todavía recelan un poco de ti",
@@ -3047,8 +3047,8 @@
         "pero algunas personas guardan un buen recuerdo de ti"
       ],
       "unknown": [
-        "pero casi nadie te conoce",
-        "pero tu nombre no le dice nada a la gente"
+        "y no se habla ni bien ni mal de ti",
+        "y las opiniones sobre ti están divididas"
       ],
       "distrusted": [
         "y empiezan a recelar de ti",
@@ -3082,16 +3082,16 @@
     ],
     "wellRegarded": [
       "una viajera te observa un instante y sonríe: le parece que le han hablado bien de ti, pero ya no recuerda quién.",
-      "un vendedor ambulante busca tu nombre, duda y se equivoca. Solo recuerda que le hablaron bien de ti, y te desea buen viaje.",
+      "un vendedor ambulante te desea buen viaje con una sonrisa. Le han hablado bien de ti, aunque ya no recuerda a propósito de qué.",
       "un carretero te deja pasar con un gesto amable. Tu cara le recuerda una historia que oyó en su última parada, más bien a tu favor."
     ],
     "unknown": [
-      "te cruzas con un pregonero. Anuncia las noticias de la región y los nombres de quienes han dado que hablar. Aguzas el oído: el tuyo no está.",
-      "un bardo te pregunta tu nombre para su próxima canción. Lo piensa un momento y acaba cantando las virtudes de su mula.",
-      "un grupo de viajeros te adelanta. Te saludan con educación, como a cualquiera, y la conversación sigue sin ti."
+      "te cruzas con un pregonero. Anuncia las buenas obras de unos y las fechorías de otros. Aguzas el oído: no tiene nada que decir de ti, ni bueno ni malo.",
+      "un bardo busca un héroe o un bandido para su próxima canción. Te mira, duda entre los dos y acaba cantando las virtudes de su mula.",
+      "un grupo de viajeros te adelanta. Te saludan con educación, sin calidez ni recelo, y la conversación sigue sin ti."
     ],
     "distrusted": [
-      "un viajero tarda un momento en devolverte el saludo. Frunce el ceño, como si intentara recordar dónde ha oído hablar de ti.",
+      "un viajero tarda un momento en devolverte el saludo. Frunce el ceño, como si recordara lo que le han contado sobre ti.",
       "una vendedora te sonríe y luego acerca su cesta hacia ella. Algo le habrán contado sobre ti.",
       "dos arrieros hablan en voz baja. Uno te cree de fiar, el otro lo duda, y se callan cuando llegas a su altura."
     ],

@@ -3017,8 +3017,8 @@
         "e algumas pessoas guardam uma boa lembrança de você"
       ],
       "unknown": [
-        "mas quase ninguém conhece você",
-        "mas o seu nome não diz nada às pessoas"
+        "mas não falam nem bem nem mal de você",
+        "mas as opiniões sobre você continuam divididas"
       ],
       "distrusted": [
         "mas ainda têm um pé atrás com você",
@@ -3047,8 +3047,8 @@
         "mas algumas pessoas guardam uma boa lembrança de você"
       ],
       "unknown": [
-        "mas quase ninguém conhece você",
-        "mas o seu nome não diz nada às pessoas"
+        "e não falam nem bem nem mal de você",
+        "e as opiniões sobre você estão divididas"
       ],
       "distrusted": [
         "e estão começando a ficar com um pé atrás com você",
@@ -3082,16 +3082,16 @@
     ],
     "wellRegarded": [
       "uma viajante observa você por um instante e sorri: ela tem a impressão de que falaram bem de você, mas não lembra mais quem foi.",
-      "um vendedor ambulante procura o seu nome, hesita e erra. Ele só lembra que falaram bem de você, e deseja boa viagem.",
+      "um vendedor ambulante deseja boa viagem a você com um sorriso. Falaram bem de você para ele, mesmo que ele não lembre mais a respeito de quê.",
       "um carroceiro deixa você passar com um gesto amável. O seu rosto lembra a ele uma história que ouviu na última parada, até que favorável a você."
     ],
     "unknown": [
-      "você cruza com um arauto. Ele anuncia as notícias da Contrée e os nomes de quem deu o que falar. Você apura os ouvidos: o seu não está entre eles.",
-      "um bardo pergunta o seu nome para a próxima canção. Ele pensa um pouco e acaba cantando os méritos da mula dele.",
-      "um grupo de viajantes passa por você. Eles cumprimentam educadamente, como se cumprimenta qualquer um, e a conversa continua sem você."
+      "você cruza com um arauto. Ele anuncia as boas ações de uns e as malfeitorias de outros. Você apura os ouvidos: ele não tem nada a dizer de você, nem de bom nem de ruim.",
+      "um bardo procura um herói ou um bandido para a próxima canção. Ele olha para você, hesita entre os dois e acaba cantando os méritos da mula dele.",
+      "um grupo de viajantes passa por você. Eles cumprimentam educadamente, sem simpatia nem desconfiança, e a conversa continua sem você."
     ],
     "distrusted": [
-      "um viajante demora um instante para retribuir o seu cumprimento. Ele franze a testa, como se tentasse lembrar onde ouviu falar de você.",
+      "um viajante demora um instante para retribuir o seu cumprimento. Ele franze a testa, como se lembrasse o que contaram a ele sobre você.",
       "uma vendedora sorri para você e depois puxa a cesta para perto de si. Devem ter contado alguma coisa a ela sobre você.",
       "dois tropeiros conversam em voz baixa. Um confia em você, o outro tem dúvidas, e eles se calam quando você chega perto."
     ],
