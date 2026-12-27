@@ -141,7 +141,7 @@ function loveEffects(loveChange: number): Effect[] {
 	const gained = loveChange > 0;
 	return [
 		{
-			label: i18n.t("app:expedition.love"), value: formatSignedNumber(loveChange), tone: gained ? EFFECT_TONES.GAIN : EFFECT_TONES.LOSS, emoji: AppIcons.getIcon("expedition.love")
+			label: i18n.t("app:expedition.love"), value: formatSignedNumber(loveChange), tone: gained ? EFFECT_TONES.GAIN : EFFECT_TONES.LOSS, emoji: AppIcons.getIcon(gained ? "expedition.love" : "expedition.disliked")
 		}
 	];
 }

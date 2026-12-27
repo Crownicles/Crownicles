@@ -193,6 +193,9 @@ each carried by one primitive (`BottomSheet`/`QuestionSheet`, `FullScreen`, `Pag
 - A blocking full screen (`FULL_SCREEN_KINDS.BLOCKING`) is for what the player must not ignore or
   leave mid-way (fight, found item, expedition loot). A place the player stays in (a city) keeps the
   tab bar.
+- A bottom sheet opens over a full screen in one case only: confirming that the pet stays home
+  (`StayAtHome` in `PetExpeditionCollector`), since leaving the list costs love. The answer waits for the
+  sheet to be put away (`useAfterDismissal`), or iOS loses the next window.
 
 ## Before opening a pull request
 
