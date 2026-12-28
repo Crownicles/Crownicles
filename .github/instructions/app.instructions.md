@@ -123,6 +123,9 @@ Rules that make this safe, do not work around them:
   `App/modules/smooth-animations` makes iOS run them at the full rate of the screen, which React Native does not ask for.
 - **An animation inside a window starts from its `onShow`**, never on mount: a `NativeWindow` waits for its turn, and
   the beginning would play unseen.
+- **A spring that carries buttons into place sets `restDisplacementThreshold` and `restSpeedThreshold`**: until a native
+  animation ends, a press is measured where it started, and dropped as soon as the finger moves. By default a spring ends
+  about a second after it looks still.
 - **Every sound goes through `Sounds.play`** (`src/audio`), next to the vibration it goes with, and only for what the player
   does or what happens to them. The files are never edited: change `App/scripts/sounds` or `App/scripts/music` and run it.
   Whatever has a pitch over the music is a D, an E or an A, the only notes they all share; a tune of its own (celebration, victory,

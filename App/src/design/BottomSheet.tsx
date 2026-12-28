@@ -57,9 +57,13 @@ const useStyles = createStyles(colors => ({
 	}
 }));
 
-/** Settles quickly with a hint of bounce, like a sheet dropped on a table. */
+/**
+ * Settles quickly with a hint of bounce, like a sheet dropped on a table. Until the spring ends, React Native
+ * measures the buttons where the sheet started, off screen, and drops any press whose finger moves: the end is
+ * called as soon as the eye sees the sheet still, not a second later.
+ */
 const SHEET_SPRING = {
-	damping: 22, stiffness: 220, mass: 0.9, useNativeDriver: true
+	damping: 22, stiffness: 220, mass: 0.9, restDisplacementThreshold: 1, restSpeedThreshold: 30, useNativeDriver: true
 } as const;
 const SHEET_DISMISS = {
 	distance: 90, velocity: 0.8, slop: 10, verticalRatio: 2, pull: 70
