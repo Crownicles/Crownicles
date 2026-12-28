@@ -2024,6 +2024,7 @@
       "noDomain": "The guild doesn't have a domain.",
       "notInCity": "Go to the guild domain to act here.",
       "noShop": "The shop hasn't been built.",
+      "outsideCities": "Enter a city to buy food.",
       "notAuthorized": "Only the guild leader can do this.",
       "invalidBuilding": "This building isn't available.",
       "maxLevel": "The building has reached its maximum level.",

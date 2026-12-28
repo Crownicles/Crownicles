@@ -318,6 +318,22 @@ describe("guild screens", () => {
 		expect(screen.getByText("app:guildDomain.errors.storageFull")).toBeTruthy();
 		expect(screen.getAllByText("app:guildDomain.buyFood")).toHaveLength(2 + 2 + 1);
 	});
+	it("sends a player out of every city to one, rather than calling a built shop unbuilt", async () => {
+		await render(<GuildDomainContent domain={{
+			...DOMAIN, isInCity: false, canUseShop: false
+		}} />);
+		await fireEvent.press(screen.getByText(/commands:report.city.guildDomain.buildings.shop/));
+		expect(screen.getAllByText("app:guildDomain.errors.outsideCities")).toHaveLength(4);
+		expect(screen.queryByText("app:guildDomain.errors.noShop")).toBeNull();
+		expect(screen.queryByText("app:guildDomain.buyFood")).toBeNull();
+	});
+	it("says the shop is not built when the guild lost it", async () => {
+		await render(<GuildFoodShopContent shop={{
+			...DOMAIN, shopLevel: 0, canUseShop: false
+		}} />);
+		expect(screen.getAllByText("app:guildDomain.errors.noShop")).toHaveLength(4);
+		expect(screen.queryByText("app:guildDomain.errors.outsideCities")).toBeNull();
+	});
 	it("asks for the refund in place, inside the open shop, and answers through the server's reactions", async () => {
 		mockOpenCollectors = [reimburseCollector()];
 		await render(<GuildDomainContent domain={DOMAIN} />);

@@ -145,11 +145,14 @@ function foodAmounts(maxBuyable: number): number[] {
 	return [...new Set([...AppConstants.GUILD_FOOD_QUICK_AMOUNTS.map(amount => Math.min(amount, maxBuyable)), maxBuyable])].filter(amount => amount > 0);
 }
 
-/** Why no quantity of this food can be bought: the shop, a full storage or an empty treasury. */
-function foodLock(data: GuildFoodShop, foodType: PetFood, index: number): Lock | undefined {
+/** Why no quantity of this food can be bought: no shop yet, a player out of every city, a full storage or an empty treasury. */
+function foodLock(data: GuildDomainSnapshot, foodType: PetFood, index: number): Lock | undefined {
 	return firstLock([
 		{
-			blocked: !data.canUseShop, key: "noShop"
+			blocked: data.shopLevel === 0, key: "noShop"
+		},
+		{
+			blocked: !data.canUseShop, key: "outsideCities"
 		},
 		{
 			blocked: data.food[FOOD_FIELDS[foodType]] >= data.foodCaps[index], key: "storageFull"
@@ -164,7 +167,7 @@ function foodLock(data: GuildFoodShop, foodType: PetFood, index: number): Lock |
 function GuildFoodLine({
 	data, foodType, index, actions
 }: {
-	data: GuildFoodShop; foodType: PetFood; index: number; actions: DomainActions;
+	data: GuildDomainSnapshot; foodType: PetFood; index: number; actions: DomainActions;
 }): ReactNode {
 	const name = i18n.t(`models:foods.${foodType}`, {
 		count: 1, context: "capitalized"
@@ -203,7 +206,7 @@ function GuildFoodLine({
 function GuildFoodLines({
 	shop, actions
 }: {
-	shop: GuildFoodShop; actions: DomainActions;
+	shop: GuildDomainSnapshot; actions: DomainActions;
 }): ReactNode {
 	return <>
 		<Note>{i18n.t("app:guildDomain.treasuryPays")}</Note>
@@ -481,7 +484,7 @@ export function GuildDomainContent({ domain }: { domain: GuildDomainSnapshot }):
  * Away from the domain, the guild's travelling merchant only sells food, as on Discord: the treasury paying for
  * it, the refund it may call for and the foods, without the buildings that cannot be reached from here.
  */
-export function GuildFoodShopContent({ shop }: { shop: GuildFoodShop }): ReactNode {
+export function GuildFoodShopContent({ shop }: { shop: GuildDomainSnapshot }): ReactNode {
 	const {
 		actions, message
 	} = useDomainCommands();

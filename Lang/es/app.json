@@ -2024,6 +2024,7 @@
       "noDomain": "El gremio no tiene dominio.",
       "notInCity": "Ve al dominio del gremio para actuar aquí.",
       "noShop": "La tienda no está construida.",
+      "outsideCities": "Entra en una ciudad para comprar comida.",
       "notAuthorized": "Esta acción está reservada al líder del gremio.",
       "invalidBuilding": "Este edificio no está disponible.",
       "maxLevel": "El edificio ha alcanzado su nivel máximo.",

@@ -2024,6 +2024,7 @@
       "noDomain": "La guilde n'a pas de domaine.",
       "notInCity": "Rendez-vous sur le domaine de la guilde pour agir ici.",
       "noShop": "La boutique n'est pas construite.",
+      "outsideCities": "Entrez dans une ville pour acheter de la nourriture.",
       "notAuthorized": "Cette action est réservée au chef de guilde.",
       "invalidBuilding": "Ce bâtiment n'est pas disponible.",
       "maxLevel": "Le bâtiment a atteint son niveau maximal.",
