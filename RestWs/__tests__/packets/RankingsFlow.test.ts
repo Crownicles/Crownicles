@@ -20,6 +20,12 @@ vi.mock("../../src/packets/fromServer/PlayerDisplay", () => ({resolvePlayerName:
 const CONTEXT: PacketContext = {keycloakId: "authenticated", frontEndOrigin: "websocket", frontEndSubOrigin: "", webSocket: {}};
 const PAGE = {timing: CoreTiming.ALL_TIME, canBeRanked: true, totalElements: 50, elementsPerPage: 10, pageNumber: 3, contextRank: 21};
 
+/** Changes one character in the middle: the last ones may carry spare bits, or already be the ones put in their place. */
+function forge(playerRef: string): string {
+	const middle = Math.floor(playerRef.length / 2);
+	return `${playerRef.slice(0, middle)}${playerRef[middle] === "A" ? "B" : "A"}${playerRef.slice(middle + 1)}`;
+}
+
 describe("arena reference data", () => {
 	it("keeps server pagination and resolves only player rankings as account names", async () => {
 		const entry = {rank: 21, sameContext: true, text: "private-account"};
@@ -37,7 +43,7 @@ describe("arena reference data", () => {
 		const playerRef = score.elements[0].playerRef!;
 		const asked = await ProfileCommandClientTranslator.other(CONTEXT, makeFromClientPacket(PlayerProfileReq, {playerRef}));
 		expect(asked.askedPlayer).toEqual({keycloakId: "private-account"});
-		const forged = await ProfileCommandClientTranslator.other(CONTEXT, makeFromClientPacket(PlayerProfileReq, {playerRef: `${playerRef.slice(0, -2)}AA`}));
+		const forged = await ProfileCommandClientTranslator.other(CONTEXT, makeFromClientPacket(PlayerProfileReq, {playerRef: forge(playerRef)}));
 		expect(forged.askedPlayer.keycloakId).not.toBe("private-account");
 		expect(forged.askedPlayer.keycloakId).not.toBe(CONTEXT.keycloakId);
 	});
@@ -47,7 +53,7 @@ describe("arena reference data", () => {
 		const invite = await GuildManagementClientTranslator.invitePlayer(CONTEXT, makeFromClientPacket(GuildInvitePlayerReq, {playerRef}));
 		expect(invite.invitedPlayerKeycloakId).toBe("private-account");
 		expect(invite.invitedPlayerRank).toBeUndefined();
-		const forged = await GuildManagementClientTranslator.invitePlayer(CONTEXT, makeFromClientPacket(GuildInvitePlayerReq, {playerRef: `${playerRef.slice(0, -2)}AA`}));
+		const forged = await GuildManagementClientTranslator.invitePlayer(CONTEXT, makeFromClientPacket(GuildInvitePlayerReq, {playerRef: forge(playerRef)}));
 		expect([CONTEXT.keycloakId, "private-account"]).not.toContain(forged.invitedPlayerKeycloakId);
 	});
 	it("returns history record IDs and never leaks the opponent account", async () => {
