@@ -750,7 +750,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | buyApartments | Posséder X logis |
 | buyGuildPetFood | Acheter X nourritures pour familier |
 | buyHome | Acheter une maison |
-| buyItemFromAlderic | Acheter un objet à Aldéric |
+| buyItemFromAlderic | Acheter un équipement à Aldéric |
 | buyTokensFromShop | Acheter X jetons au marchand de jetons |
 | buyUltimateSoups | Acheter au moins X soupes ultimes |
 | chooseClass | Choisir une classe autre que Recrue |
@@ -769,7 +769,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | dailyPotionsStock | Acheter tout le stock de potions du jour |
 | dailyStreak | Accomplir la mission quotidienne X jours d'affilée |
 | dangerousExpedition | Réussir une expédition de dangerosité "X" ou supérieure |
-| depositChestItem | Déposer X objets dans le coffre de votre maison |
+| depositChestItem | Déposer X équipements dans le coffre de votre maison |
 | depositGuildTreasury | Faire X dépôts dans le trésor de votre guilde |
 | depositPetInShelter | Déposer ou libérer son familier |
 | doExpeditions | Réussir X expéditions de familier |
@@ -792,7 +792,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | fightHealthPercent | Gagner X combats avec moins de X% de votre vie restante |
 | fightMinTurns | Gagner X combats d'au moins X tours |
 | fightStreak | Faire un combat pendant X jours d'affilée |
-| findOrBuyItem | Trouver ou acheter X objets |
+| findOrBuyItem | Trouver ou acheter X équipements |
 | finishWithAttack | Utiliser X fois l'X pour achever votre adversaire |
 | fromPlaceToPlace | X |
 | gainRage | Gagner X points de rage en battant des animaux sauvages |
@@ -834,7 +834,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | recoverAlteration | Se remettre de X altérations d'état |
 | replaceMission | Remplacer une mission |
 | sellItemWithGivenCost | Vendre X équipements pour plus de X |
-| sellItems | Vendre X objets |
+| sellItems | Vendre X équipements |
 | sellOrTradePet | Vendre un familier à un autre joueur |
 | showCloneToTalvar | Montrer un clone à Talvar |
 | showPetsToTalvar | Avoir montré X animaux à Talvar |
