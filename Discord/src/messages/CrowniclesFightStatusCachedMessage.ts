@@ -36,7 +36,7 @@ function formatFighterStats(fighter: StatusFighter, lng: Language): string {
 }
 
 /**
- * The state a fighter is in and what it does to it, in its own titled block under its stats like the pet in the intro
+ * The state a fighter is in and what it does to it, under its stats, written like a line of the fight history
  * @param fighter
  * @param pseudo
  * @param lng
