@@ -40,7 +40,7 @@ const use: FightAlterationFunc = (affected, fightAlteration, _opponent, _turn) =
 
 	if (affected.getBreath() >= 1) {
 		FightActionController.applyBuff(result, {
-			selfTarget: false,
+			selfTarget: true,
 			stat: FightStatBuffed.BREATH,
 			operator: FightStatModifierOperation.ADDITION,
 			value: affected.getBreath() > 1 ? -2 : -1

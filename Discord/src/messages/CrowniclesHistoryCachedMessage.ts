@@ -176,7 +176,7 @@ export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<Comm
 		// An alteration hurts the fighter suffering it, not its opponent
 		const target = isAlterationItem(packet) ? "self" : "opponent";
 		let sideEffectString = "";
-		Object.entries(packet.fightActionEffectDealt!)
+		Object.entries(packet.fightActionEffectDealt ?? {})
 			.forEach(([key, value]) => {
 				if (typeof value === "number") {
 					const operator = value >= 0 ? FightConstants.OPERATOR.PLUS : FightConstants.OPERATOR.MINUS;
@@ -248,7 +248,7 @@ export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<Comm
 
 	private manageReceivedEffects(packet: CommandFightHistoryItemPacket, lng: Language): string {
 		let effectsString = "";
-		Object.entries(packet.fightActionEffectReceived!)
+		Object.entries(packet.fightActionEffectReceived ?? {})
 			.forEach(([key, value]) => {
 				if (typeof value === "number") {
 					effectsString += i18n.t(`commands:fight.actions.fightActionEffects.self.${key}`, {

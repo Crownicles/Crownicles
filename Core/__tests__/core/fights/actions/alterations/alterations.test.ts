@@ -431,6 +431,21 @@ describe("fight alterations", () => {
 			expect([3, 4, 5].map(alterationTurn => endCurse(alterationTurn).result.damages)).toEqual([245, 343, 441]);
 		});
 
+		it("deals more damage the longer the fight lasted, up to twice as much", () => {
+			expect([0, FightConstants.MAX_TURNS, FightConstants.MAX_TURNS * 2].map(turn => damagesAt(cursedByTheSea, FightAlterations.CURSED_BY_THE_SEA, {
+				alterationTurn: 5, turn, rolls: { mathRandom: 0 }
+			}))).toEqual([441, 882, 882]);
+		});
+
+		it("does nothing before it ends, from its third turn or always on its fifth", () => {
+			expect(sufferFrom(cursedByTheSea, FightAlterations.CURSED_BY_THE_SEA, {
+				alterationTurn: 2, rolls: { mathRandom: 0 }
+			}).result).toEqual({ state: FightAlterationState.ACTIVE });
+			expect(statesAt(cursedByTheSea, FightAlterations.CURSED_BY_THE_SEA, [3], { mathRandom: 0.39 })).toEqual([FightAlterationState.STOP]);
+			expect(statesAt(cursedByTheSea, FightAlterations.CURSED_BY_THE_SEA, [3, 4, 5], { mathRandom: 0.4 }))
+				.toEqual([FightAlterationState.ACTIVE, FightAlterationState.ACTIVE, FightAlterationState.STOP]);
+		});
+
 		it("leaves the fighter submerged for a whole new alteration", () => {
 			const { affected } = endCurse(3);
 
@@ -440,9 +455,40 @@ describe("fight alterations", () => {
 
 	describe("submerged", () => {
 		it.each([
-			[true, FightAlterations.SOAKED],
+			[4, -2, 2],
+			[2, -2, 0],
+			[1, -1, 0]
+		])("slows the fighter and takes its breath (%s left: %s)", (breath, lostBreath, remainingBreath) => {
+			const { affected, result } = sufferFrom(submerged, FightAlterations.SUBMERGED, {
+				alterationTurn: 2, affected: { ...AFFECTED, breath }
+			});
+
+			expect([result.state, affected.getSpeed(), affected.getBreath()]).toEqual([FightAlterationState.ACTIVE, 32, remainingBreath]);
+			expect(result.buffs).toEqual([
+				{
+					selfTarget: true, stat: FightStatBuffed.SPEED, operator: FightStatModifierOperation.MULTIPLIER, value: 0.4
+				},
+				{
+					selfTarget: true, stat: FightStatBuffed.BREATH, operator: FightStatModifierOperation.ADDITION, value: lostBreath
+				}
+			]);
+		});
+
+		it("slows the fighter only once and takes no breath from a fighter without any", () => {
+			const fighter = new TestFighter({ ...AFFECTED, breath: 2 });
+			fighter.newAlteration(alteration(FightAlterations.SUBMERGED));
+			fighter.alterationTurn = 1;
+			submerged(fighter, alteration(FightAlterations.SUBMERGED), new TestFighter(OPPONENT), 5, NO_FIGHT);
+
+			const secondTurn = submerged(fighter, alteration(FightAlterations.SUBMERGED), new TestFighter(OPPONENT), 5, NO_FIGHT);
+
+			expect([secondTurn, fighter.getSpeed()]).toEqual([{ state: FightAlterationState.ACTIVE }, 32]);
+		});
+
+		it.each([
+			[(probability?: number): boolean => probability === 0.6, FightAlterations.SOAKED],
 			[false, undefined]
-		])("ends after two turns, leaving the fighter soaked or not (roll: %s)", (bool, nextAlteration) => {
+		])("ends after two turns, leaving the fighter soaked or not", (bool, nextAlteration) => {
 			const { affected, result } = sufferFrom(submerged, FightAlterations.SUBMERGED, {
 				alterationTurn: 3, rolls: { bool }
 			});
