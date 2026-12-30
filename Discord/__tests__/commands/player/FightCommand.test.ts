@@ -261,6 +261,34 @@ describe("fight history", () => {
 		expect(history).toContain("Invocation de 7 alliés");
 		expect(history).toContain("Dégâts infligés : 120");
 	});
+
+	it("tells the precise effects of an alteration on the fighter suffering it when they happen", async () => {
+		const command = fakeCommand("Fighter");
+		const fightId = "alteration-fight";
+		await dispatch(command.context, introduction({ fightId }));
+
+		await dispatch(command.context, makePacket(CommandFightHistoryItemPacket, {
+			fightId,
+			fighterKeycloakId: "Fighter-keycloak-id",
+			fightActionId: "frozen",
+			status: "active",
+			fightActionEffectDealt: { damages: 45 },
+			fightActionEffectReceived: { speed: -60 }
+		}));
+		await dispatch(command.context, makePacket(CommandFightHistoryItemPacket, {
+			fightId,
+			fighterKeycloakId: "rival-keycloak-id",
+			fightActionId: "submerged",
+			status: "active",
+			fightActionEffectDealt: { breath: -2 }
+		}));
+
+		const history = command.interaction.messages.map(renderedText).join("\n");
+		expect(history).toContain(`${CrowniclesIcons.fightActions.frozen} | **Fighter** est gelé. \`Vitesse : - 60 %\` \`Dégâts reçus : 45\``);
+		expect(history).toContain("`Souffle : - 2`");
+		expect(history).not.toContain("infligés");
+		expect(history).not.toContain("adversaire");
+	});
 });
 
 describe("affections in the fight", () => {
@@ -394,31 +422,6 @@ describe("affections in the fight", () => {
 		expect(status).toContain(`70 ${CrowniclesIcons.effects.drunk}`);
 		expect(status).not.toContain(`50 ${CrowniclesIcons.effects.drunk}`);
 		expect(status).not.toContain("Affection}}");
-	});
-
-	it("tells the state of a fighter and what it does like a line of the history, and nothing for the other one", async () => {
-		const command = fakeCommand("Fighter");
-		const fightId = "frozen-status";
-		await dispatch(command.context, introduction({ fightId }));
-		const stats = {
-			power: 100, attack: 105, defense: 70, speed: 50, breath: 2, maxBreath: 6, breathRegen: 2
-		};
-
-		await dispatch(command.context, makePacket(CommandFightStatusPacket, {
-			fightId,
-			numberOfTurn: 3,
-			maxNumberOfTurn: 26,
-			activeFighter: {
-				keycloakId: "Fighter-keycloak-id", stats, alteration: "frozen"
-			},
-			defendingFighter: {
-				keycloakId: "rival-keycloak-id", stats
-			}
-		}));
-
-		const status = command.interaction.messages.map(renderedText).join("\n");
-		expect(status).toContain(`\\n${CrowniclesIcons.fightActions.frozen} | **Fighter** est gelé. \`Perd de l'énergie, très lent\`\\n\\n`);
-		expect(status.split("est gelé.")).toHaveLength(2);
 	});
 });
 

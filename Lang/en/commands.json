@@ -2964,8 +2964,7 @@
       "attacker": "{emote:unitValues.attack} | **Attacker: {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Defender: {{pseudo}}**\n",
       "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}",
-      "affectedStat": " {emote:effects.{{affectionId}}}",
-      "alteration": "\n{emote:fightActions.{{alteration}}} | **{{pseudo}}** $t(models:fight_actions.{{alteration}}.stateSentence) `$t(models:fight_actions.{{alteration}}.stateEffect)`"
+      "affectedStat": " {emote:effects.{{affectionId}}}"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} and {{player2}} end their fight on a tie!**\n\n",
