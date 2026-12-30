@@ -16,7 +16,7 @@ import {
 } from "@/src/display/Amounts";
 import { formatTimeUntil } from "@/src/display/ItemEffects";
 import {
-	CircleAlert, Clock3, Coins, HeartPulse, Zap
+	CircleAlert, Clock3, Coins, HeartPulse
 } from "@/src/design/FightIcons";
 import type { Lock } from "@/src/design/Sections";
 import { gameRules } from "@/src/rules/GameRules";
@@ -53,9 +53,7 @@ function mealLock(snapshot: CityMobileSnapshot | undefined, now: number, reactio
 		return waiting("app:city.locks.mealCooldown", servedAt, now);
 	}
 	return mealHasNothingToGive(snapshot)
-		? {
-			reason: i18n.t("app:city.subtitles.mealUseless"), icon: Zap
-		}
+		? { reason: i18n.t("app:city.subtitles.mealUseless") }
 		: missingMoney(missingCoins(snapshot, innPrice(reaction)));
 }
 

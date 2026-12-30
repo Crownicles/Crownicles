@@ -165,8 +165,8 @@ Rules that decide the rest:
   no acknowledgement after: the player knows what they just did. Drop the server's `cancelled`
   outcome rather than rendering it.
 - **Game emojis for the things of the game** (`AppIcons`, `TwemojiIcon`, `UnitIcon`), **line icons
-  for interface actions and states** (`FightIcons`: chevron, arrow, alert, clock). A gauge label is
-  interface, so it wears a line icon; a food stock is a thing, so it wears its emoji.
+  for interface actions and states** (`FightIcons`: chevron, arrow, alert, clock). A gauge of the
+  game (energy, health, experience) wears the emoji of its unit, the same on every screen, never a line lookalike.
 - **An accent written as text uses its ink** (`goldInk`, `redInk`, `greenInk`, `blueInk`): the plain `gold`, `red`,
   `green` and `blue` fill bars and icons and are too pale to read small. A second line on a dark banner is `mutedOnInk`.
 - **A block starts where the title does.** `Figures`, `Note` and `Standing` read the surface they are laid on
