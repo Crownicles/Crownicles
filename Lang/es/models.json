@@ -455,6 +455,7 @@
     "alliesArePresent": {
       "stateName": "Acosado",
       "stateEffect": "Herido por los aliados rivales",
+      "stateSentence": "está acosado por los aliados rivales.",
       "name": "víctima de los aliados",
       "new": "cae víctima de los aliados de su oponente.",
       "active": "sufre ataques de los aliados de su oponente."
@@ -483,6 +484,7 @@
     "bleeding": {
       "stateName": "Sangrado",
       "stateEffect": "Pierde energía, el descanso lo detiene",
+      "stateSentence": "está sangrando.",
       "name": "sangrando",
       "new": "sangra.",
       "active": "sangra.",
@@ -491,6 +493,7 @@
     "blind": {
       "stateName": "Ciego",
       "stateEffect": "Rara vez actúa, muy lento",
+      "stateSentence": "está ciego.",
       "name": "ciego",
       "new": "está cegado.",
       "active": "está cegado y golpea al azar a su alrededor.",
@@ -536,6 +539,7 @@
     "burned": {
       "stateName": "Quemado",
       "stateEffect": "Pierde energía",
+      "stateSentence": "está quemado.",
       "name": "quemado",
       "new": "sufre quemaduras.",
       "active": "sufre por sus quemaduras.",
@@ -626,6 +630,7 @@
     "concentrated": {
       "stateName": "Concentrado",
       "stateEffect": "Próximo ataque más fuerte",
+      "stateSentence": "está concentrado.",
       "name": "concentrado",
       "new": "concentra su poder. `Aumento de daño activo`",
       "active": "concentra su poder.",
@@ -641,6 +646,7 @@
     "confused": {
       "stateName": "Confundido",
       "stateEffect": "Suele actuar al azar",
+      "stateSentence": "está confundido.",
       "name": "confundido",
       "new": "está confundido.",
       "active": "está confundido.",
@@ -678,6 +684,7 @@
     "cursed": {
       "stateName": "Maldito",
       "stateEffect": "Herido cuando acaba la maldición",
+      "stateSentence": "está maldito.",
       "name": "maldito",
       "new": "está maldito...",
       "active": "está maldito...",
@@ -697,6 +704,7 @@
     "cursedByTheSea": {
       "stateName": "Condenado por el mar",
       "stateEffect": "Herido y sumergido al final",
+      "stateSentence": "está condenado por el mar.",
       "name": "condenado por el mar",
       "new": "está condenado por el mar...",
       "active": "está condenado por el mar...",
@@ -730,6 +738,7 @@
     "dirty": {
       "stateName": "Repugnante",
       "stateEffect": "Ataque algo más fuerte",
+      "stateSentence": "es repugnante.",
       "name": "repugnante",
       "new": "está absolutamente repugnante, lo que refuerza sus ataques.",
       "active": "está repugnante.",
@@ -800,6 +809,7 @@
     "frozen": {
       "stateName": "Congelado",
       "stateEffect": "Pierde energía, muy lento",
+      "stateSentence": "está congelado.",
       "name": "congelado",
       "active": "está congelado.",
       "stop": "ya no está congelado."
@@ -818,6 +828,7 @@
     "full": {
       "stateName": "Saciado",
       "stateEffect": "No puede actuar",
+      "stateSentence": "está saciado.",
       "name": "lleno y curado de sus alteraciones",
       "new": "está lleno y necesita descansar. `Velocidad: 0`",
       "active": "está lleno y necesita descansar.",
@@ -937,6 +948,7 @@
     "blackCorrosion": {
       "stateName": "Corroído",
       "stateEffect": "Pierde energía, más fuerte y rápido",
+      "stateSentence": "está corroído.",
       "name": "corroído",
       "new": "está corroído.",
       "active": "está corroído por la corrosión negra.",
@@ -998,11 +1010,13 @@
     "outOfBreath": {
       "stateName": "Sin aliento",
       "stateEffect": "Debe recuperar el aliento",
+      "stateSentence": "está sin aliento.",
       "active": "está demasiado agotado para atacar y tiene que recuperar el aliento."
     },
     "outrage": {
       "stateName": "Enfadado",
       "stateEffect": "Ataque doble, defensa muy baja",
+      "stateSentence": "está enfadado.",
       "name": "enfadado",
       "new": "está enfadado.",
       "active": "está enfadado.",
@@ -1022,6 +1036,7 @@
     "paralyzed": {
       "stateName": "Paralizado",
       "stateEffect": "Velocidad nula, puede perder el turno",
+      "stateSentence": "está paralizado.",
       "name": "paralizado",
       "new": "está paralizado.",
       "active": "está paralizado.",
@@ -1061,6 +1076,7 @@
     "petrified": {
       "stateName": "Petrificado",
       "stateEffect": "No puede actuar, defensa doble",
+      "stateSentence": "está petrificado.",
       "name": "petrificado",
       "new": "está petrificado.",
       "noAction": "queda petrificado e incapaz de atacar.",
@@ -1082,6 +1098,7 @@
     "poisoned": {
       "stateName": "Envenenado",
       "stateEffect": "Pierde energía",
+      "stateSentence": "está envenenado.",
       "name": "envenenado",
       "new": "está envenenado.",
       "active": "sufre por su envenenamiento.",
@@ -1119,6 +1136,7 @@
     "protected": {
       "stateName": "Protegido",
       "stateEffect": "Defensa reforzada",
+      "stateSentence": "está protegido.",
       "name": "protegido",
       "new": "está protegido.",
       "active": "está protegido.",
@@ -1238,6 +1256,7 @@
     "sleeping": {
       "stateName": "Dormido",
       "stateEffect": "No puede actuar, recupera energía",
+      "stateSentence": "está dormido.",
       "name": "dormido",
       "new": "está dormido.",
       "active": "está profundamente dormido.",
@@ -1250,6 +1269,7 @@
     "slowed": {
       "stateName": "Ralentizado",
       "stateEffect": "Muy lento",
+      "stateSentence": "está ralentizado.",
       "name": "ralentizado",
       "new": "queda ralentizado.",
       "active": "está ralentizado.",
@@ -1270,6 +1290,7 @@
     "soaked": {
       "stateName": "Empapado",
       "stateEffect": "Más lento, defensa reducida",
+      "stateSentence": "está empapado.",
       "name": "empapado",
       "new": "está empapado.",
       "active": "está empapado.",
@@ -1322,6 +1343,7 @@
     "stunned": {
       "stateName": "Aturdido",
       "stateEffect": "Puede perder el turno",
+      "stateSentence": "está aturdido.",
       "name": "aturdido",
       "active": "está aturdido.",
       "noAction": "está aturdido y no puede atacar.",
@@ -1330,6 +1352,7 @@
     "tetanized": {
       "stateName": "Paralizado de miedo",
       "stateEffect": "Estadísticas muy reducidas",
+      "stateSentence": "está paralizado por el miedo.",
       "name": "paralizado por el miedo",
       "new": "está paralizado por el miedo, y sus movimientos se vuelven torpes y vacilantes.",
       "active": "sigue paralizado por el miedo, su cuerpo se niega a responder con normalidad.",
@@ -1338,6 +1361,7 @@
     "submerged": {
       "stateName": "Sumergido",
       "stateEffect": "Muy lento, pierde aliento",
+      "stateSentence": "está sumergido.",
       "name": "sumergido",
       "new": "está sumergido.",
       "active": "está sumergido y apenas puede respirar.",
@@ -1354,6 +1378,7 @@
     "swallowed": {
       "stateName": "Tragado",
       "stateEffect": "No puede actuar",
+      "stateSentence": "está tragado.",
       "name": "tragado",
       "new": "ha sido tragado.",
       "noAction": "está en un estómago y no puede atacar.",
@@ -1367,6 +1392,7 @@
     "targeted": {
       "stateName": "En el punto de mira",
       "stateEffect": "Herido cuando vuelve el bumerán",
+      "stateSentence": "es el objetivo de un bumerán.",
       "name": "objetivo de un bumerán",
       "new": "mira cómo el bumerán gira a lo lejos.",
       "stop": "ya no es objetivo de un bumerán.",
@@ -1422,6 +1448,7 @@
     "weak": {
       "stateName": "Debilitado",
       "stateEffect": "Ataque muy reducido",
+      "stateSentence": "está debilitado.",
       "name": "debilitado",
       "new": "queda debilitado.",
       "active": "está debilitado.",

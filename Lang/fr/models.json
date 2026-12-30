@@ -241,6 +241,7 @@
     "alliesArePresent": {
       "stateName": "Assailli",
       "stateEffect": "Blessé par les alliés adverses",
+      "stateSentence": "est assailli par les alliés adverses.",
       "name": "victime des alliés",
       "new": "est victime des alliés de son adversaire.",
       "active": "subit les attaques des alliés de son adversaire."
@@ -269,6 +270,7 @@
     "bleeding": {
       "stateName": "Saignement",
       "stateEffect": "Perd de l'énergie, le repos l'arrête",
+      "stateSentence": "saigne.",
       "name": "en train de saigner",
       "new": "saigne.",
       "active": "saigne.",
@@ -277,6 +279,7 @@
     "blind": {
       "stateName": "Aveugle",
       "stateEffect": "Agit rarement, très lent",
+      "stateSentence": "est aveugle.",
       "name": "aveugle",
       "new": "est aveuglé.",
       "active": "est aveuglé et frappe au hasard tout autour de lui.",
@@ -322,6 +325,7 @@
     "burned": {
       "stateName": "Brûlé",
       "stateEffect": "Perd de l'énergie",
+      "stateSentence": "est brûlé.",
       "name": "brûlé",
       "new": "est brûlé.",
       "active": "souffre de sa brûlure.",
@@ -412,6 +416,7 @@
     "concentrated": {
       "stateName": "Concentré",
       "stateEffect": "Prochaine attaque plus forte",
+      "stateSentence": "est concentré.",
       "name": "concentré",
       "new": "concentre son pouvoir. `Boost de dégâts actif`",
       "active": "concentre son pouvoir.",
@@ -427,6 +432,7 @@
     "confused": {
       "stateName": "Confus",
       "stateEffect": "Agit souvent au hasard",
+      "stateSentence": "est confus.",
       "name": "confus",
       "new": "est confus.",
       "active": "est confus.",
@@ -464,6 +470,7 @@
     "cursed": {
       "stateName": "Maudit",
       "stateEffect": "Blessé quand la malédiction prend fin",
+      "stateSentence": "est maudit.",
       "name": "maudit",
       "new": "est maudit...",
       "active": "est maudit...",
@@ -483,6 +490,7 @@
     "cursedByTheSea": {
       "stateName": "Damné par la mer",
       "stateEffect": "Blessé puis submergé à la fin",
+      "stateSentence": "est damné par la mer.",
       "name": "damné par la mer",
       "new": "est damné par la mer...",
       "active": "est damné par la mer...",
@@ -516,6 +524,7 @@
     "dirty": {
       "stateName": "Répugnant",
       "stateEffect": "Attaque un peu plus forte",
+      "stateSentence": "est répugnant.",
       "name": "répugnant",
       "new": "est absolument répugnant, ses attaques s'en retrouvent renforcées.",
       "active": "est répugnant.",
@@ -586,6 +595,7 @@
     "frozen": {
       "stateName": "Gelé",
       "stateEffect": "Perd de l'énergie, très lent",
+      "stateSentence": "est gelé.",
       "name": "gelé",
       "active": "est gelé.",
       "stop": "n'est plus gelé."
@@ -604,6 +614,7 @@
     "full": {
       "stateName": "Repu",
       "stateEffect": "Ne peut pas agir",
+      "stateSentence": "est repu.",
       "name": "repue et soignée de vos altérations",
       "new": "est repue et doit se reposer. `Vitesse : 0`",
       "active": "est repue et doit se reposer.",
@@ -723,6 +734,7 @@
     "blackCorrosion": {
       "stateName": "Corrodé",
       "stateEffect": "Perd de l'énergie, plus fort et rapide",
+      "stateSentence": "est corrodé.",
       "name": "corrodé",
       "new": "est corrodé.",
       "active": "est rongé par la corrosion noire.",
@@ -784,11 +796,13 @@
     "outOfBreath": {
       "stateName": "Essoufflé",
       "stateEffect": "Doit reprendre son souffle",
+      "stateSentence": "est essoufflé.",
       "active": "est trop essoufflé pour attaquer et doit reprendre son souffle."
     },
     "outrage": {
       "stateName": "En colère",
       "stateEffect": "Attaque doublée, défense très faible",
+      "stateSentence": "est en colère.",
       "name": "en colère",
       "new": "est en colère.",
       "active": "est en colère.",
@@ -808,6 +822,7 @@
     "paralyzed": {
       "stateName": "Paralysé",
       "stateEffect": "Vitesse nulle, peut rater son tour",
+      "stateSentence": "est paralysé.",
       "name": "paralysé",
       "new": "est paralysé.",
       "active": "est paralysé.",
@@ -847,6 +862,7 @@
     "petrified": {
       "stateName": "Pétrifié",
       "stateEffect": "Ne peut pas agir, défense doublée",
+      "stateSentence": "est pétrifié.",
       "name": "pétrifié",
       "new": "est pétrifié.",
       "noAction": "est pétrifié et ne parvient pas à attaquer.",
@@ -868,6 +884,7 @@
     "poisoned": {
       "stateName": "Empoisonné",
       "stateEffect": "Perd de l'énergie",
+      "stateSentence": "est empoisonné.",
       "name": "empoisonné",
       "new": "est empoisonné.",
       "active": "souffre de son empoisonnement.",
@@ -905,6 +922,7 @@
     "protected": {
       "stateName": "Protégé",
       "stateEffect": "Défense renforcée",
+      "stateSentence": "est protégé.",
       "name": "protégé",
       "new": "est protégé.",
       "active": "est protégé.",
@@ -1024,6 +1042,7 @@
     "sleeping": {
       "stateName": "Endormi",
       "stateEffect": "Ne peut pas agir, récupère de l'énergie",
+      "stateSentence": "est endormi.",
       "name": "endormi",
       "new": "est endormi.",
       "active": "dort profondément.",
@@ -1036,6 +1055,7 @@
     "slowed": {
       "stateName": "Ralenti",
       "stateEffect": "Très lent",
+      "stateSentence": "est ralenti.",
       "name": "ralenti",
       "new": "est ralenti.",
       "active": "est ralenti.",
@@ -1056,6 +1076,7 @@
     "soaked": {
       "stateName": "Trempé",
       "stateEffect": "Plus lent, défense réduite",
+      "stateSentence": "est trempé.",
       "name": "trempé",
       "new": "est trempé.",
       "active": "est trempé.",
@@ -1108,6 +1129,7 @@
     "stunned": {
       "stateName": "Étourdi",
       "stateEffect": "Peut rater son tour",
+      "stateSentence": "est étourdi.",
       "name": "étourdi",
       "active": "est étourdi.",
       "noAction": "est étourdi et ne parvient pas à attaquer.",
@@ -1116,6 +1138,7 @@
     "tetanized": {
       "stateName": "Tétanisé",
       "stateEffect": "Statistiques très réduites",
+      "stateSentence": "est tétanisé.",
       "name": "tétanisé",
       "new": "est tétanisé de peur, ses gestes deviennent maladroits et hésitants.",
       "active": "est encore tétanisé de peur, son corps refuse de répondre normalement.",
@@ -1124,6 +1147,7 @@
     "submerged": {
       "stateName": "Submergé",
       "stateEffect": "Très lent, perd du souffle",
+      "stateSentence": "est submergé.",
       "name": "submergé",
       "new": "est submergé.",
       "active": "est submergé et a du mal à respirer.",
@@ -1140,6 +1164,7 @@
     "swallowed": {
       "stateName": "Avalé",
       "stateEffect": "Ne peut pas agir",
+      "stateSentence": "est avalé.",
       "name": "avalé",
       "new": "est avalé.",
       "noAction": "est dans un estomac et ne peut pas attaquer.",
@@ -1153,6 +1178,7 @@
     "targeted": {
       "stateName": "Ciblé",
       "stateEffect": "Blessé au retour du boomerang",
+      "stateSentence": "est ciblé par un boomerang.",
       "name": "ciblé par un boomerang",
       "new": "regarde le boomerang tournoyer au loin.",
       "stop": "n'est plus ciblé par un boomerang.",
@@ -1208,6 +1234,7 @@
     "weak": {
       "stateName": "Affaibli",
       "stateEffect": "Attaque très réduite",
+      "stateSentence": "est affaibli.",
       "name": "affaibli",
       "new": "est affaibli.",
       "active": "est affaibli.",

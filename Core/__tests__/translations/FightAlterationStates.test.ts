@@ -18,6 +18,7 @@ describe("states of the fighters", () => {
 		const texts = JSON.parse(readFileSync(join(LANG_DIRECTORY, language, "models.json"), "utf8")).fight_actions;
 		for (const alteration of Object.values(FightAlterations)) {
 			expect(texts[alteration].stateName, alteration).toBeTruthy();
+			expect(texts[alteration].stateSentence, alteration).toBeTruthy();
 			expect(texts[alteration].stateEffect, alteration).toBeTruthy();
 			expect(texts[alteration].stateEffect.length, alteration).toBeLessThanOrEqual(LONGEST_EFFECT);
 		}
