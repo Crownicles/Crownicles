@@ -109,6 +109,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 101 | Vampire |
 | 102 | Féetaud (m) / Fée (f) |
 | 103 | Oursin |
+| 104 | Bernard-l'ermite |
 
 ## Armes (/test giveitem 0 <id>)
 

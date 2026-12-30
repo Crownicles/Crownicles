@@ -319,7 +319,8 @@ export abstract class PetConstants {
 		GHOST: 100,
 		VAMPIRE: 101,
 		FAIRY: 102,
-		SEA_URCHIN: 103
+		SEA_URCHIN: 103,
+		HERMIT_CRAB: 104
 	};
 
 	static readonly PET_BEHAVIORS = [
@@ -395,7 +396,8 @@ export abstract class PetConstants {
 				PetConstants.PETS.TURKEY,
 				PetConstants.PETS.CHIPMUNK,
 				PetConstants.PETS.FLAMINGO,
-				PetConstants.PETS.CHICK
+				PetConstants.PETS.CHICK,
+				PetConstants.PETS.HERMIT_CRAB
 			],
 			behaviorId: FightConstants.FIGHT_ACTIONS.PET.TRIES_TO_HELP
 		},

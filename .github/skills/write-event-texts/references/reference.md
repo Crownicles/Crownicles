@@ -237,7 +237,7 @@ Voir `Core/resources/pets/<id>.json` (rareté) et `Lang/fr/models.json`, clé `p
 | `mount` | porte le joueur sur son dos | 13 Étalon, 47 Zèbre, 49 Dromadaire, 50 Chameau, 63 Licorne, 87 Cerf, 88 Buffle d'eau, 96 Âne, 98 Élan |
 | `heavy` | très lourd (pont, glace, barque) | 31 Hippopotame, 46 Éléphant, 48 Rhinocéros, 61 Mammouth, 65 T-Rex, 84 Diplodocus, 89 Bison |
 | `intimidating` | fait peur aux gens et aux bêtes | 21 Ours, 28 Loup, 42 Ours polaire, 45 Crocodile, 48 Rhinocéros, 56 Tigre, 57 Lion, 60 Léopard, 64 Dragon, 65 T-Rex |
-| `aquatic` | vit dans l'eau | 71 Poulpe, 73 à 82 (poissons, Méduse, Requin, Baleine, Crevette, Homard, Dauphin), 85 Escargot, 86 Crabe, 103 Oursin |
+| `aquatic` | vit dans l'eau | 71 Poulpe, 73 à 82 (poissons, Méduse, Requin, Baleine, Crevette, Homard, Dauphin), 85 Escargot, 86 Crabe, 103 Oursin, 104 Bernard-l'ermite |
 | `nocturnal` | vit la nuit | 4 Chat noir, 20 Renard, 26 Hibou, 27 Chauve-souris, 28 Loup, 35 Raton laveur, 36 Putois, 37 Blaireau, 41 Hérisson, 93 Rat, 99 Jack-o'-lantern, 100 Fantôme, 101 Vampire |
 | `fire` | crache ou porte le feu | 64 Dragon, 83 Phénix |
 

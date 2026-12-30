@@ -218,6 +218,15 @@ export const PET_EXPEDITION_PREFERENCES: Record<number, PetExpeditionPreferenceC
 		disliked: ["desert", "mountain"]
 	},
 
+	// Hermit crab - Coastal creature that dries out away from the water
+	104: {
+		liked: [
+			"coast",
+			"swamp"
+		],
+		disliked: ["desert", "mountain"]
+	},
+
 	// Rat - Ultimate survivor, thrives in ruins
 	93: {
 		liked: [

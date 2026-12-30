@@ -1831,6 +1831,10 @@ export const CrowniclesIcons: {
 			emoteFemale: "✴️",
 			emoteMale: "✴️"
 		},
+		104: {
+			emoteFemale: "🐚",
+			emoteMale: "🐚"
+		},
 		11: {
 			emoteFemale: "🐦",
 			emoteMale: "🐦"
