@@ -36,14 +36,15 @@ function formatFighterStats(fighter: StatusFighter, lng: Language): string {
 }
 
 /**
- * The state a fighter is in and what it does to it, under its stats for as long as it lasts
+ * The state a fighter is in and what it does to it, in its own titled block under its stats like the pet in the intro
  * @param fighter
+ * @param pseudo
  * @param lng
  */
-function formatFighterAlteration({ alteration }: StatusFighter, lng: Language): string {
+function formatFighterAlteration({ alteration }: StatusFighter, pseudo: string | undefined, lng: Language): string {
 	return alteration
 		? i18n.t("commands:fight.summarize.alteration", {
-			lng, alteration
+			lng, alteration, pseudo
 		})
 		: "";
 }
@@ -86,13 +87,13 @@ export class CrowniclesFightStatusCachedMessage extends CrowniclesCachedMessage<
 				pseudo: attackerUsername
 			}),
 			formatFighterStats(packet.activeFighter, lng),
-			formatFighterAlteration(packet.activeFighter, lng),
+			formatFighterAlteration(packet.activeFighter, attackerUsername, lng),
 			i18n.t("commands:fight.summarize.defender", {
 				lng,
 				pseudo: defenderUsername
 			}),
 			formatFighterStats(packet.defendingFighter, lng),
-			formatFighterAlteration(packet.defendingFighter, lng)
+			formatFighterAlteration(packet.defendingFighter, defenderUsername, lng)
 		];
 
 		const embed = new CrowniclesEmbed()
