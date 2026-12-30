@@ -4861,7 +4861,7 @@
       "eat": {
         "text": "Dar un gran bocado al guiso.",
         "outcomes": {
-          "0": "Das un gran bocado al guiso. La mezcla de sabores es divina, y te invade una dulce euforia. Se te cierran los ojos sin querer. Cuando los vuelves a abrir, estás en el suelo de la cubierta de un navío que navega hacia una isla de mar adentro, con el arrullo del chapoteo de las olas. Al ayudarte a levantarte, un marinero muerto de risa te despega de la espalda un pez de papel.",
+          "0": "Das un gran bocado al guiso. La mezcla de sabores es divina, y te invade un dulce calor. Se te cierran los ojos sin querer. Cuando los vuelves a abrir, estás en el suelo de la cubierta de un navío que navega hacia una isla de mar adentro, con el arrullo del chapoteo de las olas. Al ayudarte a levantarte, un marinero muerto de risa te despega de la espalda un pez de papel.",
           "1": "El guiso está delicioso. Vacías el cuenco. La mujer te vuelve a servir con una gran sonrisa desdentada. Terminas el segundo cuenco, le das las gracias calurosamente y retomas el camino con la tripa llena.",
           "2": "Das un gran bocado y luego otro. El guiso está tan bueno, y es tan pesado, que te entra un dulce sopor. Te sientas al borde del camino a digerirlo y te duermes. Al despertar, la mujer y sus cestos han desaparecido, y de ella solo queda un olor a marea.",
           "3": "Muerdes un gran mejillón y casi te partes un diente: es un guijarro pintado. El resto del guiso no es más que agua salada y algas hervidas. La mujer se desternilla de risa mientras te marchas con la mandíbula dolorida.",

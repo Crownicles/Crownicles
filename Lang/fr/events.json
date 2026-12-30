@@ -4861,7 +4861,7 @@
       "eat": {
         "text": "Prendre une grande bouchée du ragoût.",
         "outcomes": {
-          "0": "Vous prenez une grande bouchée de ragoût. Le mélange des saveurs est divin, et une douce euphorie vous envahit. Vos yeux se ferment malgré vous. Quand vous les rouvrez, vous êtes allongé sur le pont d'un navire qui file vers une île du large, bercé par le clapotis des vagues. En vous aidant à vous relever, un matelot hilare décolle de votre dos un poisson de papier.",
+          "0": "Vous prenez une grande bouchée de ragoût. Le mélange des saveurs est divin, et une douce chaleur vous envahit. Vos yeux se ferment malgré vous. Quand vous les rouvrez, vous êtes allongé sur le pont d'un navire qui file vers une île du large, bercé par le clapotis des vagues. En vous aidant à vous relever, un matelot hilare décolle de votre dos un poisson de papier.",
           "1": "Le ragoût est délicieux. Vous videz le bol. La femme vous ressert avec un grand sourire édenté. Vous finissez le deuxième bol, la remerciez chaleureusement et reprenez la route le ventre plein.",
           "2": "Vous prenez une grande bouchée, puis une autre. Le ragoût est si bon, et si lourd, qu'une douce torpeur vous gagne. Vous vous asseyez au bord de la route pour le digérer et vous endormez. À votre réveil, la femme et ses paniers ont disparu, et il ne reste d'elle qu'une odeur de marée.",
           "3": "Vous croquez une grosse moule et manquez de vous briser une dent : c'est un galet peint. Le reste du ragoût n'est qu'eau salée et algues bouillies. La femme se tient les côtes de rire pendant que vous repartez, la mâchoire endolorie.",

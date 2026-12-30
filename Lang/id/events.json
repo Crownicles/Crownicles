@@ -4861,7 +4861,7 @@
       "eat": {
         "text": "Makan sesuap besar semur itu.",
         "outcomes": {
-          "0": "Kamu menyantap sesuap besar semur. Perpaduan rasanya luar biasa, dan rasa bahagia yang lembut menyelimutimu. Matamu terpejam tanpa bisa ditahan. Saat membukanya lagi, kamu terbaring di geladak sebuah kapal yang melaju ke pulau lepas pantai, dibuai kecipak ombak. Sambil membantumu berdiri, seorang kelasi yang tertawa geli mencopot seekor ikan kertas dari punggungmu.",
+          "0": "Kamu menyantap sesuap besar semur. Perpaduan rasanya luar biasa, dan rasa hangat yang lembut menyelimutimu. Matamu terpejam tanpa bisa ditahan. Saat membukanya lagi, kamu terbaring di geladak sebuah kapal yang melaju ke pulau lepas pantai, dibuai kecipak ombak. Sambil membantumu berdiri, seorang kelasi yang tertawa geli mencopot seekor ikan kertas dari punggungmu.",
           "1": "Semurnya lezat. Kamu menghabiskan isi mangkuk. Perempuan itu menambahkan lagi dengan senyum ompong yang lebar. Kamu menghabiskan mangkuk kedua, berterima kasih kepadanya dengan hangat, dan melanjutkan perjalanan dengan perut kenyang.",
           "2": "Kamu menyantap sesuap besar, lalu sesuap lagi. Semurnya begitu enak, dan begitu berat, sampai rasa kantuk yang nyaman menguasaimu. Kamu duduk di tepi jalan untuk mencernanya dan tertidur. Saat terbangun, perempuan itu dan keranjang-keranjangnya sudah lenyap, dan yang tersisa hanya bau amis laut.",
           "3": "Kamu menggigit seekor kerang hijau besar dan gigimu nyaris patah: ternyata batu kerikil yang dicat. Sisa semurnya cuma air garam dan ganggang rebus. Perempuan itu tertawa sampai memegangi pinggangnya sementara kamu pergi dengan rahang ngilu.",

@@ -820,7 +820,7 @@
             "Saat kembali ke jalanmu, kamu mulai menyesali waktu yang terbuang untuk menunggu racikan itu. Kamu kehilangan **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
-            "Setelah ramuannya jadi, kamu memutuskan meminum seteguk kecil. Seketika, kamu terseret ke dalam halusinasi yang hebat. Masa depanmu sepertinya tidak terlalu cerah... {emote:effects.scared}",
+            "Setelah ramuannya jadi, kamu memutuskan meminum seteguk kecil. Seketika, kuali itu mulai memperlihatkan masa depanmu. Sepertinya tidak terlalu cerah... {emote:effects.scared}",
             "Mantranya baru saja diucapkan, kamu sudah mencicipi cairannya. Diserang rasa panik, tidak butuh waktu lama sampai kamu menyesali pilihanmu. {emote:effects.scared}"
           ],
           "drunk": [

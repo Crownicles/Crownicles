@@ -4861,7 +4861,7 @@
       "eat": {
         "text": "Einen großen Bissen vom Eintopf nehmen.",
         "outcomes": {
-          "0": "Sie nehmen einen großen Bissen Eintopf. Die Mischung der Aromen ist göttlich, und eine sanfte Euphorie überkommt Sie. Ihre Augen fallen Ihnen ungewollt zu. Als Sie sie wieder öffnen, liegen Sie auf dem Deck eines Schiffs, das auf eine vorgelagerte Insel zusteuert, vom Plätschern der Wellen gewiegt. Als er Ihnen aufhilft, löst ein grinsender Matrose einen Papierfisch von Ihrem Rücken.",
+          "0": "Sie nehmen einen großen Bissen Eintopf. Die Mischung der Aromen ist göttlich, und eine sanfte Wärme überkommt Sie. Ihre Augen fallen Ihnen ungewollt zu. Als Sie sie wieder öffnen, liegen Sie auf dem Deck eines Schiffs, das auf eine vorgelagerte Insel zusteuert, vom Plätschern der Wellen gewiegt. Als er Ihnen aufhilft, löst ein grinsender Matrose einen Papierfisch von Ihrem Rücken.",
           "1": "Der Eintopf ist köstlich. Sie leeren die Schale. Mit breitem zahnlosem Lächeln füllt die Frau nach. Sie essen auch die zweite Schale auf, danken ihr herzlich und ziehen mit vollem Bauch weiter.",
           "2": "Sie nehmen einen großen Bissen, dann noch einen. Der Eintopf ist so gut und so schwer, dass eine sanfte Trägheit Sie überkommt. Sie setzen sich zum Verdauen an den Wegrand und schlafen ein. Als Sie aufwachen, sind die Frau und ihre Körbe verschwunden, und von ihr bleibt nur ein Geruch nach Watt.",
           "3": "Sie beißen auf eine dicke Muschel und brechen sich beinahe einen Zahn aus: Es ist ein bemalter Kiesel. Der Rest des Eintopfs ist nur Salzwasser und gekochte Algen. Die Frau hält sich vor Lachen die Seiten, während Sie mit schmerzendem Kiefer weiterziehen.",

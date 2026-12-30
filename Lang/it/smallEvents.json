@@ -820,7 +820,7 @@
             "Tornando sui vostri passi, iniziate a rimpiangere il tempo perso in attesa di questa preparazione. Perdete **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
-            "Una volta terminata la pozione, decidete di berne un piccolo sorso. Immediatamente venite travolti da un'intensa allucinazione. Il vostro futuro non sembra molto promettente... {emote:effects.scared}",
+            "Una volta terminata la pozione, decidete di berne un piccolo sorso. Immediatamente il calderone comincia a mostrarvi il vostro futuro. Non sembra molto promettente... {emote:effects.scared}",
             "La formula è appena stata pronunciata e state già assaggiando il liquido. In preda a una crisi di panico, non ci mettete molto a pentirvi della vostra scelta. {emote:effects.scared}"
           ],
           "drunk": [

@@ -4861,7 +4861,7 @@
       "eat": {
         "text": "Take a big mouthful of the stew.",
         "outcomes": {
-          "0": "You take a big mouthful of stew. The blend of flavors is divine, and a gentle euphoria washes over you. Your eyes close in spite of you. When you open them again, you are lying on the deck of a ship speeding toward an outlying isle, lulled by the lapping of the waves. As he helps you up, a grinning deckhand peels a paper fish off your back.",
+          "0": "You take a big mouthful of stew. The blend of flavors is divine, and a gentle warmth washes over you. Your eyes close in spite of you. When you open them again, you are lying on the deck of a ship speeding toward an outlying isle, lulled by the lapping of the waves. As he helps you up, a grinning deckhand peels a paper fish off your back.",
           "1": "The stew is delicious. You empty the bowl. The woman serves you more with a broad toothless smile. You finish the second bowl, thank her warmly and set off again with a full belly.",
           "2": "You take a big mouthful, then another. The stew is so good, and so heavy, that a pleasant drowsiness comes over you. You sit down by the roadside to digest it and fall asleep. When you wake, the woman and her baskets have gone, and all that is left of her is a smell of low tide.",
           "3": "You bite into a big mussel and nearly break a tooth: it is a painted pebble. The rest of the stew is nothing but salt water and boiled seaweed. The woman splits her sides laughing as you leave with an aching jaw.",

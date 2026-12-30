@@ -820,7 +820,7 @@
             "Ao voltar para o seu caminho, você começa a lamentar o tempo perdido esperando esse preparo. Você perde **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
-            "Quando a poção fica pronta, você decide tomar um golinho. Na mesma hora, é arrastado para uma intensa alucinação. Seu futuro não parece muito promissor... {emote:effects.scared}",
+            "Quando a poção fica pronta, você decide tomar um golinho. Na mesma hora, o caldeirão começa a mostrar o seu futuro. Ele não parece muito promissor... {emote:effects.scared}",
             "Mal a fórmula é pronunciada, você já está provando o líquido. Tomado por uma crise de pânico, não demora a se arrepender da escolha. {emote:effects.scared}"
           ],
           "drunk": [

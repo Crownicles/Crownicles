@@ -4861,7 +4861,7 @@
       "eat": {
         "text": "Prendere un bel boccone di stufato.",
         "outcomes": {
-          "0": "Prendete un bel boccone di stufato. L'insieme dei sapori è divino, e una dolce euforia vi invade. Gli occhi si chiudono vostro malgrado. Quando li riaprite, siete stesi sul ponte di una nave che fila verso un'isola al largo, cullati dallo sciabordio delle onde. Aiutandovi a rialzarvi, un marinaio divertito vi stacca dalla schiena un pesce di carta.",
+          "0": "Prendete un bel boccone di stufato. L'insieme dei sapori è divino, e un dolce calore vi invade. Gli occhi si chiudono vostro malgrado. Quando li riaprite, siete stesi sul ponte di una nave che fila verso un'isola al largo, cullati dallo sciabordio delle onde. Aiutandovi a rialzarvi, un marinaio divertito vi stacca dalla schiena un pesce di carta.",
           "1": "Lo stufato è delizioso. Svuotate la scodella. La donna ve ne serve ancora con un gran sorriso sdentato. Finite la seconda scodella, la ringraziate di cuore e riprendete la strada a pancia piena.",
           "2": "Prendete un bel boccone, poi un altro. Lo stufato è così buono, e così pesante, che vi vince un dolce torpore. Vi sedete sul ciglio della strada per digerirlo e vi addormentate. Al risveglio, la donna e i suoi cesti sono spariti, e di lei resta solo un odore di marea.",
           "3": "Addentate una grossa cozza e per poco non vi rompete un dente: è un ciottolo dipinto. Il resto dello stufato è solo acqua salata e alghe bollite. La donna si tiene la pancia dalle risate mentre ripartite con la mascella indolenzita.",
