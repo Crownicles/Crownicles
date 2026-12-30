@@ -28,6 +28,7 @@ import burned from "../../../../../src/core/fights/actions/interfaces/alteration
 import concentrated from "../../../../../src/core/fights/actions/interfaces/alterations/concentrated";
 import confused from "../../../../../src/core/fights/actions/interfaces/alterations/confused";
 import cursed from "../../../../../src/core/fights/actions/interfaces/alterations/cursed";
+import cursedByTheSea from "../../../../../src/core/fights/actions/interfaces/alterations/cursedByTheSea";
 import frozen from "../../../../../src/core/fights/actions/interfaces/alterations/frozen";
 import full from "../../../../../src/core/fights/actions/interfaces/alterations/full";
 import outOfBreath from "../../../../../src/core/fights/actions/interfaces/alterations/outOfBreath";
@@ -36,6 +37,7 @@ import poisoned from "../../../../../src/core/fights/actions/interfaces/alterati
 import protectedAlteration from "../../../../../src/core/fights/actions/interfaces/alterations/protected";
 import slowed from "../../../../../src/core/fights/actions/interfaces/alterations/slowed";
 import stunned from "../../../../../src/core/fights/actions/interfaces/alterations/stunned";
+import submerged from "../../../../../src/core/fights/actions/interfaces/alterations/submerged";
 import targeted from "../../../../../src/core/fights/actions/interfaces/alterations/targeted";
 import weak from "../../../../../src/core/fights/actions/interfaces/alterations/weak";
 import {
@@ -417,6 +419,35 @@ describe("fight alterations", () => {
 
 		it("always ends on its fifth turn", () => {
 			expect(statesAt(cursed, FightAlterations.CURSED, [4, 5], { mathRandom: 0.99 })).toEqual([FightAlterationState.ACTIVE, FightAlterationState.STOP]);
+		});
+	});
+
+	describe("cursed by the sea", () => {
+		const endCurse = (alterationTurn: number): AlterationTurn => sufferFrom(cursedByTheSea, FightAlterations.CURSED_BY_THE_SEA, {
+			alterationTurn, turn: 0, rolls: { mathRandom: 0 }
+		});
+
+		it("deals more damage the longer the curse lasted", () => {
+			expect([3, 4, 5].map(alterationTurn => endCurse(alterationTurn).result.damages)).toEqual([245, 343, 441]);
+		});
+
+		it("leaves the fighter submerged for a whole new alteration", () => {
+			const { affected } = endCurse(3);
+
+			expect([affected.alteration?.id, affected.alterationTurn]).toEqual([FightAlterations.SUBMERGED, 0]);
+		});
+	});
+
+	describe("submerged", () => {
+		it.each([
+			[true, FightAlterations.SOAKED],
+			[false, undefined]
+		])("ends after two turns, leaving the fighter soaked or not (roll: %s)", (bool, nextAlteration) => {
+			const { affected, result } = sufferFrom(submerged, FightAlterations.SUBMERGED, {
+				alterationTurn: 3, rolls: { bool }
+			});
+
+			expect([result.state, affected.alteration?.id, affected.alterationTurn]).toEqual([FightAlterationState.STOP, nextAlteration, 0]);
 		});
 	});
 

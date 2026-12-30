@@ -17,16 +17,17 @@ const turnsToHeal = 2;
 
 
 const use: FightAlterationFunc = (affected, fightAlteration, _opponent, _turn) => {
-	const result = defaultFightAlterationResult();
-
 	if (affected.alterationTurn > turnsToHeal) {
+		const healResult = defaultHealFightAlterationResult(affected);
+
+		// The new state is only accepted once the previous one is removed
 		if (RandomUtils.crowniclesRandom.bool(0.6)) {
 			affected.newAlteration(FightAlterationDataController.instance.getById(FightAlterations.SOAKED)!);
-			return defaultHealFightAlterationResult(affected);
 		}
-		return defaultHealFightAlterationResult(affected);
+		return healResult;
 	}
 
+	const result = defaultFightAlterationResult();
 	result.state = FightAlterationState.ACTIVE;
 	if (!affected.hasSpeedModifier(fightAlteration)) {
 		FightActionController.applyBuff(result, {
