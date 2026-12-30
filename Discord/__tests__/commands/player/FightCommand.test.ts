@@ -280,7 +280,8 @@ describe("fight history", () => {
 			fighterKeycloakId: "rival-keycloak-id",
 			fightActionId: "submerged",
 			status: "active",
-			fightActionEffectDealt: { breath: -2 }
+			fightActionEffectDealt: {},
+			fightActionEffectReceived: { breath: -2 }
 		}));
 
 		const history = command.interaction.messages.map(renderedText).join("\n");
