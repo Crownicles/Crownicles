@@ -89,7 +89,7 @@ Apply this section when a change has a non-local blast radius: a shared abstract
 
 ## 6. Translations (i18n)
 
-- [ ] **Every locale is updated with French** — French (`Lang/fr/`) is the reference: a key added, edited or removed there is added, updated or removed in `de`, `en`, `es`, `it` and `pt` in the same PR, with the same placeholders. The `Translations` workflow fails otherwise; use the `no-translation-sync` label only for a French-only fix (typo, wording) that does not change the meaning
+- [ ] **Every locale is updated with French** — French (`Lang/fr/`) is the reference: a key added, edited or removed there is added, updated or removed in `de`, `en`, `es`, `id`, `it` and `pt` in the same PR, with the same placeholders. The `Translations` workflow fails otherwise; use the `no-translation-sync` label only for a French-only fix (typo, wording) that does not change the meaning
 - [ ] **No direct speech** — all text should be narrative/descriptive, never dialogue with quotes
 - [ ] **Entity IDs as i18n parameters** — pass entity IDs (plantId, materialId, etc.) as interpolation parameters to translation keys instead of concatenating strings or emoji names in code
 - [ ] **Never post-process the result of `i18n.t(...)`** — no `.replace()`, regex substitution or emoji swapping on an already-rendered translation to compensate for a wrong or outdated wording. Fix the translation keys in every locale and pass the variable part as an interpolation parameter. Such patches are silently wrong (they rewrite the first match anywhere in the sentence) and hide the real problem

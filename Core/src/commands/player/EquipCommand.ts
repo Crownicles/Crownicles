@@ -21,6 +21,7 @@ import { BlockingUtils } from "../../core/utils/BlockingUtils";
 import { ReactionCollectorEquip } from "../../../../Lib/src/packets/interaction/ReactionCollectorEquip";
 import { Homes } from "../../core/database/game/models/Home";
 import { EMPTY_SLOTS_PER_CATEGORY } from "../../../../Lib/src/types/HomeFeatures";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Build category data from player's inventory.
@@ -81,8 +82,9 @@ export function buildEquipCategoryData(
 
 export default class EquipCommand {
 	@commandRequires(CommandEquipPacketReq, {
+		action: BLOCKABLE_ACTIONS.SIMPLE_GESTURES,
 		notBlocked: true,
-		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD_OR_JAILED,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandEquipPacketReq, context: PacketContext): Promise<void> {

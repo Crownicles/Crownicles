@@ -25,6 +25,7 @@ import { ItemWithDetails } from "../../../../../../Lib/src/types/ItemWithDetails
 import { MainItemDetails } from "../../../../../../Lib/src/types/MainItemDetails";
 import { ItemEnchantment } from "../../../../../../Lib/src/types/ItemEnchantment";
 import { toItemWithDetails } from "../../../utils/ItemUtils";
+import { splitInventorySlots } from "../../../utils/ItemSlotUtils";
 
 type DepositCandidate = {
 	slot: InventorySlot;
@@ -121,7 +122,7 @@ export class InventorySlot extends Model {
 }
 
 export class InventorySlots {
-	public static async getOfPlayer(playerId: number): Promise<InventorySlot[]> {
+	public static async getOfPlayer(playerId: number, includeRemedyPocket = false): Promise<InventorySlot[]> {
 		const slots: InventorySlot[] = await InventorySlot.findAll({
 			where: { playerId }
 		});
@@ -163,7 +164,22 @@ export class InventorySlots {
 				]
 			);
 		}
-		return slots;
+		return includeRemedyPocket ? slots : splitInventorySlots(slots).standardSlots;
+	}
+
+	static async storeInRemedyPocket(playerId: number, potion: Potion): Promise<boolean> {
+		if (!potion.isRemedy()) {
+			throw new Error(`Potion ${potion.id} is not a remedy`);
+		}
+		const [, created] = await InventorySlot.findOrCreate({
+			where: {
+				playerId,
+				itemCategory: ItemCategory.POTION,
+				slot: InventoryConstants.REMEDY_POCKET
+			},
+			defaults: { itemId: potion.id }
+		});
+		return created;
 	}
 
 	/**
@@ -381,6 +397,25 @@ export class InventorySlots {
 				item: objectSlot.getItem() as ObjectItem
 			}
 		};
+	}
+
+	/**
+	 * Remove a potion from its slot, only while the slot still holds it: the equipped slot gets the default potion back,
+	 * a reserve slot is freed
+	 * @returns whether the potion was removed
+	 */
+	static async removePotionIfHeld(playerId: number, slot: number, potionId: number): Promise<boolean> {
+		const where = {
+			playerId,
+			slot,
+			itemCategory: ItemCategory.POTION,
+			itemId: potionId
+		};
+		if (slot === InventoryConstants.DEFAULT_SLOT_VALUE) {
+			const [updatedRows] = await InventorySlot.update({ itemId: InventoryConstants.POTION_DEFAULT_ID }, { where });
+			return updatedRows > 0;
+		}
+		return await InventorySlot.destroy({ where }) > 0;
 	}
 
 	static async getItem(playerId: number, slot: number, category: number): Promise<InventorySlot | null> {

@@ -347,7 +347,8 @@ export const CityMenuMask = {
 	GUILD_DOMAIN: 64,
 	GARDEN_OR_COOKING: 128,
 	ROYAL_BLACKSMITH: 256,
-	SCRAP_DEALER: 512
+	SCRAP_DEALER: 512,
+	DOCTOR: 1024
 } as const;
 
 export interface CityVisitLogParams {

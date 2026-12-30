@@ -9,6 +9,7 @@ import { PlayerBaseFighter } from "../fighter/PlayerBaseFighter";
 import {
 	canPlayShieldAttack, canStrikeWithShieldAttack, SHIELD_ATTACK_CHANCES
 } from "./ShieldAttackPacing";
+import { canTakeIntenseAttack } from "./IntenseAttackPacing";
 
 // Opponent actions costing this much breath or less are not worth copying with a counter-attack
 const MAX_IGNORED_COUNTER_BREATH = 5;
@@ -31,6 +32,7 @@ export function shouldCounterAttack(me: AiPlayerFighter, opponent: PlayerBaseFig
 /**
  * Bulwark tank: raises its defense at the opening, weakens its opponent with its shield, strikes with the shield an
  * opponent that already suffers another alteration, copies its expensive actions, and hits as hard as its breath allows
+ * while its opponent has enough energy left
  */
 class TankFightBehavior implements ClassBehavior {
 	// Shield attacks cast on an opponent without alteration, which weakened it: the pacing only limits these
@@ -63,8 +65,9 @@ class TankFightBehavior implements ClassBehavior {
 			return getAction(actions.COUNTER_ATTACK);
 		}
 
-		// The intense attack is worth its breath against any opponent: stacking more defense buffs lost more fights
-		return getAction(canUse(actions.INTENSE_ATTACK) ? actions.INTENSE_ATTACK : actions.SIMPLE_ATTACK);
+		// The intense attack is worth its breath unless the opponent is about to fall: stacking more defense buffs lost more fights
+		const useIntenseAttack = canTakeIntenseAttack(opponent) && canUse(actions.INTENSE_ATTACK);
+		return getAction(useIntenseAttack ? actions.INTENSE_ATTACK : actions.SIMPLE_ATTACK);
 	}
 }
 

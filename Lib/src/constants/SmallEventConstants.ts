@@ -1,12 +1,23 @@
-import { MapLocationConstants } from "./MapLocationConstants";
+import {
+	ItemCategory, ItemRarity
+} from "./ItemConstants";
 import type { Biome } from "../types/Biome";
 
 export abstract class SmallEventConstants {
+	/** Small event in which the player meets the astronomer */
+	static readonly ASTRONOMER_SMALL_EVENT = "space";
+
 	/**
 	 * Small events met on a path before a guaranteed small event can be drawn: it replaces the random draw of the next one,
 	 * so at most one small event is guaranteed per path
 	 */
 	static readonly GUARANTEED_AFTER_SMALL_EVENTS = 3;
+
+	/**
+	 * Small event telling the time a big event outcome gained on the trip it started (`timeGain`): it never happens at
+	 * random, and shows up at the first report of that trip, without the wait between two small events
+	 */
+	static readonly OUTCOME_TIME_GAIN = "outcomeTimeGain";
 
 	static readonly HEALTH = {
 		MIN: 1,
@@ -22,7 +33,10 @@ export abstract class SmallEventConstants {
 		SCAM_PROBABILITY: 0.1,
 		BASE_MULTIPLIER: 0.6,
 		SCAM_MULTIPLIER: 5,
-		RESALE_MULTIPLIER: 0.1
+		RESALE_MULTIPLIER: 0.1,
+
+		// The travelling merchant sells nothing rarer: the remedies, epic and above, are never sold
+		MAX_RARITY: ItemRarity.SPECIAL
 	};
 
 	static readonly GUILD_EXPERIENCE = {
@@ -86,7 +100,7 @@ export abstract class SmallEventConstants {
 			MONEY: "money",
 			GUILD_XP: "guildXp",
 			POINTS: "points"
-		},
+		} as const,
 
 		MONEY_MALUS: 175
 	};
@@ -199,6 +213,11 @@ export abstract class SmallEventConstants {
 	static readonly FIGHT_PET = {
 		BASE_ACTION_AMOUNT: 2,
 		LEVEL_TO_UNLOCK_NEW_ACTION: 30,
+
+		// Tags of the actions in `Core/resources/fightPetActions`: a frightened player is only offered the actions without the aggressive one
+		ACTION_TAGS: {
+			AGGRESSIVE: "aggressive"
+		},
 		GUILD_SCORE_REWARDS: {
 			SMALL: {
 				MIN: 1,
@@ -323,6 +342,12 @@ export abstract class SmallEventConstants {
 	};
 
 	static readonly EPIC_ITEM_SHOP = {
+		// Never a potion, hence never a remedy
+		ITEM_CATEGORIES: [
+			ItemCategory.WEAPON,
+			ItemCategory.ARMOR,
+			ItemCategory.OBJECT
+		],
 		GREAT_DEAL_PROBABILITY: 0.1,
 		GREAT_DEAL_MULTIPLAYER: 3.5,
 		BASE_MULTIPLIER: 5.5,
@@ -376,14 +401,6 @@ export abstract class SmallEventConstants {
 		DECAY_FACTOR: 0.003,
 		MIN_PROBABILITY: 0.1,
 		MAX_PROBABILITY: 1.0,
-
-		// Settlement map types where cooked food smells good, whatever the biome
-		GOOD_SMELL_TYPES: [
-			MapLocationConstants.TYPES.VILLAGE,
-			MapLocationConstants.TYPES.CITY,
-			MapLocationConstants.TYPES.CASTLE_ENTRANCE,
-			MapLocationConstants.TYPES.CASTLE_THRONE
-		],
 
 		// Food probability profile (key of PROBABILITIES) of each biome, outside settlements
 		BIOME_PROBABILITY_PROFILES: {
@@ -580,6 +597,14 @@ export abstract class SmallEventConstants {
 		TOP_GLORY_MAX_RANK: 50,
 		MANY_GEMS_MIN: 200,
 		MANY_TOKENS_MIN: 15
+	};
+
+	/** Small events which can take the player away from their destination */
+	static readonly LEAVING_THE_ROAD: readonly string[] = ["cart", "goToPVEIsland"];
+
+	static readonly FIND_PET = {
+		// Rations of meat brought back to the guild when the pet found cannot be kept
+		MEAT_AMOUNT: 1
 	};
 
 	/**

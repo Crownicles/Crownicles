@@ -18,6 +18,7 @@ import { Class } from "../../../../src/data/Class";
 import { PlayerActiveObjects } from "../../../../src/core/database/game/models/PlayerActiveObjects";
 import PetEntity, { PetEntities } from "../../../../src/core/database/game/models/PetEntity";
 import { PetUtils } from "../../../../src/core/utils/PetUtils";
+import { PlayerTalismansManager } from "../../../../src/core/database/game/models/PlayerTalismans";
 import { PetConstants } from "../../../../../Lib/src/constants/PetConstants";
 import { FightConstants } from "../../../../../Lib/src/constants/FightConstants";
 import { FighterStatus } from "../../../../src/core/fights/FighterStatus";
@@ -28,6 +29,9 @@ import type { ClassBehavior } from "../../../../src/core/fights/AiBehaviorContro
 import {
 	fightActionById
 } from "../FightTestData";
+import { Effect } from "../../../../../Lib/src/types/Effect";
+import { FIGHT_STARTING_STATE_OUTCOMES } from "../../../../../Lib/src/types/FightAffection";
+import { asMilliseconds } from "../../../../../Lib/src/utils/TimeUtils";
 
 // Class data reduced to what the AI fighter reads
 const AI_CLASS = {
@@ -61,7 +65,10 @@ function buildPlayer(petId: number | null = null): Player {
 		}),
 		getBaseBreath: vi.fn().mockReturnValue(2),
 		getMaxBreath: vi.fn().mockReturnValue(6),
-		getBreathRegen: vi.fn().mockReturnValue(2)
+		getBreathRegen: vi.fn().mockReturnValue(2),
+		getAffection: vi.fn().mockReturnValue(null),
+		getAffectionInheritance: vi.fn().mockReturnValue([]),
+		affectionRemainingTime: vi.fn().mockReturnValue(0)
 	} as unknown as Player;
 }
 
@@ -116,6 +123,69 @@ describe("AiPlayerFighter", () => {
 		expect(InventorySlots.getPlayerActiveObjects).not.toHaveBeenCalled();
 		expect(player.getCumulativeStats).toHaveBeenCalledWith(preloaded, {
 			includePotion: false, level: 120
+		});
+	});
+
+	describe("affection", () => {
+		let readTalismans: ReturnType<typeof vi.spyOn>;
+
+		function mockVeilTalisman(hasVeilTalisman: boolean): void {
+			readTalismans = vi.spyOn(PlayerTalismansManager, "getOfPlayer").mockResolvedValue({ hasVeilTalisman } as never);
+		}
+
+		beforeEach(() => {
+			mockVeilTalisman(false);
+		});
+
+		function scaredPlayer(remainingTime: number): Player {
+			const player = buildPlayer();
+			vi.mocked(player.getAffection).mockReturnValue(Effect.SCARED);
+			vi.mocked(player.affectionRemainingTime).mockReturnValue(asMilliseconds(remainingTime));
+			return player;
+		}
+
+		it("defends with its affection during its normal duration: a fearful defender cannot flee and starts stunned", async () => {
+			const fighter = new AiPlayerFighter(scaredPlayer(60_000), AI_CLASS);
+
+			await fighter.loadStats();
+
+			expect(fighter.getAffection()?.startingState).toEqual({
+				alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.STUNNED, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+			});
+		});
+
+		it("ignores the affection of a defender who has the veil talisman, but not when it attacks", async () => {
+			mockVeilTalisman(true);
+			const defender = new AiPlayerFighter(scaredPlayer(60_000), AI_CLASS);
+			await defender.loadStats();
+			expect(defender.getAffection()).toBeNull();
+			expect(defender.applyAffectionStartingState()).toBe(false);
+
+			const attacker = new AiPlayerFighter(scaredPlayer(60_000), AI_CLASS);
+			attacker.setFightRole(FightConstants.FIGHT_ROLES.ATTACKER);
+			await attacker.loadStats();
+			expect(attacker.getAffection()?.affectionId).toBe(Effect.SCARED.id);
+		});
+
+		it("does not read the talismans of a defender without affection: a king guard has none", async () => {
+			await new AiPlayerFighter(buildPlayer(), AI_CLASS).loadStats();
+			expect(readTalismans).not.toHaveBeenCalled();
+		});
+
+		it("defends without the affection waiting for its trigger", async () => {
+			const fighter = new AiPlayerFighter(scaredPlayer(0), AI_CLASS);
+
+			await fighter.loadStats();
+
+			expect(fighter.getAffection()).toBeNull();
+		});
+
+		it("ignores the affection in a fight without consequences", async () => {
+			const fighter = new AiPlayerFighter(scaredPlayer(60_000), AI_CLASS, { withoutConsequences: true });
+
+			await fighter.loadStats();
+
+			expect(fighter.getAffection()).toBeNull();
 		});
 	});
 

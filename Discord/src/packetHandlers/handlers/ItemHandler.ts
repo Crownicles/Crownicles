@@ -10,6 +10,9 @@ import { DisplayUtils } from "../../utils/DisplayUtils";
 import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
 import { escapeUsername } from "../../utils/StringUtils";
 import { MessagesUtils } from "../../utils/MessagesUtils";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../utils/MoneyDisplayUtils";
 
 export default class ItemHandler {
 	@packetHandler(ItemAcceptPacket)
@@ -71,11 +74,11 @@ export default class ItemHandler {
 						}),
 					interaction.user
 				)
-				.setDescription(i18n.t("commands:sell.soldMessage", {
+				.setDescription(withMoneyBlessing(i18n.t("commands:sell.soldMessage", {
 					lng,
 					item: DisplayUtils.getSimpleItemDisplay(packet.item, lng),
-					value: packet.soldMoney
-				}));
+					value: baseMoney(packet.soldMoney, packet.moneyBlessingBonus)
+				}), packet.moneyBlessingBonus, lng));
 		}
 		else {
 			menuEmbed

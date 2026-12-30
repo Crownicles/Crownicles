@@ -37,13 +37,21 @@ export class MapLinkDataController extends DataControllerNumber<MapLink> {
 	 * Return a random MapLink from the main continent
 	 */
 	public getRandomLinkOnMainContinent(): MapLink {
-		const mapLinks = this.getValuesArray()
+		return RandomUtils.crowniclesRandom.pick(this.getLinksOfMainContinent());
+	}
+
+	/**
+	 * Every link joining two places of the main continent, in the order of their ids: the tutorial, the boat,
+	 * the islands and the haunted places are left out
+	 */
+	public getLinksOfMainContinent(): MapLink[] {
+		return this.getValuesArray()
 			.filter(mapLink => {
 				const startMap = MapLocationDataController.instance.getById(mapLink.startMap);
 				const endMap = MapLocationDataController.instance.getById(mapLink.endMap);
 				return startMap?.attribute === MapConstants.MAP_ATTRIBUTES.CONTINENT1 && endMap?.attribute === MapConstants.MAP_ATTRIBUTES.CONTINENT1;
-			});
-		return RandomUtils.crowniclesRandom.pick(mapLinks);
+			})
+			.sort((a, b) => a.id - b.id);
 	}
 
 	/**

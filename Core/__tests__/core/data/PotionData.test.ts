@@ -1,9 +1,18 @@
-import { describe, expect, it } from "vitest";
+import {
+	describe, expect, it, vi
+} from "vitest";
 import { readdirSync, readFileSync } from "fs";
 import { resolve } from "path";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
-import { Potion } from "../../../src/data/Potion";
-import { ItemNature } from "../../../../Lib/src/constants/ItemConstants";
+import {
+	Potion, PotionDataController
+} from "../../../src/data/Potion";
+import {
+	ItemCategory, ItemNature, ItemRarity
+} from "../../../../Lib/src/constants/ItemConstants";
+import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
+import { COOKED_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 
 /**
  * ItemNature enum values for reference:
@@ -109,6 +118,45 @@ describe("Potion Data Validation", () => {
 			usages: 4,
 			maxUsages: 4
 		});
+	});
+
+	it("should have one potion of the remedy nature for each cooked remedy, and no remedy among the other natures", () => {
+		const potions = PotionDataController.instance.getAllValues();
+
+		for (const remedy of Object.values(COOKED_REMEDIES)) {
+			const remedyPotions = potions.filter(potion => potion.remedy === remedy);
+			expect(remedyPotions, remedy).toHaveLength(1);
+			expect(remedyPotions[0].nature, remedy).toBe(ItemNature.REMEDY);
+		}
+		expect(potions.filter(potion => potion.nature === ItemNature.REMEDY && !potion.isRemedy())).toEqual([]);
+	});
+
+	it("keeps the remedies out of the merchants met on the roads", () => {
+		const remedies = PotionDataController.instance.getAllValues().filter(potion => potion.isRemedy());
+
+		expect(remedies.length).toBeGreaterThan(0);
+		expect(remedies.every(remedy => remedy.rarity > SmallEventConstants.SHOP.MAX_RARITY)).toBe(true);
+		expect(SmallEventConstants.EPIC_ITEM_SHOP.ITEM_CATEGORIES).not.toContain(ItemCategory.POTION);
+	});
+
+	it("tells the remedy of a remedy potion in its display packet only", () => {
+		const herbalTea = PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.HERBAL_TEA);
+
+		expect(herbalTea?.getDisplayPacket()).toMatchObject({ remedy: COOKED_REMEDIES.HERBAL_TEA });
+		expect(createPotion(ItemNature.HEALTH).getDisplayPacket()).not.toHaveProperty("remedy");
+	});
+
+	it("never sells a remedy as the potion of the day, nor the potion of the day before", () => {
+		const pick = vi.spyOn(RandomUtils.crowniclesRandom, "pick");
+
+		PotionDataController.instance.randomShopPotion(1);
+
+		const candidates = pick.mock.calls[0][0] as Potion[];
+		pick.mockRestore();
+		expect(candidates.length).toBeGreaterThan(0);
+		expect(candidates.filter(potion => potion.isRemedy())).toEqual([]);
+		expect(candidates.every(potion => potion.nature !== ItemNature.NONE && potion.rarity < ItemRarity.LEGENDARY)).toBe(true);
+		expect(candidates.map(potion => potion.id)).not.toContain(1);
 	});
 
 	it("omits usages from non-combat potion display packets", () => {

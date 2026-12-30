@@ -1,6 +1,10 @@
 import { SmallEventFuncs } from "../../data/SmallEvent";
 import { Maps } from "../maps/Maps";
-import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
+import {
+	ItemCategory, ItemNature
+} from "../../../../Lib/src/constants/ItemConstants";
+import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
+import { currentOnboardingMission } from "../onboarding/OnboardingSmallEvents";
 import {
 	generateRandomItem, giveItemToPlayer
 } from "../utils/ItemUtils";
@@ -12,8 +16,11 @@ export const smallEventFuncs: SmallEventFuncs = {
 	executeSmallEvent: async (player, {
 		response, context
 	}): Promise<void> => {
+		// The stop teaching to drink a potion must hand over one that can be drunk
+		const mustBeDrinkable = currentOnboardingMission(await PlayerMissionsInfos.getOfPlayer(player.id)) === "drinkPotion";
 		const potionGenerated = generateRandomItem({
-			itemCategory: ItemCategory.POTION
+			itemCategory: ItemCategory.POTION,
+			...mustBeDrinkable ? { subType: ItemNature.HEALTH } : {}
 		});
 		response.push(makePacket(SmallEventFindPotionPacket, {}));
 		await giveItemToPlayer(response, context, player, potionGenerated);

@@ -26,6 +26,9 @@ export interface CrowniclesConfig {
 	LOKI_HOST?: string;
 	LOKI_USERNAME?: string;
 	LOKI_PASSWORD?: string;
+
+	/** Key of api.nasa.gov, for the solar storms of the sky calendar */
+	NASA_API_KEY: string;
 }
 
 type ConfigStructure = {
@@ -46,6 +49,7 @@ type ConfigStructure = {
 		port: number;
 	};
 	mqtt: { host: string };
+	sky?: { nasa_api_key?: string };
 	logs: {
 		level: string;
 		locations: string[];
@@ -56,6 +60,11 @@ type ConfigStructure = {
 		};
 	};
 };
+
+/**
+ * Key NASA lets anyone use, with a very low quota
+ */
+const NASA_DEMO_KEY = "DEMO_KEY";
 
 /**
  * Loads the config from the config file
@@ -77,7 +86,8 @@ export function loadConfig(): CrowniclesConfig {
 		LOG_LOCATIONS: config.logs.locations,
 		LOKI_HOST: config.logs.loki?.host,
 		LOKI_USERNAME: config.logs.loki?.username,
-		LOKI_PASSWORD: config.logs.loki?.password
+		LOKI_PASSWORD: config.logs.loki?.password,
+		NASA_API_KEY: config.sky?.nasa_api_key || NASA_DEMO_KEY
 	};
 }
 

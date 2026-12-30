@@ -13,6 +13,7 @@ import {
 	computeKingGuardRatingChange, getPlayerKingGuardKFactor, KingGuardRatingChange
 } from "../../core/fights/kingGuards/KingGuardRating";
 import { KingGuardDataController } from "../../data/KingGuard";
+import { getKingGuardClassMatchup } from "../../data/KingGuardClassMatchups";
 import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
 import { Class } from "../../data/Class";
 import { crowniclesInstance } from "../../app";
@@ -31,6 +32,9 @@ import {
 type KingGuardFightResult = {
 	playerResult: EloGameResult;
 	playerKFactor: number;
+
+	// Advantage of the class of the player over the one of the guard during the fight
+	matchup: number;
 };
 
 /**
@@ -44,7 +48,8 @@ async function applyKingGuardFightResultUnderLock(
 ): Promise<KingGuardRatingChange> {
 	const change = computeKingGuardRatingChange({
 		player: player.getGuardGloryPoints(),
-		guard: guard.glory
+		guard: guard.glory,
+		matchup: result.matchup
 	}, result.playerResult, result.playerKFactor);
 	player.guardGloryPoints = change.playerGuardGlory + change.playerGuardGloryChange;
 	player.fightCountdown = Math.max(0, player.fightCountdown - 1);
@@ -102,7 +107,8 @@ export async function kingGuardFightEndCallback(fight: FightController, guard: K
 		guardId: guard.guardData.id
 	}, {
 		playerResult: gameResults.initiatorResult,
-		playerKFactor: getPlayerKingGuardKFactor(await LogsKingGuardFightsRequests.countRatedFights(fight.fightInitiator.player.keycloakId))
+		playerKFactor: getPlayerKingGuardKFactor(await LogsKingGuardFightsRequests.countRatedFights(fight.fightInitiator.player.keycloakId)),
+		matchup: getKingGuardClassMatchup(fight.fightInitiator.player.class, guard.guardData.classId)
 	});
 	await crowniclesInstance?.logsDatabase.logKingGuardFight(fight, guard, ratingChange);
 
@@ -119,12 +125,12 @@ export async function kingGuardFightEndCallback(fight: FightController, guard: K
 	};
 
 	const points = await calculateScoreReward(fightInitiatorInfo, response);
-	const money = await calculateMoneyReward(fightInitiatorInfo, response);
+	const moneyReward = await calculateMoneyReward(fightInitiatorInfo, response);
 	const petLoveChange = gameResults.isDraw ? undefined : await handlePostFightPetLove(fight, response);
 
 	response.push(makePacket(KingGuardFightRewardPacket, {
 		points,
-		money,
+		...moneyReward,
 		draw: gameResults.isDraw,
 		won: gameResults.initiatorResult === EloGameResult.WIN,
 		guard: {

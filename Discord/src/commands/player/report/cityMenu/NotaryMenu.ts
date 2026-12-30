@@ -1,5 +1,5 @@
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonStyle, ContainerBuilder, Message,
+	ButtonStyle, ContainerBuilder, Message,
 	SeparatorBuilder,
 	SeparatorSpacingSize,
 	TextDisplayBuilder
@@ -31,9 +31,9 @@ import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 import {
 	addCitySection,
 	createCityCollector,
-	createStayInCityButton,
 	handleStayInCityInteraction
 } from "../ReportCityMenu";
+import { addCityServicesNavigation } from "../CityMenuLayout";
 import {
 	ReportCityMenuIds, buildApartmentClaimRentId, parseApartmentClaimRentId
 } from "../ReportCityMenuConstants";
@@ -42,6 +42,9 @@ import {
 } from "../ReportCityMenuTypes";
 import { HomeMenuIds } from "../home/HomeMenuConstants";
 import { openCityConfirmation } from "../confirmation/CityConfirmationMenu";
+import {
+	addNotaryDebtSection, handleNotaryRepayDebt
+} from "./NotaryDebtSection";
 
 type ManageHomeCollectorParams = CityMenuParams;
 
@@ -430,20 +433,6 @@ function addApartmentNotarySection(container: ContainerBuilder, apartmentData: A
 	}
 }
 
-function addNotaryNavigation(container: ContainerBuilder, lng: Language): void {
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-	container.addActionRowComponents(
-		new ActionRowBuilder<ButtonBuilder>().addComponents(
-			new ButtonBuilder()
-				.setCustomId(ReportCityMenuIds.BACK_TO_CITY)
-				.setLabel(i18n.t("commands:report.city.homes.leaveNotary", { lng }))
-				.setEmoji(CrowniclesIcons.city.exit)
-				.setStyle(ButtonStyle.Secondary),
-			createStayInCityButton(lng)
-		)
-	);
-}
-
 const NOTARY_CONFIRMATION_ACTIONS = new Set<string>([
 	ReportCityMenuIds.BUY_HOME,
 	ReportCityMenuIds.UPGRADE_HOME,
@@ -645,6 +634,11 @@ async function handleManageHomeCollectorInteraction(params: NotaryCollectorHandl
 		return;
 	}
 
+	if (selectedValue === ReportCityMenuIds.NOTARY_REPAY_DEBT) {
+		await handleNotaryRepayDebt(params);
+		return;
+	}
+
 	if (NOTARY_CONFIRMATION_ACTIONS.has(selectedValue)) {
 		await handleNotaryConfirmationRequest(params);
 		return;
@@ -691,10 +685,28 @@ export function getManageHomeMenu(params: CityMenuParams): CrowniclesNestedMenu 
 		)
 	);
 
-	addPersonalNotarySection(container, cityData.home.manage, lng);
-	addGuildNotarySection(container, cityData.guildDomainNotary, lng);
-	addApartmentNotarySection(container, cityData.apartmentNotary, lng);
-	addNotaryNavigation(container, lng);
+	addNotaryDebtSection(container, cityData.notaryDebt, lng);
+	const purchaseRefusal = cityData.notaryPurchaseRefusal;
+	if (purchaseRefusal) {
+		// An affection refuses every purchase: claiming a rent stays possible
+		container.addTextDisplayComponents(new TextDisplayBuilder().setContent(
+			i18n.t(`error:alterationRefusals.${purchaseRefusal.refusal.flag}.${purchaseRefusal.refusal.action}`, {
+				lng,
+				affectionId: purchaseRefusal.affectionId
+			})
+		));
+	}
+	const personalPurchasesBlocked = purchaseRefusal || cityData.notaryDebt;
+	if (!personalPurchasesBlocked) {
+		addPersonalNotarySection(container, cityData.home.manage, lng);
+	}
+	if (!purchaseRefusal) {
+		addGuildNotarySection(container, cityData.guildDomainNotary, lng);
+	}
+	addApartmentNotarySection(container, personalPurchasesBlocked
+		? { ownedApartments: cityData.apartmentNotary.ownedApartments }
+		: cityData.apartmentNotary, lng);
+	addCityServicesNavigation(container, lng);
 
 	return {
 		containers: [container],

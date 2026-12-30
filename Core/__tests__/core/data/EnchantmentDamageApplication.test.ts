@@ -11,6 +11,12 @@ import type { Fighter } from "../../../src/core/fights/fighter/Fighter";
 import type { FightController } from "../../../src/core/fights/FightController";
 import type { FightActionResult } from "../../../../Lib/src/types/FightActionResult";
 import type { FightAlterationResult } from "../../../../Lib/src/types/FightAlterationResult";
+import {
+	PetAssistance, PetAssistanceDataController
+} from "../../../src/data/PetAssistance";
+import type { PlayerBaseFighter } from "../../../src/core/fights/fighter/PlayerBaseFighter";
+import { PetAssistanceState } from "../../../../Lib/src/types/PetAssistanceResult";
+import { FIGHT_BACKGROUND_EFFECTS } from "../../../../Lib/src/types/FightAffection";
 
 const RAW_DAMAGE = 100;
 const NO_FIGHT = null as unknown as FightController;
@@ -42,6 +48,7 @@ describe("Enchantment damage multiplier application", () => {
 			} as unknown as Fighter;
 			const receiver = {
 				getEnchantmentDamageTakenMultiplier: () => 0.8,
+				getAffectionMultiplier: () => 1,
 				getResistanceMultiplier: () => 1,
 				getReflectedDamage: () => 0,
 				damage: (value: number): number => {
@@ -72,6 +79,7 @@ describe("Enchantment damage multiplier application", () => {
 			} as unknown as Fighter;
 			const receiver = {
 				getEnchantmentDamageTakenMultiplier: () => 1,
+				getAffectionMultiplier: () => 1,
 				getResistanceMultiplier: () => 1,
 				getReflectedDamage: () => 0,
 				damage: (): number => 0
@@ -84,7 +92,7 @@ describe("Enchantment damage multiplier application", () => {
 	});
 
 	describe("FightAlteration.happen", () => {
-		function buildAffected(takenMultiplier: number, resistanceMultiplier: number): { fighter: Fighter; receivedDamage: number[] } {
+		function buildAffected(takenMultiplier: number, resistanceMultiplier: number, fragileMultiplier = 1): { fighter: Fighter; receivedDamage: number[] } {
 			const receivedDamage: number[] = [];
 			const fighter = {
 				alterationTurn: 0,
@@ -93,6 +101,7 @@ describe("Enchantment damage multiplier application", () => {
 					return 0;
 				},
 				getEnchantmentDamageTakenMultiplier: () => takenMultiplier,
+				getAffectionMultiplier: (effect: string) => (effect === FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN ? fragileMultiplier : 1),
 				getAlterationResistanceMultiplier: () => resistanceMultiplier
 			} as unknown as Fighter;
 			return {
@@ -134,6 +143,79 @@ describe("Enchantment damage multiplier application", () => {
 			// round(100 * 0.9 * 0.75) = 68 (67.5 rounded)
 			expect(result.damages).toBe(68);
 			expect(receivedDamage[0]).toBe(68);
+		});
+
+		it("raises the damage-over-time a fragile fighter suffers", () => {
+			vi.spyOn(FightAlterationDataController, "getFightAlterationFunction").mockReturnValue(
+				() => ({ damages: RAW_DAMAGE }) as FightAlterationResult
+			);
+
+			const alteration = new FightAlteration();
+			alteration.id = "burned";
+			const {
+				fighter, receivedDamage
+			} = buildAffected(0.8, 1, 1.25);
+
+			const result = alteration.happen(fighter, {} as unknown as Fighter, 1, NO_FIGHT);
+
+			// round(100 * 0.8 * 1.25) = 100
+			expect(result.damages).toBe(100);
+			expect(receivedDamage[0]).toBe(100);
+		});
+	});
+
+	describe("fragile receiver", () => {
+		it("raises the damage of an action received by a fragile fighter", () => {
+			vi.spyOn(FightActionDataController, "getFightActionFunction").mockReturnValue(
+				() => ({ damages: RAW_DAMAGE }) as FightActionResult
+			);
+			const action = new FightAction();
+			action.id = "testAttack";
+			const receivedDamage: number[] = [];
+			const sender = {
+				getEnchantmentDamageDealtMultiplier: () => 1,
+				getActionTypeDamageMultiplier: () => 1,
+				damage: (): number => 0
+			} as unknown as Fighter;
+			const receiver = {
+				getEnchantmentDamageTakenMultiplier: () => 0.8,
+				getAffectionMultiplier: (effect: string) => (effect === FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN ? 1.25 : 1),
+				getResistanceMultiplier: () => 1,
+				getReflectedDamage: () => 0,
+				damage: (value: number): number => {
+					receivedDamage.push(value);
+					return 0;
+				}
+			} as unknown as Fighter;
+
+			const result = action.use(sender, receiver, 1, NO_FIGHT);
+
+			// round(100 * 0.8 * 1.25) = 100
+			expect(result.damages).toBe(100);
+			expect(receivedDamage[0]).toBe(100);
+		});
+
+		it("raises the damage of a pet received by a fragile fighter", async () => {
+			vi.spyOn(PetAssistanceDataController, "getPetAssistanceFunction").mockReturnValue(
+				() => Promise.resolve({
+					assistanceStatus: PetAssistanceState.SUCCESS, damages: 40
+				})
+			);
+			const assistance = new PetAssistance();
+			assistance.id = "testBite";
+			const receivedDamage: number[] = [];
+			const opponent = {
+				getAffectionMultiplier: (effect: string) => (effect === FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN ? 1.25 : 1),
+				damage: (value: number): number => {
+					receivedDamage.push(value);
+					return 0;
+				}
+			} as unknown as Fighter;
+
+			const result = await assistance.execute({} as PlayerBaseFighter, opponent, 1, NO_FIGHT);
+
+			expect(result?.damages).toBe(50);
+			expect(receivedDamage).toEqual([50]);
 		});
 	});
 });

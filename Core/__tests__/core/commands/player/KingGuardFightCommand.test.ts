@@ -50,6 +50,7 @@ vi.mock("../../../../src/core/blessings/BlessingManager", () => ({
 
 import { kingGuardFightEndCallback } from "../../../../src/commands/player/KingGuardFightCommand";
 import Player from "../../../../src/core/database/game/models/Player";
+import { getKingGuardClassMatchup } from "../../../../src/data/KingGuardClassMatchups";
 import { LogsReadRequests } from "../../../../src/core/database/logs/LogsReadRequests";
 import { LogsKingGuardFightsRequests } from "../../../../src/core/database/logs/requests/LogsKingGuardFightsRequests";
 import { KingGuardFightRewardPacket } from "../../../../../Lib/src/packets/fights/KingGuardFightRewardPacket";
@@ -168,6 +169,22 @@ describe("kingGuardFightEndCallback", () => {
 		});
 	});
 
+	it("moves the ratings less than an even fight when the class of the player beats a guard it dominates", async () => {
+		const {
+			fight, guard
+		} = buildFight("win");
+		const [playerClassId, guardClassId] = [22, 24];
+		(fight as { fightInitiator: { player: { class?: number } } }).fightInitiator.player.class = playerClassId;
+		(guard as { guardData: { classId?: number } }).guardData.classId = guardClassId;
+
+		await kingGuardFightEndCallback(fight, guard, [] as never);
+
+		expect(getKingGuardClassMatchup(playerClassId, guardClassId)).toBeGreaterThan(0);
+		expect(lockedPlayer.guardGloryPoints).toBeGreaterThan(1500);
+		expect(lockedPlayer.guardGloryPoints).toBeLessThan(1500 + PLAYER_K_FACTOR / 2);
+		expect(lockedGuard.glory).toBeGreaterThan(1500 - GUARD_K_FACTOR / 2);
+	});
+
 	it("starts from the rating the player gives, and moves it faster during its first fights", async () => {
 		const startingRating = 1234;
 		lockedPlayer.guardGloryPoints = null;
@@ -256,6 +273,7 @@ describe("kingGuardFightEndCallback", () => {
 
 		expect(response.at(-1)).toMatchObject({
 			money: WIN_MONEY_REWARD * creditedMoneyMultiplier,
+			moneyBlessingBonus: WIN_MONEY_REWARD * (creditedMoneyMultiplier - 1),
 			points: FightConstants.REWARDS.SCORE_BONUS_AWARD * creditedScoreMultiplier
 		});
 	});

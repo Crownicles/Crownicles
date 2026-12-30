@@ -10,11 +10,13 @@ import { LogsPlayersHealth } from "../../../../core/database/logs/models/LogsPla
 import { LogsPlayersEnergy } from "../../../../core/database/logs/models/LogsPlayersEnergy";
 import { LogsPlayersGems } from "../../../../core/database/logs/models/LogsPlayersGems";
 import { LogsPlayersRage } from "../../../../core/database/logs/models/LogsPlayersRage";
+import { LogsPlayersKarma } from "../../../../core/database/logs/models/LogsPlayersKarma";
 import { LogsPlayersTokens } from "../../../../core/database/logs/models/LogsPlayersTokens";
 import { LogsPlayersGloryPoints } from "../../../../core/database/logs/models/LogsPlayersGloryPoints";
 import { LogsPlayersClassChanges } from "../../../../core/database/logs/models/LogsPlayersClassChanges";
 import { LogsPlayersTravels } from "../../../../core/database/logs/models/LogsPlayersTravels";
 import { LogsPlayersTeleportations } from "../../../../core/database/logs/models/LogsPlayersTeleportations";
+import { LogsPlayersTeleportationsLegacy } from "../../../../core/database/logs/models/LogsPlayersTeleportationsLegacy";
 import { LogsPlayersTimewarps } from "../../../../core/database/logs/models/LogsPlayersTimewarps";
 import { LogsPlayersPossibilities } from "../../../../core/database/logs/models/LogsPlayersPossibilities";
 import { LogsPlayersSmallEvents } from "../../../../core/database/logs/models/LogsPlayersSmallEvents";
@@ -79,11 +81,12 @@ async function exportCoreStats(logsPlayerId: number, csvFiles: GDPRCsvFiles): Pr
 }
 
 /**
- * Exports currency stats (gems, rage, tokens, glory points)
+ * Exports currency stats (gems, rage, karma, tokens, glory points)
  */
 async function exportCurrencyStats(logsPlayerId: number, csvFiles: GDPRCsvFiles): Promise<void> {
 	await exportStatWithReason(LogsPlayersGems, logsPlayerId, "logs/21_gems_history.csv", csvFiles);
 	await exportStatWithReason(LogsPlayersRage, logsPlayerId, "logs/22_rage_history.csv", csvFiles);
+	await exportStatWithReason(LogsPlayersKarma, logsPlayerId, "logs/103_karma_history.csv", csvFiles);
 	await exportStatWithReason(LogsPlayersTokens, logsPlayerId, "logs/23_tokens_history.csv", csvFiles);
 	const gloryPointsCsv = await streamToCSV(
 		LogsPlayersGloryPoints,
@@ -138,6 +141,17 @@ async function exportMovementStats(logsPlayerId: number, csvFiles: GDPRCsvFiles)
 		csvFiles["logs/27_teleportations.csv"] = teleportationsCsv;
 	}
 
+	const legacyTeleportationsCsv = await streamToCSV(
+		LogsPlayersTeleportationsLegacy,
+		playerIdWhere(logsPlayerId),
+		t => ({
+			originGameMapLinkId: t.originMapLinkId, newGameMapLinkId: t.newMapLinkId, date: t.date
+		})
+	);
+	if (legacyTeleportationsCsv) {
+		csvFiles["logs/27_teleportations_legacy.csv"] = legacyTeleportationsCsv;
+	}
+
 	const timewarpsCsv = await streamToCSV(
 		LogsPlayersTimewarps,
 		playerIdWhere(logsPlayerId),
@@ -158,7 +172,7 @@ async function exportEventsAndAlterations(logsPlayerId: number, csvFiles: GDPRCs
 		LogsPlayersPossibilities,
 		playerIdWhere(logsPlayerId),
 		p => ({
-			possibilityId: p.possibilityId, date: p.date
+			possibilityId: p.possibilityId, date: p.date, introVariant: p.introVariant
 		})
 	);
 	if (possibilitiesCsv) {

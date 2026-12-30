@@ -8,9 +8,6 @@ import {
 } from "../../../../Lib/src/packets/commands/CommandPetTransferPacket";
 import { ICommand } from "../ICommand";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
-import {
-	MessageActionRowComponentBuilder, SlashCommandBuilder
-} from "@discordjs/builders";
 import { DiscordCache } from "../../bot/DiscordCache";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
@@ -36,7 +33,9 @@ import {
 	parseEmoji,
 	StringSelectMenuBuilder,
 	StringSelectMenuInteraction,
-	StringSelectMenuOptionBuilder
+	StringSelectMenuOptionBuilder,
+	MessageActionRowComponentBuilder,
+	SlashCommandBuilder
 } from "discord.js";
 import {
 	LANGUAGE, Language
@@ -178,7 +177,8 @@ function getShelterPetSelectMenu(
 			const reactionData = reaction.reaction.data as ReactionCollectorPetTransferSwitchReaction;
 			const shelterPet = data.shelterPets.find(pet => pet.petEntityId === reactionData.petEntityId)!;
 			return new StringSelectMenuOptionBuilder()
-				.setLabel(DisplayUtils.getPetNicknameOrTypeName(shelterPet.pet.nickname, shelterPet.pet.typeId, shelterPet.pet.sex, lng))
+				.setLabel(DisplayUtils.getPetNicknameOrTypeName(shelterPet.pet.nickname, shelterPet.pet.typeId, shelterPet.pet.sex, lng)
+					+ DisplayUtils.getIridescentMark(shelterPet.pet.iridescent))
 				.setEmoji(parseEmoji(DisplayUtils.getPetIcon(shelterPet.pet.typeId, shelterPet.pet.sex))!)
 				.setValue(reaction.index.toString())
 				.setDescription(i18n.t("commands:petTransfer.selectMenuPetDetails", {

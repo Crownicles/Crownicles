@@ -12,6 +12,11 @@ import { buildRoyalBlacksmithData } from "../../../src/core/report/ReportRoyalBl
 import {
 	PlayerMissionsInfo, PlayerMissionsInfos
 } from "../../../src/core/database/game/models/PlayerMissionsInfo";
+import { PlayerTalismansManager } from "../../../src/core/database/game/models/PlayerTalismans";
+import { VeilTalismanConstants } from "../../../../Lib/src/constants/VeilTalismanConstants";
+import {
+	QUEST_IDS, QuestConstants
+} from "../../../../Lib/src/constants/QuestConstants";
 import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
 import { RoyalBlacksmithConstants } from "../../../../Lib/src/constants/BlacksmithConstants";
 import { MaterialRarity } from "../../../../Lib/src/types/MaterialRarity";
@@ -55,9 +60,32 @@ function givePlayerGems(gems: number): void {
 	vi.mocked(PlayerMissionsInfos.getOfPlayer).mockResolvedValue({ gems } as PlayerMissionsInfo);
 }
 
+const SETTING_STEP = QuestConstants.STEPS[QUEST_IDS.VEIL_TALISMAN].indexOf("royalSetting");
+
+function mockVeilQuestStep(veilQuestStep: number): void {
+	vi.spyOn(PlayerTalismansManager, "getOfPlayer").mockResolvedValue({ veilQuestStep } as never);
+}
+
 describe("buildRoyalBlacksmithData", () => {
 	beforeEach(() => {
 		givePlayerGems(RARE_GEM_COST);
+		mockVeilQuestStep(0);
+	});
+
+	it("offers to set the crystals of the veil talisman during this step only, even to a player too weak for the upgrades", async () => {
+		const price = VeilTalismanConstants.SETTING_PRICE;
+		mockVeilQuestStep(SETTING_STEP);
+		expect(await buildRoyalBlacksmithData([], ALL_MATERIALS, makeCityPlayer(price, WORTHY_LEVEL - 1))).toMatchObject({
+			status: "not_worthy", veilSetting: {
+				price, canAfford: true
+			}
+		});
+		expect((await buildRoyalBlacksmithData([], ALL_MATERIALS, makeCityPlayer(price - 1, WORTHY_LEVEL))).veilSetting?.canAfford).toBe(false);
+
+		for (const otherStep of [SETTING_STEP - 1, SETTING_STEP + 1]) {
+			mockVeilQuestStep(otherStep);
+			expect(await buildRoyalBlacksmithData([], ALL_MATERIALS, makeCityPlayer(price, WORTHY_LEVEL))).not.toHaveProperty("veilSetting");
+		}
 	});
 
 	it("refuses a player below the minimum level, whatever the inventory", async () => {

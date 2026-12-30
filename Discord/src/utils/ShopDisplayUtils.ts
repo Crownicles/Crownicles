@@ -115,16 +115,16 @@ async function sendShopError(context: PacketContext, i18nKey: string): Promise<v
 	);
 }
 
-export async function handleCommandShopNoAlterationToHeal(context: PacketContext): Promise<void> {
-	await sendShopError(context, "commands:shop.noAlterationToHeal");
-}
-
 export async function handleCommandShopAlreadyHaveBadge(context: PacketContext): Promise<void> {
 	await sendShopError(context, "commands:shop.alreadyHaveBadge");
 }
 
 export async function handleCommandShopBoughtTooMuchDailyPotions(context: PacketContext): Promise<void> {
 	await sendShopError(context, "commands:shop.boughtTooMuchDailyPotions");
+}
+
+export async function handleCommandShopBoughtTooMuchRemedies(context: PacketContext): Promise<void> {
+	await sendShopError(context, "commands:shop.boughtTooMuchRemedies");
 }
 
 export async function handleCommandShopNoPlantSlotAvailable(packet: CommandShopNoPlantSlotAvailable, context: PacketContext): Promise<void> {
@@ -145,12 +145,6 @@ export async function handleCommandShopNotEnoughMoney(packet: CommandShopNotEnou
 			currency: packet.currency
 		}), { sendManner: SendManner.FOLLOWUP });
 	}
-}
-
-export async function handleCommandShopHealAlterationDone(context: PacketContext): Promise<void> {
-	await sendShopSuccess(context, {
-		buildDescription: lng => i18n.t("commands:shop.healAlteration", { lng })
-	});
 }
 
 export async function handleCommandShopBadgeBought(context: PacketContext): Promise<void> {
@@ -516,7 +510,7 @@ export async function shopCollector(context: PacketContext, packet: ReactionColl
 	 * replied (or deferred) to the interaction. We edit that same message in
 	 * place so the shop takes over the city message instead of spawning a new
 	 * one below it. This keeps the whole city visit on a single message and
-	 * lets "Retourner en ville" re-render the menu where the player is already
+	 * lets "Retour aux services" re-render the menu where the player is already
 	 * looking, instead of reviving the now-stale message above (#4337).
 	 */
 	let msg: Message | null;

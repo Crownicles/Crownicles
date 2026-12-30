@@ -390,7 +390,8 @@ function getPetSelectMenu(
 		if (shelterPet) {
 			options.push(
 				new StringSelectMenuOptionBuilder()
-					.setLabel(DisplayUtils.getPetNicknameOrTypeName(shelterPet.pet.nickname, shelterPet.pet.typeId, shelterPet.pet.sex, lng))
+					.setLabel(DisplayUtils.getPetNicknameOrTypeName(shelterPet.pet.nickname, shelterPet.pet.typeId, shelterPet.pet.sex, lng)
+						+ DisplayUtils.getIridescentMark(shelterPet.pet.iridescent))
 					.setEmoji(parseEmoji(DisplayUtils.getPetIcon(shelterPet.pet.typeId, shelterPet.pet.sex))!)
 					.setValue(reaction.index.toString())
 					.setDescription(i18n.t("commands:petFree.shelterPetOption", {
@@ -405,7 +406,8 @@ function getPetSelectMenu(
 			// If not in shelter pets and own pet exists, it's the player's own pet
 			options.push(
 				new StringSelectMenuOptionBuilder()
-					.setLabel(DisplayUtils.getPetNicknameOrTypeName(data.ownPet.nickname, data.ownPet.typeId, data.ownPet.sex, lng))
+					.setLabel(DisplayUtils.getPetNicknameOrTypeName(data.ownPet.nickname, data.ownPet.typeId, data.ownPet.sex, lng)
+						+ DisplayUtils.getIridescentMark(data.ownPet.iridescent))
 					.setEmoji(parseEmoji(DisplayUtils.getPetIcon(data.ownPet.typeId, data.ownPet.sex))!)
 					.setValue(reaction.index.toString())
 					.setDescription(i18n.t("commands:petFree.ownPetOption", { lng }))

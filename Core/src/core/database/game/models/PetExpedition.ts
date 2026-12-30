@@ -14,6 +14,7 @@ import { PetBasicInfo } from "../../../../../../Lib/src/types/PetBasicInfo";
 
 // skipcq: JS-C1003 - moment does not expose itself as an ES Module.
 import moment from "moment";
+import { applyIridescence } from "../../../expeditions/ExpeditionRisk";
 
 export class PetExpedition extends Model {
 	declare readonly id: number;
@@ -119,6 +120,7 @@ export class PetExpedition extends Model {
 		const durationMinutes = this.getDurationMinutes();
 		return {
 			...this.getBaseExpeditionData(durationMinutes),
+			riskRate: applyIridescence(this.riskRate, Boolean(pet.iridescent)),
 			startTime: this.startDate.getTime(),
 			endTime: this.endDate.getTime(),
 			status: this.status as ExpeditionStatus,

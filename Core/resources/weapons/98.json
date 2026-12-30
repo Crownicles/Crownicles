@@ -4,7 +4,8 @@
   "defense": 50,
   "type": "alloy",
   "tags": [
-    "metallic"
+    "metallic",
+    "blade"
   ],
   "materialCategory": 12
 }

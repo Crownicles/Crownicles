@@ -8,10 +8,16 @@ import { ItemRefusePacket } from "./events/ItemRefusePacket";
 import { KingChallengeTierReachedPacket } from "./events/KingChallengeTierReachedPacket";
 import { MissionsCompletedPacket } from "./events/MissionsCompletedPacket";
 import { MissionsExpiredPacket } from "./events/MissionsExpiredPacket";
+import { PlayerAffectionFallenPacket } from "./events/PlayerAffectionFallenPacket";
+import { PlayerAffectionHealthLostPacket } from "./events/PlayerAffectionHealthLostPacket";
+import { PlayerAlterationEndedPacket } from "./events/PlayerAlterationEndedPacket";
 import { PlayerDeathPacket } from "./events/PlayerDeathPacket";
+import { PlayerDebtRepayablePacket } from "./events/PlayerDebtRepayablePacket";
+import { PlayerHealthAffectedPacket } from "./events/PlayerHealthAffectedPacket";
 import { PlayerLeavePveIslandPacket } from "./events/PlayerLeavePveIslandPacket";
 import { PlayerLevelUpPacket } from "./events/PlayerLevelUpPacket";
 import { PlayerReceivePetPacket } from "./events/PlayerReceivePetPacket";
+import { RoyalLetterPacket } from "./events/RoyalLetterPacket";
 import { QuestUpdatedPacket } from "./events/QuestUpdatedPacket";
 
 
@@ -64,11 +70,17 @@ export const NOTIFICATION_PACKET_NAMES: ReadonlySet<string> = new Set([
 	KingChallengeTierReachedPacket.name,
 	MissionsCompletedPacket.name,
 	MissionsExpiredPacket.name,
+	PlayerAffectionFallenPacket.name,
+	PlayerAffectionHealthLostPacket.name,
+	PlayerAlterationEndedPacket.name,
 	PlayerDeathPacket.name,
+	PlayerDebtRepayablePacket.name,
+	PlayerHealthAffectedPacket.name,
 	PlayerLeavePveIslandPacket.name,
 	PlayerLevelUpPacket.name,
 	PlayerReceivePetPacket.name,
-	QuestUpdatedPacket.name
+	QuestUpdatedPacket.name,
+	RoyalLetterPacket.name
 ]);
 
 export abstract class AsyncPacketSender {

@@ -15,5 +15,8 @@
     "powerfulAttack",
     "chargeChargingAttack",
     "protection"
+  ],
+  "tags": [
+    "armored"
   ]
 }

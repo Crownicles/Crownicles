@@ -4,7 +4,8 @@
   "speed": 35,
   "type": "alloy",
   "tags": [
-    "metallic"
+    "metallic",
+    "heavyArmor"
   ],
   "materialCategory": 13
 }

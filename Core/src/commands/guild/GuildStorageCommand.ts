@@ -11,9 +11,11 @@ import {
 import Guild, { Guilds } from "../../core/database/game/models/Guild";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { GuildDomainConstants } from "../../../../Lib/src/constants/GuildDomainConstants";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class GuildStorageCommand {
 	@commandRequires(CommandGuildStoragePacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE,
 		guildNeeded: true,

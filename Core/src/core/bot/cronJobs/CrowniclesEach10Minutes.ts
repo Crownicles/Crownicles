@@ -1,5 +1,7 @@
 import { set10MinutesCronJob } from "../../utils/CronInterface";
 import { TopStorage } from "../../utils/TopUtils";
+import { SkyRefresh } from "../../sky/SkyRefresh";
+import { CrowniclesLogger } from "../../../../../Lib/src/logs/CrowniclesLogger";
 
 export class CrowniclesEach10Minutes {
 	public static async programCronJob(): Promise<void> {
@@ -13,5 +15,7 @@ export class CrowniclesEach10Minutes {
 		TopStorage.getInstance()
 			.updateTops()
 			.then();
+		SkyRefresh.run()
+			.catch(error => CrowniclesLogger.errorWithObj("Sky calendar refresh failed", error));
 	}
 }

@@ -2,8 +2,9 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import { SmallEventWinHealthPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventWinHealthPacket";
 
 export default class WinHealthSmallEventHandler {
@@ -15,8 +16,8 @@ export default class WinHealthSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"winHealth",
-					getRandomSmallEventIntro(lng)
-					+ StringUtils.getRandomTranslation("smallEvents:winHealth.stories", lng, { health: packet.amount }),
+					getRandomSmallEventIntro(lng, packet.sceneries)
+					+ getRandomSmallEventText("smallEvents:winHealth.stories", lng, packet.sceneries, { health: packet.amount }),
 					interaction.user,
 					lng
 				)

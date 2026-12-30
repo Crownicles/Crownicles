@@ -12,6 +12,9 @@ import { FightConstants } from "../../../../../../Lib/src/constants/FightConstan
 import { RandomUtils } from "../../../../../../Lib/src/utils/RandomUtils";
 import { FightStatBuffed } from "../../../../../../Lib/src/types/FightActionResult";
 import { FightStatModifierOperation } from "../../../../../../Lib/src/types/FightStatModifierOperation";
+import {
+	FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES
+} from "../../../../../../Lib/src/types/FightAffection";
 import type { FightController } from "../../../../../src/core/fights/FightController";
 import { MonsterFighter } from "../../../../../src/core/fights/fighter/MonsterFighter";
 import {
@@ -25,6 +28,7 @@ import burned from "../../../../../src/core/fights/actions/interfaces/alteration
 import concentrated from "../../../../../src/core/fights/actions/interfaces/alterations/concentrated";
 import confused from "../../../../../src/core/fights/actions/interfaces/alterations/confused";
 import cursed from "../../../../../src/core/fights/actions/interfaces/alterations/cursed";
+import cursedByTheSea from "../../../../../src/core/fights/actions/interfaces/alterations/cursedByTheSea";
 import frozen from "../../../../../src/core/fights/actions/interfaces/alterations/frozen";
 import full from "../../../../../src/core/fights/actions/interfaces/alterations/full";
 import outOfBreath from "../../../../../src/core/fights/actions/interfaces/alterations/outOfBreath";
@@ -33,6 +37,7 @@ import poisoned from "../../../../../src/core/fights/actions/interfaces/alterati
 import protectedAlteration from "../../../../../src/core/fights/actions/interfaces/alterations/protected";
 import slowed from "../../../../../src/core/fights/actions/interfaces/alterations/slowed";
 import stunned from "../../../../../src/core/fights/actions/interfaces/alterations/stunned";
+import submerged from "../../../../../src/core/fights/actions/interfaces/alterations/submerged";
 import targeted from "../../../../../src/core/fights/actions/interfaces/alterations/targeted";
 import weak from "../../../../../src/core/fights/actions/interfaces/alterations/weak";
 import {
@@ -118,6 +123,27 @@ describe("fight alterations", () => {
 	});
 
 	describe("stat alterations lasting two turns", () => {
+		it.each([
+			{ id: FightAlterations.WEAK, use: weak, affectionId: "starving" },
+			{ id: FightAlterations.SLOWED, use: slowed, affectionId: "tired" }
+		])("removes the $id starting penalty when an opponent replaces it after a turn", ({ id, use, affectionId }) => {
+			const fighter = new TestFighter(AFFECTED);
+			fighter.setAffection({
+				affectionId,
+				startingState: { alterationId: id, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET },
+				backgroundEffects: [{ effect: FIGHT_BACKGROUND_EFFECTS.SPEED, multiplier: 0.5 }]
+			});
+			const before = [fighter.getAttack(), fighter.getSpeed()];
+			fighter.applyAffectionStartingState();
+			fighter.alterationTurn = 1;
+			use(fighter, alteration(id), new TestFighter(OPPONENT), 1, NO_FIGHT);
+			expect([fighter.getAttack(), fighter.getSpeed()]).not.toEqual(before);
+
+			fighter.newAlteration(alteration(FightAlterations.PARALYZED), true);
+			expect(fighter.alteration?.id).toBe(FightAlterations.PARALYZED);
+			expect([fighter.getAttack(), fighter.getSpeed()]).toEqual(before);
+		});
+
 		const STAT_ALTERATIONS: [string, FightAlterationFunc, (fighter: TestFighter) => number, number][] = [
 			[FightAlterations.SLOWED, slowed, (fighter): number => fighter.getSpeed(), 32],
 			[FightAlterations.WEAK, weak, (fighter): number => fighter.getAttack(), 45],
@@ -393,6 +419,81 @@ describe("fight alterations", () => {
 
 		it("always ends on its fifth turn", () => {
 			expect(statesAt(cursed, FightAlterations.CURSED, [4, 5], { mathRandom: 0.99 })).toEqual([FightAlterationState.ACTIVE, FightAlterationState.STOP]);
+		});
+	});
+
+	describe("cursed by the sea", () => {
+		const endCurse = (alterationTurn: number): AlterationTurn => sufferFrom(cursedByTheSea, FightAlterations.CURSED_BY_THE_SEA, {
+			alterationTurn, turn: 0, rolls: { mathRandom: 0 }
+		});
+
+		it("deals more damage the longer the curse lasted", () => {
+			expect([3, 4, 5].map(alterationTurn => endCurse(alterationTurn).result.damages)).toEqual([245, 343, 441]);
+		});
+
+		it("deals more damage the longer the fight lasted, up to twice as much", () => {
+			expect([0, FightConstants.MAX_TURNS, FightConstants.MAX_TURNS * 2].map(turn => damagesAt(cursedByTheSea, FightAlterations.CURSED_BY_THE_SEA, {
+				alterationTurn: 5, turn, rolls: { mathRandom: 0 }
+			}))).toEqual([441, 882, 882]);
+		});
+
+		it("does nothing before it ends, from its third turn or always on its fifth", () => {
+			expect(sufferFrom(cursedByTheSea, FightAlterations.CURSED_BY_THE_SEA, {
+				alterationTurn: 2, rolls: { mathRandom: 0 }
+			}).result).toEqual({ state: FightAlterationState.ACTIVE });
+			expect(statesAt(cursedByTheSea, FightAlterations.CURSED_BY_THE_SEA, [3], { mathRandom: 0.39 })).toEqual([FightAlterationState.STOP]);
+			expect(statesAt(cursedByTheSea, FightAlterations.CURSED_BY_THE_SEA, [3, 4, 5], { mathRandom: 0.4 }))
+				.toEqual([FightAlterationState.ACTIVE, FightAlterationState.ACTIVE, FightAlterationState.STOP]);
+		});
+
+		it("leaves the fighter submerged for a whole new alteration", () => {
+			const { affected } = endCurse(3);
+
+			expect([affected.alteration?.id, affected.alterationTurn]).toEqual([FightAlterations.SUBMERGED, 0]);
+		});
+	});
+
+	describe("submerged", () => {
+		it.each([
+			[4, -2, 2],
+			[2, -2, 0],
+			[1, -1, 0]
+		])("slows the fighter and takes its breath (%s left: %s)", (breath, lostBreath, remainingBreath) => {
+			const { affected, result } = sufferFrom(submerged, FightAlterations.SUBMERGED, {
+				alterationTurn: 2, affected: { ...AFFECTED, breath }
+			});
+
+			expect([result.state, affected.getSpeed(), affected.getBreath()]).toEqual([FightAlterationState.ACTIVE, 32, remainingBreath]);
+			expect(result.buffs).toEqual([
+				{
+					selfTarget: true, stat: FightStatBuffed.SPEED, operator: FightStatModifierOperation.MULTIPLIER, value: 0.4
+				},
+				{
+					selfTarget: true, stat: FightStatBuffed.BREATH, operator: FightStatModifierOperation.ADDITION, value: lostBreath
+				}
+			]);
+		});
+
+		it("slows the fighter only once and takes no breath from a fighter without any", () => {
+			const fighter = new TestFighter({ ...AFFECTED, breath: 2 });
+			fighter.newAlteration(alteration(FightAlterations.SUBMERGED));
+			fighter.alterationTurn = 1;
+			submerged(fighter, alteration(FightAlterations.SUBMERGED), new TestFighter(OPPONENT), 5, NO_FIGHT);
+
+			const secondTurn = submerged(fighter, alteration(FightAlterations.SUBMERGED), new TestFighter(OPPONENT), 5, NO_FIGHT);
+
+			expect([secondTurn, fighter.getSpeed()]).toEqual([{ state: FightAlterationState.ACTIVE }, 32]);
+		});
+
+		it.each([
+			[(probability?: number): boolean => probability === 0.6, FightAlterations.SOAKED],
+			[false, undefined]
+		])("ends after two turns, leaving the fighter soaked or not", (bool, nextAlteration) => {
+			const { affected, result } = sufferFrom(submerged, FightAlterations.SUBMERGED, {
+				alterationTurn: 3, rolls: { bool }
+			});
+
+			expect([result.state, affected.alteration?.id, affected.alterationTurn]).toEqual([FightAlterationState.STOP, nextAlteration, 0]);
 		});
 	});
 

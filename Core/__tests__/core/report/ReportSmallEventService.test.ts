@@ -14,7 +14,9 @@ vi.mock("../../../src/core/missions/MissionsController", () => ({
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", () => ({ withLockedPlayerAndMissionsSafe: vi.fn() }));
 
-import { executeSmallEvent } from "../../../src/core/report/ReportSmallEventService";
+import {
+	executeSmallEvent, getSmallEventToForce
+} from "../../../src/core/report/ReportSmallEventService";
 import { Player } from "../../../src/core/database/game/models/Player";
 import {
 	SmallEventDataController, SmallEventFuncs
@@ -28,9 +30,21 @@ import { PacketUtils } from "../../../src/core/utils/PacketUtils";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import {
-	CrowniclesPacket, PacketContext
+	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { LockKey } from "../../../../Lib/src/locks/withLockedEntities";
+import {
+	PlayerMissionsInfo, PlayerMissionsInfos
+} from "../../../src/core/database/game/models/PlayerMissionsInfo";
+import { ONBOARDING_MISSIONS } from "../../../../Lib/src/constants/OnboardingConstants";
+import * as PlayerAlterations from "../../../src/core/alterations/PlayerAlterations";
+import {
+	ReactionCollectorController, ReactionCollectorInstance
+} from "../../../src/core/utils/ReactionsCollector";
+import { Maps } from "../../../src/core/maps/Maps";
+import { SmallEventPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventPacket";
+import { ReactionCollectorStopPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorStopPacket";
+import { ReactionCollectorCreationPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 
 const context = { keycloakId: "traveller" } as PacketContext;
 const activeObjects = {} as PlayerActiveObjects;
@@ -101,8 +115,21 @@ beforeEach(() => {
 		}
 	}) as unknown as ReturnType<typeof PlayerSmallEvents.createPlayerSmallEvent>); // Only the save of the new record is used
 	vi.spyOn(PacketUtils, "pushInternalError").mockReturnValue(undefined);
+	vi.spyOn(Maps, "getSceneriesAround").mockReturnValue([]);
 	vi.mocked(withLockedPlayerAndMissionsSafe).mockImplementation((_player, _label, body) => body(lockedPlayer));
+	atCampaignPosition(0);
 });
+
+/**
+ * Put the player on a campaign position, 0 once the whole campaign is completed
+ */
+function atCampaignPosition(campaignProgression: number): void {
+	vi.spyOn(PlayerMissionsInfos, "getOfPlayer").mockResolvedValue({ campaignProgression } as PlayerMissionsInfo);
+}
+
+function positionOf(missionId: typeof ONBOARDING_MISSIONS[number]): number {
+	return ONBOARDING_MISSIONS.indexOf(missionId) + 1;
+}
 
 afterEach(() => {
 	vi.useRealTimers();
@@ -111,6 +138,9 @@ afterEach(() => {
 	vi.mocked(withLockedPlayerAndMissionsSafe).mockClear();
 	logSmallEvent.mockClear();
 });
+
+// The active objects of the tests are empty
+const GEAR = { weapon: "bareHands", armor: "none" };
 
 describe("executeSmallEvent", () => {
 	it("should run a forced small event under the player lock, recorded before it runs, then count the report", async () => {
@@ -134,12 +164,98 @@ describe("executeSmallEvent", () => {
 		expect(withLockedPlayerAndMissionsSafe).toHaveBeenCalledWith(player, "runSmallEventUnderPlayerLock", expect.any(Function), lockKeys);
 		expect(forced.getAdditionalLockKeys).toHaveBeenCalledWith(player);
 		expect(forced.executeSmallEvent).toHaveBeenCalledWith(lockedPlayer, {
-			response, context, playerActiveObjects: activeObjects
+			response, context, playerActiveObjects: activeObjects, sceneries: []
 		});
 		expect(lockedPlayer.save).toHaveBeenCalledOnce();
 		expect(MissionsController.update).toHaveBeenCalledWith(lockedPlayer, response, { missionId: "doReports" });
 		expect(forced.canBeExecuted).not.toHaveBeenCalled();
 		expect(PacketUtils.pushInternalError).not.toHaveBeenCalled();
+	});
+
+	it("should end an interactive small event for the affection only once its outcome is played", async () => {
+		smallEvents({ goblets: { rarity: 1 } });
+		const creationPacket = makePacket(ReactionCollectorCreationPacket, {});
+		vi.mocked(funcs.get("goblets")?.executeSmallEvent ?? vi.fn()).mockImplementation((_player, execution) => {
+			execution.response.push(creationPacket);
+			return Promise.resolve();
+		});
+		let afterOutcome: ((response: CrowniclesPacket[]) => Promise<void>) | undefined;
+		vi.spyOn(ReactionCollectorController, "getRunning").mockReturnValue({
+			afterEnd: (callback: (response: CrowniclesPacket[]) => Promise<void>) => {
+				afterOutcome = callback;
+			}
+		} as unknown as ReactionCollectorInstance); // Only the hook after the end is used
+		const eventEnded = vi.spyOn(PlayerAlterations, "onEventEndedUnderLock").mockResolvedValue(undefined);
+
+		await run("goblets");
+
+		expect(ReactionCollectorController.getRunning).toHaveBeenCalledWith(creationPacket);
+		expect(eventEnded).not.toHaveBeenCalled();
+		const outcomePackets: CrowniclesPacket[] = [];
+		await afterOutcome?.(outcomePackets);
+		expect(eventEnded).toHaveBeenCalledWith(lockedPlayer, new Date(NOW), {
+			response: outcomePackets, notify: true
+		});
+	});
+
+	it("should end a small event without answer for the affection right away", async () => {
+		smallEvents({ simple: { rarity: 1 } });
+		const eventEnded = vi.spyOn(PlayerAlterations, "onEventEndedUnderLock").mockResolvedValue(undefined);
+
+		const response = await run("simple");
+
+		expect(eventEnded).toHaveBeenCalledWith(lockedPlayer, new Date(NOW), {
+			response, notify: true
+		});
+	});
+
+	it("should tell the sceneries and the gear the small event started with, on its own packets only", async () => {
+		smallEvents({ cart: { rarity: 1 } });
+		vi.mocked(Maps.getSceneriesAround).mockReturnValueOnce(["desert", "coast"])
+			.mockReturnValue(["forest"]);
+		vi.mocked(funcs.get("cart")?.executeSmallEvent ?? vi.fn()).mockImplementation((_player, execution) => {
+			execution.response.push(makePacket(SmallEventPacket, {}), makePacket(ReactionCollectorStopPacket, { id: "other" }));
+			return Promise.resolve();
+		});
+
+		expect(await run("cart")).toEqual([{ sceneries: ["desert", "coast"], gear: GEAR }, { id: "other" }]);
+		expect(Maps.getSceneriesAround).toHaveBeenCalledWith(lockedPlayer);
+	});
+
+	it("should keep the sceneries of the offer in the outcome the player chose", async () => {
+		smallEvents({ cart: { rarity: 1 } });
+		vi.mocked(Maps.getSceneriesAround).mockReturnValueOnce(["swamp"])
+			.mockReturnValue(["forest"]);
+		const offer = makePacket(ReactionCollectorCreationPacket, {});
+		vi.mocked(funcs.get("cart")?.executeSmallEvent ?? vi.fn()).mockImplementation((_player, execution) => {
+			execution.response.push(offer);
+			return Promise.resolve();
+		});
+		let afterOutcome: ((response: CrowniclesPacket[]) => Promise<void>) | undefined;
+		vi.spyOn(ReactionCollectorController, "getRunning").mockReturnValue({
+			afterEnd: (callback: (response: CrowniclesPacket[]) => Promise<void>) => {
+				afterOutcome = callback;
+			}
+		} as unknown as ReactionCollectorInstance); // Only the hook after the end is used
+		vi.spyOn(PlayerAlterations, "onEventEndedUnderLock").mockResolvedValue(undefined);
+
+		await run("cart");
+		const outcome = makePacket(SmallEventPacket, {});
+		await afterOutcome?.([outcome]);
+
+		expect(offer.sceneries).toEqual(["swamp"]);
+		expect(outcome.sceneries).toEqual(["swamp"]);
+		expect(outcome.gear).toEqual(GEAR);
+	});
+
+	it("should not tell any scenery outside the continent", async () => {
+		smallEvents({ boatAdvice: { rarity: 1 } });
+		vi.mocked(funcs.get("boatAdvice")?.executeSmallEvent ?? vi.fn()).mockImplementation((_player, execution) => {
+			execution.response.push(makePacket(SmallEventPacket, {}));
+			return Promise.resolve();
+		});
+
+		expect(await run("boatAdvice")).toEqual([makePacket(SmallEventPacket, { gear: GEAR })]);
 	});
 
 	it("should lock only the player and its missions when the small event needs nothing else", async () => {
@@ -196,6 +312,50 @@ describe("executeSmallEvent", () => {
 		expect(executed("fine")).toBe(true);
 	});
 
+	describe("onboarding", () => {
+		it("keeps the small events of later mechanics off the road of a newcomer", async () => {
+			atCampaignPosition(positionOf("earnMoney"));
+			smallEvents({
+				bigBad: { rarity: 1 },
+				fine: { rarity: 1 }
+			});
+
+			await run();
+
+			expect(funcs.get("bigBad")?.canBeExecuted).not.toHaveBeenCalled();
+			expect(executed("fine")).toBe(true);
+		});
+
+		it("stops a newcomer who must find an item at the small event that hands one over", async () => {
+			atCampaignPosition(positionOf("findOrBuyItem"));
+			smallEvents({
+				findItem: { rarity: 1 },
+				other: { rarity: 1000 }
+			});
+
+			await run();
+
+			expect(executed("findItem")).toBe(true);
+			expect(executed("other")).toBe(false);
+		});
+
+		it("leaves the road to chance once the teaching stop was met on the trip", async () => {
+			atCampaignPosition(positionOf("findOrBuyItem"));
+			smallEvents({
+				findItem: {
+					rarity: 1, timesMet: 1
+				},
+				other: { rarity: 1000 }
+			});
+			vi.spyOn(RandomUtils, "randInt").mockReturnValue(1001);
+
+			await run();
+
+			expect(executed("findItem")).toBe(false);
+			expect(executed("other")).toBe(true);
+		});
+	});
+
 	describe("weighted draw", () => {
 		beforeEach(() => {
 			smallEvents({
@@ -249,5 +409,25 @@ describe("executeSmallEvent", () => {
 		expect(executed("guaranteed")).toBe(true);
 		expect(executed("random")).toBe(false);
 		expect(randInt).not.toHaveBeenCalled();
+	});
+});
+
+describe("getSmallEventToForce", () => {
+	const traveller = (pendingTimeGain: string | null): Player => ({ pendingTimeGain }) as Player;
+
+	it("tells the time gain of the outcome that started the trip at once, without the wait between two small events", () => {
+		expect(getSmallEventToForce(traveller("23.help.10"), null, true)).toBe(SmallEventConstants.OUTCOME_TIME_GAIN);
+	});
+
+	it("waits for the alteration of the player to end", () => {
+		expect(getSmallEventToForce(traveller("23.help.10"), null, false)).toBeNull();
+	});
+
+	it("lets the other small events wait their turn", () => {
+		expect(getSmallEventToForce(traveller(null), null, true)).toBeNull();
+	});
+
+	it("keeps the small event a test command forces", () => {
+		expect(getSmallEventToForce(traveller("23.help.10"), "winHealth", true)).toBe("winHealth");
 	});
 });

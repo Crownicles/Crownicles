@@ -30,6 +30,11 @@ export abstract class ClassConstants {
 		MYSTIC_MAGE: 24
 	};
 
+	static readonly TAGS = {
+		// The class is pictured in a heavy armor, read by the equipment requirement of big events
+		ARMORED: "armored"
+	} as const;
+
 	static readonly GROUP1LEVEL = 16;
 
 	static readonly GROUP2LEVEL = 32;

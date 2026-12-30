@@ -7,7 +7,7 @@ export const missionInterface: IMission = {
 
 	generateRandomVariant: () => 0,
 
-	initialNumberDone: async player => countNbOfPotions(await InventorySlots.getOfPlayer(player.id)),
+	initialNumberDone: async player => countNbOfPotions(await InventorySlots.getOfPlayer(player.id, true)),
 
 	updateSaveBlob: () => null
 };

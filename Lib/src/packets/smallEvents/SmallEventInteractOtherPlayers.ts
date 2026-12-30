@@ -1,4 +1,6 @@
-import { SmallEventPacket } from "./SmallEventPacket";
+import {
+	SmallEventPacket, SmallEventWithKarma
+} from "./SmallEventPacket";
 import {
 	PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
@@ -52,7 +54,9 @@ export enum InteractOtherPlayerInteraction {
 	BEATEN_MALE_ICE_DRAGON,
 	BEATEN_FEMALE_ICE_DRAGON,
 	BEATEN_KRAKEN,
-	BEATEN_LEVIATHAN
+	BEATEN_LEVIATHAN,
+	GOOD_KARMA,
+	BAD_KARMA
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
@@ -88,5 +92,5 @@ export class SmallEventInteractOtherPlayersRefuseToGivePoorPacket extends SmallE
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class SmallEventInteractOtherPlayersAcceptToGivePoorPacket extends SmallEventPacket {
+export class SmallEventInteractOtherPlayersAcceptToGivePoorPacket extends SmallEventWithKarma {
 }

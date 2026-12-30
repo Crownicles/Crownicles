@@ -3,5 +3,8 @@
   "rawDefense": 9,
   "speed": 10,
   "type": "rope",
-  "materialCategory": 7
+  "materialCategory": 7,
+  "tags": [
+    "lightClothing"
+  ]
 }

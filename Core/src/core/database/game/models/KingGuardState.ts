@@ -1,5 +1,5 @@
 import {
-	DataTypes, Model, Op, Sequelize
+	DataTypes, Model, Sequelize
 } from "sequelize";
 import {
 	LockKey, withLockedEntities
@@ -55,28 +55,6 @@ export abstract class KingGuardStates {
 			id: guard.id,
 			glory: guard.initialGlory
 		})), { ignoreDuplicates: true });
-	}
-
-	/**
-	 * Get the guards whose rating is the closest to the given one, the closest first
-	 * @param params - The rating, the ids of the guards that may be chosen and how many to return
-	 */
-	static async findClosest(params: {
-		rating: number;
-		guardIds: number[];
-		count: number;
-	}): Promise<KingGuardState[]> {
-		if (params.guardIds.length === 0) {
-			return [];
-		}
-		return await KingGuardState.findAll({
-			where: { id: { [Op.in]: params.guardIds } },
-			order: [
-				[Sequelize.literal(`ABS(glory - ${Math.round(params.rating)})`), "ASC"],
-				["id", "ASC"]
-			],
-			limit: params.count
-		});
 	}
 
 	/**

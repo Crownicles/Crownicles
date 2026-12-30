@@ -1,6 +1,8 @@
 import {
 	CrowniclesPacket, PacketDirection, PacketLike, sendablePacket
 } from "../CrowniclesPacket";
+import type { Scenery } from "../../types/Biome";
+import type { ShownGear } from "../../types/ShownGear";
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
 export class ReactionCollectorReactPacket extends CrowniclesPacket {
@@ -22,6 +24,21 @@ export abstract class ReactionCollectorReaction {
 
 export abstract class ReactionCollectorData {
 
+}
+
+/**
+ * Data of a collector whose choices an affection of the player can mask: the front-end hides their labels and keeps their emojis
+ */
+export abstract class ReactionCollectorMaskableChoicesData extends ReactionCollectorData {
+	choicesMasked?: boolean;
+}
+
+/**
+ * The masked choices flag of the data of a collector, omitted when the choices are readable
+ * @param choicesMasked
+ */
+export function maskedChoicesData(choicesMasked: boolean): Pick<ReactionCollectorMaskableChoicesData, "choicesMasked"> {
+	return choicesMasked ? { choicesMasked } : {};
 }
 
 export class ReactionCollectorAcceptReaction extends ReactionCollectorReaction {
@@ -52,6 +69,16 @@ export class ReactionCollectorCreationPacket<
 	endTime!: number;
 
 	mainPacket?: boolean = true;
+
+	/**
+	 * Sceneries around the player when the collector belongs to a small event, see `SmallEventPacket`
+	 */
+	sceneries?: readonly Scenery[];
+
+	/**
+	 * Equipment of the player when the collector belongs to a small event, see `SmallEventPacket`
+	 */
+	gear?: ShownGear;
 }
 
 export abstract class ReactionCollector {

@@ -29,13 +29,21 @@ import { PetDataController } from "../../../src/data/Pet";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { GuildDomainConstants } from "../../../../Lib/src/constants/GuildDomainConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import { Guild } from "../../../src/core/database/game/models/Guild";
+import {
+	Guild, Guilds
+} from "../../../src/core/database/game/models/Guild";
+import {
+	lightFurnace, rememberFurnaceDraw
+} from "../../../src/core/cooking/LitFurnaces";
+import { CookingSlotData } from "../../../../Lib/src/types/CookingTypes";
 import { PlayerCookingSpecialty } from "../../../src/core/database/game/models/PlayerCookingSpecialty";
 import { PlayerCookingRecipe } from "../../../src/core/database/game/models/PlayerCookingRecipe";
 import { CookingRecipeDataController } from "../../../src/data/CookingRecipeData";
 import { MaterialDataController } from "../../../src/data/Material";
 import { MaterialRarity } from "../../../../Lib/src/types/MaterialRarity";
 import { PetFood } from "../../../../Lib/src/types/PetFood";
+import type { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { MissionsCompletedPacket } from "../../../../Lib/src/packets/events/MissionsCompletedPacket";
 
 /**
  * Minimal recipe factory for testing
@@ -775,7 +783,7 @@ describe("CookingService.executeCraft", () => {
 
 	const craft = (cook: Player, craftedRecipe = recipe): ReturnType<typeof CookingService.executeCraft> =>
 		CookingService.executeCraft({
-			player: cook, recipe: craftedRecipe, homeId: 10
+			player: cook, recipe: craftedRecipe, homeId: 10, response: []
 		});
 
 	afterEach(() => {
@@ -1138,23 +1146,29 @@ describe("CookingService - pet food", () => {
 		});
 	});
 
-	it("should feed the pet the love points of the food and reset its hunger", async () => {
+	it("should feed the pet the love points of the food and reset its hunger, announcing the missions it completes", async () => {
 		const cook = makeCook(0);
+		const completion = new MissionsCompletedPacket();
 		const petEntity = {
 			hungrySince: null,
-			changeLovePoints: vi.fn().mockResolvedValue(undefined),
+			changeLovePoints: vi.fn(({ response }: { response: CrowniclesPacket[] }) => {
+				response.push(completion);
+				return Promise.resolve();
+			}),
 			save: vi.fn().mockResolvedValue(undefined)
 		} as unknown as PetEntity; // Only the feeding fields are used
 		const before = Date.now();
+		const response: CrowniclesPacket[] = [];
 
-		await CookingService.feedPetFromSurplus(cook, petEntity, PetConstants.PET_FOOD.CARNIVOROUS_FOOD);
+		await CookingService.feedPetFromSurplus(cook, petEntity, PetConstants.PET_FOOD.CARNIVOROUS_FOOD, response);
 
 		expect(petEntity.changeLovePoints).toHaveBeenCalledWith({
-			response: [],
+			response,
 			player: cook,
 			amount: PetConstants.PET_FOOD_LOVE_POINTS_AMOUNT[carnivorousIndex],
 			reason: NumberChangeReason.PET_FEED
 		});
+		expect(response).toEqual([completion]);
 		expect(petEntity.hungrySince?.getTime()).toBeGreaterThanOrEqual(before);
 		expect(petEntity.save).toHaveBeenCalledOnce();
 	});
@@ -1391,6 +1405,98 @@ describe("CookingService.getSlotRecipes", () => {
 		});
 	};
 
+	describe("on a burning furnace", () => {
+		const keycloakId = "cook-of-a-burning-furnace";
+		const NOON = new Date("2026-03-10T12:00:00Z");
+		const DAY_MS = 24 * 60 * 60 * 1000;
+		const idsOf = (slots: CookingSlotData[]): (string | undefined)[] => slots.map(slot => slot.recipe?.id);
+		const cookWith = (overrides: Partial<Player> = {}): Player => makeCook(20, {
+			keycloakId, furnacePosition: 1, guildId: null, ...overrides
+		});
+
+		beforeEach(() => {
+			vi.useFakeTimers({ now: NOON });
+			lightFurnace(keycloakId, {
+				woodConsumed: true, woodMaterialId: 58
+			});
+		});
+
+		afterEach(() => {
+			vi.runAllTimers();
+			vi.useRealTimers();
+		});
+
+		it("should offer the same recipes on the way back, whatever changed meanwhile", async () => {
+			const before = await openFurnace(cookWith(), []);
+
+			// Only the clock moves: the furnace must not burn out here
+			vi.setSystemTime(NOON.getTime() + DAY_MS);
+			vi.spyOn(Guilds, "getById").mockResolvedValue({ id: 9 } as Guild); // Only its existence is read
+			const after = await openFurnace(cookWith({
+				cookingLevel: 60, guildId: 9
+			}), []);
+
+			expect(after.map(slot => [slot.recipe?.id, slot.recipe?.isSecret])).toEqual(before.map(slot => [slot.recipe?.id, slot.recipe?.isSecret]));
+		});
+
+		it("should reveal no recipe behind a pinned one that is unpinned", async () => {
+			const natural = await openFurnace(cookWith({ keycloakId: "cold-furnace" }), []);
+			const pinned = ["potion_health_1", "potion_energy_1", "potion_attack_1"].find(id => !idsOf(natural).includes(id))!;
+			const before = await openFurnace(cookWith({ pinnedCookingRecipeId: pinned }), []);
+			expect(idsOf(before)).toContain(pinned);
+
+			expect(idsOf(await openFurnace(cookWith(), []))).toEqual(idsOf(before));
+		});
+
+		it("should check the ingredients again", async () => {
+			const before = await openFurnace(cookWith(), []);
+			const recipe = CookingRecipeDataController.instance.getById(before[0].recipe!.id)!;
+			expect(before[0].recipe?.canCraft).toBe(false);
+
+			const opening = openFurnace(cookWith(), []);
+			vi.spyOn(HomePlantStorages, "getOfHome").mockResolvedValue(recipe.plants as unknown as HomePlantStorage[]); // Only the quantities are read
+			vi.spyOn(Materials, "getPlayerMaterials").mockResolvedValue(recipe.materials as Awaited<ReturnType<typeof Materials.getPlayerMaterials>>);
+			expect((await opening)[0].recipe).toMatchObject({
+				id: recipe.id, canCraft: true
+			});
+		});
+
+		it("should leave empty the station of a recipe that no longer exists, and follow the size of the kitchen", async () => {
+			await openFurnace(cookWith(), []);
+			rememberFurnaceDraw(keycloakId, {
+				furnacePosition: 1,
+				daySeed: 0,
+				stations: [
+					{
+						recipeId: "removed_recipe", isSecret: false
+					}, ...new Array(cookingSlots).fill(null)
+				]
+			});
+
+			expect(await openFurnace(cookWith(), [])).toEqual(Array.from({ length: cookingSlots }, (_, slotIndex) => ({
+				slotIndex, recipe: null
+			})));
+		});
+
+		it("should draw again once relit", async () => {
+			const before = await openFurnace(cookWith(), []);
+			const after = await openFurnace(cookWith({ furnacePosition: 2 }), []);
+			expect(idsOf(after)).not.toEqual(idsOf(before));
+		});
+
+		it("should draw a refresh from the day the furnace was lit", async () => {
+			const before = await openFurnace(cookWith(), []);
+			vi.setSystemTime(NOON.getTime() + DAY_MS);
+			const nextDay = await openFurnace(cookWith({ keycloakId: "cold-furnace" }), []);
+			const refreshed = await CookingService.getSlotRecipes({
+				player: cookWith(), homeId: 1, cookingSlots, refresh: true
+			});
+
+			expect(idsOf(refreshed)).toEqual(idsOf(before));
+			expect(idsOf(nextDay)).not.toEqual(idsOf(before));
+		});
+	});
+
 	it("should offer one specialty at a time on its own station, moving to the next one at each re-roll", async () => {
 		const specialties = ["potion_health_1", "potion_energy_1"];
 
@@ -1401,13 +1507,26 @@ describe("CookingService.getSlotRecipes", () => {
 
 		for (const slots of [firstRoll, secondRoll]) {
 			expect(slots.map(slot => slot.slotIndex)).toEqual([0, 1, 2, 3, 4, SPECIALTY_SLOT_INDEX]);
-			// The rotating stations never offer a specialty
-			expect(slots.slice(0, cookingSlots).some(slot => specialties.includes(slot.recipe?.id ?? ""))).toBe(false);
 		}
 		expect(firstRoll[cookingSlots].recipe).toMatchObject({
 			id: "potion_health_1", isSecret: false
 		});
 		expect(secondRoll[cookingSlots].recipe?.id).toBe("potion_energy_1");
+	});
+
+	it("should keep the recipes of the rotating stations whatever the specialties, so changing them reveals no other recipe", async () => {
+		for (let furnacePosition = 0; furnacePosition < 20; furnacePosition++) {
+			const cook = makeCook(allSpecialtiesLevel, {
+				furnacePosition, guildId: null
+			});
+			const rotation = (await openFurnace(cook, [])).map(slot => slot.recipe!.id);
+
+			for (const specialtyId of rotation) {
+				const slots = await openFurnace(cook, [specialtyId]);
+				expect(slots.slice(0, cookingSlots).map(slot => slot.recipe?.id)).toEqual(rotation);
+				expect(slots[cookingSlots].recipe?.id).toBe(specialtyId);
+			}
+		}
 	});
 
 	it("should have no specialty station for a cook without specialty", async () => {

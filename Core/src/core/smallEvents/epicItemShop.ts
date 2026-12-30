@@ -5,9 +5,7 @@ import { GenericItem } from "../../data/GenericItem";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { generateRandomItem } from "../utils/ItemUtils";
-import {
-	ItemCategory, ItemRarity
-} from "../../../../Lib/src/constants/ItemConstants";
+import { ItemRarity } from "../../../../Lib/src/constants/ItemConstants";
 import {
 	CrowniclesPacket, makePacket
 } from "../../../../Lib/src/packets/CrowniclesPacket";
@@ -44,12 +42,7 @@ class ShopSmallEvent extends Shop<
 
 	getRandomItem(): GenericItem {
 		return generateRandomItem({
-			// We exclude potions from the list of possible items
-			itemCategory: RandomUtils.crowniclesRandom.pick([
-				ItemCategory.WEAPON,
-				ItemCategory.ARMOR,
-				ItemCategory.OBJECT
-			]),
+			itemCategory: RandomUtils.crowniclesRandom.pick(SmallEventConstants.EPIC_ITEM_SHOP.ITEM_CATEGORIES),
 			minRarity: ItemRarity.EPIC,
 			maxRarity: ItemRarity.LEGENDARY
 		});

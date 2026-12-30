@@ -178,8 +178,9 @@ describe("Velanna, the expedition advice small event", () => {
 			const packet = await meet(player);
 
 			expect(RandomUtils.crowniclesRandom.integer).toHaveBeenNthCalledWith(3, BONUS.MONEY_MIN, BONUS.MONEY_MAX);
-			expect(player.money).toBe(1080);
+			expect(player.money).toBe(1120);
 			expect(packet.bonusMoney).toBe(120);
+			expect(packet.moneyBlessingBonus).toBe(40);
 			expect(packet.bonusItem).toBeUndefined();
 			expect(giveItemToPlayer).not.toHaveBeenCalled();
 		});

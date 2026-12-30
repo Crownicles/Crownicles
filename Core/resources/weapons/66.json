@@ -2,5 +2,8 @@
   "rarity": 6,
   "rawAttack": 5,
   "type": "metal",
-  "materialCategory": 13
+  "materialCategory": 13,
+  "tags": [
+    "blade"
+  ]
 }

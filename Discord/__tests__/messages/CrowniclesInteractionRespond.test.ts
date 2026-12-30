@@ -2,7 +2,7 @@ import {
 	afterEach, beforeEach, describe, expect, it, vi
 } from "vitest";
 import {
-	BaseGuildTextChannel, CommandInteraction, Message
+	BaseGuildTextChannel, CommandInteraction, DiscordAPIError, Message, RESTJSONErrorCodes
 } from "discord.js";
 import { MessageFlags } from "discord-api-types/v10";
 import {
@@ -32,9 +32,13 @@ function castInteraction(state: {
 	return CrowniclesInteraction.cast({
 		...state,
 		channel: Object.create(BaseGuildTextChannel.prototype),
-		user: { send: vi.fn().mockResolvedValue(sentMessage) },
 		isCommand: (): boolean => false,
-		...overrides
+		...overrides,
+		user: {
+			send: vi.fn().mockResolvedValue(sentMessage),
+			displayAvatarURL: () => "https://example.com/avatar.png",
+			...overrides.user
+		}
 	} as never, LANGUAGE.FRENCH);
 }
 
@@ -124,6 +128,19 @@ describe("CrowniclesInteraction send fallback", () => {
 
 	afterEach(() => {
 		vi.restoreAllMocks();
+	});
+
+	it.each([
+		[RESTJSONErrorCodes.InvalidFormBodyOrContentType, "Une erreur est survenue"],
+		[RESTJSONErrorCodes.MissingPermissions, "pas celle d'en envoyer"],
+		[RESTJSONErrorCodes.MissingAccess, "aucune permission"]
+	] as const)("reports the actual Discord failure (%i)", async (code, expected) => {
+		const interaction = castInteraction({ deferred: true, replied: true });
+		const error = new DiscordAPIError({ message: "Request rejected", code }, code, 400, "POST", "https://discord.com/api", {});
+		const send = vi.mocked(CommandInteraction.prototype.followUp);
+		send.mockRejectedValueOnce(error).mockResolvedValueOnce(sentMessage as never);
+		await interaction.respond(content);
+		expect(JSON.stringify(send.mock.calls[1][0])).toContain(expected);
 	});
 
 	it("alerts the user once through the interaction, once in the channel, then in direct messages, and gives up", async () => {

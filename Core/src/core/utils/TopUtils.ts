@@ -247,7 +247,7 @@ export class TopStorage {
 					text: player.keycloakId,
 					attributes: {
 						1: {
-							effectId: player.currentEffectFinished(new Date(now)) ? undefined : player.effectId,
+							effectId: player.getShownAlteration(new Date(now))?.id,
 							mapType: !MapLinkDataController.instance.getById(player.mapLinkId)
 								|| TravelTime.getTravelDataSimplified(player, new Date(now)).travelEndTime > now
 								? undefined

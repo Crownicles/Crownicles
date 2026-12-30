@@ -3,6 +3,7 @@ import {
 } from "../CrowniclesPacket";
 import { EloGameResult } from "../../types/EloGameResult";
 import { KingGuardFightStats } from "../../types/KingGuardFightStats";
+import { FightAffections } from "../../types/FightAffection";
 
 type FightHistoryItemBase = {
 	result: EloGameResult;
@@ -13,6 +14,9 @@ type FightHistoryItemBase = {
 	};
 
 	date: number;
+
+	// What the affection of each fighter did, absent when neither had one doing something
+	affections?: FightAffections;
 };
 
 export type PlayerFightHistoryItem = FightHistoryItemBase & {

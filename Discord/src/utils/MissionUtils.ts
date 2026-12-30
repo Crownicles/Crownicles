@@ -8,6 +8,7 @@ import {
 	asHours, dateDisplay, hoursToMilliseconds, hoursToMinutes
 } from "../../../Lib/src/utils/TimeUtils";
 import { getTranslatedRiskCategoryNameWithEmoji } from "../commands/pet/expedition/ExpeditionDisplayUtils";
+import { OnboardingConstants } from "../../../Lib/src/constants/OnboardingConstants";
 
 type RewardDisplayKey = "pointsDisplay" | "gemsDisplay" | "moneyDisplay" | "xpDisplay" | "tokensDisplay";
 
@@ -35,7 +36,8 @@ export abstract class MissionUtils {
 			pointsDisplay: mission.pointsToWin,
 			gemsDisplay: mission.gemsToWin,
 			moneyDisplay: mission.moneyToWin,
-			xpDisplay: mission.xpToWin
+			xpDisplay: mission.xpToWin,
+			tokensDisplay: mission.tokensToWin ?? 0
 		}, lng);
 
 		return i18n.t("notifications:missions.completed.missionDisplay", {
@@ -58,6 +60,19 @@ export abstract class MissionUtils {
 				lng
 			}))
 			.join(", ");
+	}
+
+	/**
+	 * During the tutorial, how to do the current campaign mission; null afterwards or without advice
+	 * @param campaignProgression - Position of the current campaign mission, 1-indexed
+	 * @param missionId
+	 * @param lng
+	 */
+	static formatOnboardingAdvice(campaignProgression: number, missionId: string, lng: Language): string | null {
+		if (campaignProgression < 1 || campaignProgression > OnboardingConstants.CAMPAIGN_LENGTH) {
+			return null;
+		}
+		return i18n.tRecord("commands:missions.onboardingAdvices", { lng })[missionId] ?? null;
 	}
 
 	/**

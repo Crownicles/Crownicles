@@ -16,6 +16,8 @@ import {
 import { Player } from "../../../src/core/database/game/models/Player";
 import * as ItemUtils from "../../../src/core/utils/ItemUtils";
 import { handlePotionOutput } from "../../../src/core/report/ReportCookingService";
+import { CookingRecipeDataController } from "../../../src/data/CookingRecipeData";
+import { COOKED_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 
 describe("handlePotionOutput", () => {
 	afterEach(() => {
@@ -98,6 +100,42 @@ describe("handlePotionOutput", () => {
 				player, recipe: recipeOf(potionNature, potionRarity), context, bonus: false
 			})).toEqual({});
 			expect(give).not.toHaveBeenCalled();
+		});
+	});
+
+	describe("remedies", () => {
+		const player = {} as Player;
+		const context = { frontEndOrigin: "discord" } as PacketContext;
+		const herbalTeaRecipe = (): CookingRecipeData => {
+			const recipe = CookingRecipeDataController.instance.getById("remedy_herbal_tea");
+			if (!recipe) {
+				throw new Error("The herbal tea recipe is missing");
+			}
+			return recipe;
+		};
+
+		it.each([false, true])("should brew the precise remedy of the recipe, the bonus output (%s) changing nothing", async bonus => {
+			const give = vi.spyOn(ItemUtils, "giveItemToPlayer").mockResolvedValue(undefined);
+			const herbalTea = PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.HERBAL_TEA);
+
+			const result = await handlePotionOutput({
+				player, recipe: herbalTeaRecipe(), context, bonus
+			});
+
+			expect(give).toHaveBeenCalledWith(expect.any(Array), context, player, herbalTea);
+			expect(result).toMatchObject({
+				potionId: herbalTea?.id, bonusHonored: false
+			});
+		});
+
+		it("should not count a remedy for the cooking rarity mission", async () => {
+			vi.spyOn(ItemUtils, "giveItemToPlayer").mockResolvedValue(undefined);
+
+			const result = await handlePotionOutput({
+				player, recipe: herbalTeaRecipe(), context, bonus: false
+			});
+
+			expect(result).not.toHaveProperty("potionRarity");
 		});
 	});
 });

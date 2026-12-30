@@ -3,7 +3,8 @@
   "rawDefense": 8,
   "type": "magic",
   "tags": [
-    "metallic"
+    "metallic",
+    "shield"
   ],
   "materialCategory": 13
 }

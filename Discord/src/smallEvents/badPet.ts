@@ -5,7 +5,6 @@ import {
 import { DiscordCache } from "../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../messages/CrowniclesSmallEventEmbed";
 import i18n from "../translations/i18n";
-import { StringUtils } from "../utils/StringUtils";
 import { PetUtils } from "../utils/PetUtils";
 import {
 	SexTypeShort, StringConstants
@@ -20,6 +19,8 @@ import { KeycloakUtils } from "../../../Lib/src/keycloak/KeycloakUtils";
 import { keycloakConfig } from "../bot/CrowniclesShard";
 import { sendInteractionNotForYou } from "../utils/ErrorUtils";
 import { SmallEventConstants } from "../../../Lib/src/constants/SmallEventConstants";
+import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
+import { getRandomSmallEventText } from "../utils/SmallEventUtils";
 
 /**
  * Valid action ID type derived from SmallEventConstants
@@ -50,7 +51,7 @@ export async function badPetCollector(context: PacketContext, packet: ReactionCo
 		? StringConstants.SEX.MALE.long
 		: StringConstants.SEX.FEMALE.long;
 
-	let description = `${StringUtils.getRandomTranslation("smallEvents:badPet.intro", lng, {
+	let description = `${getRandomSmallEventText("smallEvents:badPet.intro", lng, packet.sceneries, {
 		pet: petDisplay, context: sexContext
 	})}\n\n`;
 
@@ -62,9 +63,9 @@ export async function badPetCollector(context: PacketContext, packet: ReactionCo
 		if (actionId && isValidActionId(actionId)) {
 			const icon = CrowniclesIcons.badPetSmallEvent[actionId];
 
-			description += `${icon} ${i18n.t(`smallEvents:badPet.choices.${actionId}`, {
+			description += `${icon} ${getChoiceLabel(i18n.t(`smallEvents:badPet.choices.${actionId}`, {
 				lng, context: sexContext
-			})}\n`;
+			}), data.choicesMasked, lng)}\n`;
 
 			row.addComponents(
 				new ButtonBuilder()

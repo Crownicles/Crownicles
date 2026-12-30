@@ -14,7 +14,8 @@ export const CITY_NPC_VARIANTS = {
 	herbalist: 5,
 	lumberjack: 6,
 	veterinarian: 7,
-	materialMerchant: 8
+	materialMerchant: 8,
+	apothecary: 9
 } as const;
 
 export type CityNpcVariant = typeof CITY_NPC_VARIANTS[keyof typeof CITY_NPC_VARIANTS];

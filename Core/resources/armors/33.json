@@ -2,5 +2,8 @@
   "rarity": 2,
   "rawDefense": 6,
   "type": "metal",
-  "materialCategory": 2
+  "materialCategory": 2,
+  "tags": [
+    "shield"
+  ]
 }

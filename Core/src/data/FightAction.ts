@@ -5,6 +5,7 @@ import { Fighter } from "../core/fights/fighter/Fighter";
 import { FightController } from "../core/fights/FightController";
 import { FightActionResult } from "../../../Lib/src/types/FightActionResult";
 import { importCompiledFolderExports } from "../core/utils/DynamicImportUtils";
+import { FIGHT_BACKGROUND_EFFECTS } from "../../../Lib/src/types/FightAffection";
 
 export class FightAction extends Data<string> {
 	public readonly breath!: number;
@@ -14,8 +15,6 @@ export class FightAction extends Data<string> {
 	public readonly type!: FightActionType;
 
 	public readonly minimumOpponentEnergy?: number;
-
-	private _weightForRandomSelection!: number;
 
 	public capOpponentDamage(result: FightActionResult, receiver: Fighter): void {
 		if (this.minimumOpponentEnergy === undefined || result.damages === undefined) {
@@ -53,11 +52,13 @@ export class FightAction extends Data<string> {
 		/*
 		 * Attack/defense enchantments act as multipliers on the effective damage dealt (sender) and received (receiver),
 		 * as well as the sender's damage bonuses limited to this type of action (e.g. the mammoth momentum on physical attacks)
+		 * and the affection of the receiver making it fragile
 		 */
 		result.damages = Math.round(result.damages
 			* sender.getEnchantmentDamageDealtMultiplier()
 			* sender.getActionTypeDamageMultiplier(action.type)
-			* receiver.getEnchantmentDamageTakenMultiplier());
+			* receiver.getEnchantmentDamageTakenMultiplier()
+			* receiver.getAffectionMultiplier(FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN));
 
 		// originalDamages (used for reflected damage) is intentionally taken after the enchantment scaling above
 		const originalDamages = result.damages;
@@ -69,19 +70,6 @@ export class FightAction extends Data<string> {
 			sender.damage(reflectedDamage);
 			result.reflectedDamages = (result.reflectedDamages ?? 0) + reflectedDamage;
 		}
-	}
-
-	/**
-	 * Set the weight of the action for random selection
-	 * @param weight
-	 */
-	public setWeightForRandomSelection(weight: number): void {
-		this._weightForRandomSelection = weight;
-	}
-
-
-	public getWeightForRandomSelection(): number {
-		return this._weightForRandomSelection;
 	}
 }
 

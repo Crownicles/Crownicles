@@ -11,6 +11,9 @@ import { FightRewardPacket } from "../../../../Lib/src/packets/fights/FightRewar
 import { EloGameResult } from "../../../../Lib/src/types/EloGameResult";
 import { PostFightPetLoveOutcomes } from "../../../../Lib/src/constants/PetConstants";
 import { BlessingManager } from "../../core/blessings/BlessingManager";
+import {
+	creditMoneyUnderLock, MoneyReward
+} from "../../core/blessings/MoneyReward";
 
 export type FightInitiatorInformation = {
 	playerDailyFightSummary: PersonalFightDailySummary;
@@ -27,7 +30,7 @@ export type FightInitiatorInformation = {
 export async function calculateMoneyReward(
 	fightInitiatorInformation: FightInitiatorInformation,
 	response: CrowniclesPacket[]
-): Promise<number> {
+): Promise<MoneyReward> {
 	const winMoneyReward = fightInitiatorInformation.initiatorPlayer.getLeague().getFightWinMoneyReward();
 
 	// Determine the bonus to reward based on a game result
@@ -58,14 +61,11 @@ export async function calculateMoneyReward(
 	}
 
 	// Apply fight loot blessing multiplier, the money blessing is applied by addMoney
-	const moneyParameters = {
+	return await creditMoneyUnderLock(fightInitiatorInformation.initiatorPlayer, {
 		amount: Math.round(extraMoneyBonus * BlessingManager.getInstance().getFightLootMultiplier()),
 		response,
 		reason: NumberChangeReason.FIGHT
-	};
-	await fightInitiatorInformation.initiatorPlayer.addMoney(moneyParameters);
-
-	return moneyParameters.amount;
+	});
 }
 
 /**

@@ -4,8 +4,31 @@ import {
 import {
 	BlessingConstants, BlessingType
 } from "../../../../../../Lib/src/constants/BlessingConstants";
+import {
+	Locked, LockKey, withLockedEntities
+} from "../../../../../../Lib/src/locks/withLockedEntities";
+
+/** The blessing pool is common to the whole server: the table holds a single row */
+const BLESSING_ID = 1;
 
 export class GlobalBlessing extends Model {
+	/**
+	 * Build a {@link LockKey} for the only row, to lock it along with the ones of a player feeding the pool
+	 */
+	static lockKey(): LockKey<GlobalBlessing> {
+		return {
+			model: GlobalBlessing, id: BLESSING_ID
+		};
+	}
+
+	/**
+	 * Convenience helper for locking the pool alone.
+	 * See {@link withLockedEntities} for full semantics.
+	 */
+	static withLocked<R>(fn: (blessing: Locked<GlobalBlessing>) => Promise<R>): Promise<R> {
+		return withLockedEntities([GlobalBlessing.lockKey()], ([blessing]) => fn(blessing));
+	}
+
 	declare id: number;
 
 	declare poolAmount: number;
@@ -33,9 +56,9 @@ export abstract class GlobalBlessings {
 	 */
 	static async get(): Promise<GlobalBlessing> {
 		const [blessing] = await GlobalBlessing.findOrCreate({
-			where: { id: 1 },
+			where: { id: BLESSING_ID },
 			defaults: {
-				id: 1,
+				id: BLESSING_ID,
 				poolAmount: 0,
 				poolThreshold: BlessingConstants.INITIAL_POOL_THRESHOLD,
 				poolStartedAt: new Date(),
@@ -52,7 +75,7 @@ export abstract class GlobalBlessings {
 export function initModel(sequelize: Sequelize): void {
 	GlobalBlessing.init({
 		id: {
-			type: DataTypes.INTEGER, primaryKey: true, defaultValue: 1
+			type: DataTypes.INTEGER, primaryKey: true, defaultValue: BLESSING_ID
 		},
 		poolAmount: {
 			type: DataTypes.INTEGER, defaultValue: 0, allowNull: false

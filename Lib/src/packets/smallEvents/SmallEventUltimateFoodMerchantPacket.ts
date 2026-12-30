@@ -8,4 +8,6 @@ export class SmallEventUltimateFoodMerchantPacket extends SmallEventPacket {
 	interactionName!: string;
 
 	amount?: number;
+
+	moneyBlessingBonus?: number;
 }

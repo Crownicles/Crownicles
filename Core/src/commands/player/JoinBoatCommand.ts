@@ -37,6 +37,11 @@ import { PlayerActiveObjects } from "../../core/database/game/models/PlayerActiv
 import { InventorySlots } from "../../core/database/game/models/InventorySlot";
 import { withLockedPlayerAndMissionsSafe } from "../../core/utils/withLockedPlayerAndMissionsSafe";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { getFightAffectionWarning } from "../../core/alterations/AffectionFight";
+import {
+	endFinishedAlterationsUnderLock, settleFinishedAlterations
+} from "../../core/alterations/PlayerAlterations";
 
 
 /**
@@ -86,6 +91,12 @@ async function canJoinBoat(player: Player, response: CrowniclesPacket[], playerA
  * @param playerActiveObjects
  */
 async function acceptJoinBoatUnderLock(player: Locked<Player>, response: CrowniclesPacket[], playerActiveObjects: PlayerActiveObjects): Promise<void> {
+	// Boarding empties the activity slot: a sleep already over must first give its health and its cure, like in /report
+	await endFinishedAlterationsUnderLock(player, {
+		response,
+		notify: true
+	});
+
 	if (!await canJoinBoat(player, response, playerActiveObjects)) {
 		return;
 	}
@@ -143,13 +154,15 @@ function endCallback(player: Player, playerActiveObjects: PlayerActiveObjects): 
 
 export default class JoinBoatCommand {
 	@commandRequires(CommandJoinBoatPacketReq, {
+		action: BLOCKABLE_ACTIONS.JOIN_BOAT,
 		notBlocked: true,
-		allowedEffects: CommandUtils.ALLOWED_EFFECTS.NO_EFFECT,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: PVEConstants.MIN_LEVEL,
 		guildNeeded: true,
 		whereAllowed: [WhereAllowed.CONTINENT]
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandJoinBoatPacketReq, context: PacketContext): Promise<void> {
+		await settleFinishedAlterations(player, response);
 		const playerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
 		if (!await canJoinBoat(player, response, playerActiveObjects)) {
 			return;
@@ -158,8 +171,11 @@ export default class JoinBoatCommand {
 
 		const collector = new ReactionCollectorJoinBoat(
 			price,
-			player.getCumulativeEnergy(playerActiveObjects),
-			player.getMaxCumulativeEnergy(playerActiveObjects)
+			{
+				current: player.getCumulativeEnergy(playerActiveObjects),
+				max: player.getMaxCumulativeEnergy(playerActiveObjects)
+			},
+			getFightAffectionWarning(player, playerActiveObjects.weapon.itemEnchantmentId)
 		);
 
 		const collectorPacket = new ReactionCollectorInstance(

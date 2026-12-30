@@ -12,8 +12,11 @@ import type { Player } from "../../../src/core/database/game/models/Player";
 import { PlayerSmallEvents } from "../../../src/core/database/game/models/PlayerSmallEvent";
 import { Maps } from "../../../src/core/maps/Maps";
 import { TravelTime } from "../../../src/core/maps/TravelTime";
-import { createUseTokensCollector } from "../../../src/core/report/ReportTokenHealService";
+import { createUseTokensCollector } from "../../../src/core/report/ReportTokenService";
 import { withLockedPlayerAndMissions } from "../../../src/core/utils/withLockedPlayerAndMissions";
+import { Constants } from "../../../../Lib/src/constants/Constants";
+import { Effect } from "../../../../Lib/src/types/Effect";
+import * as PlayerAlterations from "../../../src/core/alterations/PlayerAlterations";
 
 let capturedEndCallback: ((collector: { getFirstReaction: () => unknown }, response: CrowniclesPacket[]) => Promise<void>) | undefined;
 
@@ -62,12 +65,14 @@ describe("report token travel", () => {
 		effectEndDate: new Date(0),
 		startTravelDate: new Date(0),
 		useTokens: vi.fn().mockResolvedValue(undefined),
-		save: vi.fn().mockResolvedValue(undefined)
+		save: vi.fn().mockResolvedValue(undefined),
+		getActivity: (): Effect => Effect.NO_EFFECT
 	};
 
 	beforeEach(() => {
 		capturedEndCallback = undefined;
 		vi.clearAllMocks();
+		vi.spyOn(Maps, "isLeavingPveIsland").mockReturnValue(false);
 		vi.mocked(withLockedPlayerAndMissions).mockImplementation(async (_playerId, callback) => await callback(player as Player));
 	});
 
@@ -92,5 +97,69 @@ describe("report token travel", () => {
 		}, []);
 
 		expect(player.startTravelDate.valueOf()).toBe(originalStartTravelTime);
+	});
+
+	it("makes the affection live the way to the next small event only, not the activity the tokens end", async () => {
+		vi.useFakeTimers({ toFake: ["Date"] });
+		const now = Date.now();
+		const occupiedMinutesLeft = 20;
+		const minutesToNextSmallEvent = 6;
+		const affectionStart = now - minutesToMilliseconds(asMinutes(10));
+		const affectionEnd = now + minutesToMilliseconds(asMinutes(30));
+		const occupiedPlayer = {
+			...player,
+			effectId: Effect.OCCUPIED.id,
+			effectEndDate: new Date(now + minutesToMilliseconds(asMinutes(occupiedMinutesLeft))),
+			startTravelDate: new Date(now - minutesToMilliseconds(asMinutes(TRAVELLED_MINUTES_BEFORE_TOKEN))),
+			affectionStartDate: new Date(affectionStart),
+			affectionEndDate: new Date(affectionEnd),
+			getActivity: (): Effect => Effect.OCCUPIED,
+			effectRemainingTime: (): number => minutesToMilliseconds(asMinutes(occupiedMinutesLeft))
+		};
+		vi.mocked(withLockedPlayerAndMissions).mockImplementation(async (_playerId, callback) => await callback(occupiedPlayer as unknown as Player));
+		vi.spyOn(PlayerAlterations, "endAlterationUnderLock").mockResolvedValue(true);
+		vi.spyOn(TravelTime, "getTravelData").mockResolvedValue({
+			nextSmallEventTime: now + minutesToMilliseconds(asMinutes(minutesToNextSmallEvent))
+		} as Awaited<ReturnType<typeof TravelTime.getTravelData>>);
+		vi.spyOn(PlayerSmallEvents, "getLastOfPlayer").mockResolvedValue(null);
+		vi.spyOn(Maps, "isArrived").mockReturnValue(false);
+
+		createUseTokensCollector(occupiedPlayer as unknown as Player, 2, {} as PacketContext, []);
+		await capturedEndCallback?.({
+			getFirstReaction: () => ({ reaction: { type: ReactionCollectorAcceptReaction.name } })
+		}, []);
+		vi.useRealTimers();
+
+		const skipped = minutesToMilliseconds(asMinutes(minutesToNextSmallEvent));
+		expect(occupiedPlayer.affectionStartDate.valueOf()).toBe(affectionStart - skipped);
+		expect(occupiedPlayer.affectionEndDate.valueOf()).toBe(affectionEnd - skipped);
+	});
+
+	it("stops at the end of the road leaving the PVE island, without rewarding time never travelled", async () => {
+		vi.useFakeTimers({ toFake: ["Date"] });
+		const now = Date.now();
+		const roadMinutes = 5;
+		const travelledMinutes = 1;
+		const startTravelTime = now - minutesToMilliseconds(asMinutes(travelledMinutes));
+		const leavingPlayer = {
+			...player,
+			startTravelDate: new Date(startTravelTime)
+		};
+		vi.mocked(withLockedPlayerAndMissions).mockImplementation(async (_playerId, callback) => await callback(leavingPlayer as unknown as Player));
+		vi.spyOn(Maps, "isLeavingPveIsland").mockReturnValue(true);
+		vi.spyOn(TravelTime, "getTravelData").mockResolvedValue({
+			travelEndTime: startTravelTime + minutesToMilliseconds(asMinutes(roadMinutes)),
+			nextSmallEventTime: startTravelTime + Constants.REPORT.TIME_BETWEEN_MINI_EVENTS
+		} as Awaited<ReturnType<typeof TravelTime.getTravelData>>);
+		vi.spyOn(PlayerSmallEvents, "getLastOfPlayer").mockResolvedValue(null);
+		vi.spyOn(Maps, "isArrived").mockReturnValue(true);
+
+		createUseTokensCollector(leavingPlayer as unknown as Player, 1, {} as PacketContext, []);
+		await capturedEndCallback?.({
+			getFirstReaction: () => ({ reaction: { type: ReactionCollectorAcceptReaction.name } })
+		}, []);
+		vi.useRealTimers();
+
+		expect(leavingPlayer.startTravelDate.valueOf()).toBe(now - minutesToMilliseconds(asMinutes(roadMinutes)));
 	});
 });

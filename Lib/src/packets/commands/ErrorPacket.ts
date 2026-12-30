@@ -26,3 +26,11 @@ export class ErrorResetIsNow extends CrowniclesPacket {
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class ErrorSeasonEndIsNow extends CrowniclesPacket {
 }
+
+/**
+ * The player tried to spend money while owing a debt at the notary: their money is frozen until the debt is repaid
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class ErrorMoneyFrozenByDebtPacket extends CrowniclesPacket {
+	debt!: number;
+}

@@ -17,7 +17,7 @@ export const fightPetAction: FightPetActionFunc = async (player, pet): Promise<b
 
 	return RandomUtils.crowniclesRandom.bool(
 		Math.min(
-			player.getCumulativeSpeed(await InventorySlots.getPlayerActiveObjects(player.id))
+			player.getEventSpeed(await InventorySlots.getPlayerActiveObjects(player.id))
 			/ SmallEventConstants.FIGHT_PET.STEALTH_SPEED_THRESHOLD
 			/ PetUtils.getPetVigor(pet, 0, { enraged: true })
 			+ speedBonus,

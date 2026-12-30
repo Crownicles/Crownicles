@@ -4,6 +4,7 @@ import {
 	FightAction, FightActionDataController
 } from "../../../data/FightAction";
 import { FightConstants } from "../../../../../Lib/src/constants/FightConstants";
+import { canTakeIntenseAttack } from "./IntenseAttackPacing";
 
 const ACTIONS = FightConstants.FIGHT_ACTIONS.PLAYER;
 
@@ -15,8 +16,6 @@ const FINISHING_ENERGY_RATIO = 0.06;
 
 // The intense attack is played against an opponent at least this fast compared with the gunner, and not about to fall
 const INTENSE_ATTACK_MIN_SPEED_RATIO = 0.8;
-
-const INTENSE_ATTACK_MIN_ENERGY_RATIO = 0.2;
 
 function getAction(actionId: string): FightAction {
 	return FightActionDataController.instance.getById(actionId)!;
@@ -42,7 +41,7 @@ function chooseFinishingMove(me: AiPlayerFighter, opponent: PlayerBaseFighter): 
  */
 function shouldUseIntenseAttack(me: AiPlayerFighter, opponent: PlayerBaseFighter): boolean {
 	return opponent.getSpeed() > me.getSpeed() * INTENSE_ATTACK_MIN_SPEED_RATIO
-		&& opponent.getEnergy() > opponent.getMaxEnergy() * INTENSE_ATTACK_MIN_ENERGY_RATIO
+		&& canTakeIntenseAttack(opponent)
 		&& canAfford(me, ACTIONS.INTENSE_ATTACK);
 }
 

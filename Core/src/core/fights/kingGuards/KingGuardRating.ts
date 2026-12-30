@@ -10,6 +10,9 @@ import { median } from "../../../../../Lib/src/utils/MathUtils";
 export type KingGuardRatings = {
 	player: number;
 	guard: number;
+
+	// Advantage of the class of the player over the one of the guard, see getKingGuardClassMatchup
+	matchup: number;
 };
 
 /**
@@ -50,10 +53,13 @@ export function getPlayerKingGuardKFactor(ratedFightsCount: number): number {
  */
 export function computeKingGuardRatingChange(before: KingGuardRatings, playerResult: EloGameResult, playerKFactor: number): KingGuardRatingChange {
 	const guardResult = 1 - playerResult;
+
+	// Strength of the guard for this player: a guard whose class the player dominates is worth less than its rating
+	const guardStrength = before.guard - before.matchup;
 	return {
 		playerGuardGlory: before.player,
-		playerGuardGloryChange: Math.round(playerKFactor * (playerResult - EloUtils.getExpectedScore(before.player, before.guard))),
+		playerGuardGloryChange: Math.round(playerKFactor * (playerResult - EloUtils.getExpectedScore(before.player, guardStrength))),
 		guardGlory: before.guard,
-		guardGloryChange: Math.round(FightConstants.KING_GUARD.RATING.GUARD_K_FACTOR * (guardResult - EloUtils.getExpectedScore(before.guard, before.player)))
+		guardGloryChange: Math.round(FightConstants.KING_GUARD.RATING.GUARD_K_FACTOR * (guardResult - EloUtils.getExpectedScore(guardStrength, before.player)))
 	};
 }

@@ -83,6 +83,7 @@ export abstract class FightConstants {
 	static readonly FIGHT_ACTIONS =
 		{
 			ALTERATION: {
+				BLEEDING: "bleeding",
 				BLIND: "blind",
 				BURNED: "burned",
 				CONCENTRATED: "concentrated",
@@ -179,7 +180,10 @@ export abstract class FightConstants {
 				AQUEOUS_EVASION: "aqueousEvasion",
 				TENTACLE_SHIELD: "tentacleShield",
 				TITAN_FIRE_ATTACK: "titanFireAttack",
-				ABYSSAL_AURA: "abyssalAura"
+				ABYSSAL_AURA: "abyssalAura",
+				RIVAL_SLASH: "rivalSlash",
+				LOW_BLOW: "lowBlow",
+				WOUND_STRIKE: "woundStrike"
 			},
 			PET: {
 				BITE: "bite",
@@ -443,12 +447,15 @@ export abstract class FightConstants {
 		/*
 		 * Hidden Elo rating of the players and of the guards, only used to choose the guard a player fights:
 		 * it is never displayed and has nothing to do with the glory.
-		 * The guard is drawn among the CANDIDATES guards whose rating is the closest to the one of the player,
+		 * The guard is drawn among the CANDIDATES guards whose strength for the player is the closest to its rating minus PLAYER_ADVANTAGE,
 		 * leaving out the last guards it fought. The rating of a player moves faster during its first fights.
 		 */
 		RATING: {
 			CANDIDATES: 10,
 			RECENT_GUARDS_EXCLUDED: 5,
+
+			// The guards are looked for this far below the rating of the player, who then wins about 70 % of its fights (less with a class that often draws)
+			PLAYER_ADVANTAGE: 180,
 			PROVISIONAL_FIGHTS: 10,
 			PROVISIONAL_PLAYER_K_FACTOR: 48,
 			PLAYER_K_FACTOR: 32,

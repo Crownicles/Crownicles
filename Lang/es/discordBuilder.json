@@ -4,12 +4,12 @@
     "name": "insignias"
   },
   "help": {
-    "description": "Mostrar la lista de pedidos disponibles o información detallada sobre un pedido.",
-    "name": "asistencia",
+    "description": "Muestra la lista de comandos disponibles o la información detallada de un comando.",
+    "name": "ayuda",
     "options": {
       "commandName": {
         "description": "El comando cuya información debe mostrarse.",
-        "name": "pedir"
+        "name": "comando"
       }
     }
   },
@@ -33,7 +33,7 @@
   },
   "invite": {
     "description": "Añade el bot a tu servidor.",
-    "name": "invitacióndraftbot"
+    "name": "invitacióncrownicles"
   },
   "language": {
     "description": "Cambia el idioma del bot para futuras interacciones.",
@@ -45,7 +45,7 @@
   },
   "pet": {
     "description": "Muestra información sobre la mascota de un jugador.",
-    "name": "familiar",
+    "name": "mascota",
     "options": {
       "rank": {
         "description": "La clasificación del jugador cuya mascota debe mostrarse.",
@@ -59,14 +59,14 @@
   },
   "petFree": {
     "description": "Libera una mascota.",
-    "name": "liberarfamiliar"
+    "name": "liberarmascota"
   },
   "petNick": {
     "description": "Ponle un nombre a tu mascota.",
-    "name": "apodofamiliar",
+    "name": "apodomascota",
     "options": {
       "nickname": {
-        "description": "El apodo que desea dar a su mascota. (Déjelo en blanco para eliminar el apodo)",
+        "description": "El apodo que quieres dar a tu mascota. (Déjalo en blanco para eliminar el apodo)",
         "name": "apodo"
       }
     }
@@ -86,7 +86,7 @@
     "name": "descripcióngremio",
     "options": {
       "description": {
-        "description": "Descripción.",
+        "description": "La descripción.",
         "name": "descripción"
       }
     }
@@ -134,7 +134,7 @@
     }
   },
   "rarity": {
-    "description": "Mostrar las diferentes rarezas de los equipos.",
+    "description": "Muestra las diferentes rarezas del equipo.",
     "name": "rareza"
   },
   "report": {
@@ -142,41 +142,41 @@
     "name": "informe"
   },
   "test": {
-    "description": "Control de trucos para probadores (SÓLO MODO PRUEBA).",
+    "description": "Comando de trucos para los probadores (SOLO MODO PRUEBA).",
     "name": "prueba",
     "options": {
       "commandName": {
         "description": "Comando de prueba a ejecutar.",
-        "name": "pedir"
+        "name": "comando"
       }
     }
   },
   "update": {
     "description": "Muestra la versión actual del bot.",
-    "name": "nuevos productos"
+    "name": "novedades"
   },
   "vote": {
     "description": "Muestra el enlace para votar por el bot.",
-    "name": "vote"
+    "name": "votar"
   },
   "map": {
     "description": "Visualiza el mapa para saber hacia dónde te diriges.",
-    "name": "tarjeta"
+    "name": "mapa"
   },
   "garden": {
-    "description": "Accede a tu jardín, a distancia si tienes el Corazón del Bosque.",
+    "description": "Accede a tu jardín, a distancia si tienes el Corazón Silvestre.",
     "name": "jardín"
   },
   "classesInfo": {
     "description": "Muestra información sobre las clases que puedes seleccionar para tu personaje.",
-    "name": "clases informativas"
+    "name": "infoclases"
   },
   "respawn": {
-    "description": "Reanudando la aventura después de... \"un accidente\".",
+    "description": "Retoma la aventura después de... \"un accidente\".",
     "name": "revivir"
   },
   "notifications": {
-    "description": "Gestiona las notificaciones de los bots.",
+    "description": "Gestiona las notificaciones del bot.",
     "name": "notificaciones",
     "options": {
       "toggle": {
@@ -194,7 +194,7 @@
         "name": "activar"
       },
       "save": {
-        "description": "Guarde el modo de mantenimiento en el archivo de configuración.",
+        "description": "Guardar el modo de mantenimiento en el archivo de configuración.",
         "name": "guardar"
       }
     }
@@ -208,7 +208,7 @@
         "name": "clasificación"
       },
       "user": {
-        "description": "El usuario cuyas tareas deben mostrarse.",
+        "description": "El usuario cuyas misiones deben mostrarse.",
         "name": "usuario"
       }
     }
@@ -229,46 +229,46 @@
   },
   "guildDaily": {
     "description": "Recoge la recompensa diaria del gremio.",
-    "name": "bonusdiariogremio"
+    "name": "bonodiariogremio"
   },
   "guildElder": {
     "description": "Asciende a un miembro del gremio al rango de anciano.",
     "name": "ancianogremio",
     "options": {
       "user": {
-        "description": "El usuario que será promocionado como senior.",
+        "description": "El usuario que será ascendido a anciano.",
         "name": "usuario"
       }
     }
   },
   "guildElderRemove": {
-    "description": "Destituir al miembro de mayor edad del gremio.",
+    "description": "Destituye al anciano del gremio de sus funciones.",
     "name": "eliminarancianogremio"
   },
   "guildLeave": {
-    "description": "Dejando el gremio.",
+    "description": "Abandona el gremio.",
     "name": "dejargremio"
   },
   "daily": {
     "description": "Utiliza tu objeto equipado para obtener una bonificación diaria.",
-    "name": "bonificación diaria"
+    "name": "bonodiario"
   },
   "unlock": {
     "description": "Libera a otro jugador de la prisión.",
-    "name": "entregar",
+    "name": "liberar",
     "options": {
       "rank": {
-        "description": "La clasificación del jugador que se emitirá.",
+        "description": "La clasificación del jugador que quieres liberar.",
         "name": "clasificación"
       },
       "user": {
-        "description": "El usuario a entregar.",
+        "description": "El usuario que quieres liberar.",
         "name": "usuario"
       }
     }
   },
   "top": {
-    "description": "Mostrar la clasificación de los partidos.",
+    "description": "Muestra las clasificaciones del juego.",
     "name": "clasificación",
     "subcommands": {
       "score": {
@@ -276,7 +276,7 @@
         "name": "puntuación"
       },
       "glory": {
-        "description": "Muestra la clasificación de los jugadores según su fama.",
+        "description": "Muestra la clasificación de los jugadores en función de su gloria.",
         "name": "glorioso"
       },
       "guild": {
@@ -286,8 +286,8 @@
     },
     "options": {
       "timing": {
-        "description": "La duración de la clasificación mostrada (Desde siempre por defecto).",
-        "name": "duración"
+        "description": "El período de la clasificación mostrada (Desde siempre por defecto).",
+        "name": "período"
       },
       "page": {
         "description": "La página de clasificación que se mostrará.",
@@ -295,17 +295,17 @@
       }
     },
     "timings": {
-      "allTime": "{emote:top.allTime} Siempre lo he hecho.",
+      "allTime": "{emote:top.allTime} Desde siempre.",
       "weekly": "{emote:top.weekly} Esta semana."
     }
   },
   "fight": {
-    "description": "Empezar una pelea.",
+    "description": "Inicia un combate.",
     "name": "combate"
   },
   "friendlyFight": {
-    "description": "Iniciar un combate amistoso sin ninguna consecuencia contra otro jugador controlado por la IA.",
-    "name": "combate amistoso",
+    "description": "Inicia un combate amistoso sin ninguna consecuencia contra otro jugador controlado por una IA.",
+    "name": "combateamistoso",
     "options": {
       "rank": {
         "description": "La clasificación del jugador al que te vas a enfrentar.",
@@ -326,7 +326,7 @@
     "description": "Bebe una poción."
   },
   "petSell": {
-    "name": "venderfamiliar",
+    "name": "vendermascota",
     "description": "Vender una mascota a otro jugador.",
     "options": {
       "price": {
@@ -349,22 +349,22 @@
   },
   "sell": {
     "name": "vender",
-    "description": "Equipo de venta."
+    "description": "Vende un equipo."
   },
   "petTransfer": {
-    "name": "transferirfamiliar",
+    "name": "transferirmascota",
     "description": "Transfiere una mascota al refugio del gremio o desde él."
   },
   "petFeed": {
-    "name": "alimentarfamiliar",
-    "description": "Alimente a su mascota."
+    "name": "alimentarmascota",
+    "description": "Alimenta a tu mascota."
   },
   "guildShelter": {
     "name": "refugiogremio",
     "description": "Muestra información sobre el refugio del gremio."
   },
   "leagueReward": {
-    "name": "bonusliga",
+    "name": "bonoliga",
     "description": "Recoge la recompensa vinculada a tu liga."
   },
   "guildStorage": {
@@ -372,11 +372,11 @@
     "description": "Muestra el contenido del almacén del gremio."
   },
   "joinBoat": {
-    "name": "unirse al barco",
+    "name": "unirsealbarco",
     "description": "Únete al barco si un miembro de tu gremio está en él."
   },
   "giveBadge": {
-    "name": "gafete",
+    "name": "darinsignia",
     "description": "Dar una insignia a un jugador.",
     "options": {
       "user": {
@@ -386,8 +386,8 @@
     }
   },
   "fightHistory": {
-    "name": "historiacombate",
-    "description": "Ver historial de batallas."
+    "name": "historialcombates",
+    "description": "Muestra el historial de combates."
   },
   "deletecode": {
     "name": "deletecode",
@@ -411,6 +411,6 @@
   },
   "blessing": {
     "name": "bendición",
-    "description": "Vea el estado actual de la bendición global."
+    "description": "Consulta el estado actual de la bendición global."
   }
 }

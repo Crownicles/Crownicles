@@ -8,40 +8,30 @@ body:
     - type: markdown
       attributes:
           value: |
-              Merci de prendre le temps de réaliser un rapport de bug. Si vous avez besoin d'aide supplémentaire, rejoignez nous sur discord ! https://discord.gg/crownicles
-    - type: markdown
-      attributes:
-          value: |
-              ⚠️ Avant tout envoi, merci de vérifier **ATTENTIVEMENT** que le bug n'a pas déjà été signalé !!! Si vous trouvez une issue qui ressemble à votre problème, préférez envoyer un commentaire sur cette dernière.
+              Merci de signaler un bug ! Vérifiez d'abord qu'il n'a pas [déjà été signalé](https://github.com/Crownicles/Crownicles/issues) : si c'est le cas, ajoutez plutôt un commentaire sur l'issue existante. Besoin d'aide ? Rejoignez-nous sur [Discord](https://discord.gg/crownicles).
     - type: textarea
       id: bug-description
       attributes:
-          label: Description du bug.
-          description: Décrivez le soucis que vous avez rencontré. en quelques phrases.
-          placeholder: Donnez nous un maximum d'information. A quel heure avez vous eu le bug ? Quelle était la situation de votre personnage en jeu ? Essayez de réfléchir à toutes les informations qui pourraient nous être utiles.
+          label: Que s'est-il passé ?
+          description: Décrivez le bug, ce que vous faisiez juste avant et ce qui aurait dû se passer. Si vous savez comment le reproduire, indiquez les étapes. Vous pouvez glisser vos captures d'écran directement ici.
       validations:
           required: true
-      validations:
-          required: true
-    - type: textarea
-      id: steps-to-reproduce
+    - type: dropdown
+      id: platform
       attributes:
-          label: Reproduction du bug.
-          description: Décrivez toutes les étapes à suivre pour reproduire le bug.
-          placeholder: Décrivez les étapes sous forme de liste. Écrivez cette liste comme si il s'agissait d'un mode d'emploi pour refaire le bug à tous les coups.
+          label: Où jouiez-vous ?
+          multiple: true
+          options:
+              - Discord
+              - Application iOS
+              - Application Android
       validations:
           required: true
-    - type: textarea
-      id: images
+    - type: input
+      id: date
       attributes:
-          label: Captures d'écran
-          description: Envoyez ici toutes les captures d'écran qui vous semblent pertinentes
+          label: Quand est-ce arrivé ?
+          description: La date et l'heure, même approximatives, nous aident à retrouver le bug dans les logs.
+          placeholder: "Exemple : le 25/12 vers 21h30"
       validations:
-          required: true
-    - type: textarea
-      id: shard
-      attributes:
-          label: Sur quel shard avez vous rencontré le bug ?
-          description: Pour connaître votre numéro de shard, utilisez la commande /ping **au même endroit que là où vous avez eu le bug** et envoyez une capture d'écran du résultat de la commande ici.
-      validations:
-          required: true
+          required: false

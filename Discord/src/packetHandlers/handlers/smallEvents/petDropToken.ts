@@ -2,8 +2,9 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import { PetUtils } from "../../../utils/PetUtils";
 import { SmallEventPetDropTokenPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventPetDropTokenPacket";
 import { resolveKeycloakPlayerName } from "../../../utils/KeycloakPlayerUtils";
@@ -22,8 +23,8 @@ export default class PetDropTokenSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"petDropToken",
-					getRandomSmallEventIntro(lng)
-					+ StringUtils.getRandomTranslation("smallEvents:petDropToken.stories", lng, {
+					getRandomSmallEventIntro(lng, packet.sceneries)
+					+ getRandomSmallEventText("smallEvents:petDropToken.stories", lng, packet.sceneries, {
 						pet: petDisplay,
 						owner: ownerName
 					}),

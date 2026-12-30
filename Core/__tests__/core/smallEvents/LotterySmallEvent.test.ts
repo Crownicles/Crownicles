@@ -7,6 +7,8 @@ import { TravelTime } from "../../../src/core/maps/TravelTime";
 import { BlessingManager } from "../../../src/core/blessings/BlessingManager";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
+import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import {
 	ReactionCollectorLotteryEasyReaction, ReactionCollectorLotteryHardReaction, ReactionCollectorLotteryMediumReaction
@@ -15,7 +17,7 @@ import {
 	SmallEventLotteryLosePacket, SmallEventLotteryNoAnswerPacket, SmallEventLotteryPoorPacket, SmallEventLotteryWinPacket
 } from "../../../../Lib/src/packets/smallEvents/SmallEventLotteryPacket";
 import {
-	createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, reactWith, runSmallEvent, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, reactWith, runSmallEvent, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
@@ -114,11 +116,12 @@ describe("lottery small event", () => {
 		const response = await play(player, ReactionCollectorLotteryMediumReaction);
 
 		expect(bool).toHaveBeenCalledWith(0.5);
-		expect(player.addMoney).toHaveBeenCalledWith(expect.objectContaining({ amount: REWARDS.MONEY * 3 }));
+		expect(player.money - 1000).toBe(Math.round(REWARDS.MONEY * 3 * 1.5));
 		expect(packetOf(response, SmallEventLotteryWinPacket)).toMatchObject({
+			moneyBlessingBonus: player.money - 1000 - REWARDS.MONEY * 3,
 			winAmount: Math.round(REWARDS.MONEY * 3 * 1.5), lostTime: LOST_TIME, level: "medium", winReward: TYPES.MONEY
 		});
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, LOST_TIME, expect.any(Date), expect.anything());
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, LOST_TIME, expect.anything());
 	});
 
 	it("wins ten times the points at the hard level", async () => {
@@ -171,7 +174,9 @@ describe("lottery small event", () => {
 
 		const response = await play(player, ReactionCollectorLotteryHardReaction);
 
-		expect(packetsOf(response, SmallEventLotteryPoorPacket)).toHaveLength(1);
+		expect(packetOf(response, SmallEventLotteryPoorPacket).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.LOTTERY_BLUFF);
+		expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.LOTTERY_BLUFF);
+		expect(player.addKarma).toHaveBeenCalledWith(KarmaConstants.SMALL_EVENT_CHANGES.LOTTERY_BLUFF, response, NumberChangeReason.LOTTERY_SMALL_EVENT);
 		expect(packetsOf(response, SmallEventLotteryLosePacket)).toHaveLength(0);
 		expect(applyEffect).not.toHaveBeenCalled();
 	});
@@ -184,6 +189,7 @@ describe("lottery small event", () => {
 
 		expect(packetsOf(response, SmallEventLotteryPoorPacket)).toHaveLength(0);
 		expect(packetsOf(response, SmallEventLotteryWinPacket)).toHaveLength(1);
+		expect(player.addKarma).not.toHaveBeenCalled();
 	});
 
 	it("lets a player who can just pay the malus play the hard level", async () => {
@@ -224,5 +230,11 @@ describe("lottery small event", () => {
 		});
 		expect(player.money).toBe(1000);
 		expect(player.experience).toBe(0);
+	});
+
+	it.each(AFFECTION_CASES)("masks the rewards only during an affection that masks the choices (%s)", async (_id, affection) => {
+		const run = await runSmallEvent(smallEventFuncs, afflict(createTestPlayer(), affection));
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

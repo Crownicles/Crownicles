@@ -42,6 +42,13 @@ export enum ItemRarity {
 	MYTHICAL
 }
 
+/** The item rarity of the same name, whose icon a material rarity is drawn with */
+export const MATERIAL_ITEM_RARITIES: Record<MaterialRarity, ItemRarity> = {
+	[MaterialRarity.COMMON]: ItemRarity.COMMON,
+	[MaterialRarity.UNCOMMON]: ItemRarity.UNCOMMON,
+	[MaterialRarity.RARE]: ItemRarity.RARE
+};
+
 export enum ItemNature {
 	NONE,
 	HEALTH,
@@ -50,7 +57,10 @@ export enum ItemNature {
 	DEFENSE,
 	TIME_SPEEDUP,
 	MONEY,
-	ENERGY
+	ENERGY,
+
+	// Cures an affection, see the cooked remedies of the alterations
+	REMEDY
 }
 
 export const FightItemNatures = [
@@ -64,7 +74,7 @@ export abstract class ItemConstants {
 		LIMITS: [
 			2,
 			2,
-			4,
+			7,
 			4
 		],
 		PRICES: [
@@ -75,7 +85,10 @@ export abstract class ItemConstants {
 			12000,
 			17000,
 			25000,
-			30000
+			30000,
+			40000,
+			50000,
+			60000
 		]
 	};
 
@@ -117,11 +130,35 @@ export abstract class ItemConstants {
 		}
 	};
 
+	/**
+	 * Weapon of a player who fights bare-handed
+	 */
+	static readonly BARE_HANDS_ID = 0;
+
+	/**
+	 * Item in the armor slot of a player without protection
+	 */
+	static readonly NO_ARMOR_ID = 0;
+
 	static readonly TAGS = {
 		HOLY: "holy",
 		RANGED: "ranged",
 		FIRE: "fire",
-		METALLIC: "metallic"
+		METALLIC: "metallic",
+
+		// Heavy striking weapon (hammer, pickaxe, mace…) that can smash a lock or a door, checked by the weaponTags requirement of big events
+		BLUNT: "blunt",
+
+		// Armor worn on the whole body, heavy and noisy, read by the equipment requirement of big events
+		HEAVY_ARMOR: "heavyArmor",
+
+		// Clothes worn instead of an armor: nobody in them is told to wear a heavy armor
+		LIGHT_CLOTHING: "lightClothing",
+
+		// What the texts of the small events tell of the equipment (see ShownGear)
+		SHIELD: "shield",
+		BLADE: "blade",
+		FIST: "fist"
 	};
 
 	static readonly NATURE_ID_TO_NAME = [
@@ -132,7 +169,8 @@ export abstract class ItemConstants {
 		"defense",
 		"time",
 		"money",
-		"energy"
+		"energy",
+		"remedy"
 	];
 
 	/**

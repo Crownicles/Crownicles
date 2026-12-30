@@ -19,7 +19,7 @@ import { SmallEventFuncs } from "../../data/SmallEvent";
 import { Maps } from "../maps/Maps";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { PacketUtils } from "../utils/PacketUtils";
-import { BlessingManager } from "../blessings/BlessingManager";
+import { creditSmallEventMoneyUnderLock } from "../blessings/MoneyReward";
 import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
 import {
 	GASPARD_JO_RECIPE_COSTS, RecipeDiscoverySource
@@ -113,13 +113,7 @@ async function giveReward(packet: SmallEventUltimateFoodMerchantPacket, response
 			await giveFoodToGuild(response, player, SmallEventConstants.ULTIMATE_FOOD_MERCHANT.INTERACTIONS_NAMES.COMMON_FOOD, packet.amount, NumberChangeReason.SMALL_EVENT);
 			break;
 		case SmallEventConstants.ULTIMATE_FOOD_MERCHANT.INTERACTIONS_NAMES.MONEY:
-			packet.amount = SmallEventConstants.ULTIMATE_FOOD_MERCHANT.MONEY_WON_NO_GUILD + player.level;
-			await player.addMoney({
-				amount: packet.amount,
-				response,
-				reason: NumberChangeReason.SMALL_EVENT
-			});
-			packet.amount = BlessingManager.getInstance().applyMoneyBlessing(packet.amount);
+			Object.assign(packet, await creditSmallEventMoneyUnderLock(player, response, SmallEventConstants.ULTIMATE_FOOD_MERCHANT.MONEY_WON_NO_GUILD + player.level));
 			break;
 
 		case SmallEventConstants.ULTIMATE_FOOD_MERCHANT.INTERACTIONS_NAMES.FULL_ULTIMATE_FOOD:
@@ -162,10 +156,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 				context,
 				source: RecipeShopSource.GASPARD_JO,
 				offer,
-				ultimateFoodMerchant: {
-					interactionName: packet.interactionName,
-					amount: packet.amount
-				}
+				ultimateFoodMerchant: packet
 			});
 			return;
 		}

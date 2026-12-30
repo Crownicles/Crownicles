@@ -33,6 +33,18 @@ import { EloGameResult } from "../../../Lib/src/types/EloGameResult";
 import {
 	logPlayerFight, setupKingGuardFightsTable
 } from "../_fightsLogsSetup";
+import {
+	initModel as initAlterations, LogsAlterations
+} from "../../src/core/database/logs/models/LogsAlterations";
+import {
+	LOGGED_FIGHT_STARTING_STATES, LoggedFighterAffection
+} from "../../src/core/database/logs/LogsFightAffections";
+import { Effect } from "../../../Lib/src/types/Effect";
+import { AlterationConstants } from "../../../Lib/src/constants/AlterationConstants";
+import { ItemEnchantment } from "../../../Lib/src/types/ItemEnchantment";
+import {
+	FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES
+} from "../../../Lib/src/types/FightAffection";
 
 // Importing the whole LogsDatabase boots the app: only its player resolver is needed by the fight history
 vi.mock("../../src/core/database/logs/LogsDatabase", async () => {
@@ -54,6 +66,7 @@ async function logGuardFight(params: {
 	playerId: number;
 	guardLevel?: number;
 	guardId?: number | null;
+	affection?: LoggedFighterAffection;
 	winner: number;
 	date: number;
 }): Promise<void> {
@@ -66,6 +79,7 @@ async function logGuardFight(params: {
 		winner: params.winner,
 		playerLevel: null,
 		guardId: params.guardId ?? null,
+		...params.affection,
 		date: params.date
 	});
 }
@@ -84,6 +98,7 @@ beforeAll(async () => {
 	initFightsResults(env.sequelize);
 	initGloryPoints(env.sequelize);
 	initKingGuardStates(env.sequelize);
+	initAlterations(env.sequelize);
 	await env.sequelize.sync();
 	await setupKingGuardFightsTable(env.sequelize);
 }, 60_000);
@@ -100,6 +115,7 @@ beforeEach(async () => {
 	await LogsFightsResults.destroy({ where: {} });
 	await LogsPlayers.destroy({ where: {} });
 	await KingGuardState.destroy({ where: {} });
+	await LogsAlterations.destroy({ where: {} });
 });
 
 describe("King guard fights in the fight history", () => {
@@ -142,6 +158,117 @@ describe("King guard fights in the fight history", () => {
 			kingGuard: { level: 30 }
 		});
 		expect(history[2]).not.toHaveProperty("kingGuard.id");
+	});
+});
+
+describe("Affections in the fight history", () => {
+	it("tells what the affection of each fighter did, from the point of view of each player, king guards included", async () => {
+		const attacker = await LogsPlayers.create({ keycloakId: "burningAttacker" });
+		const defender = await LogsPlayers.create({ keycloakId: "hurtDefender" });
+		const burning = await LogsAlterations.create({ alteration: Effect.BURNING.id });
+		const hurt = await LogsAlterations.create({ alteration: Effect.HURT.id });
+		const ranked = await LogsFightsResults.create({
+			fightInitiatorId: attacker.id,
+			fightInitiatorPoints: 0,
+			player2Id: defender.id,
+			player2Points: 0,
+			turn: 10,
+			winner: 1,
+			friendly: false,
+			fightInitiatorInitialDefenseGlory: 100,
+			fightInitiatorInitialAttackGlory: 100,
+			fightInitiatorClassId: ClassConstants.CLASSES_ID.KNIGHT,
+			player2InitialDefenseGlory: 100,
+			player2InitialAttackGlory: 100,
+			player2ClassId: ClassConstants.CLASSES_ID.KNIGHT,
+			fightInitiatorAffectionId: burning.id,
+			fightInitiatorStartingState: LOGGED_FIGHT_STARTING_STATES.AVOIDED,
+			player2AffectionId: hurt.id,
+			player2StartingState: LOGGED_FIGHT_STARTING_STATES.NONE,
+			date: 2_000
+		});
+		await LogsPlayersGloryPoints.bulkCreate([
+			{
+				playerId: attacker.id, value: 110, reason: 0, fightId: ranked.id, date: 2_000, isDefense: false
+			},
+			{
+				playerId: defender.id, value: 90, reason: 0, fightId: ranked.id, date: 2_000, isDefense: true
+			}
+		]);
+		await logGuardFight({
+			playerId: attacker.id,
+			affection: {
+				affectionId: burning.id, startingState: LOGGED_FIGHT_STARTING_STATES.SET, affectionSoftened: false
+			},
+			winner: KING_GUARD_FIGHT_WINNER.GUARD,
+			date: 1_000
+		});
+
+		const attackerHistory = await LogsFightHistoryRequests.getFightHistory("burningAttacker", FightConstants.HISTORY_LIMIT);
+		const defenderHistory = await LogsFightHistoryRequests.getFightHistory("hurtDefender", FightConstants.HISTORY_LIMIT);
+
+		const avoidedBurn = {
+			affectionId: Effect.BURNING.id,
+			startingState: {
+				alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BURNED,
+				outcome: FIGHT_STARTING_STATE_OUTCOMES.AVOIDED,
+				enchantmentId: ItemEnchantment.FROZEN_DAMAGE_1.id
+			},
+			backgroundEffects: []
+		};
+		const fragile = {
+			affectionId: Effect.HURT.id,
+			backgroundEffects: [{
+				effect: FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN, multiplier: 1.25
+			}]
+		};
+		expect(attackerHistory[0].affections).toEqual({
+			me: avoidedBurn, opponent: fragile
+		});
+		expect(defenderHistory[0].affections).toEqual({
+			me: fragile, opponent: avoidedBurn
+		});
+		expect(attackerHistory[1].affections).toEqual({
+			me: {
+				...avoidedBurn,
+				startingState: {
+					alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BURNED, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+				}
+			}
+		});
+	});
+
+	it("tells the heals a frost weapon softened during a fever", async () => {
+		const player = await LogsPlayers.create({ keycloakId: "feverishPlayer" });
+		const feverish = await LogsAlterations.create({ alteration: Effect.FEVERISH.id });
+		await logGuardFight({
+			playerId: player.id,
+			affection: {
+				affectionId: feverish.id, startingState: LOGGED_FIGHT_STARTING_STATES.SET, affectionSoftened: true
+			},
+			winner: KING_GUARD_FIGHT_WINNER.PLAYER,
+			date: 1_000
+		});
+
+		const history = await LogsFightHistoryRequests.getFightHistory("feverishPlayer", FightConstants.HISTORY_LIMIT);
+
+		expect(history[0].affections?.me).toMatchObject({
+			backgroundEffects: [{
+				effect: FIGHT_BACKGROUND_EFFECTS.HEALING, multiplier: AlterationConstants.FEVERISH_SOFTENED_HEALING_MULTIPLIER
+			}],
+			softenedBy: ItemEnchantment.FROZEN_DAMAGE_1.id
+		});
+	});
+
+	it("tells no affection for the fights logged without one", async () => {
+		const player = await LogsPlayers.create({ keycloakId: "healthyPlayer" });
+		await logGuardFight({
+			playerId: player.id, winner: KING_GUARD_FIGHT_WINNER.PLAYER, date: 1_000
+		});
+
+		const history = await LogsFightHistoryRequests.getFightHistory("healthyPlayer", FightConstants.HISTORY_LIMIT);
+
+		expect(history[0]).not.toHaveProperty("affections");
 	});
 });
 

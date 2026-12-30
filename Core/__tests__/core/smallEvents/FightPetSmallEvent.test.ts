@@ -3,7 +3,7 @@ import {
 } from "vitest";
 import { smallEventFuncs } from "../../../src/core/smallEvents/fightPet";
 import {
-	FightPetActionDataController, FightPetActionFunc
+	FightPetAction, FightPetActionDataController, FightPetActionFunc
 } from "../../../src/data/FightPetAction";
 import { InventorySlots } from "../../../src/core/database/game/models/InventorySlot";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
@@ -13,7 +13,7 @@ import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants"
 import { ReactionCollectorFightPetReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorFightPet";
 import { SmallEventFightPetPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventFightPetPacket";
 import {
-	createTestPlayer, endWithoutReaction, isBlocked, packetOf, react, runSmallEvent, SmallEventRun, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, createTestPlayer, endWithoutReaction, isBlocked, packetOf, react, runSmallEvent, SmallEventRun, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
@@ -118,6 +118,17 @@ describe("fight pet small event", () => {
 			return packetOf(await react(run, reaction => (reaction.data as ReactionCollectorFightPetReaction).actionId === "throwRock"), SmallEventFightPetPacket);
 		}
 
+		async function chooseWithOutcome(player: TestPlayer, actionId: string, success: boolean): Promise<SmallEventFightPetPacket> {
+			const action = FightPetActionDataController.instance.getById(actionId);
+			if (!action) {
+				throw new Error(`Unknown fight pet action ${actionId}`);
+			}
+			vi.spyOn(FightPetActionDataController.instance, "getRandomFightPetAction").mockReturnValueOnce(action);
+			vi.spyOn(FightPetActionDataController, "getFightPetActionFunction").mockReturnValue(() => success);
+			const run = await runSmallEvent(smallEventFuncs, player);
+			return packetOf(await react(run, reaction => (reaction.data as ReactionCollectorFightPetReaction).actionId === actionId), SmallEventFightPetPacket);
+		}
+
 		it("enrages the player when the action works", async () => {
 			const player = createTestPlayer({ class: ClassConstants.CLASSES_ID.SOLDIER });
 
@@ -138,5 +149,48 @@ describe("fight pet small event", () => {
 			expect(player.rage).toBe(0);
 			expect(player.save).toHaveBeenCalled();
 		});
+
+		it.each([
+			["shareSoup", 1],
+			["provoke", -1],
+			["throwRock", 0]
+		])("changes the karma of the player when %s works, by %i", async (actionId, karma) => {
+			const player = createTestPlayer({ class: ClassConstants.CLASSES_ID.SOLDIER });
+
+			const packet = await chooseWithOutcome(player, actionId, true);
+
+			expect(player.karma).toBe(karma);
+			expect(packet.karma).toBe(karma === 0 ? undefined : karma);
+			if (karma !== 0) {
+				expect(player.addKarma).toHaveBeenCalledWith(karma, expect.anything(), NumberChangeReason.FIGHT_PET_SMALL_EVENT);
+			}
+		});
+
+		it.each(["shareSoup", "provoke"])("does not change the karma of the player when %s fails", async actionId => {
+			const player = createTestPlayer({ class: ClassConstants.CLASSES_ID.SOLDIER });
+
+			expect((await chooseWithOutcome(player, actionId, false)).karma).toBeUndefined();
+			expect(player.addKarma).not.toHaveBeenCalled();
+		});
+	});
+
+	it.each(AFFECTION_CASES)("offers only careful actions to a player whose affection frightens them (%s)", async (_id, affection) => {
+		// Every draw takes an aggressive action when one is left to draw
+		vi.spyOn(RandomUtils.crowniclesRandom, "pick").mockImplementation(list =>
+			list.find(element => element instanceof FightPetAction && element.isAggressive()) ?? list[0]);
+
+		const offered = offeredActionIds(await runSmallEvent(smallEventFuncs, afflict(createTestPlayer({
+			class: ClassConstants.CLASSES_ID.GUNNER, level: LEVEL_TO_UNLOCK
+		}), affection)))
+			.map(actionId => FightPetActionDataController.instance.getById(actionId));
+
+		expect(offered).toHaveLength(SmallEventConstants.FIGHT_PET.BASE_ACTION_AMOUNT);
+		expect(offered.some(action => action?.isAggressive())).toBe(affection?.effects.fearful !== true);
+	});
+
+	it.each(AFFECTION_CASES)("masks the actions only during an affection that masks the choices (%s)", async (_id, affection) => {
+		const run = await runSmallEvent(smallEventFuncs, afflict(createTestPlayer({ class: ClassConstants.CLASSES_ID.GUNNER }), affection));
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

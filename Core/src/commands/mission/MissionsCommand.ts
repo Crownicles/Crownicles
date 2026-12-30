@@ -22,9 +22,11 @@ import { Campaign } from "../../core/missions/Campaign";
 import { MissionsController } from "../../core/missions/MissionsController";
 import { getKingChallengeProgress } from "../../core/kingChallenge/KingChallenge";
 import { getObtainedQuestsProgress } from "../../core/quests/Quests";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class MissionsCommand {
 	@commandRequires(CommandMissionsPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

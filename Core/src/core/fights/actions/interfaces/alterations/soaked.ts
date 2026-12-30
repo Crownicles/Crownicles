@@ -13,8 +13,6 @@ import { RandomUtils } from "../../../../../../../Lib/src/utils/RandomUtils";
 const use: FightAlterationFunc = (affected, fightAlteration, _opponent) => {
 	// 40% chance to be healed from the soaked (except for the first turn)
 	if (RandomUtils.crowniclesRandom.bool(0.4) && affected.alterationTurn > 1) {
-		affected.removeSpeedModifiers(fightAlteration);
-		affected.removeDefenseModifiers(fightAlteration);
 		return defaultHealFightAlterationResult(affected);
 	}
 

@@ -5,7 +5,8 @@
   "speed": -60,
   "type": "magic",
   "tags": [
-    "metallic"
+    "metallic",
+    "heavyArmor"
   ],
   "materialCategory": 13
 }

@@ -173,6 +173,10 @@ export async function buildGardenData(
 	};
 }
 
+function isWateringAvailable(wateringAvailableAt: number | null): boolean {
+	return wateringAvailableAt === null || wateringAvailableAt <= Date.now();
+}
+
 function computeGardenEligibility(params: {
 	accessMode: GardenAccessMode;
 	plots: GardenData["plots"];
@@ -183,12 +187,11 @@ function computeGardenEligibility(params: {
 	const {
 		accessMode, plots, plantStorage, hasSeed, wateringAvailableAt
 	} = params;
-	const isReadOnly = accessMode === GardenAccessMode.READ_ONLY;
-	const canHarvest = plots.some(plot => plot.isReady);
+	const isReadOnly = accessMode !== GardenAccessMode.FULL;
+	const canHarvest = accessMode !== GardenAccessMode.VIEW_ONLY && plots.some(plot => plot.isReady);
 	const canPlantSeed = !isReadOnly && hasSeed && plots.some(plot => plot.plantId === 0);
 	const hasGrowingPlants = plots.some(plot => plot.plantId !== 0 && !plot.isReady);
-	const wateringAvailable = wateringAvailableAt === null || wateringAvailableAt <= Date.now();
-	const canWaterGarden = !isReadOnly && hasGrowingPlants && wateringAvailable;
+	const canWaterGarden = !isReadOnly && hasGrowingPlants && isWateringAvailable(wateringAvailableAt);
 	const canCompost = !isReadOnly && plantStorage.some(entry => entry.quantity > 0);
 	return {
 		canHarvest, canPlantSeed, canWaterGarden, canCompost

@@ -13,6 +13,9 @@ export class ReactionCollectorGoToPVEIslandData extends ReactionCollectorData {
 		current: number;
 		max: number;
 	};
+
+	// Affection whose fear keeps the player from boarding: only refusing is offered, and nothing is paid
+	fearAffectionId?: string;
 }
 
 export type ReactionCollectorGoToPVEIslandPacket = AcceptRefusePacket<ReactionCollectorGoToPVEIslandData>;
@@ -24,11 +27,14 @@ export class ReactionCollectorGoToPVEIsland extends ReactionCollector {
 
 	private readonly maxEnergy: number;
 
-	constructor(price: number, currentEnergy: number, maxEnergy: number) {
+	private readonly fearAffectionId?: string;
+
+	constructor(price: number, currentEnergy: number, maxEnergy: number, fearAffectionId?: string) {
 		super();
 		this.price = price;
 		this.currentEnergy = currentEnergy;
 		this.maxEnergy = maxEnergy;
+		this.fearAffectionId = fearAffectionId;
 	}
 
 	creationPacket(id: string, endTime: number): ReactionCollectorGoToPVEIslandPacket {
@@ -36,7 +42,7 @@ export class ReactionCollectorGoToPVEIsland extends ReactionCollector {
 			id,
 			endTime,
 			reactions: [
-				this.buildReaction(ReactionCollectorAcceptReaction, {}),
+				...this.fearAffectionId ? [] : [this.buildReaction(ReactionCollectorAcceptReaction, {})],
 				this.buildReaction(ReactionCollectorRefuseReaction, {})
 			],
 			data: this.buildData(ReactionCollectorGoToPVEIslandData, {
@@ -44,7 +50,8 @@ export class ReactionCollectorGoToPVEIsland extends ReactionCollector {
 				energy: {
 					current: this.currentEnergy,
 					max: this.maxEnergy
-				}
+				},
+				...this.fearAffectionId ? { fearAffectionId: this.fearAffectionId } : {}
 			})
 		};
 	}

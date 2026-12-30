@@ -2,8 +2,9 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import i18n from "../../../translations/i18n";
 import { SmallEventLeagueRewardPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventLeagueReward";
 import { printTimeBeforeDate } from "../../../../../Lib/src/utils/TimeUtils";
@@ -30,7 +31,7 @@ export default class LeagueRewardSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"leagueReward",
-					getRandomSmallEventIntro(lng) + StringUtils.getRandomTranslation("smallEvents:leagueReward.intrigue", lng) + endMessage,
+					getRandomSmallEventIntro(lng, packet.sceneries) + getRandomSmallEventText("smallEvents:leagueReward.intrigue", lng, packet.sceneries) + endMessage,
 					interaction.user,
 					lng
 				)

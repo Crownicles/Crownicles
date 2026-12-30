@@ -3,6 +3,7 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { ExpeditionRewardDataWithItem } from "./ExpeditionRewardCalculator";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { creditMoneyUnderLock } from "../blessings/MoneyReward";
 import Player from "../database/game/models/Player";
 import { PlayerTalismansManager } from "../database/game/models/PlayerTalismans";
 import {
@@ -16,11 +17,11 @@ import {
 /**
  * Apply a currency reward to the player if amount is positive
  */
-async function applyMoneyReward(player: Player, response: CrowniclesPacket[], amount: number): Promise<void> {
-	if (amount > 0) {
-		await player.addMoney({
-			amount, response, reason: NumberChangeReason.EXPEDITION
-		});
+async function applyMoneyReward(player: Player, response: CrowniclesPacket[], rewards: ExpeditionRewardDataWithItem): Promise<void> {
+	if (rewards.money > 0) {
+		Object.assign(rewards, await creditMoneyUnderLock(player, {
+			amount: rewards.money, response, reason: NumberChangeReason.EXPEDITION
+		}));
 	}
 }
 
@@ -106,7 +107,7 @@ export async function applyExpeditionRewards(
 	response: CrowniclesPacket[],
 	context: PacketContext
 ): Promise<void> {
-	await applyMoneyReward(player, response, rewards.money);
+	await applyMoneyReward(player, response, rewards);
 	await applyExperienceReward(player, response, rewards.experience);
 	await applyScoreReward(player, response, rewards.points);
 	rewards.tokens = await applyTokensReward(player, response, rewards.tokens ?? 0);

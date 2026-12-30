@@ -24,5 +24,8 @@ export const RoyalBlacksmithMenuIds = {
 	CONFIRM_UPGRADE: "ROYAL_CONFIRM_UPGRADE",
 
 	/** Buy missing materials then upgrade on the item detail screen */
-	BUY_AND_UPGRADE: "ROYAL_BUY_AND_UPGRADE"
+	BUY_AND_UPGRADE: "ROYAL_BUY_AND_UPGRADE",
+
+	/** Have the crystals of the veil talisman set */
+	VEIL_SETTING: "ROYAL_VEIL_SETTING"
 } as const;

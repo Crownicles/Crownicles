@@ -15,7 +15,7 @@ import {
 import { MapLinkDataController } from "../../data/MapLink";
 import { MapLocationDataController } from "../../data/MapLocation";
 import { MapConstants } from "../../../../Lib/src/constants/MapConstants";
-import { MathUtils } from "../utils/MathUtils";
+import { applyIridescence } from "./ExpeditionRisk";
 
 /**
  * Counter to ensure unique expedition IDs even when generated in the same millisecond
@@ -299,6 +299,9 @@ export interface EffectiveRiskParams {
 	petLovePoints: number;
 	foodConsumed: number | null;
 	foodRequired: number | null;
+
+	/** An iridescent pet is safer on every expedition */
+	iridescent: boolean;
 }
 
 /**
@@ -309,7 +312,7 @@ export interface EffectiveRiskParams {
  */
 export function calculateEffectiveRisk(params: EffectiveRiskParams): number {
 	const {
-		expedition, petModel, petTypeId, petLovePoints, foodConsumed, foodRequired
+		expedition, petModel, petTypeId, petLovePoints, foodConsumed, foodRequired, iridescent
 	} = params;
 
 	let effectiveRisk = expedition.riskRate
@@ -331,15 +334,15 @@ export function calculateEffectiveRisk(params: EffectiveRiskParams): number {
 
 	// Apply extra failure risk if pet dislikes the location and expedition is shorter than 12 hours
 	if (petPreference === PetExpeditionPreferences.DISLIKED && expedition.durationMinutes < DISLIKED_EXPEDITION_DURATION_THRESHOLD_MINUTES) {
-		return MathUtils.clamp(effectiveRisk + DISLIKED_SHORT_EXPEDITION_FAILURE_BONUS, 0, ExpeditionConstants.PERCENTAGE.MAX);
+		return applyIridescence(effectiveRisk + DISLIKED_SHORT_EXPEDITION_FAILURE_BONUS, iridescent);
 	}
 
 	// Apply failure reduction if pet likes the location
 	if (petPreference === PetExpeditionPreferences.LIKED) {
-		return MathUtils.clamp(effectiveRisk - LIKED_EXPEDITION_FAILURE_REDUCTION, 0, ExpeditionConstants.PERCENTAGE.MAX);
+		return applyIridescence(effectiveRisk - LIKED_EXPEDITION_FAILURE_REDUCTION, iridescent);
 	}
 
-	return MathUtils.clamp(effectiveRisk, 0, ExpeditionConstants.PERCENTAGE.MAX);
+	return applyIridescence(effectiveRisk, iridescent);
 }
 
 /**

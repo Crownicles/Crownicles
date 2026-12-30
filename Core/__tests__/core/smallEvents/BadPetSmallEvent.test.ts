@@ -18,10 +18,11 @@ import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventCon
 import { MapConstants } from "../../../../Lib/src/constants/MapConstants";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 import { ReactionCollectorBadPetReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorBadPetSmallEvent";
 import { SmallEventBadPetPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventBadPetPacket";
 import {
-	asPlayer, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, react, runSmallEvent, SmallEventRun, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, asPlayer, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, react, runSmallEvent, SmallEventRun, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
@@ -57,7 +58,7 @@ type TestPetModel = {
 type BadPetPlayer = TestPlayer & {
 	speed: number;
 	defense: number;
-	getCumulativeSpeed: () => number;
+	getEventSpeed: () => number;
 	getCumulativeDefense: () => number;
 };
 
@@ -73,7 +74,7 @@ function createBadPetPlayer(): BadPetPlayer {
 	}), {
 		speed: 0,
 		defense: 0,
-		getCumulativeSpeed: (): number => player.speed,
+		getEventSpeed: (): number => player.speed,
 		getCumulativeDefense: (): number => player.defense
 	});
 	return player;
@@ -467,6 +468,45 @@ describe("Moltiar, the bad pet small event", () => {
 		});
 	});
 
+	describe("karma", () => {
+		it.each([
+			[ACTIONS.GIVE_MEAT, true],
+			[ACTIONS.GIVE_MEAT, false],
+			[ACTIONS.GIVE_VEG, true],
+			[ACTIONS.GIVE_VEG, false]
+		])("improves when the player shares food (%s, liked by their pet: %s)", async (actionId, liked) => {
+			mockGuild({
+				carnivorousFood: 1, herbivorousFood: 1
+			});
+			mockPetModel({
+				canEatMeat: () => liked, canEatVegetables: () => liked
+			});
+
+			expect((await choose(actionId)).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_SHARED_FOOD);
+			expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_SHARED_FOOD);
+			expect(player.addKarma).toHaveBeenCalledWith(KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_SHARED_FOOD, expect.anything(), NumberChangeReason.BAD_PET_SMALL_EVENT);
+		});
+
+		it.each([true, false])("improves when the player stands in front of their pet, whether it works or not (%s)", async success => {
+			mockSuccess(success);
+
+			expect((await choose(ACTIONS.PROTECT)).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_PROTECTION);
+			expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_PROTECTION);
+		});
+
+		it("does not change without any food to give", async () => {
+			mockGuild({});
+
+			expect((await choose(ACTIONS.GIVE_MEAT)).karma).toBeUndefined();
+			expect(player.addKarma).not.toHaveBeenCalled();
+		});
+
+		it.each([ACTIONS.INTIMIDATE, ACTIONS.PLEAD, ACTIONS.FLEE, ACTIONS.HIDE, ACTIONS.WAIT, ACTIONS.DISTRACT, ACTIONS.CALM, ACTIONS.IMPOSER])("does not change when the player chooses %s", async actionId => {
+			expect((await choose(actionId)).karma).toBeUndefined();
+			expect(player.addKarma).not.toHaveBeenCalled();
+		});
+	});
+
 	describe("actions with a chance of success", () => {
 		beforeEach(() => {
 			mockLoveLostDraws();
@@ -542,5 +582,11 @@ describe("Moltiar, the bad pet small event", () => {
 			expect(chance).toBeCloseTo(0.525);
 			expect(loveLost).toBe(LOVE_LOST.ENERGIZE.FAIL_MAX - 1);
 		});
+	});
+
+	it.each(AFFECTION_CASES)("masks the actions only during an affection that masks the choices (%s)", async (_id, affection) => {
+		const run = await runSmallEvent(smallEventFuncs, afflict(player, affection));
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

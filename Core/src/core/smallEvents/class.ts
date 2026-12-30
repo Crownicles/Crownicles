@@ -17,7 +17,7 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import Player from "../database/game/models/Player";
 import { ClassKind } from "../../../../Lib/src/types/ClassKind";
-import { BlessingManager } from "../blessings/BlessingManager";
+import { creditSmallEventMoneyUnderLock } from "../blessings/MoneyReward";
 
 /**
  * Manage the different interactions
@@ -71,13 +71,7 @@ async function managePickedInteraction(player: Player, packet: SmallEventClassPa
 			break;
 
 		case ClassConstants.CLASS_SMALL_EVENT_INTERACTIONS_NAMES.WIN_MONEY:
-			packet.amount = RandomUtils.rangedInt(SmallEventConstants.CLASS.MONEY);
-			await player.addMoney({
-				amount: packet.amount,
-				response,
-				reason: NumberChangeReason.SMALL_EVENT
-			});
-			packet.amount = BlessingManager.getInstance().applyMoneyBlessing(packet.amount);
+			Object.assign(packet, await creditSmallEventMoneyUnderLock(player, response, RandomUtils.rangedInt(SmallEventConstants.CLASS.MONEY)));
 			break;
 		default:
 			break;

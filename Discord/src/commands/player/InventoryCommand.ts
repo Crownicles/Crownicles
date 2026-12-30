@@ -5,10 +5,9 @@ import {
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import i18n from "../../translations/i18n";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
-import { SlashCommandBuilder } from "@discordjs/builders";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, EmbedField, User
+	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, EmbedField, User, SlashCommandBuilder
 } from "discord.js";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { DiscordCache } from "../../bot/DiscordCache";
@@ -25,10 +24,15 @@ import { PacketUtils } from "../../utils/PacketUtils";
 import { MessageFlags } from "discord-api-types/v10";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { resolveKeycloakDiscordUser } from "../../utils/KeycloakPlayerUtils";
-import { disableRows } from "../../utils/DiscordCollectorUtils";
+import {
+	DiscordCollectorUtils, disableRows
+} from "../../utils/DiscordCollectorUtils";
+import { CommandSkyObservePacketReq } from "../../../../Lib/src/packets/commands/CommandSkyObservePacket";
+import { SPECIAL_ITEMS } from "../../../../Lib/src/types/SpecialItem";
 import { ItemWithDetails } from "../../../../Lib/src/types/ItemWithDetails";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { DiscordConstants } from "../../DiscordConstants";
+import { StringUtils } from "../../utils/StringUtils";
 
 enum InventoryView {
 	EQUIPPED = 0,
@@ -106,10 +110,15 @@ function getOwnedTalismanLabels(packet: CommandInventoryPacketRes, lng: Language
 		{
 			isOwned: packet.hasRemoteHarvestTalisman,
 			translationKey: "commands:inventory.talismans.remoteHarvestTalisman"
+		},
+		{
+			isOwned: packet.hasVeilTalisman,
+			translationKey: "commands:inventory.talismans.veilTalisman"
 		}
 	]
 		.filter(talisman => talisman.isOwned)
-		.map(talisman => i18n.t(talisman.translationKey, { lng }));
+		.map(talisman => i18n.t(talisman.translationKey, { lng }))
+		.concat((packet.specialItems ?? []).map(item => i18n.t(`commands:inventory.specialItems.${item}`, { lng })));
 }
 
 function getEquippedEmbed(packet: CommandInventoryPacketRes, pseudo: string, lng: Language, targetUser: User | null): CrowniclesEmbed {
@@ -123,6 +132,18 @@ function getEquippedEmbed(packet: CommandInventoryPacketRes, pseudo: string, lng
 			DiscordItemUtils.getArmorField(packet.data.armor, lng),
 			DiscordItemUtils.getPotionField(packet.data.potion, lng),
 			DiscordItemUtils.getObjectField(packet.data.object, lng),
+			{
+				name: i18n.t("commands:inventory.remedyPocket", { lng }),
+				value: StringUtils.joinLines([
+					packet.data.remedyPocket
+						? DiscordItemUtils.getPotionField(packet.data.remedyPocket, lng).value
+						: i18n.t("commands:inventory.emptyRemedyPocket", { lng }),
+					packet.data.pendingDoses > 0 && i18n.t("commands:inventory.pendingDoses", {
+						lng, amount: packet.data.pendingDoses
+					})
+				]),
+				inline: false
+			},
 			{
 				name: i18n.t("commands:inventory.talisman", { lng }),
 				value: getTalismanValue(packet, lng),
@@ -339,6 +360,34 @@ function getPlantsEmbed(packet: CommandInventoryPacketRes, pseudo: string, lng: 
 	return embed;
 }
 
+const OBSERVE_SKY_CUSTOM_ID = "observeSky";
+
+function buildObserveSkyButton(lng: Language): ButtonBuilder {
+	return new ButtonBuilder()
+		.setCustomId(OBSERVE_SKY_CUSTOM_ID)
+		.setEmoji(CrowniclesIcons.other.telescope)
+		.setLabel(i18n.t("commands:inventory.observeSky", { lng }))
+		.setStyle(ButtonStyle.Primary);
+}
+
+/**
+ * Ask Core what the telescope shows, the answer being displayed in the reply to the click
+ */
+async function observeSky(buttonInteraction: ButtonInteraction, context: PacketContext): Promise<void> {
+	const discord = context.discord;
+	if (!discord) {
+		return;
+	}
+	await DiscordCollectorUtils.deferReply(buttonInteraction);
+	PacketUtils.sendPacketToBackend({
+		...context,
+		discord: {
+			...discord,
+			...DiscordCollectorUtils.cacheRespondingComponent(buttonInteraction, discord.language)
+		}
+	}, makePacket(CommandSkyObservePacketReq, {}));
+}
+
 export async function handleCommandInventoryPacketRes(packet: CommandInventoryPacketRes, context: PacketContext): Promise<void> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 
@@ -397,7 +446,9 @@ export async function handleCommandInventoryPacketRes(packet: CommandInventoryPa
 		}
 	];
 
-	const allCustomIds = viewButtons.map(v => v.customId);
+	// The telescope is used from the inventory of its owner only
+	const canObserveSky = packet.keycloakId === context.keycloakId && (packet.specialItems ?? []).includes(SPECIAL_ITEMS.TELESCOPE);
+	const allCustomIds = [...viewButtons.map(v => v.customId), ...canObserveSky ? [OBSERVE_SKY_CUSTOM_ID] : []];
 
 	function createButtons(view: InventoryView): ActionRowBuilder<ButtonBuilder> {
 		const buttons = viewButtons
@@ -406,6 +457,9 @@ export async function handleCommandInventoryPacketRes(packet: CommandInventoryPa
 				.setCustomId(v.customId)
 				.setLabel(v.label)
 				.setStyle(ButtonStyle.Secondary));
+		if (canObserveSky) {
+			buttons.push(buildObserveSkyButton(lng));
+		}
 		return new ActionRowBuilder<ButtonBuilder>().addComponents(buttons);
 	}
 
@@ -423,6 +477,11 @@ export async function handleCommandInventoryPacketRes(packet: CommandInventoryPa
 	collector.on("collect", async (buttonInteraction: ButtonInteraction) => {
 		if (buttonInteraction.user.id !== context.discord?.user) {
 			await sendInteractionNotForYou(buttonInteraction.user, buttonInteraction, lng);
+			return;
+		}
+
+		if (buttonInteraction.customId === OBSERVE_SKY_CUSTOM_ID) {
+			await observeSky(buttonInteraction, context);
 			return;
 		}
 

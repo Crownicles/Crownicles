@@ -1,6 +1,7 @@
 import {
 	DataTypes, Model, Sequelize
 } from "sequelize";
+import { LoggedFightStartingState } from "../LogsFightAffections";
 
 export const KING_GUARD_FIGHT_WINNER = {
 	DRAW: 0,
@@ -34,6 +35,16 @@ export class LogsKingGuardFightsResults extends Model {
 	declare readonly guardGlory: number | null;
 
 	declare readonly guardGloryChange: number | null;
+
+	/*
+	 * Affection of the player (id of the alterations table), the outcome of its starting state and whether the weapon
+	 * softened its background effects, null without affection
+	 */
+	declare readonly affectionId: number | null;
+
+	declare readonly startingState: LoggedFightStartingState | null;
+
+	declare readonly affectionSoftened: boolean | null;
 
 	declare readonly turn: number;
 
@@ -87,6 +98,18 @@ export function initModel(sequelize: Sequelize): void {
 		},
 		guardGloryChange: {
 			type: DataTypes.SMALLINT,
+			allowNull: true
+		},
+		affectionId: {
+			type: DataTypes.INTEGER,
+			allowNull: true
+		},
+		startingState: {
+			type: DataTypes.TINYINT.UNSIGNED,
+			allowNull: true
+		},
+		affectionSoftened: {
+			type: DataTypes.BOOLEAN,
 			allowNull: true
 		},
 		turn: {

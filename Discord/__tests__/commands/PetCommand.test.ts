@@ -463,6 +463,15 @@ async function renderResolution(packet: CommandPetExpeditionResolvePacketRes): P
 }
 
 describe("pet expedition resolution", () => {
+	it("keeps the extra coins next to the original money before other expedition rewards", async () => {
+		const text = await renderResolution(resolution({
+			rewards: { money: 165, moneyBlessingBonus: 15, experience: 80, points: 40 }
+		}, ExpeditionConstants.EXPEDITION_LOCATION_TYPES.FOREST));
+		expect(text).toContain(`Argent gagné : **150** !\n${CrowniclesIcons.blessingCommand.active} **Bourse dorée** : vous gagnez **15 ${CrowniclesIcons.unitValues.money}** de plus.`);
+		expect(text).not.toContain("**165**");
+		expect(text.indexOf("Bourse dorée")).toBeLessThan(text.indexOf("**80**"));
+	});
+
 	it("lists every reward brought back by a successful expedition the pet liked", async () => {
 		const text = await renderResolution(resolution({
 			rewards: {

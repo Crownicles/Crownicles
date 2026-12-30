@@ -32,6 +32,7 @@ import { PacketUtils } from "../../core/utils/PacketUtils";
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Return true if promotedPlayer can be promoted
@@ -176,6 +177,7 @@ async function acceptGuildElder(player: Player, promotedPlayer: Player, response
 
 export default class GuildElderCommand {
 	@commandRequires(CommandGuildElderPacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: GuildConstants.REQUIRED_LEVEL,

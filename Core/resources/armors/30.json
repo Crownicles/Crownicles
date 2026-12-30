@@ -2,5 +2,8 @@
   "rarity": 1,
   "rawDefense": 9,
   "type": "spiritual",
-  "materialCategory": 5
+  "materialCategory": 5,
+  "tags": [
+    "shield"
+  ]
 }

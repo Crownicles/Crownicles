@@ -4,5 +4,8 @@
   "attack": 4,
   "speed": 5,
   "type": "metal",
-  "materialCategory": 4
+  "materialCategory": 4,
+  "tags": [
+    "shield"
+  ]
 }

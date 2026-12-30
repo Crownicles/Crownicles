@@ -3,7 +3,8 @@
   "rawDefense": 8,
   "type": "wood",
   "tags": [
-    "metallic"
+    "metallic",
+    "shield"
   ],
   "materialCategory": 6
 }

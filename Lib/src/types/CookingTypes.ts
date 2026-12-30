@@ -76,6 +76,7 @@ export interface RecipeDisplayInfo {
 	recipeId: CookingRecipeId;
 	level: number;
 	recipeType: RecipeType;
+	firstDose?: boolean;
 }
 
 export interface PinnedRecipeInfo {
@@ -92,6 +93,14 @@ export interface PinnedRecipeInfo {
  */
 export interface CookingSpecialtyInfo extends RecipeDisplayInfo {
 	canCraft: boolean;
+}
+
+/**
+ * What lighting the furnace took: the wood that burns in it, unless the cook's skill saved it
+ */
+export interface FurnaceWood {
+	woodConsumed: boolean;
+	woodMaterialId: number;
 }
 
 /**

@@ -1,0 +1,101 @@
+{
+  "quests": {
+    "title_obtained": "{{pseudo}}, kamu mendapat misi besar baru!",
+    "title_progressed": "{{pseudo}}, misi besarmu maju!",
+    "title_completed": "{{pseudo}}, kamu menyelesaikan sebuah misi besar!",
+    "description": "> {{description}}",
+    "stepDone": "{emote:quests.stepDone} Tahap selesai",
+    "nextStep": "{emote:quests.stepCurrent} Tahap berikutnya",
+    "nextStepValue": "**Tahap {{stepNumber}}**: {{label}}\n{{hint}}",
+    "categoriesCompleted_one": "{emote:quests.stepDone} Sumber lengkap",
+    "categoriesCompleted_other": "{emote:quests.stepDone} Sumber lengkap",
+    "completed": "{emote:quests.completed} Misi besar selesai",
+    "completedValue": "Semua tahap misi besar ini sudah selesai: misi ini masuk ke daftar misi besarmu yang selesai.",
+    "journal": "{emote:quests.icon} Jurnal misi besar",
+    "journalValue": "Pantau kemajuan semua misi besarmu di tab {emote:quests.icon} **Misi besar** pada perintah {command:missions}."
+  },
+  "kingChallenge": {
+    "title_one": "{{pseudo}}, kamu menuntaskan tingkat {{tier}}/{{tierCount}} dari tantangan raja!",
+    "title_other": "{{pseudo}}, kamu menuntaskan {{count}} tingkat tantangan raja, sampai tingkat {{tier}}/{{tierCount}}!",
+    "rewards": "{emote:kingChallenge.icon} Raja memberimu hadiah ({{rewards}}).",
+    "nextTier": "Tingkat berikutnya dalam **{{points, number}}** {emote:unitValues.score}.",
+    "completed": "Kamu sudah menuntaskan tantangan raja sampai tingkat terakhir!",
+    "useTokens": "Kamu punya **{{tokens, number}}** {emote:unitValues.token}: gunakan lewat perintah {command:report} agar lebih cepat mencapai tingkat berikutnya."
+  },
+  "missions": {
+    "expired": {
+      "title_one": "{{pseudo}}, sebuah misi telah kedaluwarsa",
+      "title_other": "{{pseudo}}, beberapa misi telah kedaluwarsa",
+      "description_one": "{emote:missions.expired} **Misi berikut telah kedaluwarsa:**\n{{missionsExpired}}",
+      "description_other": "{emote:missions.expired} **Misi-misi berikut telah kedaluwarsa:**\n{{missionsExpired}}"
+    },
+    "completed": {
+      "title_one": "{{pseudo}}, sebuah misi telah diselesaikan.",
+      "title_other": "{{pseudo}}, beberapa misi telah diselesaikan.",
+      "subcategories": {
+        "campaign_one": "{emote:missions.campaign} **Misi kampanye**",
+        "campaign_other": "{emote:missions.campaign} **Misi kampanye**",
+        "daily": "{emote:missions.daily} **Misi harian**",
+        "sideMission_one": "{emote:missions.sideMission} **Misi sampingan**",
+        "sideMission_other": "{emote:missions.sideMission} **Misi sampingan**"
+      },
+      "totalRewards": "{emote:missions.total} Total hadiah",
+      "totalDisplay": {
+        "gems": "Permata diperoleh: {{count, number}} {emote:unitValues.gem}",
+        "points": "Poin diperoleh: {{count, number}} {emote:unitValues.score}",
+        "money": "Uang diperoleh: {{count, number}} {emote:unitValues.money}",
+        "xp": "Pengalaman diperoleh: {{count, number}} {emote:unitValues.xp}",
+        "tokens": "Token diperoleh: {{count, number}} {emote:unitValues.token}"
+      },
+      "noRewards": "Tidak ada hadiah.",
+      "nextCampaignMission": "{emote:missions.campaign} Misi kampanye berikutnya",
+      "missionDisplay": "- {{missionDescription}}{{missionsReward}}",
+      "pointsDisplay": "+{{count, number}} {emote:unitValues.score}",
+      "gemsDisplay": "+{{count, number}} {emote:unitValues.gem}",
+      "moneyDisplay": "+{{count, number}} {emote:unitValues.money}",
+      "xpDisplay": "+{{count, number}} {emote:unitValues.xp}",
+      "tokensDisplay": "+{{count, number}} {emote:unitValues.token}"
+    }
+  },
+  "guildFood": {
+    "receivedFoodTitle": "Guild-mu menerima makanan",
+    "receivedFoodDescription": "Guild-mu menerima **{{amount}} {{foodName}}** {emote:foods.{{foodId}}}."
+  },
+  "playerFreedFromJail": {
+    "description": "Kamu telah dibebaskan dari penjara oleh **{{freedByPlayer}}**!"
+  },
+  "fightChallenge": {
+    "description": "{emote:fightCommand.crossedSwords} Kamu diserang oleh **{{attackerPseudo}}**! Lihat hasil pertarungan itu dengan perintah `/riwayatpertarungan`.",
+    "affection": "\n\nGangguanmu ikut memengaruhi pertarungan ini:\n{{affection}}",
+    "veilHint": "\nDengan Jimat Selubung, gangguan ini tidak akan mengubah apa pun pada pertahananmu."
+  },
+  "gdprExport": {
+    "title": "Ekspor GDPR selesai",
+    "success": "Ekspor GDPR berhasil dibuat.\n\n**ID anonim pemain:** `{{anonymizedId}}`\n**File yang dibuat:** {{fileCount}}\n\nFile ZIP tersedia sebagai lampiran.",
+    "error": "Terjadi kesalahan saat ekspor GDPR: {{error}}",
+    "fileName": "ekspor_gdpr_{{anonymizedId}}.zip"
+  },
+  "royalMail": {
+    "title": "{{pseudo}}, sepucuk surat dari raja menantimu",
+    "progress": "{emote:other.royalLetter} Surat {{letter}} dari {{letters}}",
+    "letters": {
+      "1": "Seorang utusan berseragam warna kerajaan menyodorkan sepucuk surat bersegel. Raja Aubéric menyambutmu di antara para peserta Sayembara dan mengingatkan bahwa sebuah misi harian menanti setiap petualang: menyelesaikannya setiap hari membuatmu maju lebih cepat.",
+      "2": "Raja menulis kepadamu tentang peringkat Sayembara: setiap poin yang kamu raih di perjalanan membuatmu naik, dan setiap minggu selembar halaman Kronik Agung memberi penghormatan kepada peserta terbaik.",
+      "3": "Raja sudah mendengar tentang langkah pertamamu. Ia menyarankanmu mengunjungi toko dan pandai besi di kota-kota: perlengkapan yang bagus sangat menentukan di jalanan kerajaan.",
+      "4": "Dalam surat keempatnya, raja berbicara tentang arena: mulai level {{fightLevel}}, para peserta bisa bertarung di sana untuk meraih kejayaan.",
+      "5": "Raja menulis kepadamu tentang guild: mulai level {{guildLevel}}, bergabung dengan atau mendirikan guild memungkinkanmu menghadapi tantangan harian bersama petualang lain.",
+      "6": "Surat keenam dari raja berbicara tentang teman seperjalanan: peliharaan yang kamu jumpai di jalan bisa ikut dalam petualanganmu, bertarung di sisimu, dan pergi berekspedisi.",
+      "7": "Surat terakhir minggu ini berstempel segel agung kerajaan. Raja memuji kegigihanmu dan sekali lagi mengumumkan bahwa ia akan menyerahkan Mahkota kepada juara di akhir musim."
+    },
+    "gifts": "Raja menyertakan:",
+    "gift": {
+      "tokens_one": "{{count}} token {emote:unitValues.token}",
+      "tokens_other": "{{count}} token {emote:unitValues.token}",
+      "money_one": "{{count}} koin {emote:unitValues.money}",
+      "money_other": "{{count}} koin {emote:unitValues.money}",
+      "gems_one": "{{count}} permata {emote:unitValues.gem}",
+      "gems_other": "{{count}} permata {emote:unitValues.gem}"
+    },
+    "rank": "{emote:unitValues.score} Posisimu di peringkat Sayembara: {{rank}} dari {{rankedPlayers}}"
+  }
+}

@@ -53,6 +53,15 @@ export class PlayerMissionsInfo extends Model {
 
 	declare campaignBlob: string;
 
+	/** Letters of the king already delivered during the newcomer's first week. */
+	declare royalLettersReceived: number;
+
+	/** When the last letter came, or when the royal mail started counting for this player. */
+	declare lastRoyalLetterAt: Date | null;
+
+	/** Number of the last letter whose arrival was notified to the player, so that a letter is announced once. */
+	declare royalLettersNotified: number;
+
 	declare updatedAt: Date;
 
 	declare createdAt: Date;
@@ -180,6 +189,18 @@ export function initModel(sequelize: Sequelize): void {
 		},
 		campaignBlob: {
 			type: DataTypes.STRING
+		},
+		royalLettersReceived: {
+			type: DataTypes.INTEGER,
+			defaultValue: 0
+		},
+		lastRoyalLetterAt: {
+			type: DataTypes.DATE,
+			defaultValue: null
+		},
+		royalLettersNotified: {
+			type: DataTypes.INTEGER,
+			defaultValue: 0
 		},
 		updatedAt: {
 			type: DataTypes.DATE,

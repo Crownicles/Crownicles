@@ -25,7 +25,9 @@ import {
 	CrowniclesNestedMenus
 } from "../../../../messages/CrowniclesNestedMenus";
 import i18n from "../../../../translations/i18n";
-import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
+import {
+	addButtonToRow, DiscordCollectorUtils
+} from "../../../../utils/DiscordCollectorUtils";
 import { StringUtils } from "../../../../utils/StringUtils";
 import { HomeMenuIds } from "../home";
 import {
@@ -39,6 +41,9 @@ import {
 import {
 	CityCollectorHandlerParams, CityMenuParams, ManageHomeData
 } from "../ReportCityMenuTypes";
+import {
+	addAffectionSection, hasCityCare
+} from "./HealMenu";
 
 type MainMenuCollectorParams = Omit<CityMenuParams, "pseudo">;
 
@@ -64,65 +69,66 @@ function getManageHomeMenuOptionDescription(manage: ManageHomeData, lng: Languag
 	return i18n.t("commands:report.city.homes.manageHomeDescriptionUnavailable", { lng });
 }
 
-function shouldShowHomeSection(data: ReactionCollectorCityData): boolean {
-	return Boolean(data.home.owned) || shouldShowManageHomeMenu(data);
-}
-
-function addDescriptionSection(container: ContainerBuilder, data: ReactionCollectorCityData, lng: Language): void {
-	container.addTextDisplayComponents(
-		new TextDisplayBuilder().setContent(
-			StringUtils.joinParagraphs([
-				i18n.t("commands:report.city.description", {
-					lng,
-					mapLocationId: data.mapLocationId,
-					mapTypeId: data.mapTypeId
-				}),
-				data.minimumCityStayScore
-					? i18n.t("commands:report.city.minimumStayScore", {
-						lng,
-						count: data.minimumCityStayScore
-					})
-					: null
-			])
-		)
-	);
+function cityHeader(data: ReactionCollectorCityData, pseudo: string, lng: Language): TextDisplayBuilder {
+	return new TextDisplayBuilder().setContent(StringUtils.joinLines([
+		StringUtils.formatHeader(i18n.t("commands:report.city.title", {
+			lng, pseudo, mapLocationId: data.mapLocationId, mapTypeId: data.mapTypeId
+		})),
+		i18n.t("commands:report.city.description", {
+			lng,
+			health: data.health.current,
+			maxHealth: data.health.max,
+			energy: data.energy.current,
+			maxEnergy: data.energy.max
+		}),
+		data.minimumCityStayScore
+			? i18n.t("commands:report.city.minimumStayScore", {
+				lng, count: data.minimumCityStayScore
+			})
+			: null
+	]));
 }
 
 function addHomeSection(container: ContainerBuilder, data: ReactionCollectorCityData, lng: Language): void {
-	if (!shouldShowHomeSection(data)) {
-		return;
-	}
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-
 	if (data.home.owned) {
-		const isApartment = Boolean(data.home.owned.isApartment);
+		const labels = data.home.owned.isApartment
+			? {
+				title: "commands:report.city.homes.goToOwnedApartment",
+				description: "commands:report.city.homes.goToOwnedApartmentDescription",
+				button: "commands:report.city.buttons.goToApartment"
+			}
+			: {
+				title: "commands:report.city.homes.goToOwnedHome",
+				description: "commands:report.city.homes.goToOwnedHomeDescription",
+				button: "commands:report.city.buttons.goHome"
+			};
 		addCitySection({
 			container,
 			emote: CrowniclesIcons.city.home[data.home.owned.level],
-			title: i18n.t(
-				isApartment
-					? "commands:report.city.homes.goToOwnedApartment"
-					: "commands:report.city.homes.goToOwnedHome",
-				{ lng }
-			),
-			description: i18n.t(
-				isApartment
-					? "commands:report.city.homes.goToOwnedApartmentDescription"
-					: "commands:report.city.homes.goToOwnedHomeDescription",
-				{ lng }
-			),
+			title: i18n.t(labels.title, { lng }),
+			description: i18n.t(labels.description, {
+				lng, level: data.home.owned.level
+			}),
 			customId: HomeMenuIds.HOME_MENU,
-			buttonLabel: i18n.t(
-				isApartment
-					? "commands:report.city.buttons.goToApartment"
-					: "commands:report.city.buttons.goHome",
-				{ lng }
-			),
+			buttonLabel: i18n.t(labels.button, { lng }),
 			buttonStyle: ReportCityButtonStyles.NAVIGATE
 		});
 	}
 
-	if (shouldShowManageHomeMenu(data)) {
+	if (data.notaryDebt) {
+		addCitySection({
+			container,
+			emote: CrowniclesIcons.city.apartmentNotary.repayDebt,
+			title: i18n.t("commands:report.debt.title", { lng }),
+			description: i18n.t("commands:report.city.homes.notaryDebt.shortcut", {
+				lng, debt: data.notaryDebt.debt
+			}),
+			customId: HomeMenuIds.MANAGE_HOME_MENU,
+			buttonLabel: i18n.t("commands:report.city.homes.notaryDebt.visitButtonLabel", { lng }),
+			buttonStyle: ReportCityButtonStyles.NAVIGATE
+		});
+	}
+	else if (shouldShowManageHomeMenu(data)) {
 		addCitySection({
 			container,
 			emote: CrowniclesIcons.city.manageHome,
@@ -189,11 +195,13 @@ function addServicesSection(container: ContainerBuilder, data: ReactionCollector
 	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
 	for (const serviceKey of data.availableServices) {
 		const service = CITY_SERVICE_DEFINITIONS[serviceKey];
+		const frozen = Boolean(data.notaryDebt) && (serviceKey === CITY_SERVICES.BLACKSMITH || serviceKey === CITY_SERVICES.ROYAL_BLACKSMITH);
 		addCitySection({
 			container,
 			emote: service.emote,
 			title: i18n.t(service.titleKey, { lng }),
 			description: i18n.t(service.descriptionKey, { lng }),
+			disabled: frozen,
 			customId: service.customId,
 			buttonLabel: i18n.t(service.buttonLabelKey, { lng }),
 			...service.buttonStyle !== undefined ? { buttonStyle: service.buttonStyle } : {}
@@ -202,44 +210,47 @@ function addServicesSection(container: ContainerBuilder, data: ReactionCollector
 }
 
 function addShopsSection(container: ContainerBuilder, data: ReactionCollectorCityData, lng: Language): void {
-	if (!data.shops || data.shops.length === 0) {
+	if (!data.shops?.length) {
 		return;
 	}
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-
-	for (const shop of data.shops) {
-		const shopEmoji = CrowniclesIcons.city.shops[shop.shopId] ?? CrowniclesIcons.city.shops.generalShop;
-		addCitySection({
-			container,
-			emote: shopEmoji,
-			title: i18n.t(`commands:report.city.shops.${shop.shopId}.label`, { lng }),
-			description: shop.isEmpty
-				? i18n.t("commands:report.city.shopEmptyDescription", { lng })
-				: i18n.t(`commands:report.city.shops.${shop.shopId}.description`, { lng }),
-			customId: `${ReportCityMenuIds.CITY_SHOP_PREFIX}${shop.shopId}`,
-			buttonLabel: i18n.t([
-				`commands:report.city.shops.${shop.shopId}.browseLabel`,
-				"commands:report.city.buttons.browseShop"
-			], { lng }),
-			disabled: shop.isEmpty
-		});
+	const rows = [new ActionRowBuilder<ButtonBuilder>()];
+	const lines: string[] = [];
+	for (const {
+		shopId, isEmpty
+	} of data.shops) {
+		const emote = CrowniclesIcons.city.shops[shopId] ?? CrowniclesIcons.city.shops.generalShop;
+		const label = i18n.t(`commands:report.city.shops.${shopId}.label`, { lng });
+		lines.push(i18n.t("commands:report.city.shopLine", {
+			lng,
+			emote,
+			label,
+			description: i18n.t(isEmpty ? "commands:report.city.shopEmptyDescription" : `commands:report.city.shops.${shopId}.description`, { lng })
+		}));
+		addButtonToRow(rows, new ButtonBuilder()
+			.setCustomId(`${ReportCityMenuIds.CITY_SHOP_PREFIX}${shopId}`)
+			.setEmoji(emote)
+			.setLabel(label)
+			.setDisabled(Boolean(isEmpty))
+			.setStyle(ReportCityButtonStyles.OPTION));
 	}
+	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
+	container.addTextDisplayComponents(new TextDisplayBuilder().setContent(StringUtils.joinLines(lines)));
+	container.addActionRowComponents(...rows);
 }
 
-function addInnsSection(container: ContainerBuilder, data: ReactionCollectorCityData, lng: Language): void {
-	if (!data.inns || data.inns.length === 0) {
+function addRestSection(container: ContainerBuilder, data: ReactionCollectorCityData, lng: Language): void {
+	if (!data.inns?.length && !hasCityCare(data)) {
 		return;
 	}
 	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-
-	for (const inn of data.inns) {
+	addAffectionSection(container, data, lng);
+	for (const inn of data.inns ?? []) {
 		addCitySection({
 			container,
 			emote: CrowniclesIcons.city.inn,
-			title: i18n.t("commands:report.city.reactions.inn.label", {
-				lng, innId: inn.innId
-			}),
+			title: i18n.t(`commands:report.city.inns.names.${inn.innId}`, { lng }),
 			description: i18n.t("commands:report.city.reactions.inn.description", { lng }),
+			disabled: Boolean(data.notaryDebt),
 			customId: `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}${inn.innId}`,
 			buttonLabel: i18n.t("commands:report.city.buttons.sitDown", { lng })
 		});
@@ -257,7 +268,6 @@ type GuildShortcutEntry = {
 };
 
 function addGuildShortcutSection(container: ContainerBuilder, entry: GuildShortcutEntry, lng: Language): void {
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
 	addCitySection({
 		container,
 		emote: entry.emote,
@@ -296,6 +306,17 @@ function addGuildSections(container: ContainerBuilder, data: ReactionCollectorCi
 	}
 }
 
+function addPersonalSection(container: ContainerBuilder, data: ReactionCollectorCityData, lng: Language): void {
+	const hasHomeAccess = data.home.owned || shouldShowManageHomeMenu(data);
+	const hasGuildAccess = data.guildDomain?.isInCity || data.guildFoodShop;
+	if (!hasHomeAccess && !hasGuildAccess) {
+		return;
+	}
+	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
+	addHomeSection(container, data, lng);
+	addGuildSections(container, data, lng);
+}
+
 type ExitStayButtonConfig = {
 	customId: string;
 	labelKey: string;
@@ -313,7 +334,7 @@ const EXIT_STAY_BUTTON_CONFIGS: Record<string, ExitStayButtonConfig> = {
 	[ReactionCollectorRefuseReaction.name]: {
 		customId: ReportCityMenuIds.MAIN_MENU_STAY_CITY,
 		labelKey: "commands:report.city.reactions.stay.label",
-		emoji: CrowniclesIcons.city.stay,
+		emoji: CrowniclesIcons.collectors.refuse,
 		style: ReportCityButtonStyles.STAY
 	}
 };
@@ -337,6 +358,7 @@ function addExitStayButtons(container: ContainerBuilder, packet: ReactionCollect
 }
 
 const MAIN_MENU_NAVIGATION_TARGETS = new Set<string>([
+	ReportCityMenuIds.HEAL_MENU,
 	ReportCityMenuIds.ENCHANTER_MENU,
 	ReportCityMenuIds.BOSS_ARCHIVIST_MENU,
 	HomeMenuIds.HOME_MENU,
@@ -479,20 +501,11 @@ export function getMainMenu(params: CityMenuParams): CrowniclesNestedMenu {
 		};
 	}
 
-	container.addTextDisplayComponents(
-		new TextDisplayBuilder().setContent(
-			StringUtils.formatHeader(i18n.t("commands:report.city.title", {
-				lng, pseudo: params.pseudo
-			}))
-		)
-	);
-
-	addDescriptionSection(container, data, lng);
-	addHomeSection(container, data, lng);
+	container.addTextDisplayComponents(cityHeader(data, params.pseudo, lng));
+	addRestSection(container, data, lng);
+	addPersonalSection(container, data, lng);
 	addServicesSection(container, data, lng);
 	addShopsSection(container, data, lng);
-	addInnsSection(container, data, lng);
-	addGuildSections(container, data, lng);
 	addExitStayButtons(container, params.packet, lng);
 
 	return {

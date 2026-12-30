@@ -28,20 +28,26 @@ import { ReactionCollectorRefuseReaction } from "../../../../Lib/src/packets/int
 import { crowniclesInstance } from "../../app";
 import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import { BlessingManager } from "../../core/blessings/BlessingManager";
+import { quoteMoneyReward } from "../../core/blessings/MoneyReward";
 import { MissionsController } from "../../core/missions/MissionsController";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Get the money the player receives when selling the item of the given slot, money blessing included
  * @param slot
  */
-function getSellPrice(slot: InventorySlot): number {
+function getSellPrice(slot: InventorySlot): Pick<ReactionCollectorSellItemReaction, "price" | "moneyBlessingBonus"> {
 	const item = slot.getItem();
 	if (slot.itemCategory === ItemCategory.POTION || !item) {
-		return 0;
+		return { price: 0 };
 	}
-	return BlessingManager.getInstance().applyMoneyBlessing(getItemValue(item));
+	const {
+		money, ...bonus
+	} = quoteMoneyReward(getItemValue(item));
+	return {
+		price: money, ...bonus
+	};
 }
 
 function getEndCallback(player: Player) {
@@ -95,13 +101,14 @@ function getEndCallback(player: Player) {
 			}
 			await MissionsController.update(player, response, {
 				missionId: "havePotions",
-				count: countNbOfPotions(await InventorySlots.getOfPlayer(player.id)),
+				count: countNbOfPotions(await InventorySlots.getOfPlayer(player.id, true)),
 				set: true
 			});
 
 			response.push(makePacket(CommandSellItemSuccessPacket, {
 				item: sellItem.item,
-				price: sellItem.price
+				price: sellItem.price,
+				...sellItem.moneyBlessingBonus ? { moneyBlessingBonus: sellItem.moneyBlessingBonus } : {}
 			}));
 		}
 	};
@@ -109,12 +116,13 @@ function getEndCallback(player: Player) {
 
 export default class SellCommand {
 	@commandRequires(CommandSellPacketReq, {
+		action: BLOCKABLE_ACTIONS.SIMPLE_GESTURES,
 		notBlocked: true,
 		whereAllowed: [WhereAllowed.CONTINENT],
-		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD_OR_JAILED
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandSellPacketReq, context: PacketContext): Promise<void> {
-		const invSlots = await InventorySlots.getOfPlayer(player.id);
+		const invSlots = await InventorySlots.getOfPlayer(player.id, true);
 
 		let toSellItems = invSlots.filter(slot => !slot.isEquipped() && slot.itemId !== 0);
 		if (toSellItems.length === 0) {
@@ -131,7 +139,7 @@ export default class SellCommand {
 					category: slot.itemCategory
 				},
 				slot: slot.slot,
-				price: getSellPrice(slot)
+				...getSellPrice(slot)
 			}))
 		);
 

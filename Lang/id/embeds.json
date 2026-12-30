@@ -1,0 +1,5 @@
+{
+  "paginated": {
+    "footer": "Halaman {{page, number}} / {{total, number}}"
+  }
+}

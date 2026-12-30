@@ -9,7 +9,7 @@ import { Language } from "../../../../../../Lib/src/Language";
 import { BlacksmithMenuIds } from "./BlacksmithMenuConstants";
 import { CityMenuParams } from "../ReportCityMenuTypes";
 import {
-	addCityNavigationRow, addSeparatedCitySection, buildCityMenuContainer, createCityBackButton
+	addCityServicesNavigation, addSeparatedCitySection, buildCityMenuContainer
 } from "../CityMenuLayout";
 import { createCityMenuCollector } from "../CityMenuCollector";
 import { buildUpgradeDetailDescription } from "./BlacksmithUpgradeDetailHelper";
@@ -73,7 +73,7 @@ function getBlacksmithMenu(params: CityMenuParams, blacksmith: BlacksmithData): 
 		});
 	}
 
-	addCityNavigationRow(container, lng, [createCityBackButton(BlacksmithMenuIds.BACK_TO_CITY, i18n.t("commands:report.city.blacksmith.backToCity", { lng }), CrowniclesIcons.city.exit)]);
+	addCityServicesNavigation(container, lng, BlacksmithMenuIds.BACK_TO_CITY);
 
 	return {
 		containers: [container],

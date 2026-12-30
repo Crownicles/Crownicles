@@ -122,7 +122,7 @@ describe("cooking and garden resources under concurrent requests", () => {
 		const responses = await runAllOrThrow(Array.from({ length: N_CONCURRENT }, () =>
 			reportCooking.handleCookingWoodConfirm(keycloakId, { accepted: true })));
 
-		expect(responses.filter(response => response.length > 0)).toHaveLength(1);
+		expect(responses.filter(response => response.some(packet => "woodConsumed" in packet))).toHaveLength(1);
 		expect(await materialQuantity(player.id, RARE_WOOD_ID)).toBe(2);
 		expect((await Player.findByPk(player.id))?.furnacePosition).toBe(player.furnacePosition + 1);
 	});

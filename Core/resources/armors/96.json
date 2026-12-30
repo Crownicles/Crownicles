@@ -4,5 +4,8 @@
   "attack": 80,
   "speed": -15,
   "type": "magic",
-  "materialCategory": 14
+  "materialCategory": 14,
+  "tags": [
+    "lightClothing"
+  ]
 }

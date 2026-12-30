@@ -14,13 +14,23 @@ import "../../../src/packetHandlers/handlers/commands/player/InventoryCommandPac
 import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { CommandProfilePacketRes } from "../../../../Lib/src/packets/commands/CommandProfilePacket";
 import { CommandInventoryPacketRes } from "../../../../Lib/src/packets/commands/CommandInventoryPacket";
-import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
+import {
+	CommandSkyObservePacketReq, CommandSkyObservePacketRes
+} from "../../../../Lib/src/packets/commands/CommandSkyObservePacket";
+import "../../../src/packetHandlers/handlers/commands/player/SkyObserveCommandPacketHandlers";
+import { SPECIAL_ITEMS } from "../../../../Lib/src/types/SpecialItem";
+import {
+	ItemCategory, ItemNature
+} from "../../../../Lib/src/constants/ItemConstants";
+import {
+	AFFECTION_MINIMUM_DURATION_TRIGGERS, COOKED_REMEDIES
+} from "../../../../Lib/src/constants/AlterationConstants";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import {
 	clickOn, componentsOf, dispatch, embedsOf, ERROR_COLOR, fakeClick, FakeCommand, fakeCommand, fakeUser, lastMessage, mainItem,
-	RenderedEmbed, setupRendering, singleMessage, supportItem
+	RenderedEmbed, sentPackets, setupRendering, singleMessage, supportItem
 } from "../../mocks/DiscordRenderHarness";
 
 beforeAll(() => {
@@ -217,6 +227,26 @@ describe("profile", () => {
 		expect(embed.title).not.toContain(CrowniclesIcons.effects.sleeping);
 	});
 
+	it("keeps the profile to a single deadline even before the first event", async () => {
+		const { embed } = await renderProfile(profileData({
+			affection: {
+				id: "sick", timeLeft: 60_000, pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END
+			}
+		}));
+		expect(fieldValue(embed, "Affection")).toMatch(/^[^\n]*\*\*Malade\*\* · Fin <t:\d+:R>$/u);
+	});
+
+	it("shows the required destination choice instead of an expired timer", async () => {
+		const { embed } = await renderProfile(profileData({
+			affection: {
+				id: "lost", timeLeft: 0, pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE
+			}
+		}));
+		const status = fieldValue(embed, "Affection");
+		expect(status).toContain("jusqu'au prochain choix de destination");
+		expect(status).not.toContain("<t:");
+	});
+
 	it("reacts with each badge of the player", async () => {
 		const { reactions } = await renderProfile(profileData({
 			badges: [Badge.BOT_OWNER, Badge.SUPPORT]
@@ -240,6 +270,7 @@ function inventoryData(overrides: Partial<InventoryData> = {}): InventoryData {
 		weapon: mainItem(ItemCategory.WEAPON, 0),
 		armor: mainItem(ItemCategory.ARMOR, 0),
 		potion: supportItem(ItemCategory.POTION, 0),
+		pendingDoses: 0,
 		object: supportItem(ItemCategory.OBJECT, 0),
 		backupWeapons: [],
 		backupArmors: [],
@@ -274,9 +305,25 @@ describe("inventory", () => {
 		const message = singleMessage(interaction);
 		const [embed] = embedsOf(message);
 		expect(embed.title).toBe("Inventaire de Hero");
-		expect(embed.fields).toHaveLength(5);
-		expect(embed.fields?.[4].value).toContain("Aucun artefact");
+		expect(embed.fields?.[4].name).toBe(`${CrowniclesIcons.itemNatures[ItemNature.REMEDY]} Poche réservée aux remèdes`);
+		expect(embed.fields?.[4].value).toBe("Vide");
+		expect(embed.fields?.[5].value).toContain("Aucun artefact");
 		expect(componentsOf(message).map(button => button.custom_id)).toEqual(["viewBackup", "viewMaterials", "viewPlants"]);
+	});
+
+	it("shows a held remedy separately from the standard potion and explains pending doses", async () => {
+		const { interaction } = await renderInventory(inventoryData({
+			remedyPocket: {
+				...supportItem(ItemCategory.POTION, 98, ItemNature.REMEDY),
+				remedy: COOKED_REMEDIES.HERBAL_TEA
+			},
+			pendingDoses: 2
+		}));
+		const pocket = embedsOf(singleMessage(interaction))[0].fields?.[4].value;
+		expect(pocket).toMatch(/tisane/iu);
+		expect(pocket).toContain(CrowniclesIcons.itemNatures[ItemNature.REMEDY]);
+		expect(pocket).toContain("Doses offertes en attente : **2**");
+		expect(pocket).toContain("</drink:0>");
 	});
 
 	it("lists every owned talisman", async () => {
@@ -285,7 +332,7 @@ describe("inventory", () => {
 			hasRemoteHarvestTalisman: true
 		});
 
-		const talismans = embedsOf(singleMessage(interaction))[0].fields?.[4].value.split("\n");
+		const talismans = embedsOf(singleMessage(interaction))[0].fields?.[5].value.split("\n");
 		expect(talismans).toHaveLength(2);
 		expect(talismans?.[1]).toContain("</garden:0>");
 	});
@@ -318,6 +365,7 @@ describe("inventory", () => {
 		expect(weapons.value.split("\n")[0]).toContain("Emplacement vide");
 		expect(armors.value).toContain("Aucun emplacement disponible");
 		expect(potions.name).toBe("Potion (0/1) :");
+		expect(potions.value).toContain("Emplacement vide");
 		expect(componentsOf(update).map(button => button.custom_id)).toEqual(["viewEquipped", "viewMaterials", "viewPlants"]);
 	});
 
@@ -415,5 +463,94 @@ describe("inventory", () => {
 		await dispatch(context, makePacket(CommandInventoryPacketRes, { foundPlayer: false }));
 
 		expect(embedsOf(singleMessage(interaction))[0].color).toBe(ERROR_COLOR);
+	});
+});
+
+describe("inventory of a telescope owner", () => {
+	const OWNER = { specialItems: [SPECIAL_ITEMS.TELESCOPE] };
+	const TELESCOPE_LINE = `${CrowniclesIcons.other.telescope} Lunette de l'astronome - Permet d'observer le ciel`;
+
+	it("lists the telescope with the talismans and offers to observe the sky", async () => {
+		const { interaction } = await renderInventory(inventoryData(), {
+			hasTalisman: true, ...OWNER
+		});
+
+		const message = singleMessage(interaction);
+		const talismans = embedsOf(message)[0].fields?.[5].value.split("\n");
+		expect(talismans).toHaveLength(2);
+		expect(talismans?.[1]).toBe(TELESCOPE_LINE);
+		const buttons = componentsOf(message);
+		expect(buttons.map(button => button.custom_id)).toEqual(["viewBackup", "viewMaterials", "viewPlants", "observeSky"]);
+		expect(buttons[3].label).toBe("Observer le ciel");
+	});
+
+	it("keeps the telescope button on every view and disables it with the others", async () => {
+		const { interaction } = await renderInventory(inventoryData(), OWNER);
+		const collector = interaction.collectors[0];
+		const click = fakeClick(interaction.user, "viewMaterials");
+
+		await clickOn(collector, click);
+		collector.stop();
+		await new Promise(resolveEnd => setTimeout(resolveEnd, 0));
+
+		expect(componentsOf(lastMessage(click)).map(button => button.custom_id)).toEqual(["viewEquipped", "viewBackup", "viewPlants", "observeSky"]);
+		const buttons = componentsOf(lastMessage(interaction));
+		expect(buttons.map(button => button.custom_id)).toContain("observeSky");
+		expect(buttons.every(button => button.disabled)).toBe(true);
+	});
+
+	it("accepts the clicks on the telescope button", async () => {
+		const { interaction } = await renderInventory(inventoryData(), OWNER);
+		const { filter } = interaction.collectors[0];
+
+		expect(await filter(fakeClick(interaction.user, "observeSky") as never, new Map() as never)).toBe(true);
+		expect(await filter(fakeClick(interaction.user, "unknown") as never, new Map() as never)).toBe(false);
+	});
+
+	it("asks Core to observe the sky and shows the answer under the inventory", async () => {
+		const { interaction } = await renderInventory(inventoryData(), OWNER);
+		const click = fakeClick(interaction.user, "observeSky");
+		const alreadySent = sentPackets(CommandSkyObservePacketReq).length;
+
+		await clickOn(interaction.collectors[0], click);
+
+		expect(click.deferred).toBe(true);
+		expect(click.messages).toHaveLength(0);
+		const sent = sentPackets(CommandSkyObservePacketReq).slice(alreadySent);
+		expect(sent).toHaveLength(1);
+		expect(sent[0].context.discord?.buttonInteraction).toBe(click.id);
+
+		await dispatch(sent[0].context, makePacket(CommandSkyObservePacketRes, {
+			hasTelescope: true, moonPhase: "newMoon", isNight: true
+		}));
+
+		expect(embedsOf(lastMessage(click))[0].author?.name).toBe("Hero observe le ciel");
+		// The inventory itself is left as it was
+		expect(interaction.messages).toHaveLength(1);
+	});
+
+	it("does not let another player use the telescope", async () => {
+		const { interaction } = await renderInventory(inventoryData(), OWNER);
+		const intruder = fakeClick(fakeUser("Intruder"), "observeSky");
+		const alreadySent = sentPackets(CommandSkyObservePacketReq).length;
+
+		await clickOn(interaction.collectors[0], intruder);
+
+		expect(sentPackets(CommandSkyObservePacketReq)).toHaveLength(alreadySent);
+		expect(embedsOf(lastMessage(intruder))[0].color).toBe(ERROR_COLOR);
+	});
+
+	it("offers no telescope button on the inventory of someone else", async () => {
+		const command = fakeCommand("Hero");
+		await dispatch(command.context, makePacket(CommandInventoryPacketRes, {
+			foundPlayer: true,
+			keycloakId: "Other-keycloak-id",
+			data: inventoryData(),
+			...OWNER
+		}));
+
+		const message = command.interaction.messages[0];
+		expect(componentsOf(message).map(button => button.custom_id)).toEqual(["viewBackup", "viewMaterials", "viewPlants"]);
+		expect(embedsOf(message)[0].fields?.[5].value).toContain(TELESCOPE_LINE);
 	});
 });

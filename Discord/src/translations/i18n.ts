@@ -35,7 +35,7 @@ function getI18nOptions(): i18next.InitOptions<unknown> {
 }
 
 /**
- * Keep preformatted values (e.g. a capped power "~~87~~ 80") intact where a translation applies the number format
+ * Keep preformatted values (e.g. a capped power "80 (🔒 87)") intact where a translation applies the number format
  */
 function formatNumber(value: unknown, lng: string | undefined, options: Intl.NumberFormatOptions): string {
 	return typeof value === "number"
@@ -150,6 +150,26 @@ export class I18nCrownicles {
 			throw new TypeError(`Expected translation array for key "${getTranslationKeyForError(key)}" in language "${options.lng}"`);
 		}
 		return value.map(crowniclesFormat);
+	}
+
+	/**
+	 * Translate a key holding either a single text or a list of texts, and return them all.
+	 * @param key
+	 * @param options
+	 */
+	static tTexts(key: string, options: I18nCrowniclesReturnObjectsOptions): string[] {
+		return Array.isArray(getReturnObjectsTranslation(key, options))
+			? I18nCrownicles.tArray(key, options)
+			: [I18nCrownicles.t(key, options)];
+	}
+
+	/**
+	 * Whether a translation exists for the given key.
+	 * @param key
+	 * @param lng
+	 */
+	static exists(key: string, lng: Language): boolean {
+		return i18next.exists(key, { lng });
 	}
 
 	/**

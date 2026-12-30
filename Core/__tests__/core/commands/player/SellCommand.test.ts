@@ -200,7 +200,7 @@ describe("SellCommand", () => {
 			getItem: () => ({ id: 456 })
 		}, response);
 
-		expect(getSellReactions()[0].price).toBe(63);
+		expect(getSellReactions()[0]).toMatchObject({ price: 63, moneyBlessingBonus: 21 });
 		expect(player.addMoney).toHaveBeenCalledWith(expect.objectContaining({
 			amount: 63,
 			ignoreBlessing: true
@@ -212,7 +212,8 @@ describe("SellCommand", () => {
 					id: 456,
 					category: ItemCategory.WEAPON
 				},
-				price: 63
+				price: 63,
+				moneyBlessingBonus: 21
 			}
 		});
 	});

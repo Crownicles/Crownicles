@@ -2,5 +2,8 @@
   "rarity": 1,
   "rawAttack": 8,
   "type": "leather",
-  "materialCategory": 7
+  "materialCategory": 7,
+  "tags": [
+    "fist"
+  ]
 }

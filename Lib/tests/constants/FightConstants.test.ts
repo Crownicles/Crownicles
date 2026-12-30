@@ -4,21 +4,7 @@ import {LeagueInfoConstants} from "../../src/constants/LeagueInfoConstants";
 import * as path from "node:path";
 import * as fs from "node:fs";
 import {CrowniclesIcons} from "../../src/CrowniclesIcons";
-
-/**
- * Path of a French translation file, found by walking up the tree so it also resolves from the Stryker sandbox
- */
-function frenchLangFile(fileName: string): string {
-	let directory = __dirname;
-	while (!fs.existsSync(path.join(directory, "Lang", "fr"))) {
-		const parent = path.dirname(directory);
-		if (parent === directory) {
-			throw new Error("Lang directory not found");
-		}
-		directory = parent;
-	}
-	return path.join(directory, "Lang", "fr", fileName);
-}
+import {LANG_DIR} from "../translations/langDirectory";
 
 describe("FightConstants PvP rewards", () => {
 	it("scales win rewards progressively from Wood to Royal league", () => {
@@ -42,7 +28,7 @@ describe("FightConstants PvP rewards", () => {
 });
 
 describe("FightConstants fight_actions models.json validation", () => {
-	const modelsPath = frenchLangFile("models.json");
+	const modelsPath = path.join(LANG_DIR, "fr", "models.json");
 	const models = JSON.parse(fs.readFileSync(modelsPath, "utf-8"));
 	const fightActions = models.fight_actions;
 
@@ -108,6 +94,22 @@ describe("FightConstants fight_actions models.json validation", () => {
 		}
 	});
 
+	describe("Attack sentences", () => {
+		for (const locale of fs.readdirSync(LANG_DIR).filter(entry => fs.statSync(path.join(LANG_DIR, entry)).isDirectory())) {
+			it(`${locale} should have an article for each attack name`, () => {
+				const localizedActions = JSON.parse(fs.readFileSync(path.join(LANG_DIR, locale, "models.json"), "utf-8")).fight_actions;
+				const attacksWithoutArticle = Object.keys(localizedActions).filter(id => localizedActions[id].name_one && !localizedActions[id].article);
+				expect(attacksWithoutArticle).toEqual([]);
+			});
+
+			it(`${locale} should never hardcode the article of the attack`, () => {
+				const {attacksResults} = JSON.parse(fs.readFileSync(path.join(LANG_DIR, locale, "commands.json"), "utf-8")).fight.actions;
+				const sentencesWithoutArticle = (Object.values(attacksResults).flat() as string[]).filter(sentence => !sentence.includes("{{article}}"));
+				expect(sentencesWithoutArticle).toEqual([]);
+			});
+		}
+	});
+
 	describe("ALTERATION actions", () => {
 		const ids = Object.values(FightConstants.FIGHT_ACTIONS.ALTERATION);
 		const noNameExceptions = new Set([
@@ -130,7 +132,7 @@ describe("FightConstants fight_actions models.json validation", () => {
 	});
 
 	describe("PLAYER and MONSTER actions have infoFight event entries", () => {
-		const smallEventsPath = frenchLangFile("smallEvents.json");
+		const smallEventsPath = path.join(LANG_DIR, "fr", "smallEvents.json");
 		const smallEvents = JSON.parse(fs.readFileSync(smallEventsPath, "utf-8"));
 		const infoFightActions = smallEvents.infoFight.fightActions;
 

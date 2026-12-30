@@ -16,7 +16,7 @@ describe("bonus guild PVE island small event", () => {
 	const player = {
 		guildId: 1,
 		hasAGuild: vi.fn().mockReturnValue(true),
-		addHealth: vi.fn().mockResolvedValue(true),
+		addHealth: vi.fn().mockResolvedValue({ applied: -8 }),
 		save: vi.fn().mockResolvedValue(undefined)
 	};
 
@@ -54,6 +54,7 @@ describe("bonus guild PVE island small event", () => {
 		expect(player.addHealth).toHaveBeenCalledWith(expect.objectContaining({ amount: -5 }));
 		expect(response).toContainEqual(expect.objectContaining({
 			result: SmallEventBonusGuildPVEIslandResultType.LOSE,
+			amount: 8,
 			emoteKey: SmallEventBonusGuildPVEIslandEmote.LOST_HEALTH
 		}));
 	});

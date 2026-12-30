@@ -5,7 +5,7 @@ import {
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import {
-	CommandDrinkPacketReq, CommandDrinkPacketRes
+	CommandDrinkPacketReq, CommandDrinkPacketRes, HealthPotionRelief
 } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 import { DiscordCache } from "../../bot/DiscordCache";
 import i18n from "../../translations/i18n";
@@ -17,9 +17,16 @@ import {
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { DiscordCollectorUtils } from "../../utils/DiscordCollectorUtils";
 import { ReactionCollectorDrinkReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorDrink";
-import { minutesDisplayIntl } from "../../../../Lib/src/utils/TimeUtils";
+import {
+	minutesDisplayIntl, printTimeBeforeDate
+} from "../../../../Lib/src/utils/TimeUtils";
 import { ReactionCollectorReturnTypeOrNull } from "../../packetHandlers/handlers/ReactionCollectorHandlers";
-import { escapeUsername } from "../../utils/StringUtils";
+import {
+	escapeUsername, StringUtils
+} from "../../utils/StringUtils";
+import {
+	formatActionAffection, formatHealthShare
+} from "../../utils/AlterationDisplayUtils";
 import {
 	ActionRowBuilder,
 	parseEmoji,
@@ -34,7 +41,7 @@ import { MessagesUtils } from "../../utils/MessagesUtils";
 import {
 	ItemConstants, ItemNature
 } from "../../../../Lib/src/constants/ItemConstants";
-import { SupportItemDetails } from "../../../../Lib/src/types/SupportItemDetails";
+import { Language } from "../../../../Lib/src/Language";
 
 /**
  * Get the daily bonus packet to send to the server
@@ -43,6 +50,32 @@ import { SupportItemDetails } from "../../../../Lib/src/types/SupportItemDetails
 async function getPacket(interaction: CrowniclesInteraction): Promise<CommandDrinkPacketReq> {
 	await interaction.deferReply();
 	return makePacket(CommandDrinkPacketReq, {});
+}
+
+function drinkChoiceDescription(choice: ReactionCollectorDrinkReaction, lng: Language): string {
+	const { cure } = choice;
+	if (!cure) {
+		return DiscordItemUtils.getPotionNatureDisplay(choice.potion, lng);
+	}
+	const affection = i18n.t(`models:alterations.names.${cure.affectionId}`, { lng });
+	return cure.remainingAffectionId
+		? i18n.t("commands:drink.previewPartial", {
+			lng, affection, remaining: i18n.t(`models:alterations.names.${cure.remainingAffectionId}`, { lng })
+		})
+		: i18n.t("commands:drink.previewFull", {
+			lng, affection
+		});
+}
+
+function drinkChoiceName(choice: ReactionCollectorDrinkReaction, lng: Language): string {
+	const name = DisplayUtils.getSimpleItemName({
+		id: choice.potion.id, category: choice.potion.itemCategory
+	}, lng);
+	return choice.cure
+		? i18n.t("commands:drink.doses", {
+			lng, name, count: choice.cure.doses
+		})
+		: name;
 }
 
 export async function drinkAcceptCollector(context: PacketContext, packet: ReactionCollectorCreationPacket): Promise<ReactionCollectorReturnTypeOrNull> {
@@ -56,6 +89,7 @@ export async function drinkAcceptCollector(context: PacketContext, packet: React
 	const refuseReactionIndex = packet.reactions.findIndex(r => r.type === ReactionCollectorRefuseReaction.name);
 
 	if (potions.length === 1) {
+		const [choice] = potions;
 		const embed = new CrowniclesEmbed()
 			.formatAuthor(
 				i18n.t("commands:drink.collectorTitleOneObject", {
@@ -64,10 +98,12 @@ export async function drinkAcceptCollector(context: PacketContext, packet: React
 				}),
 				interaction.user
 			)
-			.setDescription(i18n.t("commands:drink.collectorDescOneObject", {
-				lng,
-				object: DisplayUtils.getItemDisplayWithStats(potions[0].potion, lng)
-			}));
+			.setDescription(choice.cure
+				? StringUtils.joinLines([drinkChoiceName(choice, lng), drinkChoiceDescription(choice, lng)])
+				: i18n.t("commands:drink.collectorDescOneObject", {
+					lng,
+					object: DisplayUtils.getItemDisplayWithStats(choice.potion, lng)
+				}));
 
 		return await DiscordCollectorUtils.createAcceptRefuseCollector(interaction, embed, packet, context, {
 			indexes: {
@@ -96,16 +132,9 @@ export async function drinkAcceptCollector(context: PacketContext, packet: React
 					id: reaction.potion.id,
 					category: reaction.potion.itemCategory
 				}))
-				.setLabel(DisplayUtils.getSimpleItemName({
-					id: reaction.potion.id,
-					category: reaction.potion.itemCategory
-				}, lng))
+				.setLabel(drinkChoiceName(reaction, lng))
 				.setValue(i.toString(10))
-				.setDescription(DiscordItemUtils.getPotionNatureDisplay(
-					(reaction.potion as SupportItemDetails)!.nature,
-					(reaction.potion as SupportItemDetails)!.power,
-					lng
-				))),
+				.setDescription(drinkChoiceDescription(reaction, lng))),
 			new StringSelectMenuOptionBuilder()
 				.setEmoji(parseEmoji(CrowniclesIcons.collectors.refuse)!)
 				.setLabel(i18n.t("commands:drink.collectorRefuseOption", { lng }))
@@ -154,6 +183,47 @@ export async function drinkAcceptCollector(context: PacketContext, packet: React
 	return [selectCollector];
 }
 
+/**
+ * The description of a drink: a remedy, a potion without effect or the effect of the potion
+ */
+function getDrinkDescriptionKey(packet: CommandDrinkPacketRes): string {
+	if (packet.itemNature === ItemNature.REMEDY) {
+		return "descriptionRemedy";
+	}
+	return packet.itemNature === ItemNature.NONE ? "descriptionNoBonus" : "description";
+}
+
+function formatDrinkEffect(packet: CommandDrinkPacketRes, lng: Language): string {
+	if (packet.healthAffectionShare) {
+		return formatHealthShare({
+			...packet.healthAffectionShare, affected: packet.value
+		}, lng);
+	}
+	return i18n.t(`commands:drink.${getDrinkDescriptionKey(packet)}`, {
+		...packet.remedyDoses ? { count: packet.remedyDoses } : {},
+		value: packet.itemNature === ItemNature.TIME_SPEEDUP ? minutesDisplayIntl(packet.value, lng) : packet.value,
+		nature: ItemConstants.NATURE_ID_TO_NAME[packet.itemNature],
+		lng
+	});
+}
+
+function formatDrinkRelief(relief: HealthPotionRelief, lng: Language, mentionedId?: string): string {
+	const duration = minutesDisplayIntl(relief.minutesSaved, lng);
+	if ("ended" in relief) {
+		return i18n.t("commands:drink.reliefEnded", {
+			lng, duration, affectionId: relief.id
+		});
+	}
+	if (mentionedId === relief.id && relief.endTime > Date.now()) {
+		return i18n.t("commands:drink.reliefTimer", {
+			lng, duration, time: printTimeBeforeDate(relief.endTime)
+		});
+	}
+	return i18n.t("commands:drink.relief", {
+		lng, duration, affection: formatActionAffection(relief, lng)
+	});
+}
+
 export async function handleDrinkConsumePotion(context: PacketContext, packet: CommandDrinkPacketRes): Promise<void> {
 	const interaction = MessagesUtils.getCurrentInteraction(context);
 	if (!interaction) {
@@ -161,21 +231,18 @@ export async function handleDrinkConsumePotion(context: PacketContext, packet: C
 	}
 	const lng = context.discord!.language;
 
-	const keyDesc = packet.value === ItemNature.NONE ? "descriptionNoBonus" : "description";
+	const isRemedy = packet.itemNature === ItemNature.REMEDY;
 	await interaction.editReply({
 		embeds: [
 			new CrowniclesEmbed()
-				.formatAuthor(i18n.t("commands:drink.title", {
+				.formatAuthor(i18n.t(isRemedy ? "commands:drink.titleRemedy" : "commands:drink.title", {
 					pseudo: escapeUsername(interaction.user.displayName),
 					lng
 				}), interaction.user)
-				.setDescription(
-					i18n.t(`commands:drink.${keyDesc}`, {
-						value: packet.itemNature === ItemNature.TIME_SPEEDUP ? minutesDisplayIntl(packet.value, lng) : packet.value,
-						nature: ItemConstants.NATURE_ID_TO_NAME[packet.itemNature],
-						lng
-					})
-				)
+				.setDescription(StringUtils.joinLines([
+					formatDrinkEffect(packet, lng),
+					packet.relief && formatDrinkRelief(packet.relief, lng, packet.healthAffectionShare?.affectionId)
+				]))
 		]
 	});
 }

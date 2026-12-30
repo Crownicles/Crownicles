@@ -4,5 +4,6 @@
     "plains"
   ],
   "canBeGoToPlaceMissionDestination": false,
-  "attribute": "king_castle"
+  "attribute": "king_castle",
+  "auroraBand": "continent"
 }

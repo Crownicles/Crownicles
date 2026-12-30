@@ -1,4 +1,7 @@
 export abstract class InventoryConstants {
+	// Outside the equipped (0) and ordinary reserve (> 0) slots, even when capacity changes.
+	static readonly REMEDY_POCKET = -1;
+
 	static readonly POTION_DEFAULT_ID = 0;
 
 	static readonly OBJECT_DEFAULT_ID = 0;

@@ -20,6 +20,7 @@ import { Guild } from "../database/game/models/Guild";
 import { LockedRowNotFoundError } from "../../../../Lib/src/locks/withLockedEntities";
 import { runAfterCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { applySmallEventDamageUnderLock } from "./eventDamage";
 
 enum Outcome {
 	EXPERIENCE = "experience",
@@ -100,8 +101,9 @@ async function manageGuildReward(response: CrowniclesPacket[], guildId: number, 
 	}
 }
 
-async function manageClassicReward(response: CrowniclesPacket[], player: Player, amount: number, rewardKind: Outcome): Promise<void> {
+async function manageClassicReward(response: CrowniclesPacket[], player: Player, packet: SmallEventBonusGuildPVEIslandPacket, rewardKind: Outcome): Promise<void> {
 	const reason = NumberChangeReason.SMALL_EVENT;
+	const { amount } = packet;
 	switch (rewardKind) {
 		case Outcome.MONEY:
 			await player.addMoney({
@@ -111,11 +113,7 @@ async function manageClassicReward(response: CrowniclesPacket[], player: Player,
 			});
 			break;
 		case Outcome.LIFE:
-			await player.addHealth({
-				amount: -amount,
-				response,
-				reason
-			});
+			packet.amount = await applySmallEventDamageUnderLock(player, response, packet, amount);
 			break;
 		case Outcome.EXPERIENCE:
 			await player.addExperience({
@@ -145,7 +143,7 @@ async function applyPossibility(
 		await runAfterCommit(() => manageGuildReward(response, guildId, packet));
 		return;
 	}
-	await manageClassicReward(response, player, packet.amount, rewardKind);
+	await manageClassicReward(response, player, packet, rewardKind);
 	await player.save();
 }
 

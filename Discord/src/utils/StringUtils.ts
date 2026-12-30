@@ -26,7 +26,14 @@ export abstract class StringUtils {
 			lng,
 			...remainingReplacements
 		});
-		return intros[Math.floor(Math.random() * intros.length)];
+		return StringUtils.pickRandom(intros);
+	}
+
+	/**
+	 * Pick one of the given texts
+	 */
+	static pickRandom(texts: readonly string[]): string {
+		return texts[Math.floor(Math.random() * texts.length)];
 	}
 
 	static capitalizeFirstLetter(str: string): string {

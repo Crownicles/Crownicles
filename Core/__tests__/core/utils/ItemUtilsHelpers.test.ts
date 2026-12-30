@@ -10,7 +10,8 @@ import {
 	giveRandomItem,
 	getItemValue,
 	haveRarityOrMore,
-	sortPlayerItemList
+	sortPlayerItemList,
+	updateHaveItemRarityMission
 } from "../../../src/core/utils/ItemUtils";
 import InventorySlot, { InventorySlots } from "../../../src/core/database/game/models/InventorySlot";
 import Player from "../../../src/core/database/game/models/Player";
@@ -32,8 +33,16 @@ import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants"
 import {
 	CrowniclesPacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
-import { CommandDrinkPacketRes } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
+import {
+	CommandDrinkCancelDrink, CommandDrinkPacketRes
+} from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
+import { COOKED_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+
+vi.mock("../../../src/core/alterations/PlayerAlterations", () => ({
+	runUnderAlterationsLock: (player: Player, apply: (locked: Player) => Promise<void>) => apply(player),
+	easeAffectionUnderLock: vi.fn()
+}));
 
 vi.mock("../../../src/core/missions/MissionsController", () => ({
 	MissionsController: { update: vi.fn().mockResolvedValue(undefined) }
@@ -157,6 +166,41 @@ describe("ItemUtils helpers", () => {
 		it("should be false when every item has a lower rarity", () => {
 			expect(haveRarityOrMore(slots, ItemRarity.LEGENDARY)).toBe(false);
 		});
+
+		it("should not count a remedy, whatever its rarity", () => {
+			const balm = slot({
+				itemCategory: ItemCategory.POTION,
+				isPotion: true,
+				item: PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.HEALING_BALM)
+			});
+
+			expect(haveRarityOrMore([balm], ItemRarity.EPIC)).toBe(false);
+		});
+	});
+
+	describe("updateHaveItemRarityMission", () => {
+		afterEach(() => {
+			vi.restoreAllMocks();
+		});
+
+		it("should update the mission with the best rarity owned, remedies left aside", async () => {
+			vi.spyOn(InventorySlots, "getOfPlayer").mockResolvedValue([
+				slot({ item: firstItemOfRarity(ItemCategory.WEAPON, ItemRarity.RARE) }),
+				slot({
+					itemCategory: ItemCategory.POTION,
+					isPotion: true,
+					item: PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.HERBAL_TEA)
+				})
+			]);
+			const player = { id: 1 } as Player;
+
+			await updateHaveItemRarityMission(player, []);
+
+			expect(MissionsController.update).toHaveBeenCalledWith(player, [], {
+				missionId: "haveItemRarity",
+				params: { rarity: ItemRarity.RARE }
+			});
+		});
 	});
 
 	describe("getItemByIdAndCategory", () => {
@@ -258,9 +302,12 @@ describe("ItemUtils helpers", () => {
 		beforeEach(() => {
 			// Only the stat mutators the potion effects call
 			player = {
-				addHealth: vi.fn().mockResolvedValue(undefined),
-				addEnergy: vi.fn()
+				id: 7,
+				addHealth: vi.fn().mockResolvedValue({ applied: 25 }),
+				addEnergy: vi.fn(),
+				save: vi.fn()
 			} as unknown as Player;
+			vi.spyOn(InventorySlots, "getPlayerActiveObjects").mockResolvedValue(activeObjects);
 		});
 
 		afterEach(() => {
@@ -279,7 +326,7 @@ describe("ItemUtils helpers", () => {
 		it("should announce the drunk potion", async () => {
 			const response: CrowniclesPacket[] = [];
 
-			await consumePotion(response, potion(ItemNature.HEALTH, 25), player, activeObjects);
+			await consumePotion(response, potion(ItemNature.HEALTH, 25), player);
 
 			expect(response).toHaveLength(1);
 			expect(response[0]).toBeInstanceOf(CommandDrinkPacketRes);
@@ -292,16 +339,16 @@ describe("ItemUtils helpers", () => {
 			vi.spyOn(BlessingManager.getInstance(), "getHealthPotionMultiplier").mockReturnValue(2);
 			const response: CrowniclesPacket[] = [];
 
-			await consumePotion(response, potion(ItemNature.HEALTH, 25), player, activeObjects);
+			await consumePotion(response, potion(ItemNature.HEALTH, 25), player);
 
 			expect(player.addHealth).toHaveBeenCalledWith({
-				amount: 50, response, reason: NumberChangeReason.DRINK
+				amount: 50, response, reason: NumberChangeReason.DRINK, inlineAffectionShare: true
 			});
 			expect(player.addEnergy).not.toHaveBeenCalled();
 		});
 
 		it("should give energy for an energy potion", async () => {
-			await consumePotion([], potion(ItemNature.ENERGY, 40), player, activeObjects);
+			await consumePotion([], potion(ItemNature.ENERGY, 40), player);
 
 			expect(player.addEnergy).toHaveBeenCalledWith(40, NumberChangeReason.DRINK, activeObjects);
 			expect(player.addHealth).not.toHaveBeenCalled();
@@ -310,15 +357,33 @@ describe("ItemUtils helpers", () => {
 		it("should advance the travel time for a time speedup potion", async () => {
 			const timeTravel = vi.spyOn(TravelTime, "timeTravel").mockResolvedValue(undefined);
 
-			await consumePotion([], potion(ItemNature.TIME_SPEEDUP, 30), player, activeObjects);
+			await consumePotion([], potion(ItemNature.TIME_SPEEDUP, 30), player);
 
 			expect(timeTravel).toHaveBeenCalledWith(player, 30, NumberChangeReason.DRINK);
+		});
+
+		it.each([
+			["left its slot", false, true],
+			["cannot be drunk anymore", true, false]
+		])("should refuse a stored time potion which %s since the choice", async (_reason, held, canShorten) => {
+			vi.spyOn(InventorySlots, "removePotionIfHeld").mockResolvedValue(held);
+			const timeTravel = vi.spyOn(TravelTime, "timeTravel").mockResolvedValue(undefined);
+			Object.assign(player, {
+				insideCity: false, canShortenActivityWithTimePotion: () => canShorten
+			});
+			const response: CrowniclesPacket[] = [];
+
+			await consumePotion(response, potion(ItemNature.TIME_SPEEDUP, 30), player, 2);
+
+			expect(response).toEqual([expect.any(CommandDrinkCancelDrink)]);
+			expect(timeTravel).not.toHaveBeenCalled();
+			expect(player.save).not.toHaveBeenCalled();
 		});
 
 		it("should have no effect for a potion without effect", async () => {
 			const timeTravel = vi.spyOn(TravelTime, "timeTravel").mockResolvedValue(undefined);
 
-			await consumePotion([], potion(ItemNature.NONE, 30), player, activeObjects);
+			await consumePotion([], potion(ItemNature.NONE, 30), player);
 
 			expect(player.addHealth).not.toHaveBeenCalled();
 			expect(player.addEnergy).not.toHaveBeenCalled();
@@ -382,6 +447,19 @@ describe("ItemUtils helpers", () => {
 					missionId: "drinkPotionRarity", params: { rarity: ItemRarity.COMMON }
 				},
 				{ missionId: "drinkEnergyPotion" },
+				{
+					missionId: "havePotions", count: 2, set: true
+				}
+			]);
+		});
+
+		it("should not update the rarity mission for a remedy", async () => {
+			const herbalTea = PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.HERBAL_TEA) as Potion;
+
+			await checkDrinkPotionMissions([], player, herbalTea, inventory);
+
+			expect(missionUpdates()).toEqual([
+				{ missionId: "drinkPotion" },
 				{
 					missionId: "havePotions", count: 2, set: true
 				}

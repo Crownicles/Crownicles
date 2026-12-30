@@ -29,6 +29,7 @@ import { GuildStatusChangeNotificationPacket } from "../../../../Lib/src/packets
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Outcome of the in-lock leave-flow body. Lets the outer caller
@@ -311,6 +312,7 @@ function endCallback(player: Player): EndCallback {
 }
 export default class GuildLeaveCommand {
 	@commandRequires(CommandGuildLeavePacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: GuildConstants.REQUIRED_LEVEL,

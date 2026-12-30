@@ -61,6 +61,9 @@ import { MapLocationConstants } from "../../../../Lib/src/constants/MapLocationC
 import {
 	getPlantReceiverLockKeys, givePlantsToPlayer
 } from "../utils/PlantDeliveryUtils";
+import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
+import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import { isNight } from "../sky/SkyNights";
 
 function makeGardenerPacket(packet: Partial<SmallEventGardenerPacket> & Pick<SmallEventGardenerPacket, "interactionName" | "conditionKey">): SmallEventGardenerPacket {
 	return {
@@ -82,15 +85,6 @@ function makeGardenerPacket(packet: Partial<SmallEventGardenerPacket> & Pick<Sma
 }
 
 type GardenerPlantGift = Extract<GardenerConsolation, { plantId: PlantId }>;
-
-function getGameHour(): number {
-	return new Date().getHours();
-}
-
-function isNight(): boolean {
-	const hour = getGameHour();
-	return hour >= PlantConstants.NIGHT_THRESHOLDS.EVENING || hour < PlantConstants.NIGHT_THRESHOLDS.MORNING;
-}
 
 function isOnGardenerMapLink(mapLinkId: number): boolean {
 	const link = MapLinkDataController.instance.getById(mapLinkId);
@@ -196,7 +190,7 @@ const INN_NIGHT_FAVOR: SeedFavor = {
 
 const NIGHT_FAVOR: SeedFavor = {
 	conditionKey: SEED_CONDITION_SUCCESS.NIGHT,
-	isGranted: isNight
+	isGranted: () => isNight(new Date())
 };
 
 /**
@@ -393,6 +387,27 @@ async function giveSeedToPlayer(response: CrowniclesPacket[], player: Player, se
 	});
 }
 
+/**
+ * Sell the seed the player accepted to pay for, when they can pay it with money that is not frozen by a debt
+ */
+async function buySeedUnderLock(lockedPlayer: Locked<Player>, seedId: PlantId, response: CrowniclesPacket[]): Promise<void> {
+	if (refuseSpendingWhileInDebt(lockedPlayer, response)) {
+		return;
+	}
+	if (lockedPlayer.money >= PlantConstants.SEED_COSTS[seedId]) {
+		const packet = await giveSeedToPlayer(response, lockedPlayer, seedId, SEED_CONDITION_SUCCESS.PAID_ACCEPTED);
+		response.push(makePacket(SmallEventGardenerPacket, packet));
+		return;
+	}
+	response.push(makePacket(SmallEventGardenerPacket, {
+		interactionName: GARDENER_INTERACTIONS.ADVICE,
+		plantId: seedId,
+		materialId: 0,
+		cost: 0,
+		conditionKey: SEED_CONDITION_FAILURE.NEED_MONEY
+	}));
+}
+
 function getPaidSeedEndCallback(player: Player, seedId: PlantId): EndCallback {
 	return async (collector, response): Promise<void> => {
 		BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.GARDENER_SMALL_EVENT);
@@ -400,20 +415,7 @@ function getPaidSeedEndCallback(player: Player, seedId: PlantId): EndCallback {
 			const reaction = collector.getFirstReaction();
 
 			if (reaction && reaction.reaction.type === ReactionCollectorAcceptReaction.name) {
-				const cost = PlantConstants.SEED_COSTS[seedId];
-				if (lockedPlayer.money >= cost) {
-					const packet = await giveSeedToPlayer(response, lockedPlayer, seedId, SEED_CONDITION_SUCCESS.PAID_ACCEPTED);
-					response.push(makePacket(SmallEventGardenerPacket, packet));
-				}
-				else {
-					response.push(makePacket(SmallEventGardenerPacket, {
-						interactionName: GARDENER_INTERACTIONS.ADVICE,
-						plantId: seedId,
-						materialId: 0,
-						cost: 0,
-						conditionKey: SEED_CONDITION_FAILURE.NEED_MONEY
-					}));
-				}
+				await buySeedUnderLock(lockedPlayer, seedId, response);
 			}
 			else {
 				response.push(makePacket(SmallEventGardenerPacket, {

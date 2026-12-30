@@ -13,9 +13,11 @@ import Player from "../../core/database/game/models/Player";
 import { LogsFightHistoryRequests } from "../../core/database/logs/requests/LogsFightHistoryRequests";
 import { getKingGuardFightStats } from "../../core/fights/kingGuards/KingGuardStats";
 import { MissionsController } from "../../core/missions/MissionsController";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class FightHistoryCommand {
 	@commandRequires(CommandFightHistoryPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE,

@@ -107,11 +107,12 @@ export function createCityReactionAction(params: CityMenuParams, reaction: CityM
 	return async (componentInteraction): Promise<void> => {
 		await DiscordCollectorUtils.deferReply(componentInteraction);
 		const reactionIndex = params.packet.reactions.findIndex(reaction.isMatching);
-		if (reactionIndex === -1) {
-			CrowniclesLogger.error(reaction.notFoundError);
+		const { keycloakId } = params.context;
+		if (reactionIndex === -1 || !keycloakId) {
+			CrowniclesLogger.error(keycloakId ? reaction.notFoundError : "Missing player in the city collector");
 			await componentInteraction.deleteReply();
 			return;
 		}
-		DiscordCollectorUtils.sendReaction(params.packet, params.context, params.context.keycloakId!, componentInteraction, reactionIndex);
+		DiscordCollectorUtils.sendReaction(params.packet, params.context, keycloakId, componentInteraction, reactionIndex);
 	};
 }

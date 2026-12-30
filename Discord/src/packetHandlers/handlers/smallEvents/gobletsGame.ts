@@ -9,6 +9,9 @@ import {
 } from "../../../../../Lib/src/packets/smallEvents/SmallEventGobletsGamePacket";
 import { RandomUtils } from "../../../../../Lib/src/utils/RandomUtils";
 import { CrowniclesEmbed } from "../../../messages/CrowniclesEmbed";
+import {
+	formatDamage, withDamageCause
+} from "../../../utils/AlterationDisplayUtils";
 
 export default class GobletsGameSmallEventHandler {
 	@packetHandler(SmallEventGobletsGamePacket)
@@ -29,6 +32,11 @@ export default class GobletsGameSmallEventHandler {
 
 		const goblet = packet.goblet ?? RandomUtils.crowniclesRandom.pick(Object.keys(CrowniclesIcons.goblets));
 		const gobletEmote = CrowniclesIcons.goblets[goblet] ?? "";
+		const story = i18n.t(resultKey, {
+			lng,
+			quantity: packet.malus === SmallEventGobletsGameMalus.TIME ? i18n.formatDuration(packet.value, lng) : formatDamage(packet.value, packet.extraDamage, lng),
+			goblet
+		});
 
 		await interaction.followUp({
 			embeds: [
@@ -40,13 +48,7 @@ export default class GobletsGameSmallEventHandler {
 						}),
 						interaction.user
 					)
-					.setDescription(
-						`${gobletEmote} ${i18n.t(resultKey, {
-							lng,
-							quantity: packet.malus === SmallEventGobletsGameMalus.TIME ? i18n.formatDuration(packet.value, lng) : packet.value,
-							goblet
-						})}`
-					)
+					.setDescription(withDamageCause(`${gobletEmote} ${story}`, packet.extraDamage, lng))
 			]
 		});
 	}

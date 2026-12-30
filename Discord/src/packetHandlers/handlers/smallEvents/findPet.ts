@@ -2,10 +2,12 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import { SmallEventFindPetPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventFindPetPacket";
 import { PetUtils } from "../../../utils/PetUtils";
+import { DisplayUtils } from "../../../utils/DisplayUtils";
 
 export default class FindPetSmallEventHandler {
 	@packetHandler(SmallEventFindPetPacket)
@@ -26,12 +28,13 @@ export default class FindPetSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"findPet",
-					getRandomSmallEventIntro(lng)
-					+ StringUtils.getRandomTranslation(
+					getRandomSmallEventIntro(lng, packet.sceneries)
+					+ getRandomSmallEventText(
 						`smallEvents:findPet.${translationKey}`,
 						lng,
+						packet.sceneries,
 						{
-							context: packet.petSex,
+							context: DisplayUtils.getPetNameGender(lng, packet.petTypeID, packet.petSex).short,
 							pet: PetUtils.petToShortString(lng, undefined, packet.petTypeID, packet.petSex)
 						}
 					),

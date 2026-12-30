@@ -1,6 +1,6 @@
 {
   "name": "crownicles_discord_middleware",
-  "version": "6.2.1",
+  "version": "7.0.0",
   "description": "Discord middleware package of Crownicles",
   "main": "src/index.js",
   "packageManager": "pnpm@10.34.3+sha512.f2c531b08829d7be7f03c90addc266615f9c5477463e4bf1d275cb263ce9ea57cf0d5599110d94649a9bb3fed9f0b5efcea74a7016b61532a24cb9ad87860c1d",
@@ -22,7 +22,6 @@
     "interface": "i18next-resources-for-ts interface -i ../Lang/en -o ./src/@types/resources.d.ts"
   },
   "dependencies": {
-    "@discordjs/builders": "1.14.1",
     "@types/express": "5.0.6",
     "@types/node": "26.2.0",
     "archiver": "8.0.0",

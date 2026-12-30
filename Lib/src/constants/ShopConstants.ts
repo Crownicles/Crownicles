@@ -1,14 +1,6 @@
 export abstract class ShopConstants {
 	static readonly RANDOM_ITEM_PRICE = 350;
 
-	static readonly ALTERATION_HEAL_BASE_PRICE = 510;
-
-	static readonly MAX_REDUCTION_TIME = 90; // Minutes
-
-	static readonly MIN_REDUCTION_TIME = 15; // Minutes
-
-	static readonly MAX_PRICE_REDUCTION_DIVISOR = 5;
-
 	static readonly MAX_DAILY_POTION_BUYOUTS = 5;
 
 	static readonly FULL_REGEN_PRICE = 3000;
@@ -60,7 +52,56 @@ export abstract class ShopConstants {
 		UNCOMMON_PROBABILITY: 0.3,
 		COMMON_PROBABILITY: 0.6
 	};
+
+	/**
+	 * The apothecary charges a few hours of income according to a fixed merchant tier, independent of
+	 * recipe difficulty, so that cooking stays the cheaper way and the purchase is a sink of money.
+	 * The price follows the income of the level so that a remedy weighs as much on a veteran as on a beginner: a fixed
+	 * price would be out of reach of the first or nothing to the second. In the game, the price shows the rank of the
+	 * customer, and the renowned adventurers of Boug-Coton insist on paying the highest one
+	 */
+	static readonly APOTHECARY = {
+		// Money a regular player earns per day at these levels, measured for the debt cap of the death rework (#5189)
+		DAILY_INCOME: {
+			LOW: {
+				LEVEL: 50,
+				MONEY: 700
+			},
+			HIGH: {
+				LEVEL: 110,
+				MONEY: 4100
+			}
+		},
+
+		// The customers are served at the newcomer rank below the low income level, then as adventurers, as veterans from this level, and as renowned adventurers from the high income level
+		VETERAN_RANK_LEVEL: 80,
+		BASE_HOURS_OF_INCOME: 4.5,
+		HOURS_OF_INCOME_PER_RECIPE_LEVEL: 0.75,
+		PRICE_ROUNDING: 50
+	};
 }
+
+/**
+ * Rank the apothecary serves a customer at, shown with the price of the remedies
+ */
+export const APOTHECARY_CUSTOMER_RANKS = {
+	NEWCOMER: "newcomer",
+	ADVENTURER: "adventurer",
+	VETERAN: "veteran",
+	RENOWNED: "renowned"
+} as const;
+
+export type ApothecaryCustomerRank = typeof APOTHECARY_CUSTOMER_RANKS[keyof typeof APOTHECARY_CUSTOMER_RANKS];
+
+/**
+ * Remedies the apothecary sells a customer per week at most, by rank: the renowned adventurers buy as many as they want
+ */
+export const APOTHECARY_WEEKLY_LIMITS: Readonly<Record<ApothecaryCustomerRank, number>> = {
+	[APOTHECARY_CUSTOMER_RANKS.NEWCOMER]: 2,
+	[APOTHECARY_CUSTOMER_RANKS.ADVENTURER]: 3,
+	[APOTHECARY_CUSTOMER_RANKS.VETERAN]: 4,
+	[APOTHECARY_CUSTOMER_RANKS.RENOWNED]: Number.POSITIVE_INFINITY
+};
 
 export enum ShopCurrency {
 	MONEY = "money",

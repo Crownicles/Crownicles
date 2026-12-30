@@ -17,17 +17,75 @@ import {
 	datesAreOnSameDay, dateToMs, daysToMilliseconds, getTodayMidnight, getTomorrowMidnight, hoursToMilliseconds, millisecondsToDays, millisecondsToHours, minutesToMilliseconds, msDiff, nowMs
 } from "../../../../Lib/src/utils/TimeUtils";
 import {
-	asHours, asMinutes
+	asHours, asMinutes, Day
 } from "../../../../Lib/src/types/TimeTypes";
-import { PlayerMissionsInfo } from "../database/game/models/PlayerMissionsInfo";
-import { Op } from "sequelize";
-import { DailyMissions } from "../database/game/models/DailyMission";
+import {
+	PlayerMissionsInfo, PlayerMissionsInfos
+} from "../database/game/models/PlayerMissionsInfo";
+import {
+	Op, Transaction
+} from "sequelize";
+import {
+	DailyMission, DailyMissions
+} from "../database/game/models/DailyMission";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import { Players } from "../database/game/models/Player";
+import {
+	Player, Players
+} from "../database/game/models/Player";
+import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { SkyAsteroid } from "../../../../Lib/src/types/SkyEvent";
+import { grazerPoolShare } from "../sky/SkyPlanning";
+import { scheduleAfterCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
+import {
+	getCurrentTransaction, MissingLockContextError
+} from "../../../../Lib/src/locks/CLSNamespace";
+import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 
 const FORCED_BLESSING_DURATION_HOURS = asHours(12);
+
+/**
+ * What fills the pool
+ */
+type PoolShare = {
+	amount: number;
+
+	/** Keycloak ID of the player giving it, or what triggers the blessing when nobody does */
+	contributor: string;
+};
+
+/**
+ * Money a player gives to the Echo Stones
+ */
+type Offering = PoolShare & {
+
+	/** Times the money weighs in the pool, more than once while a grazer makes the Echo Stones vibrate */
+	weight?: number;
+};
+
+/**
+ * Who triggered a blessing, and whether they had completed their daily mission by then
+ */
+type BlessingTrigger = {
+	keycloakId: string;
+	hadCompletedMission: boolean;
+};
+
+/** Total amount given by each player (keycloakId -> amount) */
+type Contributions = Map<string, number>;
+
+type ContributionsChange = (contributions: Contributions) => void;
+
+/**
+ * The pool as a transaction changes it. Nobody else sees it before the commit, and a rollback forgets it
+ */
+type ChangingPool = {
+	rank: number; // Order in which the change took the lock of the pool
+	blessing: Locked<GlobalBlessing>;
+	contributions: Contributions;
+	contributionsChanges: ContributionsChange[];
+};
 
 /**
  * Singleton manager for global blessing state.
@@ -36,13 +94,22 @@ const FORCED_BLESSING_DURATION_HOURS = asHours(12);
 export class BlessingManager {
 	private static instance: BlessingManager;
 
-	private cachedBlessing: GlobalBlessing | null = null;
+	/** Last committed state of the pool */
+	private committedBlessing: GlobalBlessing | null = null;
 
 	/**
-	 * In-memory tracker of contributions per player (keycloakId -> total amount)
-	 * for the current pool cycle. Resets when a blessing is triggered or pool expires.
+	 * In-memory tracker of the committed contributions for the current pool cycle.
+	 * Resets when a blessing is triggered or pool expires.
 	 */
-	private contributionsTracker: Map<string, number> = new Map();
+	private committedContributions: Contributions = new Map();
+
+	/** Rank of the last change which took the lock of the pool */
+	private lastRank = 0;
+
+	/** Rank of the change which left the pool in its last committed state */
+	private committedRank = 0;
+
+	private readonly changingPools = new WeakMap<Transaction, ChangingPool>();
 
 	private expiryInterval: ReturnType<typeof setInterval> | null = null;
 
@@ -54,10 +121,75 @@ export class BlessingManager {
 	}
 
 	/**
+	 * The pool the current transaction is changing, if any
+	 */
+	private get changingPool(): ChangingPool | undefined {
+		const transaction = getCurrentTransaction();
+		return transaction && this.changingPools.get(transaction);
+	}
+
+	private get cachedBlessing(): GlobalBlessing | null {
+		return this.changingPool?.blessing ?? this.committedBlessing;
+	}
+
+	private get contributionsTracker(): Contributions {
+		return this.changingPool?.contributions ?? this.committedContributions;
+	}
+
+	/**
+	 * Change the pool under the lock of its row, which every change must go through: the change starts from the last
+	 * committed pool, and the others only see it once it is committed
+	 * @param change - Everything it does commits, or rolls back, along with the pool
+	 */
+	async withLockedPool<T>(change: (blessing: Locked<GlobalBlessing>) => Promise<T>): Promise<T> {
+		const alreadyChanging = this.changingPool;
+		if (alreadyChanging) {
+			return await change(alreadyChanging.blessing);
+		}
+		return await GlobalBlessing.withLocked(async blessing => {
+			const transaction = getCurrentTransaction();
+			if (!transaction) {
+				throw new MissingLockContextError("withLockedPool");
+			}
+			const pool: ChangingPool = {
+				rank: ++this.lastRank, blessing, contributions: new Map(this.committedContributions), contributionsChanges: []
+			};
+			this.changingPools.set(transaction, pool);
+			transaction.afterCommit(() => this.commitPool(pool));
+			return await change(blessing);
+		});
+	}
+
+	/**
+	 * The lock may be taken by the next change slightly before this one is known to be committed: the contributions are
+	 * changed again instead of being replaced, and the pool of an older change never replaces the one of a newer change
+	 */
+	private commitPool(pool: ChangingPool): void {
+		if (pool.rank > this.committedRank) {
+			this.committedRank = pool.rank;
+			this.committedBlessing = pool.blessing;
+		}
+		pool.contributionsChanges.forEach(change => change(this.committedContributions));
+	}
+
+	private changeContributionsUnderLock(change: ContributionsChange): void {
+		const pool = this.changingPool;
+		if (!pool) {
+			throw new MissingLockContextError("changeContributionsUnderLock");
+		}
+		change(pool.contributions);
+		pool.contributionsChanges.push(change);
+	}
+
+	private clearContributionsUnderLock(): void {
+		this.changeContributionsUnderLock(contributions => contributions.clear());
+	}
+
+	/**
 	 * Initialize the manager by loading state from DB. Should be called on Core startup.
 	 */
 	async init(): Promise<void> {
-		this.cachedBlessing = await GlobalBlessings.get();
+		this.committedBlessing = await GlobalBlessings.get();
 		await this.checkForExpiredBlessing();
 		await this.checkForExpiredPool();
 
@@ -83,7 +215,7 @@ export class BlessingManager {
 		if (!this.cachedBlessing?.poolStartedAt) {
 			return;
 		}
-		this.contributionsTracker = await crowniclesInstance.logsDatabase.getContributionsSince(
+		this.committedContributions = await crowniclesInstance.logsDatabase.getContributionsSince(
 			this.cachedBlessing.poolStartedAt
 		);
 	}
@@ -182,42 +314,81 @@ export class BlessingManager {
 	}
 
 	/**
+	 * Whether a grazer can feed the pool: as with the oracle, there is at most one blessing a day, and an ended blessing
+	 * must be closed first, for closing it empties the pool
+	 */
+	canSkyFeedPool(): boolean {
+		return this.cachedBlessing?.activeBlessingType === BlessingType.NONE && !this.wasBlessingTriggeredToday();
+	}
+
+	/**
 	 * Contribute money to the pool. Returns true if the pool was filled and a blessing triggered.
 	 */
-	async contribute(amount: number, playerKeycloakId: string): Promise<boolean> {
+	async contribute({
+		amount, contributor, weight = 1
+	}: Offering): Promise<boolean> {
 		if (!this.cachedBlessing) {
 			return false;
 		}
 
-		this.cachedBlessing.poolAmount += amount;
+		return await this.withLockedPool(async blessing => {
+			// Track contribution
+			this.changeContributionsUnderLock(contributions => contributions.set(
+				contributor,
+				(contributions.get(contributor) ?? 0) + amount
+			));
 
-		// Track contribution
-		this.contributionsTracker.set(
-			playerKeycloakId,
-			(this.contributionsTracker.get(playerKeycloakId) ?? 0) + amount
-		);
+			// Log contribution
+			const weightedAmount = amount * weight;
+			crowniclesInstance.logsDatabase.logBlessingContribution({
+				keycloakId: contributor,
+				amount,
+				newPoolAmount: blessing.poolAmount + weightedAmount
+			}).then();
 
-		// Log contribution
-		crowniclesInstance.logsDatabase.logBlessingContribution({
-			keycloakId: playerKeycloakId,
-			amount,
-			newPoolAmount: this.cachedBlessing.poolAmount
-		}).then();
+			return await this.fillPoolUnderLock(blessing, {
+				amount: weightedAmount, contributor
+			});
+		});
+	}
 
-		if (this.cachedBlessing.poolAmount >= this.cachedBlessing.poolThreshold) {
+	/**
+	 * Add to the pool the share a grazer brings, filling it and triggering a blessing when it overflows.
+	 * No player gave it: it does not count in the contributions of anyone
+	 * @param grazer - The closer it passed, the bigger its share of the threshold of the pool
+	 */
+	async contributeFromSky(grazer: SkyAsteroid): Promise<boolean> {
+		if (!this.cachedBlessing) {
+			return false;
+		}
+		return await this.withLockedPool(async blessing => await this.fillPoolUnderLock(blessing, {
+			amount: Math.round(blessing.poolThreshold * grazerPoolShare(grazer.distanceLunar)),
+			contributor: BlessingConstants.SKY_TRIGGER
+		}));
+	}
+
+	/**
+	 * Add a share to the pool. Returns true if the pool was filled and a blessing triggered.
+	 */
+	private async fillPoolUnderLock(blessing: Locked<GlobalBlessing>, share: PoolShare): Promise<boolean> {
+		blessing.poolAmount += share.amount;
+		if (blessing.poolAmount >= blessing.poolThreshold) {
 			// Pool filled! Trigger blessing
-			await this.triggerBlessing(playerKeycloakId);
+			await this.triggerBlessingUnderLock(blessing, share);
 			return true;
 		}
 
-		await this.cachedBlessing.save();
+		await blessing.save();
 		return false;
 	}
 
 	/**
 	 * Trigger a random blessing when the pool is filled
+	 * @param blessing
+	 * @param lastShare - The share which filled the pool
 	 */
-	private async triggerBlessing(triggeredByKeycloakId: string): Promise<void> {
+	private async triggerBlessingUnderLock(blessing: Locked<GlobalBlessing>, lastShare: PoolShare): Promise<void> {
+		const triggeredByKeycloakId = lastShare.contributor;
 		const blessingType = RandomUtils.randInt(1, BlessingConstants.TOTAL_BLESSING_TYPES + 1) as BlessingType;
 		let durationHours = asHours(RandomUtils.randInt(BlessingConstants.MIN_DURATION_HOURS, BlessingConstants.MAX_DURATION_HOURS + 1));
 		let blessingEnd = new Date(Date.now() + hoursToMilliseconds(durationHours));
@@ -236,36 +407,37 @@ export class BlessingManager {
 		const totalContributors = this.contributionsTracker.size;
 
 		// Calculate new threshold using dynamic pricing
-		const currentThreshold = this.cachedBlessing!.poolThreshold;
-		const fillDurationMs = msDiff(nowMs(), dateToMs(this.cachedBlessing!.poolStartedAt));
+		const currentThreshold = blessing.poolThreshold;
+		const fillDurationMs = msDiff(nowMs(), dateToMs(blessing.poolStartedAt));
 		const fillDurationDays = millisecondsToDays(fillDurationMs);
 		const newThreshold = this.calculateNewThreshold(currentThreshold, fillDurationDays);
 
 		// Update state
-		this.cachedBlessing!.activeBlessingType = blessingType;
-		this.cachedBlessing!.blessingEndAt = blessingEnd;
-		this.cachedBlessing!.lastTriggeredByKeycloakId = triggeredByKeycloakId;
-		this.cachedBlessing!.lastBlessingTriggeredAt = new Date();
-		this.cachedBlessing!.poolAmount = 0;
-		this.cachedBlessing!.poolThreshold = newThreshold;
-		this.cachedBlessing!.poolStartedAt = blessingEnd; // Next pool starts when blessing ends
-		await this.cachedBlessing!.save();
+		blessing.activeBlessingType = blessingType;
+		blessing.blessingEndAt = blessingEnd;
+		blessing.lastTriggeredByKeycloakId = triggeredByKeycloakId;
+		blessing.lastBlessingTriggeredAt = new Date();
+		blessing.poolAmount = 0;
+		blessing.poolThreshold = newThreshold;
+		blessing.poolStartedAt = blessingEnd; // Next pool starts when blessing ends
+		await blessing.save();
 
 		// Clear contributions for the new cycle
-		this.contributionsTracker.clear();
+		this.clearContributionsUnderLock();
 
-		// Send announcement
-		PacketUtils.announce(
-			makePacket(BlessingAnnouncementPacket, {
-				blessingType,
-				triggeredByKeycloakId,
-				durationHours,
-				topContributorKeycloakId: topContributor?.keycloakId ?? "",
-				topContributorAmount: topContributor?.amount ?? 0,
-				totalContributors
-			}),
-			MqttTopicUtils.getDiscordBlessingAnnouncementTopic(botConfig.PREFIX)
-		);
+		// Announced once the pool is committed: a rolled back change announces nothing
+		const announcement = makePacket(BlessingAnnouncementPacket, {
+			blessingType,
+			triggeredByKeycloakId,
+			durationHours,
+			topContributorKeycloakId: topContributor?.keycloakId ?? "",
+			topContributorAmount: topContributor?.amount ?? 0,
+			totalContributors
+		});
+		scheduleAfterCommit(() => {
+			PacketUtils.announce(announcement, MqttTopicUtils.getDiscordBlessingAnnouncementTopic(botConfig.PREFIX));
+			return Promise.resolve();
+		}, error => CrowniclesLogger.errorWithObj("Blessing announcement failed", error));
 
 		// Log activation
 		crowniclesInstance.logsDatabase.logBlessingActivation({
@@ -277,7 +449,7 @@ export class BlessingManager {
 
 		// Apply one-time effects
 		if (blessingType === BlessingType.DAILY_MISSION) {
-			await this.applyRetroactiveDailyMission();
+			await this.scheduleRetroactiveDailyMission(triggeredByKeycloakId);
 		}
 	}
 
@@ -285,7 +457,7 @@ export class BlessingManager {
 	 * Simulate what the new threshold would be if the pool were filled in `fillDurationDays` days.
 	 * Uses the current threshold. Useful for testing dynamic pricing.
 	 */
-	simulateNewThreshold(fillDurationDays: number): number {
+	simulateNewThreshold(fillDurationDays: Day): number {
 		return this.calculateNewThreshold(this.cachedBlessing!.poolThreshold, fillDurationDays);
 	}
 
@@ -293,7 +465,7 @@ export class BlessingManager {
 	 * Calculate new threshold based on fill duration vs target.
 	 * Clamps the change to MAX_THRESHOLD_STEP per cycle to prevent wild jumps.
 	 */
-	private calculateNewThreshold(currentThreshold: number, fillDurationDays: number): number {
+	private calculateNewThreshold(currentThreshold: number, fillDurationDays: Day): number {
 		/*
 		 * ratio = targetDuration / actualDuration
 		 * Fast fill -> ratio > 1 -> threshold increases
@@ -316,62 +488,90 @@ export class BlessingManager {
 	}
 
 	/**
+	 * Whether a blessing is over, but not closed yet
+	 */
+	private isBlessingToClose(): boolean {
+		const blessing = this.cachedBlessing;
+		if (!blessing?.blessingEndAt || blessing.activeBlessingType === BlessingType.NONE) {
+			return false;
+		}
+		return new Date() >= blessing.blessingEndAt;
+	}
+
+	/**
 	 * Check for and handle expired blessings (blessing duration over)
 	 */
 	private async checkForExpiredBlessing(): Promise<void> {
-		if (!this.cachedBlessing) {
-			return;
-		}
-		if (this.cachedBlessing.activeBlessingType === BlessingType.NONE) {
-			return;
-		}
-		if (!this.cachedBlessing.blessingEndAt || new Date() < this.cachedBlessing.blessingEndAt) {
+		if (!this.isBlessingToClose()) {
 			return;
 		}
 
-		// Blessing expired — reset to collecting state
-		const expiredType = this.cachedBlessing.activeBlessingType;
-		const expiredThreshold = this.cachedBlessing.poolThreshold;
-		this.cachedBlessing.activeBlessingType = BlessingType.NONE;
-		this.cachedBlessing.blessingEndAt = null;
-		this.cachedBlessing.poolAmount = 0;
-		this.cachedBlessing.poolStartedAt = new Date();
-		this.contributionsTracker.clear();
-		await this.cachedBlessing.save();
+		await this.withLockedPool(async blessing => {
+			// Checked again on the locked pool
+			if (!this.isBlessingToClose()) {
+				return;
+			}
 
-		// Log expiration
-		crowniclesInstance.logsDatabase.logBlessingExpiration(expiredType, expiredThreshold).then();
+			// Blessing expired — reset to collecting state
+			const expiredType = blessing.activeBlessingType;
+			this.resetPoolUnderLock(blessing);
+			await blessing.save();
+
+			// Log expiration
+			crowniclesInstance.logsDatabase.logBlessingExpiration(expiredType, blessing.poolThreshold).then();
+		});
+	}
+
+	/**
+	 * Back to an empty pool collecting offerings, without any blessing
+	 */
+	private resetPoolUnderLock(blessing: Locked<GlobalBlessing>): void {
+		blessing.activeBlessingType = BlessingType.NONE;
+		blessing.blessingEndAt = null;
+		blessing.poolAmount = 0;
+		blessing.poolStartedAt = new Date();
+		this.clearContributionsUnderLock();
+	}
+
+	/**
+	 * Whether the pool was not filled in time
+	 */
+	private isPoolExpired(): boolean {
+		if (!this.cachedBlessing || this.hasActiveBlessing()) {
+			return false;
+		}
+		const poolAgeDays = millisecondsToDays(msDiff(nowMs(), dateToMs(this.cachedBlessing.poolStartedAt)));
+		return poolAgeDays >= BlessingConstants.POOL_EXPIRY_DAYS;
 	}
 
 	/**
 	 * Check for and handle expired pools (4-day timeout without filling)
 	 */
 	private async checkForExpiredPool(): Promise<void> {
-		if (!this.cachedBlessing) {
-			return;
-		}
-		if (this.hasActiveBlessing()) {
+		if (!this.isPoolExpired()) {
 			return;
 		}
 
-		const poolAgeDays = millisecondsToDays(msDiff(nowMs(), dateToMs(this.cachedBlessing.poolStartedAt)));
-		if (poolAgeDays < BlessingConstants.POOL_EXPIRY_DAYS) {
-			return;
-		}
+		await this.withLockedPool(async blessing => {
+			// Checked again on the locked pool: an offering may just have filled it
+			if (!this.isPoolExpired()) {
+				return;
+			}
 
-		// Pool expired without being filled — reset with reduced threshold
-		const newThreshold = Math.max(
-			Math.round(this.cachedBlessing.poolThreshold * BlessingConstants.EXPIRY_THRESHOLD_MULTIPLIER),
-			BlessingConstants.MIN_POOL_THRESHOLD
-		);
-		this.cachedBlessing.poolAmount = 0;
-		this.cachedBlessing.poolThreshold = newThreshold;
-		this.cachedBlessing.poolStartedAt = new Date();
-		this.contributionsTracker.clear();
-		await this.cachedBlessing.save();
+			// Pool expired without being filled — reset with reduced threshold
+			const newThreshold = Math.max(
+				Math.round(blessing.poolThreshold * BlessingConstants.EXPIRY_THRESHOLD_MULTIPLIER),
+				BlessingConstants.MIN_POOL_THRESHOLD
+			);
+			blessing.poolAmount = 0;
+			blessing.poolThreshold = newThreshold;
+			blessing.poolStartedAt = new Date();
+			this.clearContributionsUnderLock();
+			await blessing.save();
 
-		// Log pool expiration
-		crowniclesInstance.logsDatabase.logBlessingPoolExpiration(newThreshold).then();
+			// Log pool expiration
+			crowniclesInstance.logsDatabase.logBlessingPoolExpiration(newThreshold).then();
+		});
 	}
 
 	/**
@@ -382,15 +582,36 @@ export class BlessingManager {
 	}
 
 	/**
+	 * Pay the retroactive daily mission bonus once the blessing is committed, hence visible to everyone: from then on, a
+	 * player completing their mission gets the doubled reward by themself. Each player is paid in their own transaction,
+	 * instead of locking all of them in the one of the offering
+	 * @param triggeredByKeycloakId - Their own transaction already sees the blessing: a mission they complete later in it
+	 * is doubled right away, so what they did before is read now
+	 */
+	private async scheduleRetroactiveDailyMission(triggeredByKeycloakId: string): Promise<void> {
+		const player = await Players.getByKeycloakId(triggeredByKeycloakId);
+		const missionInfo = player && await PlayerMissionsInfos.getOfPlayer(player.id);
+		const trigger: BlessingTrigger = {
+			keycloakId: triggeredByKeycloakId, hadCompletedMission: Boolean(missionInfo?.hasCompletedDailyMission())
+		};
+		scheduleAfterCommit(
+			() => this.applyRetroactiveDailyMission(new Date(), trigger),
+			error => CrowniclesLogger.errorWithObj("Retroactive daily mission bonus failed", error)
+		);
+	}
+
+	/**
 	 * Effect #9: Apply retroactive daily mission bonus to players who already completed today.
 	 * Automatically gives the bonus to all eligible players — no manual claim needed.
+	 * @param blessingStart - The players who completed their mission from then on already got the doubled reward
+	 * @param trigger
 	 */
-	private async applyRetroactiveDailyMission(): Promise<void> {
-		const todayStart = getTodayMidnight();
-
+	private async applyRetroactiveDailyMission(blessingStart: Date, trigger: BlessingTrigger): Promise<void> {
 		const completedToday = await PlayerMissionsInfo.findAll({
 			where: {
-				lastDailyMissionCompleted: { [Op.gte]: todayStart }
+				lastDailyMissionCompleted: {
+					[Op.gte]: getTodayMidnight(), [Op.lt]: blessingStart
+				}
 			}
 		});
 
@@ -399,35 +620,40 @@ export class BlessingManager {
 		}
 
 		const dailyMission = await DailyMissions.getOrGenerate();
-		const gemsWon = dailyMission.gemsToWin;
-		const xpWon = dailyMission.xpToWin;
-		const moneyWon = Math.round(dailyMission.moneyToWin * Constants.MISSIONS.DAILY_MISSION_MONEY_MULTIPLIER);
-		const pointsWon = Math.round(dailyMission.pointsToWin * Constants.MISSIONS.DAILY_MISSION_POINTS_MULTIPLIER);
+		for (const { playerId } of completedToday) {
+			try {
+				await withLockedPlayerAndMissions(playerId, player => this.payDailyMissionAgainUnderLock(player, dailyMission, trigger));
+			}
+			catch (error) {
+				CrowniclesLogger.errorWithObj(`Retroactive daily mission bonus of player ${playerId} failed`, error);
+			}
+		}
+	}
 
-		const players = await Promise.all(completedToday.map(m => Players.getById(m.playerId)));
+	private async payDailyMissionAgainUnderLock(player: Locked<Player>, dailyMission: DailyMission, trigger: BlessingTrigger): Promise<void> {
+		if (player.keycloakId === trigger.keycloakId && !trigger.hadCompletedMission) {
+			return;
+		}
+		const discardedResponse: CrowniclesPacket[] = [];
+		const missionInfo = await PlayerMissionsInfos.getOfPlayer(player.id);
 
-		await Promise.all(completedToday.map(async (missionInfo, index) => {
-			const player = players[index];
-			const discardedResponse: CrowniclesPacket[] = [];
-
-			await missionInfo.addGems(gemsWon, player.keycloakId, NumberChangeReason.BLESSING);
-			await player.addExperience({
-				amount: xpWon,
-				response: discardedResponse,
-				reason: NumberChangeReason.BLESSING
-			});
-			await player.addMoney({
-				amount: moneyWon,
-				response: discardedResponse,
-				reason: NumberChangeReason.BLESSING
-			});
-			await player.addScore({
-				amount: pointsWon,
-				response: discardedResponse,
-				reason: NumberChangeReason.BLESSING
-			});
-			await player.save();
-		}));
+		await missionInfo.addGems(dailyMission.gemsToWin, player.keycloakId, NumberChangeReason.BLESSING);
+		await player.addExperience({
+			amount: dailyMission.xpToWin,
+			response: discardedResponse,
+			reason: NumberChangeReason.BLESSING
+		});
+		await player.addMoney({
+			amount: Math.round(dailyMission.moneyToWin * Constants.MISSIONS.DAILY_MISSION_MONEY_MULTIPLIER),
+			response: discardedResponse,
+			reason: NumberChangeReason.BLESSING
+		});
+		await player.addScore({
+			amount: Math.round(dailyMission.pointsToWin * Constants.MISSIONS.DAILY_MISSION_POINTS_MULTIPLIER),
+			response: discardedResponse,
+			reason: NumberChangeReason.BLESSING
+		});
+		await player.save();
 	}
 
 	/**
@@ -438,8 +664,7 @@ export class BlessingManager {
 	}
 
 	/**
-	 * Apply the money blessing multiplier to an amount (mirrors the logic in Player.addMoney).
-	 * Use this to get the actual money value for display purposes.
+	 * Apply the money blessing multiplier once. Use the credited amount for display, not a second calculation.
 	 */
 	applyMoneyBlessing(amount: number): number {
 		return amount > 0 ? Math.round(amount * this.getMoneyMultiplier()) : amount;
@@ -535,14 +760,16 @@ export class BlessingManager {
 
 		const blessingEnd = new Date(nowMs() + hoursToMilliseconds(FORCED_BLESSING_DURATION_HOURS));
 
-		this.contributionsTracker.clear();
-		this.cachedBlessing.activeBlessingType = type;
-		this.cachedBlessing.blessingEndAt = blessingEnd;
-		this.cachedBlessing.lastTriggeredByKeycloakId = keycloakId;
-		this.cachedBlessing.lastBlessingTriggeredAt = new Date();
-		this.cachedBlessing.poolAmount = 0;
-		this.cachedBlessing.poolStartedAt = blessingEnd;
-		await this.cachedBlessing.save();
+		await this.withLockedPool(async blessing => {
+			this.clearContributionsUnderLock();
+			blessing.activeBlessingType = type;
+			blessing.blessingEndAt = blessingEnd;
+			blessing.lastTriggeredByKeycloakId = keycloakId;
+			blessing.lastBlessingTriggeredAt = new Date();
+			blessing.poolAmount = 0;
+			blessing.poolStartedAt = blessingEnd;
+			await blessing.save();
+		});
 
 		PacketUtils.announce(
 			makePacket(BlessingAnnouncementPacket, {
@@ -558,7 +785,7 @@ export class BlessingManager {
 
 		// Apply one-time effects
 		if (type === BlessingType.DAILY_MISSION) {
-			await this.applyRetroactiveDailyMission();
+			await this.scheduleRetroactiveDailyMission(keycloakId);
 		}
 	}
 
@@ -570,12 +797,10 @@ export class BlessingManager {
 			return;
 		}
 
-		this.cachedBlessing.activeBlessingType = BlessingType.NONE;
-		this.cachedBlessing.blessingEndAt = null;
-		this.cachedBlessing.poolAmount = 0;
-		this.cachedBlessing.poolStartedAt = new Date();
-		this.contributionsTracker.clear();
-		await this.cachedBlessing.save();
+		await this.withLockedPool(async blessing => {
+			this.resetPoolUnderLock(blessing);
+			await blessing.save();
+		});
 	}
 
 	/**
@@ -586,8 +811,10 @@ export class BlessingManager {
 			return;
 		}
 
-		this.cachedBlessing.poolAmount = amount;
-		await this.cachedBlessing.save();
+		await this.withLockedPool(async blessing => {
+			blessing.poolAmount = amount;
+			await blessing.save();
+		});
 	}
 
 	/**
@@ -598,8 +825,10 @@ export class BlessingManager {
 			return;
 		}
 
-		this.cachedBlessing.poolThreshold = amount;
-		await this.cachedBlessing.save();
+		await this.withLockedPool(async blessing => {
+			blessing.poolThreshold = amount;
+			await blessing.save();
+		});
 	}
 
 	/**
@@ -610,7 +839,9 @@ export class BlessingManager {
 			return;
 		}
 
-		this.cachedBlessing.poolStartedAt = date;
-		await this.cachedBlessing.save();
+		await this.withLockedPool(async blessing => {
+			blessing.poolStartedAt = date;
+			await blessing.save();
+		});
 	}
 }

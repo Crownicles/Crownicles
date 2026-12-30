@@ -51,6 +51,15 @@ export function findPlaceholders(text) {
 	return [...new Set([...text.matchAll(PLACEHOLDER_PATTERN)].map(match => match[1] !== undefined ? `{{${match[1]}}}` : match[0]))].sort();
 }
 
+/**
+ * A locale shows its own flag or flavor where French shows the French one
+ */
+function useReferenceIcons(text, locale) {
+	return typeof text === "string"
+		? text.replace(new RegExp(`\\{emote:(languages|languageFlavors)\\.${locale}\\}`, "g"), `{emote:$1.${REFERENCE_LOCALE}}`)
+		: text;
+}
+
 function keysMissingFrom(source, target) {
 	return [...source.keys()].filter(key => !target.has(key));
 }
@@ -86,8 +95,9 @@ function findPlaceholderErrors({ locale, reference, referenceBase, translations,
 		return [];
 	}
 	const expected = findPlaceholders(reference.get(key)).join(" ");
-	const actual = findPlaceholders(translations.get(key)).join(" ");
-	return expected === actual
+	const translation = translations.get(key);
+	const actual = findPlaceholders(translation).join(" ");
+	return expected === actual || expected === findPlaceholders(useReferenceIcons(translation, locale)).join(" ")
 		? []
 		: [{ kind: SYNC_ERRORS.PLACEHOLDERS, locale, key, message: `"${key}" uses placeholders [${actual}] but ${REFERENCE_LOCALE} uses [${expected}]` }];
 }

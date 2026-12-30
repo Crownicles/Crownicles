@@ -5,6 +5,7 @@ import {
 	EnchanterCityData,
 	ReactionCollectorApartmentBuyReaction,
 	ReactionCollectorApartmentClaimRentReaction,
+	ReactionCollectorNotaryRepayDebtReaction,
 	ReactionCollectorBlacksmithEnchantmentTransferReaction,
 	ReactionCollectorBlacksmithMenuReaction,
 	ReactionCollectorBlacksmithUpgradeReaction,
@@ -29,6 +30,7 @@ import {
 	ReactionCollectorInnRoomReaction,
 	ReactionCollectorRoyalBlacksmithMenuReaction,
 	ReactionCollectorRoyalBlacksmithUpgradeReaction,
+	ReactionCollectorRoyalBlacksmithVeilSettingReaction,
 	ReactionCollectorScrapDealerMenuReaction,
 	ReactionCollectorScrapDealerRecycleReaction,
 	ReactionCollectorUpgradeItemReaction
@@ -274,6 +276,16 @@ describe("ReactionCollectorCity", () => {
 			]);
 		});
 
+		it("offers nothing to do in a garden a player out of action can only look at", () => {
+			expectReactions(cityData({
+				gardenOnly: true,
+				home: { owned: ownedHome({ garden: garden(GardenAccessMode.VIEW_ONLY, storage) }) }
+			}), [
+				[ReactionCollectorRefuseReaction],
+				[ReactionCollectorHomeMenuReaction]
+			]);
+		});
+
 		it("offers the home menu and the bed of a home without garden nor chest", () => {
 			expectReactions(cityData({ home: { owned: ownedHome({}) } }), [
 				...EXIT_AND_REFUSE,
@@ -350,6 +362,20 @@ describe("ReactionCollectorCity", () => {
 		]);
 	});
 
+	it("offers to set the crystals of the veil talisman after the menu of the royal blacksmith, when he can", () => {
+		expectReactions(cityData({
+			royalBlacksmith: {
+				upgradeableItems: [], veilSetting: {
+					price: 30_000, canAfford: true
+				}
+			} as Partial<NonNullable<CityData["royalBlacksmith"]>> as NonNullable<CityData["royalBlacksmith"]>
+		}), [
+			...EXIT_AND_REFUSE,
+			[ReactionCollectorRoyalBlacksmithMenuReaction],
+			[ReactionCollectorRoyalBlacksmithVeilSettingReaction]
+		]);
+	});
+
 	it("offers the guild domain in its city and the domain notary to the guild chief only", () => {
 		const guildDomain = (isInCity: boolean): NonNullable<CityData["guildDomain"]> => ({ isInCity }) as NonNullable<CityData["guildDomain"]>;
 		const notary = (isChief: boolean): NonNullable<CityData["guildDomainNotary"]> => ({ isChief }) as NonNullable<CityData["guildDomainNotary"]>;
@@ -382,5 +408,17 @@ describe("ReactionCollectorCity", () => {
 			[ReactionCollectorApartmentClaimRentReaction, { apartmentId: 5 }],
 			[ReactionCollectorApartmentClaimRentReaction, { apartmentId: 8 }]
 		]);
+	});
+
+	it("offers to repay the debt at the notary only while the player owes one", () => {
+		expectReactions(cityData({
+			notaryDebt: {
+				debt: 4000, money: 1500
+			}
+		}), [
+			...EXIT_AND_REFUSE,
+			[ReactionCollectorNotaryRepayDebtReaction]
+		]);
+		expectReactions(cityData(), EXIT_AND_REFUSE);
 	});
 });

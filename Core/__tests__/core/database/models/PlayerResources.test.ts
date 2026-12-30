@@ -7,28 +7,52 @@ import { applyKingChallengeProgressUnderLock } from "../../../../src/core/kingCh
 import { UnsavedPlayerChangesError } from "../../../../src/core/missions/MissionsController";
 import { CrowniclesPacket } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerLevelUpPacket } from "../../../../../Lib/src/packets/events/PlayerLevelUpPacket";
+import { PlayerDebtRepayablePacket } from "../../../../../Lib/src/packets/events/PlayerDebtRepayablePacket";
 import { NumberChangeReason } from "../../../../../Lib/src/constants/LogsConstants";
 import {
 	RecipeDiscoverySource, RecipeType
 } from "../../../../../Lib/src/constants/CookingConstants";
 import { RecipeDisplayInfo } from "../../../../../Lib/src/types/CookingTypes";
+import { KarmaConstants } from "../../../../../Lib/src/constants/KarmaConstants";
 import { TokensConstants } from "../../../../../Lib/src/constants/TokensConstants";
 import { getCrowniclesNamespace } from "../../../../../Lib/src/locks/CLSNamespace";
+import { runInFakeTransaction } from "../../FakeTransaction";
+import { withLockedPlayerAndMissions } from "../../../../src/core/utils/withLockedPlayerAndMissions";
+import { bufferUntilCommit } from "../../../../../Lib/src/locks/scheduleAfterCommit";
 import { PlayerActiveObjects } from "../../../../src/core/database/game/models/PlayerActiveObjects";
 import { Maps } from "../../../../src/core/maps/Maps";
 import { TravelTime } from "../../../../src/core/maps/TravelTime";
 import { PlayerSmallEvents } from "../../../../src/core/database/game/models/PlayerSmallEvent";
-import Guild, { Guilds } from "../../../../src/core/database/game/models/Guild";
+import Guild from "../../../../src/core/database/game/models/Guild";
+import { LockedRowNotFoundError } from "../../../../../Lib/src/locks/withLockedEntities";
 import { MapLinkDataController } from "../../../../src/data/MapLink";
 import { PlayerLeavePveIslandPacket } from "../../../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { RandomUtils } from "../../../../../Lib/src/utils/RandomUtils";
 import { MapConstants } from "../../../../../Lib/src/constants/MapConstants";
 import { Effect } from "../../../../../Lib/src/types/Effect";
+import { MoneyFrozenByDebtError } from "../../../../src/core/death/MoneyFrozenByDebtError";
+import {
+	creditMoneyUnderLock, quoteMoneyReward
+} from "../../../../src/core/blessings/MoneyReward";
 import {
 	KEYCLOAK_ID, PLAYER_ID, setupPlayerRowHarness
 } from "./PlayerRowFixture";
+import { buildRecipesQuestPackets } from "../../../../src/core/quests/CookingRecipesQuest";
+import { QuestUpdatedPacket } from "../../../../../Lib/src/packets/events/QuestUpdatedPacket";
+import PlayerCookingRecipe from "../../../../src/core/database/game/models/PlayerCookingRecipe";
+
+vi.mock("../../../../src/core/utils/withLockedPlayerAndMissions", () => ({
+	withLockedPlayerAndMissions: vi.fn()
+}));
+
+vi.mock("../../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
+	...await importOriginal<typeof import("../../../../src/core/quests/CookingRecipesQuest")>(),
+	buildRecipesQuestPackets: vi.fn().mockResolvedValue([])
+}));
 
 const REASON = NumberChangeReason.TEST;
+
+const recipesQuestPacket = new QuestUpdatedPacket();
 
 function levelUpPackets(response: CrowniclesPacket[]): PlayerLevelUpPacket[] {
 	return response.filter((packet): packet is PlayerLevelUpPacket => packet instanceof PlayerLevelUpPacket);
@@ -37,7 +61,82 @@ function levelUpPackets(response: CrowniclesPacket[]): PlayerLevelUpPacket[] {
 describe("Player resources", () => {
 	const harness = setupPlayerRowHarness();
 
+	beforeEach(() => {
+		vi.mocked(buildRecipesQuestPackets).mockClear();
+		vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
+	});
+
 	describe("addMoney", () => {
+		it("keeps a quoted reward intact when the blessing expires before the payout", async () => {
+			harness.blessings.moneyMultiplier = 1.1;
+			const quote = quoteMoneyReward(15);
+			harness.blessings.moneyMultiplier = 1;
+			await harness.caller().addMoney({ amount: quote.money, response: [], reason: REASON, ignoreBlessing: true });
+			expect(harness.row.money).toBe(17);
+			expect(quote.moneyBlessingBonus).toBe(2);
+		});
+
+		it.each([
+			[15, 17, 2],
+			[4, 4, undefined],
+			[-120, -100, undefined],
+			[0, 0, undefined]
+		])("attributes only the extra coins actually credited for a change of %i", async (amount, credited, bonus) => {
+			harness.row.money = 100;
+			harness.blessings.moneyMultiplier = 1.1;
+			const reward = await creditMoneyUnderLock(harness.caller(), { amount, response: [], reason: REASON });
+			expect(harness.row.money).toBe(100 + credited);
+			expect(reward.money).toBe(credited);
+			expect(reward.moneyBlessingBonus).toBe(bonus);
+		});
+
+		it("signals only the gain that makes the locked debt affordable, including the blessing", async () => {
+			harness.row.money = 40;
+			harness.row.debt = 100;
+			harness.blessings.moneyMultiplier = 1.5;
+			const player = harness.caller({ money: 150, debt: 0 });
+			const response: CrowniclesPacket[] = [];
+			await player.addMoney({
+				amount: 40, response, reason: REASON
+			});
+			expect(harness.row.money).toBe(100);
+			expect(response).toHaveLength(1);
+			expect(response[0]).toBeInstanceOf(PlayerDebtRepayablePacket);
+			expect(response[0]).toMatchObject({ keycloakId: KEYCLOAK_ID });
+
+			const later: CrowniclesPacket[] = [];
+			await harness.caller({ money: 80 }).addMoney({
+				amount: 20, response: later, reason: REASON
+			});
+			expect(later).toEqual([]);
+		});
+
+		it("waits for the outer commit even inside a buffered reward, and ignores gains still below the debt", async () => {
+			harness.row.debt = 50;
+			harness.blessings.moneyMultiplier = 2;
+			const player = harness.caller();
+			const response: CrowniclesPacket[] = [];
+			await player.addMoney({
+				amount: 40, response, reason: REASON, ignoreBlessing: true
+			});
+			expect(response).toEqual([]);
+
+			harness.logs.logMoneyChange.mockClear();
+			await runInFakeTransaction(async () => {
+				await bufferUntilCommit(response, async packets => {
+					await player.addMoney({
+						amount: 10, response: packets, reason: REASON
+					});
+					expect(packets).toEqual([]);
+				});
+				expect(response).toEqual([]);
+				expect(harness.logs.logMoneyChange).not.toHaveBeenCalled();
+			});
+			expect(harness.logs.logMoneyChange).toHaveBeenCalledWith(KEYCLOAK_ID, 60, REASON);
+			expect(response).toHaveLength(1);
+			expect(response[0]).toBeInstanceOf(PlayerDebtRepayablePacket);
+		});
+
 		it("credits the gain on the locked row, progresses the earnMoney mission and synchronizes the caller", async () => {
 			harness.row.money = 150;
 			const player = harness.caller({ money: 100 });
@@ -139,15 +238,57 @@ describe("Player resources", () => {
 			expect(harness.logs.logMoneyChange).toHaveBeenLastCalledWith(KEYCLOAK_ID, 50, REASON);
 		});
 
-		it("never makes the money negative", async () => {
-			harness.row.money = 10;
+		it("refuses any spending while the money is frozen by a debt, the money staying untouched", async () => {
+			harness.row.money = 100;
+			harness.row.debt = 500;
 			const player = harness.caller();
+
+			await expect(player.spendMoney({
+				amount: 30, response: [], reason: REASON
+			})).rejects.toThrow(MoneyFrozenByDebtError);
+
+			expect(harness.row.money).toBe(100);
+			expect(harness.missionUpdates).toEqual([]);
+		});
+
+		it("lets a player in debt take what is free, and a player whose debt is repaid spend again", async () => {
+			harness.row.money = 100;
+			harness.row.debt = 500;
+			const player = harness.caller();
+
+			await player.spendMoney({
+				amount: 0, response: [], reason: REASON
+			});
+			harness.row.debt = 0;
+			await player.spendMoney({
+				amount: 30, response: [], reason: REASON
+			});
+
+			expect(player.money).toBe(70);
+		});
+
+		it("still lets a player in debt lose money", async () => {
+			harness.row.money = 100;
+			harness.row.debt = 500;
+			const player = harness.caller();
+
+			await player.addMoney({
+				amount: -30, response: [], reason: REASON
+			});
+
+			expect(player.money).toBe(70);
+		});
+
+		it("counts only the money available on the locked row, even for a stale caller", async () => {
+			harness.row.money = 10;
+			const player = harness.caller({ money: 100 });
 
 			await player.spendMoney({
 				amount: 30, response: [], reason: REASON
 			});
 
 			expect(player.money).toBe(0);
+			expect(harness.missionUpdates[0].count).toBe(10);
 		});
 	});
 
@@ -285,8 +426,8 @@ describe("Player resources", () => {
 				missionId: "reachLevel", count: 11, set: true
 			}]);
 			expect(levelUpPackets(response).map(packet => packet.level)).toEqual([10, 11]);
-			expect(syncProgressionRecipes).toHaveBeenCalledWith(player, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, 10);
-			expect(syncProgressionRecipes).toHaveBeenCalledWith(player, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, 11);
+			expect(syncProgressionRecipes).toHaveBeenCalledWith(player, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, 10, response);
+			expect(syncProgressionRecipes).toHaveBeenCalledWith(player, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, 11, response);
 			expect(harness.logs.logLevelChange).toHaveBeenCalledWith(KEYCLOAK_ID, 11);
 			expect(harness.logs.logExperienceChange).toHaveBeenCalledWith(KEYCLOAK_ID, 5, NumberChangeReason.LEVEL_UP);
 		});
@@ -338,6 +479,7 @@ const recipes: RecipeDisplayInfo[] = [{
 				recipeId: "potion_health_1", level: 1, recipeType: RecipeType.POTION_HEALTH
 			}];
 			vi.spyOn(RecipeDiscoveryService, "syncProgressionRecipes").mockResolvedValue(recipes);
+			vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
 			harness.row.level = 11;
 			const player = harness.caller();
 			const response: CrowniclesPacket[] = [];
@@ -347,6 +489,27 @@ const recipes: RecipeDisplayInfo[] = [{
 			});
 
 			expect(levelUpPackets(response)[0].discoveredRecipes).toEqual(recipes);
+			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, [], recipes);
+			expect(response.indexOf(recipesQuestPacket)).toBeGreaterThan(response.indexOf(levelUpPackets(response)[0]));
+		});
+
+		it("reads the recipes known before the level reached, and builds the notification once its missions are completed", async () => {
+			const known = vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue(["potion_energy_1"]);
+			const sync = vi.spyOn(RecipeDiscoveryService, "syncProgressionRecipes").mockResolvedValue([]);
+			harness.row.level = 9;
+			harness.row.experience = 0;
+			const player = harness.caller();
+			const addHealth = vi.spyOn(player, "addHealth");
+
+			// 298 to reach level 10, which restores the health
+			await player.addExperience({
+				amount: 298, response: [], reason: REASON
+			});
+
+			expect(known.mock.invocationCallOrder[0]).toBeLessThan(sync.mock.invocationCallOrder[0]);
+			expect(addHealth).toHaveBeenCalledOnce();
+			expect(addHealth.mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(buildRecipesQuestPackets).mock.invocationCallOrder[0]);
+			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, ["potion_energy_1"], []);
 		});
 
 		it("does not level up the player again while it is already leveling up", async () => {
@@ -685,6 +848,51 @@ const recipes: RecipeDisplayInfo[] = [{
 		});
 	});
 
+	describe("karma", () => {
+		it.each([
+			[40, 5, 45],
+			[-20, -10, -30],
+			[KarmaConstants.MAX - 1, 5, KarmaConstants.MAX],
+			[KarmaConstants.MIN + 3, -20, KarmaConstants.MIN],
+			[KarmaConstants.MAX, -20, KarmaConstants.MAX - 20],
+			[KarmaConstants.MIN, 5, KarmaConstants.MIN + 5]
+		])("changes a karma of %i by %i on the locked row, up to %i", async (karma, change, expected) => {
+			harness.row.karma = karma;
+			const player = harness.caller({ karma: 0 });
+
+			expect(await player.addKarma(change, [], REASON)).toBe(expected - karma);
+
+			expect(player.karma).toBe(expected);
+			expect(harness.row.karma).toBe(expected);
+			expect(harness.logs.logKarmaChange).toHaveBeenCalledWith(KEYCLOAK_ID, expected, REASON);
+		});
+
+		it.each([
+			[KarmaConstants.MAX, 1],
+			[KarmaConstants.MIN, -1]
+		])("applies and logs nothing when the karma is already at its bound of %i", async (karma, change) => {
+			harness.row.karma = karma;
+
+			expect(await harness.caller().addKarma(change, [], REASON)).toBe(0);
+
+			expect(harness.row.karma).toBe(karma);
+			expect(harness.logs.logKarmaChange).not.toHaveBeenCalled();
+		});
+
+		it.each([
+			[70, 70],
+			[500, KarmaConstants.MAX],
+			[-500, KarmaConstants.MIN]
+		])("sets a karma of %i to %i", async (karma, expected) => {
+			const player = harness.caller();
+
+			await player.setKarma(karma, REASON);
+
+			expect(harness.row.karma).toBe(expected);
+			expect(harness.logs.logKarmaChange).toHaveBeenCalledWith(KEYCLOAK_ID, expected, REASON);
+		});
+	});
+
 	describe("setGloryPoints", () => {
 		it("sets the defense glory, keeping the attack glory of the locked row in the reachGlory mission", async () => {
 			harness.row.attackGloryPoints = 300;
@@ -828,12 +1036,15 @@ const recipes: RecipeDisplayInfo[] = [{
 			vi.spyOn(Maps, "isOnPveIsland").mockReturnValue(true);
 			vi.spyOn(Maps, "stopTravel").mockResolvedValue(undefined);
 			vi.spyOn(Maps, "startTravel").mockResolvedValue(undefined);
+			vi.mocked(withLockedPlayerAndMissions).mockImplementation((_id, body) => runInFakeTransaction(() => body(harness.caller())));
 			vi.spyOn(TravelTime, "applyEffect").mockResolvedValue(undefined);
 			vi.spyOn(PlayerSmallEvents, "removeSmallEventsOfPlayer").mockResolvedValue(undefined);
 			vi.spyOn(RandomUtils, "randInt").mockReturnValue(1);
 			vi.spyOn(RandomUtils.crowniclesRandom, "integer").mockReturnValue(5);
 			// Only the score of the guild and its update are used by the PVE island faint
-			vi.spyOn(Guilds, "getById").mockImplementation(() => Promise.resolve(guild as unknown as Guild));
+			vi.spyOn(Guild, "withLocked").mockImplementation((id, body) => guild
+				? body(guild as unknown as Guild)
+				: Promise.reject(new LockedRowNotFoundError("guilds", id)));
 		});
 
 		function leavePackets(response: CrowniclesPacket[]): PlayerLeavePveIslandPacket[] {
@@ -871,9 +1082,9 @@ const recipes: RecipeDisplayInfo[] = [{
 			expect(Maps.stopTravel).toHaveBeenCalledWith(player);
 			expect(RandomUtils.randInt).toHaveBeenCalledWith(0, MapConstants.WATER_MAP_LINKS.length);
 			expect(Maps.startTravel).toHaveBeenCalledWith(player, MapLinkDataController.instance.getById(MapConstants.WATER_MAP_LINKS[1]), expect.any(Number));
-			expect(TravelTime.applyEffect).toHaveBeenCalledWith(player, Effect.CONFOUNDED, 0, expect.any(Date), NumberChangeReason.PVE_ISLAND);
+			expect(TravelTime.applyEffect).toHaveBeenCalledWith(expect.objectContaining({ id: PLAYER_ID }), Effect.CONFOUNDED, 0, { reason: NumberChangeReason.PVE_ISLAND, response: expect.any(Array) });
 			expect(PlayerSmallEvents.removeSmallEventsOfPlayer).toHaveBeenCalledWith(PLAYER_ID);
-			expect(Guilds.getById).not.toHaveBeenCalled();
+			expect(Guild.withLocked).not.toHaveBeenCalled();
 		});
 
 		it("never takes more money than the player owns", async () => {
@@ -897,7 +1108,7 @@ const recipes: RecipeDisplayInfo[] = [{
 
 			expect(harness.row.money).toBe(500 - 34);
 			expect(RandomUtils.crowniclesRandom.integer).toHaveBeenCalledWith(-20, 20);
-			expect(Guilds.getById).toHaveBeenCalledWith(3);
+			expect(Guild.withLocked).toHaveBeenCalledWith(3, expect.any(Function));
 			expect(guild.addScore).toHaveBeenCalledWith({
 				amount: -155, response, reason: NumberChangeReason.PVE_ISLAND
 			});
@@ -927,6 +1138,7 @@ const recipes: RecipeDisplayInfo[] = [{
 			expect(await harness.caller().leavePVEIslandIfNoEnergy(response, noEnchantmentActiveObjects)).toBe(true);
 
 			expect(harness.row.money).toBe(500 - 34);
+			expect(leavePackets(response)[0].guildPointsLost).toBe(0);
 		});
 
 		it("does not start a travel when the drawn water link is unknown", async () => {

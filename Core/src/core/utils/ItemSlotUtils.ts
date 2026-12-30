@@ -1,5 +1,21 @@
 import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
 import { GenericItem } from "../../data/GenericItem";
+import { InventoryConstants } from "../../../../Lib/src/constants/InventoryConstants";
+import type InventorySlot from "../database/game/models/InventorySlot";
+
+type PlayerInventorySlots = {
+	standardSlots: InventorySlot[];
+	remedyPocket?: InventorySlot;
+};
+
+export function splitInventorySlots(slots: InventorySlot[]): PlayerInventorySlots {
+	const remedyPocket = slots.find(slot => slot.slot === InventoryConstants.REMEDY_POCKET);
+	return remedyPocket
+		? {
+			standardSlots: slots.filter(slot => slot !== remedyPocket), remedyPocket
+		}
+		: { standardSlots: slots };
+}
 
 export type ItemSlotData = {
 	itemId: number;

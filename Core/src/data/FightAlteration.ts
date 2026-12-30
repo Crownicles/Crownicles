@@ -5,6 +5,7 @@ import { Fighter } from "../core/fights/fighter/Fighter";
 import { FightAlterationResult } from "../../../Lib/src/types/FightAlterationResult";
 import { FightConstants } from "../../../Lib/src/constants/FightConstants";
 import { importCompiledFolderExports } from "../core/utils/DynamicImportUtils";
+import { FIGHT_BACKGROUND_EFFECTS } from "../../../Lib/src/types/FightAffection";
 
 export class FightAlteration extends FightAction {
 	public happen(affected: Fighter, opponent: Fighter, turn: number, fight: FightController): FightAlterationResult {
@@ -14,11 +15,15 @@ export class FightAlteration extends FightAction {
 		const result = FightAlterationDataController.getFightAlterationFunction(this.id)(affected, this, opponent, turn, fight);
 
 		/*
-		 * The armor defense enchantment reduces the effective damage received, including damage-over-time.
+		 * The armor defense enchantment reduces the effective damage received, including damage-over-time, and a fragile
+		 * affection raises it.
 		 * A weapon damage enchantment additionally resists the opposite element's alteration (e.g. fire resists frozen).
 		 * `&&=` leaves a non-damage alteration's undefined `damages` untouched (avoids NaN and a spurious 0-damage line).
 		 */
-		result.damages &&= Math.round(result.damages * affected.getEnchantmentDamageTakenMultiplier() * affected.getAlterationResistanceMultiplier(this.id));
+		result.damages &&= Math.round(result.damages
+			* affected.getEnchantmentDamageTakenMultiplier()
+			* affected.getAffectionMultiplier(FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN)
+			* affected.getAlterationResistanceMultiplier(this.id));
 
 		affected.damage(result.damages ?? 0);
 		return result;

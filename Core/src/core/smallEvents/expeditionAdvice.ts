@@ -16,7 +16,7 @@ import {
 	ExpeditionAdviceInteractionType
 } from "../../../../Lib/src/packets/smallEvents/SmallEventExpeditionAdvicePacket";
 import { SexTypeShort } from "../../../../Lib/src/constants/StringConstants";
-import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
+import { getConsolationTokens } from "./talismanConsolation";
 import { Maps } from "../maps/Maps";
 import { LogsReadRequests } from "../database/logs/LogsReadRequests";
 import { DwarfPetsSeen } from "../database/game/models/DwarfPetsSeen";
@@ -30,7 +30,7 @@ import { ItemWithDetails } from "../../../../Lib/src/types/ItemWithDetails";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { MissionsController } from "../missions/MissionsController";
 import { PlayerTalismansManager } from "../database/game/models/PlayerTalismans";
-import { BlessingManager } from "../blessings/BlessingManager";
+import { creditSmallEventMoneyUnderLock } from "../blessings/MoneyReward";
 import { notifyQuestStepCompleted } from "../quests/Quests";
 import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 
@@ -117,18 +117,11 @@ async function checkTalismanConditions(player: Player): Promise<TalismanConditio
 
 	// Condition 6: Player level >= 30
 	if (player.level < ExpeditionConstants.TALISMAN_EVENT.TALISMAN_MIN_LEVEL) {
-		// Calculate consolation tokens based on remaining space (max tokens - current tokens)
-		const remainingSpace = TokensConstants.MAX - player.tokens;
-		const consolationAmount = Math.min(
-			ExpeditionConstants.TALISMAN_EVENT.LEVEL_TOO_LOW_TOKEN_COMPENSATION,
-			Math.max(0, remainingSpace)
-		);
-
 		return {
 			conditionMet: false,
 			interactionType: ExpeditionAdviceInteractionType.CONDITION_NOT_MET_LEVEL_TOO_LOW,
 			...petInfo,
-			consolationTokensAmount: consolationAmount
+			consolationTokensAmount: getConsolationTokens(player)
 		};
 	}
 
@@ -168,6 +161,7 @@ interface ExpeditionPetInfo {
 interface ExpeditionBonusRewards {
 	bonusPoints?: number;
 	bonusMoney?: number;
+	moneyBlessingBonus?: number;
 	bonusItem?: ItemWithDetails;
 	bonusCombatPotion?: ItemWithDetails;
 }
@@ -227,13 +221,12 @@ async function applyExpeditionBonusRewards(
 	}
 	else if (roll < bonusConfig.MONEY_THRESHOLD) {
 		// 10% chance: money
-		rewards.bonusMoney = RandomUtils.crowniclesRandom.integer(bonusConfig.MONEY_MIN, bonusConfig.MONEY_MAX);
-		await player.addMoney({
-			amount: rewards.bonusMoney,
-			response,
-			reason: NumberChangeReason.SMALL_EVENT
-		});
-		rewards.bonusMoney = BlessingManager.getInstance().applyMoneyBlessing(rewards.bonusMoney);
+		const {
+			amount, ...bonus
+		} = await creditSmallEventMoneyUnderLock(player, response, RandomUtils.crowniclesRandom.integer(bonusConfig.MONEY_MIN, bonusConfig.MONEY_MAX));
+		return {
+			...rewards, bonusMoney: amount, ...bonus
+		};
 	}
 	else if (roll < bonusConfig.POTION_THRESHOLD) {
 		// 35% chance: combat potion

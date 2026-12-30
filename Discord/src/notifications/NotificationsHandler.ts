@@ -1,3 +1,5 @@
+import { NotificationPacket } from "../../../Lib/src/packets/notifications/NotificationPacket";
+import { PacketLike } from "../../../Lib/src/packets/CrowniclesPacket";
 import { NotificationsSerializedPacket } from "../../../Lib/src/packets/notifications/NotificationsSerializedPacket";
 import {
 	AttachmentBuilder,
@@ -30,10 +32,14 @@ import { DailyBonusNotificationPacket } from "../../../Lib/src/packets/notificat
 import { ExpeditionFinishedNotificationPacket } from "../../../Lib/src/packets/notifications/ExpeditionFinishedNotificationPacket";
 import { GardenPlantReadyNotificationPacket } from "../../../Lib/src/packets/notifications/GardenPlantReadyNotificationPacket";
 import { GardenAllPlantsReadyNotificationPacket } from "../../../Lib/src/packets/notifications/GardenAllPlantsReadyNotificationPacket";
+import { RoyalLetterNotificationPacket } from "../../../Lib/src/packets/notifications/RoyalLetterNotificationPacket";
+import { PlayerRecoveredNotificationPacket } from "../../../Lib/src/packets/notifications/PlayerRecoveredNotificationPacket";
+import { AlterationsEndedNotificationPacket } from "../../../Lib/src/packets/notifications/AlterationsEndedNotificationPacket";
 import { GDPRExportCompleteNotificationPacket } from "../../../Lib/src/packets/notifications/GDPRExportCompleteNotificationPacket";
 import { SexTypeShort } from "../../../Lib/src/constants/StringConstants";
 import { ZipArchive } from "archiver";
 import { DiscordConstants } from "../DiscordConstants";
+import { formatDefenderAffection } from "../utils/FightAffectionDisplayUtils";
 
 /**
  * Create a ZIP buffer from CSV files
@@ -82,6 +88,94 @@ async function sendGDPRErrorEmbed(user: User, lng: Language, errorMessage: strin
 	});
 }
 
+type NotificationContentBuilder<T extends NotificationPacket> = (packet: T, lng: Language) => string | Promise<string>;
+
+type StandardNotification = {
+	type: NotificationType;
+	getContent: NotificationContentBuilder<NotificationPacket>;
+};
+
+function standardNotification<T extends NotificationPacket>(
+	Packet: PacketLike<T>,
+	type: NotificationType,
+	getContent: NotificationContentBuilder<T>
+): [string, StandardNotification] {
+	return [
+		Packet.name,
+		{
+			type,
+			getContent: (packet, lng) => getContent(packet as T, lng)
+		}
+	];
+}
+
+function getGuildStatusKey(packet: GuildStatusChangeNotificationPacket): "becomeChief" | "becomeElder" | "becomeMember" {
+	if (packet.becomeChief) {
+		return "becomeChief";
+	}
+	return packet.becomeElder ? "becomeElder" : "becomeMember";
+}
+
+/**
+ * Notifications sent where the player chose to receive them, by the name of their packet
+ */
+const STANDARD_NOTIFICATIONS: ReadonlyMap<string, StandardNotification> = new Map([
+	standardNotification(ReachDestinationNotificationPacket, NotificationsTypes.REPORT, (packet, lng) => i18n.t("bot:notificationReachDestination", {
+		lng,
+		destination: DisplayUtils.getMapLocationDisplay(packet.mapType, packet.mapId, lng)
+	})),
+	standardNotification(DailyBonusNotificationPacket, NotificationsTypes.DAILY_BONUS, (_packet, lng) => i18n.t("bot:notificationDailyBonus", {
+		lng
+	})),
+	standardNotification(EnergyFullNotificationPacket, NotificationsTypes.ENERGY, (_packet, lng) => i18n.t("bot:notificationEnergyFull", {
+		lng
+	})),
+	standardNotification(GuildDailyNotificationPacket, NotificationsTypes.GUILD_DAILY, async (packet, lng) => i18n.t("bot:notificationGuildDaily", {
+		lng,
+		pseudo: await DisplayUtils.getEscapedUsername(packet.keycloakIdOfExecutor, lng),
+		rewards: getCommandGuildDailyRewardPacketString(packet.reward, lng)
+	})),
+	standardNotification(GuildKickNotificationPacket, NotificationsTypes.GUILD_KICK, async (packet, lng) => i18n.t("bot:notificationGuildKick", {
+		lng,
+		pseudo: await DisplayUtils.getEscapedUsername(packet.keycloakIdOfExecutor, lng),
+		guildName: packet.guildName
+	})),
+	standardNotification(GuildStatusChangeNotificationPacket, NotificationsTypes.GUILD_STATUS_CHANGE, (packet, lng) => i18n.t(`bot:notificationGuildStatusChange.${getGuildStatusKey(packet)}`, {
+		lng,
+		guildName: packet.guildName
+	})),
+	standardNotification(PlayerFreedFromJailNotificationPacket, NotificationsTypes.PLAYER_FREED_FROM_JAIL, async (packet, lng) => i18n.t("notifications:playerFreedFromJail.description", {
+		lng,
+		freedByPlayer: await DisplayUtils.getEscapedUsername(packet.freedByPlayerKeycloakId, lng)
+	})),
+	standardNotification(PlayerWasAttackedNotificationPacket, NotificationsTypes.FIGHT_CHALLENGE, async (packet, lng) => i18n.t("notifications:fightChallenge.description", {
+		lng,
+		attackerPseudo: await DisplayUtils.getEscapedUsername(packet.attackedByPlayerKeycloakId, lng)
+	}) + formatDefenderAffection(packet.defenderAffection, lng)),
+	standardNotification(ExpeditionFinishedNotificationPacket, NotificationsTypes.PET_EXPEDITION, (packet, lng) => {
+		const petIcon = DisplayUtils.getPetIcon(packet.petId, packet.petSex as SexTypeShort);
+		const petName = DisplayUtils.getPetNicknameOrTypeName(packet.petNickname ?? null, packet.petId, packet.petSex as SexTypeShort, lng);
+		return i18n.t("bot:notificationPetExpedition", {
+			lng,
+			petDisplay: `${petIcon} **${petName}**`
+		});
+	}),
+	standardNotification(GardenPlantReadyNotificationPacket, NotificationsTypes.GARDEN_PLANT_READY, (packet, lng) => i18n.t("bot:notificationGardenPlantReady", {
+		lng,
+		count: packet.plantIds.length,
+		plants: packet.plantIds.map(plantId => DisplayUtils.getPlantDisplay(plantId, lng)).join(", ")
+	})),
+	standardNotification(GardenAllPlantsReadyNotificationPacket, NotificationsTypes.GARDEN_ALL_PLANTS_READY, (_packet, lng) => i18n.t("bot:notificationGardenAllPlantsReady", { lng })),
+	standardNotification(RoyalLetterNotificationPacket, NotificationsTypes.ROYAL_LETTER, (_packet, lng) => i18n.t("bot:notificationRoyalLetter", { lng })),
+	standardNotification(PlayerRecoveredNotificationPacket, NotificationsTypes.ALTERATIONS_ENDED, (_packet, lng) => i18n.t("bot:notificationRecovered", { lng })),
+	standardNotification(AlterationsEndedNotificationPacket, NotificationsTypes.ALTERATIONS_ENDED, (packet, lng) => i18n.t("bot:notificationAlterationsEnded", {
+		lng,
+		alterations: packet.alterationIds.map(affectionId => i18n.t("models:alterations.nameWithEmote", {
+			lng, affectionId
+		})).join(", ")
+	}))
+]);
+
 export abstract class NotificationsHandler {
 	/**
 	 * This function is called to send a batch of notifications
@@ -107,123 +201,24 @@ export abstract class NotificationsHandler {
 		const discordId = getUser.payload.user.attributes.discordId[0];
 		const lng = getUser.payload.user.attributes.language[0] as Language;
 
-		let notificationContent: string;
-		let notificationType: NotificationType;
-
-		switch (notification.type) {
-			case ReachDestinationNotificationPacket.name: {
-				const packet = notification.packet as ReachDestinationNotificationPacket;
-				notificationContent = i18n.t("bot:notificationReachDestination", {
-					lng,
-					destination: DisplayUtils.getMapLocationDisplay(packet.mapType, packet.mapId, lng)
-				});
-				notificationType = NotificationsTypes.REPORT;
-				break;
-			}
-			case DailyBonusNotificationPacket.name: {
-				notificationContent = i18n.t("bot:notificationDailyBonus", {
-					lng
-				});
-				notificationType = NotificationsTypes.DAILY_BONUS;
-				break;
-			}
-			case EnergyFullNotificationPacket.name: {
-				notificationContent = i18n.t("bot:notificationEnergyFull", {
-					lng
-				});
-				notificationType = NotificationsTypes.ENERGY;
-				break;
-			}
-			case GuildDailyNotificationPacket.name: {
-				const packet = notification.packet as GuildDailyNotificationPacket;
-				notificationContent = i18n.t("bot:notificationGuildDaily", {
-					lng,
-					pseudo: await DisplayUtils.getEscapedUsername(packet.keycloakIdOfExecutor, lng),
-					rewards: getCommandGuildDailyRewardPacketString((notification.packet as GuildDailyNotificationPacket).reward, lng)
-				});
-				notificationType = NotificationsTypes.GUILD_DAILY;
-				break;
-			}
-			case GuildKickNotificationPacket.name: {
-				const packet = notification.packet as GuildKickNotificationPacket;
-				notificationContent = i18n.t("bot:notificationGuildKick", {
-					lng,
-					pseudo: await DisplayUtils.getEscapedUsername(packet.keycloakIdOfExecutor, lng),
-					guildName: packet.guildName
-				});
-				notificationType = NotificationsTypes.GUILD_KICK;
-				break;
-			}
-			case GuildStatusChangeNotificationPacket.name: {
-				const packet = notification.packet as GuildStatusChangeNotificationPacket;
-				const keyNotification = packet.becomeChief ? "becomeChief" : packet.becomeElder ? "becomeElder" : "becomeMember";
-				notificationContent = i18n.t(`bot:notificationGuildStatusChange.${keyNotification}`, {
-					lng,
-					guildName: packet.guildName
-				});
-				notificationType = NotificationsTypes.GUILD_STATUS_CHANGE;
-				break;
-			}
-			case PlayerFreedFromJailNotificationPacket.name: {
-				const packet = notification.packet as PlayerFreedFromJailNotificationPacket;
-				notificationContent = i18n.t("notifications:playerFreedFromJail.description", {
-					lng,
-					freedByPlayer: await DisplayUtils.getEscapedUsername(packet.freedByPlayerKeycloakId, lng)
-				});
-				notificationType = NotificationsTypes.PLAYER_FREED_FROM_JAIL;
-				break;
-			}
-			case PlayerWasAttackedNotificationPacket.name: {
-				const packet = notification.packet as PlayerWasAttackedNotificationPacket;
-				notificationContent = i18n.t("notifications:fightChallenge.description", {
-					lng,
-					attackerPseudo: await DisplayUtils.getEscapedUsername(packet.attackedByPlayerKeycloakId, lng)
-				});
-				notificationType = NotificationsTypes.FIGHT_CHALLENGE;
-				break;
-			}
-			case ExpeditionFinishedNotificationPacket.name: {
-				const packet = notification.packet as ExpeditionFinishedNotificationPacket;
-				const petIcon = DisplayUtils.getPetIcon(packet.petId, packet.petSex as SexTypeShort);
-				const petName = DisplayUtils.getPetNicknameOrTypeName(packet.petNickname ?? null, packet.petId, packet.petSex as SexTypeShort, lng);
-				notificationContent = i18n.t("bot:notificationPetExpedition", {
-					lng,
-					petDisplay: `${petIcon} **${petName}**`
-				});
-				notificationType = NotificationsTypes.PET_EXPEDITION;
-				break;
-			}
-			case GardenPlantReadyNotificationPacket.name: {
-				const packet = notification.packet as GardenPlantReadyNotificationPacket;
-				notificationContent = i18n.t("bot:notificationGardenPlantReady", {
-					lng,
-					count: packet.plantIds.length,
-					plants: packet.plantIds.map(plantId => DisplayUtils.getPlantDisplay(plantId, lng)).join(", ")
-				});
-				notificationType = NotificationsTypes.GARDEN_PLANT_READY;
-				break;
-			}
-			case GardenAllPlantsReadyNotificationPacket.name: {
-				notificationContent = i18n.t("bot:notificationGardenAllPlantsReady", { lng });
-				notificationType = NotificationsTypes.GARDEN_ALL_PLANTS_READY;
-				break;
-			}
-			case GDPRExportCompleteNotificationPacket.name: {
-				// GDPR export is handled separately - send DM directly with ZIP attachment
-				const gdprPacket = notification.packet as GDPRExportCompleteNotificationPacket;
-				const gdprDiscordUser = await crowniclesClient.users.fetch(discordId);
-				await NotificationsHandler.handleGDPRExportComplete(gdprDiscordUser, gdprPacket, lng);
-				return; // Don't use standard notification flow
-			}
-			default:
-				throw `Unknown notification type: ${notification.type}`;
+		if (notification.type === GDPRExportCompleteNotificationPacket.name) {
+			// GDPR export is handled separately - send DM directly with ZIP attachment
+			const gdprDiscordUser = await crowniclesClient.users.fetch(discordId);
+			await NotificationsHandler.handleGDPRExportComplete(gdprDiscordUser, notification.packet as GDPRExportCompleteNotificationPacket, lng);
+			return;
 		}
+
+		const standard = STANDARD_NOTIFICATIONS.get(notification.type);
+		if (!standard) {
+			throw `Unknown notification type: ${notification.type}`;
+		}
+		const notificationContent = await standard.getContent(notification.packet, lng);
 
 		const discordUser = await crowniclesClient.users.fetch(discordId);
 		await NotificationsHandler.sendNotification(
 			discordUser,
 			await NotificationsConfigurations.getOrRegister(discordId),
-			notificationType,
+			standard.type,
 			i18n.t(notificationContent, { lng }),
 			lng
 		);
@@ -308,24 +303,28 @@ export abstract class NotificationsHandler {
 
 		const notificationTypeValue = notificationType.value(notificationConfiguration);
 
-		const channelAccess = await crowniclesClient.shard!.broadcastEval((client, context) =>
-			client.channels.fetch(context.channel)
-				.then(channel => {
-					if ((<BaseGuildTextChannel>channel).guild.shardId === client.shard!.ids[0]) {
-						(<TextChannel>channel).send(context.embedNotification);
-						return true;
+		const shard = crowniclesClient.shard;
+		const channelId = notificationTypeValue.channelId;
+		const channelAccess = !shard || !channelId
+			? []
+			: await shard.broadcastEval((client, context) =>
+				client.channels.fetch(context.channel)
+					.then(channel => {
+						if ((<BaseGuildTextChannel>channel).guild.shardId === client.shard?.ids[0]) {
+							(<TextChannel>channel).send(context.embedNotification);
+							return true;
+						}
+						return false;
+					})
+					.catch(() => false), {
+				context: {
+					channel: channelId,
+					embedNotification: {
+						content: getMention(user.id),
+						embeds: [embed]
 					}
-					return false;
-				})
-				.catch(() => false), {
-			context: {
-				channel: notificationTypeValue.channelId!,
-				embedNotification: {
-					content: getMention(user.id),
-					embeds: [embed]
 				}
-			}
-		});
+			});
 
 		if (!channelAccess.includes(true)) {
 			notificationType.changeSendTypeCallback(notificationConfiguration, NotificationSendTypeEnum.DM, "");

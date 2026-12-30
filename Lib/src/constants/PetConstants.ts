@@ -20,6 +20,7 @@ export abstract class PetConstants {
 	 */
 	static readonly AVAILABILITY_CONTEXT = {
 		SMALL_EVENT: "smallEvent",
+		BIG_EVENT: "bigEvent",
 		ATTACK_FIGHT: "attackFight",
 		DEFENSE_FIGHT: "defenseFight"
 	} as const;
@@ -146,6 +147,8 @@ export abstract class PetConstants {
 
 	static readonly TRAINED_LOVE_THRESHOLD = 100;
 
+	static readonly TAMED_LOVE_THRESHOLD = 50;
+
 	static readonly BASE_LOVE = 10;
 
 	static readonly DAILY_LOVE_LOSS = 2;
@@ -163,7 +166,7 @@ export abstract class PetConstants {
 	static readonly LOVE_LEVELS = [
 		5,
 		20,
-		50
+		PetConstants.TAMED_LOVE_THRESHOLD
 	];
 
 	static readonly LOVE_LEVEL = {
@@ -653,7 +656,16 @@ export abstract class PetConstants {
 		FIRE: "fire",
 		FLYING: "flying",
 		AQUATIC: "aquatic",
-		NOCTURNAL: "nocturnal"
+		NOCTURNAL: "nocturnal",
+
+		// Abilities shared by several pets, checked by the big event outcomes through the petTags requirement
+		KEEN_NOSE: "keenNose",
+		MOUNT: "mount",
+		HEAVY: "heavy",
+		INTIMIDATING: "intimidating",
+		CLIMBER: "climber",
+		GRAZER: "grazer",
+		DIVER: "diver"
 	} as const;
 
 	static SEX = {

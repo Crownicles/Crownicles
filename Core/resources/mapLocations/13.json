@@ -7,5 +7,6 @@
     "detALa"
   ],
   "canBeGoToPlaceMissionDestination": true,
-  "attribute": "continent1"
+  "attribute": "continent1",
+  "auroraBand": "north"
 }

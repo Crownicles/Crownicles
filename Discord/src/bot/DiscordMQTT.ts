@@ -44,8 +44,6 @@ export class DiscordMQTT {
 
 	static christmasBonusAnnouncementMqttClient: MqttClient;
 
-	static releaseGiftAnnouncementMqttClient: MqttClient;
-
 	static blessingAnnouncementMqttClient: MqttClient;
 
 	static packetListener: PacketListenerClient = new PacketListenerClient();
@@ -71,11 +69,6 @@ export class DiscordMQTT {
 			MqttTopicUtils.getDiscordChristmasBonusAnnouncementTopic(discordConfig.PREFIX),
 			payload => DiscordAnnouncement.announceChristmasBonus(JSON.parse(payload)),
 			"No Christmas bonus announcement in the MQTT topic"
-		);
-		DiscordMQTT.releaseGiftAnnouncementMqttClient = DiscordMQTT.connectAndHandleAnnouncement(
-			MqttTopicUtils.getDiscordReleaseGiftAnnouncementTopic(discordConfig.PREFIX),
-			payload => DiscordAnnouncement.announceReleaseGift(JSON.parse(payload)),
-			"No release gift announcement in the MQTT topic"
 		);
 		DiscordMQTT.blessingAnnouncementMqttClient = DiscordMQTT.connectAndHandleAnnouncement(
 			MqttTopicUtils.getDiscordBlessingAnnouncementTopic(discordConfig.PREFIX),
@@ -153,7 +146,6 @@ export class DiscordMQTT {
 		DiscordMQTT.safeDisconnectMqttClient(DiscordMQTT.topWeekFightAnnouncementMqttClient, MqttTopicUtils.getDiscordTopWeekFightAnnouncementTopic(discordConfig.PREFIX), "top week fight announcement");
 		DiscordMQTT.safeDisconnectMqttClient(DiscordMQTT.blessingAnnouncementMqttClient, MqttTopicUtils.getDiscordBlessingAnnouncementTopic(discordConfig.PREFIX), "blessing announcement");
 		DiscordMQTT.safeDisconnectMqttClient(DiscordMQTT.christmasBonusAnnouncementMqttClient, MqttTopicUtils.getDiscordChristmasBonusAnnouncementTopic(discordConfig.PREFIX), "christmas bonus announcement");
-		DiscordMQTT.safeDisconnectMqttClient(DiscordMQTT.releaseGiftAnnouncementMqttClient, MqttTopicUtils.getDiscordReleaseGiftAnnouncementTopic(discordConfig.PREFIX), "release gift announcement");
 	}
 
 	/**

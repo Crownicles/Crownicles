@@ -1,13 +1,17 @@
 import {
 	AcceptRefusePacket,
+	maskedChoicesData,
 	ReactionCollector,
 	ReactionCollectorAcceptReaction,
-	ReactionCollectorData,
+	ReactionCollectorMaskableChoicesData,
 	ReactionCollectorRefuseReaction
 } from "./ReactionCollectorPacket";
 
 
-export class ReactionCollectorLimogesData extends ReactionCollectorData {
+/**
+ * The question of Limoges is what its masked choices hide
+ */
+export class ReactionCollectorLimogesData extends ReactionCollectorMaskableChoicesData {
 	questionId!: string;
 }
 
@@ -16,9 +20,12 @@ export type ReactionCollectorLimogesPacket = AcceptRefusePacket<ReactionCollecto
 export class ReactionCollectorLimoges extends ReactionCollector {
 	private readonly questionId: string;
 
-	constructor(questionId: string) {
+	private readonly choicesMasked: boolean;
+
+	constructor(questionId: string, choicesMasked = false) {
 		super();
 		this.questionId = questionId;
+		this.choicesMasked = choicesMasked;
 	}
 
 	creationPacket(id: string, endTime: number, mainPacket = true): ReactionCollectorLimogesPacket {
@@ -30,7 +37,8 @@ export class ReactionCollectorLimoges extends ReactionCollector {
 				this.buildReaction(ReactionCollectorRefuseReaction, {})
 			],
 			data: this.buildData(ReactionCollectorLimogesData, {
-				questionId: this.questionId
+				questionId: this.questionId,
+				...maskedChoicesData(this.choicesMasked)
 			}),
 			mainPacket
 		};

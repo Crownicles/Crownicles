@@ -2,7 +2,8 @@
   "rarity": 6,
   "rawDefense": 7,
   "tags": [
-    "holy"
+    "holy",
+    "shield"
   ],
   "type": "magic",
   "materialCategory": 9

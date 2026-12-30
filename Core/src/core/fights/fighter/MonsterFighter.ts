@@ -12,13 +12,13 @@ import { CrowniclesPacket } from "../../../../../Lib/src/packets/CrowniclesPacke
 export class MonsterFighter extends Fighter {
 	public readonly monster: Monster;
 
+	private readonly attackWeights: ReadonlyMap<string, number>;
+
 	public constructor(level: number, monster: Monster) {
 		const attacks: FightAction[] = [];
 		for (const attack of monster.attacks) {
 			if (level >= attack.minLevel) {
-				const monsterAttackToAdd = FightActionDataController.instance.getById(attack.id)!;
-				monsterAttackToAdd.setWeightForRandomSelection(attack.weight);
-				attacks.push(monsterAttackToAdd);
+				attacks.push(FightActionDataController.instance.getById(attack.id)!);
 			}
 		}
 		super(level, attacks);
@@ -31,7 +31,12 @@ export class MonsterFighter extends Fighter {
 		this.stats.maxBreath = monster.maxBreath;
 		this.stats.breathRegen = monster.breathRegen;
 		this.monster = monster;
+		this.attackWeights = new Map(monster.attacks.map(attack => [attack.id, attack.weight]));
 		this.status = FighterStatus.NOT_STARTED;
+	}
+
+	protected override getSelectionWeight(action: FightAction): number {
+		return this.attackWeights.get(action.id) ?? 0;
 	}
 
 	levelToEnergy(level: number, baseEnergyValue: number): number {

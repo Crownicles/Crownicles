@@ -63,7 +63,9 @@ export const smallEventFuncs: SmallEventFuncs = {
 		await player.save();
 
 		response.push(makePacket(SmallEventPetDropTokenPacket, {
-			...petInfo,
+			petTypeId: petInfo.petTypeId,
+			petSex: petInfo.petSex,
+			petNickname: petInfo.petNickname,
 			ownerKeycloakId: owner.keycloakId
 		}));
 	}

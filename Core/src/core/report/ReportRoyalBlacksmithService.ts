@@ -13,6 +13,9 @@ import { ReactionCollectorCityData } from "../../../../Lib/src/packets/interacti
 import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
 import { getBlacksmithItemData } from "./ReportBlacksmithService";
 import { Material } from "../../data/Material";
+import { PlayerTalismansManager } from "../database/game/models/PlayerTalismans";
+import { getCurrentVeilStep } from "../quests/VeilTalismanQuest";
+import { VeilTalismanConstants } from "../../../../Lib/src/constants/VeilTalismanConstants";
 
 type RoyalBlacksmithData = NonNullable<ReactionCollectorCityData["royalBlacksmith"]>;
 type RoyalUpgradeableItem = RoyalBlacksmithData["upgradeableItems"][number];
@@ -174,11 +177,41 @@ function computeRoyalMaterials(
 }
 
 /**
+ * Offer to set the crystals of the veil talisman, during this step of its quest only
+ */
+async function buildVeilSettingData(player: Player): Promise<Pick<RoyalBlacksmithData, "veilSetting">> {
+	if (getCurrentVeilStep(await PlayerTalismansManager.getOfPlayer(player.id)) !== "royalSetting") {
+		return {};
+	}
+	const price = VeilTalismanConstants.SETTING_PRICE;
+	return {
+		veilSetting: {
+			price, canAfford: player.money >= price
+		}
+	};
+}
+
+/**
  * Build Royal Blacksmith data for the city collector. Only invoked when the
- * city declares the `royalBlacksmith` service. Computes a Core-authoritative status
- * so Discord can render the right narrative without re-deriving eligibility.
+ * city declares the `royalBlacksmith` service. The crystals of the veil talisman
+ * are set whatever the status: the quest is open before the level of the upgrades.
  */
 export async function buildRoyalBlacksmithData(
+	playerInventory: InventorySlot[],
+	playerMaterialMap: Map<number, number>,
+	player: Player
+): Promise<RoyalBlacksmithData> {
+	return {
+		...await buildRoyalUpgradeData(playerInventory, playerMaterialMap, player),
+		...await buildVeilSettingData(player)
+	};
+}
+
+/**
+ * Computes a Core-authoritative status of the upgrades so Discord can render the right
+ * narrative without re-deriving eligibility.
+ */
+async function buildRoyalUpgradeData(
 	playerInventory: InventorySlot[],
 	playerMaterialMap: Map<number, number>,
 	player: Player

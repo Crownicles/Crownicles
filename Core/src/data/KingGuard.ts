@@ -26,7 +26,7 @@ export type KingGuardPetData = {
 };
 
 /**
- * A guard of the library: its composition never changes, its rating lives in the king_guards table.
+ * A guard of the library: its composition does not change from one fight to another, its rating lives in the king_guards table.
  * Its name is the translation kingGuards:names.{id}
  */
 export type KingGuardData = {

@@ -26,6 +26,9 @@ import { CrowniclesLogger } from "../../../../../../Lib/src/logs/CrowniclesLogge
 import { sendInteractionNotForYou } from "../../../../utils/ErrorUtils";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 import { formatMaterialLoot } from "../../../../utils/MaterialLootDisplayUtils";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../../../utils/MoneyDisplayUtils";
 import { Language } from "../../../../../../Lib/src/Language";
 import {
 	addCitySection,
@@ -37,6 +40,7 @@ import {
 	ReportCityMenuIds
 } from "../ReportCityMenuConstants";
 import { CityMenuParams } from "../ReportCityMenuTypes";
+import { addCityServicesNavigation } from "../CityMenuLayout";
 import {
 	getScrapDealerDetailMenuId, ScrapDealerMenuIds
 } from "./ScrapDealerMenuConstants";
@@ -210,17 +214,7 @@ function getScrapDealerListMenu(params: CityMenuParams, recyclableItems: ScrapDe
 		});
 	}
 
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-	container.addActionRowComponents(
-		new ActionRowBuilder<ButtonBuilder>().addComponents(
-			new ButtonBuilder()
-				.setCustomId(ScrapDealerMenuIds.BACK_TO_CITY)
-				.setLabel(i18n.t("commands:report.city.scrapDealer.backToCity", { lng }))
-				.setEmoji(CrowniclesIcons.city.exit)
-				.setStyle(ReportCityButtonStyles.BACK),
-			createStayInCityButton(lng)
-		)
-	);
+	addCityServicesNavigation(container, lng, ScrapDealerMenuIds.BACK_TO_CITY);
 
 	return {
 		containers: [container],
@@ -232,12 +226,12 @@ function getScrapDealerConfirmMenu(params: CityMenuParams, item: ScrapDealerItem
 	const lng = params.interaction.userLanguage;
 	const container = buildScrapDealerContainer(
 		"commands:report.city.scrapDealer.confirmTitle",
-		i18n.t("commands:report.city.scrapDealer.confirmDescription", {
+		withMoneyBlessing(i18n.t("commands:report.city.scrapDealer.confirmDescription", {
 			lng,
 			itemDisplay: DisplayUtils.getItemDisplayWithStatsWithoutMaxValues(item.details, lng),
 			materials: formatMaterialLoot(item.recoveredMaterials, lng),
-			money: item.recoveredMoney
-		}),
+			money: baseMoney(item.recoveredMoney, item.moneyBlessingBonus)
+		}), item.moneyBlessingBonus, lng),
 		params
 	);
 

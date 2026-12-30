@@ -19,7 +19,7 @@ import {
 	SmallEventLotteryLosePacket, SmallEventLotteryNoAnswerPacket, SmallEventLotteryPoorPacket, SmallEventLotteryWinPacket
 } from "../../../../Lib/src/packets/smallEvents/SmallEventLotteryPacket";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
-import { BlessingManager } from "../blessings/BlessingManager";
+import { creditSmallEventMoneyUnderLock } from "../blessings/MoneyReward";
 import {
 	Guild, Guilds
 } from "../database/game/models/Guild";
@@ -29,6 +29,10 @@ import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants"
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import { reportExperience } from "../onboarding/OnboardingExperience";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import { applySmallEventKarmaUnderLock } from "./eventKarma";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 
 type LotteryProperties = {
 	successRate: {
@@ -50,13 +54,7 @@ type LotteryLevelKey = typeof LOTTERY_LEVELS[keyof typeof LOTTERY_LEVELS];
 
 async function effectIfGoodRisk(levelKey: LotteryLevelKey, player: Player, dataLottery: LotteryProperties): Promise<number> {
 	if (levelKey !== LOTTERY_LEVELS.EASY) {
-		await TravelTime.applyEffect(
-			player,
-			Effect.OCCUPIED,
-			dataLottery.lostTime,
-			new Date(),
-			NumberChangeReason.SMALL_EVENT
-		);
+		await TravelTime.applyEffect(player, Effect.OCCUPIED, dataLottery.lostTime, { reason: NumberChangeReason.SMALL_EVENT });
 		return dataLottery.lostTime;
 	}
 
@@ -78,10 +76,13 @@ type RewardParams = {
 type LotteryRewardType = typeof SmallEventConstants.LOTTERY.REWARD_TYPES[keyof typeof SmallEventConstants.LOTTERY.REWARD_TYPES];
 
 function pushWinPacket(response: CrowniclesPacket[], reward: {
-	amount: number; type: LotteryRewardType;
+	amount: number; type: LotteryRewardType; moneyBlessingBonus?: number;
 }, lostTime: number, levelKey: LotteryLevelKey): void {
+	const {
+		amount, type, ...bonus
+	} = reward;
 	response.push(makePacket(SmallEventLotteryWinPacket, {
-		winAmount: reward.amount, lostTime, level: levelKey, winReward: reward.type
+		winAmount: amount, lostTime, level: levelKey, winReward: type, ...bonus
 	}));
 }
 
@@ -99,24 +100,22 @@ async function giveRewardToPlayer(
 	}: RewardParams
 ): Promise<void> {
 	switch (rewardType) {
-		case SmallEventConstants.LOTTERY.REWARD_TYPES.XP:
+		case SmallEventConstants.LOTTERY.REWARD_TYPES.XP: {
+			const experience = reportExperience(player, SmallEventConstants.LOTTERY.REWARDS.EXPERIENCE * coefficient);
 			await player.addExperience({
-				amount: SmallEventConstants.LOTTERY.REWARDS.EXPERIENCE * coefficient,
+				amount: experience,
 				response,
 				reason: NumberChangeReason.SMALL_EVENT
 			});
 			pushWinPacket(response, {
-				amount: SmallEventConstants.LOTTERY.REWARDS.EXPERIENCE * coefficient, type: SmallEventConstants.LOTTERY.REWARD_TYPES.XP
+				amount: experience, type: SmallEventConstants.LOTTERY.REWARD_TYPES.XP
 			}, lostTime, levelKey);
 			break;
+		}
 		case SmallEventConstants.LOTTERY.REWARD_TYPES.MONEY:
-			await player.addMoney({
-				amount: SmallEventConstants.LOTTERY.REWARDS.MONEY * coefficient,
-				response,
-				reason: NumberChangeReason.SMALL_EVENT
-			});
 			pushWinPacket(response, {
-				amount: BlessingManager.getInstance().applyMoneyBlessing(SmallEventConstants.LOTTERY.REWARDS.MONEY * coefficient), type: SmallEventConstants.LOTTERY.REWARD_TYPES.MONEY
+				...await creditSmallEventMoneyUnderLock(player, response, SmallEventConstants.LOTTERY.REWARDS.MONEY * coefficient),
+				type: SmallEventConstants.LOTTERY.REWARD_TYPES.MONEY
 			}, lostTime, levelKey);
 			break;
 		case SmallEventConstants.LOTTERY.REWARD_TYPES.GUILD_XP:
@@ -164,7 +163,12 @@ async function runLotteryEndCallbackUnderLock(
 	}
 
 	if (player.money < SmallEventConstants.LOTTERY.MONEY_MALUS && levelKey === LOTTERY_LEVELS.HARD) {
-		response.push(makePacket(SmallEventLotteryPoorPacket, {}));
+		const packet = makePacket(SmallEventLotteryPoorPacket, {});
+		await applySmallEventKarmaUnderLock(player, response, packet, {
+			amount: KarmaConstants.SMALL_EVENT_CHANGES.LOTTERY_BLUFF,
+			reason: NumberChangeReason.LOTTERY_SMALL_EVENT
+		});
+		response.push(packet);
 		return;
 	}
 
@@ -223,7 +227,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 		const dataLottery = SmallEventDataController.instance.getById("lottery")!
 			.getProperties<LotteryProperties>();
 
-		const collector = new ReactionCollectorLottery();
+		const collector = new ReactionCollectorLottery(hasAffectionFlag(player, "masksChoices"));
 
 		const endCallback: EndCallback = async (collector, response) => {
 			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.LOTTERY);

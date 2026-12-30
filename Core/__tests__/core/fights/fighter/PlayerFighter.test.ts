@@ -60,6 +60,9 @@ import { missionInterface as finishWithAttack } from "../../../../src/core/missi
 import { FightActionController } from "../../../../src/core/fights/actions/FightActionController";
 import { PVEConstants } from "../../../../../Lib/src/constants/PVEConstants";
 import { required } from "../FightTestData";
+import { AlterationConstants } from "../../../../../Lib/src/constants/AlterationConstants";
+import { Effect } from "../../../../../Lib/src/types/Effect";
+import { FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES } from "../../../../../Lib/src/types/FightAffection";
 
 function buildPlayer(level = 20): Player {
 	return {
@@ -78,7 +81,10 @@ function buildPlayer(level = 20): Player {
 		}),
 		getBaseBreath: vi.fn().mockReturnValue(2),
 		getMaxBreath: vi.fn().mockReturnValue(6),
-		getBreathRegen: vi.fn().mockReturnValue(2)
+		getBreathRegen: vi.fn().mockReturnValue(2),
+		getAffection: vi.fn().mockReturnValue(null),
+		getAffectionInheritance: vi.fn().mockReturnValue([]),
+		affectionRemainingTime: vi.fn().mockReturnValue(0)
 	} as unknown as Player;
 }
 
@@ -128,6 +134,20 @@ describe("PlayerFighter without consequences", () => {
 		await fighter.loadStats();
 
 		expect(fighter.getEnergy()).toBe(120);
+	});
+
+	it("ignores the affection of the player, which counts in its regular fights", async () => {
+		const player = buildPlayer();
+		vi.mocked(player.getAffection).mockReturnValue(Effect.DRUNK);
+		const friendly = new PlayerFighter(player, playerClass, { withoutConsequences: true });
+		const regular = new PlayerFighter(player, playerClass);
+
+		await friendly.loadStats();
+		await regular.loadStats();
+
+		expect([friendly.getAffection(), friendly.getAttack()]).toEqual([null, 10]);
+		expect(regular.getAffection()?.affectionId).toBe(Effect.DRUNK.id);
+		expect([regular.getAttack(), regular.getDefense()]).toEqual([11, 7]);
 	});
 });
 
@@ -518,5 +538,24 @@ describe("PlayerFighter with consequences", () => {
 
 			expect(Maps.getGuildMembersOnPveIsland).not.toHaveBeenCalled();
 		});
+	});
+
+	it("fights with the imposed affection instead of the one of the player", async () => {
+		const player = buildPlayer();
+		vi.mocked(player.getAffection).mockReturnValue(Effect.DRUNK);
+		const fighter = new PlayerFighter(player, playerClass, { imposedAffection: Effect.INJURED });
+
+		await fighter.loadStats();
+
+		expect(fighter.getAffection()).toEqual({
+			affectionId: Effect.INJURED.id,
+			startingState: {
+				alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+			},
+			backgroundEffects: [{
+				effect: FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN, multiplier: AlterationConstants.FRAGILE_FIGHT_DAMAGE_TAKEN_MULTIPLIER
+			}]
+		});
+		expect(fighter.getAttack()).toBe(10);
 	});
 });

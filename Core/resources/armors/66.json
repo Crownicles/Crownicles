@@ -4,7 +4,8 @@
   "speed": -15,
   "type": "alloy",
   "tags": [
-    "metallic"
+    "metallic",
+    "shield"
   ],
   "materialCategory": 14
 }

@@ -1,10 +1,10 @@
-import { SmallEventPacket } from "./SmallEventPacket";
+import { SmallEventWithDamage } from "./SmallEventPacket";
 import {
 	PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class SmallEventGobletsGamePacket extends SmallEventPacket {
+export class SmallEventGobletsGamePacket extends SmallEventWithDamage {
 	malus!: SmallEventGobletsGameMalus;
 
 	goblet!: string;

@@ -125,6 +125,7 @@ describe("equip menu", () => {
 
 		const view = lastMessage(interaction);
 		expect(embedsOf(view)[0].description).toContain("Échanger");
+		expect(embedsOf(view)[0].description).toContain("Réserve (1/1)");
 		expect(componentsOf(view).map(button => button.custom_id)).toEqual(["EQUIP_ITEM_2_1", "EQUIP_BACK_CATS"]);
 	});
 

@@ -12,6 +12,8 @@ import {
 } from "../../../src/data/MapLocation";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
+import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { MapConstants } from "../../../../Lib/src/constants/MapConstants";
 import { MapLocationConstants } from "../../../../Lib/src/constants/MapLocationConstants";
@@ -27,7 +29,7 @@ import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { withLockedPlayerAndMissionsSafe } from "../../../src/core/utils/withLockedPlayerAndMissionsSafe";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import {
-	asPlayer, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, reactWith, runSmallEvent, SmallEventRun, TEST_NOW, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, asPlayer, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, reactWith, runSmallEvent, SmallEventRun, TEST_NOW, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
@@ -250,7 +252,7 @@ describe("pet food small event", () => {
 
 			const response = await reactWith(await findFood(player), ReactionCollectorPetFoodInvestigateReaction);
 
-			expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, SmallEventConstants.PET_FOOD.TRAVEL_TIME_PENALTY_MINUTES, expect.any(Date), expect.anything());
+			expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, SmallEventConstants.PET_FOOD.TRAVEL_TIME_PENALTY_MINUTES, expect.anything());
 			expect(player.save).toHaveBeenCalled();
 			expect(packetOf(response, SmallEventPetFoodPacket)).toEqual(expect.objectContaining({
 				outcome: OUTCOMES.FOUND_BY_PLAYER, loveChange: LOVE.soup, timeLost: SmallEventConstants.PET_FOOD.TRAVEL_TIME_PENALTY_MINUTES
@@ -258,6 +260,17 @@ describe("pet food small event", () => {
 			expect(petEntity.lovePoints).toBe(50 + LOVE.soup);
 			expect(petEntity.hungrySince).toEqual(TEST_NOW);
 			expect(petEntity.save).toHaveBeenCalled();
+		});
+
+		it.each([0.69, 0.7])("improves the karma of the player for their search, found or not (roll of %f)", async roll => {
+			mockPetEntity();
+			mockRolls(roll);
+
+			const response = await reactWith(await findFood(player), ReactionCollectorPetFoodInvestigateReaction);
+
+			expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.PET_FOOD_SEARCH);
+			expect(player.addKarma).toHaveBeenCalledWith(KarmaConstants.SMALL_EVENT_CHANGES.PET_FOOD_SEARCH, response, NumberChangeReason.PET_FOOD_SMALL_EVENT);
+			expect(packetOf(response, SmallEventPetFoodPacket).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.PET_FOOD_SEARCH);
 		});
 
 		it("makes the player lose time for nothing from the chance of finding it on", async () => {
@@ -288,6 +301,7 @@ describe("pet food small event", () => {
 				outcome, loveChange, timeLost: undefined
 			}));
 			expect(applyEffect).not.toHaveBeenCalled();
+			expect(player.addKarma).not.toHaveBeenCalled();
 		});
 	});
 
@@ -370,5 +384,12 @@ describe("pet food small event", () => {
 			expect(hatingPet.lovePoints).toBe(0);
 			expect(hatingPet.save).toHaveBeenCalled();
 		});
+	});
+
+	it.each(AFFECTION_CASES)("masks the choices only during an affection that masks the choices (%s)", async (_id, affection) => {
+		mockPetEntity();
+		const run = await findFood(afflict(player, affection));
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

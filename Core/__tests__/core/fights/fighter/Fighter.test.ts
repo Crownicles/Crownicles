@@ -60,6 +60,10 @@ class TestFighter extends Fighter {
 		};
 	}
 
+	protected override getSelectionWeight(action: FightAction): number {
+		return action instanceof MockFightAction ? action.weight : 0;
+	}
+
 	async chooseAction(fightView: FightView, response: MockCrowniclesPacket[]): Promise<void> {
 		// Empty implementation for tests
 	}
@@ -79,7 +83,7 @@ class TestFighter extends Fighter {
 
 // Mock fight actions for tests
 class MockFightAction extends FightAction {
-	constructor(id: string, breath: number, weight: number = 0) {
+	constructor(id: string, breath: number, readonly weight: number = 0) {
 		super();
 		this.id = id;
 		// Use Object.defineProperty to define the readonly breath property
@@ -89,7 +93,6 @@ class MockFightAction extends FightAction {
 			enumerable: true,
 			configurable: false
 		});
-		this.setWeightForRandomSelection(weight);
 	}
 
 	// Mock the use method to avoid errors
@@ -355,92 +358,6 @@ describe('Fighter', () => {
 			expect(results.has('action2')).toBe(true);
 			expect(results.has('action3')).toBe(true);
 			expect(results.has('action4')).toBe(true);
-
-			mockInteger.mockRestore();
-		});
-
-		it('should handle NaN weights correctly (real-world bug case)', () => {
-			// Create mock actions with NaN weights (like in the real game)
-			class NaNWeightFightAction extends FightAction {
-				constructor(id: string, breath: number) {
-					super();
-					this.id = id;
-					Object.defineProperty(this, 'breath', {
-						value: breath,
-						writable: false,
-						enumerable: true,
-						configurable: false
-					});
-					// Don't set weight, so getWeightForRandomSelection() will return undefined -> NaN
-				}
-
-				getWeightForRandomSelection(): number {
-					return undefined as any; // Simulate real behavior that returns undefined
-				}
-
-				use(): any {
-					return { damages: 0 };
-				}
-			}
-
-			const nanWeightActions = [
-				new NaNWeightFightAction('poisonousAttack', 10),
-				new NaNWeightFightAction('breathTakingAttack', 15),
-				new NaNWeightFightAction('cursedAttack', 20),
-				new NaNWeightFightAction('darkAttack', 25)
-			];
-
-			const nanFighter = new TestFighter(10, nanWeightActions);
-
-			const mockInteger = vi.spyOn(RandomUtils.crowniclesRandom, 'integer');
-
-			// Verify each action can be selected despite NaN weights
-			mockInteger.mockReturnValueOnce(0);
-			expect(nanFighter.getRandomAvailableFightAction().id).toBe('poisonousAttack');
-
-			mockInteger.mockReturnValueOnce(1);
-			expect(nanFighter.getRandomAvailableFightAction().id).toBe('breathTakingAttack');
-
-			mockInteger.mockReturnValueOnce(2);
-			expect(nanFighter.getRandomAvailableFightAction().id).toBe('cursedAttack');
-
-			mockInteger.mockReturnValueOnce(3);
-			expect(nanFighter.getRandomAvailableFightAction().id).toBe('darkAttack');
-
-			mockInteger.mockRestore();
-		});
-
-		it('should fall back to uniform selection when weights sum to NaN', () => {
-			// More explicit test of the NaN case discovered in debug logs
-			class UndefinedWeightAction extends MockFightAction {
-				constructor(id: string, breath: number) {
-					super(id, breath, 0);
-				}
-
-				getWeightForRandomSelection(): number {
-					return undefined as any; // Force undefined which becomes NaN when summed
-				}
-			}
-
-			const undefinedWeightActions = [
-				new UndefinedWeightAction('action1', 10),
-				new UndefinedWeightAction('action2', 20)
-			];
-
-			const undefinedFighter = new TestFighter(10, undefinedWeightActions);
-
-			// Calculate weight sum to verify it's NaN
-			const totalWeight = undefinedWeightActions.reduce((sum, action) => sum + action.getWeightForRandomSelection(), 0);
-			expect(isNaN(totalWeight)).toBe(true);
-
-			const mockInteger = vi.spyOn(RandomUtils.crowniclesRandom, 'integer');
-
-			// Verify the code uses uniform selection when totalWeight is NaN
-			mockInteger.mockReturnValueOnce(1);
-			expect(undefinedFighter.getRandomAvailableFightAction().id).toBe('action2');
-
-			mockInteger.mockReturnValueOnce(0);
-			expect(undefinedFighter.getRandomAvailableFightAction().id).toBe('action1');
 
 			mockInteger.mockRestore();
 		});

@@ -6,6 +6,7 @@ import {
 	ReactionCollectorRefuseReaction
 } from "./ReactionCollectorPacket";
 import { RecipeDisplayInfo } from "../../types/CookingTypes";
+import type { SmallEventUltimateFoodMerchantPacket } from "../smallEvents/SmallEventUltimateFoodMerchantPacket";
 
 export enum RecipeShopSource {
 	FARMER = "farmer",
@@ -18,11 +19,7 @@ export class RecipeShopFarmerContext {
 	amount?: number;
 }
 
-export class RecipeShopUltimateFoodMerchantContext {
-	interactionName!: string;
-
-	amount?: number;
-}
+export type RecipeShopUltimateFoodMerchantContext = SmallEventUltimateFoodMerchantPacket;
 
 export class ReactionCollectorRecipeShopSmallEventData extends ReactionCollectorData {
 	source!: RecipeShopSource;

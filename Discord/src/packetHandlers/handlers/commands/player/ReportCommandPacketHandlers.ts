@@ -3,8 +3,10 @@ import {
 	CommandReportApartmentAlreadyOwnedRes,
 	CommandReportApartmentBuyRes,
 	CommandReportApartmentClaimRentRes,
+	CommandReportNotaryDebtRepaidRes,
 	CommandReportApartmentClaimRentTooLowRes,
 	CommandReportApartmentRequiresHomeRes,
+	CommandReportBigEventFightResultRes,
 	CommandReportBigEventResultRes,
 	CommandReportBlacksmithEnchantmentTransferRes,
 	CommandReportBlacksmithMissingMaterialsRes,
@@ -17,13 +19,12 @@ import {
 	CommandReportRoyalBlacksmithNotEnoughGemsRes,
 	CommandReportRoyalBlacksmithNotEnoughMoneyRes,
 	CommandReportRoyalBlacksmithUpgradeRes,
-	CommandReportBuyHealAcceptPacketRes,
-	CommandReportBuyHealCannotHealOccupiedPacketRes,
-	CommandReportBuyHealNoAlterationPacketRes,
-	CommandReportBuyHealRefusePacketRes,
+	CommandReportRoyalBlacksmithVeilSettingRes,
 	CommandReportBuyHomeRes,
+	CommandReportCityInventoryFullRes,
 	CommandReportCityOfferChangedRes,
 	CommandReportEatInnMealCooldownRes,
+	CommandReportDoctorRes,
 	CommandReportEatInnMealRes,
 	CommandReportEnchantNotEnoughCurrenciesRes,
 	CommandReportErrorNoMonsterRes,
@@ -40,6 +41,7 @@ import {
 	CommandReportNotEnoughMoneyRes,
 	CommandReportRefusePveFightRes,
 	CommandReportSleepRoomRes,
+	CommandReportCatchUpSleepRes,
 	CommandReportStayInCity,
 	CommandReportTravelSummaryRes,
 	CommandReportUpgradeHomeRes,
@@ -47,8 +49,15 @@ import {
 	CommandReportEquipmentChangedRes,
 	CommandReportUpgradeItemMissingMaterialsRes,
 	CommandReportUpgradeItemRes,
+	CommandReportReinforceSailAcceptPacketRes,
+	CommandReportReinforceSailRefusePacketRes,
+	CommandReportReinforceSailUnavailablePacketRes,
 	CommandReportUseTokensAcceptPacketRes,
 	CommandReportUseTokensRefusePacketRes,
+	CommandReportWakeUpRes,
+	CommandReportWakeUpRefusedRes,
+	CommandReportSetOffRes,
+	CommandReportSetOffRefusedRes,
 	CommandReportTokenMerchantBoughtRes,
 	CommandReportTokenMerchantTooMuchRes,
 	CommandReportTokenMerchantFullRes,
@@ -62,6 +71,7 @@ import {
 } from "../../../../../../Lib/src/packets/commands/CommandReportPacket";
 import { PacketContext } from "../../../../../../Lib/src/packets/CrowniclesPacket";
 import {
+	reportFightResult,
 	reportResult,
 	stayInCity
 } from "../../../../commands/player/ReportCommand";
@@ -69,12 +79,6 @@ import {
 	sendBlacksmithReply, sendEnchantmentReply
 } from "../../../../commands/player/report/blacksmith/BlacksmithHandlers";
 import { handleScrapDealerRecycle } from "../../../../commands/player/report/scrapDealer/ScrapDealerHandlers";
-import {
-	handleBuyHealAccept,
-	handleBuyHealCannotHealOccupied,
-	handleBuyHealNoAlteration,
-	handleBuyHealRefuse
-} from "../../../../commands/player/report/buyHeal/BuyHealHandlers";
 import {
 	handleGuildDomainNotEnoughTreasury,
 	handleGuildDomainPurchase,
@@ -86,7 +90,9 @@ import {
 	sendHomeReport
 } from "../../../../commands/player/report/home/HomeHandlers";
 import {
+	handleCatchUpSleep,
 	handleEatInnMeal,
+	handleDoctor,
 	handleInnRoom
 } from "../../../../commands/player/report/inn/InnHandlers";
 import {
@@ -99,9 +105,18 @@ import {
 } from "../../../../commands/player/report/pveFight/PveFightHandlers";
 import { reportTravelSummary } from "../../../../commands/player/report/travel/TravelSummary";
 import {
+	handleReinforceSailAccept,
+	handleReinforceSailNotDone
+} from "../../../../commands/player/report/reinforceSail/ReinforceSailHandlers";
+import {
 	handleUseTokensAccept,
 	handleUseTokensRefuse
 } from "../../../../commands/player/report/useTokens/UseTokensHandlers";
+import {
+	handleActivityExit,
+	handleSetOffRefused,
+	handleWakeUpRefused
+} from "../../../../commands/player/report/activityExits/ActivityExitHandlers";
 import {
 	handleTokenMerchantBought,
 	handleTokenMerchantCannotAfford,
@@ -117,6 +132,11 @@ export default class ReportCommandPacketHandlers {
 	@packetHandler(CommandReportBigEventResultRes)
 	async reportResultRes(context: PacketContext, packet: CommandReportBigEventResultRes): Promise<void> {
 		await reportResult(packet, context);
+	}
+
+	@packetHandler(CommandReportBigEventFightResultRes)
+	async reportFightResultRes(context: PacketContext, packet: CommandReportBigEventFightResultRes): Promise<void> {
+		await reportFightResult(packet, context);
 	}
 
 	@packetHandler(CommandReportTravelSummaryRes)
@@ -144,6 +164,11 @@ export default class ReportCommandPacketHandlers {
 		await stayInCity(context);
 	}
 
+	@packetHandler(CommandReportDoctorRes)
+	async reportDoctorRes(context: PacketContext, packet: CommandReportDoctorRes): Promise<void> {
+		await handleDoctor(packet, context);
+	}
+
 	@packetHandler(CommandReportEatInnMealRes)
 	async reportEatInnMealRes(context: PacketContext, packet: CommandReportEatInnMealRes): Promise<void> {
 		await handleEatInnMeal(packet, context);
@@ -169,6 +194,11 @@ export default class ReportCommandPacketHandlers {
 	@packetHandler(CommandReportSleepRoomRes)
 	async reportSleepRoomRes(context: PacketContext, packet: CommandReportSleepRoomRes): Promise<void> {
 		await handleInnRoom(packet, context);
+	}
+
+	@packetHandler(CommandReportCatchUpSleepRes)
+	async reportCatchUpSleepRes(context: PacketContext, packet: CommandReportCatchUpSleepRes): Promise<void> {
+		await handleCatchUpSleep(packet, context);
 	}
 
 	@packetHandler(CommandReportNotEnoughMoneyRes)
@@ -234,6 +264,15 @@ export default class ReportCommandPacketHandlers {
 		await sendHomeReport(HOME_REPORT_DESCRIPTORS.apartmentClaimRent, packet, context);
 	}
 
+	@packetHandler(CommandReportNotaryDebtRepaidRes)
+	async reportNotaryDebtRepaidRes(context: PacketContext, packet: CommandReportNotaryDebtRepaidRes): Promise<void> {
+		if (packet.repaid === 0) {
+			await handleClassicError(context, "commands:report.city.homes.notaryDebt.nothingRepaid", { debt: packet.debt });
+			return;
+		}
+		await sendHomeReport(packet.debt === 0 ? HOME_REPORT_DESCRIPTORS.notaryDebtRepaid : HOME_REPORT_DESCRIPTORS.notaryDebtPartlyRepaid, packet, context);
+	}
+
 	@packetHandler(CommandReportApartmentClaimRentTooLowRes)
 	async reportApartmentClaimRentTooLowRes(context: PacketContext, packet: CommandReportApartmentClaimRentTooLowRes): Promise<void> {
 		await handleClassicError(context, "commands:report.city.homes.apartmentNotary.claimTooLow", {
@@ -265,6 +304,41 @@ export default class ReportCommandPacketHandlers {
 	@packetHandler(CommandReportUseTokensRefusePacketRes)
 	async reportUseTokensRefuseRes(context: PacketContext, _packet: CommandReportUseTokensRefusePacketRes): Promise<void> {
 		await handleUseTokensRefuse(context);
+	}
+
+	@packetHandler(CommandReportReinforceSailAcceptPacketRes)
+	async reportReinforceSailAcceptRes(context: PacketContext, packet: CommandReportReinforceSailAcceptPacketRes): Promise<void> {
+		await handleReinforceSailAccept(packet, context);
+	}
+
+	@packetHandler(CommandReportReinforceSailRefusePacketRes)
+	async reportReinforceSailRefuseRes(context: PacketContext, _packet: CommandReportReinforceSailRefusePacketRes): Promise<void> {
+		await handleReinforceSailNotDone(context, "refuse");
+	}
+
+	@packetHandler(CommandReportReinforceSailUnavailablePacketRes)
+	async reportReinforceSailUnavailableRes(context: PacketContext, _packet: CommandReportReinforceSailUnavailablePacketRes): Promise<void> {
+		await handleReinforceSailNotDone(context, "unavailable");
+	}
+
+	@packetHandler(CommandReportWakeUpRes)
+	async reportWakeUpRes(context: PacketContext, packet: CommandReportWakeUpRes): Promise<void> {
+		await handleActivityExit(packet, context);
+	}
+
+	@packetHandler(CommandReportWakeUpRefusedRes)
+	async reportWakeUpRefusedRes(context: PacketContext, _packet: CommandReportWakeUpRefusedRes): Promise<void> {
+		await handleWakeUpRefused(context);
+	}
+
+	@packetHandler(CommandReportSetOffRes)
+	async reportSetOffRes(context: PacketContext, packet: CommandReportSetOffRes): Promise<void> {
+		await handleActivityExit(packet, context);
+	}
+
+	@packetHandler(CommandReportSetOffRefusedRes)
+	async reportSetOffRefusedRes(context: PacketContext, packet: CommandReportSetOffRefusedRes): Promise<void> {
+		await handleSetOffRefused(packet, context);
 	}
 
 	@packetHandler(CommandReportTokenMerchantBoughtRes)
@@ -302,26 +376,6 @@ export default class ReportCommandPacketHandlers {
 		await handleTokenMerchantCharityAlreadyUsed(context);
 	}
 
-	@packetHandler(CommandReportBuyHealAcceptPacketRes)
-	async reportBuyHealAcceptRes(context: PacketContext, packet: CommandReportBuyHealAcceptPacketRes): Promise<void> {
-		await handleBuyHealAccept(packet, context);
-	}
-
-	@packetHandler(CommandReportBuyHealRefusePacketRes)
-	async reportBuyHealRefuseRes(context: PacketContext, _packet: CommandReportBuyHealRefusePacketRes): Promise<void> {
-		await handleBuyHealRefuse(context);
-	}
-
-	@packetHandler(CommandReportBuyHealNoAlterationPacketRes)
-	async reportBuyHealNoAlterationRes(context: PacketContext, _packet: CommandReportBuyHealNoAlterationPacketRes): Promise<void> {
-		await handleBuyHealNoAlteration(context);
-	}
-
-	@packetHandler(CommandReportBuyHealCannotHealOccupiedPacketRes)
-	async reportBuyHealCannotHealOccupiedRes(context: PacketContext, _packet: CommandReportBuyHealCannotHealOccupiedPacketRes): Promise<void> {
-		await handleBuyHealCannotHealOccupied(context);
-	}
-
 	@packetHandler(CommandReportUpgradeItemRes)
 	async reportUpgradeItemRes(context: PacketContext, packet: CommandReportUpgradeItemRes): Promise<void> {
 		await sendBlacksmithReply({
@@ -353,6 +407,11 @@ export default class ReportCommandPacketHandlers {
 	@packetHandler(CommandReportCityOfferChangedRes)
 	async reportCityOfferChangedRes(context: PacketContext, _packet: CommandReportCityOfferChangedRes): Promise<void> {
 		await handleClassicError(context, "commands:report.city.offerChanged");
+	}
+
+	@packetHandler(CommandReportCityInventoryFullRes)
+	async reportCityInventoryFullRes(context: PacketContext, _packet: CommandReportCityInventoryFullRes): Promise<void> {
+		await handleClassicError(context, "commands:report.city.homes.chest.inventoryFullLabel");
 	}
 
 	@packetHandler(CommandReportEquipmentChangedRes)
@@ -421,6 +480,16 @@ export default class ReportCommandPacketHandlers {
 				materialsCost: packet.materialsCost,
 				gemCost: packet.gemCost
 			}
+		});
+	}
+
+	@packetHandler(CommandReportRoyalBlacksmithVeilSettingRes)
+	async reportRoyalBlacksmithVeilSettingRes(context: PacketContext, packet: CommandReportRoyalBlacksmithVeilSettingRes): Promise<void> {
+		await sendBlacksmithReply({
+			context,
+			titleKey: "commands:report.city.royalBlacksmith.title",
+			descriptionKey: "commands:report.city.royalBlacksmith.veilSettingSuccess",
+			descriptionParams: { price: packet.price }
 		});
 	}
 

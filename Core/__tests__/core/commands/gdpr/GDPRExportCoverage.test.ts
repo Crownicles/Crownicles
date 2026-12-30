@@ -136,6 +136,9 @@ const EXPORTED_TABLES = {
 	"PlayerCookingRecipe": "22_cooking_recipes.csv",
 	"GlobalBlessing": "23_current_blessing.csv",
 	"PlayerCookingSpecialty": "24_cooking_specialties.csv",
+	"PlayerApothecaryQuota": "25_apothecary_quota.csv",
+	"PlayerSkyObservation": "26_sky_observations.csv",
+	"PlayerSpecialItem": "27_special_items.csv",
 
 	// ============ LOGS DATABASE - Player Stats (LogsPlayerStatsExporter) ============
 	"LogsPlayersScore": "logs/15_score_history.csv",
@@ -146,11 +149,13 @@ const EXPORTED_TABLES = {
 	"LogsPlayersEnergy": "logs/20_energy_history.csv",
 	"LogsPlayersGems": "logs/21_gems_history.csv",
 	"LogsPlayersRage": "logs/22_rage_history.csv",
+	"LogsPlayersKarma": "logs/103_karma_history.csv",
 	"LogsPlayersTokens": "logs/23_tokens_history.csv",
 	"LogsPlayersGloryPoints": "logs/24_glory_points_history.csv",
 	"LogsPlayersClassChanges": "logs/25_class_changes.csv",
 	"LogsPlayersTravels": "logs/26_travels.csv",
 	"LogsPlayersTeleportations": "logs/27_teleportations.csv",
+	"LogsPlayersTeleportationsLegacy": "logs/27_teleportations_legacy.csv",
 	"LogsPlayersTimewarps": "logs/28_timewarps.csv",
 	"LogsPlayersPossibilities": "logs/29_event_possibilities.csv",
 	"LogsPlayersSmallEvents": "logs/30_small_events.csv",
@@ -240,6 +245,9 @@ const EXPORTED_TABLES = {
 	"LogsCookingUses": "logs/93_cooking_uses.csv",
 	"LogsGardenActions": "logs/94_garden_actions.csv",
 	"LogsCityVisits": "logs/95_city_visits.csv",
+	"LogsRespawns": "logs/104_respawns.csv",
+	"LogsDebtRepayments": "logs/105_debt_repayments.csv",
+	"LogsPlayersAlterationEnds": "logs/106_alteration_ends.csv",
 
 	// ============ LOGS DATABASE - Players Reference ============
 	"LogsPlayers": "Used for lookup only, keycloakId already in player export"
@@ -275,10 +283,18 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"class",
 		"guildId",
 		"nextEvent",
+		"pendingTimeGain",
 		"lastPetFree",
 		"effectId",
 		"effectEndDate",
 		"effectDuration",
+		"affectionId",
+		"affectionStartDate",
+		"affectionEndDate",
+		"affectionLastsUntilTrigger",
+		"affectionHealthLost",
+		"rationEatenAt",
+		"affectionInheritedFrom",
 		"mapLinkId",
 		"startTravelDate",
 		"insideCity",
@@ -290,6 +306,14 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"guardGloryPoints",
 		"fightCountdown",
 		"rage",
+		"karma",
+		"debt",
+		"deathEffectId",
+		"deathEffectLostTime",
+		"recentRepairBills",
+		"convalescenceNotified",
+		"activityEndPending",
+		"affectionEndPending",
 		"lastMealAt",
 		"cookingLevel",
 		"cookingExperience",
@@ -349,6 +373,9 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"dailyMissionBlob",
 		"campaignProgression",
 		"campaignBlob",
+		"royalLettersReceived",
+		"lastRoyalLetterAt",
+		"royalLettersNotified",
 		"updatedAt",
 		"createdAt"
 	],
@@ -357,6 +384,7 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"sex",
 		"nickname",
 		"lovePoints",
+		"iridescent",
 		"hungrySince",
 		"creationDate",
 		"createdAt",
@@ -390,6 +418,9 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"hasTalisman",
 		"hasCloneTalisman",
 		"hasRemoteHarvestTalisman",
+		"hasVeilTalisman",
+		"veilQuestStep",
+		"veilQuestStepDate",
 		"createdAt",
 		"updatedAt"
 	],
@@ -445,7 +476,13 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 	],
 	"PlayerCookingRecipe": [
 		"recipeId",
-		"sourceMapId"
+		"sourceMapId",
+		"firstDosePending"
+	],
+	"PlayerApothecaryQuota": [
+		"playerId",
+		"weekEnd",
+		"bought"
 	],
 	"GlobalBlessing": [
 		"poolAmount",
@@ -506,6 +543,25 @@ const PLAYER_DATA_MODEL_IGNORED_FIELDS = {
 } as const;
 
 const LOG_DATA_EXPORT_FIELD_COVERAGE = {
+	"LogsRespawns": {
+		exporter: "LogsDeathExporter.ts",
+		csvFile: "logs/104_respawns.csv",
+		fields: [
+			"lostScore", "repairBill", "paidMoney", "debtAdded", "debtErased", "debt", "date"
+		]
+	},
+	"LogsDebtRepayments": {
+		exporter: "LogsDeathExporter.ts",
+		csvFile: "logs/105_debt_repayments.csv",
+		fields: ["amount", "debt", "date"]
+	},
+	"LogsPlayersAlterationEnds": {
+		exporter: "LogsAlterationEndsExporter.ts",
+		csvFile: "logs/106_alteration_ends.csv",
+		fields: [
+			"alterationId", "cause", "followingAlterationId", "livedMinutes", "savedMinutes", "date"
+		]
+	},
 	"LogsExpeditions": {
 		exporter: "LogsPetsExporter.ts",
 		csvFile: "logs/70_expeditions.csv",
@@ -522,7 +578,8 @@ const LOG_DATA_EXPORT_FIELD_COVERAGE = {
 			"fightInitiatorPoints", "player2Points", "turn", "winner", "friendly",
 			"fightInitiatorInitialDefenseGlory", "fightInitiatorInitialAttackGlory", "fightInitiatorClassId",
 			"player2InitialDefenseGlory", "player2InitialAttackGlory", "player2ClassId",
-			"fightInitiatorPetTypeId", "player2PetTypeId", "date"
+			"fightInitiatorPetTypeId", "player2PetTypeId", "fightInitiatorAffectionId", "fightInitiatorStartingState",
+			"fightInitiatorAffectionSoftened", "player2AffectionId", "player2StartingState", "player2AffectionSoftened", "date"
 		]
 	},
 	"LogsPveFightsResults": {
@@ -538,7 +595,7 @@ const LOG_DATA_EXPORT_FIELD_COVERAGE = {
 		csvFile: "logs/101_king_guard_fights.csv",
 		fields: [
 			"classId", "guardClassId", "guardLevel", "playerLevel", "guardId", "playerGuardGlory", "playerGuardGloryChange",
-			"guardGlory", "guardGloryChange", "turn", "winner", "date"
+			"guardGlory", "guardGloryChange", "affectionId", "startingState", "affectionSoftened", "turn", "winner", "date"
 		]
 	},
 	"LogsPlayersGloryPoints": {
@@ -594,6 +651,9 @@ const LOG_DATA_EXPORT_FIELD_COVERAGE = {
 
 const LOG_DATA_MODEL_IGNORED_FIELDS = {
 	"LogsExpeditions": ["playerId"],
+	"LogsRespawns": ["playerId"],
+	"LogsDebtRepayments": ["playerId"],
+	"LogsPlayersAlterationEnds": ["playerId"],
 	"LogsFightsResults": [
 		"id",
 		"fightInitiatorId",
@@ -694,19 +754,36 @@ function getCsvExportBlock(exporterContent: string, csvFileName: string): string
 	return exporterContent.slice(startIndex, nextCsvAssignmentIndex === -1 ? undefined : nextCsvAssignmentIndex);
 }
 
+type ExporterFunction = {
+	name: string;
+	content: string;
+};
+
+/**
+ * The top-level functions of an exporter, each running until the next one
+ */
+function getExporterFunctions(exporterContent: string): ExporterFunction[] {
+	const functionMatches = [...exporterContent.matchAll(/(?:async\s+)?function\s+(\w+)/g)];
+	return functionMatches.map((match, index) => ({
+		name: match[1],
+		content: exporterContent.slice(match.index, functionMatches[index + 1]?.index)
+	}));
+}
+
+/**
+ * The function writing a CSV file, followed by the functions of the exporter it calls: a field can be exported by a
+ * helper building some of the columns
+ */
 function getCsvExportFunction(exporterContent: string, csvFileName: string): string {
-	const csvAssignmentIndex = exporterContent.indexOf(`csvFiles["${csvFileName}"]`);
-	if (csvAssignmentIndex === -1) {
+	const csvAssignment = `csvFiles["${csvFileName}"]`;
+	const functions = getExporterFunctions(exporterContent);
+	const exportFunction = functions.find(exporterFunction => exporterFunction.content.includes(csvAssignment));
+	if (!exportFunction) {
 		return "";
 	}
-
-	const functionMatches = [...exporterContent.matchAll(/(?:async\s+)?function\s+\w+/g)];
-	const functionStart = functionMatches
-		.filter(match => (match.index ?? 0) < csvAssignmentIndex)
-		.at(-1)?.index ?? 0;
-	const nextFunctionStart = functionMatches.find(match => (match.index ?? 0) > csvAssignmentIndex)?.index;
-
-	return exporterContent.slice(functionStart, nextFunctionStart);
+	const calledHelpers = functions.filter(exporterFunction => exporterFunction !== exportFunction
+		&& new RegExp(`\\b${exporterFunction.name}\\(`).test(exportFunction.content));
+	return [exportFunction, ...calledHelpers].map(exporterFunction => exporterFunction.content).join("\n");
 }
 
 function getIgnoredModelFields(modelName: string): readonly string[] {

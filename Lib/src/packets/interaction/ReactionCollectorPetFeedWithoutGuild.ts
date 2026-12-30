@@ -10,6 +10,8 @@ import { PetFood } from "../../types/PetFood";
 export class ReactionCollectorPetFeedWithoutGuildData extends ReactionCollectorData {
 	pet!: OwnedPet;
 
+	ownerEatsRation?: boolean;
+
 	food!: PetFood;
 
 	price!: number;
@@ -24,7 +26,7 @@ export class ReactionCollectorPetFeedWithoutGuild extends ReactionCollector {
 
 	private readonly food: PetFood;
 
-	constructor(pet: OwnedPet, food: PetFood, price: number) {
+	constructor(pet: OwnedPet, food: PetFood, price: number, private readonly ownerEatsRation = false) {
 		super();
 		this.pet = pet;
 		this.price = price;
@@ -42,7 +44,8 @@ export class ReactionCollectorPetFeedWithoutGuild extends ReactionCollector {
 			data: this.buildData(ReactionCollectorPetFeedWithoutGuildData, {
 				pet: this.pet,
 				price: this.price,
-				food: this.food
+				food: this.food,
+				...this.ownerEatsRation && { ownerEatsRation: true }
 			})
 		};
 	}

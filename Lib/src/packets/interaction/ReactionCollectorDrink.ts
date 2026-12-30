@@ -5,12 +5,18 @@ import {
 	ReactionCollectorReaction,
 	ReactionCollectorRefuseReaction
 } from "./ReactionCollectorPacket";
-import { ItemWithDetails } from "../../types/ItemWithDetails";
+import { SupportItemDetails } from "../../types/SupportItemDetails";
 
 export class ReactionCollectorDrinkData extends ReactionCollectorData {}
 
 export class ReactionCollectorDrinkReaction extends ReactionCollectorReaction {
-	potion!: ItemWithDetails;
+	potion!: SupportItemDetails;
+
+	cure?: {
+		affectionId: string;
+		remainingAffectionId?: string;
+		doses: 1 | 2;
+	};
 }
 
 type DrinkReaction = ReactionCollectorDrinkReaction | ReactionCollectorRefuseReaction;
@@ -20,11 +26,8 @@ export type ReactionCollectorDrinkPacket = ReactionCollectorCreationPacket<
 >;
 
 export class ReactionCollectorDrink extends ReactionCollector {
-	private readonly potions!: ItemWithDetails[];
-
-	constructor(potions: ItemWithDetails[]) {
+	constructor(private readonly choices: ReactionCollectorDrinkReaction[]) {
 		super();
-		this.potions = potions;
 	}
 
 	creationPacket(id: string, endTime: number): ReactionCollectorDrinkPacket {
@@ -32,7 +35,7 @@ export class ReactionCollectorDrink extends ReactionCollector {
 			id,
 			endTime,
 			reactions: [
-				...this.potions.map(potion => this.buildReaction(ReactionCollectorDrinkReaction, { potion })),
+				...this.choices.map(choice => this.buildReaction(ReactionCollectorDrinkReaction, choice)),
 				this.buildReaction(ReactionCollectorRefuseReaction, {})
 			],
 			data: this.buildData(ReactionCollectorDrinkData, {})

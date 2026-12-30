@@ -3,7 +3,8 @@
   "rawDefense": 8,
   "type": "alloy",
   "tags": [
-    "metallic"
+    "metallic",
+    "shield"
   ],
   "materialCategory": 6
 }

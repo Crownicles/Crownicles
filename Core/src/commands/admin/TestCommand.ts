@@ -13,6 +13,7 @@ import {
 	commandRequires, CommandUtils
 } from "../../core/utils/CommandUtils";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Execute a single test command
@@ -107,6 +108,7 @@ function parseTestCommand(testCommand: string): {
 export default class TestCommand {
 	// Don't use adminCommand there because we need all the checks for the player
 	@commandRequires(CommandTestPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})

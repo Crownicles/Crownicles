@@ -1,6 +1,5 @@
-import { SlashCommandBuilder } from "@discordjs/builders";
 import {
-	ApplicationCommandPermissions, AutocompleteInteraction
+	ApplicationCommandPermissions, AutocompleteInteraction, SlashCommandBuilder
 } from "discord.js";
 import { KeycloakUser } from "../../../Lib/src/keycloak/KeycloakUser";
 import { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";

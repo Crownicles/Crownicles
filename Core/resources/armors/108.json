@@ -4,7 +4,8 @@
   "attack": 50,
   "type": "magic",
   "tags": [
-    "metallic"
+    "metallic",
+    "shield"
   ],
   "materialCategory": 12
 }

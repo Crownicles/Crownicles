@@ -15,5 +15,8 @@
     "chargeUltimateAttack",
     "shieldAttack",
     "divineAttack"
+  ],
+  "tags": [
+    "armored"
   ]
 }

@@ -10,6 +10,7 @@ import {
 	canPlayShieldAttack, canStrikeWithShieldAttack, SHIELD_ATTACK_CHANCES
 } from "./ShieldAttackPacing";
 import { shouldCounterAttack } from "./TankFightBehavior";
+import { canTakeIntenseAttack } from "./IntenseAttackPacing";
 
 /**
  * Riposte tank: lets the opponent commit and copies its expensive actions, and only uses the shield attack (to weaken a
@@ -39,7 +40,8 @@ class TankRiposteFightBehavior implements ClassBehavior {
 		if (canStrikeWithShieldAttack(me, opponent, breathToKeep)) {
 			return getAction(actions.SHIELD_ATTACK);
 		}
-		return getAction(me.getBreath() >= cost(actions.INTENSE_ATTACK) ? actions.INTENSE_ATTACK : actions.SIMPLE_ATTACK);
+		const useIntenseAttack = canTakeIntenseAttack(opponent) && me.getBreath() >= cost(actions.INTENSE_ATTACK);
+		return getAction(useIntenseAttack ? actions.INTENSE_ATTACK : actions.SIMPLE_ATTACK);
 	}
 }
 

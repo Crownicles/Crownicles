@@ -5,6 +5,7 @@ import { Fighter } from "../core/fights/fighter/Fighter";
 import type { PlayerBaseFighter } from "../core/fights/fighter/PlayerBaseFighter";
 import { PetAssistanceResult } from "../../../Lib/src/types/PetAssistanceResult";
 import { importCompiledFolderExports } from "../core/utils/DynamicImportUtils";
+import { FIGHT_BACKGROUND_EFFECTS } from "../../../Lib/src/types/FightAffection";
 
 export class PetAssistance extends FightAction {
 	public async execute(fighter: PlayerBaseFighter, opponent: Fighter, turn: number, fightController: FightController): Promise<PetAssistanceResult | null> {
@@ -12,6 +13,9 @@ export class PetAssistance extends FightAction {
 		if (!result) {
 			return null;
 		}
+
+		// A fragile affection of the opponent raises the damages it takes
+		result.damages &&= Math.round(result.damages * opponent.getAffectionMultiplier(FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN));
 		opponent.damage(result.damages ?? 0);
 		return result;
 	}

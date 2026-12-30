@@ -88,9 +88,9 @@ describe("ultimate food merchant small event", () => {
 
 		const packet = await meet(player);
 
-		expect(player.addMoney).toHaveBeenCalledWith(expect.objectContaining({ amount: 60 }));
+		expect(player.money).toBe(90);
 		expect(packet).toEqual(expect.objectContaining({
-			interactionName: NAMES.MONEY, amount: 90
+			interactionName: NAMES.MONEY, amount: 90, moneyBlessingBonus: 30
 		}));
 		expect(player.save).toHaveBeenCalled();
 	});
@@ -212,7 +212,7 @@ describe("ultimate food merchant small event", () => {
 
 		it("offers a recipe to a player who can afford it, with the reward of the merchant", async () => {
 			const player = createTestPlayer({
-				level: 10, money: 470
+				level: 10, money: 455
 			});
 
 			const { response } = await runSmallEvent(smallEventFuncs, player);
@@ -225,7 +225,7 @@ describe("ultimate food merchant small event", () => {
 				source: RecipeShopSource.GASPARD_JO,
 				offer,
 				ultimateFoodMerchant: {
-					interactionName: NAMES.MONEY, amount: 45
+					interactionName: NAMES.MONEY, amount: 45, moneyBlessingBonus: 15
 				}
 			});
 			expect(packetsOf(response, SmallEventUltimateFoodMerchantPacket)).toHaveLength(0);
@@ -233,7 +233,7 @@ describe("ultimate food merchant small event", () => {
 
 		it("does not offer a recipe to a player who cannot afford it", async () => {
 			const player = createTestPlayer({
-				level: 10, money: 469
+				level: 10, money: 454
 			});
 
 			const { response } = await runSmallEvent(smallEventFuncs, player);

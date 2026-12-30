@@ -17,6 +17,7 @@ import {
 } from "../../Lib/src/utils/TimeUtils";
 import { CrowniclesLogger } from "../../Lib/src/logs/CrowniclesLogger";
 import { CoreConstants } from "./core/CoreConstants";
+import { tellMoneyFrozenByDebt } from "./core/death/FrozenMoney";
 
 mqttClient.on("connect", () => {
 	mqttClient.subscribe(MqttTopicUtils.getCoreTopic(botConfig.PREFIX), err => {
@@ -91,7 +92,9 @@ async function dispatchPacket(response: CrowniclesPacket[], context: PacketConte
 		await listener(response, context, dataJson.packet.data);
 	}
 	catch (error: unknown) {
-		PacketUtils.pushInternalError(response, `Error while processing packet '${dataJson.packet.name}'`, { cause: error });
+		if (!tellMoneyFrozenByDebt(error, response)) {
+			PacketUtils.pushInternalError(response, `Error while processing packet '${dataJson.packet.name}'`, { cause: error });
+		}
 		CrowniclesCoreMetrics.incrementPacketErrorCount(dataJson.packet.name);
 	}
 	CrowniclesCoreMetrics.observePacketTime(dataJson.packet.name, millisecondsToSeconds(msDiff(nowMs(), startTime)));

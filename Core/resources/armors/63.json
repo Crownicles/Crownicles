@@ -4,7 +4,8 @@
   "speed": 36,
   "type": "magic",
   "tags": [
-    "metallic"
+    "metallic",
+    "shield"
   ],
   "materialCategory": 14
 }
