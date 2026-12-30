@@ -21,7 +21,7 @@ import {
 	SectionHeader, StoryNote
 } from "@/src/design/Primitives";
 import {
-	alterationState, fighterDisplayName, fighterSubtitle, fightActionName
+	fighterDisplayName, fighterSubtitle, fightActionName
 } from "@/src/display/Fight";
 import { fighterState } from "@/src/display/FightSpeech";
 import { fightVictim } from "@/src/display/FightExchange";
@@ -85,13 +85,6 @@ const useStyles = createStyles(colors => ({
 	name: {
 		flexShrink: 1, fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.rowTitle, lineHeight: 20, color: colors.ink
 	},
-	alteration: {
-		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm, paddingVertical: Theme.spacing.xs, paddingHorizontal: Theme.spacing.sm, borderRadius: Theme.radius / 2, backgroundColor: colors.blueWash
-	},
-	alterationText: {
-		flex: 1, fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.ink
-	},
-	alterationName: { fontFamily: Theme.fonts.bold },
 	level: {
 		flexShrink: 0, fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: 16, color: colors.muted
 	},
@@ -143,23 +136,6 @@ const ENERGY_TRACK_HEIGHT = 12;
 
 /** The energy a blow took stays in red behind what is left, long enough to be seen. */
 const ENERGY_LOSS_HOLD_MS = 500;
-
-/** The state the fighter is in and what it does, under the figures it explains, for as long as it lasts. */
-function AlterationBand({
-	alteration, side
-}: {
-	alteration: string; side: string;
-}): ReactNode {
-	const styles = useStyles();
-	const icon = AppIcons.getIconOrNull(`fightActions.${alteration}`);
-	const {
-		name, effect
-	} = alterationState(alteration);
-	return <View style={styles.alteration} testID={`fight-alteration-${side}`}>
-		{icon ? <TwemojiIcon emoji={icon} size={18} /> : null}
-		<Text maxFontSizeMultiplier={FIXED_FRAME_TEXT_SCALE} style={styles.alterationText}><Text style={styles.alterationName}>{name}</Text>{effect ? `  ${effect}` : ""}</Text>
-	</View>;
-}
 
 /** The affection that weighs on a figure during the whole fight, drawn next to it. */
 function AffectedStatMark({
@@ -295,7 +271,6 @@ function FighterStats({
 				value: fighter.stats.breath, max: fighter.stats.maxBreath
 			})} unit="breath" />
 			<Fact label={i18n.t("app:arena.stats.breathRegen")} value={`+${formatNumber(fighter.stats.breathRegen)}`} unit="breath" />
-			{fighter.alteration ? <Fact label={i18n.t("app:arena.effects.newAlteration")} value={alterationState(fighter.alteration).name} /> : null}
 			{fighter.glory === undefined ? null : <Fact label={i18n.t("app:arena.glory")} value={formatNumber(fighter.glory)} unit="glory" />}
 			{pet ? <Fact label={i18n.t("app:arena.pet")} value={petShortField(pet)} /> : null}
 		</ExpandableList>
@@ -333,7 +308,6 @@ export function FightFighterCard({
 			</View>
 			<EnergyMeter fighter={fighter} reducedMotion={animation.reducedMotion} />
 			<BreathMeter fighter={fighter} />
-			{fighter.alteration ? <AlterationBand alteration={fighter.alteration} side={side} /> : null}
 		</Pressable>
 		{expanded ? <FighterStats fighter={fighter} pet={pet} affection={affection} actions={actions} onClose={(): void => setExpanded(false)} /> : null}
 	</View>;

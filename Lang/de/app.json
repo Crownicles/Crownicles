@@ -1951,9 +1951,6 @@
       "breathRegen": "Atemregeneration"
     },
     "attacks": "Angriffe",
-    "effects": {
-      "newAlteration": "Zustand"
-    },
     "errors": {
       "energy": "Ihre Energie reicht nicht aus, um ein Duell zu beginnen.",
       "noOpponent": "Derzeit ist kein Gegner verfügbar.",

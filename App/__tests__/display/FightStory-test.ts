@@ -1,4 +1,6 @@
-import { fightNarrative } from "@/src/display/Fight";
+import {
+	fightConsequences, fightNarrative
+} from "@/src/display/Fight";
 import { i18n } from "@/src/translations/i18n";
 
 type Entry = Parameters<typeof fightNarrative>[0];
@@ -25,5 +27,23 @@ describe("the story of an attack", () => {
 			expect(story).toMatch(/attaque simple/iu);
 			expect(story).not.toMatch(/\{\{|  /u);
 		}
+	});
+});
+
+describe("the story of an alteration", () => {
+	it.each([
+		true,
+		false
+	])("tells its line and what its bearer suffers, player or not (player: %s)", isSelf => {
+		const entry = {
+			fighter: {
+				isSelf, name: "Aster"
+			},
+			fightActionId: "burned",
+			status: "active",
+			fightActionEffectDealt: { damages: 17 }
+		} as Entry;
+		expect(fightNarrative(entry)).toMatch(/Aster.*souffre de sa brûlure/u);
+		expect(fightConsequences(entry).map(({ text }) => text.trim())).toEqual(["`Dégâts reçus : 17`"]);
 	});
 });

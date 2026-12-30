@@ -1,8 +1,6 @@
 import { FightFighter } from "ws-packets/src/objects/Fight";
 import { joinFacts } from "@/src/display/Facts";
-import {
-	alterationSentence, blowName
-} from "@/src/display/Fight";
+import { blowName } from "@/src/display/Fight";
 import { fightBlow } from "@/src/display/FightExchange";
 import { formatNumber } from "@/src/display/Amounts";
 import { plainStory } from "@/src/display/Markdown";
@@ -18,13 +16,10 @@ function outOf(value: number, max: number | undefined): string {
 }
 
 /** How a fighter stands, as their card draws it: a screen reader takes the card as one button and would skip its gauges. */
-export function fighterState({
-	stats, alteration
-}: FightFighter): string {
+export function fighterState({ stats }: FightFighter): string {
 	return joinFacts([
 		`${i18n.t("app:arena.energy")} ${outOf(stats.power, stats.maxEnergy)}`,
-		`${i18n.t("app:arena.breath")} ${outOf(stats.breath, stats.maxBreath)}`,
-		alteration ? alterationSentence(alteration) : null
+		`${i18n.t("app:arena.breath")} ${outOf(stats.breath, stats.maxBreath)}`
 	]);
 }
 

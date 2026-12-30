@@ -10,14 +10,13 @@ jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 } }));
 
 describe("a fight for a screen reader", () => {
-	it("tells the energy, the breath and the state of a fighter", () => {
+	it("tells the energy and the breath of a fighter", () => {
 		expect(fighterState({
 			isSelf: true,
-			alteration: "outOfBreath",
 			stats: {
 				power: 21, maxEnergy: 998, attack: 1, defense: 1, speed: 1, breath: 5, maxBreath: 12, breathRegen: 3
 			}
-		} as FightFighter)).toBe("Énergie 21 / 998 · Souffle 5 / 12 · Essoufflé · Doit reprendre son souffle");
+		} as FightFighter)).toBe("Énergie 21 / 998 · Souffle 5 / 12");
 	});
 
 	it("tells who strikes and who loses how much", () => {

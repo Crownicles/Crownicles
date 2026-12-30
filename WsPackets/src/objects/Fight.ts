@@ -93,7 +93,6 @@ export type FightFighterStats = {
 };
 export type FightFighter = FightParticipant & {
 	glory?: number;
-	alteration?: string;
 	stats: FightFighterStats;
 
 	/** Stats the affection of the fighter modifies during the whole fight. */

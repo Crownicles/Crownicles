@@ -1951,9 +1951,6 @@
       "breathRegen": "Recuperação de fôlego"
     },
     "attacks": "Ataques",
-    "effects": {
-      "newAlteration": "Alteração"
-    },
     "errors": {
       "energy": "Sua energia é insuficiente para iniciar um duelo.",
       "noOpponent": "Nenhum adversário está disponível no momento.",

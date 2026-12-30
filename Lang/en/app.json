@@ -1951,9 +1951,6 @@
       "breathRegen": "Breath recovery"
     },
     "attacks": "Attacks",
-    "effects": {
-      "newAlteration": "Status effect"
-    },
     "errors": {
       "energy": "You don't have enough energy to start a duel.",
       "noOpponent": "No opponent is available right now.",

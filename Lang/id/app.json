@@ -1951,9 +1951,6 @@
       "breathRegen": "Pemulihan napas"
     },
     "attacks": "Serangan",
-    "effects": {
-      "newAlteration": "Gangguan"
-    },
     "errors": {
       "energy": "Energimu tidak cukup untuk memulai duel.",
       "noOpponent": "Tidak ada lawan yang tersedia saat ini.",
