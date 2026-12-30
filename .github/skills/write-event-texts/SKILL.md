@@ -111,7 +111,9 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
 ## Structure d'un event
 
 - **Introduction : 200 à 300 caractères.**
-  - Elle nomme le lieu du jeu où l'event se déclenche et donne un ou deux détails concrets tirés de son canon, puis l'accroche.
+  - **Elle commence une histoire, elle ne légende pas une carte.** Elle part de ce que le joueur fait, entend, cherche ou rencontre, et le lieu se glisse dans cette action, avec un ou deux détails concrets tirés de son canon. Pas de lieu posé en étiquette devant la phrase. Event 20 : *Dans une ruelle de Claire de Ville, un garde de la cité a acculé une femme* est devenu *Des éclats de voix vous attirent à l'entrée d'une ruelle de Claire de Ville. Un garde de la cité y a acculé une femme* (le propriétaire).
+  - Les ouvertures varient d'un event à l'autre : un bruit, une rencontre, un besoin, un obstacle, une chose qu'on heurte ou qu'on remarque. *Vous longez…* ou *Vous marchez… quand* partout serait un nouveau moule.
+  - L'ouverture ne prête au joueur que ce qui reste vrai pour tous les profils et avec toutes les issues : où il se tient, ce qu'il a sous les yeux, ce qu'il sait déjà.
   - Une apposition sans article décrit le lieu : *Au Croisement des Destins, grand carrefour à l'ouest du Mont Célestrum,* se lit comme une description ; *le grand carrefour* se lit comme un rappel adressé au joueur qui l'aurait oublié (event 25).
   - Elle peut aller jusqu'à 400 caractères quand elle pose ce que les choix utilisent : qui est le personnage, ce qu'il veut, ce que le joueur en pense.
   - Couper ces éléments pour gagner de la place appauvrit l'event. C'est arrivé avec Donia (event 69), dont on avait perdu le doute du joueur, et avec Parziter (event 76), qui avait perdu son *a besoin d'aide*.
@@ -438,7 +440,7 @@ Avant de rendre un texte, vérifie chaque point :
 
 1. Il n'a pas de discours direct, pas de mot rare, pas d'expression inventée, pas de phrase où l'on bute.
 2. Il se lit encore bien à la centième fois, et l'état du monde reste intact.
-3. L'introduction nomme le lieu et garde ce dont les choix ont besoin.
+3. L'introduction ouvre sur une action, un bruit ou une rencontre, glisse le nom du lieu dans la scène et garde ce dont les choix ont besoin.
 4. Il ne contredit ni le canon du lieu ni le menu de la ville, et ne suppose pas la destination suivante, sauf quand l'issue l'impose ; une issue qui envoie vers un voisin tient encore pour le joueur qui en vient, sinon elle a `avoidPreviousMap`.
 5. Chaque condition se montre dans le texte, et chaque seuil correspond au mot de l'échelle.
 6. Chaque issue a une mécanique qui correspond au texte, et chaque profil de joueur a au moins une issue.
