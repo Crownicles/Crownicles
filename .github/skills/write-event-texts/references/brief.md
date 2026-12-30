@@ -38,7 +38,7 @@ Ne modifie **aucun** autre fichier, et surtout pas le dépôt Crownicles.
 4. **Respecter le canon du lieu** : ne contredis pas la description, ne suppose comme proches que les voisins listés, et ne suppose pas la destination suivante du joueur, sauf quand l'issue l'impose (`mapTypesDestination` vers un seul voisin possible, `goBackToPreviousMap`) : le texte dit alors vers où il part. Relis alors l'issue pour un joueur qui vient de ce voisin : si elle ne tient pas pour lui, ajoute `"avoidPreviousMap": true`. Dans une ville, ne nie pas ce que le menu propose (auberge du jeu, forgeron, boutiques), voir section 5 « Les villes : ce qu'un event peut en dire ».
 5. **Style** (section 14) :
    - **pas de discours direct** : ni guillemets « » ou " ", ni « dit-il », ni réplique entre apostrophes ; les paroles passent au style indirect ;
-   - introduction de 200 à 300 caractères (lieu, situation, accroche), jusqu'à 400 quand elle pose un personnage ou un enjeu que les choix utilisent ; jamais de points de suspension finaux ; issue de la longueur de ce qu'elle raconte, souvent 150 à 280 caractères, mais une ou deux phrases suffisent pour une issue sans histoire et jusqu'à 400 pour une scène avec un retournement (des longueurs variées, pas un gabarit) ; libellé de choix court (verbe à l'infinitif) ;
+   - introduction de 200 à 300 caractères (entrée en scène où le lieu est nommé, situation, accroche), jusqu'à 400 quand elle pose un personnage ou un enjeu que les choix utilisent ; jamais de points de suspension finaux ; issue de la longueur de ce qu'elle raconte, souvent 150 à 280 caractères, mais une ou deux phrases suffisent pour une issue sans histoire et jusqu'à 400 pour une scène avec un retournement (des longueurs variées, pas un gabarit) ; libellé de choix court (verbe à l'infinitif) ;
    - montrer la condition plutôt que la nommer ; registre sobre (pas de « héros de légende ») ; au plus un point d'exclamation par texte ;
    - typographie : apostrophe droite `'`, pas de tiret cadratin `—` (une incise se met entre tirets demi-cadratins ` – `), espace avant `: ; ! ?` ; on vouvoie le joueur ;
    - conserve tels quels les éventuels placeholders (`{{...}}`, `{emote:...}`, `$t(...)`).
@@ -79,11 +79,11 @@ Ces paires viennent des events 1, 12, 18 et 19, déjà réécrits. Elles montren
 
 **Introductions**
 - Avant : *Un arbre est tombé sur le chemin et bloque le passage !*
-  Après : *Dans la pénombre de la Forêt Du Vieillard, un chêne déraciné barre le sentier. Son tronc fait bien deux mètres de diamètre, ses branches emmêlées forment un mur, et la terre encore fraîche sur ses racines dit que sa chute est récente.*
+  Après : *Vous suivez un sentier dans la pénombre de la Forêt Du Vieillard, jusqu'à ce qu'un grand chêne déraciné vous barre le passage. Sa ramure forme un mur de branches brisées, trop haut et trop serré pour passer par-dessus, et la terre encore fraîche sur ses racines montre que sa chute est récente.*
 - Avant : *Vous voyez une rivière devant vous. De l'autre côté du rivage, vous apercevez un village.*
   Après : *Devant vous, la Rivière Vacarme charrie branches et écume dans un grondement assourdissant. Un vieux pont de bois l'enjambe encore : plusieurs planches manquent, d'autres pendent, et toute la structure grince au vent. Des sentiers longent les deux berges.*
 - Avant : *La ville où vous mettez les pieds semble déserte, sans âme qui vive. En parcourant ses rues, votre regard s'arrête sur un chantier qui paraît tout aussi abandonné.*
-  Après : *Dans les ruelles de Mergagnan, vous tombez sur un chantier à l'abandon : poutres noircies, échafauds grinçants, outils rouillés. Le baron Almerac y faisait bâtir une halle de pierre. Depuis sa mort, l'argent ne rentre plus, les compagnons ont déserté, et jusqu'aux registres sont restés sur place.*
+  Après : *Un pan de palissade tombé sur les pavés vous arrête dans une ruelle de Mergagnan. Derrière, des murs à mi-hauteur disparaissent sous des échafaudages qui grincent au vent du large. […]*
 
 **Issues**
 - Avant : *Vous choisissez d'ignorer ce cadavre et de ne pas perdre de temps.... A peine l'avez-vous dépassé que le renard se lève et vous mord violemment !*
@@ -92,7 +92,7 @@ Ces paires viennent des events 1, 12, 18 et 19, déjà réécrits. Elles montren
   Après : *Découragé par l'obstacle, vous montez un campement au pied du chêne. Très vite, des bruits suspects montent des fourrés. Quand vous revenez à votre sac, il a été fouillé et plusieurs objets de valeur ont disparu.*
 
 **Ce que ces réécritures font**
-1. L'introduction **nomme le lieu du jeu** (celui de `place`) et y pose **un ou deux détails concrets** tirés de son canon, puis l'accroche. Ce n'est plus « une ville » ou « une rivière ».
+1. L'introduction **commence une histoire** : elle part de ce que le joueur fait, entend ou rencontre, et **glisse le lieu du jeu** (celui de `place`) dans cette action, avec **un ou deux détails concrets** tirés de son canon. Ce n'est plus « une ville » ou « une rivière », mais pas non plus une étiquette posée devant la phrase (*Sur la Grande Rue, …*).
 2. Le générique devient concret : un chêne déraciné, la terre fraîche sur les racines, des planches qui pendent.
 3. Une issue est une **petite scène qui se tient** : ce que fait le joueur, ce qui se passe, la conséquence (qui colle à la mécanique).
 4. Un détail **illogique dans l'original est corrigé en gardant l'idée** : le renard mort qui se relève pour mordre devient un spasme qui fait reculer le joueur contre un arbre (même perte de vie). Une issue de l'original **complètement cassée**, dont l'idée même n'a pas de sens, **se jette** au lieu d'être rapiécée : si le choix en a besoin, écris une issue neuve avec la même mécanique (le cauchemar où Donia devient une sorcière, event 69).

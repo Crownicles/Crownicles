@@ -472,7 +472,12 @@
         },
         "1": {
           "health": -5,
-          "effect": "scared"
+          "effect": "scared",
+          "requirements": {
+            "level": {
+              "max": 95
+            }
+          }
         },
         "2": {
           "health": 20,

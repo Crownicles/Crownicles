@@ -371,7 +371,8 @@
               "heavyArmor"
             ]
           },
-          "effect": "confounded"
+          "effect": "confounded",
+          "health": -10
         },
         "8": {
           "requirements": {

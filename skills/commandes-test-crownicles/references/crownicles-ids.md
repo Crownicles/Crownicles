@@ -109,6 +109,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 101 | Vampire |
 | 102 | Féetaud (m) / Fée (f) |
 | 103 | Oursin |
+| 104 | Bernard-l'ermite |
 
 ## Armes (/test giveitem 0 <id>)
 
@@ -859,102 +860,102 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 
 | ID | Début du texte |
 |---|---|
-| 1 | Dans la pénombre de la Forêt Du Vieillard, un grand chêne déraciné s'est abattu en travers du sentier. Sa ramure forme un mur de branches br |
-| 2 | Sur les pavés brisés de la Grande Rue, un chien efflanqué au pelage tacheté surgit des ruines d'un ancien comptoir. Il tourne autour de vous |
-| 3 | Sur la Route des Merveilles, entre les étals des marchands ambulants et les échoppes en ruine, votre pied heurte un petit coffret à demi enf |
+| 1 | Vous suivez un sentier dans la pénombre de la Forêt Du Vieillard, jusqu'à ce qu'un grand chêne déraciné vous barre le passage. Sa ramure for |
+| 2 | Des aboiements vous arrêtent sur les pavés brisés de la Grande Rue : un chien efflanqué au pelage tacheté surgit des ruines d'un ancien comp |
+| 3 | Votre pied heurte quelque chose de dur. Entre les étals des marchands ambulants et les échoppes en ruine de la Route des Merveilles, un peti |
 | 4 | De jour, le marché des vendeurs ambulants encombre la Route des Merveilles. Vous profitez de la nuit pour avancer sans jouer des coudes : le |
-| 5 | Sur la Voie champêtre, la petite route qui relie Mergagnan à la campagne, les charretiers ont bâti une fontaine pour leurs chevaux. L'eau d' |
-| 6 | Là où la Forêt Célestrum grimpe sur les pentes du Mont Célestrum, vous vous êtes arrêté pour manger à l'entrée d'une grotte, près d'un petit |
-| 7 | Parmi les ruines de Ville Forte, loin des quelques paysans qui y vivent encore, une maison de pierre est restée debout. Son toit tient bon, |
-| 8 | Sur le Mont Célestrum, le sentier du col s'avère plus raide que prévu : il se perd dans un éboulis où chaque pas fait rouler des pierres, et |
-| 9 | Au milieu d'un champ de blé du Berceau, à deux pas de la grande route qui traverse la plaine, un paysan fouille ses meules de foin en jurant |
-| 10 | Au bord du Lac Mirage, des familles pique-niquent près des roseaux. Au bout d'un vieux ponton, un pêcheur se bat avec sa canne : un poisson |
-| 11 | À l'orée du Bois Hurlant, où des brigands se cachent dans les grottes des collines, une femme encapuchonnée vous aborde. Elle vous déconseil |
+| 5 | Un bruit d'eau vous fait tourner la tête sur la Voie champêtre, non loin de Mergagnan : au bord de la route, les charretiers ont bâti une fo |
+| 6 | Vous vous êtes arrêté pour manger à l'entrée d'une grotte, près d'un petit feu, là où la Forêt Célestrum grimpe sur les pentes du mont. Derr |
+| 7 | En vous éloignant des quelques maisons encore habitées de Ville Forte, vous ne croisez plus que des ruines. Une maison de pierre est pourtan |
+| 8 | Vous montez vers le col du Mont Célestrum, et le sentier s'avère plus raide que prévu : il se perd dans un éboulis où chaque pas fait rouler |
+| 9 | Des jurons montent d'un champ de blé, à deux pas de la grande route du Berceau : un paysan y fouille ses meules de foin. Il a perdu sa fourc |
+| 10 | De grandes éclaboussures attirent votre regard près des roseaux du Lac Mirage, où des familles pique-niquent. Au bout d'un vieux ponton, un |
+| 11 | Une femme encapuchonnée vous aborde à l'orée du Bois Hurlant, où des brigands se cachent dans les grottes des collines. Elle vous déconseill |
 | 12 | Devant vous, la Rivière Vacarme charrie branches et écume dans un grondement assourdissant. Un vieux pont de bois relie encore les deux rive |
 | 13 | Vous arrivez aux portes de Claire de Ville. Derrière les murailles, la grande cité marchande grouille de monde, mais tout y reste calme : de |
 | 14 | La fatigue commence à vous peser quand, au milieu de la plaine vide de L'Étendue, vous arrivez devant une petite maison de pierre au bord d' |
-| 15 | Dans une ruelle de Claire de Ville, vous poussez la porte d'une petite boutique. Quelques hommes y discutent tranquillement entre des étals |
+| 15 | Vous poussez la porte d'une petite boutique, dans une ruelle de Claire de Ville. À l'intérieur, quelques hommes discutent tranquillement ent |
 | 16 | Après de longues heures à suivre la Rivière aux Crabes, vous découvrez un vieux château au bord de l'eau. Le lierre couvre ses murs, des cor |
-| 17 | Sur le Grand Axe, qui contourne le Mont Célestrum par le nord, la faim vous force à faire halte. Un grand arbre ploie sous des fruits dorés, |
-| 18 | Au détour d'une ruelle de Mergagnan, un pan de palissade gît sur les pavés. Derrière, des murs à mi-hauteur disparaissent sous des échafauda |
-| 19 | Au Croisement des Destins, là où se rejoignent les grands chemins de l'ouest, un renard gît au pied du poteau indicateur. Il semble mort dep |
-| 20 | Dans une ruelle de Claire de Ville, un garde de la cité a acculé une femme contre un mur. Il lui arrache sa bourse en évoquant une taxe impa |
-| 21 | Sur un flanc du Mont Célestrum, le sentier s'arrête au bord d'un gouffre dont on ne voit pas le fond. Un pont de cordes le traverse, si étro |
-| 22 | La grande route du Berceau longe un verger, derrière une haie basse. Le pommier le plus proche, dont les branches débordent sur la route, pl |
-| 23 | Sur un sentier du Bois Hurlant, un chariot à la bâche colorée barre le chemin, une roue brisée dans une ornière. Autour, une demi-douzaine d |
+| 17 | La faim vous force à faire halte sur le Grand Axe, au nord du Mont Célestrum. Un grand arbre ploie sous des fruits dorés, des champignons et |
+| 18 | Un pan de palissade tombé sur les pavés vous arrête dans une ruelle de Mergagnan. Derrière, des murs à mi-hauteur disparaissent sous des éch |
+| 19 | Voilà des jours que vous mangez mal, et votre ventre gargouille quand vous arrivez au Croisement des Destins, là où se rejoignent les grands |
+| 20 | Des éclats de voix vous attirent à l'entrée d'une ruelle de Claire de Ville. Un garde de la cité y a acculé une femme contre un mur. Il lui |
+| 21 | Le sentier que vous suivez sur un flanc du Mont Célestrum s'arrête net, au bord d'un gouffre dont on ne voit pas le fond. Un pont de cordes |
+| 22 | Vous longez un verger bordé d'une haie basse, sur la grande route du Berceau. Le pommier le plus proche, dont les branches débordent sur la |
+| 23 | Un chariot à la bâche colorée vous barre le passage sur un sentier du Bois Hurlant, une roue brisée dans une ornière. Autour, une demi-douza |
 | 24 | Du haut d'une colline, vous apercevez Mergagnan : des lanternes s'allument le long du port, et de la musique monte jusqu'à vous. Comme chaqu |
-| 25 | Au Croisement des Destins, grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires au |
-| 26 | À Ville Forte, au pied des remparts effondrés, les villageois ont dressé une potence de bois peint. Pour quelques pièces, ils rejouent devan |
-| 27 | Sur la place du Village Coco, à l'ombre des cocotiers, se dresse un vieux puits, son seau pendu à un treuil. Les nobles de la Vallée des Roi |
-| 28 | Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte, le chef d'une troupe d'Annonciat |
-| 29 | Sur La Dune, le vent chaud de la Vallée des Rois vous brûle le visage, et le sable renvoie la chaleur du soleil. Au milieu d'une montée, vos |
-| 30 | Sur le Chemin aux Loups, au-dessus des berges glissantes de la Vacarme, se dresse le château du Duc Benatis, entouré de ses plantations de b |
-| 31 | Le Chemin du Dédale serpente entre de vieux murets envahis de buissons, restes d'un labyrinthe oublié. Un bruit de galop monte au loin, derr |
-| 32 | Dans la Forêt Du Vieillard, un cri d'homme vous fait quitter le sentier. Derrière les fourrés, dans une petite clairière, un voyageur gît pr |
-| 33 | Le long de la Voie champêtre, chaque ferme fête à son tour la fin d'une récolte, et la coutume veut qu'on invite à table tous ceux qui passe |
-| 34 | À l'entrée du Village Coco, sous un abri au toit de palmes, des villageois accueillent les voyageurs. La coutume de l'oasis veut qu'on leur |
-| 35 | À Mergagnan, vous entrez dans l'auberge Au Coin du Feu, pleine de marins et de pêcheurs. Derrière le comptoir, l'aubergiste aligne des chope |
-| 36 | Sur la place de Boug-Coton, face à la luxueuse Auberge du Seigneur, un vieil artisan tient une petite bijouterie. On vient de loin pour ses |
-| 37 | La Route Grimpante monte en lacets serrés à flanc de falaise jusqu'à Claire de Ville. C'est par là que passent les porteurs qui livrent aux |
-| 38 | Sur les pavés ébréchés de la Grande Rue, la charrette d'un marchand ambulant, tirée par une mule, cahote à votre rencontre. Ravi de trouver |
-| 39 | À Mergagnan, sur le port où sèchent les filets, près des bateaux de pêche, un mercenaire nommé Price vous aborde. L'épée au côté et le souri |
-| 40 | Sous les grands sapins de la Forêt Célestrum, il fait sombre même en plein jour. Votre sentier passe devant une cabane de rondins. Sur sa po |
+| 25 | Vous ralentissez en arrivant au Croisement des Destins : l'herbe du carrefour est piétinée et couverte d'armes brisées. Des mercenaires au b |
+| 26 | Un crieur vous interpelle au pied des remparts effondrés de Ville Forte, où se dresse une potence de bois peint. Pour quelques pièces, les v |
+| 27 | Vous vous penchez sur la margelle d'un vieux puits, au seau pendu à un treuil, à l'ombre des cocotiers de la place du Village Coco. Les nobl |
+| 28 | Vous avancez sur des planches posées à même la boue, le seul passage sec de la Route Marécageuse. Du haut d'une butte, le chef d'une troupe |
+| 29 | Vos jambes deviennent lourdes au milieu d'une montée de La Dune, et vous devez vous arrêter. Le vent chaud de la Vallée des Rois vous brûle |
+| 30 | Un garde vous fait signe depuis l'entrée d'un château qui domine le Chemin aux Loups et les berges glissantes de la Vacarme. Le Duc Benatis |
+| 31 | Un bruit de galop monte au loin, derrière vous, sur le Chemin du Dédale, qui serpente entre de vieux murets envahis de buissons, restes d'un |
+| 32 | Un cri d'homme vous fait quitter le sentier, en pleine Forêt Du Vieillard. Derrière les fourrés, dans une petite clairière, un voyageur gît |
+| 33 | Un air de violon vous parvient d'une ferme de la Voie champêtre. Ici, chaque ferme fête à son tour la fin d'une récolte, et la coutume veut |
+| 34 | Une vieille femme vous tend une gourde d'eau fraîche à l'entrée du Village Coco, sous l'abri de palmes où les villageois accueillent les voy |
+| 35 | Vous entrez dans l'auberge Au Coin du Feu de Mergagnan, pleine de marins et de pêcheurs. Derrière le comptoir, l'aubergiste aligne des chope |
+| 36 | On vient de loin pour les colliers du vieil artisan de Boug-Coton, et vous passez justement devant sa petite bijouterie, sur la place, face |
+| 37 | Vous suivez les lacets serrés de la Route Grimpante, à flanc de falaise, par où passent les porteurs qui livrent aux poissonniers de Claire |
+| 38 | La charrette d'un marchand ambulant, tirée par une mule, cahote à votre rencontre sur les pavés ébréchés de la Grande Rue. Ravi de trouver u |
+| 39 | Un mercenaire nommé Price vous aborde sur le port de Mergagnan, entre les filets qui sèchent et les bateaux de pêche. L'épée au côté et le s |
+| 40 | Il fait sombre même en plein jour sous les grands sapins de la Forêt Célestrum. Votre sentier passe devant une cabane de rondins. Sur sa por |
 | 41 | À peine avez-vous passé la porte de Claire de Ville qu'un marchand de tissus crie au voleur en vous désignant : vos habits poussiéreux lui r |
-| 42 | Sur le Chemin du Dédale, les murets d'un ancien labyrinthe oublié disparaissent sous des haies plus hautes qu'un homme. Au détour du chemin, |
-| 43 | Sur le Grand Axe, la route des brigands qui contourne le Mont Célestrum par le nord, vous marchez de nuit sous une lune claire. Un peu plus |
+| 42 | Vous longez des haies plus hautes qu'un homme, sous lesquelles disparaissent les murets d'un ancien labyrinthe oublié. À un détour du Chemin |
+| 43 | Vous marchez de nuit, sous une lune claire, sur le Grand Axe, la route des brigands. Un peu plus tôt, vous avez dépassé un relais de la Gard |
 | 44 | Vous longez la Rivière Vacarme sans trouver de pont. Au pied des rapides, le courant a creusé une fosse où l'eau sombre tourne lentement. Su |
 | 45 | En arrivant au Village Coco, vous passez près d'un groupe réuni à l'ombre des derniers palmiers : des nobles de la Vallée des Rois venus pre |
-| 46 | À Boug-Coton, devant l'Auberge du Seigneur, Pérotin, le ménestrel le plus célèbre du pays, paie sa note en chansons. Sa mandoline, héritée d |
+| 46 | Une voix s'élève devant l'Auberge du Seigneur, à Boug-Coton : Pérotin, le ménestrel le plus célèbre du pays, paie sa note en chansons. Sa ma |
 | 47 | Au bout d'une longue route, vous arrivez affamé à Ville Forte, où une famille de paysans vous sert une soupe. Le père vous demande une faveu |
-| 48 | Entre les dunes de la Vallée des Rois, une tour de pierre sort du sable : le tombeau d'un des anciens rois. On raconte qu'il y repose avec u |
-| 49 | À marée basse, sur le sable fin de la Plage Sentinelle, un gros bernard-l'ermite est renversé sur le dos, loin de l'eau. Sa coquille de bulo |
+| 48 | Vous marchez vers une tour de pierre qui sort du sable, entre les dunes de la Vallée des Rois : le tombeau d'un des anciens rois. On raconte |
+| 49 | Vous longez la Plage Sentinelle à marée basse quand quelque chose s'agite sur le sable fin, loin de l'eau : un gros bernard-l'ermite, renver |
 | 50 | Écrasé par la chaleur du désert, vous somnolez à l'ombre d'un cocotier du Village Coco, près de la source où les nobles de la Vallée des Roi |
-| 51 | Au pied du Mont Célestrum, un pré de trèfle semé de blocs tombés de plus haut s'étend jusqu'à la paroi. De là, un escalier taillé à même la |
-| 52 | À Boug-Coton, au pied du vieux chêne qui se dresse sur le pré, derrière l'Auberge du Seigneur, une bande d'enfants se dispute une couronne d |
-| 53 | Près de la plage du Lac Mirage, où les familles se baignent, un homme vous fait signe. Vous le rejoignez : assis dans l'herbe, épuisé, la ch |
-| 54 | Sur la place de Boug-Coton, face à l'Auberge du Seigneur, la foule entoure l'enclos où un duel va commencer. Le seigneur du village et son v |
-| 55 | Sur le Chemin aux Loups, le sentier court entre la berge glissante de la Vacarme et un talus que les crues rongent au pied des vieux hêtres. |
+| 51 | Vous traversez un pré de trèfle, au pied du Mont Célestrum, entre des blocs tombés de plus haut. Au bout, contre la paroi, un escalier taill |
+| 52 | Des cris d'enfants montent du pré, derrière l'Auberge du Seigneur, à Boug-Coton. Au pied d'un vieux chêne, une bande se dispute une couronne |
+| 53 | Un homme vous fait signe près de la plage du Lac Mirage, où les familles se baignent. Vous le rejoignez : assis dans l'herbe, épuisé, la che |
+| 54 | Un duel va commencer sur la place de Boug-Coton, face à l'Auberge du Seigneur, et la foule entoure déjà l'enclos. Le seigneur du village et |
+| 55 | Un vieux hêtre abattu vous barre le Chemin aux Loups, là où le sentier court entre la berge glissante de la Vacarme et un talus boisé que ro |
 | 56 | Le soleil se couche sur la Plage Sentinelle et le vent fraîchit sur le sable fin. Il vous faut un abri pour la nuit. En haut d'une dune, vou |
 | 57 | Vous marchez sous un ciel bleu azur, au chant des oiseaux, quand un bruit d'eau vous parvient à travers les arbres. Vous débouchez bientôt s |
 | 58 | Après des heures sur les planches de la Route Marécageuse, vos jambes se font lourdes. À un carrefour, une ramasseuse de sangsues, dans la v |
 | 60 | Vous entrez dans la Salle de réception, aux murs couverts de tableaux. Sur son trône, le vieux roi Aubéric reçoit ses invités un par un. Qua |
 | 61 | Bienvenue sur Crownicles ! Vous n'êtes qu'un simple habitant de votre village, jusqu'au jour où une lettre frappée d |
-| 62 | Au bord d'un chemin qui traverse la plaine vide de L'Étendue, un paysan vous hèle depuis la barrière de sa ferme. Des pâturages, une petite |
-| 63 | À Boug-Coton, à deux pas de l'Auberge du Seigneur, les villageois parlent à voix basse : chaque nuit, des silhouettes en robe noire descende |
+| 62 | Un paysan vous hèle depuis la barrière de sa ferme, au bord d'un chemin qui traverse la plaine vide de L'Étendue. Des pâturages, une petite |
+| 63 | On parle à voix basse, ce soir, autour de l'Auberge du Seigneur, à Boug-Coton. Chaque nuit, des silhouettes en robe noire descendent dans la |
 | 64 | Un messager aux couleurs du roi arrête son cheval près de vous, saute à terre et vous tend une lettre scellée de cire rouge. Comme chaque hi |
 | 65 | Sous les tableaux de la Salle de réception, vous finissez le festin d'hiver des aventuriers du Concours. Comme chaque hiver, le roi Aubéric |
 | 66 | Le navire de la Couronne sort de la brume et accoste au ponton de l'une des Îles Brisées. Un grondement sourd monte par moments du cœur de l |
 | 67 | Le vieux bateau de bois qui vous a amené sur l'île, rapiécé de toutes parts, vous attend au ponton pour vous ramener sur le continent. Dès q |
 | 68 | En arrivant à Claire de Ville, vous remarquez un bâtiment dont l'entrée est encadrée par deux hiboux de pierre : la bibliothèque. Par la por |
-| 69 | Dans la Forêt Du Vieillard, une femme accourt vers vous entre les arbres. Ses longs cheveux ont la couleur de l'écume, sa robe d'argent bril |
-| 70 | Sur la plage de La Dune, le vent sec de la Vallée des Rois soulève le sable. Une tempête se prépare, de celles qui dégagent parfois l'entrée |
-| 71 | Entre les dunes de la Vallée des Rois, deux tombeaux à demi ensevelis dominent une petite oasis. Vous vous penchez pour boire à une rigole e |
-| 72 | Au pied des murailles de Claire de Ville, la foule assiste au tournoi que le seigneur Gauvain tient chaque jour. La ville interdit les duels |
-| 73 | Sur la Route des Merveilles, entre deux étals du marché, vous arrivez derrière des badauds pressés en demi-cercle autour d'un homme corpulen |
+| 69 | Une femme accourt vers vous entre les arbres de la Forêt Du Vieillard. Ses longs cheveux ont la couleur de l'écume, sa robe d'argent brille |
+| 70 | Une tempête se prépare sur la plage de La Dune, où le vent sec de la Vallée des Rois soulève déjà le sable. Ici, les tempêtes dégagent parfo |
+| 71 | Vous atteignez enfin, entre les dunes de la Vallée des Rois, une petite oasis dominée par deux tombeaux à demi ensevelis. Vous vous penchez |
+| 72 | Une clameur vous attire au pied des murailles de Claire de Ville, où se tient, comme chaque jour, le tournoi du seigneur Gauvain. La ville i |
+| 73 | Un fouet claque entre deux étals de la Route des Merveilles. Vous arrivez derrière des badauds pressés en demi-cercle autour d'un homme corp |
 | 74 | Une forte odeur iodée vous saute au nez. Au bord de la route, une femme en robe à motifs d'écailles de poisson, les cheveux emmêlés d'algues |
-| 75 | Sur la Plage Sentinelle, à l'écart du port de Mergagnan, un navire aux voiles noires et rapiécées est amarré aux rochers. On y chante à tue- |
+| 75 | On chante à tue-tête à bord d'un navire aux voiles noires et rapiécées, amarré aux rochers de la Plage Sentinelle, à l'écart du port de Merg |
 | 76 | Après des heures de marche dans la Forêt Célestrum, vous trouvez une maison délabrée au bord d'une rivière. Un cri en sort. Vous frappez à l |
 | 77 | Vous suivez un sentier sinueux de la Forêt Célestrum, au pied du mont, quand des éclats de voix montent d'une clairière proche. Caché derriè |
 | 78 | À un tournant de la Route Grimpante, la vue porte jusqu'à la Rivière aux Crabes, dont on devine le pont de pierre, loin en contrebas. Mais c |
-| 79 | Sur la Route Grimpante, un tintement de clochettes se rapproche entre les lacets. Bientôt, un grand troupeau de chèvres envahit la route aut |
+| 79 | Un tintement de clochettes se rapproche entre les lacets de la Route Grimpante. Bientôt, un grand troupeau de chèvres envahit la route autou |
 | 80 | Sans prévenir, un brouillard glacé monte du sol et vous enveloppe. Les bruits s'atténuent autour de vous. Juste devant vos pieds, une bande |
 | 81 | Au bout du sentier brumeux, une vieille demeure sort du brouillard : la Maison hantée. Derrière ses vitres fissurées dansent des ombres. Vou |
-| 82 | Dans la Cour du Château, en longeant la muraille qui entoure la cité royale, vous remarquez une fissure qui descend jusqu'à un trou au ras d |
+| 82 | En longeant la muraille de la cité royale, dans la Cour du Château, vous apercevez une fissure qui descend jusqu'à un trou au ras des pavés, |
 | 83 | En traversant la Cour du Château, vous entendez des éclats de voix par une porte ouverte de l'aile ouest. Le bailli y juge une vieille femme |
-| 84 | Au pied du pont de pierre, sur les quais bruyants de la Rivière aux Crabes, des porteurs remplissent leurs hottes pour les poissonniers de C |
+| 84 | Une voix couvre le vacarme des quais de la Rivière aux Crabes, au pied du pont de pierre, où des porteurs remplissent leurs hottes pour Clai |
 | 85 | Pour couper un lacet du Chemin du Dédale, vous prenez un corridor entre deux parois de roche moussue. Les marchands l'ont abandonné aux détr |
-| 86 | Sur une rive reculée du Lac Mirage, loin des plages où se retrouvent les familles, vous débouchez dans une clairière silencieuse. Sans un so |
-| 87 | Ici, la Route Grimpante n'est plus qu'un sentier rude qui serpente entre les rochers, sous un ciel gris. Au détour d'un virage, une vieille |
-| 88 | Sur la piste qui traverse la Vallée des Rois, vous avancez avec peine dans le sable brûlant, le foulard serré sur le visage contre un vent c |
-| 89 | Dans la Cour du Château, l'esplanade pavée qui mène aux portes royales est noire de monde. Des messagers se fraient un chemin entre les pass |
-| 90 | Dans une ferme du Berceau, la fin des récoltes ramène chaque année la même querelle autour d'un dindon énorme et très fier : Gros-Léon pour |
-| 91 | Sur la Rivière Vacarme, les pluies ont gonflé le courant. Au gué de galets où vous comptiez traverser, une corde tendue entre deux pieux en |
-| 92 | À Ville Forte, vous poussez la porte de la Chope Sanglante, où l'air sent la bière et le tabac. Parmi les trophées de monstres qui couvrent |
-| 93 | Sur la grand-place de Claire de Ville, face à la Bourse, un jeune barde accorde son luth au milieu des passants. Pour quelques pièces, il me |
-| 94 | Sur le Chemin aux Loups, le sentier longe la Vacarme au pied d'un talus planté de hêtres. Un hurlement monte derrière vous, un autre lui rép |
+| 86 | Loin des plages du Lac Mirage où se retrouvent les familles, vous débouchez dans une clairière silencieuse, sur une rive reculée. Sans un so |
+| 87 | Vous avancez sous un ciel gris sur la Route Grimpante, réduite ici à un sentier rude entre les rochers. Au détour d'un virage, une vieille t |
+| 88 | Vous avancez avec peine dans le sable brûlant, sur la piste qui traverse la Vallée des Rois, le foulard serré sur le visage contre un vent c |
+| 89 | Vous jouez des coudes sur l'esplanade pavée de la Cour du Château, noire de monde, où des messagers se fraient un chemin vers les portes roy |
+| 90 | Un fermier du Berceau vous attrape par la manche et vous entraîne dans sa ferme : il faut quelqu'un pour trancher. La fin des récoltes ramèn |
+| 91 | Vous comptiez traverser la Rivière Vacarme par un gué de galets, mais les pluies ont gonflé le courant. Une corde tendue entre deux pieux ba |
+| 92 | L'air sent la bière et le tabac quand vous poussez la porte de la Chope Sanglante, à Ville Forte. Parmi les trophées de monstres qui couvren |
+| 93 | Quelques notes de luth vous font tourner la tête sur la grand-place de Claire de Ville. Face à la Bourse, un jeune barde accorde son instrum |
+| 94 | Un hurlement monte derrière vous, sur le Chemin aux Loups, et un autre lui répond devant. Le sentier longe ici la Vacarme, au pied d'un talu |
 | 95 | À Boug-Coton, vous demandez Sir Rowan à l'Auberge du Seigneur. On vous envoie dans la cour, où un vieux chevalier désarme un jeune noble déj |
 | 96 | Un peu à l'écart de votre chemin, des claquements de bois sec vous font tourner la tête. Dans un coin tranquille, Sir Rowan entraîne une élè |
-| 97 | Sur la Grande Rue, un chevalier en armure noire attend en selle au milieu des vieux pavés ébréchés, comme il le fait certains jours. Son bou |
+| 97 | Vous ralentissez le pas : un chevalier en armure noire attend en selle sur les vieux pavés ébréchés de la Grande Rue, près de quelques ruine |
 
 ## Mini-événements (/test smallEvent <nom>)
 

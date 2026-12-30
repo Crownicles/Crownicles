@@ -1,6 +1,6 @@
 {
   "1": {
-    "text": "Na penumbra da Floresta do Vieillard, um grande carvalho arrancado pela raiz caiu atravessado na trilha. A copa forma um muro de galhos quebrados, alto e fechado demais para passar por cima, e a terra ainda fresca nas raízes mostra que a queda é recente.",
+    "text": "Você segue uma trilha na penumbra da Floresta do Vieillard, até que um grande carvalho arrancado pela raiz barra a sua passagem. A copa forma um muro de galhos quebrados, alto e fechado demais para passar por cima, e a terra ainda fresca nas raízes mostra que a queda é recente.",
     "possibilities": {
       "cutTree": {
         "text": "Liberar a passagem.",
@@ -38,7 +38,7 @@
     }
   },
   "10": {
-    "text": "À beira do Lago Mirage, famílias fazem piquenique perto dos juncos. Na ponta de um velho píer, um pescador briga com a vara: um peixe enorme mordeu a isca, e a linha puxa tão forte que ele quase cai na água.",
+    "text": "Grandes respingos chamam a sua atenção perto dos juncos do Lago Mirage, onde famílias fazem piquenique. Na ponta de um velho píer, um pescador briga com a vara: um peixe enorme mordeu a isca, e a linha puxa tão forte que ele quase cai na água.",
     "possibilities": {
       "help": {
         "text": "Ajudar o pescador.",
@@ -108,7 +108,7 @@
     }
   },
   "11": {
-    "text": "Na entrada do Bosque Uivante, onde salteadores se escondem nas grutas das colinas, uma mulher encapuzada aborda você. Ela desaconselha a trilha principal e indica um caminho pelo oeste, segundo ela mais curto e mais seguro. Ela fala depressa e evita o seu olhar.",
+    "text": "Uma mulher encapuzada aborda você na entrada do Bosque Uivante, onde salteadores se escondem nas grutas das colinas. Ela desaconselha a trilha principal e indica um caminho pelo oeste, segundo ela mais curto e mais seguro. Ela fala depressa e evita o seu olhar.",
     "possibilities": {
       "followHint": {
         "text": "Seguir o conselho da desconhecida.",
@@ -379,7 +379,7 @@
     }
   },
   "15": {
-    "text": "Em um beco de Claire de Ville, você empurra a porta de uma lojinha. Alguns homens conversam tranquilamente entre bancas de armas usadas e joias chamativas. No balcão, o caixa ficou entreaberto. Quando você entra, eles se calam e avaliam você com o olhar.",
+    "text": "Você empurra a porta de uma lojinha, em um beco de Claire de Ville. Lá dentro, alguns homens conversam tranquilamente entre bancas de armas usadas e joias chamativas. No balcão, o caixa ficou entreaberto. Quando você entra, eles se calam e avaliam você com o olhar.",
     "possibilities": {
       "trade": {
         "text": "Negociar com eles.",
@@ -495,7 +495,7 @@
     }
   },
   "17": {
-    "text": "No Grande Eixo, que contorna o Monte Celestrum pelo norte, a fome obriga você a parar. Uma grande árvore se curva sob frutos dourados, cogumelos e ervas silvestres crescem ao pé dela, rastros de caça marcam a lama, e acampamentos de bandidos, vazios por enquanto, margeiam a estrada.",
+    "text": "A fome obriga você a parar no Grande Eixo, ao norte do Monte Celestrum. Uma grande árvore se curva sob frutos dourados, cogumelos e ervas silvestres crescem ao pé dela, rastros de caça marcam a lama, e acampamentos de bandidos, vazios por enquanto, margeiam a estrada.",
     "possibilities": {
       "fruits": {
         "text": "Escalar a árvore dos frutos dourados.",
@@ -592,7 +592,7 @@
     }
   },
   "18": {
-    "text": "Na curva de um beco de Mergagnan, um pedaço de tapume está caído no calçamento. Atrás dele, paredes pela metade somem sob andaimes que rangem ao vento do mar. No tapume, um aviso desbotado cobra o pagamento das dívidas do barão Almerac, morto antes de terminar seu mercado de peixes. Ao fundo, pela porta aberta de uma cabana, veem-se livros de registro sobre uma mesa.",
+    "text": "Um pedaço de tapume caído no calçamento faz você parar em um beco de Mergagnan. Atrás dele, paredes pela metade somem sob andaimes que rangem ao vento do mar. No tapume, um aviso desbotado cobra o pagamento das dívidas do barão Almerac, morto antes de terminar seu mercado de peixes. Ao fundo, pela porta aberta de uma cabana, veem-se livros de registro sobre uma mesa.",
     "possibilities": {
       "searchScaffolding": {
         "text": "Subir nos andaimes.",
@@ -646,7 +646,7 @@
     }
   },
   "19": {
-    "text": "Na Encruzilhada do destino, onde se encontram as grandes estradas do oeste, uma raposa jaz ao pé da placa de direções. Parece ter morrido há pouco: não há sangue nem ferimentos, só algumas moscas. Faz dias que você come mal, e sua barriga começa a roncar.",
+    "text": "Faz dias que você come mal, e sua barriga ronca quando você chega à Encruzilhada do destino, onde se encontram as grandes estradas do oeste. Uma raposa jaz ao pé da placa de direções. Parece ter morrido há pouco: não há sangue nem ferimentos, só algumas moscas.",
     "possibilities": {
       "butch": {
         "text": "Esfolar a raposa para vender a pele.",
@@ -717,7 +717,7 @@
     }
   },
   "2": {
-    "text": "Nas pedras quebradas da Rua Principal, um cachorro magricela de pelo malhado surge das ruínas de um antigo entreposto. Ele anda à sua volta, late, corre para uma pousada desmoronada e depois volta gemendo. Parece querer que você o siga!",
+    "text": "Latidos fazem você parar nas pedras quebradas da Rua Principal: um cachorro magricela de pelo malhado surge das ruínas de um antigo entreposto. Ele anda à sua volta, corre para uma pousada desmoronada e depois volta gemendo. Parece querer que você o siga!",
     "possibilities": {
       "followDog": {
         "text": "Seguir o cachorro.",
@@ -768,9 +768,9 @@
     }
   },
   "20": {
-    "text": "Em um beco de Claire de Ville, um guarda da cidade encurralou uma mulher contra a parede. Ele arranca a bolsa de moedas dela, alegando um imposto não pago. Ela protesta que já pagou, mas os passantes preferem desviar o olhar.",
+    "text": "Vozes exaltadas atraem você até a entrada de um beco de Claire de Ville. Um guarda da cidade encurralou ali uma mulher contra a parede. Ele arranca a bolsa de moedas dela, alegando um imposto não pago. Ela protesta que já pagou, mas os passantes preferem desviar o olhar.",
     "introVariants": {
-      "newRecruit": "Em um beco de Claire de Ville, um novo recruta da guarda encurralou uma mulher contra a parede, sob o cartaz de desaparecimento de um sargento. O guarda arranca a bolsa de moedas dela, alegando um imposto não pago. Ela protesta que já pagou, mas os passantes preferem desviar o olhar."
+      "newRecruit": "Vozes exaltadas atraem você até a entrada de um beco de Claire de Ville. Um novo recruta da guarda encurralou ali uma mulher contra a parede, sob o cartaz de desaparecimento de um sargento. O guarda arranca a bolsa de moedas dela, alegando um imposto não pago. Ela protesta que já pagou, mas os passantes preferem desviar o olhar."
     },
     "possibilities": {
       "alert": {
@@ -866,9 +866,9 @@
     }
   },
   "21": {
-    "text": "Numa encosta do Monte Celestrum, a trilha termina à beira de um abismo cujo fundo não se vê. Uma ponte de cordas o atravessa, tão estreita que só passa uma pessoa de cada vez. Ela balança ao vento, e faltam tábuas por toda parte.",
+    "text": "A trilha que você segue numa encosta do Monte Celestrum termina de repente, à beira de um abismo cujo fundo não se vê. Uma ponte de cordas o atravessa, tão estreita que só passa uma pessoa de cada vez. Ela balança ao vento, e faltam tábuas por toda parte.",
     "introVariants": {
-      "newRope": "Numa encosta do Monte Celestrum, a trilha termina à beira de um abismo cujo fundo não se vê. Uma ponte de cordas o atravessa, tão estreita que só passa uma pessoa de cada vez. Ela balança ao vento, e faltam tábuas por toda parte. Sua corda continua esticada de um lado ao outro, ao longo do velho corrimão."
+      "newRope": "A trilha que você segue numa encosta do Monte Celestrum termina de repente, à beira de um abismo cujo fundo não se vê. Uma ponte de cordas o atravessa, tão estreita que só passa uma pessoa de cada vez. Ela balança ao vento, e faltam tábuas por toda parte. Sua corda continua esticada de um lado ao outro, ao longo do velho corrimão."
     },
     "possibilities": {
       "crossBridge": {
@@ -920,9 +920,9 @@
     }
   },
   "22": {
-    "text": "A estrada principal do Berço passa junto a um pomar, atrás de uma sebe baixa. A macieira mais próxima, cujos galhos avançam sobre a estrada, se curva sob maçãs bem vermelhas, e muitas já cobrem a grama. Mais adiante, empoleirado numa escada, o fazendeiro enche os cestos, de costas.",
+    "text": "Você caminha ao longo de um pomar cercado por uma sebe baixa, na estrada principal do Berço. A macieira mais próxima, cujos galhos avançam sobre a estrada, se curva sob maçãs bem vermelhas, e muitas já cobrem a grama. Mais adiante, empoleirado numa escada, o fazendeiro enche os cestos, de costas.",
     "introVariants": {
-      "warningSign": "A estrada principal do Berço passa junto a um pomar, atrás de uma sebe baixa. A macieira mais próxima, cujos galhos avançam sobre a estrada, se curva sob maçãs bem vermelhas, e muitas já cobrem a grama. Mais adiante, empoleirado numa escada, o fazendeiro enche os cestos, de costas. Uma placa pregada na macieira promete uma surra aos ladrões de maçãs."
+      "warningSign": "Você caminha ao longo de um pomar cercado por uma sebe baixa, na estrada principal do Berço. A macieira mais próxima, cujos galhos avançam sobre a estrada, se curva sob maçãs bem vermelhas, e muitas já cobrem a grama. Mais adiante, empoleirado numa escada, o fazendeiro enche os cestos, de costas. Uma placa pregada na macieira promete uma surra aos ladrões de maçãs."
     },
     "possibilities": {
       "buy": {
@@ -977,9 +977,9 @@
     }
   },
   "23": {
-    "text": "Numa trilha do Bosque Uivante, uma carroça de lona colorida bloqueia o caminho, com uma roda quebrada presa num sulco. Em volta, meia dúzia de sujeitos maltrapilhos, de espada na cintura e cobertos de bandagens manchadas de vermelho, se esgotam tentando levantá-la. Parecem bandidos vindos das grutas das colinas.",
+    "text": "Uma carroça de lona colorida bloqueia a sua passagem numa trilha do Bosque Uivante, com uma roda quebrada presa num sulco. Em volta, meia dúzia de sujeitos maltrapilhos, de espada na cintura e cobertos de bandagens manchadas de vermelho, se esgotam tentando levantá-la. Parecem bandidos vindos das grutas das colinas.",
     "introVariants": {
-      "portrait": "Numa trilha do Bosque Uivante, uma carroça de lona colorida bloqueia o caminho, com uma roda quebrada presa num sulco. Em volta, meia dúzia de sujeitos maltrapilhos, de espada na cintura e cobertos de bandagens manchadas de vermelho, se esgotam tentando levantá-la. Parecem bandidos vindos das grutas das colinas. Na lona há uma figura pintada de viajante parecida com você, segurando uma roda."
+      "portrait": "Uma carroça de lona colorida bloqueia a sua passagem numa trilha do Bosque Uivante, com uma roda quebrada presa num sulco. Em volta, meia dúzia de sujeitos maltrapilhos, de espada na cintura e cobertos de bandagens manchadas de vermelho, se esgotam tentando levantá-la. Parecem bandidos vindos das grutas das colinas. Na lona há uma figura pintada de viajante parecida com você, segurando uma roda."
     },
     "possibilities": {
       "end": {
@@ -1108,7 +1108,7 @@
     }
   },
   "25": {
-    "text": "Na Encruzilhada do destino, grande cruzamento a oeste do Monte Celestrum, o capim está pisoteado e coberto de armas quebradas. Mercenários de braçadeira vermelha acabam de repelir ali um bando de salteadores. A calma voltou, e os soldados da companhia viram os corpos um a um, à procura de sobreviventes.",
+    "text": "Você diminui o passo ao chegar à Encruzilhada do destino: o capim do cruzamento está pisoteado e coberto de armas quebradas. Mercenários de braçadeira vermelha acabam de repelir ali um bando de salteadores. A calma voltou, e os soldados da companhia viram os corpos um a um, à procura de sobreviventes.",
     "possibilities": {
       "dontHelp": {
         "text": "Não ajudá-los.",
@@ -1172,7 +1172,7 @@
     }
   },
   "26": {
-    "text": "Na Cidade forte, ao pé das muralhas desmoronadas, os aldeões ergueram uma forca de madeira pintada. Por algumas moedas, eles reencenam para os viajantes o enforcamento do traidor que abriu os portões da cidade durante a Guerra dos Herdeiros. No estrado, um camponês lambuzado de fuligem espera, com uma corda bem frouxa no pescoço, enquanto um pregoeiro convoca os passantes a desmascarar seus cúmplices.",
+    "text": "Um pregoeiro chama você ao pé das muralhas desmoronadas da Cidade forte, onde se ergue uma forca de madeira pintada. Por algumas moedas, os aldeões reencenam ali o enforcamento do traidor que abriu os portões da cidade durante a Guerra dos Herdeiros. No estrado, um camponês lambuzado de fuligem espera, com uma corda bem frouxa no pescoço, e o pregoeiro convoca todos a desmascarar seus cúmplices.",
     "possibilities": {
       "goAway": {
         "text": "Afastar-se da forca.",
@@ -1233,7 +1233,7 @@
     }
   },
   "27": {
-    "text": "Na praça da Aldeia do Coco, à sombra dos coqueiros, há um velho poço, com o balde pendurado num sarilho. Os nobres do Vale dos Reis jogam moedas nele para que o oásis nunca seque, e nenhum aldeão ousaria pescá-las. Debruçado na borda, você avista no fundo, sob a água clara, um pequeno objeto que brilha mais do que as moedas.",
+    "text": "Você se debruça na borda de um velho poço, com o balde pendurado num sarilho, à sombra dos coqueiros da praça da Aldeia do Coco. Os nobres do Vale dos Reis jogam moedas nesse poço para que o oásis nunca seque, e nenhum aldeão ousaria pescá-las. No fundo, sob a água clara, um pequeno objeto brilha mais do que as moedas.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1294,9 +1294,9 @@
     }
   },
   "28": {
-    "text": "Na Estrada pantanosa, tábuas colocadas sobre a lama formam a única passagem seca. Do alto de um morrinho, o chefe de um grupo de Anunciadores grita que um dos Colossos, as feras gigantes adormecidas nas ilhas ao largo, um dia vai despertar de vez. Um dos companheiros dele desce até as tábuas e convida você a se juntar à causa.",
+    "text": "Você avança por tábuas colocadas diretamente sobre a lama, a única passagem seca da Estrada pantanosa. Do alto de um morrinho, o chefe de um grupo de Anunciadores grita que um dos Colossos, as feras gigantes adormecidas nas ilhas ao largo, um dia vai despertar de vez. Um dos companheiros dele desce até as tábuas e convida você a se juntar à causa.",
     "introVariants": {
-      "amulet": "Na Estrada pantanosa, tábuas colocadas sobre a lama formam a única passagem seca. Do alto de um morrinho, o chefe de um grupo de Anunciadores grita que um dos Colossos, as feras gigantes adormecidas nas ilhas ao largo, um dia vai despertar de vez. Um dos companheiros dele desce até as tábuas, aponta o amuleto no seu pescoço e convida você a subir com os outros."
+      "amulet": "Você avança por tábuas colocadas diretamente sobre a lama, a única passagem seca da Estrada pantanosa. Do alto de um morrinho, o chefe de um grupo de Anunciadores grita que um dos Colossos, as feras gigantes adormecidas nas ilhas ao largo, um dia vai despertar de vez. Um dos companheiros dele desce até as tábuas, aponta o amuleto no seu pescoço e convida você a subir com os outros."
     },
     "possibilities": {
       "accept": {
@@ -1351,7 +1351,7 @@
     }
   },
   "29": {
-    "text": "Na Duna, o vento quente do Vale dos Reis queima seu rosto, e a areia devolve o calor do sol. No meio de uma subida, suas pernas ficam pesadas, e você precisa parar. Lá embaixo, o mar cintila, e seu cantil está vazio há muito tempo. Um pouco adiante, no alto de uma crista, uma palmeira inclinada pelo vento oferece a única sombra à vista.",
+    "text": "Suas pernas ficam pesadas no meio de uma subida da Duna, e você precisa parar. O vento quente do Vale dos Reis queima seu rosto, e a areia devolve o calor do sol. Lá embaixo, o mar cintila, e seu cantil está vazio há muito tempo. Um pouco adiante, no alto de uma crista, uma palmeira inclinada pelo vento oferece a única sombra à vista.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1413,7 +1413,7 @@
     }
   },
   "3": {
-    "text": "Na Rota das Maravilhas, entre as bancas dos vendedores ambulantes e as lojas em ruínas, seu pé bate num pequeno cofre meio enterrado na areia. As ferragens estão enferrujadas, e um pesado cadeado o mantém fechado.",
+    "text": "Seu pé bate em algo duro. Entre as bancas dos vendedores ambulantes e as lojas em ruínas da Rota das Maravilhas, há um pequeno cofre meio enterrado na areia. As ferragens estão enferrujadas, e um pesado cadeado o mantém fechado.",
     "possibilities": {
       "abandon": {
         "text": "Deixar o cofre.",
@@ -1468,7 +1468,7 @@
     }
   },
   "30": {
-    "text": "No Caminho dos Lobos, acima das margens escorregadias do Vacarme, ergue-se o castelo do Duque Benatis, cercado por suas plantações de banana. O duque comemora ali seus 21 anos, como todos os anos. Na entrada, um guarda acena para você: todo mundo está convidado, e o banquete está servido.",
+    "text": "Um guarda acena para você da entrada de um castelo que domina o Caminho dos Lobos e as margens escorregadias do Vacarme. O Duque Benatis comemora ali seus 21 anos, como todos os anos, em meio às suas plantações de banana: todo mundo está convidado, e o banquete está servido.",
     "possibilities": {
       "duke": {
         "text": "Ir ver o duque.",
@@ -1531,7 +1531,7 @@
     }
   },
   "31": {
-    "text": "O Caminho do Dédale serpenteia entre velhas muretas tomadas por arbustos, restos de um labirinto esquecido. Um som de galope cresce ao longe, atrás de você. Você se vira: um cavaleiro de armadura negra surge da curva que você acabou de passar, a toda a velocidade. Seu escudo, também negro, não tem brasão nenhum.",
+    "text": "Um som de galope cresce ao longe, atrás de você, no Caminho do Dédale, que serpenteia entre velhas muretas tomadas por arbustos, restos de um labirinto esquecido. Você se vira: um cavaleiro de armadura negra surge da curva que você acabou de passar, a toda a velocidade. Seu escudo, também negro, não tem brasão nenhum.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1592,7 +1592,7 @@
     }
   },
   "32": {
-    "text": "Na Floresta do Vieillard, o grito de um homem faz você sair da trilha. Atrás das moitas, numa pequena clareira, um viajante está caído perto de um abrigo de galhos e de uma fogueira apagada, com a coxa sangrando, sem conseguir se levantar. Com voz fraca, ele explica que está perdido há dias e que um javali acabou de atacá-lo. A mochila dele, bem cheia, está encostada no abrigo.",
+    "text": "O grito de um homem faz você sair da trilha, em plena Floresta do Vieillard. Atrás das moitas, numa pequena clareira, um viajante está caído perto de um abrigo de galhos e de uma fogueira apagada, com a coxa sangrando, sem conseguir se levantar. Com voz fraca, ele explica que está perdido há dias e que um javali acabou de atacá-lo. A mochila dele, bem cheia, está encostada no abrigo.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1658,7 +1658,7 @@
     }
   },
   "33": {
-    "text": "Ao longo do Caminho rural, cada fazenda festeja na sua vez o fim de uma colheita, e o costume manda convidar para a mesa todos os que passam pela estrada. Hoje, no pátio de uma fazenda, longas mesas vergam sob pães, assados e jarras de sidra, enquanto um rabequeiro põe os convidados para dançar. Do portão escancarado, acenam para você entrar.",
+    "text": "Uma melodia de rabeca chega até você de uma fazenda do Caminho rural. Aqui, cada fazenda festeja na sua vez o fim de uma colheita, e o costume manda convidar para a mesa todos os que passam pela estrada. No pátio, longas mesas vergam sob pães, assados e jarras de sidra, enquanto um rabequeiro põe os convidados para dançar. Do portão escancarado, acenam para você entrar.",
     "possibilities": {
       "chat": {
         "text": "Bater papo com os convidados.",
@@ -1755,7 +1755,7 @@
     }
   },
   "34": {
-    "text": "Na entrada da Aldeia do Coco, debaixo de um abrigo com telhado de palha de palmeira, os aldeões recebem os viajantes. O costume do oásis manda que se ofereça a eles um presentinho, para que falem bem da aldeia e dos seus cocos pelas estradas. Sentada perto do baú de presentes, que os mercadores de cocos vão enchendo, uma velha lhe estende um cantil de água fresca e pergunta o que você gostaria de ganhar.",
+    "text": "Uma velha lhe estende um cantil de água fresca na entrada da Aldeia do Coco, debaixo do abrigo de palha de palmeira onde os aldeões recebem os viajantes. O costume do oásis manda que se ofereça a eles um presentinho, para que falem bem da aldeia e dos seus cocos pelas estradas. Sentada perto do baú de presentes, que os mercadores de cocos vão enchendo, ela pergunta o que você gostaria de ganhar.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1835,7 +1835,7 @@
     }
   },
   "35": {
-    "text": "Em Mergagnan, você entra na pousada Au Coin du Feu, cheia de marinheiros e pescadores. Atrás do balcão, o estalajadeiro enfileira canecas de misturas inventadas por ele, com rum, algas ou ervas das hortas da cidade. Os fregueses de sempre já não encostam nelas. Assim que avista você, ele faz sinal para que se aproxime: está procurando alguém para provar suas novas bebidas.",
+    "text": "Você entra na pousada Au Coin du Feu de Mergagnan, cheia de marinheiros e pescadores. Atrás do balcão, o estalajadeiro enfileira canecas de misturas inventadas por ele, com rum, algas ou ervas das hortas da cidade. Os fregueses de sempre já não encostam nelas. Assim que avista você, ele faz sinal para que se aproxime: está procurando alguém para provar suas novas bebidas.",
     "possibilities": {
       "test": {
         "text": "Servir de cobaia.",
@@ -1909,7 +1909,7 @@
     }
   },
   "36": {
-    "text": "Na praça de Boug-Coton, em frente à luxuosa Pousada do Senhor, um velho artesão tem uma pequena joalheria. Vem gente de longe por causa dos colares dele. Pela porta aberta, você o vê debruçado sobre a bancada, com a caixa de dinheiro ao alcance da mão. Uma pessoa que passa conta a você que, nesta aldeia pacata, as portas se abrem de bom grado aos viajantes.",
+    "text": "Vem gente de longe por causa dos colares do velho artesão de Boug-Coton, e você está justamente passando diante da pequena joalheria dele, na praça, em frente à luxuosa Pousada do Senhor. Pela porta aberta, você o vê debruçado sobre a bancada, com a caixa de dinheiro ao alcance da mão. Uma pessoa que passa conta a você que, nesta aldeia pacata, as portas se abrem de bom grado aos viajantes.",
     "possibilities": {
       "goInn": {
         "text": "Pedir abrigo a um aldeão.",
@@ -1945,7 +1945,7 @@
         "text": "Roubar o joalheiro.",
         "outcomes": {
           "0": "Você espera o velho ir para os fundos da loja. A praça está calma, e ninguém está olhando. Você esvazia a caixa em poucos gestos e deixa Boug-Coton sem fazer barulho.",
-          "1": "Você aproveita que o joalheiro foi para os fundos para enfiar a mão na caixa. Mas quem sai de lá é um mercenário: o joalheiro paga para ele vigiar a loja. Ele atordoa você com um golpe seco e o tranca no porão, onde o joalheiro o deixa por horas para acabar com a sua vontade de repetir a façanha. Você sai de mãos vazias.",
+          "1": "Você aproveita que o joalheiro foi para os fundos para enfiar a mão na caixa. Mas quem sai de lá é um mercenário: o joalheiro paga para ele vigiar a loja. Ele atordoa você com um golpe seco e o tranca no porão, onde o velho o deixa por horas para acabar com a sua vontade de repetir a façanha. Você sai de mãos vazias.",
           "2": "Você limpa a caixa bem debaixo do nariz do joalheiro e foge. O mercenário que ele paga para vigiar a loja irrompe dos fundos, mas você já atravessou a praça, e a aldeia junto.",
           "3": "Você agarra a caixa, mas um mercenário surge dos fundos: o joalheiro paga para ele vigiar a loja. Você larga tudo e foge, mas bate no batente da porta. Você escapa dele por um triz e deixa a aldeia, atordoado e de mãos vazias.",
           "4": "Você agarra a caixa, mas um mercenário irrompe dos fundos: o joalheiro paga para ele vigiar a loja. Antes que você dê três passos, ele pega você pela gola. Ele crava o punho da espada nas suas costelas e depois joga você na praça, à vista dos aldeões. Você se levanta curvado de dor.",
@@ -1976,7 +1976,7 @@
           "2": "Na praça, as conversas param quando você passa: reconheceram você. Diante da Pousada do Senhor, dois nobres escondem as bolsas debaixo do manto. Você deixa Boug-Coton num silêncio pesado.",
           "3": "Na saída da aldeia, um carroceiro reconhece você e o cumprimenta calorosamente: viajantes falaram a ele da ajuda que você lhes deu. Ele faz você subir na traseira da carroça por um trecho do caminho, e você descansa as pernas sobre os sacos de grãos.",
           "4": "O aprendiz do ferreiro larga o fole ao ver você passar: seu ar de veterano o impressiona. Ele segue você até a saída da aldeia fazendo mil perguntas sobre seus combates, e você demora um pouco para se livrar dele.",
-          "5": "Ao sair da aldeia, um moleque esbarra em você e pede desculpa rindo. Você sente a mão dele na sua bolsa bem cheia, mas, quando se vira, ele já está fora de alcance com um punhado de moedas.",
+          "5": "Na saída da aldeia, um moleque esbarra em você e pede desculpa rindo. Você sente a mão dele na sua bolsa bem cheia, mas, quando se vira, ele já está fora de alcance com um punhado de moedas.",
           "6": "Um moleque esbarra em você na saída da aldeia, e você sente a mão dele na sua bolsa bem cheia. Você o alcança antes que ele dobre a esquina de uma casa. Sem graça, ele devolve tudo e some sem pensar duas vezes."
         },
         "timeGains": {
@@ -1994,7 +1994,7 @@
     }
   },
   "37": {
-    "text": "A Estrada da Subida sobe em curvas fechadas pela encosta do penhasco até Claire de Ville. É por ali que passam os carregadores que entregam aos peixeiros da cidade os caranguejos do Rio dos Caranguejos. No meio da subida, um aguaceiro desaba de repente em cima de você: a água já escorre pelo calçamento. A dois passos, uma grande rocha saliente oferece abrigo.",
+    "text": "Você segue as curvas fechadas da Estrada da Subida, pela encosta do penhasco, por onde passam os carregadores que entregam aos peixeiros de Claire de Ville os caranguejos do Rio dos Caranguejos. No meio da subida, um aguaceiro desaba de repente em cima de você: a água já escorre pelo calçamento. A dois passos, uma grande rocha saliente oferece abrigo.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -2063,9 +2063,9 @@
     }
   },
   "38": {
-    "text": "No calçamento lascado da Rua Principal, a carroça de um mercador ambulante, puxada por uma mula, vem sacolejando na sua direção. Feliz por encontrar um freguês, ele para e desce para mostrar a você, na traseira, um cesto de bugigangas baratas e um baú de belos objetos, tudo tirado, segundo ele, das ruínas da Cidade forte.",
+    "text": "A carroça de um mercador ambulante, puxada por uma mula, vem sacolejando na sua direção pelo calçamento lascado da Rua Principal. Feliz por encontrar um freguês, ele para e desce para mostrar a você, na traseira, um cesto de bugigangas baratas e um baú de belos objetos, tudo tirado, segundo ele, das ruínas da Cidade forte.",
     "introVariants": {
-      "guard": "No calçamento lascado da Rua Principal, a carroça de um mercador ambulante, puxada por uma mula, vem sacolejando na sua direção. Feliz por encontrar um freguês, ele para e desce para mostrar a você, na traseira, um cesto de bugigangas baratas e um baú de belos objetos, tudo tirado, segundo ele, das ruínas da Cidade forte. Ele se queixa de um ladrão que ninguém sabe quem é. Seu brutamontes, contratado na Cidade forte, cochila no banco."
+      "guard": "A carroça de um mercador ambulante, puxada por uma mula, vem sacolejando na sua direção pelo calçamento lascado da Rua Principal. Feliz por encontrar um freguês, ele para e desce para mostrar a você, na traseira, um cesto de bugigangas baratas e um baú de belos objetos, tudo tirado, segundo ele, das ruínas da Cidade forte. Ele se queixa de um ladrão que ninguém sabe quem é. Seu brutamontes, contratado na Cidade forte, cochila no banco."
     },
     "possibilities": {
       "buyCheap": {
@@ -2119,7 +2119,7 @@
           "3": "O mercador desiste de vender qualquer coisa a você e vai embora, mas uma roda logo fica presa num buraco entre as pedras. Você o ajuda a empurrar, em vão: é preciso descarregar o baú e tapar o buraco com pedras chatas, e isso toma mais tempo do que o previsto.",
           "4": "O mercador desiste de vender qualquer coisa a você e vai embora, mas uma roda logo fica presa num buraco entre as pedras. Você levanta a borda do estrado enquanto ele puxa a mula pela rédea. A roda sai do buraco na segunda tentativa. Ele agradece com um aperto de mão.",
           "5": "O mercador desiste de vender qualquer coisa a você e vai embora, mas uma roda logo fica presa num buraco entre as pedras. Sem ajuda, você levanta o lado da carroça pela borda do estrado e apoia a roda em pedras firmes. Boquiaberto, o mercador dá a você uma bugiganga do cesto pelo trabalho.",
-          "6": "O mercador desiste de vender qualquer coisa a você e vai embora, mas uma roda logo fica presa num buraco entre as pedras. Você calça uma tábua da sua mochila, em viés, na frente da roda. A mula puxa e a roda sobe pela tábua. Encantado, o mercador fica com a tábua, por via das dúvidas, e dá a você uma bugiganga em troca.",
+          "6": "O mercador desiste de vender qualquer coisa a você e vai embora, mas uma roda logo fica presa num buraco entre as pedras. Você calça uma tábua da sua mochila, em viés, na frente da roda. A mula puxa e a roda sobe por ela. Encantado, o mercador fica com a tábua, por via das dúvidas, e dá a você uma bugiganga em troca.",
           "7": "O mercador reconhece você: descreveram a ele o ladrão que depena os mercadores da estrada. Ele tranca o baú à chave, sobe de volta no banco e põe a mula a trote, olhando várias vezes para trás para ter certeza de que você não o está seguindo.",
           "8": "Enquanto você hesita, a sua mascote vai pastar mais adiante, à beira do calçamento. Enternecido, o mercador se esquece de vender qualquer coisa a você, e os dois ficam por um momento observando os animais comerem.",
           "9": "Enquanto você hesita, o brutamontes acorda e cobra o pagamento. O mercador se recusa a pagar um guarda que ronca, a discussão esquenta, e o homem acaba pulando do banco e indo embora a pé para a Cidade forte, xingando."
@@ -2147,7 +2147,7 @@
     }
   },
   "39": {
-    "text": "Em Mergagnan, no porto onde as redes secam, perto dos barcos de pesca, um mercenário chamado Price aborda você. Com a espada na cintura e um sorriso sedutor, ele procura trabalho e observa você com um pouco de atenção demais.",
+    "text": "Um mercenário chamado Price aborda você no porto de Mergagnan, entre as redes que secam e os barcos de pesca. Com a espada na cintura e um sorriso sedutor, ele procura trabalho e observa você com um pouco de atenção demais.",
     "possibilities": {
       "convoy": {
         "text": "Pagar a escolta até o Caminho rural.",
@@ -2187,7 +2187,7 @@
           "7": "Price agarra o seu pulso no instante em que seus dedos roçam a bolsa. Ele solta você, recua um passo e desembainha a espada: no porto, não se rouba um mercenário sem pagar o preço.",
           "8": "Price agarra a sua mão na bolsa dele. Quando ele solta, você se põe em guarda em vez de fugir. Ele chama os marinheiros para virem ver o que vale a espada dele. Ele a desembainha, e os marinheiros se afastam para fazer uma roda em volta de vocês.",
           "9": "Price pega você com a mão na bolsa dele. Sem forças para se defender, você não apara nenhum dos golpes, e ele só para quando você desaba no calçamento. Ele vai embora com a sua bolsa. Você se levanta a muito custo, segurando as costelas: até respirar dói.",
-          "10": "Você espera um mercador vir falar de escolta e preços com Price. Sem armadura para denunciar você, passa por trás dele, desata o cordão da bolsa e recua sem fazer barulho. Ele ainda está pechinchando quando você desaparece atrás das redes."
+          "10": "Você espera um mercador vir falar de escolta e preços com Price. Sem armadura pesada para denunciar você, passa por trás dele, desata o cordão da bolsa e recua sem fazer barulho. Ele ainda está pechinchando quando você desaparece atrás das redes."
         },
         "fights": {
           "7": {
@@ -2270,9 +2270,9 @@
     }
   },
   "40": {
-    "text": "Sob os grandes abetos da Floresta de Celestrum, é escuro mesmo em pleno dia. A sua trilha passa diante de uma cabana de troncos. Na porta, fechada com um simples trinco, há um nome gravado a faca: Xetrix. Mais adiante, entre os troncos, um velho barbudo enche um cesto de cogumelos, de costas: certamente o eremita que mora ali, na sua colheita.",
+    "text": "É escuro mesmo em pleno dia sob os grandes abetos da Floresta de Celestrum. A sua trilha passa diante de uma cabana de troncos. Na porta, fechada com um simples trinco, há um nome gravado a faca: Xetrix. Mais adiante, entre os troncos, um velho barbudo enche um cesto de cogumelos, de costas: certamente o eremita que mora ali, na sua colheita.",
     "introVariants": {
-      "padlock": "Sob os grandes abetos da Floresta de Celestrum, é escuro mesmo em pleno dia. A sua trilha passa diante de uma cabana de troncos. Na porta, um grande cadeado prende o trinco, abaixo de um nome gravado a faca: Xetrix. Mais adiante, entre os troncos, um velho barbudo enche um cesto de cogumelos, de costas: certamente o eremita que mora ali, na sua colheita."
+      "padlock": "É escuro mesmo em pleno dia sob os grandes abetos da Floresta de Celestrum. A sua trilha passa diante de uma cabana de troncos. Na porta, um grande cadeado prende o trinco, abaixo de um nome gravado a faca: Xetrix. Mais adiante, entre os troncos, um velho barbudo enche um cesto de cogumelos, de costas: certamente o eremita que mora ali, na sua colheita."
     },
     "possibilities": {
       "askAdvices": {
@@ -2438,7 +2438,7 @@
     }
   },
   "42": {
-    "text": "No Caminho do Dédale, as muretas de um antigo labirinto esquecido somem sob sebes mais altas que uma pessoa. Numa curva do caminho, uma jovem surge por uma brecha dessa muralha verde. Ela fala tão rápido que você demora a entender: diz que quer procurar um tesouro no centro do labirinto e pede que você a acompanhe.",
+    "text": "Você caminha ao longo de sebes mais altas que uma pessoa, sob as quais somem as muretas de um antigo labirinto esquecido. Numa curva do Caminho do Dédale, uma jovem surge por uma brecha dessa muralha verde. Ela fala tão rápido que você demora a entender: diz que quer procurar um tesouro no centro do labirinto e pede que você a acompanhe.",
     "possibilities": {
       "ask": {
         "text": "Perguntar pela pousada mais próxima.",
@@ -2468,7 +2468,7 @@
         "text": "Fingir partir e procurar por conta própria.",
         "outcomes": {
           "0": "Você finge retomar a estrada e depois volta sem companhia por outra brecha. Vasculha as alamedas por muito tempo, sem encontrar tesouro nem sequer o centro do labirinto, e acaba desistindo, de mãos vazias.",
-          "1": "Você se despede da jovem e depois volta de fininho para vasculhar o labirinto. Um laço pega o seu tornozelo e você é arremessado por cima de uma mureta, esfolando o ombro. De cabeça para baixo, com as mãos rente ao chão, vê as moedas caírem da bolsa mal fechada. Caçadores ilegais acodem ao barulho, catam o dinheiro e fogem antes que você solte o pé.",
+          "1": "Você se despede da jovem e depois volta de fininho para vasculhar o labirinto. Um laço pega o seu tornozelo e, por uma brecha na sebe, você é arremessado por cima de uma mureta, esfolando o ombro. De cabeça para baixo, com as mãos rente ao chão, vê as moedas caírem da bolsa mal fechada. Caçadores ilegais acodem ao barulho, catam o dinheiro e fogem antes que você solte o pé.",
           "2": "Você finge partir e, assim que a jovem desaparece, volta para vasculhar o labirinto sem companhia. Na curva de uma alameda, uma panela cozinha num fogo baixo, ao lado de laços enrolados: o acampamento de um caçador ilegal, que certamente foi ver as armadilhas. Você se serve de uma boa tigela de ensopado e volta para o caminho antes que ele retorne.",
           "3": "Você finge partir e depois volta sem companhia. Nos cruzamentos, fitas amarradas nas sebes parecem marcar o caminho para o centro, e você as segue até um beco sem saída. Ao voltar, já não encontra as fitas pelas quais acabou de passar: alguém, bem perto, deve tê-las desamarrado para fazer os viajantes se perderem. Você volta ao caminho de memória, sem esperar para saber quem.",
           "4": "Você se afasta e depois, longe da vista da jovem, volta a se enfiar sem companhia no labirinto. No centro, encostado numa velha fonte seca, um urso se levanta rosnando e avança sobre você. Você tenta empurrá-lo, mas as garras dele rasgam o seu braço e ele derruba você: sua cabeça bate na borda do tanque. Você volta ao caminho cambaleando, com o braço sangrando.",
@@ -2490,7 +2490,7 @@
           "3": "Você percorre as alamedas por um tempo com a jovem antes de chegar ao centro: uma velha fonte seca, comida pelos espinheiros, e nada mais. Decepcionada, ela se senta na borda do tanque e divide com você o pão que tinha levado.",
           "4": "No centro do labirinto, um urso remexe os espinheiros ao pé de uma velha fonte. Ele se ergue e avança sobre vocês dois. Você se lança na frente da jovem, mas uma patada joga você rolando na poeira. Você se levanta sangrando, agarra a mão dela e foge com ela pelas alamedas, até o caminho.",
           "5": "No centro do labirinto, um urso remexe os espinheiros ao pé de uma velha fonte. Ele se ergue rosnando e avança sobre vocês dois. Você agarra um galho seco para afastá-lo, enquanto a jovem foge para uma alameda. Uma patada esfola o seu braço antes que você a alcance, e vocês voltam juntos para o caminho, sem fôlego.",
-          "6": "No centro do labirinto, um urso remexe os espinheiros ao pé de uma velha fonte. Quando ele avança sobre você, você se planta diante da jovem, de arma erguida, e solta um grande grito. O urso para de repente, depois dá meia-volta e foge por uma brecha nas sebes. Ainda tremendo, a jovem entrega a você um objeto da bolsa dela para agradecer.",
+          "6": "No centro do labirinto, um urso remexe os espinheiros ao pé de uma velha fonte. Quando ele avança sobre você, você se planta diante da jovem, de braços erguidos, e solta um grande grito. O urso para de repente, depois dá meia-volta e foge por uma brecha nas sebes. Ainda tremendo, a jovem entrega a você um objeto da bolsa dela para agradecer.",
           "7": "A jovem arrasta você de cruzamento em cruzamento e depois desaparece por uma brecha entre duas sebes. Dois homens surgem no fim da alameda e se oferecem para levar você de volta ao caminho, por algumas moedas. Então a sua mascote levanta voo por cima das sebes: você a segue de alameda em alameda e encontra o caminho sem ficar devendo nada a eles.",
           "8": "A jovem arrasta você de cruzamento em cruzamento e depois se enfia de repente por uma brecha entre duas sebes. Você mergulha atrás dela e a agarra pela manga. Pega em flagrante, ela confessa que os cúmplices cobram dos viajantes perdidos para levá-los de volta ao caminho, e ela mesma acompanha você até lá, vermelha de vergonha.",
           "9": "Logo nas primeiras alamedas, a jovem tosse e espirra sem parar: diz que dormiu ao relento. Você dá a ela uma raiz de gengibre da sua mochila para mascar, e a tosse vai se acalmando. No centro, vocês só encontram uma fonte seca, mas, para agradecer, ela dá a você um objeto da bolsa dela.",
@@ -2501,7 +2501,7 @@
     }
   },
   "43": {
-    "text": "No Grande Eixo, a estrada dos bandidos que contorna o Monte Celestrum pelo norte, você caminha à noite sob uma lua clara. Pouco antes, passou por um posto da Guarda. À sua frente, à beira do caminho, está uma silhueta grande vestida de preto. A pele é pálida, e um líquido escuro escorre de uma das mãos. Ela ainda não viu você.",
+    "text": "Você caminha à noite, sob uma lua clara, pelo Grande Eixo, a estrada dos bandidos. Pouco antes, passou por um posto da Guarda. À sua frente, à beira do caminho, está uma silhueta grande vestida de preto. A pele é pálida, e um líquido escuro escorre de uma das mãos. Ela ainda não viu você.",
     "possibilities": {
       "continue": {
         "text": "Seguir seu caminho.",
@@ -2600,7 +2600,7 @@
         "text": "Ajudar o mergulhador.",
         "outcomes": {
           "0": "O rugido das corredeiras encobre os seus passos, e você toca no ombro dele para oferecer ajuda. Ele leva um susto e solta a pedra pesada, que esmaga o seu pé. Sem jeito, ele desamarra o cordel, vai buscar a camisa na margem e enfaixa o seu pé com ela, depois observa você ir embora mancando.",
-          "1": "Você se oferece para vigiar a corda, e ele aceita com um aceno antes de jogar a pedra no poço. Fica tanto tempo no fundo que você acha que ele se afogou, e mergulha também, acompanhando a corda. Lá embaixo, ele está revirando o lodo tranquilamente. Surpreso, ele afasta você com um chute, e você volta para a rocha tossindo, sem fôlego.",
+          "1": "Você se oferece para vigiar a corda, e ele aceita com um aceno antes de jogar a pedra no poço. Fica tanto tempo no fundo que você acha que ele se afogou, e mergulha também, acompanhando a corda. Lá embaixo, ele está revirando o lodo tranquilamente. Surpreso, ele afasta você com um chute, e você volta para a rocha tossindo, com a cabeça girando.",
           "2": "Você se oferece para vigiar a corda. Ele mergulha, e logo a corda se estica de repente e depois não se mexe mais. Você puxa: ela resiste. Mergulha acompanhando a corda e encontra no fundo o cordel do tornozelo preso debaixo de um toco submerso. Você o desamarra, e os dois sobem juntos. Já recuperado, ele convida você para dividir a refeição perto da pequena fogueira que acendeu na margem.",
           "3": "Ele aceita a sua ajuda e confia a corda a você: quando der dois puxões, é preciso içá-lo. Ao sinal, você puxa com toda a força, mas a corda escorrega entre as mãos e queima as suas palmas. Ele volta sem a rede e explica que teve de largá-la para subir por conta própria.",
           "4": "Ele aceita a sua ajuda e confia a corda a você: quando der dois puxões, é preciso içá-lo. Ao sinal, com os pés firmes na rocha, você o iça na força dos braços. A rede só traz destroços de bronze esverdeado, arrastados pelas cheias até o fundo do poço. Ele não vai conseguir nada por isso no mercado e deixa tudo com você.",
@@ -2640,7 +2640,7 @@
           "4": "Você o observa jogar a pedra e desaparecer no poço, onde seu hipopótamo acabou de entrar para se refrescar. O mergulhador volta pouco depois, montado na sua mascote. Quando ela chega à rocha, o homem escorrega para a pedra. Sua mascote volta a chapinhar na água, e você demora um bom tempo para tirá-la de lá.",
           "5": "Você se senta para observá-lo, mas ele reconhece você: nas margens do Vacarme, não se recomenda entrar na água quando você está por perto. Ele desce da rocha com a pedra nos braços, senta-se em cima das roupas e da bolsa e encara você sem piscar até você retomar seu caminho.",
           "6": "Você se senta para observá-lo. Ele mergulha e volta com uma rede onde fervilham lagostins, apanhados no fundo entre um achado e outro. Você propõe cozinhá-los, e vocês os assam na pequena fogueira que ele mantém na margem, com algumas ervas colhidas à beira d'água. Ele pede mais, e vocês dividem o banquete antes de partir.",
-          "7": "Você o observa mergulhar. Ele volta tremendo: no fundo do poço, a água é gelada. Você coloca sua arma em uma pedra perto dele. Ela começa a ficar em brasa, e ele se aproxima, com as mãos estendidas e um suspiro de alívio. Aquecido e boquiaberto, ele oferece a você um achado da rede.",
+          "7": "Você o observa mergulhar. Ele volta tremendo: no fundo do poço, a água é gelada. Em uma pedra perto dele, você coloca sua arma, que começa a ficar em brasa. Ele se aproxima, com as mãos estendidas e um suspiro de alívio. Aquecido e boquiaberto, ele oferece a você um achado da rede.",
           "8": "Você se senta na margem para observá-lo. Entre um mergulho e outro, ele fala do grande nó da corda do vau: os salteadores do Bosque Uivante devem ter precisado reatá-la depois que um viajante a arrebentou com um só golpe. Você fica um tempo contando a ele como atravessou o vau. Divertido com a história, ele oferece a você um objeto tirado do poço."
         }
       }
@@ -2725,7 +2725,7 @@
     }
   },
   "46": {
-    "text": "Em Boug-Coton, diante da Pousada do Senhor, Pérotin, o menestrel mais famoso do país, paga a conta com canções. Seu bandolim, herdado do mestre, dá vida às canções para quem as escuta; quando ele teima, uma pitada de pó faz o resto. Pérotin precisa de alguém para viver a próxima diante da multidão: ele aponta para você e deixa você escolher o tema.",
+    "text": "Uma voz se eleva diante da Pousada do Senhor, em Boug-Coton: Pérotin, o menestrel mais famoso do país, paga a conta com canções. Seu bandolim, herdado do mestre, dá vida às canções para quem as escuta; quando ele teima, uma pitada de pó faz o resto. Pérotin precisa de alguém para viver a próxima diante da multidão: ele aponta para você e deixa você escolher o tema.",
     "possibilities": {
       "singHero": {
         "text": "Cantar suas façanhas.",
@@ -2892,7 +2892,7 @@
     }
   },
   "48": {
-    "text": "Entre as dunas do Vale dos Reis, uma torre de pedra brota da areia: o túmulo de um dos antigos reis. Dizem que ele repousa ali com um artefato que torna rico e poderoso quem o possuir. Os nobres do Vale, que se dizem seus descendentes, pagam um cavaleiro para guardar a porta. Plantado diante dela, de armadura sob o sol, ele não responde à sua saudação.",
+    "text": "Você caminha em direção a uma torre de pedra que brota da areia, entre as dunas do Vale dos Reis: o túmulo de um dos antigos reis. Dizem que ele repousa ali com um artefato que torna rico e poderoso quem o possuir. Os nobres do Vale, que se dizem seus descendentes, pagam um cavaleiro para guardar a porta. Plantado diante dela, de armadura sob o sol, ele não responde à sua saudação.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -2969,7 +2969,7 @@
     }
   },
   "49": {
-    "text": "Na maré baixa, na areia fina da Praia da Sentinela, um grande bernardo-eremita está virado de costas, longe da água. A concha de búzio parece pesada demais para ele: não consegue se desvirar, e as patas se agitam no ar.",
+    "text": "Você caminha pela Praia da Sentinela na maré baixa quando algo se mexe na areia fina, longe da água: um grande bernardo-eremita, virado de costas. A concha de búzio parece pesada demais para ele: não consegue se desvirar, e as patas se agitam no ar.",
     "possibilities": {
       "eatIt": {
         "text": "Comê-lo.",
@@ -2981,7 +2981,8 @@
           "4": "Ao pé das dunas, você reconhece salicórnia e colhe um punhado. Você assa o bernardo-eremita na concha, em uma fogueira de madeira trazida pelo mar, e o coloca em uma cama de salicórnia, cujo gosto salgado realça a carne. Você o saboreia de frente para o mar: uma delícia.",
           "5": "Você assa o bernardo-eremita em uma pequena fogueira de madeira trazida pelo mar. O cheiro atrai sua mascote, que vem se sentar à sua frente e não tira mais os olhos da sua refeição. Você dá metade a ela, que engole de uma vez e logo pede o resto.",
           "6": "Você junta madeira trazida pelo mar para fazer uma fogueira, mas, antes que a acenda, seu caranguejo se planta na sua frente, com as pinças erguidas, e não se mexe mais. Sob o olhar dele, sua fome passa. Você põe o bernardo-eremita de volta sobre as patas, e seu caranguejo o acompanha até a beira da água.",
-          "7": "Para tirá-lo da concha, você bate nela com um seixo. Você usa força demais: concha e bernardo-eremita viram migalhas, misturados à areia. Não sobra nada para comer."
+          "7": "Para tirá-lo da concha, você bate nela com um seixo. Você usa força demais: concha e bernardo-eremita viram migalhas, misturados à areia. Não sobra nada para comer.",
+          "8": "Você junta madeira trazida pelo mar para fazer uma fogueira. Seu bernardo-eremita se recolhe na mesma hora no fundo da concha e barra a entrada com uma pinça. Você entende o recado e põe o outro de volta sobre as patas. O seu espera que ele chegue ao mar para pôr uma antena para fora."
         }
       },
       "end": {
@@ -3012,20 +3013,21 @@
           "11": "Você o põe de volta sobre as patas diante de uma marisqueira, que catava mariscos um pouco adiante. Ela reconhece você: no porto de Mergagnan, dizem que você nunca deixa ninguém em apuros. Achando graça de ver que isso vale também para os bernardos-eremitas, ela oferece a você uma bolacha do cesto, que você come enquanto retoma o caminho.",
           "12": "Você se debruça sobre o bernardo-eremita, mas sua mascote se junta a você, e a areia treme sob o peso dela: o bicho se desvira por conta própria antes mesmo de você tocá-lo e corre para o mar sem pensar duas vezes.",
           "13": "Para poupá-lo do trajeto, você o leva em direção ao mar com sua mascote. Você coloca o bernardo-eremita à beira da água, depois sua mascote ao lado, e os dois desaparecem juntos sob a espuma. Sua companhia só volta depois de um bom tempo, arrastando um objeto coberto de algas, sem dúvida caído de um naufrágio nos Recifes Misteriosos, ao largo. Você a parabeniza, com os pés na água.",
-          "14": "Seu caranguejo se adianta: enfia uma pinça sob a concha do bernardo-eremita e o desvira de uma só vez. Eles se observam por um instante, de pinças erguidas, e depois cada um segue para o seu lado. Você parabeniza seu caranguejo com um tapinha na carapaça."
+          "14": "Seu caranguejo se adianta: enfia uma pinça sob a concha do bernardo-eremita e o desvira de uma só vez. Eles se observam por um instante, de pinças erguidas, e depois cada um segue para o seu lado. Você parabeniza seu caranguejo com um tapinha na carapaça.",
+          "15": "Você o põe de volta sobre as patas. Seu bernardo-eremita se aproxima e apalpa a concha de búzio, enquanto o outro apalpa a dele. Num piscar de olhos, eles trocam. O desconhecido dispara para o mar, levíssimo, e o seu segue você arrastando a concha enorme, com ar muito orgulhoso."
         }
       },
       "takeIt": {
         "text": "Levá-lo com você.",
         "outcomes": {
           "0": "Você o apanha e o aproxima do rosto para ver melhor. Ele sai da concha e belisca seu lábio. Você o solta com um grito, e ele dispara para o mar.",
-          "1": "Você o enfia na mochila e retoma a caminhada. Mais adiante, você abre a mochila para ver como ele está: morreu, esmagado sob as suas coisas, que estão fedendo a maresia. Você passa um tempo enxaguando tudo no mar antes de partir.",
-          "2": "Você o leva na mochila. Um pouco adiante, você dá uma olhada: ele quase não se mexe. Longe da água, está ressecando. Você volta até as pedras do fim da praia para deixá-lo em uma poça formada pela maré, onde ele volta a andar. O desvio demora mais do que o previsto.",
-          "3": "Para que ele não resseque, você forra um bolso da mochila com musgo encharcado de água do mar e o instala ali. Ele viaja fresquinho até as pedras do fim da praia, onde você o solta em uma poça formada pela maré. Ali ele troca na mesma hora a pesada concha de búzio por outra mais leve e se enfia debaixo de uma pedra.",
-          "4": "Você o apanha. Uma menina que catava conchas vem correndo para vê-lo e pergunta se pode ficar com ele. Você o entrega a ela, que sai correndo de volta para mostrá-lo aos pais, com o bernardo-eremita nas mãos em concha.",
-          "5": "Você o apanha. Uma menina que catava conchas vem correndo para vê-lo, mas a mãe, um pouco mais atrás, reconhece você: seus roubos são comentados até no porto de Mergagnan. Ela chama a filha com um grito e a afasta de você sem tirar os olhos de você.",
-          "6": "A concha parece pesada demais para ele: você toma a estrada de Mergagnan para entregar o bernardo-eremita ao Veterinário. Para que ele não acabe esmagado na mochila, você o carrega nas mãos em concha, e ele faz cócegas nas suas palmas com as patas.",
-          "7": "Você enfia o bernardo-eremita na mochila, ao lado do seu caranguejo. Na mesma hora começa um barulho de pinças. Ao separá-los, você leva um beliscão de um e depois do outro, e solta o bernardo-eremita na areia, com os dedos doloridos.",
+          "1": "Você o leva na mochila. Um pouco adiante, você dá uma olhada: ele quase não se mexe. Longe da água, está ressecando. Você volta até as pedras do fim da praia para deixá-lo em uma poça formada pela maré, onde ele volta a andar. O desvio demora mais do que o previsto.",
+          "2": "Para que ele não resseque, você forra um bolso da mochila com musgo encharcado de água do mar e o instala ali. Ele viaja fresquinho até as pedras do fim da praia, onde você o solta em uma poça formada pela maré. Ali ele troca na mesma hora a pesada concha de búzio por outra mais leve e se enfia debaixo de uma pedra.",
+          "3": "Você o apanha. Uma menina que catava conchas vem correndo para vê-lo e pergunta se pode ficar com ele. Você o entrega a ela, que sai correndo de volta para mostrá-lo aos pais, com o bernardo-eremita nas mãos em concha.",
+          "4": "Você o apanha. Uma menina que catava conchas vem correndo para vê-lo, mas a mãe, um pouco mais atrás, reconhece você: seus roubos são comentados até no porto de Mergagnan. Ela chama a filha com um grito e a afasta de você sem tirar os olhos de você.",
+          "5": "Você põe diante dele algumas conchas vazias catadas na praia. Ele as apalpa uma a uma, deixa a concha de búzio e se enfia na mais leve. Você o acomoda na palma da mão, sobre um punhado de algas molhadas: ele fecha a pinça de leve no seu polegar e não se mexe mais. Você parte com um novo companheiro.",
+          "6": "Antes de levá-lo, você põe diante dele algumas conchas vazias catadas na praia. Ele as apalpa uma a uma, deixa a concha de búzio e se enfia na mais leve. Agora está tão ágil que você não tem tempo de apanhá-lo de novo: ele dispara para o mar, e só lhe resta uma concha de búzio vazia.",
+          "7": "Você enfia o bernardo-eremita na mochila. Seu caranguejo se esgueira atrás dele, e na mesma hora começa um barulho de pinças. Ao separá-los, você leva um beliscão de um e depois do outro, e solta o bernardo-eremita na areia, com os dedos doloridos.",
           "8": "Você enfia o bernardo-eremita na mochila. Atraída pelo cheiro de maresia que sai dali, sua mascote vem farejar a abertura e recua na mesma hora com um grito: o bernardo-eremita está pendurado na ponta do nariz dela. Você solta o bicho, devolve-o à areia e consola sua mascote com um carinho.",
           "9": "Você leva o bernardo-eremita. Mais adiante na praia, pescadores sem nada para fazer organizam uma corrida de bernardos-eremitas e procuram um último concorrente. O seu sai andando para trás, para, dá meia-volta e depois cruza a linha enquanto os outros brigam. Entregam a você o prêmio das apostas, e você solta seu campeão nas ondas."
         }
@@ -3033,7 +3035,7 @@
     }
   },
   "5": {
-    "text": "No Caminho rural, a pequena estrada que liga Mergagnan ao campo, os carroceiros construíram uma fonte para os cavalos. A água de uma nascente sai de uma cabeça de cavalo de pedra, de traços gastos, e cai num comprido tanque coberto de musgo. No fundo brilham as moedas que os viajantes jogam ali para ter sorte.",
+    "text": "Um barulho de água faz você virar a cabeça no Caminho rural, não muito longe de Mergagnan: à beira da estrada, os carroceiros construíram uma fonte para os cavalos. A água de uma nascente sai de uma cabeça de cavalo de pedra, de traços gastos, e cai num comprido tanque coberto de musgo. No fundo brilham as moedas que os viajantes jogam ali para ter sorte.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3127,7 +3129,7 @@
           "6": "Você volta a dormir, com sua mascote deitada ao seu lado. De repente, ela levanta a cabeça, fareja o ar e depois empurra você com o focinho até você abrir os olhos: um desconhecido está debruçado sobre sua mochila. Surpreendido, o homem se afasta às pressas, e você termina a soneca com a mão na bolsa.",
           "7": "Durante sua soneca, sua mascote entra na nascente para se refrescar. Ela sai de lá com um anel de ouro preso no corpo. Um nobre que se banhava ali o reconhece na mesma hora: tinha perdido o anel no fundo da água. Encantado, ele acorda você e dá uma bolsa bem recheada pelo incômodo.",
           "8": "A falta de costume com o deserto faz você voltar a dormir sem se preocupar com o sol que se move. Quando abre os olhos, a sombra do coqueiro mudou de lugar, e você está cozinhando em pleno sol, com a cabeça pesada e a pele avermelhada.",
-          "9": "Está calor demais para voltar a dormir, mesmo à sombra. Sem armadura para tirar, você escorrega para dentro da nascente, com água até o pescoço, e termina a soneca com a nuca apoiada em uma pedra chata. Quando sai, muito depois, o sol seca suas roupas em poucos passos."
+          "9": "Está calor demais para voltar a dormir, mesmo à sombra. Sem armadura pesada para tirar, você escorrega para dentro da nascente, com água até o pescoço, e termina a soneca com a nuca apoiada em uma pedra chata. Quando sai, muito depois, o sol seca suas roupas em poucos passos."
         }
       },
       "leave": {
@@ -3170,7 +3172,7 @@
     }
   },
   "51": {
-    "text": "Ao pé do Monte Celestrum, um prado de trevos, salpicado de blocos caídos lá de cima, se estende até o paredão. Dali, uma escada talhada na própria rocha sobe em zigue-zague pela encosta: os degraus estão cobertos de musgo, e as quinas são cortantes. Lá no alto, ela para na entrada de uma daquelas grutas do monte cujo fundo ninguém nunca encontrou.",
+    "text": "Você atravessa um prado de trevos, ao pé do Monte Celestrum, entre blocos caídos lá de cima. No fim dele, contra o paredão, uma escada talhada na própria rocha sobe em zigue-zague pela encosta: os degraus estão cobertos de musgo, e as quinas são cortantes. Lá no alto, ela para na entrada de uma daquelas grutas do monte cujo fundo ninguém nunca encontrou.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3239,7 +3241,7 @@
     }
   },
   "52": {
-    "text": "Em Boug-Coton, ao pé do velho carvalho que se ergue no prado, atrás da Pousada do Senhor, um bando de crianças disputa uma coroa de palha a golpes de espadas de madeira. A mais velha segura um pequeno arco de caça, e um fardo de feno serve de alvo. As mães lavam a roupa da pousada no lavadouro ali perto. Ao ver você passar, as crianças vêm correndo e imploram para que você brinque com elas.",
+    "text": "Gritos de crianças vêm do prado, atrás da Pousada do Senhor, em Boug-Coton. Ao pé de um velho carvalho, um bando delas disputa uma coroa de palha a golpes de espadas de madeira. A mais velha segura um pequeno arco de caça, e um fardo de feno serve de alvo. As mães lavam a roupa da pousada no lavadouro ali perto. Ao ver você passar, as crianças vêm correndo e imploram para que você brinque com elas.",
     "possibilities": {
       "deny": {
         "text": "Recusar e seguir seu caminho.",
@@ -3323,7 +3325,7 @@
     }
   },
   "53": {
-    "text": "Perto da praia do Lago Mirage, onde as famílias tomam banho, um homem acena para você. Você vai até ele: sentado na grama, exausto, com o tornozelo inchado, ele se apresenta como mensageiro. Ele suplica que você entregue o pacote dele antes do anoitecer numa casa isolada, atrás dos juncos, do lado oposto à praia. Ele promete a você o pagamento da entrega.",
+    "text": "Um homem acena para você perto da praia do Lago Mirage, onde as famílias tomam banho. Você vai até ele: sentado na grama, exausto, com o tornozelo inchado, ele se apresenta como mensageiro. Ele suplica que você entregue o pacote dele antes do anoitecer numa casa isolada, atrás dos juncos, do lado oposto à praia. Ele promete a você o pagamento da entrega.",
     "possibilities": {
       "accept": {
         "text": "Entregar o pacote.",
@@ -3386,7 +3388,7 @@
     }
   },
   "54": {
-    "text": "Na praça de Boug-Coton, em frente à Pousada do Senhor, a multidão rodeia o cercado onde um duelo vai começar. O senhor da aldeia e o vizinho dele disputam a pousada: a cada duelo, os campeões deles decidem qual dos dois fica com a receita até o combate seguinte. O do vizinho, um cavaleiro estrangeiro pago a peso de ouro, ganha quase sempre, e Boug-Coton só tem um moleiro para enfrentá-lo.",
+    "text": "Um duelo vai começar na praça de Boug-Coton, em frente à Pousada do Senhor, e a multidão já rodeia o cercado. O senhor da aldeia e o vizinho dele disputam a pousada: a cada duelo, os campeões deles decidem qual dos dois fica com a receita até o combate seguinte. O do vizinho, um cavaleiro estrangeiro pago a peso de ouro, ganha quase sempre, e Boug-Coton só tem um moleiro para enfrentá-lo.",
     "possibilities": {
       "bet": {
         "text": "Organizar apostas.",
@@ -3482,7 +3484,7 @@
     }
   },
   "55": {
-    "text": "No Caminho dos Lobos, a trilha segue entre a margem escorregadia do Rio Vacarme e um barranco que as cheias vão corroendo ao pé das velhas faias. Uma delas caiu atravessada no caminho, com a copa pendendo sobre a água, e só uma raiz grossa, meio arrancada, ainda a segura ao barranco. Deitado no chão, o tronco liso e úmido bate na altura do seu peito.",
+    "text": "Uma velha faia caída barra a sua passagem no Caminho dos Lobos, onde a trilha segue entre a margem escorregadia do Rio Vacarme e um barranco arborizado que as cheias vão corroendo. A copa pende sobre a água, e só uma raiz grossa, meio arrancada, ainda a segura ao barranco. Deitado no chão, o tronco liso e úmido bate na altura do seu peito.",
     "possibilities": {
       "climb": {
         "text": "Escalar o tronco.",
@@ -3577,7 +3579,7 @@
       "drinkRandom": {
         "text": "Beber uma poção ao acaso.",
         "outcomes": {
-          "0": "Pensando na recompensa, você esvazia de um só gole um frasco marrom. A garganta queima, a vista embaça e a língua enrola: você está de porre. Você explica longamente a Gruffo o que ele deveria mudar na receita, falando com o alambique dele. Ele acomoda você no colchão de palha e paga como prometido.",
+          "0": "Pensando na recompensa, você esvazia de um só gole um frasco marrom. A garganta queima, a vista embaça e a língua enrola: você está de porre. Você explica longamente a Gruffo o que ele deveria mudar na receita, falando com o alambique dele. Ele ajuda você a encontrar a saída da tenda e paga como prometido.",
           "1": "Você aceita, mas recusa o dinheiro de Gruffo: ajudar numa descoberta já basta para você. Ele lhe entrega um frasco minúsculo vermelho-escuro. Um único gole o esvazia, e um calor suave se espalha por todo o seu corpo. Você fica em muito melhor forma.",
           "2": "De olho no dinheiro, você bebe de um só gole um líquido vermelho vivo. Nada acontece. Gruffo suspira: a poção deveria agir na hora, o teste falhou. Ele garante que você não vai passar mal e depois põe você na rua sem um tostão. Você fica um tempo sentado na areia, caso a poção resolva fazer efeito mesmo assim.",
           "3": "Com desconfiança, você toma um gole de um líquido azul vivo. Um frio glacial gela seus ossos e você bate os dentes. Entre um arrepio e outro, você procura uma palavra educada para dizer a Gruffo o que achou. Desolado, ele enrola você numa pilha de cobertas: a poção deveria aquecer você.",
@@ -3759,7 +3761,7 @@
     }
   },
   "6": {
-    "text": "Onde a Floresta de Celestrum sobe pelas encostas do Monte Celestrum, você parou para comer na entrada de uma gruta, perto de uma pequena fogueira. Atrás de você, uma galeria se enfia sob a montanha, na escuridão. A refeição está no fim, mas o lugar é tão calmo que você hesita em partir.",
+    "text": "Você parou para comer na entrada de uma gruta, perto de uma pequena fogueira, ali onde a Floresta de Celestrum sobe pelas encostas do monte. Atrás de você, uma galeria se enfia sob a montanha, na escuridão. A refeição está no fim, mas o lugar é tão calmo que você hesita em partir.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3883,7 +3885,7 @@
     }
   },
   "62": {
-    "text": "À beira de um caminho que atravessa a planície vazia da Expansão, um camponês chama você da porteira da fazenda. Pastos, uma pequena vinha e um campo de trigo cercam a casa dele. Com ar sombrio, ele explica que perdeu seu forcado favorito, de cabo polido pelos anos: trabalhou por toda parte esta manhã e já não sabe onde o deixou. Ele promete uma bela recompensa.",
+    "text": "Um camponês chama você da porteira da fazenda, à beira de um caminho que atravessa a planície vazia da Expansão. Pastos, uma pequena vinha e um campo de trigo cercam a casa dele. Com ar sombrio, ele explica que perdeu seu forcado favorito, de cabo polido pelos anos: trabalhou por toda parte esta manhã e já não sabe onde o deixou. Ele promete uma bela recompensa.",
     "possibilities": {
       "deny": {
         "text": "Recusar ajuda ao camponês.",
@@ -3961,7 +3963,7 @@
     }
   },
   "63": {
-    "text": "Em Boug-Coton, a dois passos da Pousada do Senhor, os aldeões falam em voz baixa: toda noite, vultos de manto preto descem ao porão de um velho celeiro, e de lá se ouvem gritos estranhos. Dizem que oferecem ali sacrifícios a um demônio, e poucos vizinhos têm coragem de ir ver. Esta noite, mais uma vez, passa luz por baixo da porta do celeiro.",
+    "text": "Fala-se em voz baixa, esta noite, em torno da Pousada do Senhor, em Boug-Coton. Toda noite, vultos de manto preto descem ao porão de um velho celeiro bem próximo, e de lá se ouvem gritos estranhos. Dizem que oferecem ali sacrifícios a um demônio, e poucos vizinhos têm coragem de ir ver. Neste exato momento, passa luz por baixo da porta do celeiro.",
     "possibilities": {
       "faceThem": {
         "text": "Enfrentar os vultos.",
@@ -3974,10 +3976,10 @@
           "5": "Você arromba a porta do porão. Três vultos de manto preto ameaçam um aldeão amarrado diante de um demônio de madeira. Você parte para cima, mas eles derrubam você e moem de pauladas. O barulho alerta os vizinhos: os vultos fogem por um túnel. Desamarram o aldeão e depois carregam você até a pousada, coberto de roxos e com o rosto ensanguentado.",
           "6": "Você desce ao porão, mas, ao pé da escada, um homem barra a passagem, com um escudo no braço. Sob o manto preto entreaberto, você reconhece o uniforme de um guarda senhorial. Enquanto os vultos fogem por um túnel, ele ergue o escudo e avança contra você.",
           "7": "Quando você chega ao porão, os vultos abrem caminho para um homem que tira o manto preto. Por baixo, ele usa o uniforme de um guarda senhorial. Pelo escudo amassado, dá para ver que já passou por muita coisa. Enquanto os vultos fogem por um túnel, ele faz sinal para você se aproximar.",
-          "8": "Você desce ao porão, mas está cansado demais para repelir um homem de escudo que barra a passagem. Os vultos de manto preto espancam você e depois jogam você para fora, na lama. Você só se levanta depois de um bom tempo, com o rosto ensanguentado.",
+          "8": "Você desce ao porão, mas está cansado demais para repelir um homem de escudo que barra a passagem. Os vultos de manto preto espancam você e depois jogam você para fora, na lama. Você se levanta a duras penas, com o rosto ensanguentado.",
           "9": "Sua mascote segue você até a entrada do celeiro. Vultos de manto preto sobem para barrar a passagem. Ao vê-la, berram que o demônio veio buscá-los e descem a escada em disparada. Quando você desce atrás, vê os últimos se enfiarem em um túnel. Você recolhe a bolsa que deixaram sobre a mesa. Eles acreditam bem depressa no demônio que inventaram.",
           "10": "Você desce ao porão com passos pesados. Mas, sob o peso da sua armadura, um velho degrau cede, e você despenca no meio dos vultos. Até você se levantar, atordoado, todos já fugiram por um túnel.",
-          "11": "No porão, você surpreende um vulto jogando um pó amarelo no braseiro. O cheiro arde no seu nariz. Você o interpela: ele larga o saquinho e foge pelo túnel. Você mostra o saquinho aos vizinhos e conta com calma o que viu. Os gritos, porém, continuam a preocupá-los.",
+          "11": "No porão, você surpreende um vulto jogando um pó amarelo no braseiro. O cheiro arde no seu nariz. Você o interpela: ele larga o saquinho e foge por um túnel. Você mostra o saquinho aos vizinhos e conta com calma o que viu. Os gritos, porém, continuam a preocupá-los.",
           "12": "Demônios de porão, você já viu outros. Desce a escada assobiando e se planta diante de uma estátua de madeira de presas pintadas para rir dela à vontade. É o momento que o vulto escondido atrás dela escolhe para descer o bastão. Quando você acorda, o porão está vazio, e sua bolsa ficou bem mais leve."
         },
         "fights": {
@@ -4014,7 +4016,7 @@
           "8": "Os vultos de manto preto notam suas cicatrizes de gente calejada na estrada e propõem um trabalho: vigiar uma porta no fundo do porão durante a reunião deles. Por horas a fio, você monta guarda sem ouvir nada do que se diz lá atrás. Quando a porta se abre de novo, pagam generosamente e pedem que você vá embora.",
           "9": "Os vultos de manto preto ouvem sua bolsa tilintar antes mesmo de você abrir a boca. Para entrar na causa deles, primeiro é preciso apoiá-la: pedem uma contribuição gorda. Você paga, e prometem dar um sinal a você. Ninguém dá sinal nenhum.",
           "10": "Os vultos de manto preto recebem você no celeiro. Sua mascote fareja o balde de vísceras que eles guardam perto da escada para assustar os curiosos. Você a deixa fuçar: ela derruba o balde nos degraus. Furiosos, eles fazem você recolher tudo antes de pôr você para fora.",
-          "11": "Você se junta aos vultos no porão. O braseiro deles, que deveria soltar uma fumaça vermelha para assustar os curiosos, não pega: o carvão está úmido. A palha se incendeia ao toque da sua arma, mas você precisa tentar várias vezes até o carvão queimar. Boquiabertos, eles formam uma roda em volta e depois pagam pela ajuda.",
+          "11": "Você se junta aos vultos no porão. O braseiro deles, que deveria soltar uma fumaça vermelha para assustar os curiosos, não pega: o carvão está úmido. Você acrescenta palha, que se incendeia ao toque da sua arma, mas você precisa tentar várias vezes até o carvão queimar. Boquiabertos, os vultos formam uma roda em volta e depois pagam pela ajuda.",
           "12": "Você se junta aos vultos no porão, com seu galo debaixo do braço. Sob os mantos pretos, aldeões apostam em rinhas de galos. Depois de um tempo, o seu escapa, pula na arena e põe para correr o favorito da noite. Apostadores furiosos jogam você para fora, mas o dono do galo que ia perder passa a você algumas moedas."
         }
       },
@@ -4320,7 +4322,7 @@
           "5": "Enquanto você hesita, seu papagaio pousa no ombro do capitão. Ele repete um palavrão que acabou de ouvir. O capitão chora de rir. Você ri bem menos quando a ave volta para repeti-lo no seu ouvido.",
           "6": "Enquanto você hesita, seu gato escapa pelo alçapão do porão. Ele volta com um rato na boca e o deposita todo orgulhoso aos pés do capitão. Encantado, o capitão se oferece para comprar seu gato. Diante da sua recusa, ele passa a você algumas moedas pelo rato.",
           "7": "Enquanto você hesita, um marujo repara no seixo furado dos Anunciadores pendurado no seu pescoço. Certo de que ele protege do Colosso, o marujo suplica que você o empreste até o barco sair da névoa que rodeia a ilha. Ele aperta o seixo no punho até o alto-mar e depois o devolve, agradecendo com fervor.",
-          "8": "O capitão reconhece você: alguns marinheiros disseram a ele para manter você longe das provisões. Ele recolhe a caneca e manda um marujo vigiar os barris de cerveja. Já a cabine dele, ninguém vigia: você se esgueira lá para dentro enquanto ele está ao leme e sai com uma poção da reserva dele escondida na bolsa."
+          "8": "O capitão reconhece você: alguns marinheiros disseram a ele para manter você longe das provisões. Ele recolhe a caneca e manda um marujo vigiar os barris de cerveja. Já a cabine dele, ninguém vigia: você se esgueira lá para dentro enquanto ele está ao leme e sai com uma das poções dele escondida na bolsa."
         }
       },
       "help": {
@@ -4417,7 +4419,7 @@
     }
   },
   "69": {
-    "text": "Na Floresta do Vieillard, uma mulher corre na sua direção por entre as árvores. Os longos cabelos dela têm a cor da espuma, o vestido prateado brilha com pequenas safiras, e ela segura um cajado de espinheiro-alvar. Ela diz se chamar Donia e ser uma fada, e propõe abençoar você na sua busca pela Coroa. Você só acredita pela metade, mas o cajado dela parece bem sólido: é melhor não ofendê-la.",
+    "text": "Uma mulher corre na sua direção por entre as árvores da Floresta do Vieillard. Os longos cabelos dela têm a cor da espuma, o vestido prateado brilha com pequenas safiras, e ela segura um cajado de espinheiro-alvar. Ela diz se chamar Donia e ser uma fada, e propõe abençoar você na sua busca pela Coroa. Você só acredita pela metade, mas o cajado dela parece bem sólido: é melhor não ofendê-la.",
     "possibilities": {
       "accept": {
         "text": "Aceitar a oferta.",
@@ -4467,7 +4469,7 @@
     }
   },
   "7": {
-    "text": "Entre as ruínas da Cidade forte, longe dos poucos camponeses que ainda vivem nela, uma casa de pedra continua de pé. O telhado resiste, mas as janelas estão fechadas e a porta também. Nenhuma fumaça sai da chaminé, nenhum ruído vem lá de dentro: parece abandonada.",
+    "text": "Ao se afastar das poucas casas ainda habitadas da Cidade forte, você só encontra ruínas. Uma casa de pedra, porém, continua de pé. O telhado resiste, mas as janelas estão fechadas e a porta também. Nenhuma fumaça sai da chaminé, nenhum ruído vem lá de dentro: parece abandonada.",
     "possibilities": {
       "check": {
         "text": "Visitar a casa.",
@@ -4518,7 +4520,7 @@
     }
   },
   "70": {
-    "text": "Na praia da Duna, o vento seco do Vale dos Reis levanta a areia. Uma tempestade está se formando, daquelas que às vezes revelam a entrada de um antigo túmulo real. Seu pé bate justamente em um alçapão de tábuas velhas. Você o levanta: degraus de pedra descem até um corredor onde brilham algumas lamparinas a óleo. Alguém chegou antes de você.",
+    "text": "Uma tempestade está se formando na praia da Duna, onde o vento seco do Vale dos Reis já levanta a areia. Aqui, as tempestades às vezes revelam a entrada de um antigo túmulo real. Seu pé bate justamente em um alçapão de tábuas velhas. Você o levanta: degraus de pedra descem até um corredor onde brilham algumas lamparinas a óleo. Alguém chegou antes de você.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4603,7 +4605,7 @@
     }
   },
   "71": {
-    "text": "Entre as dunas do Vale dos Reis, dois túmulos meio soterrados se erguem sobre um pequeno oásis. Você se abaixa para beber em um rego cheio de areia por onde passa um fio de água. Uma risada assusta você. Um velho barbudo sob um grande capuz se apresenta: Xirtex. Ele propõe hospedar você na tenda dele à beira da água, o tempo de você se recuperar e contar a ele suas viagens.",
+    "text": "Você finalmente chega, entre as dunas do Vale dos Reis, a um pequeno oásis dominado por dois túmulos meio soterrados. Você se abaixa para beber em um rego cheio de areia por onde passa um fio de água. Uma risada assusta você. Um velho barbudo sob um grande capuz se apresenta: Xirtex. Ele propõe hospedar você na tenda dele à beira da água, o tempo de você se recuperar e contar a ele suas viagens.",
     "possibilities": {
       "accept": {
         "text": "Aceitar o convite.",
@@ -4666,7 +4668,7 @@
     }
   },
   "72": {
-    "text": "Ao pé das muralhas de Claire de Ville, a multidão assiste ao torneio que o senhor Gauvain organiza todos os dias. A cidade proíbe duelos nas ruas: os aventureiros de passagem medem forças aqui, sob o olhar dos juízes. Nas arquibancadas, o público aclama arqueiros, justadores, combatentes e poetas. Levado pela empolgação, você vai se inscrever. Um juiz pergunta qual prova você escolhe.",
+    "text": "Um clamor atrai você até o pé das muralhas de Claire de Ville, onde acontece, como todos os dias, o torneio do senhor Gauvain. A cidade proíbe duelos nas ruas: os aventureiros de passagem medem forças aqui, sob o olhar dos juízes. Nas arquibancadas, o público aclama arqueiros, justadores, combatentes e poetas. Levado pela empolgação, você vai se inscrever. Um juiz pergunta qual prova você escolhe.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4700,20 +4702,20 @@
       "joinJoust": {
         "text": "Participar da prova de justa.",
         "outcomes": {
-          "0": "Você se apresenta na entrada da liça, e o juiz pergunta onde está seu cavalo. Você não tem nenhum, e não se disputa justa a pé. Ele risca seu nome dando de ombros, e você volta para a multidão resmungando.",
+          "0": "Você se apresenta na entrada da liça, e o juiz pergunta onde está seu cavalo. Você não tem nenhum, os cavalos de empréstimo já estão todos ocupados, e não se disputa justa a pé. Ele risca seu nome dando de ombros, e você volta para a multidão resmungando.",
           "1": "Um cavalariço empresta a você um pequeno cavalo cinza, cujo cavaleiro se machucou na justa anterior. Na liça, você enfrenta Yvain, um cavaleiro de renome. No primeiro choque, a lança dele acerta você em cheio no peito e o derruba da sela. Você cai pesadamente, e seu cavalo, apavorado, pisoteia você. O curandeiro do torneio manda retirar você da liça em uma maca.",
           "2": "Um cavalariço empresta a você um pequeno cavalo cinza, cujo cavaleiro se machucou na justa anterior. Na liça, você enfrenta Yvain, um cavaleiro de renome. No primeiro choque, a lança dele derruba você da sela sem dificuldade. Você rola na poeira, e um casco bate nas suas costelas. Você se levanta segurando o flanco, sob os aplausos educados da multidão.",
           "3": "Um cavalariço empresta a você um pequeno cavalo cinza, cujo cavaleiro se machucou na justa anterior. Na liça, você enfrenta Yvain, um cavaleiro de renome. No primeiro choque, a lança dele derruba você da sela sem dificuldade. Você cai com um grande estrondo de metal, e um casco bate na sua armadura sem amassá-la. Só seu orgulho sai ferido.",
           "4": "Um cavalariço empresta a você um cavalo, e você vence três justas seguidas. Na final, o conde de um domínio vizinho derruba você da sela com uma facilidade desconcertante. Com o segundo lugar na prova, você recebe uma bolsa das mãos de Yseldia, a esposa do senhor Gauvain, e a aceita com ar distraído, ofuscado pelos rubis do diadema dela.",
           "5": "Em um cavalo emprestado por um cavalariço, você joga seus adversários no chão um após o outro. Na final, o conde de um domínio vizinho recebe sua lança no escudo. O choque o faz cair da sela. Yseldia, a esposa do senhor Gauvain, entrega a você o prêmio do vencedor: uma bolsa pesada e um presente da própria mão dela.",
-          "6": "Em vez de esperar um cavalo emprestado, você desamarra um belo cavalo baio atrás das arquibancadas, sem pedir nada a ninguém. Treinado para a liça, ele avança em linha reta e leva você até a vitória. Mas, na hora em que Yseldia, a esposa do senhor Gauvain, entrega o prêmio, o conde de um domínio vizinho reconhece o cavalo. Você joga as rédeas para um cavalariço e foge com a bolsa pela primeira estrada que aparece.",
+          "6": "Em vez de esperar um cavalo emprestado, você desamarra um belo cavalo baio atrás das arquibancadas, sem pedir nada a ninguém. Treinado para a liça, ele avança em linha reta e leva você até a vitória. Mas, na hora em que Yseldia, a esposa do senhor Gauvain, entrega o prêmio, o conde de um domínio vizinho reconhece a montaria. Você joga as rédeas para um cavalariço e foge com a bolsa pela primeira estrada que aparece.",
           "7": "Nada de cavalariço: você entra na liça no lombo da sua mascote, sob os gritos de espanto da multidão. Diante de tal montaria, o cavalo do primeiro adversário empina e o joga no chão, e o do segundo se recusa a avançar: o cavaleiro desiste. O terceiro derruba você da sela, mas o juiz paga pelo espetáculo, e você recompensa sua mascote com um carinho.",
           "8": "Você entra na liça no lombo do seu jumento, sob as risadas da multidão. Ao sinal, ele trota até o meio da liça, para de repente e começa a zurrar. O cavalo do adversário empina e joga o cavaleiro na poeira. Perplexo, o juiz dá a rodada a você, e o senhor Gauvain, às gargalhadas, manda entregar a você uma bolsa.",
           "9": "Um cavalariço empresta a você um pequeno cavalo cinza para a justa. Sob o peso da sua armadura pesada, o pobre animal dobra os joelhos e se recusa a avançar. Você desmonta sob as risadas da multidão e espera que o cavalariço arranje outro cavalo. O juiz acaba chamando o próximo justador.",
           "10": "Um comerciante de cavalos repara na sua bolsa recheada e aluga a você o melhor animal dele, por um preço alto. O cavalo é magnífico, mas, ao ver a lança adversária, entra em pânico: ele se desvia no último momento e larga você sem nenhuma delicadeza, todo zonzo, ao pé da tribuna de honra. Já o comerciante não devolve o dinheiro.",
           "11": "Seu porte a cavalo não passa despercebido pelo juiz: ele manda trazer um cavalo e um escudo para você e o coloca contra Yvain, um cavaleiro de renome, na justa de honra. Por três vezes, cada um quebra a lança no escudo do outro, mas os dois continuam na sela. Encantada, Yseldia, a esposa do senhor Gauvain, oferece a você um presente da própria mão, e Yvain saúda você como a um igual.",
           "12": "Um cavalariço empresta a você um cavalo, mas a borda gasta da barrigueira está irritando a barriga do animal. Você tira da bolsa um pedaço de couro para o cavalariço cobrir a parte estragada. Você espera ele terminar de costurar o remendo para entrar na liça. Depois da sua participação, ele paga você pelo couro.",
-          "13": "Você não tem cavalo, e não se disputa justa a pé. Em vez de mandar você embora, o juiz o encaminha a um justador que procura um escudeiro. Durante as rodadas dele, você lhe entrega as lanças e aperta as correias. Ele paga você pelo trabalho, desejando que um dia você tenha sua própria montaria.",
+          "13": "Você não tem cavalo, os de empréstimo já estão todos ocupados, e não se disputa justa a pé. Em vez de mandar você embora, o juiz o encaminha a um justador que procura um escudeiro. Durante as rodadas dele, você lhe entrega as lanças e aperta as correias. Ele paga você pelo trabalho, desejando que um dia você tenha sua própria montaria.",
           "14": "Nada de cavalariço: você entra na liça no seu próprio cavalo. No primeiro choque, a lança de Yvain, um cavaleiro de renome, arranca você dos estribos. Seu cavalo para na mesma hora, volta até você e espera que você monte de novo. A multidão o aclama muito mais do que a você, e você faz um afago no pescoço dele.",
           "15": "Nada de cavalariço: você entra na liça no seu próprio cavalo. Ele avança tão reto que você só precisa mirar, e seus adversários vão comendo poeira um após o outro. Yseldia, a esposa do senhor Gauvain, entrega a você a pesada bolsa do vencedor, e você recompensa sua montaria com um carinho.",
           "16": "Um cavalariço empresta a você um pequeno cavalo cinza. Sem armadura no lombo, ele corre muito mais rápido do que o pesado corcel de Yvain, um cavaleiro de renome. Três vezes você se deita sobre o pescoço do animal, e a lança dele só encontra o vento. A sua também. O juiz não sabe quem declarar vencedor, mas a multidão riu tanto que joga moedas para você."
@@ -4784,7 +4786,7 @@
     }
   },
   "73": {
-    "text": "Na Rota das Maravilhas, entre duas barracas do mercado, você chega por trás de curiosos apertados em meia-lua em volta de um homem corpulento, espremido em um traje vermelho, com uma cueca azul vestida por cima. Domador de feras, se é que se pode acreditar nele, ele estala o chicote, e dois filhotes de tigre do tamanho de gatos saltam de um banquinho para outro. A carroça-casa dele está estacionada logo atrás.",
+    "text": "Um chicote estala entre duas barracas da Rota das Maravilhas. Você chega por trás de curiosos apertados em meia-lua em volta de um homem corpulento, espremido em um traje vermelho, com uma cueca azul vestida por cima. Domador de feras, se é que se pode acreditar nele, ele dá mais uma chicotada, e dois filhotes de tigre do tamanho de gatos saltam de um banquinho para outro. A carroça-casa dele está estacionada logo atrás.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4859,7 +4861,7 @@
       "eat": {
         "text": "Dar uma bela colherada no ensopado.",
         "outcomes": {
-          "0": "Você dá uma bela colherada no ensopado. A mistura de sabores é divina, e uma doce euforia toma conta de você. Seus olhos se fecham sem você querer. Quando volta a abri-los, você está no convés de um navio que segue rumo a uma ilha ao largo, ao embalo do marulho das ondas. Ao ajudar você a se levantar, um marujo às gargalhadas descola das suas costas um peixe de papel.",
+          "0": "Você dá uma bela colherada no ensopado. A mistura de sabores é divina, e um doce calor toma conta de você. Seus olhos se fecham sem você querer. Quando volta a abri-los, você está no convés de um navio que segue rumo a uma ilha ao largo, ao embalo do marulho das ondas. Ao ajudar você a se levantar, um marujo às gargalhadas descola das suas costas um peixe de papel.",
           "1": "O ensopado está delicioso. Você esvazia a tigela. A mulher serve você de novo com um largo sorriso banguela. Você termina a segunda tigela, agradece calorosamente e retoma a estrada de barriga cheia.",
           "2": "Você dá uma bela colherada, depois outra. O ensopado é tão bom, e tão pesado, que um doce torpor toma conta de você. Você se senta à beira da estrada para fazer a digestão e adormece. Quando acorda, a mulher e os cestos sumiram, e dela só resta um cheiro de maré.",
           "3": "Você morde um mexilhão graúdo e quase quebra um dente: é um seixo pintado. O resto do ensopado não passa de água salgada e algas cozidas. A mulher se acaba de rir enquanto você vai embora com o maxilar dolorido.",
@@ -4917,7 +4919,7 @@
     }
   },
   "75": {
-    "text": "Na Praia da Sentinela, afastado do porto de Mergagnan, um navio de velas negras e remendadas está amarrado às rochas. Lá se canta a plenos pulmões. Uma prancha desce até uma pedra chata. No convés, um homem com um largo tricórnio, sem dúvida o capitão, faz sinal para você subir a bordo.",
+    "text": "Canta-se a plenos pulmões a bordo de um navio de velas negras e remendadas, amarrado às rochas da Praia da Sentinela, afastado do porto de Mergagnan. Uma prancha desce até uma pedra chata. No convés, um homem com um largo tricórnio, sem dúvida o capitão, faz sinal para você subir a bordo.",
     "possibilities": {
       "accept": {
         "text": "Aceitar o convite.",
@@ -4925,7 +4927,7 @@
           "0": "Você sobe a bordo, com as cantorias e as lanternas como chamariz. O rum corre sem freio, e a noite logo fica turva. Quando você desce a prancha, a praia balança muito mais do que o navio.",
           "1": "Mal pisa no convés, você sente a tensão. Dois marinheiros se engalfinham, e o tumulto bloqueia a prancha. A salvo atrás de um barril, você espera a briga acalmar. Você demora mais do que o previsto para voltar à praia.",
           "2": "O capitão convida você para uma partida de dados de regras duvidosas. Contra todas as expectativas, a sorte sorri para você. Visivelmente contrariado, ele entrega a você uma bolsa de moedas e um velho objeto gravado com símbolos que guardava na cabine.",
-          "3": "Um velho marinheiro reconhece você e cai na gargalhada: no porto, contam que os mercadores escondem a bolsa quando você se aproxima. Brindam à sua saúde. Na hora de partir, o capitão passa a você uma parte do último saque. Você embolsa sem perguntar de quem ele o tirou.",
+          "3": "Um velho marinheiro reconhece você e cai na gargalhada: no porto, contam que os mercadores escondem a bolsa quando você se aproxima. Brindam à sua saúde. Na hora de partir, o capitão passa a você uma parte do último saque. Você embolsa sem perguntar de onde ele veio.",
           "4": "O capitão estende a você um balde e uma escova, garantindo que todo convidado tem direito à sua parte do trabalho. Você acredita e esfrega o convés até ficar limpo, sob as risadas da tripulação.",
           "5": "Na cozinha, o cozinheiro ronca, caindo de bêbado, e a tripulação resmunga de fome. Você prepara uma sopa com os legumes que sobraram. Sua tigela devolve suas forças, e o capitão repete antes de pagar você como a um verdadeiro cozinheiro de bordo.",
           "6": "Mal você pisa no convés, estoura uma briga entre dois marinheiros. Você agarra cada um pela gola e os separa sem cerimônia. Faz-se silêncio. Impressionado, o capitão entrega a você uma pesada bolsa de moedas tirada do cofre, por você ter salvado a noite dele.",
@@ -5112,7 +5114,7 @@
         "text": "Esperar o nevoeiro se dissipar.",
         "outcomes": {
           "0": "Você se senta na mureta para esperar. Por fim, passos cadenciados se aproximam: uma patrulha da guarda de Claire de Ville, com uma lanterna à frente, vem buscar os viajantes presos no nevoeiro. Você sobe com ela até a cidade.",
-          "1": "Você se senta na mureta para esperar. Por fim, uma patrulha da guarda de Claire de Ville sai do nevoeiro, com uma lanterna à frente: ela vem buscar os viajantes perdidos. O sargento reconhece em você alguém que foi denunciado por roubo e faz você subir até a cidade entre dois guardas.",
+          "1": "Você se senta na mureta para esperar. Por fim, uma patrulha da guarda de Claire de Ville sai do nevoeiro, com uma lanterna à frente: ela vem buscar os viajantes perdidos. O sargento reconhece em você alguém que foi denunciado por roubo e faz você subir até a cidade entre dois guardas, com medo de que você se aproveite do nevoeiro.",
           "2": "Você espera, de costas na mureta, mas o nevoeiro não se mexe, e a umidade acaba gelando você. Para se esquentar, você volta a andar às cegas. Quando finalmente sai do nevoeiro, está no caminho do Bosque Uivante e continua por ali tremendo de frio.",
           "3": "Você espera um bom tempo na mureta, mas o nevoeiro não se dissipa. Por fim, segue a estrada que desce. Mais abaixo, a ponte de pedra reaparece ao longe, e você continua em direção ao Rio dos Caranguejos.",
           "4": "Você fica imóvel, com medo de dar um passo em falso. Quando o nevoeiro finalmente se dissipa, você descobre que, bem ao seu lado, a mureta desabou sobre uma escarpa: um passo para o lado e você caía. Você retoma a estrada com as pernas ainda tremendo.",
@@ -5172,7 +5174,7 @@
     }
   },
   "79": {
-    "text": "Na Estrada da Subida, um tilintar de sinetas se aproxima entre as curvas. Logo, um grande rebanho de cabras toma a estrada ao seu redor, conduzido por um pastor e seus dois cães. Os animais avançam a passos tranquilos por toda a largura do caminho, e alguns sobem nas pedras que margeiam a estrada para pastar nos arbustos, surdos aos chamados do pastor.",
+    "text": "Um tilintar de sinetas se aproxima entre as curvas da Estrada da Subida. Logo, um grande rebanho de cabras toma a estrada ao seu redor, conduzido por um pastor e seus dois cães. Os animais avançam a passos tranquilos por toda a largura do caminho, e alguns sobem nas pedras que margeiam a estrada para pastar nos arbustos, surdos aos chamados do pastor.",
     "possibilities": {
       "ask": {
         "text": "Conversar com o pastor.",
@@ -5226,7 +5228,7 @@
           "4": "Você sobe nas pedras atrás de uma cabra que se recusa a descer. Ela faz você correr um bom tempo, mas você acaba encurralando-a contra o paredão e a traz para a estrada. O pastor agradece com algumas moedas.",
           "5": "Para ajudar o pastor, você salta pelas pedras atrás de uma cabra que se recusa a descer e a agarra antes que ela consiga pular mais alto. Você a traz de volta para a estrada. Aliviado por recuperar sua melhor cabra leiteira, o pastor agradece com uma bolsa de moedas pesada.",
           "6": "O bode da frente se desvia para os arbustos da margem, e você o agarra pelos chifres para trazê-lo de volta à estrada. Ele resiste. Você puxa com tanta força que ele gira e começa a descer a estrada. Todo o rebanho dá meia-volta atrás dele. O pastor revira os olhos, e você leva um bom tempo para fazer os animais andarem de novo no sentido certo.",
-          "7": "Você se prepara para ajudar o pastor, mas seu cachorro não espera pelo sinal: ele corre para se juntar aos cães do pastor e traz com eles para a estrada as cabras perdidas, latindo como se tivesse feito isso a vida inteira. Impressionado, o pastor dá a você um queijo, que você divide com seu cachorro à beira do caminho.",
+          "7": "Você se prepara para ajudar o pastor, mas seu cachorro não espera pelo sinal: ele corre para se juntar aos outros dois cães e traz com eles para a estrada as cabras perdidas, latindo como se tivesse feito isso a vida inteira. Impressionado, o pastor dá a você um queijo, que você divide com seu cachorro à beira do caminho.",
           "8": "Você vai até o pastor para ajudar, com sua mascote nos calcanhares. Ao vê-la, as cabras se assustam e se espalham pelas pedras, balindo. Em vez de guiar o rebanho, você passa um bom tempo tentando juntá-lo, sob as reclamações do pastor.",
           "9": "Enquanto você ajuda o pastor, a coleira de couro de uma cabra arrebenta, e a sineta dela rola pela estrada. Você tira um pedaço de couro da bolsa, e o pastor o usa para fazer uma coleira nova para ela. Ele insiste em pagar pelo couro, e você vai embora com algumas moedas no bolso.",
           "10": "O pastor reconhece você: no mercado de Claire de Ville, onde ele vende os queijos dele, disseram a ele para contar os animais quando você estivesse por perto. Convencido de que você está de olho nos cabritos, ele recusa sua ajuda com um gesto seco e assobia para os cães, que mantêm você longe até o rebanho passar.",
@@ -5242,9 +5244,9 @@
           "2": "Você corre por entre as cabras, mas a estrada é íngreme e o rebanho não acaba nunca. Sem fôlego, você se senta em uma pedra à beira do caminho. Você vê passarem os últimos animais e espera mais um pouco antes de seguir.",
           "3": "Você sai correndo, mas não rápido o bastante para se esgueirar: as cabras se fecham ao seu redor e empurram você de todos os lados. Irritado, um bode grande abaixa os chifres e investe contra você. Ele joga você rolando contra as pedras da margem, onde você espera o rebanho passar, com as costelas doloridas e o joelho sangrando.",
           "4": "Você se esgueira correndo por entre as cabras, mas uma delas muda de rumo bem debaixo do seu nariz. Você tropeça nela e cai de joelhos, depois se levanta e sai do rebanho com os joelhos ralados.",
-          "5": "Você ziguezagueia entre as cabras sem encostar em nenhuma e sai do rebanho em poucas passadas, sob o olhar espantado do pastor. Com espírito esportivo, ele joga um queijo para você, que o apanha no ar.",
+          "5": "Você ziguezagueia entre as cabras sem encostar em nenhuma e sai do rebanho em poucas passadas, sob o olhar espantado do pastor. Com espírito esportivo, ele joga um queijo para você, que o apanha no ar e o come no caminho.",
           "6": "A toda velocidade entre as cabras, você não vê as bolinhas de cocô espalhadas pela estrada. Seu pé escorrega, e você cai de costas no meio do rebanho, que passa por cima de você sem diminuir o passo. Você se levanta, com tontura, depois que a última cabra passa.",
-          "7": "Você dispara pelo meio das cabras, mas o pastor reconhece você: no mercado de Claire de Ville, onde ele vende os queijos dele, dizem que você é capaz de roubar qualquer coisa. Um cabritinho bale à sua passagem. O pastor o perde de vista e acha que ele foi embora com você. Ele solta os cães atrás de você. Um deles belisca sua panturrilha, mas o pastor os chama de volta assim que vê suas mãos vazias.",
+          "7": "Você dispara pelo meio das cabras, mas o pastor reconhece você: no mercado de Claire de Ville, onde ele vende os queijos dele, dizem que você é capaz de roubar qualquer coisa. Um cabritinho bale à sua passagem. O pastor o perde de vista e acha que ele foi embora com você. Ele solta os cães atrás de você. Um deles belisca sua panturrilha, mas o dono os chama de volta assim que vê suas mãos vazias.",
           "8": "Você atravessa o rebanho correndo, e as cabras abrem caminho para a sua mascote. Duas delas pulam das pedras para voltar à estrada justamente quando ela passa por baixo. Elas caem em cima das costas dela e ficam ali balindo. Você leva um tempo para fazê-las descer antes de seguir caminho.",
           "9": "Você monta nas costas da sua mascote, que atravessa o rebanho a grande velocidade. As cabras abrem caminho para ela, e vocês saem do rebanho sem diminuir o passo."
         }
@@ -5258,7 +5260,7 @@
           "3": "Você põe a bolsa ao pé de uma pedra enquanto abre passagem. Uma cabra abocanha umas ervas que aparecem para fora dela e volta para o rebanho mastigando.",
           "4": "Você encosta na beira da estrada, mas o pastor reconhece você: no mercado de Claire de Ville, onde ele vende os queijos dele, apontam o dedo para você por roubo. Ele faz os animais passarem o mais longe possível, e os dois cães mantêm você à distância, rosnando, até a última cabra.",
           "5": "Você encosta na beira da estrada com sua mascote. Ao vê-la, as cabras se espremem contra a margem oposta, balindo, e os dois cães do pastor se plantam diante dela, de pelo eriçado. Você a mantém quieta até o último animal, e o pastor agradece com um aceno de cabeça.",
-          "6": "Você encosta na beira da estrada, mas o bode da frente para diante da sua mascote e abaixa os chifres. Sua mascote aceita o desafio: as testas se chocam no meio da estrada, e todo o rebanho para em volta deles. O pastor acaba enfiando o cajado entre os dois, e você leva sua mascote embora, parabenizando-a com um carinho.",
+          "6": "Você encosta na beira da estrada, mas o bode da frente para diante da sua mascote e abaixa os chifres. Ela aceita o desafio: as testas se chocam no meio da estrada, e todo o rebanho para em volta deles. O pastor acaba enfiando o cajado entre os dois, e você leva sua mascote embora, parabenizando-a com um carinho.",
           "7": "Você encosta na beira da estrada, mas as cabras que passam esticam o pescoço para a sua lanterna de abóbora e tentam dar uma mordida nela. Você a levanta acima da cabeça e a mantém ali, com os braços tremendo, até a última cabra.",
           "8": "Você encosta na beira da estrada, mas seu cachorro corre para se juntar aos do pastor. Os três cães se perseguem em volta do rebanho, latindo, e você precisa chamar o seu por um bom tempo até ele voltar, com a língua de fora."
         }
@@ -5266,7 +5268,7 @@
     }
   },
   "8": {
-    "text": "No Monte Celestrum, a trilha do desfiladeiro se revela mais íngreme do que o previsto: ela se perde num monte de pedras soltas onde cada passo faz pedras rolarem, e você está só na metade do caminho. À sua direita, os abetos da Floresta de Celestrum sobem quase até o desfiladeiro, e golpes de machado ecoam ali. Ao longe, para o norte, além dos bosques, estende-se a planície vazia da Expansão.",
+    "text": "Você sobe em direção ao desfiladeiro do Monte Celestrum, e a trilha se revela mais íngreme do que o previsto: ela se perde num monte de pedras soltas onde cada passo faz pedras rolarem, e você está só na metade do caminho. À sua direita, os abetos da Floresta de Celestrum sobem quase até o desfiladeiro, e golpes de machado ecoam ali. Ao longe, para o norte, além dos bosques, estende-se a planície vazia da Expansão.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -5416,7 +5418,7 @@
           "7": "Ao pé da escada do porão, garrafas cinzentas de poeira se alinham nas prateleiras. Você desarrolha uma: o vinho é excelente, fresco como se tivesse acabado de sair do barril. Você bebe mais do que devia e sobe os degraus se apoiando na parede.",
           "8": "Em um canto do porão, um morcego bem pequenininho ficou preso em uma teia de aranha e se debate guinchando. Você o solta com a ponta dos dedos. Ele se agarra na mesma hora ao seu indicador e se recusa a soltar, tanto que você sobe com ele.",
           "9": "No fundo do porão, uma pequena forma translúcida vira uma garrafa sobre a boca: o vinho a atravessa e se espalha pelo chão de terra batida. Ela tenta de novo com outra, com um ar cada vez mais desolado. Você põe de pé a garrafa caída. A pequena forma a deixa onde está, vem se aninhar contra a sua perna e depois sobe os degraus com você.",
-          "10": "No fundo do porão, um círculo de pedras rodeia a boca de um poço. Você joga uma pedrinha lá dentro. Nenhum barulho. Então uma moeda salta do poço e tilinta aos seus pés. Você a apanha antes de subir.",
+          "10": "No fundo do porão, um círculo de pedras rodeia a boca de um poço. Você joga uma pedrinha lá dentro. Nenhum barulho. Então algumas moedas saltam do poço e tilintam aos seus pés. Você as apanha antes de subir.",
           "11": "Você desce ao porão. Um grito agudo irrompe no escuro, e uma nuvem de morcegos salta das trevas. Já o seu morcego mergulha para dentro da sua gola e treme contra o seu pescoço. Você o tranquiliza em voz baixa até a nuvem ir embora e depois sobe.",
           "12": "Você desce ao porão. Um grito agudo irrompe no escuro, e uma nuvem de morcegos salta das trevas. Seu morcego voa ao encontro deles e depois volta a se pendurar na sua gola com outro, menor, que não desgruda mais dele. Você sobe com os dois."
         }
@@ -5434,7 +5436,7 @@
           "7": "Você entra em um quarto do andar de cima, e a porta bate atrás de você. A maçaneta não gira mais. Você puxa, empurra, bate, em vão. Por fim, você se senta na cama e espera até a porta se abrir sozinha, como se nada tivesse acontecido.",
           "8": "Você entra em um quarto do andar de cima, e a porta bate atrás de você. A maçaneta não gira mais. De tanto empurrar, você quebra a madeira em volta do trinco e sai no corredor. Seu ombro lateja. Você vai embora da casa sem demora.",
           "9": "Você entra em um quarto do andar de cima, e a porta bate atrás de você. A maçaneta não gira mais. No primeiro golpe de ombro, o trinco cede, e a porta se escancara. Em algum lugar da casa, outra porta bate, como se respondesse. Você vai embora sem esperar o que vem depois.",
-          "10": "No corredor de cima, uma forma de contornos borrados desliza até você e estaca diante do seu fantasma. Os dois giram um em torno do outro por um bom tempo. Depois a forma deixa cair uma pequena bolsa diante do seu fantasma e desaparece na parede. Seu fantasma empurra a bolsa até os seus pés. Você a apanha antes de descer."
+          "10": "No corredor de cima, uma forma de contornos borrados desliza até você e estaca diante do seu fantasma. Os dois giram um em torno do outro por um bom tempo. Depois a forma deixa cair uma pequena bolsa diante dele e desaparece na parede. Seu fantasma empurra a bolsa até os seus pés. Você a apanha antes de descer."
         }
       },
       "visitLobby": {
@@ -5453,7 +5455,7 @@
     }
   },
   "82": {
-    "text": "No Pátio do Castelo, ao caminhar junto à muralha que cerca a cidade real, você repara em uma fenda que desce até um buraco rente ao calçamento, largo o bastante para um homem passar. Pedras novas e pedaços de argamassa se espalham pelo chão ao pé do muro: esse buraco já foi tapado, e alguém o reabriu. Mais adiante, guardas revistam quem passa pelo portão principal.",
+    "text": "Ao caminhar junto à muralha da cidade real, no Pátio do Castelo, você avista uma fenda que desce até um buraco rente ao calçamento, largo o bastante para um homem passar. Pedras novas e pedaços de argamassa se espalham pelo chão ao pé do muro: esse buraco já foi tapado, e alguém o reabriu. Mais adiante, guardas revistam quem passa pelo portão principal.",
     "possibilities": {
       "alertGuards": {
         "text": "Avisar os guardas.",
@@ -5527,7 +5529,7 @@
           "5": "Você propõe ao sargento interditar o túnel com a pólvora que leva na mochila. Ele aceita, mas não debaixo da muralha dele, já rachada. Com dois soldados, você chega a uma galeria recém-escavada, longe das fundações. Vocês se abrigam e explodem o teto. De volta ao pátio, o sargento reembolsa a sua pólvora, sem ilusões: os escavadores vão cavar em outro lugar.",
           "6": "Você oferece ajuda ao sargento do portão principal, mas ele reconhece você: um mercador roubado descreveu o seu rosto para ele. Convencido de que você veio estudar o terreno, ele não deixa você chegar perto do buraco e acompanha você com os olhos até você passar pelo portão.",
           "7": "Você oferece ajuda ao sargento do portão principal. Sua mascote puxa uma carroça de pedras até o buraco, que é tapado mais depressa do que de costume. Os soldados oferecem a você uma tigela de sopa. Você faz um carinho na sua mascote para agradecer antes de entrar na cidade.",
-          "8": "Pelas suas cicatrizes, o sargento do portão principal percebe que você tem experiência de veterano e confia a você o lugar de honra: dentro do buraco, segurando a maior pedra enquanto os homens dele vão buscar a argamassa. A argamassa demora. A pedra, não. Os soldados tiram você de lá, dão os parabéns por ter aguentado tanto e ajudam você a entrar na cidade, com o ombro sangrando."
+          "8": "Pelas suas cicatrizes, o sargento do portão principal percebe que você é um aventureiro experiente e confia a você o lugar de honra: dentro do buraco, segurando a maior pedra enquanto os homens dele vão buscar a argamassa. A argamassa demora. A pedra, não. Os soldados tiram você de lá, dão os parabéns por ter aguentado tanto e ajudam você a entrar na cidade, com o ombro sangrando."
         }
       },
       "moveOn": {
@@ -5545,7 +5547,7 @@
     }
   },
   "9": {
-    "text": "No meio de um campo de trigo do Berço, a dois passos da grande estrada que atravessa a planície, um camponês revira os montes de feno praguejando. Ele perdeu o forcado, e a colheita não espera. Ao ver você passar, ele ergue um olhar cheio de esperança.",
+    "text": "Xingamentos ecoam de um campo de trigo, a dois passos da grande estrada do Berço: ali, um camponês revira os montes de feno. Ele perdeu o forcado, e a colheita não espera. Ao ver você passar, ele ergue um olhar cheio de esperança.",
     "possibilities": {
       "help": {
         "text": "Procurar o forcado.",
@@ -5605,7 +5607,7 @@
           "6": "Você entra para testemunhar contra a bruxa. O magistrado reconhece você na hora, pois seu nome aparece muito nos registros dele, e se recusa a ouvir quem rouba. Dois guardas acompanham você até o fim da esplanada, com ordem de deixar a cidade real.",
           "7": "Você testemunha contra a bruxa, mas o magistrado bombardeia você com perguntas. Há pouco tempo nas estradas, você só conhece boatos sobre ela: você se enrola e acaba se contradizendo. A multidão ri, e o escrivão risca o seu depoimento.",
           "8": "Você entra para testemunhar e aponta o dedo para a bruxa, mas sua mascote vai farejar os trapos dela e depois se deita aos pés da velha. A multidão cai na risada, e o magistrado descarta o seu depoimento com um gesto cansado.",
-          "9": "Você entra para testemunhar. No frasco do senhor, você reconhece o resíduo que uma poção mal preparada deixa. Você acusa a bruxa de desleixo, não de bruxaria. O magistrado suspende a audiência para mandar examinar o remédio. O senhor, que sustenta que ela quis envenenar o filho dele, sai fuzilando você com o olhar."
+          "9": "Você entra para testemunhar. No frasco que o senhor apresenta como prova, você reconhece o resíduo que uma poção mal preparada deixa. Você acusa a bruxa de desleixo, não de bruxaria. O magistrado suspende a audiência para mandar examinar o remédio. O senhor, que sustenta que ela quis envenenar o filho dele, sai fuzilando você com o olhar."
         }
       },
       "end": {
@@ -5655,7 +5657,7 @@
     }
   },
   "84": {
-    "text": "Ao pé da ponte de pedra, nos cais barulhentos do Rio dos Caranguejos, carregadores enchem os cestos para os peixeiros de Claire de Ville. Empoleirado em um caixote virado, um homem atarracado de barba ruiva apregoa aos passantes: uma caneca de rum por cada caranguejo pescado com linha, e uma surpresa para quem tirar o maior bicho. Alguns pescadores já estão com as linhas na água.",
+    "text": "Uma voz se sobrepõe à algazarra dos cais do Rio dos Caranguejos, ao pé da ponte de pedra, onde carregadores enchem os cestos para Claire de Ville. Empoleirado em um caixote virado, um homem atarracado de barba ruiva apregoa aos passantes: uma caneca de rum por cada caranguejo pescado com linha, e uma surpresa para quem tirar o maior bicho. Alguns pescadores já estão com as linhas na água.",
     "possibilities": {
       "cheat": {
         "text": "Trapacear discretamente.",
@@ -5798,7 +5800,7 @@
     }
   },
   "86": {
-    "text": "Em uma margem afastada do Lago Mirage, longe das praias onde as famílias se reúnem, você chega a uma clareira silenciosa. Sem um sopro de vento, os reflexos do lago tremem e mudam sem parar. Ervas estranhas de folhas pálidas margeiam a água. Um barco está amarrado na ponta de um velho píer perdido na névoa, e uma cabana abandonada se inclina à beira dos juncos.",
+    "text": "Longe das praias do Lago Mirage onde as famílias se reúnem, você chega a uma clareira silenciosa, em uma margem afastada. Sem um sopro de vento, os reflexos do lago tremem e mudam sem parar. Ervas estranhas de folhas pálidas margeiam a água. Um barco está amarrado na ponta de um velho píer perdido na névoa, e uma cabana abandonada se inclina à beira dos juncos.",
     "possibilities": {
       "boat": {
         "text": "Pegar o barco emprestado.",
@@ -5847,7 +5849,7 @@
         "outcomes": {
           "0": "Você amarra um pedaço de barbante em um galho, com um alfinete torto como anzol e uma minhoca como isca. A espera é tão longa que dá tempo de comer todo o seu lanche. Quando a linha finalmente puxa, sai um tufo de plantas aquáticas. Você vai embora sem peixe, mas de barriga cheia.",
           "1": "Você improvisa uma linha com um galho, um pedaço de barbante e um alfinete torto. Para lançar longe, joga a linha para trás com um gesto amplo, e o alfinete se crava no seu ombro. Você o tira cerrando os dentes e aperta a ferida até parar de sangrar. Como pescaria, não foi das mais gloriosas.",
-          "2": "O barbante amarrado na ponta do galho se estica de repente. Você puxa, com a certeza de ter fisgado uma perca, mas quem sai da água é um peixe estranho de escamas nacaradas, quase azuis. Ele fita você por um instante com o olho redondo, cospe uma moeda de ouro que devia ter engolido, se solta e mergulha de novo. Você fica ali, sem reação, com a moeda na mão.",
+          "2": "O barbante amarrado na ponta do galho se estica de repente. Você puxa, com a certeza de ter fisgado uma perca, mas quem sai da água é um peixe estranho de escamas nacaradas, quase azuis. Ele fita você por um instante com o olho redondo, cospe uma grande moeda de ouro que devia ter engolido, se solta e mergulha de novo. Você fica ali, sem reação, com a moeda na mão.",
           "3": "Você pesca com uma linha improvisada, um pedaço de madeira como boia e uma minhoca como isca. Toda vez que a boia afunda, você puxa tarde demais: o peixe já fugiu com a minhoca. Depois de umas dez minhocas perdidas, você desiste.",
           "4": "Você lança uma linha improvisada, com uma minhoca como isca e um pedaço de madeira como boia. Depois de algumas tentativas frustradas, puxa na hora certa: uma perca se debate na ponta da linha. Você a grelha em uma pequena fogueira à beira da água e a come antes de ir embora.",
           "5": "Você lança uma linha improvisada, com um pedaço de madeira como boia. Você puxa assim que a boia afunda: logo três percas estão pulando na grama. Você devolve a menor à água e come as outras duas grelhadas.",
@@ -5880,7 +5882,7 @@
           "2": "No meio do píer, uma tábua estala sob o seu pé. Você pula logo para a seguinte, e a tábua podre cai na água sem você. Você vai até o fim pisando em cima das estacas, onde a madeira aguenta melhor, mas só encontra névoa.",
           "3": "Na ponta do píer, a névoa se abre por um instante. Um cofrinho de madeira envernizada flutua a poucos passos, com certeza caído de algum barco. Você o puxa com uma vara comprida que está largada nas tábuas: dentro, bem seca, há uma bolsa de moedas.",
           "4": "Na ponta do píer, uma garça está imóvel na névoa. Ela só levanta voo no último momento, tão perto de você que as grandes asas bagunçam o seu cabelo, e você quase cai na água. Você volta à margem com o coração disparado.",
-          "5": "Você avança pelo píer. Sob o peso da sua armadura pesada, duas tábuas cedem de uma vez, e lá está você na água até a cintura, com as botas presas no lodo. Você leva um bom tempo para se arrancar dali e voltar à margem, com a roupa encharcada e gelando de frio.",
+          "5": "Você avança pelo píer. Sob o peso da sua armadura pesada, duas tábuas cedem de uma vez, e lá está você na água até a cintura, com as botas presas no lodo. Você se arranca dali a muito custo e volta à margem, com a roupa encharcada e gelando de frio.",
           "6": "Enquanto você avança pelo píer, sua mascote entra no lago ao lado para se refrescar. A onda que ela levanta passa por cima das tábuas e molha você até os joelhos. Ela sai da água com um ar muito satisfeito."
         }
       },
@@ -5898,7 +5900,7 @@
     }
   },
   "87": {
-    "text": "Aqui, a Estrada da Subida não passa de uma trilha rude que serpenteia entre as rochas, sob um céu cinzento. Numa curva, uma velha torre de vigia se ergue, solitária, sobre uma rocha que domina o caminho. Um lado inteiro da parede desabou, mas a porta escancarada deixa ver uma escada de pedra que ainda sobe ao andar de cima. Um raio de sol fura as nuvens: lá no alto, um reflexo ofusca você por um instante.",
+    "text": "Você avança sob um céu cinzento pela Estrada da Subida, reduzida aqui a uma trilha rude entre as rochas. Numa curva, uma velha torre de vigia se ergue, solitária, sobre uma rocha que domina o caminho. Um lado inteiro da parede desabou, mas a porta escancarada deixa ver uma escada de pedra que ainda sobe ao andar de cima. Um raio de sol fura as nuvens: lá no alto, um reflexo ofusca você por um instante.",
     "possibilities": {
       "climb": {
         "text": "Subir ao andar de cima.",
@@ -5968,7 +5970,7 @@
     }
   },
   "88": {
-    "text": "Na trilha que atravessa o Vale dos Reis, você avança com dificuldade pela areia escaldante, com o lenço apertado no rosto contra um vento quente carregado de poeira. Você se ajoelha para recuperar o fôlego entre os blocos meio enterrados de um túmulo desmoronado. Sob o mais próximo, algo se mexe: um escorpião negro, do tamanho de um punho, sai devagar, com a cauda erguida.",
+    "text": "Você avança com dificuldade pela areia escaldante, na trilha que atravessa o Vale dos Reis, com o lenço apertado no rosto contra um vento quente carregado de poeira. Você se ajoelha para recuperar o fôlego entre os blocos meio enterrados de um túmulo desmoronado. Sob o mais próximo, algo se mexe: um escorpião negro, do tamanho de um punho, sai devagar, com a cauda erguida.",
     "possibilities": {
       "capture": {
         "text": "Capturar o escorpião.",
@@ -6034,13 +6036,13 @@
     }
   },
   "89": {
-    "text": "No Pátio do Castelo, a esplanada de pedra que leva às portas reais está lotada de gente. Mensageiros abrem caminho entre os passantes. De repente, um soldado grita para a multidão liberar a passagem: a Guarda escolta a carruagem real.",
+    "text": "Você avança a cotoveladas pela esplanada de pedra do Pátio do Castelo, lotada de gente, onde mensageiros abrem caminho até as portas reais. De repente, um soldado grita para a multidão liberar a passagem: a Guarda escolta a carruagem real.",
     "possibilities": {
       "stepAside": {
         "text": "Sair do caminho.",
         "outcomes": {
           "0": "Você se encosta num muro, mas a multidão inteira recua junto. Sem uma boa armadura, a pedra esmaga você. Quando o último guarda passa, você enfim recupera o fôlego. Suas costelas doem e sua cabeça gira.",
-          "1": "Um passante reconhece você e logo aperta a bolsa contra o corpo. Ao redor, outros fazem o mesmo e se afastam. Você vê a coluna passar no meio de um círculo vazio e depois segue seu caminho.",
+          "1": "Um passante reconhece você e logo aperta a bolsa contra o corpo. Ao redor, outros fazem o mesmo e se afastam. No meio de um círculo vazio, você vê a coluna passar e depois segue seu caminho.",
           "2": "No aperto entre dois espectadores, você não dá atenção à mão que roça o seu cinto. Quando a coluna se afasta, sua bolsa está aberta: o ladrão levou moedas.",
           "3": "Uma criança tropeça no meio do caminho. Você a puxa para o lado logo antes de os soldados chegarem. A mãe reconhece você e agradece com algumas moedas.",
           "4": "Um ladrão enfia a mão no bolso de uma espectadora e foge. Você o alcança em poucos passos e recupera a bolsa. Aliviada, a dona dá a você algumas moedas.",
@@ -6080,8 +6082,8 @@
       "otherAlley": {
         "text": "Pegar uma viela.",
         "outcomes": {
-          "0": "Na entrada de uma viela, você vê um homem armado com uma besta avançando por um telhado, acima do cortejo. Você corre para avisar os guardas antes que ele chegue à beirada. Eles prendem o homem. Um oficial conta que a Mão Cinzenta quer tornar a coroa hereditária e que foi ela que enviou esse homem. Ele oferece a você um objeto raro e uma mascote de valor.",
-          "1": "Na entrada de uma viela, você avista um besteiro posicionado num telhado, de frente para a carruagem. Com um sinal aprendido no treino, você alerta os guardas e aponta o telhado. Eles põem a carruagem a salvo e prendem o atirador. Um oficial conta que o suspeito serve à Mão Cinzenta, que quer tornar a coroa hereditária. Ele entrega a você um objeto e uma bolsa pesadíssima.",
+          "0": "Na entrada de uma viela, você vê um homem armado com uma besta avançando por um telhado, acima do cortejo. Você corre para avisar os guardas antes que ele chegue à beirada. Eles o prendem. Um oficial conta que a Mão Cinzenta quer tornar a coroa hereditária e que esse homem não é o primeiro que ela envia. Ele oferece a você um objeto raro e uma mascote de valor.",
+          "1": "Na entrada de uma viela, você avista um besteiro posicionado num telhado, de frente para a carruagem. Com um sinal aprendido no treino, você alerta os guardas e aponta o telhado. Eles põem a carruagem a salvo e prendem o atirador. Um oficial conta que esse homem serve à Mão Cinzenta, que quer tornar a coroa hereditária, e que ele não é o primeiro a tentar. Ele entrega a você um objeto e uma bolsa pesadíssima.",
           "2": "Numa viela deserta, você surpreende uns homens falando em atacar a carruagem. Sem pensar, você grita por socorro. Um deles empurra você contra um muro para calar a sua boca, e sua cabeça bate na pedra. Guardas chegam correndo e os prendem enquanto você recobra os sentidos.",
           "3": "Você contorna a procissão por uma rua vizinha. Numa banca, você avista um objeto em bom estado no meio da mercadoria usada e o compra por um bom preço. Você também faz uma refeição quente, que repõe as energias, e segue seu caminho.",
           "4": "Numa viela tranquila, você ouve vozes atrás de uma porta. Capta algumas palavras: mercadorias, uma passagem. Um dos homens pede a um tal Price que cuide disso. Você prefere não se meter e segue seu caminho.",
@@ -6102,7 +6104,7 @@
     }
   },
   "90": {
-    "text": "Numa fazenda do Berço, o fim das colheitas traz todo ano a mesma briga por causa de um peru enorme e muito orgulhoso: Leão Gordo para uns, Dindonus Maximus para outros. Metade do povoado quer assá-lo e brande frigideiras, a outra o defende com cartazes. Um fazendeiro puxa você pela manga: cabe a você decidir.",
+    "text": "Um fazendeiro do Berço puxa você pela manga até a fazenda dele: é preciso alguém para decidir. O fim das colheitas traz todo ano a mesma briga por causa de um peru enorme e muito orgulhoso: Leão Gordo para uns, Dindonus Maximus para outros. Metade do povoado quer assá-lo e brande frigideiras, a outra o defende com cartazes.",
     "possibilities": {
       "protect": {
         "text": "Proteger o peru.",
@@ -6150,9 +6152,9 @@
     }
   },
   "91": {
-    "text": "No Rio Vacarme, as chuvas engrossaram a correnteza. No vau de seixos por onde você pretendia atravessar, uma corda esticada entre duas estacas bloqueia a entrada, e um bando de bandidos descido do Bosque Uivante monta guarda. Sentado numa pedra chata, o chefe cobra um pedágio de cada viajante, como em toda cheia.",
+    "text": "Você pretendia atravessar o Rio Vacarme por um vau de seixos, mas as chuvas engrossaram a correnteza. Uma corda esticada entre duas estacas bloqueia a entrada do vau, e um bando de bandidos descido do Bosque Uivante monta guarda. Sentado numa pedra chata, o chefe cobra um pedágio de cada viajante, como em toda cheia.",
     "introVariants": {
-      "knottedRope": "No Rio Vacarme, as chuvas engrossaram a correnteza. No vau de seixos por onde você pretendia atravessar, uma corda esticada entre duas estacas bloqueia a entrada, e um bando de bandidos descido do Bosque Uivante monta guarda. Sentado numa pedra chata, o chefe cobra um pedágio de cada viajante, como em toda cheia. No meio, a corda tem um nó grande, onde você a tinha arrebentado."
+      "knottedRope": "Você pretendia atravessar o Rio Vacarme por um vau de seixos, mas as chuvas engrossaram a correnteza. Uma corda esticada entre duas estacas bloqueia a entrada do vau, e um bando de bandidos descido do Bosque Uivante monta guarda. Sentado numa pedra chata, o chefe cobra um pedágio de cada viajante, como em toda cheia. No meio, a corda tem um nó grande, onde você a tinha arrebentado."
     },
     "possibilities": {
       "end": {
@@ -6225,7 +6227,7 @@
     }
   },
   "92": {
-    "text": "Em Cidade forte, você empurra a porta da Caneca Sangrenta, onde o ar cheira a cerveja e tabaco. Entre os troféus de monstros que cobrem as paredes, uma cabeça de troll reina acima do balcão. Dois velhos caçadores disputam a honra de ter abatido o bicho, uma briga bem conhecida dos fregueses. O tom sobe, um banquinho atravessa o salão, e a pancadaria se espalha.",
+    "text": "O ar cheira a cerveja e tabaco quando você empurra a porta da Caneca Sangrenta, na Cidade forte. Entre os troféus de monstros que cobrem as paredes, uma cabeça de troll reina acima do balcão. Dois velhos caçadores disputam a honra de ter abatido o bicho, uma briga bem conhecida dos fregueses. O tom sobe, um banquinho atravessa o salão, e a pancadaria se espalha.",
     "possibilities": {
       "join": {
         "text": "Entrar na pancadaria.",
@@ -6291,7 +6293,7 @@
           "1": "Você dá meia-volta e retorna à rua, deixando a Caneca Sangrenta com a sua barulheira.",
           "2": "Diante da pousada, você dá com Gorim, o Quebra-Ferro, o sucateiro da cidade, que espera o fim da briga com a carroça. Ele explica, rindo, que compra do estalajadeiro os banquinhos quebrados e as canecas amassadas. Você ajuda a carregar os primeiros destroços, e ele deixa com você uns pedaços de metal.",
           "3": "Você vai em direção à porta, mas não chega rápido o bastante: uma caneca arremessada pelo salão acerta a sua têmpora. Você sai cambaleando.",
-          "4": "A caminho da porta, você abaixa a cabeça para desviar de uma caneca. Ela passa raspando e respinga cerveja em você. Você sai com a roupa encharcada, mas sem um arranhão.",
+          "4": "A caminho da porta, você abaixa a cabeça para desviar de uma caneca. Ela passa raspando e respinga cerveja em você. Você sai com a roupa um pouco molhada, mas sem um arranhão.",
           "5": "Uma caneca atravessa o salão bem na sua direção. Você a apanha no ar, coloca numa mesa e sai sem olhar para trás.",
           "6": "Na porta, você cruza com o estalajadeiro, que reconhece você: um viajante contou a ele que você pagou a sua refeição. Ele pede desculpas pela barulheira e passa para a sua mão um saquinho de pretzels para você esperar lá fora.",
           "7": "Na porta, um freguês reconhece você: um amigo contou a ele como você levou a bolsa dele. O homem tapa a própria bolsa com a mão e se afasta para deixar você sair.",
@@ -6311,9 +6313,9 @@
     }
   },
   "93": {
-    "text": "Na praça principal de Claire de Ville, em frente à Bolsa, um jovem bardo afina o alaúde no meio dos passantes. Por algumas moedas, ele transforma em canção as façanhas dos viajantes, e a multidão para de bom grado para julgar se o herói cantado se parece com quem pagou. Ele nota você e propõe fazer de você o próximo herói.",
+    "text": "Algumas notas de alaúde fazem você virar a cabeça na praça principal de Claire de Ville. Em frente à Bolsa, um jovem bardo afina o instrumento no meio dos passantes. Por algumas moedas, ele transforma em canção as façanhas dos viajantes, e a multidão para de bom grado para julgar se o herói cantado se parece com quem pagou. Ele nota você e propõe fazer de você o próximo herói.",
     "introVariants": {
-      "ballad": "Na praça principal de Claire de Ville, em frente à Bolsa, um jovem bardo afina o alaúde no meio dos passantes. Por algumas moedas, ele transforma em canção as façanhas dos viajantes, e a multidão para de bom grado para julgar se o herói cantado se parece com quem pagou. Ele reconhece você e se prepara para entoar a balada que você ditou."
+      "ballad": "Algumas notas de alaúde fazem você virar a cabeça na praça principal de Claire de Ville. Em frente à Bolsa, um jovem bardo afina o instrumento no meio dos passantes. Por algumas moedas, ele transforma em canção as façanhas dos viajantes, e a multidão para de bom grado para julgar se o herói cantado se parece com quem pagou. Ele reconhece você e se prepara para entoar a balada que você ditou."
     },
     "possibilities": {
       "pay": {
@@ -6381,7 +6383,7 @@
     }
   },
   "94": {
-    "text": "No Caminho dos Lobos, a trilha acompanha o Vacarme ao pé de um barranco coberto de faias. Um uivo se ergue atrás de você, outro responde à frente. Vultos cinzentos deslizam entre os troncos: a alcateia que vive nas tocas do barranco cercou você e vai empurrando você, passo a passo, para a margem escorregadia, onde o rio ruge.",
+    "text": "Um uivo se ergue atrás de você, no Caminho dos Lobos, e outro responde à frente. A trilha acompanha aqui o Vacarme, ao pé de um barranco coberto de faias. Vultos cinzentos deslizam entre os troncos: a alcateia que vive nas tocas do barranco cercou você e vai empurrando você, passo a passo, para a margem escorregadia, onde o rio ruge.",
     "possibilities": {
       "face": {
         "text": "Enfrentar a alcateia.",
@@ -6529,7 +6531,7 @@
     }
   },
   "97": {
-    "text": "Na Rua Principal, um cavaleiro de armadura negra espera na sela em meio ao velho calçamento de pedras lascadas, como faz em certos dias. Seu escudo negro, sem brasão, está pendurado em uma velha lança quebrada, cravada à beira do caminho: quem bater nele o desafia para um duelo. Atrás dele, uma árvore morta carrega uma dezena de escudos amassados, os dos adversários que ele venceu.",
+    "text": "Você diminui o passo: um cavaleiro de armadura negra espera na sela sobre o velho calçamento de pedras lascadas da Rua Principal, perto de algumas ruínas, como faz em certos dias. Seu escudo negro, sem brasão, está pendurado em uma lança quebrada, cravada à beira do caminho: quem bater nele o desafia para um duelo. Atrás dele, uma árvore morta carrega uma dezena de escudos amassados, os dos adversários que ele venceu.",
     "possibilities": {
       "strike": {
         "text": "Bater no escudo dele.",
@@ -6547,7 +6549,7 @@
           "10": "Você bate no escudo negro. O cavaleiro avalia você longamente: falam de você nas pousadas, tanto quanto dele. Ele desce do cavalo, pega o escudo e saúda você com a espada. Na primeira troca de golpes, você entende que ele costuma se conter, e que hoje não vai se conter.",
           "11": "Você bate no escudo negro, mas o cavaleiro vê as suas pernas tremendo. Ele recusa o duelo: vencer um adversário exausto não lhe traria honra nenhuma. Ele faz você se sentar encostado na árvore morta, oferece o cantil e deixa você recuperar as forças por mais tempo do que o previsto, antes de mandar você de volta à estrada.",
           "12": "Você bate no escudo negro, mas o cavaleiro não se mexe. Ele ouviu falar dos seus roubos nas estradas e não cruza espadas com quem assalta viajantes. Ele aponta a lança para o fim da rua até você retomar o seu caminho.",
-          "13": "Você bate no escudo negro, e a sua mascote rosna ao mesmo tempo. O cavalo do cavaleiro empina, mas ele o domina com uma só mão, sem perder os estribos. Depois cai na gargalhada e recusa o duelo: não vai lutar com um bicho desses no meio das pernas. Ele acena e deixa você passar."
+          "13": "Você bate no escudo negro, e a sua mascote rosna ao mesmo tempo. O cavalo do cavaleiro empina, mas ele o domina com uma só mão, sem cair da sela. Depois cai na gargalhada e recusa o duelo: não vai lutar com um bicho desses no meio das pernas. Ele acena e deixa você passar."
         },
         "fights": {
           "9": {

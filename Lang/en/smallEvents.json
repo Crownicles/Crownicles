@@ -820,7 +820,7 @@
             "As you retrace your steps, you begin to regret the time you wasted waiting for this preparation. You lose **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
-            "Once the potion is finished, you decide to take a sip. Immediately, you are transported through an intense hallucination. Your future doesn't look too promising... {emote:effects.scared}",
+            "Once the potion is finished, you decide to take a sip. Immediately, the cauldron starts showing you your future. It doesn't look too promising... {emote:effects.scared}",
             "No sooner is the formula spoken than you are tasting the liquid. Seized by a panic attack, you soon regret your choice. {emote:effects.scared}"
           ],
           "drunk": [

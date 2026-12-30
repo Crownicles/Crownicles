@@ -820,7 +820,7 @@
             "En retournant sur vos pas, vous commencez à regretter le temps perdu à attendre cette préparation. Vous perdez **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
-            "Une fois la potion terminée, vous décidez de boire une petite gorgée. Immédiatement, vous êtes transporté à travers une intense hallucination. Votre futur ne semble pas très prometteur... {emote:effects.scared}",
+            "Une fois la potion terminée, vous décidez de boire une petite gorgée. Immédiatement, le chaudron se met à vous montrer votre avenir. Il ne semble pas très prometteur... {emote:effects.scared}",
             "À peine la formule prononcée, vous goûtez déjà le liquide. Pris d'une crise de panique, vous n'êtes pas long à regretter votre choix. {emote:effects.scared}"
           ],
           "drunk": [

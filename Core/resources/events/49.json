@@ -5,7 +5,8 @@
         "0": {
           "requirements": {
             "excludedPetTypeIds": [
-              86
+              86,
+              104
             ],
             "cookingLevel": {
               "max": 30
@@ -16,7 +17,8 @@
         "1": {
           "requirements": {
             "excludedPetTypeIds": [
-              86
+              86,
+              104
             ]
           },
           "effect": "occupied",
@@ -26,7 +28,8 @@
         "2": {
           "requirements": {
             "excludedPetTypeIds": [
-              86
+              86,
+              104
             ]
           },
           "health": -3
@@ -34,7 +37,8 @@
         "3": {
           "requirements": {
             "excludedPetTypeIds": [
-              86
+              86,
+              104
             ]
           },
           "effect": "occupied",
@@ -44,7 +48,8 @@
         "4": {
           "requirements": {
             "excludedPetTypeIds": [
-              86
+              86,
+              104
             ],
             "cookingLevel": {
               "min": 70
@@ -58,7 +63,8 @@
           "requirements": {
             "excludedPetTypeIds": [
               9,
-              86
+              86,
+              104
             ],
             "petTags": [
               "keenNose"
@@ -80,12 +86,21 @@
         "7": {
           "requirements": {
             "excludedPetTypeIds": [
-              86
+              86,
+              104
             ],
             "attack": {
               "min": 700
             }
           }
+        },
+        "8": {
+          "requirements": {
+            "validPetTypeIds": [
+              104
+            ]
+          },
+          "petLove": 1
         }
       }
     },
@@ -230,7 +245,8 @@
             "validPetTypeIds": [
               80,
               81,
-              86
+              86,
+              104
             ]
           },
           "effect": "occupied",
@@ -249,6 +265,13 @@
             ]
           },
           "petLove": 1
+        },
+        "15": {
+          "requirements": {
+            "validPetTypeIds": [
+              104
+            ]
+          }
         }
       }
     },
@@ -259,13 +282,9 @@
         },
         "1": {
           "effect": "occupied",
-          "lostTime": 15
-        },
-        "2": {
-          "effect": "occupied",
           "lostTime": 60
         },
-        "3": {
+        "2": {
           "consumeMaterials": {
             "ids": [
               54
@@ -273,7 +292,7 @@
             "quantity": 1
           }
         },
-        "4": {
+        "3": {
           "requirements": {
             "karma": {
               "min": -29
@@ -281,17 +300,27 @@
           },
           "karma": 2
         },
-        "5": {
+        "4": {
           "requirements": {
             "karma": {
               "max": -30
             }
           }
         },
+        "5": {
+          "requirements": {
+            "hasPet": false
+          },
+          "givePet": {
+            "petIds": [
+              104
+            ]
+          }
+        },
         "6": {
-          "mapTypesDestination": [
-            "ci"
-          ]
+          "requirements": {
+            "hasPet": true
+          }
         },
         "7": {
           "requirements": {

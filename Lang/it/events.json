@@ -1,6 +1,6 @@
 {
   "1": {
-    "text": "Nella penombra della Foresta del Vecchio, una grande quercia sradicata si è abbattuta di traverso sul sentiero. La sua chioma forma un muro di rami spezzati, troppo alto e troppo fitto per scavalcarlo, e la terra ancora fresca sulle radici mostra che è caduta da poco.",
+    "text": "Seguite un sentiero nella penombra della Foresta del Vecchio, finché una grande quercia sradicata non vi sbarra il passaggio. La sua chioma forma un muro di rami spezzati, troppo alto e troppo fitto per scavalcarlo, e la terra ancora fresca sulle radici mostra che è caduta da poco.",
     "possibilities": {
       "cutTree": {
         "text": "Liberare il passaggio.",
@@ -38,7 +38,7 @@
     }
   },
   "10": {
-    "text": "In riva al Lago Miraggio, alcune famiglie fanno un picnic vicino alle canne. In fondo a un vecchio pontile, un pescatore lotta con la sua canna: un pesce enorme ha abboccato, e la lenza tira così forte che per poco non finisce in acqua.",
+    "text": "Dei grandi spruzzi attirano il vostro sguardo vicino alle canne del Lago Miraggio, dove alcune famiglie fanno un picnic. In fondo a un vecchio pontile, un pescatore lotta con la sua canna: un pesce enorme ha abboccato, e la lenza tira così forte che per poco non finisce in acqua.",
     "possibilities": {
       "help": {
         "text": "Aiutare il pescatore.",
@@ -108,7 +108,7 @@
     }
   },
   "11": {
-    "text": "Al limitare del Bosco Urlante, dove i briganti si nascondono nelle grotte delle colline, una donna incappucciata vi avvicina. Vi sconsiglia il sentiero principale e vi indica una via a ovest, più breve e più sicura secondo lei. Parla in fretta ed evita il vostro sguardo.",
+    "text": "Una donna incappucciata vi si avvicina al limitare del Bosco Urlante, dove i briganti si nascondono nelle grotte delle colline. Vi sconsiglia il sentiero principale e vi indica una via a ovest, più breve e più sicura secondo lei. Parla in fretta ed evita il vostro sguardo.",
     "possibilities": {
       "followHint": {
         "text": "Seguire il consiglio della sconosciuta.",
@@ -379,7 +379,7 @@
     }
   },
   "15": {
-    "text": "In un vicolo di Claire de Ville, spingete la porta di una piccola bottega. Alcuni uomini chiacchierano tranquilli tra banchi di armi usate e gioielli vistosi. Sul bancone, la cassa è rimasta socchiusa. Al vostro ingresso tacciono e vi soppesano con lo sguardo.",
+    "text": "Spingete la porta di una piccola bottega, in un vicolo di Claire de Ville. All'interno, alcuni uomini chiacchierano tranquilli tra banchi di armi usate e gioielli vistosi. Sul bancone, la cassa è rimasta socchiusa. Al vostro ingresso tacciono e vi soppesano con lo sguardo.",
     "possibilities": {
       "trade": {
         "text": "Commerciare con loro.",
@@ -495,7 +495,7 @@
     }
   },
   "17": {
-    "text": "Sulla Strada Maestra, che aggira il Monte Celestrum da nord, la fame vi costringe a fermarvi. Un grande albero si piega sotto frutti dorati, funghi ed erbe selvatiche crescono ai suoi piedi, tracce di selvaggina segnano il fango, e degli accampamenti di briganti, per ora deserti, costeggiano la strada.",
+    "text": "La fame vi costringe a fermarvi sulla Strada Maestra, a nord del Monte Celestrum. Un grande albero si piega sotto frutti dorati, funghi ed erbe selvatiche crescono ai suoi piedi, tracce di selvaggina segnano il fango, e degli accampamenti di briganti, per ora deserti, costeggiano la strada.",
     "possibilities": {
       "fruits": {
         "text": "Arrampicarsi sull'albero dai frutti dorati.",
@@ -592,7 +592,7 @@
     }
   },
   "18": {
-    "text": "Alla svolta di un vicolo di Mergagnan, un pezzo di palizzata giace sul selciato. Dietro, muri a mezza altezza scompaiono sotto impalcature che cigolano al vento del largo. Sulla palizzata, un avviso sbiadito reclama il saldo dei debiti del barone Almerac, morto prima di aver finito il suo mercato del pesce. In fondo, dalla porta aperta di una baracca, si scorgono dei registri su un tavolo.",
+    "text": "Un pezzo di palizzata caduto sul selciato vi ferma in un vicolo di Mergagnan. Dietro, muri a mezza altezza scompaiono sotto impalcature che cigolano al vento del largo. Sulla palizzata, un avviso sbiadito reclama il saldo dei debiti del barone Almerac, morto prima di aver finito il suo mercato del pesce. In fondo, dalla porta aperta di una baracca, si scorgono dei registri su un tavolo.",
     "possibilities": {
       "searchScaffolding": {
         "text": "Salire sulle impalcature.",
@@ -646,7 +646,7 @@
     }
   },
   "19": {
-    "text": "Al Crocevia del destino, dove si incontrano le grandi strade dell'ovest, una volpe giace ai piedi del cartello indicatore. Sembra morta da poco: niente sangue, nessuna ferita, solo qualche mosca. Da giorni mangiate male, e la pancia comincia a brontolare.",
+    "text": "Da giorni mangiate male, e la pancia vi brontola quando arrivate al Crocevia del destino, dove si incontrano le grandi strade dell'ovest. Una volpe giace ai piedi del cartello indicatore. Sembra morta da poco: niente sangue, nessuna ferita, solo qualche mosca.",
     "possibilities": {
       "butch": {
         "text": "Scuoiare la volpe per venderne la pelle.",
@@ -717,7 +717,7 @@
     }
   },
   "2": {
-    "text": "Sul selciato dissestato della Strada Principale, un cane smagrito dal pelo maculato sbuca dalle rovine di un vecchio emporio. Vi gira intorno, abbaia, corre verso una locanda crollata, poi torna guaendo. Sembra voglia che lo seguiate!",
+    "text": "Dei latrati vi fermano sul selciato dissestato della Strada Principale: un cane smagrito dal pelo maculato sbuca dalle rovine di un vecchio emporio. Vi gira intorno, corre verso una locanda crollata, poi torna guaendo. Sembra voglia che lo seguiate!",
     "possibilities": {
       "followDog": {
         "text": "Seguire il cane.",
@@ -768,9 +768,9 @@
     }
   },
   "20": {
-    "text": "In un vicolo di Claire de Ville, una guardia cittadina ha messo una donna con le spalle al muro. Le strappa il borsello adducendo una tassa non pagata. Lei protesta di aver già pagato, ma i passanti preferiscono guardare altrove.",
+    "text": "Delle voci concitate vi attirano all'imbocco di un vicolo di Claire de Ville. Lì una guardia cittadina ha messo una donna con le spalle al muro. Le strappa il borsello adducendo una tassa non pagata. Lei protesta di aver già pagato, ma i passanti preferiscono guardare altrove.",
     "introVariants": {
-      "newRecruit": "In un vicolo di Claire de Ville, una nuova recluta della guardia ha messo una donna con le spalle al muro, sotto l'avviso di ricerca di un sergente scomparso. La guardia le strappa il borsello adducendo una tassa non pagata. Lei protesta di aver già pagato, ma i passanti preferiscono guardare altrove."
+      "newRecruit": "Delle voci concitate vi attirano all'imbocco di un vicolo di Claire de Ville. Lì una nuova recluta della guardia ha messo una donna con le spalle al muro, sotto l'avviso di ricerca di un sergente scomparso. La guardia le strappa il borsello adducendo una tassa non pagata. Lei protesta di aver già pagato, ma i passanti preferiscono guardare altrove."
     },
     "possibilities": {
       "alert": {
@@ -866,9 +866,9 @@
     }
   },
   "21": {
-    "text": "Su un fianco del Monte Celestrum, il sentiero si ferma sull'orlo di un baratro di cui non si vede il fondo. Lo attraversa un ponte di corde, così stretto che ci si passa solo uno alla volta. Ondeggia al vento, e qua e là mancano delle assi.",
+    "text": "Il sentiero che seguite su un fianco del Monte Celestrum si interrompe di colpo, sull'orlo di un baratro di cui non si vede il fondo. Lo attraversa un ponte di corde, così stretto che ci si passa solo uno alla volta. Ondeggia al vento, e qua e là mancano delle assi.",
     "introVariants": {
-      "newRope": "Su un fianco del Monte Celestrum, il sentiero si ferma sull'orlo di un baratro di cui non si vede il fondo. Lo attraversa un ponte di corde, così stretto che ci si passa solo uno alla volta. Ondeggia al vento, e qua e là mancano delle assi. La vostra corda è ancora tesa da un capo all'altro, lungo il vecchio corrimano."
+      "newRope": "Il sentiero che seguite su un fianco del Monte Celestrum si interrompe di colpo, sull'orlo di un baratro di cui non si vede il fondo. Lo attraversa un ponte di corde, così stretto che ci si passa solo uno alla volta. Ondeggia al vento, e qua e là mancano delle assi. La vostra corda è ancora tesa da un capo all'altro, lungo il vecchio corrimano."
     },
     "possibilities": {
       "crossBridge": {
@@ -920,9 +920,9 @@
     }
   },
   "22": {
-    "text": "La strada maestra della Culla costeggia un frutteto, dietro una siepe bassa. Il melo più vicino, i cui rami sporgono sulla strada, si piega sotto mele ben rosse, e molte già coprono l'erba. Più in là, appollaiato su una scala, il fattore riempie le ceste, di spalle.",
+    "text": "Costeggiate un frutteto cinto da una siepe bassa, sulla strada maestra della Culla. Il melo più vicino, i cui rami sporgono sulla strada, si piega sotto mele ben rosse, e molte già coprono l'erba. Più in là, appollaiato su una scala, il fattore riempie le ceste, di spalle.",
     "introVariants": {
-      "warningSign": "La strada maestra della Culla costeggia un frutteto, dietro una siepe bassa. Il melo più vicino, i cui rami sporgono sulla strada, si piega sotto mele ben rosse, e molte già coprono l'erba. Più in là, appollaiato su una scala, il fattore riempie le ceste, di spalle. Un cartello inchiodato al melo promette botte ai ladri di mele."
+      "warningSign": "Costeggiate un frutteto cinto da una siepe bassa, sulla strada maestra della Culla. Il melo più vicino, i cui rami sporgono sulla strada, si piega sotto mele ben rosse, e molte già coprono l'erba. Più in là, appollaiato su una scala, il fattore riempie le ceste, di spalle. Un cartello inchiodato al melo promette botte ai ladri di mele."
     },
     "possibilities": {
       "buy": {
@@ -977,9 +977,9 @@
     }
   },
   "23": {
-    "text": "Su un sentiero del Bosco Urlante, un carro dal telone colorato sbarra la strada, con una ruota rotta in un solco. Intorno, una mezza dozzina di individui cenciosi, con la spada alla cintura e coperti di bende macchiate di rosso, si sfiancano a sollevarlo. Sembrano briganti scesi dalle grotte delle colline.",
+    "text": "Un carro dal telone colorato vi sbarra la strada su un sentiero del Bosco Urlante, con una ruota rotta in un solco. Intorno, una mezza dozzina di individui cenciosi, con la spada alla cintura e coperti di bende macchiate di rosso, si sfiancano a sollevarlo. Sembrano briganti scesi dalle grotte delle colline.",
     "introVariants": {
-      "portrait": "Su un sentiero del Bosco Urlante, un carro dal telone colorato sbarra la strada, con una ruota rotta in un solco. Intorno, una mezza dozzina di individui cenciosi, con la spada alla cintura e coperti di bende macchiate di rosso, si sfiancano a sollevarlo. Sembrano briganti scesi dalle grotte delle colline. Sul telone è dipinta una figura in viaggio che vi somiglia, con una ruota in mano."
+      "portrait": "Un carro dal telone colorato vi sbarra la strada su un sentiero del Bosco Urlante, con una ruota rotta in un solco. Intorno, una mezza dozzina di individui cenciosi, con la spada alla cintura e coperti di bende macchiate di rosso, si sfiancano a sollevarlo. Sembrano briganti scesi dalle grotte delle colline. Sul telone è dipinta una figura in viaggio che vi somiglia, con una ruota in mano."
     },
     "possibilities": {
       "end": {
@@ -1108,7 +1108,7 @@
     }
   },
   "25": {
-    "text": "Al Crocevia del destino, il grande incrocio a ovest del Monte Celestrum, l'erba è calpestata e coperta di armi spezzate. Dei mercenari con la fascia rossa al braccio vi hanno appena respinto una banda di briganti. È tornata la calma, e i soldati della compagnia rigirano i corpi uno a uno in cerca di superstiti.",
+    "text": "Rallentate arrivando al Crocevia del destino: l'erba dell'incrocio è calpestata e coperta di armi spezzate. Dei mercenari con la fascia rossa al braccio vi hanno appena respinto una banda di briganti. È tornata la calma, e i soldati della compagnia rigirano i corpi uno a uno in cerca di superstiti.",
     "possibilities": {
       "dontHelp": {
         "text": "Non aiutarli.",
@@ -1172,7 +1172,7 @@
     }
   },
   "26": {
-    "text": "A Ville Forte, ai piedi dei bastioni crollati, gli abitanti del villaggio hanno eretto una forca di legno dipinto. Per qualche moneta, mettono di nuovo in scena davanti ai viaggiatori l'impiccagione del traditore che aprì le porte della città durante la Guerra degli Eredi. Sul palco, un contadino imbrattato di fuliggine aspetta, con un cappio ben lento al collo, mentre un banditore invita i passanti a smascherare i suoi complici.",
+    "text": "Un banditore vi chiama ai piedi dei bastioni crollati di Ville Forte, dove si erge una forca di legno dipinto. Per qualche moneta, gli abitanti del villaggio mettono di nuovo in scena l'impiccagione del traditore che aprì le porte della città durante la Guerra degli Eredi. Sul palco, un contadino imbrattato di fuliggine aspetta, con un cappio ben lento al collo, e il banditore invita a smascherare i suoi complici.",
     "possibilities": {
       "goAway": {
         "text": "Allontanarsi dalla forca.",
@@ -1233,7 +1233,7 @@
     }
   },
   "27": {
-    "text": "Sulla piazza del Villaggio Coco, all'ombra delle palme da cocco, si erge un vecchio pozzo, con il secchio appeso a un verricello. I nobili della Vallata dei re vi gettano monete perché l'oasi non si prosciughi mai, e nessuno al villaggio oserebbe ripescarle. Chini sulla vera, scorgete sul fondo, sotto l'acqua limpida, un piccolo oggetto che luccica più forte delle monete.",
+    "text": "Vi chinate sulla vera di un vecchio pozzo, con il secchio appeso a un verricello, all'ombra delle palme da cocco della piazza del Villaggio Coco. I nobili della Vallata dei re gettano monete in questo pozzo perché l'oasi non si prosciughi mai, e nessuno al villaggio oserebbe ripescarle. Sul fondo, sotto l'acqua limpida, un piccolo oggetto luccica più forte delle monete.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1294,9 +1294,9 @@
     }
   },
   "28": {
-    "text": "Sulla Strada Paludosa, delle assi posate sul fango formano l'unico passaggio asciutto. Dall'alto di un poggio, il capo di un gruppo di Annunciatori grida che uno dei Colossi, le bestie giganti addormentate sulle isole al largo, un giorno si sveglierà per davvero. Uno dei suoi compagni scende fino alle assi e vi invita a unirvi alla loro causa.",
+    "text": "Avanzate su delle assi posate direttamente sul fango, l'unico passaggio asciutto della Strada Paludosa. Dall'alto di un poggio, il capo di un gruppo di Annunciatori grida che uno dei Colossi, le bestie giganti addormentate sulle isole al largo, un giorno si sveglierà per davvero. Uno dei suoi compagni scende fino alle assi e vi invita a unirvi alla loro causa.",
     "introVariants": {
-      "amulet": "Sulla Strada Paludosa, delle assi posate sul fango formano l'unico passaggio asciutto. Dall'alto di un poggio, il capo di un gruppo di Annunciatori grida che uno dei Colossi, le bestie giganti addormentate sulle isole al largo, un giorno si sveglierà per davvero. Uno dei suoi compagni scende fino alle assi, indica l'amuleto al vostro collo e vi invita a salire con gli altri."
+      "amulet": "Avanzate su delle assi posate direttamente sul fango, l'unico passaggio asciutto della Strada Paludosa. Dall'alto di un poggio, il capo di un gruppo di Annunciatori grida che uno dei Colossi, le bestie giganti addormentate sulle isole al largo, un giorno si sveglierà per davvero. Uno dei suoi compagni scende fino alle assi, indica l'amuleto al vostro collo e vi invita a salire con gli altri."
     },
     "possibilities": {
       "accept": {
@@ -1351,7 +1351,7 @@
     }
   },
   "29": {
-    "text": "Sulla Duna, il vento caldo della Vallata dei re vi brucia il viso, e la sabbia rimanda il calore del sole. A metà di una salita, le gambe si fanno pesanti, e dovete fermarvi. In basso il mare scintilla, e la borraccia è vuota da un pezzo. Un po' più avanti, in cima a un crinale, una palma piegata dal vento offre l'unica ombra in vista.",
+    "text": "Le gambe vi si fanno pesanti a metà di una salita sulla Duna, e dovete fermarvi. Il vento caldo della Vallata dei re vi brucia il viso, e la sabbia rimanda il calore del sole. In basso il mare scintilla, e la borraccia è vuota da un pezzo. Un po' più avanti, in cima a un crinale, una palma piegata dal vento offre l'unica ombra in vista.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1413,7 +1413,7 @@
     }
   },
   "3": {
-    "text": "Sulla Strada delle Meraviglie, tra le bancarelle degli ambulanti e le botteghe in rovina, il vostro piede urta un piccolo cofanetto mezzo sepolto nella sabbia. Le sue guarnizioni di ferro sono arrugginite, e un pesante lucchetto lo tiene chiuso.",
+    "text": "Il vostro piede urta qualcosa di duro. Tra le bancarelle degli ambulanti e le botteghe in rovina della Strada delle Meraviglie, un piccolo cofanetto è mezzo sepolto nella sabbia. Le sue guarnizioni di ferro sono arrugginite, e un pesante lucchetto lo tiene chiuso.",
     "possibilities": {
       "abandon": {
         "text": "Lasciare il cofanetto.",
@@ -1468,7 +1468,7 @@
     }
   },
   "30": {
-    "text": "Sulla Strada dei Lupi, sopra le rive scivolose del Baccano, si erge il castello del Duca Benatis, circondato dalle sue piantagioni di banane. Il duca vi festeggia i suoi 21 anni, come ogni anno. All'ingresso, una guardia vi fa cenno: sono tutti invitati, e il banchetto è servito.",
+    "text": "Una guardia vi fa cenno dall'ingresso di un castello che domina la Strada dei Lupi e le rive scivolose del Baccano. Il Duca Benatis vi festeggia i suoi 21 anni, come ogni anno, in mezzo alle sue piantagioni di banane: sono tutti invitati, e il banchetto è servito.",
     "possibilities": {
       "duke": {
         "text": "Andare a trovare il duca.",
@@ -1531,7 +1531,7 @@
     }
   },
   "31": {
-    "text": "La Strada del Dedalo serpeggia tra vecchi muretti invasi dai cespugli, resti di un labirinto dimenticato. In lontananza, alle vostre spalle, sale un rumore di galoppo. Vi voltate: un cavaliere in armatura nera sbuca dalla curva che avete appena superato, lanciato a tutta velocità. Il suo scudo, nero anch'esso, non porta alcuno stemma.",
+    "text": "Un rumore di galoppo sale in lontananza, alle vostre spalle, sulla Strada del Dedalo, che serpeggia tra vecchi muretti invasi dai cespugli, resti di un labirinto dimenticato. Vi voltate: un cavaliere in armatura nera sbuca dalla curva che avete appena superato, lanciato a tutta velocità. Il suo scudo, nero anch'esso, non porta alcuno stemma.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1592,7 +1592,7 @@
     }
   },
   "32": {
-    "text": "Nella Foresta del Vecchio, il grido di un uomo vi fa lasciare il sentiero. Dietro i cespugli, in una piccola radura, un viaggiatore giace accanto a un riparo di rami e a un fuoco spento, con la coscia insanguinata, incapace di rialzarsi. Con un filo di voce vi spiega che si è perso da giorni e che un cinghiale lo ha appena caricato. La sua borsa da viaggio, ben piena, è appoggiata al riparo.",
+    "text": "Il grido di un uomo vi fa lasciare il sentiero, nel cuore della Foresta del Vecchio. Dietro i cespugli, in una piccola radura, un viaggiatore giace accanto a un riparo di rami e a un fuoco spento, con la coscia insanguinata, incapace di rialzarsi. Con un filo di voce vi spiega che si è perso da giorni e che un cinghiale lo ha appena caricato. La sua borsa da viaggio, ben piena, è appoggiata al riparo.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1658,7 +1658,7 @@
     }
   },
   "33": {
-    "text": "Lungo la Strada di campagna, ogni fattoria festeggia a turno la fine di un raccolto, e l'usanza vuole che si inviti a tavola chiunque passi per la via. Oggi, nel cortile di una fattoria, lunghe tavolate si piegano sotto il pane, gli arrosti e le brocche di sidro, mentre un violinista fa ballare i commensali. Dal portone spalancato vi fanno segno di entrare.",
+    "text": "Un'aria di violino vi giunge da una fattoria della Strada di campagna. Qui ogni fattoria festeggia a turno la fine di un raccolto, e l'usanza vuole che si inviti a tavola chiunque passi per la via. Nel cortile, lunghe tavolate si piegano sotto il pane, gli arrosti e le brocche di sidro, mentre un violinista fa ballare i commensali. Dal portone spalancato vi fanno segno di entrare.",
     "possibilities": {
       "chat": {
         "text": "Chiacchierare con i commensali.",
@@ -1755,7 +1755,7 @@
     }
   },
   "34": {
-    "text": "All'ingresso del Villaggio Coco, sotto una tettoia di foglie di palma, gli abitanti accolgono i viaggiatori. L'usanza dell'oasi vuole che si offra loro un piccolo dono, perché lodino per le strade il villaggio e le sue noci di cocco. Seduta accanto al baule dei doni, riempito dai mercanti di noci, una vecchia vi porge una borraccia di acqua fresca e vi chiede che cosa vi farebbe piacere.",
+    "text": "Una vecchia vi porge una borraccia di acqua fresca all'ingresso del Villaggio Coco, sotto la tettoia di foglie di palma dove gli abitanti accolgono i viaggiatori. L'usanza dell'oasi vuole che si offra loro un piccolo dono, perché lodino per le strade il villaggio e le sue noci di cocco. Seduta accanto al baule dei doni, riempito dai mercanti di noci, vi chiede che cosa vi farebbe piacere.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1835,7 +1835,7 @@
     }
   },
   "35": {
-    "text": "A Mergagnan entrate nella locanda Au Coin du Feu, piena di marinai e pescatori. Dietro il bancone, il locandiere allinea boccali di intrugli di sua invenzione, al rum, alle alghe o alle erbe dei giardini della città. I clienti abituali non li toccano più. Appena vi scorge, vi fa segno di avvicinarvi: cerca qualcuno che assaggi le sue nuove bevande.",
+    "text": "Entrate nella locanda Au Coin du Feu di Mergagnan, piena di marinai e pescatori. Dietro il bancone, il locandiere allinea boccali di intrugli di sua invenzione, al rum, alle alghe o alle erbe dei giardini della città. I clienti abituali non li toccano più. Appena vi scorge, vi fa segno di avvicinarvi: cerca qualcuno che assaggi le sue nuove bevande.",
     "possibilities": {
       "test": {
         "text": "Fare da cavia.",
@@ -1909,7 +1909,7 @@
     }
   },
   "36": {
-    "text": "Sulla piazza di Boug-Coton, di fronte alla lussuosa Locanda del Signore, un vecchio artigiano tiene una piccola gioielleria. Si viene da lontano per le sue collane. Dalla porta aperta lo vedete chino sul banco da lavoro, con la cassa a portata di mano. Un passante vi dice che, in questo villaggio tranquillo, si apre volentieri la porta ai viaggiatori.",
+    "text": "Si viene da lontano per le collane del vecchio artigiano di Boug-Coton, e voi passate proprio davanti alla sua piccola gioielleria, sulla piazza, di fronte alla lussuosa Locanda del Signore. Dalla porta aperta lo vedete chino sul banco da lavoro, con la cassa a portata di mano. Un passante vi dice che, in questo villaggio tranquillo, si apre volentieri la porta ai viaggiatori.",
     "possibilities": {
       "goInn": {
         "text": "Chiedere ospitalità a un abitante.",
@@ -1945,7 +1945,7 @@
         "text": "Derubare il gioielliere.",
         "outcomes": {
           "0": "Aspettate che il vecchio passi nel retrobottega. La piazza è tranquilla, e nessuno vi guarda. Svuotate la cassa in pochi gesti e lasciate Boug-Coton senza far rumore.",
-          "1": "Approfittate del momento in cui il gioielliere passa nel retrobottega per infilare la mano nella cassa. Ma dal retro esce un mercenario: il gioielliere lo paga per sorvegliare la bottega. Vi tramortisce con un colpo secco e vi chiude in cantina, dove il gioielliere vi lascia per ore per farvi passare la voglia di riprovarci. Ne uscite a mani vuote.",
+          "1": "Approfittate del momento in cui il gioielliere passa nel retrobottega per infilare la mano nella cassa. Ma dal retro esce un mercenario: il gioielliere lo paga per sorvegliare la bottega. Vi tramortisce con un colpo secco e vi chiude in cantina, dove il vecchio vi lascia per ore per farvi passare la voglia di riprovarci. Ne uscite a mani vuote.",
           "2": "Arraffate la cassa sotto il naso del gioielliere e filate via. Il mercenario che lui paga per sorvegliare la bottega sbuca dal retrobottega, ma avete già attraversato la piazza, e il villaggio con lei.",
           "3": "Afferrate la cassa, ma un mercenario sbuca dal retrobottega: il gioielliere lo paga per sorvegliare la bottega. Mollate tutto e scappate, ma andate a sbattere contro lo stipite della porta. Gli sfuggite per un pelo e lasciate il villaggio, con la testa che gira e a mani vuote.",
           "4": "Afferrate la cassa, ma un mercenario sbuca dal retrobottega: il gioielliere lo paga per sorvegliare la bottega. Non fate tre passi che vi acciuffa per il colletto. Vi pianta il pomolo della spada nelle costole, poi vi getta in piazza sotto gli occhi degli abitanti. Vi rialzate piegati in due.",
@@ -1976,7 +1976,7 @@
           "2": "In piazza, le conversazioni si interrompono al vostro passaggio: vi hanno riconosciuti. Davanti alla Locanda del Signore, due nobili infilano il borsellino sotto il mantello. Lasciate Boug-Coton in un silenzio pesante.",
           "3": "All'uscita del villaggio, un carrettiere vi riconosce e vi saluta con calore: dei viaggiatori gli hanno parlato dell'aiuto che avete dato loro. Vi fa salire sul retro del carro per un tratto di strada, e riposate le gambe sui suoi sacchi di grano.",
           "4": "L'apprendista del fabbro molla il mantice vedendovi passare: la vostra aria da veterani lo impressiona. Vi segue fino all'uscita del villaggio facendovi mille domande sui vostri combattimenti, e vi ci vuole un po' per scrollarvelo di dosso.",
-          "5": "Uscendo dal villaggio, un monello vi urta e si scusa ridendo. Sentite la sua mano nel vostro borsellino ben pieno, ma il tempo di voltarvi ed è già fuori portata con una manciata di monete.",
+          "5": "All'uscita del villaggio, un monello vi urta e si scusa ridendo. Sentite la sua mano nel vostro borsellino ben pieno, ma il tempo di voltarvi ed è già fuori portata con una manciata di monete.",
           "6": "Un monello vi urta all'uscita del villaggio, e sentite la sua mano nel vostro borsellino ben pieno. Lo acciuffate prima che svolti l'angolo di una casa. Mogio, vi restituisce tutto e se la batte."
         },
         "timeGains": {
@@ -1994,7 +1994,7 @@
     }
   },
   "37": {
-    "text": "La Strada Rampicante sale a tornanti stretti lungo la scogliera fino a Claire de Ville. Di qui passano i portatori che consegnano ai pescivendoli della città i granchi del Fiume dei Granchi. A metà salita, un acquazzone vi piomba addosso di colpo: l'acqua scorre già a fiotti sul selciato. A due passi, un grosso masso sporgente offre riparo.",
+    "text": "Seguite i tornanti stretti della Strada Rampicante, lungo la scogliera, percorsi dai portatori che consegnano ai pescivendoli di Claire de Ville i granchi del Fiume dei Granchi. A metà salita, un acquazzone vi piomba addosso di colpo: l'acqua scorre già a fiotti sul selciato. A due passi, un grosso masso sporgente offre riparo.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -2063,9 +2063,9 @@
     }
   },
   "38": {
-    "text": "Sul selciato sbrecciato della Strada Principale, il carretto di un mercante ambulante, tirato da un mulo, vi viene incontro sobbalzando. Felice di trovare un cliente, si ferma e scende a mostrarvi sul retro un cesto di cianfrusaglie da poco e un baule di begli oggetti, il tutto preso, a sentir lui, dalle rovine di Ville Forte.",
+    "text": "Il carretto di un mercante ambulante, tirato da un mulo, vi viene incontro sobbalzando sul selciato sbrecciato della Strada Principale. Felice di trovare un cliente, si ferma e scende a mostrarvi sul retro un cesto di cianfrusaglie da poco e un baule di begli oggetti, il tutto preso, a sentir lui, dalle rovine di Ville Forte.",
     "introVariants": {
-      "guard": "Sul selciato sbrecciato della Strada Principale, il carretto di un mercante ambulante, tirato da un mulo, vi viene incontro sobbalzando. Felice di trovare un cliente, si ferma e scende a mostrarvi sul retro un cesto di cianfrusaglie da poco e un baule di begli oggetti, il tutto preso, a sentir lui, dalle rovine di Ville Forte. Si lamenta di un ladro rimasto sconosciuto. Il suo scagnozzo, ingaggiato a Ville Forte, sonnecchia sul sedile."
+      "guard": "Il carretto di un mercante ambulante, tirato da un mulo, vi viene incontro sobbalzando sul selciato sbrecciato della Strada Principale. Felice di trovare un cliente, si ferma e scende a mostrarvi sul retro un cesto di cianfrusaglie da poco e un baule di begli oggetti, il tutto preso, a sentir lui, dalle rovine di Ville Forte. Si lamenta di un ladro rimasto sconosciuto. Il suo scagnozzo, ingaggiato a Ville Forte, sonnecchia sul sedile."
     },
     "possibilities": {
       "buyCheap": {
@@ -2119,7 +2119,7 @@
           "3": "Il mercante rinuncia a vendervi qualcosa e riparte, ma una ruota si incastra subito in una buca del selciato. Lo aiutate a spingere, invano: bisogna scaricare il baule e riempire la buca con pietre piatte, e ci passate più tempo del previsto.",
           "4": "Il mercante rinuncia a vendervi qualcosa e riparte, ma una ruota si incastra subito in una buca del selciato. Sollevate il bordo del pianale mentre lui tira il mulo per le briglie. La ruota esce dalla buca al secondo tentativo. Vi ringrazia con una stretta di mano.",
           "5": "Il mercante rinuncia a vendervi qualcosa e riparte, ma una ruota si incastra subito in una buca del selciato. Senza aiuto, sollevate il fianco del carretto per il bordo del pianale e rimettete la ruota su pietre solide. A bocca aperta, il mercante vi regala una cianfrusaglia del cesto per il disturbo.",
-          "6": "Il mercante rinuncia a vendervi qualcosa e riparte, ma una ruota si incastra subito in una buca del selciato. Piazzate di sbieco davanti alla ruota un'asse presa dalla vostra borsa. Il mulo tira e la ruota risale sull'asse. Contentissimo, il mercante si tiene l'asse, non si sa mai, e in cambio vi offre una cianfrusaglia.",
+          "6": "Il mercante rinuncia a vendervi qualcosa e riparte, ma una ruota si incastra subito in una buca del selciato. Piazzate di sbieco davanti alla ruota un'asse presa dalla vostra borsa. Il mulo tira e la ruota ci risale sopra. Contentissimo, il mercante si tiene l'asse, non si sa mai, e in cambio vi offre una cianfrusaglia.",
           "7": "Il mercante vi riconosce: gli hanno descritto il ladro che spoglia i mercanti di strada. Chiude il baule a chiave, risale sul sedile e lancia il mulo al trotto, voltandosi più volte per assicurarsi che non lo seguiate.",
           "8": "Mentre esitate, il vostro famiglio va a brucare l'erba più in là, sul bordo del selciato. Intenerito, il mercante si dimentica di vendervi qualcosa, e restate un momento tutti e due a guardare le bestie che mangiano.",
           "9": "Mentre esitate, lo scagnozzo si sveglia e reclama la paga. Il mercante si rifiuta di pagare una guardia che russa, i toni si alzano, e l'uomo finisce per saltare giù dal sedile e andarsene a piedi verso Ville Forte, imprecando."
@@ -2147,7 +2147,7 @@
     }
   },
   "39": {
-    "text": "A Mergagnan, al porto dove asciugano le reti, vicino alle barche da pesca, vi avvicina un mercenario di nome Price. Con la spada al fianco e il sorriso seducente, cerca lavoro e vi osserva un po' troppo attentamente.",
+    "text": "Un mercenario di nome Price vi si avvicina sul porto di Mergagnan, tra le reti stese ad asciugare e le barche da pesca. Con la spada al fianco e il sorriso seducente, cerca lavoro e vi osserva un po' troppo attentamente.",
     "possibilities": {
       "convoy": {
         "text": "Pagare la scorta fino alla Strada di campagna.",
@@ -2187,7 +2187,7 @@
           "7": "Price vi afferra il polso nel momento in cui le vostre dita sfiorano il borsellino. Vi lascia, arretra di un passo e sguaina la spada: al porto non si deruba un mercenario senza pagarne il prezzo.",
           "8": "Price vi blocca la mano sul borsellino. Quando vi lascia, vi mettete in guardia invece di scappare. Lui chiama i marinai a vedere quanto vale la sua spada. La sguaina, e i marinai si allargano per fare cerchio attorno a voi.",
           "9": "Price vi sorprende con la mano sul borsellino. Senza le forze per difendervi, non parate nessuno dei suoi colpi, e si ferma solo quando crollate sul selciato. Se ne va con il vostro borsellino. Vi rialzate a fatica tenendovi le costole: anche respirare fa male.",
-          "10": "Aspettate che un mercante venga a parlare di scorte e tariffe con Price. Senza un'armatura che vi tradisca, gli passate alle spalle, sciogliete il cordone del borsellino e arretrate senza un rumore. Sta ancora contrattando quando sparite dietro le reti."
+          "10": "Aspettate che un mercante venga a parlare di scorte e tariffe con Price. Senza un'armatura pesante che vi tradisca, gli passate alle spalle, sciogliete il cordone del borsellino e arretrate senza un rumore. Sta ancora contrattando quando sparite dietro le reti."
         },
         "fights": {
           "7": {
@@ -2270,9 +2270,9 @@
     }
   },
   "40": {
-    "text": "Sotto i grandi abeti della Foresta di Celestrum è buio anche in pieno giorno. Il vostro sentiero passa davanti a una capanna di tronchi. Sulla porta, chiusa da un semplice saliscendi, è inciso a coltello un nome: Xetrix. Più in là tra i tronchi, un vecchio barbuto riempie un cesto di funghi, di spalle: di sicuro l'eremita che vive lì, uscito a raccogliere.",
+    "text": "È buio anche in pieno giorno sotto i grandi abeti della Foresta di Celestrum. Il vostro sentiero passa davanti a una capanna di tronchi. Sulla porta, chiusa da un semplice saliscendi, è inciso a coltello un nome: Xetrix. Più in là tra i tronchi, un vecchio barbuto riempie un cesto di funghi, di spalle: di sicuro l'eremita che vive lì, uscito a raccogliere.",
     "introVariants": {
-      "padlock": "Sotto i grandi abeti della Foresta di Celestrum è buio anche in pieno giorno. Il vostro sentiero passa davanti a una capanna di tronchi. Sulla porta, un grosso lucchetto chiude il saliscendi, sotto un nome inciso a coltello: Xetrix. Più in là tra i tronchi, un vecchio barbuto riempie un cesto di funghi, di spalle: di sicuro l'eremita che vive lì, uscito a raccogliere."
+      "padlock": "È buio anche in pieno giorno sotto i grandi abeti della Foresta di Celestrum. Il vostro sentiero passa davanti a una capanna di tronchi. Sulla porta, un grosso lucchetto chiude il saliscendi, sotto un nome inciso a coltello: Xetrix. Più in là tra i tronchi, un vecchio barbuto riempie un cesto di funghi, di spalle: di sicuro l'eremita che vive lì, uscito a raccogliere."
     },
     "possibilities": {
       "askAdvices": {
@@ -2438,7 +2438,7 @@
     }
   },
   "42": {
-    "text": "Sulla Strada del Dedalo, i muretti di un antico labirinto dimenticato spariscono sotto siepi più alte di un uomo. A una svolta del cammino, una giovane donna sbuca da un varco in quel muro di verde. Parla così in fretta che vi ci vuole un po' per capire: dice di voler cercare un tesoro al centro del labirinto, e vi chiede di accompagnarla.",
+    "text": "Costeggiate siepi più alte di un uomo, sotto le quali spariscono i muretti di un antico labirinto dimenticato. A una svolta della Strada del Dedalo, una giovane donna sbuca da un varco in quel muro di verde. Parla così in fretta che vi ci vuole un po' per capire: dice di voler cercare un tesoro al centro del labirinto, e vi chiede di accompagnarla.",
     "possibilities": {
       "ask": {
         "text": "Chiederle la locanda più vicino.",
@@ -2468,7 +2468,7 @@
         "text": "Fingere di partire e cercare senza di lei.",
         "outcomes": {
           "0": "Fingete di riprendere la strada, poi tornate senza di lei da un altro varco. Frugate a lungo nei corridoi, senza trovare né il tesoro né il centro del labirinto, e finite per arrendervi, a mani vuote.",
-          "1": "Vi congedate dalla giovane, poi tornate di soppiatto a frugare nel labirinto. Un laccio vi prende la caviglia e finite oltre un muretto scorticandovi la spalla. A testa in giù, con le mani a un palmo da terra, vedete le monete cadere dal borsellino chiuso male. Alcuni bracconieri accorrono al rumore, raccolgono il denaro e filano prima che liberiate il piede.",
+          "1": "Vi congedate dalla giovane, poi tornate di soppiatto a frugare nel labirinto. Un laccio vi prende la caviglia e, da un varco nella siepe, finite oltre un muretto scorticandovi la spalla. A testa in giù, con le mani a un palmo da terra, vedete le monete cadere dal borsellino chiuso male. Alcuni bracconieri accorrono al rumore, raccolgono il denaro e filano prima che liberiate il piede.",
           "2": "Fingete di partire e, appena la giovane è sparita, tornate a frugare nel labirinto senza di lei. A una svolta, una pentola sobbolle su un fuocherello, accanto a dei lacci arrotolati: l'accampamento di un bracconiere, andato di sicuro a controllare le trappole. Vi servite una bella scodella di stufato e tornate sul sentiero prima del suo ritorno.",
           "3": "Fingete di partire, poi tornate senza di lei. Agli incroci, dei nastri annodati alle siepi sembrano segnare la via per il centro, e li seguite fino a un vicolo cieco. Tornando sui vostri passi, non trovate più quelli che avete appena superato: qualcuno, vicinissimo, deve averli slegati per far smarrire i viaggiatori. Tornate sul sentiero a memoria, senza aspettare di sapere chi.",
           "4": "Vi allontanate, poi, fuori dalla vista della giovane, tornate a infilarvi nel labirinto senza di lei. Al centro, contro una vecchia fontana asciutta, un orso si alza ringhiando e vi carica. Cercate di respingerlo, ma i suoi artigli vi squarciano il braccio e vi butta a terra: la testa sbatte contro il bordo della vasca. Tornate sul sentiero barcollando, con il braccio insanguinato.",
@@ -2490,7 +2490,7 @@
           "3": "Percorrete i corridoi per un bel po' con la giovane prima di raggiungere il centro: una vecchia fontana asciutta, divorata dai rovi, e nient'altro. Delusa, si siede sul bordo della vasca e divide con voi il pane che aveva portato.",
           "4": "Al centro del labirinto, un orso fruga tra i rovi ai piedi di una vecchia fontana. Si drizza e si avventa su voi due. Vi buttate davanti alla giovane, ma una zampata vi manda a rotolare nella polvere. Vi rialzate insanguinati, la afferrate per la mano e scappate con lei per i corridoi, fino al sentiero.",
           "5": "Al centro del labirinto, un orso fruga tra i rovi ai piedi di una vecchia fontana. Si drizza ringhiando e si avventa su voi due. Afferrate un ramo secco per tenerlo lontano, il tempo che la giovane scappi in un corridoio. Un'artigliata vi graffia il braccio prima che la raggiungiate, e tornate insieme sul sentiero, senza fiato.",
-          "6": "Al centro del labirinto, un orso fruga tra i rovi ai piedi di una vecchia fontana. Quando vi carica, vi piantate davanti alla giovane, con l'arma alzata, e cacciate un grande urlo. L'orso si ferma di botto, poi fa dietrofront e scappa da un varco nelle siepi. Ancora tremante, la giovane vi porge un oggetto della sua borsa per ringraziarvi.",
+          "6": "Al centro del labirinto, un orso fruga tra i rovi ai piedi di una vecchia fontana. Quando vi carica, vi piantate davanti alla giovane, con le braccia alzate, e cacciate un grande urlo. L'orso si ferma di botto, poi fa dietrofront e scappa da un varco nelle siepi. Ancora tremante, la giovane vi porge un oggetto della sua borsa per ringraziarvi.",
           "7": "La giovane vi trascina di incrocio in incrocio, poi sparisce da un varco tra due siepi. Due uomini spuntano in fondo al corridoio e propongono di riportarvi sul sentiero in cambio di qualche moneta. Allora il vostro famiglio si alza in volo sopra le siepi: lo seguite di corridoio in corridoio e ritrovate il sentiero senza dovere loro niente.",
           "8": "La giovane vi trascina di incrocio in incrocio, poi si infila di colpo in un varco tra due siepi. Vi tuffate dietro di lei e la afferrate per la manica. Colta sul fatto, confessa che i suoi complici fanno pagare i viaggiatori smarriti per riportarli sul sentiero, e vi ci riaccompagna lei stessa, rossa di vergogna.",
           "9": "Fin dai primi corridoi, la giovane tossisce e starnutisce senza sosta: vi dice di aver dormito all'addiaccio. Le date da masticare una radice di zenzero presa dalla borsa, e la tosse si calma a poco a poco. Al centro trovate solo una fontana asciutta, ma per ringraziarvi lei vi regala un oggetto della sua borsa.",
@@ -2501,7 +2501,7 @@
     }
   },
   "43": {
-    "text": "Sulla Strada Maestra, la strada dei briganti che aggira il Monte Celestrum da nord, camminate di notte sotto una luna chiara. Poco fa avete superato un posto della Guardia. Davanti a voi, sul ciglio della strada, sta un'alta sagoma vestita di nero. La sua pelle è pallida, e un liquido scuro cola da una delle mani. Non vi ha ancora visti.",
+    "text": "Camminate di notte, sotto una luna chiara, sulla Strada Maestra, la strada dei briganti. Poco fa avete superato un posto della Guardia. Davanti a voi, sul ciglio della strada, sta un'alta sagoma vestita di nero. La sua pelle è pallida, e un liquido scuro cola da una delle mani. Non vi ha ancora visti.",
     "possibilities": {
       "continue": {
         "text": "Continuare il vostro cammino.",
@@ -2600,7 +2600,7 @@
         "text": "Aiutare il tuffatore.",
         "outcomes": {
           "0": "Il rombo delle rapide copre i vostri passi, e gli toccate la spalla per offrirgli aiuto. Lui sobbalza e molla la pesante pietra, che vi schiaccia il piede. Mortificato, slaccia la cordicella, va a prendere la camicia sulla riva e con quella vi fascia il piede, poi vi guarda ripartire zoppicando.",
-          "1": "Gli proponete di sorvegliare la corda, e lui accetta con un cenno del capo prima di gettare la pietra nella buca. Resta sul fondo così a lungo che lo credete annegato, e vi tuffate a vostra volta seguendo la corda. Laggiù sta frugando tranquillo nella melma. Colto di sorpresa, vi respinge con un calcio, e risalite sulla roccia tossendo, senza fiato.",
+          "1": "Gli proponete di sorvegliare la corda, e lui accetta con un cenno del capo prima di gettare la pietra nella buca. Resta sul fondo così a lungo che lo credete annegato, e vi tuffate a vostra volta seguendo la corda. Laggiù sta frugando tranquillo nella melma. Colto di sorpresa, vi respinge con un calcio, e risalite sulla roccia tossendo, con la testa che gira.",
           "2": "Gli proponete di sorvegliare la corda. Si tuffa, e presto la corda si tende di colpo, poi non si muove più. Tirate: resiste. Vi tuffate lungo la corda e trovate sul fondo la cordicella della caviglia impigliata sotto un ceppo sommerso. La sciogliete, e risalite insieme. Una volta ripreso, vi invita a dividere il suo pasto accanto al fuocherello che ha acceso sulla riva.",
           "3": "Accetta il vostro aiuto e vi affida la corda: quando darà due strattoni, bisognerà tirarlo su. Al segnale tirate con tutte le forze, ma la corda vi scivola tra le mani e vi brucia i palmi. Risale senza la rete e vi spiega che ha dovuto mollarla per tornare su con le sole sue forze.",
           "4": "Accetta il vostro aiuto e vi affida la corda: quando darà due strattoni, bisognerà tirarlo su. Al segnale, puntellati sulla roccia, lo issate a forza di braccia. La sua rete porta su solo rottami di bronzo verdognolo, trascinati dalle piene fino al fondo della buca. Al mercato non ne ricaverebbe nulla e ve li lascia.",
@@ -2640,7 +2640,7 @@
           "4": "Lo guardate gettare la pietra e sparire nella buca, dove il vostro ippopotamo si è appena infilato per rinfrescarsi. Il tuffatore risale poco dopo, a cavalcioni del vostro famiglio. Quando questi raggiunge la roccia, l'uomo si lascia scivolare sulla pietra. Il famiglio torna a sguazzare, e vi ci vuole un po' per farlo uscire.",
           "5": "Vi sedete a guardarlo, ma lui vi riconosce: sulle rive del Baccano si sconsiglia di fare il bagno quando siete nei paraggi. Scende dalla roccia, con la pietra tra le braccia, si siede sui vestiti e sul borsellino, e vi fissa senza battere ciglio finché non riprendete il cammino.",
           "6": "Vi sedete a guardarlo. Si tuffa e risale con una rete brulicante di gamberi di fiume, presi sul fondo tra un ritrovamento e l'altro. Gli proponete di cuocerli, e li arrostite sul fuocherello che tiene acceso sulla riva, con qualche erba colta vicino all'acqua. Ne chiede ancora, e vi dividete il banchetto prima di ripartire.",
-          "7": "Lo guardate tuffarsi. Risale battendo i denti: in fondo alla buca l'acqua è gelida. Posate la vostra arma su un sasso accanto a lui. Comincia a rosseggiare, e lui si avvicina, con le mani tese, con un sospiro di sollievo. Scaldato e sbalordito, vi offre un ritrovamento della sua rete.",
+          "7": "Lo guardate tuffarsi. Risale battendo i denti: in fondo alla buca l'acqua è gelida. Su un sasso accanto a lui posate la vostra arma, che comincia a rosseggiare. Lui si avvicina, con le mani tese, con un sospiro di sollievo. Scaldato e sbalordito, vi offre un ritrovamento della sua rete.",
           "8": "Vi sedete sulla riva a guardarlo. Tra un'immersione e l'altra, vi parla del grosso nodo sulla corda del guado: i briganti del Bosco Urlante devono averla riannodata dopo che un viaggiatore l'ha spezzata con un colpo solo. Restate un po' a raccontargli come avete passato il guado. Divertito dal racconto, vi regala un oggetto ripescato dalla buca."
         }
       }
@@ -2725,7 +2725,7 @@
     }
   },
   "46": {
-    "text": "A Boug-Coton, davanti alla Locanda del Signore, Pérotin, il menestrello più celebre del paese, paga il conto in canzoni. Il suo mandolino, ereditato dal maestro, fa vivere le canzoni a chi le ascolta; quando fa resistenza, un pizzico di polvere fa il resto. Gli serve qualcuno che viva la prossima davanti alla folla: indica voi e vi lascia scegliere il tema.",
+    "text": "Una voce si leva davanti alla Locanda del Signore, a Boug-Coton: Pérotin, il menestrello più celebre del paese, paga il conto in canzoni. Il suo mandolino, ereditato dal maestro, fa vivere le canzoni a chi le ascolta; quando fa resistenza, un pizzico di polvere fa il resto. Gli serve qualcuno che viva la prossima davanti alla folla: indica voi e vi lascia scegliere il tema.",
     "possibilities": {
       "singHero": {
         "text": "Cantare le vostre imprese.",
@@ -2892,7 +2892,7 @@
     }
   },
   "48": {
-    "text": "Tra le dune della Vallata dei re, una torre di pietra spunta dalla sabbia: la tomba di uno degli antichi re. Si racconta che vi riposi con un artefatto che rende ricco e potente chi lo possiede. I nobili della Vallata, che si dicono suoi discendenti, pagano un cavaliere perché ne custodisca la porta. Piantato lì davanti, in armatura sotto il sole, non risponde al vostro saluto.",
+    "text": "Camminate verso una torre di pietra che spunta dalla sabbia, tra le dune della Vallata dei re: la tomba di uno degli antichi re. Si racconta che vi riposi con un artefatto che rende ricco e potente chi lo possiede. I nobili della Vallata, che si dicono suoi discendenti, pagano un cavaliere perché ne custodisca la porta. Piantato lì davanti, in armatura sotto il sole, non risponde al vostro saluto.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -2969,7 +2969,7 @@
     }
   },
   "49": {
-    "text": "Con la bassa marea, sulla sabbia fine della Spiaggia Sentinella, un grosso paguro è rovesciato sulla schiena, lontano dall'acqua. La sua conchiglia di buccino sembra troppo pesante per lui: non riesce a rigirarsi, e le zampe si agitano in aria.",
+    "text": "State costeggiando la Spiaggia Sentinella con la bassa marea, quando qualcosa si muove sulla sabbia fine, lontano dall'acqua: un grosso paguro, rovesciato sulla schiena. La sua conchiglia di buccino sembra troppo pesante per lui: non riesce a rigirarsi, e le zampe si agitano in aria.",
     "possibilities": {
       "eatIt": {
         "text": "Mangiarlo.",
@@ -2981,7 +2981,8 @@
           "4": "Ai piedi delle dune riconoscete della salicornia e ne raccogliete una manciata. Arrostite il paguro nella sua conchiglia, su un fuoco di legna portata dal mare, e lo adagiate su un letto di salicornia, il cui sapore salato ne esalta la polpa. Ve lo gustate di fronte al mare: una delizia.",
           "5": "Arrostite il paguro su un fuocherello di legna portata dal mare. L'odore attira il vostro famiglio, che viene a sedersi davanti a voi e non stacca più gli occhi dal pasto. Gliene date metà, che ingoia in un colpo prima di reclamare il resto.",
           "6": "Raccogliete della legna per fare un fuoco, ma prima che l'accendiate, il vostro granchio si piazza davanti a voi, con le chele alzate, e non si muove più. Sotto il suo sguardo vi passa la fame. Rimettete il paguro sulle zampe, e il vostro granchio lo riaccompagna fino alla riva.",
-          "7": "Per tirarlo fuori, colpite la conchiglia con un ciottolo. Ci mettete troppa forza: conchiglia e paguro finiscono in briciole, mescolati alla sabbia. Non resta più niente da mangiare."
+          "7": "Per tirarlo fuori, colpite la conchiglia con un ciottolo. Ci mettete troppa forza: conchiglia e paguro finiscono in briciole, mescolati alla sabbia. Non resta più niente da mangiare.",
+          "8": "Raccogliete della legna portata dal mare per accendere un fuoco. Il vostro paguro si ritira subito in fondo alla conchiglia e ne sbarra l'entrata con una chela. Capite il messaggio e rimettete l'altro sulle zampe. Il vostro aspetta che abbia raggiunto il mare per tirare fuori un'antenna."
         }
       },
       "end": {
@@ -3012,20 +3013,21 @@
           "11": "Lo rimettete sulle zampe sotto gli occhi di una raccoglitrice di molluschi, che cercava vongole poco più in là. Vi riconosce: al porto di Mergagnan si dice che non lasciate mai nessuno in difficoltà. Divertita nel vedere che vale anche per i paguri, vi regala una focaccina dal suo cesto, che mangiate riprendendo la strada.",
           "12": "Vi chinate sul paguro, ma il vostro famiglio vi raggiunge, e la sabbia trema sotto il suo peso: la bestiola si rigira da sola sulle zampe prima che la tocchiate, e fila verso il mare senza indugiare.",
           "13": "Per risparmiargli il tragitto, lo portate verso il mare con il vostro famiglio. Posate il paguro sulla riva, poi il famiglio accanto a lui, e spariscono insieme sotto la schiuma. Il vostro compagno torna solo dopo un bel po', trascinando un oggetto coperto di alghe, caduto di sicuro da un relitto delle Scogliere Misteriose, al largo. Vi congratulate con lui, con i piedi in acqua.",
-          "14": "Il vostro granchio vi anticipa: infila una chela sotto la conchiglia del paguro e lo rimette sulle zampe in un colpo solo. Si studiano un istante, con le chele alzate, poi ognuno se ne va per conto suo. Vi congratulate con il granchio con un colpetto sul carapace."
+          "14": "Il vostro granchio vi anticipa: infila una chela sotto la conchiglia del paguro e lo rimette sulle zampe in un colpo solo. Si studiano un istante, con le chele alzate, poi ognuno se ne va per conto suo. Vi congratulate con il granchio con un colpetto sul carapace.",
+          "15": "Lo rimettete sulle zampe. Il vostro paguro si avvicina e tasta la conchiglia di buccino, mentre l'altro tasta la sua. In un lampo, se le scambiano. Lo sconosciuto fila verso il mare, leggerissimo, e il vostro vi segue trascinando la sua enorme conchiglia, con aria molto fiera."
         }
       },
       "takeIt": {
         "text": "Portarlo con voi.",
         "outcomes": {
           "0": "Lo raccogliete e lo avvicinate al viso per guardarlo meglio. Esce dalla conchiglia e vi pizzica il labbro. Lo mollate con un grido, e scappa verso il mare.",
-          "1": "Lo infilate nella borsa e riprendete il cammino. Più avanti aprite la borsa per vedere come sta: è morto, schiacciato sotto le vostre cose, che ora puzzano di marea. Passate un po' a sciacquarle in mare prima di ripartire.",
-          "2": "Lo portate via nella borsa. Poco più avanti ci date un'occhiata: non si muove quasi più. Lontano dall'acqua si sta seccando. Tornate fino agli scogli in fondo alla spiaggia per posarlo in una pozza lasciata dalla marea, dove ricomincia a trotterellare. La deviazione vi prende più tempo del previsto.",
-          "3": "Perché non si secchi, foderate una tasca della borsa di muschio inzuppato in mare e ce lo sistemate. Viaggia al fresco fino agli scogli in fondo alla spiaggia, dove lo liberate in una pozza lasciata dalla marea. Lì scambia subito la sua pesante conchiglia di buccino con una più leggera e fila sotto un sasso.",
-          "4": "Lo raccogliete. Una bambina che cercava conchiglie accorre a vederlo e vi chiede se può tenerlo. Glielo affidate, e lei corre a mostrarlo ai genitori, con il paguro nel cavo delle mani.",
-          "5": "Lo raccogliete. Una bambina che cercava conchiglie accorre a vederlo, ma sua madre, rimasta poco più in là, vi riconosce: dei vostri furtarelli si parla fino al porto di Mergagnan. Richiama la figlia con un grido e la allontana da voi senza staccarvi gli occhi di dosso.",
-          "6": "La conchiglia sembra troppo pesante per lui: prendete la strada di Mergagnan per affidare il paguro al Veterinario. Perché non finisca schiacciato nella borsa, lo portate nel cavo delle mani, e vi solletica i palmi con le zampe.",
-          "7": "Infilate il paguro nella borsa, accanto al vostro granchio. Scoppia subito un ticchettio di chele. Separandoli vi fate pizzicare dall'uno e poi dall'altro, e liberate il paguro sulla sabbia, con le dita doloranti.",
+          "1": "Lo portate via nella borsa. Poco più avanti ci date un'occhiata: non si muove quasi più. Lontano dall'acqua si sta seccando. Tornate fino agli scogli in fondo alla spiaggia per posarlo in una pozza lasciata dalla marea, dove ricomincia a trotterellare. La deviazione vi prende più tempo del previsto.",
+          "2": "Perché non si secchi, foderate una tasca della borsa di muschio inzuppato in mare e ce lo sistemate. Viaggia al fresco fino agli scogli in fondo alla spiaggia, dove lo liberate in una pozza lasciata dalla marea. Lì scambia subito la sua pesante conchiglia di buccino con una più leggera e fila sotto un sasso.",
+          "3": "Lo raccogliete. Una bambina che cercava conchiglie accorre a vederlo e vi chiede se può tenerlo. Glielo affidate, e lei corre a mostrarlo ai genitori, con il paguro nel cavo delle mani.",
+          "4": "Lo raccogliete. Una bambina che cercava conchiglie accorre a vederlo, ma sua madre, rimasta poco più in là, vi riconosce: dei vostri furtarelli si parla fino al porto di Mergagnan. Richiama la figlia con un grido e la allontana da voi senza staccarvi gli occhi di dosso.",
+          "5": "Gli posate davanti alcune conchiglie vuote raccolte sulla spiaggia. Le tasta una a una, lascia la sua conchiglia di buccino e si infila nella più leggera. Lo sistemate nel palmo della mano, su una manciata di alghe bagnate: chiude piano una chela sul vostro pollice e non si muove più. Ripartite con un nuovo compagno.",
+          "6": "Prima di portarlo via, gli posate davanti alcune conchiglie vuote raccolte sulla spiaggia. Le tasta una a una, lascia la sua conchiglia di buccino e si infila nella più leggera. Ora è così svelto che non fate in tempo a riprenderlo: scappa verso il mare, e vi resta solo una conchiglia di buccino vuota.",
+          "7": "Infilate il paguro nella borsa. Il vostro granchio ci si intrufola dietro di lui, e scoppia subito un ticchettio di chele. Separandoli vi fate pizzicare dall'uno e poi dall'altro, e liberate il paguro sulla sabbia, con le dita doloranti.",
           "8": "Infilate il paguro nella borsa. Attirato dall'odore di marea che ne esce, il vostro famiglio viene ad annusare l'apertura e si ritrae subito con un grido: il paguro gli penzola dalla punta del naso. Staccate la bestiola, la liberate sulla sabbia e consolate il famiglio con una carezza.",
           "9": "Portate via il paguro. Più avanti sulla spiaggia, dei pescatori sfaccendati organizzano una corsa di paguri e cercano un ultimo concorrente. Il vostro parte a ritroso, si ferma, fa dietrofront, poi taglia il traguardo mentre gli altri si azzuffano. Vi consegnano il montepremi, e liberate il vostro campione tra le onde."
         }
@@ -3033,7 +3035,7 @@
     }
   },
   "5": {
-    "text": "Sulla Strada di campagna, la stradina che collega Mergagnan alla campagna, i carrettieri hanno costruito una fontana per i loro cavalli. L'acqua di una sorgente esce da una testa di cavallo in pietra dai tratti consumati e cade in una lunga vasca coperta di muschio. Sul fondo brillano le monete che i viaggiatori vi gettano come portafortuna.",
+    "text": "Un rumore d'acqua vi fa voltare la testa sulla Strada di campagna, non lontano da Mergagnan: sul ciglio della via, i carrettieri hanno costruito una fontana per i loro cavalli. L'acqua di una sorgente esce da una testa di cavallo in pietra dai tratti consumati e cade in una lunga vasca coperta di muschio. Sul fondo brillano le monete che i viaggiatori vi gettano come portafortuna.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3127,7 +3129,7 @@
           "6": "Vi riaddormentate, con il famiglio accucciato accanto a voi. All'improvviso alza la testa, annusa l'aria, poi vi spinge con il muso finché non aprite gli occhi: uno sconosciuto è chino sulla vostra borsa. Colto di sorpresa, l'uomo si allontana in fretta, e finite il pisolino con la mano sul borsellino.",
           "7": "Durante il vostro pisolino, il famiglio si infila nella sorgente per rinfrescarsi. Ne risale con un anello d'oro rimasto impigliato addosso. Un nobile che faceva il bagno lì lo riconosce subito: l'aveva perso in fondo all'acqua. Felicissimo, vi sveglia e vi dà un borsellino ben gonfio per il disturbo.",
           "8": "Con la vostra poca abitudine al deserto, vi riaddormentate senza badare al sole che gira. Quando riaprite gli occhi, l'ombra della palma si è spostata, e state cuocendo in pieno sole, con la testa pesante e la pelle arrossata.",
-          "9": "Fa troppo caldo per riaddormentarsi, anche all'ombra. Senza armatura da togliere, vi lasciate scivolare nella sorgente, con l'acqua fino al collo, e finite il pisolino con la nuca appoggiata a una pietra piatta. Quando uscite, molto più tardi, il sole vi asciuga i vestiti in pochi passi."
+          "9": "Fa troppo caldo per riaddormentarsi, anche all'ombra. Senza armatura pesante da togliere, vi lasciate scivolare nella sorgente, con l'acqua fino al collo, e finite il pisolino con la nuca appoggiata a una pietra piatta. Quando uscite, molto più tardi, il sole vi asciuga i vestiti in pochi passi."
         }
       },
       "leave": {
@@ -3170,7 +3172,7 @@
     }
   },
   "51": {
-    "text": "Ai piedi del Monte Celestrum, un prato di trifoglio cosparso di massi caduti dall'alto si stende fino alla parete. Da lì, una scala scavata nella roccia viva sale a zig zag lungo il fianco: i gradini sono coperti di muschio, e gli spigoli sono taglienti. In cima si ferma all'ingresso di una di quelle grotte del monte di cui nessuno ha mai trovato il fondo.",
+    "text": "Attraversate un prato di trifoglio, ai piedi del Monte Celestrum, tra massi caduti dall'alto. In fondo, contro la parete, una scala scavata nella roccia viva sale a zig zag lungo il fianco: i gradini sono coperti di muschio, e gli spigoli sono taglienti. In cima si ferma all'ingresso di una di quelle grotte del monte di cui nessuno ha mai trovato il fondo.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3239,7 +3241,7 @@
     }
   },
   "52": {
-    "text": "A Boug-Coton, ai piedi della vecchia quercia che si erge sul prato, dietro la Locanda del Signore, una banda di bambini si contende una corona di paglia a colpi di spade di legno. La più grande ha in mano un piccolo arco da caccia, e una balla di fieno fa loro da bersaglio. Le madri lavano la biancheria della locanda al lavatoio vicino. Vedendovi passare, i bambini accorrono e vi supplicano di giocare con loro.",
+    "text": "Grida di bambini si levano dal prato, dietro la Locanda del Signore, a Boug-Coton. Ai piedi di una vecchia quercia, una banda si contende una corona di paglia a colpi di spade di legno. La più grande ha in mano un piccolo arco da caccia, e una balla di fieno fa loro da bersaglio. Le madri lavano la biancheria della locanda al lavatoio vicino. Vedendovi passare, i bambini accorrono e vi supplicano di giocare con loro.",
     "possibilities": {
       "deny": {
         "text": "Rifiutare e tirare dritto.",
@@ -3323,7 +3325,7 @@
     }
   },
   "53": {
-    "text": "Vicino alla spiaggia del Lago Miraggio, dove le famiglie fanno il bagno, un uomo vi fa un cenno. Lo raggiungete: seduto nell'erba, sfinito, con la caviglia gonfia, si presenta come corriere. Vi supplica di consegnare il suo pacco prima di notte a una casa isolata, dietro le canne, dalla parte opposta della spiaggia. Vi promette la paga della consegna.",
+    "text": "Un uomo vi fa un cenno vicino alla spiaggia del Lago Miraggio, dove le famiglie fanno il bagno. Lo raggiungete: seduto nell'erba, sfinito, con la caviglia gonfia, si presenta come corriere. Vi supplica di consegnare il suo pacco prima di notte a una casa isolata, dietro le canne, dalla parte opposta della spiaggia. Vi promette la paga della consegna.",
     "possibilities": {
       "accept": {
         "text": "Consegnare il pacco.",
@@ -3386,7 +3388,7 @@
     }
   },
   "54": {
-    "text": "Sulla piazza di Boug-Coton, di fronte alla Locanda del Signore, la folla circonda il recinto dove sta per cominciare un duello. Il signore del villaggio e il suo vicino si contendono la locanda: a ogni duello, i loro campioni decidono chi dei due ne incasserà i proventi fino allo scontro successivo. Quello del vicino, un cavaliere straniero pagato a peso d'oro, vince quasi sempre, e Boug-Coton ha da opporgli solo un mugnaio.",
+    "text": "Sta per cominciare un duello sulla piazza di Boug-Coton, di fronte alla Locanda del Signore, e la folla circonda già il recinto. Il signore del villaggio e il suo vicino si contendono la locanda: a ogni duello, i loro campioni decidono chi dei due ne incasserà i proventi fino allo scontro successivo. Quello del vicino, un cavaliere straniero pagato a peso d'oro, vince quasi sempre, e Boug-Coton ha da opporgli solo un mugnaio.",
     "possibilities": {
       "bet": {
         "text": "Organizzare scommesse.",
@@ -3482,7 +3484,7 @@
     }
   },
   "55": {
-    "text": "Sulla Strada dei Lupi, il sentiero corre tra la riva scivolosa del Fiume Baccano e un pendio che le piene erodono ai piedi dei vecchi faggi. Uno di essi si è abbattuto di traverso sulla via, con la chioma sospesa sull'acqua, e solo una grossa radice mezzo strappata lo trattiene ancora al pendio. Coricato direttamente a terra, il suo tronco liscio e umido vi arriva al petto.",
+    "text": "Un vecchio faggio abbattuto vi sbarra la Strada dei Lupi, là dove il sentiero corre tra la riva scivolosa del Fiume Baccano e un pendio alberato che le piene erodono. La sua chioma è sospesa sull'acqua, e solo una grossa radice mezzo strappata lo trattiene ancora al pendio. Coricato direttamente a terra, il suo tronco liscio e umido vi arriva al petto.",
     "possibilities": {
       "climb": {
         "text": "Scavalcare il tronco.",
@@ -3577,7 +3579,7 @@
       "drinkRandom": {
         "text": "Bere una pozione a caso.",
         "outcomes": {
-          "0": "Pensando alla ricompensa, scolate tutta d'un fiato una fiala scura. La gola vi brucia, la vista si annebbia e farfugliate: avete alzato il gomito senza volerlo. Spiegate a lungo a Gruffo cosa dovrebbe cambiare nella ricetta, rivolgendovi al suo alambicco. Lui vi sistema sul suo pagliericcio e vi paga come promesso.",
+          "0": "Pensando alla ricompensa, scolate tutta d'un fiato una fiala scura. La gola vi brucia, la vista si annebbia e farfugliate: avete alzato il gomito senza volerlo. Spiegate a lungo a Gruffo cosa dovrebbe cambiare nella ricetta, rivolgendovi al suo alambicco. Lui vi aiuta a ritrovare l'uscita della tenda e vi paga come promesso.",
           "1": "Accettate, ma rifiutate il denaro di Gruffo: vi basta contribuire a una scoperta. Vi porge una minuscola fiala rosso scuro. Un solo sorso la svuota, e un dolce calore si diffonde in tutto il corpo. Eccovi molto più in forma.",
           "2": "Con il denaro in mente, bevete d'un fiato un liquido rosso vivo. Non succede niente. Gruffo sospira: la pozione doveva agire subito, la prova è fallita. Vi assicura che non starete male, poi vi mette alla porta senza un soldo. Restate un po' seduti sulla sabbia, caso mai la pozione facesse effetto lo stesso.",
           "3": "Con diffidenza, prendete un sorso di un liquido azzurro acceso. Un freddo glaciale vi afferra fino alle ossa e battete i denti. Tra un brivido e l'altro, cercate una parola gentile per dire a Gruffo che cosa ne pensate. Mortificato, vi avvolge in un mucchio di coperte: la sua pozione doveva scaldarvi.",
@@ -3759,7 +3761,7 @@
     }
   },
   "6": {
-    "text": "Là dove la Foresta di Celestrum si arrampica sulle pendici del Monte Celestrum, vi siete fermati a mangiare all'ingresso di una grotta, accanto a un focherello. Alle vostre spalle, una galleria si inoltra sotto la montagna, nel buio. Il pasto sta per finire, ma il posto è così tranquillo che esitate a ripartire.",
+    "text": "Vi siete fermati a mangiare all'ingresso di una grotta, accanto a un focherello, là dove la Foresta di Celestrum si arrampica sulle pendici del monte. Alle vostre spalle, una galleria si inoltra sotto la montagna, nel buio. Il pasto sta per finire, ma il posto è così tranquillo che esitate a ripartire.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3883,7 +3885,7 @@
     }
   },
   "62": {
-    "text": "Sul ciglio di una via che attraversa la pianura deserta della Distesa, un contadino vi chiama dal cancello della sua fattoria. Pascoli, una piccola vigna e un campo di grano circondano la casa. Con aria cupa, vi spiega che ha perso il suo forcone preferito, dal manico levigato dagli anni: stamattina ha lavorato dappertutto e non sa più dove l'abbia messo. Vi promette una bella ricompensa.",
+    "text": "Un contadino vi chiama dal cancello della sua fattoria, sul ciglio di una via che attraversa la pianura deserta della Distesa. Pascoli, una piccola vigna e un campo di grano circondano la casa. Con aria cupa, vi spiega che ha perso il suo forcone preferito, dal manico levigato dagli anni: stamattina ha lavorato dappertutto e non sa più dove l'abbia messo. Vi promette una bella ricompensa.",
     "possibilities": {
       "deny": {
         "text": "Rifiutare di aiutare il contadino.",
@@ -3961,7 +3963,7 @@
     }
   },
   "63": {
-    "text": "A Boug-Coton, a due passi dalla Locanda del Signore, gli abitanti parlano a bassa voce: ogni notte, delle figure in tunica nera scendono nella cantina di un vecchio granaio, da cui si levano strane grida. Si dice che vi offrano sacrifici a un demonio, e pochi vicini osano andare a vedere. Anche stasera, sotto la porta del granaio filtra della luce.",
+    "text": "Si parla a bassa voce, stasera, intorno alla Locanda del Signore, a Boug-Coton. Ogni notte, delle figure in tunica nera scendono nella cantina di un vecchio granaio lì vicino, da cui si levano strane grida. Si dice che vi offrano sacrifici a un demonio, e pochi vicini osano andare a vedere. In questo stesso momento, sotto la porta del granaio filtra della luce.",
     "possibilities": {
       "faceThem": {
         "text": "Affrontare le sagome.",
@@ -3974,10 +3976,10 @@
           "5": "Sfondate la porta della cantina. Tre figure in tunica nera minacciano un abitante legato davanti a un demonio di legno. Vi scagliate su di loro, ma vi buttano a terra e vi riempiono di bastonate. Il fracasso richiama i vicini: le figure fuggono per un tunnel. Slegano l'uomo, poi vi portano alla locanda, coperti di lividi e col viso insanguinato.",
           "6": "Scendete in cantina, ma ai piedi della scala un uomo vi sbarra il passo, con uno scudo al braccio. Sotto la tunica nera socchiusa, riconoscete la divisa di una guardia del signore. Mentre le figure fuggono per un tunnel, alza lo scudo e avanza verso di voi.",
           "7": "Quando arrivate in cantina, le figure si scostano davanti a un uomo che si toglie la tunica nera. Sotto porta la divisa di una guardia del signore. Dallo scudo ammaccato si capisce che ne ha viste tante. Mentre le figure fuggono per un tunnel, vi fa cenno di avvicinarvi.",
-          "8": "Scendete in cantina, ma la stanchezza vi impedisce di respingere un uomo con lo scudo che vi sbarra il passo. Le figure in tunica nera vi riempiono di botte, poi vi buttano fuori, nel fango. Vi rialzate solo dopo un bel po', col viso insanguinato.",
+          "8": "Scendete in cantina, ma la stanchezza vi impedisce di respingere un uomo con lo scudo che vi sbarra il passo. Le figure in tunica nera vi riempiono di botte, poi vi buttano fuori, nel fango. Vi rialzate a fatica, col viso insanguinato.",
           "9": "Il vostro famiglio vi segue fino alla soglia del granaio. Figure in tunica nera salgono a sbarrarvi il passo. Alla sua vista urlano che il demonio è venuto a prenderle e si precipitano giù per la scala. Scendendo a vostra volta, vedete le ultime infilarsi in un tunnel. Raccogliete la borsa che hanno lasciato sul tavolo. Ci mettono ben poco a credere al demonio che si sono inventate.",
           "10": "Scendete in cantina con passo pesante. Ma sotto il peso dell'armatura, un vecchio gradino cede, e ruzzolate in mezzo alle figure. Il tempo di rialzarvi, storditi, e sono tutte fuggite per un tunnel.",
-          "11": "In cantina sorprendete una figura che getta polvere gialla nel braciere. L'odore vi pizzica il naso. La chiamate: molla il sacchetto e fila nel tunnel. Mostrate il sacchetto ai vicini e vi prendete il tempo di raccontare cosa avete visto. Le grida, però, continuano a preoccuparli.",
+          "11": "In cantina sorprendete una figura che getta polvere gialla nel braciere. L'odore vi pizzica il naso. La chiamate: molla il sacchetto e fila in un tunnel. Mostrate il sacchetto ai vicini e vi prendete il tempo di raccontare cosa avete visto. Le grida, però, continuano a preoccuparli.",
           "12": "Di demoni di cantina ne avete visti altri. Scendete la scala fischiettando e vi piazzate davanti a una statua di legno dalle zanne dipinte per riderne con comodo. È il momento che la figura nascosta lì dietro sceglie per calare il bastone. Al risveglio, la cantina è vuota, e la borsa si è molto alleggerita."
         },
         "fights": {
@@ -4014,7 +4016,7 @@
           "8": "Le figure in tunica nera notano le vostre cicatrici da veterani della strada e vi propongono un lavoro: sorvegliare una porta in fondo alla cantina durante la riunione. Per ore fate la guardia senza sentire niente di quel che si dice dietro. Quando la porta si riapre, vi pagano profumatamente e vi pregano di andarvene.",
           "9": "Le figure in tunica nera sentono tintinnare la vostra borsa prima ancora che apriate bocca. Per unirsi alla loro causa, bisogna prima sostenerla: vi chiedono un grosso contributo. Pagate, e vi promettono di farsi vive. Non si fa vivo nessuno.",
           "10": "Le figure in tunica nera vi accolgono nel granaio. Il vostro famiglio annusa il secchio di frattaglie che tengono vicino alla scala per spaventare i curiosi. Lo lasciate frugare: rovescia il secchio sui gradini. Furibonde, vi fanno raccogliere tutto prima di mettervi alla porta.",
-          "11": "Raggiungete le figure in cantina. Il loro braciere, che deve sprigionare un fumo rosso per spaventare i curiosi, non si accende: il carbone è umido. La paglia prende fuoco a contatto con la vostra arma, ma dovete riprovare più volte perché il carbone bruci. Sbalordite, si mettono in cerchio, poi vi pagano l'aiuto.",
+          "11": "Raggiungete le figure in cantina. Il loro braciere, che deve sprigionare un fumo rosso per spaventare i curiosi, non si accende: il carbone è umido. Aggiungete della paglia, che prende fuoco a contatto con la vostra arma, ma dovete riprovare più volte perché il carbone bruci. Sbalordite, le figure si mettono in cerchio, poi vi pagano l'aiuto.",
           "12": "Raggiungete le figure in cantina, con il vostro gallo sotto il braccio. Sotto le tuniche nere, degli abitanti scommettono su combattimenti di galli. Dopo un po', il vostro vi scappa, salta nell'arena e mette in fuga il favorito della serata. Scommettitori inferociti vi buttano fuori, ma il padrone del gallo che stava per perdere vi infila in mano qualche moneta."
         }
       },
@@ -4320,7 +4322,7 @@
           "5": "Mentre esitate, il vostro pappagallo si posa sulla spalla del capitano. Gli ripete un'imprecazione appena sentita. Il capitano ride fino alle lacrime. Ridete molto meno quando l'uccello torna a ripetervela all'orecchio.",
           "6": "Mentre esitate, il vostro gatto fila giù per la botola della stiva. Ne risale con un topo in bocca e lo depone fiero ai piedi del capitano. Felice, lui vi propone di comprare il gatto. Al vostro rifiuto, vi infila in mano qualche moneta per il topo.",
           "7": "Mentre esitate, un mozzo nota il sasso forato degli Annunciatori appeso al vostro collo. Convinto che protegga dal Colosso, vi supplica di prestarglielo finché la barca non esce dalla nebbia che avvolge l'isola. Lo stringe nel pugno fino al largo, poi ve lo restituisce ringraziandovi con fervore.",
-          "8": "Il capitano vi riconosce: dei marinai gli hanno detto di tenervi lontani dalle sue provviste. Riprende il boccale e fa sorvegliare i barili di birra da un mozzo. Nessuno però sorveglia la sua cabina: vi intrufolate mentre è al timone, e ne uscite con una pozione della sua riserva nascosta nella sacca."
+          "8": "Il capitano vi riconosce: dei marinai gli hanno detto di tenervi lontani dalle sue provviste. Riprende il boccale e fa sorvegliare i barili di birra da un mozzo. Nessuno però sorveglia la sua cabina: vi intrufolate mentre è al timone, e ne uscite con una delle sue pozioni nascosta nella sacca."
         }
       },
       "help": {
@@ -4392,7 +4394,7 @@
           "12": "In un vecchio libro di cucina trovate la ricetta originale della Padella dei Coraggiosi, il piatto che ha reso celebre la Halte des Braves. Richiede un'erba il cui nome non si usa più, ma dalla descrizione riconoscete la santoreggia. Correte a dirlo al cuoco della locanda, che ne aggiunge subito una manciata in padella. Per ringraziarvi, vi serve la prima porzione.",
           "13": "Avete appena aperto un libro che la bibliotecaria si siede di fronte a voi. Vi dice di aver visto il vostro ritratto al posto di guardia e non vi toglie più gli occhi di dosso. Con quello sguardo addosso non riuscite a leggere una riga: alla fine posate il libro e uscite.",
           "14": "State leggendo vicino al leggio quando il vostro famiglio, rigirandosi davanti all'ingresso, spinge la porta col fianco. Il battente urta il primo di diversi scaffali allineati vicino all'ingresso: cadono come tessere del domino. Passate un bel po' a rimettere tutto a posto con la bibliotecaria, che non vi rivolge una parola.",
-          "15": "La sala si fa buia mentre leggete, e la bibliotecaria annuncia la chiusura. Le chiedete di finire il capitolo. Vi sistema al tavolo davanti al suo leggio e riprende i conti. Accendete una candela della sacca per illuminare la pagina.",
+          "15": "La sala si fa buia mentre leggete, e la bibliotecaria annuncia la chiusura. Chiedete di poter finire il capitolo. Vi sistema al tavolo davanti al suo leggio e riprende i conti. Accendete una candela della sacca per illuminare la pagina.",
           "16": "Leggete a terra in fondo a una fila, sotto una finestra. Quando finalmente vi alzate, la porta è chiusa a chiave: di certo la bibliotecaria non vi ha visti dietro gli scaffali. Ci vogliono ore perché una guardia senta i vostri colpi contro la porta. Avete avuto il tempo di finire tre libri al chiaro di luna."
         }
       },
@@ -4417,7 +4419,7 @@
     }
   },
   "69": {
-    "text": "Nella Foresta del Vecchio, una donna vi corre incontro tra gli alberi. I lunghi capelli hanno il colore della schiuma, la veste d'argento luccica di piccoli zaffiri e in mano tiene un bastone di biancospino. Dice di chiamarsi Donia e di essere una fata, e si offre di benedirvi per la vostra ricerca della Corona. Ci credete solo a metà, ma il bastone sembra robusto: meglio non offenderla.",
+    "text": "Una donna vi corre incontro tra gli alberi della Foresta del Vecchio. I lunghi capelli hanno il colore della schiuma, la veste d'argento luccica di piccoli zaffiri e in mano tiene un bastone di biancospino. Dice di chiamarsi Donia e di essere una fata, e si offre di benedirvi per la vostra ricerca della Corona. Ci credete solo a metà, ma il bastone sembra robusto: meglio non offenderla.",
     "possibilities": {
       "accept": {
         "text": "Accettare la sua offerta.",
@@ -4467,7 +4469,7 @@
     }
   },
   "7": {
-    "text": "Tra le rovine di Ville Forte, lontano dai pochi contadini che ci vivono ancora, è rimasta in piedi una casa di pietra. Il tetto regge bene, ma le imposte sono chiuse e la porta è sbarrata. Dal camino non sale fumo, dall'interno non arriva alcun rumore: sembra abbandonata.",
+    "text": "Allontanandovi dalle poche case ancora abitate di Ville Forte, incontrate ormai soltanto rovine. Eppure una casa di pietra è rimasta in piedi. Il tetto regge bene, ma le imposte sono chiuse e la porta è sbarrata. Dal camino non sale fumo, dall'interno non arriva alcun rumore: sembra abbandonata.",
     "possibilities": {
       "check": {
         "text": "Visitare la casa.",
@@ -4518,7 +4520,7 @@
     }
   },
   "70": {
-    "text": "Sulla spiaggia della Duna, il vento secco della Vallata dei re solleva la sabbia. Si prepara una tempesta, di quelle che a volte liberano l'ingresso di un'antica tomba reale. Guarda caso il vostro piede urta una botola di vecchie assi. La sollevate: dei gradini di pietra scendono verso un corridoio dove brillano alcune lampade a olio. Qualcuno vi ha preceduti.",
+    "text": "Si prepara una tempesta sulla spiaggia della Duna, dove il vento secco della Vallata dei re solleva già la sabbia. Qui le tempeste liberano a volte l'ingresso di un'antica tomba reale. Guarda caso il vostro piede urta una botola di vecchie assi. La sollevate: dei gradini di pietra scendono verso un corridoio dove brillano alcune lampade a olio. Qualcuno vi ha preceduti.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4603,7 +4605,7 @@
     }
   },
   "71": {
-    "text": "Tra le dune della Vallata dei re, due tombe mezzo sepolte dominano una piccola oasi. Vi chinate a bere a un canaletto insabbiato dove scorre un filo d'acqua. Una risata vi fa sobbalzare. Un vecchio barbuto sotto un ampio cappuccio si presenta: Xirtex. Vi propone di ospitarvi nella sua tenda in riva all'acqua, il tempo di rimettervi e raccontargli i vostri viaggi.",
+    "text": "Raggiungete finalmente, tra le dune della Vallata dei re, una piccola oasi dominata da due tombe mezzo sepolte. Vi chinate a bere a un canaletto insabbiato dove scorre un filo d'acqua. Una risata vi fa sobbalzare. Un vecchio barbuto sotto un ampio cappuccio si presenta: Xirtex. Vi propone di ospitarvi nella sua tenda in riva all'acqua, il tempo di rimettervi e raccontargli i vostri viaggi.",
     "possibilities": {
       "accept": {
         "text": "Accettare l'invito.",
@@ -4666,7 +4668,7 @@
     }
   },
   "72": {
-    "text": "Ai piedi delle mura di Claire de Ville, la folla assiste al torneo che il signore Gauvain tiene ogni giorno. La città vieta i duelli nelle sue strade: gli avventurieri di passaggio si misurano qui, sotto l'occhio dei giudici. Dalle tribune si acclamano arcieri, giostratori, combattenti e poeti. Contagiati dall'entusiasmo, andate a iscrivervi. Un giudice vi chiede quale prova scegliete.",
+    "text": "Un clamore vi attira ai piedi delle mura di Claire de Ville, dove si tiene, come ogni giorno, il torneo del signore Gauvain. La città vieta i duelli nelle sue strade: gli avventurieri di passaggio si misurano qui, sotto l'occhio dei giudici. Dalle tribune si acclamano arcieri, giostratori, combattenti e poeti. Contagiati dall'entusiasmo, andate a iscrivervi. Un giudice vi chiede quale prova scegliete.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4700,20 +4702,20 @@
       "joinJoust": {
         "text": "Partecipare alla prova di giostra.",
         "outcomes": {
-          "0": "Vi presentate all'ingresso della lizza, e il giudice vi chiede dove sia il vostro cavallo. Non ne avete, e non si giostra a piedi. Cancella il vostro nome alzando le spalle, e tornate tra la folla brontolando.",
+          "0": "Vi presentate all'ingresso della lizza, e il giudice vi chiede dove sia il vostro cavallo. Non ne avete, i cavalli in prestito sono tutti presi, e non si giostra a piedi. Cancella il vostro nome alzando le spalle, e tornate tra la folla brontolando.",
           "1": "Uno stalliere vi presta un cavallino grigio, il cui cavaliere si è ferito nella giostra precedente. Nella lizza affrontate Yvain, un cavaliere di fama. Al primo scontro, la sua lancia vi colpisce in pieno petto e vi disarciona. Cadete pesantemente, e il cavallo, impazzito, vi calpesta. Il conciaossa del torneo vi fa portare fuori dalla lizza in barella.",
           "2": "Uno stalliere vi presta un cavallino grigio, il cui cavaliere si è ferito nella giostra precedente. Nella lizza affrontate Yvain, un cavaliere di fama. Al primo scontro, la sua lancia vi disarciona senza fatica. Rotolate nella polvere, e uno zoccolo vi urta le costole. Vi rialzate tenendovi il fianco, tra gli applausi di cortesia della folla.",
           "3": "Uno stalliere vi presta un cavallino grigio, il cui cavaliere si è ferito nella giostra precedente. Nella lizza affrontate Yvain, un cavaliere di fama. Al primo scontro, la sua lancia vi disarciona senza fatica. Cadete con gran fracasso di metallo, e uno zoccolo urta l'armatura senza intaccarla. Solo l'orgoglio ne esce ammaccato.",
           "4": "Uno stalliere vi presta un cavallo, e vincete tre giostre di fila. In finale, il conte di una tenuta vicina vi disarciona con una facilità sconcertante. Secondi nella prova, ricevete una borsa dalle mani di Yseldia, la sposa del signore Gauvain, e la accettate con aria assente, abbagliati dai rubini del suo diadema.",
           "5": "Su un cavallo prestato da uno stalliere, gettate a terra gli avversari uno dopo l'altro. In finale, il conte di una tenuta vicina riceve la vostra lancia sullo scudo. L'urto lo fa cadere di sella. Yseldia, la sposa del signore Gauvain, vi consegna il premio del vincitore: una borsa pesante e un dono di sua mano.",
-          "6": "Invece di aspettare un cavallo in prestito, slegate un bel cavallo baio dietro le tribune, senza chiedere niente a nessuno. Addestrato per la lizza, carica dritto e vi porta fino alla vittoria. Ma quando Yseldia, la sposa del signore Gauvain, vi consegna il premio, il conte di una tenuta vicina riconosce il suo cavallo. Gettate le redini a uno stalliere e filate con la borsa per la prima strada che capita.",
+          "6": "Invece di aspettare un cavallo in prestito, slegate un bel cavallo baio dietro le tribune, senza chiedere niente a nessuno. Addestrato per la lizza, carica dritto e vi porta fino alla vittoria. Ma quando Yseldia, la sposa del signore Gauvain, vi consegna il premio, il conte di una tenuta vicina riconosce la sua cavalcatura. Gettate le redini a uno stalliere e filate con la borsa per la prima strada che capita.",
           "7": "Niente stalliere: entrate nella lizza in groppa al vostro famiglio, tra le grida stupite della folla. Di fronte a una cavalcatura simile, il cavallo del primo avversario si impenna e lo getta a terra, e quello del secondo si rifiuta di caricare: il cavaliere si ritira. Il terzo vi disarciona, ma il giudice vi paga lo spettacolo, e premiate il famiglio con una carezza.",
           "8": "Entrate nella lizza in groppa al vostro asino, tra le risate della folla. Al segnale, trotterella fino a metà lizza, si ferma di botto e si mette a ragliare. Il cavallo dell'avversario si impenna e scaraventa il cavaliere nella polvere. Perplesso, il giudice vi assegna l'assalto, e il signore Gauvain, sbellicandosi, vi fa portare una borsa.",
           "9": "Uno stalliere vi presta un cavallino grigio per la giostra. Sotto il peso della vostra pesante armatura, la povera bestia piega le ginocchia e si rifiuta di avanzare. Scendete tra le risate della folla e aspettate che lo stalliere vi trovi un altro cavallo. Alla fine il giudice chiama il giostratore successivo.",
           "10": "Un mercante di cavalli nota la vostra borsa ben gonfia e vi noleggia la sua bestia più bella, a caro prezzo. Il cavallo è superbo, ma alla vista della lancia avversaria va nel panico: scarta all'ultimo momento e vi deposita senza garbo, storditi, ai piedi della tribuna d'onore. Il mercante, però, non restituisce i soldi.",
           "11": "La vostra andatura da cavaliere non sfugge al giudice: vi fa portare un cavallo e uno scudo, e vi oppone a Yvain, un cavaliere di fama, per la giostra d'onore. Per tre volte ognuno spezza la lancia sullo scudo dell'altro, ma restate entrambi in sella. Felice, Yseldia, la sposa del signore Gauvain, vi offre un dono di sua mano, e Yvain vi saluta da pari a pari.",
           "12": "Uno stalliere vi presta un cavallo, ma il bordo rovinato del sottopancia irrita il ventre della bestia. Tirate fuori dalla sacca un pezzo di cuoio perché lo stalliere copra la parte consumata. Aspettate che abbia finito di cucire la toppa per entrare nella lizza. Dopo l'assalto, vi paga il cuoio.",
-          "13": "Non avete un cavallo, e non si giostra a piedi. Invece di mandarvi via, il giudice vi affida a un giostratore che cerca uno scudiero. Durante i suoi assalti, gli porgete le lance e gli stringete le cinghie. Vi paga per il disturbo, augurandovi di avere un giorno la vostra cavalcatura.",
+          "13": "Non avete un cavallo, quelli in prestito sono tutti presi, e non si giostra a piedi. Invece di mandarvi via, il giudice vi affida a un giostratore che cerca uno scudiero. Durante i suoi assalti, gli porgete le lance e gli stringete le cinghie. Vi paga per il disturbo, augurandovi di avere un giorno la vostra cavalcatura.",
           "14": "Niente stalliere: entrate nella lizza in sella al vostro cavallo. Al primo scontro, la lancia di Yvain, un cavaliere di fama, vi fa volare fuori dalle staffe. Il cavallo si ferma subito, torna verso di voi e aspetta che rimontiate. La folla lo acclama molto più di voi, e gli accarezzate il collo.",
           "15": "Niente stalliere: entrate nella lizza in sella al vostro cavallo. Carica così dritto che vi basta prendere la mira, e gli avversari mordono la polvere uno dopo l'altro. Yseldia, la sposa del signore Gauvain, vi consegna la pesante borsa del vincitore, e premiate la cavalcatura con una carezza.",
           "16": "Uno stalliere vi presta un cavallino grigio. Senza armatura addosso, corre molto più veloce del pesante destriero di Yvain, un cavaliere di fama. Tre volte vi appiattite sul collo, e la sua lancia incontra solo il vento. La vostra pure. Il giudice non sa chi proclamare vincitore, ma la folla ha riso così tanto che vi lancia delle monete."
@@ -4784,7 +4786,7 @@
     }
   },
   "73": {
-    "text": "Sulla Strada delle Meraviglie, tra due bancarelle del mercato, arrivate alle spalle di curiosi stretti a semicerchio intorno a un uomo corpulento, insaccato in un costume rosso, con un paio di mutande blu infilate sopra. Domatore di belve, a sentir lui, fa schioccare la frusta, e due cuccioli di tigre non più grandi di gatti saltano da uno sgabello all'altro. Il suo carrozzone è parcheggiato alle sue spalle.",
+    "text": "Una frusta schiocca tra due bancarelle della Strada delle Meraviglie. Arrivate alle spalle di curiosi stretti a semicerchio intorno a un uomo corpulento, insaccato in un costume rosso, con un paio di mutande blu infilate sopra. Domatore di belve, a sentir lui, dà un altro colpo di frusta, e due cuccioli di tigre non più grandi di gatti saltano da uno sgabello all'altro. Il suo carrozzone è parcheggiato alle sue spalle.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4859,7 +4861,7 @@
       "eat": {
         "text": "Prendere un bel boccone di stufato.",
         "outcomes": {
-          "0": "Prendete un bel boccone di stufato. L'insieme dei sapori è divino, e una dolce euforia vi invade. Gli occhi si chiudono vostro malgrado. Quando li riaprite, siete stesi sul ponte di una nave che fila verso un'isola al largo, cullati dallo sciabordio delle onde. Aiutandovi a rialzarvi, un marinaio divertito vi stacca dalla schiena un pesce di carta.",
+          "0": "Prendete un bel boccone di stufato. L'insieme dei sapori è divino, e un dolce calore vi invade. Gli occhi si chiudono vostro malgrado. Quando li riaprite, siete stesi sul ponte di una nave che fila verso un'isola al largo, cullati dallo sciabordio delle onde. Aiutandovi a rialzarvi, un marinaio divertito vi stacca dalla schiena un pesce di carta.",
           "1": "Lo stufato è delizioso. Svuotate la scodella. La donna ve ne serve ancora con un gran sorriso sdentato. Finite la seconda scodella, la ringraziate di cuore e riprendete la strada a pancia piena.",
           "2": "Prendete un bel boccone, poi un altro. Lo stufato è così buono, e così pesante, che vi vince un dolce torpore. Vi sedete sul ciglio della strada per digerirlo e vi addormentate. Al risveglio, la donna e i suoi cesti sono spariti, e di lei resta solo un odore di marea.",
           "3": "Addentate una grossa cozza e per poco non vi rompete un dente: è un ciottolo dipinto. Il resto dello stufato è solo acqua salata e alghe bollite. La donna si tiene la pancia dalle risate mentre ripartite con la mascella indolenzita.",
@@ -4917,7 +4919,7 @@
     }
   },
   "75": {
-    "text": "Sulla Spiaggia Sentinella, lontano dal porto di Mergagnan, una nave dalle vele nere e rattoppate è ormeggiata agli scogli. A bordo si canta a squarciagola. Una passerella scende fino a uno scoglio piatto. Sul ponte, un uomo con un grande tricorno, di certo il capitano, vi fa cenno di salire a bordo.",
+    "text": "Si canta a squarciagola a bordo di una nave dalle vele nere e rattoppate, ormeggiata agli scogli della Spiaggia Sentinella, lontano dal porto di Mergagnan. Una passerella scende fino a uno scoglio piatto. Sul ponte, un uomo con un grande tricorno, di certo il capitano, vi fa cenno di salire a bordo.",
     "possibilities": {
       "accept": {
         "text": "Accettare l'invito.",
@@ -4925,7 +4927,7 @@
           "0": "Salite a bordo, attirati dai canti e dalle lanterne. Il rum scorre senza freni, e la serata si fa presto confusa. Quando ridiscendete la passerella, la spiaggia ondeggia molto più della nave.",
           "1": "Appena sul ponte, sentite la tensione. Due marinai si azzuffano, e la mischia blocca la passerella. Al riparo dietro un barile, aspettate che la rissa si calmi. Vi ci vuole più del previsto per tornare sulla spiaggia.",
           "2": "Il capitano vi invita a una partita a dadi dalle regole dubbie. Contro ogni previsione, la fortuna vi sorride. Visibilmente contrariato, vi consegna una borsa e un vecchio oggetto inciso di simboli che teneva nella cabina.",
-          "3": "Un vecchio marinaio vi riconosce e scoppia a ridere: al porto si racconta che i mercanti nascondono le borse quando vi avvicinate. Si brinda alla vostra salute. Al momento di andare, il capitano vi infila in mano una parte dell'ultimo bottino. La intascate senza chiedere a chi l'abbia preso.",
+          "3": "Un vecchio marinaio vi riconosce e scoppia a ridere: al porto si racconta che i mercanti nascondono le borse quando vi avvicinate. Si brinda alla vostra salute. Al momento di andare, il capitano vi infila in mano una parte dell'ultimo bottino. La intascate senza chiedere da dove provenga.",
           "4": "Il capitano vi porge un secchio e uno spazzolone assicurandovi che ogni invitato ha diritto alla sua parte di lavoro. Ci credete e strofinate il ponte finché è pulito, tra le risate dell'equipaggio.",
           "5": "In cucina, il cuoco russa dopo una sbronza colossale, e l'equipaggio brontola per la fame. Preparate una zuppa con le verdure rimaste. La vostra scodella vi ridà forze, e il capitano fa il bis prima di pagarvi come un vero cuoco di bordo.",
           "6": "Siete appena sul ponte quando scoppia una rissa tra due marinai. Li afferrate ognuno per il colletto e li separate senza complimenti. Cala il silenzio. Colpito, il capitano vi consegna una borsa pesante presa dalla sua cassa, per aver salvato la serata.",
@@ -5112,7 +5114,7 @@
         "text": "Aspettare che la nebbia si alzi.",
         "outcomes": {
           "0": "Vi sedete sul muretto ad aspettare. Alla fine si avvicinano dei passi cadenzati: una pattuglia della guardia di Claire de Ville, con la lanterna in testa, viene a cercare i viaggiatori sorpresi dalla nebbia. Salite con lei verso la città.",
-          "1": "Vi sedete sul muretto ad aspettare. Una pattuglia della guardia di Claire de Ville finisce per sbucare dalla nebbia, con la lanterna in testa: viene a cercare i viaggiatori smarriti. Il suo sergente riconosce in voi un furfante che gli è stato segnalato e vi fa salire verso la città tra due guardie.",
+          "1": "Vi sedete sul muretto ad aspettare. Una pattuglia della guardia di Claire de Ville finisce per sbucare dalla nebbia, con la lanterna in testa: viene a cercare i viaggiatori smarriti. Il suo sergente riconosce in voi un furfante che gli è stato segnalato e vi fa salire verso la città tra due guardie, per paura che approfittiate della nebbia.",
           "2": "Aspettate, con la schiena contro il muretto, ma la nebbia non si muove, e la sua umidità finisce per gelarvi. Per scaldarvi, ripartite alla cieca. Quando finalmente uscite dalla nebbia, siete sul cammino del Bosco Urlante e proseguite da quella parte battendo i denti.",
           "3": "Aspettate a lungo, con il muretto come sedile, ma la nebbia non si alza. Alla fine seguite la strada in discesa. Più in basso, il ponte di pietra ricompare in lontananza, e proseguite verso il Fiume dei Granchi.",
           "4": "Non vi muovete, per paura di mettere un piede in fallo. Quando la nebbia finalmente si alza, scoprite che accanto a voi il muretto è crollato sopra uno strapiombo: un passo di lato e sareste caduti. Riprendete la strada, con le gambe ancora tremanti.",
@@ -5172,7 +5174,7 @@
     }
   },
   "79": {
-    "text": "Sulla Strada Rampicante, un tintinnio di campanelle si avvicina tra i tornanti. Presto un grande gregge di capre invade la strada intorno a voi, guidato da un pastore con i suoi due cani. Le bestie avanzano con passo tranquillo per tutta la larghezza del cammino, e alcune si arrampicano sulle rocce ai lati della strada a brucare i cespugli, sorde ai richiami del pastore.",
+    "text": "Un tintinnio di campanelle si avvicina tra i tornanti della Strada Rampicante. Presto un grande gregge di capre invade la strada intorno a voi, guidato da un pastore con i suoi due cani. Le bestie avanzano con passo tranquillo per tutta la larghezza del cammino, e alcune si arrampicano sulle rocce ai lati della strada a brucare i cespugli, sorde ai richiami del pastore.",
     "possibilities": {
       "ask": {
         "text": "Parlare con il pastore.",
@@ -5226,7 +5228,7 @@
           "4": "Vi arrampicate sulle rocce dietro a una capra che si rifiuta di scendere. Vi fa correre per un bel pezzo, ma alla fine la bloccate contro la parete e la riportate sulla strada. Il pastore vi ringrazia con qualche moneta.",
           "5": "Per aiutare il pastore, balzate tra le rocce dietro a una capra che si rifiuta di scendere, e la afferrate prima che possa saltare più in alto. La riportate sulla strada. Sollevato di ritrovare la sua migliore capra da latte, il pastore vi ringrazia con una borsa pesante.",
           "6": "Il caprone di testa si scosta verso i cespugli sul bordo, e voi lo afferrate per le corna per riportarlo sulla strada. Oppone resistenza. Tirate così forte che si gira e ridiscende la strada. Tutto il gregge fa dietrofront dietro di lui. Il pastore alza gli occhi al cielo, e vi ci vuole un bel pezzo per far ripartire le bestie nella direzione giusta.",
-          "7": "State per aiutare il pastore, ma il vostro cane non aspetta il segnale: corre a raggiungere quelli del pastore e con loro riporta sulla strada le capre sparse, abbaiando come se lo facesse da una vita. Stupito, il pastore vi regala un formaggio, che dividete con il cane sul bordo del cammino.",
+          "7": "State per aiutare il pastore, ma il vostro cane non aspetta il segnale: corre a raggiungere gli altri due e con loro riporta sulla strada le capre sparse, abbaiando come se lo facesse da una vita. Stupito, il pastore vi regala un formaggio, che dividete con il cane sul bordo del cammino.",
           "8": "Raggiungete il pastore per aiutarlo, con il famiglio alle calcagna. Vedendolo, le capre si spaventano e si sparpagliano tra le rocce belando. Invece di guidare il gregge, passate un bel pezzo a radunarlo, sotto i rimproveri del pastore.",
           "9": "Mentre aiutate il pastore, il collare di cuoio di una capra si rompe, e la campanella rotola sulla strada. Tirate fuori dal sacco un pezzo di cuoio, e il pastore lo usa per rifarle il collare. Insiste per pagarvi il cuoio, e ripartite con qualche moneta in tasca.",
           "10": "Il pastore vi riconosce: al mercato di Claire de Ville, dove vende i suoi formaggi, gli hanno detto di contare le bestie quando siete nei paraggi. Convinto che abbiate messo gli occhi sui suoi capretti, rifiuta il vostro aiuto con un gesto secco e fischia ai cani, che vi tengono a distanza finché il gregge non è passato.",
@@ -5242,9 +5244,9 @@
           "2": "Correte tra le capre, ma la strada è ripida e il gregge non finisce più. Senza fiato, vi sedete su una pietra sul bordo del cammino. Guardate passare le ultime bestie e aspettate ancora un po' prima di ripartire.",
           "3": "Partite di corsa, ma non abbastanza in fretta per sgusciare via: le capre vi si stringono intorno e vi spintonano da ogni parte. Infastidito, un grosso caprone abbassa le corna e vi carica. Vi manda a rotolare contro le rocce sul bordo della strada, dove aspettate che il gregge sia passato, con le costole ammaccate e il ginocchio sanguinante.",
           "4": "Sgusciate tra le capre a passo di corsa, ma una di loro cambia direzione proprio sotto il vostro naso. Inciampate su di lei e cadete in ginocchio, poi vi rialzate e uscite dal gregge con le ginocchia sbucciate.",
-          "5": "Zigzagate tra le capre senza sfiorarne una e uscite dal gregge in poche falcate, sotto lo sguardo stupito del pastore. Sportivo, vi lancia un formaggio, che prendete al volo.",
+          "5": "Zigzagate tra le capre senza sfiorarne una e uscite dal gregge in poche falcate, sotto lo sguardo stupito del pastore. Sportivo, vi lancia un formaggio, che prendete al volo e mangiate per strada.",
           "6": "Nella corsa a tutta velocità tra le capre, non vedete gli escrementi sparsi sulla strada. Il piede scivola e cadete sulla schiena in mezzo al gregge, che vi scavalca senza rallentare. Vi rialzate, con la testa intontita, dopo il passaggio dell'ultima capra.",
-          "7": "Filate in mezzo alle capre, ma il pastore vi riconosce: al mercato di Claire de Ville, dove vende i suoi formaggi, vi dicono capaci di rubare qualsiasi cosa. Un capretto bela al vostro passaggio. Il pastore lo perde di vista e crede che sia sparito con voi. Vi lancia dietro i cani. Uno vi morde il polpaccio, ma il pastore li richiama appena vede che avete le mani vuote.",
+          "7": "Filate in mezzo alle capre, ma il pastore vi riconosce: al mercato di Claire de Ville, dove vende i suoi formaggi, vi dicono capaci di rubare qualsiasi cosa. Un capretto bela al vostro passaggio. Il pastore lo perde di vista e crede che sia sparito con voi. Vi lancia dietro i cani. Uno vi morde il polpaccio, ma il padrone li richiama appena vede che avete le mani vuote.",
           "8": "Attraversate il gregge di corsa, e le capre si scansano davanti al vostro famiglio. Due di loro saltano giù dalle rocce per raggiungere la strada proprio mentre lui ci passa sotto. Gli atterrano sulla schiena e restano lì a belare. Vi ci vuole un po' per farle scendere prima di ripartire.",
           "9": "Salite in groppa al vostro famiglio, che attraversa il gregge a gran velocità. Le capre si scansano davanti a lui, e uscite dal gregge senza rallentare."
         }
@@ -5258,7 +5260,7 @@
           "3": "Posate il sacco ai piedi di una roccia mentre vi fate da parte. Una capra afferra delle erbe che ne sporgono e raggiunge il gregge masticandole.",
           "4": "Vi fate da parte sul bordo della strada, ma il pastore vi riconosce: al mercato di Claire de Ville, dove vende i suoi formaggi, vi additano per i vostri furti. Fa passare le bestie il più lontano possibile da voi, e i suoi due cani vi tengono a bada ringhiando fino all'ultima capra.",
           "5": "Vi fate da parte sul bordo della strada con il vostro famiglio. Vedendolo, le capre si stringono belando contro il bordo opposto, e i due cani del pastore si piantano davanti a lui, con il pelo dritto. Lo tenete tranquillo fino all'ultima bestia, e il pastore vi ringrazia con un cenno del capo.",
-          "6": "Vi fate da parte sul bordo della strada, ma il caprone di testa si ferma davanti al vostro famiglio e abbassa le corna. Il famiglio accetta la sfida: le loro fronti si scontrano in mezzo alla strada, e tutto il gregge si ferma intorno a loro. Il pastore finisce per infilare il bastone tra i due, e portate via il famiglio congratulandovi con una carezza.",
+          "6": "Vi fate da parte sul bordo della strada, ma il caprone di testa si ferma davanti al vostro famiglio e abbassa le corna. Questo accetta la sfida: le loro fronti si scontrano in mezzo alla strada, e tutto il gregge si ferma intorno a loro. Il pastore finisce per infilare il bastone tra i due, e portate via il famiglio congratulandovi con una carezza.",
           "7": "Vi fate da parte sul bordo della strada, ma le capre che passano allungano il collo verso il vostro Jack-o'-lantern e cercano di addentarlo. Lo sollevate sopra la testa e lo tenete lì, con le braccia tremanti, fino all'ultima capra.",
           "8": "Vi fate da parte sul bordo della strada, ma il vostro cane corre a raggiungere quelli del pastore. I tre cani si rincorrono intorno al gregge abbaiando, e dovete chiamare il vostro a lungo prima che torni, con la lingua di fuori."
         }
@@ -5266,7 +5268,7 @@
     }
   },
   "8": {
-    "text": "Sul Monte Celestrum, il sentiero del valico si rivela più ripido del previsto: si perde in una pietraia dove ogni passo fa rotolare sassi, e siete solo a metà strada. Alla vostra destra, gli abeti della Foresta di Celestrum salgono quasi fino al valico, e vi risuonano colpi d'ascia. Lontano verso nord, oltre i boschi, si stende la pianura vuota della Distesa.",
+    "text": "Salite verso il valico del Monte Celestrum, e il sentiero si rivela più ripido del previsto: si perde in una pietraia dove ogni passo fa rotolare sassi, e siete solo a metà strada. Alla vostra destra, gli abeti della Foresta di Celestrum salgono quasi fino al valico, e vi risuonano colpi d'ascia. Lontano verso nord, oltre i boschi, si stende la pianura vuota della Distesa.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -5416,7 +5418,7 @@
           "7": "Ai piedi della scala della cantina, bottiglie grigie di polvere sono allineate sugli scaffali. Ne stappate una: il vino è eccellente, fresco come appena spillato. Ne bevete più del dovuto e risalite i gradini reggendovi al muro.",
           "8": "In un angolo della cantina, un pipistrello piccolissimo è rimasto impigliato in una ragnatela e si dibatte squittendo. Lo liberate con la punta delle dita. Si aggrappa subito al vostro indice e si rifiuta di lasciarlo, così risalite con lui.",
           "9": "In fondo alla cantina, una piccola forma traslucida si rovescia una bottiglia sopra la bocca: il vino la attraversa e si sparge sulla terra battuta. Ci riprova con un'altra, con un'aria sempre più desolata. Raddrizzate la bottiglia rovesciata. La piccola forma la lascia lì, viene a rannicchiarsi contro la vostra gamba e risale i gradini con voi.",
-          "10": "In fondo alla cantina, un cerchio di pietre circonda l'apertura di un pozzo. Ci buttate un sassolino. Nessun rumore. Poi una moneta schizza fuori dal pozzo e tintinna ai vostri piedi. La raccogliete prima di risalire.",
+          "10": "In fondo alla cantina, un cerchio di pietre circonda l'apertura di un pozzo. Ci buttate un sassolino. Nessun rumore. Poi alcune monete schizzano fuori dal pozzo e tintinnano ai vostri piedi. Le raccogliete prima di risalire.",
           "11": "Scendete in cantina. Un grido acuto esplode nel buio, e un nugolo di pipistrelli schizza fuori dalle tenebre. Il vostro pipistrello, invece, si tuffa sotto il vostro colletto e trema contro il vostro collo. Lo rassicurate a bassa voce finché il nugolo non se n'è andato, poi risalite.",
           "12": "Scendete in cantina. Un grido acuto esplode nel buio, e un nugolo di pipistrelli schizza fuori dalle tenebre. Il vostro pipistrello gli vola incontro, poi torna ad appendersi al vostro colletto con un altro, più piccolo, che non lo lascia più. Risalite con tutti e due."
         }
@@ -5434,7 +5436,7 @@
           "7": "Entrate in una camera del piano di sopra, e la porta sbatte dietro di voi. La maniglia non gira più. Tirate, spingete, bussate, invano. Alla fine vi sedete sul letto e pazientate finché la porta non si riapre da sola, come se niente fosse.",
           "8": "Entrate in una camera del piano di sopra, e la porta sbatte dietro di voi. La maniglia non gira più. A forza di spingere, spaccate il legno intorno al chiavistello e sbucate nel corridoio. La spalla vi fa male. Lasciate la casa senza indugio.",
           "9": "Entrate in una camera del piano di sopra, e la porta sbatte dietro di voi. La maniglia non gira più. Alla prima spallata, il chiavistello cede e la porta si spalanca. Da qualche parte nella casa, un'altra porta sbatte, come per rispondervi. Lasciate il posto senza aspettare il seguito.",
-          "10": "Nel corridoio del piano, una forma dai contorni sfocati scivola fino a voi, poi si blocca davanti al vostro fantasma. Si girano intorno a lungo. Poi la forma lascia cadere una piccola borsa davanti al vostro fantasma e svanisce nel muro. Il fantasma spinge la borsa fino ai vostri piedi. La raccogliete prima di ridiscendere."
+          "10": "Nel corridoio del piano, una forma dai contorni sfocati scivola fino a voi, poi si blocca davanti al vostro fantasma. Si girano intorno a lungo. Poi la forma lascia cadere una piccola borsa davanti a lui e svanisce nel muro. Il fantasma spinge la borsa fino ai vostri piedi. La raccogliete prima di ridiscendere."
         }
       },
       "visitLobby": {
@@ -5453,7 +5455,7 @@
     }
   },
   "82": {
-    "text": "Nella Corte del Castello, costeggiando le mura che circondano la città reale, notate una crepa che scende fino a un buco raso terra, largo abbastanza da lasciar passare un uomo. Pietre nuove e pezzi di malta ingombrano il suolo ai piedi del muro: questo buco è già stato tappato, e qualcuno lo ha riaperto. Più avanti, delle guardie controllano i passanti alla grande porta.",
+    "text": "Costeggiando le mura della città reale, nella Corte del Castello, scorgete una crepa che scende fino a un buco raso terra, largo abbastanza da lasciar passare un uomo. Pietre nuove e pezzi di malta ingombrano il suolo ai piedi del muro: questo buco è già stato tappato, e qualcuno lo ha riaperto. Più avanti, delle guardie controllano i passanti alla grande porta.",
     "possibilities": {
       "alertGuards": {
         "text": "Avvertire le guardie.",
@@ -5527,7 +5529,7 @@
           "5": "Proponete al sergente di chiudere il cunicolo con la polvere da sparo del vostro sacco. Accetta, ma non sotto le sue mura già crepate. Con due soldati raggiungete una galleria scavata di recente, lontano dalle fondamenta. Vi mettete al riparo e fate saltare la volta. Tornati nel cortile, il sergente vi rimborsa la polvere, senza farsi illusioni: gli sterratori scaveranno altrove.",
           "6": "Offrite il vostro aiuto al sergente della grande porta, ma vi riconosce: un mercante derubato gli ha descritto il vostro viso. Convinto che veniate a studiare il posto, si rifiuta di lasciarvi avvicinare al buco e vi segue con gli occhi finché non avete superato la porta.",
           "7": "Offrite il vostro aiuto al sergente della grande porta. Il vostro famiglio trascina un carro di pietre fino al buco, che viene tappato più in fretta del solito. I soldati vi offrono una ciotola di zuppa. Accarezzate il famiglio per ringraziarlo prima di entrare in città.",
-          "8": "Dalle vostre cicatrici, il sergente della grande porta intuisce un passato da veterano e vi affida il posto d'onore: nel buco, a reggere la pietra più grossa mentre i suoi uomini vanno a prendere la malta. La malta tarda. La pietra no. I soldati vi liberano, si congratulano per aver resistito così a lungo e vi aiutano a entrare in città, con la spalla sanguinante."
+          "8": "Dalle vostre cicatrici, il sergente della grande porta intuisce che siete un avventuriero esperto e vi affida il posto d'onore: nel buco, a reggere la pietra più grossa mentre i suoi uomini vanno a prendere la malta. La malta tarda. La pietra no. I soldati vi liberano, si congratulano per aver resistito così a lungo e vi aiutano a entrare in città, con la spalla sanguinante."
         }
       },
       "moveOn": {
@@ -5545,7 +5547,7 @@
     }
   },
   "9": {
-    "text": "In mezzo a un campo di grano della Culla, a due passi dalla strada maestra che attraversa la pianura, un contadino fruga tra i suoi covoni di fieno imprecando. Ha perso il forcone, e la mietitura non aspetta. Vedendovi passare, alza verso di voi uno sguardo pieno di speranza.",
+    "text": "Delle imprecazioni si levano da un campo di grano, a due passi dalla strada maestra della Culla: un contadino sta frugando tra i suoi covoni di fieno. Ha perso il forcone, e la mietitura non aspetta. Vedendovi passare, alza verso di voi uno sguardo pieno di speranza.",
     "possibilities": {
       "help": {
         "text": "Cercare il forcone.",
@@ -5605,7 +5607,7 @@
           "6": "Entrate a testimoniare contro la strega. Il balivo vi riconosce subito, perché il vostro nome compare spesso nei suoi registri, e si rifiuta di ascoltare chi ruba. Due guardie vi riaccompagnano fino in fondo alla spianata, con l'ordine di lasciare la città reale.",
           "7": "Testimoniate contro la strega, ma il balivo vi incalza di domande. Da poco sulle strade, di lei sapete solo delle dicerie: vi impappinate e finite per contraddirvi. La folla ride, e il cancelliere del balivo cancella la vostra testimonianza.",
           "8": "Entrate a testimoniare e puntate il dito contro la strega, ma il vostro famiglio va ad annusarle gli stracci, poi si accuccia ai suoi piedi. La folla si sbellica, e il balivo scarta la vostra testimonianza con un gesto stanco.",
-          "9": "Entrate a testimoniare. Nella fiala del signore riconoscete il deposito che lascia una pozione preparata male. Accusate la strega di negligenza, non di stregoneria. Il balivo sospende l'udienza per far esaminare il rimedio. Il signore, che sostiene che lei volesse avvelenare suo figlio, esce fulminandovi con lo sguardo."
+          "9": "Entrate a testimoniare. Nella fiala che il signore presenta come prova riconoscete il deposito che lascia una pozione preparata male. Accusate la strega di negligenza, non di stregoneria. Il balivo sospende l'udienza per far esaminare il rimedio. Il signore, che sostiene che lei volesse avvelenare suo figlio, esce fulminandovi con lo sguardo."
         }
       },
       "end": {
@@ -5655,7 +5657,7 @@
     }
   },
   "84": {
-    "text": "Ai piedi del ponte di pietra, sulle banchine chiassose del Fiume dei Granchi, dei facchini riempiono le gerle per i pescivendoli di Claire de Ville. In piedi su una cassa rovesciata, un uomo tarchiato dalla barba rossa arringa i passanti: un boccale di rum per ogni granchio pescato con la lenza, e una sorpresa per chi tirerà su la bestia più grossa. Alcuni pescatori hanno già le lenze in acqua.",
+    "text": "Una voce sovrasta il chiasso delle banchine del Fiume dei Granchi, ai piedi del ponte di pietra, dove dei facchini riempiono le gerle per Claire de Ville. In piedi su una cassa rovesciata, un uomo tarchiato dalla barba rossa arringa i passanti: un boccale di rum per ogni granchio pescato con la lenza, e una sorpresa per chi tirerà su la bestia più grossa. Alcuni pescatori hanno già le lenze in acqua.",
     "possibilities": {
       "cheat": {
         "text": "Barare di nascosto.",
@@ -5798,7 +5800,7 @@
     }
   },
   "86": {
-    "text": "Su una riva appartata del Lago Miraggio, lontano dalle spiagge dove si ritrovano le famiglie, sbucate in una radura silenziosa. Senza un alito di vento, i riflessi del lago tremano e cambiano di continuo. Strane erbe dalle foglie pallide costeggiano l'acqua. Una barca è ormeggiata in fondo a un vecchio pontile perso nella foschia, e una capanna abbandonata pende sul limitare del canneto.",
+    "text": "Lontano dalle spiagge del Lago Miraggio dove si ritrovano le famiglie, sbucate in una radura silenziosa, su una riva appartata. Senza un alito di vento, i riflessi del lago tremano e cambiano di continuo. Strane erbe dalle foglie pallide costeggiano l'acqua. Una barca è ormeggiata in fondo a un vecchio pontile perso nella foschia, e una capanna abbandonata pende sul limitare del canneto.",
     "possibilities": {
       "boat": {
         "text": "Prendere in prestito la barca.",
@@ -5847,7 +5849,7 @@
         "outcomes": {
           "0": "Legate un pezzo di spago a un ramo, con uno spillo storto come amo e un verme come esca. L'attesa è così lunga che fate in tempo a mangiare tutto lo spuntino. Quando finalmente la lenza tira, tirate su un ciuffo di alghe. Ve ne andate a mani vuote, ma con la pancia piena.",
           "1": "Improvvisate una lenza con un ramo, un pezzo di spago e uno spillo storto. Per lanciare lontano, portate la lenza dietro di voi con un ampio gesto, e lo spillo vi si pianta nella spalla. Lo togliete stringendo i denti e premete la ferita finché non smette di sanguinare. Come battuta di pesca, non molto gloriosa.",
-          "2": "Lo spago legato in cima al ramo si tende di colpo. Tirate, con la certezza di avere un pesce persico, ma dall'acqua esce uno strano pesce dalle squame perlacee, quasi blu. Vi fissa un istante con l'occhio tondo, risputa una moneta d'oro che doveva aver ingoiato, poi si sgancia e si rituffa. Restate lì, con aria inebetita e la moneta in mano.",
+          "2": "Lo spago legato in cima al ramo si tende di colpo. Tirate, con la certezza di avere un pesce persico, ma dall'acqua esce uno strano pesce dalle squame perlacee, quasi blu. Vi fissa un istante con l'occhio tondo, risputa una grossa moneta d'oro che doveva aver ingoiato, poi si sgancia e si rituffa. Restate lì, con aria inebetita e la moneta in mano.",
           "3": "Pescate con una lenza di fortuna, un pezzetto di legno come galleggiante e un verme come esca. Ogni volta che il galleggiante affonda, tirate troppo tardi: il pesce è già filato via con il verme. Dopo una decina di vermi persi, rinunciate.",
           "4": "Lanciate una lenza di fortuna, con un verme come esca e un pezzo di legno come galleggiante. Dopo qualche tentativo fallito, tirate in tempo: un persico si dibatte in fondo alla lenza. Lo arrostite su un fuocherello in riva all'acqua e lo mangiate prima di ripartire.",
           "5": "Lanciate una lenza di fortuna, con un pezzo di legno come galleggiante. Tirate appena il galleggiante affonda: presto tre persici guizzano nell'erba. Rimettete in acqua il più piccolo e mangiate gli altri due arrostiti.",
@@ -5880,7 +5882,7 @@
           "2": "A metà del pontile, un'asse scricchiola sotto il vostro piede. Saltate subito sulla successiva, e l'asse marcia cade in acqua senza di voi. Arrivate fino in fondo camminando sopra i pali, dove il legno tiene meglio, ma ci trovate solo foschia.",
           "3": "In fondo al pontile, la foschia si apre per un istante. Un cofanetto di legno verniciato galleggia a pochi passi, caduto probabilmente da una barca. Lo tirate a voi con una lunga pertica abbandonata sulle assi: dentro, ben asciutta, una borsa di monete.",
           "4": "In fondo al pontile, un airone se ne sta immobile nella foschia. Prende il volo solo all'ultimo momento, così vicino a voi che le sue grandi ali vi scompigliano i capelli, e per poco non cadete in acqua. Tornate a riva con il cuore in gola.",
-          "5": "Avanzate sul pontile. Sotto il peso della vostra pesante armatura, due assi cedono di colpo, ed eccovi in acqua fino alla vita, con gli stivali presi nel fango. Vi ci vuole un bel pezzo per liberarvi e tornare a riva, fradici e intirizziti.",
+          "5": "Avanzate sul pontile. Sotto il peso della vostra pesante armatura, due assi cedono di colpo, ed eccovi in acqua fino alla vita, con gli stivali presi nel fango. Vi liberate a gran fatica e tornate a riva, fradici e intirizziti.",
           "6": "Mentre avanzate sul pontile, il vostro famiglio entra nel lago lì accanto per rinfrescarsi. L'onda che solleva passa sopra le assi e vi inzuppa fino alle ginocchia. Esce dall'acqua con l'aria molto soddisfatta di sé."
         }
       },
@@ -5898,7 +5900,7 @@
     }
   },
   "87": {
-    "text": "Qui la Strada Rampicante non è più che un sentiero aspro che serpeggia tra le rocce, sotto un cielo grigio. Dietro una curva, una vecchia torre di vedetta si erge isolata su una roccia che domina il cammino. Un intero tratto di muro è crollato, ma la porta spalancata lascia vedere una scala di pietra che sale ancora al piano. Un raggio buca le nuvole: lassù, un riflesso vi abbaglia un istante.",
+    "text": "Avanzate sotto un cielo grigio sulla Strada Rampicante, ridotta qui a un sentiero aspro tra le rocce. Dietro una curva, una vecchia torre di vedetta si erge isolata su una roccia che domina il cammino. Un intero tratto di muro è crollato, ma la porta spalancata lascia vedere una scala di pietra che sale ancora al piano. Un raggio buca le nuvole: lassù, un riflesso vi abbaglia un istante.",
     "possibilities": {
       "climb": {
         "text": "Salire al piano.",
@@ -5968,7 +5970,7 @@
     }
   },
   "88": {
-    "text": "Sulla pista che attraversa la Vallata dei re, avanzate a fatica nella sabbia rovente, con il foulard stretto sul viso contro un vento caldo carico di polvere. Vi inginocchiate a riprendere fiato tra i blocchi semisepolti di una tomba crollata. Sotto il più vicino qualcosa si muove: uno scorpione nero, grosso come un pugno, ne esce lentamente, con la coda dritta.",
+    "text": "Avanzate a fatica nella sabbia rovente, sulla pista che attraversa la Vallata dei re, con il foulard stretto sul viso contro un vento caldo carico di polvere. Vi inginocchiate a riprendere fiato tra i blocchi semisepolti di una tomba crollata. Sotto il più vicino qualcosa si muove: uno scorpione nero, grosso come un pugno, ne esce lentamente, con la coda dritta.",
     "possibilities": {
       "capture": {
         "text": "Catturare lo scorpione.",
@@ -6034,13 +6036,13 @@
     }
   },
   "89": {
-    "text": "Nella Corte del Castello, la spianata lastricata che porta alle porte reali è nera di gente. Dei messaggeri si fanno largo tra i passanti. All'improvviso un soldato grida alla folla di sgombrare la via: la Guardia scorta la carrozza reale.",
+    "text": "Vi fate largo a gomitate sulla spianata lastricata della Corte del Castello, nera di gente, dove dei messaggeri si aprono un varco verso le porte reali. All'improvviso un soldato grida alla folla di sgombrare la via: la Guardia scorta la carrozza reale.",
     "possibilities": {
       "stepAside": {
         "text": "Scostarsi dalla via.",
         "outcomes": {
           "0": "Vi addossate a un muro, ma tutta la folla arretra con voi. Senza una buona armatura, finite schiacciati contro la pietra. Quando passa l'ultima guardia, riprendete finalmente fiato. Le costole vi fanno male e la testa vi gira.",
-          "1": "Un passante vi riconosce e si stringe subito la borsa al petto. Intorno a voi, altri lo imitano e si scostano. Guardate passare la colonna in mezzo a un cerchio vuoto, poi riprendete il cammino.",
+          "1": "Un passante vi riconosce e si stringe subito la borsa al petto. Intorno a voi, altri lo imitano e si scostano. In mezzo a un cerchio vuoto, guardate passare la colonna, poi riprendete il cammino.",
           "2": "Stretti tra due spettatori, non badate alla mano che vi sfiora la cintura. Quando la colonna si allontana, la vostra borsa è aperta: il ladro vi ha preso delle monete.",
           "3": "Un bambino inciampa in mezzo alla via. Lo tirate da parte appena prima che arrivino i soldati. Sua madre vi riconosce e vi ringrazia con qualche moneta.",
           "4": "Un ladro infila la mano nella tasca di una spettatrice e scappa. Lo raggiungete in pochi passi e gli riprendete la borsa. Sollevata, la proprietaria vi dà qualche moneta.",
@@ -6080,8 +6082,8 @@
       "otherAlley": {
         "text": "Prendere un vicolo.",
         "outcomes": {
-          "0": "All'imbocco di un vicolo, scorgete un uomo armato di balestra che avanza su un tetto, sopra il corteo. Correte ad avvertire le guardie prima che raggiunga il bordo. Fermano l'uomo. Un ufficiale vi spiega che la Mano Grigia vuole rendere la corona ereditaria e che ha mandato quest'uomo. Vi offre un oggetto raro e un famiglio di valore.",
-          "1": "All'imbocco di un vicolo, individuate un balestriere appostato su un tetto, di fronte alla carrozza. Con un segnale imparato in addestramento, allertate le guardie e indicate il tetto. Mettono al riparo la carrozza e arrestano il tiratore. Un ufficiale vi spiega che il sospettato serve la Mano Grigia, che vuole rendere la corona ereditaria. Vi consegna un oggetto e una borsa pesantissima.",
+          "0": "All'imbocco di un vicolo, scorgete un uomo armato di balestra che avanza su un tetto, sopra il corteo. Correte ad avvertire le guardie prima che raggiunga il bordo. Lo fermano. Un ufficiale vi spiega che la Mano Grigia vuole rendere la corona ereditaria e che quest'uomo non è il primo che manda. Vi offre un oggetto raro e un famiglio di valore.",
+          "1": "All'imbocco di un vicolo, individuate un balestriere appostato su un tetto, di fronte alla carrozza. Con un segnale imparato in addestramento, allertate le guardie e indicate il tetto. Mettono al riparo la carrozza e arrestano il tiratore. Un ufficiale vi spiega che quest'uomo serve la Mano Grigia, che vuole rendere la corona ereditaria, e che non è il primo a provarci. Vi consegna un oggetto e una borsa pesantissima.",
           "2": "In un vicolo deserto, sorprendete degli uomini che parlano di assaltare la carrozza. Senza riflettere, gridate aiuto. Uno di loro vi spinge contro un muro per farvi tacere, e la testa sbatte sulla pietra. Delle guardie accorrono e li arrestano mentre vi riprendete.",
           "3": "Aggirate la processione da una via vicina. Su una bancarella scovate un oggetto in buono stato tra la merce usata e lo comprate a buon prezzo. Prendete anche un pasto caldo, che vi rimette in sesto, poi riprendete il cammino.",
           "4": "In un vicolo tranquillo, sentite delle voci dietro una porta. Afferrate qualche parola: delle merci, un passaggio. Uno degli uomini chiede a un certo Price di occuparsene. Preferite non immischiarvi e proseguite il cammino.",
@@ -6102,7 +6104,7 @@
     }
   },
   "90": {
-    "text": "In una fattoria della Culla, la fine dei raccolti riporta ogni anno la stessa lite intorno a un tacchino enorme e molto fiero: Leone il Grosso per gli uni, Dindonus Maximus per gli altri. Una metà della frazione vuole arrostirlo e brandisce padelle, l'altra lo difende con dei cartelli. Un fattore vi afferra per la manica: tocca a voi decidere.",
+    "text": "Un fattore della Culla vi afferra per la manica e vi trascina nella sua fattoria: serve qualcuno che decida. La fine dei raccolti riporta ogni anno la stessa lite intorno a un tacchino enorme e molto fiero: Leone il Grosso per gli uni, Dindonus Maximus per gli altri. Una metà della frazione vuole arrostirlo e brandisce padelle, l'altra lo difende con dei cartelli.",
     "possibilities": {
       "protect": {
         "text": "Proteggere il tacchino.",
@@ -6150,9 +6152,9 @@
     }
   },
   "91": {
-    "text": "Sul Fiume Baccano, le piogge hanno ingrossato la corrente. Al guado di ciottoli dove contavate di attraversare, una corda tesa tra due pali sbarra l'accesso, e una banda di briganti scesi dal Bosco Urlante fa la guardia. Seduto su una pietra piatta, il loro capo pretende un pedaggio da ogni viaggiatore, come a ogni piena.",
+    "text": "Contavate di attraversare il Fiume Baccano da un guado di ciottoli, ma le piogge hanno ingrossato la corrente. Una corda tesa tra due pali sbarra l'accesso al guado, e una banda di briganti scesi dal Bosco Urlante fa la guardia. Seduto su una pietra piatta, il loro capo pretende un pedaggio da ogni viaggiatore, come a ogni piena.",
     "introVariants": {
-      "knottedRope": "Sul Fiume Baccano, le piogge hanno ingrossato la corrente. Al guado di ciottoli dove contavate di attraversare, una corda tesa tra due pali sbarra l'accesso, e una banda di briganti scesi dal Bosco Urlante fa la guardia. Seduto su una pietra piatta, il loro capo pretende un pedaggio da ogni viaggiatore, come a ogni piena. Nel mezzo, la corda ha un grosso nodo, là dove l'avevate spezzata."
+      "knottedRope": "Contavate di attraversare il Fiume Baccano da un guado di ciottoli, ma le piogge hanno ingrossato la corrente. Una corda tesa tra due pali sbarra l'accesso al guado, e una banda di briganti scesi dal Bosco Urlante fa la guardia. Seduto su una pietra piatta, il loro capo pretende un pedaggio da ogni viaggiatore, come a ogni piena. Nel mezzo, la corda ha un grosso nodo, là dove l'avevate spezzata."
     },
     "possibilities": {
       "end": {
@@ -6225,7 +6227,7 @@
     }
   },
   "92": {
-    "text": "A Ville Forte spingete la porta del Boccale insanguinato, dove l'aria sa di birra e tabacco. Tra i trofei di mostri che ricoprono i muri, una testa di troll troneggia sopra il bancone. Due vecchi cacciatori si contendono l'onore di aver abbattuto la bestia, una lite ben nota agli habitué. I toni si alzano, uno sgabello attraversa la stanza, e la rissa dilaga nella sala.",
+    "text": "L'aria sa di birra e tabacco quando spingete la porta del Boccale insanguinato, a Ville Forte. Tra i trofei di mostri che ricoprono i muri, una testa di troll troneggia sopra il bancone. Due vecchi cacciatori si contendono l'onore di aver abbattuto la bestia, una lite ben nota agli habitué. I toni si alzano, uno sgabello attraversa la stanza, e la rissa dilaga nella sala.",
     "possibilities": {
       "join": {
         "text": "Unirsi alla rissa.",
@@ -6291,7 +6293,7 @@
           "1": "Girate i tacchi e tornate in strada, lasciando il Boccale insanguinato al suo baccano.",
           "2": "Davanti alla locanda vi imbattete in Gorim lo Spezzaferro, il rigattiere della città, che aspetta la fine della rissa con il suo carretto. Vi spiega ridendo che ricompra dall'oste gli sgabelli rotti e i boccali ammaccati. Lo aiutate a caricare i primi rottami, e vi lascia qualche pezzo di metallo.",
           "3": "Vi dirigete verso la porta, ma non la raggiungete abbastanza in fretta: un boccale lanciato attraverso la stanza vi colpisce alla tempia. Uscite barcollando.",
-          "4": "Raggiungendo la porta, abbassate la testa per schivare un boccale. Vi sfiora e vi schizza di birra. Uscite fradici, ma interi.",
+          "4": "Raggiungendo la porta, abbassate la testa per schivare un boccale. Vi sfiora e vi schizza di birra. Uscite un po' bagnati, ma interi.",
           "5": "Un boccale attraversa la stanza dritto verso di voi. Lo afferrate al volo, lo posate su un tavolo e uscite senza voltarvi.",
           "6": "Sulla porta incrociate l'oste, che vi riconosce: un viaggiatore gli ha raccontato che gli avete pagato il pasto. Si scusa per il baccano e vi allunga un sacchetto di salatini per ingannare l'attesa fuori.",
           "7": "Sulla porta, un cliente vi riconosce: un amico gli ha raccontato come gli avete preso la borsa. Si mette una mano sulla sua e si scosta per lasciarvi uscire.",
@@ -6311,9 +6313,9 @@
     }
   },
   "93": {
-    "text": "Sulla piazza grande di Claire de Ville, di fronte alla Borsa, un giovane bardo accorda il liuto in mezzo ai passanti. Per qualche moneta mette in canzone le imprese dei viaggiatori, e la folla si ferma volentieri a giudicare se l'eroe cantato somiglia a chi ha pagato. Vi nota e vi propone di essere il suo prossimo eroe.",
+    "text": "Qualche nota di liuto vi fa voltare la testa sulla piazza grande di Claire de Ville. Di fronte alla Borsa, un giovane bardo accorda lo strumento in mezzo ai passanti. Per qualche moneta mette in canzone le imprese dei viaggiatori, e la folla si ferma volentieri a giudicare se l'eroe cantato somiglia a chi ha pagato. Vi nota e vi propone di essere il suo prossimo eroe.",
     "introVariants": {
-      "ballad": "Sulla piazza grande di Claire de Ville, di fronte alla Borsa, un giovane bardo accorda il liuto in mezzo ai passanti. Per qualche moneta mette in canzone le imprese dei viaggiatori, e la folla si ferma volentieri a giudicare se l'eroe cantato somiglia a chi ha pagato. Vi riconosce e si prepara a intonare la ballata che gli avete dettato."
+      "ballad": "Qualche nota di liuto vi fa voltare la testa sulla piazza grande di Claire de Ville. Di fronte alla Borsa, un giovane bardo accorda lo strumento in mezzo ai passanti. Per qualche moneta mette in canzone le imprese dei viaggiatori, e la folla si ferma volentieri a giudicare se l'eroe cantato somiglia a chi ha pagato. Vi riconosce e si prepara a intonare la ballata che gli avete dettato."
     },
     "possibilities": {
       "pay": {
@@ -6381,7 +6383,7 @@
     }
   },
   "94": {
-    "text": "Sulla Strada dei Lupi, il sentiero costeggia il Baccano ai piedi di una scarpata coperta di faggi. Un ululato si leva alle vostre spalle, un altro gli risponde davanti. Sagome grigie scivolano tra i tronchi: il branco che vive nelle tane della scarpata vi ha circondato, e vi spinge passo dopo passo verso la sponda scivolosa, dove romba il fiume.",
+    "text": "Un ululato si leva alle vostre spalle, sulla Strada dei Lupi, e un altro gli risponde davanti. Qui il sentiero costeggia il Baccano, ai piedi di una scarpata coperta di faggi. Sagome grigie scivolano tra i tronchi: il branco che vive nelle tane della scarpata vi ha circondato, e vi spinge passo dopo passo verso la sponda scivolosa, dove romba il fiume.",
     "possibilities": {
       "face": {
         "text": "Affrontare il branco.",
@@ -6437,7 +6439,7 @@
         "text": "Accendere un fuoco.",
         "outcomes": {
           "0": "Raccogliete dei rami secchi e battete l'acciarino. Il legno umido fa più fumo che fiamma, ma il fumo basta: i lupi arretrano starnutendo e finiscono per allontanarsi.",
-          "1": "Battete l'acciarino sopra una manciata di foglie secche, ma non prende niente. Mentre vi accanite, un lupo afferra la cinghia del sacco posato ai vostri piedi e fila tra le felci. Lo ritrovate più avanti, squarciato, e le provviste sono sparite.",
+          "1": "Battete l'acciarino sopra una manciata di foglie secche, ma non prende niente. Mentre vi accanite, un lupo afferra la cinghia del sacco posato ai vostri piedi e fila tra le felci. Ritrovate il sacco più avanti, squarciato, e le provviste sono sparite.",
           "2": "Accendete un fuoco di rami secchi, e il branco arretra davanti alle fiamme prima di tornare alle tane. Sotto le radici di un faggio geme un lupacchiotto magro, con una zampa incastrata. Lo liberate e aspettate in disparte, ma la madre non viene. Dividete le provviste con il piccolo, che vi segue quando riprendete il sentiero.",
           "3": "Avvicinate l'arma a un mucchio di foglie secche, che prendono subito fuoco. Le fiamme si alzano di colpo, e il branco se la dà a gambe senza farsi pregare.",
           "4": "Ammucchiate della legna secca, e il vostro famiglio la incendia in un colpo solo. Il branco arretra davanti alle fiamme, poi sparisce tra le felci.",
@@ -6529,7 +6531,7 @@
     }
   },
   "97": {
-    "text": "Sulla Strada Principale, un cavaliere in armatura nera aspetta in sella in mezzo al vecchio selciato sbrecciato, come fa certi giorni. Il suo scudo nero, senza stemma, pende da una vecchia lancia spezzata, piantata sul bordo della strada: chiunque lo colpisca lo sfida a duello. Dietro di lui, un albero secco regge una decina di scudi ammaccati, quelli degli avversari che ha sconfitto.",
+    "text": "Rallentate il passo: un cavaliere in armatura nera aspetta in sella sul vecchio selciato sbrecciato della Strada Principale, vicino ad alcune rovine, come fa certi giorni. Il suo scudo nero, senza stemma, pende da una lancia spezzata, piantata sul bordo della strada: chiunque lo colpisca lo sfida a duello. Dietro di lui, un albero secco regge una decina di scudi ammaccati, quelli degli avversari che ha sconfitto.",
     "possibilities": {
       "strike": {
         "text": "Colpire il suo scudo.",
@@ -6547,7 +6549,7 @@
           "10": "Colpite lo scudo nero. Il cavaliere vi soppesa a lungo: di voi si parla nelle locande quanto di lui. Scende da cavallo, stacca lo scudo e vi saluta con la spada. Al primo scambio capite che di solito si trattiene, e che oggi non lo farà.",
           "11": "Colpite lo scudo nero, ma il cavaliere vede le vostre gambe tremare. Rifiuta il duello: battere un avversario stanco non gli farebbe alcun onore. Vi fa sedere contro l'albero secco, vi porge la borraccia e vi lascia riprendere le forze più a lungo del previsto, prima di rimandarvi per la vostra strada.",
           "12": "Colpite lo scudo nero, ma il cavaliere non si muove. Ha sentito parlare dei vostri furti per le strade, e non incrocia il ferro con chi rapina. Punta la lancia verso il fondo della via finché non riprendete il cammino.",
-          "13": "Colpite lo scudo nero, e nello stesso momento il vostro famiglio ringhia. Il cavallo del cavaliere si impenna, ma lui lo domina con una mano sola senza perdere le staffe. Poi scoppia a ridere e rifiuta il duello: non si batterà con una bestia simile tra i piedi. Vi saluta con la mano e vi lascia passare."
+          "13": "Colpite lo scudo nero, e nello stesso momento il vostro famiglio ringhia. Il cavallo del cavaliere si impenna, ma lui lo domina con una mano sola senza cadere di sella. Poi scoppia a ridere e rifiuta il duello: non si batterà con una bestia simile tra i piedi. Vi saluta con la mano e vi lascia passare."
         },
         "fights": {
           "9": {

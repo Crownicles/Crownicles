@@ -111,7 +111,8 @@
           "forceStayInCity": true,
           "effect": "occupied",
           "lostTime": 120,
-          "karma": 1
+          "karma": 1,
+          "health": 20
         },
         "1": {
           "karma": 1
@@ -126,7 +127,8 @@
           "forceStayInCity": true,
           "effect": "occupied",
           "lostTime": 90,
-          "karma": 2
+          "karma": 2,
+          "health": 20
         },
         "3": {
           "requirements": {
@@ -141,7 +143,8 @@
           "forceStayInCity": true,
           "effect": "occupied",
           "lostTime": 90,
-          "karma": 1
+          "karma": 1,
+          "health": 20
         },
         "4": {
           "requirements": {
@@ -153,7 +156,8 @@
           "forceStayInCity": true,
           "effect": "occupied",
           "lostTime": 120,
-          "karma": 2
+          "karma": 2,
+          "health": 20
         },
         "5": {
           "requirements": {

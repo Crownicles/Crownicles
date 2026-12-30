@@ -160,7 +160,7 @@
             }
           },
           "health": 30,
-          "effect": "occupied",
+          "effect": "wellFed",
           "lostTime": 120,
           "karma": 2,
           "tags": [

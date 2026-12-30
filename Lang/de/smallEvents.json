@@ -820,7 +820,7 @@
             "Als Sie sich auf den Rückweg machen, beginnen Sie, die Zeit zu bedauern, die Sie beim Warten auf dieses Gebräu verloren haben. Sie verlieren **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
-            "Nachdem der Trank fertig ist, beschließen Sie, einen kleinen Schluck zu trinken. Sofort versinken Sie in einer heftigen Halluzination. Ihre Zukunft scheint nicht sehr vielversprechend zu sein... {emote:effects.scared}",
+            "Nachdem der Trank fertig ist, beschließen Sie, einen kleinen Schluck zu trinken. Sofort zeigt Ihnen der Kessel Ihre Zukunft. Sie scheint nicht sehr vielversprechend zu sein... {emote:effects.scared}",
             "Kaum haben Sie die Formel ausgesprochen, probieren Sie auch schon die Flüssigkeit. Sie werden von einer Panikattacke gepackt und bereuen Ihre Entscheidung bald. {emote:effects.scared}"
           ],
           "drunk": [

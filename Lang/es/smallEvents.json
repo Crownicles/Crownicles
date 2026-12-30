@@ -820,7 +820,7 @@
             "Mientras vuelves sobre tus pasos, empiezas a lamentar el tiempo que has perdido esperando esta preparación. Pierdes **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
-            "Una vez terminada la poción, decides dar un sorbo. Inmediatamente, eres transportado a través de una intensa alucinación. Tu futuro no parece muy prometedor... {emote:effects.scared}",
+            "Una vez terminada la poción, decides dar un sorbo. Inmediatamente, el caldero empieza a mostrarte tu futuro. No parece muy prometedor... {emote:effects.scared}",
             "En cuanto dices la fórmula, pruebas el líquido. Presa de un ataque de pánico, no tardas en arrepentirte de tu elección. {emote:effects.scared}"
           ],
           "drunk": [
