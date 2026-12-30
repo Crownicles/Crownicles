@@ -864,11 +864,6 @@
         "expeditions": "Les expéditions de votre familier en rapportent aussi.",
         "continue": "Retour à l'aventure"
       },
-      "fields": {
-        "costMoney": "Coût total",
-        "remainingMoney": "Argent restant",
-        "received": "Jetons reçus"
-      },
       "use": {
         "title": "Atteindre le prochain arrêt ?",
         "description_one": "Vous atteindrez immédiatement le prochain arrêt pour {{count}} jeton.",
@@ -879,10 +874,11 @@
       "merchant": {
         "eyebrow": "Rapport · marchand de jetons",
         "title": "{emote:unitValues.token} Le marchand de jetons",
-        "description": "Les jetons permettent d'avancer jusqu'au prochain arrêt. Le marchand vous propose les lots actuellement accessibles.",
+        "description": "Alors que vous fouillez vos poches à la recherche de jetons, un marchand ambulant surgit au détour du chemin. Il étale devant vous une bourse pleine de jetons scintillants, prêts à être échangés contre quelques pièces d'or.",
         "buyOne": "Acheter {{amount}} jeton — {{price}} {emote:unitValues.money}",
         "buyMany": "Acheter {{amount}} jetons — {{price}} {emote:unitValues.money}",
-        "confirm": "Confirmer l'achat"
+        "balance": "Vos jetons",
+        "limits": "Jusqu'à {{daily, number}} jetons par jour et {{weekly, number}} par semaine."
       }
     },
     "fields": {

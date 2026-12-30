@@ -864,11 +864,6 @@
         "expeditions": "Las expediciones de tu mascota también te las traen.",
         "continue": "Volver a la aventura"
       },
-      "fields": {
-        "costMoney": "Coste total",
-        "remainingMoney": "Dinero restante",
-        "received": "Fichas recibidas"
-      },
       "use": {
         "title": "¿Llegar a la próxima parada?",
         "description_one": "Llegarás de inmediato a la próxima parada por {{count}} ficha.",
@@ -879,10 +874,11 @@
       "merchant": {
         "eyebrow": "Informe · vendedor de fichas",
         "title": "{emote:unitValues.token} El vendedor de fichas",
-        "description": "Las fichas permiten avanzar hasta la próxima parada. El vendedor te ofrece los lotes disponibles en este momento.",
+        "description": "Mientras rebuscas en tus bolsillos en busca de fichas, un vendedor ambulante aparece de repente al doblar la esquina. Extiende ante ti una bolsa llena de fichas relucientes, listas para ser cambiadas por unas cuantas monedas de oro.",
         "buyOne": "Comprar {{amount}} ficha — {{price}} {emote:unitValues.money}",
         "buyMany": "Comprar {{amount}} fichas — {{price}} {emote:unitValues.money}",
-        "confirm": "Confirmar la compra"
+        "balance": "Tus fichas",
+        "limits": "Hasta {{daily, number}} fichas al día y {{weekly, number}} a la semana."
       }
     },
     "fields": {

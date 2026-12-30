@@ -864,11 +864,6 @@
         "expeditions": "Anche le spedizioni del vostro famiglio ne portano.",
         "continue": "Torna all'avventura"
       },
-      "fields": {
-        "costMoney": "Costo totale",
-        "remainingMoney": "Denaro restante",
-        "received": "Gettoni ricevuti"
-      },
       "use": {
         "title": "Raggiungere la prossima fermata?",
         "description_one": "Raggiungerete subito la prossima fermata per {{count}} gettone.",
@@ -879,10 +874,11 @@
       "merchant": {
         "eyebrow": "Rapporto · mercante di gettoni",
         "title": "{emote:unitValues.token} Il mercante di gettoni",
-        "description": "I gettoni permettono di avanzare fino alla prossima fermata. Il mercante vi propone i lotti attualmente alla vostra portata.",
+        "description": "Mentre frugate nelle tasche alla ricerca di gettoni, un venditore ambulante spunta all'improvviso da una curva del sentiero. Stende davanti a voi un sacchetto pieno di gettoni scintillanti, pronti per essere scambiati con qualche moneta d'oro.",
         "buyOne": "Acquista {{amount}} gettone — {{price}} {emote:unitValues.money}",
         "buyMany": "Acquista {{amount}} gettoni — {{price}} {emote:unitValues.money}",
-        "confirm": "Conferma l'acquisto"
+        "balance": "I vostri gettoni",
+        "limits": "Fino a {{daily, number}} gettoni al giorno e {{weekly, number}} alla settimana."
       }
     },
     "fields": {
