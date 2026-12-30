@@ -35,20 +35,6 @@ function formatFighterStats(fighter: StatusFighter, lng: Language): string {
 	});
 }
 
-/**
- * The state a fighter is in and what it does to it, under its stats, written like a line of the fight history
- * @param fighter
- * @param pseudo
- * @param lng
- */
-function formatFighterAlteration({ alteration }: StatusFighter, pseudo: string | undefined, lng: Language): string {
-	return alteration
-		? i18n.t("commands:fight.summarize.alteration", {
-			lng, alteration, pseudo
-		})
-		: "";
-}
-
 export class CrowniclesFightStatusCachedMessage extends CrowniclesCachedMessage<CommandFightStatusPacket> {
 	private usernamesCache?: Map<string, string>;
 
@@ -87,13 +73,11 @@ export class CrowniclesFightStatusCachedMessage extends CrowniclesCachedMessage<
 				pseudo: attackerUsername
 			}),
 			formatFighterStats(packet.activeFighter, lng),
-			formatFighterAlteration(packet.activeFighter, attackerUsername, lng),
 			i18n.t("commands:fight.summarize.defender", {
 				lng,
 				pseudo: defenderUsername
 			}),
-			formatFighterStats(packet.defendingFighter, lng),
-			formatFighterAlteration(packet.defendingFighter, defenderUsername, lng)
+			formatFighterStats(packet.defendingFighter, lng)
 		];
 
 		const embed = new CrowniclesEmbed()

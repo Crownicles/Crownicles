@@ -241,7 +241,6 @@
     "alliesArePresent": {
       "stateName": "Diserbu",
       "stateEffect": "Terluka oleh sekutu lawan",
-      "stateSentence": "sedang diserbu para sekutu lawan.",
       "name": "diserang para sekutu lawan",
       "new": "menjadi korban para sekutu lawannya.",
       "active": "terkena serangan para sekutu lawannya."
@@ -270,7 +269,6 @@
     "bleeding": {
       "stateName": "Berdarah",
       "stateEffect": "Kehilangan energi, istirahat menghentikannya",
-      "stateSentence": "sedang berdarah.",
       "name": "berdarah",
       "new": "berdarah.",
       "active": "berdarah.",
@@ -279,7 +277,6 @@
     "blind": {
       "stateName": "Buta",
       "stateEffect": "Jarang bertindak, sangat lambat",
-      "stateSentence": "dalam keadaan buta.",
       "name": "buta",
       "new": "dibutakan.",
       "active": "dibutakan dan menyerang membabi buta ke segala arah.",
@@ -325,7 +322,6 @@
     "burned": {
       "stateName": "Terbakar",
       "stateEffect": "Kehilangan energi",
-      "stateSentence": "dalam keadaan terbakar.",
       "name": "terbakar",
       "new": "terbakar.",
       "active": "kesakitan karena luka bakarnya.",
@@ -416,7 +412,6 @@
     "concentrated": {
       "stateName": "Terkonsentrasi",
       "stateEffect": "Serangan berikutnya lebih kuat",
-      "stateSentence": "dalam keadaan terkonsentrasi.",
       "name": "terkonsentrasi",
       "new": "memusatkan kekuatannya. `Bonus kerusakan aktif`",
       "active": "memusatkan kekuatannya.",
@@ -432,7 +427,6 @@
     "confused": {
       "stateName": "Bingung",
       "stateEffect": "Sering bertindak acak",
-      "stateSentence": "dalam keadaan bingung.",
       "name": "bingung",
       "new": "kebingungan.",
       "active": "kebingungan.",
@@ -470,7 +464,6 @@
     "cursed": {
       "stateName": "Terkutuk",
       "stateEffect": "Terluka saat kutukan berakhir",
-      "stateSentence": "dalam keadaan terkutuk.",
       "name": "terkutuk",
       "new": "terkena kutukan...",
       "active": "terkena kutukan...",
@@ -490,7 +483,6 @@
     "cursedByTheSea": {
       "stateName": "Dikutuk laut",
       "stateEffect": "Terluka lalu tenggelam di akhir",
-      "stateSentence": "dikutuk laut.",
       "name": "dikutuk laut",
       "new": "dikutuk oleh laut...",
       "active": "dikutuk oleh laut...",
@@ -524,7 +516,6 @@
     "dirty": {
       "stateName": "Menjijikkan",
       "stateEffect": "Serangan sedikit lebih kuat",
-      "stateSentence": "dalam keadaan menjijikkan.",
       "name": "menjijikkan",
       "new": "benar-benar menjijikkan, serangannya jadi makin kuat.",
       "active": "menjijikkan.",
@@ -595,7 +586,6 @@
     "frozen": {
       "stateName": "Beku",
       "stateEffect": "Kehilangan energi, sangat lambat",
-      "stateSentence": "dalam keadaan beku.",
       "name": "beku",
       "active": "membeku.",
       "stop": "tidak beku lagi."
@@ -614,7 +604,6 @@
     "full": {
       "stateName": "Kenyang",
       "stateEffect": "Tidak bisa bertindak",
-      "stateSentence": "sedang kenyang.",
       "name": "kenyang dan sembuh dari efek statusmu",
       "new": "kekenyangan dan harus beristirahat. `Kecepatan: 0`",
       "active": "kekenyangan dan harus beristirahat.",
@@ -734,7 +723,6 @@
     "blackCorrosion": {
       "stateName": "Terkorosi",
       "stateEffect": "Kehilangan energi, lebih kuat dan cepat",
-      "stateSentence": "dalam keadaan terkorosi.",
       "name": "terkorosi",
       "new": "terkorosi.",
       "active": "digerogoti korosi hitam.",
@@ -796,13 +784,11 @@
     "outOfBreath": {
       "stateName": "Kehabisan napas",
       "stateEffect": "Harus mengatur napas",
-      "stateSentence": "kehabisan napas.",
       "active": "terlalu kehabisan napas untuk menyerang dan harus menarik napas dulu."
     },
     "outrage": {
       "stateName": "Marah",
       "stateEffect": "Serangan ganda, pertahanan sangat lemah",
-      "stateSentence": "sedang marah.",
       "name": "marah",
       "new": "sedang marah.",
       "active": "sedang marah.",
@@ -822,7 +808,6 @@
     "paralyzed": {
       "stateName": "Lumpuh",
       "stateEffect": "Kecepatan nol, bisa kehilangan giliran",
-      "stateSentence": "dalam keadaan lumpuh.",
       "name": "lumpuh",
       "new": "lumpuh.",
       "active": "lumpuh.",
@@ -862,7 +847,6 @@
     "petrified": {
       "stateName": "Membatu",
       "stateEffect": "Tidak bisa bertindak, pertahanan ganda",
-      "stateSentence": "dalam keadaan membatu.",
       "name": "membatu",
       "new": "membatu.",
       "noAction": "membatu dan tidak mampu menyerang.",
@@ -884,7 +868,6 @@
     "poisoned": {
       "stateName": "Keracunan",
       "stateEffect": "Kehilangan energi",
-      "stateSentence": "dalam keadaan keracunan.",
       "name": "keracunan",
       "new": "keracunan.",
       "active": "menderita karena keracunan.",
@@ -922,7 +905,6 @@
     "protected": {
       "stateName": "Terlindungi",
       "stateEffect": "Pertahanan lebih kuat",
-      "stateSentence": "dalam keadaan terlindungi.",
       "name": "terlindungi",
       "new": "terlindungi.",
       "active": "terlindungi.",
@@ -1042,7 +1024,6 @@
     "sleeping": {
       "stateName": "Tertidur",
       "stateEffect": "Tidak bisa bertindak, memulihkan energi",
-      "stateSentence": "sedang tertidur.",
       "name": "tertidur",
       "new": "tertidur.",
       "active": "tidur nyenyak.",
@@ -1055,7 +1036,6 @@
     "slowed": {
       "stateName": "Melambat",
       "stateEffect": "Sangat lambat",
-      "stateSentence": "dalam keadaan melambat.",
       "name": "melambat",
       "new": "melambat.",
       "active": "melambat.",
@@ -1076,7 +1056,6 @@
     "soaked": {
       "stateName": "Basah kuyup",
       "stateEffect": "Lebih lambat, pertahanan berkurang",
-      "stateSentence": "dalam keadaan basah kuyup.",
       "name": "basah kuyup",
       "new": "basah kuyup.",
       "active": "basah kuyup.",
@@ -1129,7 +1108,6 @@
     "stunned": {
       "stateName": "Pusing",
       "stateEffect": "Bisa kehilangan giliran",
-      "stateSentence": "dalam keadaan pusing.",
       "name": "pusing",
       "active": "sedang pusing.",
       "noAction": "sedang pusing dan tidak mampu menyerang.",
@@ -1138,7 +1116,6 @@
     "tetanized": {
       "stateName": "Kaku ketakutan",
       "stateEffect": "Statistik sangat berkurang",
-      "stateSentence": "dalam keadaan kaku ketakutan.",
       "name": "kaku ketakutan",
       "new": "kaku ketakutan, gerakannya menjadi canggung dan ragu-ragu.",
       "active": "masih kaku ketakutan, tubuhnya menolak bergerak seperti biasa.",
@@ -1147,7 +1124,6 @@
     "submerged": {
       "stateName": "Tenggelam",
       "stateEffect": "Sangat lambat, kehilangan napas",
-      "stateSentence": "dalam keadaan tenggelam.",
       "name": "tenggelam",
       "new": "tenggelam.",
       "active": "tenggelam dan sulit bernapas.",
@@ -1164,7 +1140,6 @@
     "swallowed": {
       "stateName": "Tertelan",
       "stateEffect": "Tidak bisa bertindak",
-      "stateSentence": "dalam keadaan tertelan.",
       "name": "tertelan",
       "new": "tertelan.",
       "noAction": "berada di dalam perut dan tidak bisa menyerang.",
@@ -1178,7 +1153,6 @@
     "targeted": {
       "stateName": "Diincar",
       "stateEffect": "Terluka saat bumerang kembali",
-      "stateSentence": "sedang diincar bumerang.",
       "name": "diincar bumerang",
       "new": "melihat bumerang berputar-putar di kejauhan.",
       "stop": "tidak diincar bumerang lagi.",
@@ -1234,7 +1208,6 @@
     "weak": {
       "stateName": "Lemah",
       "stateEffect": "Serangan sangat berkurang",
-      "stateSentence": "dalam keadaan lemah.",
       "name": "lemah",
       "new": "melemah.",
       "active": "melemah.",
