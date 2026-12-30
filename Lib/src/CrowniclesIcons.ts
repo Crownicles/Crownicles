@@ -2798,7 +2798,7 @@ export const CrowniclesIcons: {
 		accept: "✅",
 		refuse: "❌",
 		lottery: {
-			easy: "🪙",
+			easy: "👛",
 			medium: "💵",
 			hard: "💰"
 		},
@@ -3016,7 +3016,8 @@ export const CrowniclesIcons: {
 		token: "🪙",
 		petLove: "💕",
 		lostPetLove: "😿",
-		karma: "⚖️"
+		karma: "⚖️",
+		heldBack: "🔒"
 	},
 	shopItems: {
 		randomItem: "❓",

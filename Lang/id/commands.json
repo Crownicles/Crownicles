@@ -1301,9 +1301,9 @@
         "moveHomeDescriptionWithRent": "Selamat! Kamu berhasil pindah ke rumah baru di kota ini. Kamu menghabiskan **{{cost}} {emote:unitValues.money}** untuk kepindahan ini, dengan **{{rentDeducted}} {emote:unitValues.money}** sudah dipotong berkat sewa dari hunian lamamu. Nikmati rumah barumu!",
         "apartmentNotary": {
           "sectionTitle": "{emote:city.apartmentNotary.menu} Notaris membolak-balik buku besar daftar huniannya.",
-          "forSaleDescription": "{emote:city.apartmentNotary.buy} Ada hunian dijual di kota ini seharga **{{price}} {emote:unitValues.money}**. Setelah menjadi milikmu, hunian itu bisa jadi tempat singgahmu kalau rumahmu jauh, atau kamu bisa memungut pemasukan sewa kalau sudah punya kediaman di dekatnya.",
+          "forSaleDescription": "{emote:city.apartmentNotary.buy} Ada hunian dijual di kota ini seharga **{{price}} {emote:unitValues.money}**. Setelah menjadi milikmu, hunian itu akan jadi tempat singgahmu kalau rumahmu ada di kota lain, atau disewakan dan memberimu uang sewa kalau rumahmu ada di kota ini.",
           "buyNotEnoughMoney": "{emote:city.apartmentNotary.buy} Ada hunian dijual di kota ini seharga **{{cost}} {emote:unitValues.money}**, tetapi isi kantongmu kurang **{{missingMoney}} {emote:unitValues.money}**.",
-          "buyConfirmDescription": "{emote:collectors.warning} Konfirmasi ini akan membeli hunian ini seharga **{{price}} {emote:unitValues.money}**. Hunian ini akan jadi tempat singgah di kota ini atau menghasilkan pemasukan sewa kalau rumahmu sudah dekat.",
+          "buyConfirmDescription": "{emote:collectors.warning} Konfirmasi ini akan membeli hunian ini seharga **{{price}} {emote:unitValues.money}**. Hunian ini akan jadi tempat singgah kalau rumahmu ada di kota lain, atau menghasilkan uang sewa kalau rumahmu ada di kota ini.",
           "buyButtonLabel": "Beli hunian ini",
           "ownedHeader": "{emote:city.apartmentNotary.menu} **Hunianmu** ({{count}}):",
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** — dihuni penyewa, sewa terkumpul **{{rent}} {emote:unitValues.money}**.",
@@ -1706,8 +1706,8 @@
       "boughtTitle": "{{pseudo}}, pembelian berhasil!",
       "boughtDescription_one": "{emote:unitValues.token} Pedagang itu menyerahkan **{{count}} token** kepadamu dan mengantongi emasmu dengan senyum puas.\n\nGunakan {command:report} untuk melanjutkan perjalanan.",
       "boughtDescription_other": "{emote:unitValues.token} Pedagang itu menyerahkan **{{count}} token** kepadamu dan mengantongi emasmu dengan senyum puas.\n\nGunakan {command:report} untuk melanjutkan perjalanan.",
-      "tooMuchTitle": "{{pseudo}}, pedagang minta maaf",
-      "tooMuchDescription": "{emote:collectors.warning} Pedagang itu mengangkat bahu: kamu sudah mendapatkan semua token yang bisa dia jual untuk saat ini. Kembalilah nanti.",
+      "tooMuchTitle": "{{pseudo}}, stok diborong!",
+      "tooMuchDescription": "{emote:unitValues.token} Untuk saat ini pedagang itu tidak punya apa-apa lagi untuk dijual kepadamu. Dia pergi mengisi ulang tas selempangnya sambil tersenyum: jalan kalian akan segera bersilangan lagi.",
       "fullTitle": "{{pseudo}}, pundi penuh",
       "fullDescription": "{emote:unitValues.token} Sakumu sudah dipenuhi token: pedagang itu menolak menjual lebih banyak kepadamu.",
       "refuseTitle": "{{pseudo}}, tawaran ditolak",
@@ -1767,7 +1767,8 @@
         "homeBed": "{emote:city.homeUpgrades.bed} tempat tidurmu $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
       },
       "oneHitTitle": "Hati-hati",
-      "oneHit": "{emote:unitValues.lostHealth} Satu pukulan keras saja bisa membuatmu K.O."
+      "oneHit": "{emote:unitValues.lostHealth} Satu pukulan keras saja bisa membuatmu K.O.",
+      "oneHitWithHeals": "$t(commands:report.healthAlert.oneHit) Ada penyembuhan dalam jangkauanmu:\n{{heals}}"
     },
     "debt": {
       "title": "Utang di notaris",
@@ -1926,7 +1927,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} Lencana \"Hartawan kerajaan\"",
-        "info": "Kamu akan menerima lencana ini secara otomatis setelah membayar. Untuk informasi lebih lanjut tentang lencana, lihat {command:badges}.\n\n{emote:unitValues.gem} **Kurs permata hari ini**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per permata di Pasar Kerajaan."
+        "info": "Kamu akan menerima lencana ini secara otomatis setelah membayar. Untuk informasi lebih lanjut tentang lencana, lihat {command:badges}.\n\n{emote:unitValues.gem} **Kurs permata hari ini**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} untuk {{gemsAmount, number}} permata di Pasar Kerajaan."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Slot inventaris baru",
@@ -2440,7 +2441,7 @@
       },
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Lencana \"Juru Misi\"",
-        "info": "Kamu akan menerima lencana ini dalam beberapa jam setelah pembayaran. Untuk informasi lebih lanjut tentang lencana, gunakan perintah {command:help}."
+        "info": "Kamu akan menerima lencana ini dalam beberapa jam setelah pembayaran. Untuk informasi lebih lanjut tentang lencana, lihat {command:badges}."
       },
       "remedyHerbalTea": {
         "name": "{emote:potions.98} $t(models:potions.98)"
@@ -2965,7 +2966,8 @@
       "attacker": "{emote:unitValues.attack} | **Penyerang: {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Pihak bertahan: {{pseudo}}**\n",
       "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}",
-      "affectedStat": " {emote:effects.{{affectionId}}}"
+      "affectedStat": " {emote:effects.{{affectionId}}}",
+      "alteration": "\n{emote:fightActions.{{alteration}}} **$t(models:fight_actions.{{alteration}}.stateName)**: $t(models:fight_actions.{{alteration}}.stateEffect)"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} dan {{player2}} mengakhiri pertarungan dengan hasil seri!**\n\n",
@@ -3454,7 +3456,7 @@
     "guildStorageEmpty": "Gudang makanan guild-mu kosong. Isi kembali persediaan guild-mu di kota lewat {command:report}.",
     "situationChanged": "Peliharaanmu berganti saat kamu sedang memberinya makan. Silakan coba lagi.",
     "cancelled": "Pemberian makan dibatalkan!",
-    "resultTitle": "{{pseudo}}, pemberian makan selesai!",
+    "resultTitle": "{{pseudo}}, makanan sudah tersaji!",
     "result": {
       "happy": "Peliharaanmu sudah kenyang dan tampak senang!",
       "veryHappy": "Peliharaanmu sudah kenyang dan tampak sangat senang!",

@@ -11,9 +11,9 @@ export type HealsInReach = {
 };
 
 /**
- * Alert of the report when death threatens the player, with the heals in reach when their health is low
+ * Alert of the report when death threatens the player, with the heals in reach
  */
 export type HealthAlertData = {
 	alert: HealthAlert;
-	heals?: HealsInReach;
+	heals: HealsInReach;
 };

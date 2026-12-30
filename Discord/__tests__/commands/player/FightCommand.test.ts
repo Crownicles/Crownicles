@@ -395,6 +395,31 @@ describe("affections in the fight", () => {
 		expect(status).not.toContain(`50 ${CrowniclesIcons.effects.drunk}`);
 		expect(status).not.toContain("Affection}}");
 	});
+
+	it("tells the state a fighter is in and what it does under its stats, and nothing for the other one", async () => {
+		const command = fakeCommand("Fighter");
+		const fightId = "frozen-status";
+		await dispatch(command.context, introduction({ fightId }));
+		const stats = {
+			power: 100, attack: 105, defense: 70, speed: 50, breath: 2, maxBreath: 6, breathRegen: 2
+		};
+
+		await dispatch(command.context, makePacket(CommandFightStatusPacket, {
+			fightId,
+			numberOfTurn: 3,
+			maxNumberOfTurn: 26,
+			activeFighter: {
+				keycloakId: "Fighter-keycloak-id", stats, alteration: "frozen"
+			},
+			defendingFighter: {
+				keycloakId: "rival-keycloak-id", stats
+			}
+		}));
+
+		const status = command.interaction.messages.map(renderedText).join("\n");
+		expect(status).toContain(`${CrowniclesIcons.fightActions.frozen} **Gelé** : Perd de l'énergie, très lent\\n\\n`);
+		expect(status.split("**Gelé**")).toHaveLength(2);
+	});
 });
 
 describe("end of fight", () => {

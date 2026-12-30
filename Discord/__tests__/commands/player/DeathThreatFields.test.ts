@@ -92,7 +92,12 @@ describe("addDeathThreatFields", () => {
 
 	it("only hints that a single hit can kill, and shows the debt owed at the notary", () => {
 		const fields = fieldsOf({
-			healthAlert: { alert: HEALTH_ALERTS.ONE_HIT },
+			healthAlert: {
+				alert: HEALTH_ALERTS.ONE_HIT,
+				heals: {
+					potion: false, inn: false, homeBed: false
+				}
+			},
 			debt: 4200, debtShortfall: 1200
 		});
 
@@ -100,6 +105,36 @@ describe("addDeathThreatFields", () => {
 		expect(fields[0].value).toContain("Un seul coup");
 		expect(fields[1].value).toMatch(/4\s200/u);
 		expect(fields[1].value).toMatch(/manque.*1\s200/u);
+	});
+
+	it("lists the heals in reach when a single hit can kill", () => {
+		const [alert] = fieldsOf({
+			healthAlert: {
+				alert: HEALTH_ALERTS.ONE_HIT,
+				heals: {
+					potion: true, inn: false, homeBed: false
+				}
+			}
+		});
+
+		expect(alert.value).toContain("Un seul coup");
+		expect(alert.value).toContain("Des soins sont à votre portée");
+		expect(alert.value).toContain(CrowniclesIcons.itemCategories[2]);
+		expect(alert.value).not.toContain(CrowniclesIcons.city.inn);
+	});
+
+	it("only warns when a single hit can kill and no heal is in reach", () => {
+		const [alert] = fieldsOf({
+			healthAlert: {
+				alert: HEALTH_ALERTS.ONE_HIT,
+				heals: {
+					potion: false, inn: false, homeBed: false
+				}
+			}
+		});
+
+		expect(alert.value).toContain("Un seul coup");
+		expect(alert.value).not.toContain("Des soins");
 	});
 
 	it("points to the next notary when the player can settle", () => {

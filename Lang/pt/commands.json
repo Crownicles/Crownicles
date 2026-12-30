@@ -168,8 +168,8 @@
     "petImpatience_male": "*{{petDisplay}} não se aguenta de impaciência, com a cauda abanando, pronto para se lançar à aventura!*",
     "petImpatience_female": "*{{petDisplay}} não se aguenta de impaciência, com a cauda abanando, pronta para se lançar à aventura!*",
     "startedTitle": "{{pseudo}}, expedição iniciada!",
-    "expeditionStarted_male": "Com um salto entusiasmado, {{petDisplay}} se lança rumo a **{{location}}**! Você o vê desaparecer no horizonte, com o coração cheio de esperança.\n\n{emote:clocks.1} Retorno previsto: {{returnTime}}",
-    "expeditionStarted_female": "Com um salto entusiasmado, {{petDisplay}} se lança rumo a **{{location}}**! Você a vê desaparecer no horizonte, com o coração cheio de esperança.\n\n{emote:clocks.1} Retorno previsto: {{returnTime}}",
+    "expeditionStarted_male": "Com um salto entusiasmado, {{petDisplay}} se lança para **{{location}}**! Você o vê desaparecer no horizonte, com o coração cheio de esperança.\n\n{emote:clocks.1} Retorno previsto: {{returnTime}}",
+    "expeditionStarted_female": "Com um salto entusiasmado, {{petDisplay}} se lança para **{{location}}**! Você a vê desaparecer no horizonte, com o coração cheio de esperança.\n\n{emote:clocks.1} Retorno previsto: {{returnTime}}",
     "foodConsumed_one": "\n{emote:expedition.food} Provisões levadas: **{{count, number}}** ração",
     "foodConsumed_other": "\n{emote:expedition.food} Provisões levadas: **{{count, number}}** rações",
     "foodConsumedDetails": "\n{emote:expedition.food} **Provisões levadas:** {{foodDetails}}",
@@ -200,7 +200,7 @@
     "finishedTitle": "{{pseudo}}, expedição concluída!",
     "finishedDescription": {
       "talisman": {
-        "intro": "O $t(models:talisman.anchor) vibra intensamente na sua bolsa: {{petDisplay}} está de volta da expedição a **{{location}}**!"
+        "intro": "O $t(models:talisman.anchor) vibra intensamente na sua bolsa: {{petDisplay}} está de volta da expedição para **{{location}}**!"
       },
       "risk": "{{riskEmoji}} Periculosidade: {{risk}}",
       "impatience_male": "*Seu companheiro não se aguenta de impaciência, louco para mostrar o que trouxe!*",
@@ -211,34 +211,34 @@
     "success_male": [
       "Na curva do caminho, surge uma silhueta familiar! {{petDisplay}} volta da expedição: **{{location}}**, com andar orgulhoso e as patas carregadas de tesouros!",
       "Uma nuvem de poeira anuncia o retorno de {{petDisplay}}! Seu valoroso companheiro exibe um ar satisfeito após a jornada até **{{location}}**.",
-      "{{petDisplay}} surge do matagal, com o pelo emaranhado, mas os olhos brilhando de orgulho! A expedição a **{{location}}** foi um baita sucesso!"
+      "{{petDisplay}} surge do matagal, com o pelo emaranhado, mas os olhos brilhando de orgulho! A expedição para **{{location}}** foi um baita sucesso!"
     ],
     "success_female": [
       "Na curva do caminho, surge uma silhueta familiar! {{petDisplay}} volta da expedição: **{{location}}**, com andar orgulhoso e as patas carregadas de tesouros!",
       "Uma nuvem de poeira anuncia o retorno de {{petDisplay}}! Sua valorosa companheira exibe um ar satisfeito após a jornada até **{{location}}**.",
-      "{{petDisplay}} surge do matagal, com o pelo emaranhado, mas os olhos brilhando de orgulho! A expedição a **{{location}}** foi um baita sucesso!"
+      "{{petDisplay}} surge do matagal, com o pelo emaranhado, mas os olhos brilhando de orgulho! A expedição para **{{location}}** foi um baita sucesso!"
     ],
     "partialSuccessTitle": "{{pseudo}}, retorno agridoce",
     "partialSuccess_male": [
-      "{{petDisplay}} volta da expedição a **{{location}}** mancando de leve. A aventura foi dura, mas seu corajoso companheiro ainda assim traz alguns achados.",
-      "De orelhas baixas, {{petDisplay}} finalmente reaparece. A expedição a **{{location}}** não saiu como planejado, mas sua mascote não voltou de patas vazias.",
+      "{{petDisplay}} volta da expedição para **{{location}}** mancando de leve. A aventura foi dura, mas seu corajoso companheiro ainda assim traz alguns achados.",
+      "De orelhas baixas, {{petDisplay}} finalmente reaparece. A expedição para **{{location}}** não saiu como planejado, mas sua mascote não voltou de patas vazias.",
       "Um pouco descabelado e coberto de arranhões, {{petDisplay}} volta da jornada até **{{location}}**. Apesar das dificuldades, ele conseguiu recuperar alguns tesouros."
     ],
     "partialSuccess_female": [
-      "{{petDisplay}} volta da expedição a **{{location}}** mancando de leve. A aventura foi dura, mas sua corajosa companheira ainda assim traz alguns achados.",
-      "De orelhas baixas, {{petDisplay}} finalmente reaparece. A expedição a **{{location}}** não saiu como planejado, mas sua mascote não voltou de patas vazias.",
+      "{{petDisplay}} volta da expedição para **{{location}}** mancando de leve. A aventura foi dura, mas sua corajosa companheira ainda assim traz alguns achados.",
+      "De orelhas baixas, {{petDisplay}} finalmente reaparece. A expedição para **{{location}}** não saiu como planejado, mas sua mascote não voltou de patas vazias.",
       "Um pouco descabelada e coberta de arranhões, {{petDisplay}} volta da jornada até **{{location}}**. Apesar das dificuldades, ela conseguiu recuperar alguns tesouros."
     ],
     "failureTitle": "{{pseudo}}, expedição fracassada",
     "totalFailure_male": [
-      "{{petDisplay}} volta de **{{location}}** com o rabo entre as pernas e o olhar esquivo. A aventura foi perigosa demais, e seu companheiro retorna sem nada, com o coração pesado por ter fracassado.",
-      "Depois de uma longa ausência, {{petDisplay}} finalmente reaparece, exausto e envergonhado. Os perigos de **{{location}}** acabaram com a missão dele. Ele se aninha em você, pedindo consolo.",
-      "Com as patas trêmulas, {{petDisplay}} emerge das sombras. A expedição a **{{location}}** terminou em fracasso. Sua mascote precisa de tempo para se recuperar dessa desventura."
+      "{{petDisplay}} volta da expedição para **{{location}}** com o rabo entre as pernas e o olhar esquivo. A aventura foi perigosa demais, e seu companheiro retorna sem nada, com o coração pesado por ter fracassado.",
+      "Depois de uma longa ausência, {{petDisplay}} finalmente reaparece, exausto e envergonhado. Os perigos da viagem para **{{location}}** acabaram com a missão dele. Ele se aninha em você, pedindo consolo.",
+      "Com as patas trêmulas, {{petDisplay}} emerge das sombras. A expedição para **{{location}}** terminou em fracasso. Sua mascote precisa de tempo para se recuperar dessa desventura."
     ],
     "totalFailure_female": [
-      "{{petDisplay}} volta de **{{location}}** com o rabo entre as pernas e o olhar esquivo. A aventura foi perigosa demais, e sua companheira retorna sem nada, com o coração pesado por ter fracassado.",
-      "Depois de uma longa ausência, {{petDisplay}} finalmente reaparece, exausta e envergonhada. Os perigos de **{{location}}** acabaram com a missão dela. Ela se aninha em você, pedindo consolo.",
-      "Com as patas trêmulas, {{petDisplay}} emerge das sombras. A expedição a **{{location}}** terminou em fracasso. Sua mascote precisa de tempo para se recuperar dessa desventura."
+      "{{petDisplay}} volta da expedição para **{{location}}** com o rabo entre as pernas e o olhar esquivo. A aventura foi perigosa demais, e sua companheira retorna sem nada, com o coração pesado por ter fracassado.",
+      "Depois de uma longa ausência, {{petDisplay}} finalmente reaparece, exausta e envergonhada. Os perigos da viagem para **{{location}}** acabaram com a missão dela. Ela se aninha em você, pedindo consolo.",
+      "Com as patas trêmulas, {{petDisplay}} emerge das sombras. A expedição para **{{location}}** terminou em fracasso. Sua mascote precisa de tempo para se recuperar dessa desventura."
     ],
     "loveChangeFailure": "\n\n{emote:expedition.love} O fracasso desta expedição abalou o laço entre vocês. Seu companheiro vai precisar de tempo e atenção para recuperar a confiança.",
     "loveChangePartialNegative": "\n\n{emote:expedition.love} As dificuldades abalaram um pouco a confiança da sua mascote. Alguns carinhos e guloseimas vão ajudar na recuperação.",
@@ -628,7 +628,7 @@
     "remedyPocket": "{emote:itemNatures.8} Bolso reservado para remédios",
     "emptyRemedyPocket": "Vazio",
     "pendingDoses": "Doses grátis pendentes: **{{amount}}**. Libere um espaço e depois use {command:drink} para resgatá-las.",
-    "firstDose": "Uma primeira dose é oferecida com cada nova receita de remédio. Se sua bolsa estiver cheia, ela espera por você em {command:drink} até que um espaço seja liberado.",
+    "firstDose": "Uma primeira dose é oferecida com cada nova receita de remédio. Se sua bolsa estiver cheia, ela espera por você até que um espaço seja liberado: use {command:drink}.",
     "armors_one": "Armadura/Escudo ({{count}}/{{max}}):",
     "armors_other": "Armaduras/Escudos ({{count}}/{{max}}):",
     "emptySlot": "{emote:inventory.empty} **Espaço vazio**",
@@ -854,7 +854,8 @@
         "homeBed": "{emote:city.homeUpgrades.bed} sua cama $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
       },
       "oneHitTitle": "Cuidado",
-      "oneHit": "{emote:unitValues.lostHealth} Um único golpe violento pode nocautear você."
+      "oneHit": "{emote:unitValues.lostHealth} Um único golpe violento pode nocautear você.",
+      "oneHitWithHeals": "$t(commands:report.healthAlert.oneHit) Há curas ao seu alcance:\n{{heals}}"
     },
     "debt": {
       "title": "Dívida com o notário",
@@ -1343,9 +1344,9 @@
         "moveHomeDescriptionWithRent": "Parabéns! Você se mudou com sucesso para uma casa nova nesta cidade. Você gastou **{{cost}} {emote:unitValues.money}** na mudança, com **{{rentDeducted}} {emote:unitValues.money}** abatidos graças ao aluguel do seu antigo imóvel. Aproveite seu novo lar!",
         "apartmentNotary": {
           "sectionTitle": "{emote:city.apartmentNotary.menu} O notário folheia o grande registro de imóveis.",
-          "forSaleDescription": "{emote:city.apartmentNotary.buy} Há um imóvel à venda nesta cidade por **{{price}} {emote:unitValues.money}**. Quando for seu, ele servirá de ponto de apoio se sua casa ficar longe, ou renderá um aluguel se você já tiver uma morada por perto.",
+          "forSaleDescription": "{emote:city.apartmentNotary.buy} Há um imóvel à venda nesta cidade por **{{price}} {emote:unitValues.money}**. Quando for seu, ele servirá de ponto de apoio se sua casa ficar em outra cidade, ou será alugado e renderá um aluguel se sua casa ficar nesta cidade.",
           "buyNotEnoughMoney": "{emote:city.apartmentNotary.buy} Há um imóvel à venda nesta cidade por **{{cost}} {emote:unitValues.money}**, mas faltam **{{missingMoney}} {emote:unitValues.money}** na sua bolsa.",
-          "buyConfirmDescription": "{emote:collectors.warning} Esta confirmação comprará este imóvel por **{{price}} {emote:unitValues.money}**. Ele servirá de ponto de apoio nesta cidade ou renderá um aluguel se sua casa já estiver por perto.",
+          "buyConfirmDescription": "{emote:collectors.warning} Esta confirmação comprará este imóvel por **{{price}} {emote:unitValues.money}**. Ele servirá de ponto de apoio se sua casa ficar em outra cidade, ou renderá um aluguel se sua casa ficar nesta cidade.",
           "buyButtonLabel": "Adquirir este imóvel",
           "ownedHeader": "{emote:city.apartmentNotary.menu} **Seus imóveis** ({{count}}):",
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** — ocupado, **{{rent}} {emote:unitValues.money}** de aluguel acumulado.",
@@ -1724,8 +1725,8 @@
       "boughtTitle": "{{pseudo}}, compra concluída!",
       "boughtDescription_one": "{emote:unitValues.token} O mercador entrega **{{count}} ficha** a você e embolsa seu ouro com um sorriso satisfeito.\n\nUse {command:report} para retomar seu caminho.",
       "boughtDescription_other": "{emote:unitValues.token} O mercador entrega **{{count}} fichas** a você e embolsa seu ouro com um sorriso satisfeito.\n\nUse {command:report} para retomar seu caminho.",
-      "tooMuchTitle": "{{pseudo}}, o mercador lamenta",
-      "tooMuchDescription": "{emote:collectors.warning} O mercador dá de ombros: você já adquiriu todas as fichas que ele podia vender por enquanto. Volte mais tarde.",
+      "tooMuchTitle": "{{pseudo}}, estoque esgotado!",
+      "tooMuchDescription": "{emote:unitValues.token} O mercador não tem mais nada para ceder a você por enquanto. Ele parte para encher de novo os alforjes, com um sorriso nos lábios: seus caminhos logo voltarão a se cruzar.",
       "fullTitle": "{{pseudo}}, bolsa cheia",
       "fullDescription": "{emote:unitValues.token} Seus bolsos já transbordam de fichas: o mercador se recusa a vender mais.",
       "refuseTitle": "{{pseudo}}, negócio recusado",
@@ -1919,7 +1920,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} Emblema \"Fortuna do reino\"",
-        "info": "Você receberá o emblema automaticamente após o pagamento. Para mais informações sobre os emblemas, consulte {command:badges}.\n\n{emote:unitValues.gem} **Cotação das gemas hoje**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} por gema no Mercado Real."
+        "info": "Você receberá o emblema automaticamente após o pagamento. Para mais informações sobre os emblemas, consulte {command:badges}.\n\n{emote:unitValues.gem} **Cotação das gemas hoje**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} por {{gemsAmount, number}} gemas no Mercado Real."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Novo espaço de inventário",
@@ -2433,7 +2434,7 @@
       },
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Emblema \"Mestre das missões\"",
-        "info": "Você receberá o emblema nas horas seguintes ao pagamento. Para mais informações sobre os emblemas, use o comando {command:help}."
+        "info": "Você receberá o emblema nas horas seguintes ao pagamento. Para mais informações sobre os emblemas, consulte {command:badges}."
       },
       "remedyHerbalTea": {
         "name": "{emote:potions.98} $t(models:potions.98)"
@@ -2604,7 +2605,7 @@
             },
             "successfulExpedition": {
               "label": "Ter sucesso em uma expedição",
-              "hint": "*O $t(models:talisman.anchor) permite enviar sua mascote para explorar terras distantes a partir de {command:pet}.*"
+              "hint": "*O $t(models:talisman.anchor) permite enviar sua mascote para explorar terras distantes com {command:pet}.*"
             },
             "cloneTalisman": {
               "label": "Obter o $t(models:talisman.clone)",
@@ -2762,7 +2763,7 @@
             },
             "observeAsteroid": {
               "label": "Observar um astro no encontro marcado",
-              "hint": "Olhe o céu a partir de {command:inventory} durante a passagem de um astro, à noite (das {{nightStart}} h às {{nightEnd}} h)."
+              "hint": "Olhe o céu com {command:inventory} durante a passagem de um astro, à noite (das {{nightStart}} h às {{nightEnd}} h)."
             },
             "observeHazardous": {
               "label": "Observar um astro perigoso",
@@ -2963,7 +2964,8 @@
       "attacker": "{emote:unitValues.attack} | **Atacante: {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Defensor: {{pseudo}}**\n",
       "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}",
-      "affectedStat": " {emote:effects.{{affectionId}}}"
+      "affectedStat": " {emote:effects.{{affectionId}}}",
+      "alteration": "\n{emote:fightActions.{{alteration}}} **$t(models:fight_actions.{{alteration}}.stateName)**: $t(models:fight_actions.{{alteration}}.stateEffect)"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} e {{player2}} terminam o combate em empate!**\n\n",
@@ -3454,7 +3456,7 @@
     "guildStorageEmpty": "O armazém de comida da sua guilda está vazio. Reabasteça sua guilda na cidade com {command:report}.",
     "situationChanged": "Sua mascote mudou enquanto você a alimentava. Tente novamente.",
     "cancelled": "Alimentação cancelada!",
-    "resultTitle": "{{pseudo}}, mascote alimentada!",
+    "resultTitle": "{{pseudo}}, refeição servida!",
     "result": {
       "happy": "Sua mascote está saciada e parece feliz!",
       "veryHappy": "Sua mascote está saciada e parece muito feliz!",

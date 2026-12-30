@@ -8,7 +8,6 @@ import {
 import { Potion } from "../../data/Potion";
 import { getNextBedAvailableAt } from "../utils/BedUtils";
 import { getHealthAlert } from "../../../../Lib/src/utils/RespawnUtils";
-import { HEALTH_ALERTS } from "../../../../Lib/src/constants/RespawnConstants";
 import {
 	HealsInReach, HealthAlertData
 } from "../../../../Lib/src/types/HealthAlertData";
@@ -51,8 +50,8 @@ async function getHealsInReach(player: Player, now: Date): Promise<HealsInReach>
 }
 
 /**
- * Alert of the report when death threatens the player: below the low health share of their max health, with the
- * heals in reach, otherwise a hint when a single loss can kill them
+ * Alert of the report when death threatens the player: below the low health share of their max health, otherwise
+ * when a single loss can kill them, with the heals in reach
  * @param player
  * @param now
  */
@@ -64,9 +63,6 @@ export async function buildHealthAlertData(player: Player, now: Date): Promise<H
 	});
 	if (alert === null) {
 		return undefined;
-	}
-	if (alert !== HEALTH_ALERTS.LOW_HEALTH) {
-		return { alert };
 	}
 	return {
 		alert,
