@@ -71,8 +71,8 @@ importers:
         specifier: 6.1.4
         version: 6.1.4
       ws:
-        specifier: 8.23.0
-        version: 8.23.0
+        specifier: 8.23.4
+        version: 8.23.4
     devDependencies:
       '@stylistic/eslint-plugin':
         specifier: 5.10.0
@@ -1898,8 +1898,8 @@ packages:
   worker-timers@8.0.26:
     resolution: {integrity: sha512-Yfr8t1SfvA5Qwr5JlvTHVd0aI1r1kQ+dtJQ5aHjNleK/GRIOrwtoEUnGhwumLR9qH6YghFZsqD9w8IzsP7RHwg==}
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -3083,7 +3083,7 @@ snapshots:
       socks: 2.8.7
       split2: 4.2.0
       worker-timers: 8.0.26
-      ws: 8.23.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -3618,7 +3618,7 @@ snapshots:
       worker-timers-broker: 8.0.12
       worker-timers-worker: 9.0.11
 
-  ws@8.23.0: {}
+  ws@8.23.4: {}
 
   yallist@4.0.0: {}
 
