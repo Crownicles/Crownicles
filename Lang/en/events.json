@@ -1,6 +1,6 @@
 {
   "1": {
-    "text": "In the gloom of Oldster's Forest, a great uprooted oak has crashed across the path. Its crown forms a wall of broken branches, too high and too dense to climb over, and the fresh earth on its roots shows that it fell recently.",
+    "text": "You are following a path through the gloom of Oldster's Forest when a great uprooted oak bars your way. Its crown forms a wall of broken branches, too high and too dense to climb over, and the fresh earth on its roots shows that it fell recently.",
     "possibilities": {
       "cutTree": {
         "text": "Clear the way.",
@@ -38,7 +38,7 @@
     }
   },
   "10": {
-    "text": "On the shore of Mirage Lake, families are picnicking near the reeds. At the end of an old jetty, a fisherman is wrestling with his rod: an enormous fish has bitten, and the line pulls so hard that he nearly falls into the water.",
+    "text": "Great splashes draw your eye near the reeds of Mirage Lake, where families are picnicking. At the end of an old jetty, a fisherman is wrestling with his rod: an enormous fish has bitten, and the line pulls so hard that he nearly falls into the water.",
     "possibilities": {
       "help": {
         "text": "Help the fisherman.",
@@ -108,7 +108,7 @@
     }
   },
   "11": {
-    "text": "At the edge of the Howling Woods, where bandits hide in the caves of the hills, a hooded woman comes up to you. She advises you against the main trail and points you to a way to the west, shorter and safer according to her. She speaks fast and avoids your eyes.",
+    "text": "A hooded woman comes up to you at the edge of the Howling Woods, where bandits hide in the caves of the hills. She advises you against the main trail and points you to a way to the west, shorter and safer according to her. She speaks fast and avoids your eyes.",
     "possibilities": {
       "followHint": {
         "text": "Follow the stranger's advice.",
@@ -379,7 +379,7 @@
     }
   },
   "15": {
-    "text": "In an alley of Claire de Ville, you push open the door of a small shop. A few men are chatting quietly among stalls of second-hand weapons and gaudy jewelry. On the counter, the till has been left ajar. As you come in, they fall silent and size you up.",
+    "text": "You push open the door of a small shop in an alley of Claire de Ville. Inside, a few men are chatting quietly among stalls of second-hand weapons and gaudy jewelry. On the counter, the till has been left ajar. As you come in, they fall silent and size you up.",
     "possibilities": {
       "trade": {
         "text": "Trade with them.",
@@ -495,7 +495,7 @@
     }
   },
   "17": {
-    "text": "On the Great Highway, which goes around Mount Celestrum to the north, hunger forces you to stop. A tall tree bends under golden fruit, mushrooms and wild herbs grow at its foot, game tracks mark the mud, and bandit camps, empty for now, line the road.",
+    "text": "Hunger forces you to stop on the Great Highway, north of Mount Celestrum. A tall tree bends under golden fruit, mushrooms and wild herbs grow at its foot, game tracks mark the mud, and bandit camps, empty for now, line the road.",
     "possibilities": {
       "fruits": {
         "text": "Climb the tree with the golden fruit.",
@@ -592,7 +592,7 @@
     }
   },
   "18": {
-    "text": "At the bend of an alley in Seawynne, a section of fencing lies on the cobbles. Behind it, half-built walls disappear under scaffolding that creaks in the sea wind. On the fence, a faded notice demands repayment of the debts of Baron Almerac, who died before finishing his fish market hall. At the back, through the open door of a hut, you can make out ledgers on a table.",
+    "text": "A section of fencing fallen on the cobbles stops you in an alley of Seawynne. Behind it, half-built walls disappear under scaffolding that creaks in the sea wind. On the fence, a faded notice demands repayment of the debts of Baron Almerac, who died before finishing his fish market hall. At the back, through the open door of a hut, you can make out ledgers on a table.",
     "possibilities": {
       "searchScaffolding": {
         "text": "Climb the scaffolding.",
@@ -646,7 +646,7 @@
     }
   },
   "19": {
-    "text": "At the Crossroads of Fates, where the great roads of the west meet, a fox lies at the foot of the signpost. It seems not to have been dead long: no blood, no wound, only a few flies. You have been eating poorly for days, and your stomach starts to growl.",
+    "text": "You have been eating poorly for days, and your stomach is growling as you reach the Crossroads of Fates, where the great roads of the west meet. A fox lies at the foot of the signpost. It seems not to have been dead long: no blood, no wound, only a few flies.",
     "possibilities": {
       "butch": {
         "text": "Skin the fox to sell its pelt.",
@@ -717,7 +717,7 @@
     }
   },
   "2": {
-    "text": "On the broken cobbles of the Main Road, a scrawny spotted dog bursts out of the ruins of an old trading post. It circles you, barks, dashes off toward a collapsed inn, then comes back whining. It seems to want you to follow it!",
+    "text": "Barking stops you on the broken cobbles of the Main Road: a scrawny spotted dog bursts out of the ruins of an old trading post. It circles you, dashes off toward a collapsed inn, then comes back whining. It seems to want you to follow it!",
     "possibilities": {
       "followDog": {
         "text": "Follow the dog.",
@@ -768,9 +768,9 @@
     }
   },
   "20": {
-    "text": "In an alley of Claire de Ville, a city guard has cornered a woman against a wall. He snatches her purse, going on about an unpaid tax. She protests that she has already paid, but passers-by prefer to look away.",
+    "text": "Raised voices draw you to the mouth of an alley in Claire de Ville. There, a city guard has cornered a woman against a wall. He snatches her purse, going on about an unpaid tax. She protests that she has already paid, but passers-by prefer to look away.",
     "introVariants": {
-      "newRecruit": "In an alley of Claire de Ville, a new recruit of the guard has cornered a woman against a wall, under the missing-person notice for a missing sergeant. The guard snatches her purse, going on about an unpaid tax. She protests that she has already paid, but passers-by prefer to look away."
+      "newRecruit": "Raised voices draw you to the mouth of an alley in Claire de Ville. There, a new recruit of the guard has cornered a woman against a wall, under the missing-person notice for a missing sergeant. The guard snatches her purse, going on about an unpaid tax. She protests that she has already paid, but passers-by prefer to look away."
     },
     "possibilities": {
       "alert": {
@@ -866,9 +866,9 @@
     }
   },
   "21": {
-    "text": "On a flank of Mount Celestrum, the path stops at the edge of a chasm whose bottom is out of sight. A rope bridge spans it, so narrow that only one person can cross at a time. It sways in the wind, and planks are missing all over.",
+    "text": "The path you are following along a flank of Mount Celestrum stops dead at the edge of a chasm whose bottom is out of sight. A rope bridge spans it, so narrow that only one person can cross at a time. It sways in the wind, and planks are missing all over.",
     "introVariants": {
-      "newRope": "On a flank of Mount Celestrum, the path stops at the edge of a chasm whose bottom is out of sight. A rope bridge spans it, so narrow that only one person can cross at a time. It sways in the wind, and planks are missing all over. Your rope is still stretched from one side to the other, along its old handrail."
+      "newRope": "The path you are following along a flank of Mount Celestrum stops dead at the edge of a chasm whose bottom is out of sight. A rope bridge spans it, so narrow that only one person can cross at a time. It sways in the wind, and planks are missing all over. Your rope is still stretched from one side to the other, along its old handrail."
     },
     "possibilities": {
       "crossBridge": {
@@ -920,9 +920,9 @@
     }
   },
   "22": {
-    "text": "The high road through The Cradle runs past an orchard, behind a low hedge. The nearest apple tree, whose branches spill over the road, bends under bright red apples, and many already litter the grass. Further off, perched on a ladder, the farmer is filling his baskets, his back turned.",
+    "text": "You are walking past an orchard bordered by a low hedge, on the high road through The Cradle. The nearest apple tree, whose branches spill over the road, bends under bright red apples, and many already litter the grass. Further off, perched on a ladder, the farmer is filling his baskets, his back turned.",
     "introVariants": {
-      "warningSign": "The high road through The Cradle runs past an orchard, behind a low hedge. The nearest apple tree, whose branches spill over the road, bends under bright red apples, and many already litter the grass. Further off, perched on a ladder, the farmer is filling his baskets, his back turned. A sign nailed to the apple tree promises apple thieves a thrashing."
+      "warningSign": "You are walking past an orchard bordered by a low hedge, on the high road through The Cradle. The nearest apple tree, whose branches spill over the road, bends under bright red apples, and many already litter the grass. Further off, perched on a ladder, the farmer is filling his baskets, his back turned. A sign nailed to the apple tree promises apple thieves a thrashing."
     },
     "possibilities": {
       "buy": {
@@ -977,9 +977,9 @@
     }
   },
   "23": {
-    "text": "On a trail in the Howling Woods, a wagon with a colorful canvas cover bars the way, one wheel broken in a rut. Around it, half a dozen ragged individuals, swords at their belts and covered in red-stained bandages, are wearing themselves out trying to lift it. You would take them for bandits down from the caves in the hills.",
+    "text": "A wagon with a colorful canvas cover bars your way on a trail in the Howling Woods, one wheel broken in a rut. Around it, half a dozen ragged individuals, swords at their belts and covered in red-stained bandages, are wearing themselves out trying to lift it. You would take them for bandits down from the caves in the hills.",
     "introVariants": {
-      "portrait": "On a trail in the Howling Woods, a wagon with a colorful canvas cover bars the way, one wheel broken in a rut. Around it, half a dozen ragged individuals, swords at their belts and covered in red-stained bandages, are wearing themselves out trying to lift it. You would take them for bandits down from the caves in the hills. The canvas shows a painted traveler who looks like you, a wheel in hand."
+      "portrait": "A wagon with a colorful canvas cover bars your way on a trail in the Howling Woods, one wheel broken in a rut. Around it, half a dozen ragged individuals, swords at their belts and covered in red-stained bandages, are wearing themselves out trying to lift it. You would take them for bandits down from the caves in the hills. The canvas shows a painted traveler who looks like you, a wheel in hand."
     },
     "possibilities": {
       "end": {
@@ -1108,7 +1108,7 @@
     }
   },
   "25": {
-    "text": "At the Crossroads of Fates, the great junction west of Mount Celestrum, the grass is trampled and strewn with broken weapons. Mercenaries with red armbands have just driven off a band of bandits there. Calm has returned, and the company's soldiers are turning over the bodies one by one, looking for survivors.",
+    "text": "You slow down as you reach the Crossroads of Fates: the grass of the junction is trampled and strewn with broken weapons. Mercenaries with red armbands have just driven off a band of bandits there. Calm has returned, and the company's soldiers are turning over the bodies one by one, looking for survivors.",
     "possibilities": {
       "dontHelp": {
         "text": "Don't help them.",
@@ -1172,7 +1172,7 @@
     }
   },
   "26": {
-    "text": "In Ville Forte, at the foot of the crumbled ramparts, the villagers have set up a gallows of painted wood. For a few coins, they re-enact for travelers the hanging of the traitor who opened the town gates during the War of the Heirs. On the platform, a peasant smeared with soot waits with a very loose rope around his neck, while a crier calls on passers-by to unmask his accomplices.",
+    "text": "A crier calls out to you at the foot of the crumbled ramparts of Ville Forte, where a gallows of painted wood stands. For a few coins, the villagers re-enact the hanging of the traitor who opened the town gates during the War of the Heirs. On the platform, a peasant smeared with soot waits with a very loose rope around his neck, and the crier calls for his accomplices to be unmasked.",
     "possibilities": {
       "goAway": {
         "text": "Walk away from the gallows.",
@@ -1233,7 +1233,7 @@
     }
   },
   "27": {
-    "text": "In the square of Coco Village, in the shade of the coconut palms, stands an old well, its bucket hanging from a winch. The nobles of Kings' Valley toss coins into it so that the oasis never runs dry, and no villager would dare fish them out. Leaning over the rim, you catch sight at the bottom, under the clear water, of a small object that shines brighter than the coins.",
+    "text": "You lean over the rim of an old well, its bucket hanging from a winch, in the shade of the coconut palms on the square of Coco Village. The nobles of Kings' Valley toss coins into this well so that the oasis never runs dry, and no villager would dare fish them out. At the bottom, under the clear water, a small object shines brighter than the coins.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1294,9 +1294,9 @@
     }
   },
   "28": {
-    "text": "On the Marshy Road, planks laid on the mud are the only dry way through. From the top of a mound, the leader of a troupe of Heralds shouts that one of the Colossi, the giant beasts asleep on the islands offshore, will one day wake for good. One of his companions comes down to the planks and invites you to join their cause.",
+    "text": "You make your way along planks laid right on the mud, the only dry way through on the Marshy Road. From the top of a mound, the leader of a troupe of Heralds shouts that one of the Colossi, the giant beasts asleep on the islands offshore, will one day wake for good. One of his companions comes down to the planks and invites you to join their cause.",
     "introVariants": {
-      "amulet": "On the Marshy Road, planks laid on the mud are the only dry way through. From the top of a mound, the leader of a troupe of Heralds shouts that one of the Colossi, the giant beasts asleep on the islands offshore, will one day wake for good. One of his companions comes down to the planks, points at the amulet around your neck and invites you to come up with the others."
+      "amulet": "You make your way along planks laid right on the mud, the only dry way through on the Marshy Road. From the top of a mound, the leader of a troupe of Heralds shouts that one of the Colossi, the giant beasts asleep on the islands offshore, will one day wake for good. One of his companions comes down to the planks, points at the amulet around your neck and invites you to come up with the others."
     },
     "possibilities": {
       "accept": {
@@ -1351,7 +1351,7 @@
     }
   },
   "29": {
-    "text": "On The Dune, the hot wind from Kings' Valley burns your face, and the sand throws back the heat of the sun. Halfway up a slope, your legs grow heavy, and you have to stop. Below, the sea sparkles, and your flask has long been empty. A little further on, at the top of a ridge, a palm tree bent by the wind offers the only shade in sight.",
+    "text": "Your legs grow heavy halfway up a slope of The Dune, and you have to stop. The hot wind from Kings' Valley burns your face, and the sand throws back the heat of the sun. Below, the sea sparkles, and your flask has long been empty. A little further on, at the top of a ridge, a palm tree bent by the wind offers the only shade in sight.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1413,7 +1413,7 @@
     }
   },
   "3": {
-    "text": "On the Road of Wonders, between the traveling merchants' stalls and the ruined shops, your foot strikes a small box half buried in the sand. Its iron fittings are rusty, and a heavy padlock keeps it shut.",
+    "text": "Your foot strikes something hard. Between the traveling merchants' stalls and the ruined shops of the Road of Wonders, a small box lies half buried in the sand. Its iron fittings are rusty, and a heavy padlock keeps it shut.",
     "possibilities": {
       "abandon": {
         "text": "Leave the box.",
@@ -1468,7 +1468,7 @@
     }
   },
   "30": {
-    "text": "On the Wolves Path, above the slippery banks of the Vacarme, stands the castle of Duke Benatis, surrounded by his banana plantations. The duke is celebrating his 21st birthday there, as he does every year. At the entrance, a guard waves you over: everyone is invited, and the feast is served.",
+    "text": "A guard waves you over from the entrance of a castle overlooking the Wolves Path and the slippery banks of the Vacarme. Duke Benatis is celebrating his 21st birthday there, as he does every year, in the midst of his banana plantations: everyone is invited, and the feast is served.",
     "possibilities": {
       "duke": {
         "text": "Go to see the Duke.",
@@ -1531,7 +1531,7 @@
     }
   },
   "31": {
-    "text": "The Daedalus Path winds between old low walls overgrown with bushes, the remains of a forgotten labyrinth. The sound of galloping rises far behind you. You turn round: a knight in black armor bursts out of the bend you have just passed, riding flat out. His shield, black too, bears no crest.",
+    "text": "The sound of galloping rises far behind you on the Daedalus Path, which winds between old low walls overgrown with bushes, the remains of a forgotten labyrinth. You turn round: a knight in black armor bursts out of the bend you have just passed, riding flat out. His shield, black too, bears no crest.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1592,7 +1592,7 @@
     }
   },
   "32": {
-    "text": "In the Oldster's Forest, a man's cry draws you off the path. Behind the thickets, in a small clearing, a traveler lies beside a shelter of branches and a dead fire, his thigh bleeding, unable to get up. In a weak voice, he explains that he has been lost for days and that a boar has just charged him. His well-filled bag rests against the shelter.",
+    "text": "A man's cry draws you off the path, deep in the Oldster's Forest. Behind the thickets, in a small clearing, a traveler lies beside a shelter of branches and a dead fire, his thigh bleeding, unable to get up. In a weak voice, he explains that he has been lost for days and that a boar has just charged him. His well-filled bag rests against the shelter.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1658,7 +1658,7 @@
     }
   },
   "33": {
-    "text": "Along the Rural Path, every farm in turn celebrates the end of a harvest, and custom requires that everyone passing on the road be invited to the table. Today, in a farmyard, long tables groan under bread, roasts and jugs of cider, while a fiddler keeps the guests dancing. From the wide-open gate, someone waves you in.",
+    "text": "A fiddle tune reaches you from a farm on the Rural Path. Here, every farm in turn celebrates the end of a harvest, and custom requires that everyone passing on the road be invited to the table. In the farmyard, long tables groan under bread, roasts and jugs of cider, while a fiddler keeps the guests dancing. From the wide-open gate, someone waves you in.",
     "possibilities": {
       "chat": {
         "text": "Chat with the guests.",
@@ -1755,7 +1755,7 @@
     }
   },
   "34": {
-    "text": "At the entrance to Coco Village, under a shelter with a palm roof, villagers welcome travelers. The custom of the oasis is to offer them a small gift, so that they praise the village and its coconuts along the roads. Sitting beside the gift chest, which the coconut merchants keep filled, an old woman hands you a gourd of cool water and asks what you would like.",
+    "text": "An old woman hands you a gourd of cool water at the entrance to Coco Village, under the palm shelter where the villagers welcome travelers. The custom of the oasis is to offer them a small gift, so that they praise the village and its coconuts along the roads. Sitting beside the gift chest, which the coconut merchants keep filled, she asks what you would like.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1835,7 +1835,7 @@
     }
   },
   "35": {
-    "text": "In Seawynne, you walk into The Fireside inn, full of sailors and fishermen. Behind the counter, the innkeeper lines up mugs of mixtures of his own invention, with rum, seaweed or herbs from the town gardens. His regulars will not touch them anymore. As soon as he spots you, he waves you over: he is looking for someone to taste his new drinks.",
+    "text": "You walk into The Fireside, a Seawynne inn full of sailors and fishermen. Behind the counter, the innkeeper lines up mugs of mixtures of his own invention, with rum, seaweed or herbs from the town gardens. His regulars will not touch them anymore. As soon as he spots you, he waves you over: he is looking for someone to taste his new drinks.",
     "possibilities": {
       "test": {
         "text": "Be the guinea pig.",
@@ -1909,7 +1909,7 @@
     }
   },
   "36": {
-    "text": "On the square of Boug-Coton, facing the luxurious Lord's Inn, an old craftsman runs a small jeweler's shop. People come from far away for his necklaces. Through the open door, you see him bent over his workbench, his cash box within reach. A passer-by tells you that in this peaceful village, people gladly open their doors to travelers.",
+    "text": "People come from far away for the necklaces of the old craftsman of Boug-Coton, and you happen to be passing his small jeweler's shop, on the square, facing the luxurious Lord's Inn. Through the open door, you see him bent over his workbench, his cash box within reach. A passer-by tells you that in this peaceful village, people gladly open their doors to travelers.",
     "possibilities": {
       "goInn": {
         "text": "Ask a villager for hospitality.",
@@ -1994,7 +1994,7 @@
     }
   },
   "37": {
-    "text": "The Climbing Road winds up the side of the cliff in tight bends to Claire de Ville. This is the way the porters take to deliver crabs from the Crabs' River to the town's fishmongers. Halfway up, a downpour falls on you all at once: water is already rushing down the cobbles. Close by, a large overhanging rock offers shelter.",
+    "text": "You are following the tight bends of the Climbing Road up the side of the cliff, the way taken by the porters who deliver crabs from the Crabs' River to the fishmongers of Claire de Ville. Halfway up, a downpour falls on you all at once: water is already rushing down the cobbles. Close by, a large overhanging rock offers shelter.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -2063,9 +2063,9 @@
     }
   },
   "38": {
-    "text": "On the chipped cobbles of the Main Road, the cart of a traveling merchant, drawn by a mule, jolts toward you. Delighted to find a customer, he stops and gets down to show you, in the back, a basket of cheap trinkets and a chest of fine items, all of it pulled, according to him, from the ruins of Ville Forte.",
+    "text": "The cart of a traveling merchant, drawn by a mule, jolts toward you on the chipped cobbles of the Main Road. Delighted to find a customer, he stops and gets down to show you, in the back, a basket of cheap trinkets and a chest of fine items, all of it pulled, according to him, from the ruins of Ville Forte.",
     "introVariants": {
-      "guard": "On the chipped cobbles of the Main Road, the cart of a traveling merchant, drawn by a mule, jolts toward you. Delighted to find a customer, he stops and gets down to show you, in the back, a basket of cheap trinkets and a chest of fine items, all of it pulled, according to him, from the ruins of Ville Forte. He complains about a thief no one has managed to identify. His hired muscle, taken on in Ville Forte, is dozing on the bench."
+      "guard": "The cart of a traveling merchant, drawn by a mule, jolts toward you on the chipped cobbles of the Main Road. Delighted to find a customer, he stops and gets down to show you, in the back, a basket of cheap trinkets and a chest of fine items, all of it pulled, according to him, from the ruins of Ville Forte. He complains about a thief no one has managed to identify. His hired muscle, taken on in Ville Forte, is dozing on the bench."
     },
     "possibilities": {
       "buyCheap": {
@@ -2147,7 +2147,7 @@
     }
   },
   "39": {
-    "text": "In Seawynne, on the harbor where the nets are drying, near the fishing boats, a mercenary named Price approaches you. A sword at his side and a charming smile on his face, he is looking for work and watches you a little too closely.",
+    "text": "A mercenary named Price approaches you on the harbor of Seawynne, between the drying nets and the fishing boats. A sword at his side and a charming smile on his face, he is looking for work and watches you a little too closely.",
     "possibilities": {
       "convoy": {
         "text": "Pay for an escort to the Rural Path.",
@@ -2270,9 +2270,9 @@
     }
   },
   "40": {
-    "text": "Beneath the tall firs of the Celestrum Forest, it is dark even in broad daylight. Your path passes a log cabin. On its door, closed with a simple latch, a name is carved with a knife: Xetrix. Further off among the trunks, a bearded old man is filling a basket with mushrooms, his back turned: probably the hermit who lives there, out gathering.",
+    "text": "It is dark even in broad daylight beneath the tall firs of the Celestrum Forest. Your path passes a log cabin. On its door, closed with a simple latch, a name is carved with a knife: Xetrix. Further off among the trunks, a bearded old man is filling a basket with mushrooms, his back turned: probably the hermit who lives there, out gathering.",
     "introVariants": {
-      "padlock": "Beneath the tall firs of the Celestrum Forest, it is dark even in broad daylight. Your path passes a log cabin. On its door, a big padlock holds the latch shut, under a name carved with a knife: Xetrix. Further off among the trunks, a bearded old man is filling a basket with mushrooms, his back turned: probably the hermit who lives there, out gathering."
+      "padlock": "It is dark even in broad daylight beneath the tall firs of the Celestrum Forest. Your path passes a log cabin. On its door, a big padlock holds the latch shut, under a name carved with a knife: Xetrix. Further off among the trunks, a bearded old man is filling a basket with mushrooms, his back turned: probably the hermit who lives there, out gathering."
     },
     "possibilities": {
       "askAdvices": {
@@ -2438,7 +2438,7 @@
     }
   },
   "42": {
-    "text": "On Daedalus Path, the low walls of an ancient forgotten maze disappear under hedges taller than a man. At a bend in the path, a young woman bursts out of a gap in this wall of greenery. She talks so fast that it takes you a while to understand: she says she wants to look for a treasure at the center of the maze, and asks you to go with her.",
+    "text": "You are walking along hedges taller than a man, under which the low walls of an ancient forgotten maze disappear. At a bend in Daedalus Path, a young woman bursts out of a gap in this wall of greenery. She talks so fast that it takes you a while to understand: she says she wants to look for a treasure at the center of the maze, and asks you to go with her.",
     "possibilities": {
       "ask": {
         "text": "Ask for the nearest inn.",
@@ -2501,7 +2501,7 @@
     }
   },
   "43": {
-    "text": "On the Great Highway, the brigands' road that skirts Mount Celestrum to the north, you are walking at night under a bright moon. A little earlier, you passed a Guard way station. Ahead of you, by the side of the road, stands a tall figure dressed in black. Its skin is pale, and a dark liquid drips from one of its hands. It has not seen you yet.",
+    "text": "You are walking at night, under a bright moon, on the Great Highway, the brigands' road. A little earlier, you passed a Guard way station. Ahead of you, by the side of the road, stands a tall figure dressed in black. Its skin is pale, and a dark liquid drips from one of its hands. It has not seen you yet.",
     "possibilities": {
       "continue": {
         "text": "Continue on your way.",
@@ -2725,7 +2725,7 @@
     }
   },
   "46": {
-    "text": "In Boug-Coton, in front of The Lord's Inn, Pérotin, the most famous minstrel in the land, is paying his bill in songs. His mandolin, inherited from his master, makes his songs come alive for whoever listens; when it balks, a pinch of powder does the rest. He needs someone to live out the next one in front of the crowd: he points at you and lets you choose the theme.",
+    "text": "A voice rises in front of The Lord's Inn, in Boug-Coton: Pérotin, the most famous minstrel in the land, is paying his bill in songs. His mandolin, inherited from his master, makes his songs come alive for whoever listens; when it balks, a pinch of powder does the rest. He needs someone to live out the next one in front of the crowd: he points at you and lets you choose the theme.",
     "possibilities": {
       "singHero": {
         "text": "Sing of your exploits.",
@@ -2892,7 +2892,7 @@
     }
   },
   "48": {
-    "text": "Among the dunes of the Kings' Valley, a stone tower rises out of the sand: the tomb of one of the ancient kings. It is said that he rests there with an artifact that makes its owner rich and powerful. The nobles of the Valley, who claim to be his descendants, pay a knight to guard its door. Planted in front of it, in armor under the sun, he does not return your greeting.",
+    "text": "You are walking toward a stone tower that rises out of the sand among the dunes of the Kings' Valley: the tomb of one of the ancient kings. It is said that he rests there with an artifact that makes its owner rich and powerful. The nobles of the Valley, who claim to be his descendants, pay a knight to guard its door. Planted in front of it, in armor under the sun, he does not return your greeting.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -2969,7 +2969,7 @@
     }
   },
   "49": {
-    "text": "At low tide, on the fine sand of Sentinel Beach, a big hermit crab is lying on its back, far from the water. Its whelk shell seems too heavy for it: it cannot turn over, and its legs are flailing in the air.",
+    "text": "You are walking along Sentinel Beach at low tide when something stirs on the fine sand, far from the water: a big hermit crab, lying on its back. Its whelk shell seems too heavy for it: it cannot turn over, and its legs are flailing in the air.",
     "possibilities": {
       "eatIt": {
         "text": "Eat it.",
@@ -3035,7 +3035,7 @@
     }
   },
   "5": {
-    "text": "On the Rural Path, the little road linking Seawynne to the countryside, the carters have built a fountain for their horses. Spring water pours from a stone horse's head with worn features into a long, mossy trough. At the bottom gleam the coins that travelers toss in for luck.",
+    "text": "The sound of water makes you turn your head on the Rural Path, not far from Seawynne: by the roadside, the carters have built a fountain for their horses. Spring water pours from a stone horse's head with worn features into a long, mossy trough. At the bottom gleam the coins that travelers toss in for luck.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3172,7 +3172,7 @@
     }
   },
   "51": {
-    "text": "At the foot of Mount Celestrum, a meadow of clover strewn with blocks fallen from higher up stretches to the rock face. From there, a stairway cut straight into the rock zigzags up the side: its steps are covered in moss, and their edges are sharp. Right at the top, it stops at the entrance to one of those caves of the mountain whose end no one has ever found.",
+    "text": "You are crossing a meadow of clover at the foot of Mount Celestrum, among blocks fallen from higher up. At the far end, against the rock face, a stairway cut straight into the rock zigzags up the side: its steps are covered in moss, and their edges are sharp. Right at the top, it stops at the entrance to one of those caves of the mountain whose end no one has ever found.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3241,7 +3241,7 @@
     }
   },
   "52": {
-    "text": "In Boug-Coton, at the foot of the old oak standing in the meadow behind The Lord's Inn, a gang of children is fighting over a straw crown with wooden swords. The eldest holds a little hunting bow, and a bale of hay serves as their target. Their mothers are doing the inn's laundry at the nearby wash house. Seeing you pass, the children run up and beg you to play with them.",
+    "text": "Children's shouts rise from the meadow behind The Lord's Inn, in Boug-Coton. At the foot of an old oak, a gang of them is fighting over a straw crown with wooden swords. The eldest holds a little hunting bow, and a bale of hay serves as their target. Their mothers are doing the inn's laundry at the nearby wash house. Seeing you pass, the children run up and beg you to play with them.",
     "possibilities": {
       "deny": {
         "text": "Refuse and continue.",
@@ -3325,7 +3325,7 @@
     }
   },
   "53": {
-    "text": "Near the beach of Mirage Lake, where families go bathing, a man waves at you. You join him: sitting in the grass, worn out, his ankle swollen, he introduces himself as a courier. He begs you to deliver his parcel before nightfall to a lonely house behind the reeds, in the opposite direction from the beach. He promises you the delivery pay.",
+    "text": "A man waves at you near the beach of Mirage Lake, where families go bathing. You join him: sitting in the grass, worn out, his ankle swollen, he introduces himself as a courier. He begs you to deliver his parcel before nightfall to a lonely house behind the reeds, in the opposite direction from the beach. He promises you the delivery pay.",
     "possibilities": {
       "accept": {
         "text": "Deliver the parcel.",
@@ -3388,7 +3388,7 @@
     }
   },
   "54": {
-    "text": "On the square of Boug-Coton, facing The Lord's Inn, a crowd surrounds the pen where a duel is about to begin. The village lord and his neighbor are fighting over the inn: at each duel, their champions decide which of them gets its takings until the next fight. The neighbor's champion, a foreign knight paid a fortune, almost always wins, and Boug-Coton has only a miller to put up against him.",
+    "text": "A duel is about to begin on the square of Boug-Coton, facing The Lord's Inn, and a crowd already surrounds the pen. The village lord and his neighbor are fighting over the inn: at each duel, their champions decide which of them gets its takings until the next fight. The neighbor's champion, a foreign knight paid a fortune, almost always wins, and Boug-Coton has only a miller to put up against him.",
     "possibilities": {
       "bet": {
         "text": "Organize bets.",
@@ -3484,7 +3484,7 @@
     }
   },
   "55": {
-    "text": "On the Wolves Path, the trail runs between the slippery bank of the Vacarme River and a slope that the floods eat away at the foot of the old beeches. One of them has fallen across the way, its crown hanging over the water, and only one thick, half-uprooted root still holds it to the slope. Lying right on the ground, its smooth, damp trunk comes up to your chest.",
+    "text": "An old fallen beech bars your way on the Wolves Path, where the trail runs between the slippery bank of the Vacarme River and a wooded slope that the floods eat away. Its crown hangs over the water, and only one thick, half-uprooted root still holds it to the slope. Lying right on the ground, its smooth, damp trunk comes up to your chest.",
     "possibilities": {
       "climb": {
         "text": "Climb over the trunk.",
@@ -3761,7 +3761,7 @@
     }
   },
   "6": {
-    "text": "Where Celestrum Forest climbs the slopes of Mount Celestrum, you have stopped to eat at the mouth of a cave, beside a small fire. Behind you, a tunnel runs deep under the mountain into the dark. Your meal is almost over, but the place is so peaceful that you are in no hurry to leave.",
+    "text": "You have stopped to eat at the mouth of a cave, beside a small fire, where Celestrum Forest climbs the mountainside. Behind you, a tunnel runs deep under the mountain into the dark. Your meal is almost over, but the place is so peaceful that you are in no hurry to leave.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3885,7 +3885,7 @@
     }
   },
   "62": {
-    "text": "Beside a track crossing the empty plain of The Expanse, a farmer hails you from the gate of his farm. Pastures, a small vineyard and a field of wheat surround his house. Looking glum, he explains that he has lost his favorite pitchfork, its handle polished by the years: he worked all over the place this morning and no longer knows where he put it down. He promises you a handsome reward.",
+    "text": "A farmer hails you from the gate of his farm, beside a track crossing the empty plain of The Expanse. Pastures, a small vineyard and a field of wheat surround his house. Looking glum, he explains that he has lost his favorite pitchfork, its handle polished by the years: he worked all over the place this morning and no longer knows where he put it down. He promises you a handsome reward.",
     "possibilities": {
       "deny": {
         "text": "Refuse to help the farmer.",
@@ -3963,7 +3963,7 @@
     }
   },
   "63": {
-    "text": "In Boug-Coton, a stone's throw from The Lord's Inn, the villagers speak in hushed voices: every night, figures in black robes go down into the cellar of an old barn, and strange cries can be heard there. They say that the figures offer sacrifices to a demon, and few neighbors dare go and look. Tonight again, light is showing under the barn door.",
+    "text": "Voices are hushed this evening around The Lord's Inn, in Boug-Coton. Every night, figures in black robes go down into the cellar of an old barn close by, and strange cries can be heard there. They say that the figures offer sacrifices to a demon, and few neighbors dare go and look. At this very moment, light is showing under the barn door.",
     "possibilities": {
       "faceThem": {
         "text": "Face the silhouettes.",
@@ -4419,7 +4419,7 @@
     }
   },
   "69": {
-    "text": "In the Oldster's Forest, a woman hurries toward you through the trees. Her long hair is the color of sea foam, her silver dress sparkles with little sapphires and she is holding a hawthorn staff. She says she is called Donia and is a fairy, and offers to bless you for your quest for the Crown. You only half believe her, but her staff looks sturdy: better not to offend her.",
+    "text": "A woman hurries toward you through the trees of the Oldster's Forest. Her long hair is the color of sea foam, her silver dress sparkles with little sapphires and she is holding a hawthorn staff. She says she is called Donia and is a fairy, and offers to bless you for your quest for the Crown. You only half believe her, but her staff looks sturdy: better not to offend her.",
     "possibilities": {
       "accept": {
         "text": "Accept her offer.",
@@ -4469,7 +4469,7 @@
     }
   },
   "7": {
-    "text": "Among the ruins of Ville Forte, far from the few peasants who still live there, a stone house is still standing. Its roof holds firm, but its shutters are closed and its door is shut. No smoke rises from the chimney, no sound comes from inside: it looks abandoned.",
+    "text": "As you leave behind the few houses of Ville Forte that are still lived in, you pass nothing but ruins. Yet one stone house is still standing. Its roof holds firm, but its shutters are closed and its door is shut. No smoke rises from the chimney, no sound comes from inside: it looks abandoned.",
     "possibilities": {
       "check": {
         "text": "Look inside the house.",
@@ -4520,7 +4520,7 @@
     }
   },
   "70": {
-    "text": "On the beach of The Dune, the dry wind from the Kings' Valley is lifting the sand. A storm is brewing, the kind that sometimes uncovers the entrance to an ancient royal tomb. As it happens, your foot knocks against a trapdoor of old planks. You lift it: stone steps lead down to a passage where a few oil lamps are shining. Someone has got there before you.",
+    "text": "A storm is brewing on the beach of The Dune, where the dry wind from the Kings' Valley is already lifting the sand. Here, storms sometimes uncover the entrance to an ancient royal tomb. As it happens, your foot knocks against a trapdoor of old planks. You lift it: stone steps lead down to a passage where a few oil lamps are shining. Someone has got there before you.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4605,7 +4605,7 @@
     }
   },
   "71": {
-    "text": "Among the dunes of the Kings' Valley, two half-buried tombs overlook a little oasis. You are bending down to drink from a sand-choked channel where a trickle of water runs. A laugh makes you jump. An old bearded man under a wide hood introduces himself: Xirtex. He offers to put you up in his tent by the water, while you recover and tell him about your travels.",
+    "text": "You finally reach a little oasis among the dunes of the Kings' Valley, overlooked by two half-buried tombs. You are bending down to drink from a sand-choked channel where a trickle of water runs. A laugh makes you jump. An old bearded man under a wide hood introduces himself: Xirtex. He offers to put you up in his tent by the water, while you recover and tell him about your travels.",
     "possibilities": {
       "accept": {
         "text": "Accept his invitation.",
@@ -4668,7 +4668,7 @@
     }
   },
   "72": {
-    "text": "At the foot of the walls of Claire de Ville, a crowd is watching the tournament that Lord Gauvain holds every day. The town forbids duels in its streets: passing adventurers measure themselves against each other here, under the eye of the judges. In the stands, they cheer archers, jousters, fighters and poets. Caught up in the excitement, you go to sign up. A judge asks you which event you choose.",
+    "text": "The roar of a crowd draws you to the foot of the walls of Claire de Ville, where Lord Gauvain's tournament is being held, as it is every day. The town forbids duels in its streets: passing adventurers measure themselves against each other here, under the eye of the judges. In the stands, they cheer archers, jousters, fighters and poets. Caught up in the excitement, you go to sign up. A judge asks you which event you choose.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4786,7 +4786,7 @@
     }
   },
   "73": {
-    "text": "On the Road of Wonders, between two market stalls, you come up behind onlookers crowded in a half circle around a stout man squeezed into a red costume, with blue briefs pulled on over it. A tamer of wild beasts, to hear him tell it, he cracks his whip, and two baby tigers no bigger than cats jump from one stool to the next. His caravan is parked behind him.",
+    "text": "A whip cracks between two stalls on the Road of Wonders. You come up behind onlookers crowded in a half circle around a stout man squeezed into a red costume, with blue briefs pulled on over it. A tamer of wild beasts, to hear him tell it, he cracks his whip again, and two baby tigers no bigger than cats jump from one stool to the next. His caravan is parked behind him.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4919,7 +4919,7 @@
     }
   },
   "75": {
-    "text": "On Sentinel Beach, away from the port of Seawynne, a ship with patched black sails is moored to the rocks. Those on board are singing at the top of their voices. A gangway leads down to a flat rock. On the deck, a man in a wide tricorn, no doubt the captain, beckons you aboard.",
+    "text": "People are singing at the top of their voices aboard a ship with patched black sails, moored to the rocks of Sentinel Beach, away from the port of Seawynne. A gangway leads down to a flat rock. On the deck, a man in a wide tricorn, no doubt the captain, beckons you aboard.",
     "possibilities": {
       "accept": {
         "text": "Accept the invitation.",
@@ -5174,7 +5174,7 @@
     }
   },
   "79": {
-    "text": "On the Climbing Road, a tinkling of bells draws closer between the bends. Soon, a large herd of goats swarms over the road around you, led by a shepherd and his two dogs. The animals amble calmly across the whole width of the way, and a few climb the rocks along the road to graze on the bushes, deaf to the shepherd's calls.",
+    "text": "A tinkling of bells draws closer between the bends of the Climbing Road. Soon, a large herd of goats swarms over the road around you, led by a shepherd and his two dogs. The animals amble calmly across the whole width of the way, and a few climb the rocks along the road to graze on the bushes, deaf to the shepherd's calls.",
     "possibilities": {
       "ask": {
         "text": "Chat with the shepherd.",
@@ -5268,7 +5268,7 @@
     }
   },
   "8": {
-    "text": "On Mount Celestrum, the path to the pass turns out to be steeper than expected: it disappears into a scree where every step sends stones rolling, and you are only halfway up. To your right, the fir trees of Celestrum Forest climb almost to the pass, and axe blows ring out among them. Far to the north, beyond the woods, lies the empty plain of The Expanse.",
+    "text": "You are climbing toward the pass on Mount Celestrum, and the path turns out to be steeper than expected: it disappears into a scree where every step sends stones rolling, and you are only halfway up. To your right, the fir trees of Celestrum Forest climb almost to the pass, and axe blows ring out among them. Far to the north, beyond the woods, lies the empty plain of The Expanse.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -5455,7 +5455,7 @@
     }
   },
   "82": {
-    "text": "In the Castle Courtyard, walking along the wall around the royal city, you notice a crack running down to a hole at paving level, wide enough to let a man through. New stones and chunks of mortar litter the ground at the foot of the wall: this hole has been blocked up before, and someone has opened it again. Further on, guards are checking passers-by at the main gate.",
+    "text": "Walking along the wall around the royal city, in the Castle Courtyard, you catch sight of a crack running down to a hole at paving level, wide enough to let a man through. New stones and chunks of mortar litter the ground at the foot of the wall: this hole has been blocked up before, and someone has opened it again. Further on, guards are checking passers-by at the main gate.",
     "possibilities": {
       "alertGuards": {
         "text": "Alert the guards.",
@@ -5547,7 +5547,7 @@
     }
   },
   "9": {
-    "text": "In the middle of a wheat field in The Cradle, a stone's throw from the high road that crosses the plain, a peasant is rummaging through his haystacks and cursing. He has lost his pitchfork, and the harvest will not wait. Seeing you pass, he looks up at you hopefully.",
+    "text": "Cursing rises from a wheat field, a stone's throw from the high road through The Cradle: a peasant is rummaging through his haystacks. He has lost his pitchfork, and the harvest will not wait. Seeing you pass, he looks up at you hopefully.",
     "possibilities": {
       "help": {
         "text": "Look for the pitchfork.",
@@ -5657,7 +5657,7 @@
     }
   },
   "84": {
-    "text": "At the foot of the stone bridge, on the noisy quays of Crabs' River, porters are filling their back baskets for the fishmongers of Claire de Ville. Perched on an upturned crate, a stocky man with a red beard is haranguing passers-by: a mug of rum for every crab caught on a line, and a surprise for whoever lands the biggest beast. Some fishers already have their lines in the water.",
+    "text": "A voice drowns out the din of the quays of Crabs' River, at the foot of the stone bridge, where porters are filling their back baskets for Claire de Ville. Perched on an upturned crate, a stocky man with a red beard is haranguing passers-by: a mug of rum for every crab caught on a line, and a surprise for whoever lands the biggest beast. Some fishers already have their lines in the water.",
     "possibilities": {
       "cheat": {
         "text": "Cheat discreetly.",
@@ -5800,7 +5800,7 @@
     }
   },
   "86": {
-    "text": "On a remote shore of Mirage Lake, far from the beaches where families gather, you come out into a silent clearing. Without a breath of wind, the reflections on the lake tremble and change endlessly. Strange grasses with pale leaves line the water. A boat is moored at the end of an old jetty lost in the mist, and an abandoned cabin leans at the edge of the reeds.",
+    "text": "Far from the beaches of Mirage Lake where families gather, you come out into a silent clearing on a remote shore. Without a breath of wind, the reflections on the lake tremble and change endlessly. Strange grasses with pale leaves line the water. A boat is moored at the end of an old jetty lost in the mist, and an abandoned cabin leans at the edge of the reeds.",
     "possibilities": {
       "boat": {
         "text": "Borrow the boat.",
@@ -5900,7 +5900,7 @@
     }
   },
   "87": {
-    "text": "Here, the Climbing Road is no more than a rough path winding between the rocks, under a gray sky. Round a bend, an old watchtower stands alone on a rock overlooking the way. A whole section of wall has collapsed, but the gaping door reveals a stone staircase that still leads upstairs. A ray pierces the clouds: up there, a gleam dazzles you for a moment.",
+    "text": "You make your way under a gray sky along the Climbing Road, here no more than a rough path between the rocks. Round a bend, an old watchtower stands alone on a rock overlooking the way. A whole section of wall has collapsed, but the gaping door reveals a stone staircase that still leads upstairs. A ray pierces the clouds: up there, a gleam dazzles you for a moment.",
     "possibilities": {
       "climb": {
         "text": "Go upstairs.",
@@ -5970,7 +5970,7 @@
     }
   },
   "88": {
-    "text": "On the track across the Kings' Valley, you struggle forward through the burning sand, your scarf tight over your face against a hot, dust-laden wind. You kneel to catch your breath among the half-buried blocks of a collapsed tomb. Under the nearest one, something moves: a black scorpion as big as a fist slowly comes out, its tail raised.",
+    "text": "You struggle forward through the burning sand, on the track across the Kings' Valley, your scarf tight over your face against a hot, dust-laden wind. You kneel to catch your breath among the half-buried blocks of a collapsed tomb. Under the nearest one, something moves: a black scorpion as big as a fist slowly comes out, its tail raised.",
     "possibilities": {
       "capture": {
         "text": "Capture the scorpion.",
@@ -6036,7 +6036,7 @@
     }
   },
   "89": {
-    "text": "In the Castle Courtyard, the paved esplanade leading to the royal gates is black with people. Messengers push their way between passers-by. Suddenly, a soldier shouts at the crowd to clear the way: the Guard is escorting the royal carriage.",
+    "text": "You elbow your way across the paved esplanade of the Castle Courtyard, black with people, where messengers are pushing through toward the royal gates. Suddenly, a soldier shouts at the crowd to clear the way: the Guard is escorting the royal carriage.",
     "possibilities": {
       "stepAside": {
         "text": "Step out of the way.",
@@ -6104,7 +6104,7 @@
     }
   },
   "90": {
-    "text": "On a farm in The Cradle, the end of the harvest brings back the same quarrel every year over an enormous and very proud turkey: Big Leon to some, Dindonus Maximus to others. Half the hamlet wants to roast him and brandishes frying pans, the other half defends him with placards. A farmer grabs you by the sleeve: it is up to you to decide.",
+    "text": "A farmer from The Cradle grabs you by the sleeve and drags you off to his farm: someone is needed to settle the matter. The end of the harvest brings back the same quarrel every year over an enormous and very proud turkey: Big Leon to some, Dindonus Maximus to others. Half the hamlet wants to roast him and brandishes frying pans, the other half defends him with placards.",
     "possibilities": {
       "protect": {
         "text": "Protect the turkey.",
@@ -6152,9 +6152,9 @@
     }
   },
   "91": {
-    "text": "On the Vacarme River, the rains have swollen the current. At the pebble ford where you meant to cross, a rope stretched between two stakes bars the way in, and a gang of brigands come down from the Howling Woods is standing guard. Sitting on a flat stone, their leader demands a toll from every traveler, as at every flood.",
+    "text": "You meant to cross the Vacarme River by a pebble ford, but the rains have swollen the current. A rope stretched between two stakes bars the way into the ford, and a gang of brigands come down from the Howling Woods is standing guard. Sitting on a flat stone, their leader demands a toll from every traveler, as at every flood.",
     "introVariants": {
-      "knottedRope": "On the Vacarme River, the rains have swollen the current. At the pebble ford where you meant to cross, a rope stretched between two stakes bars the way in, and a gang of brigands come down from the Howling Woods is standing guard. Sitting on a flat stone, their leader demands a toll from every traveler, as at every flood. In the middle, the rope carries a big knot, where you had broken it."
+      "knottedRope": "You meant to cross the Vacarme River by a pebble ford, but the rains have swollen the current. A rope stretched between two stakes bars the way into the ford, and a gang of brigands come down from the Howling Woods is standing guard. Sitting on a flat stone, their leader demands a toll from every traveler, as at every flood. In the middle, the rope carries a big knot, where you had broken it."
     },
     "possibilities": {
       "end": {
@@ -6227,7 +6227,7 @@
     }
   },
   "92": {
-    "text": "In Ville Forte, you push open the door of The Bloody Mug, where the air smells of beer and tobacco. Among the monster trophies covering the walls, a troll's head has pride of place above the counter. Two old hunters are arguing over the honor of having slain the beast, a quarrel well known to the regulars. Voices rise, a stool flies across the room, and the brawl spreads through the place.",
+    "text": "The air smells of beer and tobacco as you push open the door of The Bloody Mug, in Ville Forte. Among the monster trophies covering the walls, a troll's head has pride of place above the counter. Two old hunters are arguing over the honor of having slain the beast, a quarrel well known to the regulars. Voices rise, a stool flies across the room, and the brawl spreads through the place.",
     "possibilities": {
       "join": {
         "text": "Join the brawl.",
@@ -6313,9 +6313,9 @@
     }
   },
   "93": {
-    "text": "On the main square of Claire de Ville, facing the Stock Exchange, a young bard is tuning his lute among the passers-by. For a few coins, he puts travelers' exploits into song, and the crowd gladly stops to judge whether the hero in the song resembles the one who paid. He notices you and offers to make you his next hero.",
+    "text": "A few notes on a lute make you turn your head on the main square of Claire de Ville. Facing the Stock Exchange, a young bard is tuning his instrument among the passers-by. For a few coins, he puts travelers' exploits into song, and the crowd gladly stops to judge whether the hero in the song resembles the one who paid. He notices you and offers to make you his next hero.",
     "introVariants": {
-      "ballad": "On the main square of Claire de Ville, facing the Stock Exchange, a young bard is tuning his lute among the passers-by. For a few coins, he puts travelers' exploits into song, and the crowd gladly stops to judge whether the hero in the song resembles the one who paid. He recognizes you and gets ready to strike up the ballad you dictated to him."
+      "ballad": "A few notes on a lute make you turn your head on the main square of Claire de Ville. Facing the Stock Exchange, a young bard is tuning his instrument among the passers-by. For a few coins, he puts travelers' exploits into song, and the crowd gladly stops to judge whether the hero in the song resembles the one who paid. He recognizes you and gets ready to strike up the ballad you dictated to him."
     },
     "possibilities": {
       "pay": {
@@ -6383,7 +6383,7 @@
     }
   },
   "94": {
-    "text": "On Wolves Path, the trail follows the Vacarme at the foot of a bank planted with beeches. A howl rises behind you, another answers it ahead. Gray shapes slip between the trunks: the pack that lives in the dens of the bank has surrounded you, and it is driving you step by step toward the slippery riverbank, where the river roars.",
+    "text": "A howl rises behind you on Wolves Path, and another answers it ahead. The trail here follows the Vacarme, at the foot of a bank planted with beeches. Gray shapes slip between the trunks: the pack that lives in the dens of the bank has surrounded you, and it is driving you step by step toward the slippery riverbank, where the river roars.",
     "possibilities": {
       "face": {
         "text": "Face the pack.",
@@ -6531,7 +6531,7 @@
     }
   },
   "97": {
-    "text": "On the Main Road, a knight in black armor waits in the saddle in the middle of the old chipped paving stones, near a few ruins, as he does on some days. His black shield, without a crest, hangs from an old broken lance planted by the roadside: whoever strikes it challenges him to a duel. Behind him, a dead tree carries some ten dented shields, those of the opponents he has beaten.",
+    "text": "You slow your pace: a knight in black armor waits in the saddle on the old chipped paving stones of the Main Road, near a few ruins, as he does on some days. His black shield, without a crest, hangs from a broken lance planted by the roadside: whoever strikes it challenges him to a duel. Behind him, a dead tree carries some ten dented shields, those of the opponents he has beaten.",
     "possibilities": {
       "strike": {
         "text": "Strike his shield.",

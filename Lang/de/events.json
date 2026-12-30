@@ -1,6 +1,6 @@
 {
   "1": {
-    "text": "Im Halbdunkel im Wald des Alten Mannes ist eine große entwurzelte Eiche quer über den Pfad gestürzt. Ihre Krone bildet eine Wand aus gebrochenen Ästen, zu hoch und zu dicht, um darüberzusteigen, und die noch frische Erde an den Wurzeln zeigt, dass sie erst vor Kurzem gefallen ist.",
+    "text": "Sie folgen einem Pfad durch das Halbdunkel im Wald des Alten Mannes, bis Ihnen eine große entwurzelte Eiche den Weg versperrt. Ihre Krone bildet eine Wand aus gebrochenen Ästen, zu hoch und zu dicht, um darüberzusteigen, und die noch frische Erde an den Wurzeln zeigt, dass sie erst vor Kurzem gefallen ist.",
     "possibilities": {
       "cutTree": {
         "text": "Den Weg frei räumen.",
@@ -38,7 +38,7 @@
     }
   },
   "10": {
-    "text": "Am Ufer des Mirage-Sees picknicken Familien beim Schilf. Am Ende eines alten Stegs kämpft ein Angler mit seiner Rute: Ein riesiger Fisch hat angebissen, und die Schnur zieht so stark, dass er fast ins Wasser fällt.",
+    "text": "Lautes Platschen lenkt Ihren Blick zum Schilf des Mirage-Sees, wo Familien picknicken. Am Ende eines alten Stegs kämpft ein Angler mit seiner Rute: Ein riesiger Fisch hat angebissen, und die Schnur zieht so stark, dass er fast ins Wasser fällt.",
     "possibilities": {
       "help": {
         "text": "Dem Angler helfen.",
@@ -108,7 +108,7 @@
     }
   },
   "11": {
-    "text": "Am Rand des Heulenden Waldes, wo sich Räuber in den Höhlen der Hügel verstecken, spricht Sie eine Frau mit Kapuze an. Sie rät Ihnen vom Hauptpfad ab und weist Ihnen einen Weg nach Westen, der ihr zufolge kürzer und sicherer ist. Sie redet schnell und meidet Ihren Blick.",
+    "text": "Eine Frau mit Kapuze spricht Sie am Rand des Heulenden Waldes an, wo sich Räuber in den Höhlen der Hügel verstecken. Sie rät Ihnen vom Hauptpfad ab und weist Ihnen einen Weg nach Westen, der ihr zufolge kürzer und sicherer ist. Sie redet schnell und meidet Ihren Blick.",
     "possibilities": {
       "followHint": {
         "text": "Dem Rat der Unbekannten folgen.",
@@ -379,7 +379,7 @@
     }
   },
   "15": {
-    "text": "In einer Gasse von Claire de Ville stoßen Sie die Tür zu einem kleinen Laden auf. Ein paar Männer plaudern dort ruhig zwischen Ständen mit gebrauchten Waffen und glitzerndem Schmuck. Auf dem Tresen steht die Kasse einen Spalt offen. Bei Ihrem Eintreten verstummen sie und mustern Sie.",
+    "text": "Sie stoßen die Tür zu einem kleinen Laden in einer Gasse von Claire de Ville auf. Drinnen plaudern ein paar Männer ruhig zwischen Ständen mit gebrauchten Waffen und glitzerndem Schmuck. Auf dem Tresen steht die Kasse einen Spalt offen. Bei Ihrem Eintreten verstummen sie und mustern Sie.",
     "possibilities": {
       "trade": {
         "text": "Mit ihnen handeln.",
@@ -495,7 +495,7 @@
     }
   },
   "17": {
-    "text": "Auf der Großen Achse, die den Mont Célestrum nördlich umgeht, zwingt Sie der Hunger zur Rast. Ein großer Baum biegt sich unter goldenen Früchten, Pilze und Wildkräuter wachsen an seinem Fuß, Wildspuren zeichnen sich im Schlamm ab, und Räuberlager, derzeit leer, säumen die Straße.",
+    "text": "Der Hunger zwingt Sie auf der Großen Achse, nördlich des Mont Célestrum, zur Rast. Ein großer Baum biegt sich unter goldenen Früchten, Pilze und Wildkräuter wachsen an seinem Fuß, Wildspuren zeichnen sich im Schlamm ab, und Räuberlager, derzeit leer, säumen die Straße.",
     "possibilities": {
       "fruits": {
         "text": "Auf den Baum mit den goldenen Früchten klettern.",
@@ -592,7 +592,7 @@
     }
   },
   "18": {
-    "text": "An der Biegung einer Gasse in Mergagnan liegt ein Stück Bretterzaun auf dem Pflaster. Dahinter verschwinden halbhohe Mauern unter Gerüsten, die im Seewind ächzen. Auf dem Zaun fordert ein verblichener Aushang die Begleichung der Schulden des Barons Almerac, der starb, bevor seine Fischhalle fertig war. Hinten sieht man durch die offene Tür einer Hütte Register auf einem Tisch.",
+    "text": "Ein Stück Bretterzaun, das auf das Pflaster gestürzt ist, lässt Sie in einer Gasse in Mergagnan innehalten. Dahinter verschwinden halbhohe Mauern unter Gerüsten, die im Seewind ächzen. Auf dem Zaun fordert ein verblichener Aushang die Begleichung der Schulden des Barons Almerac, der starb, bevor seine Fischhalle fertig war. Hinten sieht man durch die offene Tür einer Hütte Register auf einem Tisch.",
     "possibilities": {
       "searchScaffolding": {
         "text": "Auf die Gerüste klettern.",
@@ -646,7 +646,7 @@
     }
   },
   "19": {
-    "text": "An der Kreuzung der Schicksale, wo die großen Wege aus dem Westen zusammentreffen, liegt ein Fuchs am Fuß des Wegweisers. Er scheint erst kürzlich gestorben zu sein: kein Blut, keine Wunde, nur ein paar Fliegen. Seit Tagen essen Sie schlecht, und Ihr Magen beginnt zu knurren.",
+    "text": "Seit Tagen essen Sie schlecht, und Ihr Magen knurrt, als Sie die Kreuzung der Schicksale erreichen, wo die großen Wege aus dem Westen zusammentreffen. Ein Fuchs liegt am Fuß des Wegweisers. Er scheint erst kürzlich gestorben zu sein: kein Blut, keine Wunde, nur ein paar Fliegen.",
     "possibilities": {
       "butch": {
         "text": "Den Fuchs häuten und das Fell verkaufen.",
@@ -717,7 +717,7 @@
     }
   },
   "2": {
-    "text": "Auf dem zerbrochenen Pflaster der Großen Straße springt ein magerer Hund mit geflecktem Fell aus den Ruinen eines alten Handelskontors hervor. Er läuft um Sie herum, bellt, saust zu einem eingestürzten Gasthaus und kommt dann winselnd zurück. Er scheint zu wollen, dass Sie ihm folgen!",
+    "text": "Gebell lässt Sie auf dem zerbrochenen Pflaster der Großen Straße innehalten: Ein magerer Hund mit geflecktem Fell springt aus den Ruinen eines alten Handelskontors hervor. Er läuft um Sie herum, saust zu einem eingestürzten Gasthaus und kommt dann winselnd zurück. Er scheint zu wollen, dass Sie ihm folgen!",
     "possibilities": {
       "followDog": {
         "text": "Dem Hund folgen.",
@@ -768,9 +768,9 @@
     }
   },
   "20": {
-    "text": "In einer Gasse von Claire de Ville hat ein Stadtwächter eine Frau an die Wand gedrängt. Unter Verweis auf eine unbezahlte Steuer entreißt er ihr die Börse. Sie beteuert, schon bezahlt zu haben, doch die Vorbeigehenden schauen lieber weg.",
+    "text": "Laute Stimmen locken Sie an den Eingang einer Gasse von Claire de Ville. Ein Stadtwächter hat dort eine Frau an die Wand gedrängt. Unter Verweis auf eine unbezahlte Steuer entreißt er ihr die Börse. Sie beteuert, schon bezahlt zu haben, doch die Vorbeigehenden schauen lieber weg.",
     "introVariants": {
-      "newRecruit": "In einer Gasse von Claire de Ville hat ein neuer Rekrut der Garde eine Frau an die Wand gedrängt, unter dem Suchaushang für einen verschwundenen Feldwebel. Der Wächter entreißt ihr unter Verweis auf eine unbezahlte Steuer die Börse. Sie beteuert, schon bezahlt zu haben, doch die Vorbeigehenden schauen lieber weg."
+      "newRecruit": "Laute Stimmen locken Sie an den Eingang einer Gasse von Claire de Ville. Ein neuer Rekrut der Garde hat dort eine Frau an die Wand gedrängt, unter dem Suchaushang für einen verschwundenen Feldwebel. Der Wächter entreißt ihr unter Verweis auf eine unbezahlte Steuer die Börse. Sie beteuert, schon bezahlt zu haben, doch die Vorbeigehenden schauen lieber weg."
     },
     "possibilities": {
       "alert": {
@@ -866,9 +866,9 @@
     }
   },
   "21": {
-    "text": "An einer Flanke des Mont Célestrum endet der Pfad am Rand einer Schlucht, deren Grund man nicht sieht. Eine Seilbrücke führt hinüber, so schmal, dass immer nur einer darüber kann. Sie schaukelt im Wind, und hier und da fehlen Planken.",
+    "text": "Der Pfad, dem Sie an einer Flanke des Mont Célestrum folgen, endet jäh am Rand einer Schlucht, deren Grund man nicht sieht. Eine Seilbrücke führt hinüber, so schmal, dass immer nur einer darüber kann. Sie schaukelt im Wind, und hier und da fehlen Planken.",
     "introVariants": {
-      "newRope": "An einer Flanke des Mont Célestrum endet der Pfad am Rand einer Schlucht, deren Grund man nicht sieht. Eine Seilbrücke führt hinüber, so schmal, dass immer nur einer darüber kann. Sie schaukelt im Wind, und hier und da fehlen Planken. Ihr Seil ist noch immer von einem Rand zum anderen gespannt, an ihrem alten Geländer entlang."
+      "newRope": "Der Pfad, dem Sie an einer Flanke des Mont Célestrum folgen, endet jäh am Rand einer Schlucht, deren Grund man nicht sieht. Eine Seilbrücke führt hinüber, so schmal, dass immer nur einer darüber kann. Sie schaukelt im Wind, und hier und da fehlen Planken. Ihr Seil ist noch immer von einem Rand zum anderen gespannt, an ihrem alten Geländer entlang."
     },
     "possibilities": {
       "crossBridge": {
@@ -920,9 +920,9 @@
     }
   },
   "22": {
-    "text": "Die große Straße der Wiege führt hinter einer niedrigen Hecke an einem Obstgarten entlang. Der nächste Apfelbaum, dessen Äste über die Straße ragen, biegt sich unter leuchtend roten Äpfeln, und viele liegen schon im Gras. Weiter hinten füllt der Bauer, auf einer Leiter stehend und mit dem Rücken zu Ihnen, seine Körbe.",
+    "text": "Sie gehen auf der großen Straße der Wiege an einem Obstgarten entlang, den eine niedrige Hecke säumt. Der nächste Apfelbaum, dessen Äste über die Straße ragen, biegt sich unter leuchtend roten Äpfeln, und viele liegen schon im Gras. Weiter hinten füllt der Bauer, auf einer Leiter stehend und mit dem Rücken zu Ihnen, seine Körbe.",
     "introVariants": {
-      "warningSign": "Die große Straße der Wiege führt hinter einer niedrigen Hecke an einem Obstgarten entlang. Der nächste Apfelbaum, dessen Äste über die Straße ragen, biegt sich unter leuchtend roten Äpfeln, und viele liegen schon im Gras. Weiter hinten füllt der Bauer, auf einer Leiter stehend und mit dem Rücken zu Ihnen, seine Körbe. Ein an den Apfelbaum genageltes Schild verspricht Apfeldieben eine Tracht Prügel."
+      "warningSign": "Sie gehen auf der großen Straße der Wiege an einem Obstgarten entlang, den eine niedrige Hecke säumt. Der nächste Apfelbaum, dessen Äste über die Straße ragen, biegt sich unter leuchtend roten Äpfeln, und viele liegen schon im Gras. Weiter hinten füllt der Bauer, auf einer Leiter stehend und mit dem Rücken zu Ihnen, seine Körbe. Ein an den Apfelbaum genageltes Schild verspricht Apfeldieben eine Tracht Prügel."
     },
     "possibilities": {
       "buy": {
@@ -977,9 +977,9 @@
     }
   },
   "23": {
-    "text": "Auf einem Pfad im Heulenden Wald versperrt ein Wagen mit bunter Plane den Weg, ein Rad in einer Furche zerbrochen. Drumherum mühen sich ein halbes Dutzend Gestalten in Lumpen, das Schwert am Gürtel und mit rot befleckten Verbänden bedeckt, ihn anzuheben. Man könnte sie für Räuber aus den Höhlen der Hügel halten.",
+    "text": "Ein Wagen mit bunter Plane versperrt Ihnen auf einem Pfad im Heulenden Wald den Weg, ein Rad in einer Furche zerbrochen. Drumherum mühen sich ein halbes Dutzend Gestalten in Lumpen, das Schwert am Gürtel und mit rot befleckten Verbänden bedeckt, ihn anzuheben. Man könnte sie für Räuber aus den Höhlen der Hügel halten.",
     "introVariants": {
-      "portrait": "Auf einem Pfad im Heulenden Wald versperrt ein Wagen mit bunter Plane den Weg, ein Rad in einer Furche zerbrochen. Drumherum mühen sich ein halbes Dutzend Gestalten in Lumpen, das Schwert am Gürtel und mit rot befleckten Verbänden bedeckt, ihn anzuheben. Man könnte sie für Räuber aus den Höhlen der Hügel halten. Auf der Plane ist eine reisende Gestalt gemalt, die Ihnen ähnelt, ein Rad in der Hand."
+      "portrait": "Ein Wagen mit bunter Plane versperrt Ihnen auf einem Pfad im Heulenden Wald den Weg, ein Rad in einer Furche zerbrochen. Drumherum mühen sich ein halbes Dutzend Gestalten in Lumpen, das Schwert am Gürtel und mit rot befleckten Verbänden bedeckt, ihn anzuheben. Man könnte sie für Räuber aus den Höhlen der Hügel halten. Auf der Plane ist eine reisende Gestalt gemalt, die Ihnen ähnelt, ein Rad in der Hand."
     },
     "possibilities": {
       "end": {
@@ -1108,7 +1108,7 @@
     }
   },
   "25": {
-    "text": "An der Kreuzung der Schicksale, einer großen Wegkreuzung westlich des Mont Célestrum, ist das Gras zertrampelt und mit zerbrochenen Waffen übersät. Söldner mit roten Armbinden haben hier gerade eine Räuberbande zurückgeschlagen. Die Ruhe ist wieder eingekehrt, und die Soldaten der Kompanie drehen die Körper einen nach dem anderen um, auf der Suche nach Überlebenden.",
+    "text": "Sie verlangsamen Ihren Schritt, als Sie die Kreuzung der Schicksale erreichen: Das Gras der Wegkreuzung ist zertrampelt und mit zerbrochenen Waffen übersät. Söldner mit roten Armbinden haben hier gerade eine Räuberbande zurückgeschlagen. Die Ruhe ist wieder eingekehrt, und die Soldaten der Kompanie drehen die Körper einen nach dem anderen um, auf der Suche nach Überlebenden.",
     "possibilities": {
       "dontHelp": {
         "text": "Den Soldaten nicht helfen.",
@@ -1172,7 +1172,7 @@
     }
   },
   "26": {
-    "text": "In Ville Forte, am Fuß der eingestürzten Wälle, haben die Dorfbewohner einen Galgen aus bemaltem Holz aufgestellt. Für ein paar Münzen spielen sie vor den Reisenden die Hinrichtung des Verräters nach, der im Krieg der Erben die Stadttore öffnete. Auf dem Podest wartet ein rußverschmierter Bauer, einen sehr lockeren Strick um den Hals, während ein Ausrufer die Passanten auffordert, seine Komplizen zu entlarven.",
+    "text": "Ein Ausrufer spricht Sie am Fuß der eingestürzten Wälle von Ville Forte an, wo ein Galgen aus bemaltem Holz steht. Für ein paar Münzen spielen die Dorfbewohner dort die Hinrichtung des Verräters nach, der im Krieg der Erben die Stadttore öffnete. Auf dem Podest wartet ein rußverschmierter Bauer, einen sehr lockeren Strick um den Hals, und der Ausrufer fordert dazu auf, seine Komplizen zu entlarven.",
     "possibilities": {
       "goAway": {
         "text": "Sich vom Galgen entfernen.",
@@ -1233,7 +1233,7 @@
     }
   },
   "27": {
-    "text": "Auf dem Dorfplatz von Kokosdorf, im Schatten der Palmen, steht ein alter Brunnen, dessen Eimer an einer Winde hängt. Die Adligen aus dem Tal der Könige werfen Münzen hinein, damit die Oase nie versiegt, und kein Dorfbewohner würde es wagen, sie herauszufischen. Über den Brunnenrand gebeugt, entdecken Sie unten im klaren Wasser einen kleinen Gegenstand, der heller glänzt als die Münzen.",
+    "text": "Sie beugen sich über den Rand eines alten Brunnens, dessen Eimer an einer Winde hängt, im Schatten der Palmen auf dem Dorfplatz von Kokosdorf. Die Adligen aus dem Tal der Könige werfen Münzen in diesen Brunnen, damit die Oase nie versiegt, und kein Dorfbewohner würde es wagen, sie herauszufischen. Unten im klaren Wasser glänzt ein kleiner Gegenstand heller als die Münzen.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1294,9 +1294,9 @@
     }
   },
   "28": {
-    "text": "Auf der Sumpfstraße bilden auf den Schlamm gelegte Bretter den einzigen trockenen Weg. Von einer Anhöhe herab ruft der Anführer einer Schar von Verkündern, dass einer der Kolosse, die auf den Inseln vor der Küste schlafenden Riesenbestien, eines Tages endgültig erwachen wird. Einer seiner Gefährten steigt zu den Brettern hinunter und lädt Sie ein, sich ihrer Sache anzuschließen.",
+    "text": "Sie gehen über Bretter, die direkt auf dem Schlamm liegen, den einzigen trockenen Weg der Sumpfstraße. Von einer Anhöhe herab ruft der Anführer einer Schar von Verkündern, dass einer der Kolosse, die auf den Inseln vor der Küste schlafenden Riesenbestien, eines Tages endgültig erwachen wird. Einer seiner Gefährten steigt zu den Brettern hinunter und lädt Sie ein, sich ihrer Sache anzuschließen.",
     "introVariants": {
-      "amulet": "Auf der Sumpfstraße bilden auf den Schlamm gelegte Bretter den einzigen trockenen Weg. Von einer Anhöhe herab ruft der Anführer einer Schar von Verkündern, dass einer der Kolosse, die auf den Inseln vor der Küste schlafenden Riesenbestien, eines Tages endgültig erwachen wird. Einer seiner Gefährten steigt zu den Brettern hinunter, zeigt auf das Amulett an Ihrem Hals und lädt Sie ein, mit den anderen hinaufzukommen."
+      "amulet": "Sie gehen über Bretter, die direkt auf dem Schlamm liegen, den einzigen trockenen Weg der Sumpfstraße. Von einer Anhöhe herab ruft der Anführer einer Schar von Verkündern, dass einer der Kolosse, die auf den Inseln vor der Küste schlafenden Riesenbestien, eines Tages endgültig erwachen wird. Einer seiner Gefährten steigt zu den Brettern hinunter, zeigt auf das Amulett an Ihrem Hals und lädt Sie ein, mit den anderen hinaufzukommen."
     },
     "possibilities": {
       "accept": {
@@ -1351,7 +1351,7 @@
     }
   },
   "29": {
-    "text": "Auf der Düne brennt Ihnen der heiße Wind aus dem Tal der Könige ins Gesicht, und der Sand wirft die Sonnenhitze zurück. Mitten in einem Anstieg werden Ihre Beine schwer, und Sie müssen stehen bleiben. Unten glitzert das Meer, und Ihre Feldflasche ist längst leer. Ein Stück weiter, auf einem Kamm, bietet eine vom Wind gebeugte Palme den einzigen Schatten weit und breit.",
+    "text": "Ihre Beine werden mitten in einem Anstieg auf der Düne schwer, und Sie müssen stehen bleiben. Der heiße Wind aus dem Tal der Könige brennt Ihnen ins Gesicht, und der Sand wirft die Sonnenhitze zurück. Unten glitzert das Meer, und Ihre Feldflasche ist längst leer. Ein Stück weiter, auf einem Kamm, bietet eine vom Wind gebeugte Palme den einzigen Schatten weit und breit.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1413,7 +1413,7 @@
     }
   },
   "3": {
-    "text": "Auf der Straße der Wunder, zwischen den Ständen der fahrenden Händler und den verfallenen Läden, stößt Ihr Fuß gegen ein halb im Sand vergrabenes Kästchen. Seine Beschläge sind verrostet, und ein schweres Vorhängeschloss hält es verschlossen.",
+    "text": "Ihr Fuß stößt gegen etwas Hartes. Zwischen den Ständen der fahrenden Händler und den verfallenen Läden der Straße der Wunder liegt ein Kästchen halb im Sand vergraben. Seine Beschläge sind verrostet, und ein schweres Vorhängeschloss hält es verschlossen.",
     "possibilities": {
       "abandon": {
         "text": "Das Kästchen liegen lassen.",
@@ -1468,7 +1468,7 @@
     }
   },
   "30": {
-    "text": "Am Wolfspfad, oberhalb der rutschigen Ufer des Vacarme-Flusses, erhebt sich das Schloss des Herzogs Benatis, umgeben von seinen Bananenplantagen. Der Herzog feiert dort seinen 21. Geburtstag, wie jedes Jahr. Am Eingang winkt Ihnen eine Wache: Alle sind eingeladen, und das Festmahl ist angerichtet.",
+    "text": "Eine Wache winkt Ihnen vom Eingang eines Schlosses aus zu, das über dem Wolfspfad und den rutschigen Ufern des Vacarme-Flusses aufragt. Herzog Benatis feiert dort seinen 21. Geburtstag, wie jedes Jahr, inmitten seiner Bananenplantagen: Alle sind eingeladen, und das Festmahl ist angerichtet.",
     "possibilities": {
       "duke": {
         "text": "Den Herzog aufsuchen.",
@@ -1531,7 +1531,7 @@
     }
   },
   "31": {
-    "text": "Der Labyrinthpfad schlängelt sich zwischen alten, von Büschen überwucherten Mäuerchen hindurch, den Resten eines vergessenen Irrgartens. In der Ferne, hinter Ihnen, erhebt sich Hufgetrappel. Sie drehen sich um: Ein Ritter in schwarzer Rüstung biegt in vollem Galopp um die Kurve, die Sie gerade hinter sich gelassen haben. Sein ebenfalls schwarzer Schild trägt kein Wappen.",
+    "text": "In der Ferne, hinter Ihnen, erhebt sich Hufgetrappel auf dem Labyrinthpfad, der sich zwischen alten, von Büschen überwucherten Mäuerchen hindurchschlängelt, den Resten eines vergessenen Irrgartens. Sie drehen sich um: Ein Ritter in schwarzer Rüstung biegt in vollem Galopp um die Kurve, die Sie gerade hinter sich gelassen haben. Sein ebenfalls schwarzer Schild trägt kein Wappen.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1592,7 +1592,7 @@
     }
   },
   "32": {
-    "text": "Im Wald des Alten Mannes lockt Sie der Schrei eines Mannes vom Weg ab. Hinter dem Gestrüpp, auf einer kleinen Lichtung, liegt ein Reisender neben einem Unterstand aus Ästen und einem erloschenen Feuer. Sein Schenkel blutet, und er kann nicht aufstehen. Mit schwacher Stimme erklärt er Ihnen, dass er sich seit Tagen verirrt hat und dass ihn gerade ein Wildschwein angegriffen hat. Sein gut gefüllter Sack lehnt am Unterstand.",
+    "text": "Der Schrei eines Mannes lockt Sie mitten im Wald des Alten Mannes vom Weg ab. Hinter dem Gestrüpp, auf einer kleinen Lichtung, liegt ein Reisender neben einem Unterstand aus Ästen und einem erloschenen Feuer. Sein Schenkel blutet, und er kann nicht aufstehen. Mit schwacher Stimme erklärt er Ihnen, dass er sich seit Tagen verirrt hat und dass ihn gerade ein Wildschwein angegriffen hat. Sein gut gefüllter Sack lehnt am Unterstand.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1658,7 +1658,7 @@
     }
   },
   "33": {
-    "text": "Am Feldweg feiert ein Hof nach dem anderen das Ende einer Ernte, und der Brauch will es, dass man alle, die auf der Straße vorbeikommen, an den Tisch bittet. Heute biegen sich im Hof eines Bauernhauses lange Tafeln unter Brot, Braten und Krügen voll Apfelwein, während ein Fiedler die Gäste zum Tanzen bringt. Vom weit geöffneten Tor aus winkt man Sie herein.",
+    "text": "Eine Geigenmelodie weht von einem Hof am Feldweg zu Ihnen herüber. Hier feiert ein Hof nach dem anderen das Ende einer Ernte, und der Brauch will es, dass man alle, die auf der Straße vorbeikommen, an den Tisch bittet. Im Innenhof biegen sich lange Tafeln unter Brot, Braten und Krügen voll Apfelwein, während ein Fiedler die Gäste zum Tanzen bringt. Vom weit geöffneten Tor aus winkt man Sie herein.",
     "possibilities": {
       "chat": {
         "text": "Mit den Gästen plaudern.",
@@ -1755,7 +1755,7 @@
     }
   },
   "34": {
-    "text": "Am Eingang des Kokosdorfs empfangen Dorfbewohner unter einem Unterstand mit Palmendach die Reisenden. Nach dem Brauch der Oase schenkt man ihnen eine Kleinigkeit, damit sie auf den Straßen das Dorf und seine Kokosnüsse preisen. Eine alte Frau, die neben der Geschenktruhe sitzt, welche die Kokoshändler füllen, reicht Ihnen eine Kalebasse mit frischem Wasser und fragt, was Ihnen Freude machen würde.",
+    "text": "Eine alte Frau reicht Ihnen am Eingang des Kokosdorfs eine Kalebasse mit frischem Wasser, unter dem Unterstand mit Palmendach, wo die Dorfbewohner die Reisenden empfangen. Nach dem Brauch der Oase schenkt man ihnen eine Kleinigkeit, damit sie auf den Straßen das Dorf und seine Kokosnüsse preisen. Neben der Geschenktruhe sitzend, welche die Kokoshändler füllen, fragt sie, was Ihnen Freude machen würde.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1835,7 +1835,7 @@
     }
   },
   "35": {
-    "text": "In Mergagnan betreten Sie das Gasthaus Au Coin du Feu, das voller Seeleute und Fischer ist. Hinter der Theke reiht der Wirt Krüge mit selbst erfundenen Mischungen auf, mit Rum, Algen oder Kräutern aus den Gärten der Stadt. Seine Stammgäste rühren sie nicht mehr an. Kaum hat er Sie erblickt, winkt er Sie heran: Er sucht jemanden, der seine neuen Getränke kostet.",
+    "text": "Sie betreten das Gasthaus Au Coin du Feu in Mergagnan, das voller Seeleute und Fischer ist. Hinter der Theke reiht der Wirt Krüge mit selbst erfundenen Mischungen auf, mit Rum, Algen oder Kräutern aus den Gärten der Stadt. Seine Stammgäste rühren sie nicht mehr an. Kaum hat er Sie erblickt, winkt er Sie heran: Er sucht jemanden, der seine neuen Getränke kostet.",
     "possibilities": {
       "test": {
         "text": "Das Versuchskaninchen spielen.",
@@ -1909,7 +1909,7 @@
     }
   },
   "36": {
-    "text": "Auf dem Dorfplatz von Boug-Coton, gegenüber dem prächtigen Gasthaus des Herrn, führt ein alter Handwerker einen kleinen Schmuckladen. Man kommt von weit her wegen seiner Ketten. Durch die offene Tür sehen Sie ihn über seine Werkbank gebeugt, seine Kasse in Reichweite. Ein Passant erklärt Ihnen, dass man in diesem friedlichen Dorf Reisenden gern die Tür öffnet.",
+    "text": "Man kommt von weit her wegen der Ketten des alten Handwerkers von Boug-Coton, und gerade gehen Sie an seinem kleinen Schmuckladen vorbei, auf dem Dorfplatz, gegenüber dem prächtigen Gasthaus des Herrn. Durch die offene Tür sehen Sie ihn über seine Werkbank gebeugt, seine Kasse in Reichweite. Ein Passant erklärt Ihnen, dass man in diesem friedlichen Dorf Reisenden gern die Tür öffnet.",
     "possibilities": {
       "goInn": {
         "text": "Einen Dorfbewohner um Obdach bitten.",
@@ -1994,7 +1994,7 @@
     }
   },
   "37": {
-    "text": "Die Kletterstraße windet sich in engen Kehren an der Felswand hinauf nach Claire de Ville. Hier kommen die Träger vorbei, die den Fischhändlern der Stadt die Krabben aus dem Krabbenfluss liefern. Auf halbem Weg bricht plötzlich ein Regenguss los: Schon stürzt das Wasser über das Pflaster. Zwei Schritte weiter bietet ein großer überhängender Fels Schutz.",
+    "text": "Sie folgen den engen Kehren der Kletterstraße an der Felswand entlang, dort, wo die Träger vorbeikommen, die den Fischhändlern von Claire de Ville die Krabben aus dem Krabbenfluss liefern. Auf halbem Weg bricht plötzlich ein Regenguss los: Schon stürzt das Wasser über das Pflaster. Zwei Schritte weiter bietet ein großer überhängender Fels Schutz.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -2063,9 +2063,9 @@
     }
   },
   "38": {
-    "text": "Auf dem löchrigen Pflaster der Großen Straße rumpelt Ihnen der Karren eines fahrenden Händlers entgegen, gezogen von einem Maultier. Entzückt, einen Kunden zu finden, hält er an und steigt ab, um Ihnen hinten einen Korb mit billigem Tand und eine Truhe mit schönen Stücken zu zeigen, alles, wie er sagt, aus den Ruinen von Ville Forte geholt.",
+    "text": "Der Karren eines fahrenden Händlers, gezogen von einem Maultier, rumpelt Ihnen auf dem löchrigen Pflaster der Großen Straße entgegen. Entzückt, einen Kunden zu finden, hält er an und steigt ab, um Ihnen hinten einen Korb mit billigem Tand und eine Truhe mit schönen Stücken zu zeigen, alles, wie er sagt, aus den Ruinen von Ville Forte geholt.",
     "introVariants": {
-      "guard": "Auf dem löchrigen Pflaster der Großen Straße rumpelt Ihnen der Karren eines fahrenden Händlers entgegen, gezogen von einem Maultier. Entzückt, einen Kunden zu finden, hält er an und steigt ab, um Ihnen hinten einen Korb mit billigem Tand und eine Truhe mit schönen Stücken zu zeigen, alles, wie er sagt, aus den Ruinen von Ville Forte geholt. Er klagt über einen unbekannten Dieb. Sein Muskelprotz, in Ville Forte angeheuert, döst auf dem Bock."
+      "guard": "Der Karren eines fahrenden Händlers, gezogen von einem Maultier, rumpelt Ihnen auf dem löchrigen Pflaster der Großen Straße entgegen. Entzückt, einen Kunden zu finden, hält er an und steigt ab, um Ihnen hinten einen Korb mit billigem Tand und eine Truhe mit schönen Stücken zu zeigen, alles, wie er sagt, aus den Ruinen von Ville Forte geholt. Er klagt über einen unbekannten Dieb. Sein Muskelprotz, in Ville Forte angeheuert, döst auf dem Bock."
     },
     "possibilities": {
       "buyCheap": {
@@ -2147,7 +2147,7 @@
     }
   },
   "39": {
-    "text": "In Mergagnan, am Hafen, wo die Netze trocknen, nahe den Fischerbooten, spricht Sie ein Söldner namens Price an. Das Schwert an der Seite und mit charmantem Lächeln sucht er Arbeit und mustert Sie etwas zu aufmerksam.",
+    "text": "Ein Söldner namens Price spricht Sie am Hafen von Mergagnan an, zwischen den trocknenden Netzen und den Fischerbooten. Das Schwert an der Seite und mit charmantem Lächeln sucht er Arbeit und mustert Sie etwas zu aufmerksam.",
     "possibilities": {
       "convoy": {
         "text": "Geleit zum Feldweg bezahlen.",
@@ -2270,9 +2270,9 @@
     }
   },
   "40": {
-    "text": "Unter den großen Tannen des Célestrum-Waldes ist es selbst am helllichten Tag dunkel. Ihr Pfad führt an einer Blockhütte vorbei. An ihrer Tür, die nur mit einem einfachen Riegel verschlossen ist, ist mit dem Messer ein Name eingeritzt: Xetrix. Weiter hinten zwischen den Stämmen füllt ein alter bärtiger Mann mit dem Rücken zu Ihnen einen Korb mit Pilzen: wohl der Einsiedler, der hier lebt und zum Sammeln hinausgegangen ist.",
+    "text": "Selbst am helllichten Tag ist es unter den großen Tannen des Célestrum-Waldes dunkel. Ihr Pfad führt an einer Blockhütte vorbei. An ihrer Tür, die nur mit einem einfachen Riegel verschlossen ist, ist mit dem Messer ein Name eingeritzt: Xetrix. Weiter hinten zwischen den Stämmen füllt ein alter bärtiger Mann mit dem Rücken zu Ihnen einen Korb mit Pilzen: wohl der Einsiedler, der hier lebt und zum Sammeln hinausgegangen ist.",
     "introVariants": {
-      "padlock": "Unter den großen Tannen des Célestrum-Waldes ist es selbst am helllichten Tag dunkel. Ihr Pfad führt an einer Blockhütte vorbei. An ihrer Tür hält ein dickes Vorhängeschloss den Riegel fest, unter einem mit dem Messer eingeritzten Namen: Xetrix. Weiter hinten zwischen den Stämmen füllt ein alter bärtiger Mann mit dem Rücken zu Ihnen einen Korb mit Pilzen: wohl der Einsiedler, der hier lebt und zum Sammeln hinausgegangen ist."
+      "padlock": "Selbst am helllichten Tag ist es unter den großen Tannen des Célestrum-Waldes dunkel. Ihr Pfad führt an einer Blockhütte vorbei. An ihrer Tür hält ein dickes Vorhängeschloss den Riegel fest, unter einem mit dem Messer eingeritzten Namen: Xetrix. Weiter hinten zwischen den Stämmen füllt ein alter bärtiger Mann mit dem Rücken zu Ihnen einen Korb mit Pilzen: wohl der Einsiedler, der hier lebt und zum Sammeln hinausgegangen ist."
     },
     "possibilities": {
       "askAdvices": {
@@ -2438,7 +2438,7 @@
     }
   },
   "42": {
-    "text": "Auf dem Labyrinthpfad verschwinden die Mäuerchen eines alten, vergessenen Irrgartens unter Hecken, die höher sind als ein Mensch. An einer Biegung taucht plötzlich eine junge Frau aus einer Lücke in dieser grünen Wand auf. Sie redet so schnell, dass Sie eine Weile brauchen, um zu verstehen: Sie will angeblich in der Mitte des Labyrinths einen Schatz suchen und bittet Sie, sie zu begleiten.",
+    "text": "Sie gehen an Hecken entlang, die höher sind als ein Mensch und unter denen die Mäuerchen eines alten, vergessenen Irrgartens verschwinden. An einer Biegung des Labyrinthpfads taucht plötzlich eine junge Frau aus einer Lücke in dieser grünen Wand auf. Sie redet so schnell, dass Sie eine Weile brauchen, um zu verstehen: Sie will angeblich in der Mitte des Labyrinths einen Schatz suchen und bittet Sie, sie zu begleiten.",
     "possibilities": {
       "ask": {
         "text": "Nach dem nächsten Gasthaus fragen.",
@@ -2501,7 +2501,7 @@
     }
   },
   "43": {
-    "text": "Auf der Großen Achse, der Räuberstraße, die den Mont Célestrum im Norden umgeht, wandern Sie nachts unter einem klaren Mond. Kurz zuvor sind Sie an einem Posten der Garde vorbeigekommen. Vor Ihnen am Wegrand steht eine große, schwarz gekleidete Gestalt. Ihre Haut ist blass, und von einer ihrer Hände rinnt eine dunkle Flüssigkeit. Sie hat Sie noch nicht gesehen.",
+    "text": "Sie wandern nachts unter einem klaren Mond über die Große Achse, die Räuberstraße. Kurz zuvor sind Sie an einem Posten der Garde vorbeigekommen. Vor Ihnen am Wegrand steht eine große, schwarz gekleidete Gestalt. Ihre Haut ist blass, und von einer ihrer Hände rinnt eine dunkle Flüssigkeit. Sie hat Sie noch nicht gesehen.",
     "possibilities": {
       "continue": {
         "text": "Weiterziehen.",
@@ -2725,7 +2725,7 @@
     }
   },
   "46": {
-    "text": "In Boug-Coton, vor dem Gasthaus des Herrn, bezahlt Pérotin, der berühmteste Spielmann des Landes, seine Rechnung mit Liedern. Seine Mandoline, ein Erbe seines Meisters, lässt seine Lieder für jeden lebendig werden, der sie hört; wenn sie sich sträubt, erledigt eine Prise Pulver den Rest. Er braucht jemanden, der das nächste Lied vor der Menge erlebt: Er deutet auf Sie und lässt Sie das Thema wählen.",
+    "text": "Eine Stimme erhebt sich vor dem Gasthaus des Herrn in Boug-Coton: Pérotin, der berühmteste Spielmann des Landes, bezahlt seine Rechnung mit Liedern. Seine Mandoline, ein Erbe seines Meisters, lässt seine Lieder für jeden lebendig werden, der sie hört; wenn sie sich sträubt, erledigt eine Prise Pulver den Rest. Er braucht jemanden, der das nächste Lied vor der Menge erlebt: Er deutet auf Sie und lässt Sie das Thema wählen.",
     "possibilities": {
       "singHero": {
         "text": "Ihre Heldentaten besingen lassen.",
@@ -2892,7 +2892,7 @@
     }
   },
   "48": {
-    "text": "Zwischen den Dünen des Tals der Könige ragt ein steinerner Turm aus dem Sand: das Grab eines der alten Könige. Man erzählt, er ruhe dort mit einem Artefakt, das seinen Besitzer reich und mächtig macht. Die Adligen des Tals, die sich seine Nachfahren nennen, bezahlen einen Ritter, damit er die Tür bewacht. In Rüstung steht er in der Sonne davor und erwidert Ihren Gruß nicht.",
+    "text": "Sie gehen auf einen steinernen Turm zu, der zwischen den Dünen des Tals der Könige aus dem Sand ragt: das Grab eines der alten Könige. Man erzählt, er ruhe dort mit einem Artefakt, das seinen Besitzer reich und mächtig macht. Die Adligen des Tals, die sich seine Nachfahren nennen, bezahlen einen Ritter, damit er die Tür bewacht. In Rüstung steht er in der Sonne davor und erwidert Ihren Gruß nicht.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -2969,7 +2969,7 @@
     }
   },
   "49": {
-    "text": "Bei Ebbe liegt auf dem feinen Sand des Sentinel-Strandes ein dicker Einsiedlerkrebs auf dem Rücken, weit vom Wasser entfernt. Sein Wellhornschneckenhaus scheint zu schwer für ihn: Er schafft es nicht, sich umzudrehen, und seine Beine rudern in der Luft.",
+    "text": "Sie gehen bei Ebbe den Sentinel-Strand entlang, als sich auf dem feinen Sand, weit vom Wasser entfernt, etwas regt: ein dicker Einsiedlerkrebs, der auf dem Rücken liegt. Sein Wellhornschneckenhaus scheint zu schwer für ihn: Er schafft es nicht, sich umzudrehen, und seine Beine rudern in der Luft.",
     "possibilities": {
       "eatIt": {
         "text": "Ihn essen.",
@@ -3035,7 +3035,7 @@
     }
   },
   "5": {
-    "text": "Am Feldweg, dem kleinen Weg, der Mergagnan mit dem Land verbindet, haben die Fuhrleute einen Brunnen für ihre Pferde gebaut. Das Wasser einer Quelle strömt aus einem steinernen Pferdekopf mit verwitterten Zügen und fällt in ein langes, bemoostes Becken. Am Grund glänzen die Münzen, die Reisende als Glücksbringer hineinwerfen.",
+    "text": "Das Plätschern von Wasser lässt Sie auf dem Feldweg, unweit von Mergagnan, den Kopf wenden: Am Straßenrand haben die Fuhrleute einen Brunnen für ihre Pferde gebaut. Das Wasser einer Quelle strömt aus einem steinernen Pferdekopf mit verwitterten Zügen und fällt in ein langes, bemoostes Becken. Am Grund glänzen die Münzen, die Reisende als Glücksbringer hineinwerfen.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3172,7 +3172,7 @@
     }
   },
   "51": {
-    "text": "Am Fuß des Mont Célestrum zieht sich eine Kleewiese, übersät mit von oben herabgestürzten Blöcken, bis zur Felswand. Von dort windet sich eine in den Fels gehauene Treppe in Kehren die Flanke hinauf: Ihre Stufen sind mit Moos bedeckt, und ihre Kanten sind scharf. Ganz oben endet sie am Eingang einer jener Höhlen des Berges, deren Grund noch niemand gefunden hat.",
+    "text": "Sie überqueren am Fuß des Mont Célestrum eine Kleewiese, zwischen von oben herabgestürzten Blöcken hindurch. Am Ende, an der Felswand, windet sich eine in den Fels gehauene Treppe in Kehren die Flanke hinauf: Ihre Stufen sind mit Moos bedeckt, und ihre Kanten sind scharf. Ganz oben endet sie am Eingang einer jener Höhlen des Berges, deren Grund noch niemand gefunden hat.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3241,7 +3241,7 @@
     }
   },
   "52": {
-    "text": "In Boug-Coton, am Fuß der alten Eiche auf der Wiese hinter dem Gasthaus des Herrn, streitet eine Schar Kinder mit Holzschwertern um eine Strohkrone. Die Älteste hält einen kleinen Jagdbogen, und ein Heuballen dient als Zielscheibe. Ihre Mütter waschen am nahen Waschplatz die Wäsche des Gasthauses. Als die Kinder Sie vorbeigehen sehen, laufen sie herbei und betteln, dass Sie mit ihnen spielen.",
+    "text": "Kindergeschrei schallt von der Wiese hinter dem Gasthaus des Herrn in Boug-Coton herüber. Am Fuß einer alten Eiche streitet eine ganze Schar mit Holzschwertern um eine Strohkrone. Die Älteste hält einen kleinen Jagdbogen, und ein Heuballen dient als Zielscheibe. Ihre Mütter waschen am nahen Waschplatz die Wäsche des Gasthauses. Als die Kinder Sie vorbeigehen sehen, laufen sie herbei und betteln, dass Sie mit ihnen spielen.",
     "possibilities": {
       "deny": {
         "text": "Ablehnen und Ihres Weges gehen.",
@@ -3325,7 +3325,7 @@
     }
   },
   "53": {
-    "text": "Nahe dem Strand am Mirage-See, wo Familien baden, winkt Ihnen ein Mann. Sie gehen zu ihm: Er sitzt erschöpft im Gras, sein Knöchel ist geschwollen, und er stellt sich als Bote vor. Er fleht Sie an, sein Paket noch vor der Nacht zu einem abgelegenen Haus hinter dem Schilf zu bringen, auf der anderen Seite, gegenüber dem Strand. Er verspricht Ihnen den Lohn für die Lieferung.",
+    "text": "Ein Mann winkt Ihnen nahe dem Strand am Mirage-See zu, wo Familien baden. Sie gehen zu ihm: Er sitzt erschöpft im Gras, sein Knöchel ist geschwollen, und er stellt sich als Bote vor. Er fleht Sie an, sein Paket noch vor der Nacht zu einem abgelegenen Haus hinter dem Schilf zu bringen, auf der anderen Seite, gegenüber dem Strand. Er verspricht Ihnen den Lohn für die Lieferung.",
     "possibilities": {
       "accept": {
         "text": "Das Paket ausliefern.",
@@ -3388,7 +3388,7 @@
     }
   },
   "54": {
-    "text": "Auf dem Platz von Boug-Coton, gegenüber dem Gasthaus des Herrn, umringt die Menge das Gehege, in dem gleich ein Duell beginnt. Der Herr des Dorfes und sein Nachbar streiten sich um das Gasthaus: Bei jedem Duell entscheiden ihre Kämpfer, wer bis zum nächsten Kampf die Einnahmen bekommt. Der Kämpfer des Nachbarn, ein fremder Ritter, der mit teurem Gold bezahlt wird, gewinnt fast immer, und Boug-Coton hat ihm nur einen Müller entgegenzustellen.",
+    "text": "Gleich beginnt auf dem Platz von Boug-Coton, gegenüber dem Gasthaus des Herrn, ein Duell, und die Menge umringt bereits das Gehege. Der Herr des Dorfes und sein Nachbar streiten sich um das Gasthaus: Bei jedem Duell entscheiden ihre Kämpfer, wer bis zum nächsten Kampf die Einnahmen bekommt. Der Kämpfer des Nachbarn, ein fremder Ritter, der mit teurem Gold bezahlt wird, gewinnt fast immer, und Boug-Coton hat ihm nur einen Müller entgegenzustellen.",
     "possibilities": {
       "bet": {
         "text": "Wetten organisieren.",
@@ -3484,7 +3484,7 @@
     }
   },
   "55": {
-    "text": "Auf dem Wolfspfad verläuft der Weg zwischen dem rutschigen Ufer des Vacarme-Flusses und einer Böschung, die die Hochwasser am Fuß der alten Buchen unterspülen. Eine von ihnen ist quer über den Weg gestürzt, die Krone hängt über dem Wasser, und nur eine dicke, halb herausgerissene Wurzel hält sie noch an der Böschung. Der glatte, feuchte Stamm liegt direkt auf dem Boden und reicht Ihnen bis zur Brust.",
+    "text": "Eine alte, umgestürzte Buche versperrt Ihnen den Wolfspfad, dort, wo der Weg zwischen dem rutschigen Ufer des Vacarme-Flusses und einer bewaldeten Böschung verläuft, die die Hochwasser unterspülen. Ihre Krone hängt über dem Wasser, und nur eine dicke, halb herausgerissene Wurzel hält sie noch an der Böschung. Der glatte, feuchte Stamm liegt direkt auf dem Boden und reicht Ihnen bis zur Brust.",
     "possibilities": {
       "climb": {
         "text": "Über den Stamm klettern.",
@@ -3761,7 +3761,7 @@
     }
   },
   "6": {
-    "text": "Dort, wo der Célestrum-Wald die Hänge des Mont Célestrum hinaufklettert, haben Sie am Eingang einer Höhle an einem kleinen Feuer Rast gemacht, um zu essen. Hinter Ihnen führt ein Stollen ins Dunkle unter den Berg. Ihre Mahlzeit geht zu Ende, aber es ist so still hier, dass Sie mit dem Aufbruch zögern.",
+    "text": "Sie haben am Eingang einer Höhle an einem kleinen Feuer Rast gemacht, um zu essen, dort, wo der Célestrum-Wald die Hänge des Berges hinaufklettert. Hinter Ihnen führt ein Stollen ins Dunkle unter den Berg. Ihre Mahlzeit geht zu Ende, aber es ist so still hier, dass Sie mit dem Aufbruch zögern.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3885,7 +3885,7 @@
     }
   },
   "62": {
-    "text": "Am Rand eines Weges durch die leere Ebene der Weite ruft Sie ein Bauer vom Gatter seines Hofes an. Weiden, ein kleiner Weinberg und ein Weizenfeld umgeben sein Haus. Mit düsterer Miene erklärt er, dass er seine Lieblingsheugabel verloren hat, deren Stiel von den Jahren glattgeschliffen ist: Er hat heute Morgen überall gearbeitet und weiß nicht mehr, wo er sie hingelegt hat. Er verspricht Ihnen eine schöne Belohnung.",
+    "text": "Ein Bauer ruft Sie vom Gatter seines Hofes aus an, am Rand eines Weges durch die leere Ebene der Weite. Weiden, ein kleiner Weinberg und ein Weizenfeld umgeben sein Haus. Mit düsterer Miene erklärt er, dass er seine Lieblingsheugabel verloren hat, deren Stiel von den Jahren glattgeschliffen ist: Er hat heute Morgen überall gearbeitet und weiß nicht mehr, wo er sie hingelegt hat. Er verspricht Ihnen eine schöne Belohnung.",
     "possibilities": {
       "deny": {
         "text": "Dem Bauern die Hilfe verweigern.",
@@ -3963,7 +3963,7 @@
     }
   },
   "63": {
-    "text": "In Boug-Coton, nur einen Steinwurf vom Gasthaus des Herrn, tuscheln die Dorfbewohner: Jede Nacht steigen Gestalten in schwarzen Roben in den Keller einer alten Scheune hinab, und man hört dort seltsame Schreie. Man sagt, sie brächten einem Dämon Opfer dar, und nur wenige Nachbarn wagen nachzusehen. Auch heute Abend dringt Licht unter dem Scheunentor hindurch.",
+    "text": "Man tuschelt heute Abend rund um das Gasthaus des Herrn in Boug-Coton. Jede Nacht steigen Gestalten in schwarzen Roben in den Keller einer alten Scheune ganz in der Nähe hinab, und man hört dort seltsame Schreie. Man sagt, sie brächten einem Dämon Opfer dar, und nur wenige Nachbarn wagen nachzusehen. In eben diesem Augenblick dringt Licht unter dem Scheunentor hindurch.",
     "possibilities": {
       "faceThem": {
         "text": "Sich den Gestalten stellen.",
@@ -4419,7 +4419,7 @@
     }
   },
   "69": {
-    "text": "Im Wald des Alten Mannes eilt zwischen den Bäumen eine Frau auf Sie zu. Ihr langes Haar hat die Farbe von Meeresschaum, ihr silbernes Kleid glitzert von kleinen Saphiren, und sie hält einen Stab aus Weißdorn. Sie sagt, sie heiße Donia und sei eine Fee, und bietet an, Sie für Ihre Suche nach der Krone zu segnen. Sie glauben ihr nur halb, doch ihr Stab wirkt stabil: Besser, sie nicht zu kränken.",
+    "text": "Eine Frau eilt im Wald des Alten Mannes zwischen den Bäumen auf Sie zu. Ihr langes Haar hat die Farbe von Meeresschaum, ihr silbernes Kleid glitzert von kleinen Saphiren, und sie hält einen Stab aus Weißdorn. Sie sagt, sie heiße Donia und sei eine Fee, und bietet an, Sie für Ihre Suche nach der Krone zu segnen. Sie glauben ihr nur halb, doch ihr Stab wirkt stabil: Besser, sie nicht zu kränken.",
     "possibilities": {
       "accept": {
         "text": "Ihr Angebot annehmen.",
@@ -4469,7 +4469,7 @@
     }
   },
   "7": {
-    "text": "Inmitten der Ruinen von Ville Forte, fernab der wenigen Bauern, die dort noch leben, steht noch ein steinernes Haus. Sein Dach hält, doch die Fensterläden sind zu und die Tür ist verschlossen. Kein Rauch steigt aus dem Schornstein, kein Laut dringt von innen: Es wirkt verlassen.",
+    "text": "Sie entfernen sich von den wenigen noch bewohnten Häusern von Ville Forte und sehen bald nur noch Ruinen. Ein steinernes Haus aber ist stehen geblieben. Sein Dach hält, doch die Fensterläden sind zu und die Tür ist verschlossen. Kein Rauch steigt aus dem Schornstein, kein Laut dringt von innen: Es wirkt verlassen.",
     "possibilities": {
       "check": {
         "text": "Das Haus besichtigen.",
@@ -4520,7 +4520,7 @@
     }
   },
   "70": {
-    "text": "Am Strand der Düne wirbelt der trockene Wind aus dem Tal der Könige den Sand auf. Ein Sturm braut sich zusammen, einer von denen, die manchmal den Eingang eines alten Königsgrabs freilegen. Prompt stößt Ihr Fuß gegen eine Falltür aus alten Brettern. Sie heben sie an: Steinstufen führen in einen Gang hinab, in dem ein paar Öllampen brennen. Jemand ist Ihnen zuvorgekommen.",
+    "text": "Ein Sturm braut sich am Strand der Düne zusammen, wo der trockene Wind aus dem Tal der Könige schon den Sand aufwirbelt. Hier legen die Stürme manchmal den Eingang eines alten Königsgrabs frei. Prompt stößt Ihr Fuß gegen eine Falltür aus alten Brettern. Sie heben sie an: Steinstufen führen in einen Gang hinab, in dem ein paar Öllampen brennen. Jemand ist Ihnen zuvorgekommen.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4605,7 +4605,7 @@
     }
   },
   "71": {
-    "text": "Zwischen den Dünen im Tal der Könige ragen zwei halb verschüttete Gräber über eine kleine Oase. Sie beugen sich, um aus einer versandeten Rinne zu trinken, durch die ein dünnes Wasserrinnsal fließt. Ein Lachen lässt Sie zusammenfahren. Ein bärtiger alter Mann unter einer weiten Kapuze stellt sich vor: Xirtex. Er bietet Ihnen an, in seinem Zelt am Wasser zu bleiben, bis Sie sich erholt und ihm von Ihren Reisen erzählt haben.",
+    "text": "Endlich erreichen Sie zwischen den Dünen im Tal der Könige eine kleine Oase, die von zwei halb verschütteten Gräbern überragt wird. Sie beugen sich, um aus einer versandeten Rinne zu trinken, durch die ein dünnes Wasserrinnsal fließt. Ein Lachen lässt Sie zusammenfahren. Ein bärtiger alter Mann unter einer weiten Kapuze stellt sich vor: Xirtex. Er bietet Ihnen an, in seinem Zelt am Wasser zu bleiben, bis Sie sich erholt und ihm von Ihren Reisen erzählt haben.",
     "possibilities": {
       "accept": {
         "text": "Seine Einladung annehmen.",
@@ -4668,7 +4668,7 @@
     }
   },
   "72": {
-    "text": "Am Fuß der Mauern von Claire de Ville verfolgt die Menge das Turnier, das Herr Gauvain jeden Tag abhält. Die Stadt verbietet Duelle in ihren Straßen: Durchreisende Abenteurer messen sich hier, unter den Augen der Richter. Auf den Tribünen feiert man Bogenschützen, Lanzenreiter, Kämpfer und Dichter. Von der Stimmung mitgerissen, gehen Sie, um sich anzumelden. Ein Richter fragt, welche Prüfung Sie wählen.",
+    "text": "Jubel lockt Sie an den Fuß der Mauern von Claire de Ville, wo wie jeden Tag das Turnier von Herrn Gauvain stattfindet. Die Stadt verbietet Duelle in ihren Straßen: Durchreisende Abenteurer messen sich hier, unter den Augen der Richter. Auf den Tribünen feiert man Bogenschützen, Lanzenreiter, Kämpfer und Dichter. Von der Stimmung mitgerissen, gehen Sie, um sich anzumelden. Ein Richter fragt, welche Prüfung Sie wählen.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4786,7 +4786,7 @@
     }
   },
   "73": {
-    "text": "Auf der Straße der Wunder kommen Sie zwischen zwei Marktständen hinter Schaulustigen an, die sich im Halbkreis um einen beleibten Mann drängen, in ein rotes Kostüm gezwängt, darüber eine blaue Unterhose. Seinen Worten nach ein Raubtierbändiger, lässt er die Peitsche knallen, und zwei Tigerbabys, nicht größer als Katzen, springen von Hocker zu Hocker. Sein Wohnwagen steht hinter ihm.",
+    "text": "Eine Peitsche knallt zwischen zwei Ständen der Straße der Wunder. Sie kommen hinter Schaulustigen an, die sich im Halbkreis um einen beleibten Mann drängen, in ein rotes Kostüm gezwängt, darüber eine blaue Unterhose. Seinen Worten nach ein Raubtierbändiger, lässt er die Peitsche erneut knallen, und zwei Tigerbabys, nicht größer als Katzen, springen von Hocker zu Hocker. Sein Wohnwagen steht hinter ihm.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4919,7 +4919,7 @@
     }
   },
   "75": {
-    "text": "Am Sentinel-Strand, abseits des Hafens von Mergagnan, liegt ein Schiff mit schwarzen, geflickten Segeln an den Felsen vertäut. Man singt dort aus voller Kehle. Eine Laufplanke führt zu einem flachen Felsen hinunter. An Deck winkt Ihnen ein Mann mit breitem Dreispitz, wohl der Kapitän, an Bord zu kommen.",
+    "text": "Aus voller Kehle singt man an Bord eines Schiffes mit schwarzen, geflickten Segeln, das am Sentinel-Strand, abseits des Hafens von Mergagnan, an den Felsen vertäut liegt. Eine Laufplanke führt zu einem flachen Felsen hinunter. An Deck winkt Ihnen ein Mann mit breitem Dreispitz, wohl der Kapitän, an Bord zu kommen.",
     "possibilities": {
       "accept": {
         "text": "Die Einladung annehmen.",
@@ -5174,7 +5174,7 @@
     }
   },
   "79": {
-    "text": "Auf der Kletterstraße kommt ein Glöckchenklingeln zwischen den Kehren näher. Bald drängt sich eine große Ziegenherde rings um Sie auf der Straße, geführt von einem Hirten und seinen zwei Hunden. Die Tiere trotten gemächlich über die ganze Breite des Weges, und einige klettern auf die Felsen am Straßenrand, um an den Büschen zu knabbern, taub für die Rufe des Hirten.",
+    "text": "Ein Glöckchenklingeln kommt zwischen den Kehren der Kletterstraße näher. Bald drängt sich eine große Ziegenherde rings um Sie auf der Straße, geführt von einem Hirten und seinen zwei Hunden. Die Tiere trotten gemächlich über die ganze Breite des Weges, und einige klettern auf die Felsen am Straßenrand, um an den Büschen zu knabbern, taub für die Rufe des Hirten.",
     "possibilities": {
       "ask": {
         "text": "Mit dem Hirten plaudern.",
@@ -5268,7 +5268,7 @@
     }
   },
   "8": {
-    "text": "Am Mont Célestrum erweist sich der Passpfad als steiler als gedacht: Er verliert sich in einem Geröllfeld, wo jeder Schritt Steine ins Rollen bringt, und Sie sind erst auf halbem Weg. Zu Ihrer Rechten reichen die Tannen des Célestrum-Waldes fast bis zum Pass hinauf, und Axthiebe hallen darin. Weit im Norden, jenseits der Wälder, erstreckt sich die leere Ebene der Weiten.",
+    "text": "Sie steigen zum Pass des Mont Célestrum hinauf, und der Pfad erweist sich als steiler als gedacht: Er verliert sich in einem Geröllfeld, wo jeder Schritt Steine ins Rollen bringt, und Sie sind erst auf halbem Weg. Zu Ihrer Rechten reichen die Tannen des Célestrum-Waldes fast bis zum Pass hinauf, und Axthiebe hallen darin. Weit im Norden, jenseits der Wälder, erstreckt sich die leere Ebene der Weiten.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -5455,7 +5455,7 @@
     }
   },
   "82": {
-    "text": "Im Hof des Schlosses gehen Sie an der Mauer entlang, die die Königsstadt umgibt, und bemerken einen Riss, der bis zu einem Loch auf Höhe des Pflasters hinabreicht, breit genug für einen Menschen. Neue Steine und Mörtelbrocken liegen am Fuß der Mauer: Man hat dieses Loch schon einmal zugemauert, und jemand hat es wieder geöffnet. Weiter vorn kontrollieren Wachen die Leute am großen Tor.",
+    "text": "Sie gehen im Hof des Schlosses an der Mauer der Königsstadt entlang und entdecken einen Riss, der bis zu einem Loch auf Höhe des Pflasters hinabreicht, breit genug für einen Menschen. Neue Steine und Mörtelbrocken liegen am Fuß der Mauer: Man hat dieses Loch schon einmal zugemauert, und jemand hat es wieder geöffnet. Weiter vorn kontrollieren Wachen die Leute am großen Tor.",
     "possibilities": {
       "alertGuards": {
         "text": "Die Wachen alarmieren.",
@@ -5547,7 +5547,7 @@
     }
   },
   "9": {
-    "text": "Mitten in einem Weizenfeld in der Wiege, unweit der großen Straße, die durch die Ebene führt, durchwühlt ein Bauer fluchend seine Heuhaufen. Er hat seine Heugabel verloren, und die Ernte wartet nicht. Als er Sie vorbeigehen sieht, blickt er voller Hoffnung zu Ihnen auf.",
+    "text": "Flüche dringen aus einem Weizenfeld, unweit der großen Straße der Wiege: Ein Bauer durchwühlt dort seine Heuhaufen. Er hat seine Heugabel verloren, und die Ernte wartet nicht. Als er Sie vorbeigehen sieht, blickt er voller Hoffnung zu Ihnen auf.",
     "possibilities": {
       "help": {
         "text": "Die Heugabel suchen.",
@@ -5657,7 +5657,7 @@
     }
   },
   "84": {
-    "text": "Am Fuß der Steinbrücke, an den lärmenden Kais des Krabbenflusses, füllen Träger ihre Kiepen für die Fischhändler von Claire de Ville. Auf einer umgedrehten Kiste steht ein untersetzter Mann mit rotem Bart und wirbt die Vorbeigehenden an: ein Krug Rum für jede mit der Angel gefangene Krabbe und eine Überraschung für den, der das größte Tier herauszieht. Einige Angelnde haben ihre Leinen schon im Wasser.",
+    "text": "Eine Stimme übertönt den Lärm an den Kais des Krabbenflusses, am Fuß der Steinbrücke, wo Träger ihre Kiepen für Claire de Ville füllen. Auf einer umgedrehten Kiste steht ein untersetzter Mann mit rotem Bart und wirbt die Vorbeigehenden an: ein Krug Rum für jede mit der Angel gefangene Krabbe und eine Überraschung für den, der das größte Tier herauszieht. Einige Angelnde haben ihre Leinen schon im Wasser.",
     "possibilities": {
       "cheat": {
         "text": "Heimlich schummeln.",
@@ -5800,7 +5800,7 @@
     }
   },
   "86": {
-    "text": "An einem abgelegenen Ufer des Mirage-Sees, fern der Strände, an denen sich die Familien treffen, gelangen Sie auf eine stille Lichtung. Obwohl kein Lufthauch weht, zittern die Spiegelungen auf dem See und verändern sich unablässig. Seltsame Kräuter mit blassen Blättern säumen das Wasser. Ein Boot liegt am Ende eines alten, im Dunst verlorenen Stegs, und eine verlassene Hütte neigt sich am Rand des Schilfs.",
+    "text": "Fern der Strände des Mirage-Sees, an denen sich die Familien treffen, gelangen Sie an einem abgelegenen Ufer auf eine stille Lichtung. Obwohl kein Lufthauch weht, zittern die Spiegelungen auf dem See und verändern sich unablässig. Seltsame Kräuter mit blassen Blättern säumen das Wasser. Ein Boot liegt am Ende eines alten, im Dunst verlorenen Stegs, und eine verlassene Hütte neigt sich am Rand des Schilfs.",
     "possibilities": {
       "boat": {
         "text": "Das Boot ausleihen.",
@@ -5900,7 +5900,7 @@
     }
   },
   "87": {
-    "text": "Hier ist die Kletterstraße nur noch ein rauer Pfad, der sich unter grauem Himmel zwischen den Felsen windet. Hinter einer Biegung steht einsam ein alter Wachturm auf einem Felsen über dem Weg. Ein ganzer Mauerabschnitt ist eingestürzt, doch durch die offene Tür sieht man eine Steintreppe, die noch ins Obergeschoss führt. Ein Sonnenstrahl bricht durch die Wolken: Dort oben blendet Sie kurz ein Glitzern.",
+    "text": "Sie gehen unter grauem Himmel die Kletterstraße entlang, die hier nur noch ein rauer Pfad zwischen den Felsen ist. Hinter einer Biegung steht einsam ein alter Wachturm auf einem Felsen über dem Weg. Ein ganzer Mauerabschnitt ist eingestürzt, doch durch die offene Tür sieht man eine Steintreppe, die noch ins Obergeschoss führt. Ein Sonnenstrahl bricht durch die Wolken: Dort oben blendet Sie kurz ein Glitzern.",
     "possibilities": {
       "climb": {
         "text": "Ins Obergeschoss hinaufsteigen.",
@@ -5970,7 +5970,7 @@
     }
   },
   "88": {
-    "text": "Auf dem Pfad durch das Tal der Könige kommen Sie im glühenden Sand nur mühsam voran, das Tuch gegen den heißen, staubigen Wind fest vor das Gesicht gezogen. Zwischen den halb verschütteten Blöcken eines eingestürzten Grabmals knien Sie nieder, um zu verschnaufen. Unter dem nächsten Block bewegt sich etwas: Ein schwarzer Skorpion, groß wie eine Faust, kriecht langsam hervor, den Schwanz erhoben.",
+    "text": "Sie kommen im glühenden Sand nur mühsam voran, auf dem Pfad durch das Tal der Könige, das Tuch gegen den heißen, staubigen Wind fest vor das Gesicht gezogen. Zwischen den halb verschütteten Blöcken eines eingestürzten Grabmals knien Sie nieder, um zu verschnaufen. Unter dem nächsten Block bewegt sich etwas: Ein schwarzer Skorpion, groß wie eine Faust, kriecht langsam hervor, den Schwanz erhoben.",
     "possibilities": {
       "capture": {
         "text": "Den Skorpion fangen.",
@@ -6036,7 +6036,7 @@
     }
   },
   "89": {
-    "text": "Im Hof des Schlosses wimmelt es auf dem gepflasterten Vorplatz, der zu den königlichen Toren führt, von Menschen. Boten bahnen sich einen Weg durch die Menge. Plötzlich ruft ein Soldat, die Leute sollen den Weg freimachen: Die Garde eskortiert die königliche Kutsche.",
+    "text": "Sie drängen sich mit den Ellbogen über den gepflasterten Vorplatz im Hof des Schlosses, auf dem es von Menschen wimmelt und Boten sich einen Weg zu den königlichen Toren bahnen. Plötzlich ruft ein Soldat, die Leute sollen den Weg freimachen: Die Garde eskortiert die königliche Kutsche.",
     "possibilities": {
       "stepAside": {
         "text": "Den Weg freimachen.",
@@ -6104,7 +6104,7 @@
     }
   },
   "90": {
-    "text": "Auf einem Hof in der Wiege bringt das Ende der Ernte jedes Jahr denselben Streit um einen riesigen, sehr stolzen Truthahn: Dicker Leo für die einen, Dindonus Maximus für die anderen. Die eine Hälfte des Weilers will ihn braten und schwingt Pfannen, die andere verteidigt ihn mit Schildern. Ein Bauer packt Sie am Ärmel: Sie sollen entscheiden.",
+    "text": "Ein Bauer aus der Wiege packt Sie am Ärmel und zieht Sie auf seinen Hof: Jemand muss entscheiden. Das Ende der Ernte bringt jedes Jahr denselben Streit um einen riesigen, sehr stolzen Truthahn: Dicker Leo für die einen, Dindonus Maximus für die anderen. Die eine Hälfte des Weilers will ihn braten und schwingt Pfannen, die andere verteidigt ihn mit Schildern.",
     "possibilities": {
       "protect": {
         "text": "Den Truthahn beschützen.",
@@ -6152,9 +6152,9 @@
     }
   },
   "91": {
-    "text": "Am Vacarme-Fluss hat der Regen die Strömung anschwellen lassen. An der Kieselfurt, wo Sie hinüberwollten, versperrt ein zwischen zwei Pfosten gespanntes Seil den Zugang, und eine Bande von Räubern aus dem Heulenden Wald hält Wache. Ihr Anführer sitzt auf einem flachen Stein und verlangt von allen Reisenden Wegegeld, wie bei jedem Hochwasser.",
+    "text": "Sie wollten den Vacarme-Fluss an einer Kieselfurt überqueren, doch der Regen hat die Strömung anschwellen lassen. Ein zwischen zwei Pfosten gespanntes Seil versperrt den Zugang zur Furt, und eine Bande von Räubern aus dem Heulenden Wald hält Wache. Ihr Anführer sitzt auf einem flachen Stein und verlangt von allen Reisenden Wegegeld, wie bei jedem Hochwasser.",
     "introVariants": {
-      "knottedRope": "Am Vacarme-Fluss hat der Regen die Strömung anschwellen lassen. An der Kieselfurt, wo Sie hinüberwollten, versperrt ein zwischen zwei Pfosten gespanntes Seil den Zugang, und eine Bande von Räubern aus dem Heulenden Wald hält Wache. Ihr Anführer sitzt auf einem flachen Stein und verlangt von allen Reisenden Wegegeld, wie bei jedem Hochwasser. In der Mitte hat das Seil einen dicken Knoten, genau dort, wo Sie es zerrissen hatten."
+      "knottedRope": "Sie wollten den Vacarme-Fluss an einer Kieselfurt überqueren, doch der Regen hat die Strömung anschwellen lassen. Ein zwischen zwei Pfosten gespanntes Seil versperrt den Zugang zur Furt, und eine Bande von Räubern aus dem Heulenden Wald hält Wache. Ihr Anführer sitzt auf einem flachen Stein und verlangt von allen Reisenden Wegegeld, wie bei jedem Hochwasser. In der Mitte hat das Seil einen dicken Knoten, genau dort, wo Sie es zerrissen hatten."
     },
     "possibilities": {
       "end": {
@@ -6227,7 +6227,7 @@
     }
   },
   "92": {
-    "text": "In Ville Forte stoßen Sie die Tür des Blutkrugs auf, wo es nach Bier und Tabak riecht. Zwischen den Monstertrophäen an den Wänden thront ein Trollkopf über der Theke. Zwei alte Jäger streiten darum, wem die Ehre gebührt, das Biest erlegt zu haben, ein Streit, den alle Stammgäste gut kennen. Der Ton wird schärfer, ein Hocker fliegt durch den Raum, und die Schlägerei erfasst die ganze Stube.",
+    "text": "Es riecht nach Bier und Tabak, als Sie in Ville Forte die Tür des Blutkrugs aufstoßen. Zwischen den Monstertrophäen an den Wänden thront ein Trollkopf über der Theke. Zwei alte Jäger streiten darum, wem die Ehre gebührt, das Biest erlegt zu haben, ein Streit, den alle Stammgäste gut kennen. Der Ton wird schärfer, ein Hocker fliegt durch den Raum, und die Schlägerei erfasst die ganze Stube.",
     "possibilities": {
       "join": {
         "text": "Bei der Schlägerei mitmachen.",
@@ -6313,9 +6313,9 @@
     }
   },
   "93": {
-    "text": "Auf dem großen Platz von Claire de Ville, gegenüber der Börse, stimmt ein junger Barde inmitten der Vorübergehenden seine Laute. Für ein paar Münzen besingt er die Taten von Reisenden, und die Menge bleibt gern stehen, um zu beurteilen, ob der besungene Held demjenigen ähnelt, der bezahlt hat. Er bemerkt Sie und bietet an, Sie zu seinem nächsten Helden zu machen.",
+    "text": "Ein paar Lautenklänge lassen Sie auf dem großen Platz von Claire de Ville den Kopf wenden. Gegenüber der Börse stimmt ein junger Barde inmitten der Vorübergehenden sein Instrument. Für ein paar Münzen besingt er die Taten von Reisenden, und die Menge bleibt gern stehen, um zu beurteilen, ob der besungene Held demjenigen ähnelt, der bezahlt hat. Er bemerkt Sie und bietet an, Sie zu seinem nächsten Helden zu machen.",
     "introVariants": {
-      "ballad": "Auf dem großen Platz von Claire de Ville, gegenüber der Börse, stimmt ein junger Barde inmitten der Vorübergehenden seine Laute. Für ein paar Münzen besingt er die Taten von Reisenden, und die Menge bleibt gern stehen, um zu beurteilen, ob der besungene Held demjenigen ähnelt, der bezahlt hat. Er erkennt Sie und macht sich bereit, die Ballade anzustimmen, die Sie ihm diktiert haben."
+      "ballad": "Ein paar Lautenklänge lassen Sie auf dem großen Platz von Claire de Ville den Kopf wenden. Gegenüber der Börse stimmt ein junger Barde inmitten der Vorübergehenden sein Instrument. Für ein paar Münzen besingt er die Taten von Reisenden, und die Menge bleibt gern stehen, um zu beurteilen, ob der besungene Held demjenigen ähnelt, der bezahlt hat. Er erkennt Sie und macht sich bereit, die Ballade anzustimmen, die Sie ihm diktiert haben."
     },
     "possibilities": {
       "pay": {
@@ -6383,7 +6383,7 @@
     }
   },
   "94": {
-    "text": "Auf dem Wolfspfad führt der Weg an der Vacarme entlang, am Fuß einer mit Buchen bewachsenen Böschung. Hinter Ihnen ertönt ein Heulen, ein anderes antwortet von vorn. Graue Schatten gleiten zwischen den Stämmen: Das Rudel, das in den Bauten der Böschung lebt, hat Sie eingekreist und drängt Sie Schritt für Schritt zum rutschigen Ufer, wo der Fluss tost.",
+    "text": "Hinter Ihnen ertönt auf dem Wolfspfad ein Heulen, und ein anderes antwortet von vorn. Der Weg führt hier an der Vacarme entlang, am Fuß einer mit Buchen bewachsenen Böschung. Graue Schatten gleiten zwischen den Stämmen: Das Rudel, das in den Bauten der Böschung lebt, hat Sie eingekreist und drängt Sie Schritt für Schritt zum rutschigen Ufer, wo der Fluss tost.",
     "possibilities": {
       "face": {
         "text": "Sich dem Rudel stellen.",
@@ -6531,7 +6531,7 @@
     }
   },
   "97": {
-    "text": "Auf der Großen Straße wartet ein Ritter in schwarzer Rüstung im Sattel mitten auf dem alten, abgesplitterten Pflaster, nahe einigen Ruinen, wie er es an manchen Tagen tut. Sein schwarzer Schild ohne Wappen hängt an einer alten zerbrochenen Lanze, die am Wegrand steckt: Wer ihn schlägt, fordert den Ritter zum Duell. Hinter ihm trägt ein toter Baum ein Dutzend verbeulter Schilde, die der besiegten Herausforderer.",
+    "text": "Sie verlangsamen Ihren Schritt: Ein Ritter in schwarzer Rüstung wartet im Sattel auf dem alten, abgesplitterten Pflaster der Großen Straße, nahe einigen Ruinen, wie er es an manchen Tagen tut. Sein schwarzer Schild ohne Wappen hängt an einer zerbrochenen Lanze, die am Wegrand steckt: Wer ihn schlägt, fordert den Ritter zum Duell. Hinter ihm trägt ein toter Baum ein Dutzend verbeulter Schilde, die der besiegten Herausforderer.",
     "possibilities": {
       "strike": {
         "text": "Seinen Schild schlagen.",

@@ -1,6 +1,6 @@
 {
   "1": {
-    "text": "En la penumbra del Bosque de Vieillard, un gran roble arrancado de raíz ha caído atravesado en el sendero. Su copa forma un muro de ramas rotas, demasiado alto y tupido para pasar por encima, y la tierra aún fresca de sus raíces muestra que ha caído hace poco.",
+    "text": "Sigues un sendero en la penumbra del Bosque de Vieillard, hasta que un gran roble arrancado de raíz te corta el paso. Su copa forma un muro de ramas rotas, demasiado alto y tupido para pasar por encima, y la tierra aún fresca de sus raíces muestra que ha caído hace poco.",
     "possibilities": {
       "cutTree": {
         "text": "Despejar el paso.",
@@ -38,7 +38,7 @@
     }
   },
   "10": {
-    "text": "A orillas del Lago Mirage, unas familias comen en el campo junto a los juncos. En la punta de un viejo pontón, un pescador forcejea con su caña: un pez enorme ha picado, y el sedal tira tan fuerte que está a punto de caer al agua.",
+    "text": "Unos grandes chapoteos atraen tu mirada cerca de los juncos del Lago Mirage, donde unas familias comen en el campo. En la punta de un viejo pontón, un pescador forcejea con su caña: un pez enorme ha picado, y el sedal tira tan fuerte que está a punto de caer al agua.",
     "possibilities": {
       "help": {
         "text": "Ayudar al pescador.",
@@ -108,7 +108,7 @@
     }
   },
   "11": {
-    "text": "En la linde del Bosque aullador, donde los bandidos se esconden en las cuevas de las colinas, una mujer encapuchada te aborda. Te desaconseja el sendero principal y te indica un camino por el oeste, más corto y seguro según ella. Habla deprisa y evita tu mirada.",
+    "text": "Una mujer encapuchada te aborda en la linde del Bosque aullador, donde los bandidos se esconden en las cuevas de las colinas. Te desaconseja el sendero principal y te indica un camino por el oeste, más corto y seguro según ella. Habla deprisa y evita tu mirada.",
     "possibilities": {
       "followHint": {
         "text": "Seguir el consejo de la desconocida.",
@@ -379,7 +379,7 @@
     }
   },
   "15": {
-    "text": "En un callejón de Claire de Ville, empujas la puerta de una pequeña tienda. Unos cuantos hombres charlan tranquilamente entre puestos de armas de segunda mano y joyas chillonas. Sobre el mostrador, la caja ha quedado entreabierta. Al verte entrar, se callan y te miden con la mirada.",
+    "text": "Empujas la puerta de una pequeña tienda, en un callejón de Claire de Ville. Dentro, unos cuantos hombres charlan tranquilamente entre puestos de armas de segunda mano y joyas chillonas. Sobre el mostrador, la caja ha quedado entreabierta. Al verte entrar, se callan y te miden con la mirada.",
     "possibilities": {
       "trade": {
         "text": "Comerciar con ellos.",
@@ -495,7 +495,7 @@
     }
   },
   "17": {
-    "text": "En el Gran Eje, que rodea el Monte Celestrum por el norte, el hambre te obliga a hacer un alto. Un gran árbol se dobla bajo sus frutos dorados, al pie crecen setas y hierbas silvestres, hay huellas de caza en el barro y unos campamentos de bandidos, vacíos por ahora, bordean el camino.",
+    "text": "El hambre te obliga a hacer un alto en el Gran Eje, al norte del Monte Celestrum. Un gran árbol se dobla bajo sus frutos dorados, al pie crecen setas y hierbas silvestres, hay huellas de caza en el barro y unos campamentos de bandidos, vacíos por ahora, bordean el camino.",
     "possibilities": {
       "fruits": {
         "text": "Trepar al árbol de frutos dorados.",
@@ -592,7 +592,7 @@
     }
   },
   "18": {
-    "text": "Al doblar un callejón de Mergagnan, un tramo de empalizada yace sobre los adoquines. Detrás, unos muros a media altura desaparecen bajo andamios que chirrían con el viento del mar. En la empalizada, un aviso desteñido reclama el pago de las deudas del barón Almerac, muerto antes de terminar su lonja de pescado. Al fondo, por la puerta abierta de una caseta, se ven unos registros sobre una mesa.",
+    "text": "Un tramo de empalizada caído sobre los adoquines te detiene en un callejón de Mergagnan. Detrás, unos muros a media altura desaparecen bajo andamios que chirrían con el viento del mar. En la empalizada, un aviso desteñido reclama el pago de las deudas del barón Almerac, muerto antes de terminar su lonja de pescado. Al fondo, por la puerta abierta de una caseta, se ven unos registros sobre una mesa.",
     "possibilities": {
       "searchScaffolding": {
         "text": "Trepar a los andamios.",
@@ -646,7 +646,7 @@
     }
   },
   "19": {
-    "text": "En la Encrucijada del destino, donde se juntan los grandes caminos del oeste, un zorro yace al pie del poste indicador. Parece llevar poco tiempo muerto: ni sangre ni heridas, solo unas moscas. Llevas días comiendo mal, y tus tripas empiezan a rugir.",
+    "text": "Llevas días comiendo mal, y te rugen las tripas cuando llegas a la Encrucijada del destino, donde se juntan los grandes caminos del oeste. Un zorro yace al pie del poste indicador. Parece llevar poco tiempo muerto: ni sangre ni heridas, solo unas moscas.",
     "possibilities": {
       "butch": {
         "text": "Desollar al zorro y vender la piel.",
@@ -717,7 +717,7 @@
     }
   },
   "2": {
-    "text": "Sobre los adoquines rotos de la Calle Mayor, un perro flaco de pelaje moteado sale de entre las ruinas de un antiguo almacén. Da vueltas a tu alrededor, ladra, corre hacia una posada derrumbada y regresa gimiendo. ¡Parece que quiere que le sigas!",
+    "text": "Unos ladridos te detienen sobre los adoquines rotos de la Calle Mayor: un perro flaco de pelaje moteado sale de entre las ruinas de un antiguo almacén. Da vueltas a tu alrededor, corre hacia una posada derrumbada y regresa gimiendo. ¡Parece que quiere que le sigas!",
     "possibilities": {
       "followDog": {
         "text": "Seguir al perro.",
@@ -768,9 +768,9 @@
     }
   },
   "20": {
-    "text": "En un callejón de Claire de Ville, un guardia de la ciudad ha acorralado a una mujer contra una pared. Le arranca la bolsa alegando un impuesto sin pagar. Ella protesta que ya ha pagado, pero los transeúntes prefieren mirar a otro lado.",
+    "text": "Unas voces airadas te atraen a la entrada de un callejón de Claire de Ville. Un guardia de la ciudad ha acorralado allí a una mujer contra una pared. Le arranca la bolsa alegando un impuesto sin pagar. Ella protesta que ya ha pagado, pero los transeúntes prefieren mirar a otro lado.",
     "introVariants": {
-      "newRecruit": "En un callejón de Claire de Ville, un nuevo recluta de la guardia ha acorralado a una mujer contra una pared, bajo el aviso de busca de un sargento desaparecido. El guardia le arranca la bolsa alegando un impuesto sin pagar. Ella protesta que ya ha pagado, pero los transeúntes prefieren mirar a otro lado."
+      "newRecruit": "Unas voces airadas te atraen a la entrada de un callejón de Claire de Ville. Un nuevo recluta de la guardia ha acorralado allí a una mujer contra una pared, bajo el aviso de busca de un sargento desaparecido. El guardia le arranca la bolsa alegando un impuesto sin pagar. Ella protesta que ya ha pagado, pero los transeúntes prefieren mirar a otro lado."
     },
     "possibilities": {
       "alert": {
@@ -866,9 +866,9 @@
     }
   },
   "21": {
-    "text": "En una ladera del Monte Celestrum, el sendero se detiene al borde de un abismo cuyo fondo no se ve. Lo cruza un puente de cuerdas, tan estrecho que solo se pasa de uno en uno. Se balancea con el viento, y faltan tablas por todas partes.",
+    "text": "El sendero que sigues por una ladera del Monte Celestrum se corta en seco, al borde de un abismo cuyo fondo no se ve. Lo cruza un puente de cuerdas, tan estrecho que solo se pasa de uno en uno. Se balancea con el viento, y faltan tablas por todas partes.",
     "introVariants": {
-      "newRope": "En una ladera del Monte Celestrum, el sendero se detiene al borde de un abismo cuyo fondo no se ve. Lo cruza un puente de cuerdas, tan estrecho que solo se pasa de uno en uno. Se balancea con el viento, y faltan tablas por todas partes. Tu cuerda sigue tendida de un borde a otro, junto a su viejo pasamanos."
+      "newRope": "El sendero que sigues por una ladera del Monte Celestrum se corta en seco, al borde de un abismo cuyo fondo no se ve. Lo cruza un puente de cuerdas, tan estrecho que solo se pasa de uno en uno. Se balancea con el viento, y faltan tablas por todas partes. Tu cuerda sigue tendida de un borde a otro, junto a su viejo pasamanos."
     },
     "possibilities": {
       "crossBridge": {
@@ -920,9 +920,9 @@
     }
   },
   "22": {
-    "text": "El camino real de La Cuna bordea un huerto, tras un seto bajo. El manzano más cercano, cuyas ramas asoman sobre el camino, se dobla bajo manzanas bien rojas, y muchas cubren ya la hierba. Más allá, subido a una escalera, el granjero llena sus cestos de espaldas.",
+    "text": "Bordeas un huerto cercado por un seto bajo, en el camino real de La Cuna. El manzano más cercano, cuyas ramas asoman sobre el camino, se dobla bajo manzanas bien rojas, y muchas cubren ya la hierba. Más allá, subido a una escalera, el granjero llena sus cestos de espaldas.",
     "introVariants": {
-      "warningSign": "El camino real de La Cuna bordea un huerto, tras un seto bajo. El manzano más cercano, cuyas ramas asoman sobre el camino, se dobla bajo manzanas bien rojas, y muchas cubren ya la hierba. Más allá, subido a una escalera, el granjero llena sus cestos de espaldas. Un cartel clavado en el manzano promete una paliza a los ladrones de manzanas."
+      "warningSign": "Bordeas un huerto cercado por un seto bajo, en el camino real de La Cuna. El manzano más cercano, cuyas ramas asoman sobre el camino, se dobla bajo manzanas bien rojas, y muchas cubren ya la hierba. Más allá, subido a una escalera, el granjero llena sus cestos de espaldas. Un cartel clavado en el manzano promete una paliza a los ladrones de manzanas."
     },
     "possibilities": {
       "buy": {
@@ -977,9 +977,9 @@
     }
   },
   "23": {
-    "text": "En un sendero del Bosque aullador, un carro de toldo colorido corta el paso, con una rueda rota en un bache. A su alrededor, media docena de individuos harapientos, con la espada al cinto y cubiertos de vendas manchadas de rojo, se desloman para levantarlo. Cualquiera los tomaría por bandidos bajados de las cuevas de las colinas.",
+    "text": "Un carro de toldo colorido te corta el paso en un sendero del Bosque aullador, con una rueda rota en un bache. A su alrededor, media docena de individuos harapientos, con la espada al cinto y cubiertos de vendas manchadas de rojo, se desloman para levantarlo. Cualquiera los tomaría por bandidos bajados de las cuevas de las colinas.",
     "introVariants": {
-      "portrait": "En un sendero del Bosque aullador, un carro de toldo colorido corta el paso, con una rueda rota en un bache. A su alrededor, media docena de individuos harapientos, con la espada al cinto y cubiertos de vendas manchadas de rojo, se desloman para levantarlo. Cualquiera los tomaría por bandidos bajados de las cuevas de las colinas. En el toldo hay pintado un viajero que se te parece, con una rueda en la mano."
+      "portrait": "Un carro de toldo colorido te corta el paso en un sendero del Bosque aullador, con una rueda rota en un bache. A su alrededor, media docena de individuos harapientos, con la espada al cinto y cubiertos de vendas manchadas de rojo, se desloman para levantarlo. Cualquiera los tomaría por bandidos bajados de las cuevas de las colinas. En el toldo hay pintado un viajero que se te parece, con una rueda en la mano."
     },
     "possibilities": {
       "end": {
@@ -1108,7 +1108,7 @@
     }
   },
   "25": {
-    "text": "En la Encrucijada del destino, gran cruce al oeste del Monte Celestrum, la hierba está pisoteada y cubierta de armas rotas. Unos mercenarios con brazalete rojo acaban de rechazar allí a una banda de bandidos. Ha vuelto la calma, y los soldados de la compañía dan la vuelta a los cuerpos uno a uno en busca de supervivientes.",
+    "text": "Aflojas el paso al llegar a la Encrucijada del destino: la hierba del cruce está pisoteada y cubierta de armas rotas. Unos mercenarios con brazalete rojo acaban de rechazar allí a una banda de bandidos. Ha vuelto la calma, y los soldados de la compañía dan la vuelta a los cuerpos uno a uno en busca de supervivientes.",
     "possibilities": {
       "dontHelp": {
         "text": "No ayudarlos.",
@@ -1172,7 +1172,7 @@
     }
   },
   "26": {
-    "text": "En Ciudad fuerte, al pie de las murallas derruidas, los aldeanos han levantado una horca de madera pintada. Por unas monedas, representan ante los viajeros el ahorcamiento del traidor que abrió las puertas de la ciudad durante la Guerra de los Herederos. Sobre el tablado, un campesino tiznado de hollín aguarda con una cuerda muy floja al cuello, mientras un pregonero anima a los transeúntes a desenmascarar a sus cómplices.",
+    "text": "Un pregonero te llama al pie de las murallas derruidas de Ciudad fuerte, donde se alza una horca de madera pintada. Por unas monedas, los aldeanos representan allí el ahorcamiento del traidor que abrió las puertas de la ciudad durante la Guerra de los Herederos. Sobre el tablado, un campesino tiznado de hollín aguarda con una cuerda muy floja al cuello, y el pregonero anima a desenmascarar a sus cómplices.",
     "possibilities": {
       "goAway": {
         "text": "Alejarse de la horca.",
@@ -1233,7 +1233,7 @@
     }
   },
   "27": {
-    "text": "En la plaza de la Aldea Coco, a la sombra de los cocoteros, se alza un viejo pozo, con su cubo colgado de un torno. Los nobles del Valle de los Reyes arrojan monedas en él para que el oasis no se seque nunca, y ningún aldeano se atrevería a pescarlas. Inclinado sobre el brocal, ves en el fondo, bajo el agua clara, un pequeño objeto que brilla más que las monedas.",
+    "text": "Te inclinas sobre el brocal de un viejo pozo, con su cubo colgado de un torno, a la sombra de los cocoteros de la plaza de la Aldea Coco. Los nobles del Valle de los Reyes arrojan monedas en él para que el oasis no se seque nunca, y ningún aldeano se atrevería a pescarlas. En el fondo, bajo el agua clara, un pequeño objeto brilla más que las monedas.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1294,9 +1294,9 @@
     }
   },
   "28": {
-    "text": "En la Carretera pantanosa, unas tablas puestas sobre el barro forman el único paso seco. Desde lo alto de un otero, el jefe de un grupo de Anunciadores grita que uno de los Colosos, las bestias gigantes dormidas en las islas de alta mar, despertará un día de verdad. Uno de sus compañeros baja hasta las tablas y te invita a unirte a su causa.",
+    "text": "Avanzas sobre unas tablas puestas directamente en el barro, el único paso seco de la Carretera pantanosa. Desde lo alto de un otero, el jefe de un grupo de Anunciadores grita que uno de los Colosos, las bestias gigantes dormidas en las islas de alta mar, despertará un día de verdad. Uno de sus compañeros baja hasta las tablas y te invita a unirte a su causa.",
     "introVariants": {
-      "amulet": "En la Carretera pantanosa, unas tablas puestas sobre el barro forman el único paso seco. Desde lo alto de un otero, el jefe de un grupo de Anunciadores grita que uno de los Colosos, las bestias gigantes dormidas en las islas de alta mar, despertará un día de verdad. Uno de sus compañeros baja hasta las tablas, señala el amuleto de tu cuello y te invita a subir con los demás."
+      "amulet": "Avanzas sobre unas tablas puestas directamente en el barro, el único paso seco de la Carretera pantanosa. Desde lo alto de un otero, el jefe de un grupo de Anunciadores grita que uno de los Colosos, las bestias gigantes dormidas en las islas de alta mar, despertará un día de verdad. Uno de sus compañeros baja hasta las tablas, señala el amuleto de tu cuello y te invita a subir con los demás."
     },
     "possibilities": {
       "accept": {
@@ -1351,7 +1351,7 @@
     }
   },
   "29": {
-    "text": "En La Duna, el viento caliente del Valle de los Reyes te quema la cara, y la arena devuelve el calor del sol. En plena subida, las piernas te pesan y tienes que detenerte. Abajo, el mar centellea, y tu cantimplora lleva mucho tiempo vacía. Un poco más allá, en lo alto de una cresta, una palmera inclinada por el viento ofrece la única sombra a la vista.",
+    "text": "Las piernas te pesan en plena subida de La Duna, y tienes que detenerte. El viento caliente del Valle de los Reyes te quema la cara, y la arena devuelve el calor del sol. Abajo, el mar centellea, y tu cantimplora lleva mucho tiempo vacía. Un poco más allá, en lo alto de una cresta, una palmera inclinada por el viento ofrece la única sombra a la vista.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1413,7 +1413,7 @@
     }
   },
   "3": {
-    "text": "En la Ruta de las maravillas, entre los puestos de los mercaderes ambulantes y las tiendas en ruinas, tu pie tropieza con un pequeño cofre medio enterrado en la arena. Sus herrajes están oxidados y un pesado candado lo mantiene cerrado.",
+    "text": "Tu pie tropieza con algo duro. Entre los puestos de los mercaderes ambulantes y las tiendas en ruinas de la Ruta de las maravillas, hay un pequeño cofre medio enterrado en la arena. Sus herrajes están oxidados y un pesado candado lo mantiene cerrado.",
     "possibilities": {
       "abandon": {
         "text": "Dejar el cofre.",
@@ -1468,7 +1468,7 @@
     }
   },
   "30": {
-    "text": "En el Camino de los Lobos, sobre las orillas resbaladizas del Vacarme, se alza el castillo del duque Benatis, rodeado de sus plantaciones de plátanos. El duque celebra allí sus 21 años, como cada año. En la entrada, un guardia te hace una seña: todo el mundo está invitado, y el banquete está servido.",
+    "text": "Un guardia te hace una seña desde la entrada de un castillo que domina el Camino de los Lobos y las orillas resbaladizas del Vacarme. El duque Benatis celebra allí sus 21 años, como cada año, en medio de sus plantaciones de plátanos: todo el mundo está invitado, y el banquete está servido.",
     "possibilities": {
       "duke": {
         "text": "Ir a ver al duque.",
@@ -1531,7 +1531,7 @@
     }
   },
   "31": {
-    "text": "El Camino de Dédale serpentea entre viejos muretes invadidos de arbustos, restos de un laberinto olvidado. A lo lejos, a tu espalda, crece un ruido de galope. Te vuelves: un caballero de armadura negra asoma por la curva que acabas de pasar, lanzado a toda velocidad. Su escudo, también negro, no lleva ningún blasón.",
+    "text": "Un ruido de galope crece a lo lejos, a tu espalda, en el Camino de Dédale, que serpentea entre viejos muretes invadidos de arbustos, restos de un laberinto olvidado. Te vuelves: un caballero de armadura negra asoma por la curva que acabas de pasar, lanzado a toda velocidad. Su escudo, también negro, no lleva ningún blasón.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1592,7 +1592,7 @@
     }
   },
   "32": {
-    "text": "En el Bosque de Vieillard, el grito de un hombre te hace dejar el sendero. Tras los matorrales, en un pequeño claro, un viajero yace junto a un refugio de ramas y una hoguera apagada, con el muslo ensangrentado, incapaz de levantarse. Con voz débil, te explica que lleva días perdido y que un jabalí acaba de embestirlo. Su bolsa, bien llena, está apoyada contra el refugio.",
+    "text": "El grito de un hombre te hace dejar el sendero, en pleno Bosque de Vieillard. Tras los matorrales, en un pequeño claro, un viajero yace junto a un refugio de ramas y una hoguera apagada, con el muslo ensangrentado, incapaz de levantarse. Con voz débil, te explica que lleva días perdido y que un jabalí acaba de embestirlo. Su bolsa, bien llena, está apoyada contra el refugio.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1658,7 +1658,7 @@
     }
   },
   "33": {
-    "text": "A lo largo del Camino rural, cada granja celebra por turnos el final de una cosecha, y la costumbre manda invitar a la mesa a todo el que pase. Hoy, en el patio de una granja, unas largas mesas rebosan de pan, asados y jarras de sidra, mientras un violinista hace bailar a los comensales. Desde el portón abierto de par en par, te hacen señas para que entres.",
+    "text": "Una melodía de violín te llega desde una granja del Camino rural. Aquí, cada granja celebra por turnos el final de una cosecha, y la costumbre manda invitar a la mesa a todo el que pase. En el patio, unas largas mesas rebosan de pan, asados y jarras de sidra, mientras un violinista hace bailar a los comensales. Desde el portón abierto de par en par, te hacen señas para que entres.",
     "possibilities": {
       "chat": {
         "text": "Charlar con los comensales.",
@@ -1755,7 +1755,7 @@
     }
   },
   "34": {
-    "text": "A la entrada de la Aldea Coco, bajo un cobertizo con techo de palma, los aldeanos reciben a los viajeros. La costumbre del oasis manda ofrecerles un pequeño presente, para que alaben por los caminos la aldea y sus cocos. Sentada junto al cofre de los presentes, que llenan los mercaderes de cocos, una anciana te tiende una cantimplora de agua fresca y te pregunta qué te gustaría.",
+    "text": "Una anciana te tiende una cantimplora de agua fresca a la entrada de la Aldea Coco, bajo el cobertizo de palma donde los aldeanos reciben a los viajeros. La costumbre del oasis manda ofrecerles un pequeño presente, para que alaben por los caminos la aldea y sus cocos. Sentada junto al cofre de los presentes, que llenan los mercaderes de cocos, te pregunta qué te gustaría.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1835,7 +1835,7 @@
     }
   },
   "35": {
-    "text": "En Mergagnan, entras en la posada Au Coin du Feu, llena de marineros y pescadores. Detrás de la barra, el posadero alinea jarras de mezclas de su invención, con ron, algas o hierbas de los huertos de la ciudad. Sus parroquianos ya no las tocan. En cuanto te ve, te hace señas para que te acerques: busca a alguien que pruebe sus nuevas bebidas.",
+    "text": "Entras en la posada Au Coin du Feu de Mergagnan, llena de marineros y pescadores. Detrás de la barra, el posadero alinea jarras de mezclas de su invención, con ron, algas o hierbas de los huertos de la ciudad. Sus parroquianos ya no las tocan. En cuanto te ve, te hace señas para que te acerques: busca a alguien que pruebe sus nuevas bebidas.",
     "possibilities": {
       "test": {
         "text": "Hacer de cobaya.",
@@ -1909,7 +1909,7 @@
     }
   },
   "36": {
-    "text": "En la plaza de Boug-Coton, frente a la lujosa posada del Señor, un viejo artesano tiene una pequeña joyería. Vienen de lejos por sus collares. Por la puerta abierta, lo ves inclinado sobre su banco de trabajo, con la caja al alcance de la mano. Alguien que pasa te cuenta que, en esta aldea apacible, se abre de buena gana la puerta a los viajeros.",
+    "text": "Vienen de lejos por los collares del viejo artesano de Boug-Coton, y tú pasas justo por delante de su pequeña joyería, en la plaza, frente a la lujosa posada del Señor. Por la puerta abierta, lo ves inclinado sobre su banco de trabajo, con la caja al alcance de la mano. Alguien que pasa te cuenta que, en esta aldea apacible, se abre de buena gana la puerta a los viajeros.",
     "possibilities": {
       "goInn": {
         "text": "Pedir cobijo a un aldeano.",
@@ -1994,7 +1994,7 @@
     }
   },
   "37": {
-    "text": "La Vía de escalada sube en curvas cerradas por la ladera del acantilado hasta Claire de Ville. Por allí pasan los porteadores que llevan a los pescaderos de la ciudad los cangrejos del Río de los Cangrejos. A media cuesta, un aguacero te cae encima de golpe: el agua ya corre por los adoquines. A dos pasos, una gran roca saliente ofrece refugio.",
+    "text": "Sigues las curvas cerradas de la Vía de escalada, en la ladera del acantilado, por donde pasan los porteadores que llevan a los pescaderos de Claire de Ville los cangrejos del Río de los Cangrejos. A media cuesta, un aguacero te cae encima de golpe: el agua ya corre por los adoquines. A dos pasos, una gran roca saliente ofrece refugio.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -2063,9 +2063,9 @@
     }
   },
   "38": {
-    "text": "Sobre los adoquines desportillados de la Calle Mayor, la carreta de un mercader ambulante, tirada por una mula, viene traqueteando a tu encuentro. Encantado de dar con un cliente, se detiene y baja a enseñarte, en la parte de atrás, una cesta de baratijas y un cofre de objetos hermosos, todo ello sacado, según él, de las ruinas de Ciudad fuerte.",
+    "text": "La carreta de un mercader ambulante, tirada por una mula, viene traqueteando a tu encuentro sobre los adoquines desportillados de la Calle Mayor. Encantado de dar con un cliente, se detiene y baja a enseñarte, en la parte de atrás, una cesta de baratijas y un cofre de objetos hermosos, todo ello sacado, según él, de las ruinas de Ciudad fuerte.",
     "introVariants": {
-      "guard": "Sobre los adoquines desportillados de la Calle Mayor, la carreta de un mercader ambulante, tirada por una mula, viene traqueteando a tu encuentro. Encantado de dar con un cliente, se detiene y baja a enseñarte, en la parte de atrás, una cesta de baratijas y un cofre de objetos hermosos, todo ello sacado, según él, de las ruinas de Ciudad fuerte. Se queja de un ladrón al que nadie ha identificado. Su matón, contratado en Ciudad fuerte, dormita en el pescante."
+      "guard": "La carreta de un mercader ambulante, tirada por una mula, viene traqueteando a tu encuentro sobre los adoquines desportillados de la Calle Mayor. Encantado de dar con un cliente, se detiene y baja a enseñarte, en la parte de atrás, una cesta de baratijas y un cofre de objetos hermosos, todo ello sacado, según él, de las ruinas de Ciudad fuerte. Se queja de un ladrón al que nadie ha identificado. Su matón, contratado en Ciudad fuerte, dormita en el pescante."
     },
     "possibilities": {
       "buyCheap": {
@@ -2147,7 +2147,7 @@
     }
   },
   "39": {
-    "text": "En Mergagnan, en el puerto donde se secan las redes, cerca de los barcos de pesca, te aborda un mercenario llamado Price. Con la espada al costado y sonrisa seductora, busca trabajo y te observa con algo más de atención de la cuenta.",
+    "text": "Un mercenario llamado Price te aborda en el puerto de Mergagnan, entre las redes que se secan y los barcos de pesca. Con la espada al costado y sonrisa seductora, busca trabajo y te observa con algo más de atención de la cuenta.",
     "possibilities": {
       "convoy": {
         "text": "Pagar la escolta hacia el Camino rural.",
@@ -2270,9 +2270,9 @@
     }
   },
   "40": {
-    "text": "Bajo los grandes abetos del Bosque de Celestrum está oscuro incluso en pleno día. Tu sendero pasa por delante de una cabaña de troncos. En su puerta, cerrada con un simple pestillo, hay un nombre grabado a cuchillo: Xetrix. Más allá, entre los troncos, un viejo barbudo llena una cesta de setas, de espaldas: sin duda el ermitaño que vive allí, que ha salido a recolectar.",
+    "text": "Está oscuro incluso en pleno día bajo los grandes abetos del Bosque de Celestrum. Tu sendero pasa por delante de una cabaña de troncos. En su puerta, cerrada con un simple pestillo, hay un nombre grabado a cuchillo: Xetrix. Más allá, entre los troncos, un viejo barbudo llena una cesta de setas, de espaldas: sin duda el ermitaño que vive allí, que ha salido a recolectar.",
     "introVariants": {
-      "padlock": "Bajo los grandes abetos del Bosque de Celestrum está oscuro incluso en pleno día. Tu sendero pasa por delante de una cabaña de troncos. En su puerta, un grueso candado cierra el pestillo, bajo un nombre grabado a cuchillo: Xetrix. Más allá, entre los troncos, un viejo barbudo llena una cesta de setas, de espaldas: sin duda el ermitaño que vive allí, que ha salido a recolectar."
+      "padlock": "Está oscuro incluso en pleno día bajo los grandes abetos del Bosque de Celestrum. Tu sendero pasa por delante de una cabaña de troncos. En su puerta, un grueso candado cierra el pestillo, bajo un nombre grabado a cuchillo: Xetrix. Más allá, entre los troncos, un viejo barbudo llena una cesta de setas, de espaldas: sin duda el ermitaño que vive allí, que ha salido a recolectar."
     },
     "possibilities": {
       "askAdvices": {
@@ -2438,7 +2438,7 @@
     }
   },
   "42": {
-    "text": "En el Camino de Dédale, los muretes de un antiguo laberinto olvidado desaparecen bajo setos más altos que una persona. Al doblar un recodo, una joven surge por una brecha de esa muralla verde. Habla tan rápido que te cuesta un rato entenderla: asegura que quiere buscar un tesoro en el centro del laberinto y te pide que la acompañes.",
+    "text": "Bordeas unos setos más altos que una persona, bajo los que desaparecen los muretes de un antiguo laberinto olvidado. En un recodo del Camino de Dédale, una joven surge por una brecha de esa muralla verde. Habla tan rápido que te cuesta un rato entenderla: asegura que quiere buscar un tesoro en el centro del laberinto y te pide que la acompañes.",
     "possibilities": {
       "ask": {
         "text": "Preguntarle por la posada más cercana.",
@@ -2501,7 +2501,7 @@
     }
   },
   "43": {
-    "text": "En el Gran Eje, la ruta de los bandidos que rodea el Monte Celestrum por el norte, caminas de noche bajo una luna clara. Hace un rato has dejado atrás un puesto de la Guardia. Delante de ti, al borde del camino, hay una gran silueta vestida de negro. Tiene la piel pálida, y un líquido oscuro le gotea de una mano. Todavía no te ha visto.",
+    "text": "Caminas de noche, bajo una luna clara, por el Gran Eje, la ruta de los bandidos. Hace un rato has dejado atrás un puesto de la Guardia. Delante de ti, al borde del camino, hay una gran silueta vestida de negro. Tiene la piel pálida, y un líquido oscuro le gotea de una mano. Todavía no te ha visto.",
     "possibilities": {
       "continue": {
         "text": "Seguir tu camino.",
@@ -2725,7 +2725,7 @@
     }
   },
   "46": {
-    "text": "En Boug-Coton, delante de La posada del Señor, Pérotin, el juglar más célebre del país, paga su cuenta en canciones. Su mandolina, heredada de su maestro, hace que quien escucha viva sus canciones; cuando se resiste, una pizca de polvo hace el resto. Necesita a alguien que viva la próxima ante el público: te señala y te deja elegir el tema.",
+    "text": "Una voz se alza delante de La posada del Señor, en Boug-Coton: Pérotin, el juglar más célebre del país, paga su cuenta en canciones. Su mandolina, heredada de su maestro, hace que quien escucha viva sus canciones; cuando se resiste, una pizca de polvo hace el resto. Necesita a alguien que viva la próxima ante el público: te señala y te deja elegir el tema.",
     "possibilities": {
       "singHero": {
         "text": "Cantar tus hazañas.",
@@ -2892,7 +2892,7 @@
     }
   },
   "48": {
-    "text": "Entre las dunas del Valle de los Reyes, una torre de piedra sale de la arena: la tumba de uno de los antiguos reyes. Se cuenta que allí reposa con un artefacto que hace rico y poderoso a quien lo posee. Los nobles del Valle, que se dicen sus descendientes, pagan a un caballero para que vigile la puerta. Plantado delante, con la armadura bajo el sol, no responde a tu saludo.",
+    "text": "Caminas hacia una torre de piedra que sale de la arena, entre las dunas del Valle de los Reyes: la tumba de uno de los antiguos reyes. Se cuenta que allí reposa con un artefacto que hace rico y poderoso a quien lo posee. Los nobles del Valle, que se dicen sus descendientes, pagan a un caballero para que vigile la puerta. Plantado delante, con la armadura bajo el sol, no responde a tu saludo.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -2969,7 +2969,7 @@
     }
   },
   "49": {
-    "text": "Con la marea baja, en la arena fina de la Playa Sentinel, un gran cangrejo ermitaño está volcado de espaldas, lejos del agua. Su concha de buccino parece demasiado pesada para él: no consigue darse la vuelta, y sus patas se agitan en el aire.",
+    "text": "Bordeas la Playa Sentinel con la marea baja cuando algo se mueve en la arena fina, lejos del agua: un gran cangrejo ermitaño, volcado de espaldas. Su concha de buccino parece demasiado pesada para él: no consigue darse la vuelta, y sus patas se agitan en el aire.",
     "possibilities": {
       "eatIt": {
         "text": "Comértelo.",
@@ -3035,7 +3035,7 @@
     }
   },
   "5": {
-    "text": "En el Camino rural, la pequeña senda que une Mergagnan con el campo, los carreteros construyeron una fuente para sus caballos. El agua de un manantial brota de una cabeza de caballo de piedra, de rasgos gastados, y cae en un largo pilón cubierto de musgo. En el fondo brillan las monedas que los viajeros arrojan para tener suerte.",
+    "text": "Un rumor de agua te hace volver la cabeza en el Camino rural, no lejos de Mergagnan: a la vera de la senda, los carreteros construyeron una fuente para sus caballos. El agua de un manantial brota de una cabeza de caballo de piedra, de rasgos gastados, y cae en un largo pilón cubierto de musgo. En el fondo brillan las monedas que los viajeros arrojan para tener suerte.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3172,7 +3172,7 @@
     }
   },
   "51": {
-    "text": "Al pie del Monte Celestrum, un prado de tréboles sembrado de bloques caídos de más arriba se extiende hasta la pared. Desde allí, una escalera tallada en la misma roca sube en zigzag por la ladera: sus peldaños están cubiertos de musgo, y sus aristas son cortantes. En lo más alto, se detiene a la entrada de una de esas cuevas del monte a las que nadie ha encontrado nunca el fondo.",
+    "text": "Cruzas un prado de tréboles, al pie del Monte Celestrum, entre bloques caídos de más arriba. Al fondo, contra la pared, una escalera tallada en la misma roca sube en zigzag por la ladera: sus peldaños están cubiertos de musgo, y sus aristas son cortantes. En lo más alto, se detiene a la entrada de una de esas cuevas del monte a las que nadie ha encontrado nunca el fondo.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3241,7 +3241,7 @@
     }
   },
   "52": {
-    "text": "En Boug-Coton, al pie del viejo roble que se alza en el prado, detrás de La posada del Señor, una pandilla de niños se disputa una corona de paja a golpes de espada de madera. La mayor sostiene un pequeño arco de caza, y una bala de heno les sirve de diana. Sus madres lavan la ropa de la posada en el lavadero vecino. Al verte pasar, los niños acuden corriendo y te suplican que juegues con ellos.",
+    "text": "Unos gritos de niños se elevan del prado, detrás de La posada del Señor, en Boug-Coton. Al pie de un viejo roble, una pandilla se disputa una corona de paja a golpes de espada de madera. La mayor sostiene un pequeño arco de caza, y una bala de heno les sirve de diana. Sus madres lavan la ropa de la posada en el lavadero vecino. Al verte pasar, los niños acuden corriendo y te suplican que juegues con ellos.",
     "possibilities": {
       "deny": {
         "text": "Negarte y seguir tu camino.",
@@ -3325,7 +3325,7 @@
     }
   },
   "53": {
-    "text": "Cerca de la playa del Lago Mirage, donde se bañan las familias, un hombre te hace señas. Te acercas: sentado en la hierba, agotado y con el tobillo hinchado, se presenta como mensajero. Te suplica que entregues su paquete antes de que anochezca en una casa apartada, detrás de los juncos, al otro lado de la playa. Te promete la paga de la entrega.",
+    "text": "Un hombre te hace señas cerca de la playa del Lago Mirage, donde se bañan las familias. Te acercas: sentado en la hierba, agotado y con el tobillo hinchado, se presenta como mensajero. Te suplica que entregues su paquete antes de que anochezca en una casa apartada, detrás de los juncos, al otro lado de la playa. Te promete la paga de la entrega.",
     "possibilities": {
       "accept": {
         "text": "Entregar el paquete.",
@@ -3388,7 +3388,7 @@
     }
   },
   "54": {
-    "text": "En la plaza de Boug-Coton, frente a La posada del Señor, la multitud rodea el cercado donde va a empezar un duelo. El señor del pueblo y su vecino se disputan la posada: en cada duelo, sus campeones deciden quién se quedará con las ganancias hasta el siguiente combate. El del vecino, un caballero extranjero pagado a precio de oro, gana casi siempre, y Boug-Coton solo puede oponerle un molinero.",
+    "text": "Un duelo va a empezar en la plaza de Boug-Coton, frente a La posada del Señor, y la multitud ya rodea el cercado. El señor del pueblo y su vecino se disputan la posada: en cada duelo, sus campeones deciden quién se quedará con las ganancias hasta el siguiente combate. El del vecino, un caballero extranjero pagado a precio de oro, gana casi siempre, y Boug-Coton solo puede oponerle un molinero.",
     "possibilities": {
       "bet": {
         "text": "Organizar apuestas.",
@@ -3484,7 +3484,7 @@
     }
   },
   "55": {
-    "text": "En el Camino de los Lobos, el sendero discurre entre la orilla resbaladiza del Río Vacarme y un talud que las crecidas socavan al pie de las viejas hayas. Una de ellas se ha desplomado sobre el camino, con la copa colgando sobre el agua, y solo una gruesa raíz medio arrancada la sujeta todavía al talud. Tendido en el suelo, su tronco liso y húmedo te llega al pecho.",
+    "text": "Una vieja haya caída te corta el paso en el Camino de los Lobos, allí donde el sendero discurre entre la orilla resbaladiza del Río Vacarme y un talud arbolado que socavan las crecidas. Su copa cuelga sobre el agua, y solo una gruesa raíz medio arrancada la sujeta todavía al talud. Tendido en el suelo, su tronco liso y húmedo te llega al pecho.",
     "possibilities": {
       "climb": {
         "text": "Escalar el tronco.",
@@ -3761,7 +3761,7 @@
     }
   },
   "6": {
-    "text": "Allí donde el Bosque de Celestrum trepa por las laderas del Monte Celestrum, te has detenido a comer a la entrada de una cueva, junto a una pequeña hoguera. A tu espalda, una galería se adentra bajo la montaña, en la oscuridad. Tu comida toca a su fin, pero el lugar es tan tranquilo que dudas en marcharte.",
+    "text": "Te has detenido a comer a la entrada de una cueva, junto a una pequeña hoguera, allí donde el Bosque de Celestrum trepa por las laderas del monte. A tu espalda, una galería se adentra bajo la montaña, en la oscuridad. Tu comida toca a su fin, pero el lugar es tan tranquilo que dudas en marcharte.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3885,7 +3885,7 @@
     }
   },
   "62": {
-    "text": "Al borde de un camino que cruza la llanura vacía de La Expansión, un campesino te llama desde la cerca de su granja. Pastos, una pequeña viña y un campo de trigo rodean su casa. Con aire sombrío, te explica que ha perdido su horca favorita, de mango pulido por los años: ha trabajado por todas partes esta mañana y ya no sabe dónde la ha dejado. Te promete una buena recompensa.",
+    "text": "Un campesino te llama desde la cerca de su granja, al borde de un camino que cruza la llanura vacía de La Expansión. Pastos, una pequeña viña y un campo de trigo rodean su casa. Con aire sombrío, te explica que ha perdido su horca favorita, de mango pulido por los años: ha trabajado por todas partes esta mañana y ya no sabe dónde la ha dejado. Te promete una buena recompensa.",
     "possibilities": {
       "deny": {
         "text": "Negarse a ayudar al campesino.",
@@ -3963,7 +3963,7 @@
     }
   },
   "63": {
-    "text": "En Boug-Coton, a dos pasos de La posada del Señor, los aldeanos hablan en voz baja: cada noche, unas figuras de túnica negra bajan al sótano de un viejo granero, y allí se oyen gritos extraños. Dicen que ofrecen sacrificios a un demonio, y pocos vecinos se atreven a ir a mirar. Esta noche también se ve luz por debajo de la puerta del granero.",
+    "text": "Esta noche se habla en voz baja en torno a La posada del Señor, en Boug-Coton. Cada noche, unas figuras de túnica negra bajan al sótano de un viejo granero muy cercano, y allí se oyen gritos extraños. Dicen que ofrecen sacrificios a un demonio, y pocos vecinos se atreven a ir a mirar. Ahora mismo se ve luz por debajo de la puerta del granero.",
     "possibilities": {
       "faceThem": {
         "text": "Enfrentarse a las siluetas.",
@@ -4419,7 +4419,7 @@
     }
   },
   "69": {
-    "text": "En el Bosque de Vieillard, una mujer corre hacia ti entre los árboles. Sus largos cabellos tienen el color de la espuma, su vestido de plata brilla con pequeños zafiros y lleva un bastón de espino. Dice llamarse Donia y ser un hada, y te propone bendecirte para tu búsqueda de la Corona. Solo la crees a medias, pero su bastón parece macizo: mejor no ofenderla.",
+    "text": "Una mujer corre hacia ti entre los árboles del Bosque de Vieillard. Sus largos cabellos tienen el color de la espuma, su vestido de plata brilla con pequeños zafiros y lleva un bastón de espino. Dice llamarse Donia y ser un hada, y te propone bendecirte para tu búsqueda de la Corona. Solo la crees a medias, pero su bastón parece macizo: mejor no ofenderla.",
     "possibilities": {
       "accept": {
         "text": "Aceptar su oferta.",
@@ -4469,7 +4469,7 @@
     }
   },
   "7": {
-    "text": "Entre las ruinas de Ciudad fuerte, lejos de los pocos campesinos que aún viven allí, una casa de piedra sigue en pie. Su tejado aguanta, pero los postigos están cerrados y la puerta también. No sale humo de la chimenea ni llega ruido del interior: parece abandonada.",
+    "text": "Al alejarte de las pocas casas aún habitadas de Ciudad fuerte, ya no encuentras más que ruinas. Sin embargo, una casa de piedra sigue en pie. Su tejado aguanta, pero los postigos están cerrados y la puerta también. No sale humo de la chimenea ni llega ruido del interior: parece abandonada.",
     "possibilities": {
       "check": {
         "text": "Visitar la casa.",
@@ -4520,7 +4520,7 @@
     }
   },
   "70": {
-    "text": "En la playa de La Duna, el viento seco del Valle de los Reyes levanta la arena. Se prepara una tormenta, de esas que a veces despejan la entrada de una antigua tumba real. Precisamente, tu pie tropieza con una trampilla de tablas viejas. La levantas: unos escalones de piedra bajan hacia un pasillo donde brillan unas lámparas de aceite. Alguien se te ha adelantado.",
+    "text": "Se prepara una tormenta en la playa de La Duna, donde el viento seco del Valle de los Reyes ya levanta la arena. Aquí, las tormentas despejan a veces la entrada de una antigua tumba real. Precisamente, tu pie tropieza con una trampilla de tablas viejas. La levantas: unos escalones de piedra bajan hacia un pasillo donde brillan unas lámparas de aceite. Alguien se te ha adelantado.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4605,7 +4605,7 @@
     }
   },
   "71": {
-    "text": "Entre las dunas del Valle de los Reyes, dos tumbas medio enterradas dominan un pequeño oasis. Te inclinas a beber en una acequia llena de arena por la que pasa un hilo de agua. Una risa te sobresalta. Un anciano barbudo con una amplia capucha se presenta: Xirtex. Te propone alojarte en su tienda junto al agua, el tiempo de reponerte y contarle tus viajes.",
+    "text": "Por fin llegas, entre las dunas del Valle de los Reyes, a un pequeño oasis dominado por dos tumbas medio enterradas. Te inclinas a beber en una acequia llena de arena por la que pasa un hilo de agua. Una risa te sobresalta. Un anciano barbudo con una amplia capucha se presenta: Xirtex. Te propone alojarte en su tienda junto al agua, el tiempo de reponerte y contarle tus viajes.",
     "possibilities": {
       "accept": {
         "text": "Aceptar su invitación.",
@@ -4668,7 +4668,7 @@
     }
   },
   "72": {
-    "text": "Al pie de las murallas de Claire de Ville, la multitud presencia el torneo que el señor Gauvain celebra cada día. La ciudad prohíbe los duelos en sus calles: quienes van de paso en busca de aventuras se miden aquí, bajo la mirada de los jueces. En las gradas se aclama a arqueros, justadores, combatientes y poetas. El ambiente te contagia y vas a inscribirte. Un juez te pregunta qué prueba eliges.",
+    "text": "Un clamor te atrae al pie de las murallas de Claire de Ville, donde se celebra, como cada día, el torneo del señor Gauvain. La ciudad prohíbe los duelos en sus calles: quienes van de paso en busca de aventuras se miden aquí, bajo la mirada de los jueces. En las gradas se aclama a arqueros, justadores, combatientes y poetas. El ambiente te contagia y vas a inscribirte. Un juez te pregunta qué prueba eliges.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4786,7 +4786,7 @@
     }
   },
   "73": {
-    "text": "En la Ruta de las maravillas, entre dos puestos del mercado, llegas detrás de unos curiosos apiñados en semicírculo alrededor de un hombre corpulento, embutido en un traje rojo, con un calzoncillo azul por encima. Adiestrador de fieras, según él, hace restallar su látigo, y dos crías de tigre no más grandes que gatos saltan de un taburete a otro. Su carromato está aparcado a su espalda.",
+    "text": "Un látigo restalla entre dos puestos de la Ruta de las maravillas. Llegas detrás de unos curiosos apiñados en semicírculo alrededor de un hombre corpulento, embutido en un traje rojo, con un calzoncillo azul por encima. Adiestrador de fieras, según él, da un nuevo latigazo, y dos crías de tigre no más grandes que gatos saltan de un taburete a otro. Su carromato está aparcado a su espalda.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4919,7 +4919,7 @@
     }
   },
   "75": {
-    "text": "En la Playa Sentinel, apartado del puerto de Mergagnan, un navío de velas negras y remendadas está amarrado a las rocas. A bordo cantan a voz en grito. Una pasarela baja hasta una roca plana. En la cubierta, un hombre con un gran tricornio, sin duda el capitán, te hace señas para que subas a bordo.",
+    "text": "Cantan a voz en grito a bordo de un navío de velas negras y remendadas, amarrado a las rocas de la Playa Sentinel, apartado del puerto de Mergagnan. Una pasarela baja hasta una roca plana. En la cubierta, un hombre con un gran tricornio, sin duda el capitán, te hace señas para que subas a bordo.",
     "possibilities": {
       "accept": {
         "text": "Aceptar la invitación.",
@@ -5174,7 +5174,7 @@
     }
   },
   "79": {
-    "text": "En la Vía de escalada, un tintineo de cencerros se acerca entre las curvas. Pronto, un gran rebaño de cabras inunda el camino a tu alrededor, guiado por un pastor y sus dos perros. Los animales avanzan tranquilos a todo lo ancho de la vía, y algunos trepan a las rocas del borde para ramonear los arbustos, sordos a las llamadas del pastor.",
+    "text": "Un tintineo de cencerros se acerca entre las curvas de la Vía de escalada. Pronto, un gran rebaño de cabras inunda el camino a tu alrededor, guiado por un pastor y sus dos perros. Los animales avanzan tranquilos a todo lo ancho de la vía, y algunos trepan a las rocas del borde para ramonear los arbustos, sordos a las llamadas del pastor.",
     "possibilities": {
       "ask": {
         "text": "Charlar con el pastor.",
@@ -5268,7 +5268,7 @@
     }
   },
   "8": {
-    "text": "En el Monte Celestrum, el sendero del puerto resulta más empinado de lo previsto: se pierde en un pedregal donde cada paso hace rodar piedras, y solo estás a medio camino. A tu derecha, los abetos del Bosque de Celestrum suben casi hasta el puerto, y allí resuenan hachazos. Lejos, hacia el norte, más allá del bosque, se extiende la llanura vacía de La Expansión.",
+    "text": "Subes hacia el puerto del Monte Celestrum, y el sendero resulta más empinado de lo previsto: se pierde en un pedregal donde cada paso hace rodar piedras, y solo estás a medio camino. A tu derecha, los abetos del Bosque de Celestrum suben casi hasta el puerto, y allí resuenan hachazos. Lejos, hacia el norte, más allá del bosque, se extiende la llanura vacía de La Expansión.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -5455,7 +5455,7 @@
     }
   },
   "82": {
-    "text": "En el Patio del Castillo, bordeando la muralla que rodea la ciudad real, ves una grieta que baja hasta un agujero a ras de los adoquines, lo bastante ancho para que pase un hombre. Piedras nuevas y trozos de mortero cubren el suelo al pie del muro: ya han tapado este agujero, y alguien lo ha vuelto a abrir. Más allá, unos guardias controlan a quienes pasan por la puerta grande.",
+    "text": "Al bordear la muralla de la ciudad real, en el Patio del Castillo, ves una grieta que baja hasta un agujero a ras de los adoquines, lo bastante ancho para que pase un hombre. Piedras nuevas y trozos de mortero cubren el suelo al pie del muro: ya han tapado este agujero, y alguien lo ha vuelto a abrir. Más allá, unos guardias controlan a quienes pasan por la puerta grande.",
     "possibilities": {
       "alertGuards": {
         "text": "Avisar a los guardias.",
@@ -5547,7 +5547,7 @@
     }
   },
   "9": {
-    "text": "En medio de un trigal de La Cuna, a dos pasos del camino real que cruza la llanura, un campesino rebusca entre sus almiares soltando juramentos. Ha perdido su horca, y la siega no espera. Al verte pasar, alza hacia ti una mirada llena de esperanza.",
+    "text": "Unos juramentos se elevan de un trigal, a dos pasos del camino real de La Cuna: un campesino rebusca allí entre sus almiares. Ha perdido su horca, y la siega no espera. Al verte pasar, alza hacia ti una mirada llena de esperanza.",
     "possibilities": {
       "help": {
         "text": "Buscar la horca.",
@@ -5657,7 +5657,7 @@
     }
   },
   "84": {
-    "text": "Al pie del puente de piedra, en los bulliciosos muelles del Río de los Cangrejos, los porteadores llenan sus cuévanos para los pescaderos de Claire de Ville. Subido a una caja boca abajo, un hombre achaparrado de barba pelirroja arenga a la gente que pasa: una jarra de ron por cada cangrejo pescado con sedal, y una sorpresa para quien saque el bicho más grande. Algunos pescadores ya tienen los sedales en el agua.",
+    "text": "Una voz se impone al estruendo de los muelles del Río de los Cangrejos, al pie del puente de piedra, donde los porteadores llenan sus cuévanos para Claire de Ville. Subido a una caja boca abajo, un hombre achaparrado de barba pelirroja arenga a la gente que pasa: una jarra de ron por cada cangrejo pescado con sedal, y una sorpresa para quien saque el bicho más grande. Algunos pescadores ya tienen los sedales en el agua.",
     "possibilities": {
       "cheat": {
         "text": "Hacer trampa con disimulo.",
@@ -5800,7 +5800,7 @@
     }
   },
   "86": {
-    "text": "En una orilla apartada del Lago Mirage, lejos de las playas donde se reúnen las familias, desembocas en un claro silencioso. Sin un soplo de viento, los reflejos del lago tiemblan y cambian sin cesar. Unas hierbas extrañas de hojas pálidas bordean el agua. Una barca está amarrada al final de un viejo embarcadero perdido en la bruma, y una cabaña abandonada se inclina al borde de los juncos.",
+    "text": "Lejos de las playas del Lago Mirage donde se reúnen las familias, desembocas en un claro silencioso, en una orilla apartada. Sin un soplo de viento, los reflejos del lago tiemblan y cambian sin cesar. Unas hierbas extrañas de hojas pálidas bordean el agua. Una barca está amarrada al final de un viejo embarcadero perdido en la bruma, y una cabaña abandonada se inclina al borde de los juncos.",
     "possibilities": {
       "boat": {
         "text": "Tomar la barca.",
@@ -5900,7 +5900,7 @@
     }
   },
   "87": {
-    "text": "Aquí, la Vía de escalada ya no es más que un sendero abrupto que serpentea entre las rocas, bajo un cielo gris. Tras una curva, una vieja torre de vigía se alza, solitaria, sobre una roca que domina el camino. Todo un lienzo de muro se ha derrumbado, pero la puerta abierta deja ver una escalera de piedra que todavía sube al piso. Un rayo de sol atraviesa las nubes: allá arriba, un destello te deslumbra un instante.",
+    "text": "Avanzas bajo un cielo gris por la Vía de escalada, reducida aquí a un sendero abrupto entre las rocas. Tras una curva, una vieja torre de vigía se alza, solitaria, sobre una roca que domina el camino. Todo un lienzo de muro se ha derrumbado, pero la puerta abierta deja ver una escalera de piedra que todavía sube al piso. Un rayo de sol atraviesa las nubes: allá arriba, un destello te deslumbra un instante.",
     "possibilities": {
       "climb": {
         "text": "Subir al piso de arriba.",
@@ -5970,7 +5970,7 @@
     }
   },
   "88": {
-    "text": "En la pista que cruza el Valle de los Reyes, avanzas a duras penas por la arena ardiente, con el pañuelo bien apretado sobre la cara contra un viento cálido cargado de polvo. Te arrodillas a recobrar el aliento entre los bloques medio enterrados de una tumba derrumbada. Bajo el más cercano, algo se mueve: un escorpión negro, grande como un puño, sale despacio con la cola en alto.",
+    "text": "Avanzas a duras penas por la arena ardiente, en la pista que cruza el Valle de los Reyes, con el pañuelo bien apretado sobre la cara contra un viento cálido cargado de polvo. Te arrodillas a recobrar el aliento entre los bloques medio enterrados de una tumba derrumbada. Bajo el más cercano, algo se mueve: un escorpión negro, grande como un puño, sale despacio con la cola en alto.",
     "possibilities": {
       "capture": {
         "text": "Capturar el escorpión.",
@@ -6036,7 +6036,7 @@
     }
   },
   "89": {
-    "text": "En el Patio del Castillo, la explanada adoquinada que lleva a las puertas reales está a rebosar de gente. Unos mensajeros se abren paso entre la multitud. De pronto, un soldado grita a la muchedumbre que despeje la vía: la Guardia escolta la carroza real.",
+    "text": "Avanzas a codazos por la explanada adoquinada del Patio del Castillo, a rebosar de gente, donde unos mensajeros se abren paso hacia las puertas reales. De pronto, un soldado grita a la muchedumbre que despeje la vía: la Guardia escolta la carroza real.",
     "possibilities": {
       "stepAside": {
         "text": "Apartarse de la vía.",
@@ -6104,7 +6104,7 @@
     }
   },
   "90": {
-    "text": "En una granja de La Cuna, el final de la cosecha trae cada año la misma disputa en torno a un pavo enorme y muy orgulloso: Gran León para unos, Dindonus Maximus para otros. Media aldea quiere asarlo y blande sartenes, la otra media lo defiende con pancartas. Un granjero te agarra de la manga: te toca decidir.",
+    "text": "Un granjero de La Cuna te agarra de la manga y te arrastra a su granja: hace falta alguien que decida. El final de la cosecha trae cada año la misma disputa en torno a un pavo enorme y muy orgulloso: Gran León para unos, Dindonus Maximus para otros. Media aldea quiere asarlo y blande sartenes, la otra media lo defiende con pancartas.",
     "possibilities": {
       "protect": {
         "text": "Proteger al pavo.",
@@ -6152,9 +6152,9 @@
     }
   },
   "91": {
-    "text": "En el Río Vacarme, las lluvias han hinchado la corriente. En el vado de guijarros por donde pensabas cruzar, una cuerda tendida entre dos estacas cierra la entrada, y una banda de bandidos bajada del Bosque aullador monta guardia. Sentado en una piedra plana, su jefe reclama un peaje a cada viajero, como en cada crecida.",
+    "text": "Pensabas cruzar el Río Vacarme por un vado de guijarros, pero las lluvias han hinchado la corriente. Una cuerda tendida entre dos estacas cierra la entrada del vado, y una banda de bandidos bajada del Bosque aullador monta guardia. Sentado en una piedra plana, su jefe reclama un peaje a cada viajero, como en cada crecida.",
     "introVariants": {
-      "knottedRope": "En el Río Vacarme, las lluvias han hinchado la corriente. En el vado de guijarros por donde pensabas cruzar, una cuerda tendida entre dos estacas cierra la entrada, y una banda de bandidos bajada del Bosque aullador monta guardia. Sentado en una piedra plana, su jefe reclama un peaje a cada viajero, como en cada crecida. En medio, la cuerda tiene un gran nudo, allí donde la rompiste."
+      "knottedRope": "Pensabas cruzar el Río Vacarme por un vado de guijarros, pero las lluvias han hinchado la corriente. Una cuerda tendida entre dos estacas cierra la entrada del vado, y una banda de bandidos bajada del Bosque aullador monta guardia. Sentado en una piedra plana, su jefe reclama un peaje a cada viajero, como en cada crecida. En medio, la cuerda tiene un gran nudo, allí donde la rompiste."
     },
     "possibilities": {
       "end": {
@@ -6227,7 +6227,7 @@
     }
   },
   "92": {
-    "text": "En Ciudad fuerte, empujas la puerta de La Taza Sangrienta, donde el aire huele a cerveza y tabaco. Entre los trofeos de monstruos que cubren las paredes, una cabeza de trol preside la barra. Dos viejos cazadores se disputan el honor de haber abatido a la bestia, una riña que los habituales conocen bien. Suben las voces, un taburete cruza la sala y la pelea se extiende por todas partes.",
+    "text": "El aire huele a cerveza y tabaco cuando empujas la puerta de La Taza Sangrienta, en Ciudad fuerte. Entre los trofeos de monstruos que cubren las paredes, una cabeza de trol preside la barra. Dos viejos cazadores se disputan el honor de haber abatido a la bestia, una riña que los habituales conocen bien. Suben las voces, un taburete cruza la sala y la pelea se extiende por todas partes.",
     "possibilities": {
       "join": {
         "text": "Unirse a la pelea.",
@@ -6313,9 +6313,9 @@
     }
   },
   "93": {
-    "text": "En la plaza mayor de Claire de Ville, frente a La Bolsa, un joven bardo afina su laúd entre la gente que pasa. Por unas monedas, pone música a las hazañas de los viajeros, y el público se para con gusto a juzgar si el héroe de la canción se parece a quien ha pagado. Repara en ti y te propone ser su próximo héroe.",
+    "text": "Unas notas de laúd te hacen volver la cabeza en la plaza mayor de Claire de Ville. Frente a La Bolsa, un joven bardo afina su instrumento entre la gente que pasa. Por unas monedas, pone música a las hazañas de los viajeros, y el público se para con gusto a juzgar si el héroe de la canción se parece a quien ha pagado. Repara en ti y te propone ser su próximo héroe.",
     "introVariants": {
-      "ballad": "En la plaza mayor de Claire de Ville, frente a La Bolsa, un joven bardo afina su laúd entre la gente que pasa. Por unas monedas, pone música a las hazañas de los viajeros, y el público se para con gusto a juzgar si el héroe de la canción se parece a quien ha pagado. Te reconoce y se dispone a entonar la balada que le dictaste."
+      "ballad": "Unas notas de laúd te hacen volver la cabeza en la plaza mayor de Claire de Ville. Frente a La Bolsa, un joven bardo afina su instrumento entre la gente que pasa. Por unas monedas, pone música a las hazañas de los viajeros, y el público se para con gusto a juzgar si el héroe de la canción se parece a quien ha pagado. Te reconoce y se dispone a entonar la balada que le dictaste."
     },
     "possibilities": {
       "pay": {
@@ -6383,7 +6383,7 @@
     }
   },
   "94": {
-    "text": "En el Camino de los Lobos, el sendero bordea el Vacarme al pie de un talud plantado de hayas. Un aullido sube a tu espalda, otro le responde delante. Unas siluetas grises se deslizan entre los troncos: la manada que vive en las guaridas del talud te ha rodeado, y te empuja paso a paso hacia la orilla resbaladiza, donde ruge el río.",
+    "text": "Un aullido sube a tu espalda, en el Camino de los Lobos, y otro le responde delante. Aquí, el sendero bordea el Vacarme, al pie de un talud plantado de hayas. Unas siluetas grises se deslizan entre los troncos: la manada que vive en las guaridas del talud te ha rodeado, y te empuja paso a paso hacia la orilla resbaladiza, donde ruge el río.",
     "possibilities": {
       "face": {
         "text": "Plantar cara a la manada.",
@@ -6531,7 +6531,7 @@
     }
   },
   "97": {
-    "text": "En la Calle Mayor, un caballero de armadura negra espera a lomos de su montura en medio de los viejos adoquines desportillados, cerca de unas ruinas, como hace ciertos días. Su escudo negro, sin blasón, cuelga de una vieja lanza rota clavada al borde del camino: quien lo golpea lo reta a duelo. Detrás de él, un árbol muerto sostiene una decena de escudos abollados, los de los adversarios a los que ha vencido.",
+    "text": "Aflojas el paso: un caballero de armadura negra espera a lomos de su montura sobre los viejos adoquines desportillados de la Calle Mayor, cerca de unas ruinas, como hace ciertos días. Su escudo negro, sin blasón, cuelga de una lanza rota clavada al borde del camino: quien lo golpea lo reta a duelo. Detrás de él, un árbol muerto sostiene una decena de escudos abollados, los de los adversarios a los que ha vencido.",
     "possibilities": {
       "strike": {
         "text": "Golpear su escudo.",

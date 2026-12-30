@@ -1,6 +1,6 @@
 {
   "1": {
-    "text": "Di keremangan Hutan Pak Tua, sebatang pohon ek besar yang tercabut sampai akarnya tumbang melintang di jalan setapak. Rantingnya membentuk dinding dahan patah, terlalu tinggi dan terlalu rapat untuk dilompati, dan tanah yang masih basah di akarnya menunjukkan bahwa pohon itu baru saja roboh.",
+    "text": "Kamu menyusuri jalan setapak di keremangan Hutan Pak Tua, hingga sebatang pohon ek besar yang tercabut sampai akarnya menghalangi jalanmu. Rantingnya membentuk dinding dahan patah, terlalu tinggi dan terlalu rapat untuk dilompati, dan tanah yang masih basah di akarnya menunjukkan bahwa pohon itu baru saja roboh.",
     "possibilities": {
       "cutTree": {
         "text": "Buka jalannya.",
@@ -38,7 +38,7 @@
     }
   },
   "10": {
-    "text": "Di tepi Danau Fatamorgana, keluarga-keluarga berpiknik di dekat rumpun gelagah. Di ujung dermaga kayu tua, seorang pemancing bergulat dengan jorannya: seekor ikan raksasa menyambar umpan, dan tali pancingnya tertarik begitu kuat sampai ia nyaris jatuh ke air.",
+    "text": "Cipratan air yang besar menarik perhatianmu di dekat rumpun gelagah Danau Fatamorgana, tempat keluarga-keluarga berpiknik. Di ujung dermaga kayu tua, seorang pemancing bergulat dengan jorannya: seekor ikan raksasa menyambar umpan, dan tali pancingnya tertarik begitu kuat sampai ia nyaris jatuh ke air.",
     "possibilities": {
       "help": {
         "text": "Bantu si pemancing.",
@@ -108,7 +108,7 @@
     }
   },
   "11": {
-    "text": "Di pinggir Hutan Melolong, tempat para bandit bersembunyi di gua-gua perbukitan, seorang perempuan bertudung menghampirimu. Ia menyarankanmu tidak mengambil jalan setapak utama dan menunjukkan jalan lewat barat, yang menurutnya lebih pendek dan lebih aman. Ia bicara cepat dan menghindari tatapanmu.",
+    "text": "Seorang perempuan bertudung menghampirimu di pinggir Hutan Melolong, tempat para bandit bersembunyi di gua-gua perbukitan. Ia menyarankanmu tidak mengambil jalan setapak utama dan menunjukkan jalan lewat barat, yang menurutnya lebih pendek dan lebih aman. Ia bicara cepat dan menghindari tatapanmu.",
     "possibilities": {
       "followHint": {
         "text": "Ikuti saran perempuan asing itu.",
@@ -379,7 +379,7 @@
     }
   },
   "15": {
-    "text": "Di sebuah gang Claire de Ville, kamu mendorong pintu sebuah toko kecil. Beberapa pria sedang mengobrol santai di antara meja pajang berisi senjata bekas dan perhiasan mencolok. Di atas meja kasir, peti uangnya setengah terbuka. Saat kamu masuk, mereka terdiam dan menaksirmu dengan pandangan mereka.",
+    "text": "Kamu mendorong pintu sebuah toko kecil di sebuah gang Claire de Ville. Di dalam, beberapa pria sedang mengobrol santai di antara meja pajang berisi senjata bekas dan perhiasan mencolok. Di atas meja kasir, peti uangnya setengah terbuka. Saat kamu masuk, mereka terdiam dan menaksirmu dengan pandangan mereka.",
     "possibilities": {
       "trade": {
         "text": "Berdagang dengan mereka.",
@@ -495,7 +495,7 @@
     }
   },
   "17": {
-    "text": "Di Poros Agung, yang memutari Gunung Célestrum lewat utara, rasa lapar memaksamu berhenti. Sebuah pohon besar merunduk keberatan buah keemasan, jamur dan rempah liar tumbuh di kakinya, jejak hewan buruan membekas di lumpur, dan perkemahan para penyamun, yang saat ini kosong, ada di tepi jalan.",
+    "text": "Rasa lapar memaksamu berhenti di Poros Agung, di sebelah utara Gunung Célestrum. Sebuah pohon besar merunduk keberatan buah keemasan, jamur dan rempah liar tumbuh di kakinya, jejak hewan buruan membekas di lumpur, dan perkemahan para penyamun, yang saat ini kosong, ada di tepi jalan.",
     "possibilities": {
       "fruits": {
         "text": "Panjat pohon berbuah keemasan.",
@@ -592,7 +592,7 @@
     }
   },
   "18": {
-    "text": "Di tikungan sebuah gang di Mergagnan, sebagian pagar papan tergeletak di jalan batu. Di baliknya, tembok setengah jadi tersembunyi di bawah perancah yang berderit ditiup angin laut. Di pagar itu, pengumuman yang sudah pudar menuntut pelunasan utang baron Almerac, yang meninggal sebelum pasar ikannya rampung. Di belakang, lewat pintu pondok yang terbuka, tampak buku-buku catatan di atas meja.",
+    "text": "Sebagian pagar papan yang roboh ke jalan batu menghentikan langkahmu di sebuah gang di Mergagnan. Di baliknya, tembok setengah jadi tersembunyi di bawah perancah yang berderit ditiup angin laut. Di pagar itu, pengumuman yang sudah pudar menuntut pelunasan utang baron Almerac, yang meninggal sebelum pasar ikannya rampung. Di belakang, lewat pintu pondok yang terbuka, tampak buku-buku catatan di atas meja.",
     "possibilities": {
       "searchScaffolding": {
         "text": "Panjat perancahnya.",
@@ -646,7 +646,7 @@
     }
   },
   "19": {
-    "text": "Di Persimpangan Takdir, tempat jalan-jalan besar dari barat bertemu, seekor rubah terbaring di kaki tiang penunjuk jalan. Tampaknya belum lama mati: tidak ada darah, tidak ada luka, hanya beberapa lalat. Sudah berhari-hari kamu makan seadanya, dan perutmu mulai keroncongan.",
+    "text": "Sudah berhari-hari kamu makan seadanya, dan perutmu keroncongan saat kamu tiba di Persimpangan Takdir, tempat jalan-jalan besar dari barat bertemu. Seekor rubah terbaring di kaki tiang penunjuk jalan. Tampaknya belum lama mati: tidak ada darah, tidak ada luka, hanya beberapa lalat.",
     "possibilities": {
       "butch": {
         "text": "Kuliti rubah itu untuk dijual kulitnya.",
@@ -717,7 +717,7 @@
     }
   },
   "2": {
-    "text": "Di atas batu-batu jalan yang pecah di Jalan Raya, seekor anjing kurus berbulu belang muncul dari reruntuhan sebuah kantor dagang lama. Ia mengitarimu, menggonggong, berlari ke arah penginapan yang ambruk, lalu kembali sambil merengek. Sepertinya ia ingin kamu mengikutinya!",
+    "text": "Suara gonggongan menghentikan langkahmu di atas batu-batu jalan yang pecah di Jalan Raya: seekor anjing kurus berbulu belang muncul dari reruntuhan sebuah kantor dagang lama. Ia mengitarimu, berlari ke arah penginapan yang ambruk, lalu kembali sambil merengek. Sepertinya ia ingin kamu mengikutinya!",
     "possibilities": {
       "followDog": {
         "text": "Ikuti anjing itu.",
@@ -768,9 +768,9 @@
     }
   },
   "20": {
-    "text": "Di sebuah gang Claire de Ville, seorang penjaga kota memojokkan seorang perempuan ke dinding. Dia merampas kantong uang perempuan itu dengan dalih pajak yang belum dibayar. Perempuan itu memprotes bahwa dia sudah membayar, tetapi orang-orang yang lewat memilih memalingkan muka.",
+    "text": "Suara ribut-ribut menarikmu ke mulut sebuah gang Claire de Ville. Di sana, seorang penjaga kota memojokkan seorang perempuan ke dinding. Dia merampas kantong uang perempuan itu dengan dalih pajak yang belum dibayar. Perempuan itu memprotes bahwa dia sudah membayar, tetapi orang-orang yang lewat memilih memalingkan muka.",
     "introVariants": {
-      "newRecruit": "Di sebuah gang Claire de Ville, seorang rekrut baru penjaga memojokkan seorang perempuan ke dinding, di bawah selebaran pencarian seorang sersan yang hilang. Penjaga itu merampas kantong uang perempuan itu dengan dalih pajak yang belum dibayar. Perempuan itu memprotes bahwa dia sudah membayar, tetapi orang-orang yang lewat memilih memalingkan muka."
+      "newRecruit": "Suara ribut-ribut menarikmu ke mulut sebuah gang Claire de Ville. Di sana, seorang rekrut baru penjaga memojokkan seorang perempuan ke dinding, di bawah selebaran pencarian seorang sersan yang hilang. Penjaga itu merampas kantong uang perempuan itu dengan dalih pajak yang belum dibayar. Perempuan itu memprotes bahwa dia sudah membayar, tetapi orang-orang yang lewat memilih memalingkan muka."
     },
     "possibilities": {
       "alert": {
@@ -866,9 +866,9 @@
     }
   },
   "21": {
-    "text": "Di lereng Gunung Célestrum, jalan setapak terputus di tepi jurang yang dasarnya tak terlihat. Sebuah jembatan tali melintasinya, begitu sempit sampai hanya bisa dilewati satu orang sekali jalan. Jembatan itu berayun ditiup angin, dan papannya hilang di sana-sini.",
+    "text": "Jalan setapak yang kamu susuri di lereng Gunung Célestrum mendadak terputus di tepi jurang yang dasarnya tak terlihat. Sebuah jembatan tali melintasinya, begitu sempit sampai hanya bisa dilewati satu orang sekali jalan. Jembatan itu berayun ditiup angin, dan papannya hilang di sana-sini.",
     "introVariants": {
-      "newRope": "Di lereng Gunung Célestrum, jalan setapak terputus di tepi jurang yang dasarnya tak terlihat. Sebuah jembatan tali melintasinya, begitu sempit sampai hanya bisa dilewati satu orang sekali jalan. Jembatan itu berayun ditiup angin, dan papannya hilang di sana-sini. Talimu masih terbentang dari tepi ke tepi, di sepanjang pegangan lamanya."
+      "newRope": "Jalan setapak yang kamu susuri di lereng Gunung Célestrum mendadak terputus di tepi jurang yang dasarnya tak terlihat. Sebuah jembatan tali melintasinya, begitu sempit sampai hanya bisa dilewati satu orang sekali jalan. Jembatan itu berayun ditiup angin, dan papannya hilang di sana-sini. Talimu masih terbentang dari tepi ke tepi, di sepanjang pegangan lamanya."
     },
     "possibilities": {
       "crossBridge": {
@@ -920,9 +920,9 @@
     }
   },
   "22": {
-    "text": "Jalan besar Buaian menyusuri sebuah kebun buah di balik pagar tanaman rendah. Pohon apel terdekat, yang dahannya menjulur ke jalan, merunduk keberatan apel merah ranum, dan banyak yang sudah berserakan di rumput. Agak jauh, bertengger di tangga, si petani mengisi keranjangnya dengan punggung membelakangi.",
+    "text": "Kamu menyusuri sebuah kebun buah berpagar tanaman rendah di jalan besar Buaian. Pohon apel terdekat, yang dahannya menjulur ke jalan, merunduk keberatan apel merah ranum, dan banyak yang sudah berserakan di rumput. Agak jauh, bertengger di tangga, si petani mengisi keranjangnya dengan punggung membelakangi.",
     "introVariants": {
-      "warningSign": "Jalan besar Buaian menyusuri sebuah kebun buah di balik pagar tanaman rendah. Pohon apel terdekat, yang dahannya menjulur ke jalan, merunduk keberatan apel merah ranum, dan banyak yang sudah berserakan di rumput. Agak jauh, bertengger di tangga, si petani mengisi keranjangnya dengan punggung membelakangi. Sebuah papan yang dipaku di pohon apel menjanjikan hajaran bagi pencuri apel."
+      "warningSign": "Kamu menyusuri sebuah kebun buah berpagar tanaman rendah di jalan besar Buaian. Pohon apel terdekat, yang dahannya menjulur ke jalan, merunduk keberatan apel merah ranum, dan banyak yang sudah berserakan di rumput. Agak jauh, bertengger di tangga, si petani mengisi keranjangnya dengan punggung membelakangi. Sebuah papan yang dipaku di pohon apel menjanjikan hajaran bagi pencuri apel."
     },
     "possibilities": {
       "buy": {
@@ -977,9 +977,9 @@
     }
   },
   "23": {
-    "text": "Di sebuah jalan setapak Hutan Melolong, sebuah kereta beratap terpal warna-warni menghalangi jalan, satu rodanya patah di dalam parit. Di sekitarnya, setengah lusin orang berpakaian compang-camping, dengan pedang di pinggang dan penuh perban bernoda merah, bersusah payah mengangkatnya. Mereka tampak seperti penyamun yang turun dari gua-gua perbukitan.",
+    "text": "Sebuah kereta beratap terpal warna-warni menghalangi jalanmu di sebuah jalan setapak Hutan Melolong, satu rodanya patah di dalam parit. Di sekitarnya, setengah lusin orang berpakaian compang-camping, dengan pedang di pinggang dan penuh perban bernoda merah, bersusah payah mengangkatnya. Mereka tampak seperti penyamun yang turun dari gua-gua perbukitan.",
     "introVariants": {
-      "portrait": "Di sebuah jalan setapak Hutan Melolong, sebuah kereta beratap terpal warna-warni menghalangi jalan, satu rodanya patah di dalam parit. Di sekitarnya, setengah lusin orang berpakaian compang-camping, dengan pedang di pinggang dan penuh perban bernoda merah, bersusah payah mengangkatnya. Mereka tampak seperti penyamun yang turun dari gua-gua perbukitan. Di terpalnya terlukis seorang pengelana yang mirip denganmu, memegang sebuah roda."
+      "portrait": "Sebuah kereta beratap terpal warna-warni menghalangi jalanmu di sebuah jalan setapak Hutan Melolong, satu rodanya patah di dalam parit. Di sekitarnya, setengah lusin orang berpakaian compang-camping, dengan pedang di pinggang dan penuh perban bernoda merah, bersusah payah mengangkatnya. Mereka tampak seperti penyamun yang turun dari gua-gua perbukitan. Di terpalnya terlukis seorang pengelana yang mirip denganmu, memegang sebuah roda."
     },
     "possibilities": {
       "end": {
@@ -1108,7 +1108,7 @@
     }
   },
   "25": {
-    "text": "Di Persimpangan Takdir, perempatan besar di sebelah barat Gunung Célestrum, rumput terinjak-injak dan dipenuhi senjata patah. Para tentara bayaran berpita merah di lengan baru saja memukul mundur segerombolan perampok di sana. Suasana sudah tenang kembali, dan para prajurit kompi itu membalik mayat satu per satu, mencari yang masih hidup.",
+    "text": "Kamu memperlambat langkah saat tiba di Persimpangan Takdir: rumput di perempatan itu terinjak-injak dan dipenuhi senjata patah. Para tentara bayaran berpita merah di lengan baru saja memukul mundur segerombolan perampok di sana. Suasana sudah tenang kembali, dan para prajurit kompi itu membalik mayat satu per satu, mencari yang masih hidup.",
     "possibilities": {
       "dontHelp": {
         "text": "Jangan bantu mereka.",
@@ -1172,7 +1172,7 @@
     }
   },
   "26": {
-    "text": "Di Ville Forte, di kaki benteng yang runtuh, warga desa mendirikan tiang gantungan dari kayu bercat. Dengan bayaran beberapa keping uang, mereka memerankan lagi di depan para pelancong hukuman gantung si pengkhianat yang membukakan gerbang kota pada masa Perang Para Pewaris. Di atas panggung, seorang petani bercoreng jelaga menunggu dengan tali yang longgar sekali di lehernya, sementara seorang juru teriak mengajak orang lewat membongkar para komplotannya.",
+    "text": "Seorang juru teriak memanggilmu di kaki benteng Ville Forte yang runtuh, tempat berdirinya tiang gantungan dari kayu bercat. Dengan bayaran beberapa keping uang, warga desa memerankan lagi di sana hukuman gantung si pengkhianat yang membukakan gerbang kota pada masa Perang Para Pewaris. Di atas panggung, seorang petani bercoreng jelaga menunggu dengan tali yang longgar sekali di lehernya, dan si juru teriak mengajak orang membongkar para komplotannya.",
     "possibilities": {
       "goAway": {
         "text": "Menjauh dari tiang gantungan.",
@@ -1233,7 +1233,7 @@
     }
   },
   "27": {
-    "text": "Di alun-alun Desa Kelapa, di bawah naungan pohon-pohon kelapa, berdiri sebuah sumur tua dengan ember yang tergantung pada kerekan. Para bangsawan dari Lembah Para Raja melemparkan koin ke dalamnya agar oasis tak pernah kering, dan tak ada warga desa yang berani memungutnya kembali. Sambil membungkuk di bibir sumur, kamu melihat di dasarnya, di bawah air yang jernih, sebuah benda kecil yang berkilau lebih terang daripada koin-koin itu.",
+    "text": "Kamu membungkuk di bibir sebuah sumur tua, dengan ember yang tergantung pada kerekan, di bawah naungan pohon-pohon kelapa di alun-alun Desa Kelapa. Para bangsawan dari Lembah Para Raja melemparkan koin ke dalam sumur itu agar oasis tak pernah kering, dan tak ada warga desa yang berani memungutnya kembali. Di dasarnya, di bawah air yang jernih, sebuah benda kecil berkilau lebih terang daripada koin-koin itu.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1294,9 +1294,9 @@
     }
   },
   "28": {
-    "text": "Di Jalan Berawa, papan-papan yang diletakkan di atas lumpur menjadi satu-satunya jalur yang kering. Dari atas sebuah gundukan tanah, pemimpin serombongan Pewarta berseru bahwa salah satu Kolosus, binatang raksasa yang tertidur di pulau-pulau lepas pantai, suatu hari akan benar-benar terbangun. Salah seorang pengikutnya turun ke jalur papan dan mengajakmu bergabung dengan perjuangan mereka.",
+    "text": "Kamu meniti papan-papan yang diletakkan langsung di atas lumpur, satu-satunya jalur yang kering di Jalan Berawa. Dari atas sebuah gundukan tanah, pemimpin serombongan Pewarta berseru bahwa salah satu Kolosus, binatang raksasa yang tertidur di pulau-pulau lepas pantai, suatu hari akan benar-benar terbangun. Salah seorang pengikutnya turun ke jalur papan dan mengajakmu bergabung dengan perjuangan mereka.",
     "introVariants": {
-      "amulet": "Di Jalan Berawa, papan-papan yang diletakkan di atas lumpur menjadi satu-satunya jalur yang kering. Dari atas sebuah gundukan tanah, pemimpin serombongan Pewarta berseru bahwa salah satu Kolosus, binatang raksasa yang tertidur di pulau-pulau lepas pantai, suatu hari akan benar-benar terbangun. Salah seorang pengikutnya turun ke jalur papan, menunjuk jimat di lehermu, dan mengajakmu naik bersama yang lain."
+      "amulet": "Kamu meniti papan-papan yang diletakkan langsung di atas lumpur, satu-satunya jalur yang kering di Jalan Berawa. Dari atas sebuah gundukan tanah, pemimpin serombongan Pewarta berseru bahwa salah satu Kolosus, binatang raksasa yang tertidur di pulau-pulau lepas pantai, suatu hari akan benar-benar terbangun. Salah seorang pengikutnya turun ke jalur papan, menunjuk jimat di lehermu, dan mengajakmu naik bersama yang lain."
     },
     "possibilities": {
       "accept": {
@@ -1351,7 +1351,7 @@
     }
   },
   "29": {
-    "text": "Di Bukit Pasir, angin panas dari Lembah Para Raja membakar wajahmu, dan pasir memantulkan panas matahari. Di tengah tanjakan, kakimu terasa berat, dan kamu harus berhenti. Di bawah sana, laut berkilauan, dan kantong airmu sudah lama kosong. Agak jauh, di puncak sebuah punggung bukit, sebatang pohon palem yang condong diterpa angin menawarkan satu-satunya keteduhan yang terlihat.",
+    "text": "Kakimu terasa berat di tengah tanjakan Bukit Pasir, dan kamu harus berhenti. Angin panas dari Lembah Para Raja membakar wajahmu, dan pasir memantulkan panas matahari. Di bawah sana, laut berkilauan, dan kantong airmu sudah lama kosong. Agak jauh, di puncak sebuah punggung bukit, sebatang pohon palem yang condong diterpa angin menawarkan satu-satunya keteduhan yang terlihat.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1413,7 +1413,7 @@
     }
   },
   "3": {
-    "text": "Di Jalan Keajaiban, di antara lapak pedagang keliling dan kedai-kedai yang runtuh, kakimu tersandung sebuah peti kecil yang setengah terkubur di pasir. Lapisan besinya berkarat, dan sebuah gembok berat membuatnya tetap terkunci.",
+    "text": "Kakimu tersandung sesuatu yang keras. Di antara lapak pedagang keliling dan kedai-kedai yang runtuh di Jalan Keajaiban, sebuah peti kecil setengah terkubur di pasir. Lapisan besinya berkarat, dan sebuah gembok berat membuatnya tetap terkunci.",
     "possibilities": {
       "abandon": {
         "text": "Tinggalkan peti itu.",
@@ -1468,7 +1468,7 @@
     }
   },
   "30": {
-    "text": "Di Jalan Serigala, di atas tebing licin Sungai Gaduh, berdiri kastel Duke Benatis, dikelilingi kebun-kebun pisangnya. Sang duke merayakan ulang tahunnya yang ke-21 di sana, seperti setiap tahun. Di pintu masuk, seorang penjaga melambai kepadamu: semua orang diundang, dan jamuan sudah dihidangkan.",
+    "text": "Seorang penjaga melambai kepadamu dari pintu masuk sebuah kastel yang menjulang di atas Jalan Serigala dan tebing licin Sungai Gaduh. Duke Benatis merayakan ulang tahunnya yang ke-21 di sana, seperti setiap tahun, di tengah kebun-kebun pisangnya: semua orang diundang, dan jamuan sudah dihidangkan.",
     "possibilities": {
       "duke": {
         "text": "Temui sang duke.",
@@ -1531,7 +1531,7 @@
     }
   },
   "31": {
-    "text": "Jalan Labirin berkelok di antara tembok-tembok rendah tua yang ditumbuhi semak, sisa sebuah labirin yang terlupakan. Derap kuda terdengar makin keras dari kejauhan, di belakangmu. Kamu menoleh: seorang ksatria berzirah hitam muncul dari tikungan yang baru saja kamu lewati, memacu kudanya sekencang-kencangnya. Perisainya, yang juga hitam, tak berlambang apa pun.",
+    "text": "Derap kuda terdengar makin keras dari kejauhan, di belakangmu, di Jalan Labirin yang berkelok di antara tembok-tembok rendah tua yang ditumbuhi semak, sisa sebuah labirin yang terlupakan. Kamu menoleh: seorang ksatria berzirah hitam muncul dari tikungan yang baru saja kamu lewati, memacu kudanya sekencang-kencangnya. Perisainya, yang juga hitam, tak berlambang apa pun.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1592,7 +1592,7 @@
     }
   },
   "32": {
-    "text": "Di Hutan Pak Tua, teriakan seorang pria membuatmu meninggalkan jalan setapak. Di balik belukar, di sebuah tanah lapang kecil, seorang pelancong tergeletak di dekat gubuk ranting dan api yang sudah padam, pahanya berdarah, tak mampu bangun. Dengan suara lemah, dia menjelaskan bahwa dia sudah tersesat berhari-hari dan seekor babi hutan baru saja menyeruduknya. Tasnya yang penuh isi tersandar di gubuk.",
+    "text": "Teriakan seorang pria membuatmu meninggalkan jalan setapak di tengah Hutan Pak Tua. Di balik belukar, di sebuah tanah lapang kecil, seorang pelancong tergeletak di dekat gubuk ranting dan api yang sudah padam, pahanya berdarah, tak mampu bangun. Dengan suara lemah, dia menjelaskan bahwa dia sudah tersesat berhari-hari dan seekor babi hutan baru saja menyeruduknya. Tasnya yang penuh isi tersandar di gubuk.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1658,7 +1658,7 @@
     }
   },
   "33": {
-    "text": "Di sepanjang Jalan Pedesaan, setiap rumah tani bergiliran merayakan selesainya panen, dan menurut adat, siapa pun yang lewat di jalan diundang makan. Hari ini, di halaman sebuah rumah tani, meja-meja panjang sarat dengan roti, daging panggang, dan kendi sari apel, sementara seorang pemain biola membuat para tamu menari. Dari gerbang yang terbuka lebar, orang melambai mengajakmu masuk.",
+    "text": "Alunan biola sampai ke telingamu dari sebuah rumah tani di Jalan Pedesaan. Di sini, setiap rumah tani bergiliran merayakan selesainya panen, dan menurut adat, siapa pun yang lewat di jalan diundang makan. Di halaman, meja-meja panjang sarat dengan roti, daging panggang, dan kendi sari apel, sementara seorang pemain biola membuat para tamu menari. Dari gerbang yang terbuka lebar, orang melambai mengajakmu masuk.",
     "possibilities": {
       "chat": {
         "text": "Mengobrol dengan para tamu.",
@@ -1755,7 +1755,7 @@
     }
   },
   "34": {
-    "text": "Di pintu masuk Desa Kelapa, di bawah pondok beratap daun palem, warga desa menyambut para pelancong. Menurut adat oasis, mereka diberi hadiah kecil, supaya di jalanan mereka memuji desa ini beserta kelapanya. Duduk di dekat peti hadiah, yang diisi oleh para pedagang kelapa, seorang perempuan tua menyodorkan sekantong air segar dan bertanya apa yang akan menyenangkanmu.",
+    "text": "Seorang perempuan tua menyodorkan sekantong air segar kepadamu di pintu masuk Desa Kelapa, di bawah pondok beratap daun palem tempat warga desa menyambut para pelancong. Menurut adat oasis, mereka diberi hadiah kecil, supaya di jalanan mereka memuji desa ini beserta kelapanya. Duduk di dekat peti hadiah, yang diisi oleh para pedagang kelapa, dia bertanya apa yang akan menyenangkanmu.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1835,7 +1835,7 @@
     }
   },
   "35": {
-    "text": "Di Mergagnan, kamu masuk ke penginapan Di Tepi Perapian, yang penuh pelaut dan nelayan. Di balik meja kedai, pemilik penginapan menjajarkan cangkir-cangkir besar berisi racikan temuannya, dari rum, ganggang, atau daun rempah dari kebun-kebun kota. Para pelanggan tetapnya sudah tak mau menyentuhnya. Begitu melihatmu, dia memberi isyarat agar kamu mendekat: dia mencari orang untuk mencicipi minuman barunya.",
+    "text": "Kamu masuk ke penginapan Di Tepi Perapian di Mergagnan, yang penuh pelaut dan nelayan. Di balik meja kedai, pemilik penginapan menjajarkan cangkir-cangkir besar berisi racikan temuannya, dari rum, ganggang, atau daun rempah dari kebun-kebun kota. Para pelanggan tetapnya sudah tak mau menyentuhnya. Begitu melihatmu, dia memberi isyarat agar kamu mendekat: dia mencari orang untuk mencicipi minuman barunya.",
     "possibilities": {
       "test": {
         "text": "Jadi kelinci percobaan.",
@@ -1909,7 +1909,7 @@
     }
   },
   "36": {
-    "text": "Di alun-alun Boug-Coton, berhadapan dengan Penginapan Sang Tuan yang mewah, seorang perajin tua mengelola toko perhiasan kecil. Orang datang dari jauh demi kalung-kalungnya. Lewat pintu yang terbuka, kamu melihatnya membungkuk di meja kerjanya, peti uangnya dalam jangkauan tangan. Seorang pejalan kaki memberitahumu bahwa di desa yang damai ini, orang dengan senang hati membukakan pintu bagi pengembara.",
+    "text": "Orang datang dari jauh demi kalung-kalung buatan perajin tua Boug-Coton, dan kebetulan kamu sedang melewati toko perhiasan kecilnya di alun-alun, berhadapan dengan Penginapan Sang Tuan yang mewah. Lewat pintu yang terbuka, kamu melihatnya membungkuk di meja kerjanya, peti uangnya dalam jangkauan tangan. Seorang pejalan kaki memberitahumu bahwa di desa yang damai ini, orang dengan senang hati membukakan pintu bagi pengembara.",
     "possibilities": {
       "goInn": {
         "text": "Minta tumpangan pada seorang penduduk desa.",
@@ -1994,7 +1994,7 @@
     }
   },
   "37": {
-    "text": "Jalan Menanjak berkelok-kelok tajam di sisi tebing sampai ke Claire de Ville. Lewat sinilah para pemikul mengantar kepiting dari Sungai Kepiting ke para penjual ikan di kota. Di tengah tanjakan, hujan deras tiba-tiba mengguyurmu: air sudah mengalir deras di jalan berbatu. Beberapa langkah darimu, sebuah batu besar yang menjorok menawarkan tempat berteduh.",
+    "text": "Kamu menyusuri kelokan-kelokan tajam Jalan Menanjak di sisi tebing, jalur para pemikul yang mengantar kepiting dari Sungai Kepiting ke para penjual ikan di Claire de Ville. Di tengah tanjakan, hujan deras tiba-tiba mengguyurmu: air sudah mengalir deras di jalan berbatu. Beberapa langkah darimu, sebuah batu besar yang menjorok menawarkan tempat berteduh.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -2063,9 +2063,9 @@
     }
   },
   "38": {
-    "text": "Di jalan berbatu yang gompal di Jalan Raya, gerobak seorang pedagang keliling yang ditarik seekor bagal berguncang-guncang menuju ke arahmu. Senang menemukan pembeli, dia berhenti, turun, dan menunjukkan di bagian belakang sekeranjang pernak-pernik murah serta sepeti barang indah, semuanya, katanya, diambil dari reruntuhan Ville Forte.",
+    "text": "Gerobak seorang pedagang keliling yang ditarik seekor bagal berguncang-guncang menuju ke arahmu di jalan berbatu yang gompal di Jalan Raya. Senang menemukan pembeli, dia berhenti, turun, dan menunjukkan di bagian belakang sekeranjang pernak-pernik murah serta sepeti barang indah, semuanya, katanya, diambil dari reruntuhan Ville Forte.",
     "introVariants": {
-      "guard": "Di jalan berbatu yang gompal di Jalan Raya, gerobak seorang pedagang keliling yang ditarik seekor bagal berguncang-guncang menuju ke arahmu. Senang menemukan pembeli, dia berhenti, turun, dan menunjukkan di bagian belakang sekeranjang pernak-pernik murah serta sepeti barang indah, semuanya, katanya, diambil dari reruntuhan Ville Forte. Dia mengeluhkan seorang pencuri yang tak pernah diketahui identitasnya. Tukang pukulnya, yang disewa di Ville Forte, terkantuk-kantuk di bangku kusir."
+      "guard": "Gerobak seorang pedagang keliling yang ditarik seekor bagal berguncang-guncang menuju ke arahmu di jalan berbatu yang gompal di Jalan Raya. Senang menemukan pembeli, dia berhenti, turun, dan menunjukkan di bagian belakang sekeranjang pernak-pernik murah serta sepeti barang indah, semuanya, katanya, diambil dari reruntuhan Ville Forte. Dia mengeluhkan seorang pencuri yang tak pernah diketahui identitasnya. Tukang pukulnya, yang disewa di Ville Forte, terkantuk-kantuk di bangku kusir."
     },
     "possibilities": {
       "buyCheap": {
@@ -2147,7 +2147,7 @@
     }
   },
   "39": {
-    "text": "Di Mergagnan, di pelabuhan tempat jaring dijemur, dekat perahu-perahu nelayan, seorang tentara bayaran bernama Price menghampirimu. Dengan pedang di pinggang dan senyum menawan, dia sedang mencari kerja dan mengamatimu sedikit terlalu saksama.",
+    "text": "Seorang tentara bayaran bernama Price menghampirimu di pelabuhan Mergagnan, di antara jaring yang dijemur dan perahu-perahu nelayan. Dengan pedang di pinggang dan senyum menawan, dia sedang mencari kerja dan mengamatimu sedikit terlalu saksama.",
     "possibilities": {
       "convoy": {
         "text": "Bayar pengawalan ke Jalan Pedesaan.",
@@ -2270,9 +2270,9 @@
     }
   },
   "40": {
-    "text": "Di bawah pohon-pohon fir besar Hutan Célestrum, suasananya gelap bahkan di siang bolong. Jalan setapakmu melewati sebuah pondok kayu gelondongan. Di pintunya, yang hanya ditutup gerendel sederhana, terukir sebuah nama dengan pisau: Xetrix. Lebih jauh di antara batang pohon, seorang pria tua berjanggut mengisi keranjang dengan jamur, membelakangimu: mungkin dialah pertapa yang tinggal di sana, sedang memetik jamur.",
+    "text": "Bahkan di siang bolong, suasananya gelap di bawah pohon-pohon fir besar Hutan Célestrum. Jalan setapakmu melewati sebuah pondok kayu gelondongan. Di pintunya, yang hanya ditutup gerendel sederhana, terukir sebuah nama dengan pisau: Xetrix. Lebih jauh di antara batang pohon, seorang pria tua berjanggut mengisi keranjang dengan jamur, membelakangimu: mungkin dialah pertapa yang tinggal di sana, sedang memetik jamur.",
     "introVariants": {
-      "padlock": "Di bawah pohon-pohon fir besar Hutan Célestrum, suasananya gelap bahkan di siang bolong. Jalan setapakmu melewati sebuah pondok kayu gelondongan. Di pintunya, sebuah gembok besar mengunci gerendel, di bawah nama yang terukir dengan pisau: Xetrix. Lebih jauh di antara batang pohon, seorang pria tua berjanggut mengisi keranjang dengan jamur, membelakangimu: mungkin dialah pertapa yang tinggal di sana, sedang memetik jamur."
+      "padlock": "Bahkan di siang bolong, suasananya gelap di bawah pohon-pohon fir besar Hutan Célestrum. Jalan setapakmu melewati sebuah pondok kayu gelondongan. Di pintunya, sebuah gembok besar mengunci gerendel, di bawah nama yang terukir dengan pisau: Xetrix. Lebih jauh di antara batang pohon, seorang pria tua berjanggut mengisi keranjang dengan jamur, membelakangimu: mungkin dialah pertapa yang tinggal di sana, sedang memetik jamur."
     },
     "possibilities": {
       "askAdvices": {
@@ -2438,7 +2438,7 @@
     }
   },
   "42": {
-    "text": "Di Jalan Labirin, tembok-tembok rendah sebuah labirin tua yang terlupakan tertutup pagar tanaman yang lebih tinggi daripada orang dewasa. Di sebuah belokan, seorang perempuan muda muncul dari celah dinding hijau itu. Dia bicara begitu cepat sampai butuh waktu bagimu untuk paham: dia mengaku ingin mencari harta karun di pusat labirin, dan memintamu menemaninya.",
+    "text": "Kamu menyusuri pagar tanaman yang lebih tinggi daripada orang dewasa, yang menutupi tembok-tembok rendah sebuah labirin tua yang terlupakan. Di sebuah belokan Jalan Labirin, seorang perempuan muda muncul dari celah dinding hijau itu. Dia bicara begitu cepat sampai butuh waktu bagimu untuk paham: dia mengaku ingin mencari harta karun di pusat labirin, dan memintamu menemaninya.",
     "possibilities": {
       "ask": {
         "text": "Tanyakan penginapan terdekat kepadanya.",
@@ -2501,7 +2501,7 @@
     }
   },
   "43": {
-    "text": "Di Poros Agung, jalan para perampok yang memutari Gunung Célestrum lewat utara, kamu berjalan malam-malam di bawah bulan terang. Tadi kamu sempat melewati sebuah pos Garda. Di depanmu, di tepi jalan, berdiri sesosok tubuh tinggi berpakaian hitam. Kulitnya pucat, dan cairan gelap menetes dari salah satu tangannya. Ia belum melihatmu.",
+    "text": "Kamu berjalan malam-malam di bawah bulan terang, di Poros Agung, jalan para perampok. Tadi kamu sempat melewati sebuah pos Garda. Di depanmu, di tepi jalan, berdiri sesosok tubuh tinggi berpakaian hitam. Kulitnya pucat, dan cairan gelap menetes dari salah satu tangannya. Ia belum melihatmu.",
     "possibilities": {
       "continue": {
         "text": "Lanjutkan perjalanan.",
@@ -2725,7 +2725,7 @@
     }
   },
   "46": {
-    "text": "Di Boug-Coton, di depan Penginapan Sang Tuan, Pérotin, penyanyi keliling paling tersohor di negeri ini, membayar tagihannya dengan lagu. Mandolinnya, warisan dari gurunya, membuat lagu-lagunya terasa nyata bagi siapa pun yang mendengar; kalau mandolin itu ngadat, sejumput bubuk yang menuntaskan sisanya. Dia butuh seseorang untuk menghidupkan lagu berikutnya di depan orang banyak: dia menunjukmu dan membiarkanmu memilih temanya.",
+    "text": "Sebuah suara mengalun di depan Penginapan Sang Tuan, di Boug-Coton: Pérotin, penyanyi keliling paling tersohor di negeri ini, membayar tagihannya dengan lagu. Mandolinnya, warisan dari gurunya, membuat lagu-lagunya terasa nyata bagi siapa pun yang mendengar; kalau mandolin itu ngadat, sejumput bubuk yang menuntaskan sisanya. Dia butuh seseorang untuk menghidupkan lagu berikutnya di depan orang banyak: dia menunjukmu dan membiarkanmu memilih temanya.",
     "possibilities": {
       "singHero": {
         "text": "Nyanyikan kepahlawananmu.",
@@ -2892,7 +2892,7 @@
     }
   },
   "48": {
-    "text": "Di antara bukit-bukit pasir Lembah Para Raja, sebuah menara batu mencuat dari pasir: makam salah satu raja kuno. Konon dia bersemayam di sana bersama sebuah artefak yang membuat pemiliknya kaya dan berkuasa. Para bangsawan Lembah, yang mengaku keturunannya, membayar seorang ksatria untuk menjaga pintunya. Berdiri tegak di depan pintu, berzirah di bawah terik matahari, dia tidak membalas salammu.",
+    "text": "Kamu berjalan menuju sebuah menara batu yang mencuat dari pasir, di antara bukit-bukit pasir Lembah Para Raja: makam salah satu raja kuno. Konon dia bersemayam di sana bersama sebuah artefak yang membuat pemiliknya kaya dan berkuasa. Para bangsawan Lembah, yang mengaku keturunannya, membayar seorang ksatria untuk menjaga pintunya. Berdiri tegak di depan pintu, berzirah di bawah terik matahari, dia tidak membalas salammu.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -2969,7 +2969,7 @@
     }
   },
   "49": {
-    "text": "Saat air surut, di pasir halus Pantai Penjaga, seekor kelomang besar terbalik telentang, jauh dari air. Cangkang siput yang dipakainya tampak terlalu berat: ia tidak bisa membalikkan badan, dan kaki-kakinya menggapai-gapai udara.",
+    "text": "Air sedang surut dan kamu menyusuri Pantai Penjaga, ketika sesuatu bergerak-gerak di pasir halus, jauh dari air: seekor kelomang besar yang terbalik telentang. Cangkang siput yang dipakainya tampak terlalu berat: ia tidak bisa membalikkan badan, dan kaki-kakinya menggapai-gapai udara.",
     "possibilities": {
       "eatIt": {
         "text": "Santap kelomang itu.",
@@ -3035,7 +3035,7 @@
     }
   },
   "5": {
-    "text": "Di Jalan Pedesaan, jalan kecil yang menghubungkan Mergagnan dengan daerah pedalaman, para kusir gerobak membangun sebuah pancuran untuk kuda-kuda mereka. Air mata air keluar dari kepala kuda batu yang sudah aus dan jatuh ke bak panjang berlumut. Di dasarnya berkilau koin-koin yang dilempar para pengelana demi keberuntungan.",
+    "text": "Gemericik air membuatmu menoleh di Jalan Pedesaan, tak jauh dari Mergagnan: di tepi jalan, para kusir gerobak membangun sebuah pancuran untuk kuda-kuda mereka. Air mata air keluar dari kepala kuda batu yang sudah aus dan jatuh ke bak panjang berlumut. Di dasarnya berkilau koin-koin yang dilempar para pengelana demi keberuntungan.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3172,7 +3172,7 @@
     }
   },
   "51": {
-    "text": "Di kaki Gunung Célestrum, padang semanggi yang bertabur bongkahan batu runtuhan membentang sampai ke tebing. Dari sana, tangga yang dipahat langsung pada batu mendaki berkelok-kelok di sepanjang lereng: anak tangganya tertutup lumut, dan tepinya tajam. Jauh di atas, tangga itu berakhir di mulut salah satu gua gunung yang dasarnya tak pernah ditemukan siapa pun.",
+    "text": "Kamu melintasi padang semanggi di kaki Gunung Célestrum, di antara bongkahan batu yang runtuh dari atas. Di ujungnya, menempel pada tebing, tangga yang dipahat langsung pada batu mendaki berkelok-kelok di sepanjang lereng: anak tangganya tertutup lumut, dan tepinya tajam. Jauh di atas, tangga itu berakhir di mulut salah satu gua gunung yang dasarnya tak pernah ditemukan siapa pun.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3241,7 +3241,7 @@
     }
   },
   "52": {
-    "text": "Di Boug-Coton, di kaki pohon ek tua yang berdiri di padang rumput di belakang Penginapan Sang Tuan, segerombolan anak sedang berebut mahkota jerami dengan adu pedang kayu. Anak yang paling tua memegang busur berburu kecil, dan seikat jerami menjadi sasaran mereka. Ibu-ibu mereka mencuci linen penginapan di tempat cuci umum di dekatnya. Melihatmu lewat, anak-anak itu berlari menghampiri dan memohon agar kamu bermain dengan mereka.",
+    "text": "Teriakan anak-anak terdengar dari padang rumput di belakang Penginapan Sang Tuan, di Boug-Coton. Di kaki sebuah pohon ek tua, segerombolan anak sedang berebut mahkota jerami dengan adu pedang kayu. Anak yang paling tua memegang busur berburu kecil, dan seikat jerami menjadi sasaran mereka. Ibu-ibu mereka mencuci linen penginapan di tempat cuci umum di dekatnya. Melihatmu lewat, anak-anak itu berlari menghampiri dan memohon agar kamu bermain dengan mereka.",
     "possibilities": {
       "deny": {
         "text": "Tolak dan berlalu.",
@@ -3325,7 +3325,7 @@
     }
   },
   "53": {
-    "text": "Di dekat pantai Danau Fatamorgana, tempat keluarga-keluarga berenang, seorang pria melambaikan tangan kepadamu. Kamu menghampirinya: duduk di rumput, kelelahan, dengan pergelangan kaki bengkak, dia memperkenalkan diri sebagai kurir. Dia memohon agar kamu mengantarkan paketnya sebelum malam ke sebuah rumah terpencil di balik rumpun gelagah, berlawanan arah dengan pantai. Dia menjanjikan upah antarnya untukmu.",
+    "text": "Seorang pria melambaikan tangan kepadamu di dekat pantai Danau Fatamorgana, tempat keluarga-keluarga berenang. Kamu menghampirinya: duduk di rumput, kelelahan, dengan pergelangan kaki bengkak, dia memperkenalkan diri sebagai kurir. Dia memohon agar kamu mengantarkan paketnya sebelum malam ke sebuah rumah terpencil di balik rumpun gelagah, berlawanan arah dengan pantai. Dia menjanjikan upah antarnya untukmu.",
     "possibilities": {
       "accept": {
         "text": "Antarkan paketnya.",
@@ -3388,7 +3388,7 @@
     }
   },
   "54": {
-    "text": "Di alun-alun Boug-Coton, di depan Penginapan Sang Tuan, orang banyak mengerumuni arena tempat sebuah duel akan dimulai. Tuan desa dan tetangganya memperebutkan penginapan itu: di setiap duel, jagoan merekalah yang menentukan siapa yang berhak atas pemasukannya sampai pertarungan berikutnya. Jagoan si tetangga, seorang ksatria asing yang dibayar sangat mahal, hampir selalu menang, sementara Boug-Coton cuma punya seorang tukang giling untuk menghadapinya.",
+    "text": "Sebuah duel akan dimulai di alun-alun Boug-Coton, di depan Penginapan Sang Tuan, dan orang banyak sudah mengerumuni arenanya. Tuan desa dan tetangganya memperebutkan penginapan itu: di setiap duel, jagoan merekalah yang menentukan siapa yang berhak atas pemasukannya sampai pertarungan berikutnya. Jagoan si tetangga, seorang ksatria asing yang dibayar sangat mahal, hampir selalu menang, sementara Boug-Coton cuma punya seorang tukang giling untuk menghadapinya.",
     "possibilities": {
       "bet": {
         "text": "Buka taruhan.",
@@ -3484,7 +3484,7 @@
     }
   },
   "55": {
-    "text": "Di Jalan Serigala, jalan setapaknya diapit tepian licin Sungai Gaduh dan tebing tanah yang digerogoti banjir di kaki pohon-pohon beech tua. Salah satunya tumbang melintang di jalan, pucuknya menggantung di atas air, dan hanya sebatang akar besar yang setengah tercabut masih menahannya di tebing. Terbaring rata di tanah, batangnya yang licin dan basah setinggi dadamu.",
+    "text": "Sebatang pohon beech tua yang tumbang mengadangmu di Jalan Serigala, di tempat jalan setapaknya diapit tepian licin Sungai Gaduh dan tebing tanah berhutan yang digerogoti banjir. Pucuknya menggantung di atas air, dan hanya sebatang akar besar yang setengah tercabut masih menahannya di tebing. Terbaring rata di tanah, batangnya yang licin dan basah setinggi dadamu.",
     "possibilities": {
       "climb": {
         "text": "Panjat batang pohonnya.",
@@ -3761,7 +3761,7 @@
     }
   },
   "6": {
-    "text": "Di tempat Hutan Célestrum mendaki lereng Gunung Célestrum, kamu berhenti untuk makan di mulut sebuah gua, dekat api kecil. Di belakangmu, sebuah lorong menembus ke bawah gunung, ke dalam kegelapan. Makananmu hampir habis, tetapi tempat ini begitu tenang sampai kamu enggan berangkat lagi.",
+    "text": "Kamu berhenti untuk makan di mulut sebuah gua, dekat api kecil, di tempat Hutan Célestrum mendaki lereng gunung. Di belakangmu, sebuah lorong menembus ke bawah gunung, ke dalam kegelapan. Makananmu hampir habis, tetapi tempat ini begitu tenang sampai kamu enggan berangkat lagi.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -3885,7 +3885,7 @@
     }
   },
   "62": {
-    "text": "Di tepi jalan yang melintasi dataran kosong Hamparan, seorang petani memanggilmu dari pagar pertaniannya. Padang rumput, kebun anggur kecil, dan ladang gandum mengelilingi rumahnya. Dengan wajah muram, dia menjelaskan bahwa dia kehilangan garpu jerami kesayangannya, yang gagangnya sudah licin dimakan tahun: pagi ini dia bekerja di mana-mana dan tidak ingat lagi di mana meletakkannya. Dia menjanjikan imbalan yang bagus.",
+    "text": "Seorang petani memanggilmu dari pagar pertaniannya, di tepi jalan yang melintasi dataran kosong Hamparan. Padang rumput, kebun anggur kecil, dan ladang gandum mengelilingi rumahnya. Dengan wajah muram, dia menjelaskan bahwa dia kehilangan garpu jerami kesayangannya, yang gagangnya sudah licin dimakan tahun: pagi ini dia bekerja di mana-mana dan tidak ingat lagi di mana meletakkannya. Dia menjanjikan imbalan yang bagus.",
     "possibilities": {
       "deny": {
         "text": "Tolak membantu petani.",
@@ -3963,7 +3963,7 @@
     }
   },
   "63": {
-    "text": "Di Boug-Coton, tak jauh dari Penginapan Sang Tuan, penduduk desa berbisik-bisik: setiap malam, sosok-sosok berjubah hitam turun ke ruang bawah tanah sebuah lumbung tua, dan terdengar jeritan aneh dari sana. Katanya mereka mempersembahkan korban kepada iblis, dan hanya sedikit tetangga yang berani melihat. Malam ini pun, cahaya merembes dari bawah pintu lumbung.",
+    "text": "Malam ini, orang berbisik-bisik di sekitar Penginapan Sang Tuan, di Boug-Coton. Setiap malam, sosok-sosok berjubah hitam turun ke ruang bawah tanah sebuah lumbung tua di dekat situ, dan terdengar jeritan aneh dari sana. Katanya mereka mempersembahkan korban kepada iblis, dan hanya sedikit tetangga yang berani melihat. Saat ini juga, cahaya merembes dari bawah pintu lumbung.",
     "possibilities": {
       "faceThem": {
         "text": "Hadapi sosok-sosok itu.",
@@ -4419,7 +4419,7 @@
     }
   },
   "69": {
-    "text": "Di Hutan Pak Tua, seorang perempuan bergegas menghampirimu di antara pepohonan. Rambut panjangnya sewarna buih laut, gaun peraknya berkilauan dengan batu safir kecil, dan dia memegang tongkat dari kayu hawthorn. Dia mengaku bernama Donia dan seorang peri, lalu menawarkan untuk memberkatimu demi perjuanganmu merebut Mahkota. Kamu hanya setengah percaya, tetapi tongkatnya tampak kokoh: lebih baik jangan menyinggung perasaannya.",
+    "text": "Seorang perempuan bergegas menghampirimu di antara pepohonan Hutan Pak Tua. Rambut panjangnya sewarna buih laut, gaun peraknya berkilauan dengan batu safir kecil, dan dia memegang tongkat dari kayu hawthorn. Dia mengaku bernama Donia dan seorang peri, lalu menawarkan untuk memberkatimu demi perjuanganmu merebut Mahkota. Kamu hanya setengah percaya, tetapi tongkatnya tampak kokoh: lebih baik jangan menyinggung perasaannya.",
     "possibilities": {
       "accept": {
         "text": "Terima tawarannya.",
@@ -4469,7 +4469,7 @@
     }
   },
   "7": {
-    "text": "Di antara reruntuhan Ville Forte, jauh dari segelintir petani yang masih tinggal di sana, sebuah rumah batu masih berdiri. Atapnya masih kokoh, tetapi daun jendelanya tertutup dan pintunya terkunci rapat. Tak ada asap dari cerobongnya, tak ada suara dari dalam: rumah itu tampak ditinggalkan.",
+    "text": "Setelah menjauh dari segelintir rumah yang masih dihuni di Ville Forte, kamu hanya menjumpai reruntuhan. Namun, sebuah rumah batu masih berdiri. Atapnya masih kokoh, tetapi daun jendelanya tertutup dan pintunya terkunci rapat. Tak ada asap dari cerobongnya, tak ada suara dari dalam: rumah itu tampak ditinggalkan.",
     "possibilities": {
       "check": {
         "text": "Periksa rumahnya.",
@@ -4520,7 +4520,7 @@
     }
   },
   "70": {
-    "text": "Di pantai Bukit Pasir, angin kering dari Lembah Para Raja menerbangkan pasir. Badai sedang terbentuk, jenis badai yang kadang menyingkap pintu masuk makam raja kuno. Kebetulan kakimu tersandung pintu tingkap dari papan-papan tua. Kamu mengangkatnya: anak tangga batu turun menuju lorong tempat beberapa lampu minyak menyala. Seseorang sudah mendahuluimu.",
+    "text": "Badai sedang terbentuk di pantai Bukit Pasir, tempat angin kering dari Lembah Para Raja sudah menerbangkan pasir. Di sini, badai kadang menyingkap pintu masuk makam raja kuno. Kebetulan kakimu tersandung pintu tingkap dari papan-papan tua. Kamu mengangkatnya: anak tangga batu turun menuju lorong tempat beberapa lampu minyak menyala. Seseorang sudah mendahuluimu.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4605,7 +4605,7 @@
     }
   },
   "71": {
-    "text": "Di antara bukit-bukit pasir Lembah Para Raja, dua makam yang setengah terkubur menjulang di atas sebuah oasis kecil. Kamu membungkuk untuk minum dari parit berpasir yang dialiri seutas air. Sebuah tawa mengagetkanmu. Seorang lelaki tua berjanggut dengan tudung lebar memperkenalkan diri: Xirtex. Dia menawarimu menginap di tendanya di tepi air, sampai tenagamu pulih dan kamu sempat menceritakan perjalananmu.",
+    "text": "Akhirnya kamu tiba di sebuah oasis kecil di antara bukit-bukit pasir Lembah Para Raja, dengan dua makam setengah terkubur yang menjulang di atasnya. Kamu membungkuk untuk minum dari parit berpasir yang dialiri seutas air. Sebuah tawa mengagetkanmu. Seorang lelaki tua berjanggut dengan tudung lebar memperkenalkan diri: Xirtex. Dia menawarimu menginap di tendanya di tepi air, sampai tenagamu pulih dan kamu sempat menceritakan perjalananmu.",
     "possibilities": {
       "accept": {
         "text": "Terima ajakannya.",
@@ -4668,7 +4668,7 @@
     }
   },
   "72": {
-    "text": "Di kaki tembok Claire de Ville, orang banyak menonton turnamen yang diadakan Tuan Gauvain setiap hari. Kota melarang duel di jalanannya: para petualang yang singgah mengadu kemampuan di sini, di bawah pengawasan juri. Di tribun, orang menyoraki pemanah, penombak berkuda, petarung, dan penyair. Terbawa semangat, kamu pergi mendaftar. Seorang juri bertanya lomba mana yang kamu pilih.",
+    "text": "Riuh sorak-sorai menarikmu ke kaki tembok Claire de Ville, tempat turnamen Tuan Gauvain berlangsung, seperti setiap hari. Kota melarang duel di jalanannya: para petualang yang singgah mengadu kemampuan di sini, di bawah pengawasan juri. Di tribun, orang menyoraki pemanah, penombak berkuda, petarung, dan penyair. Terbawa semangat, kamu pergi mendaftar. Seorang juri bertanya lomba mana yang kamu pilih.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4786,7 +4786,7 @@
     }
   },
   "73": {
-    "text": "Di Jalan Keajaiban, di antara dua lapak pasar, kamu tiba di belakang orang-orang yang berdesakan membentuk setengah lingkaran mengelilingi seorang lelaki gempal yang dijejalkan ke dalam setelan merah, dengan celana dalam biru dipakai di luarnya. Pengakuannya sih pawang binatang buas; dia melecutkan cambuk, dan dua anak harimau yang tidak lebih besar dari kucing melompat dari satu bangku ke bangku lain. Kereta karavannya terparkir di belakangnya.",
+    "text": "Lecutan cambuk terdengar di antara dua lapak di Jalan Keajaiban. Kamu tiba di belakang orang-orang yang berdesakan membentuk setengah lingkaran mengelilingi seorang lelaki gempal yang dijejalkan ke dalam setelan merah, dengan celana dalam biru dipakai di luarnya. Pengakuannya sih pawang binatang buas; dia melecutkan cambuknya sekali lagi, dan dua anak harimau yang tidak lebih besar dari kucing melompat dari satu bangku ke bangku lain. Kereta karavannya terparkir di belakangnya.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -4919,7 +4919,7 @@
     }
   },
   "75": {
-    "text": "Di Pantai Penjaga, jauh dari pelabuhan Mergagnan, sebuah kapal berlayar hitam penuh tambalan ditambatkan pada karang. Orang-orang di sana bernyanyi sekeras-kerasnya. Sebuah titian menurun ke batu karang yang datar. Di geladak, seorang lelaki bertopi tricorn lebar, tentu sang kapten, memberimu isyarat untuk naik.",
+    "text": "Orang-orang bernyanyi sekeras-kerasnya di atas sebuah kapal berlayar hitam penuh tambalan, yang ditambatkan pada karang Pantai Penjaga, jauh dari pelabuhan Mergagnan. Sebuah titian menurun ke batu karang yang datar. Di geladak, seorang lelaki bertopi tricorn lebar, tentu sang kapten, memberimu isyarat untuk naik.",
     "possibilities": {
       "accept": {
         "text": "Terima ajakannya.",
@@ -5174,7 +5174,7 @@
     }
   },
   "79": {
-    "text": "Di Jalan Menanjak, denting lonceng-lonceng kecil terdengar mendekat di antara kelokan. Tak lama kemudian, kawanan besar kambing membanjiri jalan di sekelilingmu, digiring seorang gembala dan dua anjingnya. Hewan-hewan itu melangkah santai memenuhi seluruh lebar jalan, dan beberapa memanjat batu-batu di tepi jalan untuk merumput di semak, tak menghiraukan panggilan sang gembala.",
+    "text": "Denting lonceng-lonceng kecil terdengar mendekat di antara kelokan Jalan Menanjak. Tak lama kemudian, kawanan besar kambing membanjiri jalan di sekelilingmu, digiring seorang gembala dan dua anjingnya. Hewan-hewan itu melangkah santai memenuhi seluruh lebar jalan, dan beberapa memanjat batu-batu di tepi jalan untuk merumput di semak, tak menghiraukan panggilan sang gembala.",
     "possibilities": {
       "ask": {
         "text": "Mengobrol dengan sang gembala.",
@@ -5268,7 +5268,7 @@
     }
   },
   "8": {
-    "text": "Di Gunung Célestrum, jalan setapak menuju celah gunung ternyata lebih curam dari perkiraan: jalan itu lenyap di timbunan batu longsor, tempat setiap langkah membuat batu menggelinding, dan kamu baru separuh jalan. Di sebelah kananmu, pohon-pohon cemara Hutan Célestrum menjulang hampir sampai ke celah, dan bunyi kapak bergema di sana. Jauh di utara, di balik hutan, terbentang dataran kosong Hamparan.",
+    "text": "Kamu mendaki menuju celah Gunung Célestrum, dan jalan setapaknya ternyata lebih curam dari perkiraan: jalan itu lenyap di timbunan batu longsor, tempat setiap langkah membuat batu menggelinding, dan kamu baru separuh jalan. Di sebelah kananmu, pohon-pohon cemara Hutan Célestrum menjulang hampir sampai ke celah, dan bunyi kapak bergema di sana. Jauh di utara, di balik hutan, terbentang dataran kosong Hamparan.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -5455,7 +5455,7 @@
     }
   },
   "82": {
-    "text": "Di Pelataran Kastel, saat menyusuri tembok yang mengelilingi kota kerajaan, kamu melihat retakan yang turun sampai ke sebuah lubang di permukaan jalan, cukup lebar untuk dilewati orang. Batu-batu baru dan gumpalan adukan semen berserakan di kaki tembok: lubang ini sudah pernah ditutup, dan seseorang membukanya lagi. Di kejauhan, para penjaga memeriksa orang yang lewat di gerbang besar.",
+    "text": "Saat menyusuri tembok kota kerajaan di Pelataran Kastel, kamu melihat retakan yang turun sampai ke sebuah lubang di permukaan jalan, cukup lebar untuk dilewati orang. Batu-batu baru dan gumpalan adukan semen berserakan di kaki tembok: lubang ini sudah pernah ditutup, dan seseorang membukanya lagi. Di kejauhan, para penjaga memeriksa orang yang lewat di gerbang besar.",
     "possibilities": {
       "alertGuards": {
         "text": "Lapor kepada penjaga.",
@@ -5547,7 +5547,7 @@
     }
   },
   "9": {
-    "text": "Di tengah ladang gandum di Buaian, tak jauh dari jalan besar yang melintasi dataran, seorang petani membongkar tumpukan jeraminya sambil mengumpat. Ia kehilangan garpu jeraminya, dan panen tidak bisa menunggu. Melihatmu lewat, ia menatapmu dengan penuh harap.",
+    "text": "Suara umpatan terdengar dari sebuah ladang gandum, tak jauh dari jalan besar Buaian: seorang petani sedang membongkar tumpukan jeraminya di sana. Ia kehilangan garpu jeraminya, dan panen tidak bisa menunggu. Melihatmu lewat, ia menatapmu dengan penuh harap.",
     "possibilities": {
       "help": {
         "text": "Cari garpu jerami.",
@@ -5657,7 +5657,7 @@
     }
   },
   "84": {
-    "text": "Di kaki jembatan batu, di dermaga Sungai Kepiting yang riuh, para kuli mengisi keranjang gendong mereka untuk para penjual ikan di Claire de Ville. Bertengger di atas peti terbalik, seorang pria gempal berjanggut merah berkoar kepada orang yang lewat: satu cawan rum untuk setiap kepiting yang ditangkap dengan tali pancing, dan sebuah kejutan untuk siapa pun yang mengangkat yang paling besar. Para pemancing sudah menurunkan talinya ke air.",
+    "text": "Sebuah suara mengalahkan hiruk-pikuk dermaga Sungai Kepiting, di kaki jembatan batu, tempat para kuli mengisi keranjang gendong mereka untuk Claire de Ville. Bertengger di atas peti terbalik, seorang pria gempal berjanggut merah berkoar kepada orang yang lewat: satu cawan rum untuk setiap kepiting yang ditangkap dengan tali pancing, dan sebuah kejutan untuk siapa pun yang mengangkat yang paling besar. Para pemancing sudah menurunkan talinya ke air.",
     "possibilities": {
       "cheat": {
         "text": "Curang diam-diam.",
@@ -5800,7 +5800,7 @@
     }
   },
   "86": {
-    "text": "Di tepi terpencil Danau Fatamorgana, jauh dari pantai tempat para keluarga berkumpul, kamu tiba di sebuah tanah lapang yang sunyi. Tanpa embusan angin sedikit pun, pantulan di danau bergetar dan terus berubah. Rumput aneh berdaun pucat tumbuh di tepi air. Sebuah perahu kecil tertambat di ujung dermaga tua yang hilang dalam kabut, dan sebuah pondok terbengkalai miring di tepi alang-alang.",
+    "text": "Jauh dari pantai Danau Fatamorgana tempat para keluarga berkumpul, kamu tiba di sebuah tanah lapang yang sunyi, di tepian yang terpencil. Tanpa embusan angin sedikit pun, pantulan di danau bergetar dan terus berubah. Rumput aneh berdaun pucat tumbuh di tepi air. Sebuah perahu kecil tertambat di ujung dermaga tua yang hilang dalam kabut, dan sebuah pondok terbengkalai miring di tepi alang-alang.",
     "possibilities": {
       "boat": {
         "text": "Pinjam perahu kecilnya.",
@@ -5900,7 +5900,7 @@
     }
   },
   "87": {
-    "text": "Di sini, Jalan Menanjak tinggal jalan setapak kasar yang berkelok di antara bebatuan, di bawah langit kelabu. Di sebuah tikungan, sebuah menara pengawas tua berdiri sendirian di atas batu yang menjulang di atas jalan. Satu bagian dindingnya sudah runtuh, tetapi pintu yang menganga memperlihatkan tangga batu yang masih naik ke lantai atas. Seberkas sinar menembus awan: di atas sana, sebuah kilauan menyilaukanmu sesaat.",
+    "text": "Kamu berjalan di bawah langit kelabu di Jalan Menanjak, yang di sini tinggal jalan setapak kasar di antara bebatuan. Di sebuah tikungan, sebuah menara pengawas tua berdiri sendirian di atas batu yang menjulang di atas jalan. Satu bagian dindingnya sudah runtuh, tetapi pintu yang menganga memperlihatkan tangga batu yang masih naik ke lantai atas. Seberkas sinar menembus awan: di atas sana, sebuah kilauan menyilaukanmu sesaat.",
     "possibilities": {
       "climb": {
         "text": "Naik ke lantai atas.",
@@ -5970,7 +5970,7 @@
     }
   },
   "88": {
-    "text": "Di jalur yang melintasi Lembah Para Raja, kamu maju dengan susah payah di pasir membara, syal diikat rapat menutupi wajah dari angin panas penuh debu. Kamu berlutut untuk mengambil napas di antara bongkahan batu setengah terkubur dari sebuah makam yang runtuh. Di bawah bongkahan terdekat, ada yang bergerak: seekor kalajengking hitam sebesar kepalan tangan keluar perlahan dengan ekor tegak.",
+    "text": "Kamu maju dengan susah payah di pasir membara, di jalur yang melintasi Lembah Para Raja, syal diikat rapat menutupi wajah dari angin panas penuh debu. Kamu berlutut untuk mengambil napas di antara bongkahan batu setengah terkubur dari sebuah makam yang runtuh. Di bawah bongkahan terdekat, ada yang bergerak: seekor kalajengking hitam sebesar kepalan tangan keluar perlahan dengan ekor tegak.",
     "possibilities": {
       "capture": {
         "text": "Tangkap kalajengkingnya.",
@@ -6036,7 +6036,7 @@
     }
   },
   "89": {
-    "text": "Di Pelataran Kastel, lapangan berbatu yang menuju gerbang kerajaan penuh sesak oleh orang. Para pembawa pesan menerobos di antara orang yang lalu-lalang. Tiba-tiba, seorang prajurit berteriak agar kerumunan membuka jalan: Garda mengawal kereta kerajaan.",
+    "text": "Kamu berdesak-desakan di lapangan berbatu Pelataran Kastel yang penuh sesak oleh orang, tempat para pembawa pesan menerobos menuju gerbang kerajaan. Tiba-tiba, seorang prajurit berteriak agar kerumunan membuka jalan: Garda mengawal kereta kerajaan.",
     "possibilities": {
       "stepAside": {
         "text": "Menepi dari jalan.",
@@ -6104,7 +6104,7 @@
     }
   },
   "90": {
-    "text": "Di sebuah pertanian di Buaian, akhir panen setiap tahun membawa kembali pertengkaran yang sama soal seekor kalkun yang sangat besar dan sangat angkuh: Gros-Léon bagi sebagian orang, Dindonus Maximus bagi yang lain. Separuh dusun ingin memanggangnya dan mengacung-acungkan wajan, separuh lainnya membelanya dengan papan protes. Seorang petani menarik lengan bajumu: kamu yang harus memutuskan.",
+    "text": "Seorang petani Buaian menarik lengan bajumu dan menyeretmu ke pertaniannya: harus ada yang memutuskan. Akhir panen setiap tahun membawa kembali pertengkaran yang sama soal seekor kalkun yang sangat besar dan sangat angkuh: Gros-Léon bagi sebagian orang, Dindonus Maximus bagi yang lain. Separuh dusun ingin memanggangnya dan mengacung-acungkan wajan, separuh lainnya membelanya dengan papan protes.",
     "possibilities": {
       "protect": {
         "text": "Lindungi kalkunnya.",
@@ -6152,9 +6152,9 @@
     }
   },
   "91": {
-    "text": "Di Sungai Gaduh, hujan telah membuat arus membesar. Di penyeberangan dangkal berkerikil tempat kamu berniat menyeberang, seutas tali terentang di antara dua pancang menghalangi jalan masuk, dan segerombolan perampok dari Hutan Melolong berjaga. Duduk di atas batu pipih, pemimpin mereka menagih uang lewat dari setiap pengelana, seperti setiap kali air naik.",
+    "text": "Kamu berniat menyeberangi Sungai Gaduh lewat penyeberangan dangkal berkerikil, tetapi hujan telah membuat arus membesar. Seutas tali yang terentang di antara dua pancang menghalangi jalan masuk ke penyeberangan itu, dan segerombolan perampok dari Hutan Melolong berjaga. Duduk di atas batu pipih, pemimpin mereka menagih uang lewat dari setiap pengelana, seperti setiap kali air naik.",
     "introVariants": {
-      "knottedRope": "Di Sungai Gaduh, hujan telah membuat arus membesar. Di penyeberangan dangkal berkerikil tempat kamu berniat menyeberang, seutas tali terentang di antara dua pancang menghalangi jalan masuk, dan segerombolan perampok dari Hutan Melolong berjaga. Duduk di atas batu pipih, pemimpin mereka menagih uang lewat dari setiap pengelana, seperti setiap kali air naik. Di tengahnya, tali itu punya simpul besar, di tempat kamu dulu memutuskannya."
+      "knottedRope": "Kamu berniat menyeberangi Sungai Gaduh lewat penyeberangan dangkal berkerikil, tetapi hujan telah membuat arus membesar. Seutas tali yang terentang di antara dua pancang menghalangi jalan masuk ke penyeberangan itu, dan segerombolan perampok dari Hutan Melolong berjaga. Duduk di atas batu pipih, pemimpin mereka menagih uang lewat dari setiap pengelana, seperti setiap kali air naik. Di tengahnya, tali itu punya simpul besar, di tempat kamu dulu memutuskannya."
     },
     "possibilities": {
       "end": {
@@ -6227,7 +6227,7 @@
     }
   },
   "92": {
-    "text": "Di Ville Forte, kamu mendorong pintu Cawan Berdarah, yang udaranya berbau bir dan tembakau. Di antara trofi monster yang memenuhi dinding, sebuah kepala troll bertakhta di atas meja bar. Dua pemburu tua berebut kehormatan sebagai penakluk binatang itu, pertengkaran yang sudah sangat dikenal para pelanggan. Suara makin meninggi, sebuah bangku melayang melintasi ruangan, dan perkelahian menjalar ke seluruh ruang.",
+    "text": "Udara berbau bir dan tembakau saat kamu mendorong pintu Cawan Berdarah, di Ville Forte. Di antara trofi monster yang memenuhi dinding, sebuah kepala troll bertakhta di atas meja bar. Dua pemburu tua berebut kehormatan sebagai penakluk binatang itu, pertengkaran yang sudah sangat dikenal para pelanggan. Suara makin meninggi, sebuah bangku melayang melintasi ruangan, dan perkelahian menjalar ke seluruh ruang.",
     "possibilities": {
       "join": {
         "text": "Ikut berkelahi.",
@@ -6313,9 +6313,9 @@
     }
   },
   "93": {
-    "text": "Di alun-alun Claire de Ville, di seberang Bursa, seorang penyair muda sedang menyetel kecapinya di tengah orang yang lalu-lalang. Dengan bayaran beberapa koin, dia menggubah kisah para pengelana menjadi lagu, dan orang-orang senang berhenti untuk menilai apakah pahlawan dalam lagu mirip dengan orang yang membayar. Dia melihatmu dan menawarimu menjadi pahlawannya yang berikut.",
+    "text": "Beberapa petikan kecapi membuatmu menoleh di alun-alun Claire de Ville. Di seberang Bursa, seorang penyair muda sedang menyetel alat musiknya di tengah orang yang lalu-lalang. Dengan bayaran beberapa koin, dia menggubah kisah para pengelana menjadi lagu, dan orang-orang senang berhenti untuk menilai apakah pahlawan dalam lagu mirip dengan orang yang membayar. Dia melihatmu dan menawarimu menjadi pahlawannya yang berikut.",
     "introVariants": {
-      "ballad": "Di alun-alun Claire de Ville, di seberang Bursa, seorang penyair muda sedang menyetel kecapinya di tengah orang yang lalu-lalang. Dengan bayaran beberapa koin, dia menggubah kisah para pengelana menjadi lagu, dan orang-orang senang berhenti untuk menilai apakah pahlawan dalam lagu mirip dengan orang yang membayar. Dia mengenalimu dan bersiap melantunkan balada yang pernah kamu diktekan kepadanya."
+      "ballad": "Beberapa petikan kecapi membuatmu menoleh di alun-alun Claire de Ville. Di seberang Bursa, seorang penyair muda sedang menyetel alat musiknya di tengah orang yang lalu-lalang. Dengan bayaran beberapa koin, dia menggubah kisah para pengelana menjadi lagu, dan orang-orang senang berhenti untuk menilai apakah pahlawan dalam lagu mirip dengan orang yang membayar. Dia mengenalimu dan bersiap melantunkan balada yang pernah kamu diktekan kepadanya."
     },
     "possibilities": {
       "pay": {
@@ -6383,7 +6383,7 @@
     }
   },
   "94": {
-    "text": "Di Jalan Serigala, jalan setapaknya menyusuri Sungai Gaduh di kaki tebing landai yang ditumbuhi pohon beech. Sebuah lolongan terdengar dari belakangmu, satu lagi menyahut di depan. Bayangan-bayangan kelabu menyelinap di antara batang pohon: kawanan yang tinggal di liang-liang tebing itu sudah mengepungmu, dan mereka mendesakmu selangkah demi selangkah ke tepi sungai yang licin, tempat air bergemuruh.",
+    "text": "Sebuah lolongan terdengar dari belakangmu di Jalan Serigala, dan satu lagi menyahut di depan. Di sini, jalan setapaknya menyusuri Sungai Gaduh, di kaki tebing landai yang ditumbuhi pohon beech. Bayangan-bayangan kelabu menyelinap di antara batang pohon: kawanan yang tinggal di liang-liang tebing itu sudah mengepungmu, dan mereka mendesakmu selangkah demi selangkah ke tepi sungai yang licin, tempat air bergemuruh.",
     "possibilities": {
       "face": {
         "text": "Hadapi kawanan.",
@@ -6531,7 +6531,7 @@
     }
   },
   "97": {
-    "text": "Di Jalan Raya, seorang ksatria berzirah hitam menunggu di atas pelana, di tengah batu-batu jalan tua yang sompel, di dekat beberapa reruntuhan, seperti yang dilakukannya pada hari-hari tertentu. Perisai hitamnya, tanpa lambang, tergantung pada sebatang tombak tua yang patah dan tertancap di tepi jalan: siapa pun yang memukulnya berarti menantangnya berduel. Di belakangnya, sebuah pohon mati menyandang sekitar sepuluh perisai penyok, milik para lawan yang telah dikalahkannya.",
+    "text": "Kamu memperlambat langkah: seorang ksatria berzirah hitam menunggu di atas pelana, di atas batu-batu jalan tua yang sompel di Jalan Raya, di dekat beberapa reruntuhan, seperti yang dilakukannya pada hari-hari tertentu. Perisai hitamnya, tanpa lambang, tergantung pada sebatang tombak yang patah dan tertancap di tepi jalan: siapa pun yang memukulnya berarti menantangnya berduel. Di belakangnya, sebuah pohon mati menyandang sekitar sepuluh perisai penyok, milik para lawan yang telah dikalahkannya.",
     "possibilities": {
       "strike": {
         "text": "Pukul perisainya.",
