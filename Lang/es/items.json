@@ -1,7 +1,7 @@
 {
   "armorsFieldName": "Armadura/Escudo:",
   "stat": "{{value}}",
-  "statNerf": "~~{{oldDisplay}}~~ {{max}}",
+  "statNerf": "{{max}} ({emote:unitValues.heldBack} {{fullDisplay}})",
   "armor_one": "Armadura",
   "armor_other": "Armaduras",
   "attack": "{emote:unitValues.attack} {{value, number}}",

@@ -35,6 +35,15 @@ const RECEIVED_AFFECTION_SHARES: Partial<Record<string, keyof FightAffectionShar
 	energy: "energy"
 };
 
+/**
+ * Whether a history item tells the effect of an alteration on the fighter suffering it
+ * @param packet
+ */
+function isAlterationItem(packet: CommandFightHistoryItemPacket): boolean {
+	return Object.values(FightAlterationState)
+		.includes(packet.status as FightAlterationState);
+}
+
 export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<CommandFightHistoryItemPacket> {
 	private usernamesCachePlayer = new Map<string, string>();
 
@@ -164,19 +173,21 @@ export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<Comm
 	}
 
 	private manageSideEffects(packet: CommandFightHistoryItemPacket, lng: Language): string {
+		// An alteration hurts the fighter suffering it, not its opponent
+		const target = isAlterationItem(packet) ? "self" : "opponent";
 		let sideEffectString = "";
-		Object.entries(packet.fightActionEffectDealt!)
+		Object.entries(packet.fightActionEffectDealt ?? {})
 			.forEach(([key, value]) => {
 				if (typeof value === "number") {
 					const operator = value >= 0 ? FightConstants.OPERATOR.PLUS : FightConstants.OPERATOR.MINUS;
-					sideEffectString += i18n.t(`commands:fight.actions.fightActionEffects.opponent.${key}`, {
+					sideEffectString += i18n.t(`commands:fight.actions.fightActionEffects.${target}.${key}`, {
 						lng,
 						operator,
 						amount: Math.abs(value)
 					}) + this.formatAffectionShare(packet, DEALT_AFFECTION_SHARES[key], lng);
 				}
 				else if (value) {
-					sideEffectString += i18n.t(`commands:fight.actions.fightActionEffects.opponent.${key}`, {
+					sideEffectString += i18n.t(`commands:fight.actions.fightActionEffects.${target}.${key}`, {
 						lng,
 						effect: i18n.t(`models:fight_actions.${value}.name`, { lng })
 					});
@@ -187,9 +198,7 @@ export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<Comm
 
 	private manageMainMessage(packet: CommandFightHistoryItemPacket, lng: Language): string {
 		if (
-			packet.status
-			&& Object.values(FightAlterationState)
-				.includes(packet.status as FightAlterationState)
+			isAlterationItem(packet)
 			|| Object.values(PetAssistanceState)
 				.includes(packet.status as PetAssistanceState)
 		) {
@@ -239,7 +248,7 @@ export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<Comm
 
 	private manageReceivedEffects(packet: CommandFightHistoryItemPacket, lng: Language): string {
 		let effectsString = "";
-		Object.entries(packet.fightActionEffectReceived!)
+		Object.entries(packet.fightActionEffectReceived ?? {})
 			.forEach(([key, value]) => {
 				if (typeof value === "number") {
 					effectsString += i18n.t(`commands:fight.actions.fightActionEffects.self.${key}`, {

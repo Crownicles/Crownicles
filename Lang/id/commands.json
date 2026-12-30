@@ -3021,8 +3021,7 @@
       "attacker": "{emote:unitValues.attack} | **Penyerang: {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Pihak bertahan: {{pseudo}}**\n",
       "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}",
-      "affectedStat": " {emote:effects.{{affectionId}}}",
-      "alteration": "\n{emote:fightActions.{{alteration}}} **$t(models:fight_actions.{{alteration}}.stateName)**: $t(models:fight_actions.{{alteration}}.stateEffect)"
+      "affectedStat": " {emote:effects.{{affectionId}}}"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} dan {{player2}} mengakhiri pertarungan dengan hasil seri!**\n\n",

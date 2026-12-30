@@ -1,7 +1,7 @@
 {
   "armorsFieldName": "Armor/Shield:",
   "stat": "{{value}}",
-  "statNerf": "~~{{oldDisplay}}~~ {{max}}",
+  "statNerf": "{{max}} ({emote:unitValues.heldBack} {{fullDisplay}})",
   "armor_one": "Armor",
   "armor_other": "Armor",
   "attack": "{emote:unitValues.attack} {{value, number}}",

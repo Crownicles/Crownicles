@@ -6,8 +6,6 @@ export type FightFighterSnapshot = {
 	classId?: number;
 	level?: number;
 
-	/** State the fighter is in, absent when it is in none. */
-	alteration?: string;
 	glory?: number;
 	stats: {
 		power: number;

@@ -1,7 +1,7 @@
 {
   "armorsFieldName": "Armure/Bouclier :",
   "stat": "{{value}}",
-  "statNerf": "~~{{oldDisplay}}~~ {{max}}",
+  "statNerf": "{{max}} ({emote:unitValues.heldBack} {{fullDisplay}})",
   "armor_one": "Armure",
   "armor_other": "Armures",
   "attack": "{emote:unitValues.attack} {{value, number}}",

@@ -39,7 +39,7 @@ export class DiscordItemUtils {
 			if (totalValue > value.maxValue) {
 				display = i18n.t("items:statNerf", {
 					lng,
-					oldDisplay: display,
+					fullDisplay: display,
 					max: value.maxValue
 				});
 			}
@@ -131,7 +131,7 @@ export class DiscordItemUtils {
 		return maxPower < power
 			? i18n.t("items:statNerf", {
 				lng,
-				oldDisplay: powerDisplay,
+				fullDisplay: powerDisplay,
 				max: DisplayUtils.formatNumber(maxPower, lng)
 			})
 			: powerDisplay;

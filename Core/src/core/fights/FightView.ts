@@ -301,7 +301,6 @@ export class FightView {
 					classId: fighter.player.class, glory: fighter.getDisplayedGloryPoints()
 				},
 			level: fighter.level,
-			...fighter.alteration ? { alteration: fighter.alteration.id } : {},
 			stats: {
 				power: Math.max(0, fighter.getEnergy()),
 				maxEnergy: fighter.getMaxEnergy(),
