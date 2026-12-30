@@ -692,22 +692,38 @@ describe("AdventureCollector", () => {
 		}
 		await render(<AdventureCollector collector={collector} onChoose={jest.fn()} submitting={false} />);
 		expect(screen.getByText("app:adventure.tokens.merchant.description")).toBeTruthy();
-		expect(screen.queryByText("commands:report.tokenMerchant.description")).toBeNull();
+		expect(screen.queryByText("app:adventure.tokens.merchant.limits")).toBeNull();
 	});
 
-	it("confirms a token bundle before buying it", async () => {
+	it("buys the token bundle the player picked, once", async () => {
 		const onChoose = jest.fn();
 		await render(<AdventureCollector collector={merchantCollector()} onChoose={onChoose} submitting={false} />);
 
-		expect(screen.getByText("commands:report.tokenMerchant.title")).toBeTruthy();
-		expect(screen.getByText("commands:report.tokenMerchant.description")).toBeTruthy();
+		expect(screen.getByText("app:adventure.tokens.merchant.title")).toBeTruthy();
+		expect(screen.getByText("app:adventure.tokens.merchant.limits")).toBeTruthy();
 		expect(screen.getByText("app:collector.timeLeft")).toBeTruthy();
-		await fireEvent.press(screen.getAllByText("commands:report.tokenMerchant.buyButton")[0]);
+		await fireEvent.press(screen.getByTestId("token-bundle-5"));
 		expect(onChoose).not.toHaveBeenCalled();
-		expect(screen.getByText("app:adventure.tokens.fields.remainingMoney")).toBeTruthy();
+		expect(screen.getByText("app:city.shop.fields.after")).toBeTruthy();
 
-		await fireEvent.press(screen.getByText("app:adventure.tokens.merchant.confirm"));
-		expect(onChoose).toHaveBeenCalledWith(0);
+		await fireEvent.press(screen.getByText("app:city.shop.buyFor"));
+		await fireEvent.press(screen.getByText("app:city.shop.buyFor"));
+		expect(onChoose).toHaveBeenCalledTimes(1);
+		expect(onChoose).toHaveBeenCalledWith(1);
+	});
+
+	it("locks a token bundle the purse cannot pay for", async () => {
+		const collector = merchantCollector();
+		if (collector.data.type === REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT) {
+			collector.data.data.playerMoney = 400;
+		}
+		const onChoose = jest.fn();
+		await render(<AdventureCollector collector={collector} onChoose={onChoose} submitting={false} />);
+
+		await fireEvent.press(screen.getByTestId("token-bundle-5"));
+		expect(screen.getByText("app:city.locks.missingMoney")).toBeTruthy();
+		await fireEvent.press(screen.getByText("app:city.shop.buyFor"));
+		expect(onChoose).not.toHaveBeenCalled();
 	});
 
 	it.each([

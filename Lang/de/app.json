@@ -864,11 +864,6 @@
         "expeditions": "Auch die Expeditionen Ihres Begleiters bringen welche ein.",
         "continue": "Zurück zum Abenteuer"
       },
-      "fields": {
-        "costMoney": "Gesamtkosten",
-        "remainingMoney": "Verbleibendes Geld",
-        "received": "Erhaltene Token"
-      },
       "use": {
         "title": "Zum nächsten Halt vorrücken?",
         "description_one": "Sie erreichen den nächsten Halt sofort für {{count}} Token.",
@@ -879,10 +874,11 @@
       "merchant": {
         "eyebrow": "Bericht · Token-Händler",
         "title": "{emote:unitValues.token} Der Token-Händler",
-        "description": "Mit Token rücken Sie bis zum nächsten Halt vor. Der Händler bietet Ihnen die derzeit verfügbaren Pakete an.",
+        "description": "Während Sie Ihre Taschen nach Token durchsuchen, taucht an der Wegbiegung ein fahrender Händler auf. Er breitet vor Ihnen einen Beutel voller funkelnder Token aus, die nur darauf warten, gegen ein paar Goldmünzen getauscht zu werden.",
         "buyOne": "{{amount}} Token kaufen — {{price}} {emote:unitValues.money}",
         "buyMany": "{{amount}} Token kaufen — {{price}} {emote:unitValues.money}",
-        "confirm": "Kauf bestätigen"
+        "balance": "Ihre Token",
+        "limits": "Bis zu {{daily, number}} Token pro Tag und {{weekly, number}} pro Woche."
       }
     },
     "fields": {

@@ -864,11 +864,6 @@
         "expeditions": "Ekspedisi peliharaanmu juga membawa pulang token.",
         "continue": "Kembali ke petualangan"
       },
-      "fields": {
-        "costMoney": "Total biaya",
-        "remainingMoney": "Sisa uang",
-        "received": "Token diterima"
-      },
       "use": {
         "title": "Langsung ke pemberhentian berikutnya?",
         "description_one": "Kamu akan langsung sampai di pemberhentian berikutnya dengan {{count}} token.",
@@ -879,10 +874,11 @@
       "merchant": {
         "eyebrow": "Laporan · pedagang token",
         "title": "{emote:unitValues.token} Pedagang token",
-        "description": "Dengan token, kamu bisa maju ke pemberhentian berikutnya. Pedagang ini menawarkan paket yang saat ini bisa kamu beli.",
+        "description": "Saat kamu merogoh-rogoh saku mencari token, seorang pedagang keliling muncul dari tikungan jalan. Dia membuka di hadapanmu sebuah pundi penuh token berkilauan, siap ditukar dengan beberapa keping emas.",
         "buyOne": "Beli {{amount}} token — {{price}} {emote:unitValues.money}",
         "buyMany": "Beli {{amount}} token — {{price}} {emote:unitValues.money}",
-        "confirm": "Konfirmasi pembelian"
+        "balance": "Tokenmu",
+        "limits": "Paling banyak {{daily, number}} token per hari dan {{weekly, number}} per minggu."
       }
     },
     "fields": {

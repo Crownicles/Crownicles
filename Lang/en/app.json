@@ -864,11 +864,6 @@
         "expeditions": "Your pet's expeditions bring some back too.",
         "continue": "Back to the adventure"
       },
-      "fields": {
-        "costMoney": "Total cost",
-        "remainingMoney": "Money left",
-        "received": "Tokens received"
-      },
       "use": {
         "title": "Reach the next stop?",
         "description_one": "You will reach the next stop immediately for {{count}} token.",
@@ -879,10 +874,11 @@
       "merchant": {
         "eyebrow": "Report · token merchant",
         "title": "{emote:unitValues.token} The token merchant",
-        "description": "Tokens let you advance to the next stop. The merchant offers you the bundles currently within your reach.",
+        "description": "As you rummage through your pockets looking for tokens, a street vendor appears around the corner. He spreads out a pouch full of sparkling tokens in front of you, ready to be exchanged for a few gold coins.",
         "buyOne": "Buy {{amount}} token — {{price}} {emote:unitValues.money}",
         "buyMany": "Buy {{amount}} tokens — {{price}} {emote:unitValues.money}",
-        "confirm": "Confirm purchase"
+        "balance": "Your tokens",
+        "limits": "Up to {{daily, number}} tokens per day and {{weekly, number}} per week."
       }
     },
     "fields": {
