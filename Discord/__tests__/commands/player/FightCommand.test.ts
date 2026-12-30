@@ -396,7 +396,7 @@ describe("affections in the fight", () => {
 		expect(status).not.toContain("Affection}}");
 	});
 
-	it("tells the state a fighter is in and what it does under its stats, and nothing for the other one", async () => {
+	it("titles the state of a fighter with its name like a pet, tells what it does, and nothing for the other one", async () => {
 		const command = fakeCommand("Fighter");
 		const fightId = "frozen-status";
 		await dispatch(command.context, introduction({ fightId }));
@@ -417,8 +417,9 @@ describe("affections in the fight", () => {
 		}));
 
 		const status = command.interaction.messages.map(renderedText).join("\n");
-		expect(status).toContain(`${CrowniclesIcons.fightActions.frozen} **Gelé** : Perd de l'énergie, très lent\\n\\n`);
+		expect(status).toContain(`\\n\\n**Altération de Fighter :**\\n${CrowniclesIcons.fightActions.frozen} **Gelé** : Perd de l'énergie, très lent\\n\\n`);
 		expect(status.split("**Gelé**")).toHaveLength(2);
+		expect(status).not.toContain("Altération de Rival");
 	});
 });
 
