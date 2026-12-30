@@ -7,7 +7,7 @@ import {
 	TabHome, useOpenTabPage
 } from "@/src/navigation/TabStack";
 import {
-	CircleAlert, Swords, Zap
+	CircleAlert, Swords
 } from "@/src/design/FightIcons";
 import {
 	ActionBanner, Lock, Standing
@@ -147,7 +147,7 @@ function ArenaProfile(standing: ArenaStanding): ReactNode {
 	const { profile } = standing;
 	return <>
 		<ArenaIdentity {...standing} />
-		{profile.stats ? <FightGauge label={i18n.t("app:arena.energy")} icon={Zap} value={profile.stats.energy.value} max={profile.stats.energy.max} color={colors.green} /> : null}
+		{profile.stats ? <FightGauge label={i18n.t("app:arena.energy")} emoji={AppIcons.getIcon("unitValues.energy")} value={profile.stats.energy.value} max={profile.stats.energy.max} color={colors.green} /> : null}
 		<ArenaRanking profile={profile} />
 	</>;
 }
@@ -252,8 +252,7 @@ function energyLock(profile: ProfileRes): Lock | undefined {
 	const required = Math.ceil(energy.max * gameRules().fight.minimalEnergyRatio);
 	return energy.value < required
 		? {
-			reason: lowEnergyReason(required, energy.value),
-			icon: Zap
+			reason: lowEnergyReason(required, energy.value)
 		}
 		: undefined;
 }
