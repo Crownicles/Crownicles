@@ -12,7 +12,7 @@ export const commandInfo: ITestCommand = {
 	typeWaited: {
 		lovePoints: TypeKey.INTEGER
 	},
-	description: "Définit le niveau d'amour (love points) du familier actuel. Les points d'amour influencent les capacités et l'efficacité du pet"
+	description: "Définit le niveau d'amour (love points) du familier actuel, de 0 à 110. Les points d'amour influencent les capacités et l'efficacité du pet"
 };
 
 /**

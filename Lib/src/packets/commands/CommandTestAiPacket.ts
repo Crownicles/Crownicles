@@ -1,6 +1,7 @@
 import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
+import { TestAiResult } from "../../types/TestAiResult";
 import {
 	TestAiError, TestAiOrigin
 } from "../../constants/TestAiConstants";
@@ -27,7 +28,7 @@ export class CommandTestAiErrorPacketRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandTestAiAcceptPacketRes extends CrowniclesPacket {
-	commandsCount!: number;
+	results!: TestAiResult[];
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

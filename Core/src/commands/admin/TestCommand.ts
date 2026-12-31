@@ -3,7 +3,7 @@ import { CommandTestPacketReq } from "../../../../Lib/src/packets/commands/Comma
 import {
 	CrowniclesPacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
-import { executeTestCommands } from "../../core/testCommands/TestCommandRunner";
+import { executeAndDisplayTestCommands } from "../../core/testCommands/TestCommandRunner";
 import { Player } from "../../core/database/game/models/Player";
 import {
 	commandRequires, CommandUtils
@@ -30,6 +30,8 @@ export default class TestCommand {
 			testCommands = ["list"];
 		}
 
-		await executeTestCommands(testCommands, player, response, context);
+		await executeAndDisplayTestCommands(testCommands, {
+			player, response, context
+		});
 	}
 }

@@ -84,7 +84,7 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test setpool <amount>` | sp | Définit le montant actuel de la cagnotte de bénédiction |
 | `/test setpoolthreshold <amount>` | spt | Définit le seuil de la cagnotte de bénédiction |
 | `/test simulatethreshold <daysToFill>` | st | Simule le nouveau seuil si la cagnotte était remplie en X jours |
-| `/test triggerblessing [type]` | tb | Force le déclenchement d'une bénédiction. Type 1-9, ou aléatoire si non spécifié |
+| `/test triggerblessing [type]` | tb | Force le déclenchement d'une bénédiction. Types : 1=rage amplifiée, 2=butin de combat, 3=régénération d'énergie, 4=argent, 5=score, 6=amour des familiers, 7=potions de soin, 8=jeton d'expédition, 9=mission quotidienne. Aléatoire si non spécifié |
 
 ### Event (1)
 
@@ -141,7 +141,7 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test fillplantstorage` |  | Remplit le stockage de plantes de la maison au maximum pour chaque type de plante. |
 | `/test givematerial <materialId> <quantity>` |  | Donne un matériau au joueur. Ex: bois commun=51,58,64 / bois peu commun=2,9,88 / bois rare=18,31,84 |
 | `/test giveplant <plant id [1-10]>` |  | Donne une plante récoltée au joueur. IDs : 1=Herbe commune, 2=Trèfle doré, 3=Mousse lunaire, 4=Racine de fer, 5=Champignon nocturne, 6=Feuille venimeuse, 7=Bulbe de feu, 8=Plante carnée, 9=Fleur de cristal, 10=Arbre ancestral |
-| `/test giveseed <plant id [1-10]>` |  | Donne une graine au joueur. IDs : 1=Herbe commune, 2=Trèfle doré, 3=Mousse lunaire, 4=Racine de fer, 5=Champignon nocturne, 6=Feuille venimeuse, 7=Bulbe de feu, 8=Plante carnée, 9=Fleur de cristal, 10=Arbre ancestral |
+| `/test giveseed <plant id [1-10]>` |  | Donne une graine au joueur, qui ne peut en avoir qu'une à la fois : la planter en jeu avant d'en donner une autre. IDs : 1=Herbe commune, 2=Trèfle doré, 3=Mousse lunaire, 4=Racine de fer, 5=Champignon nocturne, 6=Feuille venimeuse, 7=Bulbe de feu, 8=Plante carnée, 9=Fleur de cristal, 10=Arbre ancestral |
 | `/test growplants` |  | Fait mûrir instantanément toutes les plantes de votre jardin. |
 | `/test homeLevel <level>` |  | Change le niveau de votre maison entre 1 et 8. |
 | `/test plantslots <count [1-3]>` |  | Change le nombre d'emplacements de plantes (simule achat tanneur). Min 1, max 3. |
@@ -175,7 +175,7 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test mapinfo` |  | Affiche des informations de debug sur la position actuelle : cartes précédente et actuelle, statut de voyage, IDs et noms des lieux |
 | `/test possibleEvents` |  | Affiche la liste des événements pouvant se déclencher sur la carte actuelle avec leurs conditions et leur statut de validation |
 | `/test smallEvent <seName>` | se | Force un mini-événement précis (noms : `/test help smallEvent`) |
-| `/test stopcurrenttravel` | stravel, stoptravel | Interrompt immédiatement le voyage en cours et place le joueur à sa destination finale |
+| `/test stopcurrenttravel` | stravel, stoptravel | Remet le voyage en cours à son début : le joueur repart pour toute la durée du trajet. Pour arriver à destination, utiliser advancetravel |
 | `/test travelreport` | tr | Remet à zéro la date de début du voyage actuel, permettant de déclencher immédiatement un nouvel événement via /report |
 | `/test travel <idStart> <idEnd>` | tp | Téléporte le joueur sur un chemin spécifique entre deux lieux. Voir Core/resources/mapLinks/ pour les chemins valides ou /test mapinfo pour votre position |
 | `/test witch <action1> <action2> <action3>` |  | Force le déclenchement du mini-événement de la sorcière avec 3 actions spécifiées. Permet de tester les différents choix et leurs conséquences. Liste des actions : voir `/test help witch` |
@@ -184,7 +184,7 @@ node .github/scripts/generate-test-commands-skill.mjs
 
 | Syntaxe | Alias | Description |
 |---|---|---|
-| `/test addgem <gem>` |  | Ajoute un nombre spécifique de gemmes au joueur testeur. |
+| `/test addgem <gem>` |  | Ajoute un nombre spécifique de gemmes au joueur testeur. Un nombre négatif en retire, sans s'arrêter à zéro. |
 | `/test clearMissions` |  | Supprime toutes les missions secondaires du joueur (préserve la mission de campagne). Utile pour nettoyer l'inventaire de missions avant de nouveaux tests |
 | `/test debugMissions` | debugm, debm | Affiche un rapport détaillé des missions du joueur : slots actifs, gemmes, progression de campagne et informations de debug |
 | `/test expireMissions` |  | Force l'expiration immédiate de toutes les missions non-campagne du joueur. Utile pour tester les mécaniques de renouvellement des missions |
@@ -205,7 +205,7 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test guildpet <id> <sex = m/f>` | gp | Ajoute un familier au refuge de guilde avec l'ID et le sexe spécifiés. Voir Core/resources/pets/ pour les IDs valides. Sexe: m=mâle, f=femelle |
 | `/test petfree` | pf | Libère immédiatement le familier actuel sans attendre le cooldown normal. Le familier est retiré de l'inventaire du joueur |
 | `/test pethungry` | hungry | Met le familier actuel dans l'état 'affamé', ce qui réduit ses performances jusqu'à ce qu'il soit nourri |
-| `/test petlovepoints <lovePoints>` | petlp | Définit le niveau d'amour (love points) du familier actuel. Les points d'amour influencent les capacités et l'efficacité du pet |
+| `/test petlovepoints <lovePoints>` | petlp | Définit le niveau d'amour (love points) du familier actuel, de 0 à 110. Les points d'amour influencent les capacités et l'efficacité du pet |
 | `/test pet <id> <sex = m/f>` |  | Donne un familier spécifique avec l'ID et le sexe choisis. Utilisez ID 0 pour supprimer le pet actuel. Sexe: m=mâle, f=femelle. Voir Core/resources/pets/ pour les IDs |
 
 ### Player (31)
@@ -217,7 +217,7 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test claimid <playerId> [discordId]` |  | Associe un joueur (par ID en base de données) à votre keycloakId. |
 | `/test claimscore <score> [discordId]` | claim | Associe un joueur (par score) à votre keycloakId, ou au keycloakId de l'utilisateur Discord spécifié. |
 | `/test clearbadges` |  | Supprime tous les badges du joueur testeur. Utile pour tester les mécaniques d'obtention de badges et repartir à zéro |
-| `/test cookinglevel <niveau>` | cooklvl | Définit le niveau de cuisine du joueur testeur et débloque les recettes associées. |
+| `/test cookinglevel <niveau>` | cooklvl | Définit le niveau de cuisine du joueur testeur, de 1 à 1000, et débloque les recettes associées. |
 | `/test destroyplayer` | destroy | Détruit la session actuelle du joueur et détache son historique des logs (quêtes, events déjà joués, premières rencontres), pour repartir comme un nouveau joueur. Il sera requis de réaliser /report ou /test skiptuto pour continuer les tests nécessitant un joueur initialisé |
 | `/test experience <experience>` | xp | Définit l'expérience du joueur testeur. |
 | `/test exportPlayers <pattern>` |  | Exporte les joueurs dont le keycloakId correspond au pattern (supporte les wildcards %), leurs pets et inventaires dans un fichier JSON. |
@@ -237,7 +237,7 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test playerweeklyscore <weeklyscore>` | weeklyscore | Définit le score hebdomadaire du joueur testeur. (le nombre de points gagnés depuis le début de la semaine) indépendant du score du joueur /! Remet aussi à zéro les paliers du défi du roi déjà récompensés : le prochain gain de points paie tous les paliers atteints. |
 | `/test resetpetseendwarf` | rpsd | Remet à zéro la liste des familiers montrés au nain Talvar. (Le nain qui donne une gemme chaque fois qu'il voit un animal dans le small event dédié). |
 | `/test sendnotification <type>` | sendnotif | Envoie une notification de test au joueur. Types disponibles : 'report' (destination atteinte), 'guildDaily' (mission de guilde). Utile pour tester l'affichage des notifications |
-| `/test setkarma <karma>` | setkarma | Définit votre karma à la valeur donnée |
+| `/test setkarma <karma>` | setkarma | Définit votre karma à la valeur donnée, de -100 (le plus mauvais) à 100 (le meilleur) |
 | `/test setup` | setupplayer, fullsetup | Configure un joueur prêt à tester : niveau 30, argent, gemmes, pet aléatoire, équipement aléatoire, voyage en cours |
 | `/test skiptutorial` | skiptuto, init | Alternative aux premiers /report. Permet de sauter le tutoriel et d'initialiser votre joueur au niveau 1 avec 2000 points |
 | `/test talisman <type = anchor/clone/harvest/veil> <action = give/remove>` |  | Donne ou retire un talisman. Types: anchor (ancrage), clone (clonage), harvest (cœur sylvestre), veil (voile). Actions: give (donner), remove (retirer) |

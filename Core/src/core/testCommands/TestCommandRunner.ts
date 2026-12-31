@@ -14,80 +14,18 @@ import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 export type TestCommandOutcome = {
 	command: string;
 
+	/** Answer of the command, empty when it has nothing to say */
+	message: string;
+
 	/** Why the command failed, absent when it succeeded */
-	error?: string;
+	error?: Error;
 };
 
-/**
- * Execute a single test command
- * @returns why the command failed, or null when it succeeded
- */
-async function executeSingleTestCommand(params: {
-	testCommand: string;
-	argsTest: string[];
+type TestCommandExecution = {
 	player: Player;
 	response: CrowniclesPacket[];
 	context: PacketContext;
-}): Promise<string | null> {
-	const {
-		testCommand, argsTest, player, response, context
-	} = params;
-
-	let commandTestCurrent: ITestCommand;
-	try {
-		commandTestCurrent = CommandsTest.getTestCommand(testCommand);
-	}
-	catch (e) {
-		const error = e as Error;
-		response.push(makePacket(CommandTestPacketRes, {
-			commandName: testCommand,
-			result: `:x: | Commande test ${testCommand} inexistante : \`\`\`${error.stack}\`\`\``,
-			isError: true
-		}));
-		return error.message;
-	}
-
-	// Check if the test command has the good arguments
-	const testGoodFormat = CommandsTest.isGoodFormat(commandTestCurrent, argsTest);
-	if (!testGoodFormat.good) {
-		response.push(makePacket(CommandTestPacketRes, {
-			commandName: testCommand,
-			result: testGoodFormat.description,
-			isError: true
-		}));
-		return testGoodFormat.description;
-	}
-
-	// Execute the test command
-	try {
-		// Parse arguments to support named arguments
-		const parsedArgs = commandTestCurrent.typeWaited
-			? parseTestCommandArgs(argsTest, commandTestCurrent.typeWaited).values
-			: argsTest;
-
-		const messageToDisplay = await commandTestCurrent.execute?.(player, parsedArgs, response, context);
-
-		// Only send response if there's a message to display
-		if (messageToDisplay) {
-			response.push(makePacket(CommandTestPacketRes, {
-				commandName: testCommand,
-				result: messageToDisplay,
-				isError: false
-			}));
-		}
-		return null;
-	}
-	catch (e) {
-		const error = e as Error;
-		CrowniclesLogger.errorWithObj(`Error while executing test command ${testCommand}`, error);
-		response.push(makePacket(CommandTestPacketRes, {
-			commandName: testCommand,
-			result: `:x: | Une erreur est survenue pendant la commande test ${testCommand} : \`\`\`${error.stack}\`\`\``,
-			isError: true
-		}));
-		return error.message;
-	}
-}
+};
 
 /**
  * Parse test command string and extract arguments
@@ -112,24 +50,89 @@ export function parseTestCommand(testCommand: string): {
 }
 
 /**
- * Execute test commands one after the other, each one with its arguments
+ * Execute a command found with its name
  */
-export async function executeTestCommands(testCommands: string[], player: Player, response: CrowniclesPacket[], context: PacketContext): Promise<TestCommandOutcome[]> {
+async function runTestCommand(testCommand: ITestCommand, args: string[], {
+	player, response, context
+}: TestCommandExecution): Promise<string> {
+	// Parse arguments to support named arguments
+	const parsedArgs = testCommand.typeWaited
+		? parseTestCommandArgs(args, testCommand.typeWaited).values
+		: args;
+	return await testCommand.execute?.(player, parsedArgs, response, context) ?? "";
+}
+
+/**
+ * Execute a single test command. A failure is told by its outcome, never thrown
+ */
+async function executeTestCommand(testCommandStr: string, execution: TestCommandExecution): Promise<TestCommandOutcome> {
+	const {
+		command, args
+	} = parseTestCommand(testCommandStr);
+	const fail = (error: Error, message: string): TestCommandOutcome => ({
+		command: testCommandStr, message, error
+	});
+
+	let testCommand: ITestCommand;
+	try {
+		testCommand = CommandsTest.getTestCommand(command);
+	}
+	catch (e) {
+		const error = e as Error;
+		return fail(error, `:x: | Commande test ${command} inexistante : \`\`\`${error.stack}\`\`\``);
+	}
+
+	// Check if the test command has the good arguments
+	const format = CommandsTest.isGoodFormat(testCommand, args);
+	if (!format.good) {
+		return fail(new Error(format.description), format.description);
+	}
+
+	try {
+		return {
+			command: testCommandStr, message: await runTestCommand(testCommand, args, execution)
+		};
+	}
+	catch (e) {
+		const error = e as Error;
+		CrowniclesLogger.errorWithObj(`Error while executing test command ${command}`, error);
+		return fail(error, `:x: | Une erreur est survenue pendant la commande test ${command} : \`\`\`${error.stack}\`\`\``);
+	}
+}
+
+/**
+ * Execute test commands one after the other, whatever failed before
+ * @param testCommands
+ * @param execution
+ * @param onOutcome - Called after each command, before the next one runs
+ */
+export async function executeTestCommands(
+	testCommands: string[],
+	execution: TestCommandExecution,
+	onOutcome?: (outcome: TestCommandOutcome) => void
+): Promise<TestCommandOutcome[]> {
 	const outcomes: TestCommandOutcome[] = [];
-	for (const testCommandStr of testCommands) {
-		const {
-			command, args
-		} = parseTestCommand(testCommandStr);
-		const error = await executeSingleTestCommand({
-			testCommand: command,
-			argsTest: args,
-			player,
-			response,
-			context
-		});
-		outcomes.push({
-			command: testCommandStr, ...error !== null && { error }
-		});
+	for (const testCommand of testCommands) {
+		const outcome = await executeTestCommand(testCommand, execution);
+		outcomes.push(outcome);
+		onOutcome?.(outcome);
 	}
 	return outcomes;
+}
+
+/**
+ * Execute test commands, each one answering with a message of its own
+ */
+export async function executeAndDisplayTestCommands(testCommands: string[], execution: TestCommandExecution): Promise<void> {
+	await executeTestCommands(testCommands, execution, ({
+		command, message, error
+	}) => {
+		if (message) {
+			execution.response.push(makePacket(CommandTestPacketRes, {
+				commandName: parseTestCommand(command).command,
+				result: message,
+				isError: error !== undefined
+			}));
+		}
+	});
 }

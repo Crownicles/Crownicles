@@ -4,7 +4,7 @@ import {
 import {
 	CommandsTest, TypeKey
 } from "../../../src/core/CommandsTest";
-import { executeTestCommands } from "../../../src/core/testCommands/TestCommandRunner";
+import { executeAndDisplayTestCommands, executeTestCommands } from "../../../src/core/testCommands/TestCommandRunner";
 import { Player } from "../../../src/core/database/game/models/Player";
 import {
 	CrowniclesPacket, PacketContext
@@ -32,22 +32,31 @@ describe("executeTestCommands", () => {
 
 	it("runs every command in order, whatever failed before, and tells what became of each", async () => {
 		const response: CrowniclesPacket[] = [];
-		const outcomes = await executeTestCommands(["full", "unknown", "money beaucoup", "money 5"], {} as Player, response, {} as PacketContext);
+		const outcomes = await executeTestCommands(["full", "unknown", "money beaucoup", "money 5"], {
+			player: {} as Player, response, context: {} as PacketContext
+		});
 
-		expect(outcomes).toEqual([
-			{
-				command: "full", error: "Inventaire plein"
-			},
-			{
-				command: "unknown", error: expect.stringContaining("unknown")
-			},
-			{
-				command: "money beaucoup", error: expect.stringContaining("Mauvais argument")
-			},
-			{ command: "money 5" }
+		expect(outcomes.map(({
+			command, message, error
+		}) => [command, error?.message ?? message])).toEqual([
+			["full", "Inventaire plein"],
+			["unknown", expect.stringContaining("unknown")],
+			["money beaucoup", expect.stringContaining("Mauvais argument")],
+			["money 5", "5 pièces"]
 		]);
-		expect(response).toMatchObject([{ isError: true }, { isError: true }, { isError: true }, {
-			isError: false, result: "5 pièces"
+		expect(response).toEqual([]);
+	});
+
+	it("displays each result in a message, in order", async () => {
+		const response: CrowniclesPacket[] = [];
+		await executeAndDisplayTestCommands(["full", "money 5"], {
+			player: {} as Player, response, context: {} as PacketContext
+		});
+
+		expect(response).toMatchObject([{
+			commandName: "full", isError: true
+		}, {
+			commandName: "money", isError: false, result: "5 pièces"
 		}]);
 	});
 });

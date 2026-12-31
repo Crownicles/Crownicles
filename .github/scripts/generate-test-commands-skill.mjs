@@ -121,7 +121,8 @@ function buildMissionRows(missions) {
 	return listDirectory(join(RESOURCES_DIR, "missions"), name => name.endsWith(".json")).map(file => {
 		const id = file.slice(0, -".json".length);
 		const label = missions[id] ?? missions[`${id}_other`] ?? missions[`${id}_one`] ?? "";
-		return [id, label.replace(/\{\{[^}]*\}\}/gu, "X")];
+		const { campaignOnly } = readJson(join(RESOURCES_DIR, "missions", file));
+		return [id, `${label.replace(/\{\{[^}]*\}\}/gu, "X")}${campaignOnly ? " (campagne uniquement, refusée par giveMission)" : ""}`];
 	});
 }
 

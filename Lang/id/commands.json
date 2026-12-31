@@ -3685,6 +3685,10 @@
       "noFix": "Tidak ada perbaikan yang ditemukan.\n{{details}}"
     },
     "askOpus": "Tanya Opus",
-    "opusThinking": "{emote:collectors.askOpus} Opus sedang menyiapkan usulan lain, ini bisa memakan waktu satu menit."
+    "opusThinking": "{emote:collectors.askOpus} Opus sedang menyiapkan usulan lain, ini bisa memakan waktu satu menit.",
+    "success": "{emote:collectors.accept} `{{command}}` {{message}}",
+    "failure": "{emote:collectors.refuse} `{{command}}` {{message}}",
+    "hiddenResults_one": "… dan {{count}} hasil lainnya.",
+    "hiddenResults_other": "… dan {{count}} hasil lainnya."
   }
 }

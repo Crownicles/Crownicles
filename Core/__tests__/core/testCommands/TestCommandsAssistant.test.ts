@@ -93,8 +93,10 @@ describe("suggestTestCommands", () => {
 		fetchMock.mockResolvedValue(apiAnswer(["stopcurrenttravel"]));
 
 		await suggestTestCommands({
-			text: "stuff", ...PLAYER, outcomes: [{ command: "playerlevel 50" }, {
-				command: "giveitem 0 1", error: "Aucun emplacement libre"
+			text: "stuff", ...PLAYER, outcomes: [{
+				command: "playerlevel 50", message: ""
+			}, {
+				command: "giveitem 0 1", message: "", error: new Error("Aucun emplacement libre")
 			}]
 		});
 
@@ -117,6 +119,17 @@ describe("suggestTestCommands", () => {
 		expect(body.messages[0].content).toContain("- playerlevel 5\n");
 	});
 
+	it("sends invalid commands back to Claude once", async () => {
+		fetchMock.mockResolvedValueOnce(apiAnswer(["player playerlevel 50"]))
+			.mockResolvedValueOnce(apiAnswer(["playerlevel 50"]));
+
+		await expect(suggestTestCommands({
+			text: "lvl 50", ...PLAYER
+		})).resolves.toMatchObject({ commands: ["playerlevel 50"] });
+		expect(fetchMock).toHaveBeenCalledTimes(2);
+		expect(JSON.parse(fetchMock.mock.calls[1][1]?.body as string).messages[0].content).toContain("- player playerlevel 50\n");
+	});
+
 	it("flags the commands acting on every player", async () => {
 		fetchMock.mockResolvedValue(apiAnswer(["playerlevel 50", "dailytimeout"]));
 
@@ -128,8 +141,8 @@ describe("suggestTestCommands", () => {
 		["a name inherited from Object", ["constructor"], "constructor"],
 		["a wrong argument", ["playerlevel fort"], "playerlevel fort"],
 		["a missing argument", ["playerlevel"], "playerlevel"]
-	])("refuses the whole suggestion on %s", async (_case, commands, details) => {
-		fetchMock.mockResolvedValue(apiAnswer(commands));
+	])("refuses the whole suggestion on %s, given twice", async (_case, commands, details) => {
+		fetchMock.mockImplementation(() => Promise.resolve(apiAnswer(commands)));
 
 		await expect(suggestTestCommands({ text: "x", ...PLAYER })).rejects.toMatchObject({
 			reason: TestAiConstants.ERRORS.INVALID_COMMANDS, details
@@ -137,7 +150,7 @@ describe("suggestTestCommands", () => {
 	});
 
 	it("refuses more commands than the confirmation can show", async () => {
-		fetchMock.mockResolvedValue(apiAnswer(Array.from({ length: TestAiConstants.MAX_COMMANDS + 1 }, () => "stopcurrenttravel")));
+		fetchMock.mockImplementation(() => Promise.resolve(apiAnswer(Array.from({ length: TestAiConstants.MAX_COMMANDS + 1 }, () => "stopcurrenttravel"))));
 
 		await expect(suggestTestCommands({ text: "x", ...PLAYER })).rejects.toMatchObject({ reason: TestAiConstants.ERRORS.INVALID_COMMANDS });
 	});

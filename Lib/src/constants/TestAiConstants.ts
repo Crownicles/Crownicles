@@ -7,9 +7,11 @@ export abstract class TestAiConstants {
 	/**
 	 * Limits of a suggestion, so that its confirmation always fits in a Discord embed
 	 */
-	static readonly MAX_COMMANDS = 20;
+	static readonly MAX_COMMANDS = 100;
 
 	static readonly MAX_COMMAND_LENGTH = 120;
+
+	static readonly MAX_COMMANDS_TOTAL_LENGTH = 3000;
 
 	static readonly MAX_EXPLANATION_LENGTH = 600;
 

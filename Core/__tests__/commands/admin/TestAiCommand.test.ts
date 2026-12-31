@@ -42,8 +42,11 @@ const PLAYER = {
 const FRESH_PLAYER = {
 	keycloakId: "tester", level: 4, startTravelDate: new Date(0)
 } as Player;
+const SUCCESS = {
+	command: "playerlevel 50", message: "Niveau 50"
+};
 const FAILURE = {
-	command: "giveitem 0 1", error: "Aucun emplacement libre"
+	command: "giveitem 0 1", message: "stack", error: new Error("Aucun emplacement libre")
 };
 const CONTEXT = { keycloakId: "tester" } as PacketContext;
 const SUGGESTION: TestCommandsSuggestion = {
@@ -71,7 +74,7 @@ describe("/ai in Core", () => {
 		vi.mocked(suggestTestCommands).mockReset()
 			.mockResolvedValue(SUGGESTION);
 		vi.mocked(executeTestCommands).mockReset()
-			.mockResolvedValue([{ command: "playerlevel 50" }]);
+			.mockResolvedValue([SUCCESS]);
 		vi.mocked(PacketUtils.sendPackets).mockReset();
 		vi.spyOn(Players, "getByKeycloakId").mockResolvedValue(FRESH_PLAYER);
 	});
@@ -89,8 +92,14 @@ describe("/ai in Core", () => {
 		expect(executeTestCommands).not.toHaveBeenCalled();
 
 		const response = await react(creation, "tester", 0);
-		expect(executeTestCommands).toHaveBeenCalledExactlyOnceWith(SUGGESTION.commands, FRESH_PLAYER, expect.anything(), CONTEXT);
-		expect(response).toContainEqual(expect.any(CommandTestAiAcceptPacketRes));
+		expect(executeTestCommands).toHaveBeenCalledExactlyOnceWith(SUGGESTION.commands, {
+			player: FRESH_PLAYER, response: expect.anything(), context: CONTEXT
+		});
+		expect(response.find(packet => packet instanceof CommandTestAiAcceptPacketRes)).toMatchObject({
+			results: [{
+				command: "playerlevel 50", message: "Niveau 50", isError: false
+			}]
+		});
 	});
 
 	it("runs nothing when refused", async () => {
@@ -118,7 +127,7 @@ describe("/ai in Core", () => {
 	});
 
 	it("suggests a fix to confirm after a failure, a limited number of times", async () => {
-		vi.mocked(executeTestCommands).mockResolvedValue([{ command: "playerlevel 50" }, FAILURE]);
+		vi.mocked(executeTestCommands).mockResolvedValue([SUCCESS, FAILURE]);
 		let [creation] = await ask();
 
 		for (let fix = 1; fix <= TestAiConstants.MAX_FIXES; fix++) {

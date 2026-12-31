@@ -3685,6 +3685,10 @@
       "noFix": "Aucune correction n'a été trouvée.\n{{details}}"
     },
     "askOpus": "Demander à Opus",
-    "opusThinking": "{emote:collectors.askOpus} Opus prépare une autre proposition, cela peut prendre une minute."
+    "opusThinking": "{emote:collectors.askOpus} Opus prépare une autre proposition, cela peut prendre une minute.",
+    "success": "{emote:collectors.accept} `{{command}}` {{message}}",
+    "failure": "{emote:collectors.refuse} `{{command}}` {{message}}",
+    "hiddenResults_one": "… et {{count}} autre résultat.",
+    "hiddenResults_other": "… et {{count}} autres résultats."
   }
 }

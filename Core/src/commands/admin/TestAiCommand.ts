@@ -135,8 +135,19 @@ function canBeFixed(player: Player, request: FollowedRequest, lastOutcomes: Test
  * Execute the confirmed commands, and suggest a fix when some of them fail
  */
 async function executeSuggestion(response: CrowniclesPacket[], player: Player, request: FollowedRequest, commands: string[]): Promise<void> {
-	response.push(makePacket(CommandTestAiAcceptPacketRes, { commandsCount: commands.length }));
-	const outcomes = await executeTestCommands(commands, player, response, request.context);
+	const commandsResponse: CrowniclesPacket[] = [];
+	const outcomes = await executeTestCommands(commands, {
+		player, response: commandsResponse, context: request.context
+	});
+
+	// The results come first, in a single message, then what the commands opened (a fight, an item to accept...)
+	response.push(makePacket(CommandTestAiAcceptPacketRes, {
+		results: outcomes.map(({
+			command, message, error
+		}) => ({
+			command, message: error?.message ?? message, isError: error !== undefined
+		}))
+	}), ...commandsResponse);
 	if (canBeFixed(player, request, outcomes)) {
 		suggestLater(player, {
 			...request,

@@ -13,6 +13,8 @@ import {
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorTestAi";
 import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
 import { ReactionCollectorReturnTypeOrNull } from "../../packetHandlers/handlers/ReactionCollectorHandlers";
+import { TestAiResult } from "../../../../Lib/src/types/TestAiResult";
+import { Language } from "../../../../Lib/src/Language";
 import { DiscordCache } from "../../bot/DiscordCache";
 import { DiscordCollectorUtils } from "../../utils/DiscordCollectorUtils";
 import { MessagesUtils } from "../../utils/MessagesUtils";
@@ -21,6 +23,13 @@ import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import { CrowniclesErrorEmbed } from "../../messages/CrowniclesErrorEmbed";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import i18n from "../../translations/i18n";
+
+/**
+ * Room for the results in the description of an embed, which Discord limits to 4096 characters
+ */
+const MAX_RESULTS_LENGTH = 3900;
+
+const MIN_RESULT_LENGTH = 100;
 
 async function getPacket(interaction: CrowniclesInteraction): Promise<CommandTestAiPacketReq> {
 	const request = interaction.options.get("request", true).value as string;
@@ -87,11 +96,40 @@ export async function createTestAiCollector(context: PacketContext, packet: Reac
 	});
 }
 
+/**
+ * Results of the commands in a single text, the failures first. Each one gets an equal share of the room there is, and
+ * the successes that do not fit are only counted
+ */
+function buildResultsDescription(results: TestAiResult[], lng: Language): string {
+	const messageLength = Math.max(MIN_RESULT_LENGTH, Math.floor(MAX_RESULTS_LENGTH / results.length) - TestAiConstants.MAX_COMMAND_LENGTH);
+	const lines = [...results]
+		.sort((first, second) => Number(second.isError) - Number(first.isError))
+		.map(({
+			command, message, isError
+		}) => i18n.t(isError ? "commands:testAi.failure" : "commands:testAi.success", {
+			lng, command, message: message.slice(0, messageLength)
+		}));
+	const shownLines: string[] = [];
+	let length = 0;
+	for (const line of lines) {
+		length += line.length + 1;
+		if (length > MAX_RESULTS_LENGTH) {
+			shownLines.push(i18n.t("commands:testAi.hiddenResults", {
+				lng, count: lines.length - shownLines.length
+			}));
+			break;
+		}
+		shownLines.push(line);
+	}
+	return shownLines.join("\n");
+}
+
 export async function handleCommandTestAiAcceptPacketRes(packet: CommandTestAiAcceptPacketRes, context: PacketContext): Promise<void> {
 	await MessagesUtils.editClickReply(context, {
 		content: i18n.t("commands:testAi.accepted", {
-			lng: context.discord!.language, count: packet.commandsCount
-		})
+			lng: context.discord!.language, count: packet.results.length
+		}),
+		embeds: [new CrowniclesEmbed().setDescription(buildResultsDescription(packet.results, context.discord!.language))]
 	});
 }
 

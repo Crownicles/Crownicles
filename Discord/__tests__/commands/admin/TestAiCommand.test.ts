@@ -41,6 +41,10 @@ beforeEach(() => {
 	vi.mocked(PacketUtils.sendPacketToBackend).mockClear();
 });
 
+const RESULT = {
+	command: "playerlevel 50", message: "Niveau 50 !", isError: false
+};
+
 async function openConfirmation(affectsEveryone = false, origin: TestAiOrigin = TestAiConstants.ORIGINS.REQUEST): Promise<FakeCommand> {
 	const command = fakeCommand();
 	await dispatch(command.context, collectorPacket(new ReactionCollectorTestAi({
@@ -113,7 +117,7 @@ describe("/ai", () => {
 	});
 
 	it.each<[string, number, CrowniclesPacket, string]>([
-		["accept", 0, makePacket(CommandTestAiAcceptPacketRes, { commandsCount: 2 }), "2 commandes test lancées."],
+		["accept", 0, makePacket(CommandTestAiAcceptPacketRes, { results: [RESULT, RESULT] }), "2 commandes test lancées."],
 		["refuse", 1, makePacket(CommandTestAiRefusePacketRes, {}), "Aucune commande test n'a été exécutée."],
 		[ReactionCollectorTestAiAskOpusReaction.name, 2, makePacket(CommandTestAiOpusPacketRes, {}), "Opus prépare une autre proposition"]
 	])("sends the %s click to Core and shows the outcome", async (customId, reactionIndex, answer, expected) => {
@@ -125,6 +129,25 @@ describe("/ai", () => {
 		expect(reaction.packet.reactionIndex).toBe(reactionIndex);
 		await dispatch(reaction.context, answer);
 		expect(renderedText(lastMessage(click))).toContain(expected);
+	});
+
+	it("shows many results in one message, the failures first", async () => {
+		const command = await openConfirmation();
+		const click = fakeClick(command.interaction.user, "accept");
+		await clickOn(command.interaction.collectors[0], click);
+		const [reaction] = sentPackets(ReactionCollectorReactPacket);
+		await dispatch(reaction.context, makePacket(CommandTestAiAcceptPacketRes, {
+			results: [...Array.from({ length: 90 }, () => ({
+				...RESULT, message: "x".repeat(500)
+			})), {
+				command: "giveitem 0 1", message: "Inventaire plein", isError: true
+			}]
+		}));
+
+		const description = embedsOf(lastMessage(click))[0].description ?? "";
+		expect(description.length).toBeLessThanOrEqual(4096);
+		expect(description.split("\n")[0]).toContain("Inventaire plein");
+		expect(description).toMatch(/autres résultats\.$/u);
 	});
 
 	it("shows nothing more when the confirmation expires without a click", async () => {

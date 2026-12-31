@@ -19,7 +19,7 @@ const advanceExpeditionTimeTestCommand: ExecuteTestCommandLike = async (player, 
 
 	const activeExpedition = await PetExpeditions.getActiveExpeditionForPlayer(player.id);
 	if (!activeExpedition) {
-		return "❌ Vous n'avez pas d'expédition en cours !";
+		throw new Error("Vous n'avez pas d'expédition en cours !");
 	}
 
 	/*

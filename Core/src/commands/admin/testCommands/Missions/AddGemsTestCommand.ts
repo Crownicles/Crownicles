@@ -8,7 +8,7 @@ export const commandInfo: ITestCommand = {
 	name: "addgem",
 	commandFormat: "<gem>",
 	typeWaited: { gem: TypeKey.INTEGER },
-	description: "Ajoute un nombre spécifique de gemmes au joueur testeur."
+	description: "Ajoute un nombre spécifique de gemmes au joueur testeur. Un nombre négatif en retire, sans s'arrêter à zéro."
 };
 
 /**

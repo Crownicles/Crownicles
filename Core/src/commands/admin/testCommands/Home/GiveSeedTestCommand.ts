@@ -11,7 +11,7 @@ export const commandInfo: ITestCommand = {
 	name: "giveseed",
 	commandFormat: "<plant id [1-10]>",
 	typeWaited: { "plant id [1-10]": TypeKey.INTEGER },
-	description: "Donne une graine au joueur. IDs : 1=Herbe commune, 2=Trèfle doré, 3=Mousse lunaire, 4=Racine de fer, 5=Champignon nocturne, 6=Feuille venimeuse, 7=Bulbe de feu, 8=Plante carnée, 9=Fleur de cristal, 10=Arbre ancestral"
+	description: "Donne une graine au joueur, qui ne peut en avoir qu'une à la fois : la planter en jeu avant d'en donner une autre. IDs : 1=Herbe commune, 2=Trèfle doré, 3=Mousse lunaire, 4=Racine de fer, 5=Champignon nocturne, 6=Feuille venimeuse, 7=Bulbe de feu, 8=Plante carnée, 9=Fleur de cristal, 10=Arbre ancestral"
 };
 
 const giveSeedTestCommand: ExecuteTestCommandLike = async (player, args) => {

@@ -8,7 +8,7 @@ export const commandInfo: ITestCommand = {
 	aliases: ["setkarma"],
 	commandFormat: "<karma>",
 	typeWaited: { karma: TypeKey.INTEGER },
-	description: "Définit votre karma à la valeur donnée"
+	description: "Définit votre karma à la valeur donnée, de -100 (le plus mauvais) à 100 (le meilleur)"
 };
 
 /**

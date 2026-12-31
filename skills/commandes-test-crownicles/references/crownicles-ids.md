@@ -745,39 +745,39 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | ID | Nom |
 |---|---|
 | anyFight | Faire X combats |
-| bigFeast | Assister à un grand festin |
-| buyApartment | Posséder un logis |
-| buyApartments | Posséder X logis |
+| bigFeast | Assister à un grand festin (campagne uniquement, refusée par giveMission) |
+| buyApartment | Posséder un logis (campagne uniquement, refusée par giveMission) |
+| buyApartments | Posséder X logis (campagne uniquement, refusée par giveMission) |
 | buyGuildPetFood | Acheter X nourritures pour familier |
-| buyHome | Acheter une maison |
-| buyItemFromAlderic | Acheter un objet à Aldéric |
-| buyTokensFromShop | Acheter X jetons au marchand de jetons |
-| buyUltimateSoups | Acheter au moins X soupes ultimes |
-| chooseClass | Choisir une classe autre que Recrue |
-| chooseClassTier | Avoir une classe de niveau X ou plus |
+| buyHome | Acheter une maison (campagne uniquement, refusée par giveMission) |
+| buyItemFromAlderic | Acheter un objet à Aldéric (campagne uniquement, refusée par giveMission) |
+| buyTokensFromShop | Acheter X jetons au marchand de jetons (campagne uniquement, refusée par giveMission) |
+| buyUltimateSoups | Acheter au moins X soupes ultimes (campagne uniquement, refusée par giveMission) |
+| chooseClass | Choisir une classe autre que Recrue (campagne uniquement, refusée par giveMission) |
+| chooseClassTier | Avoir une classe de niveau X ou plus (campagne uniquement, refusée par giveMission) |
 | collectMaterials | Récolter X matériaux de rareté X ou plus |
-| collectRent | Récolter le loyer d'un logis |
-| commandFightHistory | Consulter l'historique des combats |
-| commandHelp | Faire la commande {command:help} |
-| commandMap | Faire la commande {command:map} |
-| commandMission | Faire la commande {command:missions} |
-| commandReport | Faire la commande {command:report} |
+| collectRent | Récolter le loyer d'un logis (campagne uniquement, refusée par giveMission) |
+| commandFightHistory | Consulter l'historique des combats (campagne uniquement, refusée par giveMission) |
+| commandHelp | Faire la commande {command:help} (campagne uniquement, refusée par giveMission) |
+| commandMap | Faire la commande {command:map} (campagne uniquement, refusée par giveMission) |
+| commandMission | Faire la commande {command:missions} (campagne uniquement, refusée par giveMission) |
+| commandReport | Faire la commande {command:report} (campagne uniquement, refusée par giveMission) |
 | contributeToBlessing | Contribuer X aux bénédictions |
-| cookPotionRarity | Cuisiner une potion de rareté X ou supérieure |
+| cookPotionRarity | Cuisiner une potion de rareté X ou supérieure (campagne uniquement, refusée par giveMission) |
 | cookRecipes | Réaliser X recettes |
 | cultivatePlants | Récolter X plantes |
-| dailyPotionsStock | Acheter tout le stock de potions du jour |
+| dailyPotionsStock | Acheter tout le stock de potions du jour (campagne uniquement, refusée par giveMission) |
 | dailyStreak | Accomplir la mission quotidienne X jours d'affilée |
 | dangerousExpedition | Réussir une expédition de dangerosité "X" ou supérieure |
-| depositChestItem | Déposer X objets dans le coffre de votre maison |
+| depositChestItem | Déposer X objets dans le coffre de votre maison (campagne uniquement, refusée par giveMission) |
 | depositGuildTreasury | Faire X dépôts dans le trésor de votre guilde |
-| depositPetInShelter | Déposer ou libérer son familier |
+| depositPetInShelter | Déposer ou libérer son familier (campagne uniquement, refusée par giveMission) |
 | doExpeditions | Réussir X expéditions de familier |
 | doReports | Faire X rapports |
-| drinkAlcohol | Boire une boisson alcoolisée |
-| drinkEnergyPotion | Boire X potions d'énergie |
-| drinkPotion | Boire X potions |
-| drinkPotionRarity | Boire une potion de rareté X ou supérieure |
+| drinkAlcohol | Boire une boisson alcoolisée (campagne uniquement, refusée par giveMission) |
+| drinkEnergyPotion | Boire X potions d'énergie (campagne uniquement, refusée par giveMission) |
+| drinkPotion | Boire X potions (campagne uniquement, refusée par giveMission) |
+| drinkPotionRarity | Boire une potion de rareté X ou supérieure (campagne uniquement, refusée par giveMission) |
 | drinkPotionWithoutEffect | Boire X potions sans effet |
 | earnLifePoints | Gagner X points de vie |
 | earnMoney | Récolter X |
@@ -785,75 +785,75 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | earnTokens | Gagner X jetons |
 | earnTokensInOneExpedition | Gagner X jetons en une seule expédition |
 | earnXP | Gagner X |
-| enchantItem | Enchanter une arme ou un bouclier |
+| enchantItem | Enchanter une arme ou un bouclier (campagne uniquement, refusée par giveMission) |
 | expeditionStreak | Réussir X expéditions d'affilée |
 | exploreDifferentPlaces | Explorer X lieux différents |
 | fightAttacks | Faire X X dans des combats |
-| fightHealthPercent | Gagner X combats avec moins de X% de votre vie restante |
+| fightHealthPercent | Gagner X combats avec moins de X% de votre vie restante (campagne uniquement, refusée par giveMission) |
 | fightMinTurns | Gagner X combats d'au moins X tours |
-| fightStreak | Faire un combat pendant X jours d'affilée |
+| fightStreak | Faire un combat pendant X jours d'affilée (campagne uniquement, refusée par giveMission) |
 | findOrBuyItem | Trouver ou acheter X objets |
-| finishWithAttack | Utiliser X fois l'X pour achever votre adversaire |
-| fromPlaceToPlace | X |
+| finishWithAttack | Utiliser X fois l'X pour achever votre adversaire (campagne uniquement, refusée par giveMission) |
+| fromPlaceToPlace | X (campagne uniquement, refusée par giveMission) |
 | gainRage | Gagner X points de rage en battant des animaux sauvages |
-| getAncestralTrees | Récolter ou acheter X pousses d'arbre ancestral |
+| getAncestralTrees | Récolter ou acheter X pousses d'arbre ancestral (campagne uniquement, refusée par giveMission) |
 | goToPlace | Voyager jusqu'à X |
-| guildDaily | Recevoir X récompenses de guilde |
-| guildDailyFromSomeoneElse | Recevoir une récompense de guilde sans l'avoir réclamée |
-| guildHasPoints | Aider votre guilde à posséder plus de X points de guilde |
-| guildLevel | Faire partie d'une guilde niveau X ou plus |
-| haveGardenTalisman | Posséder le $t(models:talisman.remoteHarvest) |
-| haveItemRarity | Posséder un équipement de rareté X ou mieux |
-| havePet | Avoir un familier avec soi |
-| havePotions | Posséder X potions en même temps |
+| guildDaily | Recevoir X récompenses de guilde (campagne uniquement, refusée par giveMission) |
+| guildDailyFromSomeoneElse | Recevoir une récompense de guilde sans l'avoir réclamée (campagne uniquement, refusée par giveMission) |
+| guildHasPoints | Aider votre guilde à posséder plus de X points de guilde (campagne uniquement, refusée par giveMission) |
+| guildLevel | Faire partie d'une guilde niveau X ou plus (campagne uniquement, refusée par giveMission) |
+| haveGardenTalisman | Posséder le $t(models:talisman.remoteHarvest) (campagne uniquement, refusée par giveMission) |
+| haveItemRarity | Posséder un équipement de rareté X ou mieux (campagne uniquement, refusée par giveMission) |
+| havePet | Avoir un familier avec soi (campagne uniquement, refusée par giveMission) |
+| havePotions | Posséder X potions en même temps (campagne uniquement, refusée par giveMission) |
 | healInBed | Vous soigner X fois dans un lit |
 | innMeal | Manger X repas à l'auberge |
-| joinGuild | Rejoindre ou créer une guilde |
-| joinGuildHouse | Faire partie d'un domaine de guilde |
-| joinMemberOnBoat | Rejoindre un membre sur l'île |
-| joinPVEIsland | Rejoindre l'île mystérieuse |
-| kingsMoneyValue | Obtenir moins de 6500 dans l'argent du roi |
+| joinGuild | Rejoindre ou créer une guilde (campagne uniquement, refusée par giveMission) |
+| joinGuildHouse | Faire partie d'un domaine de guilde (campagne uniquement, refusée par giveMission) |
+| joinMemberOnBoat | Rejoindre un membre sur l'île (campagne uniquement, refusée par giveMission) |
+| joinPVEIsland | Rejoindre l'île mystérieuse (campagne uniquement, refusée par giveMission) |
+| kingsMoneyValue | Obtenir moins de 6500 dans l'argent du roi (campagne uniquement, refusée par giveMission) |
 | longExpedition | Réussir une expédition d'au moins X |
 | maxTokensReached | Atteindre le maximum de jetons X fois |
-| meetAllOracles | Rencontrer l'Oracle et l'astronome |
+| meetAllOracles | Rencontrer l'Oracle et l'astronome (campagne uniquement, refusée par giveMission) |
 | meetDifferentPlayers | Rencontrer X joueurs différents |
-| meetGruffo | Rencontrer Gruffo |
-| meetHermit | Rencontrer un ermite |
-| meetOracle | Rencontrer l'Oracle ou l'astronome |
+| meetGruffo | Rencontrer Gruffo (campagne uniquement, refusée par giveMission) |
+| meetHermit | Rencontrer un ermite (campagne uniquement, refusée par giveMission) |
+| meetOracle | Rencontrer l'Oracle ou l'astronome (campagne uniquement, refusée par giveMission) |
 | meetSirRowan | Recevoir X conseils de combat de Sir Rowan |
-| meetTalvar | Rencontrer Talvar |
-| meetVelanna | Rencontrer Velanna |
-| petAssistedFight | Se faire aider par votre familier en combat |
-| petCaress | Caresser votre familier |
-| petEarnHealth | Obtenir de la vie grâce à un familier |
-| plantSeed | Planter une graine dans son jardin |
-| reachCookingLevel | Devenir $t(models:cooking.grades.roaster) en cuisine |
-| reachGlory | Avoir X points de gloire ou plus |
-| reachLevel | Atteindre le niveau X |
-| reachScore | Avoir un score supérieur à X |
-| recoverAlteration | Se remettre de X altérations d'état |
-| replaceMission | Remplacer une mission |
-| sellItemWithGivenCost | Vendre X équipements pour plus de X |
+| meetTalvar | Rencontrer Talvar (campagne uniquement, refusée par giveMission) |
+| meetVelanna | Rencontrer Velanna (campagne uniquement, refusée par giveMission) |
+| petAssistedFight | Se faire aider par votre familier en combat (campagne uniquement, refusée par giveMission) |
+| petCaress | Caresser votre familier (campagne uniquement, refusée par giveMission) |
+| petEarnHealth | Obtenir de la vie grâce à un familier (campagne uniquement, refusée par giveMission) |
+| plantSeed | Planter une graine dans son jardin (campagne uniquement, refusée par giveMission) |
+| reachCookingLevel | Devenir $t(models:cooking.grades.roaster) en cuisine (campagne uniquement, refusée par giveMission) |
+| reachGlory | Avoir X points de gloire ou plus (campagne uniquement, refusée par giveMission) |
+| reachLevel | Atteindre le niveau X (campagne uniquement, refusée par giveMission) |
+| reachScore | Avoir un score supérieur à X (campagne uniquement, refusée par giveMission) |
+| recoverAlteration | Se remettre de X altérations d'état (campagne uniquement, refusée par giveMission) |
+| replaceMission | Remplacer une mission (campagne uniquement, refusée par giveMission) |
+| sellItemWithGivenCost | Vendre X équipements pour plus de X (campagne uniquement, refusée par giveMission) |
 | sellItems | Vendre X objets |
-| sellOrTradePet | Vendre un familier à un autre joueur |
-| showCloneToTalvar | Montrer un clone à Talvar |
-| showPetsToTalvar | Avoir montré X animaux à Talvar |
-| sleepInInn | Dormir dans une auberge |
-| spendGems | Dépenser des gemmes |
+| sellOrTradePet | Vendre un familier à un autre joueur (campagne uniquement, refusée par giveMission) |
+| showCloneToTalvar | Montrer un clone à Talvar (campagne uniquement, refusée par giveMission) |
+| showPetsToTalvar | Avoir montré X animaux à Talvar (campagne uniquement, refusée par giveMission) |
+| sleepInInn | Dormir dans une auberge (campagne uniquement, refusée par giveMission) |
+| spendGems | Dépenser des gemmes (campagne uniquement, refusée par giveMission) |
 | spendMoney | Dépenser X |
 | spendTokens | Dépenser X jetons dans {command:report} |
-| tamedPet | Avoir un familier apprivoisé ou dressé |
-| trainedPet | Avoir un familier dressé |
+| tamedPet | Avoir un familier apprivoisé ou dressé (campagne uniquement, refusée par giveMission) |
+| trainedPet | Avoir un familier dressé (campagne uniquement, refusée par giveMission) |
 | travelHours | Faire X voyages d'au moins X |
-| unlock | Libérer quelqu'un de prison |
-| upgradeEpicItemLevel5 | Améliorer une arme ou un bouclier de rareté épique ou supérieure au niveau 5 |
-| upgradeHomeLevel | Améliorer votre maison au niveau X |
-| upgradeItem | Améliorer une arme ou un bouclier |
-| visitCityNpc | Visiter la boutique générale d'une ville |
-| wealthyPayForPVEIsland | Acheter un voyage vers une île mystérieuse au prix maximal |
-| winAnyBossWithDifferentClasses | Vaincre des boss en utilisant X classes différentes |
+| unlock | Libérer quelqu'un de prison (campagne uniquement, refusée par giveMission) |
+| upgradeEpicItemLevel5 | Améliorer une arme ou un bouclier de rareté épique ou supérieure au niveau 5 (campagne uniquement, refusée par giveMission) |
+| upgradeHomeLevel | Améliorer votre maison au niveau X (campagne uniquement, refusée par giveMission) |
+| upgradeItem | Améliorer une arme ou un bouclier (campagne uniquement, refusée par giveMission) |
+| visitCityNpc | Visiter la boutique générale d'une ville (campagne uniquement, refusée par giveMission) |
+| wealthyPayForPVEIsland | Acheter un voyage vers une île mystérieuse au prix maximal (campagne uniquement, refusée par giveMission) |
+| winAnyBossWithDifferentClasses | Vaincre des boss en utilisant X classes différentes (campagne uniquement, refusée par giveMission) |
 | winBoss | Vaincre X monstres |
-| winBossWithDifferentClasses | Vaincre des boss finaux d'îles en utilisant X classes différentes (seul le dernier boss de chaque île compte) |
+| winBossWithDifferentClasses | Vaincre des boss finaux d'îles en utilisant X classes différentes (seul le dernier boss de chaque île compte) (campagne uniquement, refusée par giveMission) |
 
 ## Grands événements (/test forcereport <id>, -1 = aléatoire)
 
