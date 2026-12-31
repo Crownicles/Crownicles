@@ -22,7 +22,12 @@ const NAMED_ARGUMENT_PREFIX = "--";
 
 type ArgumentTypes = { [argName: string]: TypeKey };
 
-export type ExecuteTestCommandLike = (player: Player, args: string[], response: CrowniclesPacket[], context: PacketContext) => string | Promise<string>;
+/**
+ * Arguments as typed after the name of a command
+ */
+export type TestCommandArguments = string[];
+
+export type ExecuteTestCommandLike = (player: Player, args: TestCommandArguments, response: CrowniclesPacket[], context: PacketContext) => string | Promise<string>;
 
 export interface ITestCommand {
 	name: string;
@@ -73,7 +78,7 @@ function formatSyntax({
 /**
  * Values of named arguments, in the order the command waits for them
  */
-function parseNamedArguments(args: string[], argNames: string[]): (string | undefined)[] {
+function parseNamedArguments(args: TestCommandArguments, typeWaited: ArgumentTypes): TestCommandArguments {
 	const values = new Map<string, string>();
 	for (let i = 0; i < args.length; i++) {
 		const equalIndex = args[i].indexOf("=");
@@ -86,23 +91,23 @@ function parseNamedArguments(args: string[], argNames: string[]): (string | unde
 			i++;
 		}
 	}
-	return argNames.map(argName => values.get(argName));
+	return Object.keys(typeWaited).map(argName => values.get(argName))
+		.filter(value => value !== undefined);
 }
 
 /**
  * Values of the arguments of a command, either in order or named: --argName=value or --argName value
  */
-export function parseTestCommandArgs(args: string[], typeWaited: ArgumentTypes): string[] {
-	const argNames = Object.keys(typeWaited);
+export function parseTestCommandArgs(args: TestCommandArguments, typeWaited: ArgumentTypes): TestCommandArguments {
 	return args[0]?.startsWith(NAMED_ARGUMENT_PREFIX)
-		? parseNamedArguments(args, argNames).filter(value => value !== undefined)
-		: args.slice(0, argNames.length);
+		? parseNamedArguments(args, typeWaited)
+		: args.slice(0, Object.keys(typeWaited).length);
 }
 
 /**
  * What is wrong with the arguments given to a command, or an empty string when they are good
  */
-function findFormatError(testCommand: ITestCommand, args: string[]): string {
+function findFormatError(testCommand: ITestCommand, args: TestCommandArguments): string {
 	const {
 		name, typeWaited, minArgs
 	} = testCommand;
@@ -153,7 +158,8 @@ export abstract class CommandsTest {
 				(testCommandModule: TestCommandModule) => testCommandModule.commandInfo
 			);
 			for (const testCommand of testCommands.values()) {
-				CommandsTest.register(testCommand, category);
+				testCommand.category = category;
+				CommandsTest.register(testCommand);
 			}
 		}
 	}
@@ -163,7 +169,7 @@ export abstract class CommandsTest {
 	 * @param testCommand
 	 * @param args
 	 */
-	static isGoodFormat(testCommand: ITestCommand, args: string[]): FormatCheck {
+	static isGoodFormat(testCommand: ITestCommand, args: TestCommandArguments): FormatCheck {
 		const description = findFormatError(testCommand, args);
 		return {
 			good: description === "", description
@@ -188,8 +194,7 @@ export abstract class CommandsTest {
 		return [...new Set(Object.values(CommandsTest.testCommandsArray))].filter(testCommand => testCommand.category === category);
 	}
 
-	private static register(testCommand: ITestCommand, category: string): void {
-		testCommand.category = category;
+	private static register(testCommand: ITestCommand): void {
 		for (const name of [testCommand.name, ...testCommand.aliases ?? []]) {
 			CommandsTest.testCommandsArray[name.toLowerCase()] = testCommand;
 		}
