@@ -3682,7 +3682,8 @@
       "apiFailure": "The Claude API could not answer. Try again in a moment.",
       "noCommand": "No test command matches your request.\n{{details}}",
       "invalidCommands": "Some of the suggested commands are not valid, nothing was run. Try rephrasing your request.\n```\n{{details}}\n```",
-      "noFix": "No fix was found.\n{{details}}"
+      "noFix": "No fix was found.\n{{details}}",
+      "unreadableIssue": "Issue {{details}} does not exist, or GitHub is not answering."
     },
     "askOpus": "Ask Opus",
     "opusThinking": "{emote:collectors.askOpus} Opus is preparing another suggestion, this may take a minute.",

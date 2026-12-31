@@ -4,11 +4,16 @@ import {
 
 const config = vi.hoisted(() => ({ ANTHROPIC_API_KEY: "SECRET" }));
 vi.mock("../../../src/bootstrap", () => ({ botConfig: config }));
+vi.mock("../../../src/core/testCommands/IssueReader", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/testCommands/IssueReader")>(),
+	readIssue: vi.fn()
+}));
 
 import {
 	CommandsTest, TypeKey
 } from "../../../src/core/CommandsTest";
 import { suggestTestCommands } from "../../../src/core/testCommands/TestCommandsAssistant";
+import { readIssue } from "../../../src/core/testCommands/IssueReader";
 import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 
@@ -44,6 +49,7 @@ describe("suggestTestCommands", () => {
 		fetchMock.mockReset();
 		vi.stubGlobal("fetch", fetchMock);
 		vi.spyOn(CrowniclesLogger, "errorWithObj").mockImplementation(() => undefined);
+		vi.spyOn(CrowniclesLogger, "warn").mockImplementation(() => undefined);
 		CommandsTest.testCommandsArray = {
 			playerlevel: {
 				name: "playerlevel", description: "", typeWaited: { niveau: TypeKey.INTEGER }, category: "Player"
@@ -75,8 +81,8 @@ describe("suggestTestCommands", () => {
 		const [, options] = fetchMock.mock.calls[0];
 		const body = JSON.parse(options?.body as string);
 		expect(body.model).toBe("claude-haiku-5-5");
-		expect(body.messages[0].content).toContain("niveau 3, en voyage, vivant, a un familier, sans guilde, sans maison");
-		expect(body.messages[0].content).toContain("lvl 50 skip trajet");
+		expect(body.messages[0].content[0].text).toContain("niveau 3, en voyage, vivant, a un familier, sans guilde, sans maison");
+		expect(body.messages[0].content[0].text).toContain("lvl 50 skip trajet");
 		expect(body.system[1].text).toContain("/test stopcurrenttravel");
 		expect(body.system[1].text).toContain("## Armes (/test giveitem 0 <id>)");
 		expect(body.system[1].text).toContain("- witch : Liste des actions : crapaud");
@@ -104,7 +110,7 @@ describe("suggestTestCommands", () => {
 			}]
 		});
 
-		const { content } = JSON.parse(fetchMock.mock.calls[0][1]?.body as string).messages[0];
+		const [{ text: content }] = JSON.parse(fetchMock.mock.calls[0][1]?.body as string).messages[0].content;
 		expect(content).toContain("Demande : stuff");
 		expect(content).toContain("- playerlevel 50 : réussie\n- giveitem 0 1 : échec, Aucun emplacement libre");
 	});
@@ -119,8 +125,8 @@ describe("suggestTestCommands", () => {
 		const body = JSON.parse(fetchMock.mock.calls[0][1]?.body as string);
 		expect(body.model).toBe("claude-opus-5-6");
 		expect(body.output_config.effort).toBe("high");
-		expect(body.messages[0].content).toContain("Demande : stuff");
-		expect(body.messages[0].content).toContain("- playerlevel 5\n");
+		expect(body.messages[0].content[0].text).toContain("Demande : stuff");
+		expect(body.messages[0].content[0].text).toContain("- playerlevel 5\n");
 	});
 
 	it("sends invalid commands back to Claude once", async () => {
@@ -131,7 +137,7 @@ describe("suggestTestCommands", () => {
 			text: "lvl 50", ...PLAYER
 		})).resolves.toMatchObject({ commands: ["playerlevel 50"] });
 		expect(fetchMock).toHaveBeenCalledTimes(2);
-		expect(JSON.parse(fetchMock.mock.calls[1][1]?.body as string).messages[0].content).toContain("- player playerlevel 50\n");
+		expect(JSON.parse(fetchMock.mock.calls[1][1]?.body as string).messages[0].content[0].text).toContain("- player playerlevel 50\n");
 	});
 
 	it("tells that a player stopped in a city is not travelling anymore", async () => {
@@ -143,9 +149,42 @@ describe("suggestTestCommands", () => {
 			}
 		});
 
-		const { content } = JSON.parse(fetchMock.mock.calls[0][1]?.body as string).messages[0];
+		const [{ text: content }] = JSON.parse(fetchMock.mock.calls[0][1]?.body as string).messages[0].content;
 		expect(content).toContain("arrêté dans une ville");
 		expect(content).not.toContain("en voyage");
+	});
+
+	it("joins the mentioned issue, its screenshots first", async () => {
+		vi.mocked(readIssue).mockResolvedValue({
+			number: 5320, title: "Boutons cassés", texts: ["Aller dans sa maison", "Pareil chez moi"], images: [{
+				mediaType: "image/png", base64: "QUJD"
+			}]
+		});
+		fetchMock.mockResolvedValue(apiAnswer(["playerlevel 50"]));
+
+		await suggestTestCommands({
+			...PLAYER, text: "met moi dans l'état pour reproduire 5320"
+		});
+
+		expect(readIssue).toHaveBeenCalledWith(5320);
+		const [image, { text }] = JSON.parse(fetchMock.mock.calls[0][1]?.body as string).messages[0].content;
+		expect(image).toEqual({
+			type: "image", source: {
+				type: "base64", media_type: "image/png", data: "QUJD"
+			}
+		});
+		expect(text).toMatch(/<issue numero="5320">[^]*Boutons cassés[^]*Aller dans sa maison[^]*Commentaire :\nPareil chez moi[^]*<\/issue>/u);
+	});
+
+	it("tells when the issue cannot be read, without asking Claude", async () => {
+		vi.mocked(readIssue).mockRejectedValue(new Error("404"));
+
+		await expect(suggestTestCommands({
+			...PLAYER, text: "issue 5675"
+		})).rejects.toMatchObject({
+			reason: TestAiConstants.ERRORS.UNREADABLE_ISSUE, details: "#5675"
+		});
+		expect(fetchMock).not.toHaveBeenCalled();
 	});
 
 	it("flags the commands acting on every player", async () => {

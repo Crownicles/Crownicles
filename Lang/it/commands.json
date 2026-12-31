@@ -3682,7 +3682,8 @@
       "apiFailure": "L'API Claude non ha potuto rispondere. Riprovate tra qualche istante.",
       "noCommand": "Nessun comando di test corrisponde alla vostra richiesta.\n{{details}}",
       "invalidCommands": "Alcuni dei comandi proposti non sono validi, non è stato eseguito nulla. Provate a riformulare la richiesta.\n```\n{{details}}\n```",
-      "noFix": "Non è stata trovata alcuna correzione.\n{{details}}"
+      "noFix": "Non è stata trovata alcuna correzione.\n{{details}}",
+      "unreadableIssue": "La segnalazione {{details}} non esiste, oppure GitHub non risponde."
     },
     "askOpus": "Chiedere a Opus",
     "opusThinking": "{emote:collectors.askOpus} Opus sta preparando un'altra proposta, può richiedere un minuto.",

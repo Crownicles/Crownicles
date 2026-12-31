@@ -3682,7 +3682,8 @@
       "apiFailure": "API Claude tidak dapat menjawab. Coba lagi sebentar lagi.",
       "noCommand": "Tidak ada perintah tes yang sesuai dengan permintaanmu.\n{{details}}",
       "invalidCommands": "Beberapa perintah yang diusulkan tidak valid, tidak ada yang dijalankan. Coba ubah kalimat permintaanmu.\n```\n{{details}}\n```",
-      "noFix": "Tidak ada perbaikan yang ditemukan.\n{{details}}"
+      "noFix": "Tidak ada perbaikan yang ditemukan.\n{{details}}",
+      "unreadableIssue": "Isu {{details}} tidak ada, atau GitHub tidak menjawab."
     },
     "askOpus": "Tanya Opus",
     "opusThinking": "{emote:collectors.askOpus} Opus sedang menyiapkan usulan lain, ini bisa memakan waktu satu menit.",

@@ -13,7 +13,7 @@ export abstract class TestAiConstants {
 
 	static readonly MAX_COMMANDS_TOTAL_LENGTH = 3000;
 
-	static readonly MAX_EXPLANATION_LENGTH = 600;
+	static readonly MAX_EXPLANATION_LENGTH = 950;
 
 	/**
 	 * Fixes suggested in a row when commands keep failing: each one is paid
@@ -36,7 +36,8 @@ export abstract class TestAiConstants {
 		API_FAILURE: "apiFailure",
 		NO_COMMAND: "noCommand",
 		INVALID_COMMANDS: "invalidCommands",
-		NO_FIX: "noFix"
+		NO_FIX: "noFix",
+		UNREADABLE_ISSUE: "unreadableIssue"
 	} as const;
 }
 
