@@ -35,11 +35,11 @@ const waitingPlayers = new Set<string>();
 /**
  * Suggestion for the request of the player, or null once the reason of the failure is told
  */
-async function getSuggestion(response: CrowniclesPacket[], player: Player, request: string): Promise<TestCommandsSuggestion | null> {
+async function getSuggestion(response: CrowniclesPacket[], player: Player, { request }: CommandTestAiPacketReq): Promise<TestCommandsSuggestion | null> {
 	waitingPlayers.add(player.keycloakId);
 	try {
-		return await suggestTestCommands(request, {
-			level: player.level, isTravelling: Maps.isTravelling(player)
+		return await suggestTestCommands({
+			text: request, level: player.level, isTravelling: Maps.isTravelling(player)
 		});
 	}
 	catch (error) {
@@ -91,7 +91,7 @@ export default class TestAiCommand {
 			return;
 		}
 
-		const suggestion = await getSuggestion(response, player, packet.request);
+		const suggestion = await getSuggestion(response, player, packet);
 		if (!suggestion) {
 			return;
 		}

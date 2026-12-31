@@ -61,7 +61,7 @@ describe("suggestTestCommands", () => {
 	it("suggests the commands in order, from the request, the state of the player and the documentation of the skill", async () => {
 		fetchMock.mockResolvedValue(apiAnswer([" playerlevel 50", "stopcurrenttravel"]));
 
-		await expect(suggestTestCommands("lvl 50 skip trajet", PLAYER)).resolves.toEqual({
+		await expect(suggestTestCommands({ text: "lvl 50 skip trajet", ...PLAYER })).resolves.toEqual({
 			commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Voilà", affectsEveryone: false
 		});
 
@@ -78,7 +78,7 @@ describe("suggestTestCommands", () => {
 	it("flags the commands acting on every player", async () => {
 		fetchMock.mockResolvedValue(apiAnswer(["playerlevel 50", "dailytimeout"]));
 
-		await expect(suggestTestCommands("nouveau jour", PLAYER)).resolves.toMatchObject({ affectsEveryone: true });
+		await expect(suggestTestCommands({ text: "nouveau jour", ...PLAYER })).resolves.toMatchObject({ affectsEveryone: true });
 	});
 
 	it.each([
@@ -90,7 +90,7 @@ describe("suggestTestCommands", () => {
 	])("refuses the whole suggestion on %s", async (_case, commands, details) => {
 		fetchMock.mockResolvedValue(apiAnswer(commands));
 
-		await expect(suggestTestCommands("x", PLAYER)).rejects.toMatchObject({
+		await expect(suggestTestCommands({ text: "x", ...PLAYER })).rejects.toMatchObject({
 			reason: TestAiConstants.ERRORS.INVALID_COMMANDS, details
 		});
 	});
@@ -98,13 +98,13 @@ describe("suggestTestCommands", () => {
 	it("refuses more commands than the confirmation can show", async () => {
 		fetchMock.mockResolvedValue(apiAnswer(Array.from({ length: TestAiConstants.MAX_COMMANDS + 1 }, () => "stopcurrenttravel")));
 
-		await expect(suggestTestCommands("x", PLAYER)).rejects.toMatchObject({ reason: TestAiConstants.ERRORS.INVALID_COMMANDS });
+		await expect(suggestTestCommands({ text: "x", ...PLAYER })).rejects.toMatchObject({ reason: TestAiConstants.ERRORS.INVALID_COMMANDS });
 	});
 
 	it("tells why no command matches", async () => {
 		fetchMock.mockResolvedValue(apiAnswer([], "Impossible"));
 
-		await expect(suggestTestCommands("un café", PLAYER)).rejects.toMatchObject({
+		await expect(suggestTestCommands({ text: "un café", ...PLAYER })).rejects.toMatchObject({
 			reason: TestAiConstants.ERRORS.NO_COMMAND, details: "Impossible"
 		});
 	});
@@ -117,13 +117,13 @@ describe("suggestTestCommands", () => {
 	])("reports an API failure on %s", async (_case, answer) => {
 		fetchMock.mockImplementation(answer);
 
-		await expect(suggestTestCommands("x", PLAYER)).rejects.toMatchObject({ reason: TestAiConstants.ERRORS.API_FAILURE });
+		await expect(suggestTestCommands({ text: "x", ...PLAYER })).rejects.toMatchObject({ reason: TestAiConstants.ERRORS.API_FAILURE });
 	});
 
 	it("calls nothing without a key", async () => {
 		config.ANTHROPIC_API_KEY = "";
 
-		await expect(suggestTestCommands("x", PLAYER)).rejects.toMatchObject({ reason: TestAiConstants.ERRORS.NOT_CONFIGURED });
+		await expect(suggestTestCommands({ text: "x", ...PLAYER })).rejects.toMatchObject({ reason: TestAiConstants.ERRORS.NOT_CONFIGURED });
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
 });

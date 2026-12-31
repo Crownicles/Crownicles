@@ -8,7 +8,9 @@ import {
 	TestAiConstants, TestAiError
 } from "../../../../Lib/src/constants/TestAiConstants";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
-import { CommandsTest } from "../CommandsTest";
+import {
+	CommandsTest, ITestCommand
+} from "../CommandsTest";
 import { parseTestCommand } from "./TestCommandRunner";
 
 const API_URL = "https://api.anthropic.com/v1/messages";
@@ -65,9 +67,10 @@ type ApiResponse = {
 };
 
 /**
- * What the assistant knows about the player asking
+ * What a player asks in free text, with what the assistant knows about them
  */
-export type AssistedPlayer = {
+export type TestCommandsRequest = {
+	text: string;
 	level: number;
 	isTravelling: boolean;
 };
@@ -93,7 +96,7 @@ function getDocumentation(): string {
 }
 
 /* eslint-disable camelcase -- names of the fields of the Claude API */
-function buildRequestBody(request: string, player: AssistedPlayer): string {
+function buildRequestBody(request: TestCommandsRequest): string {
 	return JSON.stringify({
 		model: MODEL,
 		max_tokens: MAX_TOKENS,
@@ -109,7 +112,7 @@ function buildRequestBody(request: string, player: AssistedPlayer): string {
 		messages: [
 			{
 				role: "user",
-				content: `Joueur : niveau ${player.level}, ${player.isTravelling ? "en voyage" : "pas en voyage"}.\n\nDemande : ${request}`
+				content: `Joueur : niveau ${request.level}, ${request.isTravelling ? "en voyage" : "pas en voyage"}.\n\nDemande : ${request.text.slice(0, TestAiConstants.MAX_REQUEST_LENGTH)}`
 			}
 		],
 		output_config: {
@@ -121,7 +124,7 @@ function buildRequestBody(request: string, player: AssistedPlayer): string {
 }
 /* eslint-enable camelcase */
 
-async function callApi(body: string): Promise<Answer> {
+async function callApi(request: TestCommandsRequest): Promise<Answer> {
 	const response = await fetch(API_URL, {
 		method: "POST",
 		headers: {
@@ -129,7 +132,7 @@ async function callApi(body: string): Promise<Answer> {
 			"x-api-key": botConfig.ANTHROPIC_API_KEY,
 			"anthropic-version": API_VERSION
 		},
-		body,
+		body: buildRequestBody(request),
 		signal: AbortSignal.timeout(REQUEST_TIMEOUT)
 	});
 	if (!response.ok) {
@@ -155,19 +158,19 @@ function isRunnable(testCommand: string): boolean {
 	return CommandsTest.isGoodFormat(CommandsTest.getTestCommand(command), args).good;
 }
 
-function affectsEveryone(testCommand: string): boolean {
-	return CommandsTest.getTestCommand(parseTestCommand(testCommand).command).category === GLOBAL_CATEGORY;
+function affectsEveryone({ category }: ITestCommand): boolean {
+	return category === GLOBAL_CATEGORY;
 }
 
 /**
  * Answer of Claude to the request, its failures being logged and turned into an error to tell the player
  */
-async function getAnswer(request: string, player: AssistedPlayer): Promise<Answer> {
+async function getAnswer(request: TestCommandsRequest): Promise<Answer> {
 	if (!botConfig.ANTHROPIC_API_KEY) {
 		throw new TestCommandsAssistantError(TestAiConstants.ERRORS.NOT_CONFIGURED);
 	}
 	try {
-		return await callApi(buildRequestBody(request.slice(0, TestAiConstants.MAX_REQUEST_LENGTH), player));
+		return await callApi(request);
 	}
 	catch (error) {
 		CrowniclesLogger.errorWithObj("The Claude API could not suggest test commands", error);
@@ -188,8 +191,8 @@ function getRefusedCommands(commands: string[]): string[] {
  * Ask Claude for the test commands matching a free text request. Nothing is executed
  * @throws TestCommandsAssistantError when no runnable command can be suggested
  */
-export async function suggestTestCommands(request: string, player: AssistedPlayer): Promise<TestCommandsSuggestion> {
-	const answer = await getAnswer(request, player);
+export async function suggestTestCommands(request: TestCommandsRequest): Promise<TestCommandsSuggestion> {
+	const answer = await getAnswer(request);
 	const commands = answer.commands.map(command => command.trim());
 	const explanation = answer.explanation.slice(0, TestAiConstants.MAX_EXPLANATION_LENGTH);
 	if (commands.length === 0) {
@@ -203,6 +206,6 @@ export async function suggestTestCommands(request: string, player: AssistedPlaye
 		);
 	}
 	return {
-		commands, explanation, affectsEveryone: commands.some(affectsEveryone)
+		commands, explanation, affectsEveryone: commands.some(command => affectsEveryone(CommandsTest.getTestCommand(parseTestCommand(command).command)))
 	};
 }
