@@ -57,11 +57,12 @@ Les commandes de la catégorie **Global action** (`dailytimeout`, `forceweeklyti
 - **Finir ou passer un trajet** : `/test advancetravel 10000`, puis `/rapport` en jeu joue l'arrivée. `stopcurrenttravel` ne fait pas arriver le joueur : il remet le trajet à son début.
 - **Combattre un boss d'île** : `/test travel 1000 1001 && advancetravel 10000`, puis `/rapport` lance le combat. Autres îles : `travel 1100 1101` (glace) et `travel 1200 1201` (coquillages). Les chemins 33 → 1000, 1100 et 1200 sont le trajet en bateau, pas l'île.
 - **Partir en expédition** : il faut le talisman d'ancrage et un familier avec au moins 20 points d'amour, soit `/test talisman anchor give && pet 1 m && petlovepoints 100`. Un familier qui vient d'être donné a faim : le nourrir en jeu avant le départ. `advanceexpedition` ne sert que si une expédition est déjà en cours.
-- **Ressusciter un joueur mort** : aucune commande ne le fait seule, ni `playerhealth` ni `removeplayereffect`. Utiliser `/revivre` en jeu, ou `/test setup` qui reconfigure tout le joueur.
+- **Ressusciter un joueur mort** : `/test revive`. Ni `playerhealth` ni `removeplayereffect` ne le font. Pour tester la vraie résurrection, avec sa perte de points et sa facture, utiliser `/revivre` en jeu.
 - **Repartir d'un nouveau personnage** : `/test destroyplayer` seul ou en dernier, puis `/rapport` en jeu. Les commandes enchaînées après échouent, car le joueur n'existe plus.
-- **Maison et guilde** : aucune commande n'en crée. Acheter la maison ou créer la guilde en jeu, puis utiliser `homeLevel`, `guildlevel`, etc. `forcejoinguild` rejoint une guilde qui existe déjà.
+- **Trouver un événement par son thème** : chercher dans les textes des grands événements et des mini-événements de `references/crownicles-ids.md`, puis `/test forcereport <id>` et `/rapport` pour un grand événement, ou `/test smallEvent <nom>` pour un mini-événement. Si plusieurs correspondent, prendre le plus proche et citer les autres.
+- **Maison et guilde** : les commandes `homeLevel`, `fillplantstorage`, `guildlevel`, `guildtreasury`, etc. échouent sans maison ou sans guilde. Si le joueur n'en a pas, commencer par `createhome` ou `createguild`, par exemple `/test createhome 8 && fillplantstorage` ou `/test createguild && guildlevel 100`.
 
-## Référence (127 commandes)
+## Référence (130 commandes)
 
 Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 
@@ -109,10 +110,11 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test forceweeklytimeout` | forceweektimeout, weektlyimeout, weektimeout | Déclenche manuellement les actions hebdomadaires du serveur : calculs des classements, récompenses de fin de semaine, renouvellement des contenus. ATTENTION : affecte tous les joueurs |
 | `/test migration <database> <number>` |  | Teste les migrations de base de données en effectuant un rollback (down) puis une remise à jour (up). Databases : 'logs' ou 'game'. DANGER : peut corrompre les données |
 
-### Guild (12)
+### Guild (13)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
+| `/test createguild [name]` | cguild | Crée gratuitement une guilde dont le joueur testeur devient le chef. Il ne doit pas déjà être dans une guilde. Nom sans espace, de 2 à 15 caractères (généré par défaut) |
 | `/test deletejoinguild` | djg | Supprime l'historique de la date d'adhésion à la guilde du joueur testeur. Utile pour tester les mécaniques liées à l'ancienneté en guilde |
 | `/test forceguildowner` | fgo | Force le joueur testeur à devenir chef de sa guilde. Utile pour tester les fonctionnalités de leadership et de gestion de guilde |
 | `/test forcejoinguild <guildToJoin>` | fjg | Force l'adhésion à une guilde spécifique (par nom de guilde). Quitte automatiquement l'ancienne guilde. Utile pour tester les mécaniques de guilde |
@@ -126,11 +128,12 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test rollbackguildjoin` | rgj | Recule d'une semaine notre date d'adhésion à une guilde. |
 | `/test setfood <foodType> <amount>` | sf | Définit la quantité d'un type de nourriture spécifique dans le stockage de la guilde. Types disponibles : commonFood (commune), herbivorousFood (herbivore), carnivorousFood (carnivore), ultimateFood (ultime) |
 
-### Home (9)
+### Home (10)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
 | `/test cleargarden` |  | Vide le jardin (parcelles, stockage et graine). |
+| `/test createhome [level] [cityId]` | givehome | Donne une maison gratuite au joueur testeur, qui ne doit pas déjà en avoir une. Niveau de 1 à 8 (1 par défaut). Villes : boug_coton, claire_de_ville, coco_village, royal_castle, seawynne, ville_forte (par défaut) |
 | `/test deletehome` |  | Supprime votre maison et tous vos appartements locatifs |
 | `/test fillplantstorage` |  | Remplit le stockage de plantes de la maison au maximum pour chaque type de plante. |
 | `/test givematerial <materialId> <quantity>` |  | Donne un matériau au joueur. Ex: bois commun=51,58,64 / bois peu commun=2,9,88 / bois rare=18,31,84 |
@@ -202,7 +205,7 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test petlovepoints <lovePoints>` | petlp | Définit le niveau d'amour (love points) du familier actuel, de 0 à 110. Les points d'amour influencent les capacités et l'efficacité du pet |
 | `/test pet <id> <sex = m/f>` |  | Donne un familier spécifique avec l'ID et le sexe choisis. Utilisez ID 0 pour supprimer le pet actuel. Sexe: m=mâle, f=femelle. Voir Core/resources/pets/ pour les IDs |
 
-### Player (31)
+### Player (32)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
@@ -230,6 +233,7 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test playerkill` | kill, suicide | Met instantanément la vie du joueur à 0 et le tue. Utile pour tester les mécaniques de mort, respawn et pénalités associées |
 | `/test playerweeklyscore <weeklyscore>` | weeklyscore | Définit le score hebdomadaire du joueur testeur. (le nombre de points gagnés depuis le début de la semaine) indépendant du score du joueur /! Remet aussi à zéro les paliers du défi du roi déjà récompensés : le prochain gain de points paie tous les paliers atteints. |
 | `/test resetpetseendwarf` | rpsd | Remet à zéro la liste des familiers montrés au nain Talvar. (Le nain qui donne une gemme chaque fois qu'il voit un animal dans le small event dédié). |
+| `/test revive` | resurrect | Ressuscite le joueur testeur avec toute sa vie, sans la perte de points ni la facture de /revivre. Il reste là où il est mort |
 | `/test sendnotification <type>` | sendnotif | Envoie une notification de test au joueur. Types disponibles : 'report' (destination atteinte), 'guildDaily' (mission de guilde). Utile pour tester l'affichage des notifications |
 | `/test setkarma <karma>` | setkarma | Définit votre karma à la valeur donnée, de -100 (le plus mauvais) à 100 (le meilleur) |
 | `/test setup` | setupplayer, fullsetup | Configure un joueur prêt à tester : niveau 30, argent, gemmes, pet aléatoire, équipement aléatoire, voyage en cours |

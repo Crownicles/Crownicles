@@ -15,6 +15,7 @@ on:
       - Core/resources/testCommands/**
       - Lang/fr/events.json
       - Lang/fr/models.json
+      - Lang/fr/smallEvents.json
       - .github/skills/test-commands/**
       - skills/**
       - .github/scripts/generate-test-commands-skill.mjs

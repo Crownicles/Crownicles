@@ -27,11 +27,12 @@ import {
 	TestAiConstants, TestAiOrigin
 } from "../../../../Lib/src/constants/TestAiConstants";
 import {
-	suggestTestCommands, TestCommandsAssistantError, TestCommandsSuggestion
+	AssistedPlayer, suggestTestCommands, TestCommandsAssistantError, TestCommandsSuggestion
 } from "../../core/testCommands/TestCommandsAssistant";
 import {
 	executeTestCommands, TestCommandOutcome
 } from "../../core/testCommands/TestCommandRunner";
+import { Homes } from "../../core/database/game/models/Home";
 import { Maps } from "../../core/maps/Maps";
 import { PacketUtils } from "../../core/utils/PacketUtils";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
@@ -66,6 +67,18 @@ function buildErrorPacket(request: FollowedRequest, {
 	});
 }
 
+async function getAssistedPlayer(player: Player): Promise<AssistedPlayer> {
+	const home = await Homes.getOfPlayer(player.id);
+	return {
+		level: player.level,
+		isTravelling: Maps.isTravelling(player),
+		isDead: player.isDead(),
+		hasPet: Boolean(player.petId),
+		hasGuild: Boolean(player.guildId),
+		homeLevel: home?.level ?? null
+	};
+}
+
 /**
  * Suggestion for the request of the player, or null once the reason of the failure is told
  */
@@ -76,8 +89,7 @@ async function getSuggestion(response: CrowniclesPacket[], player: Player, reque
 			text: request.text,
 			outcomes: request.outcomes,
 			rejectedCommands: request.rejectedCommands,
-			level: player.level,
-			isTravelling: Maps.isTravelling(player)
+			player: await getAssistedPlayer(player)
 		});
 	}
 	catch (error) {

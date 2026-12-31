@@ -13,7 +13,11 @@ import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 
 const PLAYER = {
-	level: 3, isTravelling: true, outcomes: [], rejectedCommands: []
+	player: {
+		level: 3, isTravelling: true, isDead: false, hasPet: true, hasGuild: false, homeLevel: null
+	},
+	outcomes: [],
+	rejectedCommands: []
 };
 
 function apiAnswer(commands: string[], explanation = "Voilà", stopReason = "end_turn"): Response {
@@ -71,7 +75,7 @@ describe("suggestTestCommands", () => {
 		const [, options] = fetchMock.mock.calls[0];
 		const body = JSON.parse(options?.body as string);
 		expect(body.model).toBe("claude-haiku-5-5");
-		expect(body.messages[0].content).toContain("niveau 3, en voyage");
+		expect(body.messages[0].content).toContain("niveau 3, en voyage, vivant, a un familier, sans guilde, sans maison");
 		expect(body.messages[0].content).toContain("lvl 50 skip trajet");
 		expect(body.system[1].text).toContain("/test stopcurrenttravel");
 		expect(body.system[1].text).toContain("## Armes (/test giveitem 0 <id>)");

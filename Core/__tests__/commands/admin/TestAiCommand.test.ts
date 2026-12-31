@@ -20,6 +20,9 @@ import {
 	suggestTestCommands, TestCommandsAssistantError, TestCommandsSuggestion
 } from "../../../src/core/testCommands/TestCommandsAssistant";
 import { executeTestCommands } from "../../../src/core/testCommands/TestCommandRunner";
+import {
+	Home, Homes
+} from "../../../src/core/database/game/models/Home";
 import { PacketUtils } from "../../../src/core/utils/PacketUtils";
 import {
 	Player, Players
@@ -37,10 +40,10 @@ import {
 import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
 
 const PLAYER = {
-	keycloakId: "tester", level: 3, startTravelDate: new Date(0)
+	keycloakId: "tester", level: 3, startTravelDate: new Date(0), isDead: () => false
 } as Player;
 const FRESH_PLAYER = {
-	keycloakId: "tester", level: 4, startTravelDate: new Date(0)
+	keycloakId: "tester", level: 4, startTravelDate: new Date(0), petId: 5, isDead: () => false
 } as Player;
 const SUCCESS = {
 	command: "playerlevel 50", message: "Niveau 50"
@@ -77,6 +80,7 @@ describe("/ai in Core", () => {
 			.mockResolvedValue([SUCCESS]);
 		vi.mocked(PacketUtils.sendPackets).mockReset();
 		vi.spyOn(Players, "getByKeycloakId").mockResolvedValue(FRESH_PLAYER);
+		vi.spyOn(Homes, "getOfPlayer").mockResolvedValue({ level: 2 } as Home);
 	});
 
 	afterEach(() => {
@@ -138,7 +142,9 @@ describe("/ai in Core", () => {
 			});
 			expect(executeTestCommands).toHaveBeenCalledTimes(fix);
 			expect(vi.mocked(suggestTestCommands).mock.lastCall?.[0]).toMatchObject({
-				text: "lvl 50", level: 4
+				text: "lvl 50", player: {
+					level: 4, hasPet: true, homeLevel: 2
+				}
 			});
 			expect(vi.mocked(suggestTestCommands).mock.lastCall?.[0].outcomes).toHaveLength(2 * fix);
 		}

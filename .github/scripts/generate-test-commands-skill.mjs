@@ -126,6 +126,33 @@ function buildMissionRows(missions) {
 	});
 }
 
+/**
+ * Whole text of an event with its choices, to find it by its theme
+ */
+function describeEvent(event) {
+	const choices = Object.values(event.possibilities ?? {}).map(possibility => possibility.text)
+		.filter(Boolean);
+	return `${event.text ?? ""}${choices.length > 0 ? ` Choix : ${choices.join(" ")}` : ""}`;
+}
+
+/**
+ * First text found in the translations of a small event, whatever their shape
+ */
+function firstText(translation) {
+	if (typeof translation === "string") {
+		return translation;
+	}
+	return Object.values(translation ?? {}).map(firstText)
+		.find(Boolean) ?? "";
+}
+
+function buildSmallEventRows(smallEvents) {
+	return listDirectory(join(RESOURCES_DIR, "smallEvents"), name => name.endsWith(".json")).map(file => {
+		const id = file.slice(0, -".json".length);
+		return [`\`${id}\``, firstText(smallEvents[id]).slice(0, 160)];
+	});
+}
+
 function buildTravelPaths() {
 	return listDirectory(join(RESOURCES_DIR, "mapLinks"), name => name.endsWith(".json"))
 		.map(file => readJson(join(RESOURCES_DIR, "mapLinks", file)))
@@ -137,7 +164,7 @@ function buildTravelPaths() {
 function buildIdsReference() {
 	const models = readJson(join(LANG_DIR, "models.json"));
 	const events = readJson(join(LANG_DIR, "events.json"));
-	const smallEvents = listDirectory(join(RESOURCES_DIR, "smallEvents"), name => name.endsWith(".json")).map(file => `\`${file.slice(0, -".json".length)}\``);
+	const smallEvents = readJson(join(LANG_DIR, "smallEvents.json"));
 	return [
 		"# IDs Crownicles pour les commandes /test",
 		"Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID : m (mâle) ou f (femelle). La rareté des objets va de 0 (basique) à 8 (mythique).",
@@ -152,8 +179,8 @@ function buildIdsReference() {
 		idTable("Lieux (/test travel <idDépart> <idArrivée>, le chemin doit exister)", sortedEntries(models.map_locations).map(([id, location]) => [id, location.name])),
 		`## Chemins valides pour /test travel (départ → arrivée)\n\n${buildTravelPaths()}`,
 		idTable("Missions (/test giveMission <id> <e/m/h>, /test updateMissions <id> <nombre>)", buildMissionRows(models.missions)),
-		idTable("Grands événements (/test forcereport <id>, -1 = aléatoire)", sortedEntries(events).map(([id, event]) => [id, (event.text ?? "").slice(0, 140)]), "Début du texte"),
-		`## Mini-événements (/test smallEvent <nom>)\n\n${smallEvents.join(", ")}`
+		idTable("Grands événements (/test forcereport <id>, -1 = aléatoire)", sortedEntries(events).map(([id, event]) => [id, describeEvent(event)]), "Texte et choix"),
+		idTable("Mini-événements (/test smallEvent <nom>)", buildSmallEventRows(smallEvents), "Exemple de texte")
 	].join("\n\n") + "\n";
 }
 

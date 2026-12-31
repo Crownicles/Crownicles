@@ -63,7 +63,7 @@ Ces commandes **n'existent pas** :
 
 ⚠️ Les commandes de **Global action** (`dailytimeout`, `forceweeklytimeout`, `forceseasonend`, `migration`) affectent tous les joueurs du serveur. `migration` peut corrompre les données.
 
-## Référence (127 commandes)
+## Référence (130 commandes)
 
 Ce tableau est généré depuis `Core/src/commands/admin/testCommands/`. La CI vérifie qu'il est à jour. Après un ajout, une suppression ou un renommage de commande, le régénérer (cela met aussi à jour la version portable dans `skills/`) :
 
@@ -115,10 +115,11 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test forceweeklytimeout` | forceweektimeout, weektlyimeout, weektimeout | Déclenche manuellement les actions hebdomadaires du serveur : calculs des classements, récompenses de fin de semaine, renouvellement des contenus. ATTENTION : affecte tous les joueurs |
 | `/test migration <database> <number>` |  | Teste les migrations de base de données en effectuant un rollback (down) puis une remise à jour (up). Databases : 'logs' ou 'game'. DANGER : peut corrompre les données |
 
-### Guild (12)
+### Guild (13)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
+| `/test createguild [name]` | cguild | Crée gratuitement une guilde dont le joueur testeur devient le chef. Il ne doit pas déjà être dans une guilde. Nom sans espace, de 2 à 15 caractères (généré par défaut) |
 | `/test deletejoinguild` | djg | Supprime l'historique de la date d'adhésion à la guilde du joueur testeur. Utile pour tester les mécaniques liées à l'ancienneté en guilde |
 | `/test forceguildowner` | fgo | Force le joueur testeur à devenir chef de sa guilde. Utile pour tester les fonctionnalités de leadership et de gestion de guilde |
 | `/test forcejoinguild <guildToJoin>` | fjg | Force l'adhésion à une guilde spécifique (par nom de guilde). Quitte automatiquement l'ancienne guilde. Utile pour tester les mécaniques de guilde |
@@ -132,11 +133,12 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test rollbackguildjoin` | rgj | Recule d'une semaine notre date d'adhésion à une guilde. |
 | `/test setfood <foodType> <amount>` | sf | Définit la quantité d'un type de nourriture spécifique dans le stockage de la guilde. Types disponibles : commonFood (commune), herbivorousFood (herbivore), carnivorousFood (carnivore), ultimateFood (ultime) |
 
-### Home (9)
+### Home (10)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
 | `/test cleargarden` |  | Vide le jardin (parcelles, stockage et graine). |
+| `/test createhome [level] [cityId]` | givehome | Donne une maison gratuite au joueur testeur, qui ne doit pas déjà en avoir une. Niveau de 1 à 8 (1 par défaut). Villes : boug_coton, claire_de_ville, coco_village, royal_castle, seawynne, ville_forte (par défaut) |
 | `/test deletehome` |  | Supprime votre maison et tous vos appartements locatifs |
 | `/test fillplantstorage` |  | Remplit le stockage de plantes de la maison au maximum pour chaque type de plante. |
 | `/test givematerial <materialId> <quantity>` |  | Donne un matériau au joueur. Ex: bois commun=51,58,64 / bois peu commun=2,9,88 / bois rare=18,31,84 |
@@ -208,7 +210,7 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test petlovepoints <lovePoints>` | petlp | Définit le niveau d'amour (love points) du familier actuel, de 0 à 110. Les points d'amour influencent les capacités et l'efficacité du pet |
 | `/test pet <id> <sex = m/f>` |  | Donne un familier spécifique avec l'ID et le sexe choisis. Utilisez ID 0 pour supprimer le pet actuel. Sexe: m=mâle, f=femelle. Voir Core/resources/pets/ pour les IDs |
 
-### Player (31)
+### Player (32)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
@@ -236,6 +238,7 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test playerkill` | kill, suicide | Met instantanément la vie du joueur à 0 et le tue. Utile pour tester les mécaniques de mort, respawn et pénalités associées |
 | `/test playerweeklyscore <weeklyscore>` | weeklyscore | Définit le score hebdomadaire du joueur testeur. (le nombre de points gagnés depuis le début de la semaine) indépendant du score du joueur /! Remet aussi à zéro les paliers du défi du roi déjà récompensés : le prochain gain de points paie tous les paliers atteints. |
 | `/test resetpetseendwarf` | rpsd | Remet à zéro la liste des familiers montrés au nain Talvar. (Le nain qui donne une gemme chaque fois qu'il voit un animal dans le small event dédié). |
+| `/test revive` | resurrect | Ressuscite le joueur testeur avec toute sa vie, sans la perte de points ni la facture de /revivre. Il reste là où il est mort |
 | `/test sendnotification <type>` | sendnotif | Envoie une notification de test au joueur. Types disponibles : 'report' (destination atteinte), 'guildDaily' (mission de guilde). Utile pour tester l'affichage des notifications |
 | `/test setkarma <karma>` | setkarma | Définit votre karma à la valeur donnée, de -100 (le plus mauvais) à 100 (le meilleur) |
 | `/test setup` | setupplayer, fullsetup | Configure un joueur prêt à tester : niveau 30, argent, gemmes, pet aléatoire, équipement aléatoire, voyage en cours |
