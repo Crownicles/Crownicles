@@ -33,17 +33,7 @@ type TestCommandExecution = {
 export function parseTestCommand(testCommand: string): {
 	command: string; args: string[];
 } {
-	let args: string[];
-	try {
-		args = testCommand.split(" ")
-			.slice(1);
-	}
-	catch {
-		args = [];
-	}
-
-	const command = testCommand.split(" ")[0];
-
+	const [command, ...args] = testCommand.split(" ");
 	return {
 		command, args
 	};
@@ -57,7 +47,7 @@ async function runTestCommand(testCommand: ITestCommand, args: string[], {
 }: TestCommandExecution): Promise<string> {
 	// Parse arguments to support named arguments
 	const parsedArgs = testCommand.typeWaited
-		? parseTestCommandArgs(args, testCommand.typeWaited).values
+		? parseTestCommandArgs(args, testCommand.typeWaited)
 		: args;
 	return await testCommand.execute?.(player, parsedArgs, response, context) ?? "";
 }

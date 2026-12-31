@@ -3,7 +3,7 @@ import {
 } from "vitest";
 import {
 	getCallCost, HAIKU, ModelSettings, OPUS, SONNET
-} from "../../../src/core/testCommands/ClaudeModels";
+} from "../../../../src/core/testCommands/ai/ClaudeModels";
 
 const MILLION_OF_EACH = {
 	inputTokens: 1_000_000, cacheWriteTokens: 1_000_000, cacheReadTokens: 1_000_000, outputTokens: 1_000_000

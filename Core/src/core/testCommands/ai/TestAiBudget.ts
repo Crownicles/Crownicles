@@ -1,4 +1,4 @@
-import { botConfig } from "../../bootstrap";
+import { botConfig } from "../../../bootstrap";
 import { TestAiCalls } from "./TestAiCall";
 
 const MICRO_DOLLARS = 1_000_000;

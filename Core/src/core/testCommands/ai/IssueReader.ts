@@ -1,8 +1,8 @@
 import {
 	asSeconds, Millisecond
-} from "../../../../Lib/src/types/TimeTypes";
-import { secondsToMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
-import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+} from "../../../../../Lib/src/types/TimeTypes";
+import { secondsToMilliseconds } from "../../../../../Lib/src/utils/TimeUtils";
+import { CrowniclesLogger } from "../../../../../Lib/src/logs/CrowniclesLogger";
 
 /**
  * Public repository, read without any key: GitHub allows 60 requests an hour

@@ -1,7 +1,7 @@
 import {
 	asSeconds, Millisecond
-} from "../../../../Lib/src/types/TimeTypes";
-import { secondsToMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
+} from "../../../../../Lib/src/types/TimeTypes";
+import { secondsToMilliseconds } from "../../../../../Lib/src/utils/TimeUtils";
 
 /**
  * Dollars per million tokens, from https://platform.claude.com/docs/en/about-claude/pricing. The cache is the one of 5 minutes

@@ -5,20 +5,20 @@ import {
 const config = vi.hoisted(() => ({
 	ANTHROPIC_API_KEY: "SECRET", AI_MONTHLY_BUDGET: 5
 }));
-vi.mock("../../../src/bootstrap", () => ({ botConfig: config }));
-vi.mock("../../../src/core/testCommands/IssueReader", async importOriginal => ({
-	...await importOriginal<typeof import("../../../src/core/testCommands/IssueReader")>(),
+vi.mock("../../../../src/bootstrap", () => ({ botConfig: config }));
+vi.mock("../../../../src/core/testCommands/ai/IssueReader", async importOriginal => ({
+	...await importOriginal<typeof import("../../../../src/core/testCommands/ai/IssueReader")>(),
 	readIssue: vi.fn()
 }));
 
 import {
 	CommandsTest, TypeKey
-} from "../../../src/core/CommandsTest";
-import { suggestTestCommands } from "../../../src/core/testCommands/TestCommandsAssistant";
-import { TestAiCalls } from "../../../src/core/testCommands/TestAiCall";
-import { readIssue } from "../../../src/core/testCommands/IssueReader";
-import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
-import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+} from "../../../../src/core/CommandsTest";
+import { suggestTestCommands } from "../../../../src/core/testCommands/ai/TestCommandsAssistant";
+import { TestAiCalls } from "../../../../src/core/testCommands/ai/TestAiCall";
+import { readIssue } from "../../../../src/core/testCommands/ai/IssueReader";
+import { TestAiConstants } from "../../../../../Lib/src/constants/TestAiConstants";
+import { CrowniclesLogger } from "../../../../../Lib/src/logs/CrowniclesLogger";
 
 const PLAYER = {
 	player: {

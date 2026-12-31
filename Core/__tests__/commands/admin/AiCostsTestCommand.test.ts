@@ -3,12 +3,12 @@ import {
 } from "vitest";
 
 vi.mock("../../../src/bootstrap", () => ({ botConfig: { AI_MONTHLY_BUDGET: 5 } }));
-vi.mock("../../../src/commands/admin/testCommands/Player/ClaimScoreTestCommand", () => ({ loadKeycloakConfig: vi.fn(() => ({})) }));
+vi.mock("../../../src/core/testCommands/KeycloakConfigLoader", () => ({ loadKeycloakConfig: vi.fn(() => ({})) }));
 
 import { commandInfo } from "../../../src/commands/admin/testCommands/Infos/AiCostsTestCommand";
 import {
 	TestAiCall, TestAiCalls
-} from "../../../src/core/testCommands/TestAiCall";
+} from "../../../src/core/testCommands/ai/TestAiCall";
 import Player from "../../../src/core/database/game/models/Player";
 import { KeycloakUtils } from "../../../../Lib/src/keycloak/KeycloakUtils";
 import { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket";

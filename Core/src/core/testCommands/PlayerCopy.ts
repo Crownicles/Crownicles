@@ -2,33 +2,16 @@ import {
 	Model, ModelStatic, Sequelize
 } from "sequelize";
 import Player from "../database/game/models/Player";
+import { getModelSequelize } from "../../../../Lib/src/database/ModelUtils";
 
 /**
- * Models holding the state of a player in rows with their id. The expeditions, the notifications and the guild are left
- * out: they are bound to other rows than the ones of the player
+ * Tables of a player which are not copied: they are bound to other rows than the ones of the player
  */
-const PLAYER_STATE_MODELS = [
-	"DwarfPetsSeen",
-	"InventoryInfo",
-	"InventorySlot",
-	"Material",
-	"MissionSlot",
-	"PlayerApothecaryQuota",
-	"PlayerBadges",
-	"PlayerCookingRecipe",
-	"PlayerCookingSpecialty",
-	"PlayerMissionsInfo",
-	"PlayerPlantSlot",
-	"PlayerSkyObservation",
-	"PlayerSmallEvent",
-	"PlayerSpecialItem",
-	"PlayerTalismans"
-];
-
-const HOME_STATE_MODELS = [
-	"HomeChestSlot",
-	"HomeGardenSlot",
-	"HomePlantStorage"
+const NOT_COPIED_MODELS = [
+	"PetExpedition",
+	"ScheduledDailyBonusNotification",
+	"ScheduledGardenNotification",
+	"ScheduledReportNotification"
 ];
 
 type Row = Record<string, unknown>;
@@ -37,10 +20,17 @@ function getModel(sequelize: Sequelize, name: string): ModelStatic<Model> {
 	return sequelize.models[name];
 }
 
+/**
+ * Models whose rows belong to a player or a home, found by their column so that a new table is copied too
+ */
+function getStateModels(sequelize: Sequelize, ownerKey: "playerId" | "homeId"): ModelStatic<Model>[] {
+	return Object.values(sequelize.models)
+		.filter(model => ownerKey in model.getAttributes() && !NOT_COPIED_MODELS.includes(model.name));
+}
+
 async function getRows(model: ModelStatic<Model>, ownerKey: string, ownerId: number): Promise<Row[]> {
-	return await model.findAll({
-		where: { [ownerKey]: ownerId }, raw: true
-	}) as unknown as Row[];
+	const rows = await model.findAll({ where: { [ownerKey]: ownerId } });
+	return rows.map(row => row.get({ plain: true }));
 }
 
 /**
@@ -65,16 +55,16 @@ async function replaceRows(model: ModelStatic<Model>, ownerKey: string, {
 }
 
 async function deleteHome(sequelize: Sequelize, home: Row): Promise<void> {
-	for (const name of HOME_STATE_MODELS) {
-		await getModel(sequelize, name).destroy({ where: { homeId: home.id as number } });
+	for (const model of getStateModels(sequelize, "homeId")) {
+		await model.destroy({ where: { homeId: home.id as number } });
 	}
 	await getModel(sequelize, "Home").destroy({ where: { id: home.id as number } });
 }
 
 async function giveHomeCopy(sequelize: Sequelize, home: Row, target: Player): Promise<void> {
 	const copiedHome = await getModel(sequelize, "Home").create(giveRow(home, "ownerId", target.id));
-	for (const name of HOME_STATE_MODELS) {
-		await replaceRows(getModel(sequelize, name), "homeId", {
+	for (const model of getStateModels(sequelize, "homeId")) {
+		await replaceRows(model, "homeId", {
 			sourceId: home.id as number, targetId: copiedHome.get("id") as number
 		});
 	}
@@ -100,9 +90,9 @@ async function copyPet(sequelize: Sequelize, source: Player, target: Player): Pr
 	const petModel = getModel(sequelize, "PetEntity");
 	await getModel(sequelize, "PetExpedition").destroy({ where: { playerId: target.id } });
 	const previousPetId = target.petId;
-	const pet = source.petId
-		? await petModel.findByPk(source.petId, { raw: true }) as unknown as Row | null
-		: null;
+	const pet: Row | undefined = source.petId
+		? (await petModel.findByPk(source.petId))?.get({ plain: true })
+		: undefined;
 	const {
 		id: _id, ...petState
 	} = pet ?? {};
@@ -120,10 +110,7 @@ async function copyPet(sequelize: Sequelize, source: Player, target: Player): Pr
  * @param target
  */
 export async function copyPlayer(source: Player, target: Player): Promise<void> {
-	const { sequelize } = Player;
-	if (!sequelize) {
-		throw new Error("The game database is not initialized");
-	}
+	const sequelize = getModelSequelize(Player);
 	await sequelize.transaction(async () => {
 		const {
 			id: _id, keycloakId: _keycloakId, guildId: _guildId, guildJoinedAt: _guildJoinedAt, petId: _petId, banned: _banned,
@@ -132,8 +119,8 @@ export async function copyPlayer(source: Player, target: Player): Promise<void> 
 		target.set(state);
 		await target.save();
 
-		for (const name of PLAYER_STATE_MODELS) {
-			await replaceRows(getModel(sequelize, name), "playerId", {
+		for (const model of getStateModels(sequelize, "playerId")) {
+			await replaceRows(model, "playerId", {
 				sourceId: source.id, targetId: target.id
 			});
 		}

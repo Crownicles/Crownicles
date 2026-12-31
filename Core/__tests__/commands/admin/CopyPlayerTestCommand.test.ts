@@ -3,10 +3,10 @@ import {
 } from "vitest";
 
 vi.mock("../../../src/core/testCommands/PlayerCopy", () => ({ copyPlayer: vi.fn() }));
-vi.mock("../../../src/commands/admin/testCommands/Player/ClaimScoreTestCommand", () => ({ loadKeycloakConfig: vi.fn() }));
+vi.mock("../../../src/core/testCommands/KeycloakConfigLoader", () => ({ loadKeycloakConfig: vi.fn() }));
 
 import { commandInfo } from "../../../src/commands/admin/testCommands/Player/CopyPlayerTestCommand";
-import { loadKeycloakConfig } from "../../../src/commands/admin/testCommands/Player/ClaimScoreTestCommand";
+import { loadKeycloakConfig } from "../../../src/core/testCommands/KeycloakConfigLoader";
 import { copyPlayer } from "../../../src/core/testCommands/PlayerCopy";
 import Player from "../../../src/core/database/game/models/Player";
 import { KeycloakUtils } from "../../../../Lib/src/keycloak/KeycloakUtils";

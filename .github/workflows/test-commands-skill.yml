@@ -12,7 +12,6 @@ on:
       - Core/resources/armors/**
       - Core/resources/potions/**
       - Core/resources/objects/**
-      - Core/resources/testCommands/**
       - Lang/fr/events.json
       - Lang/fr/models.json
       - Lang/fr/smallEvents.json

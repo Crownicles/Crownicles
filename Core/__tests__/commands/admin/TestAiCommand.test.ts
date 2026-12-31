@@ -8,8 +8,8 @@ vi.mock("../../../src/core/utils/CommandUtils", () => ({
 	commandRequires: () => (): void => undefined,
 	CommandUtils: { WHERE: {} }
 }));
-vi.mock("../../../src/core/testCommands/TestCommandsAssistant", async importOriginal => ({
-	...await importOriginal<typeof import("../../../src/core/testCommands/TestCommandsAssistant")>(),
+vi.mock("../../../src/core/testCommands/ai/TestCommandsAssistant", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/testCommands/ai/TestCommandsAssistant")>(),
 	suggestTestCommands: vi.fn()
 }));
 vi.mock("../../../src/core/testCommands/TestCommandRunner", () => ({ executeTestCommands: vi.fn() }));
@@ -18,7 +18,7 @@ vi.mock("../../../src/core/utils/PacketUtils", () => ({ PacketUtils: { sendPacke
 import TestAiCommand from "../../../src/commands/admin/TestAiCommand";
 import {
 	suggestTestCommands, TestCommandsAssistantError, TestCommandsSuggestion
-} from "../../../src/core/testCommands/TestCommandsAssistant";
+} from "../../../src/core/testCommands/ai/TestCommandsAssistant";
 import { executeTestCommands } from "../../../src/core/testCommands/TestCommandRunner";
 import {
 	Home, Homes

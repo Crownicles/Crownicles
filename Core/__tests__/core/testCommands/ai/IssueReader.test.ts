@@ -3,8 +3,8 @@ import {
 } from "vitest";
 import {
 	findIssueNumber, readIssue
-} from "../../../src/core/testCommands/IssueReader";
-import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+} from "../../../../src/core/testCommands/ai/IssueReader";
+import { CrowniclesLogger } from "../../../../../Lib/src/logs/CrowniclesLogger";
 
 const IMAGE = "https://github.com/user-attachments/assets/7f32d8af-e068-453a-a9e8-3c3a9be8fe75";
 

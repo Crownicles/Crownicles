@@ -4,13 +4,12 @@ import {
 
 vi.mock("../../../src/commands/player/ReportCommand", () => ({ default: { execute: vi.fn() } }));
 
-import {
-	CommandsTest, ITestCommand
-} from "../../../src/core/CommandsTest";
+import { ITestCommand } from "../../../src/core/CommandsTest";
 import { commandInfo as forceReport } from "../../../src/commands/admin/testCommands/Map/ForceReportTestCommand";
 import { commandInfo as smallEvent } from "../../../src/commands/admin/testCommands/Map/SmallEventTestCommand";
 import ReportCommand from "../../../src/commands/player/ReportCommand";
 import { Maps } from "../../../src/core/maps/Maps";
+import { TravelTime } from "../../../src/core/maps/TravelTime";
 import Player from "../../../src/core/database/game/models/Player";
 import {
 	BigEvent, BigEventDataController
@@ -27,7 +26,7 @@ function playerWith(state: {
 	insideCity?: boolean; dead?: boolean;
 } = {}): Player {
 	return {
-		mapLinkId: 12, nextEvent: 7, insideCity: state.insideCity ?? false, isDead: () => state.dead ?? false
+		mapLinkId: 12, nextEvent: 7, insideCity: state.insideCity ?? false, isDead: () => state.dead ?? false, save: vi.fn()
 	} as unknown as Player;
 }
 
@@ -45,11 +44,7 @@ describe("forced events", () => {
 		vi.spyOn(MapLinkDataController.instance, "getById").mockReturnValue(ROAD);
 		vi.spyOn(BigEventDataController.instance, "getById").mockImplementation(id => (id === 26 ? {} : undefined) as BigEvent);
 		vi.spyOn(SmallEventDataController.instance, "getKeys").mockReturnValue(["lottery"]);
-		CommandsTest.testCommandsArray = {
-			atravel: {
-				name: "advancetravel", description: "", execute: (): string => ""
-			}
-		};
+		vi.spyOn(TravelTime, "timeTravel").mockResolvedValue();
 	});
 
 	afterEach(() => {
@@ -73,6 +68,8 @@ describe("forced events", () => {
 		await run(forceReport, player, "26");
 
 		expect(startTravel).not.toHaveBeenCalled();
+		expect(TravelTime.timeTravel).toHaveBeenCalledOnce();
+		expect(player.save).toHaveBeenCalled();
 		expect(player.nextEvent).toBeNull();
 		expect(vi.mocked(ReportCommand.execute).mock.lastCall?.at(-1)).toBe(26);
 	});

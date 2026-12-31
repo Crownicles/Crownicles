@@ -3,13 +3,13 @@ import {
 } from "../../../../core/CommandsTest";
 import {
 	TestAiCall, TestAiCalls
-} from "../../../../core/testCommands/TestAiCall";
+} from "../../../../core/testCommands/ai/TestAiCall";
 import {
 	getBudgetStart, getRemainingBudget, toDollars
-} from "../../../../core/testCommands/TestAiBudget";
+} from "../../../../core/testCommands/ai/TestAiBudget";
 import { botConfig } from "../../../../bootstrap";
 import { KeycloakUtils } from "../../../../../../Lib/src/keycloak/KeycloakUtils";
-import { loadKeycloakConfig } from "../Player/ClaimScoreTestCommand";
+import { loadKeycloakConfig } from "../../../../core/testCommands/KeycloakConfigLoader";
 
 export const commandInfo: ITestCommand = {
 	name: "aicosts",

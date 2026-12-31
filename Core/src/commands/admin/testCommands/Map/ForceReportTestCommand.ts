@@ -1,10 +1,12 @@
 import {
-	CommandsTest, ExecuteTestCommandLike, ITestCommand, TypeKey
+	ExecuteTestCommandLike, ITestCommand, TypeKey
 } from "../../../../core/CommandsTest";
 import {
 	leaveCity, requireAlive
 } from "../../../../core/testCommands/LeaveCity";
 import { Maps } from "../../../../core/maps/Maps";
+import { TravelTime } from "../../../../core/maps/TravelTime";
+import { NumberChangeReason } from "../../../../../../Lib/src/constants/LogsConstants";
 import { BigEventDataController } from "../../../../data/BigEvent";
 import ReportCommand from "../../../player/ReportCommand";
 import { makePacket } from "../../../../../../Lib/src/packets/CrowniclesPacket";
@@ -19,6 +21,11 @@ export const commandInfo: ITestCommand = {
 };
 
 const RANDOM_EVENT_ID = -1;
+
+/**
+ * Minutes, longer than any trip
+ */
+const TIME_TO_ARRIVE = 5000;
 
 /**
  * Force a report with a given event id
@@ -36,7 +43,8 @@ const forceReportTestCommand: ExecuteTestCommandLike = async (player, args, resp
 	// The event kept for the next arrival would be played instead of the forced one
 	player.nextEvent = null;
 	await leaveCity(player);
-	await CommandsTest.getTestCommand("atravel")!.execute!(player, ["5000"], response, context);
+	await TravelTime.timeTravel(player, TIME_TO_ARRIVE, NumberChangeReason.TEST);
+	await player.save();
 	await ReportCommand.execute(response, player, makePacket(CommandReportPacketReq, {}), context, null, eventId);
 	return `Event ${eventId === RANDOM_EVENT_ID ? "aléatoire" : eventId} forcé !`;
 };

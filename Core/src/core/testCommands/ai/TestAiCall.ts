@@ -1,6 +1,7 @@
 import {
 	DataTypes, Model, Op, Sequelize
 } from "sequelize";
+import { TestAiConstants } from "../../../../../Lib/src/constants/TestAiConstants";
 
 /**
  * A paid call to the Claude API made by the /ai test command. It belongs to the account of the tester and not to their
@@ -71,7 +72,7 @@ export async function initTestAiCalls(sequelize: Sequelize): Promise<void> {
 			allowNull: false
 		},
 		request: {
-			type: DataTypes.STRING(500), // eslint-disable-line new-cap
+			type: DataTypes.STRING(TestAiConstants.MAX_REQUEST_LENGTH), // eslint-disable-line new-cap
 			allowNull: false
 		},
 		inputTokens: {

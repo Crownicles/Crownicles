@@ -22,15 +22,7 @@ export default class TestCommand {
 			return;
 		}
 
-		let testCommands: string[];
-		try {
-			testCommands = packet.command?.split(" && ") ?? ["list"];
-		}
-		catch {
-			testCommands = ["list"];
-		}
-
-		await executeAndDisplayTestCommands(testCommands, {
+		await executeAndDisplayTestCommands(packet.command?.split(" && ") ?? ["list"], {
 			player, response, context
 		});
 	}

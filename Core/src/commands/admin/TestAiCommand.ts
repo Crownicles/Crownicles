@@ -26,9 +26,10 @@ import {
 import {
 	TestAiConstants, TestAiOrigin
 } from "../../../../Lib/src/constants/TestAiConstants";
+import { AssistedPlayer } from "../../core/testCommands/ai/AssistantPrompt";
 import {
-	AssistedPlayer, suggestTestCommands, TestCommandsAssistantError, TestCommandsSuggestion
-} from "../../core/testCommands/TestCommandsAssistant";
+	suggestTestCommands, TestCommandsAssistantError, TestCommandsSuggestion
+} from "../../core/testCommands/ai/TestCommandsAssistant";
 import {
 	executeTestCommands, TestCommandOutcome
 } from "../../core/testCommands/TestCommandRunner";

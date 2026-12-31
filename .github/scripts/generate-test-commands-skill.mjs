@@ -1,9 +1,8 @@
 /**
  * Generate the test commands skills from the game sources:
  * - .github/skills/test-commands/SKILL.md: reference table of the repository skill
- * - skills/commandes-test-crownicles/: portable skill (SKILL.md + IDs reference) for Claude, Gemini, ChatGPT...
+ * - skills/commandes-test-crownicles/: portable skill (SKILL.md + IDs reference) for Claude, Gemini, ChatGPT..., also read by the /ai test command
  * - skills/commandes-test-crownicles.zip: the portable skill, ready to import
- * - Core/resources/testCommands/: content of the portable skill, read by the /ai test command
  *
  * Usage:
  *   node .github/scripts/generate-test-commands-skill.mjs          write the generated files
@@ -25,8 +24,6 @@ const REPO_SKILL = ".github/skills/test-commands/SKILL.md";
 const PORTABLE_SKILL = `skills/${PORTABLE_NAME}/SKILL.md`;
 const PORTABLE_IDS = `skills/${PORTABLE_NAME}/references/crownicles-ids.md`;
 const PORTABLE_ZIP = `skills/${PORTABLE_NAME}.zip`;
-const CORE_COMMANDS = "Core/resources/testCommands/commands.md";
-const CORE_IDS = "Core/resources/testCommands/ids.md";
 const MARKER = "<!-- generated-reference -->";
 const REFERENCE_HEADER = /^## Référence \(\d+ commandes\)$/mu;
 
@@ -247,8 +244,6 @@ function generate() {
 		[REPO_SKILL]: withReference(REPO_SKILL, reference),
 		[PORTABLE_SKILL]: portableSkill,
 		[PORTABLE_IDS]: ids,
-		[CORE_COMMANDS]: portableSkill,
-		[CORE_IDS]: ids,
 		[PORTABLE_ZIP]: buildZip([
 			[`${PORTABLE_NAME}/SKILL.md`, portableSkill],
 			[`${PORTABLE_NAME}/references/crownicles-ids.md`, ids]
