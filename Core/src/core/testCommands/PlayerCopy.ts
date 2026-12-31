@@ -64,22 +64,29 @@ async function replaceRows(model: ModelStatic<Model>, ownerKey: string, {
 	await model.bulkCreate(rows.map(row => giveRow(row, ownerKey, targetId)));
 }
 
+async function deleteHome(sequelize: Sequelize, home: Row): Promise<void> {
+	for (const name of HOME_STATE_MODELS) {
+		await getModel(sequelize, name).destroy({ where: { homeId: home.id as number } });
+	}
+	await getModel(sequelize, "Home").destroy({ where: { id: home.id as number } });
+}
+
+async function giveHomeCopy(sequelize: Sequelize, home: Row, target: Player): Promise<void> {
+	const copiedHome = await getModel(sequelize, "Home").create(giveRow(home, "ownerId", target.id));
+	for (const name of HOME_STATE_MODELS) {
+		await replaceRows(getModel(sequelize, name), "homeId", {
+			sourceId: home.id as number, targetId: copiedHome.get("id") as number
+		});
+	}
+}
+
 async function copyHome(sequelize: Sequelize, source: Player, target: Player): Promise<void> {
 	const homeModel = getModel(sequelize, "Home");
 	for (const home of await getRows(homeModel, "ownerId", target.id)) {
-		for (const name of HOME_STATE_MODELS) {
-			await getModel(sequelize, name).destroy({ where: { homeId: home.id as number } });
-		}
+		await deleteHome(sequelize, home);
 	}
-	await homeModel.destroy({ where: { ownerId: target.id } });
-
 	for (const home of await getRows(homeModel, "ownerId", source.id)) {
-		const copiedHome = await homeModel.create(giveRow(home, "ownerId", target.id));
-		for (const name of HOME_STATE_MODELS) {
-			await replaceRows(getModel(sequelize, name), "homeId", {
-				sourceId: home.id as number, targetId: copiedHome.get("id") as number
-			});
-		}
+		await giveHomeCopy(sequelize, home, target);
 	}
 	await replaceRows(getModel(sequelize, "Apartment"), "ownerId", {
 		sourceId: source.id, targetId: target.id

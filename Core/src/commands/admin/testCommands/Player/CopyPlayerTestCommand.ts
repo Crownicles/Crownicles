@@ -37,7 +37,10 @@ async function findPlayerById(id: number): Promise<NamedPlayer> {
 	};
 }
 
-async function findPlayerByName(name: string): Promise<NamedPlayer> {
+/**
+ * Every user with a pseudo, whether they played or not
+ */
+async function getNamedUsers(): Promise<KeycloakUser[]> {
 	const keycloakConfig = loadKeycloakConfig();
 	if (!keycloakConfig) {
 		throw new Error("Impossible de chercher un pseudo : config/keycloak.toml est absent sur ce serveur. Utilisez l'ID du joueur, donné par /test myids.");
@@ -46,10 +49,13 @@ async function findPlayerByName(name: string): Promise<NamedPlayer> {
 	if (allUsers.isError) {
 		throw new Error("Impossible de chercher un pseudo : Keycloak ne répond pas.");
 	}
+	return allUsers.payload.users.filter(getGameUsername);
+}
 
+async function findPlayerByName(name: string): Promise<NamedPlayer> {
 	const {
 		matches, closest
-	} = searchByName(name, allUsers.payload.users.filter(getGameUsername), getGameUsername);
+	} = searchByName(name, await getNamedUsers(), getGameUsername);
 	const players = await Player.findAll({ where: { keycloakId: matches.map(user => user.id) } });
 	if (players.length === 0) {
 		throw new Error(`Aucun joueur ne s'appelle ${name} ! Pseudos les plus proches : ${closest.map(getGameUsername).join(", ")}`);
@@ -60,9 +66,11 @@ async function findPlayerByName(name: string): Promise<NamedPlayer> {
 		}) => `${id} (niveau ${level})`).join(", ")}`);
 	}
 	const [player] = players;
-	const user = matches.find(({ id }) => id === player.keycloakId);
 	return {
-		player, name: user ? getGameUsername(user) : name
+		player,
+		name: matches.filter(({ id }) => id === player.keycloakId)
+			.map(getGameUsername)
+			.join()
 	};
 }
 
