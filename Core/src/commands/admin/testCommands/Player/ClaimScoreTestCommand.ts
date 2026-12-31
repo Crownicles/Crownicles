@@ -20,13 +20,13 @@ export const commandInfo: ITestCommand = {
 		discordId: TypeKey.INTEGER
 	},
 	minArgs: 1,
-	description: "Associe un joueur (par score) à votre keycloakId, ou au keycloakId de l'utilisateur Discord spécifié."
+	description: "Prend le contrôle d'un joueur (par score) : son propriétaire le perd. Avec un discordId, le donne à cet utilisateur Discord. Pour en avoir une copie, utiliser copyplayer"
 };
 
 /**
  * Load Keycloak config from config/keycloak.toml
  */
-function loadKeycloakConfig(): KeycloakConfig | null {
+export function loadKeycloakConfig(): KeycloakConfig | null {
 	const configPath = `${process.cwd()}/config/keycloak.toml`;
 	if (!existsSync(configPath)) {
 		return null;

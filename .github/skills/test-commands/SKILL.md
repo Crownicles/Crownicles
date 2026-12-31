@@ -63,7 +63,7 @@ Ces commandes **n'existent pas** :
 
 ⚠️ Les commandes de **Global action** (`dailytimeout`, `forceweeklytimeout`, `forceseasonend`, `migration`) affectent tous les joueurs du serveur. `migration` peut corrompre les données.
 
-## Référence (130 commandes)
+## Référence (131 commandes)
 
 Ce tableau est généré depuis `Core/src/commands/admin/testCommands/`. La CI vérifie qu'il est à jour. Après un ajout, une suppression ou un renommage de commande, le régénérer (cela met aussi à jour la version portable dans `skills/`) :
 
@@ -210,16 +210,17 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test petlovepoints <lovePoints>` | petlp | Définit le niveau d'amour (love points) du familier actuel, de 0 à 110. Les points d'amour influencent les capacités et l'efficacité du pet |
 | `/test pet <id> <sex = m/f>` |  | Donne un familier spécifique avec l'ID et le sexe choisis. Utilisez ID 0 pour supprimer le pet actuel. Sexe: m=mâle, f=femelle. Voir Core/resources/pets/ pour les IDs |
 
-### Player (32)
+### Player (33)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
 | `/test addmoney <money>` |  | Ajoute une somme d'argent au solde actuel du joueur testeur. Peut être négatif pour retirer de l'argent |
 | `/test changeClass <classId>` |  | Change votre classe pour la classe d'id donnée. |
-| `/test claimid <playerId> [discordId]` |  | Associe un joueur (par ID en base de données) à votre keycloakId. |
-| `/test claimscore <score> [discordId]` | claim | Associe un joueur (par score) à votre keycloakId, ou au keycloakId de l'utilisateur Discord spécifié. |
+| `/test claimid <playerId> [discordId]` |  | Prend le contrôle d'un joueur (par ID en base de données) : son propriétaire le perd. Pour en avoir une copie, utiliser copyplayer |
+| `/test claimscore <score> [discordId]` | claim | Prend le contrôle d'un joueur (par score) : son propriétaire le perd. Avec un discordId, le donne à cet utilisateur Discord. Pour en avoir une copie, utiliser copyplayer |
 | `/test clearbadges` |  | Supprime tous les badges du joueur testeur. Utile pour tester les mécaniques d'obtention de badges et repartir à zéro |
 | `/test cookinglevel <niveau>` | cooklvl | Définit le niveau de cuisine du joueur testeur, de 1 à 1000, et débloque les recettes associées. |
+| `/test copyplayer <pseudo>` | copyaccount, cplayer | Remplace votre personnage par une copie de celui d'un autre joueur, qui garde le sien. Tout est copié sauf la guilde et l'expédition en cours. Pseudo sans espace, une faute de frappe est tolérée ; un ID de joueur marche aussi |
 | `/test destroyplayer` | destroy | Détruit la session actuelle du joueur et détache son historique des logs (quêtes, events déjà joués, premières rencontres), pour repartir comme un nouveau joueur. Il sera requis de réaliser /report ou /test skiptuto pour continuer les tests nécessitant un joueur initialisé |
 | `/test experience <experience>` | xp | Définit l'expérience du joueur testeur. |
 | `/test exportPlayers <pattern>` |  | Exporte les joueurs dont le keycloakId correspond au pattern (supporte les wildcards %), leurs pets et inventaires dans un fichier JSON. |

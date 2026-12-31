@@ -58,11 +58,12 @@ Les commandes de la catégorie **Global action** (`dailytimeout`, `forceweeklyti
 - **Combattre un boss d'île** : `/test travel 1000 1001 && advancetravel 10000`, puis `/rapport` lance le combat. Autres îles : `travel 1100 1101` (glace) et `travel 1200 1201` (coquillages). Les chemins 33 → 1000, 1100 et 1200 sont le trajet en bateau, pas l'île.
 - **Partir en expédition** : il faut le talisman d'ancrage et un familier avec au moins 20 points d'amour, soit `/test talisman anchor give && pet 1 m && petlovepoints 100`. Un familier qui vient d'être donné a faim : le nourrir en jeu avant le départ. `advanceexpedition` ne sert que si une expédition est déjà en cours.
 - **Ressusciter un joueur mort** : `/test revive`. Ni `playerhealth` ni `removeplayereffect` ne le font. Pour tester la vraie résurrection, avec sa perte de points et sa facture, utiliser `/revivre` en jeu.
+- **Avoir le compte d'un autre joueur** : `/test copyplayer <pseudo>` remplace le personnage du testeur par une copie, sans toucher à l'autre joueur. N'utiliser `claimid` ou `claimscore`, qui lui prennent son compte, que si la demande veut explicitement en prendre le contrôle.
 - **Repartir d'un nouveau personnage** : `/test destroyplayer` seul ou en dernier, puis `/rapport` en jeu. Les commandes enchaînées après échouent, car le joueur n'existe plus.
 - **Trouver un événement par son thème** : chercher dans les textes des grands événements et des mini-événements de `references/crownicles-ids.md`, puis `/test forcereport <id>` et `/rapport` pour un grand événement, ou `/test smallEvent <nom>` pour un mini-événement. Si plusieurs correspondent, prendre le plus proche et citer les autres.
 - **Maison et guilde** : les commandes `homeLevel`, `fillplantstorage`, `guildlevel`, `guildtreasury`, etc. échouent sans maison ou sans guilde. Si le joueur n'en a pas, commencer par `createhome` ou `createguild`, par exemple `/test createhome 8 && fillplantstorage` ou `/test createguild && guildlevel 100`.
 
-## Référence (130 commandes)
+## Référence (131 commandes)
 
 Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 
@@ -205,16 +206,17 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test petlovepoints <lovePoints>` | petlp | Définit le niveau d'amour (love points) du familier actuel, de 0 à 110. Les points d'amour influencent les capacités et l'efficacité du pet |
 | `/test pet <id> <sex = m/f>` |  | Donne un familier spécifique avec l'ID et le sexe choisis. Utilisez ID 0 pour supprimer le pet actuel. Sexe: m=mâle, f=femelle. Voir Core/resources/pets/ pour les IDs |
 
-### Player (32)
+### Player (33)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
 | `/test addmoney <money>` |  | Ajoute une somme d'argent au solde actuel du joueur testeur. Peut être négatif pour retirer de l'argent |
 | `/test changeClass <classId>` |  | Change votre classe pour la classe d'id donnée. |
-| `/test claimid <playerId> [discordId]` |  | Associe un joueur (par ID en base de données) à votre keycloakId. |
-| `/test claimscore <score> [discordId]` | claim | Associe un joueur (par score) à votre keycloakId, ou au keycloakId de l'utilisateur Discord spécifié. |
+| `/test claimid <playerId> [discordId]` |  | Prend le contrôle d'un joueur (par ID en base de données) : son propriétaire le perd. Pour en avoir une copie, utiliser copyplayer |
+| `/test claimscore <score> [discordId]` | claim | Prend le contrôle d'un joueur (par score) : son propriétaire le perd. Avec un discordId, le donne à cet utilisateur Discord. Pour en avoir une copie, utiliser copyplayer |
 | `/test clearbadges` |  | Supprime tous les badges du joueur testeur. Utile pour tester les mécaniques d'obtention de badges et repartir à zéro |
 | `/test cookinglevel <niveau>` | cooklvl | Définit le niveau de cuisine du joueur testeur, de 1 à 1000, et débloque les recettes associées. |
+| `/test copyplayer <pseudo>` | copyaccount, cplayer | Remplace votre personnage par une copie de celui d'un autre joueur, qui garde le sien. Tout est copié sauf la guilde et l'expédition en cours. Pseudo sans espace, une faute de frappe est tolérée ; un ID de joueur marche aussi |
 | `/test destroyplayer` | destroy | Détruit la session actuelle du joueur et détache son historique des logs (quêtes, events déjà joués, premières rencontres), pour repartir comme un nouveau joueur. Il sera requis de réaliser /report ou /test skiptuto pour continuer les tests nécessitant un joueur initialisé |
 | `/test experience <experience>` | xp | Définit l'expérience du joueur testeur. |
 | `/test exportPlayers <pattern>` |  | Exporte les joueurs dont le keycloakId correspond au pattern (supporte les wildcards %), leurs pets et inventaires dans un fichier JSON. |

@@ -120,6 +120,9 @@ export type TestCommandsRequest = {
 
 	/** Commands of the previous suggestion when the player found it bad: Opus is asked for better ones */
 	rejectedCommands: string[];
+
+	/** Commands of the previous answer that the game cannot run, only set when Claude is asked to correct them */
+	invalidCommands?: string[];
 };
 
 export type TestCommandsSuggestion = Answer & { affectsEveryone: boolean };
@@ -170,7 +173,7 @@ function describePlayer({
 /**
  * What to fix after commands failed, or nothing for a new request
  */
-function describeOutcomes(outcomes: TestCommandOutcome[]): string {
+function describeOutcomes({ outcomes }: TestCommandsRequest): string {
 	if (outcomes.length === 0) {
 		return "";
 	}
@@ -183,7 +186,7 @@ function describeOutcomes(outcomes: TestCommandOutcome[]): string {
 /**
  * Suggestion the player found bad, or nothing when there is none
  */
-function describeRejection(rejectedCommands: string[]): string {
+function describeRejection({ rejectedCommands }: TestCommandsRequest): string {
 	return rejectedCommands.length === 0
 		? ""
 		: `\n\nUn autre modèle a proposé ces commandes, que le testeur juge mauvaises, et rien n'a été exécuté :\n${rejectedCommands.map(command => `- ${command}`).join("\n")}\n\nCherche ce qui n'y répond pas à la demande et fais une meilleure proposition.`;
@@ -192,7 +195,7 @@ function describeRejection(rejectedCommands: string[]): string {
 /**
  * Commands of the previous answer that the game cannot run, or nothing for a first answer
  */
-function describeInvalidCommands(invalidCommands: string[]): string {
+function describeInvalidCommands({ invalidCommands = [] }: TestCommandsRequest): string {
 	return invalidCommands.length === 0
 		? ""
 		: `\n\nTa réponse précédente contenait des commandes que le jeu refuse, car elles n'existent pas, ont de mauvais arguments ou sont trop nombreuses :\n${invalidCommands.map(command => `- ${command}`).join("\n")}\n\nRefais la réponse complète avec des commandes valides : chacune commence par son nom exact, sans le nom de sa catégorie.`;
@@ -203,7 +206,7 @@ function getModelSettings(request: TestCommandsRequest): ModelSettings {
 }
 
 /* eslint-disable camelcase -- names of the fields of the Claude API */
-function buildRequestBody(request: TestCommandsRequest, invalidCommands: string[]): string {
+function buildRequestBody(request: TestCommandsRequest): string {
 	const {
 		model, effort, maxTokens
 	} = getModelSettings(request);
@@ -222,7 +225,7 @@ function buildRequestBody(request: TestCommandsRequest, invalidCommands: string[
 		messages: [
 			{
 				role: "user",
-				content: `État actuel du joueur, pour information (ce n'est pas une demande, ne le redéfinis pas) : ${describePlayer(request.player)}.\n\nDemande : ${request.text.slice(0, TestAiConstants.MAX_REQUEST_LENGTH)}${describeOutcomes(request.outcomes)}${describeRejection(request.rejectedCommands)}${describeInvalidCommands(invalidCommands)}`
+				content: `État actuel du joueur, pour information (ce n'est pas une demande, ne le redéfinis pas) : ${describePlayer(request.player)}.\n\nDemande : ${request.text.slice(0, TestAiConstants.MAX_REQUEST_LENGTH)}${describeOutcomes(request)}${describeRejection(request)}${describeInvalidCommands(request)}`
 			}
 		],
 		output_config: {
@@ -235,7 +238,7 @@ function buildRequestBody(request: TestCommandsRequest, invalidCommands: string[
 }
 /* eslint-enable camelcase */
 
-async function callApi(request: TestCommandsRequest, invalidCommands: string[]): Promise<Answer> {
+async function callApi(request: TestCommandsRequest): Promise<Answer> {
 	const response = await fetch(API_URL, {
 		method: "POST",
 		headers: {
@@ -243,7 +246,7 @@ async function callApi(request: TestCommandsRequest, invalidCommands: string[]):
 			"x-api-key": botConfig.ANTHROPIC_API_KEY,
 			"anthropic-version": API_VERSION
 		},
-		body: buildRequestBody(request, invalidCommands),
+		body: buildRequestBody(request),
 		signal: AbortSignal.timeout(getModelSettings(request).timeout)
 	});
 	if (!response.ok) {
@@ -285,12 +288,12 @@ function affectsEveryone({ category }: ITestCommand): boolean {
 /**
  * Answer of Claude to the request, its failures being logged and turned into an error to tell the player
  */
-async function getAnswer(request: TestCommandsRequest, invalidCommands: string[]): Promise<Answer> {
+async function getAnswer(request: TestCommandsRequest): Promise<Answer> {
 	if (!botConfig.ANTHROPIC_API_KEY) {
 		throw new TestCommandsAssistantError(TestAiConstants.ERRORS.NOT_CONFIGURED);
 	}
 	try {
-		return await callApi(request, invalidCommands);
+		return await callApi(request);
 	}
 	catch (error) {
 		CrowniclesLogger.errorWithObj("The Claude API could not suggest test commands", error);
@@ -312,8 +315,8 @@ function getRefusedCommands(commands: string[]): string[] {
  * goes back once to Claude
  * @throws TestCommandsAssistantError when no runnable command can be suggested
  */
-export async function suggestTestCommands(request: TestCommandsRequest, invalidCommands: string[] = []): Promise<TestCommandsSuggestion> {
-	const answer = await getAnswer(request, invalidCommands);
+export async function suggestTestCommands(request: TestCommandsRequest): Promise<TestCommandsSuggestion> {
+	const answer = await getAnswer(request);
 	const commands = normalizeCommands(answer.commands);
 	const explanation = answer.explanation.slice(0, TestAiConstants.MAX_EXPLANATION_LENGTH);
 	if (commands.length === 0) {
@@ -325,11 +328,13 @@ export async function suggestTestCommands(request: TestCommandsRequest, invalidC
 			commands, explanation, affectsEveryone: commands.some(command => affectsEveryone(CommandsTest.getTestCommand(parseTestCommand(command).command)))
 		};
 	}
-	if (invalidCommands.length > 0) {
+	if (request.invalidCommands) {
 		throw new TestCommandsAssistantError(
 			TestAiConstants.ERRORS.INVALID_COMMANDS,
 			refusedCommands.join("\n").slice(0, TestAiConstants.MAX_EXPLANATION_LENGTH)
 		);
 	}
-	return await suggestTestCommands(request, refusedCommands);
+	return await suggestTestCommands({
+		...request, invalidCommands: refusedCommands
+	});
 }

@@ -64,6 +64,8 @@ export abstract class KeycloakUtils {
 
 	private static nextCacheClean: Date;
 
+	private static readonly USERS_PAGE_SIZE = 500;
+
 	/**
 	 * Get the groups of a user from its keycloak ID
 	 * @param keycloakConfig
@@ -133,6 +135,36 @@ export abstract class KeycloakUtils {
 		}
 
 		return formatApiCallOk(res, { user: await res.json() as KeycloakUser });
+	}
+
+	/**
+	 * Get every user of the realm, page by page. Slow on a big realm: only meant for the test servers
+	 * @param keycloakConfig
+	 */
+	public static async getAllUsers(keycloakConfig: KeycloakConfig): Promise<ApiCallReturnType<{ users: KeycloakUser[] }>> {
+		const checkAndQueryToken = await this.checkAndQueryToken(keycloakConfig);
+		if (checkAndQueryToken.isError) {
+			return checkAndQueryToken;
+		}
+
+		const users: KeycloakUser[] = [];
+		for (;;) {
+			const res = await fetch(`${keycloakConfig.url}/admin/realms/${keycloakConfig.realm}/users?briefRepresentation=false&first=${users.length}&max=${this.USERS_PAGE_SIZE}`, {
+				method: "GET",
+				headers: {
+					"Authorization": `Bearer ${this.keycloakToken}`,
+					"Content-Type": "application/json"
+				}
+			});
+			if (!res.ok) {
+				return formatApiCallError(res);
+			}
+			const page = await res.json() as KeycloakUser[];
+			users.push(...page);
+			if (page.length < this.USERS_PAGE_SIZE) {
+				return formatApiCallOk(res, { users });
+			}
+		}
 	}
 
 	/**

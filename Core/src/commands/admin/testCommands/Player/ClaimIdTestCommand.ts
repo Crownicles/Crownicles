@@ -16,7 +16,7 @@ export const commandInfo: ITestCommand = {
 		discordId: TypeKey.INTEGER
 	},
 	minArgs: 1,
-	description: "Associe un joueur (par ID en base de données) à votre keycloakId."
+	description: "Prend le contrôle d'un joueur (par ID en base de données) : son propriétaire le perd. Pour en avoir une copie, utiliser copyplayer"
 };
 
 /**
