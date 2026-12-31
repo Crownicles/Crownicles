@@ -160,31 +160,42 @@ function affectsEveryone(testCommand: string): boolean {
 }
 
 /**
- * Ask Claude for the test commands matching a free text request. Nothing is executed
- * @throws TestCommandsAssistantError when no runnable command can be suggested
+ * Answer of Claude to the request, its failures being logged and turned into an error to tell the player
  */
-export async function suggestTestCommands(request: string, player: AssistedPlayer): Promise<TestCommandsSuggestion> {
+async function getAnswer(request: string, player: AssistedPlayer): Promise<Answer> {
 	if (!botConfig.ANTHROPIC_API_KEY) {
 		throw new TestCommandsAssistantError(TestAiConstants.ERRORS.NOT_CONFIGURED);
 	}
-
-	let answer: Answer;
 	try {
-		answer = await callApi(buildRequestBody(request.slice(0, TestAiConstants.MAX_REQUEST_LENGTH), player));
+		return await callApi(buildRequestBody(request.slice(0, TestAiConstants.MAX_REQUEST_LENGTH), player));
 	}
 	catch (error) {
 		CrowniclesLogger.errorWithObj("The Claude API could not suggest test commands", error);
 		throw new TestCommandsAssistantError(TestAiConstants.ERRORS.API_FAILURE);
 	}
+}
 
+/**
+ * Commands which cannot be suggested: the ones the game cannot run, or the ones over the limit
+ */
+function getRefusedCommands(commands: string[]): string[] {
+	return commands.length > TestAiConstants.MAX_COMMANDS
+		? commands.slice(TestAiConstants.MAX_COMMANDS)
+		: commands.filter(command => !isRunnable(command));
+}
+
+/**
+ * Ask Claude for the test commands matching a free text request. Nothing is executed
+ * @throws TestCommandsAssistantError when no runnable command can be suggested
+ */
+export async function suggestTestCommands(request: string, player: AssistedPlayer): Promise<TestCommandsSuggestion> {
+	const answer = await getAnswer(request, player);
 	const commands = answer.commands.map(command => command.trim());
 	const explanation = answer.explanation.slice(0, TestAiConstants.MAX_EXPLANATION_LENGTH);
 	if (commands.length === 0) {
 		throw new TestCommandsAssistantError(TestAiConstants.ERRORS.NO_COMMAND, explanation);
 	}
-	const refusedCommands = commands.length > TestAiConstants.MAX_COMMANDS
-		? commands.slice(TestAiConstants.MAX_COMMANDS)
-		: commands.filter(command => !isRunnable(command));
+	const refusedCommands = getRefusedCommands(commands);
 	if (refusedCommands.length > 0) {
 		throw new TestCommandsAssistantError(
 			TestAiConstants.ERRORS.INVALID_COMMANDS,
