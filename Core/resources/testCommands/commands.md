@@ -115,7 +115,7 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test guildxp <experience>` | gxp | Définit l'expérience de la guilde du joueur testeur. |
 | `/test resetjoinboat` | rjb | Remet à zéro le compteur de voyages vers l'île de guilde du joueur testeur. |
 | `/test rollbackguildjoin` | rgj | Recule d'une semaine notre date d'adhésion à une guilde. |
-| `/test setfood <foodType> <amount>` | sf | Définit la quantité d'un type de nourriture spécifique dans le stockage de la guilde. Types disponibles : voir les constantes de nourriture |
+| `/test setfood <foodType> <amount>` | sf | Définit la quantité d'un type de nourriture spécifique dans le stockage de la guilde. Types disponibles : commonFood (commune), herbivorousFood (herbivore), carnivorousFood (carnivore), ultimateFood (ultime) |
 
 ### Home (9)
 
@@ -149,7 +149,7 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test finditem <category [0-3]> <item id>` |  | Fait découvrir et ajouter un objet spécifique à l'inventaire du joueur. Catégories : 0=armes, 1=armures, 2=potions, 3=objets. Voir Core/resources/[category]/ pour les IDs |
 | `/test giveitem <category [0-3]> <item id>` |  | Donne un objet spécifique au joueur. Catégories : 0=armes, 1=armures, 2=potions, 3=objets. Voir Core/resources/[category]/ pour les IDs |
 | `/test rarityshot <nbTirages> <rarityMin = 1> <rarityMax = 8>` | rs | Teste le générateur de rareté d'objets en effectuant X tirages entre les raretés min et max spécifiées. Raretés valides : 1-8. Affiche les statistiques de distribution |
-| `/test slots <category [0-3]> <number>` |  | Modifie le nombre d'emplacements d'inventaire pour une catégorie d'objets. Catégories : 0=armes, 1=armures, 2=potions, 3=objets. |
+| `/test slots <category [0-3]> <number>` |  | Modifie le nombre d'emplacements d'inventaire pour une catégorie d'objets. Catégories : 0=armes, 1=armures, 2=potions, 3=objets. Maximum : 7. |
 | `/test upgradeitem <weapon/armor> <level [0-5]>` | upgrade, ui | Permet d'améliorer l'objet équipé dans la catégorie donnée. Niveaux disponibles : 0 à 5 (0 = pas d'amélioration, 5 = amélioration maximale) |
 
 ### Map (8)

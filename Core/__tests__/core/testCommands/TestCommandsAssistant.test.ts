@@ -47,6 +47,9 @@ describe("suggestTestCommands", () => {
 			stopcurrenttravel: {
 				name: "stopcurrenttravel", description: "", category: "Map"
 			},
+			witch: {
+				name: "witch", description: "Liste des actions : crapaud", category: "Map"
+			},
 			dailytimeout: {
 				name: "dailytimeout", description: "", category: "Global action"
 			}
@@ -72,7 +75,18 @@ describe("suggestTestCommands", () => {
 		expect(body.messages[0].content).toContain("lvl 50 skip trajet");
 		expect(body.system[1].text).toContain("/test stopcurrenttravel");
 		expect(body.system[1].text).toContain("## Armes (/test giveitem 0 <id>)");
+		expect(body.system[1].text).toContain("- witch : Liste des actions : crapaud");
 		expect(options?.body).not.toContain("SECRET");
+	});
+
+	it.each([
+		"/test commande:playerlevel 50 && stopcurrenttravel",
+		"/test command:playerlevel 50 && /test stopcurrenttravel",
+		"test playerlevel 50 && stopcurrenttravel &&"
+	])("reads commands written as in Discord: %s", async command => {
+		fetchMock.mockResolvedValue(apiAnswer([command]));
+
+		await expect(suggestTestCommands({ text: "x", ...PLAYER })).resolves.toMatchObject({ commands: ["playerlevel 50", "stopcurrenttravel"] });
 	});
 
 	it("flags the commands acting on every player", async () => {
@@ -85,8 +99,7 @@ describe("suggestTestCommands", () => {
 		["an unknown command", ["playerlevel 50", "additem 3"], "additem 3"],
 		["a name inherited from Object", ["constructor"], "constructor"],
 		["a wrong argument", ["playerlevel fort"], "playerlevel fort"],
-		["a missing argument", ["playerlevel"], "playerlevel"],
-		["a chained command", ["stopcurrenttravel && dailytimeout"], "stopcurrenttravel && dailytimeout"]
+		["a missing argument", ["playerlevel"], "playerlevel"]
 	])("refuses the whole suggestion on %s", async (_case, commands, details) => {
 		fetchMock.mockResolvedValue(apiAnswer(commands));
 

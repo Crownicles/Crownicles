@@ -19,6 +19,13 @@ const MODEL = "claude-haiku-5-5";
 const REQUEST_TIMEOUT: Millisecond = secondsToMilliseconds(asSeconds(60));
 
 /**
+ * Start of a command as a player types it in Discord, that Claude sometimes copies from the documentation
+ */
+const DISCORD_PREFIX = /^\/?test\s+(?:command[a-z]*:\s*)?/iu;
+
+const CHAIN_SEPARATOR = "&&";
+
+/**
  * Budget of an answer, the thinking of the model included
  */
 const MAX_TOKENS = 8000;
@@ -32,9 +39,10 @@ const GLOBAL_CATEGORY = "Global action";
 
 const INSTRUCTIONS = `Tu traduis la demande d'un testeur du jeu Crownicles en commandes test, à partir de la documentation qui suit.
 
-- "commands" : les commandes dans l'ordre d'exécution, une par élément, sans le préfixe "/test" ni " && ". N'utilise que des commandes et des IDs de la documentation, et remplace chaque argument par une vraie valeur. Au plus ${TestAiConstants.MAX_COMMANDS} commandes.
+- "commands" : les commandes dans l'ordre d'exécution, une par élément, sans le préfixe "/test" ou "/test commande:" ni " && " (par exemple "playerlevel 50"). N'utilise que des commandes et des IDs de la documentation, et remplace chaque argument par une vraie valeur. Au plus ${TestAiConstants.MAX_COMMANDS} commandes.
 - "explanation" : une ou deux phrases courtes, dans la langue de la demande, qui disent ce que ces commandes vont faire. Le format de réponse décrit dans la documentation ne s'applique pas ici.
 - Si rien ne correspond à la demande, laisse "commands" vide et dis pourquoi dans "explanation".
+- Les listes données par "/test help" sont à la fin de la documentation : choisis-y des valeurs toi-même au lieu de proposer la commande "help".
 - Fais le minimum utile : n'ajoute rien que la demande n'implique pas.
 - "setup" remplace le niveau, l'argent, le familier et la position : ne l'utilise que pour un joueur à configurer entièrement, et toujours en premier.
 - "giveitem" échoue si la catégorie n'a plus d'emplacement libre : augmente d'abord les emplacements avec "slots". Pour un équipement de qualité, choisis des objets selon leur rareté.
@@ -95,6 +103,18 @@ function getDocumentation(): string {
 	return documentation;
 }
 
+/**
+ * Descriptions of the commands whose possible values are only known by the running game: the documentation, generated
+ * from the sources, sends to the in-game help for them
+ */
+function getRuntimeDescriptions(): string {
+	const names = new Set([...getDocumentation().matchAll(/\/test help (?<name>\w+)/gu)].map(match => match[1].toLowerCase()));
+	return [...names].map(name => CommandsTest.testCommandsArray[name])
+		.filter(command => command)
+		.map(command => `- ${command.name} : ${command.description}`)
+		.join("\n");
+}
+
 /* eslint-disable camelcase -- names of the fields of the Claude API */
 function buildRequestBody(request: TestCommandsRequest): string {
 	return JSON.stringify({
@@ -106,7 +126,7 @@ function buildRequestBody(request: TestCommandsRequest): string {
 			},
 			{
 				// The same for every request: read from the cache instead of being paid in full each time
-				type: "text", text: getDocumentation(), cache_control: { type: "ephemeral" }
+				type: "text", text: `${getDocumentation()}\n\n# Valeurs possibles, comme dans /test help\n\n${getRuntimeDescriptions()}`, cache_control: { type: "ephemeral" }
 			}
 		],
 		messages: [
@@ -143,6 +163,15 @@ async function callApi(request: TestCommandsRequest): Promise<Answer> {
 		throw new Error(`Incomplete answer: ${answer.stop_reason}`);
 	}
 	return JSON.parse(answer.content.find(block => block.type === "text")?.text ?? "") as Answer;
+}
+
+/**
+ * Commands as the game reads them: one by one and without what a player types around them in Discord
+ */
+function normalizeCommands(commands: string[]): string[] {
+	return commands.flatMap(command => command.split(CHAIN_SEPARATOR))
+		.map(command => command.trim().replace(DISCORD_PREFIX, ""))
+		.filter(command => command.length > 0);
 }
 
 /**
@@ -193,7 +222,7 @@ function getRefusedCommands(commands: string[]): string[] {
  */
 export async function suggestTestCommands(request: TestCommandsRequest): Promise<TestCommandsSuggestion> {
 	const answer = await getAnswer(request);
-	const commands = answer.commands.map(command => command.trim());
+	const commands = normalizeCommands(answer.commands);
 	const explanation = answer.explanation.slice(0, TestAiConstants.MAX_EXPLANATION_LENGTH);
 	if (commands.length === 0) {
 		throw new TestCommandsAssistantError(TestAiConstants.ERRORS.NO_COMMAND, explanation);
