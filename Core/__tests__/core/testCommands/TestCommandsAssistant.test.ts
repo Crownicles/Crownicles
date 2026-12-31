@@ -1,0 +1,129 @@
+import {
+	afterEach, beforeEach, describe, expect, it, vi
+} from "vitest";
+
+const config = vi.hoisted(() => ({ ANTHROPIC_API_KEY: "SECRET" }));
+vi.mock("../../../src/bootstrap", () => ({ botConfig: config }));
+
+import {
+	CommandsTest, TypeKey
+} from "../../../src/core/CommandsTest";
+import { suggestTestCommands } from "../../../src/core/testCommands/TestCommandsAssistant";
+import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+
+const PLAYER = {
+	level: 3, isTravelling: true
+};
+
+function apiAnswer(commands: string[], explanation = "Voilà", stopReason = "end_turn"): Response {
+	return new Response(JSON.stringify({
+		stop_reason: stopReason,
+		content: [
+			{
+				type: "thinking", thinking: ""
+			},
+			{
+				type: "text", text: JSON.stringify({
+					commands, explanation
+				})
+			}
+		]
+	}));
+}
+
+describe("suggestTestCommands", () => {
+	const fetchMock = vi.fn<typeof fetch>();
+
+	beforeEach(() => {
+		config.ANTHROPIC_API_KEY = "SECRET";
+		fetchMock.mockReset();
+		vi.stubGlobal("fetch", fetchMock);
+		vi.spyOn(CrowniclesLogger, "errorWithObj").mockImplementation(() => undefined);
+		CommandsTest.testCommandsArray = {
+			playerlevel: {
+				name: "playerlevel", description: "", typeWaited: { niveau: TypeKey.INTEGER }, category: "Player"
+			},
+			stopcurrenttravel: {
+				name: "stopcurrenttravel", description: "", category: "Map"
+			},
+			dailytimeout: {
+				name: "dailytimeout", description: "", category: "Global action"
+			}
+		};
+	});
+
+	afterEach(() => {
+		vi.restoreAllMocks();
+		vi.unstubAllGlobals();
+	});
+
+	it("suggests the commands in order, from the request, the state of the player and the documentation of the skill", async () => {
+		fetchMock.mockResolvedValue(apiAnswer([" playerlevel 50", "stopcurrenttravel"]));
+
+		await expect(suggestTestCommands("lvl 50 skip trajet", PLAYER)).resolves.toEqual({
+			commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Voilà", affectsEveryone: false
+		});
+
+		const [, options] = fetchMock.mock.calls[0];
+		const body = JSON.parse(options?.body as string);
+		expect(body.model).toBe("claude-haiku-5-5");
+		expect(body.messages[0].content).toContain("niveau 3, en voyage");
+		expect(body.messages[0].content).toContain("lvl 50 skip trajet");
+		expect(body.system[1].text).toContain("/test stopcurrenttravel");
+		expect(body.system[1].text).toContain("## Armes (/test giveitem 0 <id>)");
+		expect(options?.body).not.toContain("SECRET");
+	});
+
+	it("flags the commands acting on every player", async () => {
+		fetchMock.mockResolvedValue(apiAnswer(["playerlevel 50", "dailytimeout"]));
+
+		await expect(suggestTestCommands("nouveau jour", PLAYER)).resolves.toMatchObject({ affectsEveryone: true });
+	});
+
+	it.each([
+		["an unknown command", ["playerlevel 50", "additem 3"], "additem 3"],
+		["a name inherited from Object", ["constructor"], "constructor"],
+		["a wrong argument", ["playerlevel fort"], "playerlevel fort"],
+		["a missing argument", ["playerlevel"], "playerlevel"],
+		["a chained command", ["stopcurrenttravel && dailytimeout"], "stopcurrenttravel && dailytimeout"]
+	])("refuses the whole suggestion on %s", async (_case, commands, details) => {
+		fetchMock.mockResolvedValue(apiAnswer(commands));
+
+		await expect(suggestTestCommands("x", PLAYER)).rejects.toMatchObject({
+			reason: TestAiConstants.ERRORS.INVALID_COMMANDS, details
+		});
+	});
+
+	it("refuses more commands than the confirmation can show", async () => {
+		fetchMock.mockResolvedValue(apiAnswer(Array.from({ length: TestAiConstants.MAX_COMMANDS + 1 }, () => "stopcurrenttravel")));
+
+		await expect(suggestTestCommands("x", PLAYER)).rejects.toMatchObject({ reason: TestAiConstants.ERRORS.INVALID_COMMANDS });
+	});
+
+	it("tells why no command matches", async () => {
+		fetchMock.mockResolvedValue(apiAnswer([], "Impossible"));
+
+		await expect(suggestTestCommands("un café", PLAYER)).rejects.toMatchObject({
+			reason: TestAiConstants.ERRORS.NO_COMMAND, details: "Impossible"
+		});
+	});
+
+	it.each([
+		["an HTTP error", (): Promise<Response> => Promise.resolve(new Response("{}", { status: 529 }))],
+		["a network error", (): Promise<Response> => Promise.reject(new Error("unreachable"))],
+		["a truncated answer", (): Promise<Response> => Promise.resolve(apiAnswer(["stopcurrenttravel"], "", "max_tokens"))],
+		["a refusal", (): Promise<Response> => Promise.resolve(apiAnswer([], "", "refusal"))]
+	])("reports an API failure on %s", async (_case, answer) => {
+		fetchMock.mockImplementation(answer);
+
+		await expect(suggestTestCommands("x", PLAYER)).rejects.toMatchObject({ reason: TestAiConstants.ERRORS.API_FAILURE });
+	});
+
+	it("calls nothing without a key", async () => {
+		config.ANTHROPIC_API_KEY = "";
+
+		await expect(suggestTestCommands("x", PLAYER)).rejects.toMatchObject({ reason: TestAiConstants.ERRORS.NOT_CONFIGURED });
+		expect(fetchMock).not.toHaveBeenCalled();
+	});
+});

@@ -1,0 +1,31 @@
+import {
+	CrowniclesPacket, PacketDirection, sendablePacket
+} from "../CrowniclesPacket";
+import { TestAiError } from "../../constants/TestAiConstants";
+
+/**
+ * Ask the test commands reaching the state the player describes in free text
+ */
+@sendablePacket(PacketDirection.FRONT_TO_BACK)
+export class CommandTestAiPacketReq extends CrowniclesPacket {
+	request!: string;
+}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandTestAiErrorPacketRes extends CrowniclesPacket {
+	error!: TestAiError;
+
+	/**
+	 * Why no command was suggested, or the commands the game refused
+	 */
+	details!: string;
+}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandTestAiAcceptPacketRes extends CrowniclesPacket {
+	commandsCount!: number;
+}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandTestAiRefusePacketRes extends CrowniclesPacket {
+}

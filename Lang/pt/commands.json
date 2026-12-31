@@ -3663,5 +3663,21 @@
     "night": "É noite.",
     "day": "É dia.",
     "nextRendezvous": "O astrônomo anunciou um encontro a você: **{{name}}**, {{time}}, para observar até {{end}}."
+  },
+  "testAi": {
+    "title": "{{pseudo}}, comandos de teste propostos",
+    "confirmation": "{{explanation}}\n```\n{{commands}}\n```\nVocê quer executar esses comandos?",
+    "globalWarningTitle": "{emote:collectors.warning} Atenção",
+    "globalWarning": "Pelo menos um desses comandos afeta todos os jogadores do servidor.",
+    "accepted_one": "Um comando de teste iniciado.",
+    "accepted_other": "{{count}} comandos de teste iniciados.",
+    "refused": "Nenhum comando de teste foi executado.",
+    "errors": {
+      "notConfigured": "A chave da API do Claude não está configurada neste servidor.",
+      "alreadyRunning": "Seu pedido anterior ainda está sendo processado.",
+      "apiFailure": "A API do Claude não conseguiu responder. Tente novamente em instantes.",
+      "noCommand": "Nenhum comando de teste corresponde ao seu pedido.\n{{details}}",
+      "invalidCommands": "Alguns dos comandos propostos não são válidos, nada foi executado. Tente reformular seu pedido.\n```\n{{details}}\n```"
+    }
   }
 }

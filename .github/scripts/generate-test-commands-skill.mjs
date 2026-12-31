@@ -3,6 +3,7 @@
  * - .github/skills/test-commands/SKILL.md: reference table of the repository skill
  * - skills/commandes-test-crownicles/: portable skill (SKILL.md + IDs reference) for Claude, Gemini, ChatGPT...
  * - skills/commandes-test-crownicles.zip: the portable skill, ready to import
+ * - Core/resources/testCommands/: content of the portable skill, read by the /ai test command
  *
  * Usage:
  *   node .github/scripts/generate-test-commands-skill.mjs          write the generated files
@@ -24,6 +25,8 @@ const REPO_SKILL = ".github/skills/test-commands/SKILL.md";
 const PORTABLE_SKILL = `skills/${PORTABLE_NAME}/SKILL.md`;
 const PORTABLE_IDS = `skills/${PORTABLE_NAME}/references/crownicles-ids.md`;
 const PORTABLE_ZIP = `skills/${PORTABLE_NAME}.zip`;
+const CORE_COMMANDS = "Core/resources/testCommands/commands.md";
+const CORE_IDS = "Core/resources/testCommands/ids.md";
 const MARKER = "<!-- generated-reference -->";
 const REFERENCE_HEADER = /^## Référence \(\d+ commandes\)$/mu;
 
@@ -93,6 +96,16 @@ function sortedEntries(record, skipZero = false) {
 		.sort(([a], [b]) => numericOrder(a, b));
 }
 
+/**
+ * Rows of an item category, with the rarity of each item (0 to 8) to tell the good ones
+ */
+function buildItemRows(items, folder) {
+	return sortedEntries(items, true).map(([id, name]) => {
+		const { rarity } = readJson(join(RESOURCES_DIR, folder, `${id}.json`));
+		return [id, `${name} (rareté ${rarity})`];
+	});
+}
+
 function buildPetRows(pets) {
 	const bySex = {};
 	for (const [key, label] of Object.entries(pets)) {
@@ -126,12 +139,12 @@ function buildIdsReference() {
 	const smallEvents = listDirectory(join(RESOURCES_DIR, "smallEvents"), name => name.endsWith(".json")).map(file => `\`${file.slice(0, -".json".length)}\``);
 	return [
 		"# IDs Crownicles pour les commandes /test",
-		"Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID : m (mâle) ou f (femelle).",
+		"Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID : m (mâle) ou f (femelle). La rareté des objets va de 0 (basique) à 8 (mythique).",
 		idTable("Familiers (/test pet <id> <m/f>, /test guildpet <id> <m/f>)", buildPetRows(models.pets)),
-		idTable("Armes (/test giveitem 0 <id>)", sortedEntries(models.weapons, true)),
-		idTable("Armures (/test giveitem 1 <id>)", sortedEntries(models.armors, true)),
-		idTable("Potions (/test giveitem 2 <id>)", sortedEntries(models.potions, true)),
-		idTable("Objets (/test giveitem 3 <id>)", sortedEntries(models.objects, true)),
+		idTable("Armes (/test giveitem 0 <id>)", buildItemRows(models.weapons, "weapons")),
+		idTable("Armures (/test giveitem 1 <id>)", buildItemRows(models.armors, "armors")),
+		idTable("Potions (/test giveitem 2 <id>)", buildItemRows(models.potions, "potions")),
+		idTable("Objets (/test giveitem 3 <id>)", buildItemRows(models.objects, "objects")),
 		idTable("Matériaux (/test givematerial <id> <quantité>)", sortedEntries(models.materials)),
 		idTable("Plantes et graines (/test giveplant <id>, /test giveseed <id>)", sortedEntries(models.plants)),
 		idTable("Classes (/test changeClass <id>)", sortedEntries(models.classes)),
@@ -206,6 +219,8 @@ function generate() {
 		[REPO_SKILL]: withReference(REPO_SKILL, reference),
 		[PORTABLE_SKILL]: portableSkill,
 		[PORTABLE_IDS]: ids,
+		[CORE_COMMANDS]: portableSkill,
+		[CORE_IDS]: ids,
 		[PORTABLE_ZIP]: buildZip([
 			[`${PORTABLE_NAME}/SKILL.md`, portableSkill],
 			[`${PORTABLE_NAME}/references/crownicles-ids.md`, ids]

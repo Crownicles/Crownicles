@@ -151,6 +151,16 @@
       }
     }
   },
+  "testAi": {
+    "description": "Einen Spielzustand beschreiben und die passenden Testbefehle erhalten (NUR TESTMODUS).",
+    "name": "ai",
+    "options": {
+      "request": {
+        "description": "Was Sie möchten, zum Beispiel: Stufe 50, gute Ausrüstung, Reise beendet.",
+        "name": "anfrage"
+      }
+    }
+  },
   "update": {
     "description": "Aktuelle Version des Bots anzeigen.",
     "name": "neuigkeiten"

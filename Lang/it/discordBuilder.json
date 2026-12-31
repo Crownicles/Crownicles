@@ -151,6 +151,16 @@
       }
     }
   },
+  "testAi": {
+    "description": "Descrivere uno stato di gioco e ricevere i comandi di test adatti (SOLO MODALITÀ TEST).",
+    "name": "ai",
+    "options": {
+      "request": {
+        "description": "Ciò che volete, per esempio: livello 50, buon equipaggiamento, viaggio terminato.",
+        "name": "richiesta"
+      }
+    }
+  },
   "update": {
     "description": "Visualizzare la versione attuale del bot.",
     "name": "novità"

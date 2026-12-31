@@ -3663,5 +3663,21 @@
     "night": "Es ist Nacht.",
     "day": "Es ist Tag.",
     "nextRendezvous": "Der Astronom hat Ihnen eine Verabredung am Himmel angekündigt: **{{name}}**, {{time}}, zu beobachten bis {{end}}."
+  },
+  "testAi": {
+    "title": "{{pseudo}}, vorgeschlagene Testbefehle",
+    "confirmation": "{{explanation}}\n```\n{{commands}}\n```\nMöchten Sie diese Befehle ausführen?",
+    "globalWarningTitle": "{emote:collectors.warning} Achtung",
+    "globalWarning": "Mindestens einer dieser Befehle betrifft alle Spieler des Servers.",
+    "accepted_one": "Ein Testbefehl gestartet.",
+    "accepted_other": "{{count}} Testbefehle gestartet.",
+    "refused": "Es wurde kein Testbefehl ausgeführt.",
+    "errors": {
+      "notConfigured": "Der Schlüssel der Claude-API ist auf diesem Server nicht konfiguriert.",
+      "alreadyRunning": "Ihre vorherige Anfrage wird noch bearbeitet.",
+      "apiFailure": "Die Claude-API konnte nicht antworten. Versuchen Sie es gleich noch einmal.",
+      "noCommand": "Kein Testbefehl passt zu Ihrer Anfrage.\n{{details}}",
+      "invalidCommands": "Einige der vorgeschlagenen Befehle sind ungültig, es wurde nichts ausgeführt. Formulieren Sie Ihre Anfrage um.\n```\n{{details}}\n```"
+    }
   }
 }

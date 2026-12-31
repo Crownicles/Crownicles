@@ -8,6 +8,11 @@ on:
       - Core/resources/mapLinks/**
       - Core/resources/missions/**
       - Core/resources/smallEvents/**
+      - Core/resources/weapons/**
+      - Core/resources/armors/**
+      - Core/resources/potions/**
+      - Core/resources/objects/**
+      - Core/resources/testCommands/**
       - Lang/fr/events.json
       - Lang/fr/models.json
       - .github/skills/test-commands/**

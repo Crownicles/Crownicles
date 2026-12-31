@@ -1,6 +1,6 @@
 # IDs Crownicles pour les commandes /test
 
-Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID : m (mâle) ou f (femelle).
+Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID : m (mâle) ou f (femelle). La rareté des objets va de 0 (basique) à 8 (mythique).
 
 ## Familiers (/test pet <id> <m/f>, /test guildpet <id> <m/f>)
 
@@ -114,427 +114,427 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 
 | ID | Nom |
 |---|---|
-| 1 | Foudre de Zeus |
-| 2 | Outils usés |
-| 3 | Assommoir |
-| 4 | Transperceur |
-| 5 | Marteau |
-| 6 | Couteau simple |
-| 7 | Dague |
-| 8 | Percingasiteur |
-| 9 | Clé rouillée |
-| 10 | Épée en bois |
-| 11 | Pistolet vide |
-| 12 | Seringue infectée |
-| 13 | Bombe |
-| 14 | Guitare lourde |
-| 15 | Paire de dagues |
-| 16 | Pioche |
-| 17 | Masse |
-| 18 | Bâton |
-| 19 | Couteau Ancien |
-| 20 | Branche souple |
-| 21 | Pioche abimée |
-| 22 | Arc |
-| 23 | Poêle |
-| 24 | Ciseaux |
-| 25 | Dague fragile |
-| 26 | Crosse |
-| 27 | Sabre |
-| 28 | Marteau de combat |
-| 29 | Couteau de débutant |
-| 30 | Gant de boxe |
-| 31 | Poing renforcé |
-| 32 | Canne à pêche de débutant |
-| 33 | Vieux couteau |
-| 34 | Canne à pêche |
-| 35 | Canne à pêche de maître |
-| 36 | Épée en fer |
-| 37 | Épée de débutant |
-| 38 | Épée de maître |
-| 39 | Épées doubles |
-| 40 | Épée en diamant |
-| 41 | Épée sharpness 4 |
-| 42 | Pistolet chargé |
-| 43 | Cornichon |
-| 44 | Bouquet de roses |
-| 45 | Banane |
-| 46 | Vieux grimoire |
-| 47 | Boule de neige |
-| 48 | Arc de chevalier |
-| 49 | Arc de soldat |
-| 50 | Arc de novice |
-| 51 | Arc du héros |
-| 52 | Rasoir |
-| 53 | Chaise |
-| 54 | Brique |
-| 55 | Fourchettecouteau |
-| 56 | Épée Kokiri |
-| 57 | Extincteur |
-| 58 | Gros livre |
-| 59 | Seringue |
-| 60 | Seringue contaminée |
-| 61 | Seringue sale |
-| 62 | Bio-Arme |
-| 63 | Bombe atomique |
-| 64 | Brûleur |
-| 65 | Pew Pew |
-| 66 | Beat Saber |
-| 67 | Épée royale |
-| 68 | Griffe |
-| 69 | Ines'word |
-| 70 | Pistolet pan pan QQ |
-| 71 | Épée de Ragnell |
-| 72 | Ballon de fluxball |
-| 73 | Ashoir |
-| 74 | Âme du démon |
-| 75 | Boomerang |
-| 76 | Volto-hache |
-| 77 | Sabotage de l'oxygène |
-| 78 | Pouvoir de l'amitié |
-| 79 | Parapluie de grand-mère |
-| 80 | Sceptre à 100 sorts |
-| 81 | Exagide |
-| 82 | Griffe de chat enragé |
-| 83 | Injures |
-| 84 | Tournevis sonique |
-| 85 | Pouvoir de l'amour |
-| 86 | Masque Mojaro |
-| 87 | Plothammer |
-| 88 | Aile gauche d'Icare |
-| 89 | Épée du Dragon |
-| 90 | Corne de Licorne |
-| 91 | Baguette de Fibonacci |
-| 92 | Game Over |
-| 93 | Torchon du Cuisinier |
-| 94 | Poudre de Squelette |
-| 95 | Lame de l'aura argentée |
-| 96 | Electektron |
-| 97 | Lame du Phénix |
-| 98 | Épée de givre |
-| 99 | Serre d'Aigle |
-| 100 | Sentence de la Faucheuse |
+| 1 | Foudre de Zeus (rareté 6) |
+| 2 | Outils usés (rareté 1) |
+| 3 | Assommoir (rareté 2) |
+| 4 | Transperceur (rareté 2) |
+| 5 | Marteau (rareté 1) |
+| 6 | Couteau simple (rareté 2) |
+| 7 | Dague (rareté 4) |
+| 8 | Percingasiteur (rareté 2) |
+| 9 | Clé rouillée (rareté 1) |
+| 10 | Épée en bois (rareté 2) |
+| 11 | Pistolet vide (rareté 4) |
+| 12 | Seringue infectée (rareté 4) |
+| 13 | Bombe (rareté 5) |
+| 14 | Guitare lourde (rareté 2) |
+| 15 | Paire de dagues (rareté 4) |
+| 16 | Pioche (rareté 3) |
+| 17 | Masse (rareté 3) |
+| 18 | Bâton (rareté 1) |
+| 19 | Couteau Ancien (rareté 2) |
+| 20 | Branche souple (rareté 1) |
+| 21 | Pioche abimée (rareté 1) |
+| 22 | Arc (rareté 5) |
+| 23 | Poêle (rareté 5) |
+| 24 | Ciseaux (rareté 3) |
+| 25 | Dague fragile (rareté 3) |
+| 26 | Crosse (rareté 1) |
+| 27 | Sabre (rareté 7) |
+| 28 | Marteau de combat (rareté 5) |
+| 29 | Couteau de débutant (rareté 3) |
+| 30 | Gant de boxe (rareté 1) |
+| 31 | Poing renforcé (rareté 1) |
+| 32 | Canne à pêche de débutant (rareté 2) |
+| 33 | Vieux couteau (rareté 2) |
+| 34 | Canne à pêche (rareté 4) |
+| 35 | Canne à pêche de maître (rareté 5) |
+| 36 | Épée en fer (rareté 4) |
+| 37 | Épée de débutant (rareté 4) |
+| 38 | Épée de maître (rareté 7) |
+| 39 | Épées doubles (rareté 5) |
+| 40 | Épée en diamant (rareté 7) |
+| 41 | Épée sharpness 4 (rareté 5) |
+| 42 | Pistolet chargé (rareté 6) |
+| 43 | Cornichon (rareté 1) |
+| 44 | Bouquet de roses (rareté 1) |
+| 45 | Banane (rareté 4) |
+| 46 | Vieux grimoire (rareté 6) |
+| 47 | Boule de neige (rareté 1) |
+| 48 | Arc de chevalier (rareté 5) |
+| 49 | Arc de soldat (rareté 4) |
+| 50 | Arc de novice (rareté 3) |
+| 51 | Arc du héros (rareté 7) |
+| 52 | Rasoir (rareté 1) |
+| 53 | Chaise (rareté 2) |
+| 54 | Brique (rareté 3) |
+| 55 | Fourchettecouteau (rareté 1) |
+| 56 | Épée Kokiri (rareté 6) |
+| 57 | Extincteur (rareté 3) |
+| 58 | Gros livre (rareté 2) |
+| 59 | Seringue (rareté 4) |
+| 60 | Seringue contaminée (rareté 6) |
+| 61 | Seringue sale (rareté 5) |
+| 62 | Bio-Arme (rareté 7) |
+| 63 | Bombe atomique (rareté 8) |
+| 64 | Brûleur (rareté 4) |
+| 65 | Pew Pew (rareté 3) |
+| 66 | Beat Saber (rareté 6) |
+| 67 | Épée royale (rareté 6) |
+| 68 | Griffe (rareté 1) |
+| 69 | Ines'word (rareté 6) |
+| 70 | Pistolet pan pan QQ (rareté 7) |
+| 71 | Épée de Ragnell (rareté 7) |
+| 72 | Ballon de fluxball (rareté 1) |
+| 73 | Ashoir (rareté 4) |
+| 74 | Âme du démon (rareté 7) |
+| 75 | Boomerang (rareté 3) |
+| 76 | Volto-hache (rareté 6) |
+| 77 | Sabotage de l'oxygène (rareté 8) |
+| 78 | Pouvoir de l'amitié (rareté 3) |
+| 79 | Parapluie de grand-mère (rareté 2) |
+| 80 | Sceptre à 100 sorts (rareté 8) |
+| 81 | Exagide (rareté 6) |
+| 82 | Griffe de chat enragé (rareté 6) |
+| 83 | Injures (rareté 1) |
+| 84 | Tournevis sonique (rareté 6) |
+| 85 | Pouvoir de l'amour (rareté 5) |
+| 86 | Masque Mojaro (rareté 6) |
+| 87 | Plothammer (rareté 7) |
+| 88 | Aile gauche d'Icare (rareté 6) |
+| 89 | Épée du Dragon (rareté 7) |
+| 90 | Corne de Licorne (rareté 4) |
+| 91 | Baguette de Fibonacci (rareté 8) |
+| 92 | Game Over (rareté 8) |
+| 93 | Torchon du Cuisinier (rareté 4) |
+| 94 | Poudre de Squelette (rareté 5) |
+| 95 | Lame de l'aura argentée (rareté 3) |
+| 96 | Electektron (rareté 7) |
+| 97 | Lame du Phénix (rareté 7) |
+| 98 | Épée de givre (rareté 7) |
+| 99 | Serre d'Aigle (rareté 5) |
+| 100 | Sentence de la Faucheuse (rareté 7) |
 
 ## Armures (/test giveitem 1 <id>)
 
 | ID | Nom |
 |---|---|
-| 1 | Bouclier déflecteur Engi |
-| 2 | Casque de sécurité |
-| 3 | Bouclier |
-| 4 | Bouclier en bois |
-| 5 | Bouclier en fer |
-| 6 | Armure de fer |
-| 7 | Kimono renforcé |
-| 8 | Bouclier simple |
-| 9 | Bouclier résistant |
-| 10 | Bouclier lourd |
-| 11 | Bouclier de débutant |
-| 12 | Bouclier de maître |
-| 13 | Bouclier ultime |
-| 14 | Bouclier puissant |
-| 15 | Bouclier rouillé |
-| 16 | Bouclier usé |
-| 17 | Bouclier solaire |
-| 18 | Kimono de maître |
-| 19 | Veste de sécurité |
-| 20 | Bouclier humain |
-| 21 | Bras mécanique |
-| 22 | Casque de robot |
-| 23 | Parapluie d'auto défense |
-| 24 | Bouclier de gladiateur |
-| 25 | Bouclier de guerrier |
-| 26 | Bouclier de Brennus |
-| 27 | Champ de force |
-| 28 | Bouclier de lynel |
-| 29 | Bouclier solide |
-| 30 | Petit bouclier |
-| 31 | Bouclier de la solitude |
-| 32 | Bouclier royal |
-| 33 | Scutum |
-| 34 | Rondache |
-| 35 | Bouclier en vibranium |
-| 36 | Bouclier à pointes |
-| 37 | Conventions de Genève |
-| 38 | Lumière de node |
-| 39 | Blindage du Major |
-| 40 | Carapace de Franklin |
-| 41 | Jurisprudence |
-| 42 | Casque de guerre |
-| 43 | Seau en métal |
-| 44 | Mur |
-| 45 | Rangée de pions |
-| 46 | Plexiglas |
-| 47 | Forteresse japonaise |
-| 48 | Manteau |
-| 49 | Doudoune de combat |
-| 50 | Blouse de protection |
-| 51 | Tente de protection |
-| 52 | Égide puissante |
-| 53 | Égide contrefaite |
-| 54 | Nam Nam |
-| 55 | Autodérision |
-| 56 | Flemme |
-| 57 | Aile droite d'Icare |
-| 58 | Lampe Magique |
-| 59 | Chapeau Magique |
-| 60 | Giga Chad |
-| 61 | Cri UwUrlant |
-| 62 | Bouclier de givre |
-| 63 | Bouclier du vent |
-| 64 | Bouclier gigantesque |
-| 65 | Armure banane |
-| 66 | Bouclier du gardien |
-| 67 | Protège-dents |
-| 68 | Protego |
-| 69 | Rhinoshield |
-| 70 | Pare-feu |
-| 71 | Chapeau |
-| 72 | Masque à gaz |
-| 73 | Roque |
-| 74 | Grand Roque |
-| 75 | Vaccin |
-| 76 | Bouclier maudit |
-| 77 | Bouclier épineux |
-| 78 | Casquette |
-| 79 | Armure légère |
-| 80 | Bouclier magique |
-| 81 | Armée de robots défensifs |
-| 82 | Bouclier rond |
-| 83 | Bouclier banal |
-| 84 | Targe |
-| 85 | Pavise |
-| 86 | Écu normand |
-| 87 | Bouclier hoplite |
-| 88 | Bouclier zoulou |
-| 89 | Bouclier bosselé |
-| 90 | Parma |
-| 91 | Adarga |
-| 92 | Château de Himeji |
-| 93 | Caravane |
-| 94 | Armure électrifiée |
-| 95 | Exosquelette |
-| 96 | Tenue de l'Archimage |
-| 97 | Armure en diamant |
-| 98 | Bouclier en Beskar |
-| 99 | Armure en Beskar |
-| 100 | Plot armor |
-| 101 | Bouclier thermique |
-| 102 | Armure en mythril |
-| 103 | Plastron |
-| 104 | Plastron protection 4 |
-| 105 | Cuirasse |
-| 106 | Bouclier 3 en 1 |
-| 107 | Armure Mk IX |
-| 108 | Bouhclier |
-| 109 | Armûre |
-| 110 | Armure en chlorophyte |
-| 111 | Roque fort |
+| 1 | Bouclier déflecteur Engi (rareté 7) |
+| 2 | Casque de sécurité (rareté 1) |
+| 3 | Bouclier (rareté 3) |
+| 4 | Bouclier en bois (rareté 2) |
+| 5 | Bouclier en fer (rareté 4) |
+| 6 | Armure de fer (rareté 6) |
+| 7 | Kimono renforcé (rareté 5) |
+| 8 | Bouclier simple (rareté 2) |
+| 9 | Bouclier résistant (rareté 1) |
+| 10 | Bouclier lourd (rareté 4) |
+| 11 | Bouclier de débutant (rareté 1) |
+| 12 | Bouclier de maître (rareté 7) |
+| 13 | Bouclier ultime (rareté 7) |
+| 14 | Bouclier puissant (rareté 6) |
+| 15 | Bouclier rouillé (rareté 4) |
+| 16 | Bouclier usé (rareté 3) |
+| 17 | Bouclier solaire (rareté 6) |
+| 18 | Kimono de maître (rareté 6) |
+| 19 | Veste de sécurité (rareté 2) |
+| 20 | Bouclier humain (rareté 7) |
+| 21 | Bras mécanique (rareté 5) |
+| 22 | Casque de robot (rareté 6) |
+| 23 | Parapluie d'auto défense (rareté 3) |
+| 24 | Bouclier de gladiateur (rareté 4) |
+| 25 | Bouclier de guerrier (rareté 3) |
+| 26 | Bouclier de Brennus (rareté 2) |
+| 27 | Champ de force (rareté 5) |
+| 28 | Bouclier de lynel (rareté 4) |
+| 29 | Bouclier solide (rareté 1) |
+| 30 | Petit bouclier (rareté 1) |
+| 31 | Bouclier de la solitude (rareté 3) |
+| 32 | Bouclier royal (rareté 5) |
+| 33 | Scutum (rareté 2) |
+| 34 | Rondache (rareté 3) |
+| 35 | Bouclier en vibranium (rareté 8) |
+| 36 | Bouclier à pointes (rareté 8) |
+| 37 | Conventions de Genève (rareté 7) |
+| 38 | Lumière de node (rareté 4) |
+| 39 | Blindage du Major (rareté 8) |
+| 40 | Carapace de Franklin (rareté 2) |
+| 41 | Jurisprudence (rareté 6) |
+| 42 | Casque de guerre (rareté 1) |
+| 43 | Seau en métal (rareté 2) |
+| 44 | Mur (rareté 5) |
+| 45 | Rangée de pions (rareté 5) |
+| 46 | Plexiglas (rareté 4) |
+| 47 | Forteresse japonaise (rareté 6) |
+| 48 | Manteau (rareté 1) |
+| 49 | Doudoune de combat (rareté 2) |
+| 50 | Blouse de protection (rareté 1) |
+| 51 | Tente de protection (rareté 3) |
+| 52 | Égide puissante (rareté 5) |
+| 53 | Égide contrefaite (rareté 1) |
+| 54 | Nam Nam (rareté 4) |
+| 55 | Autodérision (rareté 4) |
+| 56 | Flemme (rareté 3) |
+| 57 | Aile droite d'Icare (rareté 6) |
+| 58 | Lampe Magique (rareté 5) |
+| 59 | Chapeau Magique (rareté 3) |
+| 60 | Giga Chad (rareté 8) |
+| 61 | Cri UwUrlant (rareté 7) |
+| 62 | Bouclier de givre (rareté 7) |
+| 63 | Bouclier du vent (rareté 5) |
+| 64 | Bouclier gigantesque (rareté 4) |
+| 65 | Armure banane (rareté 2) |
+| 66 | Bouclier du gardien (rareté 4) |
+| 67 | Protège-dents (rareté 1) |
+| 68 | Protego (rareté 5) |
+| 69 | Rhinoshield (rareté 4) |
+| 70 | Pare-feu (rareté 7) |
+| 71 | Chapeau (rareté 2) |
+| 72 | Masque à gaz (rareté 5) |
+| 73 | Roque (rareté 3) |
+| 74 | Grand Roque (rareté 4) |
+| 75 | Vaccin (rareté 2) |
+| 76 | Bouclier maudit (rareté 6) |
+| 77 | Bouclier épineux (rareté 7) |
+| 78 | Casquette (rareté 1) |
+| 79 | Armure légère (rareté 6) |
+| 80 | Bouclier magique (rareté 6) |
+| 81 | Armée de robots défensifs (rareté 8) |
+| 82 | Bouclier rond (rareté 2) |
+| 83 | Bouclier banal (rareté 3) |
+| 84 | Targe (rareté 2) |
+| 85 | Pavise (rareté 4) |
+| 86 | Écu normand (rareté 3) |
+| 87 | Bouclier hoplite (rareté 3) |
+| 88 | Bouclier zoulou (rareté 2) |
+| 89 | Bouclier bosselé (rareté 1) |
+| 90 | Parma (rareté 2) |
+| 91 | Adarga (rareté 2) |
+| 92 | Château de Himeji (rareté 8) |
+| 93 | Caravane (rareté 6) |
+| 94 | Armure électrifiée (rareté 7) |
+| 95 | Exosquelette (rareté 7) |
+| 96 | Tenue de l'Archimage (rareté 7) |
+| 97 | Armure en diamant (rareté 7) |
+| 98 | Bouclier en Beskar (rareté 7) |
+| 99 | Armure en Beskar (rareté 7) |
+| 100 | Plot armor (rareté 8) |
+| 101 | Bouclier thermique (rareté 6) |
+| 102 | Armure en mythril (rareté 5) |
+| 103 | Plastron (rareté 3) |
+| 104 | Plastron protection 4 (rareté 6) |
+| 105 | Cuirasse (rareté 6) |
+| 106 | Bouclier 3 en 1 (rareté 2) |
+| 107 | Armure Mk IX (rareté 8) |
+| 108 | Bouhclier (rareté 4) |
+| 109 | Armûre (rareté 5) |
+| 110 | Armure en chlorophyte (rareté 8) |
+| 111 | Roque fort (rareté 6) |
 
 ## Potions (/test giveitem 2 <id>)
 
 | ID | Nom |
 |---|---|
-| 1 | Potion rouge |
-| 2 | Potion simple |
-| 3 | Potion |
-| 4 | Grande Potion |
-| 5 | Super Potion |
-| 6 | Potion verte |
-| 7 | Potion douteuse |
-| 8 | Potion fumante |
-| 9 | Potion puante |
-| 10 | Potion violette |
-| 11 | Potion acide |
-| 12 | Potion foncée |
-| 13 | Potion bleue |
-| 14 | Potion périmée |
-| 15 | Potion magique |
-| 16 | Potion morvique |
-| 17 | Potion ultime |
-| 18 | Potion secouée |
-| 19 | Potion de force |
-| 20 | Potion explosive |
-| 21 | Potion de vitesse |
-| 22 | Potion de soin |
-| 23 | Potion de soin ultime |
-| 24 | Potion de guérison |
-| 25 | Boisson tropicale |
-| 26 | Verre de lait |
-| 27 | Biberon |
-| 28 | Thé |
-| 29 | Café |
-| 30 | Alcool |
-| 31 | Soupe de grand mère |
-| 32 | Eau purifiée |
-| 33 | Vin rouge |
-| 34 | Essence de volaille n°5 |
-| 35 | Kyurburant |
-| 36 | Jus |
-| 37 | Glaçons fondus |
-| 38 | Saké |
-| 39 | Maté |
-| 40 | Champagne sabré |
-| 41 | Jus de chaussettes |
-| 42 | Bizous'koup |
-| 43 | Larmes de l'adversaire |
-| 44 | Potion de sang de loup |
-| 45 | Breuvage à base de coca |
-| 46 | Huile de ghost pepper |
-| 47 | Potion de la mort qui tue |
-| 48 | Jus de batterie |
-| 49 | Huile de noix |
-| 50 | Breuvage du courage |
-| 51 | Épinards |
-| 52 | Jus de kiwi |
-| 53 | Jus de banane |
-| 54 | Friandwill |
-| 55 | Fondue hivernale |
-| 56 | Pâte à tartiner |
-| 57 | Potion de sang de dragon |
-| 58 | Potion de dureté extrême |
-| 59 | Potion à bulles |
-| 60 | Sueur |
-| 61 | Potion non potable |
-| 62 | Potion de la mer |
-| 63 | Potion vide |
-| 64 | Potion recyclable |
-| 65 | Potion renversée |
-| 66 | Bubble tea |
-| 67 | Jus d'orange |
-| 68 | Jus de pomme |
-| 69 | Miel |
-| 70 | Soupe à l'oignon |
-| 71 | Super Nariwa |
-| 72 | Jus d'orage |
-| 73 | Expresso |
-| 74 | Potion renversante |
-| 75 | Jus de cactus |
-| 76 | Eau de douche |
-| 77 | SP 95 |
-| 78 | Eau savonneuse |
-| 79 | Rosée du matin |
-| 80 | Eau de stalactites |
-| 81 | Encre |
-| 82 | Bave sur l'oreiller |
-| 83 | Gouttes de pluie |
-| 84 | Essence de phénix |
-| 85 | Substance inconnue |
-| 86 | Cocktail tonique |
-| 87 | Rhum |
-| 88 | Bave d'escargot |
-| 89 | Eau bouillante |
-| 90 | Jus de Pomme de Terre |
-| 91 | Eau de Mer |
-| 92 | Bave de Troll |
-| 93 | Larme de Titan |
-| 94 | Tablette ChocoChoc |
-| 95 | Potion méga incroyable de vitesse |
-| 96 | Tisane tiède |
-| 97 | Infusion rapide |
-| 98 | Tisane médicinale |
-| 99 | Infusion de lucidité |
-| 100 | Soupe chaude |
-| 102 | Baume cicatrisant |
+| 1 | Potion rouge (rareté 4) |
+| 2 | Potion simple (rareté 3) |
+| 3 | Potion (rareté 4) |
+| 4 | Grande Potion (rareté 7) |
+| 5 | Super Potion (rareté 6) |
+| 6 | Potion verte (rareté 3) |
+| 7 | Potion douteuse (rareté 1) |
+| 8 | Potion fumante (rareté 4) |
+| 9 | Potion puante (rareté 1) |
+| 10 | Potion violette (rareté 7) |
+| 11 | Potion acide (rareté 6) |
+| 12 | Potion foncée (rareté 4) |
+| 13 | Potion bleue (rareté 2) |
+| 14 | Potion périmée (rareté 1) |
+| 15 | Potion magique (rareté 5) |
+| 16 | Potion morvique (rareté 2) |
+| 17 | Potion ultime (rareté 7) |
+| 18 | Potion secouée (rareté 2) |
+| 19 | Potion de force (rareté 3) |
+| 20 | Potion explosive (rareté 4) |
+| 21 | Potion de vitesse (rareté 6) |
+| 22 | Potion de soin (rareté 6) |
+| 23 | Potion de soin ultime (rareté 7) |
+| 24 | Potion de guérison (rareté 5) |
+| 25 | Boisson tropicale (rareté 1) |
+| 26 | Verre de lait (rareté 1) |
+| 27 | Biberon (rareté 1) |
+| 28 | Thé (rareté 1) |
+| 29 | Café (rareté 1) |
+| 30 | Alcool (rareté 1) |
+| 31 | Soupe de grand mère (rareté 2) |
+| 32 | Eau purifiée (rareté 1) |
+| 33 | Vin rouge (rareté 1) |
+| 34 | Essence de volaille n°5 (rareté 8) |
+| 35 | Kyurburant (rareté 5) |
+| 36 | Jus (rareté 4) |
+| 37 | Glaçons fondus (rareté 5) |
+| 38 | Saké (rareté 6) |
+| 39 | Maté (rareté 6) |
+| 40 | Champagne sabré (rareté 6) |
+| 41 | Jus de chaussettes (rareté 2) |
+| 42 | Bizous'koup (rareté 5) |
+| 43 | Larmes de l'adversaire (rareté 2) |
+| 44 | Potion de sang de loup (rareté 6) |
+| 45 | Breuvage à base de coca (rareté 4) |
+| 46 | Huile de ghost pepper (rareté 7) |
+| 47 | Potion de la mort qui tue (rareté 8) |
+| 48 | Jus de batterie (rareté 6) |
+| 49 | Huile de noix (rareté 5) |
+| 50 | Breuvage du courage (rareté 3) |
+| 51 | Épinards (rareté 8) |
+| 52 | Jus de kiwi (rareté 7) |
+| 53 | Jus de banane (rareté 2) |
+| 54 | Friandwill (rareté 2) |
+| 55 | Fondue hivernale (rareté 1) |
+| 56 | Pâte à tartiner (rareté 3) |
+| 57 | Potion de sang de dragon (rareté 8) |
+| 58 | Potion de dureté extrême (rareté 8) |
+| 59 | Potion à bulles (rareté 2) |
+| 60 | Sueur (rareté 5) |
+| 61 | Potion non potable (rareté 3) |
+| 62 | Potion de la mer (rareté 4) |
+| 63 | Potion vide (rareté 2) |
+| 64 | Potion recyclable (rareté 2) |
+| 65 | Potion renversée (rareté 1) |
+| 66 | Bubble tea (rareté 1) |
+| 67 | Jus d'orange (rareté 2) |
+| 68 | Jus de pomme (rareté 8) |
+| 69 | Miel (rareté 6) |
+| 70 | Soupe à l'oignon (rareté 1) |
+| 71 | Super Nariwa (rareté 7) |
+| 72 | Jus d'orage (rareté 5) |
+| 73 | Expresso (rareté 1) |
+| 74 | Potion renversante (rareté 6) |
+| 75 | Jus de cactus (rareté 2) |
+| 76 | Eau de douche (rareté 1) |
+| 77 | SP 95 (rareté 7) |
+| 78 | Eau savonneuse (rareté 4) |
+| 79 | Rosée du matin (rareté 5) |
+| 80 | Eau de stalactites (rareté 3) |
+| 81 | Encre (rareté 3) |
+| 82 | Bave sur l'oreiller (rareté 4) |
+| 83 | Gouttes de pluie (rareté 1) |
+| 84 | Essence de phénix (rareté 8) |
+| 85 | Substance inconnue (rareté 6) |
+| 86 | Cocktail tonique (rareté 5) |
+| 87 | Rhum (rareté 6) |
+| 88 | Bave d'escargot (rareté 6) |
+| 89 | Eau bouillante (rareté 3) |
+| 90 | Jus de Pomme de Terre (rareté 3) |
+| 91 | Eau de Mer (rareté 2) |
+| 92 | Bave de Troll (rareté 6) |
+| 93 | Larme de Titan (rareté 7) |
+| 94 | Tablette ChocoChoc (rareté 5) |
+| 95 | Potion méga incroyable de vitesse (rareté 8) |
+| 96 | Tisane tiède (rareté 1) |
+| 97 | Infusion rapide (rareté 2) |
+| 98 | Tisane médicinale (rareté 6) |
+| 99 | Infusion de lucidité (rareté 6) |
+| 100 | Soupe chaude (rareté 6) |
+| 102 | Baume cicatrisant (rareté 6) |
 
 ## Objets (/test giveitem 3 <id>)
 
 | ID | Nom |
 |---|---|
-| 1 | Drapeau de la paix |
-| 2 | Dé magique |
-| 3 | Diamant Kéraunique |
-| 4 | Fleur de l'espoir |
-| 5 | Lune de Mojaro |
-| 6 | Boule de verre magique |
-| 7 | Chaines magiques |
-| 8 | Feuille de vent |
-| 9 | Clé rouillée |
-| 10 | Chaussure de course |
-| 11 | Bénédiction du ciel |
-| 12 | Bout d'obsidienne |
-| 13 | Feuilles mortes |
-| 14 | Pomme rouge |
-| 15 | Pomme verte |
-| 16 | Réceptacle de cœur |
-| 17 | Livre d'incantations Volume 1 |
-| 18 | Livre d'incantations Volume 2 |
-| 19 | Livre d'incantations Volume 3 |
-| 20 | Livre d'incantations Volume 4 |
-| 21 | Chapelet mythique |
-| 22 | Drapeau de la mort |
-| 23 | Fleur royale |
-| 24 | Baril métallique |
-| 25 | Vieille bougie |
-| 26 | Pot en terre cuite |
-| 27 | Saxo magique |
-| 28 | Guitare terrifiante |
-| 29 | Carte bancaire |
-| 30 | Jambe mécanique |
-| 31 | Chat aux yeux lasers mignon |
-| 32 | Kyuillère |
-| 33 | Citrouille |
-| 34 | Ours en peluche |
-| 35 | Aimant |
-| 36 | Pansement |
-| 37 | Skis glissants |
-| 38 | Amulette cyclonique |
-| 39 | Pouvoir de Nayru |
-| 40 | Bague de l'ange sans vie |
-| 41 | Urne ornée du minotaure |
-| 42 | Horloge du lapin |
-| 43 | Banan'ase split |
-| 44 | Pomme du grand arbre |
-| 45 | Amulette de Midas |
-| 46 | Étoile filante |
-| 47 | Kyuran |
-| 48 | Accélérateur de particule |
-| 49 | Gel Hydro-Alcoolique |
-| 50 | Bottes de Pégase |
-| 51 | Nimbus 2000 |
-| 52 | Savon glissant |
-| 53 | Médaille de mérite |
-| 54 | Cor de chasse |
-| 55 | Bourse du voleur |
-| 56 | Machine à sous |
-| 57 | Chaussures à talon |
-| 58 | Anneaux de défense |
-| 59 | Chocobrie |
-| 60 | Multinationale |
-| 61 | Voltou |
-| 62 | Œil de Fatalis |
-| 63 | Pied-de-biche |
-| 64 | Lego |
-| 65 | Harmonica du temps |
-| 66 | Fibre optique |
-| 67 | Kars |
-| 68 | Tardis |
-| 69 | Musique |
-| 70 | Lit |
-| 71 | Figurine Buzz l'éclair |
-| 72 | Soleil |
-| 73 | Ticket de montagnes russes |
-| 74 | Piment |
-| 75 | Défibrillateur |
-| 76 | Nourriture pour chien |
-| 77 | Docteur de poche |
-| 78 | Coeur artificiel |
-| 79 | Programme de dopage |
-| 80 | Batterie faible |
-| 81 | Batterie pleine |
-| 82 | Script de Easy |
-| 83 | Fusée en Carton |
-| 84 | Trèfle à 4 Feuilles |
-| 85 | Roulo PQ |
-| 86 | Étoile du Destin |
-| 87 | Guitare Électrique |
-| 88 | Carte SYM |
-| 89 | Poisson mort |
-| 90 | Talisman de Grenouille |
-| 91 | Spoutnik |
-| 92 | Appeau à corbeau |
-| 93 | Carte Kiwi |
-| 94 | 911 |
+| 1 | Drapeau de la paix (rareté 7) |
+| 2 | Dé magique (rareté 3) |
+| 3 | Diamant Kéraunique (rareté 7) |
+| 4 | Fleur de l'espoir (rareté 7) |
+| 5 | Lune de Mojaro (rareté 6) |
+| 6 | Boule de verre magique (rareté 3) |
+| 7 | Chaines magiques (rareté 5) |
+| 8 | Feuille de vent (rareté 4) |
+| 9 | Clé rouillée (rareté 1) |
+| 10 | Chaussure de course (rareté 2) |
+| 11 | Bénédiction du ciel (rareté 7) |
+| 12 | Bout d'obsidienne (rareté 4) |
+| 13 | Feuilles mortes (rareté 1) |
+| 14 | Pomme rouge (rareté 2) |
+| 15 | Pomme verte (rareté 3) |
+| 16 | Réceptacle de cœur (rareté 5) |
+| 17 | Livre d'incantations Volume 1 (rareté 1) |
+| 18 | Livre d'incantations Volume 2 (rareté 2) |
+| 19 | Livre d'incantations Volume 3 (rareté 3) |
+| 20 | Livre d'incantations Volume 4 (rareté 4) |
+| 21 | Chapelet mythique (rareté 3) |
+| 22 | Drapeau de la mort (rareté 6) |
+| 23 | Fleur royale (rareté 5) |
+| 24 | Baril métallique (rareté 1) |
+| 25 | Vieille bougie (rareté 1) |
+| 26 | Pot en terre cuite (rareté 1) |
+| 27 | Saxo magique (rareté 8) |
+| 28 | Guitare terrifiante (rareté 8) |
+| 29 | Carte bancaire (rareté 6) |
+| 30 | Jambe mécanique (rareté 6) |
+| 31 | Chat aux yeux lasers mignon (rareté 5) |
+| 32 | Kyuillère (rareté 1) |
+| 33 | Citrouille (rareté 2) |
+| 34 | Ours en peluche (rareté 2) |
+| 35 | Aimant (rareté 7) |
+| 36 | Pansement (rareté 4) |
+| 37 | Skis glissants (rareté 5) |
+| 38 | Amulette cyclonique (rareté 7) |
+| 39 | Pouvoir de Nayru (rareté 4) |
+| 40 | Bague de l'ange sans vie (rareté 6) |
+| 41 | Urne ornée du minotaure (rareté 6) |
+| 42 | Horloge du lapin (rareté 8) |
+| 43 | Banan'ase split (rareté 6) |
+| 44 | Pomme du grand arbre (rareté 5) |
+| 45 | Amulette de Midas (rareté 7) |
+| 46 | Étoile filante (rareté 7) |
+| 47 | Kyuran (rareté 6) |
+| 48 | Accélérateur de particule (rareté 7) |
+| 49 | Gel Hydro-Alcoolique (rareté 6) |
+| 50 | Bottes de Pégase (rareté 7) |
+| 51 | Nimbus 2000 (rareté 8) |
+| 52 | Savon glissant (rareté 2) |
+| 53 | Médaille de mérite (rareté 2) |
+| 54 | Cor de chasse (rareté 3) |
+| 55 | Bourse du voleur (rareté 3) |
+| 56 | Machine à sous (rareté 4) |
+| 57 | Chaussures à talon (rareté 1) |
+| 58 | Anneaux de défense (rareté 8) |
+| 59 | Chocobrie (rareté 5) |
+| 60 | Multinationale (rareté 8) |
+| 61 | Voltou (rareté 5) |
+| 62 | Œil de Fatalis (rareté 8) |
+| 63 | Pied-de-biche (rareté 5) |
+| 64 | Lego (rareté 2) |
+| 65 | Harmonica du temps (rareté 6) |
+| 66 | Fibre optique (rareté 4) |
+| 67 | Kars (rareté 6) |
+| 68 | Tardis (rareté 8) |
+| 69 | Musique (rareté 4) |
+| 70 | Lit (rareté 2) |
+| 71 | Figurine Buzz l'éclair (rareté 3) |
+| 72 | Soleil (rareté 5) |
+| 73 | Ticket de montagnes russes (rareté 5) |
+| 74 | Piment (rareté 1) |
+| 75 | Défibrillateur (rareté 8) |
+| 76 | Nourriture pour chien (rareté 1) |
+| 77 | Docteur de poche (rareté 7) |
+| 78 | Coeur artificiel (rareté 6) |
+| 79 | Programme de dopage (rareté 6) |
+| 80 | Batterie faible (rareté 1) |
+| 81 | Batterie pleine (rareté 3) |
+| 82 | Script de Easy (rareté 6) |
+| 83 | Fusée en Carton (rareté 5) |
+| 84 | Trèfle à 4 Feuilles (rareté 5) |
+| 85 | Roulo PQ (rareté 1) |
+| 86 | Étoile du Destin (rareté 7) |
+| 87 | Guitare Électrique (rareté 4) |
+| 88 | Carte SYM (rareté 5) |
+| 89 | Poisson mort (rareté 1) |
+| 90 | Talisman de Grenouille (rareté 3) |
+| 91 | Spoutnik (rareté 7) |
+| 92 | Appeau à corbeau (rareté 1) |
+| 93 | Carte Kiwi (rareté 4) |
+| 94 | 911 (rareté 3) |
 
 ## Matériaux (/test givematerial <id> <quantité>)
 

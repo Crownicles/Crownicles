@@ -29,6 +29,9 @@ export interface CrowniclesConfig {
 
 	/** Key of api.nasa.gov, for the solar storms of the sky calendar */
 	NASA_API_KEY: string;
+
+	/** Key of the Claude API, for the /ai test command. Empty when the command is not configured */
+	ANTHROPIC_API_KEY: string;
 }
 
 type ConfigStructure = {
@@ -50,6 +53,7 @@ type ConfigStructure = {
 	};
 	mqtt: { host: string };
 	sky?: { nasa_api_key?: string };
+	ai?: { anthropic_api_key?: string };
 	logs: {
 		level: string;
 		locations: string[];
@@ -87,7 +91,8 @@ export function loadConfig(): CrowniclesConfig {
 		LOKI_HOST: config.logs.loki?.host,
 		LOKI_USERNAME: config.logs.loki?.username,
 		LOKI_PASSWORD: config.logs.loki?.password,
-		NASA_API_KEY: config.sky?.nasa_api_key || NASA_DEMO_KEY
+		NASA_API_KEY: config.sky?.nasa_api_key || NASA_DEMO_KEY,
+		ANTHROPIC_API_KEY: config.ai?.anthropic_api_key ?? ""
 	};
 }
 

@@ -1,0 +1,25 @@
+export abstract class TestAiConstants {
+	/**
+	 * Longest description of a wanted state a player can send
+	 */
+	static readonly MAX_REQUEST_LENGTH = 500;
+
+	/**
+	 * Limits of a suggestion, so that its confirmation always fits in a Discord embed
+	 */
+	static readonly MAX_COMMANDS = 20;
+
+	static readonly MAX_COMMAND_LENGTH = 120;
+
+	static readonly MAX_EXPLANATION_LENGTH = 600;
+
+	static readonly ERRORS = {
+		NOT_CONFIGURED: "notConfigured",
+		ALREADY_RUNNING: "alreadyRunning",
+		API_FAILURE: "apiFailure",
+		NO_COMMAND: "noCommand",
+		INVALID_COMMANDS: "invalidCommands"
+	} as const;
+}
+
+export type TestAiError = (typeof TestAiConstants.ERRORS)[keyof typeof TestAiConstants.ERRORS];

@@ -44,3 +44,8 @@ webserver_port = 10123
 # Key of https://api.nasa.gov (free), used to announce auroras ahead of time and as a fallback for the geomagnetic activity.
 # Left empty, NASA's demonstration key is used, whose quota is very low. Never commit a real key.
 nasa_api_key = ""
+
+[ai]
+# Key of the Claude API (https://platform.claude.com/keys/api-keys), used by the /ai test command. Only read in test mode.
+# Left empty, the command answers that it is not configured. Never commit a real key.
+anthropic_api_key = ""

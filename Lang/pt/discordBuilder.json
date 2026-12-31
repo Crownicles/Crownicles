@@ -151,6 +151,16 @@
       }
     }
   },
+  "testAi": {
+    "description": "Descrever um estado do jogo e receber os comandos de teste (APENAS EM MODO DE TESTE).",
+    "name": "ai",
+    "options": {
+      "request": {
+        "description": "O que você quer, por exemplo: nível 50, bom equipamento, viagem concluída.",
+        "name": "pedido"
+      }
+    }
+  },
   "update": {
     "description": "Mostrar a versão atual do bot.",
     "name": "novidades"

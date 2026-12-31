@@ -3663,5 +3663,21 @@
     "night": "It is night.",
     "day": "It is daytime.",
     "nextRendezvous": "The astronomer told you about a rendezvous: **{{name}}**, {{time}}, to watch until {{end}}."
+  },
+  "testAi": {
+    "title": "{{pseudo}}, suggested test commands",
+    "confirmation": "{{explanation}}\n```\n{{commands}}\n```\nDo you want to run these commands?",
+    "globalWarningTitle": "{emote:collectors.warning} Warning",
+    "globalWarning": "At least one of these commands affects every player on the server.",
+    "accepted_one": "One test command launched.",
+    "accepted_other": "{{count}} test commands launched.",
+    "refused": "No test command was run.",
+    "errors": {
+      "notConfigured": "The Claude API key is not configured on this server.",
+      "alreadyRunning": "Your previous request is still being processed.",
+      "apiFailure": "The Claude API could not answer. Try again in a moment.",
+      "noCommand": "No test command matches your request.\n{{details}}",
+      "invalidCommands": "Some of the suggested commands are not valid, nothing was run. Try rephrasing your request.\n```\n{{details}}\n```"
+    }
   }
 }

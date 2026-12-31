@@ -1,0 +1,113 @@
+import {
+	beforeAll, beforeEach, describe, expect, it, vi
+} from "vitest";
+
+vi.mock("../../../src/bot/CrowniclesShard", async () => (await import("../../mocks/DiscordRenderMocks")).shardMock);
+vi.mock("../../../../Lib/src/keycloak/KeycloakUtils", async () => (await import("../../mocks/DiscordRenderMocks")).keycloakUtilsMock);
+vi.mock("../../../../Lib/src/logs/CrowniclesLogger", async () => (await import("../../mocks/DiscordRenderMocks")).loggerMock);
+vi.mock("../../../src/utils/PacketUtils", () => ({
+	PacketUtils: { sendPacketToBackend: vi.fn() }
+}));
+
+import "../../../src/packetHandlers/handlers/ReactionCollectorHandlers";
+import "../../../src/packetHandlers/handlers/commands/admin/TestAiCommandPacketHandlers";
+import { commandInfo } from "../../../src/commands/admin/TestAiCommand";
+import { PacketUtils } from "../../../src/utils/PacketUtils";
+import { CrowniclesInteraction } from "../../../src/messages/CrowniclesInteraction";
+import { KeycloakUser } from "../../../../Lib/src/keycloak/KeycloakUser";
+import {
+	CommandTestAiAcceptPacketRes, CommandTestAiErrorPacketRes, CommandTestAiRefusePacketRes
+} from "../../../../Lib/src/packets/commands/CommandTestAiPacket";
+import { ReactionCollectorReactPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
+import { ReactionCollectorTestAi } from "../../../../Lib/src/packets/interaction/ReactionCollectorTestAi";
+import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
+import {
+	CrowniclesPacket, makePacket
+} from "../../../../Lib/src/packets/CrowniclesPacket";
+import {
+	clickOn, collectorPacket, componentsOf, dispatch, embedsOf, ERROR_COLOR, fakeClick, FakeCommand, fakeCommand, lastMessage,
+	renderedText, sentPackets, setupRendering, singleMessage
+} from "../../mocks/DiscordRenderHarness";
+
+beforeAll(() => {
+	setupRendering();
+});
+
+beforeEach(() => {
+	vi.mocked(PacketUtils.sendPacketToBackend).mockClear();
+});
+
+async function openConfirmation(affectsEveryone = false): Promise<FakeCommand> {
+	const command = fakeCommand();
+	await dispatch(command.context, collectorPacket(new ReactionCollectorTestAi({
+		commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Niveau 50 et trajet fini.", affectsEveryone
+	})));
+	return command;
+}
+
+describe("/ai", () => {
+	it("is a command with a required text, sent to Core", async () => {
+		const builder = commandInfo.slashCommandBuilder.toJSON();
+		expect(builder.name).toBe("ai");
+		expect(builder.options).toMatchObject([{
+			name: "request", required: true, max_length: TestAiConstants.MAX_REQUEST_LENGTH
+		}]);
+
+		const deferReply = vi.fn();
+		const packet = await commandInfo.getPacket({
+			options: { get: () => ({ value: "lvl 50" }) }, deferReply
+		} as unknown as CrowniclesInteraction, {} as KeycloakUser);
+		expect(packet).toMatchObject({ request: "lvl 50" });
+		expect(deferReply).toHaveBeenCalledOnce();
+	});
+
+	it("shows every command before anything runs", async () => {
+		const { interaction } = await openConfirmation();
+
+		const message = singleMessage(interaction);
+		const [embed] = embedsOf(message);
+		expect(embed.description).toContain("Niveau 50 et trajet fini.");
+		expect(embed.description).toContain("playerlevel 50\nstopcurrenttravel");
+		expect(embed.fields ?? []).toEqual([]);
+		expect(componentsOf(message)).toHaveLength(2);
+		expect(sentPackets()).toEqual([]);
+	});
+
+	it("warns when a command affects every player", async () => {
+		const { interaction } = await openConfirmation(true);
+
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.color).toBe(ERROR_COLOR);
+		expect(embed.fields?.[0].value).toContain("tous les joueurs");
+	});
+
+	it.each<[string, number, CrowniclesPacket, string]>([
+		["accept", 0, makePacket(CommandTestAiAcceptPacketRes, { commandsCount: 2 }), "2 commandes test lancées."],
+		["refuse", 1, makePacket(CommandTestAiRefusePacketRes, {}), "Aucune commande test n'a été exécutée."]
+	])("sends the %s click to Core and shows the outcome", async (customId, reactionIndex, answer, expected) => {
+		const { interaction } = await openConfirmation();
+		const click = fakeClick(interaction.user, customId);
+		await clickOn(interaction.collectors[0], click);
+
+		const [reaction] = sentPackets(ReactionCollectorReactPacket);
+		expect(reaction.packet.reactionIndex).toBe(reactionIndex);
+		await dispatch(reaction.context, answer);
+		expect(renderedText(lastMessage(click))).toContain(expected);
+	});
+
+	it("shows nothing more when the confirmation expires without a click", async () => {
+		const command = await openConfirmation();
+		await dispatch(command.context, makePacket(CommandTestAiRefusePacketRes, {}));
+
+		expect(command.interaction.messages).toHaveLength(1);
+	});
+
+	it.each(Object.values(TestAiConstants.ERRORS))("explains the %s error", async error => {
+		const command = fakeCommand();
+		await dispatch(command.context, makePacket(CommandTestAiErrorPacketRes, {
+			error, details: "détail"
+		}));
+
+		expect(embedsOf(singleMessage(command.interaction))[0].color).toBe(ERROR_COLOR);
+	});
+});

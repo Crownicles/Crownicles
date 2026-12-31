@@ -170,6 +170,9 @@ import {
 	ReactionCollectorPetFreeShelterConfirmData
 } from "../../../src/packets/interaction/ReactionCollectorPetFree";
 import {
+	ReactionCollectorTestAi, ReactionCollectorTestAiData
+} from "../../../src/packets/interaction/ReactionCollectorTestAi";
+import {
 	ReactionCollectorPetSell, ReactionCollectorPetSellData
 } from "../../../src/packets/interaction/ReactionCollectorPetSell";
 import {
@@ -719,6 +722,16 @@ const CASES: CollectorCase[] = [
 			reaction(ReactionCollectorPetFoodSendPetReaction),
 			reaction(ReactionCollectorPetFoodContinueReaction)
 		]
+	},
+	{
+		name: "TestAi",
+		collector: () => new ReactionCollectorTestAi({
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false
+		}),
+		data: [ReactionCollectorTestAiData, {
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false
+		}],
+		reactions: ACCEPT_REFUSE
 	},
 	{
 		name: "PetFree",

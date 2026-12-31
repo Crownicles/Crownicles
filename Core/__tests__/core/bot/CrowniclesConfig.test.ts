@@ -29,3 +29,14 @@ describe("loadConfig, key of the sky calendar", () => {
 		expect(loadConfig().NASA_API_KEY).toBe(expected);
 	});
 });
+
+describe("loadConfig, key of the Claude API", () => {
+	it.each([
+		["the section is missing, as in a config older than the /ai command", DEFAULT_CONFIG.slice(0, DEFAULT_CONFIG.indexOf("[ai]")), ""],
+		["the key is set", DEFAULT_CONFIG.replace('anthropic_api_key = ""', 'anthropic_api_key = "my-key"'), "my-key"]
+	])("reads the config when %s", (_case, config, expected) => {
+		vi.mocked(readFileSync).mockReturnValue(config);
+
+		expect(loadConfig().ANTHROPIC_API_KEY).toBe(expected);
+	});
+});
