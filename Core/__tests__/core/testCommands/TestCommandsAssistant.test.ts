@@ -13,7 +13,7 @@ import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 
 const PLAYER = {
-	level: 3, isTravelling: true
+	level: 3, isTravelling: true, outcomes: []
 };
 
 function apiAnswer(commands: string[], explanation = "Voilà", stopReason = "end_turn"): Response {
@@ -87,6 +87,20 @@ describe("suggestTestCommands", () => {
 		fetchMock.mockResolvedValue(apiAnswer([command]));
 
 		await expect(suggestTestCommands({ text: "x", ...PLAYER })).resolves.toMatchObject({ commands: ["playerlevel 50", "stopcurrenttravel"] });
+	});
+
+	it("tells what succeeded and what failed when a fix is asked", async () => {
+		fetchMock.mockResolvedValue(apiAnswer(["stopcurrenttravel"]));
+
+		await suggestTestCommands({
+			text: "stuff", ...PLAYER, outcomes: [{ command: "playerlevel 50" }, {
+				command: "giveitem 0 1", error: "Aucun emplacement libre"
+			}]
+		});
+
+		const { content } = JSON.parse(fetchMock.mock.calls[0][1]?.body as string).messages[0];
+		expect(content).toContain("Demande : stuff");
+		expect(content).toContain("- playerlevel 50 : réussie\n- giveitem 0 1 : échec, Aucun emplacement libre");
 	});
 
 	it("flags the commands acting on every player", async () => {

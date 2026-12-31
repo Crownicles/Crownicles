@@ -19,6 +19,11 @@ export class CommandTestAiErrorPacketRes extends CrowniclesPacket {
 	 * Why no command was suggested, or the commands the game refused
 	 */
 	details!: string;
+
+	/**
+	 * The error is about the fix of failed commands, not about the request of the player
+	 */
+	isFix!: boolean;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

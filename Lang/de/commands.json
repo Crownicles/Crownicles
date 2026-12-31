@@ -3666,6 +3666,7 @@
   },
   "testAi": {
     "title": "{{pseudo}}, vorgeschlagene Testbefehle",
+    "fixTitle": "{{pseudo}}, vorgeschlagene Korrektur",
     "confirmation": "{{explanation}}\n```\n{{commands}}\n```\nMöchten Sie diese Befehle ausführen?",
     "globalWarningTitle": "{emote:collectors.warning} Achtung",
     "globalWarning": "Mindestens einer dieser Befehle betrifft alle Spieler des Servers.",
@@ -3677,7 +3678,8 @@
       "alreadyRunning": "Ihre vorherige Anfrage wird noch bearbeitet.",
       "apiFailure": "Die Claude-API konnte nicht antworten. Versuchen Sie es gleich noch einmal.",
       "noCommand": "Kein Testbefehl passt zu Ihrer Anfrage.\n{{details}}",
-      "invalidCommands": "Einige der vorgeschlagenen Befehle sind ungültig, es wurde nichts ausgeführt. Formulieren Sie Ihre Anfrage um.\n```\n{{details}}\n```"
+      "invalidCommands": "Einige der vorgeschlagenen Befehle sind ungültig, es wurde nichts ausgeführt. Formulieren Sie Ihre Anfrage um.\n```\n{{details}}\n```",
+      "noFix": "Es wurde keine Korrektur gefunden.\n{{details}}"
     }
   }
 }

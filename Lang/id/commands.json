@@ -3666,6 +3666,7 @@
   },
   "testAi": {
     "title": "{{pseudo}}, perintah tes yang diusulkan",
+    "fixTitle": "{{pseudo}}, perbaikan yang diusulkan",
     "confirmation": "{{explanation}}\n```\n{{commands}}\n```\nApakah kamu ingin menjalankan perintah-perintah ini?",
     "globalWarningTitle": "{emote:collectors.warning} Perhatian",
     "globalWarning": "Setidaknya satu dari perintah ini memengaruhi semua pemain di server.",
@@ -3677,7 +3678,8 @@
       "alreadyRunning": "Permintaanmu sebelumnya masih diproses.",
       "apiFailure": "API Claude tidak dapat menjawab. Coba lagi sebentar lagi.",
       "noCommand": "Tidak ada perintah tes yang sesuai dengan permintaanmu.\n{{details}}",
-      "invalidCommands": "Beberapa perintah yang diusulkan tidak valid, tidak ada yang dijalankan. Coba ubah kalimat permintaanmu.\n```\n{{details}}\n```"
+      "invalidCommands": "Beberapa perintah yang diusulkan tidak valid, tidak ada yang dijalankan. Coba ubah kalimat permintaanmu.\n```\n{{details}}\n```",
+      "noFix": "Tidak ada perbaikan yang ditemukan.\n{{details}}"
     }
   }
 }

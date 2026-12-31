@@ -526,9 +526,9 @@ let collectorCount = 0;
 /**
  * Creation packet of a Core collector, built by the collector class Core uses
  */
-export function collectorPacket(collector: CoreReactionCollector, endTime = Date.now() + 60_000): ReactionCollectorCreationPacket {
+export function collectorPacket(collector: CoreReactionCollector, endTime = Date.now() + 60_000, mainPacket = true): ReactionCollectorCreationPacket {
 	collectorCount++;
-	return Object.assign(new ReactionCollectorCreationPacket(), collector.creationPacket(`collector-${collectorCount}`, endTime, true));
+	return Object.assign(new ReactionCollectorCreationPacket(), collector.creationPacket(`collector-${collectorCount}`, endTime, mainPacket));
 }
 
 /**

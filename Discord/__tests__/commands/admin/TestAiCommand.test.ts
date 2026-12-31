@@ -37,11 +37,11 @@ beforeEach(() => {
 	vi.mocked(PacketUtils.sendPacketToBackend).mockClear();
 });
 
-async function openConfirmation(affectsEveryone = false): Promise<FakeCommand> {
+async function openConfirmation(affectsEveryone = false, isFix = false): Promise<FakeCommand> {
 	const command = fakeCommand();
 	await dispatch(command.context, collectorPacket(new ReactionCollectorTestAi({
-		commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Niveau 50 et trajet fini.", affectsEveryone
-	})));
+		commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Niveau 50 et trajet fini.", affectsEveryone, isFix
+	}), undefined, !isFix));
 	return command;
 }
 
@@ -71,6 +71,25 @@ describe("/ai", () => {
 		expect(embed.fields ?? []).toEqual([]);
 		expect(componentsOf(message)).toHaveLength(2);
 		expect(sentPackets()).toEqual([]);
+	});
+
+	it("shows a fix in a new message, leaving the first suggestion in place", async () => {
+		const { interaction } = await openConfirmation(false, true);
+
+		const message = singleMessage(interaction);
+		expect(message.method).toBe("channel.send");
+		expect(embedsOf(message)[0].author?.name).toContain("correction proposée");
+	});
+
+	it("tells in a new message that no fix was found", async () => {
+		const command = fakeCommand();
+		await dispatch(command.context, makePacket(CommandTestAiErrorPacketRes, {
+			error: TestAiConstants.ERRORS.NO_FIX, details: "Inventaire plein", isFix: true
+		}));
+
+		const message = singleMessage(command.interaction);
+		expect(message.method).toBe("channel.send");
+		expect(embedsOf(message)[0].description).toContain("Inventaire plein");
 	});
 
 	it("warns when a command affects every player", async () => {
@@ -105,7 +124,7 @@ describe("/ai", () => {
 	it.each(Object.values(TestAiConstants.ERRORS))("explains the %s error", async error => {
 		const command = fakeCommand();
 		await dispatch(command.context, makePacket(CommandTestAiErrorPacketRes, {
-			error, details: "détail"
+			error, details: "détail", isFix: false
 		}));
 
 		expect(embedsOf(singleMessage(command.interaction))[0].color).toBe(ERROR_COLOR);

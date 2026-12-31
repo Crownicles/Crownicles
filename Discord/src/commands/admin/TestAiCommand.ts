@@ -29,14 +29,20 @@ async function getPacket(interaction: CrowniclesInteraction): Promise<CommandTes
 
 export async function handleCommandTestAiErrorPacketRes(packet: CommandTestAiErrorPacketRes, context: PacketContext): Promise<void> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction);
-	await interaction?.editReply({
+	if (!interaction) {
+		return;
+	}
+	const payload = {
 		embeds: [
 			new CrowniclesErrorEmbed(interaction.user, context, interaction, i18n.t(`commands:testAi.errors.${packet.error}`, {
 				lng: interaction.userLanguage,
 				details: packet.details
 			}))
 		]
-	});
+	};
+
+	// The reply to the command holds the first suggestion, already executed when a fix is asked
+	await (packet.isFix ? interaction.channel.send(payload) : interaction.editReply(payload));
 }
 
 /**
@@ -49,10 +55,10 @@ export async function createTestAiCollector(context: PacketContext, packet: Reac
 	}
 	const lng = interaction.userLanguage;
 	const {
-		commands, explanation, affectsEveryone
+		commands, explanation, affectsEveryone, isFix
 	} = packet.data.data;
 	const embed = new CrowniclesEmbed()
-		.formatAuthor(i18n.t("commands:testAi.title", {
+		.formatAuthor(i18n.t(isFix ? "commands:testAi.fixTitle" : "commands:testAi.title", {
 			lng, pseudo: escapeUsername(interaction.user.displayName)
 		}), interaction.user)
 		.setDescription(i18n.t("commands:testAi.confirmation", {

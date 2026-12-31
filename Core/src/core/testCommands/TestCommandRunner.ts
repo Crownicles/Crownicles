@@ -9,7 +9,18 @@ import { Player } from "../database/game/models/Player";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 
 /**
+ * What became of an executed command
+ */
+export type TestCommandOutcome = {
+	command: string;
+
+	/** Why the command failed, absent when it succeeded */
+	error?: string;
+};
+
+/**
  * Execute a single test command
+ * @returns why the command failed, or null when it succeeded
  */
 async function executeSingleTestCommand(params: {
 	testCommand: string;
@@ -17,7 +28,7 @@ async function executeSingleTestCommand(params: {
 	player: Player;
 	response: CrowniclesPacket[];
 	context: PacketContext;
-}): Promise<void> {
+}): Promise<string | null> {
 	const {
 		testCommand, argsTest, player, response, context
 	} = params;
@@ -33,7 +44,7 @@ async function executeSingleTestCommand(params: {
 			result: `:x: | Commande test ${testCommand} inexistante : \`\`\`${error.stack}\`\`\``,
 			isError: true
 		}));
-		return;
+		return error.message;
 	}
 
 	// Check if the test command has the good arguments
@@ -44,7 +55,7 @@ async function executeSingleTestCommand(params: {
 			result: testGoodFormat.description,
 			isError: true
 		}));
-		return;
+		return testGoodFormat.description;
 	}
 
 	// Execute the test command
@@ -64,6 +75,7 @@ async function executeSingleTestCommand(params: {
 				isError: false
 			}));
 		}
+		return null;
 	}
 	catch (e) {
 		const error = e as Error;
@@ -73,6 +85,7 @@ async function executeSingleTestCommand(params: {
 			result: `:x: | Une erreur est survenue pendant la commande test ${testCommand} : \`\`\`${error.stack}\`\`\``,
 			isError: true
 		}));
+		return error.message;
 	}
 }
 
@@ -101,17 +114,22 @@ export function parseTestCommand(testCommand: string): {
 /**
  * Execute test commands one after the other, each one with its arguments
  */
-export async function executeTestCommands(testCommands: string[], player: Player, response: CrowniclesPacket[], context: PacketContext): Promise<void> {
+export async function executeTestCommands(testCommands: string[], player: Player, response: CrowniclesPacket[], context: PacketContext): Promise<TestCommandOutcome[]> {
+	const outcomes: TestCommandOutcome[] = [];
 	for (const testCommandStr of testCommands) {
 		const {
 			command, args
 		} = parseTestCommand(testCommandStr);
-		await executeSingleTestCommand({
+		const error = await executeSingleTestCommand({
 			testCommand: command,
 			argsTest: args,
 			player,
 			response,
 			context
 		});
+		outcomes.push({
+			command: testCommandStr, ...error !== null && { error }
+		});
 	}
+	return outcomes;
 }

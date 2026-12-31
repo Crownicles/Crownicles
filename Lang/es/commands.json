@@ -3666,6 +3666,7 @@
   },
   "testAi": {
     "title": "{{pseudo}}, comandos de prueba propuestos",
+    "fixTitle": "{{pseudo}}, corrección propuesta",
     "confirmation": "{{explanation}}\n```\n{{commands}}\n```\n¿Quieres ejecutar estos comandos?",
     "globalWarningTitle": "{emote:collectors.warning} Atención",
     "globalWarning": "Al menos uno de estos comandos afecta a todos los jugadores del servidor.",
@@ -3677,7 +3678,8 @@
       "alreadyRunning": "Tu petición anterior todavía se está procesando.",
       "apiFailure": "La API de Claude no ha podido responder. Inténtalo de nuevo en unos instantes.",
       "noCommand": "Ningún comando de prueba corresponde a tu petición.\n{{details}}",
-      "invalidCommands": "Algunos de los comandos propuestos no son válidos, no se ha ejecutado nada. Intenta reformular tu petición.\n```\n{{details}}\n```"
+      "invalidCommands": "Algunos de los comandos propuestos no son válidos, no se ha ejecutado nada. Intenta reformular tu petición.\n```\n{{details}}\n```",
+      "noFix": "No se ha encontrado ninguna corrección.\n{{details}}"
     }
   }
 }

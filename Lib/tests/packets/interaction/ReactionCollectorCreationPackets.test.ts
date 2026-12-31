@@ -726,10 +726,10 @@ const CASES: CollectorCase[] = [
 	{
 		name: "TestAi",
 		collector: () => new ReactionCollectorTestAi({
-			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, isFix: false
 		}),
 		data: [ReactionCollectorTestAiData, {
-			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, isFix: false
 		}],
 		reactions: ACCEPT_REFUSE
 	},

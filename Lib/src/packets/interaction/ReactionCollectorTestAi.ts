@@ -15,6 +15,11 @@ export class ReactionCollectorTestAiData extends ReactionCollectorData {
 	 * At least one of the commands acts on every player of the server
 	 */
 	affectsEveryone!: boolean;
+
+	/**
+	 * The commands fix the ones that just failed
+	 */
+	isFix!: boolean;
 }
 
 export type ReactionCollectorTestAiPacket = AcceptRefusePacket<ReactionCollectorTestAiData>;
@@ -24,10 +29,11 @@ export class ReactionCollectorTestAi extends ReactionCollector {
 		super();
 	}
 
-	creationPacket(id: string, endTime: number): ReactionCollectorTestAiPacket {
+	creationPacket(id: string, endTime: number, mainPacket: boolean): ReactionCollectorTestAiPacket {
 		return {
 			id,
 			endTime,
+			mainPacket,
 			reactions: [
 				this.buildReaction(ReactionCollectorAcceptReaction, {}),
 				this.buildReaction(ReactionCollectorRefuseReaction, {})

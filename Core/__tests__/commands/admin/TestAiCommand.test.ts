@@ -13,12 +13,14 @@ vi.mock("../../../src/core/testCommands/TestCommandsAssistant", async importOrig
 	suggestTestCommands: vi.fn()
 }));
 vi.mock("../../../src/core/testCommands/TestCommandRunner", () => ({ executeTestCommands: vi.fn() }));
+vi.mock("../../../src/core/utils/PacketUtils", () => ({ PacketUtils: { sendPackets: vi.fn() } }));
 
 import TestAiCommand from "../../../src/commands/admin/TestAiCommand";
 import {
 	suggestTestCommands, TestCommandsAssistantError, TestCommandsSuggestion
 } from "../../../src/core/testCommands/TestCommandsAssistant";
 import { executeTestCommands } from "../../../src/core/testCommands/TestCommandRunner";
+import { PacketUtils } from "../../../src/core/utils/PacketUtils";
 import {
 	Player, Players
 } from "../../../src/core/database/game/models/Player";
@@ -37,7 +39,12 @@ import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
 const PLAYER = {
 	keycloakId: "tester", level: 3, startTravelDate: new Date(0)
 } as Player;
-const FRESH_PLAYER = { keycloakId: "tester", level: 4 } as Player;
+const FRESH_PLAYER = {
+	keycloakId: "tester", level: 4, startTravelDate: new Date(0)
+} as Player;
+const FAILURE = {
+	command: "giveitem 0 1", error: "Aucun emplacement libre"
+};
 const CONTEXT = { keycloakId: "tester" } as PacketContext;
 const SUGGESTION: TestCommandsSuggestion = {
 	commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Voilà", affectsEveryone: false
@@ -63,7 +70,9 @@ describe("/ai in Core", () => {
 		vi.useFakeTimers();
 		vi.mocked(suggestTestCommands).mockReset()
 			.mockResolvedValue(SUGGESTION);
-		vi.mocked(executeTestCommands).mockReset();
+		vi.mocked(executeTestCommands).mockReset()
+			.mockResolvedValue([{ command: "playerlevel 50" }]);
+		vi.mocked(PacketUtils.sendPackets).mockReset();
 		vi.spyOn(Players, "getByKeycloakId").mockResolvedValue(FRESH_PLAYER);
 	});
 
@@ -90,6 +99,55 @@ describe("/ai in Core", () => {
 
 		expect(response).toContainEqual(expect.any(CommandTestAiRefusePacketRes));
 		expect(executeTestCommands).not.toHaveBeenCalled();
+	});
+
+	/**
+	 * Packets sent on their own after the results, once the pending suggestion of a fix is over
+	 */
+	async function sentAfterResults(): Promise<CrowniclesPacket[]> {
+		await vi.advanceTimersByTimeAsync(0);
+		return vi.mocked(PacketUtils.sendPackets).mock.calls.at(-1)?.[1] ?? [];
+	}
+
+	it("suggests nothing more when every command succeeded", async () => {
+		const [creation] = await ask();
+		await react(creation, "tester", 0);
+
+		expect(await sentAfterResults()).toEqual([]);
+		expect(suggestTestCommands).toHaveBeenCalledOnce();
+	});
+
+	it("suggests a fix to confirm after a failure, a limited number of times", async () => {
+		vi.mocked(executeTestCommands).mockResolvedValue([{ command: "playerlevel 50" }, FAILURE]);
+		let [creation] = await ask();
+
+		for (let fix = 1; fix <= TestAiConstants.MAX_FIXES; fix++) {
+			await react(creation, "tester", 0);
+			[creation] = await sentAfterResults();
+			expect(creation).toMatchObject({
+				mainPacket: false, data: { data: { isFix: true } }
+			});
+			expect(executeTestCommands).toHaveBeenCalledTimes(fix);
+			expect(vi.mocked(suggestTestCommands).mock.lastCall?.[0]).toMatchObject({
+				text: "lvl 50", level: 4
+			});
+			expect(vi.mocked(suggestTestCommands).mock.lastCall?.[0].outcomes).toHaveLength(2 * fix);
+		}
+
+		await react(creation, "tester", 0);
+		await sentAfterResults();
+		expect(suggestTestCommands).toHaveBeenCalledTimes(1 + TestAiConstants.MAX_FIXES);
+	});
+
+	it("tells when no fix exists", async () => {
+		vi.mocked(executeTestCommands).mockResolvedValue([FAILURE]);
+		const [creation] = await ask();
+		vi.mocked(suggestTestCommands).mockRejectedValueOnce(new TestCommandsAssistantError(TestAiConstants.ERRORS.NO_COMMAND, "Impossible"));
+		await react(creation, "tester", 0);
+
+		expect(await sentAfterResults()).toMatchObject([{
+			error: TestAiConstants.ERRORS.NO_FIX, details: "Impossible", isFix: true
+		}]);
 	});
 
 	it("does nothing outside of the test mode", async () => {
