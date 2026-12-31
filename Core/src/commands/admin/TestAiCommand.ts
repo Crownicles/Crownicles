@@ -87,6 +87,7 @@ async function getSuggestion(response: CrowniclesPacket[], player: Player, reque
 	waitingPlayers.add(player.keycloakId);
 	try {
 		return await suggestTestCommands({
+			keycloakId: player.keycloakId,
 			text: request.text,
 			outcomes: request.outcomes,
 			rejectedCommands: request.rejectedCommands,

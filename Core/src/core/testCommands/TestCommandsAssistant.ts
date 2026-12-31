@@ -1,13 +1,16 @@
 import { readFileSync } from "fs";
 import { botConfig } from "../../bootstrap";
 import {
-	asSeconds, Millisecond
-} from "../../../../Lib/src/types/TimeTypes";
-import { secondsToMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
-import {
 	TestAiConstants, TestAiError
 } from "../../../../Lib/src/constants/TestAiConstants";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import {
+	getCallCost, HAIKU, ModelSettings, OPUS, SONNET
+} from "./ClaudeModels";
+import {
+	getMonthlySpending, getRemainingBudget
+} from "./TestAiBudget";
+import { TestAiCalls } from "./TestAiCall";
 import {
 	findIssueNumber, Issue, readIssue
 } from "./IssueReader";
@@ -20,32 +23,6 @@ import {
 
 const API_URL = "https://api.anthropic.com/v1/messages";
 const API_VERSION = "2026-10-21";
-
-type ModelSettings = {
-	model: string;
-	effort: "medium" | "high";
-	timeout: Millisecond;
-
-	/** Budget of an answer, the thinking of the model included */
-	maxTokens: number;
-};
-
-const HAIKU: ModelSettings = {
-	model: "claude-haiku-5-5",
-	effort: "medium",
-	timeout: secondsToMilliseconds(asSeconds(60)),
-	maxTokens: 8000
-};
-
-/**
- * Much more expensive than Haiku: only used when the player asks for it
- */
-const OPUS: ModelSettings = {
-	model: "claude-opus-5-6",
-	effort: "high",
-	timeout: secondsToMilliseconds(asSeconds(180)),
-	maxTokens: 20_000
-};
 
 /**
  * Start of a command as a player types it in Discord, that Claude sometimes copies from the documentation
@@ -96,6 +73,12 @@ type Answer = {
 
 type ApiResponse = {
 	stop_reason: string;
+	usage: {
+		input_tokens: number;
+		cache_creation_input_tokens: number | null;
+		cache_read_input_tokens: number | null;
+		output_tokens: number;
+	};
 	content: {
 		type: string; text?: string;
 	}[];
@@ -118,6 +101,9 @@ export type AssistedPlayer = {
  * What a player asks in free text
  */
 export type TestCommandsRequest = {
+
+	/** Account of the player, whose budget pays the calls */
+	keycloakId: string;
 	text: string;
 	player: AssistedPlayer;
 
@@ -134,7 +120,16 @@ export type TestCommandsRequest = {
 	issue?: Issue;
 };
 
-export type TestCommandsSuggestion = Answer & { affectsEveryone: boolean };
+type RunnableSuggestion = Answer & { affectsEveryone: boolean };
+
+export type TestCommandsSuggestion = RunnableSuggestion & {
+
+	/** What the calls of this suggestion cost, in dollars */
+	cost: number;
+
+	/** What the player can still spend this month, in dollars */
+	remainingBudget: number;
+};
 
 export class TestCommandsAssistantError extends Error {
 	constructor(public readonly reason: TestAiError, public readonly details = "") {
@@ -222,7 +217,10 @@ function describeIssue({
 }
 
 function getModelSettings(request: TestCommandsRequest): ModelSettings {
-	return request.rejectedCommands.length === 0 ? HAIKU : OPUS;
+	if (request.rejectedCommands.length > 0) {
+		return OPUS;
+	}
+	return request.issue ? SONNET : HAIKU;
 }
 
 /**
@@ -286,6 +284,26 @@ function buildRequestBody(request: TestCommandsRequest): string {
 }
 /* eslint-enable camelcase */
 
+/**
+ * Keep what a call cost, even when its answer is unusable: it is paid anyway
+ */
+async function recordCall(request: TestCommandsRequest, { usage }: ApiResponse): Promise<void> {
+	const settings = getModelSettings(request);
+	const tokens = {
+		inputTokens: usage.input_tokens,
+		cacheWriteTokens: usage.cache_creation_input_tokens ?? 0,
+		cacheReadTokens: usage.cache_read_input_tokens ?? 0,
+		outputTokens: usage.output_tokens
+	};
+	await TestAiCalls.record({
+		...tokens,
+		keycloakId: request.keycloakId,
+		model: settings.model,
+		request: request.text.slice(0, TestAiConstants.MAX_REQUEST_LENGTH),
+		costMicroDollars: getCallCost(settings, tokens)
+	});
+}
+
 async function callApi(request: TestCommandsRequest): Promise<Answer> {
 	const response = await fetch(API_URL, {
 		method: "POST",
@@ -301,6 +319,7 @@ async function callApi(request: TestCommandsRequest): Promise<Answer> {
 		throw new Error(`HTTP status ${response.status}: ${await response.text()}`);
 	}
 	const answer = await response.json() as ApiResponse;
+	await recordCall(request, answer);
 	if (answer.stop_reason !== COMPLETE_ANSWER_STOP_REASON) {
 		throw new Error(`Incomplete answer: ${answer.stop_reason}`);
 	}
@@ -340,6 +359,9 @@ async function getAnswer(request: TestCommandsRequest): Promise<Answer> {
 	if (!botConfig.ANTHROPIC_API_KEY) {
 		throw new TestCommandsAssistantError(TestAiConstants.ERRORS.NOT_CONFIGURED);
 	}
+	if (getRemainingBudget(await getMonthlySpending(request.keycloakId)) <= 0) {
+		throw new TestCommandsAssistantError(TestAiConstants.ERRORS.BUDGET_SPENT, `${botConfig.AI_MONTHLY_BUDGET} $`);
+	}
 	try {
 		return await callApi(request);
 	}
@@ -378,7 +400,7 @@ async function findIssue({ text }: TestCommandsRequest): Promise<Issue | undefin
 /**
  * Suggest commands the game can run. An answer it cannot run goes back once to Claude
  */
-async function suggestRunnableCommands(request: TestCommandsRequest): Promise<TestCommandsSuggestion> {
+async function suggestRunnableCommands(request: TestCommandsRequest): Promise<RunnableSuggestion> {
 	const answer = await getAnswer(request);
 	const commands = normalizeCommands(answer.commands);
 	const explanation = answer.explanation.slice(0, TestAiConstants.MAX_EXPLANATION_LENGTH);
@@ -409,9 +431,12 @@ async function suggestRunnableCommands(request: TestCommandsRequest): Promise<Te
  */
 export async function suggestTestCommands(request: TestCommandsRequest): Promise<TestCommandsSuggestion> {
 	const issue = await findIssue(request);
-	return await suggestRunnableCommands(issue
-		? {
-			...request, issue
-		}
-		: request);
+	const previousSpending = await getMonthlySpending(request.keycloakId);
+	const suggestion = await suggestRunnableCommands({
+		...request, ...issue && { issue }
+	});
+	const spending = await getMonthlySpending(request.keycloakId);
+	return {
+		...suggestion, cost: spending - previousSpending, remainingBudget: getRemainingBudget(spending)
+	};
 }

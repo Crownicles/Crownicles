@@ -3683,13 +3683,15 @@
       "noCommand": "Tidak ada perintah tes yang sesuai dengan permintaanmu.\n{{details}}",
       "invalidCommands": "Beberapa perintah yang diusulkan tidak valid, tidak ada yang dijalankan. Coba ubah kalimat permintaanmu.\n```\n{{details}}\n```",
       "noFix": "Tidak ada perbaikan yang ditemukan.\n{{details}}",
-      "unreadableIssue": "Isu {{details}} tidak ada, atau GitHub tidak menjawab."
+      "unreadableIssue": "Isu {{details}} tidak ada, atau GitHub tidak menjawab.",
+      "budgetSpent": "Kamu sudah menghabiskan seluruh anggaran bulan ini ({{details}}). Anggaran dimulai lagi pada tanggal satu bulan depan."
     },
     "askOpus": "Tanya Opus",
     "opusThinking": "{emote:collectors.askOpus} Opus sedang menyiapkan usulan lain, ini bisa memakan waktu satu menit.",
     "success": "{emote:collectors.accept} `{{command}}` {{message}}",
     "failure": "{emote:collectors.refuse} `{{command}}` {{message}}",
     "hiddenResults_one": "… dan {{count}} hasil lainnya.",
-    "hiddenResults_other": "… dan {{count}} hasil lainnya."
+    "hiddenResults_other": "… dan {{count}} hasil lainnya.",
+    "cost": "Biaya: {{cost, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}} $. Sisa anggaranmu bulan ini {{remainingBudget, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} $."
   }
 }

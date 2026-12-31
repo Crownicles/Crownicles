@@ -11,6 +11,7 @@ import { asMilliseconds } from "../../../../Lib/src/types/TimeTypes";
 import { MapCache } from "../maps/MapCache";
 import { registerAllPacketHandlers } from "../packetHandlers/PacketHandler";
 import { CommandsTest } from "../CommandsTest";
+import { initTestAiCalls } from "../testCommands/TestAiCall";
 import Player from "../database/game/models/Player";
 import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
 import { PacketUtils } from "../utils/PacketUtils";
@@ -222,6 +223,7 @@ export class Crownicles {
 		await syncRecipeEntitlementsIfRulesChanged();
 		if (botConfig.TEST_MODE) {
 			await CommandsTest.init();
+			await initTestAiCalls(this.gameDatabase.sequelize);
 		}
 
 		await CrowniclesDaily.programCronJob();

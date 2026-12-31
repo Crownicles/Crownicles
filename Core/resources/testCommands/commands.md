@@ -63,7 +63,7 @@ Les commandes de la catégorie **Global action** (`dailytimeout`, `forceweeklyti
 - **Trouver un événement par son thème** : chercher dans les textes des grands événements et des mini-événements de `references/crownicles-ids.md`, puis `/test forcereport <id>` pour un grand événement, ou `/test smallEvent <nom>` pour un mini-événement. Les deux se jouent tout de suite, même en ville, sans `/rapport` : les mettre en dernier. Si plusieurs correspondent, prendre le plus proche et citer les autres.
 - **Maison et guilde** : les commandes `homeLevel`, `fillplantstorage`, `guildlevel`, `guildtreasury`, etc. échouent sans maison ou sans guilde. Si le joueur n'en a pas, commencer par `createhome` ou `createguild`, par exemple `/test createhome 8 && fillplantstorage` ou `/test createguild && guildlevel 100`.
 
-## Référence (131 commandes)
+## Référence (132 commandes)
 
 Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 
@@ -144,10 +144,11 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test homeLevel <level>` |  | Change le niveau de votre maison entre 1 et 8. |
 | `/test plantslots <count [1-3]>` |  | Change le nombre d'emplacements de plantes (simule achat tanneur). Min 1, max 3. |
 
-### Infos (4)
+### Infos (5)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
+| `/test aicosts` | aibudget | Affiche le coût réel des demandes /ai du mois, par testeur et par modèle, et le budget qu'il vous reste |
 | `/test clearLogs` |  | Vide toutes les données des tables de logs (les tables elles-mêmes sont conservées). Utile pour nettoyer avant des tests. |
 | `/test help <command>` | h | Affiche l'aide détaillée pour une commande de test spécifiée : description, format, paramètres et aliases disponibles |
 | `/test list` |  | Affiche la liste complète des commandes de test organisées par catégories avec leurs noms et aliases. Utilisez 'test help <command>' pour plus de détails |

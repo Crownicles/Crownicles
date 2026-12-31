@@ -3683,13 +3683,15 @@
       "noCommand": "Ningún comando de prueba corresponde a tu petición.\n{{details}}",
       "invalidCommands": "Algunos de los comandos propuestos no son válidos, no se ha ejecutado nada. Intenta reformular tu petición.\n```\n{{details}}\n```",
       "noFix": "No se ha encontrado ninguna corrección.\n{{details}}",
-      "unreadableIssue": "La incidencia {{details}} no existe, o GitHub no responde."
+      "unreadableIssue": "La incidencia {{details}} no existe, o GitHub no responde.",
+      "budgetSpent": "Has gastado todo tu presupuesto del mes ({{details}}). Se renovará el primer día del mes que viene."
     },
     "askOpus": "Preguntar a Opus",
     "opusThinking": "{emote:collectors.askOpus} Opus está preparando otra propuesta, puede tardar un minuto.",
     "success": "{emote:collectors.accept} `{{command}}` {{message}}",
     "failure": "{emote:collectors.refuse} `{{command}}` {{message}}",
     "hiddenResults_one": "… y {{count}} resultado más.",
-    "hiddenResults_other": "… y {{count}} resultados más."
+    "hiddenResults_other": "… y {{count}} resultados más.",
+    "cost": "Coste: {{cost, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}} $. Te quedan {{remainingBudget, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} $ este mes."
   }
 }

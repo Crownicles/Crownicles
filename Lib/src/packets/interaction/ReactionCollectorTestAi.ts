@@ -22,6 +22,13 @@ export class ReactionCollectorTestAiData extends ReactionCollectorData {
 	affectsEveryone!: boolean;
 
 	origin!: TestAiOrigin;
+
+	/**
+	 * What this suggestion cost, and what the player can still spend this month, in dollars
+	 */
+	cost!: number;
+
+	remainingBudget!: number;
 }
 
 /**

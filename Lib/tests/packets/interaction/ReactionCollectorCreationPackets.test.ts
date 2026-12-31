@@ -726,20 +726,20 @@ const CASES: CollectorCase[] = [
 	{
 		name: "TestAi",
 		collector: () => new ReactionCollectorTestAi({
-			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "request"
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "request", cost: 0.01, remainingBudget: 4.5
 		}),
 		data: [ReactionCollectorTestAiData, {
-			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "request"
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "request", cost: 0.01, remainingBudget: 4.5
 		}],
 		reactions: [...ACCEPT_REFUSE, reaction(ReactionCollectorTestAiAskOpusReaction)]
 	},
 	{
 		name: "TestAi, suggested by Opus",
 		collector: () => new ReactionCollectorTestAi({
-			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "opus"
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "opus", cost: 0.01, remainingBudget: 4.5
 		}),
 		data: [ReactionCollectorTestAiData, {
-			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "opus"
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "opus", cost: 0.01, remainingBudget: 4.5
 		}],
 		reactions: ACCEPT_REFUSE
 	},

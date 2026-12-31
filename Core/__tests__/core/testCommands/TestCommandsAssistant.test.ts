@@ -1,8 +1,10 @@
 import {
-	afterEach, beforeEach, describe, expect, it, vi
+	afterEach, beforeEach, describe, expect, it, MockInstance, vi
 } from "vitest";
 
-const config = vi.hoisted(() => ({ ANTHROPIC_API_KEY: "SECRET" }));
+const config = vi.hoisted(() => ({
+	ANTHROPIC_API_KEY: "SECRET", AI_MONTHLY_BUDGET: 5
+}));
 vi.mock("../../../src/bootstrap", () => ({ botConfig: config }));
 vi.mock("../../../src/core/testCommands/IssueReader", async importOriginal => ({
 	...await importOriginal<typeof import("../../../src/core/testCommands/IssueReader")>(),
@@ -13,6 +15,7 @@ import {
 	CommandsTest, TypeKey
 } from "../../../src/core/CommandsTest";
 import { suggestTestCommands } from "../../../src/core/testCommands/TestCommandsAssistant";
+import { TestAiCalls } from "../../../src/core/testCommands/TestAiCall";
 import { readIssue } from "../../../src/core/testCommands/IssueReader";
 import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
@@ -21,6 +24,7 @@ const PLAYER = {
 	player: {
 		level: 3, isTravelling: true, isInCity: false, isDead: false, hasPet: true, hasGuild: false, homeLevel: null
 	},
+	keycloakId: "tester",
 	outcomes: [],
 	rejectedCommands: []
 };
@@ -28,6 +32,9 @@ const PLAYER = {
 function apiAnswer(commands: string[], explanation = "Voilà", stopReason = "end_turn"): Response {
 	return new Response(JSON.stringify({
 		stop_reason: stopReason,
+		usage: {
+			input_tokens: 100, cache_creation_input_tokens: null, cache_read_input_tokens: 50_000, output_tokens: 1000
+		},
 		content: [
 			{
 				type: "thinking", thinking: ""
@@ -43,11 +50,19 @@ function apiAnswer(commands: string[], explanation = "Voilà", stopReason = "end
 
 describe("suggestTestCommands", () => {
 	const fetchMock = vi.fn<typeof fetch>();
+	let spent: number;
+	let record: MockInstance<typeof TestAiCalls.record>;
 
 	beforeEach(() => {
 		config.ANTHROPIC_API_KEY = "SECRET";
 		fetchMock.mockReset();
 		vi.stubGlobal("fetch", fetchMock);
+		spent = 0;
+		record = vi.spyOn(TestAiCalls, "record").mockImplementation(call => {
+			spent += call.costMicroDollars;
+			return Promise.resolve();
+		});
+		vi.spyOn(TestAiCalls, "getCostSince").mockImplementation(() => Promise.resolve(spent));
 		vi.spyOn(CrowniclesLogger, "errorWithObj").mockImplementation(() => undefined);
 		vi.spyOn(CrowniclesLogger, "warn").mockImplementation(() => undefined);
 		CommandsTest.testCommandsArray = {
@@ -75,7 +90,7 @@ describe("suggestTestCommands", () => {
 		fetchMock.mockResolvedValue(apiAnswer([" playerlevel 50", "stopcurrenttravel"]));
 
 		await expect(suggestTestCommands({ text: "lvl 50 skip trajet", ...PLAYER })).resolves.toEqual({
-			commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Voilà", affectsEveryone: false
+			commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Voilà", affectsEveryone: false, cost: 0.00101, remainingBudget: 4.99899
 		});
 
 		const [, options] = fetchMock.mock.calls[0];
@@ -167,6 +182,7 @@ describe("suggestTestCommands", () => {
 		});
 
 		expect(readIssue).toHaveBeenCalledWith(5320);
+		expect(JSON.parse(fetchMock.mock.calls[0][1]?.body as string).model).toBe("claude-sonnet-5-6");
 		const [image, { text }] = JSON.parse(fetchMock.mock.calls[0][1]?.body as string).messages[0].content;
 		expect(image).toEqual({
 			type: "image", source: {
@@ -183,6 +199,31 @@ describe("suggestTestCommands", () => {
 			...PLAYER, text: "issue 5675"
 		})).rejects.toMatchObject({
 			reason: TestAiConstants.ERRORS.UNREADABLE_ISSUE, details: "#5675"
+		});
+		expect(fetchMock).not.toHaveBeenCalled();
+	});
+
+	it("records every call, even the ones whose answer is unusable", async () => {
+		fetchMock.mockResolvedValueOnce(apiAnswer(["additem 3"]))
+			.mockResolvedValueOnce(apiAnswer([], "", "max_tokens"));
+
+		await expect(suggestTestCommands({
+			text: "x", ...PLAYER
+		})).rejects.toMatchObject({ reason: TestAiConstants.ERRORS.API_FAILURE });
+		expect(record).toHaveBeenCalledTimes(2);
+		expect(record).toHaveBeenLastCalledWith({
+			keycloakId: "tester", model: "claude-haiku-5-5", request: "x", costMicroDollars: 1010,
+			inputTokens: 100, cacheWriteTokens: 0, cacheReadTokens: 50_000, outputTokens: 1000
+		});
+	});
+
+	it("asks nothing once the budget of the month is spent", async () => {
+		spent = 5_000_000;
+
+		await expect(suggestTestCommands({
+			text: "x", ...PLAYER
+		})).rejects.toMatchObject({
+			reason: TestAiConstants.ERRORS.BUDGET_SPENT, details: "5 $"
 		});
 		expect(fetchMock).not.toHaveBeenCalled();
 	});

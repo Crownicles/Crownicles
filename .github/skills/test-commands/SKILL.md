@@ -63,7 +63,7 @@ Ces commandes **n'existent pas** :
 
 ⚠️ Les commandes de **Global action** (`dailytimeout`, `forceweeklytimeout`, `forceseasonend`, `migration`) affectent tous les joueurs du serveur. `migration` peut corrompre les données.
 
-## Référence (131 commandes)
+## Référence (132 commandes)
 
 Ce tableau est généré depuis `Core/src/commands/admin/testCommands/`. La CI vérifie qu'il est à jour. Après un ajout, une suppression ou un renommage de commande, le régénérer (cela met aussi à jour la version portable dans `skills/`) :
 
@@ -148,10 +148,11 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test homeLevel <level>` |  | Change le niveau de votre maison entre 1 et 8. |
 | `/test plantslots <count [1-3]>` |  | Change le nombre d'emplacements de plantes (simule achat tanneur). Min 1, max 3. |
 
-### Infos (4)
+### Infos (5)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
+| `/test aicosts` | aibudget | Affiche le coût réel des demandes /ai du mois, par testeur et par modèle, et le budget qu'il vous reste |
 | `/test clearLogs` |  | Vide toutes les données des tables de logs (les tables elles-mêmes sont conservées). Utile pour nettoyer avant des tests. |
 | `/test help <command>` | h | Affiche l'aide détaillée pour une commande de test spécifiée : description, format, paramètres et aliases disponibles |
 | `/test list` |  | Affiche la liste complète des commandes de test organisées par catégories avec leurs noms et aliases. Utilisez 'test help <command>' pour plus de détails |

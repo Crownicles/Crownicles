@@ -40,3 +40,14 @@ describe("loadConfig, key of the Claude API", () => {
 		expect(loadConfig().ANTHROPIC_API_KEY).toBe(expected);
 	});
 });
+
+describe("loadConfig, monthly budget of the testers", () => {
+	it.each([
+		["is 5 dollars by default", DEFAULT_CONFIG.slice(0, DEFAULT_CONFIG.indexOf("[ai]")), 5],
+		["can be changed", DEFAULT_CONFIG.replace("monthly_budget = 5", "monthly_budget = 12.5"), 12.5]
+	])("%s", (_case, config, expected) => {
+		vi.mocked(readFileSync).mockReturnValue(config);
+
+		expect(loadConfig().AI_MONTHLY_BUDGET).toBe(expected);
+	});
+});

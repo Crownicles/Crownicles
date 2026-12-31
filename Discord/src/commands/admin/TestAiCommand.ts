@@ -67,7 +67,7 @@ export async function createTestAiCollector(context: PacketContext, packet: Reac
 	}
 	const lng = interaction.userLanguage;
 	const {
-		commands, explanation, affectsEveryone, origin
+		commands, explanation, affectsEveryone, origin, cost, remainingBudget
 	} = packet.data.data;
 	const embed = new CrowniclesEmbed()
 		.formatAuthor(i18n.t(`commands:testAi.titles.${origin}`, {
@@ -76,6 +76,11 @@ export async function createTestAiCollector(context: PacketContext, packet: Reac
 		.setDescription(i18n.t("commands:testAi.confirmation", {
 			lng, explanation, commands: commands.join("\n")
 		}));
+	embed.setFooter({
+		text: i18n.t("commands:testAi.cost", {
+			lng, cost, remainingBudget
+		})
+	});
 	if (affectsEveryone) {
 		embed.setErrorColor()
 			.addFields({

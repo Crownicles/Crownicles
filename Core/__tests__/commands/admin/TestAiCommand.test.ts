@@ -53,7 +53,7 @@ const FAILURE = {
 };
 const CONTEXT = { keycloakId: "tester" } as PacketContext;
 const SUGGESTION: TestCommandsSuggestion = {
-	commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Voilà", affectsEveryone: false
+	commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Voilà", affectsEveryone: false, cost: 0.01, remainingBudget: 4.5
 };
 
 async function ask(): Promise<CrowniclesPacket[]> {

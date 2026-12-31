@@ -37,7 +37,8 @@ export abstract class TestAiConstants {
 		NO_COMMAND: "noCommand",
 		INVALID_COMMANDS: "invalidCommands",
 		NO_FIX: "noFix",
-		UNREADABLE_ISSUE: "unreadableIssue"
+		UNREADABLE_ISSUE: "unreadableIssue",
+		BUDGET_SPENT: "budgetSpent"
 	} as const;
 }
 

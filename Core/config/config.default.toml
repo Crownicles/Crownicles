@@ -49,3 +49,5 @@ nasa_api_key = ""
 # Key of the Claude API (https://platform.claude.com/keys/api-keys), used by the /ai test command. Only read in test mode.
 # Left empty, the command answers that it is not configured. Never commit a real key.
 anthropic_api_key = ""
+# What each tester can spend per month with this command, in dollars
+monthly_budget = 5

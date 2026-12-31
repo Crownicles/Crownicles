@@ -48,7 +48,7 @@ const RESULT = {
 async function openConfirmation(affectsEveryone = false, origin: TestAiOrigin = TestAiConstants.ORIGINS.REQUEST): Promise<FakeCommand> {
 	const command = fakeCommand();
 	await dispatch(command.context, collectorPacket(new ReactionCollectorTestAi({
-		commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Niveau 50 et trajet fini.", affectsEveryone, origin
+		commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Niveau 50 et trajet fini.", affectsEveryone, origin, cost: 0.0345, remainingBudget: 4.2
 	}), undefined, origin === TestAiConstants.ORIGINS.REQUEST));
 	return command;
 }
@@ -77,6 +77,7 @@ describe("/ai", () => {
 		expect(embed.description).toContain("Niveau 50 et trajet fini.");
 		expect(embed.description).toContain("playerlevel 50\nstopcurrenttravel");
 		expect(embed.fields ?? []).toEqual([]);
+		expect(embed.footer?.text).toBe("Coût : 0,035 $. Il vous reste 4,20 $ ce mois-ci.");
 		expect(componentsOf(message)).toHaveLength(3);
 		expect(sentPackets()).toEqual([]);
 	});
