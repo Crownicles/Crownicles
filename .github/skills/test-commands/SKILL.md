@@ -173,10 +173,10 @@ node .github/scripts/generate-test-commands-skill.mjs
 
 | Syntaxe | Alias | Description |
 |---|---|---|
-| `/test forcereport <id>` | fr, forcer | Force un événement spécifique lors du prochain /report. Utile pour tester des événements précis. Utilisez -1 pour un événement aléatoire. Voir /test listevents pour les IDs |
+| `/test forcereport <id>` | fr, forcer | Fait arriver le joueur et joue tout de suite un grand événement précis, même s'il est en ville. Utilisez -1 pour un événement aléatoire. Voir /test listevents pour les IDs |
 | `/test mapinfo` |  | Affiche des informations de debug sur la position actuelle : cartes précédente et actuelle, statut de voyage, IDs et noms des lieux |
 | `/test possibleEvents` |  | Affiche la liste des événements pouvant se déclencher sur la carte actuelle avec leurs conditions et leur statut de validation |
-| `/test smallEvent <seName>` | se | Force un mini-événement précis (noms : `/test help smallEvent`) |
+| `/test smallEvent <seName>` | se | Joue tout de suite un mini-événement précis, même si le joueur est en ville (noms : `/test help smallEvent`) |
 | `/test stopcurrenttravel` | stravel, stoptravel | Remet le voyage en cours à son début : le joueur repart pour toute la durée du trajet. Pour arriver à destination, utiliser advancetravel |
 | `/test travelreport` | tr | Remet à zéro la date de début du voyage actuel, permettant de déclencher immédiatement un nouvel événement via /report |
 | `/test travel <idStart> <idEnd>` | tp | Téléporte le joueur sur un chemin spécifique entre deux lieux. Voir Core/resources/mapLinks/ pour les chemins valides ou /test mapinfo pour votre position |

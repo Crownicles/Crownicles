@@ -14,7 +14,7 @@ import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 
 const PLAYER = {
 	player: {
-		level: 3, isTravelling: true, isDead: false, hasPet: true, hasGuild: false, homeLevel: null
+		level: 3, isTravelling: true, isInCity: false, isDead: false, hasPet: true, hasGuild: false, homeLevel: null
 	},
 	outcomes: [],
 	rejectedCommands: []
@@ -132,6 +132,20 @@ describe("suggestTestCommands", () => {
 		})).resolves.toMatchObject({ commands: ["playerlevel 50"] });
 		expect(fetchMock).toHaveBeenCalledTimes(2);
 		expect(JSON.parse(fetchMock.mock.calls[1][1]?.body as string).messages[0].content).toContain("- player playerlevel 50\n");
+	});
+
+	it("tells that a player stopped in a city is not travelling anymore", async () => {
+		fetchMock.mockResolvedValue(apiAnswer(["playerlevel 50"]));
+
+		await suggestTestCommands({
+			text: "x", ...PLAYER, player: {
+				...PLAYER.player, isInCity: true
+			}
+		});
+
+		const { content } = JSON.parse(fetchMock.mock.calls[0][1]?.body as string).messages[0];
+		expect(content).toContain("arrêté dans une ville");
+		expect(content).not.toContain("en voyage");
 	});
 
 	it("flags the commands acting on every player", async () => {

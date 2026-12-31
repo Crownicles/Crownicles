@@ -72,6 +72,7 @@ async function getAssistedPlayer(player: Player): Promise<AssistedPlayer> {
 	return {
 		level: player.level,
 		isTravelling: Maps.isTravelling(player),
+		isInCity: player.insideCity,
 		isDead: player.isDead(),
 		hasPet: Boolean(player.petId),
 		hasGuild: Boolean(player.guildId),

@@ -102,6 +102,7 @@ type ApiResponse = {
 export type AssistedPlayer = {
 	level: number;
 	isTravelling: boolean;
+	isInCity: boolean;
 	isDead: boolean;
 	hasPet: boolean;
 	hasGuild: boolean;
@@ -157,12 +158,16 @@ function getRuntimeDescriptions(): string {
 		.join("\n");
 }
 
+function describeTrip(isTravelling: boolean): string {
+	return isTravelling ? "en voyage" : "pas en voyage";
+}
+
 function describePlayer({
-	level, isTravelling, isDead, hasPet, hasGuild, homeLevel
+	level, isTravelling, isInCity, isDead, hasPet, hasGuild, homeLevel
 }: AssistedPlayer): string {
 	return [
 		`niveau ${level}`,
-		isTravelling ? "en voyage" : "pas en voyage",
+		isInCity ? "arrêté dans une ville, son trajet est fini" : describeTrip(isTravelling),
 		isDead ? "mort" : "vivant",
 		hasPet ? "a un familier" : "sans familier",
 		hasGuild ? "dans une guilde" : "sans guilde",

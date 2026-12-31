@@ -33,7 +33,7 @@ const REFERENCE_HEADER = /^## Référence \(\d+ commandes\)$/mu;
 // Descriptions that are not a plain string literal in the source (built from data at runtime)
 const DESCRIPTION_OVERRIDES = {
 	guildreward: "Déclenche une récompense de guilde sans le cooldown (types : `/test help guildreward`)",
-	smallEvent: "Force un mini-événement précis (noms : `/test help smallEvent`)"
+	smallEvent: "Joue tout de suite un mini-événement précis, même si le joueur est en ville (noms : `/test help smallEvent`)"
 };
 
 const readJson = path => JSON.parse(readFileSync(path, "utf8"));

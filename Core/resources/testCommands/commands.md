@@ -60,7 +60,7 @@ Les commandes de la catégorie **Global action** (`dailytimeout`, `forceweeklyti
 - **Ressusciter un joueur mort** : `/test revive`. Ni `playerhealth` ni `removeplayereffect` ne le font. Pour tester la vraie résurrection, avec sa perte de points et sa facture, utiliser `/revivre` en jeu.
 - **Avoir le compte d'un autre joueur** : `/test copyplayer <pseudo>` remplace le personnage du testeur par une copie, sans toucher à l'autre joueur. N'utiliser `claimid` ou `claimscore`, qui lui prennent son compte, que si la demande veut explicitement en prendre le contrôle.
 - **Repartir d'un nouveau personnage** : `/test destroyplayer` seul ou en dernier, puis `/rapport` en jeu. Les commandes enchaînées après échouent, car le joueur n'existe plus.
-- **Trouver un événement par son thème** : chercher dans les textes des grands événements et des mini-événements de `references/crownicles-ids.md`, puis `/test forcereport <id>` et `/rapport` pour un grand événement, ou `/test smallEvent <nom>` pour un mini-événement. Si plusieurs correspondent, prendre le plus proche et citer les autres.
+- **Trouver un événement par son thème** : chercher dans les textes des grands événements et des mini-événements de `references/crownicles-ids.md`, puis `/test forcereport <id>` pour un grand événement, ou `/test smallEvent <nom>` pour un mini-événement. Les deux se jouent tout de suite, même en ville, sans `/rapport` : les mettre en dernier. Si plusieurs correspondent, prendre le plus proche et citer les autres.
 - **Maison et guilde** : les commandes `homeLevel`, `fillplantstorage`, `guildlevel`, `guildtreasury`, etc. échouent sans maison ou sans guilde. Si le joueur n'en a pas, commencer par `createhome` ou `createguild`, par exemple `/test createhome 8 && fillplantstorage` ou `/test createguild && guildlevel 100`.
 
 ## Référence (131 commandes)
@@ -169,10 +169,10 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 
 | Syntaxe | Alias | Description |
 |---|---|---|
-| `/test forcereport <id>` | fr, forcer | Force un événement spécifique lors du prochain /report. Utile pour tester des événements précis. Utilisez -1 pour un événement aléatoire. Voir /test listevents pour les IDs |
+| `/test forcereport <id>` | fr, forcer | Fait arriver le joueur et joue tout de suite un grand événement précis, même s'il est en ville. Utilisez -1 pour un événement aléatoire. Voir /test listevents pour les IDs |
 | `/test mapinfo` |  | Affiche des informations de debug sur la position actuelle : cartes précédente et actuelle, statut de voyage, IDs et noms des lieux |
 | `/test possibleEvents` |  | Affiche la liste des événements pouvant se déclencher sur la carte actuelle avec leurs conditions et leur statut de validation |
-| `/test smallEvent <seName>` | se | Force un mini-événement précis (noms : `/test help smallEvent`) |
+| `/test smallEvent <seName>` | se | Joue tout de suite un mini-événement précis, même si le joueur est en ville (noms : `/test help smallEvent`) |
 | `/test stopcurrenttravel` | stravel, stoptravel | Remet le voyage en cours à son début : le joueur repart pour toute la durée du trajet. Pour arriver à destination, utiliser advancetravel |
 | `/test travelreport` | tr | Remet à zéro la date de début du voyage actuel, permettant de déclencher immédiatement un nouvel événement via /report |
 | `/test travel <idStart> <idEnd>` | tp | Téléporte le joueur sur un chemin spécifique entre deux lieux. Voir Core/resources/mapLinks/ pour les chemins valides ou /test mapinfo pour votre position |
