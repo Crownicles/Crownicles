@@ -84,6 +84,7 @@ export const CrowniclesIcons: {
 		};
 		interactPoorCoin: string;
 		warning: string;
+		askOpus: string;
 		question: string;
 		back: string;
 		switch: string;
@@ -2804,6 +2805,7 @@ export const CrowniclesIcons: {
 		},
 		interactPoorCoin: "🪙",
 		warning: "⚠️",
+		askOpus: "🧠",
 		question: "❓",
 		back: "↩️",
 		switch: "🔄",

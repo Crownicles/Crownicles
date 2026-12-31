@@ -3665,8 +3665,11 @@
     "nextRendezvous": "L'astronome vous a annoncé un rendez-vous : **{{name}}**, {{time}}, à observer jusqu'à {{end}}."
   },
   "testAi": {
-    "title": "{{pseudo}}, commandes test proposées",
-    "fixTitle": "{{pseudo}}, correction proposée",
+    "titles": {
+      "request": "{{pseudo}}, commandes test proposées",
+      "fix": "{{pseudo}}, correction proposée",
+      "opus": "{{pseudo}}, commandes test proposées par Opus"
+    },
     "confirmation": "{{explanation}}\n```\n{{commands}}\n```\nVoulez-vous exécuter ces commandes ?",
     "globalWarningTitle": "{emote:collectors.warning} Attention",
     "globalWarning": "Au moins une de ces commandes affecte tous les joueurs du serveur.",
@@ -3680,6 +3683,8 @@
       "noCommand": "Aucune commande test ne correspond à votre demande.\n{{details}}",
       "invalidCommands": "Certaines commandes proposées ne sont pas valides, rien n'a été exécuté. Essayez de reformuler votre demande.\n```\n{{details}}\n```",
       "noFix": "Aucune correction n'a été trouvée.\n{{details}}"
-    }
+    },
+    "askOpus": "Demander à Opus",
+    "opusThinking": "{emote:collectors.askOpus} Opus prépare une autre proposition, cela peut prendre une minute."
   }
 }

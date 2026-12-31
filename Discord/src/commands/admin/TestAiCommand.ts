@@ -8,7 +8,9 @@ import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
 import {
 	CommandTestAiAcceptPacketRes, CommandTestAiErrorPacketRes, CommandTestAiPacketReq
 } from "../../../../Lib/src/packets/commands/CommandTestAiPacket";
-import { ReactionCollectorTestAiPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorTestAi";
+import {
+	ReactionCollectorTestAiAskOpusReaction, ReactionCollectorTestAiPacket
+} from "../../../../Lib/src/packets/interaction/ReactionCollectorTestAi";
 import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
 import { ReactionCollectorReturnTypeOrNull } from "../../packetHandlers/handlers/ReactionCollectorHandlers";
 import { DiscordCache } from "../../bot/DiscordCache";
@@ -17,6 +19,7 @@ import { MessagesUtils } from "../../utils/MessagesUtils";
 import { escapeUsername } from "../../utils/StringUtils";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import { CrowniclesErrorEmbed } from "../../messages/CrowniclesErrorEmbed";
+import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import i18n from "../../translations/i18n";
 
 async function getPacket(interaction: CrowniclesInteraction): Promise<CommandTestAiPacketReq> {
@@ -41,8 +44,8 @@ export async function handleCommandTestAiErrorPacketRes(packet: CommandTestAiErr
 		]
 	};
 
-	// The reply to the command holds the first suggestion, already executed when a fix is asked
-	await (packet.isFix ? interaction.channel.send(payload) : interaction.editReply(payload));
+	// The reply to the command holds the first suggestion, which stays readable
+	await (packet.origin === TestAiConstants.ORIGINS.REQUEST ? interaction.editReply(payload) : interaction.channel.send(payload));
 }
 
 /**
@@ -55,10 +58,10 @@ export async function createTestAiCollector(context: PacketContext, packet: Reac
 	}
 	const lng = interaction.userLanguage;
 	const {
-		commands, explanation, affectsEveryone, isFix
+		commands, explanation, affectsEveryone, origin
 	} = packet.data.data;
 	const embed = new CrowniclesEmbed()
-		.formatAuthor(i18n.t(isFix ? "commands:testAi.fixTitle" : "commands:testAi.title", {
+		.formatAuthor(i18n.t(`commands:testAi.titles.${origin}`, {
 			lng, pseudo: escapeUsername(interaction.user.displayName)
 		}), interaction.user)
 		.setDescription(i18n.t("commands:testAi.confirmation", {
@@ -71,7 +74,17 @@ export async function createTestAiCollector(context: PacketContext, packet: Reac
 				value: i18n.t("commands:testAi.globalWarning", { lng })
 			});
 	}
-	return await DiscordCollectorUtils.createAcceptRefuseCollector(interaction, embed, packet, context);
+	return await DiscordCollectorUtils.createAcceptRefuseCollector(interaction, embed, packet, context, {
+		extraChoices: packet.reactions.some(reaction => reaction.type === ReactionCollectorTestAiAskOpusReaction.name)
+			? [
+				{
+					emoji: CrowniclesIcons.collectors.askOpus,
+					label: i18n.t("commands:testAi.askOpus", { lng }),
+					reaction: ReactionCollectorTestAiAskOpusReaction.name
+				}
+			]
+			: []
+	});
 }
 
 export async function handleCommandTestAiAcceptPacketRes(packet: CommandTestAiAcceptPacketRes, context: PacketContext): Promise<void> {
@@ -84,6 +97,10 @@ export async function handleCommandTestAiAcceptPacketRes(packet: CommandTestAiAc
 
 export async function handleCommandTestAiRefusePacketRes(context: PacketContext): Promise<void> {
 	await MessagesUtils.editClickReply(context, { content: i18n.t("commands:testAi.refused", { lng: context.discord!.language }) });
+}
+
+export async function handleCommandTestAiOpusPacketRes(context: PacketContext): Promise<void> {
+	await MessagesUtils.editClickReply(context, { content: i18n.t("commands:testAi.opusThinking", { lng: context.discord!.language }) });
 }
 
 export const commandInfo: ICommand = {

@@ -18,6 +18,16 @@ export abstract class TestAiConstants {
 	 */
 	static readonly MAX_FIXES = 3;
 
+	/**
+	 * Where a suggestion comes from: the request of the player, the failure of its commands, or Opus, asked by the
+	 * player who found the previous suggestion bad
+	 */
+	static readonly ORIGINS = {
+		REQUEST: "request",
+		FIX: "fix",
+		OPUS: "opus"
+	} as const;
+
 	static readonly ERRORS = {
 		NOT_CONFIGURED: "notConfigured",
 		ALREADY_RUNNING: "alreadyRunning",
@@ -27,5 +37,7 @@ export abstract class TestAiConstants {
 		NO_FIX: "noFix"
 	} as const;
 }
+
+export type TestAiOrigin = (typeof TestAiConstants.ORIGINS)[keyof typeof TestAiConstants.ORIGINS];
 
 export type TestAiError = (typeof TestAiConstants.ERRORS)[keyof typeof TestAiConstants.ERRORS];

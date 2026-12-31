@@ -16,11 +16,15 @@ import { PacketUtils } from "../../../src/utils/PacketUtils";
 import { CrowniclesInteraction } from "../../../src/messages/CrowniclesInteraction";
 import { KeycloakUser } from "../../../../Lib/src/keycloak/KeycloakUser";
 import {
-	CommandTestAiAcceptPacketRes, CommandTestAiErrorPacketRes, CommandTestAiRefusePacketRes
+	CommandTestAiAcceptPacketRes, CommandTestAiErrorPacketRes, CommandTestAiOpusPacketRes, CommandTestAiRefusePacketRes
 } from "../../../../Lib/src/packets/commands/CommandTestAiPacket";
 import { ReactionCollectorReactPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
-import { ReactionCollectorTestAi } from "../../../../Lib/src/packets/interaction/ReactionCollectorTestAi";
-import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
+import {
+	ReactionCollectorTestAi, ReactionCollectorTestAiAskOpusReaction
+} from "../../../../Lib/src/packets/interaction/ReactionCollectorTestAi";
+import {
+	TestAiConstants, TestAiOrigin
+} from "../../../../Lib/src/constants/TestAiConstants";
 import {
 	CrowniclesPacket, makePacket
 } from "../../../../Lib/src/packets/CrowniclesPacket";
@@ -37,11 +41,11 @@ beforeEach(() => {
 	vi.mocked(PacketUtils.sendPacketToBackend).mockClear();
 });
 
-async function openConfirmation(affectsEveryone = false, isFix = false): Promise<FakeCommand> {
+async function openConfirmation(affectsEveryone = false, origin: TestAiOrigin = TestAiConstants.ORIGINS.REQUEST): Promise<FakeCommand> {
 	const command = fakeCommand();
 	await dispatch(command.context, collectorPacket(new ReactionCollectorTestAi({
-		commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Niveau 50 et trajet fini.", affectsEveryone, isFix
-	}), undefined, !isFix));
+		commands: ["playerlevel 50", "stopcurrenttravel"], explanation: "Niveau 50 et trajet fini.", affectsEveryone, origin
+	}), undefined, origin === TestAiConstants.ORIGINS.REQUEST));
 	return command;
 }
 
@@ -69,22 +73,30 @@ describe("/ai", () => {
 		expect(embed.description).toContain("Niveau 50 et trajet fini.");
 		expect(embed.description).toContain("playerlevel 50\nstopcurrenttravel");
 		expect(embed.fields ?? []).toEqual([]);
-		expect(componentsOf(message)).toHaveLength(2);
+		expect(componentsOf(message)).toHaveLength(3);
 		expect(sentPackets()).toEqual([]);
 	});
 
 	it("shows a fix in a new message, leaving the first suggestion in place", async () => {
-		const { interaction } = await openConfirmation(false, true);
+		const { interaction } = await openConfirmation(false, TestAiConstants.ORIGINS.FIX);
 
 		const message = singleMessage(interaction);
 		expect(message.method).toBe("channel.send");
 		expect(embedsOf(message)[0].author?.name).toContain("correction proposée");
 	});
 
+	it("does not offer to ask Opus again for its own suggestion", async () => {
+		const { interaction } = await openConfirmation(false, TestAiConstants.ORIGINS.OPUS);
+
+		const message = singleMessage(interaction);
+		expect(embedsOf(message)[0].author?.name).toContain("proposées par Opus");
+		expect(componentsOf(message)).toHaveLength(2);
+	});
+
 	it("tells in a new message that no fix was found", async () => {
 		const command = fakeCommand();
 		await dispatch(command.context, makePacket(CommandTestAiErrorPacketRes, {
-			error: TestAiConstants.ERRORS.NO_FIX, details: "Inventaire plein", isFix: true
+			error: TestAiConstants.ERRORS.NO_FIX, details: "Inventaire plein", origin: TestAiConstants.ORIGINS.FIX
 		}));
 
 		const message = singleMessage(command.interaction);
@@ -102,7 +114,8 @@ describe("/ai", () => {
 
 	it.each<[string, number, CrowniclesPacket, string]>([
 		["accept", 0, makePacket(CommandTestAiAcceptPacketRes, { commandsCount: 2 }), "2 commandes test lancées."],
-		["refuse", 1, makePacket(CommandTestAiRefusePacketRes, {}), "Aucune commande test n'a été exécutée."]
+		["refuse", 1, makePacket(CommandTestAiRefusePacketRes, {}), "Aucune commande test n'a été exécutée."],
+		[ReactionCollectorTestAiAskOpusReaction.name, 2, makePacket(CommandTestAiOpusPacketRes, {}), "Opus prépare une autre proposition"]
 	])("sends the %s click to Core and shows the outcome", async (customId, reactionIndex, answer, expected) => {
 		const { interaction } = await openConfirmation();
 		const click = fakeClick(interaction.user, customId);
@@ -124,7 +137,7 @@ describe("/ai", () => {
 	it.each(Object.values(TestAiConstants.ERRORS))("explains the %s error", async error => {
 		const command = fakeCommand();
 		await dispatch(command.context, makePacket(CommandTestAiErrorPacketRes, {
-			error, details: "détail", isFix: false
+			error, details: "détail", origin: TestAiConstants.ORIGINS.REQUEST
 		}));
 
 		expect(embedsOf(singleMessage(command.interaction))[0].color).toBe(ERROR_COLOR);

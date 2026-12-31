@@ -1,7 +1,9 @@
 import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
-import { TestAiError } from "../../constants/TestAiConstants";
+import {
+	TestAiError, TestAiOrigin
+} from "../../constants/TestAiConstants";
 
 /**
  * Ask the test commands reaching the state the player describes in free text
@@ -20,10 +22,7 @@ export class CommandTestAiErrorPacketRes extends CrowniclesPacket {
 	 */
 	details!: string;
 
-	/**
-	 * The error is about the fix of failed commands, not about the request of the player
-	 */
-	isFix!: boolean;
+	origin!: TestAiOrigin;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
@@ -33,4 +32,11 @@ export class CommandTestAiAcceptPacketRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandTestAiRefusePacketRes extends CrowniclesPacket {
+}
+
+/**
+ * The previous suggestion is dropped, Opus prepares another one
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandTestAiOpusPacketRes extends CrowniclesPacket {
 }

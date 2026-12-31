@@ -1,10 +1,15 @@
 import {
-	AcceptRefusePacket,
+	AcceptRefuseReaction,
 	ReactionCollector,
 	ReactionCollectorAcceptReaction,
+	ReactionCollectorCreationPacket,
 	ReactionCollectorData,
+	ReactionCollectorReaction,
 	ReactionCollectorRefuseReaction
 } from "./ReactionCollectorPacket";
+import {
+	TestAiConstants, TestAiOrigin
+} from "../../constants/TestAiConstants";
 
 export class ReactionCollectorTestAiData extends ReactionCollectorData {
 	commands!: string[];
@@ -16,13 +21,19 @@ export class ReactionCollectorTestAiData extends ReactionCollectorData {
 	 */
 	affectsEveryone!: boolean;
 
-	/**
-	 * The commands fix the ones that just failed
-	 */
-	isFix!: boolean;
+	origin!: TestAiOrigin;
 }
 
-export type ReactionCollectorTestAiPacket = AcceptRefusePacket<ReactionCollectorTestAiData>;
+/**
+ * The player finds the suggestion bad and asks Opus for another one
+ */
+export class ReactionCollectorTestAiAskOpusReaction extends ReactionCollectorReaction {
+}
+
+export type ReactionCollectorTestAiPacket = ReactionCollectorCreationPacket<
+	ReactionCollectorTestAiData,
+	AcceptRefuseReaction | ReactionCollectorTestAiAskOpusReaction
+>;
 
 export class ReactionCollectorTestAi extends ReactionCollector {
 	constructor(private readonly suggestion: ReactionCollectorTestAiData) {
@@ -36,7 +47,8 @@ export class ReactionCollectorTestAi extends ReactionCollector {
 			mainPacket,
 			reactions: [
 				this.buildReaction(ReactionCollectorAcceptReaction, {}),
-				this.buildReaction(ReactionCollectorRefuseReaction, {})
+				this.buildReaction(ReactionCollectorRefuseReaction, {}),
+				...this.suggestion.origin === TestAiConstants.ORIGINS.OPUS ? [] : [this.buildReaction(ReactionCollectorTestAiAskOpusReaction, {})]
 			],
 			data: this.buildData(ReactionCollectorTestAiData, { ...this.suggestion })
 		};

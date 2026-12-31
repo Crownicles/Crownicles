@@ -2,6 +2,7 @@ import { botConfig } from "../../bootstrap";
 import {
 	CommandTestAiAcceptPacketRes,
 	CommandTestAiErrorPacketRes,
+	CommandTestAiOpusPacketRes,
 	CommandTestAiPacketReq,
 	CommandTestAiRefusePacketRes
 } from "../../../../Lib/src/packets/commands/CommandTestAiPacket";
@@ -19,8 +20,12 @@ import {
 	EndCallback, ReactionCollectorInstance
 } from "../../core/utils/ReactionsCollector";
 import { ReactionCollectorAcceptReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
-import { ReactionCollectorTestAi } from "../../../../Lib/src/packets/interaction/ReactionCollectorTestAi";
-import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
+import {
+	ReactionCollectorTestAi, ReactionCollectorTestAiAskOpusReaction
+} from "../../../../Lib/src/packets/interaction/ReactionCollectorTestAi";
+import {
+	TestAiConstants, TestAiOrigin
+} from "../../../../Lib/src/constants/TestAiConstants";
 import {
 	suggestTestCommands, TestCommandsAssistantError, TestCommandsSuggestion
 } from "../../core/testCommands/TestCommandsAssistant";
@@ -41,16 +46,14 @@ const waitingPlayers = new Set<string>();
  */
 type FollowedRequest = {
 	text: string;
+	origin: TestAiOrigin;
 	outcomes: TestCommandOutcome[];
+	rejectedCommands: string[];
 
 	/** Fixes already suggested for this request */
 	fixes: number;
 	context: PacketContext;
 };
-
-function isFix(request: FollowedRequest): boolean {
-	return request.fixes > 0;
-}
 
 function buildErrorPacket(request: FollowedRequest, {
 	reason, details
@@ -59,7 +62,7 @@ function buildErrorPacket(request: FollowedRequest, {
 		NO_COMMAND, NO_FIX
 	} = TestAiConstants.ERRORS;
 	return makePacket(CommandTestAiErrorPacketRes, {
-		error: isFix(request) && reason === NO_COMMAND ? NO_FIX : reason, details, isFix: isFix(request)
+		error: request.outcomes.length > 0 && reason === NO_COMMAND ? NO_FIX : reason, details, origin: request.origin
 	});
 }
 
@@ -70,7 +73,11 @@ async function getSuggestion(response: CrowniclesPacket[], player: Player, reque
 	waitingPlayers.add(player.keycloakId);
 	try {
 		return await suggestTestCommands({
-			text: request.text, outcomes: request.outcomes, level: player.level, isTravelling: Maps.isTravelling(player)
+			text: request.text,
+			outcomes: request.outcomes,
+			rejectedCommands: request.rejectedCommands,
+			level: player.level,
+			isTravelling: Maps.isTravelling(player)
 		});
 	}
 	catch (error) {
@@ -95,26 +102,27 @@ async function suggest(response: CrowniclesPacket[], player: Player, request: Fo
 	}
 	response.push(new ReactionCollectorInstance(
 		new ReactionCollectorTestAi({
-			...suggestion, isFix: isFix(request)
+			...suggestion, origin: request.origin
 		}),
 		request.context,
 		{
 			allowedPlayerKeycloakIds: [player.keycloakId],
 
-			// A fix is a new message: the first confirmation stays readable above the results
-			mainPacket: !isFix(request)
+			// What follows the first suggestion is a new message, which leaves it readable
+			mainPacket: request.origin === TestAiConstants.ORIGINS.REQUEST
 		},
 		buildEndCallback(player.keycloakId, request, suggestion.commands)
 	).build());
 }
 
 /**
- * Suggest a fix when a command failed, in messages of its own: the results are displayed without waiting for Claude
+ * Make another suggestion in messages of its own: what is already known is displayed without waiting for Claude
  */
-async function suggestFix(player: Player, request: FollowedRequest): Promise<void> {
+function suggestLater(player: Player, request: FollowedRequest): void {
 	const response: CrowniclesPacket[] = [];
-	await suggest(response, player, request);
-	PacketUtils.sendPackets(request.context, response);
+	suggest(response, player, request)
+		.then(() => PacketUtils.sendPackets(request.context, response))
+		.catch((error: unknown) => CrowniclesLogger.errorWithObj("Could not suggest other test commands", error));
 }
 
 function canBeFixed(player: Player, request: FollowedRequest, lastOutcomes: TestCommandOutcome[]): boolean {
@@ -124,24 +132,41 @@ function canBeFixed(player: Player, request: FollowedRequest, lastOutcomes: Test
 }
 
 /**
- * Execute the confirmed commands. The player is read again: the confirmation may come long after the request
+ * Execute the confirmed commands, and suggest a fix when some of them fail
+ */
+async function executeSuggestion(response: CrowniclesPacket[], player: Player, request: FollowedRequest, commands: string[]): Promise<void> {
+	response.push(makePacket(CommandTestAiAcceptPacketRes, { commandsCount: commands.length }));
+	const outcomes = await executeTestCommands(commands, player, response, request.context);
+	if (canBeFixed(player, request, outcomes)) {
+		suggestLater(player, {
+			...request,
+			origin: TestAiConstants.ORIGINS.FIX,
+			outcomes: [...request.outcomes, ...outcomes],
+			rejectedCommands: [],
+			fixes: request.fixes + 1
+		});
+	}
+}
+
+/**
+ * Follow the choice of the player. They are read again: the choice may come long after the request
  */
 function buildEndCallback(keycloakId: string, request: FollowedRequest, commands: string[]): EndCallback {
 	return async (collector, response): Promise<void> => {
-		const player = collector.getFirstReaction()?.reaction.type === ReactionCollectorAcceptReaction.name
-			? await Players.getByKeycloakId(keycloakId)
-			: null;
-		if (!player) {
-			response.push(makePacket(CommandTestAiRefusePacketRes, {}));
+		const choice = collector.getFirstReaction()?.reaction.type;
+		const player = await Players.getByKeycloakId(keycloakId);
+		if (player && choice === ReactionCollectorAcceptReaction.name) {
+			await executeSuggestion(response, player, request, commands);
 			return;
 		}
-		response.push(makePacket(CommandTestAiAcceptPacketRes, { commandsCount: commands.length }));
-		const outcomes = await executeTestCommands(commands, player, response, request.context);
-		if (canBeFixed(player, request, outcomes)) {
-			suggestFix(player, {
-				...request, outcomes: [...request.outcomes, ...outcomes], fixes: request.fixes + 1
-			}).catch((error: unknown) => CrowniclesLogger.errorWithObj("Could not suggest a fix for the failed test commands", error));
+		if (player && choice === ReactionCollectorTestAiAskOpusReaction.name) {
+			response.push(makePacket(CommandTestAiOpusPacketRes, {}));
+			suggestLater(player, {
+				...request, origin: TestAiConstants.ORIGINS.OPUS, rejectedCommands: commands
+			});
+			return;
 		}
+		response.push(makePacket(CommandTestAiRefusePacketRes, {}));
 	};
 }
 
@@ -158,12 +183,12 @@ export default class TestAiCommand {
 		}
 		if (waitingPlayers.has(player.keycloakId)) {
 			response.push(makePacket(CommandTestAiErrorPacketRes, {
-				error: TestAiConstants.ERRORS.ALREADY_RUNNING, details: "", isFix: false
+				error: TestAiConstants.ERRORS.ALREADY_RUNNING, details: "", origin: TestAiConstants.ORIGINS.REQUEST
 			}));
 			return;
 		}
 		await suggest(response, player, {
-			text: packet.request, outcomes: [], fixes: 0, context
+			text: packet.request, origin: TestAiConstants.ORIGINS.REQUEST, outcomes: [], rejectedCommands: [], fixes: 0, context
 		});
 	}
 }

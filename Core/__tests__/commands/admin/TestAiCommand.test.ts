@@ -29,7 +29,7 @@ import {
 	ReactionCollectorCreationPacket, ReactionCollectorReactPacket
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import {
-	CommandTestAiAcceptPacketRes, CommandTestAiErrorPacketRes, CommandTestAiRefusePacketRes
+	CommandTestAiAcceptPacketRes, CommandTestAiErrorPacketRes, CommandTestAiOpusPacketRes, CommandTestAiRefusePacketRes
 } from "../../../../Lib/src/packets/commands/CommandTestAiPacket";
 import {
 	CrowniclesPacket, makePacket, PacketContext
@@ -125,7 +125,7 @@ describe("/ai in Core", () => {
 			await react(creation, "tester", 0);
 			[creation] = await sentAfterResults();
 			expect(creation).toMatchObject({
-				mainPacket: false, data: { data: { isFix: true } }
+				mainPacket: false, data: { data: { origin: TestAiConstants.ORIGINS.FIX } }
 			});
 			expect(executeTestCommands).toHaveBeenCalledTimes(fix);
 			expect(vi.mocked(suggestTestCommands).mock.lastCall?.[0]).toMatchObject({
@@ -139,6 +139,35 @@ describe("/ai in Core", () => {
 		expect(suggestTestCommands).toHaveBeenCalledTimes(1 + TestAiConstants.MAX_FIXES);
 	});
 
+	it("asks Opus for another suggestion without running the rejected one", async () => {
+		const [creation] = await ask();
+		const response = await react(creation, "tester", 2);
+
+		expect(response).toContainEqual(expect.any(CommandTestAiOpusPacketRes));
+		const [opusCreation] = await sentAfterResults() as ReactionCollectorCreationPacket[];
+		expect(executeTestCommands).not.toHaveBeenCalled();
+		expect(vi.mocked(suggestTestCommands).mock.lastCall?.[0]).toMatchObject({
+			text: "lvl 50", rejectedCommands: SUGGESTION.commands
+		});
+		expect(opusCreation).toMatchObject({
+			mainPacket: false, data: { data: { origin: TestAiConstants.ORIGINS.OPUS } }
+		});
+		expect(opusCreation.reactions).toHaveLength(2);
+	});
+
+	it("goes back to Haiku to fix the commands suggested by Opus", async () => {
+		const [creation] = await ask();
+		await react(creation, "tester", 2);
+		const [opusCreation] = await sentAfterResults();
+		vi.mocked(executeTestCommands).mockResolvedValue([FAILURE]);
+		await react(opusCreation, "tester", 0);
+		await sentAfterResults();
+
+		expect(vi.mocked(suggestTestCommands).mock.lastCall?.[0]).toMatchObject({
+			outcomes: [FAILURE], rejectedCommands: []
+		});
+	});
+
 	it("tells when no fix exists", async () => {
 		vi.mocked(executeTestCommands).mockResolvedValue([FAILURE]);
 		const [creation] = await ask();
@@ -146,7 +175,7 @@ describe("/ai in Core", () => {
 		await react(creation, "tester", 0);
 
 		expect(await sentAfterResults()).toMatchObject([{
-			error: TestAiConstants.ERRORS.NO_FIX, details: "Impossible", isFix: true
+			error: TestAiConstants.ERRORS.NO_FIX, details: "Impossible", origin: TestAiConstants.ORIGINS.FIX
 		}]);
 	});
 

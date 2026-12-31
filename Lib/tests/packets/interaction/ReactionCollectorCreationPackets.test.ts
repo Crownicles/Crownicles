@@ -170,7 +170,7 @@ import {
 	ReactionCollectorPetFreeShelterConfirmData
 } from "../../../src/packets/interaction/ReactionCollectorPetFree";
 import {
-	ReactionCollectorTestAi, ReactionCollectorTestAiData
+	ReactionCollectorTestAi, ReactionCollectorTestAiAskOpusReaction, ReactionCollectorTestAiData
 } from "../../../src/packets/interaction/ReactionCollectorTestAi";
 import {
 	ReactionCollectorPetSell, ReactionCollectorPetSellData
@@ -726,10 +726,20 @@ const CASES: CollectorCase[] = [
 	{
 		name: "TestAi",
 		collector: () => new ReactionCollectorTestAi({
-			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, isFix: false
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "request"
 		}),
 		data: [ReactionCollectorTestAiData, {
-			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, isFix: false
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "request"
+		}],
+		reactions: [...ACCEPT_REFUSE, reaction(ReactionCollectorTestAiAskOpusReaction)]
+	},
+	{
+		name: "TestAi, suggested by Opus",
+		collector: () => new ReactionCollectorTestAi({
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "opus"
+		}),
+		data: [ReactionCollectorTestAiData, {
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "opus"
 		}],
 		reactions: ACCEPT_REFUSE
 	},

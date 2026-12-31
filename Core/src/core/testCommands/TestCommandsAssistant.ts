@@ -17,8 +17,32 @@ import {
 
 const API_URL = "https://api.anthropic.com/v1/messages";
 const API_VERSION = "2026-10-21";
-const MODEL = "claude-haiku-5-5";
-const REQUEST_TIMEOUT: Millisecond = secondsToMilliseconds(asSeconds(60));
+
+type ModelSettings = {
+	model: string;
+	effort: "medium" | "high";
+	timeout: Millisecond;
+
+	/** Budget of an answer, the thinking of the model included */
+	maxTokens: number;
+};
+
+const HAIKU: ModelSettings = {
+	model: "claude-haiku-5-5",
+	effort: "medium",
+	timeout: secondsToMilliseconds(asSeconds(60)),
+	maxTokens: 8000
+};
+
+/**
+ * Much more expensive than Haiku: only used when the player asks for it
+ */
+const OPUS: ModelSettings = {
+	model: "claude-opus-5-6",
+	effort: "high",
+	timeout: secondsToMilliseconds(asSeconds(180)),
+	maxTokens: 20_000
+};
 
 /**
  * Start of a command as a player types it in Discord, that Claude sometimes copies from the documentation
@@ -26,11 +50,6 @@ const REQUEST_TIMEOUT: Millisecond = secondsToMilliseconds(asSeconds(60));
 const DISCORD_PREFIX = /^\/?test\s+(?:command[a-z]*:\s*)?/iu;
 
 const CHAIN_SEPARATOR = "&&";
-
-/**
- * Budget of an answer, the thinking of the model included
- */
-const MAX_TOKENS = 8000;
 
 const COMPLETE_ANSWER_STOP_REASON = "end_turn";
 
@@ -86,6 +105,9 @@ export type TestCommandsRequest = {
 
 	/** Commands already executed for this request, when some of them failed and must be fixed */
 	outcomes: TestCommandOutcome[];
+
+	/** Commands of the previous suggestion when the player found it bad: Opus is asked for better ones */
+	rejectedCommands: string[];
 };
 
 export type TestCommandsSuggestion = Answer & { affectsEveryone: boolean };
@@ -133,11 +155,27 @@ function describeOutcomes(outcomes: TestCommandOutcome[]): string {
 	return `\n\nCes commandes viennent d'être exécutées dans cet ordre pour cette demande :\n${lines.join("\n")}\n\nPropose uniquement les commandes qui corrigent les échecs pour obtenir ce qui était demandé. Ne relance pas ce qui a réussi, ni une commande qui échouerait encore pour la même raison. Si un échec montre que l'état voulu est déjà atteint (arrêter un voyage alors que le joueur ne voyage pas, par exemple), il n'y a rien à corriger. S'il ne reste rien à corriger ou si un échec ne se corrige pas avec des commandes test, laisse "commands" vide et explique pourquoi.`;
 }
 
+/**
+ * Suggestion the player found bad, or nothing when there is none
+ */
+function describeRejection(rejectedCommands: string[]): string {
+	return rejectedCommands.length === 0
+		? ""
+		: `\n\nUn autre modèle a proposé ces commandes, que le testeur juge mauvaises, et rien n'a été exécuté :\n${rejectedCommands.map(command => `- ${command}`).join("\n")}\n\nCherche ce qui n'y répond pas à la demande et fais une meilleure proposition.`;
+}
+
+function getModelSettings(request: TestCommandsRequest): ModelSettings {
+	return request.rejectedCommands.length === 0 ? HAIKU : OPUS;
+}
+
 /* eslint-disable camelcase -- names of the fields of the Claude API */
 function buildRequestBody(request: TestCommandsRequest): string {
+	const {
+		model, effort, maxTokens
+	} = getModelSettings(request);
 	return JSON.stringify({
-		model: MODEL,
-		max_tokens: MAX_TOKENS,
+		model,
+		max_tokens: maxTokens,
 		system: [
 			{
 				type: "text", text: INSTRUCTIONS
@@ -150,10 +188,11 @@ function buildRequestBody(request: TestCommandsRequest): string {
 		messages: [
 			{
 				role: "user",
-				content: `Joueur : niveau ${request.level}, ${request.isTravelling ? "en voyage" : "pas en voyage"}.\n\nDemande : ${request.text.slice(0, TestAiConstants.MAX_REQUEST_LENGTH)}${describeOutcomes(request.outcomes)}`
+				content: `Joueur : niveau ${request.level}, ${request.isTravelling ? "en voyage" : "pas en voyage"}.\n\nDemande : ${request.text.slice(0, TestAiConstants.MAX_REQUEST_LENGTH)}${describeOutcomes(request.outcomes)}${describeRejection(request.rejectedCommands)}`
 			}
 		],
 		output_config: {
+			effort,
 			format: {
 				type: "json_schema", schema: ANSWER_SCHEMA
 			}
@@ -171,7 +210,7 @@ async function callApi(request: TestCommandsRequest): Promise<Answer> {
 			"anthropic-version": API_VERSION
 		},
 		body: buildRequestBody(request),
-		signal: AbortSignal.timeout(REQUEST_TIMEOUT)
+		signal: AbortSignal.timeout(getModelSettings(request).timeout)
 	});
 	if (!response.ok) {
 		throw new Error(`HTTP status ${response.status}: ${await response.text()}`);

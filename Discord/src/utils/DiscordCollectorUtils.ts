@@ -80,6 +80,17 @@ type AcceptRefuseOptions = {
 		accept?: string;
 		refuse?: string;
 	};
+
+	// Other choices next to the two buttons, each one sending its own reaction of the collector
+	extraChoices?: ExtraChoice[];
+};
+
+type ExtraChoice = {
+	emoji: string;
+	label: string;
+
+	// Name of the class of the reaction
+	reaction: string;
 };
 
 /**
@@ -312,6 +323,15 @@ export abstract class DiscordCollectorUtils {
 	}
 
 	/**
+	 * Index of the reaction of the collector chosen by a click on one of its buttons
+	 */
+	private static getClickedIndex(packet: ReactionCollectorCreationPacket, customId: string, options: AcceptRefuseOptions): number {
+		return options.extraChoices?.some(choice => choice.reaction === customId)
+			? packet.reactions.findIndex(reaction => reaction.type === customId)
+			: DiscordCollectorUtils.getAcceptRefuseIndex(packet, customId === ACCEPT_REFUSE_IDS.ACCEPT, options.indexes);
+	}
+
+	/**
 	 * Tell the author of a click that they have not started the adventure yet
 	 */
 	private static async answerNotStarted(context: PacketContext): Promise<void> {
@@ -348,7 +368,7 @@ export abstract class DiscordCollectorUtils {
 	}
 
 	private static buildAcceptRefuseRow({
-		emojis, labels, acceptDisabled = false
+		emojis, labels, acceptDisabled = false, extraChoices = []
 	}: AcceptRefuseOptions): ActionRowBuilder<ButtonBuilder> {
 		const {
 			accept, refuse
@@ -357,7 +377,8 @@ export abstract class DiscordCollectorUtils {
 		};
 		return new ActionRowBuilder<ButtonBuilder>().addComponents(
 			DiscordCollectorUtils.buildChoiceButton(ACCEPT_REFUSE_IDS.ACCEPT, accept, labels?.accept).setDisabled(acceptDisabled),
-			DiscordCollectorUtils.buildChoiceButton(ACCEPT_REFUSE_IDS.REFUSE, refuse, labels?.refuse)
+			DiscordCollectorUtils.buildChoiceButton(ACCEPT_REFUSE_IDS.REFUSE, refuse, labels?.refuse),
+			...extraChoices.map(choice => DiscordCollectorUtils.buildChoiceButton(choice.reaction, choice.emoji, choice.label))
 		);
 	}
 
@@ -417,7 +438,7 @@ export abstract class DiscordCollectorUtils {
 				context,
 				getReactingPlayer.payload.keycloakId,
 				buttonInteraction,
-				DiscordCollectorUtils.getAcceptRefuseIndex(reactionCollectorCreationPacket, buttonInteraction.customId === ACCEPT_REFUSE_IDS.ACCEPT, options.indexes)
+				DiscordCollectorUtils.getClickedIndex(reactionCollectorCreationPacket, buttonInteraction.customId, options)
 			);
 		});
 

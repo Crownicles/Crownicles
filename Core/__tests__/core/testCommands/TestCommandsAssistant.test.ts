@@ -13,7 +13,7 @@ import { TestAiConstants } from "../../../../Lib/src/constants/TestAiConstants";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 
 const PLAYER = {
-	level: 3, isTravelling: true, outcomes: []
+	level: 3, isTravelling: true, outcomes: [], rejectedCommands: []
 };
 
 function apiAnswer(commands: string[], explanation = "Voilà", stopReason = "end_turn"): Response {
@@ -101,6 +101,20 @@ describe("suggestTestCommands", () => {
 		const { content } = JSON.parse(fetchMock.mock.calls[0][1]?.body as string).messages[0];
 		expect(content).toContain("Demande : stuff");
 		expect(content).toContain("- playerlevel 50 : réussie\n- giveitem 0 1 : échec, Aucun emplacement libre");
+	});
+
+	it("asks Opus with a high effort for better commands than the rejected ones", async () => {
+		fetchMock.mockResolvedValue(apiAnswer(["playerlevel 50"]));
+
+		await suggestTestCommands({
+			text: "stuff", ...PLAYER, rejectedCommands: ["playerlevel 5"]
+		});
+
+		const body = JSON.parse(fetchMock.mock.calls[0][1]?.body as string);
+		expect(body.model).toBe("claude-opus-5-6");
+		expect(body.output_config.effort).toBe("high");
+		expect(body.messages[0].content).toContain("Demande : stuff");
+		expect(body.messages[0].content).toContain("- playerlevel 5\n");
 	});
 
 	it("flags the commands acting on every player", async () => {

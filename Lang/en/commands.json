@@ -3665,8 +3665,11 @@
     "nextRendezvous": "The astronomer told you about a rendezvous: **{{name}}**, {{time}}, to watch until {{end}}."
   },
   "testAi": {
-    "title": "{{pseudo}}, suggested test commands",
-    "fixTitle": "{{pseudo}}, suggested fix",
+    "titles": {
+      "request": "{{pseudo}}, suggested test commands",
+      "fix": "{{pseudo}}, suggested fix",
+      "opus": "{{pseudo}}, test commands suggested by Opus"
+    },
     "confirmation": "{{explanation}}\n```\n{{commands}}\n```\nDo you want to run these commands?",
     "globalWarningTitle": "{emote:collectors.warning} Warning",
     "globalWarning": "At least one of these commands affects every player on the server.",
@@ -3680,6 +3683,8 @@
       "noCommand": "No test command matches your request.\n{{details}}",
       "invalidCommands": "Some of the suggested commands are not valid, nothing was run. Try rephrasing your request.\n```\n{{details}}\n```",
       "noFix": "No fix was found.\n{{details}}"
-    }
+    },
+    "askOpus": "Ask Opus",
+    "opusThinking": "{emote:collectors.askOpus} Opus is preparing another suggestion, this may take a minute."
   }
 }
