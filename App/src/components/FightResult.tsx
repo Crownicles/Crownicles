@@ -31,13 +31,11 @@ import { fighterName } from "@/src/display/Fight";
 import { joinFacts } from "@/src/display/Facts";
 import { i18n } from "@/src/translations/i18n";
 import {
-	Card, Effect, GaugeBar
+	Card, Effect, effectRowWords, GaugeBar
 } from "@/src/design/Sections";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { useLargeText } from "@/src/design/useLargeText";
-import {
-	splitLeadingEmoji, TwemojiText
-} from "@/src/design/TwemojiText";
+import { TwemojiText } from "@/src/design/TwemojiText";
 import {
 	amountEffect, gainEffect, infoEffect, moneyEffects, presentEffects, signedAmount
 } from "@/src/display/OutcomeEffects";
@@ -127,20 +125,17 @@ function ResultRow({
 	effect: Effect; separated: boolean;
 }): ReactNode {
 	const styles = useStyles();
-
-	// A material brings its own emoji at the head of its name.
 	const {
-		emoji: ownEmoji, text
-	} = splitLeadingEmoji(effect.label);
-	const emoji = effect.emoji ?? ownEmoji;
+		name, emoji, detail, amount
+	} = effectRowWords(effect);
 	return <View style={[styles.row, separated && styles.rowSeparated]}>
 		{effect.unit ? <UnitIcon unit={effect.unit} size={EFFECT_ICON_SIZE} /> : null}
 		{emoji && !effect.unit ? <TwemojiIcon emoji={emoji} size={EFFECT_ICON_SIZE} /> : null}
 		<View style={styles.rowName}>
-			<TwemojiText textStyle={styles.rowLabel}>{text}</TwemojiText>
-			{effect.detail ? <TwemojiText textStyle={styles.rowDetail}>{effect.detail}</TwemojiText> : null}
+			<TwemojiText textStyle={styles.rowLabel}>{name}</TwemojiText>
+			{detail ? <TwemojiText textStyle={styles.rowDetail}>{detail}</TwemojiText> : null}
 		</View>
-		<Text style={[styles.rowValue, styles[effect.tone]]}>{effect.value}</Text>
+		{amount ? <Text style={[styles.rowValue, styles[effect.tone]]}>{amount}</Text> : null}
 	</View>;
 }
 

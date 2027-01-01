@@ -197,6 +197,22 @@ describe("end of a fight", () => {
 		expect(screen.getByText(/petReactions\.loveGain/u)).toBeTruthy();
 	});
 
+	it("gives the row to the recipe a boss taught, and keeps what it is under it", async () => {
+		await renderResult(VICTORY, { monsterReward: {
+			money: 0,
+			experience: 0,
+			guildXp: 0,
+			guildPoints: 0,
+			discoveredRecipe: {
+				recipeId: "potion_time_speedup_6", recipeType: "potion", level: 6
+			}
+		} as MonsterReward });
+		const page = JSON.stringify(screen.toJSON());
+		const recipe = page.indexOf("models:cooking.recipeDisplay");
+		expect(recipe).toBeGreaterThan(-1);
+		expect(recipe).toBeLessThan(page.indexOf("app:adventure.witch.fields.recipe"));
+	});
+
 	it("moves the words under the drawing for a very large text, so none is cut", async () => {
 		ReactNative.Dimensions.set({ window: {
 			...ReactNative.Dimensions.get("window"), fontScale: 2

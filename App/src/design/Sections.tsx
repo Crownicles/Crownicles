@@ -616,18 +616,26 @@ function EffectChip({
 /** Longer than this, a value is words rather than an amount: it cannot stand at the end of a row. */
 const AMOUNT_LENGTH = 12;
 
-/** What a row reads: an amount faces its name, words take the place of the name, which then says what they are. */
-function rowWords({
-	label, value, detail
+/**
+ * What a row reads: an amount faces its name, words take the place of the name, which then says what they are.
+ * An item brings its own emoji at the head of its name.
+ */
+export function effectRowWords({
+	label, value, detail, emoji: ownEmoji
 }: Effect): {
-	name: string; detail?: string | undefined; amount?: string;
+	name: string; emoji?: string | undefined; detail?: string | undefined; amount?: string;
 } {
-	return value.length > AMOUNT_LENGTH
+	const inWords = value.length > AMOUNT_LENGTH;
+	const {
+		emoji: nameEmoji, text: name
+	} = splitLeadingEmoji(inWords ? value : label);
+	const emoji = ownEmoji ?? nameEmoji;
+	return inWords
 		? {
-			name: value, detail: label
+			name, emoji, detail: label
 		}
 		: {
-			name: label, detail, amount: value
+			name, emoji, detail, amount: value
 		};
 }
 
@@ -638,22 +646,17 @@ function EffectRow({
 }): ReactNode {
 	const styles = useStyles();
 	const {
-		name, detail, amount
-	} = rowWords(effect);
-
-	// An item brings its own emoji at the head of its name.
-	const {
-		emoji: nameEmoji, text
-	} = splitLeadingEmoji(name);
-	const drawn = effect.unit || effect.emoji || !nameEmoji
-		? effect
-		: {
-			...effect, emoji: nameEmoji
-		};
+		name, emoji, detail, amount
+	} = effectRowWords(effect);
+	const drawn = emoji
+		? {
+			...effect, emoji
+		}
+		: effect;
 	return <EffectPop tone={effect.tone} order={order} still={still} style={styles.effectRow}>
 		{drawn.unit || drawn.emoji ? <View style={styles.effectDisc}><EffectEmblem effect={drawn} size={EFFECT_ROW_EMBLEM_SIZE} /></View> : null}
 		<View style={styles.effectRowName}>
-			<TwemojiText textStyle={styles.effectRowLabel}>{text}</TwemojiText>
+			<TwemojiText textStyle={styles.effectRowLabel}>{name}</TwemojiText>
 			{detail ? <TwemojiText textStyle={styles.effectRowDetail}>{detail}</TwemojiText> : null}
 		</View>
 		{amount ? <Text style={[styles.effectRowValue, styles[EFFECT_TONE_STYLES[effect.tone].value]]}>{amount}</Text> : null}
