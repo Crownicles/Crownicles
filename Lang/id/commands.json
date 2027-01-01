@@ -3686,7 +3686,7 @@
       "unreadableIssue": "Isu {{details}} tidak ada, atau GitHub tidak menjawab.",
       "budgetSpent": "Kamu sudah menghabiskan seluruh anggaran bulan ini ({{details}}). Anggaran dimulai lagi pada tanggal satu bulan depan."
     },
-    "askOpus": "Tanya Opus",
+    "askOpus": "Tanya Opus (sekitar 0,30 $)",
     "opusThinking": "{emote:collectors.askOpus} Opus sedang menyiapkan usulan lain, ini bisa memakan waktu satu menit.",
     "success": "{emote:collectors.accept} `{{command}}` {{message}}",
     "failure": "{emote:collectors.refuse} `{{command}}` {{message}}",

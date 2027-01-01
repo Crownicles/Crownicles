@@ -3686,7 +3686,7 @@
       "unreadableIssue": "Das Issue {{details}} existiert nicht, oder GitHub antwortet nicht.",
       "budgetSpent": "Sie haben Ihr gesamtes Monatsbudget verbraucht ({{details}}). Es beginnt am Ersten des nächsten Monats neu."
     },
-    "askOpus": "Opus fragen",
+    "askOpus": "Opus fragen (etwa 0,30 $)",
     "opusThinking": "{emote:collectors.askOpus} Opus bereitet einen anderen Vorschlag vor, das kann eine Minute dauern.",
     "success": "{emote:collectors.accept} `{{command}}` {{message}}",
     "failure": "{emote:collectors.refuse} `{{command}}` {{message}}",

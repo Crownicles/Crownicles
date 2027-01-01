@@ -3686,7 +3686,7 @@
       "unreadableIssue": "O relato {{details}} não existe, ou o GitHub não está respondendo.",
       "budgetSpent": "Você gastou todo o seu orçamento do mês ({{details}}). Ele recomeça no primeiro dia do próximo mês."
     },
-    "askOpus": "Perguntar ao Opus",
+    "askOpus": "Perguntar ao Opus (cerca de 0,30 $)",
     "opusThinking": "{emote:collectors.askOpus} O Opus está preparando outra proposta, isso pode levar um minuto.",
     "success": "{emote:collectors.accept} `{{command}}` {{message}}",
     "failure": "{emote:collectors.refuse} `{{command}}` {{message}}",

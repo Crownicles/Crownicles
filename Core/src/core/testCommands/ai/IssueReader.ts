@@ -42,6 +42,11 @@ const IMAGE_TYPES = [
 const ISSUE_MENTION = /(?:#|\bissues?[\s/#]*|\bticket\s+|\bbug\s+|\br[eé]pro\w*\s+(?:(?:le|la|l'|the)\s*)?)(?<number>\d{1,6})\b/iu;
 
 /**
+ * "check that 5331 is fixed": only an issue can be fixed
+ */
+const FIXED_ISSUE_MENTION = /\b(?<number>\d{1,6})\s+(?:(?:est|soit|is|a\s+[eé]t[eé]|was|has\s+been)\s+)?(?:bien\s+|really\s+)?(?:fix|corrig|r[eé]solu|r[eé]gl[eé])/iu;
+
+/**
  * Images hosted by GitHub only: an issue can be written by anybody, and Core must not call any address found in it
  */
 const IMAGE_URL = /https:\/\/(?:github\.com\/user-attachments\/assets|user-images\.githubusercontent\.com)\/[\w\-/.]+/gu;
@@ -76,7 +81,7 @@ const issuesCache = new Map<number, CachedIssue>();
  * Number of the issue mentioned in a request, null when there is none
  */
 export function findIssueNumber(text: string): number | null {
-	const number = ISSUE_MENTION.exec(text)?.groups?.number;
+	const number = (ISSUE_MENTION.exec(text) ?? FIXED_ISSUE_MENTION.exec(text))?.groups?.number;
 	return number ? parseInt(number, 10) : null;
 }
 

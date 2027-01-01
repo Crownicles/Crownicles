@@ -15,7 +15,10 @@ describe("findIssueNumber", () => {
 		["reproduis le bug 5320", 5320],
 		["l'issue 42 stp", 42],
 		["https://github.com/Crownicles/Crownicles/issues/5320", 5320],
-		["bug 5320", 5320]
+		["bug 5320", 5320],
+		["je veux check que 5331 est fix", 5331],
+		["vérifie que la 5331 a été corrigée", 5331],
+		["check 5331 is fixed", 5331]
 	])("finds the issue of %s", (text, number) => {
 		expect(findIssueNumber(text)).toBe(number);
 	});
