@@ -4,6 +4,8 @@ import {
 import { ShopUtils } from "../../../src/core/utils/ShopUtils";
 import Player from "../../../src/core/database/game/models/Player";
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
+import { InventoryInfos } from "../../../src/core/database/game/models/InventoryInfo";
+import { withLockedPlayerAndMissions } from "../../../src/core/utils/withLockedPlayerAndMissions";
 import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
 import {
 	CommandShopClosed,
@@ -41,6 +43,7 @@ type CapturedCollector = {
 let captured: Partial<CapturedCollector> = {};
 
 vi.mock("../../../src/core/utils/ReactionsCollector", () => ({
+	ReactionCollectorController: { discardUnpublishedCollectors: vi.fn() },
 	ReactionCollectorInstance: class {
 		constructor(collector: { creationPacket: (id: string, endTime: number) => CapturedCollector["packet"] }, _context: unknown, options: CapturedCollector["options"], endCallback: CapturedCollector["endCallback"]) {
 			captured.packet = collector.creationPacket("collector", 0);
@@ -62,6 +65,13 @@ vi.mock("../../../src/core/utils/BlockingUtils", () => ({
 	BlockingUtils: { unblockPlayer: vi.fn() }
 }));
 
+vi.mock("../../../src/core/utils/PlantDeliveryUtils", () => ({
+	getPlantReceiverLockKeys: vi.fn().mockResolvedValue([])
+}));
+vi.mock("../../../src/core/utils/withLockedPlayerAndMissions", () => ({
+	withLockedPlayerAndMissions: vi.fn()
+}));
+
 const context = { keycloakId: "kc" } as PacketContext;
 
 /**
@@ -73,7 +83,8 @@ function buildPlayer(money: number): Player {
 		keycloakId: "kc",
 		money,
 		spendMoney: vi.fn().mockResolvedValue(undefined),
-		save: vi.fn().mockResolvedValue(undefined)
+		save: vi.fn().mockResolvedValue(undefined),
+		reload: vi.fn().mockResolvedValue(undefined)
 	});
 }
 
@@ -133,6 +144,8 @@ describe("ShopUtils.createAndSendShopCollector", () => {
 		vi.clearAllMocks();
 		captured = {};
 		player = buildPlayer(1000);
+		vi.mocked(withLockedPlayerAndMissions).mockImplementation(async (_playerId, body) => await body(player));
+		vi.spyOn(InventoryInfos, "getOfPlayer").mockResolvedValue({} as never);
 		potion = shopItem(ShopItemType.DAILY_POTION, 300);
 		categories = [
 			{
@@ -342,7 +355,7 @@ describe("ShopUtils.createAndSendShopCollector", () => {
 		it("should show the gems of the player and charge the fresh gems after the purchase", async () => {
 			const openingInfo = buildMissionsInfo(40);
 			const freshInfo = buildMissionsInfo(45);
-			vi.spyOn(PlayerMissionsInfos, "getOfPlayer").mockResolvedValueOnce(openingInfo).mockResolvedValueOnce(freshInfo);
+			vi.spyOn(PlayerMissionsInfos, "getOfPlayer").mockResolvedValueOnce(openingInfo).mockResolvedValueOnce(openingInfo).mockResolvedValueOnce(freshInfo);
 			await ShopUtils.createAndSendShopCollector(context, [], {
 				shopCategories: categories, player, additionalShopData: { currency: ShopCurrency.GEM }
 			});

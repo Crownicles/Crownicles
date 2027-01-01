@@ -5,6 +5,7 @@ import Player from "../database/game/models/Player";
 import PlayerMissionsInfo from "../database/game/models/PlayerMissionsInfo";
 import { crowniclesInstance } from "../../app";
 import { CampaignData } from "../../data/Campaign";
+import { campaignMissionReward } from "./MissionRewards";
 import {
 	CompletedMission, MissionType
 } from "../../../../Lib/src/types/CompletedMission";
@@ -63,13 +64,10 @@ export class Campaign {
 
 		const completedMissions: CompletedMission[] = [];
 		while (campaign.isCompleted()) {
-			const currentCampaignData = CampaignData.getMissions()[missionInfo.campaignProgression - 1];
 			completedMissions.push({
 				...campaign.toJSON(),
-				missionType: MissionType.CAMPAIGN,
-				pointsToWin: 0, // Campaign doesn't give points
-				tokensToWin: currentCampaignData?.tokensToWin,
-				petRewardTypeId: currentCampaignData?.petRewardTypeId
+				...campaignMissionReward(campaign, missionInfo.campaignProgression),
+				missionType: MissionType.CAMPAIGN
 			});
 			const campaignBlob = missionInfo.getCampaignBlob();
 			missionInfo.campaignBlob = `${campaignBlob.slice(0, missionInfo.campaignProgression - 1)}1${campaignBlob.slice(missionInfo.campaignProgression)}`;

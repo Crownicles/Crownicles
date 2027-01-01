@@ -91,6 +91,35 @@
       }
     }
   },
+  "guildRecruitment": {
+    "description": "Buka atau tutup perekrutan guild dan pilih skor minimum yang disyaratkan.",
+    "name": "perekrutanguild",
+    "options": {
+      "status": {
+        "description": "Buka atau tutup perekrutan.",
+        "name": "status"
+      },
+      "minimum": {
+        "description": "Skor minimum untuk bergabung dengan guild.",
+        "name": "minimum"
+      }
+    },
+    "statuses": {
+      "open": "Dibuka",
+      "closed": "Ditutup"
+    },
+    "minimumChoice": "{{score, number}} poin"
+  },
+  "guildJoin": {
+    "description": "Bergabung dengan guild yang merekrut.",
+    "name": "gabungguild",
+    "options": {
+      "name": {
+        "description": "Cari guild berdasarkan namanya.",
+        "name": "nama"
+      }
+    }
+  },
   "guildInvite": {
     "description": "Rekrut anggota baru ke guild-mu.",
     "name": "undangguild",

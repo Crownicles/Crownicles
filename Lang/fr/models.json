@@ -239,8 +239,6 @@
       "name_other": "Auras abyssales"
     },
     "alliesArePresent": {
-      "stateName": "Assailli",
-      "stateEffect": "Blessé par les alliés adverses",
       "name": "victime des alliés",
       "new": "est victime des alliés de son adversaire.",
       "active": "subit les attaques des alliés de son adversaire."
@@ -267,16 +265,12 @@
       "success": "est aidé par **{{petNickname}}** qui décide de mordre violemment son adversaire."
     },
     "bleeding": {
-      "stateName": "Saignement",
-      "stateEffect": "Perd de l'énergie, le repos l'arrête",
       "name": "en train de saigner",
       "new": "saigne.",
       "active": "saigne.",
       "stop": "n'est plus en train de saigner."
     },
     "blind": {
-      "stateName": "Aveugle",
-      "stateEffect": "Agit rarement, très lent",
       "name": "aveugle",
       "new": "est aveuglé.",
       "active": "est aveuglé et frappe au hasard tout autour de lui.",
@@ -320,8 +314,6 @@
       "success": "est aidé par **{{petNickname}}** qui construit un barrage pour protéger son maître."
     },
     "burned": {
-      "stateName": "Brûlé",
-      "stateEffect": "Perd de l'énergie",
       "name": "brûlé",
       "new": "est brûlé.",
       "active": "souffre de sa brûlure.",
@@ -410,8 +402,6 @@
       "name_other": "Attaques gourdin"
     },
     "concentrated": {
-      "stateName": "Concentré",
-      "stateEffect": "Prochaine attaque plus forte",
       "name": "concentré",
       "new": "concentre son pouvoir. `Boost de dégâts actif`",
       "active": "concentre son pouvoir.",
@@ -425,8 +415,6 @@
       "name_other": "Concentrations"
     },
     "confused": {
-      "stateName": "Confus",
-      "stateEffect": "Agit souvent au hasard",
       "name": "confus",
       "new": "est confus.",
       "active": "est confus.",
@@ -462,8 +450,6 @@
       "name_other": "Attaques éclats de cristal"
     },
     "cursed": {
-      "stateName": "Maudit",
-      "stateEffect": "Blessé quand la malédiction prend fin",
       "name": "maudit",
       "new": "est maudit...",
       "active": "est maudit...",
@@ -481,8 +467,6 @@
       "name_other": "Sortilèges mortels"
     },
     "cursedByTheSea": {
-      "stateName": "Damné par la mer",
-      "stateEffect": "Blessé puis submergé à la fin",
       "name": "damné par la mer",
       "new": "est damné par la mer...",
       "active": "est damné par la mer...",
@@ -514,8 +498,6 @@
       "name_other": "Déluges"
     },
     "dirty": {
-      "stateName": "Répugnant",
-      "stateEffect": "Attaque un peu plus forte",
       "name": "répugnant",
       "new": "est absolument répugnant, ses attaques s'en retrouvent renforcées.",
       "active": "est répugnant.",
@@ -584,8 +566,6 @@
       "success": "est soigné de ses brûlures par **{{petNickname}}**."
     },
     "frozen": {
-      "stateName": "Gelé",
-      "stateEffect": "Perd de l'énergie, très lent",
       "name": "gelé",
       "active": "est gelé.",
       "stop": "n'est plus gelé."
@@ -602,8 +582,6 @@
       "name_other": "Attaques baisers gelés"
     },
     "full": {
-      "stateName": "Repu",
-      "stateEffect": "Ne peut pas agir",
       "name": "repue et soignée de vos altérations",
       "new": "est repue et doit se reposer. `Vitesse : 0`",
       "active": "est repue et doit se reposer.",
@@ -721,8 +699,6 @@
       "name_other": "Attaques intenses"
     },
     "blackCorrosion": {
-      "stateName": "Corrodé",
-      "stateEffect": "Perd de l'énergie, plus fort et rapide",
       "name": "corrodé",
       "new": "est corrodé.",
       "active": "est rongé par la corrosion noire.",
@@ -779,16 +755,14 @@
       "name_other": "Mutineries"
     },
     "none": {
-      "customMessage": "ne peut pas attaquer."
+      "customMessage": "ne peut pas attaquer.",
+      "name": "aucune attaque"
     },
     "outOfBreath": {
-      "stateName": "Essoufflé",
-      "stateEffect": "Doit reprendre son souffle",
-      "active": "est trop essoufflé pour attaquer et doit reprendre son souffle."
+      "active": "est trop essoufflé pour attaquer et doit reprendre son souffle.",
+      "name": "essoufflé"
     },
     "outrage": {
-      "stateName": "En colère",
-      "stateEffect": "Attaque doublée, défense très faible",
       "name": "en colère",
       "new": "est en colère.",
       "active": "est en colère.",
@@ -806,8 +780,6 @@
       "name_other": "Attaques de meute"
     },
     "paralyzed": {
-      "stateName": "Paralysé",
-      "stateEffect": "Vitesse nulle, peut rater son tour",
       "name": "paralysé",
       "new": "est paralysé.",
       "active": "est paralysé.",
@@ -845,8 +817,6 @@
       "name_other": "Pétrifications"
     },
     "petrified": {
-      "stateName": "Pétrifié",
-      "stateEffect": "Ne peut pas agir, défense doublée",
       "name": "pétrifié",
       "new": "est pétrifié.",
       "noAction": "est pétrifié et ne parvient pas à attaquer.",
@@ -866,8 +836,6 @@
       "success": "est aidé par **{{petNickname}}** qui pince l'adversaire avec ses petites pinces."
     },
     "poisoned": {
-      "stateName": "Empoisonné",
-      "stateEffect": "Perd de l'énergie",
       "name": "empoisonné",
       "new": "est empoisonné.",
       "active": "souffre de son empoisonnement.",
@@ -903,8 +871,6 @@
       "success": "est protégé du froid par **{{petNickname}}**."
     },
     "protected": {
-      "stateName": "Protégé",
-      "stateEffect": "Défense renforcée",
       "name": "protégé",
       "new": "est protégé.",
       "active": "est protégé.",
@@ -1022,8 +988,6 @@
       "name_other": "Impacts"
     },
     "sleeping": {
-      "stateName": "Endormi",
-      "stateEffect": "Ne peut pas agir, récupère de l'énergie",
       "name": "endormi",
       "new": "est endormi.",
       "active": "dort profondément.",
@@ -1034,8 +998,6 @@
       "success": "est aidé par **{{petNickname}}** qui glisse sur le sol jusqu'à s'écraser sur l'adversaire."
     },
     "slowed": {
-      "stateName": "Ralenti",
-      "stateEffect": "Très lent",
       "name": "ralenti",
       "new": "est ralenti.",
       "active": "est ralenti.",
@@ -1054,8 +1016,6 @@
       "success": "est aidé par **{{petNickname}}** qui lance une boule de neige sur l'adversaire."
     },
     "soaked": {
-      "stateName": "Trempé",
-      "stateEffect": "Plus lent, défense réduite",
       "name": "trempé",
       "new": "est trempé.",
       "active": "est trempé.",
@@ -1106,24 +1066,18 @@
       "name_other": "Peaux de roche"
     },
     "stunned": {
-      "stateName": "Étourdi",
-      "stateEffect": "Peut rater son tour",
       "name": "étourdi",
       "active": "est étourdi.",
       "noAction": "est étourdi et ne parvient pas à attaquer.",
       "stop": "n'est plus étourdi."
     },
     "tetanized": {
-      "stateName": "Tétanisé",
-      "stateEffect": "Statistiques très réduites",
       "name": "tétanisé",
       "new": "est tétanisé de peur, ses gestes deviennent maladroits et hésitants.",
       "active": "est encore tétanisé de peur, son corps refuse de répondre normalement.",
       "stop": "reprend ses esprits et n'est plus tétanisé."
     },
     "submerged": {
-      "stateName": "Submergé",
-      "stateEffect": "Très lent, perd du souffle",
       "name": "submergé",
       "new": "est submergé.",
       "active": "est submergé et a du mal à respirer.",
@@ -1138,8 +1092,6 @@
       "success": "demande de l'aide à **{{petNickname}}** qui, ne sachant pas quoi faire, décide d'avaler tout rond son adversaire."
     },
     "swallowed": {
-      "stateName": "Avalé",
-      "stateEffect": "Ne peut pas agir",
       "name": "avalé",
       "new": "est avalé.",
       "noAction": "est dans un estomac et ne peut pas attaquer.",
@@ -1151,8 +1103,6 @@
       "name_other": "Attaques coups de queue"
     },
     "targeted": {
-      "stateName": "Ciblé",
-      "stateEffect": "Blessé au retour du boomerang",
       "name": "ciblé par un boomerang",
       "new": "regarde le boomerang tournoyer au loin.",
       "stop": "n'est plus ciblé par un boomerang.",
@@ -1206,8 +1156,6 @@
       "name_other": "Attaques rafales aqueuses"
     },
     "weak": {
-      "stateName": "Affaibli",
-      "stateEffect": "Attaque très réduite",
       "name": "affaibli",
       "new": "est affaibli.",
       "active": "est affaibli.",
@@ -1737,7 +1685,7 @@
     "buyApartments": "Posséder {{count}} logis",
     "buyGuildPetFood_one": "Acheter {{count}} nourriture pour familier",
     "buyGuildPetFood_other": "Acheter {{count}} nourritures pour familier",
-    "buyItemFromAlderic": "Acheter un objet à Aldéric",
+    "buyItemFromAlderic": "Acheter un équipement à Aldéric",
     "buyTokensFromShop_one": "Acheter {{count}} jeton {emote:unitValues.token} au marchand de jetons",
     "buyTokensFromShop_other": "Acheter {{count}} jetons {emote:unitValues.token} au marchand de jetons",
     "buyUltimateSoups_one": "Acheter au moins {{count}} soupe ultime",
@@ -1750,8 +1698,11 @@
     "commandFightHistory": "Consulter l'historique des combats",
     "commandHelp": "Faire la commande {command:help}",
     "commandMap": "Faire la commande {command:map}",
+    "commandMap_app": "Consulter la carte",
     "commandMission": "Faire la commande {command:missions}",
+    "commandMission_app": "Consulter les missions",
     "commandReport": "Faire la commande {command:report}",
+    "commandReport_app": "Consulter le rapport de voyage",
     "cookPotionRarity": "Cuisiner une potion de rareté {{variantText}} ou supérieure",
     "cookRecipes_one": "Réaliser {{count}} recette",
     "cookRecipes_other": "Réaliser {{count}} recettes",
@@ -1760,8 +1711,8 @@
     "getAncestralTrees_one": "Récolter ou acheter {{count}} pousse d'arbre ancestral",
     "getAncestralTrees_other": "Récolter ou acheter {{count}} pousses d'arbre ancestral",
     "dailyPotionsStock": "Acheter tout le stock de potions du jour",
-    "depositChestItem_one": "Déposer {{count}} objet dans le coffre de votre maison",
-    "depositChestItem_other": "Déposer {{count}} objets dans le coffre de votre maison",
+    "depositChestItem_one": "Déposer {{count}} équipement dans le coffre de votre maison",
+    "depositChestItem_other": "Déposer {{count}} équipements dans le coffre de votre maison",
     "depositGuildTreasury_one": "Faire {{count}} dépôt dans le trésor de votre guilde",
     "depositGuildTreasury_other": "Faire {{count}} dépôts dans le trésor de votre guilde",
     "doReports_one": "Faire {{count}} rapport",
@@ -1791,8 +1742,8 @@
     "fightMinTurns_one": "Gagner {{count}} combat d'au moins {{variantText}} tours",
     "fightMinTurns_other": "Gagner {{count}} combats d'au moins {{variantText}} tours",
     "fightStreak": "Faire un combat pendant {{count}} jours d'affilée",
-    "findOrBuyItem_one": "Trouver ou acheter {{count}} objet",
-    "findOrBuyItem_other": "Trouver ou acheter {{count}} objets",
+    "findOrBuyItem_one": "Trouver ou acheter {{count}} équipement",
+    "findOrBuyItem_other": "Trouver ou acheter {{count}} équipements",
     "finishWithAttack": "Utiliser {{count}} fois l'{{variantText}} pour achever votre adversaire",
     "fromPlaceToPlace": "{{variantText}}",
     "gainRage_one": "Gagner {{count}} point de rage {emote:unitValues.rage} en battant des animaux sauvages",
@@ -1853,8 +1804,8 @@
     "replaceMission": "Remplacer une mission",
     "sellItemWithGivenCost_one": "Vendre {{count}} équipement pour plus de {{variantText}} {emote:unitValues.money}",
     "sellItemWithGivenCost_other": "Vendre {{count}} équipements pour plus de {{variantText}} {emote:unitValues.money}",
-    "sellItems_one": "Vendre {{count}} objet",
-    "sellItems_other": "Vendre {{count}} objets",
+    "sellItems_one": "Vendre {{count}} équipement",
+    "sellItems_other": "Vendre {{count}} équipements",
     "sellOrTradePet": "Vendre un familier à un autre joueur",
     "showPetsToTalvar_one": "Avoir montré {{count}} animal à Talvar",
     "showPetsToTalvar_other": "Avoir montré {{count}} animaux à Talvar",
@@ -1878,7 +1829,8 @@
     "winAnyBossWithDifferentClasses_one": "Vaincre {{count}} boss",
     "winAnyBossWithDifferentClasses_other": "Vaincre des boss en utilisant {{count}} classes différentes",
     "winBossWithDifferentClasses_one": "Vaincre un boss final d'île (seul le dernier boss de chaque île compte)",
-    "winBossWithDifferentClasses_other": "Vaincre des boss finaux d'îles en utilisant {{count}} classes différentes (seul le dernier boss de chaque île compte)"
+    "winBossWithDifferentClasses_other": "Vaincre des boss finaux d'îles en utilisant {{count}} classes différentes (seul le dernier boss de chaque île compte)",
+    "commandHelp_app": "Consulter le guide"
   },
   "missionVariants": {
     "default": "{{variant}}",

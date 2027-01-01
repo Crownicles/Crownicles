@@ -3,6 +3,10 @@ import {
 	toCSV, GDPRCsvFiles
 } from "../CSVUtils";
 import { Players } from "../../../../core/database/game/models/Player";
+import {
+	AppNotificationPreferences, preferencesOf
+} from "../../../../core/database/game/models/AppNotificationPreference";
+import { AppPushDevices } from "../../../../core/database/game/models/AppPushDevice";
 import { PlayerBadges } from "../../../../core/database/game/models/PlayerBadges";
 import { InventorySlots } from "../../../../core/database/game/models/InventorySlot";
 import { InventoryInfo } from "../../../../core/database/game/models/InventoryInfo";
@@ -61,6 +65,7 @@ async function exportInventoryData(
 	if (badges.length > 0) {
 		csvFiles["02_badges.csv"] = toCSV(badges.map(badge => ({
 			badge: badge.badge,
+			revealedInApp: badge.revealedInApp,
 			createdAt: badge.createdAt,
 			updatedAt: badge.updatedAt
 		})));
@@ -138,6 +143,8 @@ async function exportMissionData(
 				royalLettersReceived: missionsInfo.royalLettersReceived,
 				lastRoyalLetterAt: missionsInfo.lastRoyalLetterAt,
 				royalLettersNotified: missionsInfo.royalLettersNotified,
+				appSeen: missionsInfo.appSeen,
+				pendingReveals: missionsInfo.pendingReveals,
 				createdAt: missionsInfo.createdAt,
 				updatedAt: missionsInfo.updatedAt
 			}
@@ -190,6 +197,31 @@ async function exportPetData(
 			hasCloneTalismanBonus: exp.hasCloneTalismanBonus,
 			createdAt: exp.createdAt,
 			updatedAt: exp.updatedAt
+		})));
+	}
+}
+
+async function exportAppNotificationPreferences(player: NonNullable<Player>, csvFiles: GDPRCsvFiles): Promise<void> {
+	const preferences = await AppNotificationPreferences.find(player.keycloakId);
+	if (preferences) {
+		csvFiles["27_app_notification_preferences.csv"] = toCSV([
+			{
+				...preferencesOf(preferences),
+				createdAt: preferences.createdAt,
+				updatedAt: preferences.updatedAt
+			}
+		]);
+	}
+}
+
+/** The token addresses the device for its push service: only what it is and since when is exported. */
+async function exportAppPushDevices(player: NonNullable<Player>, csvFiles: GDPRCsvFiles): Promise<void> {
+	const devices = await AppPushDevices.ofPlayer(player.keycloakId);
+	if (devices.length > 0) {
+		csvFiles["28_app_push_devices.csv"] = toCSV(devices.map(device => ({
+			platform: device.platform,
+			createdAt: device.createdAt,
+			updatedAt: device.updatedAt
 		})));
 	}
 }
@@ -350,6 +382,8 @@ async function exportMiscData(
 	}
 
 	await exportScheduledNotifications(player, csvFiles);
+	await exportAppNotificationPreferences(player, csvFiles);
+	await exportAppPushDevices(player, csvFiles);
 	await exportCurrentBlessing(player, csvFiles);
 	await exportPlayerMaterials(player.id, csvFiles);
 
@@ -572,6 +606,7 @@ function exportPlayerCoreData(player: NonNullable<Player>, anonymizer: GDPRAnony
 			pinnedCookingRecipeId: player.pinnedCookingRecipeId,
 			timePotionsCookedThisWeek: player.timePotionsCookedThisWeek,
 			lastGardenWatered: player.lastGardenWatered,
+			guildJoinedAt: player.guildJoinedAt,
 			createdAt: player.createdAt,
 			updatedAt: player.updatedAt
 		}

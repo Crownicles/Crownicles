@@ -26,6 +26,7 @@ import {
 	Pet, PetDataController
 } from "../../data/Pet";
 import { MapLocationDataController } from "../../data/MapLocation";
+import { Maps } from "../../core/maps/Maps";
 import {
 	commandRequires, CommandUtils
 } from "../../core/utils/CommandUtils";
@@ -37,6 +38,7 @@ import { PlayerBadgesManager } from "../../core/database/game/models/PlayerBadge
 import { getCookingGrade } from "../../../../Lib/src/constants/CookingConstants";
 import { CookingService } from "../../core/cooking/CookingService";
 import Home, { Homes } from "../../core/database/game/models/Home";
+import { getRestProgress } from "../../core/death/Respawn";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { buildCurrentAffectionData } from "../../core/alterations/AffectionSheet";
 
@@ -107,12 +109,7 @@ function resolveMapTypeId(destinationId: number | null): string | undefined {
 /**
  * Build effect data for profile
  */
-function buildEffectData(player: Player): {
-	effect: string;
-	timeLeft: number;
-	healed: boolean;
-	hasTimeDisplay: boolean;
-} {
+function buildEffectData(player: Player): CommandProfilePacketRes["playerData"]["effect"] {
 	return {
 		effect: player.effectId,
 		timeLeft: player.effectEndDate.valueOf() - Date.now(),
@@ -275,8 +272,10 @@ async function buildProfilePacket(
 			pet: petData,
 			destinationId: destinationId ?? undefined,
 			mapTypeId: resolveMapTypeId(destinationId),
+			isOnPveIsland: Maps.isOnPveIsland(toCheckPlayer),
 			effect: buildEffectData(toCheckPlayer),
 			affection: buildCurrentAffectionData(toCheckPlayer),
+			rest: getRestProgress(toCheckPlayer, new Date()),
 			fightRanking: await buildFightRankingData(toCheckPlayer, data.gloryRank) ?? undefined,
 			missions: {
 				gems: data.missionsInfo.gems,
@@ -300,6 +299,11 @@ async function buildProfilePacket(
 	});
 }
 
+/**
+ * This command can return the following packets:
+ * - CommandProfilePacketRes
+ * - CommandProfilePlayerNotFound
+ */
 export default class ProfileCommand {
 	@commandRequires(CommandProfilePacketReq, {
 		action: BLOCKABLE_ACTIONS.CONSULT,

@@ -77,6 +77,21 @@ function getRespawnHealthOf(player: Player, date: Date): RespawnHealth {
 }
 
 /**
+ * How far the rest of a dead player has gone: the health they would come back with now, and when it will be whole.
+ * Undefined for a player alive.
+ */
+export function getRestProgress(player: Player, date: Date): {
+	health: number; fullRecoveryAt: number;
+} | undefined {
+	const fullRecoveryDate = getFullRecoveryDate(player);
+	return player.isDead() && fullRecoveryDate
+		? {
+			health: getRespawnHealthOf(player, date).health, fullRecoveryAt: fullRecoveryDate.valueOf()
+		}
+		: undefined;
+}
+
+/**
  * What a /respawn gives back and costs the dead player, computed before anything changes
  */
 type RespawnCost = RespawnHealth & {

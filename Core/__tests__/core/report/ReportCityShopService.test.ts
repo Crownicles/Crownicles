@@ -60,6 +60,9 @@ vi.mock("../../../src/core/utils/ApothecaryShopItems", () => ({
 	getApothecaryShopItems: vi.fn(),
 	getRemainingApothecaryRemedies: vi.fn()
 }));
+vi.mock("../../../src/core/utils/PlantDeliveryUtils", () => ({
+	hasRoomForPlants: vi.fn().mockResolvedValue([true, true, false])
+}));
 vi.mock("../../../src/core/utils/HerbalistShopItems", () => ({
 	getWeeklyPlantShopItems: vi.fn().mockResolvedValue([])
 }));
@@ -68,6 +71,10 @@ vi.mock("../../../src/core/database/game/models/PlayerTalismans", () => ({
 }));
 vi.mock("../../../src/core/database/game/models/PlayerMissionsInfo", () => ({
 	PlayerMissionsInfos: { getOfPlayer: vi.fn() }
+}));
+
+vi.mock("../../../src/core/database/game/models/MissionSlot", () => ({
+	MissionSlots: { getOfPlayer: vi.fn(() => Promise.resolve([])) }
 }));
 vi.mock("../../../src/core/database/game/models/Home", async importOriginal => ({
 	...await importOriginal<typeof import("../../../src/core/database/game/models/Home")>(),
@@ -108,6 +115,7 @@ import {
 	getApothecaryShopItems, getRemainingApothecaryRemedies
 } from "../../../src/core/utils/ApothecaryShopItems";
 import { PlayerTalismansManager } from "../../../src/core/database/game/models/PlayerTalismans";
+import { MissionSlots } from "../../../src/core/database/game/models/MissionSlot";
 import { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import {
 	Home, Homes
@@ -136,6 +144,7 @@ import {
 	asPlayer, makeHandlerPlayer
 } from "./CityHandlerFixture";
 import { makeHome } from "../ModelStubs";
+import { Constants } from "../../../../Lib/src/constants/Constants";
 
 const player = makeHandlerPlayer(0);
 const context = {} as PacketContext;
@@ -376,6 +385,7 @@ describe("herbalist", () => {
 
 		expect(itemsOf(options)).toEqual([["weeklyPlants", []]]);
 		expect(options.additionalShopData?.weeklyPlants).toHaveLength(3);
+		expect(options.additionalShopData?.weeklyPlantsFit).toEqual([true, true, false]);
 	});
 });
 
@@ -397,10 +407,26 @@ describe("gem shops", () => {
 			["prestige", [ShopItemType.KINGS_FAVOR, ShopItemType.QUEST_MASTER_BADGE]]
 		]);
 		expect(options.additionalShopData).toEqual({
-			gemToMoneyRatio: 42, currency: ShopCurrency.GEM
+			gemToMoneyRatio: 42, currency: ShopCurrency.GEM, thousandPoints: Constants.MISSION_SHOP.THOUSAND_POINTS, hasMissionToSkip: false
 		});
 		await options.logger?.(player.keycloakId, ShopItemType.MONEY);
 		expect(logs?.logMissionShopBuyout).toHaveBeenCalled();
+	});
+
+	it.each([
+		{
+			missions: "only the campaign", campaign: [true], expected: false
+		},
+		{
+			missions: "a side mission", campaign: [true, false], expected: true
+		}
+	])("tells whether the mission swap has something to replace, with $missions", async ({
+		campaign, expected
+	}) => {
+		vi.mocked(PlayerMissionsInfos.getOfPlayer).mockResolvedValue({ missionSkipsUsedThisWeek: 0 } as Awaited<ReturnType<typeof PlayerMissionsInfos.getOfPlayer>>);
+		vi.mocked(MissionSlots.getOfPlayer).mockResolvedValueOnce(campaign.map(isCampaign => ({ isCampaign: () => isCampaign })) as unknown as Awaited<ReturnType<typeof MissionSlots.getOfPlayer>>);
+
+		expect((await openShop("royalMarket", getCity("royal_castle"))).additionalShopData).toMatchObject({ hasMissionToSkip: expected });
 	});
 
 	it("hides the quest master badge once owned", async () => {
@@ -424,7 +450,7 @@ describe("gem shops", () => {
 
 		expect(itemsOf(withBadge)).toEqual([["permanentItem", [ShopItemType.MONEY_MOUTH_BADGE]], ["services", [ShopItemType.MARKET_ANALYSIS]]]);
 		expect(itemsOf(withoutBadge)).toEqual([["permanentItem", []], ["services", [ShopItemType.MARKET_ANALYSIS]]]);
-		expect(withBadge.additionalShopData).toEqual({ gemToMoneyRatio: 42 });
+		expect(withBadge.additionalShopData).toEqual({ gemToMoneyRatio: 42, thousandPoints: Constants.MISSION_SHOP.THOUSAND_POINTS });
 	});
 
 	it("sells the veterinarian services for gems", async () => {
@@ -433,7 +459,8 @@ describe("gem shops", () => {
 		const options = await openShop("veterinarian", getCity("seawynne"));
 
 		expect(itemsOf(options)).toEqual([["services", [ShopItemType.LOVE_POINTS_VALUE]]]);
-		expect(options.additionalShopData).toEqual({ currency: ShopCurrency.GEM });
+		expect(options.additionalShopData).toMatchObject({ currency: ShopCurrency.GEM });
+		expect(options.additionalShopData).toHaveProperty("hasPet");
 	});
 });
 

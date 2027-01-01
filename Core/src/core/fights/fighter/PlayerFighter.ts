@@ -53,6 +53,8 @@ export class PlayerFighter extends PlayerBaseFighter {
 
 	protected petAssisted: boolean;
 
+	private outOfTime = false;
+
 	private readonly withoutConsequences: boolean;
 
 	private readonly imposedAffection?: Effect;
@@ -76,6 +78,21 @@ export class PlayerFighter extends PlayerBaseFighter {
 	 */
 	public hasPetAssisted(): boolean {
 		return this.petAssisted;
+	}
+
+	/**
+	 * Lose the fight for not having chosen an action in time
+	 */
+	public forfeitOutOfTime(): void {
+		this.outOfTime = true;
+		this.kill();
+	}
+
+	/**
+	 * Check if the fighter lost by not choosing an action in time
+	 */
+	public isOutOfTime(): boolean {
+		return this.outOfTime;
 	}
 
 	/**

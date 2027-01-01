@@ -36,7 +36,12 @@ export class CommandPetSellBadPriceErrorPacket extends CrowniclesPacket {
 export class CommandPetSellOnlyOwnerCanCancelErrorPacket extends CrowniclesPacket {}
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandPetSellCancelPacket extends CrowniclesPacket {}
+export class CommandPetSellCancelPacket extends CrowniclesPacket {
+	/**
+	 * Set for the player who did not end the sale themself: it is news to them
+	 */
+	byOtherPlayer?: boolean;
+}
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandPetSellCantSellToYourselfErrorPacket extends CrowniclesPacket {}
@@ -60,6 +65,13 @@ export class CommandPetSellSuccessPacket extends CrowniclesPacket {
 	guildName!: string;
 
 	treasuryEarned!: number;
+
+	/**
+	 * What the buyer paid, of which the treasury of the seller only receives a part
+	 */
+	price!: number;
+
+	buyerKeycloakId!: string;
 
 	pet!: OwnedPet;
 }

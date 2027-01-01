@@ -200,7 +200,15 @@ export function buildScrapDealerData(
 	return {
 		recyclableItems: playerInventory
 			.map(inventorySlot => buildRecyclableItem(inventorySlot, player))
-			.filter((item): item is ScrapDealerItem => item !== null)
+			.filter((item): item is ScrapDealerItem => item !== null),
+		enchantedItems: playerInventory
+			.filter(inventorySlot => !inventorySlot.isEquipped() && inventorySlot.itemEnchantmentId !== null && getBlacksmithItemData(inventorySlot) !== null)
+			.map(inventorySlot => ({
+				slot: inventorySlot.slot,
+				category: inventorySlot.itemCategory,
+				itemId: inventorySlot.itemId,
+				details: inventorySlot.itemWithDetails(player) as MainItemDetails
+			}))
 	};
 }
 
@@ -239,11 +247,12 @@ function logRecycle(player: Locked<Player>, reaction: ReactionCollectorScrapDeal
 async function grantRecycleRewardsUnderLock(params: {
 	player: Locked<Player>;
 	offer: ScrapDealerItem;
+	recycled: Pick<CommandReportScrapDealerRecycleRes, "itemId" | "itemCategory" | "itemLevel">;
 	materialLoot: MaterialQuantity[];
 	response: CrowniclesPacket[];
 }): Promise<void> {
 	const {
-		player, offer, materialLoot, response
+		player, offer, recycled, materialLoot, response
 	} = params;
 
 	await applyMaterialLoot(player.id, materialLoot);
@@ -258,6 +267,7 @@ async function grantRecycleRewardsUnderLock(params: {
 	await player.save();
 
 	response.push(makePacket(CommandReportScrapDealerRecycleRes, {
+		...recycled,
 		materialLoot,
 		moneyGained: offer.recoveredMoney,
 		...offer.moneyBlessingBonus ? { moneyBlessingBonus: offer.moneyBlessingBonus } : {}
@@ -298,6 +308,9 @@ async function applyScrapDealerRecycleUnderLock(
 	await grantRecycleRewardsUnderLock({
 		player,
 		offer,
+		recycled: {
+			itemId: reaction.itemId, itemCategory: reaction.itemCategory, itemLevel
+		},
 		materialLoot,
 		response
 	});

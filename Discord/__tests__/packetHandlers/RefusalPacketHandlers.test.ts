@@ -212,7 +212,7 @@ const REFUSALS: [PacketLike<CrowniclesPacket>, string][] = [
 	[CommandReportItemCannotBeEnchantedRes, "Mernil regarde votre équipement et secou"],
 	[CommandReportHomeBedAlreadyFullRes, "Vous êtes déjà en pleine forme"],
 	[CommandRespawnErrorAlreadyAlive, "Il semblerait que vous ne soyez pas K"],
-	[CommandSellNoItemErrorPacket, "Vous n'avez malheureusement aucun objet"],
+	[CommandSellNoItemErrorPacket, "Vous n'avez malheureusement aucun équipement"],
 	[CommandSellCancelErrorPacket, "La vente a bien été annulée"],
 	[CommandUnlockHimself, "Vous ne pouvez pas vous libérer vous-mêm"],
 	[CommandUnlockNotInJail, "Ce joueur n'est pas en prison"],

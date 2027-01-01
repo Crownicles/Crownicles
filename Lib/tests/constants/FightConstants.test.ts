@@ -112,20 +112,12 @@ describe("FightConstants fight_actions models.json validation", () => {
 
 	describe("ALTERATION actions", () => {
 		const ids = Object.values(FightConstants.FIGHT_ACTIONS.ALTERATION);
-		const noNameExceptions = new Set([
-			"outOfBreath"
-		]);
 		for (const id of ids) {
 			it(`${id} should not have description, should have name but not name_other, can have other props`, () => {
 				const entry = fightActions[id];
 				expect(entry).toBeDefined();
 				expect(entry.description).toBeUndefined();
-				if (!noNameExceptions.has(id)) {
-					expect(entry.name).toBeDefined();
-				}
-				else {
-					expect(entry.name).toBeUndefined();
-				}
+				expect(entry.name).toBeDefined();
 				expect(entry.name_other).toBeUndefined();
 			});
 		}

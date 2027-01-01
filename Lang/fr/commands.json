@@ -446,6 +446,41 @@
     "noGuild": "Il semblerait que vous ne fassiez plus partie d'une guilde.",
     "notAnElder": "Vous n'avez plus les permissions nécessaires pour effectuer cette commande."
   },
+  "guildRecruitment": {
+    "title": "Recrutement de la guilde",
+    "statusOpen": "{emote:city.guildDomain.recruitmentOffice} Le recrutement est **ouvert** : tout aventurier ayant au moins **{{minScore, number}}** {emote:unitValues.score} peut rejoindre la guilde avec {command:guildjoin}.",
+    "statusClosed": "{emote:city.guildDomain.recruitmentOffice} Le recrutement est **fermé** : la guilde n'apparaît pas aux aventuriers en quête d'une bannière.",
+    "updated": "{emote:messages.info} Le crieur a reçu ses nouvelles consignes.",
+    "howToChange": "{emote:messages.info} Précisez un état ou un score minimum dans {command:guildrecruitment} pour modifier le recrutement.",
+    "errors": {
+      "noOffice": "La guilde doit d'abord construire un bureau de recrutement dans son domaine.",
+      "invalidMinScore": "Ce score minimum ne fait pas partie des choix proposés."
+    }
+  },
+  "guildJoin": {
+    "title": "Guildes qui recrutent",
+    "suggestionIntro": "Voici les guildes qui vous ouvrent leurs portes, les plus adaptées à vos **{{score, number}}** {emote:unitValues.score} en premier.",
+    "searchIntro": "Guildes qui recrutent et dont le nom contient **{{search}}** :",
+    "noSuggestion": "Aucune guilde ne recrute d'aventurier de votre envergure pour le moment. Revenez plus tard, ou cherchez une guilde par son nom.",
+    "noMatch": "Aucune guilde qui recrute ne porte un nom contenant **{{search}}**.",
+    "guildLine": "**{{name}}** · Niv. {{level}} · {{members}}/{{maxMembers}} membres · minimum {{minScore, number}} {emote:unitValues.score}",
+    "blockers": {
+      "full": "{emote:collectors.refuse} La guilde est complète.",
+      "minScore": "{emote:collectors.refuse} Votre score est encore trop bas."
+    },
+    "placeholder": "Choisir la guilde à rejoindre",
+    "optionDescription": "Niv. {{level}} · {{members}}/{{maxMembers}} membres",
+    "joinedTitle": "Bienvenue dans la guilde !",
+    "joined": "Vous faites désormais partie de la guilde **{{guildName}}**.",
+    "errors": {
+      "full": "Cette guilde est complète.",
+      "minScore": "Cette guilde exige au moins {{minScore, number}} points.",
+      "closed": "Cette guilde ne recrute plus.",
+      "notFound": "Cette guilde n'existe plus.",
+      "alreadyInGuild": "Vous faites déjà partie d'une guilde.",
+      "onIsland": "Impossible de rejoindre une guilde depuis l'île mystérieuse ou le bateau qui y mène."
+    }
+  },
   "help": {
     "aliasFieldTitle": "Alias",
     "aliasesFieldTitle": "Alias",
@@ -473,7 +508,7 @@
         "description": "Cette commande permet de consommer la potion que vous transportez. Certaines potions ne peuvent pas être bues et sont consommées automatiquement lors d'un combat."
       },
       "EQUIP": {
-        "description": "Permet de gérer votre équipement pour chaque catégorie d'objets : équiper un objet de votre réserve, ranger l'objet équipé dans votre réserve ou intervertir deux objets."
+        "description": "Permet de gérer votre équipement pour chaque catégorie : porter un équipement de votre réserve, y ranger celui que vous portez ou intervertir les deux."
       },
       "FIGHT": {
         "description": "Utilisez cette commande pour défier les autres joueurs.\nLes combats se déroulent tour par tour. À chaque tour, vous pouvez choisir une action à effectuer.\n\nPour plus d'informations vous pouvez aller voir la page du guide : https://guide.crownicles.com/notions-principale/combats"
@@ -522,6 +557,12 @@
       },
       "GUILD_STORAGE": {
         "description": "Affiche le contenu de l'entrepôt de la guilde."
+      },
+      "GUILD_RECRUITMENT": {
+        "description": "Ouvre ou ferme le recrutement de la guilde et règle le score minimum exigé. Nécessite un bureau de recrutement dans le domaine et d'être chef ou aîné de la guilde."
+      },
+      "GUILD_JOIN": {
+        "description": "Affiche les guildes qui vous ouvrent leurs portes, ou cherche une guilde qui recrute par son nom, pour la rejoindre sans invitation."
       },
       "GUILD_TOP": {
         "description": "Affiche le classement des guildes par tranche de 15 guildes. Les guildes sont classées en fonction des points récoltés sur les îles mystérieuses."
@@ -587,7 +628,7 @@
         "description": "Permet de recommencer à jouer après avoir été mis K.O."
       },
       "SELL": {
-        "description": "Permet de vendre l'objet qui se trouve dans votre réserve, la valeur de l'objet est déterminée en fonction de sa puissance. Les potions n'ont pas de valeur de revente, mais peuvent être jetées grâce à cette commande."
+        "description": "Permet de vendre un équipement de votre réserve. Sa valeur est déterminée en fonction de sa puissance. Les potions n'ont pas de valeur de revente, mais peuvent être jetées grâce à cette commande."
       },
       "TOP": {
         "description": "Affiche le classement général du jeu par tranche de 15 joueurs. Les joueurs dans le même serveur que vous sont marqués par une pastille bleue."
@@ -640,7 +681,7 @@
     "seeBackupItems": "{emote:inventory.stock} Réserve",
     "seeEquippedItems": "{emote:commands.inventory} Équipement",
     "seeMaterials": "{emote:inventory.materials} Matériaux",
-    "stockTitle": "Réserve d'objets de {{pseudo}}",
+    "stockTitle": "Réserve d'équipement de {{pseudo}}",
     "title": "Inventaire de {{pseudo}}",
     "materialsTitle": "Matériaux de {{pseudo}}",
     "materialsField_zero": "Matériaux (0) :",
@@ -674,7 +715,7 @@
     "randomItemFooterPotion": "{emote:collectors.accept} Remplacer la potion actuelle · {emote:items.drinkPotion} Boire la nouvelle · {emote:collectors.refuse} Jeter la nouvelle",
     "randomItemFooterPotionChoice": "Choisissez le numéro de la potion à remplacer · {emote:items.drinkPotion} Boire la nouvelle · {emote:collectors.refuse} Jeter la nouvelle",
     "acceptedTitle": "{{pseudo}}, vous avez reçu un équipement !",
-    "chooseItemToReplaceTitle": "Choisissez un objet à remplacer",
+    "chooseItemToReplaceTitle": "Choisissez un équipement à remplacer",
     "specialItems": {
       "telescope": "{emote:other.telescope} Lunette de l'astronome - Permet d'observer le ciel"
     },
@@ -887,7 +928,8 @@
     "noFight": "{emote:commands.report} **Journal de {{pseudo}} :** {emote:pveFights.waitABit} | Vous vous enfuyez rapidement et trouvez une petite cachette ! Le monstre vous attend patiemment dehors...",
     "points": ":** {emote:unitValues.score} Points gagnés : **{{score, number}}",
     "pveEvent": "{emote:commands.report} **Journal de {{pseudo}} :** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Commencer le combat\n{emote:pveFights.waitABit} Attendre un peu avant de commencer le combat\n\n*- Utilisez les boutons pour effectuer une action*",
-    "pveFightRefused": "{emote:commands.report} **Journal de {{pseudo}} :** {emote:pveFights.waitABit} | Vous décidez de ne pas engager le combat pour le moment et partez vous réfugier dans une cachette non loin. Il faudra finir par affronter la bête, car vous ne trouvez aucune autre issue.",
+    "pveFightRefused": "{emote:commands.report} **Journal de {{pseudo}} :** {emote:pveFights.waitABit} | $t(commands:report.pveFightRefusedStory)",
+    "pveFightRefusedStory": "Vous décidez de ne pas engager le combat pour le moment et partez vous réfugier dans une cachette non loin. Il faudra finir par affronter la bête, car vous ne trouvez aucune autre issue.",
     "remainingEnergyTitle": "Énergie restante :",
     "startPoint": "Point de départ :",
     "timeLost": "** | {emote:clocks.10} Temps perdu : **{{timeLost}}",
@@ -1138,7 +1180,7 @@
         "notEnoughGems": "Vous n'avez pas assez de gemmes pour payer l'enchantement ! Il vous manque **{{missingGems}}** {emote:unitValues.gem}.",
         "notEnoughMoneyAndGems": "Vous n'avez pas assez d'argent et de gemmes pour payer l'enchantement ! Il vous manque **{{missingMoney}}** {emote:unitValues.money} et **{{missingGems}}** {emote:unitValues.gem}.",
         "cantEnchant": "Mernil regarde votre équipement et secoue la tête. Il dit qu'il ne peut malheureusement pas enchanter cet objet. Peut-être devriez-vous essayer avec un autre équipement ?",
-        "placeholder": "Choisissez un objet à enchanter"
+        "placeholder": "Choisissez un équipement à enchanter"
       },
       "blacksmith": {
         "menuLabel": "Aller chez le forgeron",
@@ -1356,16 +1398,16 @@
         },
         "chest": {
           "menuLabel": "Coffre de rangement",
-          "menuDescription": "Stockez vos objets de rechange",
+          "menuDescription": "Stockez votre équipement de rechange",
           "buttonLabel": "Ouvrir",
           "title": "{{pseudo}}, coffre de rangement",
           "placeholder": "Choisissez une catégorie",
-          "descriptionWithItems": "{emote:city.homeUpgrades.chest} Votre coffre contient quelques objets. Sélectionnez une catégorie pour consulter son contenu ou y ranger de nouveaux objets.",
-          "descriptionEmpty": "{emote:city.homeUpgrades.chest} Votre coffre est vide pour le moment. Sélectionnez une catégorie pour y ranger des objets de votre inventaire.",
+          "descriptionWithItems": "{emote:city.homeUpgrades.chest} Votre coffre contient quelques équipements. Sélectionnez une catégorie pour consulter son contenu ou y ranger d'autres équipements.",
+          "descriptionEmpty": "{emote:city.homeUpgrades.chest} Votre coffre est vide pour le moment. Sélectionnez une catégorie pour y ranger des équipements de votre inventaire.",
           "categoryHeader_one": "**{{category}}** — {{count}}/{{total}} emplacement occupé",
           "categoryHeader_other": "**{{category}}** — {{count}}/{{total}} emplacements occupés",
           "inventoryInfo": "{emote:city.chestActions.inventory} Équipé : {{equipped}} | Réserve : {{backupCount}}/{{maxBackup}}",
-          "noStoredItems": "Aucun objet rangé dans cette catégorie.",
+          "noStoredItems": "Aucun équipement rangé dans cette catégorie.",
           "depositSection": "{emote:city.chestActions.deposit} **Déposer dans le coffre :**",
           "withdrawSection": "{emote:city.chestActions.withdraw} **Retirer du coffre :**",
           "chestFull": "{emote:collectors.warning} *Coffre plein pour cette catégorie*",
@@ -1376,7 +1418,7 @@
           "swapHeader": "{emote:city.chestActions.swap} **Échanger** {{item}} **avec :**",
           "errors": {
             "chestFull": "Votre coffre est plein pour cette catégorie ! Améliorez votre maison pour obtenir plus d'emplacements.",
-            "inventoryFull": "Votre inventaire est plein pour cette catégorie ! Libérez de la place avant de retirer un objet du coffre."
+            "inventoryFull": "Votre inventaire est plein pour cette catégorie ! Libérez de la place avant de retirer un équipement du coffre."
           },
           "plantTabLabel": "Plantes",
           "plantHeader": "{emote:city.homeUpgrades.garden} **Plantes** — Max {{max}} par type",
@@ -1549,7 +1591,8 @@
           "shop": "{emote:city.guildDomain.shop} Boutique Niv.{{level}} ({{cost}} {emote:unitValues.money})",
           "shelter": "{emote:city.guildDomain.shelter} Refuge Niv.{{level}} ({{cost}} {emote:unitValues.money})",
           "pantry": "{emote:city.guildDomain.pantry} Entrepôt Niv.{{level}} ({{cost}} {emote:unitValues.money})",
-          "trainingGround": "{emote:city.guildDomain.trainingGround} Ménagerie Niv.{{level}} ({{cost}} {emote:unitValues.money})"
+          "trainingGround": "{emote:city.guildDomain.trainingGround} Ménagerie Niv.{{level}} ({{cost}} {emote:unitValues.money})",
+          "recruitmentOffice": "{emote:city.guildDomain.recruitmentOffice} Bureau de recrutement Niv.{{level}} ({{cost}} {emote:unitValues.money})"
         },
         "upgradeConfirmDescription": "{emote:collectors.warning} Cette validation améliorera **{{building}}** au **niveau {{level}}** pour **{{cost}} {emote:unitValues.money}** depuis la trésorerie.\n\nTrésorerie actuelle : **{{treasury}} {emote:unitValues.money}**",
         "upgradeSuccess": "{emote:messages.info} Les ouvriers ont terminé les travaux ! Le bâtiment **{{building}}** a été amélioré au **niveau {{level}}**.\n{emote:unitValues.xp} La guilde gagne **{{xpGained, number}}** points d'expérience.",
@@ -1558,7 +1601,8 @@
           "shop": "Boutique",
           "shelter": "Refuge",
           "pantry": "Entrepôt",
-          "trainingGround": "Ménagerie"
+          "trainingGround": "Ménagerie",
+          "recruitmentOffice": "Bureau de recrutement"
         },
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} Le notaire examine attentivement les registres de votre guilde et hoche la tête avec satisfaction. Il vous informe que la ville propose actuellement l'installation gratuite de domaines de guilde pour encourager le développement de la région. Il vous laisse le temps de réfléchir et attend votre décision.",
         "notaryRelocateDescription": "{emote:city.guildDomainNotary} Le notaire examine attentivement les registres de votre guilde et consulte les finances de la trésorerie. Après avoir consciencieusement analysé votre situation, il vous informe que le déménagement du domaine vers cette ville coûtera **{{cost}} {emote:unitValues.money}** depuis la trésorerie de guilde. Il vous laisse le temps de réfléchir à votre décision.\n\nTrésorerie actuelle : **{{treasury}} {emote:unitValues.money}**",
@@ -1577,7 +1621,8 @@
           "shop": "Acheter",
           "shelter": "Visiter",
           "pantry": "Inspecter",
-          "trainingGround": "Observer"
+          "trainingGround": "Observer",
+          "recruitmentOffice": "Consulter"
         },
         "backToDomain": "Retour au domaine",
         "buildingSummary": {
@@ -1590,6 +1635,10 @@
           "trainingGround": {
             "inactive": "L'enclos est à l'abandon. Les familiers ne peuvent pas s'y exercer.",
             "active": "Les familiers s'exercent chaque jour et gagnent **+{{love}}** {emote:expedition.love} par jour."
+          },
+          "recruitmentOffice": {
+            "locked": "Un panneau vierge attend qu'on y placarde l'appel de la guilde.",
+            "built": "Un crieur fait connaître la guilde à tous les aventuriers en quête d'une bannière."
           }
         },
         "subMenus": {
@@ -1640,6 +1689,12 @@
             "title": "{emote:city.guildDomain.trainingGround} Ménagerie",
             "descriptionInactive": "{emote:city.guildDomain.trainingGround} La ménagerie est un vaste espace clos aux palissades branlantes et à la paille rance. Les abreuvoirs sont à sec et les parcours d'agilité couverts de mousse. Les familiers ne peuvent pas s'y exercer dans ces conditions.",
             "descriptionActive": "{emote:city.guildDomain.trainingGround} La ménagerie bourdonne d'activité. Un ancien dresseur royal supervise les exercices quotidiens des familiers, entre parcours d'obstacles en bois et cibles rembourrées. L'air est empli de cris enthousiastes et de battements d'ailes.\n\nLes familiers au refuge gagnent **+{{love}}** {emote:expedition.love} points d'amour par jour."
+          },
+          "recruitmentOffice": {
+            "title": "{emote:city.guildDomain.recruitmentOffice} Bureau de recrutement",
+            "descriptionLocked": "{emote:city.guildDomain.recruitmentOffice} Une échoppe vide donne sur la place. Une fois aménagée, elle permettra au chef ou à l'aîné de faire connaître la guilde à tous les aventuriers en quête d'une bannière.",
+            "descriptionOpen": "{emote:city.guildDomain.recruitmentOffice} Un crieur annonce sur la place que la guilde accueille de nouveaux membres. Tout aventurier ayant au moins **{{minScore, number}}** {emote:unitValues.score} peut la rejoindre avec {command:guildjoin}.\n\n{emote:messages.info} Le chef ou l'aîné règle le recrutement avec {command:guildrecruitment}.",
+            "descriptionClosed": "{emote:city.guildDomain.recruitmentOffice} Le crieur se repose : la guilde ne recrute pas pour le moment.\n\n{emote:messages.info} Le chef ou l'aîné peut ouvrir le recrutement avec {command:guildrecruitment}."
           }
         }
       },
@@ -2848,7 +2903,7 @@
       "guildXP": "{emote:unitValues.xp} | La guilde a reçu de l'expérience. `+ {{quantity, number}} {emote:unitValues.xp}`",
       "guildPoints": "{emote:unitValues.guildPoint} | Points de guilde gagnés : `+ {{quantity, number}}` {emote:unitValues.guildPoint}. La trésorerie augmente du même montant.",
       "money": "{emote:unitValues.money} | Les membres de la guilde ont reçu `{{quantity, number}} {emote:unitValues.money}`.",
-      "item": "{emote:rewards.item} | Les membres de la guilde ont reçu un objet au hasard.",
+      "item": "{emote:rewards.item} | Les membres de la guilde ont reçu un équipement au hasard.",
       "badge": "{emote:badges.powerful_guild} | Les membres de la guilde ont reçu un badge.",
       "superBadge": "{emote:badges.very_powerful_guild} | Les membres de la guilde ont reçu un badge.",
       "fullHeal": "{emote:shopItems.regen} | Les membres de la guilde ont été soignés complètement.",
@@ -3214,10 +3269,10 @@
     "title": "{{pseudo}}, gestion de l'équipement",
     "mainDescription": "Sélectionnez une catégorie pour gérer votre équipement.",
     "categoryHeader": "**{{category}}**",
-    "equippedSection": "{emote:equipCommand.equipped} **Objet équipé :**",
+    "equippedSection": "{emote:equipCommand.equipped} **Équipement porté :**",
     "reserveSection": "{emote:equipCommand.reserve} **Réserve ({{count}}/{{max}}) :**",
-    "noEquippedItem": "Aucun objet équipé",
-    "noReserveItems": "Aucun objet en réserve",
+    "noEquippedItem": "Aucun équipement porté",
+    "noReserveItems": "Aucun équipement en réserve",
     "reserveFull": "Réserve pleine",
     "swapSection": "{emote:equipCommand.swap} **Échanger :**",
     "noItems": "Vous n'avez aucun équipement à gérer !",
@@ -3225,8 +3280,8 @@
     "closeDescription": "Vous avez fermé le menu d'équipement.",
     "errors": {
       "invalid": "Cette action n'est plus possible : votre équipement a changé entre-temps.",
-      "noItem": "Aucun objet n'est équipé dans cette catégorie, il n'y a rien à ranger.",
-      "reserveFull": "Votre réserve est pleine : libérez de la place avant d'y ranger cet objet."
+      "noItem": "Vous ne portez aucun équipement dans cette catégorie : il n'y a rien à ranger.",
+      "reserveFull": "Votre réserve est pleine : libérez de la place avant d'y ranger cet équipement."
     }
   },
   "drink": {
@@ -3406,7 +3461,7 @@
     "chooseClass": "Sélectionnez une classe"
   },
   "sell": {
-    "noItemToSell": "Vous n'avez malheureusement aucun objet dans votre réserve !",
+    "noItemToSell": "Vous n'avez malheureusement aucun équipement dans votre réserve !",
     "confirmSell": "Êtes-vous sûr de vouloir vous séparer de {{item}} pour **{{value, number}}** {emote:unitValues.money} ?",
     "sellCanceled": "La vente a bien été annulée !",
     "sellTitle": "{{pseudo}}, confirmation :",
@@ -3415,12 +3470,12 @@
     "potionDestroyedTitle": "Vous avez détruit une potion.",
     "potionDestroyedMessage": "Vous avez versé **{{item}}** dans un évier.",
     "soldMessageAlreadyOwnTitle": "{{pseudo}}, vous avez reçu un équipement que vous possédiez déjà.",
-    "titleChoiceEmbed": "{{pseudo}}, vente d'objet",
+    "titleChoiceEmbed": "{{pseudo}}, vente d'équipement",
     "sellField": "{{name}} | {{value, number}} {emote:unitValues.money}",
     "throwAwayField": "{{name}} | {emote:other.trash}",
     "confirmThrowAway": "Êtes-vous sûr de vouloir jeter {{item}} ?",
-    "sellIndication": "Choisissez un objet à vendre dans la liste ci-dessous :",
-    "menuPlaceholder": "Choisissez un objet à vendre",
+    "sellIndication": "Choisissez un équipement à vendre dans la liste ci-dessous :",
+    "menuPlaceholder": "Choisissez un équipement à vendre",
     "cancel": "Annuler",
     "selectMenuDescSell": "Vendre pour {{value, number}} {emote:unitValues.money}",
     "selectMenuDescThrow": "Jeter {emote:other.trash}"
@@ -3445,14 +3500,16 @@
     "switchPlaceholder": "Choisissez un familier à échanger contre {{pet}}",
     "selectMenuPetDetails": "{{rarity}} | {{sex}} | {{loveLevel}}",
     "feistyError": "Vous ne pouvez pas transférer un familier fielleux.",
-    "petOnExpedition": "Votre familier est actuellement en expédition et ne peut pas être transféré."
+    "petOnExpedition": "Votre familier est actuellement en expédition et ne peut pas être transféré.",
+    "probationNote": "\n\nVous avez rejoint la guilde récemment : vous pourrez retirer ou échanger un familier du refuge {{time}}.",
+    "probationError": "Vous avez rejoint la guilde récemment : vous pourrez retirer ou échanger un familier du refuge {{time}}."
   },
   "petFeed": {
     "noPet": "Vous n'avez aucun familier !",
     "petOnExpedition": "Votre familier est actuellement en expédition et ne peut pas être nourri.",
     "noMoney": "Vous n'avez pas assez d'argent pour effectuer cet achat...",
     "notHungry": "Il semblerait que **{{pet}}** n'ait pas faim...",
-    "guildStorageEmpty": "L'entrepôt de nourriture de votre guilde est vide. Ravitaillez votre guilde en ville avec {command:report}.",
+    "guildStorageEmpty": "L'entrepôt de nourriture de votre guilde est vide. Ravitaillez votre guilde en ville depuis {command:report}.",
     "situationChanged": "Votre familier a changé pendant que vous le nourrissiez. Veuillez réessayer.",
     "cancelled": "Nourrissage annulé !",
     "resultTitle": "{{pseudo}}, repas servi !",

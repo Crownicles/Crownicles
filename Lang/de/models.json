@@ -453,8 +453,6 @@
       "name_other": "Abyssale Auras"
     },
     "alliesArePresent": {
-      "stateName": "Umzingelt",
-      "stateEffect": "Von gegnerischen Verbündeten verletzt",
       "name": "Opfer der Verbündeten",
       "new": "wird Opfer der Verbündeten seines Gegners.",
       "active": "erleidet die Angriffe von den Verbündeten seines Gegners."
@@ -481,16 +479,12 @@
       "success": "wird von **{{petNickname}}** unterstützt, der sich dazu entschließt, seinen Gegner heftig zu beißen."
     },
     "bleeding": {
-      "stateName": "Blutung",
-      "stateEffect": "Verliert Energie, Ausruhen stoppt sie",
       "name": "blutend",
       "new": "blutet.",
       "active": "blutet.",
       "stop": "blutet nicht mehr."
     },
     "blind": {
-      "stateName": "Blind",
-      "stateEffect": "Handelt selten, sehr langsam",
       "name": "blind",
       "new": "ist geblendet.",
       "active": "ist geblendet und schlägt wahllos um sich.",
@@ -534,8 +528,6 @@
       "success": "wird von **{{petNickname}}** unterstützt, der einen Damm baut, um seinen Herrn zu schützen."
     },
     "burned": {
-      "stateName": "Verbrannt",
-      "stateEffect": "Verliert Energie",
       "name": "verbrannt",
       "new": "ist verbrannt.",
       "active": "leidet unter seiner Verbrennung.",
@@ -624,8 +616,6 @@
       "name_other": "Keulenangriffe"
     },
     "concentrated": {
-      "stateName": "Konzentriert",
-      "stateEffect": "Nächster Angriff ist stärker",
       "name": "konzentriert",
       "new": "konzentriert seine Kraft. `Schadens-Boost aktiv`",
       "active": "konzentriert seine Kraft.",
@@ -639,8 +629,6 @@
       "name_other": "Konzentrationen"
     },
     "confused": {
-      "stateName": "Verwirrt",
-      "stateEffect": "Handelt oft zufällig",
       "name": "verwirrt",
       "new": "ist verwirrt.",
       "active": "ist verwirrt.",
@@ -676,8 +664,6 @@
       "name_other": "Angriffe Kristallsplitter"
     },
     "cursed": {
-      "stateName": "Verflucht",
-      "stateEffect": "Verletzt, wenn der Fluch endet",
       "name": "verflucht",
       "new": "ist verflucht...",
       "active": "ist verflucht...",
@@ -695,8 +681,6 @@
       "name_other": "Tödliche Zaubersprüche"
     },
     "cursedByTheSea": {
-      "stateName": "Vom Meer verdammt",
-      "stateEffect": "Am Ende verletzt und untergetaucht",
       "name": "vom Meer verdammt",
       "new": "ist vom Meer verdammt...",
       "active": "ist vom Meer verdammt...",
@@ -728,8 +712,6 @@
       "name_other": "Sintfluten"
     },
     "dirty": {
-      "stateName": "Widerlich",
-      "stateEffect": "Etwas stärkerer Angriff",
       "name": "widerlich",
       "new": "ist absolut widerlich, was seine Angriffe verstärkt.",
       "active": "ist widerlich.",
@@ -798,8 +780,6 @@
       "success": "wird von **{{petNickname}}** von seinen Verbrennungen geheilt."
     },
     "frozen": {
-      "stateName": "Gefroren",
-      "stateEffect": "Verliert Energie, sehr langsam",
       "name": "gefroren",
       "active": "ist gefroren.",
       "stop": "ist nicht mehr gefroren."
@@ -816,8 +796,6 @@
       "name_other": "Attacken Gefrorener Kuss"
     },
     "full": {
-      "stateName": "Satt",
-      "stateEffect": "Kann nicht handeln",
       "name": "satt und von Ihren Zustandsveränderungen geheilt",
       "new": "ist satt und muss sich ausruhen. `Geschwindigkeit: 0`",
       "active": "ist satt und muss sich ausruhen.",
@@ -935,8 +913,6 @@
       "name_other": "Intensive Attacken"
     },
     "blackCorrosion": {
-      "stateName": "Korrodiert",
-      "stateEffect": "Verliert Energie, stärker und schneller",
       "name": "korrodiert",
       "new": "ist korrodiert.",
       "active": "wird von schwarzer Korrosion zerfressen.",
@@ -993,16 +969,14 @@
       "name_other": "Meutereien"
     },
     "none": {
-      "customMessage": "kann nicht angreifen."
+      "customMessage": "kann nicht angreifen.",
+      "name": "kein Angriff"
     },
     "outOfBreath": {
-      "stateName": "Außer Atem",
-      "stateEffect": "Muss wieder zu Atem kommen",
-      "active": "ist zu kurzatmig, um anzugreifen, und muss erst wieder zu Atem kommen."
+      "active": "ist zu kurzatmig, um anzugreifen, und muss erst wieder zu Atem kommen.",
+      "name": "außer Atem"
     },
     "outrage": {
-      "stateName": "Wütend",
-      "stateEffect": "Doppelter Angriff, sehr schwache Verteidigung",
       "name": "wütend",
       "new": "ist wütend.",
       "active": "ist wütend.",
@@ -1020,8 +994,6 @@
       "name_other": "Rudelangriffe"
     },
     "paralyzed": {
-      "stateName": "Gelähmt",
-      "stateEffect": "Kein Tempo, kann den Zug verpassen",
       "name": "gelähmt",
       "new": "ist gelähmt.",
       "active": "ist gelähmt.",
@@ -1059,8 +1031,6 @@
       "name_other": "Versteinerungen"
     },
     "petrified": {
-      "stateName": "Versteinert",
-      "stateEffect": "Kann nicht handeln, doppelte Verteidigung",
       "name": "versteinert",
       "new": "ist versteinert.",
       "noAction": "ist versteinert und kann nicht angreifen.",
@@ -1080,8 +1050,6 @@
       "success": "wird von **{{petNickname}}** unterstützt, der den Gegner mit seinen kleinen Scheren kneift."
     },
     "poisoned": {
-      "stateName": "Vergiftet",
-      "stateEffect": "Verliert Energie",
       "name": "vergiftet",
       "new": "ist vergiftet.",
       "active": "leidet an seiner Vergiftung.",
@@ -1117,8 +1085,6 @@
       "success": "wird von **{{petNickname}}** vor Kälte geschützt."
     },
     "protected": {
-      "stateName": "Geschützt",
-      "stateEffect": "Stärkere Verteidigung",
       "name": "geschützt",
       "new": "ist geschützt.",
       "active": "ist geschützt.",
@@ -1236,8 +1202,6 @@
       "name_other": "Wuchtangriffe"
     },
     "sleeping": {
-      "stateName": "Schlafend",
-      "stateEffect": "Kann nicht handeln, gewinnt Energie",
       "name": "schlafend",
       "new": "ist eingeschlafen.",
       "active": "schläft tief und fest.",
@@ -1248,8 +1212,6 @@
       "success": "wird von **{{petNickname}}** unterstützt, der über den Boden schlittert, bis er gegen den Gegner prallt."
     },
     "slowed": {
-      "stateName": "Verlangsamt",
-      "stateEffect": "Sehr langsam",
       "name": "verlangsamt",
       "new": "ist verlangsamt.",
       "active": "ist verlangsamt.",
@@ -1268,8 +1230,6 @@
       "success": "wird von **{{petNickname}}** unterstützt, der einen Schneeball auf den Gegner wirft."
     },
     "soaked": {
-      "stateName": "Durchnässt",
-      "stateEffect": "Langsamer, schwächere Verteidigung",
       "name": "durchnässt",
       "new": "ist durchnässt.",
       "active": "ist durchnässt.",
@@ -1320,24 +1280,18 @@
       "name_other": "Felshäute"
     },
     "stunned": {
-      "stateName": "Betäubt",
-      "stateEffect": "Kann den Zug verpassen",
       "name": "betäubt",
       "active": "ist betäubt.",
       "noAction": "ist betäubt und kann nicht angreifen.",
       "stop": "ist nicht mehr betäubt."
     },
     "tetanized": {
-      "stateName": "Starr vor Angst",
-      "stateEffect": "Stark verringerte Werte",
       "name": "vor Angst wie gelähmt",
       "new": "ist vor Angst wie gelähmt, seine Bewegungen werden ungeschickt und zögerlich.",
       "active": "ist noch immer wie gelähmt vor Angst, sein Körper weigert sich, normal zu reagieren.",
       "stop": "kommt wieder zu sich und ist nicht mehr wie gelähmt."
     },
     "submerged": {
-      "stateName": "Untergetaucht",
-      "stateEffect": "Sehr langsam, verliert Atem",
       "name": "untergetaucht",
       "new": "ist untergetaucht.",
       "active": "ist untergetaucht und bekommt kaum Luft.",
@@ -1352,8 +1306,6 @@
       "success": "bittet **{{petNickname}}** um Hilfe, der nicht weiß, was er tun soll, und beschließt, seinen Gegner im Ganzen zu verschlingen."
     },
     "swallowed": {
-      "stateName": "Geschluckt",
-      "stateEffect": "Kann nicht handeln",
       "name": "geschluckt",
       "new": "wird geschluckt.",
       "noAction": "befindet sich in einem Magen und kann nicht angreifen.",
@@ -1365,8 +1317,6 @@
       "name_other": "Attacken Schwanzschlag"
     },
     "targeted": {
-      "stateName": "Im Visier",
-      "stateEffect": "Verletzt, wenn der Bumerang zurückkehrt",
       "name": "von einem Bumerang ins Visier genommen",
       "new": "beobachtet, wie der Bumerang in der Ferne herumwirbelt.",
       "stop": "wird nicht mehr von einem Bumerang anvisiert.",
@@ -1420,8 +1370,6 @@
       "name_other": "Angriffe mit wässrigen Böen"
     },
     "weak": {
-      "stateName": "Geschwächt",
-      "stateEffect": "Stark verringerter Angriff",
       "name": "geschwächt",
       "new": "ist geschwächt.",
       "active": "ist geschwächt.",
@@ -1963,8 +1911,11 @@
     "collectRent": "Die Miete für eine Wohnung einziehen",
     "commandFightHistory": "Kampfverlauf anzeigen",
     "commandMap": "Den Befehl {command:map} ausführen",
+    "commandMap_app": "Die Karte ansehen",
     "commandMission": "Den Befehl {command:missions} ausführen",
+    "commandMission_app": "Die Missionen ansehen",
     "commandReport": "Den Befehl {command:report} ausführen",
+    "commandReport_app": "Den Reisebericht ansehen",
     "cookPotionRarity": "Einen Trank der Seltenheit {{variantText}} oder höher zubereiten",
     "cookRecipes_one": "{{count}} Rezept zubereiten",
     "cookRecipes_other": "{{count}} Rezepte zubereiten",
@@ -2092,6 +2043,7 @@
     "winAnyBossWithDifferentClasses_other": "Bosse mit {{count}} verschiedenen Klassen besiegen",
     "winBossWithDifferentClasses_one": "Einen Insel-Endboss besiegen (nur der letzte Boss jeder Insel zählt)",
     "winBossWithDifferentClasses_other": "Insel-Endbosse mit {{count}} verschiedenen Klassen besiegen (nur der letzte Boss jeder Insel zählt)",
+    "commandHelp_app": "Die Anleitung ansehen",
     "commandHelp": "Den Befehl {command:help} ausführen"
   },
   "missionVariants": {

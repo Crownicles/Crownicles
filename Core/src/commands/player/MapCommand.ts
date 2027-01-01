@@ -18,6 +18,7 @@ import {
 import { Maps } from "../../core/maps/Maps";
 import { MapConstants } from "../../../../Lib/src/constants/MapConstants";
 import { MissionsController } from "../../core/missions/MissionsController";
+import { CityDataController } from "../../data/City";
 import { BlockingUtils } from "../../core/utils/BlockingUtils";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
@@ -126,6 +127,10 @@ export class MapCommand {
 		const mapInformation = getMapInformation(player, destinationMap, hasArrived, pictureLanguage(packet.language));
 
 		response.push(makePacket(CommandMapDisplayRes, {
+			cities: CityDataController.instance.getAllValues().filter(city => city.maps.length > 0)
+				.map(city => ({
+					id: city.id, mapLocationId: city.maps[0], services: city.services, shops: city.shops ?? []
+				})),
 			mapId: destinationMap.id,
 			mapLink: mapInformation,
 			mapType: destinationMap.type,

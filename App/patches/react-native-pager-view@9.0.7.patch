@@ -1,0 +1,113 @@
+diff --git a/ios/Extensions.swift b/ios/Extensions.swift
+index ad9987aa8546e8b191adb4e924650ea5edc425a8..098babadbe70ae7c8c9882b7b038803e21fbd116 100644
+--- a/ios/Extensions.swift
++++ b/ios/Extensions.swift
+@@ -25,9 +25,41 @@ class PageChildViewController: UIViewController {
+   override func viewDidLoad() {
+     super.viewDidLoad()
+     view.backgroundColor = .clear
+-    if let wrappedView {
+-      view.addSubview(wrappedView)
++    hostWrappedView()
++  }
++
++  override func viewWillAppear(_ animated: Bool) {
++    super.viewWillAppear(animated)
++    hostWrappedView()
++  }
++
++  /// SwiftUI may recreate this controller around the same page view, or show
++  /// again an older one whose view was taken since. A navigation stack inside
++  /// the page stays a child of the controller that hosted it first: UIKit then
++  /// throws UIViewControllerHierarchyInconsistency, unless it moves along.
++  private func hostWrappedView() {
++    guard let wrappedView, wrappedView.superview !== view else {
++      return
++    }
++    let nested = previousHost(of: wrappedView)?.children.filter { child in
++      child.viewIfLoaded?.isDescendant(of: wrappedView) ?? false
++    } ?? []
++    for child in nested {
++      child.willMove(toParent: nil)
++      child.removeFromParent()
+     }
++
++    // UIKit checks a new parent against the view hierarchy: the view goes first.
++    // A stack that found its parent again on the way is left alone.
++    view.addSubview(wrappedView)
++    for child in nested where child.parent == nil {
++      addChild(child)
++      child.didMove(toParent: self)
++    }
++  }
++
++  private func previousHost(of pageView: UIView) -> PageChildViewController? {
++    pageView.superview?.next as? PageChildViewController
+   }
+ 
+   override func viewDidLayoutSubviews() {
+diff --git a/ios/PagerScrollDelegate.swift b/ios/PagerScrollDelegate.swift
+index 5b09e03..253a52e 100644
+--- a/ios/PagerScrollDelegate.swift
++++ b/ios/PagerScrollDelegate.swift
+@@ -11,6 +11,7 @@ class PagerScrollDelegate: NSObject, UIScrollViewDelegate, UICollectionViewDeleg
+   private let handledSelectors: Set<Selector> = [
+     #selector(scrollViewDidScroll(_:)),
+     #selector(scrollViewWillBeginDragging(_:)),
++    #selector(scrollViewWillEndDragging(_:withVelocity:targetContentOffset:)),
+     #selector(scrollViewWillBeginDecelerating(_:)),
+     #selector(scrollViewDidEndDecelerating(_:)),
+     #selector(scrollViewDidEndScrollingAnimation(_:)),
+@@ -50,7 +51,40 @@ class PagerScrollDelegate: NSObject, UIScrollViewDelegate, UICollectionViewDeleg
+     delegate?.onPageScrollStateChanged(state: .idle)
+   }
+   
++  /// Two quick swipes may leave SwiftUI's TabView at rest between two pages,
++  /// while it believes it reached one: it is then slid onto the nearest page.
++  private func slideOntoPage(_ scrollView: UIScrollView) -> Bool {
++    let pageSize = scrollView.frame.width
++    guard orientation == .horizontal, pageSize > 0, !scrollView.isTracking else { return false }
++
++    let target = round(scrollView.contentOffset.x / pageSize) * pageSize
++    guard abs(scrollView.contentOffset.x - target) > 1 else { return false }
++
++    scrollView.setContentOffset(CGPoint(x: target, y: scrollView.contentOffset.y), animated: true)
++    return true
++  }
++
++  /// The page a drag began on: caught while it still slides, the scroll view
++  /// is already past its page, and SwiftUI then aims one page too far.
++  private var dragStartPage: CGFloat = 0
++
++  func scrollViewWillEndDragging(
++    _ scrollView: UIScrollView,
++    withVelocity velocity: CGPoint,
++    targetContentOffset: UnsafeMutablePointer<CGPoint>
++  ) {
++    originalDelegate?.scrollViewWillEndDragging?(scrollView, withVelocity: velocity, targetContentOffset: targetContentOffset)
++    let pageSize = scrollView.frame.width
++    guard orientation == .horizontal, pageSize > 0 else { return }
++
++    let aimed = round(targetContentOffset.pointee.x / pageSize)
++    targetContentOffset.pointee.x = min(max(aimed, dragStartPage - 1), dragStartPage + 1) * pageSize
++  }
++
+   func scrollViewWillBeginDragging(_ scrollView: UIScrollView) {
++    if scrollView.frame.width > 0 {
++      dragStartPage = round(scrollView.contentOffset.x / scrollView.frame.width)
++    }
+     delegate?.onPageScrollStateChanged(state: .dragging)
+     originalDelegate?.scrollViewWillBeginDragging?(scrollView)
+   }
+@@ -61,7 +95,10 @@ class PagerScrollDelegate: NSObject, UIScrollViewDelegate, UICollectionViewDeleg
+   }
+   
+   func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
+-    emitIdleWithCleanOffset(scrollView)
++    // Idle is told once the page is reached, by `scrollViewDidEndScrollingAnimation`
++    if !slideOntoPage(scrollView) {
++      emitIdleWithCleanOffset(scrollView)
++    }
+     originalDelegate?.scrollViewDidEndDecelerating?(scrollView)
+   }
+ 

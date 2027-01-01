@@ -1,6 +1,7 @@
 import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
+import { ShelterReleaseTerms } from "../../types/ShelterReleaseTerms";
 import { OwnedPet } from "../../types/OwnedPet";
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
@@ -13,6 +14,8 @@ export class CommandGuildShelterPacketRes extends CrowniclesPacket {
 	pets!: OwnedPet[];
 
 	maxCount!: number;
+
+	releaseTerms!: ShelterReleaseTerms;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

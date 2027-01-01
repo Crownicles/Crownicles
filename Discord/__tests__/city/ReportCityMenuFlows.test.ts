@@ -206,7 +206,7 @@ function crowdedCity(city: CityResource): ReactionCollectorCityData {
 		home: { owned: { level: 1, features: HomeLevel.LEVEL_1.features, cooking: { level: 0 } } },
 		guildDomain: {
 			isInCity: true, guildName: "Guild", guildLevel: 100, isChief: true, isElder: false,
-			shopLevel: 1, shelterLevel: 1, pantryLevel: 1, trainingGroundLevel: 1,
+			shopLevel: 1, shelterLevel: 1, pantryLevel: 1, trainingGroundLevel: 1, recruitmentOfficeLevel: 1, recruitment: { open: false, minScore: 0 },
 			treasury: 1000, playerMoney: 100, shelterPets: [], shelterMaxCount: 1,
 			food: { common: 1, carnivorous: 1, herbivorous: 1, ultimate: 1 },
 			foodCaps: [10, 10, 10, 10], maxBuyableFood: [0, 0, 0, 0],
@@ -377,7 +377,7 @@ describe("city main menu", () => {
 		const text = renderedText(lastMessage(interaction));
 		expect(text).toContain("Vous entrez dans votre maison");
 		expect(text.match(/gratuitement/g)).toHaveLength(1);
-		expect(text.match(/objets de rechange/g)).toHaveLength(1);
+		expect(text.match(/équipement de rechange/g)).toHaveLength(1);
 		expect(text).toContain("Améliorez vos armes et armures");
 		await click(interaction, ReportCityMenuIds.STAY_IN_CITY);
 		expect(sentReactionTypes(new ReactionCollectorCity(data))).toEqual(["ReactionCollectorRefuseReaction"]);

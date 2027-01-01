@@ -31,6 +31,10 @@ import {
 import { LogsReadRequests } from "../database/logs/LogsReadRequests";
 import { MissionsController } from "../missions/MissionsController";
 import { crowniclesInstance } from "../../app";
+import {
+	getNextWeekDayMidnight, getTomorrowMidnight
+} from "../../../../Lib/src/utils/TimeUtils";
+import { DayOfTheWeek } from "../../../../Lib/src/constants/TimeConstants";
 import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
 
 /**
@@ -59,6 +63,13 @@ async function computeAllowance(player: Player): Promise<TokenMerchantAllowance>
 		tokensBoughtToday,
 		tokensBoughtThisWeek
 	};
+}
+
+/**
+ * When the player may buy tokens again: at the start of next week once the weekly limit stops them, tomorrow otherwise
+ */
+function computeNextPurchaseAt(isWeeklyLimitReached: boolean): number {
+	return (isWeeklyLimitReached ? getNextWeekDayMidnight(DayOfTheWeek.SUNDAY) : getTomorrowMidnight()).valueOf();
 }
 
 /**
@@ -91,9 +102,9 @@ async function buyTokens(
 		const tokensBoughtToday = await LogsReadRequests.getAmountOfTokensBoughtByPlayerToday(lockedPlayer.keycloakId);
 		const tokensBoughtThisWeek = await LogsReadRequests.getAmountOfTokensBoughtByPlayerThisWeek(lockedPlayer.keycloakId);
 
-		if (tokensBoughtToday + amount > ShopConstants.MAX_DAILY_TOKEN_BUYOUTS
-			|| tokensBoughtThisWeek + amount > ShopConstants.MAX_WEEKLY_TOKEN_BUYOUTS) {
-			response.push(makePacket(CommandReportTokenMerchantTooMuchRes, {}));
+		const isWeeklyLimitReached = tokensBoughtThisWeek + amount > ShopConstants.MAX_WEEKLY_TOKEN_BUYOUTS;
+		if (isWeeklyLimitReached || tokensBoughtToday + amount > ShopConstants.MAX_DAILY_TOKEN_BUYOUTS) {
+			response.push(makePacket(CommandReportTokenMerchantTooMuchRes, { nextPurchaseAt: computeNextPurchaseAt(isWeeklyLimitReached) }));
 			return;
 		}
 
@@ -250,7 +261,9 @@ export async function openTokenMerchant(
 		return;
 	}
 
-	const { maxTokensToAdd } = await computeAllowance(player);
+	const {
+		maxTokensToAdd, tokensBoughtThisWeek
+	} = await computeAllowance(player);
 	const amounts = buildPurchasableAmounts(player, maxTokensToAdd);
 
 	if (amounts.length > 0) {
@@ -261,7 +274,9 @@ export async function openTokenMerchant(
 	// No bundle is purchasable: figure out why and answer accordingly.
 	if (maxTokensToAdd <= 0) {
 		// Daily/weekly buyout limit reached (cap cannot be the cause here)
-		response.push(makePacket(CommandReportTokenMerchantTooMuchRes, {}));
+		response.push(makePacket(CommandReportTokenMerchantTooMuchRes, {
+			nextPurchaseAt: computeNextPurchaseAt(tokensBoughtThisWeek >= ShopConstants.MAX_WEEKLY_TOKEN_BUYOUTS)
+		}));
 		return;
 	}
 

@@ -307,7 +307,8 @@ describe("PetEntity", () => {
 				giveInPlayerInv: true,
 				noRoomInGuild: false,
 				petTypeId: HERBIVOROUS_PET_ID,
-				petSex: "f"
+				petSex: "f",
+				petRarity: PetDataController.instance.getById(HERBIVOROUS_PET_ID)?.rarity
 			});
 		});
 

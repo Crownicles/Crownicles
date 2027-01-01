@@ -7,7 +7,7 @@ import { InventoryInfos } from '../../../src/core/database/game/models/Inventory
 import { MissionsController } from '../../../src/core/missions/MissionsController';
 import { BlockingUtils } from '../../../src/core/utils/BlockingUtils';
 import { crowniclesInstance } from '../../../src/app';
-import { ItemCategory, ItemNature, ItemRarity } from '../../../../Lib/src/constants/ItemConstants';
+import { ItemCategory, ItemConstants, ItemNature, ItemRarity } from '../../../../Lib/src/constants/ItemConstants';
 import { InventoryConstants } from '../../../../Lib/src/constants/InventoryConstants';
 import { splitInventorySlots } from '../../../src/core/utils/ItemSlotUtils';
 import { BlockingConstants } from '../../../../Lib/src/constants/BlockingConstants';
@@ -29,6 +29,7 @@ import { EnchantmentConstants } from '../../../../Lib/src/constants/EnchantmentC
 import { Homes } from '../../../src/core/database/game/models/Home';
 import { MainItem } from '../../../src/data/MainItem';
 import { Potion } from '../../../src/data/Potion';
+import { BlessingManager } from '../../../src/core/blessings/BlessingManager';
 
 type CapturedCollector = {
 	getFirstReaction: () => {
@@ -296,7 +297,8 @@ describe('ItemUtils - giveItemToPlayer', () => {
 						id: mockItem.id,
 						category: ItemCategory.WEAPON,
 						rarity: ItemRarity.COMMON
-					})
+					}),
+					kept: true
 				}
 			});
 		});
@@ -341,6 +343,7 @@ describe('ItemUtils - giveItemToPlayer', () => {
 
 			// Assert
 			expect(mockResponse).toHaveLength(2); // ItemFoundPacket + ReactionCollectorInstance
+			expect(mockResponse[0]).toMatchObject({ data: { kept: false } });
 			expect(mockResponse[1]).toBeInstanceOf(ReactionCollectorInstance);
 		});
 
@@ -385,6 +388,39 @@ describe('ItemUtils - giveItemToPlayer', () => {
 					})
 				}
 			});
+		});
+
+		it('should announce exactly the blessed amount credited for the replaced item', async () => {
+			Object.setPrototypeOf(mockItem, MainItem.prototype);
+			mockItem.getDisplayPacket.mockReturnValue({ id: mockItem.id });
+			mockPlayer.addMoney.mockImplementation(async (parameters: { amount: number }) => {
+				parameters.amount *= 2;
+			});
+
+			try {
+				await giveItemToPlayer(mockResponse, mockContext, mockPlayer, mockItem);
+				const callbackResponse: CrowniclesPacket[] = [];
+				await capturedCollectorCallback!({
+					getFirstReaction: () => ({
+						reaction: { type: ReactionCollectorAcceptReaction.name }
+					})
+				}, callbackResponse);
+
+				const expectedMoney = 2 * Math.round(ItemConstants.RARITY.VALUES[ItemRarity.COMMON] + 5);
+				expect(mockPlayer.addMoney).toHaveBeenCalledTimes(1);
+				expect(callbackResponse).toContainEqual({
+					type: 'ItemRefusePacket',
+					data: {
+						item: { id: 50, category: ItemCategory.WEAPON },
+						autoSell: false,
+						soldMoney: expectedMoney,
+						moneyBlessingBonus: expectedMoney / 2
+					}
+				});
+			}
+			finally {
+				mockPlayer.addMoney.mockReset();
+			}
 		});
 
 		it('should handle multi-slot categories with choice collector', async () => {
@@ -1116,9 +1152,7 @@ describe('ItemUtils - giveItemToPlayer', () => {
 
 			await giveItemToPlayer(mockResponse, mockContext, mockPlayer, mockItem);
 
-			expect(capturedCollectorPacket?.data.data.item).toEqual({
-				id: mockItem.id, category: ItemCategory.WEAPON
-			});
+			expect(capturedCollectorPacket?.data.data.foundItem).toMatchObject({ id: mockItem.id });
 			expect(capturedCollectorPacket?.reactions
 				.filter(reaction => reaction.type === ReactionCollectorItemChoiceItemReaction.name)
 				.map(reaction => reaction.data.slot)).toEqual([0, 2, 3]);
@@ -1371,7 +1405,7 @@ describe('ItemUtils - giveItemToPlayer', () => {
 			expect(mockResponse[1]).toBeInstanceOf(ReactionCollectorInstance);
 			expect(drinkReactionOffered()).toBe(false);
 			expect(mockResponse[0]).toEqual(expect.objectContaining({
-				data: { itemWithDetails: expect.objectContaining({ id: fightPotion.id }) }
+				data: { itemWithDetails: expect.objectContaining({ id: fightPotion.id }), kept: false }
 			}));
 		});
 

@@ -446,6 +446,41 @@
     "noGuild": "Looks like you are no longer in a guild.",
     "notAnElder": "You no longer have permission to use this command."
   },
+  "guildRecruitment": {
+    "title": "Guild recruitment",
+    "statusOpen": "{emote:city.guildDomain.recruitmentOffice} Recruitment is **open**: any adventurer with at least **{{minScore, number}}** {emote:unitValues.score} can join the guild with {command:guildjoin}.",
+    "statusClosed": "{emote:city.guildDomain.recruitmentOffice} Recruitment is **closed**: the guild isn't shown to adventurers in search of a banner.",
+    "updated": "{emote:messages.info} The town crier has received the new instructions.",
+    "howToChange": "{emote:messages.info} Specify a status or a minimum score in {command:guildrecruitment} to change the recruitment settings.",
+    "errors": {
+      "noOffice": "The guild must first build a recruitment office in its domain.",
+      "invalidMinScore": "This minimum score isn't one of the available choices."
+    }
+  },
+  "guildJoin": {
+    "title": "Recruiting guilds",
+    "suggestionIntro": "Here are the guilds opening their doors to you, starting with those best suited to your **{{score, number}}** {emote:unitValues.score}.",
+    "searchIntro": "Recruiting guilds whose name contains **{{search}}**:",
+    "noSuggestion": "No guild is recruiting adventurers of your caliber right now. Come back later, or search for a guild by name.",
+    "noMatch": "No recruiting guild has a name containing **{{search}}**.",
+    "guildLine": "**{{name}}** · Lv. {{level}} · {{members}}/{{maxMembers}} members · minimum {{minScore, number}} {emote:unitValues.score}",
+    "blockers": {
+      "full": "{emote:collectors.refuse} The guild is full.",
+      "minScore": "{emote:collectors.refuse} Your score is still too low."
+    },
+    "placeholder": "Choose the guild to join",
+    "optionDescription": "Lv. {{level}} · {{members}}/{{maxMembers}} members",
+    "joinedTitle": "Welcome to the guild!",
+    "joined": "You are now part of the **{{guildName}}** guild.",
+    "errors": {
+      "full": "This guild is full.",
+      "minScore": "This guild requires at least {{minScore, number}} points.",
+      "closed": "This guild is no longer recruiting.",
+      "notFound": "This guild no longer exists.",
+      "alreadyInGuild": "You are already part of a guild.",
+      "onIsland": "You can't join a guild from the mysterious island or the boat that leads there."
+    }
+  },
   "help": {
     "aliasFieldTitle": "Alias",
     "aliasesFieldTitle": "Aliases",
@@ -522,6 +557,12 @@
       },
       "GUILD_STORAGE": {
         "description": "Shows the contents of the guild's storage."
+      },
+      "GUILD_RECRUITMENT": {
+        "description": "Opens or closes the guild's recruitment and sets the minimum score required. Requires a recruitment office in the domain and being the guild's leader or elder."
+      },
+      "GUILD_JOIN": {
+        "description": "Shows the guilds opening their doors to you, or searches for a recruiting guild by name, so you can join it without an invitation."
       },
       "GUILD_TOP": {
         "description": "Displays guild rankings in increments of 15 guilds. Guilds are ranked according to points collected on mysterious islands."
@@ -906,7 +947,8 @@
     "noFight": "{emote:commands.report} **{{pseudo}}'s log:** {emote:pveFights.waitABit} | You make a quick getaway and find a little hiding place! The monster is waiting patiently outside...",
     "points": ":** {emote:unitValues.score} Points earned: **{{score, number}}",
     "pveEvent": "{emote:commands.report} **{{pseudo}}'s log:** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Start the fight\n{emote:pveFights.waitABit} Wait a while before starting the fight\n\n*- Use the buttons to select an action*",
-    "pveFightRefused": "{emote:commands.report} **{{pseudo}}'s log:** {emote:pveFights.waitABit} | You decide not to engage in combat for the time being, and take refuge in a nearby hiding place. You'll have to face the beast eventually, as you can find no other way out.",
+    "pveFightRefused": "{emote:commands.report} **{{pseudo}}'s log:** {emote:pveFights.waitABit} | $t(commands:report.pveFightRefusedStory)",
+    "pveFightRefusedStory": "You decide not to engage in combat for the time being, and take refuge in a nearby hiding place. You'll have to face the beast eventually, as you can find no other way out.",
     "remainingEnergyTitle": "Remaining energy:",
     "startPoint": "Start point:",
     "timeLost": "** | {emote:clocks.10} Time wasted: **{{timeLost}}",
@@ -1578,7 +1620,8 @@
           "shop": "{emote:city.guildDomain.shop} Shop Lv. {{level}} ({{cost}} {emote:unitValues.money})",
           "shelter": "{emote:city.guildDomain.shelter} Shelter Lv. {{level}} ({{cost}} {emote:unitValues.money})",
           "pantry": "{emote:city.guildDomain.pantry} Storage Lv. {{level}} ({{cost}} {emote:unitValues.money})",
-          "trainingGround": "{emote:city.guildDomain.trainingGround} Menagerie Lv. {{level}} ({{cost}} {emote:unitValues.money})"
+          "trainingGround": "{emote:city.guildDomain.trainingGround} Menagerie Lv. {{level}} ({{cost}} {emote:unitValues.money})",
+          "recruitmentOffice": "{emote:city.guildDomain.recruitmentOffice} Recruitment office Lv.{{level}} ({{cost}} {emote:unitValues.money})"
         },
         "upgradeConfirmDescription": "{emote:collectors.warning} This confirmation will improve **{{building}}** to **level {{level}}** for **{{cost}} {emote:unitValues.money}** from the Treasury.\n\nCurrent Treasury: **{{treasury}} {emote:unitValues.money}**",
         "upgradeSuccess": "{emote:messages.info} The workers have finished the work! The **{{building}}** building has been upgraded to **level {{level}}**.\n{emote:unitValues.xp} The guild gains **{{xpGained, number}}** experience points.",
@@ -1587,7 +1630,8 @@
           "shop": "Shop",
           "shelter": "Shelter",
           "pantry": "Storage",
-          "trainingGround": "Menagerie"
+          "trainingGround": "Menagerie",
+          "recruitmentOffice": "Recruitment office"
         },
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} The notary carefully examines your guild's records and nods with satisfaction. He informs you that the city is currently offering free installation of guild domains to encourage the development of the region. He gives you time to think and awaits your decision.",
         "notaryRelocateDescription": "{emote:city.guildDomainNotary} The notary carefully examines your guild's records and reviews the treasury's finances. After thoroughly analyzing your situation, he informs you that relocating the domain to this city will cost **{{cost}} {emote:unitValues.money}** from the guild treasury. He gives you time to consider your decision.\n\nCurrent Treasury: **{{treasury}} {emote:unitValues.money}**",
@@ -1606,7 +1650,8 @@
           "shop": "Buy",
           "shelter": "Visit",
           "pantry": "Inspect",
-          "trainingGround": "Observe"
+          "trainingGround": "Observe",
+          "recruitmentOffice": "Consult"
         },
         "backToDomain": "Back to domain",
         "buildingSummary": {
@@ -1619,6 +1664,10 @@
           "trainingGround": {
             "inactive": "The enclosure is abandoned. Pets cannot train there.",
             "active": "Pets train every day and gain **+{{love}}** {emote:expedition.love} per day."
+          },
+          "recruitmentOffice": {
+            "locked": "A blank notice board is waiting for the guild's call to be posted.",
+            "built": "A town crier makes the guild known to all adventurers in search of a banner."
           }
         },
         "subMenus": {
@@ -1669,6 +1718,12 @@
             "title": "{emote:city.guildDomain.trainingGround} Menagerie",
             "descriptionInactive": "{emote:city.guildDomain.trainingGround} The menagerie is a vast enclosed space with shaky palisades and rancid straw. The water troughs are dry and the agility courses are covered in moss. Pets cannot practice under these conditions.",
             "descriptionActive": "{emote:city.guildDomain.trainingGround} A former royal trainer oversees the daily exercises of pets, between wooden obstacle routes and stuffed targets. The air is filled with enthusiastic cries and winged beats.\n\nShelter pets gain **+{{love}}** {emote:expedition.love} love points per day."
+          },
+          "recruitmentOffice": {
+            "title": "{emote:city.guildDomain.recruitmentOffice} Recruitment office",
+            "descriptionLocked": "{emote:city.guildDomain.recruitmentOffice} An empty stall overlooks the square. Once fitted out, it will allow the leader or the elder to make the guild known to all adventurers in search of a banner.",
+            "descriptionOpen": "{emote:city.guildDomain.recruitmentOffice} A town crier announces on the square that the guild is welcoming new members. Any adventurer with at least **{{minScore, number}}** {emote:unitValues.score} can join it with {command:guildjoin}.\n\n{emote:messages.info} The leader or the elder manages recruitment with {command:guildrecruitment}.",
+            "descriptionClosed": "{emote:city.guildDomain.recruitmentOffice} The town crier is resting: the guild isn't recruiting right now.\n\n{emote:messages.info} The leader or the elder can open recruitment with {command:guildrecruitment}."
           }
         }
       },
@@ -3445,14 +3500,16 @@
     "switchPlaceholder": "Choose a pet to exchange places with {{pet}}",
     "selectMenuPetDetails": "{{rarity}} | {{sex}} | {{loveLevel}}",
     "feistyError": "You can't transfer a feisty pet.",
-    "petOnExpedition": "Your pet is currently on an expedition and cannot be transferred."
+    "petOnExpedition": "Your pet is currently on an expedition and cannot be transferred.",
+    "probationNote": "\n\nYou joined the guild recently: you can withdraw or exchange a pet from the shelter {{time}}.",
+    "probationError": "You joined the guild recently: you can withdraw or exchange a pet from the shelter {{time}}."
   },
   "petFeed": {
     "noPet": "You don't have any pets!",
     "petOnExpedition": "Your pet is currently on an expedition and cannot be fed.",
     "noMoney": "You don't have enough money to make this purchase...",
     "notHungry": "It seems that **{{pet}}** is not hungry...",
-    "guildStorageEmpty": "Your guild's food storage is empty. Restock your guild in town with {command:report}.",
+    "guildStorageEmpty": "Your guild's food storage is empty. Restock your guild in town from {command:report}.",
     "situationChanged": "Your pet changed while you were feeding it. Please try again.",
     "cancelled": "Feeding canceled!",
     "resultTitle": "{{pseudo}}, dinner is served!",

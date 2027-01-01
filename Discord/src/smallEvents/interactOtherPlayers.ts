@@ -120,7 +120,7 @@ export async function handleOtherInteractions(interaction: CrowniclesInteraction
 						level: data.level,
 						class: DisplayUtils.getClassDisplay(data.classId, lng),
 						classPlural: DisplayUtils.getClassDisplay(data.classId, lng, true),
-						advice: StringUtils.getRandomTranslation("advices:advices", lng),
+						advice: StringUtils.getRandomAdvice(lng),
 						petEmote: hasPetInfo ? DisplayUtils.getPetIcon(data.petId!, data.petSex!) : "",
 						petName: hasPetInfo ? DisplayUtils.getPetNicknameOrTypeName(data.petName ?? null, data.petId!, data.petSex!, lng) : "",
 						guildName: data.guildName,

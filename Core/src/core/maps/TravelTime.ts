@@ -76,6 +76,7 @@ export abstract class TravelTime {
 		effectDuration: Millisecond;
 		effectRemainingTime: Millisecond;
 		playerTravelledTime: Millisecond;
+		lastStopTime: Millisecond;
 		nextSmallEventTime: Millisecond;
 	}> {
 		const data = this.getTravelDataSimplified(player, date);
@@ -84,11 +85,12 @@ export abstract class TravelTime {
 		const timeBetweenSmallEvents = Maps.isOnPveIsland(player) ? PVEConstants.TIME_BETWEEN_SMALL_EVENTS : Constants.REPORT.TIME_BETWEEN_MINI_EVENTS;
 
 		// The next small event in 9min45 after the last thing that happened between the last start of the travel, small event (if there's one since the start of the travel) and end of alteration
-		const nextSmallEventTime = asMilliseconds(Math.max(
+		const lastStopTime = asMilliseconds(Math.max(
 			data.travelStartTime,
 			lastSmallEvent ? lastSmallEvent.time : -1,
 			data.effectEndTime
-		) + timeBetweenSmallEvents);
+		));
+		const nextSmallEventTime = asMilliseconds(lastStopTime + timeBetweenSmallEvents);
 
 		return {
 			travelStartTime: data.travelStartTime,
@@ -98,6 +100,7 @@ export abstract class TravelTime {
 			effectDuration: data.effectDuration,
 			effectRemainingTime: data.effectRemainingTime,
 			playerTravelledTime: data.playerTravelledTime,
+			lastStopTime,
 			nextSmallEventTime
 		};
 	}
@@ -407,10 +410,12 @@ export abstract class TravelTime {
 	}
 
 	/**
-	 * Calculates a score based on the time traveled and the small events done during the trip.
-	 * Used when a player boards a boat (joinBoat command or goToPVEIsland small event).
+	 * What the trip a player leaves for the boat is rewarded on: its time, and the small events met on the way
+	 * @param player
 	 */
-	static async joinBoatScore(player: Player): Promise<number> {
+	private static async joinBoatEarnings(player: Player): Promise<{
+		rewardedTime: Millisecond; scoreFromSmallEvent: number;
+	}> {
 		const travelData = TravelTime.getTravelDataSimplified(player, new Date());
 		const timeTravelled = travelData.playerTravelledTime;
 
@@ -429,6 +434,30 @@ export abstract class TravelTime {
 		if (adjustedTravelTime > maxTravelTime) {
 			adjustedTravelTime = maxTravelTime;
 		}
-		return TravelTime.timeTravelledToScore(adjustedTravelTime) + scoreFromSmallEvent;
+		return {
+			rewardedTime: adjustedTravelTime, scoreFromSmallEvent
+		};
+	}
+
+	/**
+	 * Calculates a score based on the time traveled and the small events done during the trip.
+	 * Used when a player boards a boat (joinBoat command or goToPVEIsland small event).
+	 */
+	static async joinBoatScore(player: Player): Promise<number> {
+		const {
+			rewardedTime, scoreFromSmallEvent
+		} = await TravelTime.joinBoatEarnings(player);
+		return TravelTime.timeTravelledToScore(rewardedTime) + scoreFromSmallEvent;
+	}
+
+	/**
+	 * The least `joinBoatScore` can give now, its bonus being drawn at random: it only grows while the player hesitates
+	 * @param player
+	 */
+	static async guaranteedJoinBoatScore(player: Player): Promise<number> {
+		const {
+			rewardedTime, scoreFromSmallEvent
+		} = await TravelTime.joinBoatEarnings(player);
+		return Math.floor(millisecondsToMinutes(rewardedTime)) + scoreFromSmallEvent;
 	}
 }

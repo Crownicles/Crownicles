@@ -3,10 +3,13 @@ import { FightAffectedStats } from "./FightAffection";
 export type FightFighterSnapshot = {
 	keycloakId?: string;
 	monsterId?: string;
+	classId?: number;
+	level?: number;
 
 	glory?: number;
 	stats: {
 		power: number;
+		maxEnergy?: number;
 		attack: number;
 		defense: number;
 		speed: number;
@@ -17,4 +20,12 @@ export type FightFighterSnapshot = {
 
 	/** Stats modified by the affection of the fighter during the whole fight. */
 	affectedStats?: FightAffectedStats;
+};
+
+export type FightStatusSnapshot = {
+	fightId: string;
+	numberOfTurn: number;
+	maxNumberOfTurn: number;
+	activeFighter: FightFighterSnapshot;
+	defendingFighter: FightFighterSnapshot;
 };

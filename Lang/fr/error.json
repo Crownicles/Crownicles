@@ -1,7 +1,7 @@
 {
   "anotherPlayerBlocked": "Vous ne pouvez pas effectuer cela car {{username}} a une action en attente ({{reasons}}) !",
   "blockedContext": {
-    "acceptItem": "choix de garder un objet ou non",
+    "acceptItem": "choix de garder un équipement ou non",
     "cartSmallEvent": "choix de monter dans la charrette ou non",
     "chiefGuildLeave": "passation de pouvoir",
     "chooseDestination": "choix de la destination",
@@ -40,8 +40,8 @@
     "reportBuyHeal": "confirmation d'achat de soin",
     "gardenCommand": "consultation du jardin",
     "selectQuantity": "sélection d'une quantité",
-    "sell": "vente d'un objet",
-    "sellConfirm": "confirmation de la vente d'un objet",
+    "sell": "vente d'un équipement",
+    "sellConfirm": "confirmation de la vente d'un équipement",
     "shop": "choix dans le magasin",
     "shopConfirmation": "confirmation du choix dans le magasin",
     "skipMission": "passage d'une mission",
@@ -198,11 +198,11 @@
       "other": "{{pseudo}} est actuellement égaré !"
     },
     "notStartedHint": {
-      "self": "Utilisez la commande {command:report} pour commencer votre aventure !",
+      "self": "Utilisez {command:report} pour commencer votre aventure !",
       "other": "Impossible d'effectuer cette action."
     },
     "deadHint": {
-      "self": "Vous pouvez revivre en utilisant la commande {command:respawn} pour pouvoir continuer à jouer.",
+      "self": "Vous pouvez revivre grâce à {command:respawn} pour pouvoir continuer à jouer.",
       "other": "Impossible d'effectuer cette action."
     },
     "soaked": {

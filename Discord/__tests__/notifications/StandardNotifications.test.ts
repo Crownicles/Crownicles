@@ -37,6 +37,7 @@ vi.mock("../../src/bot/CrowniclesShard", () => ({
 }));
 vi.mock("../../../Lib/src/keycloak/KeycloakUtils", () => ({
 	KeycloakUtils: {
+		getUserLanguage: () => "fr",
 		getUserByKeycloakId: async () => ({
 			payload: { user: { attributes: { discordId: ["123"], language: ["fr"] } } }
 		})

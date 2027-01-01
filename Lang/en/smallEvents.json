@@ -125,18 +125,18 @@
       "An island is made up of a finite number of locations. Once you've visited the last place, you'll be taken back to the main continent",
       "The mysterious island changes every week",
       "When fighting a monster, if the maximum number of turns is exceeded, the monster will quickly become very powerful",
-      "If a member of your guild wants to join you on the boat, they can run {command:joinboat}",
+      "If a member of your guild wants to join you on the boat, they can do so from {command:joinboat}",
       "The actions available when fighting animals depend on your stats, your items, your pets, etc.",
       "The island's hostility won't go easy on you when it comes to mishaps. But if several of you go with members of your guild, you'll be much stronger together",
-      "The {command:map} command shows the map of the island",
+      "The map of the island can be seen from {command:map}",
       "You can choose to leave the island after each monster fight. If your energy is low, it's better to leave while you're still conscious",
       "Some actions, such as drinking potions, accessing the store or obtaining daily bonuses, are unavailable on the island",
       "Your level does not influence the number of guild points, but it does influence other rewards",
       "Winning against a monster further out on the island will earn you more guild points than those at the start",
       "It is said that if several members of a single guild are on the island at the same time, it is possible to combine each other's forces to perform a devastating attack",
       "Your guild members can help you fight monsters when you visit a mysterious island",
-      "You can see which members of your guild are on a mysterious island by using the command {command:guild}",
-      "The {command:guild} command lets you see the number of allies who will help you on the mysterious island",
+      "You can see which members of your guild are on a mysterious island from {command:guild}",
+      "The number of allies who will help you on the mysterious island can be seen from {command:guild}",
       "An \"ally\" is a member of your guild who is currently on the mysterious island or has recently left it"
     ]
   },
@@ -652,8 +652,8 @@
     ],
     "reward": "{emote:unitValues.money} Money: **{{money, number}}**\n{emote:unitValues.xp} XP: **{{xp, number}}**\n{emote:unitValues.score} Points: **The number of points will depend on your final ranking.**\n{emote:rewards.item} A random piece of equipment.",
     "endMessage": "\n\n{emote:commands.report} \"To the adventurer belonging to the {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) who finds this text: **if you keep your glory until the end of the season**, you will be able to win these rewards:\n\n{{rewards}}\"\n\nYou get back on your way, glad that you will be able to collect your bonus {{time}}.",
-    "notEnoughFight": "\n\n{emote:commands.report} \"To the adventurer belonging to the {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) who finds this text: **if you complete a few fights using the {command:fight} command**, you will be able to win these rewards:\n\n{{rewards}}\"\n\nYou quickly get back on your way, fearing you will not manage to fight enough players before the season ends {{time}}.",
-    "rewardToday": "\n\n{emote:commands.report} \"**League rewards are available!** Collect your reward before the end of the week using the {command:leaguebonus} command!\"\n\nYou resume your journey, looking forward to collecting your bonus."
+    "notEnoughFight": "\n\n{emote:commands.report} \"To the adventurer belonging to the {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) who finds this text: **if you complete a few fights from {command:fight}**, you will be able to win these rewards:\n\n{{rewards}}\"\n\nYou quickly get back on your way, fearing you will not manage to fight enough players before the season ends {{time}}.",
+    "rewardToday": "\n\n{emote:commands.report} \"**League rewards are available!** Collect your reward before the end of the week from {command:leaguebonus}!\"\n\nYou resume your journey, looking forward to collecting your bonus."
   },
   "winGuildXP": {
     "stories": [

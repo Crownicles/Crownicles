@@ -94,6 +94,7 @@ describe("buildRoyalBlacksmithData", () => {
 		expect(await buildRoyalBlacksmithData([weapon(TARGET - 1)], ALL_MATERIALS, player)).toEqual({
 			status: "not_worthy",
 			playerLevel: WORTHY_LEVEL - 1,
+			requiredPlayerLevel: WORTHY_LEVEL,
 			upgradeableItems: [],
 			playerMoney: 1234,
 			playerGems: RARE_GEM_COST
@@ -135,6 +136,16 @@ describe("buildRoyalBlacksmithData", () => {
 		]);
 	});
 
+	it("announces the values the item really has once raised to the target level", async () => {
+		const player = makeCityPlayer(RARE_ROYAL_UPGRADE_PRICE, WORTHY_LEVEL);
+		const slot = weapon(TARGET - 1);
+		const [item] = (await buildRoyalBlacksmithData([slot], ALL_MATERIALS, player)).upgradeableItems;
+		slot.itemLevel = TARGET;
+
+		expect(item.nextDetails).toEqual(slot.itemWithDetails(player));
+		expect(item.nextDetails!.attack.upgradeValue).toBeGreaterThan(item.details.attack.upgradeValue);
+	});
+
 	it("refuses the upgrade when one coin or one gem is missing", async () => {
 		const [poor] = (await buildRoyalBlacksmithData([weapon(TARGET - 1)], ALL_MATERIALS, makeCityPlayer(RARE_ROYAL_UPGRADE_PRICE - 1, WORTHY_LEVEL))).upgradeableItems;
 		givePlayerGems(RARE_GEM_COST - 1);
@@ -166,7 +177,7 @@ describe("buildRoyalBlacksmithData", () => {
 		const data = await buildRoyalBlacksmithData([weapon(TARGET), armor(TARGET)], ALL_MATERIALS, makeCityPlayer(7, WORTHY_LEVEL));
 
 		expect(data).toEqual({
-			status: "all_maxed", playerLevel: WORTHY_LEVEL, upgradeableItems: [], playerMoney: 7, playerGems: RARE_GEM_COST
+			status: "all_maxed", playerLevel: WORTHY_LEVEL, requiredPlayerLevel: WORTHY_LEVEL, upgradeableItems: [], playerMoney: 7, playerGems: RARE_GEM_COST
 		});
 	});
 
@@ -176,7 +187,7 @@ describe("buildRoyalBlacksmithData", () => {
 
 		for (const data of [mixed, empty]) {
 			expect(data).toEqual({
-				status: "items_too_low", playerLevel: WORTHY_LEVEL, upgradeableItems: [], playerMoney: 7, playerGems: RARE_GEM_COST
+				status: "items_too_low", playerLevel: WORTHY_LEVEL, requiredPlayerLevel: WORTHY_LEVEL, upgradeableItems: [], playerMoney: 7, playerGems: RARE_GEM_COST
 			});
 		}
 	});

@@ -1,20 +1,37 @@
 /**
- * The first campaign missions, which teach a newcomer the game in the order they meet it.
- * A Core test keeps this list equal to the first missions of the campaign.
+ * The first campaign missions, which teach a newcomer the game in the order they meet it, grouped by the trials the
+ * mobile app shows. A Core test keeps this list equal to the first missions of the campaign.
  */
-export const ONBOARDING_MISSIONS = [
-	"commandMission",
-	"spendTokens",
-	"earnMoney",
-	"findOrBuyItem",
-	"drinkPotion",
-	"commandMap",
-	"commandHelp",
-	"visitCityNpc",
-	"chooseClass"
+export const ONBOARDING_TRIALS = [
+	{
+		id: "audience",
+		missions: [
+			"commandMission",
+			"spendTokens",
+			"earnMoney"
+		]
+	},
+	{
+		id: "road",
+		missions: [
+			"findOrBuyItem",
+			"drinkPotion",
+			"commandMap",
+			"commandHelp",
+			"visitCityNpc"
+		]
+	},
+	{
+		id: "path",
+		missions: ["chooseClass"]
+	}
 ] as const;
 
-export type OnboardingMissionId = typeof ONBOARDING_MISSIONS[number];
+export type OnboardingTrial = typeof ONBOARDING_TRIALS[number];
+export type OnboardingTrialId = OnboardingTrial["id"];
+export type OnboardingMissionId = OnboardingTrial["missions"][number];
+
+export const ONBOARDING_MISSIONS: readonly OnboardingMissionId[] = ONBOARDING_TRIALS.flatMap(trial => [...trial.missions]);
 
 /**
  * Hours each royal letter waits after the previous one (the first after the report that starts the count):

@@ -15,4 +15,14 @@ export class SmallEventCartPacket extends SmallEventPacket {
 	};
 
 	pointsWon!: number;
+
+	/**
+	 * What the ride cost, once it is done
+	 */
+	price?: number;
+
+	/**
+	 * Where the cart left the player, unless their affection keeps them from knowing it
+	 */
+	arrivalMapId?: number;
 }

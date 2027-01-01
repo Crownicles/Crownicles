@@ -77,6 +77,7 @@ interface TravelSummaryData {
 	arriveTime: number;
 	effectEndTime: number | null;
 	effectDuration: number;
+	lastStopTime: number;
 	nextSmallEventTime: number;
 	lastSmallEventId: string | null;
 	isOnBoat: boolean;
@@ -95,6 +96,7 @@ async function buildTravelSummaryData(player: Player, date: Date, effectId: stri
 		arriveTime: timeData.travelEndTime,
 		effectEndTime: effectId ? timeData.effectEndTime : null,
 		effectDuration: timeData.effectDuration,
+		lastStopTime: timeData.lastStopTime,
 		nextSmallEventTime: timeData.nextSmallEventTime,
 		lastSmallEventId: lastMiniEvent ? lastMiniEvent.eventType : null,
 		isOnBoat: Maps.isOnBoat(player)
@@ -210,14 +212,13 @@ function isStationaryInCity(player: Player): boolean {
 }
 
 /**
- * Send the location where the player is currently staying on the road
+ * Build the location where the player is currently staying on the road
  */
-export async function sendTravelPath(
+export async function buildTravelSummary(
 	player: Player,
-	response: CrowniclesPacket[],
 	date: Date,
 	effectId: string | null
-): Promise<void> {
+): Promise<CommandReportTravelSummaryRes> {
 	const timeData = await TravelTime.getTravelData(player, date);
 	const showEnergy = Maps.isOnPveIsland(player) || Maps.isOnBoat(player);
 	const playerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
@@ -230,7 +231,7 @@ export async function sendTravelPath(
 	const tokenCostResult = calculateTokenCost(effectId ?? Effect.NO_EFFECT.id, timeData.effectRemainingTime);
 	const onboardingMission = currentOnboardingMission(await PlayerMissionsInfos.getOfPlayer(player.id));
 
-	response.push(makePacket(CommandReportTravelSummaryRes, {
+	return makePacket(CommandReportTravelSummaryRes, {
 		effect: travelSummaryData.effect ?? undefined,
 		startTime: travelSummaryData.startTime,
 		arriveTime: travelSummaryData.arriveTime,
@@ -242,6 +243,7 @@ export async function sendTravelPath(
 			id: endMap?.id ?? 0,
 			type: endMap?.type ?? ""
 		},
+		lastStopTime: travelSummaryData.lastStopTime,
 		nextStopTime: travelSummaryData.nextSmallEventTime,
 		lastSmallEventId: travelSummaryData.lastSmallEventId ?? undefined,
 		startMap: {
@@ -256,7 +258,16 @@ export async function sendTravelPath(
 		isInCity: isStationaryInCity(player),
 		...await buildDeathThreatData(player, date),
 		...onboardingMission ? { onboardingMission } : {}
-	}));
+	});
+}
+
+export async function sendTravelPath(
+	player: Player,
+	response: CrowniclesPacket[],
+	date: Date,
+	effectId: string | null
+): Promise<void> {
+	response.push(await buildTravelSummary(player, date, effectId));
 }
 
 /**

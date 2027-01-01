@@ -125,18 +125,18 @@
       "Sebuah pulau terdiri dari sejumlah tempat yang terbatas. Setelah tempat terakhir dikunjungi, kamu akan dibawa kembali ke benua utama",
       "Pulau misterius berubah setiap minggu",
       "Dalam pertarungan melawan monster, jika batas giliran terlampaui, monster akan cepat menjadi sangat kuat",
-      "Kalau anggota guild-mu ingin menyusulmu di kapal, ia bisa menjalankan {command:joinboat}",
+      "Kalau anggota guild-mu ingin menyusulmu di kapal, ia bisa melakukannya lewat {command:joinboat}",
       "Aksi yang tersedia saat bertarung melawan hewan bergantung pada statistik, item, peliharaanmu, dan sebagainya",
       "Keganasan pulau tidak akan memberimu ampun soal kejadian tak terduga. Tapi kalau pergi ramai-ramai bersama anggota guild-mu, kalian akan jauh lebih kuat",
-      "Perintah {command:map} menampilkan peta pulau",
+      "Peta pulau bisa dilihat lewat {command:map}",
       "Kamu bisa memilih meninggalkan pulau setelah setiap pertarungan melawan monster. Kalau energimu rendah, lebih baik pergi selagi masih sadar",
       "Beberapa aksi seperti minum ramuan, membuka toko, atau mengambil bonus harian tidak tersedia di pulau",
       "Levelmu tidak memengaruhi jumlah poin guild, tapi memengaruhi hadiah lainnya",
       "Menang melawan monster yang lebih jauh di dalam pulau memberi lebih banyak poin guild daripada yang di awal",
       "Konon, jika beberapa anggota dari satu guild berada di pulau pada saat yang sama, kekuatan mereka bisa digabungkan untuk melancarkan serangan dahsyat",
       "Anggota guild-mu bisa membantumu melawan monster saat kamu pergi ke pulau misterius",
-      "Kamu bisa melihat anggota guild-mu yang berada di pulau misterius dengan perintah {command:guild}",
-      "Perintah {command:guild} menampilkan jumlah sekutu yang akan membantumu di pulau misterius",
+      "Kamu bisa melihat anggota guild-mu yang berada di pulau misterius lewat {command:guild}",
+      "Jumlah sekutu yang akan membantumu di pulau misterius bisa dilihat lewat {command:guild}",
       "\"Sekutu\" adalah anggota guild-mu yang sedang berada di pulau misterius atau belum lama meninggalkannya"
     ]
   },
@@ -652,8 +652,8 @@
     ],
     "reward": "{emote:unitValues.money} Uang: **{{money, number}}**\n{emote:unitValues.xp} XP: **{{xp, number}}**\n{emote:unitValues.score} Poin: **Jumlah poin tergantung pada peringkat akhirmu.**\n{emote:rewards.item} Satu perlengkapan acak.",
     "endMessage": "\n\n{emote:commands.report} \"Kepada petualang dari {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) yang menemukan tulisan ini, **jika kamu mempertahankan kejayaanmu sampai akhir musim**, kamu bisa memenangkan hadiah berikut:\n\n{{rewards}}\"\n\nKamu melanjutkan perjalanan dengan gembira karena bisa mengambil bonusmu {{time}}.",
-    "notEnoughFight": "\n\n{emote:commands.report} \"Kepada petualang dari {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) yang menemukan tulisan ini, **jika kamu menjalani beberapa pertarungan dengan perintah {command:fight}**, kamu bisa memenangkan hadiah berikut:\n\n{{rewards}}\"\n\nKamu segera melanjutkan perjalanan, khawatir tidak sempat melawan cukup banyak pemain sebelum musim berakhir {{time}}.",
-    "rewardToday": "\n\n{emote:commands.report} \"**Hadiah liga sudah tersedia!** Ambil hadiahmu sebelum akhir pekan dengan perintah {command:leaguebonus}!\"\n\nKamu melanjutkan perjalanan dengan gembira karena bisa mengambil bonusmu."
+    "notEnoughFight": "\n\n{emote:commands.report} \"Kepada petualang dari {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) yang menemukan tulisan ini, **jika kamu menjalani beberapa pertarungan lewat {command:fight}**, kamu bisa memenangkan hadiah berikut:\n\n{{rewards}}\"\n\nKamu segera melanjutkan perjalanan, khawatir tidak sempat melawan cukup banyak pemain sebelum musim berakhir {{time}}.",
+    "rewardToday": "\n\n{emote:commands.report} \"**Hadiah liga sudah tersedia!** Ambil hadiahmu sebelum akhir pekan lewat {command:leaguebonus}!\"\n\nKamu melanjutkan perjalanan dengan gembira karena bisa mengambil bonusmu."
   },
   "winGuildXP": {
     "stories": [

@@ -14,9 +14,14 @@ export class ReactionCollectorChooseDestinationReaction extends ReactionCollecto
 	tripDuration?: number;
 
 	/**
-	 * Biomes of the destination: once there, the pet can explore each of them in expedition
+	 * Biomes of the destination: once there, the pet can explore each of them in expedition, where expeditions are allowed
 	 */
 	biomes!: readonly Biome[];
+
+	/**
+	 * Whether the pet can leave in expedition on the way there: the PVE island allows none
+	 */
+	allowsExpeditions?: boolean;
 }
 
 /**

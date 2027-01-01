@@ -99,6 +99,10 @@ async function runCartEndCallbackUnderLock(
 				amount: destination.price, response, reason: NumberChangeReason.SMALL_EVENT
 			});
 			player.mapLinkId = newMapLink.id;
+			packet.price = destination.price;
+			if (!destination.hiddenByAffection) {
+				packet.arrivalMapId = newMapLink.endMap;
+			}
 		}
 		response.push(makePacket(SmallEventCartPacket, packet));
 	}

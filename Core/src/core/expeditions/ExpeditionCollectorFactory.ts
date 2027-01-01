@@ -88,6 +88,7 @@ export interface ExpeditionChoiceParams {
 	petEntity: PetEntity;
 	expeditions: ExpeditionData[];
 	guildInfo: GuildFoodInfo;
+	cancellationLoveLost: number;
 	context: PacketContext;
 }
 
@@ -234,14 +235,15 @@ export function createInProgressExpeditionCollector(data: ExpeditionCollectorDat
  */
 export function createExpeditionChoiceCollector(params: ExpeditionChoiceParams): CrowniclesPacket {
 	const {
-		petEntity, expeditions, guildInfo, context
+		petEntity, expeditions, guildInfo, cancellationLoveLost, context
 	} = params;
 
 	const collector = new ReactionCollectorPetExpeditionChoice({
 		...extractPetCollectorInfo(petEntity),
 		expeditions: convertToExpeditionOptionData(expeditions, petEntity),
 		hasGuild: guildInfo.hasGuild,
-		guildFoodAmount: guildInfo.guildFoodAmount
+		guildFoodAmount: guildInfo.guildFoodAmount,
+		cancellationLoveLost
 	});
 
 	const endCallback: EndCallback = async (collectorInstance: ReactionCollectorInstance, resp: CrowniclesPacket[]): Promise<void> => {

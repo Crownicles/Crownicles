@@ -28,10 +28,10 @@ import { MissionsController } from "../../core/missions/MissionsController";
 import { crowniclesInstance } from "../../app";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
 import { ClassConstants } from "../../../../Lib/src/constants/ClassConstants";
+import { withLockedPlayerAndMissionsSafe } from "../../core/utils/withLockedPlayerAndMissionsSafe";
 import {
 	CLASS_CHOICE_MISSION, classChangeCooldownUntil
 } from "./ClassChangeCooldown";
-import { withLockedPlayerAndMissionsSafe } from "../../core/utils/withLockedPlayerAndMissionsSafe";
 import { getAiPersonalities } from "../../core/fights/AiBehaviorController";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 

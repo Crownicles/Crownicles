@@ -27,7 +27,7 @@ jobs:
         fi
 
         # Extract advice strings from the local JSON file
-        advices_list=$(jq -r '.advices[]' "$advices_json_path")
+        advices_list=$(jq -r '.advices[], .botAdvices[]' "$advices_json_path")
 
         # Get a random advice
         random_advice=$(echo "$advices_list" | shuf -n 1)

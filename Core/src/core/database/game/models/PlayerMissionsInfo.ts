@@ -62,6 +62,12 @@ export class PlayerMissionsInfo extends Model {
 	/** Number of the last letter whose arrival was notified to the player, so that a letter is announced once. */
 	declare royalLettersNotified: number;
 
+	/** Bitmask of what the app has already shown this character, see `APP_STATE_FLAGS`. */
+	declare appSeen: number;
+
+	/** JSON list of the rewards told to the app and not seen there yet. */
+	declare pendingReveals: string | null;
+
 	declare updatedAt: Date;
 
 	declare createdAt: Date;
@@ -201,6 +207,16 @@ export function initModel(sequelize: Sequelize): void {
 		royalLettersNotified: {
 			type: DataTypes.INTEGER,
 			defaultValue: 0
+		},
+		appSeen: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			allowNull: false,
+			defaultValue: 0
+		},
+		pendingReveals: {
+			type: DataTypes.TEXT,
+			allowNull: true,
+			defaultValue: null
 		},
 		updatedAt: {
 			type: DataTypes.DATE,

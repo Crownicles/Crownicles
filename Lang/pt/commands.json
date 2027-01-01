@@ -446,6 +446,41 @@
     "noGuild": "Parece que você não faz mais parte de uma guilda.",
     "notAnElder": "Você não tem mais as permissões necessárias para usar este comando."
   },
+  "guildRecruitment": {
+    "title": "Recrutamento da guilda",
+    "statusOpen": "{emote:city.guildDomain.recruitmentOffice} O recrutamento está **aberto**: qualquer aventureiro com pelo menos **{{minScore, number}}** {emote:unitValues.score} pode entrar na guilda com {command:guildjoin}.",
+    "statusClosed": "{emote:city.guildDomain.recruitmentOffice} O recrutamento está **fechado**: a guilda não aparece para os aventureiros em busca de um estandarte.",
+    "updated": "{emote:messages.info} O pregoeiro recebeu suas novas instruções.",
+    "howToChange": "{emote:messages.info} Informe um estado ou uma pontuação mínima com {command:guildrecruitment} para alterar o recrutamento.",
+    "errors": {
+      "noOffice": "A guilda precisa primeiro construir um escritório de recrutamento no domínio dela.",
+      "invalidMinScore": "Esta pontuação mínima não faz parte das opções propostas."
+    }
+  },
+  "guildJoin": {
+    "title": "Guildas recrutando",
+    "suggestionIntro": "Estas são as guildas que abrem as portas para você, começando pelas mais adequadas aos seus **{{score, number}}** {emote:unitValues.score}.",
+    "searchIntro": "Guildas que estão recrutando e cujo nome contém **{{search}}**:",
+    "noSuggestion": "No momento, nenhuma guilda está recrutando aventureiros do seu calibre. Volte mais tarde ou procure uma guilda pelo nome.",
+    "noMatch": "Nenhuma guilda que esteja recrutando tem um nome que contenha **{{search}}**.",
+    "guildLine": "**{{name}}** · Nív. {{level}} · {{members}}/{{maxMembers}} membros · mínimo {{minScore, number}} {emote:unitValues.score}",
+    "blockers": {
+      "full": "{emote:collectors.refuse} A guilda está cheia.",
+      "minScore": "{emote:collectors.refuse} Sua pontuação ainda é baixa demais."
+    },
+    "placeholder": "Escolher a guilda em que você quer entrar",
+    "optionDescription": "Nív. {{level}} · {{members}}/{{maxMembers}} membros",
+    "joinedTitle": "Boas-vindas à guilda!",
+    "joined": "Agora você faz parte da guilda **{{guildName}}**.",
+    "errors": {
+      "full": "Esta guilda está cheia.",
+      "minScore": "Esta guilda exige pelo menos {{minScore, number}} pontos.",
+      "closed": "Esta guilda não está mais recrutando.",
+      "notFound": "Esta guilda não existe mais.",
+      "alreadyInGuild": "Você já faz parte de uma guilda.",
+      "onIsland": "Não é possível entrar em uma guilda estando na ilha misteriosa ou no barco que leva até ela."
+    }
+  },
   "help": {
     "aliasFieldTitle": "Atalho",
     "aliasesFieldTitle": "Atalhos",
@@ -522,6 +557,12 @@
       },
       "GUILD_STORAGE": {
         "description": "Mostra o conteúdo do armazém da guilda."
+      },
+      "GUILD_RECRUITMENT": {
+        "description": "Abre ou fecha o recrutamento da guilda e define a pontuação mínima exigida. Requer um escritório de recrutamento no domínio e ser líder ou ancião da guilda."
+      },
+      "GUILD_JOIN": {
+        "description": "Mostra as guildas que abrem as portas para você, ou procura pelo nome uma guilda que esteja recrutando, para entrar nela sem convite."
       },
       "GUILD_TOP": {
         "description": "Mostra a classificação das guildas, em faixas de 15 guildas. As guildas são classificadas de acordo com os pontos coletados nas ilhas misteriosas."
@@ -906,7 +947,8 @@
     "noFight": "{emote:commands.report} **Diário de {{pseudo}}:** {emote:pveFights.waitABit} | Você foge depressa e encontra um pequeno esconderijo! O monstro espera pacientemente por você lá fora...",
     "points": ":** {emote:unitValues.score} Pontos ganhos: **{{score, number}}",
     "pveEvent": "{emote:commands.report} **Diário de {{pseudo}}:** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Começar o combate\n{emote:pveFights.waitABit} Esperar um pouco antes de começar o combate\n\n*- Use os botões para realizar uma ação*",
-    "pveFightRefused": "{emote:commands.report} **Diário de {{pseudo}}:** {emote:pveFights.waitABit} | Você decide não entrar em combate por enquanto e vai se refugiar em um esconderijo ali perto. No fim, será preciso enfrentar a fera, pois você não encontra outra saída.",
+    "pveFightRefused": "{emote:commands.report} **Diário de {{pseudo}}:** {emote:pveFights.waitABit} | $t(commands:report.pveFightRefusedStory)",
+    "pveFightRefusedStory": "Você decide não entrar em combate por enquanto e vai se refugiar em um esconderijo ali perto. No fim, será preciso enfrentar a fera, pois você não encontra outra saída.",
     "remainingEnergyTitle": "Energia restante:",
     "startPoint": "Ponto de partida:",
     "timeLost": "** | {emote:clocks.10} Tempo perdido: **{{timeLost}}",
@@ -1578,7 +1620,8 @@
           "shop": "{emote:city.guildDomain.shop} Loja Nív.{{level}} ({{cost}} {emote:unitValues.money})",
           "shelter": "{emote:city.guildDomain.shelter} Abrigo Nív.{{level}} ({{cost}} {emote:unitValues.money})",
           "pantry": "{emote:city.guildDomain.pantry} Armazém Nív.{{level}} ({{cost}} {emote:unitValues.money})",
-          "trainingGround": "{emote:city.guildDomain.trainingGround} Viveiro Nív.{{level}} ({{cost}} {emote:unitValues.money})"
+          "trainingGround": "{emote:city.guildDomain.trainingGround} Viveiro Nív.{{level}} ({{cost}} {emote:unitValues.money})",
+          "recruitmentOffice": "{emote:city.guildDomain.recruitmentOffice} Escritório de recrutamento Nív.{{level}} ({{cost}} {emote:unitValues.money})"
         },
         "upgradeConfirmDescription": "{emote:collectors.warning} Esta confirmação melhorará **{{building}}** para o **nível {{level}}** por **{{cost}} {emote:unitValues.money}** da tesouraria.\n\nTesouraria atual: **{{treasury}} {emote:unitValues.money}**",
         "upgradeSuccess": "{emote:messages.info} Os operários terminaram as obras! O prédio **{{building}}** foi melhorado para o **nível {{level}}**.\n{emote:unitValues.xp} A guilda ganha **{{xpGained, number}}** pontos de experiência.",
@@ -1587,7 +1630,8 @@
           "shop": "Loja",
           "shelter": "Abrigo",
           "pantry": "Armazém",
-          "trainingGround": "Viveiro"
+          "trainingGround": "Viveiro",
+          "recruitmentOffice": "Escritório de recrutamento"
         },
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} O notário examina atentamente os registros da sua guilda e acena com a cabeça, satisfeito. Ele informa que a cidade está oferecendo a instalação gratuita de domínios de guilda para incentivar o desenvolvimento da região. Ele dá um tempo para você pensar e aguarda sua decisão.",
         "notaryRelocateDescription": "{emote:city.guildDomainNotary} O notário examina atentamente os registros da sua guilda e consulta as finanças da tesouraria. Depois de analisar cuidadosamente sua situação, ele informa que a mudança do domínio para esta cidade custará **{{cost}} {emote:unitValues.money}** da tesouraria da guilda. Ele dá um tempo para você pensar na decisão.\n\nTesouraria atual: **{{treasury}} {emote:unitValues.money}**",
@@ -1606,7 +1650,8 @@
           "shop": "Comprar",
           "shelter": "Visitar",
           "pantry": "Inspecionar",
-          "trainingGround": "Observar"
+          "trainingGround": "Observar",
+          "recruitmentOffice": "Consultar"
         },
         "backToDomain": "Voltar ao domínio",
         "buildingSummary": {
@@ -1619,6 +1664,10 @@
           "trainingGround": {
             "inactive": "O cercado está abandonado. As mascotes não podem treinar ali.",
             "active": "As mascotes treinam todos os dias e ganham **+{{love}}** {emote:expedition.love} por dia."
+          },
+          "recruitmentOffice": {
+            "locked": "Um painel em branco espera que alguém afixe nele o chamado da guilda.",
+            "built": "Um pregoeiro divulga a guilda a todos os aventureiros em busca de um estandarte."
           }
         },
         "subMenus": {
@@ -1669,6 +1718,12 @@
             "title": "{emote:city.guildDomain.trainingGround} Viveiro",
             "descriptionInactive": "{emote:city.guildDomain.trainingGround} O viveiro é um vasto espaço cercado, com paliçadas bambas e palha rançosa. Os bebedouros estão secos e os percursos de agilidade, cobertos de musgo. As mascotes não podem treinar ali nessas condições.",
             "descriptionActive": "{emote:city.guildDomain.trainingGround} O viveiro fervilha de atividade. Um antigo adestrador real supervisiona os exercícios diários das mascotes, entre percursos de obstáculos de madeira e alvos acolchoados. O ar se enche de gritos entusiasmados e bater de asas.\n\nAs mascotes no abrigo ganham **+{{love}}** {emote:expedition.love} pontos de amor por dia."
+          },
+          "recruitmentOffice": {
+            "title": "{emote:city.guildDomain.recruitmentOffice} Escritório de recrutamento",
+            "descriptionLocked": "{emote:city.guildDomain.recruitmentOffice} Uma lojinha vazia dá para a praça. Depois de arrumada, ela permitirá que o líder ou o ancião divulgue a guilda a todos os aventureiros em busca de um estandarte.",
+            "descriptionOpen": "{emote:city.guildDomain.recruitmentOffice} Um pregoeiro anuncia na praça que a guilda acolhe novos membros. Qualquer aventureiro com pelo menos **{{minScore, number}}** {emote:unitValues.score} pode entrar nela com {command:guildjoin}.\n\n{emote:messages.info} O líder ou o ancião define o recrutamento com {command:guildrecruitment}.",
+            "descriptionClosed": "{emote:city.guildDomain.recruitmentOffice} O pregoeiro descansa: no momento, a guilda não está recrutando.\n\n{emote:messages.info} O líder ou o ancião pode abrir o recrutamento com {command:guildrecruitment}."
           }
         }
       },
@@ -3445,14 +3500,16 @@
     "switchPlaceholder": "Escolha uma mascote para trocar por {{pet}}",
     "selectMenuPetDetails": "{{rarity}} | {{sex}} | {{loveLevel}}",
     "feistyError": "Você não pode transferir uma mascote rabugenta.",
-    "petOnExpedition": "Sua mascote está em expedição e não pode ser transferida."
+    "petOnExpedition": "Sua mascote está em expedição e não pode ser transferida.",
+    "probationNote": "\n\nVocê entrou na guilda recentemente: poderá retirar ou trocar uma mascote do abrigo {{time}}.",
+    "probationError": "Você entrou na guilda recentemente: poderá retirar ou trocar uma mascote do abrigo {{time}}."
   },
   "petFeed": {
     "noPet": "Você não tem nenhuma mascote!",
     "petOnExpedition": "Sua mascote está em expedição e não pode ser alimentada.",
     "noMoney": "Você não tem dinheiro suficiente para fazer esta compra...",
     "notHungry": "Parece que **{{pet}}** não está com fome...",
-    "guildStorageEmpty": "O armazém de comida da sua guilda está vazio. Reabasteça sua guilda na cidade com {command:report}.",
+    "guildStorageEmpty": "O armazém de comida da sua guilda está vazio. Reabasteça sua guilda na cidade usando {command:report}.",
     "situationChanged": "Sua mascote mudou enquanto você a alimentava. Tente novamente.",
     "cancelled": "Alimentação cancelada!",
     "resultTitle": "{{pseudo}}, refeição servida!",

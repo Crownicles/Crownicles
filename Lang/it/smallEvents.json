@@ -125,18 +125,18 @@
       "Un'isola è composta da un numero finito di luoghi. Una volta visitato l'ultimo, verrete riportati sul continente principale",
       "L'isola misteriosa cambia ogni settimana",
       "Quando si combatte contro un mostro, se si supera il numero massimo di turni, il mostro diventa rapidamente molto potente",
-      "Se un membro della vostra gilda vuole raggiungervi sulla barca, può eseguire {command:joinboat}",
+      "Se un membro della vostra gilda vuole raggiungervi sulla barca, può farlo tramite {command:joinboat}",
       "Le azioni disponibili durante i combattimenti contro gli animali dipendono dalle vostre statistiche, dai vostri oggetti, dai vostri famigli, ecc.",
       "L'ostilità dell'isola non vi farà sconti in quanto a peripezie. Ma andandoci insieme ad altri membri della vostra gilda, insieme sarete molto più forti",
-      "Il comando {command:map} permette di vedere la mappa dell'isola",
+      "La mappa dell'isola è visibile tramite {command:map}",
       "Si può scegliere di lasciare l'isola dopo ogni combattimento con i mostri. Se l'energia è poca, è meglio andarsene quando si è ancora coscienti",
       "Alcune azioni, come bere una pozione, accedere al negozio o ottenere i bonus giornalieri, non sono disponibili sull'isola",
       "Il vostro livello non influisce sul numero di punti gilda, ma influisce sulle altre ricompense",
       "Vincendo contro un mostro più avanti nell'isola si otterranno più punti gilda di quelli ottenuti all'inizio",
       "Si dice che se diversi membri della stessa gilda si trovano sull'isola nello stesso momento, è possibile unire le forze di ciascuno per sferrare un attacco devastante",
       "I membri della vostra gilda possono aiutarvi a combattere i mostri quando visitate un'isola misteriosa",
-      "È possibile vedere i membri della vostra gilda che si trovano su un'isola misteriosa usando il comando {command:guild}",
-      "Il comando {command:guild} permette di vedere il numero di alleati che vi aiuteranno sull'isola misteriosa",
+      "È possibile vedere i membri della vostra gilda che si trovano su un'isola misteriosa tramite {command:guild}",
+      "Il numero di alleati che vi aiuteranno sull'isola misteriosa è visibile tramite {command:guild}",
       "Un \"alleato\" è un membro della vostra gilda che si trova attualmente sull'isola misteriosa o che l'ha lasciata di recente"
     ]
   },
@@ -652,8 +652,8 @@
     ],
     "reward": "{emote:unitValues.money} Soldi: **{{money, number}}**\n{emote:unitValues.xp} XP: **{{xp, number}}**\n{emote:unitValues.score} Punti: **Il numero di punti dipenderà dalla vostra classifica finale.**\n{emote:rewards.item} Un equipaggiamento casuale.",
     "endMessage": "\n\n{emote:commands.report} \"All'avventuriero della {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) che troverà questo testo: **se manterrete la vostra gloria fino alla fine della stagione**, potrete vincere queste ricompense:\n\n{{rewards}}\"\n\nRiprendete il cammino, rallegrandovi di poter riscuotere il vostro bonus {{time}}.",
-    "notEnoughFight": "\n\n{emote:commands.report} \"All'avventuriero della {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) che troverà questo testo: **se disputerete qualche combattimento con il comando {command:fight}**, potrete vincere queste ricompense:\n\n{{rewards}}\"\n\nRiprendete in fretta il cammino, temendo di non riuscire ad affrontare abbastanza giocatori prima della fine della stagione {{time}}.",
-    "rewardToday": "\n\n{emote:commands.report} \"**Le ricompense di lega sono disponibili!** Riscuotete la vostra ricompensa entro la fine della settimana con il comando {command:leaguebonus}!\"\n\nRiprendete il cammino, rallegrandovi di poter riscuotere il vostro bonus."
+    "notEnoughFight": "\n\n{emote:commands.report} \"All'avventuriero della {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) che troverà questo testo: **se disputerete qualche combattimento tramite {command:fight}**, potrete vincere queste ricompense:\n\n{{rewards}}\"\n\nRiprendete in fretta il cammino, temendo di non riuscire ad affrontare abbastanza giocatori prima della fine della stagione {{time}}.",
+    "rewardToday": "\n\n{emote:commands.report} \"**Le ricompense di lega sono disponibili!** Riscuotete la vostra ricompensa entro la fine della settimana tramite {command:leaguebonus}!\"\n\nRiprendete il cammino, rallegrandovi di poter riscuotere il vostro bonus."
   },
   "winGuildXP": {
     "stories": [

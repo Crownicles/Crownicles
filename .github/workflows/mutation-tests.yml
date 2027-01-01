@@ -40,6 +40,7 @@ jobs:
         with:
           path: |
             **/node_modules
+            !**/.stryker-tmp/**
           key: ${{ runner.os }}-all-deps-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-all-deps-

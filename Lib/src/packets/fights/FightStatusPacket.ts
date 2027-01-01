@@ -1,10 +1,12 @@
 import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
-import { FightFighterSnapshot } from "../../types/FightStatusSnapshot";
+import {
+	FightFighterSnapshot, FightStatusSnapshot
+} from "../../types/FightStatusSnapshot";
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandFightStatusPacket extends CrowniclesPacket {
+export class CommandFightStatusPacket extends CrowniclesPacket implements FightStatusSnapshot {
 	fightId!: string;
 
 	numberOfTurn!: number;

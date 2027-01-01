@@ -25,8 +25,22 @@ import type { Fighter } from "../../../src/core/fights/fighter/Fighter";
 
 const ownedPet = { typeId: 1 };
 
+const FIGHT_STATS = {
+	level: 20,
+	getEnergy: (): number => 100,
+	getMaxEnergy: (): number => 200,
+	getAttack: (): number => 50,
+	getDefense: (): number => 40,
+	getSpeed: (): number => 30,
+	getBreath: (): number => 2,
+	getMaxBreath: (): number => 6,
+	getRegenBreath: (): number => 2
+};
+
 function buildPlayerFighter<T extends PlayerFighter | AiPlayerFighter>(keycloakId: string, withPet: boolean, affection: FighterAffectionEffects | null = null): T {
 	return {
+		...FIGHT_STATS,
+		getDisplayedGloryPoints: (): number => 1000,
 		player: { keycloakId },
 		availableFightActions: new Map([["simpleAttack", { breath: 2 }], ["heavyAttack", { breath: 5 }]]),
 		pet: withPet ? { asOwnedPet: (): unknown => ownedPet } : undefined,
@@ -36,6 +50,7 @@ function buildPlayerFighter<T extends PlayerFighter | AiPlayerFighter>(keycloakI
 
 function buildMonsterFighter(): MonsterFighter {
 	return Object.assign(Object.create(MonsterFighter.prototype) as MonsterFighter, {
+		...FIGHT_STATS,
 		monster: { id: "goblin" },
 		availableFightActions: new Map([["bite", { breath: 1 }]]),
 		affection: null
@@ -116,7 +131,7 @@ describe("FightView.addActionToHistory", () => {
 	function historyOf(result: Parameters<FightView["addActionToHistory"]>[3]): CommandFightHistoryItemPacket {
 		const response: CommandFightHistoryItemPacket[] = [];
 		new FightView({} as PacketContext, {
-			id: "fight", isSilentMode: (): boolean => false, getOpponentOf: () => buildPlayerFighter("initiator", false)
+			id: "fight", isSilentMode: (): boolean => false, getPlayingFighter: () => null, getDefendingFighter: () => null, getOpponentOf: () => buildPlayerFighter("initiator", false)
 		} as unknown as FightController)
 			.addActionToHistory(response, buildMonsterFighter(), { id: "summonAttack" } as FightAction, result);
 		return response[0];
@@ -220,7 +235,7 @@ describe("FightView.addActionToHistory", () => {
 	it("shows the pet of a player whose action is a pet assistance, and only then", () => {
 		const response: CommandFightHistoryItemPacket[] = [];
 		const view = new FightView({} as PacketContext, {
-			id: "fight", isSilentMode: (): boolean => false, getOpponentOf: () => buildMonsterFighter()
+			id: "fight", isSilentMode: (): boolean => false, getPlayingFighter: () => null, getDefendingFighter: () => null, getOpponentOf: () => buildMonsterFighter()
 		} as unknown as FightController);
 		const player = buildPlayerFighter<PlayerFighter>("initiator", true);
 
@@ -258,19 +273,6 @@ describe("FightView affections", () => {
 		} as unknown as FightController);
 	}
 
-	function withStats<T extends object>(fighter: T): T {
-		return Object.assign(fighter, {
-			getEnergy: () => 100,
-			getAttack: () => 50,
-			getDefense: () => 40,
-			getSpeed: () => 30,
-			getBreath: () => 2,
-			getMaxBreath: () => 6,
-			getRegenBreath: () => 2,
-			getDisplayedGloryPoints: () => 1000
-		});
-	}
-
 	it("introduces the affection of each fighter doing something in the fight, the defender included", () => {
 		const response: CommandFightIntroduceFightersPacket[] = [];
 		new FightView({} as PacketContext, {
@@ -295,7 +297,7 @@ describe("FightView affections", () => {
 
 	it("marks the stats an affection modifies in the status of the turn", () => {
 		const response: CommandFightStatusPacket[] = [];
-		const drunk = withStats(buildPlayerFighter<PlayerFighter>("initiator", false, {
+		const drunk = buildPlayerFighter<PlayerFighter>("initiator", false, {
 			affectionId: "drunk",
 			backgroundEffects: [
 				{
@@ -305,8 +307,8 @@ describe("FightView affections", () => {
 					effect: FIGHT_BACKGROUND_EFFECTS.DEFENSE, multiplier: 0.7
 				}
 			]
-		}));
-		const monster = withStats(buildMonsterFighter());
+		});
+		const monster = buildMonsterFighter();
 
 		viewOf({
 			playing: drunk, defending: monster

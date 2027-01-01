@@ -17,6 +17,9 @@ export class CommandFightEndOfFightPacket extends CrowniclesPacket {
 		monsterId?: string;
 		finalEnergy: number;
 		maxEnergy: number;
+
+		/** The fight was lost by not choosing an action in time; absent otherwise */
+		outOfTime?: true;
 	};
 
 	draw!: boolean;

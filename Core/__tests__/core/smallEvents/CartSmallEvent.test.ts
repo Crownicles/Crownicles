@@ -23,6 +23,7 @@ import { Effect } from "../../../../Lib/src/types/Effect";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { SmallEventCartPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventCartPacket";
 import { AFFECTION_CASES } from "./SmallEventHarness";
 
 let capturedEndCallback: ((collector: { getFirstReaction: () => unknown }, response: unknown[]) => Promise<void>) | undefined;
@@ -169,6 +170,33 @@ describe("cart small event", () => {
 		);
 		expect(player.spendMoney.mock.invocationCallOrder[0])
 			.toBeLessThan(player.save.mock.invocationCallOrder[0]);
+	});
+
+	it.each([
+		{
+			case: "tells what the ride cost and where it ended", affection: null, arrival: { arrivalMapId: 3 }
+		},
+		{
+			case: "keeps the arrival from a player their affection has lost", affection: Effect.LOST, arrival: {}
+		}
+	])("$case", async ({
+		affection, arrival
+	}) => {
+		player.getAffection = (): Effect | null => affection;
+		smallEventFuncs.executeSmallEvent(playerStub, {
+			response: [], context: {} as PacketContext, playerActiveObjects: {} as PlayerActiveObjects
+		});
+		const response: CrowniclesPacket[] = [];
+		await capturedEndCallback?.({
+			getFirstReaction: () => ({
+				reaction: { type: ReactionCollectorAcceptReaction.name }
+			})
+		}, response);
+		const [{
+			price, arrivalMapId
+		}] = response as SmallEventCartPacket[];
+		expect(price).toBe(SmallEventConstants.CART.TRANSPARENT_TP_PRICE);
+		expect({ ...arrivalMapId === undefined ? {} : { arrivalMapId } }).toEqual(arrival);
 	});
 
 	describe("a player who cannot know where the cart goes", () => {

@@ -14,6 +14,7 @@ vi.mock("../../../../src/core/utils/CommandUtils", () => ({
 vi.mock("../../../../src/core/maps/Maps", () => ({Maps: {isArrived: () => false}}));
 const currentLink = vi.hoisted(() => ({value: {} as {forcedImage?: string}}));
 vi.mock("../../../../src/data/MapLink", () => ({MapLinkDataController: {instance: {getById: () => currentLink.value}}}));
+vi.mock("../../../../src/data/City", () => ({CityDataController: {instance: {getAllValues: () => []}}}));
 vi.mock("../../../../src/core/missions/MissionsController", () => ({MissionsController: {update: vi.fn()}}));
 const blockedFor = vi.hoisted(() => ({value: null as string | null}));
 vi.mock("../../../../src/core/utils/BlockingUtils", () => ({BlockingUtils: {isPlayerBlockedWithReason: (_keycloakId: string, reason: string): boolean => blockedFor.value === reason}}));

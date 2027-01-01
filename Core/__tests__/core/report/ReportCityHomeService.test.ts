@@ -197,7 +197,7 @@ describe("handleBuyHomeReaction", () => {
 		expect(Home.create).toHaveBeenCalledWith({
 			ownerId: player.id, cityId: city.id, level: HomeLevel.getInitialLevel().level
 		});
-		expect(describePackets(response)).toEqual([["CommandReportBuyHomeRes", { cost: price }]]);
+		expect(describePackets(response)).toEqual([["CommandReportBuyHomeRes", { cost: price, level: HomeLevel.getInitialLevel().level }]]);
 		expect(MissionsController.update).toHaveBeenCalledWith(player, response, { missionId: "buyHome" });
 		expect(logs?.logHomePurchase).toHaveBeenCalledWith({
 			keycloakId: player.keycloakId, cityId: city.id, price
@@ -308,7 +308,7 @@ describe("handleUpgradeHomeReaction", () => {
 		expect(player.money).toBe(0);
 		expect(player.save).toHaveBeenCalled();
 		expect(rescheduleGardenNotificationsUnderLock).toHaveBeenCalledWith(player, home);
-		expect(describePackets(response)).toEqual([["CommandReportUpgradeHomeRes", { cost: price }]]);
+		expect(describePackets(response)).toEqual([["CommandReportUpgradeHomeRes", { cost: price, level: 2 }]]);
 		expect(MissionsController.update).toHaveBeenCalledWith(player, response, {
 			missionId: "upgradeHomeLevel", params: { homeLevel: 2 }
 		});
@@ -457,7 +457,7 @@ describe("handleMoveHomeReaction", () => {
 			response, amount: movePrice, reason: NumberChangeReason.MOVE_HOME
 		});
 		expect(player.money).toBe(0);
-		expect(describePackets(response)).toEqual([["CommandReportMoveHomeRes", { cost: movePrice }]]);
+		expect(describePackets(response)).toEqual([["CommandReportMoveHomeRes", { cost: movePrice, level: 1 }]]);
 		expect(logs?.logHomeMove).toHaveBeenCalledWith({
 			keycloakId: player.keycloakId, fromCityId: HOME_CITY_ID, toCityId: destination.id, basePrice: movePrice, rentApplied: 0, effectivePrice: movePrice
 		});
@@ -471,7 +471,7 @@ describe("handleMoveHomeReaction", () => {
 		const response = await move(player);
 
 		expect(describePackets(response)).toEqual([["CommandReportMoveHomeRes", {
-			cost: movePrice - rent, rentDeducted: rent
+			cost: movePrice - rent, rentDeducted: rent, level: 1
 		}]]);
 		expect(player.money).toBe(0);
 		expect(sourceApartment?.getAccumulatedRent()).toBe(0);
@@ -484,7 +484,7 @@ describe("handleMoveHomeReaction", () => {
 
 		const response = await move(player);
 
-		expect(describePackets(response)).toEqual([["CommandReportMoveHomeRes", { cost: movePrice }]]);
+		expect(describePackets(response)).toEqual([["CommandReportMoveHomeRes", { cost: movePrice, level: 1 }]]);
 	});
 
 	it("caps the deducted rent at the move price, making the move free", async () => {
@@ -494,7 +494,7 @@ describe("handleMoveHomeReaction", () => {
 		const response = await move(player);
 
 		expect(describePackets(response)).toEqual([["CommandReportMoveHomeRes", {
-			cost: 0, rentDeducted: movePrice
+			cost: 0, rentDeducted: movePrice, level: 1
 		}]]);
 		expect(player.money).toBe(0);
 	});

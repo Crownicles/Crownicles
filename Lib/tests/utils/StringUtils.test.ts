@@ -1,8 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import {
-	checkNameString, discordIdToMention, escapeUsername, getChannelMention, getMention, isAnEmoji, isAnId, progressBar,
+	discordIdToMention, escapeUsername, getChannelMention, getMention, isAnEmoji, isAnId, progressBar,
 	toSignedPercent
 } from "../../src/utils/StringUtils";
+import { findTextIssue, normalizeText } from "../../src/utils/TextRuleUtils";
+import { TEXT_ISSUES, TextRuleConstants } from "../../src/constants/TextRuleConstants";
 
 describe('progressBar', () => {
 	it('should create a 50% progress bar correctly', () => {
@@ -56,83 +58,6 @@ describe("escapeUsername", () => {
 	});
 });
 
-describe("checkNameString", () => {
-	const range = {
-		MIN: 3, MAX: 10
-	};
-
-	it.each([
-		"Abc",
-		"Les Élus 2",
-		"Hé, toi!",
-		"l'équipe",
-		"a-b.c:d(e)",
-		"Zz9",
-		"café",
-		"0123456789".slice(0, 9) + "a"
-	])("accepts %j", name => {
-		expect(checkNameString(name, range)).toBe(true);
-	});
-
-	it.each([
-		["too short", "ab"],
-		["too long", "abcdefghijk"],
-		["only digits and spaces", "12 34"],
-		["two spaces in a row at the end", "abc  "],
-		["three accented letters in a row at the end", "abcééé"],
-		["two punctuation marks in a row", "ab!!cd"],
-		["a dash next to a punctuation mark", "ab-.cd"],
-		["a forbidden character", "abc_def"],
-		["an emoji", "abc😀"],
-		["an empty name", ""]
-	])("refuses a name with %s", (_case, name) => {
-		expect(checkNameString(name, range)).toBe(false);
-	});
-
-	it("accepts names of exactly the minimal and maximal lengths", () => {
-		expect(checkNameString("abc", range)).toBe(true);
-		expect(checkNameString("abcdefghij", range)).toBe(true);
-	});
-
-	it("checks the whole name and not only its start or end", () => {
-		expect(checkNameString("_abc", range)).toBe(false);
-		expect(checkNameString("abc_", range)).toBe(false);
-		expect(checkNameString("12 34a", range)).toBe(true);
-		expect(checkNameString("a12 34", range)).toBe(true);
-	});
-
-	it("refuses two spaces in a row anywhere in a name", () => {
-		expect(checkNameString("a  bcd", range)).toBe(false);
-		expect(checkNameString("  abcd", range)).toBe(false);
-	});
-
-	it("refuses three accented letters in a row anywhere in a name", () => {
-		expect(checkNameString("aéééb", range)).toBe(false);
-		expect(checkNameString("éàêbcd", range)).toBe(false);
-	});
-
-	it.each([
-		"créée",
-		"réélu",
-		"préétabli"
-	])("accepts the French word %j, which has two accented letters in a row", name => {
-		expect(checkNameString(name, range)).toBe(true);
-	});
-
-	it.each([
-		"Médor",
-		"Noël",
-		"Rex le Fou",
-		"L'Élu",
-		"Zoé et Léa",
-		"Brûlé-Joë",
-		"Ça va",
-		"Été 2024"
-	])("still accepts the typical name %j", name => {
-		expect(checkNameString(name, range)).toBe(true);
-	});
-});
-
 describe("discord mentions", () => {
 	it("formats user and channel mentions", () => {
 		expect(discordIdToMention("123")).toBe("<@123>");
@@ -177,5 +102,46 @@ describe("toSignedPercent", () => {
 		expect(toSignedPercent(1.2)).toBe(20);
 		expect(toSignedPercent(1)).toBeCloseTo(0);
 		expect(toSignedPercent(1.126)).toBe(13);
+	});
+});
+
+describe("findTextIssue", () => {
+	it.each([
+		["Les Rois", null],
+		["Les  Rois", { kind: TEXT_ISSUES.DOUBLE_SPACE }],
+		["L'Ordre", null],
+		["1!", null],
+		["Rééduqués", null],
+		["créée", null],
+		["préétabli", null],
+		["L'Élu", null],
+		["Zoé et Léa", null],
+		["Brûlé-Joë", null],
+		["Été 2024", null],
+		["a12 34", null],
+		["aéééb", { kind: TEXT_ISSUES.TRIPLE_ACCENT }],
+		["éàêbcd", { kind: TEXT_ISSUES.TRIPLE_ACCENT }],
+		["ab-.cd", { kind: TEXT_ISSUES.DOUBLE_PUNCTUATION }],
+		["L''Ordre", { kind: TEXT_ISSUES.DOUBLE_PUNCTUATION }],
+		["Rois!!", { kind: TEXT_ISSUES.DOUBLE_PUNCTUATION }],
+		["12 34", { kind: TEXT_ISSUES.DIGITS_ONLY }],
+		["Caféé", null],
+		["Rois_", { kind: TEXT_ISSUES.FORBIDDEN_CHARACTER, character: "_" }],
+		["Rois👑", { kind: TEXT_ISSUES.FORBIDDEN_CHARACTER, character: "👑" }],
+		["a", { kind: TEXT_ISSUES.TOO_SHORT }],
+		["abcdefghijklmnop", { kind: TEXT_ISSUES.TOO_LONG }]
+	])("judges the guild name %j", (name, issue) => {
+		expect(findTextIssue(name, TextRuleConstants.GUILD_NAME)).toEqual(issue);
+	});
+
+	it("uses the length of the field it checks", () => {
+		expect(findTextIssue("Rex", TextRuleConstants.GUILD_NAME)).toBeNull();
+		expect(findTextIssue("Re", TextRuleConstants.PET_NICKNAME)).toEqual({ kind: TEXT_ISSUES.TOO_SHORT });
+	});
+});
+
+describe("normalizeText", () => {
+	it("keeps what a mobile keyboard types acceptable", () => {
+		expect(normalizeText(" L’Ordre ")).toBe("L'Ordre");
 	});
 });

@@ -453,8 +453,6 @@
       "name_other": "Abyssal auras"
     },
     "alliesArePresent": {
-      "stateName": "Swarmed",
-      "stateEffect": "Hurt by the opponent's allies",
       "name": "victim of the allies",
       "new": "falls victim to their opponent's allies.",
       "active": "suffers attacks from their opponent's allies."
@@ -481,16 +479,12 @@
       "success": "is helped by **{{petNickname}}** who decides to bite the opponent violently."
     },
     "bleeding": {
-      "stateName": "Bleeding",
-      "stateEffect": "Loses energy, resting stops it",
       "name": "bleeding",
       "new": "is bleeding.",
       "active": "is bleeding.",
       "stop": "is no longer bleeding."
     },
     "blind": {
-      "stateName": "Blind",
-      "stateEffect": "Rarely acts, very slow",
       "name": "blind",
       "new": "is blinded.",
       "active": "is blinded and strikes at random all around.",
@@ -534,8 +528,6 @@
       "success": "is helped by **{{petNickname}}** who builds a dam to protect its master."
     },
     "burned": {
-      "stateName": "Burned",
-      "stateEffect": "Loses energy",
       "name": "burned",
       "new": "is burned.",
       "active": "suffers from the burn.",
@@ -624,8 +616,6 @@
       "name_other": "Club smashes"
     },
     "concentrated": {
-      "stateName": "Focused",
-      "stateEffect": "Next attack is stronger",
       "name": "focused",
       "new": "is focusing their power. `Damage boost active`",
       "active": "is focusing their power.",
@@ -639,8 +629,6 @@
       "name_other": "Concentrations"
     },
     "confused": {
-      "stateName": "Confused",
-      "stateEffect": "Often acts at random",
       "name": "confused",
       "new": "is confused.",
       "active": "is confused.",
@@ -676,8 +664,6 @@
       "name_other": "Crystal shard attacks"
     },
     "cursed": {
-      "stateName": "Cursed",
-      "stateEffect": "Hurt when the curse ends",
       "name": "cursed",
       "new": "is cursed...",
       "active": "is cursed...",
@@ -695,8 +681,6 @@
       "name_other": "Deadly spells"
     },
     "cursedByTheSea": {
-      "stateName": "Damned by the sea",
-      "stateEffect": "Hurt then submerged when it ends",
       "name": "damned by the sea",
       "new": "is damned by the sea...",
       "active": "is damned by the sea...",
@@ -728,8 +712,6 @@
       "name_other": "Deluges"
     },
     "dirty": {
-      "stateName": "Disgusting",
-      "stateEffect": "Slightly stronger attack",
       "name": "disgusting",
       "new": "is absolutely disgusting, which makes their attacks stronger.",
       "active": "is disgusting.",
@@ -798,8 +780,6 @@
       "success": "has their burns healed by **{{petNickname}}**."
     },
     "frozen": {
-      "stateName": "Frozen",
-      "stateEffect": "Loses energy, very slow",
       "name": "frozen",
       "active": "is frozen.",
       "stop": "is no longer frozen."
@@ -816,8 +796,6 @@
       "name_other": "Frozen kiss attacks"
     },
     "full": {
-      "stateName": "Sated",
-      "stateEffect": "Cannot act",
       "name": "sated and healed of your status alterations",
       "new": "is full and needs to rest. `Speed: 0`",
       "active": "is full and needs to rest.",
@@ -935,8 +913,6 @@
       "name_other": "Intense attacks"
     },
     "blackCorrosion": {
-      "stateName": "Corroded",
-      "stateEffect": "Loses energy, stronger and faster",
       "name": "corroded",
       "new": "is corroded.",
       "active": "is eaten away by black corrosion.",
@@ -993,16 +969,14 @@
       "name_other": "Mutinies"
     },
     "none": {
-      "customMessage": "cannot attack."
+      "customMessage": "cannot attack.",
+      "name": "no attack"
     },
     "outOfBreath": {
-      "stateName": "Out of breath",
-      "stateEffect": "Must catch their breath",
-      "active": "is too out of breath to attack and has to rest for a moment."
+      "active": "is too out of breath to attack and has to rest for a moment.",
+      "name": "out of breath"
     },
     "outrage": {
-      "stateName": "Angry",
-      "stateEffect": "Doubled attack, very low defense",
       "name": "angry",
       "new": "is angry.",
       "active": "is angry.",
@@ -1020,8 +994,6 @@
       "name_other": "Pack attacks"
     },
     "paralyzed": {
-      "stateName": "Paralyzed",
-      "stateEffect": "No speed, may miss a turn",
       "name": "paralyzed",
       "new": "is paralyzed.",
       "active": "is paralyzed.",
@@ -1059,8 +1031,6 @@
       "name_other": "Petrifications"
     },
     "petrified": {
-      "stateName": "Petrified",
-      "stateEffect": "Cannot act, doubled defense",
       "name": "petrified",
       "new": "is petrified.",
       "noAction": "is petrified and unable to attack.",
@@ -1080,8 +1050,6 @@
       "success": "is helped by **{{petNickname}}** who pinches the opponent with its little pincers."
     },
     "poisoned": {
-      "stateName": "Poisoned",
-      "stateEffect": "Loses energy",
       "name": "poisoned",
       "new": "is poisoned.",
       "active": "suffers from poisoning.",
@@ -1117,8 +1085,6 @@
       "success": "is protected from the cold by **{{petNickname}}**."
     },
     "protected": {
-      "stateName": "Protected",
-      "stateEffect": "Stronger defense",
       "name": "protected",
       "new": "is protected.",
       "active": "is protected.",
@@ -1236,8 +1202,6 @@
       "name_other": "Slam attacks"
     },
     "sleeping": {
-      "stateName": "Asleep",
-      "stateEffect": "Cannot act, recovers energy",
       "name": "asleep",
       "new": "is asleep.",
       "active": "sleeps deeply.",
@@ -1248,8 +1212,6 @@
       "success": "is aided by **{{petNickname}}** which slides across the floor until it crashes into the opponent."
     },
     "slowed": {
-      "stateName": "Slowed down",
-      "stateEffect": "Very slow",
       "name": "slowed down",
       "new": "is slowed down.",
       "active": "is slowed down.",
@@ -1268,8 +1230,6 @@
       "success": "is helped by **{{petNickname}}** who throws a snowball at the opponent."
     },
     "soaked": {
-      "stateName": "Soaked",
-      "stateEffect": "Slower, reduced defense",
       "name": "soaked",
       "new": "is soaked.",
       "active": "is soaked.",
@@ -1320,24 +1280,18 @@
       "name_other": "Stone skins"
     },
     "stunned": {
-      "stateName": "Stunned",
-      "stateEffect": "May miss a turn",
       "name": "stunned",
       "active": "is stunned.",
       "noAction": "is stunned and unable to attack.",
       "stop": "is no longer stunned."
     },
     "tetanized": {
-      "stateName": "Tetanized",
-      "stateEffect": "Greatly reduced stats",
       "name": "tetanized",
       "new": "is tetanized with fear: every gesture becomes clumsy and hesitant.",
       "active": "is still tetanized with fear, unable to move normally.",
       "stop": "regains composure and is no longer tetanized."
     },
     "submerged": {
-      "stateName": "Submerged",
-      "stateEffect": "Very slow, loses breath",
       "name": "submerged",
       "new": "is submerged.",
       "active": "is submerged and finds it hard to breathe.",
@@ -1352,8 +1306,6 @@
       "success": "asks for help from **{{petNickname}}** who, not knowing what to do, decides to swallow the opponent whole."
     },
     "swallowed": {
-      "stateName": "Swallowed",
-      "stateEffect": "Cannot act",
       "name": "swallowed",
       "new": "is swallowed.",
       "noAction": "is in a stomach and cannot attack.",
@@ -1365,8 +1317,6 @@
       "name_other": "Tail strike attacks"
     },
     "targeted": {
-      "stateName": "Targeted",
-      "stateEffect": "Hurt when the boomerang returns",
       "name": "targeted by a boomerang",
       "new": "watches the boomerang spin away.",
       "stop": "is no longer targeted by a boomerang.",
@@ -1420,8 +1370,6 @@
       "name_other": "Watery gust attacks"
     },
     "weak": {
-      "stateName": "Weakened",
-      "stateEffect": "Greatly reduced attack",
       "name": "weakened",
       "new": "is weakened.",
       "active": "is weakened.",
@@ -1963,8 +1911,11 @@
     "collectRent": "Collect rent for a dwelling",
     "commandFightHistory": "View your fight history",
     "commandMap": "Use the {command:map} command",
+    "commandMap_app": "Check the map",
     "commandMission": "Use the {command:missions} command",
+    "commandMission_app": "Check your missions",
     "commandReport": "Use the {command:report} command",
+    "commandReport_app": "Check your travel report",
     "cookPotionRarity": "Brew a potion of rarity {{variantText}} or higher",
     "cookRecipes_one": "Make {{count}} recipe",
     "cookRecipes_other": "Make {{count}} recipes",
@@ -2092,6 +2043,7 @@
     "winAnyBossWithDifferentClasses_other": "Defeat bosses using {{count}} different classes",
     "winBossWithDifferentClasses_one": "Defeat the final boss of an island (only the last boss on each island counts)",
     "winBossWithDifferentClasses_other": "Defeat final island bosses using {{count}} different classes (only the last boss on each island counts)",
+    "commandHelp_app": "Check the guide",
     "commandHelp": "Use the {command:help} command"
   },
   "missionVariants": {

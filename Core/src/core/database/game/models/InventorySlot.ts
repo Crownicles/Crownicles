@@ -99,7 +99,14 @@ export class InventorySlot extends Model {
 	}
 
 	itemWithDetails(player: Player): ItemWithDetails {
-		return toItemWithDetails(player, this.getItem()!, this.itemLevel, this.itemEnchantmentId, this.remainingPotionUsages);
+		return this.itemWithDetailsAtLevel(player, this.itemLevel);
+	}
+
+	/**
+	 * The item as it would be at another level, computed like the one the player holds
+	 */
+	itemWithDetailsAtLevel(player: Player, itemLevel: number): ItemWithDetails {
+		return toItemWithDetails(player, this.getItem()!, itemLevel, this.itemEnchantmentId, this.remainingPotionUsages);
 	}
 
 	/**

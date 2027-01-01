@@ -30,6 +30,13 @@ export abstract class StringUtils {
 	}
 
 	/**
+	 * Pick an advice, those that only make sense to a player of the Discord bot included
+	 */
+	static getRandomAdvice(lng: Language): string {
+		return StringUtils.pickRandom([...i18n.tArray("advices:advices", { lng }), ...i18n.tArray("advices:botAdvices", { lng })]);
+	}
+
+	/**
 	 * Pick one of the given texts
 	 */
 	static pickRandom(texts: readonly string[]): string {

@@ -358,7 +358,7 @@ describe("inventory", () => {
 
 		const update = lastMessage(click);
 		const [embed] = embedsOf(update);
-		expect(embed.title).toBe("Réserve d'objets de Hero");
+		expect(embed.title).toBe("Réserve d'équipement de Hero");
 		const [weapons, armors, potions] = embed.fields ?? [];
 		expect(weapons.name).toBe("Arme (1/2) :");
 		expect(weapons.value.split("\n").filter(line => line !== "")).toHaveLength(2);

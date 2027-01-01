@@ -125,18 +125,18 @@
       "Una isla está formada por un número finito de lugares. Una vez que hayas visitado el último lugar, volverás a tierra firme.",
       "La isla misteriosa cambia cada semana",
       "Al luchar contra un monstruo, si se supera el número máximo de turnos, el monstruo se volverá rápidamente muy poderoso.",
-      "Si un miembro de tu gremio quiere acompañarte en el barco, puede usar {command:joinboat}",
+      "Si un miembro de tu gremio quiere unirse a ti en el barco, puede hacerlo desde {command:joinboat}",
       "Las acciones disponibles al luchar contra animales dependen de tus estadísticas, objetos, mascotas, etc.",
       "La hostilidad de la isla no te hará ningún favor a la hora de vivir aventuras. Pero si unes fuerzas con miembros de tu gremio, juntos serán mucho más fuertes.",
-      "El comando {command:map} permite ver el mapa de la isla",
+      "El mapa de la isla se puede ver desde {command:map}",
       "Puedes elegir abandonar la isla después de cada combate contra monstruos. Si tienes poca energía, es mejor que te vayas mientras estés consciente.",
       "Ciertas acciones, como beber una poción, acceder a la tienda u obtener bonificaciones diarias, no están disponibles en la isla.",
       "Tu nivel no afecta al número de puntos de gremio, pero sí a otras recompensas",
       "Vencer a un monstruo situado más adelante en la isla da más puntos de gremio que vencer a los del principio.",
       "Se dice que si varios miembros del mismo gremio se encuentran en la isla al mismo tiempo, es posible combinar las fuerzas de cada uno para realizar un ataque devastador.",
       "Los miembros de tu gremio pueden ayudarte a luchar contra los monstruos cuando visites una isla misteriosa.",
-      "Puedes ver qué miembros de tu gremio se encuentran en una isla misteriosa con el comando {command:guild}",
-      "El comando {command:guild} te permite ver el número de aliados que te ayudarán en la isla misteriosa",
+      "Puedes ver qué miembros de tu gremio se encuentran en una isla misteriosa desde {command:guild}",
+      "El número de aliados que te ayudarán en la isla misteriosa se puede ver desde {command:guild}",
       "Un \"aliado\" es un miembro de tu gremio que se encuentra actualmente en la isla misteriosa o que la ha abandonado recientemente."
     ]
   },
@@ -652,8 +652,8 @@
     ],
     "reward": "{emote:unitValues.money} Dinero: **{{money, number}}**\n{emote:unitValues.xp} XP: **{{xp, number}}**\n{emote:unitValues.score} Puntos: **El número de puntos dependerá de tu clasificación final.**\n{emote:rewards.item} Un equipo aleatorio.",
     "endMessage": "\n\n{emote:commands.report} \"Al aventurero perteneciente a la {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) que encuentre este texto, **si mantienes tu gloria hasta el final de la temporada**, podrás ganar estas recompensas:\n\n{{rewards}}\"\n\nTe pones en marcha de nuevo, deseando recoger tu bonificación {{time}}.",
-    "notEnoughFight": "\n\n{emote:commands.report} \"Al aventurero perteneciente a la {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) que encuentre este texto, **si libras unos cuantos combates utilizando el comando {command:fight}**, podrás ganar estas recompensas:\n\n{{rewards}}\"\n\nRápidamente te pones de nuevo en marcha, temiendo no poder luchar contra suficientes jugadores antes de que acabe la temporada {{time}}.",
-    "rewardToday": "\n\n{emote:commands.report} \"**¡Las recompensas de liga están disponibles!** ¡Recoge tu recompensa antes de que acabe la semana con el comando {command:leaguebonus}!\"\n\nTe pones de nuevo en marcha, con la alegría de poder recoger tu bonificación."
+    "notEnoughFight": "\n\n{emote:commands.report} \"Al aventurero perteneciente a la {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) que encuentre este texto, **si libras unos cuantos combates desde {command:fight}**, podrás ganar estas recompensas:\n\n{{rewards}}\"\n\nRápidamente te pones de nuevo en marcha, temiendo no poder luchar contra suficientes jugadores antes de que acabe la temporada {{time}}.",
+    "rewardToday": "\n\n{emote:commands.report} \"**¡Las recompensas de liga están disponibles!** ¡Recoge tu recompensa antes de que acabe la semana desde {command:leaguebonus}!\"\n\nTe pones de nuevo en marcha, con la alegría de poder recoger tu bonificación."
   },
   "winGuildXP": {
     "stories": [

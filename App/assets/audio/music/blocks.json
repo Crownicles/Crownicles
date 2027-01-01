@@ -1,0 +1,205 @@
+{
+	"road": [
+		{
+			"start": 0.0,
+			"end": 37.771,
+			"opening": true
+		},
+		{
+			"start": 42.771,
+			"end": 71.596,
+			"opening": true
+		},
+		{
+			"start": 76.596,
+			"end": 134.072,
+			"opening": false
+		},
+		{
+			"start": 139.072,
+			"end": 160.818,
+			"opening": false
+		}
+	],
+	"city": [
+		{
+			"start": 0.0,
+			"end": 33.042,
+			"opening": true
+		},
+		{
+			"start": 38.042,
+			"end": 54.659,
+			"opening": false
+		},
+		{
+			"start": 59.659,
+			"end": 97.056,
+			"opening": false
+		},
+		{
+			"start": 102.056,
+			"end": 117.362,
+			"opening": true
+		}
+	],
+	"forest": [
+		{
+			"start": 0.0,
+			"end": 41.648,
+			"opening": true
+		},
+		{
+			"start": 46.648,
+			"end": 70.295,
+			"opening": true
+		},
+		{
+			"start": 75.295,
+			"end": 106.596,
+			"opening": false
+		},
+		{
+			"start": 111.596,
+			"end": 136.363,
+			"opening": false
+		}
+	],
+	"water": [
+		{
+			"start": 0.0,
+			"end": 20.515,
+			"opening": true
+		},
+		{
+			"start": 25.515,
+			"end": 43.82,
+			"opening": false
+		},
+		{
+			"start": 48.82,
+			"end": 67.422,
+			"opening": true
+		},
+		{
+			"start": 72.422,
+			"end": 91.203,
+			"opening": false
+		},
+		{
+			"start": 96.203,
+			"end": 119.009,
+			"opening": true
+		}
+	],
+	"mountain": [
+		{
+			"start": 0.0,
+			"end": 27.117,
+			"opening": true
+		},
+		{
+			"start": 32.117,
+			"end": 57.021,
+			"opening": true
+		},
+		{
+			"start": 62.021,
+			"end": 91.753,
+			"opening": false
+		},
+		{
+			"start": 96.753,
+			"end": 116.596,
+			"opening": false
+		}
+	],
+	"castle": [
+		{
+			"start": 0.0,
+			"end": 23.3,
+			"opening": true
+		},
+		{
+			"start": 28.3,
+			"end": 53.077,
+			"opening": true
+		},
+		{
+			"start": 58.077,
+			"end": 85.836,
+			"opening": false
+		},
+		{
+			"start": 90.836,
+			"end": 107.445,
+			"opening": false
+		}
+	],
+	"island": [
+		{
+			"start": 0.0,
+			"end": 26.114,
+			"opening": true
+		},
+		{
+			"start": 31.114,
+			"end": 65.53,
+			"opening": true
+		},
+		{
+			"start": 70.53,
+			"end": 97.543,
+			"opening": false
+		},
+		{
+			"start": 102.543,
+			"end": 128.657,
+			"opening": false
+		}
+	],
+	"fight": [
+		{
+			"start": 0.0,
+			"end": 26.915,
+			"opening": true
+		},
+		{
+			"start": 31.915,
+			"end": 49.74,
+			"opening": false
+		},
+		{
+			"start": 54.74,
+			"end": 78.367,
+			"opening": false
+		},
+		{
+			"start": 83.367,
+			"end": 96.562,
+			"opening": false
+		}
+	],
+	"boss": [
+		{
+			"start": 0.0,
+			"end": 20.72,
+			"opening": true
+		},
+		{
+			"start": 25.72,
+			"end": 47.324,
+			"opening": false
+		},
+		{
+			"start": 52.324,
+			"end": 79.092,
+			"opening": false
+		},
+		{
+			"start": 84.092,
+			"end": 105.712,
+			"opening": false
+		}
+	]
+}

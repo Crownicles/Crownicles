@@ -124,6 +124,8 @@ const EXPORTED_TABLES = {
 	"ScheduledReportNotification": "12_scheduled_notifications.csv",
 	"ScheduledExpeditionNotification": "12_scheduled_notifications.csv",
 	"ScheduledGardenNotification": "12_scheduled_notifications.csv",
+	"AppNotificationPreference": "27_app_notification_preferences.csv",
+	"AppPushDevice": "28_app_push_devices.csv",
 	"Guild": "13_guild_membership.csv",
 	"GuildPet": "14_guild_pets.csv",
 	"Material": "15_materials.csv",
@@ -322,6 +324,7 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"pinnedCookingRecipeId",
 		"timePotionsCookedThisWeek",
 		"lastGardenWatered",
+		"guildJoinedAt",
 		"updatedAt",
 		"createdAt"
 	],
@@ -347,6 +350,7 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 	],
 	"PlayerBadges": [
 		"badge",
+		"revealedInApp",
 		"createdAt",
 		"updatedAt"
 	],
@@ -376,6 +380,8 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"royalLettersReceived",
 		"lastRoyalLetterAt",
 		"royalLettersNotified",
+		"appSeen",
+		"pendingReveals",
 		"updatedAt",
 		"createdAt"
 	],

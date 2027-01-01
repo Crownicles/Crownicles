@@ -164,7 +164,7 @@ describe("handleApartmentBuyReaction", () => {
 			ownerId: player.id, cityId: city.id, purchasePrice: price, lastRentClaimedAt: expect.any(Date)
 		});
 		expect(describePackets(response)).toEqual([["CommandReportApartmentBuyRes", {
-			cityId: city.id, mapLocationId, cost: price
+			cityId: city.id, mapLocationId, cost: price, isRented: false
 		}]]);
 		expect(MissionsController.update).toHaveBeenCalledWith(player, response, { missionId: "buyApartment" });
 		expect(MissionsController.update).toHaveBeenCalledWith(player, response, {

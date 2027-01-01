@@ -122,3 +122,15 @@ describe('StringUtils', () => {
 		});
 	});
 });
+
+describe("StringUtils.getRandomAdvice", () => {
+	it("draws from the advices of the game and from those of the bot alike", () => {
+		vi.mocked(i18n.tArray).mockImplementation((key: string) => [key]);
+		const random = vi.spyOn(Math, "random");
+		random.mockReturnValueOnce(0);
+		expect(StringUtils.getRandomAdvice("fr")).toBe("advices:advices");
+		random.mockReturnValueOnce(0.99);
+		expect(StringUtils.getRandomAdvice("fr")).toBe("advices:botAdvices");
+		random.mockRestore();
+	});
+});

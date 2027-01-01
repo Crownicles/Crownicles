@@ -125,18 +125,18 @@
       "Eine Insel besteht aus einer endlichen Anzahl von Orten. Sobald Sie den letzten Ort besucht haben, werden Sie auf den Hauptkontinent zurückgebracht",
       "Die geheimnisvolle Insel wechselt jede Woche",
       "Wenn im Kampf gegen ein Monster die maximale Rundenzahl überschritten wird, wird das Monster sehr schnell sehr mächtig.",
-      "Wenn ein Mitglied Ihrer Gilde sich Ihnen auf dem Schiff anschließen möchte, kann es {command:joinboat} ausführen.",
+      "Wenn ein Mitglied Ihrer Gilde sich Ihnen auf dem Schiff anschließen möchte, kann es das über {command:joinboat} tun",
       "Die Aktionen, die während des Kampfes gegen Tiere verfügbar sind, hängen von Ihren Statistiken, Gegenständen, Begleitern etc. ab",
       "Die feindselige Insel wird Ihnen nichts schenken. Aber wenn Sie mit mehreren Mitgliedern Ihrer Gilde dorthin gehen, sind Sie gemeinsam viel stärker",
-      "Mit dem Befehl {command:map} können Sie sich die Karte der Insel ansehen",
+      "Die Karte der Insel ist über {command:map} zu sehen",
       "Sie können sich nach jedem Monsterkampf entscheiden, ob Sie die Insel verlassen möchten. Wenn Ihre Energie niedrig ist, ist es sinnvoller, bei noch vorhandenem Bewusstsein zu gehen",
       "Einige Aktionen wie das Trinken eines Tranks, das Betreten des Ladens oder das Erhalten der täglichen Boni sind auf der Insel nicht verfügbar.",
       "Ihre Stufe beeinflusst nicht die Anzahl der Gildenpunkte, aber sie beeinflusst die anderen Belohnungen",
       "Ein Sieg gegen ein Monster weiter hinten auf der Insel bringt mehr Gildenpunkte als gegen die am Anfang",
       "Es wird erzählt, dass, wenn mehrere Mitglieder einer Gilde gleichzeitig auf der Insel sind, es möglich ist, die Kräfte der einzelnen Mitglieder zu kombinieren, um einen verheerenden Angriff zu starten",
       "Mitglieder Ihrer Gilde können Ihnen beim Kampf gegen Monster helfen, wenn Sie eine geheimnisvolle Insel besuchen.",
-      "Es ist möglich, die Mitglieder Ihrer Gilde, die sich auf einer geheimnisvollen Insel befinden, mit dem Befehl {command:guild} zu sehen.",
-      "Mit dem Befehl {command:guild} können Sie sehen, wie viele Verbündete Ihnen auf der geheimnisvollen Insel helfen werden.",
+      "Welche Mitglieder Ihrer Gilde auf einer geheimnisvollen Insel sind, sehen Sie über {command:guild}",
+      "Wie viele Verbündete Ihnen auf der geheimnisvollen Insel helfen werden, sehen Sie über {command:guild}",
       "Ein \"Verbündeter\" ist ein Mitglied Ihrer Gilde, das sich derzeit auf der geheimnisvollen Insel aufhält oder sie vor kurzem verlassen hat."
     ]
   },
@@ -652,8 +652,8 @@
     ],
     "reward": "{emote:unitValues.money} Geld: **{{money, number}}**\n{emote:unitValues.xp} XP: **{{xp, number}}**\n{emote:unitValues.score} Punkte: **Die Anzahl der Punkte hängt von Ihrer endgültigen Platzierung ab.**\n{emote:rewards.item} Eine zufällige Ausrüstung.",
     "endMessage": "\n\n{emote:commands.report} \"An den Abenteurer aus der {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}), der diesen Text findet: **Wenn Sie Ihren Ruhm bis zum Ende der Saison halten**, können Sie diese Belohnungen gewinnen:\n\n{{rewards}}\"\n\nSie setzen Ihre Reise fort und freuen sich darauf, Ihren Bonus {{time}} abholen zu können.",
-    "notEnoughFight": "\n\n{emote:commands.report} \"An den Abenteurer aus der {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}), der diesen Text findet: **Wenn Sie einige Kämpfe mit dem Befehl {command:fight} bestreiten**, können Sie diese Belohnungen gewinnen:\n\n{{rewards}}\"\n\nSie machen sich rasch wieder auf den Weg, aus Sorge, vor dem Saisonende {{time}} nicht gegen genügend Spieler kämpfen zu können.",
-    "rewardToday": "\n\n{emote:commands.report} \"**Liga-Belohnungen sind verfügbar!** Holen Sie sich Ihre Belohnung mit dem Befehl {command:leaguebonus} noch vor Ende der Woche!\"\n\nSie setzen Ihre Reise fort und freuen sich darauf, Ihren Bonus abzuholen."
+    "notEnoughFight": "\n\n{emote:commands.report} \"An den Abenteurer aus der {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}), der diesen Text findet: **Wenn Sie einige Kämpfe über {command:fight} bestreiten**, können Sie diese Belohnungen gewinnen:\n\n{{rewards}}\"\n\nSie machen sich rasch wieder auf den Weg, aus Sorge, vor dem Saisonende {{time}} nicht gegen genügend Spieler kämpfen zu können.",
+    "rewardToday": "\n\n{emote:commands.report} \"**Die Liga-Belohnungen sind verfügbar!** Holen Sie sich Ihre Belohnung noch vor Ende der Woche über {command:leaguebonus} ab!\"\n\nSie setzen Ihre Reise fort und freuen sich darauf, Ihren Bonus abzuholen."
   },
   "winGuildXP": {
     "stories": [
