@@ -6,440 +6,142 @@ import {
 import Player from "./database/game/models/Player";
 import { importCompiledFolderExports } from "./utils/DynamicImportUtils";
 
-type Checker = (v: string) => boolean;
-
 export enum TypeKey {
 	INTEGER = "INTEGER",
 	ID = "ID",
 	STRING = "STRING"
 }
 
-const typeVariableChecks: Map<TypeKey, Checker> = new Map<TypeKey, Checker>([
-	[TypeKey.ID, (v: string): boolean => isAnId(v)],
-	[TypeKey.INTEGER, (v: string): boolean => !isNaN(parseInt(v, 10))],
-	[TypeKey.STRING, (): boolean => false]
-]);
+const TYPE_EXAMPLES: Record<TypeKey, string> = {
+	[TypeKey.ID]: "0a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c (voir `/test command:myids`)",
+	[TypeKey.INTEGER]: "###",
+	[TypeKey.STRING]: "texte"
+};
 
-const typeVariableFormatLike: Map<TypeKey, string> = new Map<TypeKey, string>([
-	[TypeKey.ID, "0a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c (voir `/test command:myids`)"],
-	[TypeKey.INTEGER, "###"],
-	[TypeKey.STRING, "texte"]
-]);
+const NAMED_ARGUMENT_PREFIX = "--";
+
+type ArgumentTypes = { [argName: string]: TypeKey };
 
 /**
- * Format the type waited for the command
- * @param typeWaited
+ * Arguments as typed after the name of a command
  */
-export function formatTypeWaited(typeWaited: TypeKey): string {
-	return `\`${typeWaited}\`(${typeVariableFormatLike.get(typeWaited)})`;
-}
+export type TestCommandArguments = string[];
 
-/**
- * Represents a type/category name for commands
- */
-class CommandTypeName {
-	constructor(public readonly value: string) {}
-
-	/**
-	 * Convert to string representation
-	 */
-	toString(): string {
-		return this.value;
-	}
-}
-
-/**
- * Represents an argument name in a command schema
- */
-class ArgumentName {
-	constructor(public readonly value: string) {}
-
-	/**
-	 * Check equality with another ArgumentName or string
-	 */
-	equals(other: ArgumentName | string): boolean {
-		const otherValue = typeof other === "string" ? other : other.value;
-		return this.value === otherValue;
-	}
-}
-
-/**
- * Represents an argument value with type validation
- */
-class ArgumentValue {
-	constructor(public readonly value: string) {}
-
-	/**
-	 * Get the type of this argument value
-	 */
-	getType(): TypeKey {
-		for (const typeIn of typeVariableChecks.keys()) {
-			if (typeVariableChecks.get(typeIn)!(this.value)) {
-				return typeIn;
-			}
-		}
-		return TypeKey.STRING;
-	}
-
-	/**
-	 * Check if this value matches the expected type
-	 */
-	matchesType(expectedType: TypeKey): boolean {
-		if (expectedType === TypeKey.STRING) {
-			return true;
-		}
-		return this.getType() === expectedType;
-	}
-}
+export type ExecuteTestCommandLike = (player: Player, args: TestCommandArguments, response: CrowniclesPacket[], context: PacketContext) => string | Promise<string>;
 
 export interface ITestCommand {
 	name: string;
 	aliases?: string[];
 	commandFormat?: string;
-	typeWaited?: { [argName: string]: TypeKey };
+	typeWaited?: ArgumentTypes;
 	minArgs?: number; // Minimum number of arguments required (for optional params)
 	description: string;
 	execute?: ExecuteTestCommandLike;
 	category?: string;
 }
 
-/**
- * Represents a command name with validation
- */
-class CommandName {
-	constructor(public readonly value: string) {}
+type FormatCheck = {
+	good: boolean;
 
-	/**
-	 * Convert to lowercase
-	 */
-	toLowerCase(): string {
-		return this.value.toLowerCase();
-	}
-
-	/**
-	 * Check equality with another CommandName or string (case-insensitive)
-	 */
-	equals(other: CommandName | string): boolean {
-		const otherValue = typeof other === "string" ? other : other.value;
-		return this.toLowerCase() === otherValue.toLowerCase();
-	}
-}
-
-/**
- * Represents a command category
- */
-class CommandCategory {
-	constructor(public readonly value: string) {}
-
-	/**
-	 * Check equality with another CommandCategory or string
-	 */
-	equals(other: CommandCategory | string): boolean {
-		const otherValue = typeof other === "string" ? other : other.value;
-		return this.value === otherValue;
-	}
-}
-
-/**
- * Represents a formatted command format string
- */
-class FormattedCommandFormat {
-	constructor(public readonly value: string) {}
-
-	/**
-	 * Create a FormattedCommandFormat from raw string
-	 */
-	static fromRaw(commandFormat: string | undefined): FormattedCommandFormat {
-		if (!commandFormat) {
-			return new FormattedCommandFormat("");
-		}
-
-		// Replace [param] with *[param]* to make optional params italic in markdown
-		const formatted = commandFormat.replace(/\[([^\]]+)\]/g, "*[$1]*");
-		return new FormattedCommandFormat(formatted);
-	}
-
-	/**
-	 * Convert to string representation
-	 */
-	toString(): string {
-		return this.value;
-	}
-}
-
-/**
- * Represents validation result for command arguments
- */
-class ValidationResult {
-	constructor(
-		public readonly isValid: boolean,
-		public readonly errorMessage: string
-	) {}
-
-	/**
-	 * Create a successful validation result
-	 */
-	static success(): ValidationResult {
-		return new ValidationResult(true, "");
-	}
-
-	/**
-	 * Create a failed validation result
-	 */
-	static failure(message: ErrorMessage): ValidationResult {
-		return new ValidationResult(false, message.toString());
-	}
-
-	/**
-	 * Convert to object format expected by command system
-	 */
-	toObject(): {
-		good: boolean;
-		description: string;
-	} {
-		return {
-			good: this.isValid,
-			description: this.errorMessage
-		};
-	}
-}
-
-/**
- * Represents argument type validation context
- */
-class ArgumentTypeValidationContext {
-	constructor(
-		public readonly commandName: CommandName,
-		public readonly format: FormattedCommandFormat,
-		public readonly argName: ArgumentName,
-		public readonly expectedType: TypeKey,
-		public readonly receivedType: TypeKey
-	) {}
-
-	/**
-	 * Create error message for this validation context
-	 */
-	toErrorMessage(): string {
-		return `❌ Mauvais argument pour la commande test ${this.commandName.value}
-
-**Format attendu** : \`test ${this.commandName.value} ${this.format}\`
-**Format de l'argument** \`<${this.argName.value}>\` : ${formatTypeWaited(this.expectedType)}
-**Format reçu** : ${formatTypeWaited(this.receivedType)}
-
-**Astuce :** Vous pouvez utiliser des arguments nommés : \`--${this.argName.value}=value\``;
-	}
-}
-
-/**
- * Represents an error message with formatting
- */
-class ErrorMessage {
-	constructor(private readonly message: string) {}
-
-	toString(): string {
-		return this.message;
-	}
-
-	static invalidCommandFormat(cmdName: CommandName): ErrorMessage {
-		return new ErrorMessage(`❌ Mauvais format pour la commande test ${cmdName.value}\n\n**Format attendu :** \`test ${cmdName.value}\``);
-	}
-
-	static invalidArgumentCount(cmdName: CommandName, format: FormattedCommandFormat): ErrorMessage {
-		return new ErrorMessage(`❌ Mauvais nombre d'arguments pour la commande test ${cmdName.value}\n\n**Format attendu :** \`test ${cmdName.value} ${format}\`\n\n**Astuce :** Vous pouvez utiliser des arguments nommés : \`--argName=value\` ou \`--argName value\``);
-	}
-
-	static invalidArgumentType(context: ArgumentTypeValidationContext): ErrorMessage {
-		return new ErrorMessage(context.toErrorMessage());
-	}
-}
-
-/**
- * Represents raw command line arguments
- */
-class CommandArguments {
-	constructor(public readonly args: string[]) {}
-
-	/**
-	 * Get the number of arguments
-	 */
-	get length(): number {
-		return this.args.length;
-	}
-
-	/**
-	 * Get the first argument
-	 */
-	get firstArg(): string | undefined {
-		return this.args[0];
-	}
-
-	/**
-	 * Check if arguments use named format (--name=value)
-	 */
-	isNamedFormat(): boolean {
-		return this.length > 0 && this.firstArg?.startsWith("--") === true;
-	}
-}
-
-/**
- * Represents parsed argument with its metadata
- */
-class ParsedArgument {
-	constructor(
-		public readonly name: string,
-		public readonly value: string | undefined,
-		public readonly skipNext: boolean
-	) {}
-
-	/**
-	 * Parse a named argument from command line
-	 */
-	static fromNamedArg(arg: string, nextArg: string | undefined): ParsedArgument {
-		const equalIndex = arg.indexOf("=");
-
-		if (equalIndex !== -1) {
-			// Format: --name=value
-			return new ParsedArgument(
-				arg.substring(2, equalIndex),
-				arg.substring(equalIndex + 1),
-				false
-			);
-		}
-
-		// Format: --name value (value is next arg)
-		return new ParsedArgument(
-			arg.substring(2),
-			nextArg,
-			nextArg !== undefined
-		);
-	}
-}
-
-/**
- * Represents the schema of expected arguments for a command
- */
-class ArgumentSchema {
-	public readonly argNames: string[];
-
-	constructor(public readonly typeWaited: { [argName: string]: TypeKey }) {
-		this.argNames = Object.keys(typeWaited);
-	}
-
-	/**
-	 * Get the number of expected arguments
-	 */
-	get length(): number {
-		return this.argNames.length;
-	}
-
-	/**
-	 * Find the index of an argument by name
-	 */
-	findArgIndex(name: string): number {
-		return this.argNames.indexOf(name);
-	}
-
-	/**
-	 * Get the expected type at a given index
-	 */
-	getTypeAt(index: number): TypeKey {
-		return this.typeWaited[this.argNames[index]];
-	}
-
-	/**
-	 * Get the argument name at a given index
-	 */
-	getArgNameAt(index: number): string {
-		return this.argNames[index];
-	}
-}
-
-/**
- * Result of argument parsing
- */
-class ParsedArguments {
-	constructor(
-		public readonly values: string[],
-		public readonly usedNamedArgs: boolean
-	) {}
-
-	get length(): number {
-		return this.values.length;
-	}
-}
-
-/**
- * Process named arguments and populate the parsed array
- */
-function processNamedArguments(
-	cmdArgs: CommandArguments,
-	schema: ArgumentSchema
-): string[] {
-	const parsedArgs: string[] = new Array(schema.length).fill(undefined);
-
-	for (let i = 0; i < cmdArgs.length; i++) {
-		const arg = cmdArgs.args[i];
-		const nextArg = i + 1 < cmdArgs.length ? cmdArgs.args[i + 1] : undefined;
-		const parsed = ParsedArgument.fromNamedArg(arg, nextArg);
-		const argIndex = schema.findArgIndex(parsed.name);
-
-		if (argIndex !== -1 && parsed.value !== undefined) {
-			parsedArgs[argIndex] = parsed.value;
-		}
-
-		if (parsed.skipNext) {
-			i++; // Skip next arg as it's the value
-		}
-	}
-
-	return parsedArgs;
-}
-
-/**
- * Parse arguments supporting both positional and named formats
- * Named format: --argName=value or --argName value
- */
-export function parseTestCommandArgs(
-	args: string[],
-	typeWaited: { [argName: string]: TypeKey }
-): ParsedArguments {
-	const cmdArgs = new CommandArguments(args);
-	const schema = new ArgumentSchema(typeWaited);
-	let parsedValues: string[];
-
-	if (cmdArgs.isNamedFormat()) {
-		parsedValues = processNamedArguments(cmdArgs, schema);
-	}
-	else {
-		// Positional arguments
-		parsedValues = new Array(schema.length).fill(undefined);
-		for (let i = 0; i < cmdArgs.length && i < parsedValues.length; i++) {
-			parsedValues[i] = cmdArgs.args[i];
-		}
-	}
-
-	return new ParsedArguments(
-		parsedValues.filter(arg => arg !== undefined),
-		cmdArgs.isNamedFormat()
-	);
-}
-
-/**
- * Format command format string with markdown for optional parameters
- * @param commandFormat - Raw command format
- * @returns Formatted string with italics for optional params
- */
-export function formatCommandFormat(commandFormat: string): string {
-	return FormattedCommandFormat.fromRaw(commandFormat).toString();
-}
-
-export type ExecuteTestCommandLike = (player: Player, args: string[], response: CrowniclesPacket[], context: PacketContext) => string | Promise<string>;
+	/** What is wrong with the arguments, empty when they are good */
+	description: string;
+};
 
 type TestCommandModule = {
 	commandInfo: ITestCommand;
 };
 
+/**
+ * Format the type waited for the command
+ * @param typeWaited
+ */
+export function formatTypeWaited(typeWaited: TypeKey): string {
+	return `\`${typeWaited}\`(${TYPE_EXAMPLES[typeWaited]})`;
+}
+
+function getArgumentType(value: string): TypeKey {
+	if (isAnId(value)) {
+		return TypeKey.ID;
+	}
+	return isNaN(parseInt(value, 10)) ? TypeKey.STRING : TypeKey.INTEGER;
+}
+
+/**
+ * Whole syntax of a command, with its optional arguments in italics
+ */
+function formatSyntax({
+	name, commandFormat = ""
+}: ITestCommand): string {
+	return `\`test ${name} ${commandFormat.replace(/\[([^\]]+)\]/gu, "*[$1]*")}\``;
+}
+
+/**
+ * Values of named arguments, in the order the command waits for them
+ */
+function parseNamedArguments(args: TestCommandArguments, typeWaited: ArgumentTypes): TestCommandArguments {
+	const values = new Map<string, string>();
+	for (let i = 0; i < args.length; i++) {
+		const equalIndex = args[i].indexOf("=");
+		if (equalIndex !== -1) {
+			values.set(args[i].substring(NAMED_ARGUMENT_PREFIX.length, equalIndex), args[i].substring(equalIndex + 1));
+		}
+		else if (i + 1 < args.length) {
+			// The value is the next argument
+			values.set(args[i].substring(NAMED_ARGUMENT_PREFIX.length), args[i + 1]);
+			i++;
+		}
+	}
+	return Object.keys(typeWaited).map(argName => values.get(argName))
+		.filter(value => value !== undefined);
+}
+
+/**
+ * Values of the arguments of a command, either in order or named: --argName=value or --argName value
+ */
+export function parseTestCommandArgs(args: TestCommandArguments, typeWaited: ArgumentTypes): TestCommandArguments {
+	return args[0]?.startsWith(NAMED_ARGUMENT_PREFIX)
+		? parseNamedArguments(args, typeWaited)
+		: args.slice(0, Object.keys(typeWaited).length);
+}
+
+/**
+ * What is wrong with the arguments given to a command, or an empty string when they are good
+ */
+function findFormatError(testCommand: ITestCommand, args: TestCommandArguments): string {
+	const {
+		name, typeWaited, minArgs
+	} = testCommand;
+	if (!typeWaited) {
+		return args.length === 0 ? "" : `❌ Mauvais format pour la commande test ${name}\n\n**Format attendu :** \`test ${name}\``;
+	}
+
+	const argNames = Object.keys(typeWaited);
+	const values = parseTestCommandArgs(args, typeWaited);
+	if (values.length < (minArgs ?? argNames.length)) {
+		return `❌ Mauvais nombre d'arguments pour la commande test ${name}\n\n**Format attendu :** ${formatSyntax(testCommand)}\n\n**Astuce :** Vous pouvez utiliser des arguments nommés : \`--argName=value\` ou \`--argName value\``;
+	}
+
+	const wrongIndex = values.findIndex((value, index) => {
+		const expectedType = typeWaited[argNames[index]];
+		return expectedType !== TypeKey.STRING && getArgumentType(value) !== expectedType;
+	});
+	if (wrongIndex === -1) {
+		return "";
+	}
+	const argName = argNames[wrongIndex];
+	return `❌ Mauvais argument pour la commande test ${name}
+
+**Format attendu** : ${formatSyntax(testCommand)}
+**Format de l'argument** \`<${argName}>\` : ${formatTypeWaited(typeWaited[argName])}
+**Format reçu** : ${formatTypeWaited(getArgumentType(values[wrongIndex]))}
+
+**Astuce :** Vous pouvez utiliser des arguments nommés : \`--${argName}=value\``;
+}
+
 export abstract class CommandsTest {
+	/**
+	 * Commands by their name and by each of their aliases, in lower case
+	 */
 	static testCommandsArray: { [commandName: string]: ITestCommand };
 
 	static testCommType: string[];
@@ -450,110 +152,51 @@ export abstract class CommandsTest {
 	static async init(): Promise<void> {
 		CommandsTest.testCommandsArray = {};
 		CommandsTest.testCommType = await readdir("dist/Core/src/commands/admin/testCommands");
-		for (const type of CommandsTest.testCommType) {
-			const typeName = new CommandTypeName(type);
+		for (const category of CommandsTest.testCommType) {
 			const testCommands = await importCompiledFolderExports(
-				`commands/admin/testCommands/${type}`,
+				`commands/admin/testCommands/${category}`,
 				(testCommandModule: TestCommandModule) => testCommandModule.commandInfo
 			);
 			for (const testCommand of testCommands.values()) {
-				this.initCommandTest(testCommand, typeName);
+				testCommand.category = category;
+				CommandsTest.register(testCommand);
 			}
 		}
 	}
 
 	/**
 	 * Say if the given args are the args awaited for the given command
-	 * @param commandTest - The command to test
-	 * @param args - The args given to the test
-	 * @returns - {true, ""} if the args are good, {false, "error message"} if not
+	 * @param testCommand
+	 * @param args
 	 */
-	static isGoodFormat(
-		commandTest: ITestCommand,
-		args: string[]
-	): {
-		good: boolean; description: string;
-	} {
-		if (!commandTest.typeWaited) {
-			const commandName = new CommandName(commandTest.name);
-			return args.length === 0
-				? ValidationResult.success().toObject()
-				: ValidationResult.failure(ErrorMessage.invalidCommandFormat(commandName)).toObject();
-		}
-
-		const commandName = new CommandName(commandTest.name);
-		const commandTypeKeys = Object.keys(commandTest.typeWaited);
-		const nbArgsWaited = commandTypeKeys.length;
-		const minArgsRequired = commandTest.minArgs ?? nbArgsWaited;
-
-		// Parse arguments (supports both positional and named formats)
-		const parsedResult = parseTestCommandArgs(args, commandTest.typeWaited);
-
-		if (parsedResult.length < minArgsRequired || parsedResult.length > nbArgsWaited) {
-			const formattedFormat = FormattedCommandFormat.fromRaw(commandTest.commandFormat);
-			return ValidationResult.failure(
-				ErrorMessage.invalidArgumentCount(commandName, formattedFormat)
-			).toObject();
-		}
-
-		for (let i = 0; i < parsedResult.length; i++) {
-			const argValue = new ArgumentValue(parsedResult.values[i]);
-			const expectedType = commandTest.typeWaited[commandTypeKeys[i]];
-
-			if (!argValue.matchesType(expectedType)) {
-				const formattedFormat = FormattedCommandFormat.fromRaw(commandTest.commandFormat);
-				const argName = new ArgumentName(commandTypeKeys[i]);
-				const validationContext = new ArgumentTypeValidationContext(
-					commandName,
-					formattedFormat,
-					argName,
-					expectedType,
-					argValue.getType()
-				);
-				const errorMsg = ErrorMessage.invalidArgumentType(validationContext);
-				return ValidationResult.failure(errorMsg).toObject();
-			}
-		}
-		return ValidationResult.success().toObject();
-	}
-
-	static getTestCommand(commandName: string): ITestCommand {
-		const name = new CommandName(commandName);
-		const commandTestCurrent = CommandsTest.testCommandsArray[name.toLowerCase()];
-		if (!commandTestCurrent) {
-			throw new Error(`Commande Test non définie : ${name.value}`);
-		}
-		return commandTestCurrent;
-	}
-
-	static getAllCommandsFromCategory(category: string): ITestCommand[] {
-		const searchCategory = new CommandCategory(category);
-		const tabCommandReturn: ITestCommand[] = [];
-		for (const testCommand of Object.values(CommandsTest.testCommandsArray)) {
-			if (testCommand.category && searchCategory.equals(testCommand.category)) {
-				tabCommandReturn.push(testCommand);
-			}
-		}
-
-		// Remove duplicates
-		return tabCommandReturn.filter((elem, pos) => tabCommandReturn.indexOf(elem) === pos);
+	static isGoodFormat(testCommand: ITestCommand, args: TestCommandArguments): FormatCheck {
+		const description = findFormatError(testCommand, args);
+		return {
+			good: description === "", description
+		};
 	}
 
 	/**
-	 * Initialize a test command imported from its file
-	 * @param testCommand - The command of the file
-	 * @param typeName - Command category type
+	 * Find a command by its name or one of its aliases
+	 * @param commandName
+	 * @throws Error if there is no such command
 	 */
-	private static initCommandTest(testCommand: ITestCommand, typeName: CommandTypeName): void {
-		const category = new CommandCategory(typeName.value);
-		testCommand.category = category.value;
-		const commandName = new CommandName(testCommand.name);
-		CommandsTest.testCommandsArray[commandName.toLowerCase()] = testCommand;
-		if (testCommand.aliases) {
-			for (const alias of testCommand.aliases) {
-				const aliasName = new CommandName(alias);
-				this.testCommandsArray[aliasName.toLowerCase()] = testCommand;
-			}
+	static getTestCommand(commandName: string): ITestCommand {
+		const testCommand = CommandsTest.testCommandsArray[commandName.toLowerCase()];
+		if (!testCommand) {
+			throw new Error(`Commande Test non définie : ${commandName}`);
+		}
+		return testCommand;
+	}
+
+	static getAllCommandsFromCategory(category: string): ITestCommand[] {
+		// A command is there once by name and by alias
+		return [...new Set(Object.values(CommandsTest.testCommandsArray))].filter(testCommand => testCommand.category === category);
+	}
+
+	private static register(testCommand: ITestCommand): void {
+		for (const name of [testCommand.name, ...testCommand.aliases ?? []]) {
+			CommandsTest.testCommandsArray[name.toLowerCase()] = testCommand;
 		}
 	}
 }

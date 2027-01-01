@@ -13,7 +13,7 @@ export const commandInfo: ITestCommand = {
 		foodType: TypeKey.STRING,
 		amount: TypeKey.INTEGER
 	},
-	description: "Définit la quantité d'un type de nourriture spécifique dans le stockage de la guilde. Types disponibles : voir les constantes de nourriture"
+	description: "Définit la quantité d'un type de nourriture spécifique dans le stockage de la guilde. Types disponibles : commonFood (commune), herbivorousFood (herbivore), carnivorousFood (carnivore), ultimateFood (ultime)"
 };
 
 /**

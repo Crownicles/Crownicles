@@ -170,6 +170,9 @@ import {
 	ReactionCollectorPetFreeShelterConfirmData
 } from "../../../src/packets/interaction/ReactionCollectorPetFree";
 import {
+	ReactionCollectorTestAi, ReactionCollectorTestAiAskOpusReaction, ReactionCollectorTestAiData
+} from "../../../src/packets/interaction/ReactionCollectorTestAi";
+import {
 	ReactionCollectorPetSell, ReactionCollectorPetSellData
 } from "../../../src/packets/interaction/ReactionCollectorPetSell";
 import {
@@ -719,6 +722,26 @@ const CASES: CollectorCase[] = [
 			reaction(ReactionCollectorPetFoodSendPetReaction),
 			reaction(ReactionCollectorPetFoodContinueReaction)
 		]
+	},
+	{
+		name: "TestAi",
+		collector: () => new ReactionCollectorTestAi({
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "request", cost: 0.01, remainingBudget: 4.5
+		}),
+		data: [ReactionCollectorTestAiData, {
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "request", cost: 0.01, remainingBudget: 4.5
+		}],
+		reactions: [...ACCEPT_REFUSE, reaction(ReactionCollectorTestAiAskOpusReaction)]
+	},
+	{
+		name: "TestAi, suggested by Opus",
+		collector: () => new ReactionCollectorTestAi({
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "opus", cost: 0.01, remainingBudget: 4.5
+		}),
+		data: [ReactionCollectorTestAiData, {
+			commands: ["playerlevel 50"], explanation: "Niveau 50", affectsEveryone: false, origin: "opus", cost: 0.01, remainingBudget: 4.5
+		}],
+		reactions: ACCEPT_REFUSE
 	},
 	{
 		name: "PetFree",

@@ -1,12 +1,10 @@
 import {
 	ExecuteTestCommandLike, ITestCommand, TypeKey
 } from "../../../../core/CommandsTest";
-import Player from "../../../../core/database/game/models/Player";
+import { findPlayerById } from "../../../../core/testCommands/PlayerSearch";
 import {
-	linkPlayerToDiscordId,
-	transferSessionToPlayer,
-	updateLogsKeycloakId
-} from "./ClaimScoreTestCommand";
+	linkPlayerToDiscordId, transferSessionToPlayer
+} from "../../../../core/testCommands/PlayerClaim";
 
 export const commandInfo: ITestCommand = {
 	name: "claimid",
@@ -16,27 +14,8 @@ export const commandInfo: ITestCommand = {
 		discordId: TypeKey.INTEGER
 	},
 	minArgs: 1,
-	description: "Associe un joueur (par ID en base de données) à votre keycloakId."
+	description: "Prend le contrôle d'un joueur (par ID en base de données) : son propriétaire le perd. Pour en avoir une copie, utiliser copyplayer"
 };
-
-/**
- * Find a player by database ID
- * @throws Error if no player found with that ID
- */
-async function findPlayerById(playerId: number): Promise<Player> {
-	const player = await Player.findByPk(playerId);
-
-	if (!player) {
-		throw new Error(`Aucun joueur trouvé avec l'ID ${playerId} !`);
-	}
-
-	// Update logs if player has keycloakId
-	if (player.keycloakId) {
-		await updateLogsKeycloakId(player.keycloakId, player.keycloakId);
-	}
-
-	return player;
-}
 
 /**
  * Claim a player by database ID, optionally linking to a specific Discord ID

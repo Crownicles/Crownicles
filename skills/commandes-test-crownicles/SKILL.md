@@ -52,7 +52,18 @@ Ces commandes **n'existent pas** :
 
 Les commandes de la catégorie **Global action** (`dailytimeout`, `forceweeklytimeout`, `forceseasonend`, `migration`) affectent tous les joueurs du serveur. `migration` peut corrompre les données.
 
-## Référence (127 commandes)
+## Scénarios courants
+
+- **Finir ou passer un trajet** : `/test advancetravel 10000`, puis `/rapport` en jeu joue l'arrivée. `stopcurrenttravel` ne fait pas arriver le joueur : il remet le trajet à son début.
+- **Combattre un boss d'île** : `/test travel 1000 1001 && advancetravel 10000`, puis `/rapport` lance le combat. Autres îles : `travel 1100 1101` (glace) et `travel 1200 1201` (coquillages). Les chemins 33 → 1000, 1100 et 1200 sont le trajet en bateau, pas l'île.
+- **Partir en expédition** : il faut le talisman d'ancrage et un familier avec au moins 20 points d'amour, soit `/test talisman anchor give && pet 1 m && petlovepoints 100`. Un familier qui vient d'être donné a faim : le nourrir en jeu avant le départ. `advanceexpedition` ne sert que si une expédition est déjà en cours.
+- **Ressusciter un joueur mort** : `/test revive`. Ni `playerhealth` ni `removeplayereffect` ne le font. Pour tester la vraie résurrection, avec sa perte de points et sa facture, utiliser `/revivre` en jeu.
+- **Avoir le compte d'un autre joueur** : `/test copyplayer <pseudo>` remplace le personnage du testeur par une copie, sans toucher à l'autre joueur. N'utiliser `claimid` ou `claimscore`, qui lui prennent son compte, que si la demande veut explicitement en prendre le contrôle.
+- **Repartir d'un nouveau personnage** : `/test destroyplayer` seul ou en dernier, puis `/rapport` en jeu. Les commandes enchaînées après échouent, car le joueur n'existe plus.
+- **Trouver un événement par son thème** : chercher dans les textes des grands événements et des mini-événements de `references/crownicles-ids.md`, puis `/test forcereport <id>` pour un grand événement, ou `/test smallEvent <nom>` pour un mini-événement. Les deux se jouent tout de suite, même en ville, sans `/rapport` : les mettre en dernier. Si plusieurs correspondent, prendre le plus proche et citer les autres.
+- **Maison et guilde** : les commandes `homeLevel`, `fillplantstorage`, `guildlevel`, `guildtreasury`, etc. échouent sans maison ou sans guilde. Si le joueur n'en a pas, commencer par `createhome` ou `createguild`, par exemple `/test createhome 8 && fillplantstorage` ou `/test createguild && guildlevel 100`.
+
+## Référence (132 commandes)
 
 Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 
@@ -69,7 +80,7 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test setpool <amount>` | sp | Définit le montant actuel de la cagnotte de bénédiction |
 | `/test setpoolthreshold <amount>` | spt | Définit le seuil de la cagnotte de bénédiction |
 | `/test simulatethreshold <daysToFill>` | st | Simule le nouveau seuil si la cagnotte était remplie en X jours |
-| `/test triggerblessing [type]` | tb | Force le déclenchement d'une bénédiction. Type 1-9, ou aléatoire si non spécifié |
+| `/test triggerblessing [type]` | tb | Force le déclenchement d'une bénédiction. Types : 1=rage amplifiée, 2=butin de combat, 3=régénération d'énergie, 4=argent, 5=score, 6=amour des familiers, 7=potions de soin, 8=jeton d'expédition, 9=mission quotidienne. Aléatoire si non spécifié |
 
 ### Event (1)
 
@@ -100,10 +111,11 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test forceweeklytimeout` | forceweektimeout, weektlyimeout, weektimeout | Déclenche manuellement les actions hebdomadaires du serveur : calculs des classements, récompenses de fin de semaine, renouvellement des contenus. ATTENTION : affecte tous les joueurs |
 | `/test migration <database> <number>` |  | Teste les migrations de base de données en effectuant un rollback (down) puis une remise à jour (up). Databases : 'logs' ou 'game'. DANGER : peut corrompre les données |
 
-### Guild (12)
+### Guild (13)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
+| `/test createguild [name]` | cguild | Crée gratuitement une guilde dont le joueur testeur devient le chef. Il ne doit pas déjà être dans une guilde. Nom sans espace, de 2 à 15 caractères (généré par défaut) |
 | `/test deletejoinguild` | djg | Supprime l'historique de la date d'adhésion à la guilde du joueur testeur. Utile pour tester les mécaniques liées à l'ancienneté en guilde |
 | `/test forceguildowner` | fgo | Force le joueur testeur à devenir chef de sa guilde. Utile pour tester les fonctionnalités de leadership et de gestion de guilde |
 | `/test forcejoinguild <guildToJoin>` | fjg | Force l'adhésion à une guilde spécifique (par nom de guilde). Quitte automatiquement l'ancienne guilde. Utile pour tester les mécaniques de guilde |
@@ -115,26 +127,28 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test guildxp <experience>` | gxp | Définit l'expérience de la guilde du joueur testeur. |
 | `/test resetjoinboat` | rjb | Remet à zéro le compteur de voyages vers l'île de guilde du joueur testeur. |
 | `/test rollbackguildjoin` | rgj | Recule d'une semaine notre date d'adhésion à une guilde. |
-| `/test setfood <foodType> <amount>` | sf | Définit la quantité d'un type de nourriture spécifique dans le stockage de la guilde. Types disponibles : voir les constantes de nourriture |
+| `/test setfood <foodType> <amount>` | sf | Définit la quantité d'un type de nourriture spécifique dans le stockage de la guilde. Types disponibles : commonFood (commune), herbivorousFood (herbivore), carnivorousFood (carnivore), ultimateFood (ultime) |
 
-### Home (9)
+### Home (10)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
 | `/test cleargarden` |  | Vide le jardin (parcelles, stockage et graine). |
+| `/test createhome [level] [cityId]` | givehome | Donne une maison gratuite au joueur testeur, qui ne doit pas déjà en avoir une. Niveau de 1 à 8 (1 par défaut). Villes : boug_coton, claire_de_ville, coco_village, royal_castle, seawynne, ville_forte (par défaut) |
 | `/test deletehome` |  | Supprime votre maison et tous vos appartements locatifs |
 | `/test fillplantstorage` |  | Remplit le stockage de plantes de la maison au maximum pour chaque type de plante. |
 | `/test givematerial <materialId> <quantity>` |  | Donne un matériau au joueur. Ex: bois commun=51,58,64 / bois peu commun=2,9,88 / bois rare=18,31,84 |
 | `/test giveplant <plant id [1-10]>` |  | Donne une plante récoltée au joueur. IDs : 1=Herbe commune, 2=Trèfle doré, 3=Mousse lunaire, 4=Racine de fer, 5=Champignon nocturne, 6=Feuille venimeuse, 7=Bulbe de feu, 8=Plante carnée, 9=Fleur de cristal, 10=Arbre ancestral |
-| `/test giveseed <plant id [1-10]>` |  | Donne une graine au joueur. IDs : 1=Herbe commune, 2=Trèfle doré, 3=Mousse lunaire, 4=Racine de fer, 5=Champignon nocturne, 6=Feuille venimeuse, 7=Bulbe de feu, 8=Plante carnée, 9=Fleur de cristal, 10=Arbre ancestral |
+| `/test giveseed <plant id [1-10]>` |  | Donne une graine au joueur, qui ne peut en avoir qu'une à la fois : la planter en jeu avant d'en donner une autre. IDs : 1=Herbe commune, 2=Trèfle doré, 3=Mousse lunaire, 4=Racine de fer, 5=Champignon nocturne, 6=Feuille venimeuse, 7=Bulbe de feu, 8=Plante carnée, 9=Fleur de cristal, 10=Arbre ancestral |
 | `/test growplants` |  | Fait mûrir instantanément toutes les plantes de votre jardin. |
 | `/test homeLevel <level>` |  | Change le niveau de votre maison entre 1 et 8. |
 | `/test plantslots <count [1-3]>` |  | Change le nombre d'emplacements de plantes (simule achat tanneur). Min 1, max 3. |
 
-### Infos (4)
+### Infos (5)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
+| `/test aicosts` | aibudget | Affiche le coût réel des demandes /ai du mois, par testeur et par modèle, et le budget qu'il vous reste |
 | `/test clearLogs` |  | Vide toutes les données des tables de logs (les tables elles-mêmes sont conservées). Utile pour nettoyer avant des tests. |
 | `/test help <command>` | h | Affiche l'aide détaillée pour une commande de test spécifiée : description, format, paramètres et aliases disponibles |
 | `/test list` |  | Affiche la liste complète des commandes de test organisées par catégories avec leurs noms et aliases. Utilisez 'test help <command>' pour plus de détails |
@@ -149,18 +163,18 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test finditem <category [0-3]> <item id>` |  | Fait découvrir et ajouter un objet spécifique à l'inventaire du joueur. Catégories : 0=armes, 1=armures, 2=potions, 3=objets. Voir Core/resources/[category]/ pour les IDs |
 | `/test giveitem <category [0-3]> <item id>` |  | Donne un objet spécifique au joueur. Catégories : 0=armes, 1=armures, 2=potions, 3=objets. Voir Core/resources/[category]/ pour les IDs |
 | `/test rarityshot <nbTirages> <rarityMin = 1> <rarityMax = 8>` | rs | Teste le générateur de rareté d'objets en effectuant X tirages entre les raretés min et max spécifiées. Raretés valides : 1-8. Affiche les statistiques de distribution |
-| `/test slots <category [0-3]> <number>` |  | Modifie le nombre d'emplacements d'inventaire pour une catégorie d'objets. Catégories : 0=armes, 1=armures, 2=potions, 3=objets. |
+| `/test slots <category [0-3]> <number>` |  | Modifie le nombre d'emplacements d'inventaire pour une catégorie d'objets. Catégories : 0=armes, 1=armures, 2=potions, 3=objets. Maximum : 7. |
 | `/test upgradeitem <weapon/armor> <level [0-5]>` | upgrade, ui | Permet d'améliorer l'objet équipé dans la catégorie donnée. Niveaux disponibles : 0 à 5 (0 = pas d'amélioration, 5 = amélioration maximale) |
 
 ### Map (8)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
-| `/test forcereport <id>` | fr, forcer | Force un événement spécifique lors du prochain /report. Utile pour tester des événements précis. Utilisez -1 pour un événement aléatoire. Voir /test listevents pour les IDs |
+| `/test forcereport <id>` | fr, forcer | Fait arriver le joueur et joue tout de suite un grand événement précis, même s'il est en ville. Utilisez -1 pour un événement aléatoire. Voir /test listevents pour les IDs |
 | `/test mapinfo` |  | Affiche des informations de debug sur la position actuelle : cartes précédente et actuelle, statut de voyage, IDs et noms des lieux |
 | `/test possibleEvents` |  | Affiche la liste des événements pouvant se déclencher sur la carte actuelle avec leurs conditions et leur statut de validation |
-| `/test smallEvent <seName>` | se | Force un mini-événement précis (noms : `/test help smallEvent`) |
-| `/test stopcurrenttravel` | stravel, stoptravel | Interrompt immédiatement le voyage en cours et place le joueur à sa destination finale |
+| `/test smallEvent <seName>` | se | Joue tout de suite un mini-événement précis, même si le joueur est en ville (noms : `/test help smallEvent`) |
+| `/test stopcurrenttravel` | stravel, stoptravel | Remet le voyage en cours à son début : le joueur repart pour toute la durée du trajet. Pour arriver à destination, utiliser advancetravel |
 | `/test travelreport` | tr | Remet à zéro la date de début du voyage actuel, permettant de déclencher immédiatement un nouvel événement via /report |
 | `/test travel <idStart> <idEnd>` | tp | Téléporte le joueur sur un chemin spécifique entre deux lieux. Voir Core/resources/mapLinks/ pour les chemins valides ou /test mapinfo pour votre position |
 | `/test witch <action1> <action2> <action3>` |  | Force le déclenchement du mini-événement de la sorcière avec 3 actions spécifiées. Permet de tester les différents choix et leurs conséquences. Liste des actions : voir `/test help witch` |
@@ -169,7 +183,7 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 
 | Syntaxe | Alias | Description |
 |---|---|---|
-| `/test addgem <gem>` |  | Ajoute un nombre spécifique de gemmes au joueur testeur. |
+| `/test addgem <gem>` |  | Ajoute un nombre spécifique de gemmes au joueur testeur. Un nombre négatif en retire, sans s'arrêter à zéro. |
 | `/test clearMissions` |  | Supprime toutes les missions secondaires du joueur (préserve la mission de campagne). Utile pour nettoyer l'inventaire de missions avant de nouveaux tests |
 | `/test debugMissions` | debugm, debm | Affiche un rapport détaillé des missions du joueur : slots actifs, gemmes, progression de campagne et informations de debug |
 | `/test expireMissions` |  | Force l'expiration immédiate de toutes les missions non-campagne du joueur. Utile pour tester les mécaniques de renouvellement des missions |
@@ -190,19 +204,20 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test guildpet <id> <sex = m/f>` | gp | Ajoute un familier au refuge de guilde avec l'ID et le sexe spécifiés. Voir Core/resources/pets/ pour les IDs valides. Sexe: m=mâle, f=femelle |
 | `/test petfree` | pf | Libère immédiatement le familier actuel sans attendre le cooldown normal. Le familier est retiré de l'inventaire du joueur |
 | `/test pethungry` | hungry | Met le familier actuel dans l'état 'affamé', ce qui réduit ses performances jusqu'à ce qu'il soit nourri |
-| `/test petlovepoints <lovePoints>` | petlp | Définit le niveau d'amour (love points) du familier actuel. Les points d'amour influencent les capacités et l'efficacité du pet |
+| `/test petlovepoints <lovePoints>` | petlp | Définit le niveau d'amour (love points) du familier actuel, de 0 à 110. Les points d'amour influencent les capacités et l'efficacité du pet |
 | `/test pet <id> <sex = m/f>` |  | Donne un familier spécifique avec l'ID et le sexe choisis. Utilisez ID 0 pour supprimer le pet actuel. Sexe: m=mâle, f=femelle. Voir Core/resources/pets/ pour les IDs |
 
-### Player (31)
+### Player (33)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
 | `/test addmoney <money>` |  | Ajoute une somme d'argent au solde actuel du joueur testeur. Peut être négatif pour retirer de l'argent |
 | `/test changeClass <classId>` |  | Change votre classe pour la classe d'id donnée. |
-| `/test claimid <playerId> [discordId]` |  | Associe un joueur (par ID en base de données) à votre keycloakId. |
-| `/test claimscore <score> [discordId]` | claim | Associe un joueur (par score) à votre keycloakId, ou au keycloakId de l'utilisateur Discord spécifié. |
+| `/test claimid <playerId> [discordId]` |  | Prend le contrôle d'un joueur (par ID en base de données) : son propriétaire le perd. Pour en avoir une copie, utiliser copyplayer |
+| `/test claimscore <score> [discordId]` | claim | Prend le contrôle d'un joueur (par score) : son propriétaire le perd. Avec un discordId, le donne à cet utilisateur Discord. Pour en avoir une copie, utiliser copyplayer |
 | `/test clearbadges` |  | Supprime tous les badges du joueur testeur. Utile pour tester les mécaniques d'obtention de badges et repartir à zéro |
-| `/test cookinglevel <niveau>` | cooklvl | Définit le niveau de cuisine du joueur testeur et débloque les recettes associées. |
+| `/test cookinglevel <niveau>` | cooklvl | Définit le niveau de cuisine du joueur testeur, de 1 à 1000, et débloque les recettes associées. |
+| `/test copyplayer <pseudo>` | copyaccount, cplayer | Remplace votre personnage par une copie de celui d'un autre joueur, qui garde le sien. Tout est copié sauf la guilde et l'expédition en cours. Pseudo sans espace, une faute de frappe est tolérée ; un ID de joueur marche aussi |
 | `/test destroyplayer` | destroy | Détruit la session actuelle du joueur et détache son historique des logs (quêtes, events déjà joués, premières rencontres), pour repartir comme un nouveau joueur. Il sera requis de réaliser /report ou /test skiptuto pour continuer les tests nécessitant un joueur initialisé |
 | `/test experience <experience>` | xp | Définit l'expérience du joueur testeur. |
 | `/test exportPlayers <pattern>` |  | Exporte les joueurs dont le keycloakId correspond au pattern (supporte les wildcards %), leurs pets et inventaires dans un fichier JSON. |
@@ -221,8 +236,9 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test playerkill` | kill, suicide | Met instantanément la vie du joueur à 0 et le tue. Utile pour tester les mécaniques de mort, respawn et pénalités associées |
 | `/test playerweeklyscore <weeklyscore>` | weeklyscore | Définit le score hebdomadaire du joueur testeur. (le nombre de points gagnés depuis le début de la semaine) indépendant du score du joueur /! Remet aussi à zéro les paliers du défi du roi déjà récompensés : le prochain gain de points paie tous les paliers atteints. |
 | `/test resetpetseendwarf` | rpsd | Remet à zéro la liste des familiers montrés au nain Talvar. (Le nain qui donne une gemme chaque fois qu'il voit un animal dans le small event dédié). |
+| `/test revive` | resurrect | Ressuscite le joueur testeur avec toute sa vie, sans la perte de points ni la facture de /revivre. Il reste là où il est mort |
 | `/test sendnotification <type>` | sendnotif | Envoie une notification de test au joueur. Types disponibles : 'report' (destination atteinte), 'guildDaily' (mission de guilde). Utile pour tester l'affichage des notifications |
-| `/test setkarma <karma>` | setkarma | Définit votre karma à la valeur donnée |
+| `/test setkarma <karma>` | setkarma | Définit votre karma à la valeur donnée, de -100 (le plus mauvais) à 100 (le meilleur) |
 | `/test setup` | setupplayer, fullsetup | Configure un joueur prêt à tester : niveau 30, argent, gemmes, pet aléatoire, équipement aléatoire, voyage en cours |
 | `/test skiptutorial` | skiptuto, init | Alternative aux premiers /report. Permet de sauter le tutoriel et d'initialiser votre joueur au niveau 1 avec 2000 points |
 | `/test talisman <type = anchor/clone/harvest/veil> <action = give/remove>` |  | Donne ou retire un talisman. Types: anchor (ancrage), clone (clonage), harvest (cœur sylvestre), veil (voile). Actions: give (donner), remove (retirer) |

@@ -13,7 +13,7 @@ export const commandInfo: ITestCommand = {
 	commandFormat: "[type]",
 	typeWaited: { type: TypeKey.INTEGER },
 	minArgs: 0,
-	description: "Force le déclenchement d'une bénédiction. Type 1-9, ou aléatoire si non spécifié"
+	description: "Force le déclenchement d'une bénédiction. Types : 1=rage amplifiée, 2=butin de combat, 3=régénération d'énergie, 4=argent, 5=score, 6=amour des familiers, 7=potions de soin, 8=jeton d'expédition, 9=mission quotidienne. Aléatoire si non spécifié"
 };
 
 const triggerBlessingTestCommand: ExecuteTestCommandLike = async (player, args) => {

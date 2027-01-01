@@ -151,6 +151,16 @@
       }
     }
   },
+  "testAi": {
+    "description": "Jelaskan keadaan permainan dan terima perintah tes yang sesuai (HANYA MODE TES).",
+    "name": "ai",
+    "options": {
+      "request": {
+        "description": "Yang kamu inginkan, misalnya: level 50, perlengkapan bagus, perjalanan selesai.",
+        "name": "permintaan"
+      }
+    }
+  },
   "update": {
     "description": "Tampilkan versi bot saat ini.",
     "name": "pembaruan"

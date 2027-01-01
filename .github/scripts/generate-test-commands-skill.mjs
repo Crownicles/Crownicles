@@ -1,7 +1,7 @@
 /**
  * Generate the test commands skills from the game sources:
  * - .github/skills/test-commands/SKILL.md: reference table of the repository skill
- * - skills/commandes-test-crownicles/: portable skill (SKILL.md + IDs reference) for Claude, Gemini, ChatGPT...
+ * - skills/commandes-test-crownicles/: portable skill (SKILL.md + IDs reference) for Claude, Gemini, ChatGPT..., also read by the /ai test command
  * - skills/commandes-test-crownicles.zip: the portable skill, ready to import
  *
  * Usage:
@@ -30,7 +30,7 @@ const REFERENCE_HEADER = /^## Référence \(\d+ commandes\)$/mu;
 // Descriptions that are not a plain string literal in the source (built from data at runtime)
 const DESCRIPTION_OVERRIDES = {
 	guildreward: "Déclenche une récompense de guilde sans le cooldown (types : `/test help guildreward`)",
-	smallEvent: "Force un mini-événement précis (noms : `/test help smallEvent`)"
+	smallEvent: "Joue tout de suite un mini-événement précis, même si le joueur est en ville (noms : `/test help smallEvent`)"
 };
 
 const readJson = path => JSON.parse(readFileSync(path, "utf8"));
@@ -93,6 +93,16 @@ function sortedEntries(record, skipZero = false) {
 		.sort(([a], [b]) => numericOrder(a, b));
 }
 
+/**
+ * Rows of an item category, with the rarity of each item (0 to 8) to tell the good ones
+ */
+function buildItemRows(items, folder) {
+	return sortedEntries(items, true).map(([id, name]) => {
+		const { rarity } = readJson(join(RESOURCES_DIR, folder, `${id}.json`));
+		return [id, `${name} (rareté ${rarity})`];
+	});
+}
+
 function buildPetRows(pets) {
 	const bySex = {};
 	for (const [key, label] of Object.entries(pets)) {
@@ -108,7 +118,35 @@ function buildMissionRows(missions) {
 	return listDirectory(join(RESOURCES_DIR, "missions"), name => name.endsWith(".json")).map(file => {
 		const id = file.slice(0, -".json".length);
 		const label = missions[id] ?? missions[`${id}_other`] ?? missions[`${id}_one`] ?? "";
-		return [id, label.replace(/\{\{[^}]*\}\}/gu, "X")];
+		const { campaignOnly } = readJson(join(RESOURCES_DIR, "missions", file));
+		return [id, `${label.replace(/\{\{[^}]*\}\}/gu, "X")}${campaignOnly ? " (campagne uniquement, refusée par giveMission)" : ""}`];
+	});
+}
+
+/**
+ * Whole text of an event with its choices, to find it by its theme
+ */
+function describeEvent(event) {
+	const choices = Object.values(event.possibilities ?? {}).map(possibility => possibility.text)
+		.filter(Boolean);
+	return `${event.text ?? ""}${choices.length > 0 ? ` Choix : ${choices.join(" ")}` : ""}`;
+}
+
+/**
+ * First text found in the translations of a small event, whatever their shape
+ */
+function firstText(translation) {
+	if (typeof translation === "string") {
+		return translation;
+	}
+	return Object.values(translation ?? {}).map(firstText)
+		.find(Boolean) ?? "";
+}
+
+function buildSmallEventRows(smallEvents) {
+	return listDirectory(join(RESOURCES_DIR, "smallEvents"), name => name.endsWith(".json")).map(file => {
+		const id = file.slice(0, -".json".length);
+		return [`\`${id}\``, firstText(smallEvents[id]).slice(0, 160)];
 	});
 }
 
@@ -123,23 +161,23 @@ function buildTravelPaths() {
 function buildIdsReference() {
 	const models = readJson(join(LANG_DIR, "models.json"));
 	const events = readJson(join(LANG_DIR, "events.json"));
-	const smallEvents = listDirectory(join(RESOURCES_DIR, "smallEvents"), name => name.endsWith(".json")).map(file => `\`${file.slice(0, -".json".length)}\``);
+	const smallEvents = readJson(join(LANG_DIR, "smallEvents.json"));
 	return [
 		"# IDs Crownicles pour les commandes /test",
-		"Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID : m (mâle) ou f (femelle).",
+		"Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID : m (mâle) ou f (femelle). La rareté des objets va de 0 (basique) à 8 (mythique).",
 		idTable("Familiers (/test pet <id> <m/f>, /test guildpet <id> <m/f>)", buildPetRows(models.pets)),
-		idTable("Armes (/test giveitem 0 <id>)", sortedEntries(models.weapons, true)),
-		idTable("Armures (/test giveitem 1 <id>)", sortedEntries(models.armors, true)),
-		idTable("Potions (/test giveitem 2 <id>)", sortedEntries(models.potions, true)),
-		idTable("Objets (/test giveitem 3 <id>)", sortedEntries(models.objects, true)),
+		idTable("Armes (/test giveitem 0 <id>)", buildItemRows(models.weapons, "weapons")),
+		idTable("Armures (/test giveitem 1 <id>)", buildItemRows(models.armors, "armors")),
+		idTable("Potions (/test giveitem 2 <id>)", buildItemRows(models.potions, "potions")),
+		idTable("Objets (/test giveitem 3 <id>)", buildItemRows(models.objects, "objects")),
 		idTable("Matériaux (/test givematerial <id> <quantité>)", sortedEntries(models.materials)),
 		idTable("Plantes et graines (/test giveplant <id>, /test giveseed <id>)", sortedEntries(models.plants)),
 		idTable("Classes (/test changeClass <id>)", sortedEntries(models.classes)),
 		idTable("Lieux (/test travel <idDépart> <idArrivée>, le chemin doit exister)", sortedEntries(models.map_locations).map(([id, location]) => [id, location.name])),
 		`## Chemins valides pour /test travel (départ → arrivée)\n\n${buildTravelPaths()}`,
 		idTable("Missions (/test giveMission <id> <e/m/h>, /test updateMissions <id> <nombre>)", buildMissionRows(models.missions)),
-		idTable("Grands événements (/test forcereport <id>, -1 = aléatoire)", sortedEntries(events).map(([id, event]) => [id, (event.text ?? "").slice(0, 140)]), "Début du texte"),
-		`## Mini-événements (/test smallEvent <nom>)\n\n${smallEvents.join(", ")}`
+		idTable("Grands événements (/test forcereport <id>, -1 = aléatoire)", sortedEntries(events).map(([id, event]) => [id, describeEvent(event)]), "Texte et choix"),
+		idTable("Mini-événements (/test smallEvent <nom>)", buildSmallEventRows(smallEvents), "Exemple de texte")
 	].join("\n\n") + "\n";
 }
 

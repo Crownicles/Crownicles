@@ -6,7 +6,7 @@ import {
 export const commandInfo: ITestCommand = {
 	name: "stopcurrenttravel",
 	aliases: ["stravel", "stoptravel"],
-	description: "Interrompt immédiatement le voyage en cours et place le joueur à sa destination finale"
+	description: "Remet le voyage en cours à son début : le joueur repart pour toute la durée du trajet. Pour arriver à destination, utiliser advancetravel"
 };
 
 /**
@@ -17,7 +17,7 @@ const stopCurrentTravelTestCommand: ExecuteTestCommandLike = async player => {
 		throw new Error("Erreur stoptravel : vous ne voyagez pas actuellement !");
 	}
 	await Maps.stopTravel(player);
-	return "Vous avez arrêté de voyager !";
+	return "Votre voyage en cours est reparti de son début !";
 };
 
 commandInfo.execute = stopCurrentTravelTestCommand;

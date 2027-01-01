@@ -3663,5 +3663,35 @@
     "night": "Hari sedang malam.",
     "day": "Hari sedang siang.",
     "nextRendezvous": "Sang ahli astronomi mengabarimu sebuah jadwal: **{{name}}**, {{time}}, bisa diamati sampai {{end}}."
+  },
+  "testAi": {
+    "titles": {
+      "request": "{{pseudo}}, perintah tes yang diusulkan",
+      "fix": "{{pseudo}}, perbaikan yang diusulkan",
+      "opus": "{{pseudo}}, perintah tes yang diusulkan oleh Opus"
+    },
+    "confirmation": "{{explanation}}\n```\n{{commands}}\n```\nApakah kamu ingin menjalankan perintah-perintah ini?",
+    "globalWarningTitle": "{emote:collectors.warning} Perhatian",
+    "globalWarning": "Setidaknya satu dari perintah ini memengaruhi semua pemain di server.",
+    "accepted_one": "Satu perintah tes dijalankan.",
+    "accepted_other": "{{count}} perintah tes dijalankan.",
+    "refused": "Tidak ada perintah tes yang dijalankan.",
+    "errors": {
+      "notConfigured": "Kunci API Claude belum dikonfigurasi di server ini.",
+      "alreadyRunning": "Permintaanmu sebelumnya masih diproses.",
+      "apiFailure": "API Claude tidak dapat menjawab. Coba lagi sebentar lagi.",
+      "noCommand": "Tidak ada perintah tes yang sesuai dengan permintaanmu.\n{{details}}",
+      "invalidCommands": "Beberapa perintah yang diusulkan tidak valid, tidak ada yang dijalankan. Coba ubah kalimat permintaanmu.\n```\n{{details}}\n```",
+      "noFix": "Tidak ada perbaikan yang ditemukan.\n{{details}}",
+      "unreadableIssue": "Isu {{details}} tidak ada, atau GitHub tidak menjawab.",
+      "budgetSpent": "Kamu sudah menghabiskan seluruh anggaran bulan ini ({{details}}). Anggaran dimulai lagi pada tanggal satu bulan depan."
+    },
+    "askOpus": "Tanya Opus (sekitar 0,30 $)",
+    "opusThinking": "{emote:collectors.askOpus} Opus sedang menyiapkan usulan lain, ini bisa memakan waktu satu menit.",
+    "success": "{emote:collectors.accept} `{{command}}` {{message}}",
+    "failure": "{emote:collectors.refuse} `{{command}}` {{message}}",
+    "hiddenResults_one": "… dan {{count}} hasil lainnya.",
+    "hiddenResults_other": "… dan {{count}} hasil lainnya.",
+    "cost": "Biaya: {{cost, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}} $. Sisa anggaranmu bulan ini {{remainingBudget, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} $."
   }
 }

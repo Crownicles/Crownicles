@@ -66,6 +66,9 @@ RUN pnpm install --prod --frozen-lockfile
 COPY --from=builder /crownicles/Core/dist ./dist
 COPY --from=builder /crownicles/Core/resources ./resources
 
+# Documentation given to Claude by the /ai test command, read at the same relative path as in the repository
+COPY ./skills/commandes-test-crownicles /skills/commandes-test-crownicles
+
 # Setup permissions
 RUN mkdir -p /.cache/node/corepack
 RUN chmod -R 777 /.cache/node/corepack

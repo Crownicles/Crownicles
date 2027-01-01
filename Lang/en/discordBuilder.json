@@ -151,6 +151,16 @@
       }
     }
   },
+  "testAi": {
+    "description": "Describe a game state and get the test commands leading to it (TEST MODE ONLY).",
+    "name": "ai",
+    "options": {
+      "request": {
+        "description": "What you want, for example: level 50, good equipment, trip finished.",
+        "name": "request"
+      }
+    }
+  },
   "update": {
     "description": "Display the current version of the bot.",
     "name": "update"

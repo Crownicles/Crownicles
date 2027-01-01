@@ -3663,5 +3663,35 @@
     "night": "É noite.",
     "day": "É dia.",
     "nextRendezvous": "O astrônomo anunciou um encontro a você: **{{name}}**, {{time}}, para observar até {{end}}."
+  },
+  "testAi": {
+    "titles": {
+      "request": "{{pseudo}}, comandos de teste propostos",
+      "fix": "{{pseudo}}, correção proposta",
+      "opus": "{{pseudo}}, comandos de teste propostos pelo Opus"
+    },
+    "confirmation": "{{explanation}}\n```\n{{commands}}\n```\nVocê quer executar esses comandos?",
+    "globalWarningTitle": "{emote:collectors.warning} Atenção",
+    "globalWarning": "Pelo menos um desses comandos afeta todos os jogadores do servidor.",
+    "accepted_one": "Um comando de teste iniciado.",
+    "accepted_other": "{{count}} comandos de teste iniciados.",
+    "refused": "Nenhum comando de teste foi executado.",
+    "errors": {
+      "notConfigured": "A chave da API do Claude não está configurada neste servidor.",
+      "alreadyRunning": "Seu pedido anterior ainda está sendo processado.",
+      "apiFailure": "A API do Claude não conseguiu responder. Tente novamente em instantes.",
+      "noCommand": "Nenhum comando de teste corresponde ao seu pedido.\n{{details}}",
+      "invalidCommands": "Alguns dos comandos propostos não são válidos, nada foi executado. Tente reformular seu pedido.\n```\n{{details}}\n```",
+      "noFix": "Nenhuma correção foi encontrada.\n{{details}}",
+      "unreadableIssue": "O relato {{details}} não existe, ou o GitHub não está respondendo.",
+      "budgetSpent": "Você gastou todo o seu orçamento do mês ({{details}}). Ele recomeça no primeiro dia do próximo mês."
+    },
+    "askOpus": "Perguntar ao Opus (cerca de 0,30 $)",
+    "opusThinking": "{emote:collectors.askOpus} O Opus está preparando outra proposta, isso pode levar um minuto.",
+    "success": "{emote:collectors.accept} `{{command}}` {{message}}",
+    "failure": "{emote:collectors.refuse} `{{command}}` {{message}}",
+    "hiddenResults_one": "… e mais {{count}} resultado.",
+    "hiddenResults_other": "… e mais {{count}} resultados.",
+    "cost": "Custo: {{cost, number(minimumFractionDigits: 3; maximumFractionDigits: 3)}} $. Restam {{remainingBudget, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} $ para você neste mês."
   }
 }

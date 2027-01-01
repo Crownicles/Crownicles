@@ -12,7 +12,7 @@ export const commandInfo: ITestCommand = {
 	aliases: ["cooklvl"],
 	commandFormat: "<niveau>",
 	typeWaited: { niveau: TypeKey.INTEGER },
-	description: "Définit le niveau de cuisine du joueur testeur et débloque les recettes associées."
+	description: "Définit le niveau de cuisine du joueur testeur, de 1 à 1000, et débloque les recettes associées."
 };
 
 const cookingLevelTestCommand: ExecuteTestCommandLike = async (player, args, response) => {
