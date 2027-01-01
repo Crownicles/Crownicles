@@ -259,11 +259,14 @@ before(async () => {
 	const clients = await admin(`/${REALM}/clients`);
 	const management = clients.find(client => client.clientId === "realm-management");
 	const roles = await admin(`/${REALM}/clients/${management.id}/roles`);
+	const adminApiScope = (await admin(`/${REALM}/client-scopes`)).find(scope => scope.name === "kc-admin-api");
 	for (const [clientId, granted] of [
 		[CONFIG.clientId, ["manage-users", "view-users", "query-users"]],
 		[DRIFT_CLIENT.clientId, ["view-realm", "manage-realm", "view-identity-providers", "manage-identity-providers"]]
 	]) {
-		const serviceUser = await admin(`/${REALM}/clients/${clients.find(client => client.clientId === clientId).id}/service-account-user`);
+		const serviceClient = clients.find(client => client.clientId === clientId);
+		await admin(`/${REALM}/clients/${serviceClient.id}/default-client-scopes/${adminApiScope.id}`, "PUT");
+		const serviceUser = await admin(`/${REALM}/clients/${serviceClient.id}/service-account-user`);
 		await admin(`/${REALM}/users/${serviceUser.id}/role-mappings/clients/${management.id}`, "POST", roles.filter(role => granted.includes(role.name)));
 	}
 	legacyId = await createUser({username: `discord-${DISCORD_ID}`, enabled: true, attributes: {discordId: [DISCORD_ID], gameUsername: ["Historical player"], language: ["fr"]}});

@@ -72,11 +72,11 @@ Keycloak used to fall back on its embedded H2 database, stored in `PROJECT_ROOT/
 ```bash
 docker-compose stop keycloak
 docker run --rm -v PROJECT_ROOT/keycloak/data:/opt/keycloak/data -e KC_DB=dev-file \
-  quay.io/keycloak/keycloak:26.7.4 export --dir /opt/keycloak/data/export --users different_files
+  quay.io/keycloak/keycloak:26.8.4 export --dir /opt/keycloak/data/export --users different_files
 docker-compose up -d --wait mariadb_keycloak
 docker run --rm --network keycloak_default -v PROJECT_ROOT/keycloak/data:/opt/keycloak/data \
   -e KC_DB=mariadb -e KC_DB_URL=jdbc:mariadb://mariadb_keycloak:3306/keycloak -e KC_DB_USERNAME=keycloak -e KC_DB_PASSWORD=password \
-  quay.io/keycloak/keycloak:26.7.4 import --dir /opt/keycloak/data/export --override true \
+  quay.io/keycloak/keycloak:26.8.4 import --dir /opt/keycloak/data/export --override true \
   && docker-compose up -d keycloak
 ```
 
@@ -438,8 +438,13 @@ A few settings in `realm.json` are deliberate and easy to undo by accident:
 - **The image is pinned** to an exact version. An authentication server on `latest` upgrades
   silently, and nothing tells which advisories apply to what is actually running.
 
-Two traps met while upgrading:
+Three traps met while upgrading:
 
+- **Since 26.8.2, the Admin REST API refuses a client without the `kc-admin-api` scope** with a 401. The
+  upgrade creates the scope but only gives it to Keycloak's own clients: the bot, RestWs and the realm
+  drift check all stop reaching Keycloak. Right after the first start, in *Clients -> (client) -> Client
+  scopes -> Add client scope*, add `kc-admin-api` as *Default* to `discord`, `restWs` and the client of
+  `realmDrift.mjs`. A realm imported from `realm.json` already has it on `discord`.
 - **Commands other than `start` refuse to migrate the schema.** `export` fails with `Database not
   up-to-date` after an image bump; start the server once, then export.
 - **`registration-profile-action` no longer exists** since the declarative User Profile replaced it.
