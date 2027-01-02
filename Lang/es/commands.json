@@ -2794,33 +2794,18 @@
         "sealedLetter": {
           "name": "La misiva sellada",
           "icon": "{emote:other.sealedLetter}",
-          "description": "Sir Rowan, viejo compañero de armas del rey Aubéric, acoge bajo su ala a los aspirantes del Concurso que le envían. Sus lecciones llevan más lejos de lo que parece, y no siempre entrena sin compañía.",
+          "description": "Sir Rowan, viejo compañero de armas del rey Aubéric, forma a los aspirantes del Concurso que le envían. Guarda la misiva que el rey te confió para él, y te la dejará leer después de una buena semana en el Concurso.",
           "steps": {
-            "meetRowan": {
-              "label": "Conocer a Sir Rowan",
-              "hint": "*El rey envía a sus nuevos aspirantes a Sir Rowan, en Boug-Coton. El viejo caballero recorre además los caminos del continente y se detiene con gusto junto a los aventureros.*"
+            "deliverLetter": {
+              "label": "Entregar la misiva a Sir Rowan",
+              "hint": "*El rey confía a cada nuevo aspirante una misiva para Sir Rowan, en Boug-Coton.*"
             },
-            "threeLessons": {
-              "label": "Recibir tres lecciones de Sir Rowan",
-              "hint": "*Sir Rowan da un consejo de combate a los aventureros con los que se cruza por los caminos. Tiene muchos que ofrecer.*"
-            },
-            "winPvp": {
-              "label": "Ganar un combate contra otro aspirante",
-              "hint": "• Nivel mínimo {{level}}\n• Iniciar un combate con {command:fight}"
-            },
-            "joinGuild": {
-              "label": "Unirse a un gremio",
-              "hint": "• Nivel mínimo {{level}}\n• Aceptar una invitación ({command:guildinvite}) o fundar tu propio gremio con {command:guildcreate}"
-            },
-            "fightIslandMonster": {
-              "label": "Enfrentarse a un monstruo de la isla",
-              "hint": "• Nivel mínimo {{level}}\n• *Por los caminos, un capitán propone a veces embarcar hacia una isla infestada de monstruos.*"
-            },
-            "meetGuide": {
-              "label": "Descubrir a la alumna de Sir Rowan",
-              "hint": "*Sir Rowan entrena a veces lejos de los caminos, con una alumna encapuchada de la que no dice nada.*"
+            "goodWeek": {
+              "label": "Hacer una buena semana en el Concurso",
+              "hint": "• Alcanzar el nivel {{tier}} del desafío del rey en una semana ({command:missions})"
             }
-          }
+          },
+          "ending": "Un mensajero te trae una nota de Sir Rowan, que ha seguido tu semana y te felicita. La acompañan tu misiva y la de un aspirante de hace diez años. En las dos, el rey anuncia que dejará el trono al final de la semana."
         }
       }
     },

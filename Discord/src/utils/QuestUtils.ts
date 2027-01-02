@@ -4,12 +4,9 @@ import {
 	CollectionQuestProgress, QuestCategoryProgress, QuestProgress, QuestStepObjective, StepQuestProgress
 } from "../../../Lib/src/types/QuestProgress";
 import {
-	QUEST_IDS, QuestConstants, QuestStepId, StepQuestId
+	QUEST_IDS, QuestConstants, StepQuestId
 } from "../../../Lib/src/constants/QuestConstants";
 import { QuestProgressUtils } from "../../../Lib/src/utils/QuestProgressUtils";
-import { FightConstants } from "../../../Lib/src/constants/FightConstants";
-import { GuildConstants } from "../../../Lib/src/constants/GuildConstants";
-import { PVEConstants } from "../../../Lib/src/constants/PVEConstants";
 import {
 	PlantConstants, PlantId
 } from "../../../Lib/src/constants/PlantConstants";
@@ -37,7 +34,7 @@ type QuestCategoryIconAndLabel = {
 /**
  * Values interpolated in the hint of a step, read from the constants the game itself checks so the hint never drifts from the rule
  */
-type QuestStepHintParams = Partial<Record<"level" | "price" | "energyPercent" | "nightStart" | "nightEnd" | "innNightHours" | "rarity", number>>;
+type QuestStepHintParams = Partial<Record<"level" | "price" | "energyPercent" | "nightStart" | "nightEnd" | "innNightHours" | "rarity" | "tier", number>>;
 
 /**
  * Requirements of the gardener before handing over the seed of a plant
@@ -53,24 +50,10 @@ function getSeedStepHintParams(plantId: PlantId): QuestStepHintParams {
 	};
 }
 
-/**
- * Level each step of the sealed letter quest asks, read from the constants the game itself checks
- */
-const SEALED_LETTER_STEP_LEVELS: Partial<Record<QuestStepId<typeof QUEST_IDS.SEALED_LETTER>, number>> = {
-	winPvp: FightConstants.REQUIRED_LEVEL,
-	joinGuild: GuildConstants.REQUIRED_LEVEL,
-	fightIslandMonster: PVEConstants.MIN_LEVEL
-};
-
-function getSealedLetterStepHintParams(stepIndex: number): QuestStepHintParams {
-	const level = SEALED_LETTER_STEP_LEVELS[QuestConstants.STEPS[QUEST_IDS.SEALED_LETTER][stepIndex]];
-	return level === undefined ? {} : { level };
-}
-
 const QUEST_STEP_HINT_PARAMS: Record<StepQuestId, (stepIndex: number) => QuestStepHintParams> = {
 	[QUEST_IDS.EXPEDITION_TALISMANS]: () => ({ level: ExpeditionConstants.TALISMAN_EVENT.TALISMAN_MIN_LEVEL }),
 	[QUEST_IDS.SEEDS]: stepIndex => getSeedStepHintParams(QuestConstants.SEEDS_STEP_PLANTS[QuestConstants.STEPS[QUEST_IDS.SEEDS][stepIndex]]),
-	[QUEST_IDS.SEALED_LETTER]: getSealedLetterStepHintParams,
+	[QUEST_IDS.SEALED_LETTER]: () => ({ tier: QuestConstants.SEALED_LETTER.KING_CHALLENGE_TIER }),
 	[QUEST_IDS.VEIL_TALISMAN]: () => ({
 		level: VeilTalismanConstants.MIN_LEVEL,
 		price: VeilTalismanConstants.SETTING_PRICE,
@@ -103,6 +86,15 @@ export abstract class QuestUtils {
 
 	static getDescription(quest: QuestProgress, lng: Language): string {
 		return i18n.t(`commands:missions.quests.list.${quest.questId}.description`, { lng });
+	}
+
+	/**
+	 * End of the story of a completed quest, for a quest which has one
+	 */
+	static getEnding(quest: QuestProgress, lng: Language): string | null {
+		return quest.questId === QUEST_IDS.SEALED_LETTER
+			? i18n.t(`commands:missions.quests.list.${quest.questId}.ending`, { lng })
+			: null;
 	}
 
 	/**

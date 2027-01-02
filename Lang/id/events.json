@@ -6466,7 +6466,7 @@
     }
   },
   "95": {
-    "text": "Di Boug-Coton, kamu menanyakan Sir Rowan di Penginapan Sang Tuan. Kamu diarahkan ke halaman, tempat seorang ksatria tua sedang melucuti senjata seorang bangsawan muda yang sudah berlumur debu: itulah dia. Dia membaca suratmu: raja mengirimkan peserta baru untuk dilatih. Lalu dia menyodorkan pedang kayu milik si bangsawan, yang memanfaatkan kesempatan itu untuk menyelinap pergi: dia ingin melihat refleks pertamamu agar tahu harus mulai dari mana.",
+    "text": "Di Boug-Coton, di halaman Penginapan Sang Tuan, seorang ksatria tua melucuti senjata seorang bangsawan muda yang berlumur debu: itulah Sir Rowan. Dia membaca suratmu, menghela napas, lalu menyimpannya di dalam tas bersama banyak surat lain. Kamu boleh membacanya setelah menjalani minggu yang bagus di Sayembara. Lalu dia menyodorkan pedang kayu: dia ingin melihat refleks pertamamu.",
     "possibilities": {
       "strikeFirst": {
         "text": "Pukul lebih dulu.",
@@ -6493,37 +6493,6 @@
         "outcomes": {
           "0": "Kamu terpaku dengan pedang kayu di tangan, tanpa tahu harus diapakan. Rowan mengambilnya kembali dengan lembut: pelajarannya akan menunggu sampai jalan kalian bersilangan. Suratmu sudah diserahkan, dan kamu meninggalkan Boug-Coton.",
           "1": "Kamu mengembalikan pedang kayu kepada Rowan: kamu tak sabar melihat-lihat negeri, bukan berkelahi di halaman penginapan. Dia tertawa dan menjanjikan pelajarannya untuk hari ketika dia berpapasan denganmu di jalan. Kamu meninggalkan Boug-Coton."
-        }
-      }
-    }
-  },
-  "96": {
-    "text": "Agak menjauh dari jalanmu, bunyi ketukan kayu kering membuatmu menoleh. Di sebuah sudut yang tenang, Sir Rowan sedang melatih seorang murid bertudung dengan pedang kayu. Murid itu menangkis, mengecoh, dan memaksa ksatria tua itu mundur. Saat sebuah gerakan membuat tudungnya melorot, kamu mengenalinya: dia perempuan muda yang menyambut para pendatang baru di Gerbang Kastel.",
-    "possibilities": {
-      "watchSilently": {
-        "text": "Amati diam-diam.",
-        "outcomes": {
-          "0": "Kamu mengamati pelajaran itu tanpa suara. Rowan menyuruh muridnya mengulang sebuah gerak tipu: dia pura-pura mundur, lalu mengenai bahu sang ksatria. Saat memasang kembali tudungnya, perempuan muda itu melihatmu dan menempelkan jari di bibir. Rowan sendiri sangat tekun melihat ke arah lain.",
-          "1": "Kamu tetap agak jauh agar tidak mengganggu mereka. Tanpa menoleh, Rowan mengumumkan bahwa dia sudah mendengarmu datang, lalu mengulang gerakan itu lebih lambat supaya kamu bisa mengikutinya. Di akhir pelajaran, perempuan muda itu memintamu menjaga rahasia."
-        }
-      },
-      "greetRowan": {
-        "text": "Sapa Rowan.",
-        "outcomes": {
-          "0": "Kamu menyapa Rowan, yang menyambutmu seperti teman lama: dia sudah mendengar bahwa kamu menghadapi monster-monster di pulau. Saat memperkenalkan muridnya, dia keceplosan menyebut Yang Mulia, lalu mendadak berhenti dan berdeham. Perempuan muda itu memutar bola mata: katanya, pak tua ini memberi gelar kepada semua orang. Rowan kemudian memberimu sesuatu agar kamu lebih terlindungi di pertarungan berikutnya."
-        }
-      },
-      "sparStudent": {
-        "text": "Berlatih dengan sang murid.",
-        "outcomes": {
-          "0": "Kamu mengajak si murid beradu beberapa jurus, dan Rowan meminjamimu pedang kayunya. Perempuan muda itu gesit: dia mengelak dua kali, lalu mengenai tanganmu. Senang akhirnya bisa berhadapan dengan orang selain Rowan, dia menyelipkan beberapa permata kepadamu, seperti orang lain memberi sekeping koin, dan memintamu tidak menceritakan pelajaran ini kepada siapa pun.",
-          "1": "Kamu mengajak si murid beradu beberapa jurus, dan dia menerima dengan anggukan. Rowan meminjamimu pedang kayunya. Adu jurusnya berlangsung lama dan berakhir tanpa pemenang. Lalu Rowan setengah membungkuk di depan muridnya, seperti memberi hormat kepada seorang putri istana, kemudian tegak lagi sambil menggerutu. Terengah-engah, perempuan muda itu berterima kasih dengan beberapa permata dan memintamu merahasiakan apa yang kamu lihat."
-        }
-      },
-      "end": {
-        "outcomes": {
-          "0": "Kamu memutuskan untuk tidak ikut campur dan melanjutkan perjalanan. Tak jauh dari sana, langkah kaki yang cepat menyusulmu: ternyata perempuan muda tadi, dengan tudung diturunkan menutupi wajah. Dia berterima kasih dengan senyuman karena kamu menjaga rahasia, memintamu tidak menceritakan pelajaran itu kepada siapa pun, lalu kembali menuju Rowan.",
-          "1": "Kamu tak tahan untuk tidak bertepuk tangan melihat jurus terakhir. Sang murid tersentak dan memakai tudungnya lagi, sementara Rowan tertawa terbahak-bahak. Perempuan itu mengenalimu, ragu sejenak, lalu tersenyum: dia berniat mencoba Sayembara suatu hari nanti, seperti semua orang, dan memintamu menjaga rahasia itu."
         }
       }
     }

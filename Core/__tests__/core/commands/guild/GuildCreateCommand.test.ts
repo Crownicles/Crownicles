@@ -7,9 +7,6 @@ import {
 } from "../../../../src/core/database/game/models/Guild";
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../../../../src/core/database/game/models/PlayerMissionsInfo";
 import { LogsDatabase } from "../../../../src/core/database/logs/LogsDatabase";
-import { LogsQuestRequests } from "../../../../src/core/database/logs/requests/LogsQuestRequests";
-import { notifyQuestStepCompleted } from "../../../../src/core/quests/Quests";
-import { QUEST_IDS } from "../../../../../Lib/src/constants/QuestConstants";
 import { MissionsController } from "../../../../src/core/missions/MissionsController";
 import { BlockingUtils } from "../../../../src/core/utils/BlockingUtils";
 import { ReactionCollectorInstance } from "../../../../src/core/utils/ReactionsCollector";
@@ -44,14 +41,6 @@ vi.mock("../../../../src/core/database/logs/LogsDatabase", () => ({
 	LogsDatabase: {
 		logGuildCreation: vi.fn()
 	}
-}));
-vi.mock("../../../../src/core/database/logs/requests/LogsQuestRequests", () => ({
-	LogsQuestRequests: {
-		hasEverBeenInAGuild: vi.fn()
-	}
-}));
-vi.mock("../../../../src/core/quests/Quests", () => ({
-	notifyQuestStepCompleted: vi.fn()
 }));
 vi.mock("../../../../src/core/missions/MissionsController", () => ({
 	MissionsController: {
@@ -129,7 +118,6 @@ describe("GuildCreateCommand", () => {
 		vi.mocked(PlayerMissionsInfos.getOfPlayer).mockResolvedValue(null as never);
 		vi.mocked(LogsDatabase.logGuildCreation).mockResolvedValue();
 		vi.mocked(MissionsController.update).mockResolvedValue(undefined as never);
-		vi.mocked(LogsQuestRequests.hasEverBeenInAGuild).mockResolvedValue(true);
 		vi.mocked(withLockedEntities).mockImplementation(async (_keys, callback) => await callback([player] as never));
 	});
 
@@ -163,16 +151,4 @@ describe("GuildCreateCommand", () => {
 			.toBeLessThan(player.save.mock.invocationCallOrder[0]);
 	});
 
-	it("tells a player who founds their first guild about the sealed letter quest, and not a former guild member", async () => {
-		vi.mocked(LogsQuestRequests.hasEverBeenInAGuild).mockResolvedValue(false);
-		await acceptGuildCreation();
-		expect(notifyQuestStepCompleted).toHaveBeenCalledWith(expect.anything(), player, {
-			questId: QUEST_IDS.SEALED_LETTER, stepId: "joinGuild"
-		});
-
-		vi.mocked(notifyQuestStepCompleted).mockClear();
-		vi.mocked(LogsQuestRequests.hasEverBeenInAGuild).mockResolvedValue(true);
-		await acceptGuildCreation();
-		expect(notifyQuestStepCompleted).not.toHaveBeenCalled();
-	});
 });

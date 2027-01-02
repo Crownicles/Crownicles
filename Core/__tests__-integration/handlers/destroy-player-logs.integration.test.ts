@@ -10,6 +10,7 @@ import {
 import {
 	initModel as initFightsResults, LogsFightsResults
 } from "../../src/core/database/logs/models/LogsFightsResults";
+import { setupKingGuardFightsTable } from "../_fightsLogsSetup";
 import { LogsQuestRequests } from "../../src/core/database/logs/requests/LogsQuestRequests";
 import { findOrCreateLogsPlayer } from "../../src/core/database/logs/LogsPlayerResolver";
 import { commandInfo } from "../../src/commands/admin/testCommands/Player/DestroyPlayerTestCommand";
@@ -35,6 +36,7 @@ beforeAll(async () => {
 	initLogsPlayers(env.sequelize);
 	initFightsResults(env.sequelize);
 	await env.sequelize.sync();
+	await setupKingGuardFightsTable(env.sequelize);
 }, 60_000);
 
 afterAll(async () => {
@@ -68,7 +70,7 @@ describe("test command destroying the player", () => {
 		const tester = await LogsPlayers.create({ keycloakId: KEYCLOAK_ID });
 		const opponent = await LogsPlayers.create({ keycloakId: "opponent" });
 		await logRankedWin(tester.id, opponent.id);
-		expect(await LogsQuestRequests.countInitiatedRankedFightWins(KEYCLOAK_ID)).toBe(1);
+		expect(await LogsQuestRequests.countRankedFightsSince(KEYCLOAK_ID, new Date(0))).toBe(1);
 
 		if (!commandInfo.execute) {
 			throw new Error("The destroy test command has no execute function");
@@ -77,7 +79,7 @@ describe("test command destroying the player", () => {
 			id: 1, keycloakId: KEYCLOAK_ID
 		} as Player, [], [], {} as PacketContext);
 
-		expect(await LogsQuestRequests.countInitiatedRankedFightWins(KEYCLOAK_ID)).toBe(0);
+		expect(await LogsQuestRequests.countRankedFightsSince(KEYCLOAK_ID, new Date(0))).toBe(0);
 		expect((await findOrCreateLogsPlayer(KEYCLOAK_ID))?.id).not.toBe(tester.id);
 
 		// The former history stays in the logs, under the renamed account

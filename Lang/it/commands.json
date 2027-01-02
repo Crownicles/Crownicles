@@ -2794,33 +2794,18 @@
         "sealedLetter": {
           "name": "Il plico sigillato",
           "icon": "{emote:other.sealedLetter}",
-          "description": "Sir Rowan, vecchio compagno d'armi di re Aubéric, prende sotto la sua ala i candidati del Concorso che gli vengono mandati. Le sue lezioni portano più lontano di quanto sembri, e non sempre si allena senza compagnia.",
+          "description": "Sir Rowan, vecchio compagno d'armi di re Aubéric, addestra i candidati del Concorso che gli vengono mandati. Conserva il plico che il re vi ha affidato per lui, e ve lo lascerà leggere dopo una buona settimana al Concorso.",
           "steps": {
-            "meetRowan": {
-              "label": "Incontrare Sir Rowan",
-              "hint": "*Il re manda i nuovi candidati da Sir Rowan, a Boug-Coton. Il vecchio cavaliere percorre anche le strade del continente e si ferma volentieri accanto agli avventurieri.*"
+            "deliverLetter": {
+              "label": "Consegnare il plico a Sir Rowan",
+              "hint": "*Il re affida a ogni nuovo candidato un plico per Sir Rowan, a Boug-Coton.*"
             },
-            "threeLessons": {
-              "label": "Ricevere tre lezioni da Sir Rowan",
-              "hint": "*Sir Rowan regala un consiglio di combattimento agli avventurieri che incrocia per le strade. Ne ha tanti da dare.*"
-            },
-            "winPvp": {
-              "label": "Vincere un combattimento contro un altro candidato",
-              "hint": "• Livello minimo {{level}}\n• Avviare un combattimento con {command:fight}"
-            },
-            "joinGuild": {
-              "label": "Unirsi a una gilda",
-              "hint": "• Livello minimo {{level}}\n• Accettare un invito ({command:guildinvite}) o fondare una propria gilda con {command:guildcreate}"
-            },
-            "fightIslandMonster": {
-              "label": "Affrontare un mostro dell'isola",
-              "hint": "• Livello minimo {{level}}\n• *Per le strade, un capitano propone a volte di imbarcarsi per un'isola infestata dai mostri.*"
-            },
-            "meetGuide": {
-              "label": "Scoprire l'allieva di Sir Rowan",
-              "hint": "*Sir Rowan si allena a volte lontano dalle strade, con un'allieva incappucciata di cui non dice niente.*"
+            "goodWeek": {
+              "label": "Fare una buona settimana al Concorso",
+              "hint": "• Raggiungere il livello {{tier}} della sfida del re in una settimana ({command:missions})"
             }
-          }
+          },
+          "ending": "Un messaggero vi porta un biglietto di Sir Rowan, che ha seguito la vostra settimana e si congratula con voi. Vi unisce il vostro plico e quello di un candidato di dieci anni fa. In entrambi, il re annuncia che lascerà il trono alla fine della settimana."
         }
       }
     },

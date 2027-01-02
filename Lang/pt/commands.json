@@ -2794,33 +2794,18 @@
         "sealedLetter": {
           "name": "A carta selada",
           "icon": "{emote:other.sealedLetter}",
-          "description": "Sir Rowan, velho companheiro de armas do rei Aubéric, acolhe sob suas asas os candidatos do Concurso que lhe são enviados. Suas lições levam mais longe do que parece, e ele nem sempre treina sozinho.",
+          "description": "Sir Rowan, velho companheiro de armas do rei Aubéric, treina os candidatos do Concurso que lhe são enviados. Ele guarda a carta que o rei confiou a você para ele, e deixará você lê-la depois de uma boa semana no Concurso.",
           "steps": {
-            "meetRowan": {
-              "label": "Encontrar Sir Rowan",
-              "hint": "*O rei envia seus novos candidatos a Sir Rowan, em Boug-Coton. O velho cavaleiro também percorre as estradas do continente e gosta de parar para conversar com os aventureiros.*"
+            "deliverLetter": {
+              "label": "Entregar a carta a Sir Rowan",
+              "hint": "*O rei confia a cada novo candidato uma carta para Sir Rowan, em Boug-Coton.*"
             },
-            "threeLessons": {
-              "label": "Receber três lições de Sir Rowan",
-              "hint": "*Sir Rowan dá um conselho de combate aos aventureiros que encontra pelas estradas. Ele tem muitos para dar.*"
-            },
-            "winPvp": {
-              "label": "Vencer um combate contra outro candidato",
-              "hint": "• Nível {{level}} no mínimo\n• Iniciar um combate com {command:fight}"
-            },
-            "joinGuild": {
-              "label": "Entrar em uma guilda",
-              "hint": "• Nível {{level}} no mínimo\n• Aceitar um convite ({command:guildinvite}) ou fundar sua própria guilda com {command:guildcreate}"
-            },
-            "fightIslandMonster": {
-              "label": "Enfrentar um monstro da ilha",
-              "hint": "• Nível {{level}} no mínimo\n• *Nas estradas, um capitão às vezes oferece embarcar para uma ilha infestada de monstros.*"
-            },
-            "meetGuide": {
-              "label": "Descobrir a aluna de Sir Rowan",
-              "hint": "*Sir Rowan às vezes treina longe das estradas, com uma aluna encapuzada sobre quem não diz nada.*"
+            "goodWeek": {
+              "label": "Fazer uma boa semana no Concurso",
+              "hint": "• Alcançar o nível {{tier}} do desafio do rei em uma semana ({command:missions})"
             }
-          }
+          },
+          "ending": "Um mensageiro traz um bilhete de Sir Rowan, que acompanhou a sua semana e parabeniza você. Junto vêm a sua carta e a de um candidato de dez anos atrás. Nas duas, o rei anuncia que deixará o trono no fim da semana."
         }
       }
     },

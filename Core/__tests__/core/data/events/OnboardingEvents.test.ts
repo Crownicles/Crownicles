@@ -4,14 +4,11 @@ import {
 import gatesEvent from "../../../../resources/events/61.json";
 import receptionEvent from "../../../../resources/events/60.json";
 import rowanEvent from "../../../../resources/events/95.json";
-import guideEvent from "../../../../resources/events/96.json";
 import firstRoad from "../../../../resources/mapLinks/75.json";
 import roadToBougCoton from "../../../../resources/mapLinks/78.json";
 import { Constants } from "../../../../../Lib/src/constants/Constants";
 import { MapConstants } from "../../../../../Lib/src/constants/MapConstants";
-import {
-	QUEST_IDS, QuestConstants
-} from "../../../../../Lib/src/constants/QuestConstants";
+import { QuestConstants } from "../../../../../Lib/src/constants/QuestConstants";
 import { minutesToMilliseconds } from "../../../../../Lib/src/utils/TimeUtils";
 
 type Outcome = Record<string, unknown>;
@@ -69,17 +66,5 @@ describe("tutorial events", () => {
 				expect((outcome.money as number | undefined) ?? 0).toBeGreaterThanOrEqual(0);
 			}
 		}
-	});
-
-	it("reveals the student of Sir Rowan once, after the other steps of the sealed letter quest", () => {
-		const stepsBefore = QuestConstants.STEPS[QUEST_IDS.SEALED_LETTER].length - 1;
-		expect(guideEvent.triggers).toEqual([
-			expect.objectContaining({
-				questSteps: {
-					questId: QUEST_IDS.SEALED_LETTER, min: stepsBefore, max: stepsBefore
-				}
-			})
-		]);
-		expect(QuestConstants.SEALED_LETTER.GUIDE_EVENT_ID).toBe(96);
 	});
 });

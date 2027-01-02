@@ -205,20 +205,31 @@ async function sendAlterationNotification(context: PacketContext, keycloakId: st
 }
 
 /**
- * Description of a quest update: the quest, its story when it is obtained, and its progression.
+ * Story told by a quest update: what the quest is about when it is obtained, and how it ends when it is completed
+ */
+function getQuestUpdateStory(quest: QuestProgress, updateKind: QuestUpdateKind, lng: Language): string | null {
+	switch (updateKind) {
+		case QUEST_UPDATE_KINDS.OBTAINED:
+			return QuestUtils.getDescription(quest, lng);
+		case QUEST_UPDATE_KINDS.COMPLETED:
+			return QuestUtils.getEnding(quest, lng);
+		default:
+			return null;
+	}
+}
+
+/**
+ * Description of a quest update: the quest, its story when it is obtained or completed, and its progression.
  * A collection quest also lists the progression of its categories, which tells where to look for its next items
  */
 function buildQuestUpdatedDescription(quest: QuestProgress, updateKind: QuestUpdateKind, lng: Language): string {
+	const story = getQuestUpdateStory(quest, updateKind, lng);
 	return StringUtils.joinLines([
 		QuestUtils.formatHeader(quest, lng),
-		...updateKind === QUEST_UPDATE_KINDS.OBTAINED
-			? [
-				i18n.t("notifications:quests.description", {
-					lng,
-					description: QuestUtils.getDescription(quest, lng)
-				})
-			]
-			: [],
+		story && i18n.t("notifications:quests.description", {
+			lng,
+			description: story
+		}),
 		QuestUtils.formatProgression(quest, lng),
 		...QuestProgressUtils.isStepQuest(quest) ? [] : quest.categories.map(category => QuestUtils.formatCategory(quest, category, lng))
 	]);

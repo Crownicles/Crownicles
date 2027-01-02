@@ -30,9 +30,6 @@ import {
 } from "../../core/utils/CommandUtils";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
 import { withLockedEntities } from "../../../../Lib/src/locks/withLockedEntities";
-import { LogsQuestRequests } from "../../core/database/logs/requests/LogsQuestRequests";
-import { notifyQuestStepCompleted } from "../../core/quests/Quests";
-import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
 
@@ -162,8 +159,6 @@ async function applyLockedAcceptGuildCreate(
 		player.save()
 	]);
 
-	// Read before logging the creation, which is not awaited
-	const firstGuild = !await LogsQuestRequests.hasEverBeenInAGuild(player.keycloakId);
 	LogsDatabase.logGuildCreation(player.keycloakId, newGuild)
 		.then();
 	await MissionsController.update(player, response, { missionId: "joinGuild" });
@@ -172,12 +167,6 @@ async function applyLockedAcceptGuildCreate(
 		count: newGuild.level,
 		set: true
 	});
-	if (firstGuild) {
-		await notifyQuestStepCompleted(response, player, {
-			questId: QUEST_IDS.SEALED_LETTER,
-			stepId: "joinGuild"
-		});
-	}
 
 	response.push(makePacket(CommandGuildCreateAcceptPacketRes, { guildName }));
 	return { kind: "OK" };

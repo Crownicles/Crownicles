@@ -6466,7 +6466,7 @@
     }
   },
   "95": {
-    "text": "Em Boug-Coton, você pergunta por Sir Rowan na Pousada do Senhor. Mandam você ao pátio, onde um velho cavaleiro desarma um jovem nobre já coberto de poeira: é ele. Ele lê a sua carta: o rei lhe envia mais alguém para treinar. Depois estende a você a espada de madeira do nobre, que aproveita para escapulir: ele quer ver o seu primeiro reflexo para saber por onde começar.",
+    "text": "Em Boug-Coton, no pátio da Pousada do Senhor, um velho cavaleiro desarma um jovem nobre coberto de poeira: é Sir Rowan. Ele lê a sua carta, suspira e a guarda em uma bolsa com muitas outras. Você poderá lê-la depois de uma boa semana no Concurso. Em seguida, ele estende a você uma espada de madeira: quer ver o seu primeiro reflexo.",
     "possibilities": {
       "strikeFirst": {
         "text": "Atacar primeiro.",
@@ -6493,37 +6493,6 @@
         "outcomes": {
           "0": "Você fica sem reação, com a espada de madeira na mão, sem saber o que fazer com ela. Rowan a pega de volta com delicadeza: a lição vai esperar até que os caminhos de vocês se cruzem. Entregue a carta, você deixa Boug-Coton.",
           "1": "Você devolve a espada de madeira a Rowan: está com pressa de conhecer o mundo, não de lutar no pátio de uma pousada. Ele ri e promete a lição para o dia em que cruzar com você nas estradas. Você deixa Boug-Coton."
-        }
-      }
-    }
-  },
-  "96": {
-    "text": "Um pouco afastado do seu caminho, estalos de madeira seca fazem você virar a cabeça. Num canto sossegado, Sir Rowan treina uma aluna encapuzada com espada de madeira. Ela apara, finta e faz o velho cavaleiro recuar. Quando um lance faz o capuz dela escorregar, você a reconhece: é a jovem que recebe os recém-chegados nos Portões do castelo.",
-    "possibilities": {
-      "watchSilently": {
-        "text": "Observar em silêncio.",
-        "outcomes": {
-          "0": "Você observa a lição sem fazer barulho. Rowan faz a aluna repetir uma finta: ela finge recuar e então o toca no ombro. Ao recolocar o capuz, a jovem vê você e leva um dedo aos lábios. Já Rowan olha para outro lado com muita aplicação.",
-          "1": "Você fica afastado para não atrapalhar. Sem se virar, Rowan anuncia que ouviu você chegar e manda repetir o lance mais devagar para que você consiga acompanhar. No fim da lição, a jovem pede que você guarde segredo."
-        }
-      },
-      "greetRowan": {
-        "text": "Cumprimentar Rowan.",
-        "outcomes": {
-          "0": "Você cumprimenta Rowan, que recebe você como um velho amigo: ele soube que você enfrentou os monstros da ilha. Ao apresentar a aluna, ele deixa escapar um título de Alteza, depois para de repente e pigarreia. A jovem revira os olhos: segundo ela, o velho dá títulos a todo mundo. Em seguida, Rowan oferece algo para você se proteger melhor no próximo combate."
-        }
-      },
-      "sparStudent": {
-        "text": "Treinar com a aluna.",
-        "outcomes": {
-          "0": "Você propõe à aluna trocarem alguns golpes, e Rowan lhe empresta a espada de madeira dele. A jovem é rápida: esquiva-se duas vezes e depois toca a sua mão. Encantada por enfrentar enfim alguém que não seja Rowan, ela lhe passa discretamente algumas gemas, como outros dariam uma moeda, e pede que você não conte a ninguém sobre essas lições.",
-          "1": "Você propõe à aluna trocarem alguns golpes, e ela aceita com um aceno de cabeça. Rowan lhe empresta a espada de madeira dele. A disputa dura bastante e termina sem vencedor. Rowan então faz meia reverência à aluna, como se saúda uma dama da corte, depois se endireita resmungando. Sem fôlego, ela agradece com algumas gemas e pede que você guarde segredo sobre o que viu."
-        }
-      },
-      "end": {
-        "outcomes": {
-          "0": "Você decide não se meter e segue o seu caminho. Um pouco mais adiante, passos rápidos alcançam você: é a jovem, com o capuz puxado. Ela agradece a sua discrição com um sorriso, pede que você não conte a ninguém sobre essas lições e volta para junto de Rowan.",
-          "1": "Você não consegue deixar de aplaudir o último lance. A aluna leva um susto e recoloca o capuz, e Rowan cai na gargalhada. Ela reconhece você, hesita e depois sorri: pretende um dia tentar o Concurso, como todo mundo, e pede que você guarde segredo."
         }
       }
     }

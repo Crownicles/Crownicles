@@ -2,7 +2,7 @@ import {
 	beforeEach, describe, expect, it, vi
 } from "vitest";
 import {
-	getObtainedQuestsProgress, notifyQuestStepCompleted, notifyQuestStepOfBigEvent, notifyRowanEncounter
+	earnsSealedLetterBack, getObtainedQuestsProgress, notifyQuestStepCompleted, notifyQuestStepOfBigEvent
 } from "../../../src/core/quests/Quests";
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
@@ -10,7 +10,6 @@ import {
 	QUEST_IDS, QUEST_UPDATE_KINDS, QuestConstants
 } from "../../../../Lib/src/constants/QuestConstants";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
-import { LogsQuestRequests } from "../../../src/core/database/logs/requests/LogsQuestRequests";
 import { PlantId } from "../../../../Lib/src/constants/PlantConstants";
 import { PlayerTalismansManager } from "../../../src/core/database/game/models/PlayerTalismans";
 import { LogsReadRequests } from "../../../src/core/database/logs/LogsReadRequests";
@@ -26,13 +25,13 @@ import { PlayerSpecialItems } from "../../../src/core/database/game/models/Playe
 const player = {
 	id: 1,
 	keycloakId: "keycloak",
-	guildId: null,
+	sealedLetterReturned: false,
 	level: 1,
 	cookingLevel: 1
 } as never;
 
 const {
-	ROWAN_SMALL_EVENT, ROWAN_EVENT_ID, GUIDE_EVENT_ID, LESSONS
+	ROWAN_SMALL_EVENT, ROWAN_EVENT_ID
 } = QuestConstants.SEALED_LETTER;
 
 /**
@@ -72,9 +71,6 @@ describe("Quests progress", () => {
 		mockEncounters({});
 		mockPlayedEvents([]);
 		vi.spyOn(LogsReadRequests, "countSuccessfulExpeditions").mockResolvedValue(0);
-		vi.spyOn(LogsQuestRequests, "countInitiatedRankedFightWins").mockResolvedValue(0);
-		vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(false);
-		vi.spyOn(LogsQuestRequests, "countPveFights").mockResolvedValue(0);
 		vi.spyOn(Homes, "getOfPlayer").mockResolvedValue(null);
 		vi.spyOn(PlayerSkyObservations, "getOfPlayer").mockResolvedValue([]);
 		vi.spyOn(PlayerSpecialItems, "has").mockResolvedValue(false);
@@ -163,107 +159,56 @@ describe("Quests progress", () => {
 	});
 
 	describe("sealed letter", () => {
-		it("opens with the event of Boug-Coton, for a newcomer who never met Sir Rowan on the roads", async () => {
+		const TIER = QuestConstants.SEALED_LETTER.KING_CHALLENGE_TIER;
+		const playerWithReturnedLetter = {
+			...player as object, sealedLetterReturned: true
+		} as never;
+
+		async function getSealedLetterSteps(ofPlayer: never): Promise<number | undefined> {
+			return (await getObtainedQuestsProgress(ofPlayer)).find(quest => quest.questId === QUEST_IDS.SEALED_LETTER)?.stepsDone;
+		}
+
+		it("opens with the letter handed in Boug-Coton, and ends once it is given back", async () => {
 			mockPlayedEvents([ROWAN_EVENT_ID]);
-			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(1);
+			expect(await getSealedLetterSteps(player)).toBe(1);
+			expect(await getSealedLetterSteps(playerWithReturnedLetter)).toBe(2);
 		});
 
-		it("opens for a player who only met Sir Rowan on the roads, and counts his lessons", async () => {
-			mockEncounters({ [ROWAN_SMALL_EVENT]: 1 });
-			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(1);
-			mockEncounters({ [ROWAN_SMALL_EVENT]: LESSONS });
-			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(2);
+		it("does not open for a veteran who was not given a letter, even if they met Sir Rowan on the roads", async () => {
+			mockEncounters({ [ROWAN_SMALL_EVENT]: 10 });
+			expect(await getSealedLetterSteps(player)).toBeUndefined();
 		});
 
-		it("keeps a guild the player left as a completed step", async () => {
-			mockEncounters({ [ROWAN_SMALL_EVENT]: LESSONS });
-			vi.spyOn(LogsQuestRequests, "countInitiatedRankedFightWins").mockResolvedValue(1);
-			vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(true);
-			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(4);
-		});
-
-		it("waits for the student of Sir Rowan after a fight on the island, then completes", async () => {
-			mockEncounters({ [ROWAN_SMALL_EVENT]: LESSONS });
-			vi.spyOn(LogsQuestRequests, "countInitiatedRankedFightWins").mockResolvedValue(1);
-			vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(true);
-			vi.spyOn(LogsQuestRequests, "countPveFights").mockResolvedValue(2);
-			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(5);
-			mockPlayedEvents([GUIDE_EVENT_ID]);
-			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(QuestConstants.STEPS[QUEST_IDS.SEALED_LETTER].length);
-		});
-
-		it("does not open for a veteran who never met Sir Rowan, whatever else they did", async () => {
-			vi.spyOn(LogsQuestRequests, "countInitiatedRankedFightWins").mockResolvedValue(10);
-			vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(true);
-			vi.spyOn(LogsQuestRequests, "countPveFights").mockResolvedValue(30);
-			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBeUndefined();
-		});
-
-		it("counts a step done out of order once the previous ones are", async () => {
-			mockEncounters({ [ROWAN_SMALL_EVENT]: LESSONS });
-			vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(true);
-			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(2);
-			vi.spyOn(LogsQuestRequests, "countInitiatedRankedFightWins").mockResolvedValue(1);
-			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(4);
-		});
-
-		it("announces the progress a step unlocks, the steps done earlier out of order included", async () => {
-			mockEncounters({ [ROWAN_SMALL_EVENT]: LESSONS });
-			vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(true);
+		it("announces the step of the event of Boug-Coton, and of no other event", async () => {
 			const response: CrowniclesPacket[] = [];
-			await notifyQuestStepCompleted(response, player, {
-				questId: QUEST_IDS.SEALED_LETTER,
-				stepId: "winPvp"
+			await notifyQuestStepOfBigEvent(response, player, ROWAN_EVENT_ID);
+			await notifyQuestStepOfBigEvent(response, player, 1);
+			expect(response).toHaveLength(1);
+			expect(response[0]).toMatchObject({
+				quest: {
+					questId: QUEST_IDS.SEALED_LETTER, stepsDone: 1
+				},
+				update: QUEST_UPDATE_KINDS.OBTAINED
 			});
-			expect(response.map(packet => (packet as QuestUpdatedPacket).quest)).toEqual([
-				{
-					questId: QUEST_IDS.SEALED_LETTER, stepsDone: 4
-				}
-			]);
 		});
 
-		it("announces nothing for a step done before the previous ones", async () => {
+		it("announces nothing for a good week before the letter is delivered", async () => {
 			const response: CrowniclesPacket[] = [];
 			await notifyQuestStepCompleted(response, player, {
 				questId: QUEST_IDS.SEALED_LETTER,
-				stepId: "joinGuild"
+				stepId: "goodWeek"
 			});
 			expect(response).toEqual([]);
 		});
 
-		it("announces the step of the events that tell its story, and of no other event", async () => {
-			const response: CrowniclesPacket[] = [];
-			await notifyQuestStepOfBigEvent(response, player, ROWAN_EVENT_ID);
-			await notifyQuestStepOfBigEvent(response, player, 1);
-			expect(response.map(packet => (packet as QuestUpdatedPacket).quest)).toEqual([
-				{
-					questId: QUEST_IDS.SEALED_LETTER, stepsDone: 1
-				}
-			]);
-		});
-
-		it("announces meeting Sir Rowan on the roads only to a player who did not meet him in Boug-Coton", async () => {
-			const firstMeeting: CrowniclesPacket[] = [];
-			await notifyRowanEncounter(firstMeeting, player, 1);
-			expect(firstMeeting).toHaveLength(1);
+		it("gives the letter back from the required tier, only once and only to who delivered it", async () => {
+			expect(await earnsSealedLetterBack(player, TIER)).toBe(false);
 
 			mockPlayedEvents([ROWAN_EVENT_ID]);
-			const alreadyMet: CrowniclesPacket[] = [];
-			await notifyRowanEncounter(alreadyMet, player, 1);
-			expect(alreadyMet).toEqual([]);
-		});
-
-		it("announces the lessons at the third encounter only", async () => {
-			mockEncounters({ [ROWAN_SMALL_EVENT]: LESSONS });
-			const third: CrowniclesPacket[] = [];
-			await notifyRowanEncounter(third, player, LESSONS);
-			expect((third[0] as QuestUpdatedPacket).quest).toEqual({
-				questId: QUEST_IDS.SEALED_LETTER, stepsDone: 2
-			});
-
-			const fourth: CrowniclesPacket[] = [];
-			await notifyRowanEncounter(fourth, player, LESSONS + 1);
-			expect(fourth).toEqual([]);
+			expect(await earnsSealedLetterBack(player, TIER - 1)).toBe(false);
+			expect(await earnsSealedLetterBack(player, TIER)).toBe(true);
+			expect(await earnsSealedLetterBack(player, TIER + 1)).toBe(true);
+			expect(await earnsSealedLetterBack(playerWithReturnedLetter, TIER)).toBe(false);
 		});
 	});
 

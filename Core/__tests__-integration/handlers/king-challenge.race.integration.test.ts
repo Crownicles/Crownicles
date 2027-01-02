@@ -1,5 +1,5 @@
 import {
-	afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi
+	afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, type MockInstance, vi
 } from "vitest";
 import type { ModelStatic } from "sequelize";
 import {
@@ -9,12 +9,16 @@ import type { Player as PlayerType } from "../../src/core/database/game/models/P
 import type { PlayerMissionsInfo as PlayerMissionsInfoType } from "../../src/core/database/game/models/PlayerMissionsInfo";
 import type { MissionSlot as MissionSlotType } from "../../src/core/database/game/models/MissionSlot";
 import { KingChallengeConstants } from "../../../Lib/src/constants/KingChallengeConstants";
+import {
+	QUEST_IDS, QUEST_UPDATE_KINDS, QuestConstants
+} from "../../../Lib/src/constants/QuestConstants";
 import { NumberChangeReason } from "../../../Lib/src/constants/LogsConstants";
 import { TokensConstants } from "../../../Lib/src/constants/TokensConstants";
 import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";
 import type { KingChallengeTierReachedPacket } from "../../../Lib/src/packets/events/KingChallengeTierReachedPacket";
 
 type KingChallengeModule = typeof import("../../src/core/kingChallenge/KingChallenge");
+type LogsReadRequestsModule = typeof import("../../src/core/database/logs/LogsReadRequests");
 type WithLockedPlayerAndMissionsModule = typeof import("../../src/core/utils/withLockedPlayerAndMissions");
 
 const THRESHOLDS = KingChallengeConstants.computeThresholds(KingChallengeConstants.DEFAULT_REFERENCE_SCORES);
@@ -47,6 +51,8 @@ describe("king's challenge", () => {
 	let PlayerMissionsInfo: ModelStatic<PlayerMissionsInfoType>;
 	let MissionSlot: ModelStatic<MissionSlotType>;
 	let kingChallenge: KingChallengeModule;
+	let logsReadRequests: LogsReadRequestsModule["LogsReadRequests"];
+	let getLastEventDate: MockInstance<LogsReadRequestsModule["LogsReadRequests"]["getLastEventDate"]>;
 	let withLockedPlayerAndMissions: WithLockedPlayerAndMissionsModule["withLockedPlayerAndMissions"];
 
 	beforeAll(async () => {
@@ -55,6 +61,7 @@ describe("king's challenge", () => {
 		PlayerMissionsInfo = env.crownicles.gameDatabase.sequelize.models.PlayerMissionsInfo as ModelStatic<PlayerMissionsInfoType>;
 		MissionSlot = env.crownicles.gameDatabase.sequelize.models.MissionSlot as ModelStatic<MissionSlotType>;
 		kingChallenge = loadProductionModule<KingChallengeModule>("core/kingChallenge/KingChallenge");
+		logsReadRequests = loadProductionModule<LogsReadRequestsModule>("core/database/logs/LogsReadRequests").LogsReadRequests;
 		withLockedPlayerAndMissions = loadProductionModule<WithLockedPlayerAndMissionsModule>("core/utils/withLockedPlayerAndMissions").withLockedPlayerAndMissions;
 
 		// Creates the setting rows of the thresholds, like at startup
@@ -70,6 +77,8 @@ describe("king's challenge", () => {
 	});
 
 	beforeEach(async () => {
+		// The logs are not recorded in this environment: no player delivered the sealed letter unless a test says so
+		getLastEventDate = vi.spyOn(logsReadRequests, "getLastEventDate").mockResolvedValue(null);
 		await env.crownicles.gameDatabase.sequelize.query("SET FOREIGN_KEY_CHECKS = 0");
 		try {
 			await MissionSlot.destroy({
@@ -149,6 +158,51 @@ describe("king's challenge", () => {
 			crossedTiers: 3,
 			reward: KingChallengeConstants.sumRewards(0, 3),
 			pointsToNextTier: THRESHOLDS[3] - THRESHOLDS[2]
+		});
+	});
+
+	describe("sealed letter quest", () => {
+		const QUEST_TIER = QuestConstants.SEALED_LETTER.KING_CHALLENGE_TIER;
+
+		function questUpdates(response: CrowniclesPacket[]): CrowniclesPacket[] {
+			return response.filter(packet => packet.constructor.name === "QuestUpdatedPacket");
+		}
+
+		it("ends with the tier, right after its announcement, and never again the next week", async () => {
+			const player = await seed("letter-delivered", THRESHOLDS[QUEST_TIER - 1] - 1);
+			getLastEventDate.mockResolvedValue(new Date());
+			const response: CrowniclesPacket[] = [];
+
+			await Promise.all(Array.from({ length: N_CONCURRENT_GAINS }, () => gainScore(player.id, 1, response)));
+
+			expect(questUpdates(response)).toEqual([
+				expect.objectContaining({
+					quest: {
+						questId: QUEST_IDS.SEALED_LETTER, stepsDone: 2
+					},
+					update: QUEST_UPDATE_KINDS.COMPLETED
+				})
+			]);
+			expect(response.findIndex(packet => packet.constructor.name === "QuestUpdatedPacket"))
+				.toBe(response.findIndex(packet => packet.constructor.name === "KingChallengeTierReachedPacket") + 1);
+
+			await kingChallenge.startNewKingChallengeWeek(null);
+			expect((await Player.findByPk(player.id))?.sealedLetterReturned).toBe(true);
+			const nextWeek: CrowniclesPacket[] = [];
+			await gainScore(player.id, THRESHOLDS[QUEST_TIER - 1], nextWeek);
+			expect(tierReachedPackets(nextWeek)).toHaveLength(1);
+			expect(questUpdates(nextWeek)).toHaveLength(0);
+		});
+
+		it("stays closed for a player who never delivered a letter", async () => {
+			const player = await seed("letter-veteran", 0);
+			const response: CrowniclesPacket[] = [];
+
+			await gainScore(player.id, THRESHOLDS[QUEST_TIER - 1], response);
+
+			expect(tierReachedPackets(response)).toHaveLength(1);
+			expect(questUpdates(response)).toHaveLength(0);
+			expect((await Player.findByPk(player.id))?.sealedLetterReturned).toBe(false);
 		});
 	});
 

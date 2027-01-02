@@ -253,6 +253,9 @@ export class Player extends Model {
 	/** Number of king's challenge tiers already rewarded this week */
 	declare kingChallengeTier: number;
 
+	/** Whether Sir Rowan gave back the sealed letter the player brought him, which ends the quest */
+	declare sealedLetterReturned: boolean;
+
 	/** Personality of the AI defending the player in PvP fights, null for a random one at each fight */
 	declare defensePersonality: AiPersonality | null;
 
@@ -2543,6 +2546,11 @@ export function initModel(sequelize: Sequelize): void {
 			type: DataTypes.TINYINT.UNSIGNED,
 			allowNull: false,
 			defaultValue: 0
+		},
+		sealedLetterReturned: {
+			type: DataTypes.BOOLEAN,
+			allowNull: false,
+			defaultValue: false
 		},
 		defensePersonality: {
 			type: DataTypes.STRING(32), // eslint-disable-line new-cap

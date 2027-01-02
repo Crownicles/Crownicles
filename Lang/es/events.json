@@ -6466,7 +6466,7 @@
     }
   },
   "95": {
-    "text": "En Boug-Coton, preguntas por Sir Rowan en La posada del Señor. Te mandan al patio, donde un viejo caballero desarma a un joven noble ya cubierto de polvo: es él. Lee tu misiva: el rey le envía un nuevo aspirante al que formar. Luego te tiende la espada de madera del noble, que aprovecha para escabullirse: quiere ver tu primer reflejo para saber por dónde empezar.",
+    "text": "En Boug-Coton, en el patio de La posada del Señor, un viejo caballero desarma a un joven noble cubierto de polvo: es Sir Rowan. Lee tu misiva, suspira y la guarda en una bolsa con muchas otras. Podrás leerla después de una buena semana en el Concurso. Luego te tiende una espada de madera: quiere ver tu primer reflejo.",
     "possibilities": {
       "strikeFirst": {
         "text": "Golpear primero.",
@@ -6493,37 +6493,6 @@
         "outcomes": {
           "0": "Te quedas de piedra, con la espada de madera en la mano, sin saber qué hacer con ella. Rowan te la quita con suavidad: la lección esperará a que tu camino y el suyo se crucen. Entregada la misiva, te vas de Boug-Coton.",
           "1": "Devuelves la espada de madera a Rowan: tienes prisa por ver mundo, no por pelearte en el patio de una posada. Él se ríe y te promete la lección para el día en que se cruce contigo por los caminos. Te vas de Boug-Coton."
-        }
-      }
-    }
-  },
-  "96": {
-    "text": "Algo apartado de tu camino, unos chasquidos de madera seca te hacen volver la cabeza. En un rincón tranquilo, Sir Rowan entrena con espada de madera a una alumna encapuchada. Ella para, finta y hace retroceder al viejo caballero. Cuando en un lance se le desliza la capucha, la reconoces: es la joven que recibe a los recién llegados en las Puertas del castillo.",
-    "possibilities": {
-      "watchSilently": {
-        "text": "Observar en silencio.",
-        "outcomes": {
-          "0": "Observas la lección sin hacer ruido. Rowan hace repetir una finta a su alumna: ella finge retroceder y luego lo toca en el hombro. Al volver a ponerse la capucha, la joven te ve y se lleva un dedo a los labios. Rowan, por su parte, mira hacia otro lado con mucho empeño.",
-          "1": "Te mantienes a distancia para no molestarlos. Sin volverse, Rowan anuncia que te ha oído llegar, y hace repetir el lance más despacio para que puedas seguirlo. Al final de la lección, la joven te pide que guardes el secreto."
-        }
-      },
-      "greetRowan": {
-        "text": "Saludar a Rowan.",
-        "outcomes": {
-          "0": "Saludas a Rowan, que te recibe como a una vieja amistad: se ha enterado de que has plantado cara a los monstruos de la isla. Al presentarte a su alumna, se le escapa un tratamiento de Alteza, se para en seco y carraspea. La joven pone los ojos en blanco: según ella, el viejo pone títulos a todo el mundo. Rowan te ofrece después algo con lo que protegerte mejor en tu próximo combate."
-        }
-      },
-      "sparStudent": {
-        "text": "Entrenar con la alumna.",
-        "outcomes": {
-          "0": "Propones a la alumna intercambiar unos lances, y Rowan te presta su espada de madera. La joven es rápida: esquiva dos veces y luego te toca en la mano. Encantada de enfrentarse por fin a alguien que no sea Rowan, te desliza unas gemas, como otros darían una moneda, y te pide que no hables a nadie de estas lecciones.",
-          "1": "Propones a la alumna intercambiar unos lances, y acepta con un gesto de cabeza. Rowan te presta su espada de madera. El intercambio dura mucho y termina sin que nadie venza. Rowan hace entonces media reverencia ante su alumna, como se saluda a una dama de la corte, y se endereza gruñendo. Sin aliento, ella te lo agradece con unas gemas y te pide que guardes el secreto de lo que has visto."
-        }
-      },
-      "end": {
-        "outcomes": {
-          "0": "Decides no meterte y sigues tu camino. Un poco más allá, unos pasos rápidos te alcanzan: es la joven, con la capucha calada. Te agradece la discreción con una sonrisa, te pide que no hables a nadie de estas lecciones y vuelve con Rowan.",
-          "1": "No puedes evitar aplaudir el último lance. La alumna se sobresalta y se pone la capucha, y Rowan se echa a reír. Ella te reconoce, vacila y luego sonríe: piensa intentar el Concurso algún día, como todo el mundo, y te pide que guardes el secreto."
         }
       }
     }

@@ -6466,7 +6466,7 @@
     }
   },
   "95": {
-    "text": "In Boug-Coton, you ask for Sir Rowan at The Lord's Inn. You are sent to the yard, where an old knight is disarming a young noble already covered in dust: that is him. He reads your letter: the king is sending him a new candidate to train. Then he hands you the noble's wooden sword, and the noble takes the chance to slip away: the knight wants to see your first reflex to know where to start.",
+    "text": "In Boug-Coton, in the yard of The Lord's Inn, an old knight is disarming a young noble covered in dust: it is Sir Rowan. He reads your letter, sighs, and puts it away in a satchel with many others. You may read it after a good week in the Contest. Then he hands you a wooden sword: he wants to see your first reflex.",
     "possibilities": {
       "strikeFirst": {
         "text": "Strike first.",
@@ -6493,37 +6493,6 @@
         "outcomes": {
           "0": "You stand frozen, the wooden sword in your hand, not knowing what to do with it. Rowan gently takes it back: the lesson will wait until your paths cross. With your letter delivered, you leave Boug-Coton.",
           "1": "You give the wooden sword back to Rowan: you are eager to see the world, not to fight in an inn yard. He laughs about it and promises you his lesson for the day he meets you on the roads. You leave Boug-Coton."
-        }
-      }
-    }
-  },
-  "96": {
-    "text": "A little off your way, the clack of dry wood makes you turn your head. In a quiet corner, Sir Rowan is training a hooded pupil with a wooden sword. She parries, feints and drives the old knight back. When one exchange makes her hood slip, you recognize her: it is the young woman who welcomes newcomers at the Castle Gates.",
-    "possibilities": {
-      "watchSilently": {
-        "text": "Watch in silence.",
-        "outcomes": {
-          "0": "You watch the lesson without a sound. Rowan has his pupil repeat a feint: she pretends to fall back, then touches him on the shoulder. As she puts her hood back on, the young woman notices you and lays a finger on her lips. Rowan, for his part, looks elsewhere with great application.",
-          "1": "You stay back so as not to disturb them. Without turning around, Rowan announces that he heard you arrive, and has the exchange repeated more slowly so that you can follow it. At the end of the lesson, the young woman asks you to keep the secret."
-        }
-      },
-      "greetRowan": {
-        "text": "Greet Rowan.",
-        "outcomes": {
-          "0": "You greet Rowan, who welcomes you like an old friend: he has heard that you faced the monsters of the island. As he introduces his pupil, he lets slip the title of Highness, then stops short and coughs. The young woman rolls her eyes: to hear her tell it, the old man gives titles to everyone. Rowan then gives you something to protect yourself better in your next fight."
-        }
-      },
-      "sparStudent": {
-        "text": "Train with the pupil.",
-        "outcomes": {
-          "0": "You offer to exchange a few passes with the pupil, and Rowan lends you his wooden sword. The young woman is fast: she dodges twice, then touches your hand. Delighted to face someone other than Rowan at last, she slips you a few gems, as others would give a coin, and asks you not to speak of these lessons to anyone.",
-          "1": "You offer to exchange a few passes with the pupil, and she accepts with a nod. Rowan lends you his wooden sword. The exchange lasts a long time and ends without a winner. Rowan then half bows to his pupil, as one greets a lady of the court, then straightens up, grumbling. Out of breath, she thanks you with a few gems and asks you to keep secret what you have seen."
-        }
-      },
-      "end": {
-        "outcomes": {
-          "0": "You decide not to get involved and go on your way. A little further on, quick footsteps catch up with you: it is the young woman, her hood pulled down. She thanks you for your discretion with a smile, asks you not to speak of these lessons to anyone, then goes back to Rowan.",
-          "1": "You cannot help applauding the last pass. The pupil starts and puts her hood back on, and Rowan bursts out laughing. She recognizes you, hesitates, then smiles: she means to try the Contest one day, like everyone, and asks you to keep the secret."
         }
       }
     }

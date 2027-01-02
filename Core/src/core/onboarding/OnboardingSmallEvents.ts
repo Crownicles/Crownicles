@@ -45,7 +45,7 @@ export function teachingSmallEvent(missionInfo: PlayerMissionsInfo, objects: Pla
 
 /**
  * Small events kept off the road of the player: the later mechanics during the onboarding, and Sir Rowan while the newcomer
- * carries the sealed letter to him in Boug-Coton, so that the quest opens there and is not announced twice. A player
+ * carries the sealed letter to him in Boug-Coton, so that they meet him there first. A player
  * awaited by an event at their destination is not offered to go elsewhere: the event would play in the wrong place
  */
 export function hiddenSmallEvents(player: Player, missionInfo: PlayerMissionsInfo): readonly string[] {

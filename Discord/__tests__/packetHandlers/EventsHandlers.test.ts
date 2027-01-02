@@ -664,6 +664,24 @@ describe("quests", () => {
 		expect(embed.description?.split("\n").filter(line => line !== "").length).toBeGreaterThanOrEqual(descriptionParts);
 	});
 
+	it("ends the sealed letter quest with what the letter says, and only tells how to get it before", async () => {
+		async function describeSealedLetter(stepsDone: number, update: QuestUpdateKind): Promise<string> {
+			const { embed } = await postedEvent(makePacket(QuestUpdatedPacket, {
+				keycloakId: "Hero-keycloak-id",
+				quest: {
+					questId: QUEST_IDS.SEALED_LETTER, stepsDone
+				},
+				update
+			}));
+			return `${embed.description} ${embed.fields?.map(field => field.value).join(" ")}`;
+		}
+
+		const obtained = await describeSealedLetter(1, QUEST_UPDATE_KINDS.OBTAINED);
+		expect(obtained).toContain(`palier ${QuestConstants.SEALED_LETTER.KING_CHALLENGE_TIER}`);
+		expect(obtained).not.toContain("trône");
+		expect(await describeSealedLetter(2, QUEST_UPDATE_KINDS.COMPLETED)).toContain("quittera le trône");
+	});
+
 	it("titles differently the obtained, progressed and completed quests", async () => {
 		const titles = new Set<string | undefined>();
 		for (const stepsDone of [1, 2, steps]) {
