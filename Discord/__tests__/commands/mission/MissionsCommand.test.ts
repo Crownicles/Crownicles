@@ -176,7 +176,7 @@ describe("Missions command", () => {
 				questId: QUEST_IDS.SEEDS, stepsDone: 1
 			},
 			{
-				questId: QUEST_IDS.SEALED_LETTER, stepsDone: 5
+				questId: QUEST_IDS.SEALED_LETTER, stepsDone: 1
 			}
 		]);
 		expect(getButtons(await message.click("missions_tab_quests")).map(button => button.customId).slice(0, 2)).toEqual([

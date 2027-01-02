@@ -45,12 +45,6 @@ vi.mock("../../../src/core/quests/CookingRecipesQuest", async importOriginal => 
 	buildRecipesQuestPackets: vi.fn().mockResolvedValue([])
 }));
 
-vi.mock("../../../src/core/database/logs/requests/LogsQuestRequests", () => ({
-	LogsQuestRequests: { countPveFights: vi.fn().mockResolvedValue(1) }
-}));
-
-vi.mock("../../../src/core/quests/Quests", () => ({ notifyQuestStepCompleted: vi.fn().mockResolvedValue(undefined) }));
-
 vi.mock("../../../src/core/utils/withLockedPlayerSafe", () => ({ withLockedPlayerSafe: vi.fn() }));
 
 vi.mock("../../../../Lib/src/locks/withLockedEntities", async importOriginal => ({
@@ -144,9 +138,6 @@ import {
 	getLowLevelPveMonsterLevel, getPveBossRole
 } from "../../../src/core/report/PveMonsterLevel";
 import { PVEConstants } from "../../../../Lib/src/constants/PVEConstants";
-import { LogsQuestRequests } from "../../../src/core/database/logs/requests/LogsQuestRequests";
-import { notifyQuestStepCompleted } from "../../../src/core/quests/Quests";
-import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 import { GuildConstants } from "../../../../Lib/src/constants/GuildConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
@@ -526,17 +517,6 @@ describe("doPVEBoss fight outcome", () => {
 		expect(chooseDestination).toHaveBeenCalledWith(context, row, null, response);
 	});
 
-	it("should tell a player about the sealed letter quest at their first fight on the island only", async () => {
-		vi.mocked(LogsQuestRequests.countPveFights).mockResolvedValueOnce(0);
-		const response = await endFight(fightWith({ winner: winner() }));
-		expect(notifyQuestStepCompleted).toHaveBeenCalledWith(response, row, {
-			questId: QUEST_IDS.SEALED_LETTER, stepId: "fightIslandMonster"
-		});
-
-		vi.mocked(notifyQuestStepCompleted).mockClear();
-		await endFight(fightWith({ winner: winner() }));
-		expect(notifyQuestStepCompleted).not.toHaveBeenCalled();
-	});
 
 	it("should reward a draw like a victory, without pet reaction", async () => {
 		const fight = fightWith({

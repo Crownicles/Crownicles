@@ -6466,7 +6466,7 @@
     }
   },
   "95": {
-    "text": "In Boug-Coton fragen Sie im Gasthaus des Herrn nach Sir Rowan. Man schickt Sie in den Hof, wo ein alter Ritter einen jungen Adligen entwaffnet, der schon voller Staub ist: Das ist er. Er liest Ihr Schreiben: Der König schickt ihm jemanden, den er ausbilden soll. Dann reicht er Ihnen das Holzschwert des Adligen, der die Gelegenheit nutzt, um sich davonzuschleichen: Er will Ihren ersten Reflex sehen, um zu wissen, wo er anfangen soll.",
+    "text": "In Boug-Coton, im Hof des Gasthauses des Herrn, entwaffnet ein alter Ritter einen jungen Adligen voller Staub: Es ist Sir Rowan. Er liest Ihr Schreiben, seufzt und steckt es zu vielen anderen in eine Tasche. Nach einer guten Woche im Wettstreit dürfen Sie es lesen. Dann reicht er Ihnen ein Holzschwert: Er will Ihren ersten Reflex sehen.",
     "possibilities": {
       "strikeFirst": {
         "text": "Als Erstes zuschlagen.",
@@ -6493,37 +6493,6 @@
         "outcomes": {
           "0": "Sie stehen reglos da, das Holzschwert in der Hand, und wissen nicht, was Sie damit anfangen sollen. Rowan nimmt es Ihnen sanft wieder ab: Die Lektion wartet, bis sich Ihre Wege kreuzen. Nachdem Sie Ihr Schreiben übergeben haben, verlassen Sie Boug-Coton.",
           "1": "Sie geben Rowan das Holzschwert zurück: Sie können es kaum erwarten, das Land zu sehen, nicht in einem Wirtshaushof zu kämpfen. Er lacht darüber und verspricht Ihnen seine Lektion für den Tag, an dem er Sie auf den Straßen trifft. Sie verlassen Boug-Coton."
-        }
-      }
-    }
-  },
-  "96": {
-    "text": "Etwas abseits Ihres Weges lässt das Klappern von trockenem Holz Sie den Kopf wenden. In einer stillen Ecke trainiert Sir Rowan eine Schülerin mit Kapuze im Kampf mit dem Holzschwert. Sie pariert, täuscht an und drängt den alten Ritter zurück. Als bei einem Schlagabtausch ihre Kapuze verrutscht, erkennen Sie sie: Es ist die junge Frau, die an den Burgtoren die Neuankömmlinge empfängt.",
-    "possibilities": {
-      "watchSilently": {
-        "text": "Schweigend zuschauen.",
-        "outcomes": {
-          "0": "Sie verfolgen die Lektion lautlos. Rowan lässt seine Schülerin eine Finte wiederholen: Sie tut so, als weiche sie zurück, und trifft ihn dann an der Schulter. Als sie ihre Kapuze wieder überzieht, bemerkt die junge Frau Sie und legt einen Finger auf die Lippen. Rowan hingegen schaut mit großem Eifer in eine andere Richtung.",
-          "1": "Sie bleiben im Hintergrund, um sie nicht zu stören. Ohne sich umzudrehen, verkündet Rowan, dass er Sie hat kommen hören, und wiederholt den Schlagabtausch langsamer, damit Sie ihm folgen können. Am Ende der Lektion bittet Sie die junge Frau, das Geheimnis zu wahren."
-        }
-      },
-      "greetRowan": {
-        "text": "Rowan begrüßen.",
-        "outcomes": {
-          "0": "Sie begrüßen Rowan, der Sie wie einen alten Freund empfängt: Er hat erfahren, dass Sie den Ungeheuern der Insel die Stirn geboten haben. Beim Vorstellen seiner Schülerin entschlüpft ihm der Titel Hoheit, dann stockt er und hüstelt. Die junge Frau verdreht die Augen: Ihr zufolge gibt der alte Mann allen Leuten Titel. Rowan schenkt Ihnen dann etwas, womit Sie sich beim nächsten Kampf besser schützen können."
-        }
-      },
-      "sparStudent": {
-        "text": "Mit der Schülerin üben.",
-        "outcomes": {
-          "0": "Sie schlagen der Schülerin ein paar Gänge vor, und Rowan leiht Ihnen sein Holzschwert. Die junge Frau ist flink: Sie weicht zweimal aus und trifft Sie dann an der Hand. Begeistert, endlich jemand anderem als Rowan gegenüberzustehen, steckt sie Ihnen ein paar Edelsteine zu, wie andere eine Münze geben würden, und bittet Sie, niemandem von diesen Lektionen zu erzählen.",
-          "1": "Sie schlagen der Schülerin ein paar Gänge vor, und sie nickt zustimmend. Rowan leiht Ihnen sein Holzschwert. Der Schlagabtausch dauert lange und endet ohne Sieg. Rowan verneigt sich dann halb vor seiner Schülerin, wie man eine Dame bei Hof grüßt, richtet sich aber brummend wieder auf. Außer Atem dankt sie Ihnen mit ein paar Edelsteinen und bittet Sie, das Gesehene für sich zu behalten."
-        }
-      },
-      "end": {
-        "outcomes": {
-          "0": "Sie beschließen, sich nicht einzumischen, und setzen Ihren Weg fort. Etwas weiter holen rasche Schritte Sie ein: Es ist die junge Frau die Kapuze tief ins Gesicht gezogen. Mit einem Lächeln dankt sie Ihnen für Ihre Verschwiegenheit, bittet Sie, niemandem von den Lektionen zu erzählen, und kehrt dann zu Rowan zurück.",
-          "1": "Sie können nicht umhin, dem letzten Gang zu applaudieren. Die Schülerin schrickt auf und zieht ihre Kapuze über, und Rowan bricht in Gelächter aus. Sie erkennt Sie, zögert, lächelt dann: Sie will eines Tages den Wettstreit versuchen, wie alle, und bittet Sie, das Geheimnis zu wahren."
         }
       }
     }

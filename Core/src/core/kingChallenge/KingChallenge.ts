@@ -17,6 +17,10 @@ import { DayOfTheWeek } from "../../../../Lib/src/constants/TimeConstants";
 import { bufferUntilCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
 import { getCurrentTransaction } from "../../../../Lib/src/locks/CLSNamespace";
 import { getModelSequelize } from "../../../../Lib/src/database/ModelUtils";
+import {
+	earnsSealedLetterBack, notifyQuestStepCompleted
+} from "../quests/Quests";
+import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 
 /**
  * The thresholds only change on the weekly reset, they are computed once and kept until then.
@@ -81,8 +85,13 @@ async function rewardKingChallengeTiersUnderLock(lockedPlayer: Locked<Player>, r
 		return;
 	}
 
+	const sealedLetterEarnedBack = await earnsSealedLetterBack(lockedPlayer, reachedTier);
+
 	// Persisted before granting anything: a score gained from these rewards (e.g. a completed mission) must not pay the same tiers again
 	lockedPlayer.kingChallengeTier = reachedTier;
+	if (sealedLetterEarnedBack) {
+		lockedPlayer.sealedLetterReturned = true;
+	}
 	await lockedPlayer.save();
 
 	// Only announced once the rewards are committed: a failed write rolls them back with the tier
@@ -106,6 +115,12 @@ async function rewardKingChallengeTiersUnderLock(lockedPlayer: Locked<Player>, r
 			...reachedTier < thresholds.length ? { pointsToNextTier: thresholds[reachedTier] - lockedPlayer.weeklyScore } : {},
 			ownedTokens: lockedPlayer.tokens + reward.tokens
 		}));
+		if (sealedLetterEarnedBack) {
+			await notifyQuestStepCompleted(rewardResponse, lockedPlayer, {
+				questId: QUEST_IDS.SEALED_LETTER,
+				stepId: "goodWeek"
+			});
+		}
 
 		if (reward.tokens > 0) {
 			await lockedPlayer.addTokens({

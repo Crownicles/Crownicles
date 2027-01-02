@@ -17,7 +17,6 @@ import {
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import { QuestProgressUtils } from "../../../../Lib/src/utils/QuestProgressUtils";
 import { computeCookingRecipesQuestProgress } from "./CookingRecipesQuest";
-import { LogsQuestRequests } from "../database/logs/requests/LogsQuestRequests";
 import { PlayerSkyObservations } from "../database/game/models/PlayerSkyObservation";
 import { PlayerSpecialItems } from "../database/game/models/PlayerSpecialItem";
 import {
@@ -41,8 +40,6 @@ type StepQuestProgressComputer = (player: Player, knownStep?: KnownStep) => Prom
 type CollectionQuestProgressComputer = (player: Player) => Promise<CollectionQuestProgress>;
 
 export type SeedsQuestStepId = QuestStepId<typeof QUEST_IDS.SEEDS>;
-
-export type SealedLetterQuestStepId = QuestStepId<typeof QUEST_IDS.SEALED_LETTER>;
 
 /**
  * A step of a given quest
@@ -108,27 +105,19 @@ async function computeSeedsProgress(player: Player, knownStep?: KnownStep): Prom
 }
 
 /**
- * The steps of the sealed letter follow Sir Rowan, but a ranked fight, a guild or the island can come in any order:
- * they only count once the previous steps are done, so the student of Sir Rowan waits for a player who met him
+ * Whether the player handed Sir Rowan the letter of the king, in the event which sends every newcomer to him
+ */
+async function hasDeliveredSealedLetter(player: Player): Promise<boolean> {
+	return await LogsReadRequests.getLastEventDate(player.keycloakId, QuestConstants.SEALED_LETTER.ROWAN_EVENT_ID) !== null;
+}
+
+/**
+ * A good week only counts once the letter is delivered, so the quest never opens for a veteran who was not given one
  */
 async function computeSealedLetterProgress(player: Player, knownStep?: KnownStep): Promise<number> {
-	const {
-		ROWAN_SMALL_EVENT, ROWAN_EVENT_ID, GUIDE_EVENT_ID, LESSONS
-	} = QuestConstants.SEALED_LETTER;
-
-	// Read once: the first two steps both count the encounters with Sir Rowan
-	let rowanEncounters: Promise<number> | null = null;
-	const countRowanEncounters = (): Promise<number> => {
-		rowanEncounters ??= LogsReadRequests.getSmallEventEncounterCount(player.keycloakId, ROWAN_SMALL_EVENT);
-		return rowanEncounters;
-	};
-	const checks: Record<SealedLetterQuestStepId, QuestStepCheck> = {
-		meetRowan: async () => await countRowanEncounters() > 0 || await LogsReadRequests.getLastEventDate(player.keycloakId, ROWAN_EVENT_ID) !== null,
-		threeLessons: async () => await countRowanEncounters() >= LESSONS,
-		winPvp: async () => await LogsQuestRequests.countInitiatedRankedFightWins(player.keycloakId) > 0,
-		joinGuild: async () => player.guildId !== null || await LogsQuestRequests.hasEverBeenInAGuild(player.keycloakId),
-		fightIslandMonster: async () => await LogsQuestRequests.countPveFights(player.keycloakId) > 0,
-		meetGuide: async () => await LogsReadRequests.getLastEventDate(player.keycloakId, GUIDE_EVENT_ID) !== null
+	const checks: Record<QuestStepId<typeof QUEST_IDS.SEALED_LETTER>, QuestStepCheck> = {
+		deliverLetter: () => hasDeliveredSealedLetter(player),
+		goodWeek: () => player.sealedLetterReturned
 	};
 	return await countStepsDoneInOrder(QUEST_IDS.SEALED_LETTER, withKnownStep(step => checks[step](), knownStep));
 }
@@ -264,45 +253,23 @@ export async function notifyQuestStepCompleted<Q extends StepQuestId>(
 }
 
 /**
- * Step of the sealed letter quest completed by playing a big event, which a player only plays once
- */
-const SEALED_LETTER_STEPS_OF_BIG_EVENTS: Readonly<Partial<Record<number, SealedLetterQuestStepId>>> = {
-	[QuestConstants.SEALED_LETTER.ROWAN_EVENT_ID]: "meetRowan",
-	[QuestConstants.SEALED_LETTER.GUIDE_EVENT_ID]: "meetGuide"
-};
-
-/**
  * Tell the player about the quest step the big event they just played completed, if any
  */
 export async function notifyQuestStepOfBigEvent(response: CrowniclesPacket[], player: Player, eventId: number): Promise<void> {
-	const stepId = SEALED_LETTER_STEPS_OF_BIG_EVENTS[eventId];
-	if (stepId) {
+	if (eventId === QuestConstants.SEALED_LETTER.ROWAN_EVENT_ID) {
 		await notifyQuestStepCompleted(response, player, {
 			questId: QUEST_IDS.SEALED_LETTER,
-			stepId
+			stepId: "deliverLetter"
 		});
 	}
 }
 
 /**
- * Tell the player about the step of the sealed letter quest an encounter with Sir Rowan on the roads completed: meeting him,
- * unless the event of Boug-Coton already did, or his third lesson
- * @param encounterCount - Encounters with Sir Rowan on the roads, this one included
+ * Whether Sir Rowan gives the sealed letter back to the player for the king's challenge tier they just reached.
+ * The caller persists it: the tiers are reset every week, so they cannot tell it later
  */
-export async function notifyRowanEncounter(response: CrowniclesPacket[], player: Player, encounterCount: number): Promise<void> {
-	const {
-		ROWAN_EVENT_ID, LESSONS
-	} = QuestConstants.SEALED_LETTER;
-	if (encounterCount === LESSONS) {
-		await notifyQuestStepCompleted(response, player, {
-			questId: QUEST_IDS.SEALED_LETTER,
-			stepId: "threeLessons"
-		});
-	}
-	else if (encounterCount === 1 && await LogsReadRequests.getLastEventDate(player.keycloakId, ROWAN_EVENT_ID) === null) {
-		await notifyQuestStepCompleted(response, player, {
-			questId: QUEST_IDS.SEALED_LETTER,
-			stepId: "meetRowan"
-		});
-	}
+export async function earnsSealedLetterBack(player: Player, reachedTier: number): Promise<boolean> {
+	return reachedTier >= QuestConstants.SEALED_LETTER.KING_CHALLENGE_TIER
+		&& !player.sealedLetterReturned
+		&& await hasDeliveredSealedLetter(player);
 }

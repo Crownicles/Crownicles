@@ -1696,15 +1696,6 @@ export const CrowniclesIcons: {
 			holdGuard: "🛡️",
 			strikeFirst: "⚔️"
 		},
-		96: {
-			end: {
-				0: "🚶",
-				1: "👏"
-			},
-			greetRowan: "👋",
-			sparStudent: "🤺",
-			watchSilently: "👀"
-		},
 		97: {
 			end: {
 				0: "👀",

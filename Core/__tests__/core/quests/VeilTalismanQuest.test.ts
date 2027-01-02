@@ -170,9 +170,6 @@ describe("veil talisman quest", () => {
 			vi.spyOn(LogsReadRequests, "getSmallEventEncounterCount").mockResolvedValue(0);
 			vi.spyOn(LogsReadRequests, "getLastEventDate").mockResolvedValue(null);
 			vi.spyOn(LogsReadRequests, "countSuccessfulExpeditions").mockResolvedValue(0);
-			vi.spyOn(LogsQuestRequests, "countInitiatedRankedFightWins").mockResolvedValue(0);
-			vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(false);
-			vi.spyOn(LogsQuestRequests, "countPveFights").mockResolvedValue(0);
 			vi.spyOn(Homes, "getOfPlayer").mockResolvedValue(null);
 			vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
 			vi.spyOn(PlayerMissionsInfos, "getOfPlayer").mockResolvedValue({ getCampaignBlob: () => "0" } as never);

@@ -90,12 +90,8 @@ export abstract class QuestConstants {
 			"ancientTree"
 		],
 		[QUEST_IDS.SEALED_LETTER]: [
-			"meetRowan",
-			"threeLessons",
-			"winPvp",
-			"joinGuild",
-			"fightIslandMonster",
-			"meetGuide"
+			"deliverLetter",
+			"goodWeek"
 		],
 		[QUEST_IDS.SKY_NOTEBOOK]: [
 			"meetAstronomer",
@@ -127,14 +123,13 @@ export abstract class QuestConstants {
 	} as const satisfies Record<CollectionQuestId, readonly string[]>;
 
 	/**
-	 * The sealed letter quest follows Sir Rowan, met in the event that opens the quest for a newcomer or on the roads as a small event,
-	 * up to the event where his secret student is revealed
+	 * The sealed letter quest opens with the event where a newcomer hands Sir Rowan a letter from the king.
+	 * He keeps it, and gives it back once the player reaches a tier of the king's challenge
 	 */
 	static readonly SEALED_LETTER = {
 		ROWAN_SMALL_EVENT: "infoFight",
 		ROWAN_EVENT_ID: 95,
-		GUIDE_EVENT_ID: 96,
-		LESSONS: 3
+		KING_CHALLENGE_TIER: 5
 	} as const;
 
 	/**

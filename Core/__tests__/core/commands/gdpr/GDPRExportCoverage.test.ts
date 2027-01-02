@@ -275,6 +275,7 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"score",
 		"weeklyScore",
 		"kingChallengeTier",
+		"sealedLetterReturned",
 		"defensePersonality",
 		"level",
 		"experience",

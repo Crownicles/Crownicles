@@ -2794,33 +2794,18 @@
         "sealedLetter": {
           "name": "The sealed letter",
           "icon": "{emote:other.sealedLetter}",
-          "description": "Sir Rowan, an old companion-in-arms of King Aubéric, takes under his wing the Contest candidates who are sent to him. His lessons lead further than it seems, and he does not always train alone.",
+          "description": "Sir Rowan, an old companion-in-arms of King Aubéric, trains the Contest candidates who are sent to him. He is keeping the letter the king gave you for him, and will let you read it after a good week in the Contest.",
           "steps": {
-            "meetRowan": {
-              "label": "Meet Sir Rowan",
-              "hint": "*The king sends his new candidates to Sir Rowan, in Boug-Coton. The old knight also travels the roads of the continent and is glad to stop beside adventurers.*"
+            "deliverLetter": {
+              "label": "Hand the letter to Sir Rowan",
+              "hint": "*The king gives every new candidate a letter for Sir Rowan, in Boug-Coton.*"
             },
-            "threeLessons": {
-              "label": "Receive three lessons from Sir Rowan",
-              "hint": "*Sir Rowan slips a combat tip to the adventurers he meets on the roads. He has many to give.*"
-            },
-            "winPvp": {
-              "label": "Win a fight against another candidate",
-              "hint": "• Minimum level {{level}}\n• Start a fight with {command:fight}"
-            },
-            "joinGuild": {
-              "label": "Join a guild",
-              "hint": "• Minimum level {{level}}\n• Accept an invitation ({command:guildinvite}) or found your own guild with {command:guildcreate}"
-            },
-            "fightIslandMonster": {
-              "label": "Face a monster of the island",
-              "hint": "• Minimum level {{level}}\n• *On the roads, a captain sometimes offers to take you aboard for an island infested with monsters.*"
-            },
-            "meetGuide": {
-              "label": "Discover Sir Rowan's pupil",
-              "hint": "*Sir Rowan sometimes trains away from the roads, with a hooded pupil he says nothing about.*"
+            "goodWeek": {
+              "label": "Have a good week in the Contest",
+              "hint": "• Reach tier {{tier}} of the King's Challenge within a week ({command:missions})"
             }
-          }
+          },
+          "ending": "A messenger brings you a note from Sir Rowan, who has followed your week and congratulates you. With it come your letter, and that of a candidate from ten years ago. In both, the king announces that he will leave the throne at the end of the week."
         }
       }
     },

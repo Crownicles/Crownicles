@@ -6466,7 +6466,7 @@
     }
   },
   "95": {
-    "text": "A Boug-Coton chiedete di Sir Rowan alla Locanda del Signore. Vi mandano nel cortile, dove un vecchio cavaliere sta disarmando un giovane nobile già coperto di polvere: è lui. Legge il vostro plico: il re gli manda un nuovo candidato da addestrare. Poi vi porge la spada di legno del nobile, che ne approfitta per svignarsela: vuole vedere il vostro primo riflesso per sapere da dove cominciare.",
+    "text": "A Boug-Coton, nel cortile della Locanda del Signore, un vecchio cavaliere disarma un giovane nobile coperto di polvere: è Sir Rowan. Legge il vostro plico, sospira e lo ripone in una bisaccia con molti altri. Potrete leggerlo dopo una buona settimana al Concorso. Poi vi porge una spada di legno: vuole vedere il vostro primo riflesso.",
     "possibilities": {
       "strikeFirst": {
         "text": "Colpire per primi.",
@@ -6493,37 +6493,6 @@
         "outcomes": {
           "0": "Restate di sasso, con la spada di legno in mano, senza sapere che farne. Rowan ve la riprende con garbo: la lezione aspetterà che le vostre strade si incrocino. Consegnato il plico, lasciate Boug-Coton.",
           "1": "Restituite la spada di legno a Rowan: avete voglia di vedere il mondo, non di battervi nel cortile di una locanda. Lui ne ride e vi promette la sua lezione per il giorno in cui vi incrocerà per le strade. Lasciate Boug-Coton."
-        }
-      }
-    }
-  },
-  "96": {
-    "text": "Un po' fuori dal vostro cammino, degli schiocchi di legno secco vi fanno voltare la testa. In un angolo tranquillo, Sir Rowan allena con la spada di legno un'allieva incappucciata. Lei para, finta e fa arretrare il vecchio cavaliere. Quando uno scambio le fa scivolare il cappuccio, la riconoscete: è la giovane che accoglie i nuovi arrivati alle Porte del castello.",
-    "possibilities": {
-      "watchSilently": {
-        "text": "Osservare in silenzio.",
-        "outcomes": {
-          "0": "Osservate la lezione senza un rumore. Rowan fa ripetere una finta all'allieva: lei finge di arretrare, poi lo tocca alla spalla. Rimettendosi il cappuccio, la giovane vi scorge e si posa un dito sulle labbra. Rowan, invece, guarda altrove con grande impegno.",
-          "1": "Restate in disparte per non disturbarli. Senza voltarsi, Rowan annuncia di avervi sentito arrivare, e fa ripetere lo scambio più lentamente perché possiate seguirlo. A fine lezione, la giovane vi chiede di mantenere il segreto."
-        }
-      },
-      "greetRowan": {
-        "text": "Salutare Rowan.",
-        "outcomes": {
-          "0": "Salutate Rowan, che vi accoglie come un vecchio amico: ha saputo che avete affrontato i mostri dell'isola. Presentandovi la sua allieva, si lascia sfuggire un titolo di Altezza, poi si blocca di colpo e tossicchia. La giovane alza gli occhi al cielo: a sentir lei, il vecchio dà titoli a tutti. Rowan vi offre poi di che proteggervi meglio nel vostro prossimo combattimento."
-        }
-      },
-      "sparStudent": {
-        "text": "Allenarsi con l'allieva.",
-        "outcomes": {
-          "0": "Proponete all'allieva di scambiare qualche colpo, e Rowan vi presta la sua spada di legno. La giovane è veloce: schiva due volte, poi vi tocca la mano. Entusiasta di affrontare finalmente qualcuno che non sia Rowan, vi allunga qualche gemma, come altri darebbero una moneta, e vi chiede di non parlare a nessuno di queste lezioni.",
-          "1": "Proponete all'allieva di scambiare qualche colpo, e lei accetta con un cenno del capo. Rowan vi presta la sua spada di legno. Lo scambio dura a lungo e finisce senza vincitori. Rowan allora fa un mezzo inchino davanti all'allieva, come si saluta una dama di corte, poi si raddrizza grugnendo. Senza fiato, lei vi ringrazia con qualche gemma e vi chiede di mantenere il segreto su ciò che avete visto."
-        }
-      },
-      "end": {
-        "outcomes": {
-          "0": "Decidete di non immischiarvi e proseguite il cammino. Un po' più avanti, dei passi rapidi vi raggiungono: è la giovane, con il cappuccio calato. Vi ringrazia per la discrezione con un sorriso, vi chiede di non parlare a nessuno di queste lezioni, poi torna da Rowan.",
-          "1": "Non riuscite a trattenervi dall'applaudire l'ultimo scambio. L'allieva sussulta e si rimette il cappuccio, e Rowan scoppia a ridere. Lei vi riconosce, esita, poi sorride: conta di tentare il Concorso un giorno, come tutti, e vi chiede di mantenere il segreto."
         }
       }
     }

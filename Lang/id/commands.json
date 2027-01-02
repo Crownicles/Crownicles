@@ -2663,33 +2663,18 @@
         "sealedLetter": {
           "name": "Surat bersegel",
           "icon": "{emote:other.sealedLetter}",
-          "description": "Sir Rowan, rekan seperjuangan lama Raja Aubéric, membimbing para peserta Sayembara yang dikirim kepadanya. Pelajarannya membawa lebih jauh daripada yang terlihat, dan dia tidak selalu berlatih sendirian.",
+          "description": "Sir Rowan, rekan seperjuangan lama Raja Aubéric, melatih para peserta Sayembara yang dikirim kepadanya. Dia menyimpan surat yang dititipkan raja kepadamu untuknya, dan akan mengizinkanmu membacanya setelah minggu yang bagus di Sayembara.",
           "steps": {
-            "meetRowan": {
-              "label": "Temui Sir Rowan",
-              "hint": "*Raja mengirim peserta barunya kepada Sir Rowan di Boug-Coton. Ksatria tua itu juga menjelajahi jalan-jalan benua dan dengan senang hati singgah menemui para petualang.*"
+            "deliverLetter": {
+              "label": "Serahkan surat kepada Sir Rowan",
+              "hint": "*Raja menitipkan surat untuk Sir Rowan di Boug-Coton kepada setiap peserta baru.*"
             },
-            "threeLessons": {
-              "label": "Terima tiga pelajaran dari Sir Rowan",
-              "hint": "*Sir Rowan menyelipkan saran bertarung kepada petualang yang dia temui di jalan. Sarannya banyak sekali.*"
-            },
-            "winPvp": {
-              "label": "Menangkan pertarungan melawan peserta lain",
-              "hint": "• Minimal level {{level}}\n• Mulai pertarungan dengan {command:fight}"
-            },
-            "joinGuild": {
-              "label": "Bergabung dengan guild",
-              "hint": "• Minimal level {{level}}\n• Terima undangan ({command:guildinvite}) atau dirikan guild sendiri dengan {command:guildcreate}"
-            },
-            "fightIslandMonster": {
-              "label": "Hadapi monster pulau",
-              "hint": "• Minimal level {{level}}\n• *Di jalan, kadang ada kapten yang menawarkan pelayaran ke pulau yang dipenuhi monster.*"
-            },
-            "meetGuide": {
-              "label": "Temukan murid Sir Rowan",
-              "hint": "*Sir Rowan kadang berlatih jauh dari jalan, bersama seorang murid perempuan bertudung yang tidak pernah dia ceritakan.*"
+            "goodWeek": {
+              "label": "Jalani minggu yang bagus di Sayembara",
+              "hint": "• Capai tingkat {{tier}} tantangan raja dalam satu minggu ({command:missions})"
             }
-          }
+          },
+          "ending": "Seorang utusan membawakanmu pesan dari Sir Rowan, yang mengikuti minggumu dan memberimu selamat. Dia menyertakan suratmu, juga surat milik seorang peserta dari sepuluh tahun lalu. Dalam keduanya, raja mengumumkan bahwa ia akan meninggalkan takhta di akhir minggu."
         },
         "cookingRecipes": {
           "name": "Resep-resep kerajaan",

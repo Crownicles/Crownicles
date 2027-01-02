@@ -2794,33 +2794,18 @@
         "sealedLetter": {
           "name": "Das versiegelte Schreiben",
           "icon": "{emote:other.sealedLetter}",
-          "description": "Sir Rowan, alter Waffengefährte von König Aubéric, nimmt die Kandidaten des Wettstreits, die man zu ihm schickt, unter seine Fittiche. Seine Lektionen führen weiter, als es scheint, und er trainiert nicht immer allein.",
+          "description": "Sir Rowan, alter Waffengefährte von König Aubéric, bildet die Kandidaten des Wettstreits aus, die man zu ihm schickt. Er behält das Schreiben, das der König Ihnen für ihn mitgegeben hat, und lässt es Sie nach einer guten Woche im Wettstreit lesen.",
           "steps": {
-            "meetRowan": {
-              "label": "Sir Rowan treffen",
-              "hint": "*Der König schickt seine neuen Kandidaten zu Sir Rowan nach Boug-Coton. Der alte Ritter zieht auch über die Straßen des Kontinents und hält gern bei Abenteurern an.*"
+            "deliverLetter": {
+              "label": "Sir Rowan das Schreiben übergeben",
+              "hint": "*Der König gibt allen neuen Kandidaten ein Schreiben für Sir Rowan in Boug-Coton mit.*"
             },
-            "threeLessons": {
-              "label": "Drei Lektionen von Sir Rowan erhalten",
-              "hint": "*Sir Rowan steckt den Abenteurern, die er auf den Straßen trifft, einen Kampftipp zu. Er hat viele davon.*"
-            },
-            "winPvp": {
-              "label": "Einen Kampf gegen einen anderen Kandidaten gewinnen",
-              "hint": "• Mindestens Stufe {{level}}\n• Mit {command:fight} einen Kampf starten"
-            },
-            "joinGuild": {
-              "label": "Einer Gilde beitreten",
-              "hint": "• Mindestens Stufe {{level}}\n• Eine Einladung annehmen ({command:guildinvite}) oder mit {command:guildcreate} eine eigene Gilde gründen"
-            },
-            "fightIslandMonster": {
-              "label": "Ein Monster der Insel bekämpfen",
-              "hint": "• Mindestens Stufe {{level}}\n• *Auf den Straßen bietet manchmal ein Kapitän an, zu einer von Monstern wimmelnden Insel überzusetzen.*"
-            },
-            "meetGuide": {
-              "label": "Die Schülerin von Sir Rowan entdecken",
-              "hint": "*Sir Rowan trainiert manchmal abseits der Straßen mit einer Schülerin mit Kapuze, über die er nichts sagt.*"
+            "goodWeek": {
+              "label": "Eine gute Woche im Wettstreit schaffen",
+              "hint": "• Stufe {{tier}} der Herausforderung des Königs innerhalb einer Woche erreichen ({command:missions})"
             }
-          }
+          },
+          "ending": "Ein Bote bringt Ihnen eine Nachricht von Sir Rowan, der Ihre Woche verfolgt hat und Ihnen gratuliert. Beigelegt sind Ihr Schreiben und das eines Kandidaten von vor zehn Jahren. In beiden kündigt der König an, dass er am Ende der Woche den Thron verlassen wird."
         }
       }
     },

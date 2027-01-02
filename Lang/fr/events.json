@@ -6466,7 +6466,7 @@
     }
   },
   "95": {
-    "text": "À Boug-Coton, vous demandez Sir Rowan à l'Auberge du Seigneur. On vous envoie dans la cour, où un vieux chevalier désarme un jeune noble déjà couvert de poussière : c'est lui. Il lit votre pli : le roi lui envoie un nouveau candidat à former. Puis il vous tend l'épée de bois du noble, qui en profite pour s'éclipser : il veut voir votre premier réflexe pour savoir par où commencer.",
+    "text": "À Boug-Coton, dans la cour de l'Auberge du Seigneur, un vieux chevalier désarme un jeune noble couvert de poussière : c'est Sir Rowan. Il lit votre pli, soupire, et le range dans une sacoche avec beaucoup d'autres. Vous pourrez le lire après une bonne semaine au Concours. Puis il vous tend une épée de bois : il veut voir votre premier réflexe.",
     "possibilities": {
       "strikeFirst": {
         "text": "Frapper le premier.",
@@ -6493,37 +6493,6 @@
         "outcomes": {
           "0": "Vous restez figé, l'épée de bois à la main, sans savoir quoi en faire. Rowan vous la reprend doucement : la leçon attendra que vos routes se croisent. Votre pli remis, vous quittez Boug-Coton.",
           "1": "Vous rendez l'épée de bois à Rowan : vous avez hâte de voir du pays, pas de vous battre dans une cour d'auberge. Il en rit et vous promet sa leçon pour le jour où il vous croisera sur les routes. Vous quittez Boug-Coton."
-        }
-      }
-    }
-  },
-  "96": {
-    "text": "Un peu à l'écart de votre chemin, des claquements de bois sec vous font tourner la tête. Dans un coin tranquille, Sir Rowan entraîne une élève encapuchonnée à l'épée de bois. Elle pare, feinte et fait reculer le vieux chevalier. Quand une passe fait glisser son capuchon, vous la reconnaissez : c'est la jeune femme qui accueille les nouveaux venus aux Portes du château.",
-    "possibilities": {
-      "watchSilently": {
-        "text": "Observer en silence.",
-        "outcomes": {
-          "0": "Vous observez la leçon sans un bruit. Rowan fait répéter une feinte à son élève : elle fait mine de reculer, puis le touche à l'épaule. En remettant son capuchon, la jeune femme vous aperçoit et pose un doigt sur ses lèvres. Rowan, lui, regarde ailleurs avec beaucoup d'application.",
-          "1": "Vous restez en retrait pour ne pas les déranger. Sans se retourner, Rowan annonce qu'il vous a entendu arriver, et fait reprendre la passe plus lentement pour que vous puissiez la suivre. À la fin de la leçon, la jeune femme vous demande de garder le secret."
-        }
-      },
-      "greetRowan": {
-        "text": "Saluer Rowan.",
-        "outcomes": {
-          "0": "Vous saluez Rowan, qui vous accueille comme un vieil ami : il a appris que vous aviez affronté les monstres de l'île. En vous présentant son élève, il laisse échapper un titre d'Altesse, puis s'arrête net et toussote. La jeune femme lève les yeux au ciel : à l'entendre, le vieil homme donne des titres à tout le monde. Rowan vous offre ensuite de quoi mieux vous protéger lors de votre prochain combat."
-        }
-      },
-      "sparStudent": {
-        "text": "S'entraîner avec l'élève.",
-        "outcomes": {
-          "0": "Vous proposez à l'élève d'échanger quelques passes, et Rowan vous prête son épée de bois. La jeune femme va vite : elle esquive deux fois, puis vous touche à la main. Ravie d'affronter enfin quelqu'un d'autre que Rowan, elle vous glisse quelques gemmes, comme d'autres donneraient une pièce, et vous demande de ne parler à personne de ces leçons.",
-          "1": "Vous proposez à l'élève d'échanger quelques passes, et elle accepte d'un signe de tête. Rowan vous prête son épée de bois. L'échange dure longtemps et finit sans vainqueur. Rowan s'incline alors à demi devant son élève, comme on salue une dame de la cour, puis se redresse en grognant. Essoufflée, elle vous remercie de quelques gemmes et vous demande de garder le secret sur ce que vous avez vu."
-        }
-      },
-      "end": {
-        "outcomes": {
-          "0": "Vous décidez de ne pas vous en mêler et poursuivez votre chemin. Un peu plus loin, des pas rapides vous rattrapent : c'est la jeune femme, le capuchon rabattu. Elle vous remercie de votre discrétion d'un sourire, vous demande de ne parler à personne de ces leçons, puis repart vers Rowan.",
-          "1": "Vous ne pouvez pas vous empêcher d'applaudir la dernière passe. L'élève sursaute et remet son capuchon, et Rowan éclate de rire. Elle vous reconnaît, hésite, puis sourit : elle compte tenter le Concours un jour, comme tout le monde, et vous demande de garder le secret."
         }
       }
     }

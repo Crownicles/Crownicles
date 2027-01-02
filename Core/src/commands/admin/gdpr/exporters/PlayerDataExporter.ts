@@ -524,6 +524,7 @@ function exportPlayerCoreData(player: NonNullable<Player>, anonymizer: GDPRAnony
 			score: player.score,
 			weeklyScore: player.weeklyScore,
 			kingChallengeTier: player.kingChallengeTier,
+			sealedLetterReturned: player.sealedLetterReturned,
 			defensePersonality: player.defensePersonality,
 			level: player.level,
 			experience: player.experience,
